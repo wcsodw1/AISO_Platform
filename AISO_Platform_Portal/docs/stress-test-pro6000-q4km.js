@@ -8,7 +8,8 @@
   const num = (v, d) => (Number.isFinite(v) ? v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }) : "—");
   const kn = i => `${Math.round(i / 1024)}K`;
   const MODELS = [["gemma26", "Gemma 4 26B", "#4fd1b0"], ["gemma31", "Gemma 4 31B", "#8f9bff"], ["laguna", "Laguna XS 2.1", "#e0a283"], ["nemotron", "Nemotron 3.5 30B", "#d8c779"]];
-  const KVC = { baseline: "#4fd1b0", kv_q8: "#8f9bff", kv_q4: "#e0a283", qat: "#8f9bff", mtp_q4km: "#e0a283", mtp: "#d8c779", dflash: "#e0a283" };
+  const KVC = { baseline: "#4fd1b0", kv_q8: "#8f9bff", kv_q4: "#e0a283", qat: "#8f9bff", mtp_q4km: "#e0a283", mtp: "#d8c779", dflash: "#e0a283", g7_baseline: "#4fd1b0", ngram_simple: "#8f9bff", ngram_map_k: "#d8c779", ngram_mod: "#e0a283", ngram_cache: "#c792ea", dflash_g: "#8f9bff", eagle3: "#d8c779", fa_off: "#8f9bff", nograph: "#d8c779", batch2048: "#e0a283", w_q4: "#8f9bff", w_q8: "#d8c779" };
+  const OT = { ngram: ["N-gram speculative", "N-gram 推測解碼", ["ngram_simple", "ngram_map_k", "ngram_mod", "ngram_cache"]], draft: ["Draft models", "草稿模型", ["dflash_g", "eagle3"]], engine: ["Engine settings", "引擎設定", ["fa_off", "nograph", "batch2048"]], weights: ["Weight quantization", "權重量化", ["w_q4", "w_q8"]] };
   const GROUPS = { kv: ["baseline", "kv_q8", "kv_q4"], wt: ["baseline", "qat", "mtp_q4km", "mtp", "dflash"] }, WTM = ["gemma26", "gemma31"];
   const M = { ttft_s: { short: "TTFT", zh: "首字延遲", unit: "s", higher: false, d: 2 }, tpot_ms: { short: "TPOT", zh: "每個字的間隔", unit: "ms/token", higher: false, d: 1 },
     normalized_tps: { short: "TPS (Normalized)", zh: "每請求每秒輸出 token", unit: "tok/s", higher: true, d: 2 }, aggregate_tps: { short: "TPS (Aggregate)", zh: "NP 個請求合計每秒輸出 token", unit: "tok/s", higher: true, d: 2 } };
@@ -17,7 +18,7 @@
   const dl = v => (Number.isFinite(v) ? `<span class="wq-d ${v > 0.05 ? "up" : v < -0.05 ? "dn" : ""}">${v > 0.05 ? "+" : v < -0.05 ? "−" : ""}${Math.abs(v).toFixed(1)}%</span>` : "");
   const S = (h, zh, body) => `<section class="report-section kvx"><header><h2>${h}<span class="zh">${zh}</span></h2></header>${body}</section>`;
   const F = (h, zh, body) => `<section class="report-section kvx hv-fold hv-closed"><header><h2>${h}<span class="zh">${zh}</span></h2></header>${body}</section>`;
-  let D = null, BYK = {}, view = "std", sel = { input: 4096, model: "gemma26" };
+  let D = null, BYK = {}, view = "std", sel = { input: 4096, model: "gemma26", grp: "ngram" };
   const row = (k, m, np, i) => ((BYK[k] || {}).rows || []).find(r => r.model === m && r.np === np && r.input === i);
   const mname = m => (MODELS.find(x => x[0] === m) || [0, m])[1];
   const pick = (list, key, label) => `<div class="cmp-pick"><span>${label}</span><div class="st-tabs cmp-tabs">${list.map(([v, t]) => `<button type="button" class="has${String(v) === String(sel[key]) ? " on" : ""}" data-qsel="${key}" data-v="${v}">${esc(t)}</button>`).join("")}</div></div>`;
@@ -57,7 +58,7 @@
     const cols = Object.entries(M);
     const head = `<tr><th rowspan="2">Case<small>情境</small></th>${cols.map(([, x]) => `<th class="l" colspan="${T.length}">${x.short}<small>${x.unit}</small></th>`).join("")}</tr><tr>${cols.map(() => T.map(t => `<th><i class="v2-sw" style="background:${t[2]}"></i>${esc(t[1])}</th>`).join("")).join("")}</tr>`;
     const body = cs.map(([np, i]) => `<tr><td>NP${np} · ${kn(i)} · 1024</td>${cols.map(([k, x]) => T.map(t => { const r = row(t[0], m, np, i), b = row("baseline", m, np, i); if (!r) return `<td class="wq-g">—</td>`; return `<td><b>${num(r[k], x.d)}</b>${t[0] !== "baseline" && b ? " " + dl(gain(r[k], b[k], x.higher)) : t[0] === "baseline" ? ' <span class="wq-d">baseline</span>' : ""}</td>`; }).join("")).join("")}</tr>`).join("");
-    const NA = mm => { const has = k => ((BYK[k] || {}).rows || []).some(r => r.model === mm), no = []; if (!has("qat")) no.push("QAT (no QAT weights published for this model)"); const pend = []; if (mm === "nemotron" && !has("mtp_q4km")) pend.push("MTP");  const pn = pend.length ? `<p class="kv-fine">Not run yet: ${pend.join(", ")}.<small class="zhs">未測完：${pend.join("、")}（進行中）。</small></p>` : ""; const fl = (D.failed || []).filter(f => f.model === mm).map(f => `<p class="kv-fine">${esc(f.key === "dflash" ? "DFlash" : f.key)}: tried, did not run (${esc(f.error)})<small class="zhs">已嘗試，無法執行：這個 llama.cpp 版本載入不了 Laguna 的 DFlash 草稿模型。</small></p>`).join(""); return pn + fl + (no.length ? `<p class="kv-fine">Not available: ${esc(no.join("; "))}.<small class="zhs">沒有可測的版本：${no.length > 1 ? "QAT 與 MTP／DFlash" : "此模型沒有公開的 QAT 權重"}。</small></p>` : ""); };
+    const NA = mm => { const has = k => ((BYK[k] || {}).rows || []).some(r => r.model === mm), no = []; if (!has("qat")) no.push("QAT (no QAT weights published for this model)"); const pend = []; if (mm === "nemotron" && !has("mtp_q4km")) pend.push("MTP");  const pn = pend.length ? `<p class="kv-fine">Not run yet: ${pend.join(", ")}.<small class="zhs">未測完：${pend.join("、")}（進行中）。</small></p>` : ""; const fl = (D.failed || []).filter(f => f.model === mm && f.key === "dflash").map(f => `<p class="kv-fine">${esc(f.key === "dflash" ? "DFlash" : f.key)}: tried, did not run (${esc(f.error)})<small class="zhs">已嘗試，無法執行：這個 llama.cpp 版本載入不了 Laguna 的 DFlash 草稿模型。</small></p>`).join(""); return pn + fl + (no.length ? `<p class="kv-fine">Not available: ${esc(no.join("; "))}.<small class="zhs">沒有可測的版本：${no.length > 1 ? "QAT 與 MTP／DFlash" : "此模型沒有公開的 QAT 權重"}。</small></p>` : ""); };
     const concl = g === "wt" ? `<p class="kv-big">Weights and speculative decoding against Q4_K_M (${esc(mname(m))})<small>權重與推測解碼對照 Q4_K_M 基準（${esc(mname(m))}）</small></p><ul class="kv-list">${line("QAT Q4_0", "qat")}${line("MTP (Q4_K_M)", "mtp_q4km")}${line("QAT + MTP", "mtp")}${line("DFlash (Laguna)", "dflash")}${line("MTP effect on QAT: QAT + MTP vs QAT", "mtp", "qat")}</ul>${NA(m)}
       <p class="kv-fine">+ is better (more TPS, lower TTFT / TPOT). Gemma: Q4_K_M baseline, QAT (other weight file), MTP (Q4_K_M weights + MTP draft), QAT + MTP (both). Nemotron: baseline and MTP. Laguna: baseline only (its DFlash draft would not load). "MTP effect on QAT" is QAT + MTP against QAT. MTP draft: community GGUF (magnitudedev), temperature 0, draft length 3.<small class="zhs">+ 表示較好。Gemma：Q4_K_M 基準、QAT（換權重檔）、MTP（Q4_K_M 權重加 MTP 草稿）、QAT + MTP（兩者）；Nemotron：基準與 MTP；Laguna：只有基準（DFlash 草稿載入失敗）。「MTP effect on QAT」是 QAT + MTP 對 QAT。MTP 草稿為社群 GGUF，溫度 0，草稿長度 3。</small></p>`
       : `<p class="kv-big">KV q8_0 and KV q4_0 against KV f16 (${esc(mname(m))})<small>KV q8_0、KV q4_0 對照 KV f16（${esc(mname(m))}）</small></p><ul class="kv-list">${line("KV q8_0", "kv_q8")}${line("KV q4_0", "kv_q4")}</ul>
@@ -68,16 +69,37 @@
       + F("Values by scenario", `逐情境數值（${cs.length} 組）`, `<p class="v2-hint">← 左右滑動 →</p><div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead>${head}</thead><tbody>${body}</tbody></table></div>`);
   }
 
+  /* Other methods (short protocol, GPU 7): NP 1 / 5 x input 4K / 16K x output 1024 x 3 repeats, Gemma 26B / 31B. Baseline = the GPU 7 baseline run (same conditions, same card). */
+  function other() {
+    const OM = MODELS.filter(x => WTM.includes(x[0])), m = WTM.includes(sel.model) ? sel.model : "gemma26", OI = [4096, 16384], ONP = [1, 5];
+    if (!OI.includes(sel.input)) sel.input = 4096;
+    const BK = "g7_baseline", have = k => ((BYK[k] || {}).rows || []).some(r => r.model === m), lab = k => ((BYK[k] || {}).label || [k])[0];
+    const gk = OT[sel.grp] ? sel.grp : "ngram", keys = OT[gk][2].filter(have), T = [BK].concat(keys).filter(k => BYK[k]).map(k => [k, k === BK ? "GPU 7 baseline" : lab(k), KVC[k]]);
+    const line = k => { const ds = []; ONP.forEach(np => OI.forEach(i => { const a = row(k, m, np, i), b = row(BK, m, np, i); if (a && b) ds.push([gain(a.aggregate_tps, b.aggregate_tps, true), gain(a.ttft_s, b.ttft_s, false), gain(a.tpot_ms, b.tpot_ms, false)]); }));
+      return ds.length ? `<li><span class="kv-pill" style="border-color:${KVC[k]};color:${KVC[k]}">${esc(lab(k))}</span><span class="kv-d">TPS ${dl(mean(ds.map(x => x[0])))} · TTFT ${dl(mean(ds.map(x => x[1])))} · TPOT ${dl(mean(ds.map(x => x[2])))}<small class="zhs">${ds.length} 個情境對照 GPU 7 基準</small></span></li>` : ""; };
+    const all = Object.values(OT).flatMap(g => g[2]), done = all.filter(have), todo = all.filter(k => !have(k) && !(D.failed || []).some(f => f.model === m && f.key === k));
+    const concl = S("Conclusion", "結論", BYK[BK] ? `<p class="kv-big">Other optimization methods against the GPU 7 baseline (${esc(mname(m))})<small>其他優化方法對照 GPU 7 基準（${esc(mname(m))}）</small></p><ul class="kv-list">${done.map(line).join("") || ""}</ul>
+      <p class="kv-fine">+ is better (more TPS, lower TTFT / TPOT). Short protocol: NP 1 and 5, input 4K and 16K, output 1024, 3 repeats, Gemma 26B and 31B, Q4_K_M weights, KV f16, GPU 7. N-gram methods guess from repeated text and our synthetic input is repetitive, so their gain is overstated.<small class="zhs">+ 表示較好。精簡條件：NP 1 與 5、輸入 4K 與 16K、輸出 1024、3 次、Gemma 26B 與 31B、Q4_K_M 權重、KV f16、GPU 7。N-gram 靠重複文字猜字，而我們的合成輸入很重複，增益會被高估。</small></p>${(D.failed || []).filter(f => f.model === m && all.includes(f.key)).map(f => `<p class="kv-fine">${esc(lab(f.key))}: tried, did not run (${esc(f.error)})<small class="zhs">已嘗試，無法執行。</small></p>`).join("")}${todo.length ? `<p class="kv-fine">Not run yet: ${esc(todo.map(lab).join(", "))}.<small class="zhs">尚未測完（進行中）。</small></p>` : ""}` : `<p class="kv-big">Running now<small>測試進行中，完成後出現數據</small></p>`);
+    const pickG = `<div class="cmp-pick"><span>Method <small class="zhs">方法</small></span><div class="st-tabs cmp-tabs">${Object.entries(OT).map(([k, v]) => `<button type="button" class="has${k === gk ? " on" : ""}" data-qsel="grp" data-v="${k}">${esc(v[0])}<small class="zhs">${esc(v[1])}</small></button>`).join("")}</div></div>`;
+    const charts = T.length > 1 ? BV.blocks(Object.entries(M).map(([k, def]) => ({ k, def, groups: ONP.map(np => ({ label: "NP" + np, sub: "", np })), width: width(), context: `${mname(m)} · ${kn(sel.input)} in · 1024 out`, rowHead: "NP",
+      series: T.map(t => ({ key: t[0], label: t[1], sum: t[1], color: t[2] })), get: (key, g) => { const r = row(key, m, g.np, sel.input); return r && Number.isFinite(r[k]) ? r : null; }, baseline: BK, message: "" }))) : `<p class="kv-fine">No data for this method yet.<small class="zhs">這個方法還沒有數據。</small></p>`;
+    const cols = Object.entries(M), cs = []; ONP.forEach(np => OI.forEach(i => cs.push([np, i])));
+    const head = `<tr><th rowspan="2">Case<small>情境</small></th>${cols.map(([, x]) => `<th class="l" colspan="${T.length}">${x.short}<small>${x.unit}</small></th>`).join("")}</tr><tr>${cols.map(() => T.map(t => `<th><i class="v2-sw" style="background:${t[2]}"></i>${esc(t[1])}</th>`).join("")).join("")}</tr>`;
+    const body = cs.map(([np, i]) => `<tr><td>NP${np} · ${kn(i)} · 1024</td>${cols.map(([k, x]) => T.map(t => { const r = row(t[0], m, np, i), b = row(BK, m, np, i); if (!r) return `<td class="wq-g">—</td>`; return `<td><b>${num(r[k], x.d)}</b>${t[0] !== BK && b ? " " + dl(gain(r[k], b[k], x.higher)) : t[0] === BK ? ' <span class="wq-d">baseline</span>' : ""}</td>`; }).join("")).join("")}</tr>`).join("");
+    return concl + S("Select conditions", "選擇條件", pickG + pick(OM.map(x => [x[0], x[1]]), "model", 'Model <small class="zhs">模型</small>') + pick(OI.map(i => [i, "Input " + kn(i)]), "input", 'Input <small class="zhs">輸入</small>'))
+      + (T.length > 1 ? S("TTFT · TPOT · TPS", "四項指標", legend(T) + `<div>${charts}</div>`) + F("Values by scenario", `逐情境數值（${cs.length} 組）`, `<p class="v2-hint">← 左右滑動 →</p><div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead>${head}</thead><tbody>${body}</tbody></table></div>`) : S("TTFT · TPOT · TPS", "四項指標", charts));
+  }
+
   function render() {
-    $("qBody").innerHTML = view === "kv" || view === "wt" ? kv() : std();
+    $("qBody").innerHTML = view === "ot" ? other() : view === "kv" || view === "wt" ? kv() : std();
     document.querySelectorAll("#qView button").forEach(b => { const on = b.dataset.view === view; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
     if (window.HoverFold) HoverFold.init(document);
   }
   document.addEventListener("click", e => {
     const b = e.target.closest("#qView button"); if (b && D) { view = b.dataset.view; render(); return; }
-    const s = e.target.closest("[data-qsel]"); if (s && D) { sel[s.dataset.qsel] = s.dataset.qsel === "model" ? s.dataset.v : Number(s.dataset.v); render(); }
+    const s = e.target.closest("[data-qsel]"); if (s && D) { sel[s.dataset.qsel] = s.dataset.qsel === "model" || s.dataset.qsel === "grp" ? s.dataset.v : Number(s.dataset.v); render(); }
   });
   fetch("data/benchmark-pro6000/AISO_PRO6000_llamacpp_Q4KM_20261123.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : Promise.reject())).then(d => {
-    D = d; d.kv_types.forEach(t => { BYK[t.key] = t; }); if (location.hash === "#kv") view = "kv"; if (location.hash === "#wt") view = "wt"; render();
+    D = d; d.kv_types.forEach(t => { BYK[t.key] = t; }); if (location.hash === "#kv") view = "kv"; if (location.hash === "#wt") view = "wt"; if (location.hash === "#ot") view = "ot"; render();
   }).catch(() => { $("stErr").textContent = "Data not available. 資料暫時無法顯示。"; });
 })();
