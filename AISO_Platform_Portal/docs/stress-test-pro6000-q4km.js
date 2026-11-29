@@ -24,7 +24,7 @@
   const pick = (list, key, label) => `<div class="cmp-pick"><span>${label}</span><div class="st-tabs cmp-tabs">${list.map(([v, t]) => `<button type="button" class="has${String(v) === String(sel[key]) ? " on" : ""}" data-qsel="${key}" data-v="${v}">${esc(t)}</button>`).join("")}</div></div>`;
   const inputs = () => D.protocol.inputs, nps = () => D.protocol.nps;
   const params = () => `<dl class="st-params"><div><dt>Machine <small class="zhs">機器</small></dt><dd>RTX PRO 6000 Blackwell · GPU 1 · 96 GB</dd></div><div><dt>Framework</dt><dd>llama.cpp CUDA (build 11561)</dd></div>
-    <div><dt>Weights <small class="zhs">權重</small></dt><dd>${view === "wt" ? "see below" : "Q4_K_M"}</dd></div><div><dt>KV cache type <small class="zhs">KV 型別</small></dt><dd>${view === "kv" ? "f16 (baseline) / q8_0 / q4_0" : "f16"}</dd></div>${view === "wt" ? '<div><dt>Weights <small class="zhs">權重（變數）</small></dt><dd>Q4_K_M (baseline) / QAT Q4_0 (Gemma) / Q4_K_M + MTP draft / QAT + MTP draft (Gemma) / DFlash draft (Laguna)</dd></div>' : ""}
+    <div><dt>Weights <small class="zhs">權重</small></dt><dd>${view === "wt" ? "see below" : "Q4_K_M"}</dd></div><div><dt>KV cache type <small class="zhs">KV 型別</small></dt><dd>${view === "kv" ? "f16 (baseline) / q8_0 / q4_0" : "f16"}</dd></div>${view === "wt" ? '<div><dt>Weights <small class="zhs">權重（變數）</small></dt><dd>Q4_K_M (baseline, GPU 1) / QAT Q4_0 (Gemma) / Q4_K_M + MTP draft / QAT + MTP draft (Gemma) / DFlash draft (Laguna)</dd></div>' : ""}
     <div><dt>NP <small class="zhs">並發</small></dt><dd>${nps().join(" / ")}</dd></div><div><dt>Input <small class="zhs">輸入</small></dt><dd>${inputs().map(kn).join(" / ")}</dd></div>
     <div><dt>Output <small class="zhs">輸出</small></dt><dd>1024 tokens</dd></div><div><dt>Repeat <small class="zhs">重複</small></dt><dd>3 runs, median</dd></div>
     <div><dt>Batch / ubatch</dt><dd>1024 / 512</dd></div><div><dt>Context <small class="zhs">上下文</small></dt><dd>18432 / slot</dd></div></dl>`;
@@ -47,13 +47,13 @@
   }
 
   function kv() {
-    const g = view === "wt" ? "wt" : "kv", mSel = sel.model, T = D.kv_types.filter(t => GROUPS[g].includes(t.key) && (g === "kv" || t.key === "baseline" || (t.rows || []).some(r => r.model === (MODELS.some(x => x[0] === mSel) ? mSel : "gemma26")))).map(t => [t.key, t.key === "baseline" && g === "wt" ? "Q4_K_M (baseline)" : t.label[0], KVC[t.key]]), ML = MODELS, m = ML.some(x => x[0] === sel.model) ? sel.model : ML[0][0], ins = inputs();
+    const g = view === "wt" ? "wt" : "kv", mSel = sel.model, T = D.kv_types.filter(t => GROUPS[g].includes(t.key) && (g === "kv" || t.key === "baseline" || (t.rows || []).some(r => r.model === (MODELS.some(x => x[0] === mSel) ? mSel : "gemma26")))).map(t => [t.key, t.key === "baseline" && g === "wt" ? "Q4_K_M (baseline · GPU 1)" : t.label[0], KVC[t.key]]), ML = MODELS, m = ML.some(x => x[0] === sel.model) ? sel.model : ML[0][0], ins = inputs();
     const line = (name, k, ref) => {
       const ds = []; nps().forEach(np => ins.forEach(i => { const a = row(k, m, np, i), b = row(ref || "baseline", m, np, i); if (a && b) ds.push([gain(a.aggregate_tps, b.aggregate_tps, true), gain(a.ttft_s, b.ttft_s, false), gain(a.tpot_ms, b.tpot_ms, false)]); }));
       return ds.length ? `<li><span class="kv-pill" style="border-color:${KVC[k]};color:${KVC[k]}">${esc(name)}</span><span class="kv-d">TPS ${dl(mean(ds.map(x => x[0])))} · TTFT ${dl(mean(ds.map(x => x[1])))} · TPOT ${dl(mean(ds.map(x => x[2])))}<small class="zhs">${ds.length} 個情境對照 ${ref ? "QAT" : g === "wt" ? "Q4_K_M 基準" : "KV f16"}</small></span></li>` : "";
     };
     const charts = BV.blocks(Object.entries(M).map(([k, def]) => ({ k, def, groups: groups(), width: width(), context: `${mname(m)} · ${kn(sel.input)} in · 1024 out`, rowHead: "NP",
-      series: T.map(t => ({ key: t[0], label: t[0] === "baseline" ? (g === "wt" ? "Q4_K_M (baseline)" : "KV f16 (baseline)") : t[1], sum: t[1], color: t[2] })), get: (key, g) => { const r = row(key, m, g.np, sel.input); return r && Number.isFinite(r[k]) ? r : null; }, baseline: "baseline", message: "" })));
+      series: T.map(t => ({ key: t[0], label: t[0] === "baseline" ? (g === "wt" ? "Q4_K_M (baseline · GPU 1)" : "KV f16 (baseline)") : t[1], sum: t[1], color: t[2] })), get: (key, g) => { const r = row(key, m, g.np, sel.input); return r && Number.isFinite(r[k]) ? r : null; }, baseline: "baseline", message: "" })));
     const cs = []; nps().forEach(np => ins.forEach(i => cs.push([np, i])));
     const cols = Object.entries(M);
     const head = `<tr><th rowspan="2">Case<small>情境</small></th>${cols.map(([, x]) => `<th class="l" colspan="${T.length}">${x.short}<small>${x.unit}</small></th>`).join("")}</tr><tr>${cols.map(() => T.map(t => `<th><i class="v2-sw" style="background:${t[2]}"></i>${esc(t[1])}</th>`).join("")).join("")}</tr>`;
@@ -74,7 +74,7 @@
     const OM = MODELS.filter(x => WTM.includes(x[0])), m = WTM.includes(sel.model) ? sel.model : "gemma26", OI = [4096, 16384], ONP = [1, 5];
     if (!OI.includes(sel.input)) sel.input = 4096;
     const BK = "g7_baseline", have = k => ((BYK[k] || {}).rows || []).some(r => r.model === m), lab = k => ((BYK[k] || {}).label || [k])[0];
-    const gk = OT[sel.grp] ? sel.grp : "ngram", keys = OT[gk][2].filter(have), T = [BK].concat(keys).filter(k => BYK[k]).map(k => [k, k === BK ? "GPU 7 baseline" : lab(k), KVC[k]]);
+    const gk = OT[sel.grp] ? sel.grp : "ngram", keys = OT[gk][2].filter(have), T = [BK].concat(keys).filter(k => BYK[k]).map(k => [k, k === BK ? "Q4_K_M baseline · GPU 7" : lab(k), KVC[k]]);
     const line = k => { const ds = []; ONP.forEach(np => OI.forEach(i => { const a = row(k, m, np, i), b = row(BK, m, np, i); if (a && b) ds.push([gain(a.aggregate_tps, b.aggregate_tps, true), gain(a.ttft_s, b.ttft_s, false), gain(a.tpot_ms, b.tpot_ms, false)]); }));
       return ds.length ? `<li><span class="kv-pill" style="border-color:${KVC[k]};color:${KVC[k]}">${esc(lab(k))}</span><span class="kv-d">TPS ${dl(mean(ds.map(x => x[0])))} · TTFT ${dl(mean(ds.map(x => x[1])))} · TPOT ${dl(mean(ds.map(x => x[2])))}<small class="zhs">${ds.length} 個情境對照 GPU 7 基準</small></span></li>` : ""; };
     const all = Object.values(OT).flatMap(g => g[2]), done = all.filter(have), todo = all.filter(k => !have(k) && !(D.failed || []).some(f => f.model === m && f.key === k));
