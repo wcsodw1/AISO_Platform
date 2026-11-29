@@ -39,7 +39,8 @@
 
     <nav class="pro-sw" aria-label="Benchmark set"><div class="pro-grp"><span><em>A</em>aiDAPTIV</span><small>Without / Cold / Warm · 選版本 Version</small><div class="pro-ver"><a href="stress-test-pro6000.html">3.03<small>70B · 120B · vLLM</small></a><a href="stress-test-pro6000-305.html">3.05<small>GPT-OSS-20B · 單卡</small></a></div></div><a href="stress-test-pro6000-q4km.html" class="on" aria-current="page"><span><em>B</em>New Benchmark</span><small>Q4_K_M · llama.cpp · Standard 與 KV cache 優化測試</small></a></nav>
     <nav class="st-view" id="qView" role="tablist" aria-label="Test">
-      <button type="button" role="tab" data-view="std" class="on" aria-selected="true">Standard<small>標準測試（基準）</small></button>
+      <button type="button" role="tab" data-view="sum" class="on" aria-selected="true">Summary<small>好壞總表</small></button>
+      <button type="button" role="tab" data-view="std" aria-selected="false">Standard<small>標準測試（基準）</small></button>
       <button type="button" role="tab" data-view="kv" aria-selected="false">Optimize · KV cache<small>優化測試 · KV 型別</small></button>
       <button type="button" role="tab" data-view="wt" aria-selected="false">Optimize · QAT &amp; MTP<small>優化測試 · 權重與推測解碼</small></button>
       <button type="button" role="tab" data-view="ot" aria-selected="false">Optimize · Other methods<small>優化測試 · 其他方法</small></button>

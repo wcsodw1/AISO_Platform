@@ -19,7 +19,7 @@
   const dl = v => (Number.isFinite(v) ? `<span class="wq-d ${v > 0.05 ? "up" : v < -0.05 ? "dn" : ""}">${v > 0.05 ? "+" : v < -0.05 ? "−" : ""}${Math.abs(v).toFixed(1)}%</span>` : "");
   const S = (h, zh, body) => `<section class="report-section kvx"><header><h2>${h}<span class="zh">${zh}</span></h2></header>${body}</section>`;
   const F = (h, zh, body) => `<section class="report-section kvx hv-fold hv-closed"><header><h2>${h}<span class="zh">${zh}</span></h2></header>${body}</section>`;
-  let D = null, BYK = {}, view = "std", sel = { input: 4096, model: "gemma26", grp: "ngram" };
+  let D = null, BYK = {}, view = "sum", sel = { input: 4096, model: "gemma26", grp: "ngram" };
   const row = (k, m, np, i) => ((BYK[k] || {}).rows || []).find(r => r.model === m && r.np === np && r.input === i);
   const mname = m => (MODELS.find(x => x[0] === m) || [0, m])[1];
   const pick = (list, key, label) => `<div class="cmp-pick"><span>${label}</span><div class="st-tabs cmp-tabs">${list.map(([v, t]) => `<button type="button" class="has${String(v) === String(sel[key]) ? " on" : ""}" data-qsel="${key}" data-v="${v}">${esc(t)}</button>`).join("")}</div></div>`;
@@ -95,8 +95,35 @@
       + (T.length > 1 ? S("TTFT · TPOT · TPS", "四項指標", legend(T) + `<div>${charts}</div>`) + F("Values by scenario", `逐情境數值（${cs.length} 組）`, `<p class="v2-hint">← 左右滑動 →</p><div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead>${head}</thead><tbody>${body}</tbody></table></div>`) : S("TTFT · TPOT · TPS", "四項指標", charts));
   }
 
+  /* Summary table (David 2026-11-30: 「好壞的 table 也要」): every method against its own baseline on the SAME 24 conditions (Gemma 26B / 31B, NP 1 and 5, input 4K and 16K), best first. + is better. Verdict: Good >= +10% TPS, Bad <= -5%, otherwise Flat. */
+  function summary() {
+    const SUM = [["kv_q8", "baseline", "KV cache", "KV 快取"], ["kv_q4", "baseline", "KV cache", "KV 快取"], ["qat", "baseline", "Weights", "權重"], ["mtp_q4km", "baseline", "Speculative", "推測解碼"], ["mtp", "baseline", "Weights + speculative", "權重＋推測解碼"],
+      ["ngram_simple", "g7_baseline", "Speculative", "推測解碼"], ["ngram_map_k", "g7_baseline", "Speculative", "推測解碼"], ["ngram_mod", "g7_baseline", "Speculative", "推測解碼"], ["ngram_cache", "g7_baseline", "Speculative", "推測解碼"],
+      ["dflash_g", "g7_baseline", "Speculative", "推測解碼"], ["eagle3", "g7_baseline", "Speculative", "推測解碼"], ["fa_off", "g7_baseline", "Engine setting", "引擎設定"], ["nograph", "g7_baseline", "Engine setting", "引擎設定"], ["batch2048", "g7_baseline", "Engine setting", "引擎設定"],
+      ["w_q4", "g7_baseline", "Weights", "權重"], ["w_q8", "g7_baseline", "Weights", "權重"]];
+    const NOTE = { kv_q8: ["Saves VRAM, not speed", "省顯存，不是加速"], kv_q4: ["Saves VRAM, not speed", "省顯存，不是加速"], qat: ["Different weight file (Google QAT)", "換了權重檔（Google QAT）"], mtp_q4km: ["First token slower", "首字變慢"], mtp: ["On QAT weights; first token slower", "用 QAT 權重；首字變慢"],
+      ngram_simple: ["Overstated: our test input repeats a lot", "被高估：測試輸入很重複"], ngram_map_k: ["Overstated: our test input repeats a lot", "被高估：測試輸入很重複"], ngram_mod: ["Overstated: our test input repeats a lot", "被高估：測試輸入很重複"], ngram_cache: ["Overstated: our test input repeats a lot", "被高估：測試輸入很重複"],
+      dflash_g: ["First token slower; community draft", "首字變慢；社群草稿模型"], eagle3: ["Bad with 5 users on Gemma 26B; community draft", "Gemma26 五人同時反而更慢；社群草稿模型"], fa_off: ["Gemma 26B only; 5 users wait minutes", "只測 Gemma26；五人同時要等好幾分鐘"], nograph: ["Keep CUDA graphs on", "建議開著"],
+      batch2048: ["Only big model, long input, many users", "只在大模型、長輸入、多人時有幫助"], w_q4: ["Quality not measured", "品質未測"], w_q8: ["Bigger file, quality not measured", "檔案較大，品質未測"] };
+    const MS = ["gemma26", "gemma31"], NPS = [1, 5], INS = [4096, 16384];
+    const rows = SUM.map(([k, bk, type, tz]) => {
+      const ds = [];
+      MS.forEach(m => NPS.forEach(np => INS.forEach(i => { const a = row(k, m, np, i), b = row(bk, m, np, i); if (a && b) ds.push({ tps: gain(a.aggregate_tps, b.aggregate_tps, true), ttft: gain(a.ttft_s, b.ttft_s, false) }); })));
+      if (!ds.length) return null;
+      const t = ds.map(x => x.tps), avg = mean(t);
+      return { k, bk, type, tz, n: ds.length, avg, best: Math.max(...t), worst: Math.min(...t), ttft: mean(ds.map(x => x.ttft)), v: avg >= 10 ? "good" : avg <= -5 ? "bad" : "flat" };
+    }).filter(Boolean).sort((a, b) => b.avg - a.avg);
+    const lab = k => ((BYK[k] || {}).label || [k])[0], VL = { good: ["Good", "好", "up"], bad: ["Bad", "差", "dn"], flat: ["Flat", "持平", ""] };
+    const body = rows.map(r => `<tr><td><b>${esc(lab(r.k))}</b><br><small class="zhs">${esc(r.type)} · ${esc(r.tz)}</small></td><td><span class="wq-d ${VL[r.v][2]}" style="font-size:18px">${VL[r.v][0]}<small class="zhs">${VL[r.v][1]}</small></span></td><td><b>${dl(r.avg)}</b></td><td>${dl(r.best)}</td><td>${dl(r.worst)}</td><td>${dl(r.ttft)}</td><td>${r.n}</td><td>${esc((NOTE[r.k] || [""])[0])}<small class="zhs">${esc((NOTE[r.k] || ["", ""])[1])}</small></td></tr>`).join("");
+    const good = rows.filter(r => r.v === "good").map(r => lab(r.k)), bad = rows.filter(r => r.v === "bad").map(r => lab(r.k));
+    return S("Conclusion", "結論", `<p class="kv-big">${good.length} methods help, ${bad.length} hurt, ${rows.length - good.length - bad.length} are flat<small>${good.length} 個有幫助、${bad.length} 個變差、${rows.length - good.length - bad.length} 個持平</small></p>
+        <ul class="kv-list"><li><span class="kv-pill" style="border-color:#6fdc9a;color:#6fdc9a">Good 好</span><span class="kv-d">${esc(good.join(" · ") || "—")}</span></li><li><span class="kv-pill" style="border-color:#e0a283;color:#e0a283">Bad 差</span><span class="kv-d">${esc(bad.join(" · ") || "—")}</span></li></ul>
+        <p class="kv-fine">Throughput (TPS) average over the same 24 conditions (Gemma 26B / 31B, NP 1 and 5, input 4K and 16K) against each method's own baseline; + is better. Good: +10% or more. Bad: −5% or worse. Quality was not measured.<small class="zhs">吞吐為同樣 24 個條件的平均，對照各方法自己的基準；+ 表示較好。好：+10% 以上；差：−5% 以下。品質沒有量測。</small></p>`)
+      + S("All methods", "全部方法", `<p class="v2-hint">← 左右滑動 →</p><div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead><tr><th>Method<small>方法</small></th><th>Verdict<small>好壞</small></th><th>TPS avg<small>平均吞吐</small></th><th>TPS best<small>最好</small></th><th>TPS worst<small>最差</small></th><th>TTFT avg<small>首字平均</small></th><th>Cases<small>條件數</small></th><th>Note<small>備註</small></th></tr></thead><tbody>${body}</tbody></table></div>`);
+  }
+
   function render() {
-    $("qBody").innerHTML = view === "ot" ? other() : view === "kv" || view === "wt" ? kv() : std();
+    $("qBody").innerHTML = view === "sum" ? summary() : view === "ot" ? other() : view === "kv" || view === "wt" ? kv() : std();
     document.querySelectorAll("#qView button").forEach(b => { const on = b.dataset.view === view; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
     if (window.HoverFold) HoverFold.init(document);
   }
@@ -105,6 +132,6 @@
     const s = e.target.closest("[data-qsel]"); if (s && D) { sel[s.dataset.qsel] = s.dataset.qsel === "model" || s.dataset.qsel === "grp" ? s.dataset.v : Number(s.dataset.v); render(); }
   });
   fetch("data/benchmark-pro6000/AISO_PRO6000_llamacpp_Q4KM_20261123.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : Promise.reject())).then(d => {
-    D = d; d.kv_types.forEach(t => { BYK[t.key] = t; }); if (location.hash === "#kv") view = "kv"; if (location.hash === "#wt") view = "wt"; if (location.hash === "#ot") view = "ot"; render();
+    D = d; d.kv_types.forEach(t => { BYK[t.key] = t; }); if (location.hash === "#kv") view = "kv"; if (location.hash === "#wt") view = "wt"; if (location.hash === "#ot") view = "ot"; if (location.hash === "#std") view = "std"; if (location.hash === "#sum") view = "sum"; render();
   }).catch(() => { $("stErr").textContent = "Data not available. 資料暫時無法顯示。"; });
 })();
