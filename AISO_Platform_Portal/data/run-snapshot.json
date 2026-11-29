@@ -5,7 +5,7 @@
    "page": "pro6000",
    "engine": "llama.cpp",
    "kind": "standard",
-   "variant": "eagle3",
+   "variant": "w_q4",
    "busy": true,
    "models": [
     {
@@ -31,9 +31,9 @@
      "model": "gemma26",
      "np": 1,
      "input": 4096,
-     "ttft_ms": 1280.7,
-     "tpot_ms": 3.6,
-     "tps": 206.9,
+     "ttft_ms": 543.4,
+     "tpot_ms": 5.8,
+     "tps": 159.0,
      "pass": 3,
      "n": 3
     },
@@ -41,9 +41,9 @@
      "model": "gemma26",
      "np": 1,
      "input": 16384,
-     "ttft_ms": 2789.4,
-     "tpot_ms": 6.4,
-     "tps": 109.1,
+     "ttft_ms": 1560.7,
+     "tpot_ms": 6.9,
+     "tps": 118.4,
      "pass": 3,
      "n": 3
     },
@@ -51,39 +51,39 @@
      "model": "gemma26",
      "np": 5,
      "input": 4096,
-     "ttft_ms": 3693.6,
-     "tpot_ms": 13.7,
-     "tps": 243.8,
-     "pass": 3,
-     "n": 3
-    },
-    {
-     "model": "gemma26",
-     "np": 5,
-     "input": 16384,
-     "ttft_ms": 13126.0,
-     "tpot_ms": 26.8,
-     "tps": 120.0,
-     "pass": 3,
-     "n": 3
-    },
-    {
-     "model": "gemma31",
-     "np": 1,
-     "input": 4096,
-     "ttft_ms": 2873.6,
-     "tpot_ms": 8.4,
-     "tps": 89.2,
-     "pass": 3,
-     "n": 3
-    },
-    {
-     "model": "gemma31",
-     "np": 1,
-     "input": 16384,
-     "ttft_ms": 8236.2,
+     "ttft_ms": 2768.1,
      "tpot_ms": 13.6,
-     "tps": 46.2,
+     "tps": 305.0,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma26",
+     "np": 5,
+     "input": 16384,
+     "ttft_ms": 9912.5,
+     "tpot_ms": 19.9,
+     "tps": 168.0,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma31",
+     "np": 1,
+     "input": 4096,
+     "ttft_ms": 1982.3,
+     "tpot_ms": 19.0,
+     "tps": 47.8,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma31",
+     "np": 1,
+     "input": 16384,
+     "ttft_ms": 6184.9,
+     "tpot_ms": 23.0,
+     "tps": 34.4,
      "pass": 3,
      "n": 3
     },
@@ -91,9 +91,9 @@
      "model": "gemma31",
      "np": 5,
      "input": 4096,
-     "ttft_ms": 11189.9,
-     "tpot_ms": 27.7,
-     "tps": 108.9,
+     "ttft_ms": 8681.4,
+     "tpot_ms": 30.8,
+     "tps": 126.8,
      "pass": 3,
      "n": 3
     },
@@ -101,9 +101,9 @@
      "model": "gemma31",
      "np": 5,
      "input": 16384,
-     "ttft_ms": 51636.8,
-     "tpot_ms": 68.8,
-     "tps": 39.8,
+     "ttft_ms": 42444.1,
+     "tpot_ms": 57.9,
+     "tps": 50.4,
      "pass": 2,
      "n": 2
     }
@@ -131,5 +131,5 @@
    "rows": []
   }
  ],
- "updated": "2026-11-30T01:47"
+ "updated": "2026-11-30T02:01"
 }
