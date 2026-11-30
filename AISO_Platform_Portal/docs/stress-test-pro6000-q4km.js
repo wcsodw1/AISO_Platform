@@ -123,8 +123,19 @@
     const lab = k => ((T[k] || T["c_" + k] || {}).label || [k])[0];
     const b0 = abs("g7_baseline"), b1 = abs("c_baseline");
     const pp = (o, n) => (Number.isFinite(o) && Number.isFinite(n) ? `<b>${n - o > 0 ? "+" : "−"}${Math.abs(n - o).toFixed(0)} pt</b>` : "");
-    const rows = SUM.map(([k, bk]) => ({ k, o: avg(k, bk), n: avg("c_" + k, "c_baseline") })).filter(x => Number.isFinite(x.o)).sort((a, b) => b.o - a.o);
-    const tr = rows.map(x => `<tr><td><b>${esc(lab(x.k))}</b></td><td>${dc(x.o)}</td><td>${Number.isFinite(x.n) ? dc(x.n) : '<span class="wq-g">running<small class="zhs">測試中</small></span>'}</td><td>${pp(x.o, x.n)}</td></tr>`).join("");
+    const rows = SUM.map(([k, bk]) => ({ k, o: avg(k, bk), n: avg("c_" + k, "c_baseline") })).filter(x => Number.isFinite(x.o));
+    /* David 2026-11-30: group by the NEW-input gain - Excellent / Better / No impact / Worsen on top, still-to-test at the bottom. */
+    const lr = SNAP && (SNAP.runs || []).find(r => r.page === "pro6000" && r.engine === "llama.cpp" && r.busy), cur = lr ? (lr.job || lr.variant) : null, qq = (lr && lr.queue) || [];
+    const G = [["ex", "Excellent", "效果好", "+30% or more", "+30% 以上", "#19e07a", x => x.n >= 30], ["bt", "Better", "微優", "+10 to +30%", "+10 到 +30%", "#a5e6c1", x => x.n >= 10 && x.n < 30],
+      ["no", "No impact", "無差別", "−5 to +10%", "−5 到 +10%", "#98a0ad", x => x.n > -5 && x.n < 10], ["wo", "Worsen", "變差", "−5% or worse", "−5% 以下", "#ee7d6c", x => x.n <= -5]];
+    const fin = x => Number.isFinite(x.n) && !!T["c_" + x.k] && !T["c_" + x.k].running;   // a method still running already has a partial n: keep it in "to be tested"
+    const done = rows.filter(fin), todo = rows.filter(x => !fin(x));
+    const qi = k => { const i = qq.indexOf(k); return k === cur ? -1 : i < 0 ? 999 : i; };
+    todo.sort((a, b) => qi(a.k) - qi(b.k));
+    const hd = (en, zh, ren, rzh, c, n) => `<tr><td colspan="4" style="border-left:4px solid ${c};background:rgba(255,255,255,.03)"><b style="color:${c};font-size:20px">${en}<small class="zhs">${zh}</small></b> <span class="kv-fine" style="margin-left:10px">${ren}<small class="zhs">${rzh}</small> · ${n}</span></td></tr>`;
+    const line = x => `<tr><td><b>${esc(lab(x.k))}</b></td><td>${dc(x.o)}</td><td>${fin(x) ? dc(x.n) : x.k === cur || (T["c_" + x.k] || {}).running ? '<span class="wq-d" style="color:#d4bb6a">running<small class="zhs">測試中</small></span>' : '<span class="wq-g">queued<small class="zhs">待測</small></span>'}</td><td>${fin(x) ? pp(x.o, x.n) : ""}</td></tr>`;
+    const tr = G.map(([, en, zh, ren, rzh, c, f]) => { const g = done.filter(f).sort((a, b) => b.n - a.n); return g.length ? hd(en, zh, ren, rzh, c, g.length) + g.map(line).join("") : ""; }).join("")
+      + (todo.length ? hd("To be tested", "待測", "new input not measured yet", "新輸入還沒測", "#6b7280", todo.length) + todo.map(line).join("") : "");
     const base = `<tr style="background:rgba(212,187,106,.10)"><td><b>Baseline (Q4_K_M)</b><br><small class="zhs">absolute tok/s 絕對值</small></td><td>${Number.isFinite(b0) ? `<b>${num(b0, 1)}</b> tok/s` : "—"}</td><td>${Number.isFinite(b1) ? `<b>${num(b1, 1)}</b> tok/s` : '<span class="wq-g">running<small class="zhs">測試中</small></span>'}</td><td>${Number.isFinite(b0) && Number.isFinite(b1) ? dc(gain(b1, b0, true)) : ""}</td></tr>`;
     return S("Old vs new input", "新舊輸入差異", `<p class="kv-fine">Same method, same 24 conditions, each against its own baseline. "pt" = how many percentage points the gain moved: a big drop means the old number came from the easy repeated text.<small class="zhs">同一方法、同樣 24 個條件，各自對照自己的基準。「pt」是增益差了幾個百分點：掉很多代表舊數字是重複文字造成的。</small></p>
       <div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead><tr><th>Method<small>方法</small></th><th>Old input<small>舊輸入（重複文字）</small></th><th>New input<small>新輸入（真實請求）</small></th><th>Difference<small>差異</small></th></tr></thead><tbody>${base}${tr}</tbody></table></div>`);
@@ -248,7 +259,10 @@
     return `<section class="report-section kvx" style="position:relative"><header><h2>Test status<span class="zh">測試狀態</span></h2></header>${notes}${now}${next}${cnt}</section>`;
   }
   const paintLive = () => { const el = $("qLive"); if (el) el.innerHTML = liveHTML(); };
-  const pollSnap = () => fetch("data/run-snapshot.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(j => { if (j) SNAP = j; paintLive(); }).catch(() => {});
+  let lastJob = null;
+  const pollSnap = () => fetch("data/run-snapshot.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(j => { if (j) SNAP = j; paintLive();
+    const r = SNAP && (SNAP.runs || []).find(x => x.page === "pro6000" && x.engine === "llama.cpp" && x.busy), job = r ? (r.job || r.variant) : null;
+    if (job !== lastJob) { lastJob = job; if (view === "sum") render(); } }).catch(() => {});
 
   function build() {      // the tabs read keys like "baseline" / "kv_q8"; in the new version those point at the new-input runs (c_<key>)
     BYK = {};
