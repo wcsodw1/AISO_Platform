@@ -11,7 +11,7 @@
     {
      "id": "gemma26",
      "state": "loading",
-     "done": 6,
+     "done": 11,
      "total": 12,
      "agg": null
     },
@@ -28,6 +28,10 @@
     "mtp_b4096_dkv8",
     "mtp_b4096_n6",
     "mtp_b4096_n4",
+    "mtp_b4096_nograph",
+    "mtp_b4096_ngmod",
+    "mtp_b4096_ngsimple",
+    "mtp_b4096_ngmapk",
     "ln:baseline",
     "ln:kv_q8",
     "ln:kv_q4",
@@ -77,17 +81,17 @@
     "qat_dflash_b2048"
    ],
    "started": "2026-11-30T20:00",
-   "done": 6,
+   "done": 11,
    "total": 24,
-   "percent": 28.5,
+   "percent": 45.9,
    "case_now": {
     "model": "gemma26",
     "np": 5,
-    "input": 4096,
-    "rep": 1,
+    "input": 16384,
+    "rep": 3,
     "phase": "generate",
-    "out_done": 84,
-    "started": 1796040064
+    "out_done": 2,
+    "started": 1796040157
    },
    "rows": [
     {
@@ -109,6 +113,26 @@
      "tps": 172.1,
      "pass": 3,
      "n": 3
+    },
+    {
+     "model": "gemma26",
+     "np": 5,
+     "input": 4096,
+     "ttft_ms": 2951.3,
+     "tpot_ms": 10.2,
+     "tps": 377.5,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma26",
+     "np": 5,
+     "input": 16384,
+     "ttft_ms": 9816.4,
+     "tpot_ms": 15.6,
+     "tps": 195.5,
+     "pass": 2,
+     "n": 2
     }
    ]
   },
@@ -134,5 +158,5 @@
    "rows": []
   }
  ],
- "updated": "2026-11-30T20:01"
+ "updated": "2026-11-30T20:03"
 }
