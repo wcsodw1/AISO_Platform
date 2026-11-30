@@ -218,6 +218,26 @@
       + F("Values by scenario", `逐情境數值（${cs.length} 組）`, `<p class="v2-hint">← 左右滑動 →</p><div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead><tr><th>Case<small>情境</small></th>${T.map(t => `<th><i class="v2-sw" style="background:${t[2]}"></i>${esc(t[1])}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>`);
   }
 
+  /* Live status strip (David 2026-11-30: 「這一面也看得到目前在測試跟排隊的狀況」): reads data/run-snapshot.json (the runner writes it live, so local is live; the GitHub copy moves when it is pushed).
+     Now = the busy llama.cpp run; Queue = snapshot.queue if the runner writes one, else the planned methods that have no new-input data yet; Done = methods with new-input data. */
+  const PLAN = ["baseline", "ngram_simple", "ngram_map_k", "ngram_mod", "ngram_cache", "dflash_g", "eagle3", "fa_off", "nograph", "batch2048", "kv_q8", "kv_q4", "qat", "mtp_q4km", "mtp", "w_q4", "w_q8"];
+  let SNAP = null;
+  const nm = k => { const t = D && D.kv_types.find(x => x.key === "c_" + k || x.key === k); return ((t && t.label) || [k])[0]; };
+  function liveHTML() {
+    if (!SNAP || !D) return "";
+    const run = (SNAP.runs || []).find(r => r.page === "pro6000" && r.engine === "llama.cpp" && r.busy), cur = run ? run.variant : null;
+    const done = D.kv_types.filter(t => t.key.startsWith("c_") && (t.rows || []).length).map(t => t.key.slice(2)).filter(k => k !== cur);
+    const queue = (Array.isArray(SNAP.queue) ? SNAP.queue : PLAN.filter(k => !done.includes(k))).filter(k => k !== cur && !done.includes(k));
+    const ST = { pass: ["done", "完成", "#6fdc9a"], loading: ["running", "測試中", "#d4bb6a"], waiting: ["waiting", "等待中", "#98a0ad"] };
+    const models = run ? run.models.map(m => { const t = ST[m.state] || [m.state, "", "#98a0ad"]; return `<li>${esc(mname(m.id))}<span class="kv-d" style="color:${t[2]}">${t[0]}<small class="zhs">${t[1]}</small> · ${m.done == null ? "" : m.done + " / " + m.total}</span></li>`; }).join("") : "";
+    const now = run ? `<p class="kv-big">${esc(nm(cur))} · ${run.percent}%<small>目前測試 · ${run.done} / ${run.total} 個條件</small></p><div style="height:10px;background:rgba(255,255,255,.12);margin:8px 0"><div style="width:${run.percent}%;height:100%;background:#d4bb6a"></div></div><ul class="kv-list">${models}</ul>`
+      : `<p class="kv-big">No test is running<small>目前沒有測試在跑</small></p>`;
+    const q = queue.length ? `<p class="kv-fine" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><b>Queue<small class="zhs">排隊</small> (${queue.length})</b>${queue.map((k, i) => `<span class="kv-pill" style="border-color:#98a0ad;color:#98a0ad">${i + 1} · ${esc(nm(k))}</span>`).join("")}</p>` : `<p class="kv-fine">Queue empty<small class="zhs">沒有排隊中的測試</small></p>`;
+    return S("Test status", "測試狀態", now + q + `<p class="kv-fine">Done ${done.length}<small class="zhs">已完成</small> · updated ${esc(String(SNAP.updated || "").slice(-5))}</p>`);
+  }
+  const paintLive = () => { const el = $("qLive"); if (el) el.innerHTML = liveHTML(); };
+  const pollSnap = () => fetch("data/run-snapshot.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(j => { if (j) SNAP = j; paintLive(); }).catch(() => {});
+
   function build() {      // the tabs read keys like "baseline" / "kv_q8"; in the new version those point at the new-input runs (c_<key>)
     BYK = {};
     D.kv_types.forEach(t => { if (VER === "old" && !t.key.startsWith("c_")) BYK[t.key] = t; if (VER === "new" && t.key.startsWith("c_")) BYK[t.key.slice(2)] = t; });
@@ -237,6 +257,6 @@
     const s = e.target.closest("[data-qsel]"); if (s && D) { sel[s.dataset.qsel] = ["model", "grp", "fk"].includes(s.dataset.qsel) ? s.dataset.v : Number(s.dataset.v); render(); }
   });
   fetch("data/benchmark-pro6000/AISO_PRO6000_llamacpp_Q4KM_20261123.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : Promise.reject())).then(d => {
-    D = d; build(); if (location.hash === "#kv") view = "kv"; if (location.hash === "#wt") view = "wt"; if (location.hash === "#ot") view = "ot"; if (location.hash === "#std") view = "std"; if (location.hash === "#sum") view = "sum"; if (location.hash === "#flow") view = "flow"; if (location.hash === "#chat") view = "chat"; top = view === "sum" ? (VER === "old" ? "old" : "sum") : VER; if (top === "old" && view === "sum") view = "std"; render();
+    D = d; build(); if (location.hash === "#kv") view = "kv"; if (location.hash === "#wt") view = "wt"; if (location.hash === "#ot") view = "ot"; if (location.hash === "#std") view = "std"; if (location.hash === "#sum") view = "sum"; if (location.hash === "#flow") view = "flow"; if (location.hash === "#chat") view = "chat"; top = view === "sum" ? (VER === "old" ? "old" : "sum") : VER; if (top === "old" && view === "sum") view = "std"; render(); pollSnap(); setInterval(pollSnap, 20000);
   }).catch(() => { $("stErr").textContent = "Data not available. 資料暫時無法顯示。"; });
 })();
