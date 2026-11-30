@@ -111,6 +111,23 @@
   }
 
   /* Summary table (David 2026-11-30: 「好壞的 table 也要」): every method against its own baseline on the SAME 24 conditions (Gemma 26B / 31B, NP 1 and 5, input 4K and 16K), best first. + is better. Verdict: Good >= +10% TPS, Bad <= -5%, otherwise Flat. */
+  /* Old vs new input (David 2026-11-30: 「我要看差異，舊方法我猜一定有問題」): the same method, the same 24 conditions, once with the old repeated input and once with the new
+     chat requests, each against its own baseline. Baseline row = absolute tok/s of the two baselines (GPU 7), to show the machine itself did not change. */
+  function oldNew(SUM, MS, NPS, INS, dc) {
+    const T = {}; D.kv_types.forEach(t => { T[t.key] = t; });
+    const r0 = (k, m, np, i) => ((T[k] || {}).rows || []).find(r => r.model === m && r.np === np && r.input === i);
+    const avg = (k, bk) => { const v = []; MS.forEach(m => NPS.forEach(np => INS.forEach(i => { const a = r0(k, m, np, i), b = r0(bk, m, np, i); if (a && b) v.push(gain(a.aggregate_tps, b.aggregate_tps, true)); }))); return v.length ? mean(v) : null; };
+    const abs = k => { const v = []; MS.forEach(m => NPS.forEach(np => INS.forEach(i => { const a = r0(k, m, np, i); if (a) v.push(a.aggregate_tps); }))); return v.length === 8 ? mean(v) : null; };
+    const lab = k => ((T[k] || T["c_" + k] || {}).label || [k])[0];
+    const b0 = abs("g7_baseline"), b1 = abs("c_baseline");
+    const pp = (o, n) => (Number.isFinite(o) && Number.isFinite(n) ? `<b>${n - o > 0 ? "+" : "−"}${Math.abs(n - o).toFixed(0)} pt</b>` : "");
+    const rows = SUM.map(([k, bk]) => ({ k, o: avg(k, bk), n: avg("c_" + k, "c_baseline") })).filter(x => Number.isFinite(x.o)).sort((a, b) => b.o - a.o);
+    const tr = rows.map(x => `<tr><td><b>${esc(lab(x.k))}</b></td><td>${dc(x.o)}</td><td>${Number.isFinite(x.n) ? dc(x.n) : '<span class="wq-g">running<small class="zhs">測試中</small></span>'}</td><td>${pp(x.o, x.n)}</td></tr>`).join("");
+    const base = `<tr style="background:rgba(212,187,106,.10)"><td><b>Baseline (Q4_K_M) · GPU 7</b><br><small class="zhs">absolute 絕對值</small></td><td>${Number.isFinite(b0) ? `<b>${num(b0, 1)}</b> tok/s` : "—"}</td><td>${Number.isFinite(b1) ? `<b>${num(b1, 1)}</b> tok/s` : '<span class="wq-g">running<small class="zhs">測試中</small></span>'}</td><td>${Number.isFinite(b0) && Number.isFinite(b1) ? dc(gain(b1, b0, true)) : ""}</td></tr>`;
+    return S("Old vs new input", "新舊輸入差異", `<p class="kv-fine">Same method, same 24 conditions, each against its own baseline. "pt" = how many percentage points the gain moved: a big drop means the old number came from the easy repeated text.<small class="zhs">同一方法、同樣 24 個條件，各自對照自己的基準。「pt」是增益差了幾個百分點：掉很多代表舊數字是重複文字造成的。</small></p>
+      <div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead><tr><th>Method<small>方法</small></th><th>Old input<small>舊輸入（重複文字）</small></th><th>New input<small>新輸入（真實請求）</small></th><th>Difference<small>差異</small></th></tr></thead><tbody>${base}${tr}</tbody></table></div>`);
+  }
+
   function summary() {
     const SUM = [["kv_q8", "baseline", "KV cache", "KV 快取"], ["kv_q4", "baseline", "KV cache", "KV 快取"], ["qat", "baseline", "Weights", "權重"], ["mtp_q4km", "baseline", "Speculative", "推測解碼"], ["mtp", "baseline", "Weights + speculative", "權重＋推測解碼"],
       ["ngram_simple", "g7_baseline", "Speculative", "推測解碼"], ["ngram_map_k", "g7_baseline", "Speculative", "推測解碼"], ["ngram_mod", "g7_baseline", "Speculative", "推測解碼"], ["ngram_cache", "g7_baseline", "Speculative", "推測解碼"],
@@ -138,6 +155,7 @@
     return S("Conclusion", "結論", `<p class="kv-big">${good.length} methods help, ${bad.length} hurt, ${rows.length - good.length - bad.length} are flat<small>${good.length} 個有幫助、${bad.length} 個變差、${rows.length - good.length - bad.length} 個持平</small></p>
         <ul class="kv-list"><li><span class="kv-pill" style="border-color:#6fdc9a;color:#6fdc9a">Good 好</span><span class="kv-d">${esc(good.join(" · ") || "—")}</span></li><li><span class="kv-pill" style="border-color:#e0a283;color:#e0a283">Bad 差</span><span class="kv-d">${esc(bad.join(" · ") || "—")}</span></li></ul>
         <p class="kv-fine">Throughput (TPS) average over the same 24 conditions (Gemma 26B / 31B, NP 1 and 5, input 4K and 16K) against each method's own baseline; + is better. Good: +10% or more. Bad: −5% or worse. Quality was not measured.<small class="zhs">吞吐為同樣 24 個條件的平均，對照各方法自己的基準；+ 表示較好。好：+10% 以上；差：−5% 以下。品質沒有量測。</small></p>`)
+      + (VER === "new" ? oldNew(SUM, MS, NPS, INS, dc) : "")
       + S("All methods", "全部方法", `<p class="kv-fine" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">${[["#19e07a",.30,"+100% or more","+100% 以上"],["#5fdc95",.20,"+30 to +100%","+30 到 +100%"],["#a5e6c1",.12,"+10 to +30%","+10 到 +30%"],["#dba397",.12,"−5 to −15%","−5 到 −15%"],["#ee7d6c",.20,"−15 to −30%","−15 到 −30%"],["#ff4d3d",.30,"−30% or worse","−30% 以下"]].map(x => `<span class="wq-d" style="color:${x[0]};background:rgba(${rgb(x[0])},${x[1]});padding:2px 8px">${x[2]}<small class="zhs">${x[3]}</small></span>`).join("")}</p><p class="v2-hint">← 左右滑動 →</p><div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead><tr><th>Method<small>方法</small></th><th>Verdict<small>好壞</small></th><th>TPS avg<small>平均吞吐</small></th><th>TPS best<small>最好</small></th><th>TPS worst<small>最差</small></th><th>TTFT avg<small>首字平均</small></th><th>Cases<small>條件數</small></th><th>Note<small>備註</small></th></tr></thead><tbody>${baseRows}${body}</tbody></table></div>`);
   }
 

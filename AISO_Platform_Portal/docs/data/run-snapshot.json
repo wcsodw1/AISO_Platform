@@ -18,14 +18,14 @@
     {
      "id": "gemma31",
      "state": "loading",
-     "done": 5,
+     "done": 10,
      "total": 12,
      "agg": null
     }
    ],
-   "done": 17,
+   "done": 22,
    "total": 24,
-   "percent": 71,
+   "percent": 92,
    "rows": [
     {
      "model": "gemma26",
@@ -81,11 +81,31 @@
      "model": "gemma31",
      "np": 1,
      "input": 16384,
-     "ttft_ms": 6988.6,
+     "ttft_ms": 7030.4,
      "tpot_ms": 24.4,
      "tps": 32.0,
-     "pass": 2,
-     "n": 2
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma31",
+     "np": 5,
+     "input": 4096,
+     "ttft_ms": 11545.9,
+     "tpot_ms": 48.6,
+     "tps": 84.0,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma31",
+     "np": 5,
+     "input": 16384,
+     "ttft_ms": 50167.4,
+     "tpot_ms": 78.8,
+     "tps": 38.8,
+     "pass": 1,
+     "n": 1
     }
    ]
   },
@@ -111,5 +131,5 @@
    "rows": []
   }
  ],
- "updated": "2026-11-30T11:13"
+ "updated": "2026-11-30T11:20"
 }
