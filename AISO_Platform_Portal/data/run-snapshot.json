@@ -5,13 +5,13 @@
    "page": "pro6000",
    "engine": "llama.cpp",
    "kind": "standard",
-   "variant": "qat",
+   "variant": "kv_q8",
    "busy": true,
    "models": [
     {
      "id": "gemma26",
      "state": "loading",
-     "done": 4,
+     "done": 3,
      "total": 12,
      "agg": null
     },
@@ -23,9 +23,8 @@
      "agg": null
     }
    ],
-   "job": "qat",
+   "job": "kv_q8",
    "queue": [
-    "kv_q8",
     "kv_q4",
     "nograph",
     "batch2048",
@@ -57,32 +56,23 @@
     "mtp_q4km",
     "mtp",
     "dflash_g",
-    "eagle3"
+    "eagle3",
+    "qat"
    ],
-   "started": "2026-11-30T13:30",
-   "done": 4,
+   "started": "2026-11-30T13:44",
+   "done": 3,
    "total": 24,
-   "percent": 17,
+   "percent": 12,
    "rows": [
     {
      "model": "gemma26",
      "np": 1,
      "input": 4096,
-     "ttft_ms": 659.9,
-     "tpot_ms": 6.5,
-     "tps": 139.9,
+     "ttft_ms": 571.7,
+     "tpot_ms": 7.1,
+     "tps": 130.5,
      "pass": 3,
      "n": 3
-    },
-    {
-     "model": "gemma26",
-     "np": 1,
-     "input": 16384,
-     "ttft_ms": 1946.5,
-     "tpot_ms": 7.0,
-     "tps": 111.8,
-     "pass": 1,
-     "n": 1
     }
    ]
   },
@@ -108,5 +98,5 @@
    "rows": []
   }
  ],
- "updated": "2026-11-30T13:31"
+ "updated": "2026-11-30T13:45"
 }
