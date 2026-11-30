@@ -469,3 +469,7 @@ h1 .zhs,h2 .zhs,h3 .zhs{font-size:17px}
 
 /* Best / Worst tags in the chart legend (David 2026-11-30) */
 .bv-bw{font-style:normal;font-size:16px;font-weight:700;line-height:1.2;padding:1px 8px;margin-left:8px;border:1px solid currentColor;white-space:nowrap}.bv-bw small{margin-left:4px;font-size:16px;font-weight:600}.bv-bw.best{color:#5dff9f}.bv-bw.worst{color:var(--red)}
+
+/* "All methods" table: five rows normally, all rows while the pointer (or keyboard focus) is on it (David 2026-11-30) */
+.wq-cap tbody tr:nth-child(n+6){display:none}.wq-cap:hover tbody tr:nth-child(n+6),.wq-cap:focus-within tbody tr:nth-child(n+6){display:table-row}
+.wq-cap .wq-more{margin:0;padding:8px 14px;font-size:16px;color:var(--muted,#98a0ad);border-bottom:1px solid rgba(244,239,228,.14)}.wq-cap:hover .wq-more,.wq-cap:focus-within .wq-more{display:none}
