@@ -155,14 +155,16 @@
   /* Chat requests (David 2026-11-30): the guess-ahead methods again, on real requests - a Vim manual passage + "explain it in detail" in the chat template,
      a different passage per request, so the model writes a normal answer (no repeated text). Own baseline (same requests, same GPU 7). Then the standalone DFlash full test. */
   function chat() {
-    const BK = "c_baseline", KS = ["c_mtp_q4km", "c_mtp", "c_dflash_g", "c_eagle3", "c_ngram_mod", "c_ngram_map_k"], ONP = [1, 5], OI = [4096, 16384], lab = k => ((BYK[k] || BYK[k.slice(2)] || {}).label || [k])[0];
+    const BK = "c_baseline", KS = ["ngram_simple", "ngram_map_k", "ngram_mod", "ngram_cache", "mtp_q4km", "mtp", "dflash_g", "eagle3", "qat", "kv_q8", "kv_q4", "nograph", "batch2048", "w_q4", "w_q8", "fa_off"].map(k => "c_" + k), ONP = [1, 5], OI = [4096, 16384], lab = k => ((BYK[k] || BYK[k.slice(2)] || {}).label || [k])[0];
     const m = WTM.includes(sel.model) ? sel.model : "gemma26"; if (!OI.includes(sel.input)) sel.input = 4096;
-    const has = k => ((BYK[k] || {}).rows || []).length > 0, done = KS.filter(has), todo = KS.filter(k => !has(k));
+    const has = k => ((BYK[k] || {}).rows || []).some(r => r.model === m), todo = KS.filter(k => !has(k));
+    const avgOf = k => mean(ONP.flatMap(np => OI.map(i => { const a = row(k, m, np, i), b = row(BK, m, np, i); return a && b ? gain(a.aggregate_tps, b.aggregate_tps, true) : null; })));
+    const done = KS.filter(has).sort((a, b) => (avgOf(b) ?? -1e9) - (avgOf(a) ?? -1e9));      // best first
     if (!has(BK)) return S("Chat requests", "真實對話請求", `<p class="kv-big">Running now<small>測試進行中，完成後出現數據</small></p>`);
     const acc = (k, mm, np) => { const a = ((BYK[k] || {}).acceptance || {})[mm + "|" + np]; return Number.isFinite(a) ? `${Math.round(a * 100)}%` : "—"; };
     const line = k => { const ds = []; ONP.forEach(np => OI.forEach(i => { const a = row(k, m, np, i), b = row(BK, m, np, i); if (a && b) ds.push([gain(a.aggregate_tps, b.aggregate_tps, true)]); })); return cline(k, lab(k), ds); };
-    const concl = S("Conclusion", "結論", `<p class="kv-big">Guess-ahead methods on real chat requests (${esc(mname(m))})<small>猜字類方法在真實對話請求上的表現（${esc(mname(m))}）</small></p><ul class="kv-list">${done.map(line).join("")}</ul>
-      <p class="kv-fine">Real requests: a Vim manual passage + "explain it in detail", so the model writes a normal answer. TPS = average over NP 1 / 5 and 4K / 16K against the same requests without the method. Replaces the overstated repeated-text numbers.${todo.length ? ` Running: ${todo.length} more.` : ""}<small class="zhs">真實請求：Vim 手冊段落加「請詳細解說」，模型寫出正常回答。TPS 為 NP 1／5、4K／16K 對照同樣請求不加方法的平均，取代被高估的重複文字數字。${todo.length ? `還有 ${todo.length} 個測試中。` : ""}</small></p>`);
+    const concl = S("Conclusion", "結論", `<p class="kv-big">Every method on real chat requests (${esc(mname(m))})<small>所有方法在真實對話請求上的表現（${esc(mname(m))}）</small></p><ul class="kv-list">${done.map(line).join("")}</ul>
+      <p class="kv-fine">Real requests: a Vim manual passage + "explain it in detail", a different passage for every input length, round and request, so nothing can be copied or reused. TPS = average over NP 1 / 5 and 4K / 16K against the same requests without the method. Replaces the overstated repeated-text numbers.${todo.length ? ` Running: ${todo.length} more.` : ""}<small class="zhs">真實請求：Vim 手冊段落加「請詳細解說」，每個輸入長度、每輪、每個請求都讀不同段落，沒有東西可以複製或重用。TPS 為 NP 1／5、4K／16K 對照同樣請求不加方法的平均，取代被高估的重複文字數字。${todo.length ? `還有 ${todo.length} 個測試中。` : ""}</small></p>`);
     const T = [BK].concat(done).map(k => [k, lab(k), KVC[k.slice(2)] || "#4fd1b0"]);
     const charts = BV.blocks(Object.entries(M).map(([k, def]) => ({ k, def, groups: ONP.map(np => ({ label: "NP" + np, sub: "", np })), width: width(), context: `${mname(m)} · ${kn(sel.input)} in · 1024 out`, rowHead: "NP",
       series: T.map(t => ({ key: t[0], label: t[1], sum: t[1], color: t[2] })), get: (key, g) => { const r = row(key, m, g.np, sel.input); return r && Number.isFinite(r[k]) ? r : null; }, baseline: BK, message: "" })));
