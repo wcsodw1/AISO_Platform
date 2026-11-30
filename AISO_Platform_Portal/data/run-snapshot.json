@@ -11,7 +11,7 @@
     {
      "id": "gemma26",
      "state": "loading",
-     "done": 6,
+     "done": 0,
      "total": 12,
      "agg": null
     },
@@ -23,31 +23,10 @@
      "agg": null
     }
    ],
-   "done": 6,
+   "done": 0,
    "total": 24,
-   "percent": 25,
-   "rows": [
-    {
-     "model": "gemma26",
-     "np": 1,
-     "input": 4096,
-     "ttft_ms": 655.2,
-     "tpot_ms": 6.4,
-     "tps": 141.9,
-     "pass": 3,
-     "n": 3
-    },
-    {
-     "model": "gemma26",
-     "np": 1,
-     "input": 16384,
-     "ttft_ms": 1811.7,
-     "tpot_ms": 7.5,
-     "tps": 108.4,
-     "pass": 3,
-     "n": 3
-    }
-   ]
+   "percent": 0,
+   "rows": []
   },
   {
    "machine": "pro6000",
@@ -71,5 +50,5 @@
    "rows": []
   }
  ],
- "updated": "2026-11-30T10:56"
+ "updated": "2026-11-30T11:07"
 }
