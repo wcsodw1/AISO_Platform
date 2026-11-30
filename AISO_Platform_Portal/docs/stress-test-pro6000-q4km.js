@@ -44,7 +44,8 @@
   const MODS = () => (VER === "new" ? MODELS.filter(x => WTM.includes(x[0])) : MODELS);
   const mname = m => (MODELS.find(x => x[0] === m) || [0, m])[1];
   const pick = (list, key, label) => `<div class="cmp-pick"><span>${label}</span><div class="st-tabs cmp-tabs">${list.map(([v, t]) => `<button type="button" class="has${String(v) === String(sel[key]) ? " on" : ""}" data-qsel="${key}" data-v="${v}">${esc(t)}</button>`).join("")}</div></div>`;
-  const inputs = () => (VER === "new" && view !== "std" ? [4096, 16384] : D.protocol.inputs), nps = () => (VER === "new" && view !== "std" ? [1, 5] : D.protocol.nps);
+  const SHORT = () => VER === "new" && (view !== "std" || !BYK.baseline_full);   // Standard falls back to the short new-input baseline until the full grid exists
+  const inputs = () => (SHORT() ? [4096, 16384] : D.protocol.inputs), nps = () => (SHORT() ? [1, 5] : D.protocol.nps);
   const params = () => `<dl class="st-params"><div><dt>Machine <small class="zhs">機器</small></dt><dd>RTX PRO 6000 Blackwell · 96 GB</dd></div><div><dt>Framework</dt><dd>llama.cpp CUDA (build 11561)</dd></div>
     <div><dt>Weights <small class="zhs">權重</small></dt><dd>${view === "wt" ? "see below" : "Q4_K_M"}</dd></div><div><dt>KV cache type <small class="zhs">KV 型別</small></dt><dd>${view === "kv" ? "f16 (baseline) / q8_0 / q4_0" : "f16"}</dd></div>${view === "wt" ? '<div><dt>Weights <small class="zhs">權重（變數）</small></dt><dd>Q4_K_M (baseline) / QAT (Gemma) / Q4_K_M + MTP draft / QAT + MTP draft (Gemma) / DFlash draft (Laguna)</dd></div>' : ""}
     <div><dt>NP <small class="zhs">並發</small></dt><dd>${nps().join(" / ")}</dd></div><div><dt>Input <small class="zhs">輸入</small></dt><dd>${inputs().map(kn).join(" / ")}</dd></div>
@@ -55,8 +56,10 @@
   const width = () => Math.max(320, ($("qBody").clientWidth || 860) - 100);
 
   function std() {
-    const SK = VER === "new" ? "baseline_full" : "baseline";
-    if (!BYK[SK]) return S("Standard", "標準測試", `<p class="kv-big">Running now<small>新輸入的完整基準測試排在所有方法之後，完成後出現數據</small></p>`);
+    const SK = VER === "new" && BYK.baseline_full ? "baseline_full" : "baseline";
+    if (!BYK[SK]) return S("Standard", "標準測試", `<p class="kv-big">Queued<small>排隊中，完成後出現數據</small></p>`);
+    /* David 2026-11-30 (Standard was empty): until the full grid runs, show the short new-input baseline (NP 1 / 5, input 4K / 16K) that every method is compared with */
+    const fallNote = VER === "new" && !BYK.baseline_full ? `<p class="kv-fine" style="border-left:4px solid #d4bb6a;padding-left:10px">Showing the short baseline (NP 1 and 5, input 4K and 16K) - the one every method is compared with. The full grid (NP 1 / 2 / 4 / 5, input 4K / 8K / 16K) is queued after the methods.<small class="zhs">目前顯示短協定基準（NP 1、5，輸入 4K、16K），也就是所有方法對照的基準。完整格測試排在所有方法之後。</small></p>` : "";
     const L = MODS().map(m => [m[0], m[1], m[2]]);
     const base = (BYK[SK] || {}).rows || [], ok = (BYK[SK].results ? Object.values(BYK[SK].results).reduce((s, r) => s + r.pass, 0) : base.length);
     const fail = Object.values(BYK[SK].results || {}).reduce((s, r) => s + r.fail, 0);
@@ -64,7 +67,7 @@
     const charts = BV.blocks(Object.entries(M).map(([k, def]) => ({ k, def, groups: groups(), width: width(), context: `${kn(sel.input)} in · 1024 out`, rowHead: "NP",
       series: L.map(t => ({ key: t[0], label: t[1], sum: t[1], color: t[2] })), get: (key, g) => { const r = row(SK, key, g.np, sel.input); return r && Number.isFinite(r[k]) ? r : null; }, baseline: null, message: "" })));
     const tab = `<p class="v2-hint">← 左右滑動 →</p><div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead><tr><th>Model<small>模型</small></th><th>NP</th><th>Input</th><th>TTFT s</th><th>TPOT ms</th><th>TPS (Norm.)</th><th>TPS (Agg.)</th></tr></thead><tbody>${base.map(r => `<tr><td>${esc(mname(r.model))}</td><td>${r.np}</td><td>${kn(r.input)}</td><td>${num(r.ttft_s, 2)}</td><td>${num(r.tpot_ms, 1)}</td><td>${num(r.normalized_tps, 2)}</td><td><b>${num(r.aggregate_tps, 1)}</b></td></tr>`).join("")}</tbody></table></div>`;
-    return S("Conclusion", "結論", `<p class="kv-big">${ok} / ${ok + fail} cases passed on all ${MODS().length} models<small>${MODS().length} 個模型 ${ok} / ${ok + fail} 個條件全數通過</small></p>
+    return fallNote + S("Conclusion", "結論", `<p class="kv-big">${ok} / ${ok + fail} cases passed on all ${MODS().length} models<small>${MODS().length} 個模型 ${ok} / ${ok + fail} 個條件全數通過</small></p>
       <ul class="kv-list">${best.map(b => `<li>${esc(b[0])}<span class="kv-d">peak ${num(b[1], 0)} tok/s<small class="zhs">最高合計吞吐</small></span></li>`).join("")}</ul>`)
       + S("Select conditions", "選擇條件", pick(inputs().map(i => [i, "Input " + kn(i)]), "input", 'Input <small class="zhs">輸入</small>') + `<p class="kv-fine">NP ${nps().join(" / ")} are on the x axis of the charts.<small class="zhs">NP 在圖的橫軸。</small></p>`)
       + S("Parameters", "測試參數", params()) + S("TTFT · TPOT · TPS", "四項指標", legend(L) + `<div>${charts}</div>`) + F("Values by scenario", `逐情境數值（${base.length} 組）`, tab);
