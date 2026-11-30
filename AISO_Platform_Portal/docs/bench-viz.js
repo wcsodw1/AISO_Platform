@@ -178,7 +178,10 @@ window.BV=(function(){
  /* one metric block: title + (badge · conclusion · legend) + chart + table */
  function block(o){
   const d=o.def,chart=charts(o);
-  const legend=o.series.map((s,j)=>o.dodge?`<span data-lg="${j}"><b style="color:${s.color};font-size:18px;line-height:1">${["●","■","▲","◆"][j%4]}</b>${esc(s.label)}</span>`:`<span data-lg="${j}"><i style="background:${s.color}"></i>${esc(s.label)}</span>`).join("");
+  /* best / worst line (same rule as the summary sentence: mean % gain vs the baseline over the inputs both have; if every line beats the baseline, the baseline is the worst) */
+  const bw=(()=>{const {k,def,groups,series,get,baseline}=o;if(!baseline||o.dodge)return {};const ms=[];series.forEach((x,j)=>{if(x.key===baseline)return;const ds=groups.map(g=>{const a=get(x.key,g),c=get(baseline,g);return a&&c?gain(a[k],c[k],def.higher):null}).filter(v=>v!=null&&Number.isFinite(v));if(ds.length)ms.push([j,mean(ds)])});if(ms.length<3)return {};const best=ms.reduce((p,y)=>y[1]>p[1]?y:p),worst=ms.reduce((p,y)=>y[1]<p[1]?y:p);return {best:best[0],worst:worst[1]>0?series.findIndex(x=>x.key===baseline):worst[0]}})();
+  const tag=j=>j===bw.best?'<em class="bv-bw best">Best<small class="zhs">最佳</small></em>':j===bw.worst?'<em class="bv-bw worst">Worst<small class="zhs">最差</small></em>':"";
+  const legend=o.series.map((s,j)=>o.dodge?`<span data-lg="${j}"><b style="color:${s.color};font-size:18px;line-height:1">${["●","■","▲","◆"][j%4]}</b>${esc(s.label)}</span>`:`<span data-lg="${j}"><i style="background:${s.color}"></i>${esc(s.label)}${tag(j)}</span>`).join("");
   const head=`<h3 class="bv-h">${esc(d.short).replace("Decode",'<em class="bv-dec">Decode</em>')}<span class="zh-i">${esc(d.zh)}${o.context?"｜"+esc(o.context):""}</span></h3>${MEAN[o.k]?`<p class="bv-mean" title="${esc(MEAN[o.k][2])}">${esc(MEAN[o.k][0])}<small class="zhs">${esc(MEAN[o.k][1])}</small></p>`:""}
    <p class="v2-line"><span class="v2-dir ${d.higher?"hi":"lo"}">${d.higher?"↑ 越高越好":"↓ 越低越好"}</span><span>${o.baseline?"":esc(message(o))}</span><span class="v2-legend2">${legend}</span></p>`;
   if(!chart)return `<div class="bv-block">${head}<p class="v2-fine st-empty">這個組合目前沒有任何資料。</p></div>`;
