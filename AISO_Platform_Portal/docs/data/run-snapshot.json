@@ -5,21 +5,26 @@
    "page": "pro6000",
    "engine": "llama.cpp",
    "kind": "standard",
-   "variant": "mtp_q4km",
-   "busy": true,
+   "variant": "baseline",
+   "busy": false,
    "models": [
+    {
+     "id": "laguna",
+     "state": "fail",
+     "done": 36,
+     "total": 36,
+     "agg": null
+    },
     {
      "id": "nemotron",
      "state": "fail",
-     "done": 12,
-     "total": 12,
+     "done": 36,
+     "total": 36,
      "agg": null
     }
    ],
-   "job": "ln:mtp_q4km",
-   "queue": [
-    "ln:baseline_full"
-   ],
+   "job": "ln:baseline_full",
+   "queue": [],
    "done_jobs": [
     "baseline",
     "ngram_simple",
@@ -69,17 +74,148 @@
     "ln:nograph",
     "ln:batch2048",
     "ln:w_q4",
-    "ln:w_q8"
+    "ln:w_q8",
+    "ln:mtp_q4km"
    ],
    "started": "2026-11-30T21:05",
-   "done": 12,
-   "total": 12,
+   "done": 72,
+   "total": 72,
    "percent": 100,
    "rows": [
+    {
+     "model": "laguna",
+     "np": 1,
+     "input": 4096,
+     "ttft_ms": null,
+     "tpot_ms": null,
+     "tps": null,
+     "pass": 0,
+     "n": 3
+    },
+    {
+     "model": "laguna",
+     "np": 1,
+     "input": 8192,
+     "ttft_ms": null,
+     "tpot_ms": null,
+     "tps": null,
+     "pass": 0,
+     "n": 3
+    },
+    {
+     "model": "laguna",
+     "np": 1,
+     "input": 16384,
+     "ttft_ms": null,
+     "tpot_ms": null,
+     "tps": null,
+     "pass": 0,
+     "n": 3
+    },
+    {
+     "model": "laguna",
+     "np": 2,
+     "input": 4096,
+     "ttft_ms": null,
+     "tpot_ms": null,
+     "tps": null,
+     "pass": 0,
+     "n": 3
+    },
+    {
+     "model": "laguna",
+     "np": 2,
+     "input": 8192,
+     "ttft_ms": null,
+     "tpot_ms": null,
+     "tps": null,
+     "pass": 0,
+     "n": 3
+    },
+    {
+     "model": "laguna",
+     "np": 2,
+     "input": 16384,
+     "ttft_ms": null,
+     "tpot_ms": null,
+     "tps": null,
+     "pass": 0,
+     "n": 3
+    },
+    {
+     "model": "laguna",
+     "np": 4,
+     "input": 4096,
+     "ttft_ms": null,
+     "tpot_ms": null,
+     "tps": null,
+     "pass": 0,
+     "n": 3
+    },
+    {
+     "model": "laguna",
+     "np": 4,
+     "input": 8192,
+     "ttft_ms": null,
+     "tpot_ms": null,
+     "tps": null,
+     "pass": 0,
+     "n": 3
+    },
+    {
+     "model": "laguna",
+     "np": 4,
+     "input": 16384,
+     "ttft_ms": null,
+     "tpot_ms": null,
+     "tps": null,
+     "pass": 0,
+     "n": 3
+    },
+    {
+     "model": "laguna",
+     "np": 5,
+     "input": 4096,
+     "ttft_ms": null,
+     "tpot_ms": null,
+     "tps": null,
+     "pass": 0,
+     "n": 3
+    },
+    {
+     "model": "laguna",
+     "np": 5,
+     "input": 8192,
+     "ttft_ms": null,
+     "tpot_ms": null,
+     "tps": null,
+     "pass": 0,
+     "n": 3
+    },
+    {
+     "model": "laguna",
+     "np": 5,
+     "input": 16384,
+     "ttft_ms": null,
+     "tpot_ms": null,
+     "tps": null,
+     "pass": 0,
+     "n": 3
+    },
     {
      "model": "nemotron",
      "np": 1,
      "input": 4096,
+     "ttft_ms": null,
+     "tpot_ms": null,
+     "tps": null,
+     "pass": 0,
+     "n": 3
+    },
+    {
+     "model": "nemotron",
+     "np": 1,
+     "input": 8192,
      "ttft_ms": null,
      "tpot_ms": null,
      "tps": null,
@@ -98,8 +234,78 @@
     },
     {
      "model": "nemotron",
+     "np": 2,
+     "input": 4096,
+     "ttft_ms": null,
+     "tpot_ms": null,
+     "tps": null,
+     "pass": 0,
+     "n": 3
+    },
+    {
+     "model": "nemotron",
+     "np": 2,
+     "input": 8192,
+     "ttft_ms": null,
+     "tpot_ms": null,
+     "tps": null,
+     "pass": 0,
+     "n": 3
+    },
+    {
+     "model": "nemotron",
+     "np": 2,
+     "input": 16384,
+     "ttft_ms": null,
+     "tpot_ms": null,
+     "tps": null,
+     "pass": 0,
+     "n": 3
+    },
+    {
+     "model": "nemotron",
+     "np": 4,
+     "input": 4096,
+     "ttft_ms": null,
+     "tpot_ms": null,
+     "tps": null,
+     "pass": 0,
+     "n": 3
+    },
+    {
+     "model": "nemotron",
+     "np": 4,
+     "input": 8192,
+     "ttft_ms": null,
+     "tpot_ms": null,
+     "tps": null,
+     "pass": 0,
+     "n": 3
+    },
+    {
+     "model": "nemotron",
+     "np": 4,
+     "input": 16384,
+     "ttft_ms": null,
+     "tpot_ms": null,
+     "tps": null,
+     "pass": 0,
+     "n": 3
+    },
+    {
+     "model": "nemotron",
      "np": 5,
      "input": 4096,
+     "ttft_ms": null,
+     "tpot_ms": null,
+     "tps": null,
+     "pass": 0,
+     "n": 3
+    },
+    {
+     "model": "nemotron",
+     "np": 5,
+     "input": 8192,
      "ttft_ms": null,
      "tpot_ms": null,
      "tps": null,
@@ -124,7 +330,7 @@
    "engine": "vLLM",
    "kind": "smoke",
    "variant": "baseline",
-   "busy": true,
+   "busy": false,
    "models": [
     {
      "id": "GPT-OSS-20B",
@@ -140,5 +346,5 @@
    "rows": []
   }
  ],
- "updated": "2026-11-30T21:06"
+ "updated": "2026-11-30T21:08"
 }
