@@ -11,7 +11,7 @@
     {
      "id": "gemma26",
      "state": "loading",
-     "done": 4,
+     "done": 9,
      "total": 12,
      "agg": null
     },
@@ -66,15 +66,15 @@
     "fa_off"
    ],
    "started": "2026-11-30T16:01",
-   "done": 4,
+   "done": 9,
    "total": 24,
-   "percent": 16.7,
+   "percent": 37.5,
    "case_now": {
     "model": "gemma26",
-    "np": 1,
+    "np": 5,
     "input": 16384,
-    "rep": 2,
-    "phase": "prefill",
+    "rep": 1,
+    "phase": "generate",
     "out_done": 0
    },
    "rows": [
@@ -92,11 +92,21 @@
      "model": "gemma26",
      "np": 1,
      "input": 16384,
-     "ttft_ms": 3580.9,
-     "tpot_ms": 5.9,
-     "tps": 106.2,
-     "pass": 1,
-     "n": 1
+     "ttft_ms": 3480.5,
+     "tpot_ms": 5.6,
+     "tps": 110.7,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma26",
+     "np": 5,
+     "input": 4096,
+     "ttft_ms": 4505.3,
+     "tpot_ms": 13.8,
+     "tps": 269.3,
+     "pass": 3,
+     "n": 3
     }
    ]
   },
@@ -122,5 +132,5 @@
    "rows": []
   }
  ],
- "updated": "2026-11-30T16:02"
+ "updated": "2026-11-30T16:04"
 }
