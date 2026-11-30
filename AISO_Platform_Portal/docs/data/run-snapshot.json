@@ -5,27 +5,26 @@
    "page": "pro6000",
    "engine": "llama.cpp",
    "kind": "standard",
-   "variant": "qat_b2048",
+   "variant": "mtp_q4km_b2048",
    "busy": true,
    "models": [
     {
      "id": "gemma26",
-     "state": "loading",
-     "done": 4,
+     "state": "pass",
+     "done": 12,
      "total": 12,
      "agg": null
     },
     {
      "id": "gemma31",
-     "state": "waiting",
+     "state": "loading",
      "done": 0,
      "total": 12,
      "agg": null
     }
    ],
-   "job": "qat_b2048",
+   "job": "mtp_q4km_b2048",
    "queue": [
-    "mtp_q4km_b2048",
     "dflash_g_b2048",
     "mtp_b2048",
     "qat_dflash_b2048",
@@ -68,29 +67,21 @@
     "w_q4",
     "w_q8",
     "fa_off",
-    "qat_dflash"
+    "qat_dflash",
+    "qat_b2048"
    ],
-   "started": "2026-11-30T16:15",
-   "done": 4,
+   "started": "2026-11-30T16:29",
+   "done": 12,
    "total": 24,
-   "percent": 20.3,
-   "case_now": {
-    "model": "gemma26",
-    "np": 1,
-    "input": 16384,
-    "rep": 2,
-    "phase": "generate",
-    "out_done": 88,
-    "started": 1796026595
-   },
+   "percent": 50,
    "rows": [
     {
      "model": "gemma26",
      "np": 1,
      "input": 4096,
-     "ttft_ms": 481.0,
-     "tpot_ms": 6.1,
-     "tps": 152.2,
+     "ttft_ms": 750.0,
+     "tpot_ms": 5.0,
+     "tps": 175.5,
      "pass": 3,
      "n": 3
     },
@@ -98,11 +89,31 @@
      "model": "gemma26",
      "np": 1,
      "input": 16384,
-     "ttft_ms": 1485.8,
-     "tpot_ms": 6.7,
-     "tps": 123.2,
-     "pass": 1,
-     "n": 1
+     "ttft_ms": 1875.4,
+     "tpot_ms": 5.6,
+     "tps": 134.1,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma26",
+     "np": 5,
+     "input": 4096,
+     "ttft_ms": 3211.1,
+     "tpot_ms": 13.2,
+     "tps": 301.9,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma26",
+     "np": 5,
+     "input": 16384,
+     "ttft_ms": 10950.0,
+     "tpot_ms": 19.5,
+     "tps": 162.0,
+     "pass": 3,
+     "n": 3
     }
    ]
   },
@@ -128,5 +139,5 @@
    "rows": []
   }
  ],
- "updated": "2026-11-30T16:17"
+ "updated": "2026-11-30T16:33"
 }
