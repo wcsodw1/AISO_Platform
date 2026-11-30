@@ -5,38 +5,19 @@
    "page": "pro6000",
    "engine": "llama.cpp",
    "kind": "standard",
-   "variant": "mtp_b4096_pmin4",
+   "variant": "mtp_q4km",
    "busy": true,
    "models": [
     {
-     "id": "gemma26",
-     "state": "pass",
-     "done": 12,
-     "total": 12,
-     "agg": null
-    },
-    {
-     "id": "gemma31",
+     "id": "nemotron",
      "state": "fail",
      "done": 12,
      "total": 12,
      "agg": null
     }
    ],
-   "job": "mtp_b4096_pmin4",
+   "job": "ln:mtp_q4km",
    "queue": [
-    "ln:baseline",
-    "ln:kv_q8",
-    "ln:kv_q4",
-    "ln:ngram_simple",
-    "ln:ngram_map_k",
-    "ln:ngram_mod",
-    "ln:ngram_cache",
-    "ln:nograph",
-    "ln:batch2048",
-    "ln:w_q4",
-    "ln:w_q8",
-    "ln:mtp_q4km",
     "ln:baseline_full"
    ],
    "done_jobs": [
@@ -76,91 +57,63 @@
     "mtp_b4096_dkv8",
     "mtp_b4096_n6",
     "mtp_b4096_n6_pmin3",
-    "mtp_b4096_pmin2"
+    "mtp_b4096_pmin2",
+    "mtp_b4096_pmin4",
+    "ln:baseline",
+    "ln:kv_q8",
+    "ln:kv_q4",
+    "ln:ngram_simple",
+    "ln:ngram_map_k",
+    "ln:ngram_mod",
+    "ln:ngram_cache",
+    "ln:nograph",
+    "ln:batch2048",
+    "ln:w_q4",
+    "ln:w_q8"
    ],
-   "started": "2026-11-30T20:52",
-   "done": 24,
-   "total": 24,
+   "started": "2026-11-30T21:05",
+   "done": 12,
+   "total": 12,
    "percent": 100,
    "rows": [
     {
-     "model": "gemma26",
+     "model": "nemotron",
      "np": 1,
      "input": 4096,
-     "ttft_ms": 765.0,
-     "tpot_ms": 4.5,
-     "tps": 193.3,
-     "pass": 3,
+     "ttft_ms": null,
+     "tpot_ms": null,
+     "tps": null,
+     "pass": 0,
      "n": 3
     },
     {
-     "model": "gemma26",
+     "model": "nemotron",
      "np": 1,
      "input": 16384,
-     "ttft_ms": 1771.7,
-     "tpot_ms": 4.8,
-     "tps": 154.0,
-     "pass": 3,
+     "ttft_ms": null,
+     "tpot_ms": null,
+     "tps": null,
+     "pass": 0,
      "n": 3
     },
     {
-     "model": "gemma26",
+     "model": "nemotron",
      "np": 5,
      "input": 4096,
-     "ttft_ms": 3396.2,
-     "tpot_ms": 12.6,
-     "tps": 309.4,
-     "pass": 3,
+     "ttft_ms": null,
+     "tpot_ms": null,
+     "tps": null,
+     "pass": 0,
      "n": 3
     },
     {
-     "model": "gemma26",
+     "model": "nemotron",
      "np": 5,
      "input": 16384,
-     "ttft_ms": 10468.8,
-     "tpot_ms": 17.8,
-     "tps": 176.1,
-     "pass": 3,
-     "n": 3
-    },
-    {
-     "model": "gemma31",
-     "np": 1,
-     "input": 4096,
-     "ttft_ms": 2385.0,
-     "tpot_ms": 8.5,
-     "tps": 92.2,
-     "pass": 3,
-     "n": 3
-    },
-    {
-     "model": "gemma31",
-     "np": 1,
-     "input": 16384,
-     "ttft_ms": 6347.7,
-     "tpot_ms": 9.8,
-     "tps": 62.7,
-     "pass": 3,
-     "n": 3
-    },
-    {
-     "model": "gemma31",
-     "np": 5,
-     "input": 4096,
-     "ttft_ms": 11455.2,
-     "tpot_ms": 20.0,
-     "tps": 155.2,
-     "pass": 3,
-     "n": 3
-    },
-    {
-     "model": "gemma31",
-     "np": 5,
-     "input": 16384,
-     "ttft_ms": 40333.8,
-     "tpot_ms": 37.6,
-     "tps": 64.0,
-     "pass": 1,
+     "ttft_ms": null,
+     "tpot_ms": null,
+     "tps": null,
+     "pass": 0,
      "n": 3
     }
    ]
@@ -187,5 +140,5 @@
    "rows": []
   }
  ],
- "updated": "2026-11-30T21:01"
+ "updated": "2026-11-30T21:06"
 }
