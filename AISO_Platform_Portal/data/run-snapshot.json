@@ -5,21 +5,26 @@
    "page": "pro6000",
    "engine": "llama.cpp",
    "kind": "standard",
-   "variant": "mtp_dflash_b",
-   "busy": false,
+   "variant": "mtp_b4096",
+   "busy": true,
    "models": [
     {
      "id": "gemma26",
-     "state": "fail",
-     "done": 1,
-     "total": 1,
+     "state": "pass",
+     "done": 12,
+     "total": 12,
+     "agg": null
+    },
+    {
+     "id": "gemma31",
+     "state": "loading",
+     "done": 3,
+     "total": 12,
      "agg": null
     }
    ],
-   "job": "mtp_dflash_b",
+   "job": "mtp_b4096",
    "queue": [
-    "mtp_b4096",
-    "mtp_b8192",
     "baseline_full",
     "dflash_g_full",
     "ln:baseline",
@@ -61,23 +66,71 @@
     "mtp_b2048",
     "mtp_b2048_n2",
     "mtp_b2048_n4",
-    "mtp_b2048_n6",
-    "mtp_dflash_a"
+    "mtp_b2048_n6"
    ],
-   "started": "2026-11-30T17:45",
-   "done": 1,
-   "total": 1,
-   "percent": 100,
+   "started": "2026-11-30T18:34",
+   "done": 15,
+   "total": 24,
+   "percent": 65.1,
+   "case_now": {
+    "model": "gemma31",
+    "np": 1,
+    "input": 16384,
+    "rep": 1,
+    "phase": "generate",
+    "out_done": 62,
+    "started": 1796035104
+   },
    "rows": [
     {
      "model": "gemma26",
      "np": 1,
      "input": 4096,
-     "ttft_ms": null,
-     "tpot_ms": null,
-     "tps": null,
-     "pass": 0,
-     "n": 1
+     "ttft_ms": 710.1,
+     "tpot_ms": 3.9,
+     "tps": 218.8,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma26",
+     "np": 1,
+     "input": 16384,
+     "ttft_ms": 1663.2,
+     "tpot_ms": 4.2,
+     "tps": 172.3,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma26",
+     "np": 5,
+     "input": 4096,
+     "ttft_ms": 2923.5,
+     "tpot_ms": 10.2,
+     "tps": 373.5,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma26",
+     "np": 5,
+     "input": 16384,
+     "ttft_ms": 9773.2,
+     "tpot_ms": 15.2,
+     "tps": 199.8,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma31",
+     "np": 1,
+     "input": 4096,
+     "ttft_ms": 2260.4,
+     "tpot_ms": 8.1,
+     "tps": 98.0,
+     "pass": 3,
+     "n": 3
     }
    ]
   },
@@ -87,7 +140,7 @@
    "engine": "vLLM",
    "kind": "smoke",
    "variant": "baseline",
-   "busy": false,
+   "busy": true,
    "models": [
     {
      "id": "GPT-OSS-20B",
@@ -103,5 +156,5 @@
    "rows": []
   }
  ],
- "updated": "2026-11-30T17:46"
+ "updated": "2026-11-30T18:39"
 }
