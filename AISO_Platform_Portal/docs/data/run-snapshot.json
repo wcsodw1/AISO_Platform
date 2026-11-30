@@ -5,20 +5,26 @@
    "page": "pro6000",
    "engine": "llama.cpp",
    "kind": "standard",
-   "variant": "fa_off",
+   "variant": "qat_dflash",
    "busy": true,
    "models": [
     {
      "id": "gemma26",
      "state": "loading",
-     "done": 8,
+     "done": 4,
+     "total": 12,
+     "agg": null
+    },
+    {
+     "id": "gemma31",
+     "state": "waiting",
+     "done": 0,
      "total": 12,
      "agg": null
     }
    ],
-   "job": "fa_off",
+   "job": "qat_dflash",
    "queue": [
-    "qat_dflash",
     "qat_b2048",
     "mtp_q4km_b2048",
     "dflash_g_b2048",
@@ -56,20 +62,29 @@
     "nograph",
     "batch2048",
     "w_q4",
-    "w_q8"
+    "w_q8",
+    "fa_off"
    ],
-   "started": "2026-11-30T15:27",
-   "done": 8,
-   "total": 12,
-   "percent": 67,
+   "started": "2026-11-30T16:01",
+   "done": 4,
+   "total": 24,
+   "percent": 16.7,
+   "case_now": {
+    "model": "gemma26",
+    "np": 1,
+    "input": 16384,
+    "rep": 2,
+    "phase": "prefill",
+    "out_done": 0
+   },
    "rows": [
     {
      "model": "gemma26",
      "np": 1,
      "input": 4096,
-     "ttft_ms": 2030.1,
-     "tpot_ms": 7.2,
-     "tps": 109.1,
+     "ttft_ms": 1185.2,
+     "tpot_ms": 5.2,
+     "tps": 156.5,
      "pass": 3,
      "n": 3
     },
@@ -77,21 +92,11 @@
      "model": "gemma26",
      "np": 1,
      "input": 16384,
-     "ttft_ms": 4120.1,
-     "tpot_ms": 8.0,
-     "tps": 83.4,
-     "pass": 3,
-     "n": 3
-    },
-    {
-     "model": "gemma26",
-     "np": 5,
-     "input": 4096,
-     "ttft_ms": 20790.2,
-     "tpot_ms": 31.2,
-     "tps": 113.5,
-     "pass": 2,
-     "n": 2
+     "ttft_ms": 3580.9,
+     "tpot_ms": 5.9,
+     "tps": 106.2,
+     "pass": 1,
+     "n": 1
     }
    ]
   },
@@ -117,5 +122,5 @@
    "rows": []
   }
  ],
- "updated": "2026-11-30T15:53"
+ "updated": "2026-11-30T16:02"
 }
