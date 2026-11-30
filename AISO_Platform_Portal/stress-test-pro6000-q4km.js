@@ -126,8 +126,8 @@
     const rows = SUM.map(([k, bk]) => ({ k, o: avg(k, bk), n: avg("c_" + k, "c_baseline") })).filter(x => Number.isFinite(x.o));
     /* David 2026-11-30: group by the NEW-input gain - Excellent / Better / No impact / Worsen on top, still-to-test at the bottom. */
     const lr = SNAP && (SNAP.runs || []).find(r => r.page === "pro6000" && r.engine === "llama.cpp" && r.busy), cur = lr ? (lr.job || lr.variant) : null, qq = (lr && lr.queue) || [];
-    const G = [["ex", "Excellent", "效果好", "+30% or more", "+30% 以上", "#19e07a", x => x.n >= 30], ["bt", "Better", "微優", "+10 to +30%", "+10 到 +30%", "#a5e6c1", x => x.n >= 10 && x.n < 30],
-      ["no", "No impact", "無差別", "−5 to +10%", "−5 到 +10%", "#98a0ad", x => x.n > -5 && x.n < 10], ["wo", "Worsen", "變差", "−5% or worse", "−5% 以下", "#ee7d6c", x => x.n <= -5]];
+    const G = [["ex", "Excellent", "效果好", "+20% or more", "+20% 以上", "#19e07a", x => x.n >= 20], ["bt", "Better", "微優", "+5 to +20%", "+5 到 +20%", "#a5e6c1", x => x.n >= 5 && x.n < 20],
+      ["no", "No impact", "無差別", "−5 to +5%", "−5 到 +5%", "#98a0ad", x => x.n > -5 && x.n < 5], ["wo", "Worsen", "變差", "−5% or worse", "−5% 以下", "#ee7d6c", x => x.n <= -5]];
     const fin = x => Number.isFinite(x.n) && !!T["c_" + x.k] && !T["c_" + x.k].running;   // a method still running already has a partial n: keep it in "to be tested"
     const done = rows.filter(fin), todo = rows.filter(x => !fin(x));
     const qi = k => { const i = qq.indexOf(k); return k === cur ? -1 : i < 0 ? 999 : i; };
