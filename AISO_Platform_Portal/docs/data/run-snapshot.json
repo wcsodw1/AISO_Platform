@@ -10,15 +10,15 @@
    "models": [
     {
      "id": "gemma26",
-     "state": "loading",
-     "done": 8,
+     "state": "pass",
+     "done": 12,
      "total": 12,
      "agg": null
     },
     {
      "id": "gemma31",
-     "state": "waiting",
-     "done": 0,
+     "state": "loading",
+     "done": 2,
      "total": 12,
      "agg": null
     }
@@ -60,9 +60,9 @@
     "kv_q4"
    ],
    "started": "2026-11-30T14:22",
-   "done": 8,
+   "done": 14,
    "total": 24,
-   "percent": 33,
+   "percent": 58,
    "rows": [
     {
      "model": "gemma26",
@@ -88,9 +88,29 @@
      "model": "gemma26",
      "np": 5,
      "input": 4096,
-     "ttft_ms": 2398.8,
-     "tpot_ms": 13.6,
-     "tps": 311.6,
+     "ttft_ms": 3051.7,
+     "tpot_ms": 14.1,
+     "tps": 293.6,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma26",
+     "np": 5,
+     "input": 16384,
+     "ttft_ms": 11354.5,
+     "tpot_ms": 20.8,
+     "tps": 155.5,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma31",
+     "np": 1,
+     "input": 4096,
+     "ttft_ms": 1977.8,
+     "tpot_ms": 22.1,
+     "tps": 41.8,
      "pass": 2,
      "n": 2
     }
@@ -118,5 +138,5 @@
    "rows": []
   }
  ],
- "updated": "2026-11-30T14:24"
+ "updated": "2026-11-30T14:28"
 }
