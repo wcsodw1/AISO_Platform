@@ -120,10 +120,10 @@
     const r0 = (k, m, np, i) => ((T[k] || {}).rows || []).find(r => r.model === m && r.np === np && r.input === i);
     const avg = (k, bk) => { const v = []; MS.forEach(m => NPS.forEach(np => INS.forEach(i => { const a = r0(k, m, np, i), b = r0(bk, m, np, i); if (a && b) v.push(gain(a.aggregate_tps, b.aggregate_tps, true)); }))); return v.length ? mean(v) : null; };
     const abs = k => { const v = []; MS.forEach(m => NPS.forEach(np => INS.forEach(i => { const a = r0(k, m, np, i); if (a) v.push(a.aggregate_tps); }))); return v.length === 8 ? mean(v) : null; };
-    const lab = k => ((T[k] || T["c_" + k] || {}).label || [k])[0];
+    const lab = k => ((T[k] || T["c_" + k] || {}).label || [COMBO_LAB[k] || k])[0];
     const b0 = abs("g7_baseline"), b1 = abs("c_baseline");
     const pp = (o, n) => (Number.isFinite(o) && Number.isFinite(n) ? `<b>${n - o > 0 ? "+" : "−"}${Math.abs(n - o).toFixed(0)} pt</b>` : "");
-    const rows = SUM.map(([k, bk]) => ({ k, o: avg(k, bk), n: avg("c_" + k, "c_baseline") })).filter(x => Number.isFinite(x.o));
+    const rows = SUM.map(([k, bk]) => ({ k, o: avg(k, bk), n: avg("c_" + k, "c_baseline") })).filter(x => Number.isFinite(x.o) || COMBO_LAB[x.k]);      // a combination has no old-input run: it is new-input only
     /* David 2026-11-30: group by the NEW-input gain - Excellent / Better / No impact / Worsen on top, still-to-test at the bottom. */
     const lr = SNAP && (SNAP.runs || []).find(r => r.page === "pro6000" && r.engine === "llama.cpp" && r.busy), cur = lr ? (lr.job || lr.variant) : null, qq = (lr && lr.queue) || [];
     const G = [["ex", "Excellent", "效果好", "+20% or more", "+20% 以上", "#19e07a", x => x.n >= 20], ["bt", "Better", "微優", "+5 to +20%", "+5 到 +20%", "#a5e6c1", x => x.n >= 5 && x.n < 20],
@@ -135,7 +135,7 @@
     /* David 2026-11-30: Old input is no longer the point. Only the New input column is shown; the old number, the pt change and why it was high (repeated text the guess-ahead methods could copy; KV cache was NOT reused) appear on hover. */
     const tip = (main, o, x) => `<span class="on-tip" tabindex="0">${main}<i>Old<small class="zhs">舊</small> ${o}${x ? ` · ${x}` : ""}</i></span>`;
     /* David 2026-11-30: a long table hid which method sits in which class. Now one coloured column per class, method name and value side by side. */
-    const val = x => tip(fin(x) ? dc(x.n) : x.k === cur || (T["c_" + x.k] || {}).running ? '<span class="wq-d" style="color:#d4bb6a">running<small class="zhs">測試中</small></span>' : '<span class="wq-g">queued<small class="zhs">待測</small></span>', dc(x.o), fin(x) ? pp(x.o, x.n) : "");
+    const val = x => tip(fin(x) ? dc(x.n) : x.k === cur || (T["c_" + x.k] || {}).running ? '<span class="wq-d" style="color:#d4bb6a">running<small class="zhs">測試中</small></span>' : '<span class="wq-g">queued<small class="zhs">待測</small></span>', dc(x.o) || "—", fin(x) ? pp(x.o, x.n) : "");
     const card = (en, zh, ren, rzh, c, list) => `<div class="on-card" style="border-top:4px solid ${c}"><p class="on-h"><b style="color:${c}">${en}<small class="zhs">${zh}</small></b><span>${ren}<small class="zhs">${rzh}</small> · ${list.length}</span></p>${list.length ? `<ul>${list.map(x => `<li><span>${esc(lab(x.k))}</span>${val(x)}</li>`).join("")}</ul>` : '<p class="on-none">—</p>'}</div>`;
     const cards = G.map(([, en, zh, ren, rzh, c, f]) => card(en, zh, ren, rzh, c, done.filter(f).sort((a, b) => b.n - a.n))).join("") + card("To be tested", "待測", "not measured yet", "還沒測", "#6b7280", todo);
     const base = `<p class="on-base"><b>Baseline (Q4_K_M)</b><small class="zhs">基準</small> ${tip(Number.isFinite(b1) ? `<b>${num(b1, 1)}</b> tok/s` : '<span class="wq-g">running<small class="zhs">測試中</small></span>', Number.isFinite(b0) ? `<b>${num(b0, 1)}</b> tok/s` : "—", Number.isFinite(b0) && Number.isFinite(b1) ? dc(gain(b1, b0, true)) : "")}<span class="on-note">every value below is % vs this baseline<small class="zhs">下面每個數字都是相對它的 %</small></span></p>`;
@@ -148,7 +148,8 @@
     const SUM = [["kv_q8", "baseline", "KV cache", "KV 快取"], ["kv_q4", "baseline", "KV cache", "KV 快取"], ["qat", "baseline", "Weights", "權重"], ["mtp_q4km", "baseline", "Speculative", "推測解碼"], ["mtp", "baseline", "Weights + speculative", "權重＋推測解碼"],
       ["ngram_simple", "g7_baseline", "Speculative", "推測解碼"], ["ngram_map_k", "g7_baseline", "Speculative", "推測解碼"], ["ngram_mod", "g7_baseline", "Speculative", "推測解碼"], ["ngram_cache", "g7_baseline", "Speculative", "推測解碼"],
       ["dflash_g", "g7_baseline", "Speculative", "推測解碼"], ["eagle3", "g7_baseline", "Speculative", "推測解碼"], ["fa_off", "g7_baseline", "Engine setting", "引擎設定"], ["nograph", "g7_baseline", "Engine setting", "引擎設定"], ["batch2048", "g7_baseline", "Engine setting", "引擎設定"],
-      ["w_q4", "g7_baseline", "Weights", "權重"], ["w_q8", "g7_baseline", "Weights", "權重"]];
+      ["w_q4", "g7_baseline", "Weights", "權重"], ["w_q8", "g7_baseline", "Weights", "權重"],
+      ["qat_dflash", "g7_baseline", "Combination", "組合"], ["qat_b2048", "g7_baseline", "Combination", "組合"], ["mtp_q4km_b2048", "g7_baseline", "Combination", "組合"], ["dflash_g_b2048", "g7_baseline", "Combination", "組合"], ["mtp_b2048", "g7_baseline", "Combination", "組合"], ["qat_dflash_b2048", "g7_baseline", "Combination", "組合"]];
     const MS = ["gemma26", "gemma31"], NPS = [1, 5], INS = [4096, 16384];
     const rows = SUM.map(([k, bk, type, tz]) => {
       const ds = [];
@@ -239,7 +240,9 @@
      Now = the busy llama.cpp run; Queue = snapshot.queue if the runner writes one, else the planned methods that have no new-input data yet; Done = methods with new-input data. */
   const PLAN = ["baseline", "ngram_simple", "ngram_map_k", "ngram_mod", "ngram_cache", "dflash_g", "eagle3", "fa_off", "nograph", "batch2048", "kv_q8", "kv_q4", "qat", "mtp_q4km", "mtp", "w_q4", "w_q8"];
   let SNAP = null;
-  const nm = k => { const t = D && D.kv_types.find(x => x.key === "c_" + k || x.key === k); return ((t && t.label) || [k])[0]; };
+  /* Combinations of the methods that worked on the new input (David 2026-11-30): weights x speculative decoding x batch; labels known before the first data row exists. */
+  const COMBO_LAB = { qat_dflash: "QAT + DFlash", qat_b2048: "QAT + Batch 2048", mtp_q4km_b2048: "MTP + Batch 2048", dflash_g_b2048: "DFlash + Batch 2048", mtp_b2048: "QAT + MTP + Batch 2048", qat_dflash_b2048: "QAT + DFlash + Batch 2048" };
+  const nm = k => { const t = D && D.kv_types.find(x => x.key === "c_" + k || x.key === k); return ((t && t.label) || [COMBO_LAB[k] || k])[0]; };
   const nj = k => k.startsWith("ln:") ? (k === "ln:mtp_q4km" ? nm("mtp_q4km") + " · Nemotron only" : nj(k.slice(3)) + " · Laguna + Nemotron") : k === "baseline_full" ? "Baseline · full grid" : k === "dflash_g_full" ? "DFlash · full test" : k.endsWith("_full") ? nm(k.slice(0, -5)) + " · full grid" : nm(k);
   const hm = ms => { const d = new Date(ms); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
   function liveHTML() {
