@@ -5,27 +5,19 @@
    "page": "pro6000",
    "engine": "llama.cpp",
    "kind": "standard",
-   "variant": "w_q8",
+   "variant": "fa_off",
    "busy": true,
    "models": [
     {
      "id": "gemma26",
-     "state": "pass",
-     "done": 12,
-     "total": 12,
-     "agg": null
-    },
-    {
-     "id": "gemma31",
      "state": "loading",
-     "done": 8,
+     "done": 2,
      "total": 12,
      "agg": null
     }
    ],
-   "job": "w_q8",
+   "job": "fa_off",
    "queue": [
-    "fa_off",
     "qat_dflash",
     "qat_b2048",
     "mtp_q4km_b2048",
@@ -63,80 +55,21 @@
     "kv_q4",
     "nograph",
     "batch2048",
-    "w_q4"
+    "w_q4",
+    "w_q8"
    ],
-   "started": "2026-11-30T15:09",
-   "done": 20,
-   "total": 24,
-   "percent": 83,
+   "started": "2026-11-30T15:27",
+   "done": 2,
+   "total": 12,
+   "percent": 17,
    "rows": [
     {
      "model": "gemma26",
      "np": 1,
      "input": 4096,
-     "ttft_ms": 657.1,
-     "tpot_ms": 7.7,
-     "tps": 120.8,
-     "pass": 3,
-     "n": 3
-    },
-    {
-     "model": "gemma26",
-     "np": 1,
-     "input": 16384,
-     "ttft_ms": 1894.8,
-     "tpot_ms": 8.1,
-     "tps": 100.9,
-     "pass": 3,
-     "n": 3
-    },
-    {
-     "model": "gemma26",
-     "np": 5,
-     "input": 4096,
-     "ttft_ms": 3522.5,
-     "tpot_ms": 16.9,
-     "tps": 248.1,
-     "pass": 3,
-     "n": 3
-    },
-    {
-     "model": "gemma26",
-     "np": 5,
-     "input": 16384,
-     "ttft_ms": 12090.7,
-     "tpot_ms": 23.7,
-     "tps": 139.6,
-     "pass": 3,
-     "n": 3
-    },
-    {
-     "model": "gemma31",
-     "np": 1,
-     "input": 4096,
-     "ttft_ms": 2071.2,
-     "tpot_ms": 30.7,
-     "tps": 30.7,
-     "pass": 3,
-     "n": 3
-    },
-    {
-     "model": "gemma31",
-     "np": 1,
-     "input": 16384,
-     "ttft_ms": 6820.5,
-     "tpot_ms": 32.4,
-     "tps": 25.6,
-     "pass": 3,
-     "n": 3
-    },
-    {
-     "model": "gemma31",
-     "np": 5,
-     "input": 4096,
-     "ttft_ms": 9358.7,
-     "tpot_ms": 43.6,
-     "tps": 94.7,
+     "ttft_ms": 1997.3,
+     "tpot_ms": 6.9,
+     "tps": 113.2,
      "pass": 2,
      "n": 2
     }
@@ -164,5 +97,5 @@
    "rows": []
   }
  ],
- "updated": "2026-11-30T15:20"
+ "updated": "2026-11-30T15:28"
 }
