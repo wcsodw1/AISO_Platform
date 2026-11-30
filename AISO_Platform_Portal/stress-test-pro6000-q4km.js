@@ -22,7 +22,7 @@
   const VERD = v => (v >= 10 ? ["Good", "好", "#6fdc9a"] : v <= -5 ? ["Bad", "差", "#e0a283"] : ["Flat", "持平", "#98a0ad"]);
   /* Input version (David 2026-11-30): "New input" = every test redone with real chat requests (a different manual passage for every input length, round and request);
      it replaces the old way. "Old input" = the first runs, where the input was one sentence repeated (guess-ahead methods overstated). Default: New. */
-  let VER = /#old\b/.test(location.hash) ? "old" : "new";
+  let VER = /#old\b/.test(location.hash) ? "old" : "new", top = "sum";   // top = the first row: "new" / "old" / "sum" (Summary sits on the same level as New / Old input; David 2026-11-30)
   const NOTE_NEW = { qat: ["Different weight file (Google QAT)", "換了權重檔（Google QAT）"], fa_off: ["Gemma 26B only", "只測 Gemma26"], w_q4: ["Quality not measured", "品質未測"], w_q8: ["Bigger file, quality not measured", "檔案較大，品質未測"] };
   const NT = k => (VER === "old" ? NOTE : NOTE_NEW)[k];
   const cline = (k, name, ds) => { if (!ds.length) return ""; const t = mean(ds.map(x => x[0])), V = VERD(t), n = NT(k);
@@ -221,19 +221,20 @@
     D.kv_types.forEach(t => { if (VER === "old" && !t.key.startsWith("c_")) BYK[t.key] = t; if (VER === "new" && t.key.startsWith("c_")) BYK[t.key.slice(2)] = t; });
     if (VER === "new" && BYK.baseline) BYK.g7_baseline = BYK.baseline;
   }
-  const verNav = () => `<nav class="st-view st-ver" role="tablist" aria-label="Input version">${[["new", "New input", "新輸入 · 真實對話請求（取代舊方式）"], ["old", "Old input", "舊輸入 · 重複文字（數字偏高）"]].map(([v, en, zh]) => `<button type="button" role="tab" data-ver="${v}" class="${VER === v ? "on" : ""}" aria-selected="${VER === v}">${en}<small>${zh}</small></button>`).join("")}</nav>`;
+  const verNav = () => `<nav class="st-view st-ver" role="tablist" aria-label="Input version and summary">${[["new", "New input", "新輸入 · 真實對話請求（取代舊方式）"], ["old", "Old input", "舊輸入 · 重複文字（數字偏高）"], ["sum", "Summary", "好壞總表 · 新舊對照"]].map(([v, en, zh]) => `<button type="button" role="tab" data-top="${v}" class="${top === v ? "on" : ""}" aria-selected="${top === v}">${en}<small>${zh}</small></button>`).join("")}</nav>`;
   function render() {
-    $("qVer").innerHTML = verNav();
+    if (top === "sum") view = "sum"; else if (view === "sum") view = "std";
+    $("qVer").innerHTML = verNav(); $("qView").hidden = top === "sum";
     $("qBody").innerHTML = view === "chat" ? chat() : view === "flow" ? flow() : view === "sum" ? summary() :view === "ot" ? other() : view === "kv" || view === "wt" ? kv() : std();
     document.querySelectorAll("#qView button").forEach(b => { const on = b.dataset.view === view; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
     if (window.HoverFold) HoverFold.init(document);
   }
   document.addEventListener("click", e => {
-    const vb = e.target.closest("#qVer button"); if (vb && D) { VER = vb.dataset.ver; build(); render(); return; }
+    const vb = e.target.closest("#qVer button"); if (vb && D) { top = vb.dataset.top; VER = top === "old" ? "old" : "new"; build(); render(); return; }
     const b = e.target.closest("#qView button"); if (b && D) { view = b.dataset.view; render(); return; }
     const s = e.target.closest("[data-qsel]"); if (s && D) { sel[s.dataset.qsel] = ["model", "grp", "fk"].includes(s.dataset.qsel) ? s.dataset.v : Number(s.dataset.v); render(); }
   });
   fetch("data/benchmark-pro6000/AISO_PRO6000_llamacpp_Q4KM_20261123.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : Promise.reject())).then(d => {
-    D = d; build(); if (location.hash === "#kv") view = "kv"; if (location.hash === "#wt") view = "wt"; if (location.hash === "#ot") view = "ot"; if (location.hash === "#std") view = "std"; if (location.hash === "#sum") view = "sum"; if (location.hash === "#flow") view = "flow"; if (location.hash === "#chat") view = "chat"; render();
+    D = d; build(); if (location.hash === "#kv") view = "kv"; if (location.hash === "#wt") view = "wt"; if (location.hash === "#ot") view = "ot"; if (location.hash === "#std") view = "std"; if (location.hash === "#sum") view = "sum"; if (location.hash === "#flow") view = "flow"; if (location.hash === "#chat") view = "chat"; top = view === "sum" ? (VER === "old" ? "old" : "sum") : VER; if (top === "old" && view === "sum") view = "std"; render();
   }).catch(() => { $("stErr").textContent = "Data not available. 資料暫時無法顯示。"; });
 })();
