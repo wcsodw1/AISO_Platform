@@ -34,6 +34,8 @@
   const F = (h, zh, body) => `<section class="report-section kvx hv-fold hv-closed"><header><h2>${h}<span class="zh">${zh}</span></h2></header>${body}</section>`;
   let D = null, BYK = {}, view = "sum", sel = { input: 4096, model: "gemma26", grp: "ngram" };
   const row = (k, m, np, i) => ((BYK[k] || {}).rows || []).find(r => r.model === m && r.np === np && r.input === i);
+  /* New input starts with Gemma 26B and 31B only (David 2026-11-30: 「new input 先從兩個 model 開始，全部完成後再補其他的」); Laguna / Nemotron come at the end. */
+  const MODS = () => (VER === "new" ? MODELS.filter(x => WTM.includes(x[0])) : MODELS);
   const mname = m => (MODELS.find(x => x[0] === m) || [0, m])[1];
   const pick = (list, key, label) => `<div class="cmp-pick"><span>${label}</span><div class="st-tabs cmp-tabs">${list.map(([v, t]) => `<button type="button" class="has${String(v) === String(sel[key]) ? " on" : ""}" data-qsel="${key}" data-v="${v}">${esc(t)}</button>`).join("")}</div></div>`;
   const inputs = () => (VER === "new" && view !== "std" ? [4096, 16384] : D.protocol.inputs), nps = () => (VER === "new" && view !== "std" ? [1, 5] : D.protocol.nps);
@@ -49,21 +51,21 @@
   function std() {
     const SK = VER === "new" ? "baseline_full" : "baseline";
     if (!BYK[SK]) return S("Standard", "標準測試", `<p class="kv-big">Running now<small>新輸入的完整基準測試排在所有方法之後，完成後出現數據</small></p>`);
-    const L = MODELS.map(m => [m[0], m[1], m[2]]);
+    const L = MODS().map(m => [m[0], m[1], m[2]]);
     const base = (BYK[SK] || {}).rows || [], ok = (BYK[SK].results ? Object.values(BYK[SK].results).reduce((s, r) => s + r.pass, 0) : base.length);
     const fail = Object.values(BYK[SK].results || {}).reduce((s, r) => s + r.fail, 0);
-    const best = MODELS.map(m => [m[1], Math.max(...base.filter(r => r.model === m[0]).map(r => r.aggregate_tps))]).sort((a, b) => b[1] - a[1]);
+    const best = MODS().map(m => [m[1], Math.max(...base.filter(r => r.model === m[0]).map(r => r.aggregate_tps))]).sort((a, b) => b[1] - a[1]);
     const charts = BV.blocks(Object.entries(M).map(([k, def]) => ({ k, def, groups: groups(), width: width(), context: `${kn(sel.input)} in · 1024 out`, rowHead: "NP",
       series: L.map(t => ({ key: t[0], label: t[1], sum: t[1], color: t[2] })), get: (key, g) => { const r = row(SK, key, g.np, sel.input); return r && Number.isFinite(r[k]) ? r : null; }, baseline: null, message: "" })));
     const tab = `<p class="v2-hint">← 左右滑動 →</p><div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead><tr><th>Model<small>模型</small></th><th>NP</th><th>Input</th><th>TTFT s</th><th>TPOT ms</th><th>TPS (Norm.)</th><th>TPS (Agg.)</th></tr></thead><tbody>${base.map(r => `<tr><td>${esc(mname(r.model))}</td><td>${r.np}</td><td>${kn(r.input)}</td><td>${num(r.ttft_s, 2)}</td><td>${num(r.tpot_ms, 1)}</td><td>${num(r.normalized_tps, 2)}</td><td><b>${num(r.aggregate_tps, 1)}</b></td></tr>`).join("")}</tbody></table></div>`;
-    return S("Conclusion", "結論", `<p class="kv-big">${ok} / ${ok + fail} cases passed on all 4 models<small>4 個模型 ${ok} / ${ok + fail} 個條件全數通過</small></p>
+    return S("Conclusion", "結論", `<p class="kv-big">${ok} / ${ok + fail} cases passed on all ${MODS().length} models<small>${MODS().length} 個模型 ${ok} / ${ok + fail} 個條件全數通過</small></p>
       <ul class="kv-list">${best.map(b => `<li>${esc(b[0])}<span class="kv-d">peak ${num(b[1], 0)} tok/s<small class="zhs">最高合計吞吐</small></span></li>`).join("")}</ul>`)
       + S("Select conditions", "選擇條件", pick(inputs().map(i => [i, "Input " + kn(i)]), "input", 'Input <small class="zhs">輸入</small>') + `<p class="kv-fine">NP ${nps().join(" / ")} are on the x axis of the charts.<small class="zhs">NP 在圖的橫軸。</small></p>`)
       + S("Parameters", "測試參數", params()) + S("TTFT · TPOT · TPS", "四項指標", legend(L) + `<div>${charts}</div>`) + F("Values by scenario", `逐情境數值（${base.length} 組）`, tab);
   }
 
   function kv() {
-    const g = view === "wt" ? "wt" : "kv", mSel = sel.model, T = GROUPS[g].filter(k => BYK[k]).map(k => Object.assign({}, BYK[k], { key: k })).filter(t => (g === "kv" || t.key === "baseline" || (t.rows || []).some(r => r.model === (MODELS.some(x => x[0] === mSel) ? mSel : "gemma26")))).map(t => [t.key, t.label[0], KVC[t.key]]), ML = MODELS, m = ML.some(x => x[0] === sel.model) ? sel.model : ML[0][0], ins = inputs();
+    const g = view === "wt" ? "wt" : "kv", mSel = sel.model, T = GROUPS[g].filter(k => BYK[k]).map(k => Object.assign({}, BYK[k], { key: k })).filter(t => (g === "kv" || t.key === "baseline" || (t.rows || []).some(r => r.model === (MODELS.some(x => x[0] === mSel) ? mSel : "gemma26")))).map(t => [t.key, t.label[0], KVC[t.key]]), ML = MODS(), m = ML.some(x => x[0] === sel.model) ? sel.model : ML[0][0], ins = inputs();
     const line = (name, k, ref) => {
       const ds = []; nps().forEach(np => ins.forEach(i => { const a = row(k, m, np, i), b = row(ref || "baseline", m, np, i); if (a && b) ds.push([gain(a.aggregate_tps, b.aggregate_tps, true), gain(a.ttft_s, b.ttft_s, false), gain(a.tpot_ms, b.tpot_ms, false)]); }));
       return cline(ref ? "mtp_on_qat" : k, name, ds);
