@@ -5,7 +5,7 @@
    "page": "pro6000",
    "engine": "llama.cpp",
    "kind": "standard",
-   "variant": "eagle3",
+   "variant": "qat",
    "busy": true,
    "models": [
     {
@@ -23,9 +23,8 @@
      "agg": null
     }
    ],
-   "job": "eagle3",
+   "job": "qat",
    "queue": [
-    "qat",
     "kv_q8",
     "kv_q4",
     "nograph",
@@ -57,9 +56,10 @@
     "ngram_cache",
     "mtp_q4km",
     "mtp",
-    "dflash_g"
+    "dflash_g",
+    "eagle3"
    ],
-   "started": "2026-11-30T13:10",
+   "started": "2026-11-30T13:30",
    "done": 4,
    "total": 24,
    "percent": 17,
@@ -68,9 +68,9 @@
      "model": "gemma26",
      "np": 1,
      "input": 4096,
-     "ttft_ms": 1399.5,
-     "tpot_ms": 5.6,
-     "tps": 143.6,
+     "ttft_ms": 659.9,
+     "tpot_ms": 6.5,
+     "tps": 139.9,
      "pass": 3,
      "n": 3
     },
@@ -78,9 +78,9 @@
      "model": "gemma26",
      "np": 1,
      "input": 16384,
-     "ttft_ms": 3109.6,
-     "tpot_ms": 8.6,
-     "tps": 85.6,
+     "ttft_ms": 1946.5,
+     "tpot_ms": 7.0,
+     "tps": 111.8,
      "pass": 1,
      "n": 1
     }
@@ -108,5 +108,5 @@
    "rows": []
   }
  ],
- "updated": "2026-11-30T13:12"
+ "updated": "2026-11-30T13:31"
 }
