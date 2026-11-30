@@ -466,3 +466,6 @@ h1 .zhs,h2 .zhs,h3 .zhs{font-size:17px}
 
 /* percent deltas in result tables are the secondary number: smaller than the value (16px is the platform minimum) and lighter (David 2026-11-30) */
 .st .v2-sc td .v2-d{font-size:16px;font-weight:600}
+
+/* Best / Worst tags in the chart legend (David 2026-11-30) */
+.bv-bw{font-style:normal;font-size:16px;font-weight:700;line-height:1.2;padding:1px 8px;margin-left:8px;border:1px solid currentColor;white-space:nowrap}.bv-bw small{margin-left:4px;font-size:16px;font-weight:600}.bv-bw.best{color:#5dff9f}.bv-bw.worst{color:var(--red)}
