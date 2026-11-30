@@ -17,8 +17,8 @@
     },
     {
      "id": "gemma31",
-     "state": "loading",
-     "done": 3,
+     "state": "pass",
+     "done": 12,
      "total": 12,
      "agg": null
     }
@@ -28,6 +28,8 @@
     "mtp_n2",
     "mtp_n4",
     "mtp_n6",
+    "q4_mtp",
+    "q4_dflash",
     "baseline_full",
     "dflash_g_full",
     "ln:baseline",
@@ -68,17 +70,17 @@
     "dflash_g_b2048"
    ],
    "started": "2026-11-30T16:55",
-   "done": 15,
+   "done": 24,
    "total": 24,
-   "percent": 65.2,
+   "percent": 101.7,
    "case_now": {
-    "model": "gemma31",
-    "np": 1,
-    "input": 16384,
-    "rep": 1,
+    "model": "gemma26",
+    "np": 5,
+    "input": 4096,
+    "rep": 2,
     "phase": "generate",
-    "out_done": 64,
-    "started": 1796029144
+    "out_done": 42,
+    "started": 1796029627
    },
    "rows": [
     {
@@ -130,6 +132,36 @@
      "tps": 93.1,
      "pass": 3,
      "n": 3
+    },
+    {
+     "model": "gemma31",
+     "np": 1,
+     "input": 16384,
+     "ttft_ms": 6448.7,
+     "tpot_ms": 9.9,
+     "tps": 62.1,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma31",
+     "np": 5,
+     "input": 4096,
+     "ttft_ms": 9279.0,
+     "tpot_ms": 18.4,
+     "tps": 175.8,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma31",
+     "np": 5,
+     "input": 16384,
+     "ttft_ms": 40359.1,
+     "tpot_ms": 42.2,
+     "tps": 60.5,
+     "pass": 3,
+     "n": 3
     }
    ]
   },
@@ -155,5 +187,5 @@
    "rows": []
   }
  ],
- "updated": "2026-11-30T16:59"
+ "updated": "2026-11-30T17:07"
 }
