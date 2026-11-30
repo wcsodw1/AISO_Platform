@@ -5,107 +5,37 @@
    "page": "pro6000",
    "engine": "llama.cpp",
    "kind": "standard",
-   "variant": "baseline",
+   "variant": "ngram_simple",
    "busy": true,
    "models": [
     {
      "id": "gemma26",
-     "state": "pass",
-     "done": 12,
+     "state": "loading",
+     "done": 3,
      "total": 12,
      "agg": null
     },
     {
      "id": "gemma31",
-     "state": "loading",
-     "done": 10,
+     "state": "waiting",
+     "done": 0,
      "total": 12,
      "agg": null
     }
    ],
-   "done": 22,
+   "done": 3,
    "total": 24,
-   "percent": 92,
+   "percent": 12,
    "rows": [
     {
      "model": "gemma26",
      "np": 1,
      "input": 4096,
-     "ttft_ms": 655.6,
-     "tpot_ms": 6.8,
-     "tps": 134.3,
-     "pass": 3,
-     "n": 3
-    },
-    {
-     "model": "gemma26",
-     "np": 1,
-     "input": 16384,
-     "ttft_ms": 1875.1,
+     "ttft_ms": 638.6,
      "tpot_ms": 7.3,
-     "tps": 109.5,
+     "tps": 126.5,
      "pass": 3,
      "n": 3
-    },
-    {
-     "model": "gemma26",
-     "np": 5,
-     "input": 4096,
-     "ttft_ms": 3312.0,
-     "tpot_ms": 14.8,
-     "tps": 278.6,
-     "pass": 3,
-     "n": 3
-    },
-    {
-     "model": "gemma26",
-     "np": 5,
-     "input": 16384,
-     "ttft_ms": 11835.0,
-     "tpot_ms": 22.1,
-     "tps": 147.3,
-     "pass": 3,
-     "n": 3
-    },
-    {
-     "model": "gemma31",
-     "np": 1,
-     "input": 4096,
-     "ttft_ms": 2142.7,
-     "tpot_ms": 22.7,
-     "tps": 40.6,
-     "pass": 3,
-     "n": 3
-    },
-    {
-     "model": "gemma31",
-     "np": 1,
-     "input": 16384,
-     "ttft_ms": 7030.4,
-     "tpot_ms": 24.4,
-     "tps": 32.0,
-     "pass": 3,
-     "n": 3
-    },
-    {
-     "model": "gemma31",
-     "np": 5,
-     "input": 4096,
-     "ttft_ms": 11545.9,
-     "tpot_ms": 48.6,
-     "tps": 84.0,
-     "pass": 3,
-     "n": 3
-    },
-    {
-     "model": "gemma31",
-     "np": 5,
-     "input": 16384,
-     "ttft_ms": 50167.4,
-     "tpot_ms": 78.8,
-     "tps": 38.8,
-     "pass": 1,
-     "n": 1
     }
    ]
   },
@@ -131,5 +61,5 @@
    "rows": []
   }
  ],
- "updated": "2026-11-30T11:20"
+ "updated": "2026-11-30T11:24"
 }
