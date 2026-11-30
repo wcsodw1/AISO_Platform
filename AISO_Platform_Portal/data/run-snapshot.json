@@ -5,13 +5,13 @@
    "page": "pro6000",
    "engine": "llama.cpp",
    "kind": "standard",
-   "variant": "eagle3",
+   "variant": "baseline",
    "busy": true,
    "models": [
     {
      "id": "gemma26",
      "state": "loading",
-     "done": 5,
+     "done": 6,
      "total": 12,
      "agg": null
     },
@@ -23,17 +23,17 @@
      "agg": null
     }
    ],
-   "done": 5,
+   "done": 6,
    "total": 24,
-   "percent": 21,
+   "percent": 25,
    "rows": [
     {
      "model": "gemma26",
      "np": 1,
      "input": 4096,
-     "ttft_ms": 1364.4,
-     "tpot_ms": 3.9,
-     "tps": 192.6,
+     "ttft_ms": 655.2,
+     "tpot_ms": 6.4,
+     "tps": 141.9,
      "pass": 3,
      "n": 3
     },
@@ -41,11 +41,11 @@
      "model": "gemma26",
      "np": 1,
      "input": 16384,
-     "ttft_ms": 2919.1,
-     "tpot_ms": 6.2,
-     "tps": 111.1,
-     "pass": 2,
-     "n": 2
+     "ttft_ms": 1811.7,
+     "tpot_ms": 7.5,
+     "tps": 108.4,
+     "pass": 3,
+     "n": 3
     }
    ]
   },
@@ -71,5 +71,5 @@
    "rows": []
   }
  ],
- "updated": "2026-11-30T10:30"
+ "updated": "2026-11-30T10:56"
 }

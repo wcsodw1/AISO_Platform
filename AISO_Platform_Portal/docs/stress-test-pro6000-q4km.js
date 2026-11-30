@@ -152,8 +152,37 @@
       + S("Time per request", "每個請求的時間", lane(lab(mk), a, ta) + (b ? lane(lab(bk) + " (baseline 基準)", b, tb) : "") + `<p class="wq-leg"><span><i style="background:${IN}"></i>Prefill (input) 讀輸入</span><span><i style="background:${OUT}"></i>Generate (output) 產生輸出</span></p>`);
   }
 
+  /* Chat requests (David 2026-11-30): the guess-ahead methods again, on real requests - a Vim manual passage + "explain it in detail" in the chat template,
+     a different passage per request, so the model writes a normal answer (no repeated text). Own baseline (same requests, same GPU 7). Then the standalone DFlash full test. */
+  function chat() {
+    const BK = "c_baseline", KS = ["c_mtp_q4km", "c_mtp", "c_dflash_g", "c_eagle3", "c_ngram_mod", "c_ngram_map_k"], ONP = [1, 5], OI = [4096, 16384], lab = k => ((BYK[k] || BYK[k.slice(2)] || {}).label || [k])[0];
+    const m = WTM.includes(sel.model) ? sel.model : "gemma26"; if (!OI.includes(sel.input)) sel.input = 4096;
+    const has = k => ((BYK[k] || {}).rows || []).length > 0, done = KS.filter(has), todo = KS.filter(k => !has(k));
+    if (!has(BK)) return S("Chat requests", "真實對話請求", `<p class="kv-big">Running now<small>測試進行中，完成後出現數據</small></p>`);
+    const acc = (k, mm, np) => { const a = ((BYK[k] || {}).acceptance || {})[mm + "|" + np]; return Number.isFinite(a) ? `${Math.round(a * 100)}%` : "—"; };
+    const line = k => { const ds = []; ONP.forEach(np => OI.forEach(i => { const a = row(k, m, np, i), b = row(BK, m, np, i); if (a && b) ds.push([gain(a.aggregate_tps, b.aggregate_tps, true)]); })); return cline(k, lab(k), ds); };
+    const concl = S("Conclusion", "結論", `<p class="kv-big">Guess-ahead methods on real chat requests (${esc(mname(m))})<small>猜字類方法在真實對話請求上的表現（${esc(mname(m))}）</small></p><ul class="kv-list">${done.map(line).join("")}</ul>
+      <p class="kv-fine">Real requests: a Vim manual passage + "explain it in detail", so the model writes a normal answer. TPS = average over NP 1 / 5 and 4K / 16K against the same requests without the method. Replaces the overstated repeated-text numbers.${todo.length ? ` Running: ${todo.length} more.` : ""}<small class="zhs">真實請求：Vim 手冊段落加「請詳細解說」，模型寫出正常回答。TPS 為 NP 1／5、4K／16K 對照同樣請求不加方法的平均，取代被高估的重複文字數字。${todo.length ? `還有 ${todo.length} 個測試中。` : ""}</small></p>`);
+    const T = [BK].concat(done).map(k => [k, lab(k), KVC[k.slice(2)] || "#4fd1b0"]);
+    const charts = BV.blocks(Object.entries(M).map(([k, def]) => ({ k, def, groups: ONP.map(np => ({ label: "NP" + np, sub: "", np })), width: width(), context: `${mname(m)} · ${kn(sel.input)} in · 1024 out`, rowHead: "NP",
+      series: T.map(t => ({ key: t[0], label: t[1], sum: t[1], color: t[2] })), get: (key, g) => { const r = row(key, m, g.np, sel.input); return r && Number.isFinite(r[k]) ? r : null; }, baseline: BK, message: "" })));
+    const accTab = done.length ? `<div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead><tr><th>Method<small>方法</small></th>${ONP.map(np => `<th>NP ${np}</th>`).join("")}</tr></thead><tbody>${done.filter(k => Object.keys((BYK[k] || {}).acceptance || {}).length).map(k => `<tr><td>${esc(lab(k))}</td>${ONP.map(np => `<td><b>${acc(k, m, np)}</b></td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
+    const cs = []; ONP.forEach(np => OI.forEach(i => cs.push([np, i])));
+    const body = cs.map(([np, i]) => `<tr><td>NP${np} · ${kn(i)} · 1024</td>${T.map(t => { const r = row(t[0], m, np, i), b = row(BK, m, np, i); return r ? `<td><b>${num(r.aggregate_tps, 1)}</b>${t[0] !== BK && b ? " " + dl(gain(r.aggregate_tps, b.aggregate_tps, true)) : ""}</td>` : `<td class="wq-g">—</td>`; }).join("")}</tr>`).join("");
+    let full = "";
+    if (has("c_dflash_full") && has("c_baseline_full")) {
+      const fi = [4096, 8192, 16384], fn = [1, 2, 4, 5];
+      const fb = fn.map(np => `<tr><td>NP ${np}</td>${fi.map(i => { const a = row("c_dflash_full", m, np, i), b = row("c_baseline_full", m, np, i); return a && b ? `<td><b>${num(a.aggregate_tps, 0)}</b> ${dl(gain(a.aggregate_tps, b.aggregate_tps, true))}<br><small class="zhs">base ${num(b.aggregate_tps, 0)}</small></td>` : `<td class="wq-g">—</td>`; }).join("")}<td><b>${acc("c_dflash_full", m, np)}</b></td></tr>`).join("");
+      full = S("DFlash full test", "DFlash 完整測試", `<p class="kv-fine">Every NP and input against its own baseline (same chat requests), TPS in tok/s; the last column is how often its guesses were right.<small class="zhs">每個 NP 與輸入都對照同條件的基準，TPS 單位 tok/s；最後一欄是草稿猜中率。</small></p><div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead><tr><th>NP</th>${fi.map(i => `<th>Input ${kn(i)}</th>`).join("")}<th>Guessed right<small>猜中率</small></th></tr></thead><tbody>${fb}</tbody></table></div>`);
+    } else if (has("c_dflash_full") || has("c_baseline_full")) full = S("DFlash full test", "DFlash 完整測試", `<p class="kv-big">Running now<small>測試進行中（基準與 DFlash 都跑完才比較）</small></p>`);
+    return concl + S("Select conditions", "選擇條件", pick(MODELS.filter(x => WTM.includes(x[0])).map(x => [x[0], x[1]]), "model", 'Model <small class="zhs">模型</small>') + pick(OI.map(i => [i, "Input " + kn(i)]), "input", 'Input <small class="zhs">輸入</small>'))
+      + (accTab ? S("Guessed right", "草稿猜中率", `<p class="kv-fine">How often the draft's guesses were accepted, from the server logs (repeated text gave 99% to 100%).<small class="zhs">草稿猜中的比例，取自伺服器紀錄（之前重複文字是 99% 到 100%）。</small></p>` + accTab) : "")
+      + S("TTFT · TPOT · TPS", "四項指標", legend(T) + `<div>${charts}</div>`) + full
+      + F("Values by scenario", `逐情境數值（${cs.length} 組）`, `<p class="v2-hint">← 左右滑動 →</p><div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead><tr><th>Case<small>情境</small></th>${T.map(t => `<th><i class="v2-sw" style="background:${t[2]}"></i>${esc(t[1])}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>`);
+  }
+
   function render() {
-    $("qBody").innerHTML = view === "flow" ? flow() : view === "sum" ? summary() :view === "ot" ? other() : view === "kv" || view === "wt" ? kv() : std();
+    $("qBody").innerHTML = view === "chat" ? chat() : view === "flow" ? flow() : view === "sum" ? summary() :view === "ot" ? other() : view === "kv" || view === "wt" ? kv() : std();
     document.querySelectorAll("#qView button").forEach(b => { const on = b.dataset.view === view; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
     if (window.HoverFold) HoverFold.init(document);
   }
@@ -162,6 +191,6 @@
     const s = e.target.closest("[data-qsel]"); if (s && D) { sel[s.dataset.qsel] = ["model", "grp", "fk"].includes(s.dataset.qsel) ? s.dataset.v : Number(s.dataset.v); render(); }
   });
   fetch("data/benchmark-pro6000/AISO_PRO6000_llamacpp_Q4KM_20261123.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : Promise.reject())).then(d => {
-    D = d; d.kv_types.forEach(t => { BYK[t.key] = t; }); if (location.hash === "#kv") view = "kv"; if (location.hash === "#wt") view = "wt"; if (location.hash === "#ot") view = "ot"; if (location.hash === "#std") view = "std"; if (location.hash === "#sum") view = "sum"; if (location.hash === "#flow") view = "flow"; render();
+    D = d; d.kv_types.forEach(t => { BYK[t.key] = t; }); if (location.hash === "#kv") view = "kv"; if (location.hash === "#wt") view = "wt"; if (location.hash === "#ot") view = "ot"; if (location.hash === "#std") view = "std"; if (location.hash === "#sum") view = "sum"; if (location.hash === "#flow") view = "flow"; if (location.hash === "#chat") view = "chat"; render();
   }).catch(() => { $("stErr").textContent = "Data not available. 資料暫時無法顯示。"; });
 })();
