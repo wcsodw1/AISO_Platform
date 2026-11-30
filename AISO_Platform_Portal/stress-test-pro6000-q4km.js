@@ -122,16 +122,42 @@
       + S("All methods", "全部方法", `<p class="v2-hint">← 左右滑動 →</p><div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead><tr><th>Method<small>方法</small></th><th>Verdict<small>好壞</small></th><th>TPS avg<small>平均吞吐</small></th><th>TPS best<small>最好</small></th><th>TPS worst<small>最差</small></th><th>TTFT avg<small>首字平均</small></th><th>Cases<small>條件數</small></th><th>Note<small>備註</small></th></tr></thead><tbody>${body}</tbody></table></div>`);
   }
 
+  /* Token flow (David 2026-11-30: 「可視化我的 input (token) 跟 output」, step A): for one method / model / NP / input, two bars on the same scale as its baseline:
+     tokens (input tokens vs 1024 output tokens) and time per request (prefill = TTFT, generate = 1024 x TPOT). Measured values only (means of 3 runs). */
+  function flow() {
+    const BASE = { baseline: ["kv_q8", "kv_q4", "qat", "mtp_q4km", "mtp"], g7_baseline: ["ngram_simple", "ngram_map_k", "ngram_mod", "ngram_cache", "dflash_g", "eagle3", "fa_off", "nograph", "batch2048", "w_q4", "w_q8"] };
+    const keys = Object.entries(BASE).flatMap(([b, ks]) => [b].concat(ks)).filter(k => BYK[k] && (BYK[k].rows || []).length);
+    const mk = keys.includes(sel.fk) ? sel.fk : "mtp_q4km", bk = Object.keys(BASE).find(b => b === mk || BASE[b].includes(mk)), lab = k => ((BYK[k] || {}).label || [k])[0];
+    const rs = (BYK[mk].rows || []), ms = MODELS.filter(x => rs.some(r => r.model === x[0])), m = ms.some(x => x[0] === sel.model) ? sel.model : ms[0][0];
+    const npl = [...new Set(rs.filter(r => r.model === m).map(r => r.np))].sort((a, b) => a - b), np = npl.includes(sel.fnp) ? sel.fnp : npl[0];
+    const inl = [...new Set(rs.filter(r => r.model === m && r.np === np).map(r => r.input))].sort((a, b) => a - b), inp = inl.includes(sel.input) ? sel.input : inl[0];
+    sel.fk = mk; sel.model = m; sel.fnp = np; sel.input = inp;
+    const a = row(mk, m, np, inp), b = mk === bk ? null : row(bk, m, np, inp), out = 1024;
+    const tm = r => r ? [r.ttft_s, out * r.tpot_ms / 1000] : null, ta = tm(a), tb = tm(b), tmax = Math.max(ta[0] + ta[1], tb ? tb[0] + tb[1] : 0);
+    const bar = (parts, max) => `<div class="tf-bar">${parts.map(p => `<span class="tf-seg" style="width:${(100 * p[0] / max).toFixed(2)}%;background:${p[2]}" title="${esc(p[1])}"><b>${esc(p[1])}</b></span>`).join("")}</div>`;
+    const IN = "#8f9bff", OUT = "#4fd1b0";
+    const lane = (name, r, t) => `<div class="tf-lane"><p class="tf-name">${esc(name)}</p>${bar([[t[0], `Prefill ${num(t[0], 2)} s`, IN], [t[1], `Generate ${num(t[1], 2)} s`, OUT]], tmax)}<p class="tf-fine">TTFT ${num(r.ttft_s, 2)} s · TPOT ${num(r.tpot_ms, 2)} ms/token · total ${num(t[0] + t[1], 2)} s per request<small class="zhs">首字 ${num(r.ttft_s, 2)} 秒、每字 ${num(r.tpot_ms, 2)} 毫秒、每個請求共 ${num(t[0] + t[1], 2)} 秒</small></p></div>`;
+    const d = tb ? gain(ta[0] + ta[1], tb[0] + tb[1], false) : null;
+    const concl = `<p class="kv-big">${kn(inp)} in → 1024 out: ${num(ta[0] + ta[1], 1)} s per request${tb ? ` ${dl(d)}` : ""}<small>輸入 ${kn(inp)}、輸出 1024：每個請求 ${num(ta[0] + ta[1], 1)} 秒${tb ? `，對照基準 ${num(tb[0] + tb[1], 1)} 秒` : ""}</small></p>
+      <p class="kv-fine">${esc(lab(mk))} · ${esc(mname(m))} · NP ${np} (${np} requests at once, each one like this). Input is read in one go (prefill); output comes one token after another (generate).<small class="zhs">${np} 個請求同時進行，每個都如下圖。輸入一次讀完（prefill），輸出一個字一個字產生（generate）。</small></p>`;
+    const picks = pick(keys.map(k => [k, lab(k) + (k === "g7_baseline" ? " · GPU 7" : "")]), "fk", 'Method <small class="zhs">方法</small>') + pick(ms.map(x => [x[0], x[1]]), "model", 'Model <small class="zhs">模型</small>')
+      + pick(npl.map(n => [n, "NP" + n]), "fnp", 'NP <small class="zhs">並發</small>') + pick(inl.map(i => [i, "Input " + kn(i)]), "input", 'Input <small class="zhs">輸入</small>');
+    const tok = `<div class="tf-lane"><p class="tf-name">Tokens per request <small class="zhs">每個請求的 token 數</small></p>${bar([[inp, `Input ${inp.toLocaleString("en-US")}`, IN], [out, `Output ${out}`, OUT]], inp + out)}</div>`;
+    return S("Conclusion", "結論", concl) + S("Select conditions", "選擇條件", picks)
+      + S("Tokens", "Token 數量", tok)
+      + S("Time per request", "每個請求的時間", lane(lab(mk), a, ta) + (b ? lane(lab(bk) + " (baseline 基準)", b, tb) : "") + `<p class="wq-leg"><span><i style="background:${IN}"></i>Prefill (input) 讀輸入</span><span><i style="background:${OUT}"></i>Generate (output) 產生輸出</span></p>`);
+  }
+
   function render() {
-    $("qBody").innerHTML = view === "sum" ? summary() : view === "ot" ? other() : view === "kv" || view === "wt" ? kv() : std();
+    $("qBody").innerHTML = view === "flow" ? flow() : view === "sum" ? summary() :view === "ot" ? other() : view === "kv" || view === "wt" ? kv() : std();
     document.querySelectorAll("#qView button").forEach(b => { const on = b.dataset.view === view; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
     if (window.HoverFold) HoverFold.init(document);
   }
   document.addEventListener("click", e => {
     const b = e.target.closest("#qView button"); if (b && D) { view = b.dataset.view; render(); return; }
-    const s = e.target.closest("[data-qsel]"); if (s && D) { sel[s.dataset.qsel] = s.dataset.qsel === "model" || s.dataset.qsel === "grp" ? s.dataset.v : Number(s.dataset.v); render(); }
+    const s = e.target.closest("[data-qsel]"); if (s && D) { sel[s.dataset.qsel] = ["model", "grp", "fk"].includes(s.dataset.qsel) ? s.dataset.v : Number(s.dataset.v); render(); }
   });
   fetch("data/benchmark-pro6000/AISO_PRO6000_llamacpp_Q4KM_20261123.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : Promise.reject())).then(d => {
-    D = d; d.kv_types.forEach(t => { BYK[t.key] = t; }); if (location.hash === "#kv") view = "kv"; if (location.hash === "#wt") view = "wt"; if (location.hash === "#ot") view = "ot"; if (location.hash === "#std") view = "std"; if (location.hash === "#sum") view = "sum"; render();
+    D = d; d.kv_types.forEach(t => { BYK[t.key] = t; }); if (location.hash === "#kv") view = "kv"; if (location.hash === "#wt") view = "wt"; if (location.hash === "#ot") view = "ot"; if (location.hash === "#std") view = "std"; if (location.hash === "#sum") view = "sum"; if (location.hash === "#flow") view = "flow"; render();
   }).catch(() => { $("stErr").textContent = "Data not available. 資料暫時無法顯示。"; });
 })();
