@@ -10,23 +10,26 @@
    "models": [
     {
      "id": "gemma26",
-     "state": "loading",
-     "done": 8,
+     "state": "pass",
+     "done": 12,
      "total": 12,
      "agg": null
     },
     {
      "id": "gemma31",
-     "state": "waiting",
-     "done": 0,
+     "state": "loading",
+     "done": 11,
      "total": 12,
      "agg": null
     }
    ],
    "job": "mtp_dkv8",
    "queue": [
-    "mtp_b2048_ngram",
+    "mtp_b4096_n6",
+    "mtp_b4096_n4",
+    "mtp_b4096_n6_pmin3",
     "q4_mtp_b2048",
+    "mtp_b2048_ngram",
     "baseline_full",
     "dflash_g_full",
     "ln:baseline",
@@ -74,17 +77,17 @@
     "mtp_pmin6"
    ],
    "started": "2026-11-30T19:06",
-   "done": 8,
+   "done": 23,
    "total": 24,
-   "percent": 33.5,
+   "percent": 95.8,
    "case_now": {
-    "model": "gemma26",
+    "model": "gemma31",
     "np": 5,
-    "input": 4096,
+    "input": 16384,
     "rep": 3,
     "phase": "generate",
-    "out_done": 4,
-    "started": 1796036879
+    "out_done": 0,
+    "started": 1796037347
    },
    "rows": [
     {
@@ -111,9 +114,59 @@
      "model": "gemma26",
      "np": 5,
      "input": 4096,
-     "ttft_ms": 2670.5,
-     "tpot_ms": 10.4,
-     "tps": 378.3,
+     "ttft_ms": 2759.3,
+     "tpot_ms": 10.5,
+     "tps": 374.1,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma26",
+     "np": 5,
+     "input": 16384,
+     "ttft_ms": 10072.1,
+     "tpot_ms": 16.1,
+     "tps": 189.1,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma31",
+     "np": 1,
+     "input": 4096,
+     "ttft_ms": 2357.9,
+     "tpot_ms": 8.5,
+     "tps": 93.4,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma31",
+     "np": 1,
+     "input": 16384,
+     "ttft_ms": 6433.8,
+     "tpot_ms": 9.8,
+     "tps": 62.4,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma31",
+     "np": 5,
+     "input": 4096,
+     "ttft_ms": 9911.5,
+     "tpot_ms": 20.0,
+     "tps": 162.7,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma31",
+     "np": 5,
+     "input": 16384,
+     "ttft_ms": 40111.5,
+     "tpot_ms": 44.0,
+     "tps": 59.5,
      "pass": 2,
      "n": 2
     }
@@ -141,5 +194,5 @@
    "rows": []
   }
  ],
- "updated": "2026-11-30T19:08"
+ "updated": "2026-11-30T19:16"
 }
