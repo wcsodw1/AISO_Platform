@@ -231,16 +231,21 @@
     const doneJ = run && Array.isArray(run.done_jobs) ? run.done_jobs : D.kv_types.filter(t => t.key.startsWith("c_") && (t.rows || []).length).map(t => t.key.slice(2)).filter(k => k !== cur);
     const queue = ((run && run.queue) || SNAP.queue || PLAN.filter(k => !doneJ.includes(k))).filter(k => k !== cur && !doneJ.includes(k));
     const ST = { pass: ["done", "完成", "#6fdc9a"], loading: ["running", "測試中", "#d4bb6a"], waiting: ["waiting", "等待中", "#98a0ad"] };
-    const models = run ? run.models.map(m => { const t = ST[m.state] || [m.state, "", "#98a0ad"]; return `<li>${esc(mname(m.id))}<span class="kv-d" style="color:${t[2]}">${t[0]}<small class="zhs">${t[1]}</small> · ${m.done == null ? "" : m.done + " / " + m.total}</span></li>`; }).join("") : "";
+    /* David 2026-11-30: the 28-chip wall was unreadable. Main view = Now (big) + Next 2 + one count line; the full queue and per-model state go into the Notes 備註 hover corner. */
+    const models = run ? run.models.map(m => { const t = ST[m.state] || [m.state, "", "#98a0ad"]; return `<p>${esc(mname(m.id))} · <span style="color:${t[2]}">${t[0]} ${t[1]}</span>${m.done == null ? "" : " · " + m.done + " / " + m.total}</p>`; }).join("") : "";
     const st = run && run.started ? new Date(run.started).getTime() : NaN;
-    const now = run ? `<p class="kv-big">${esc(nj(cur))} · ${run.percent}%<small>目前測試 · ${run.done} / ${run.total} 個條件${Number.isFinite(st) ? " · 開始 " + esc(run.started.slice(-5)) : ""}</small></p><div style="height:10px;background:rgba(255,255,255,.12);margin:8px 0"><div style="width:${run.percent}%;height:100%;background:#d4bb6a"></div></div><ul class="kv-list">${models}</ul>`
-      : `<p class="kv-big">No test is running<small>目前沒有測試在跑</small></p>`;
     const isShort = k => !k.startsWith("ln:") && !k.endsWith("_full");
-    const sh = [], fu = [], ln = []; queue.forEach((k, i) => (k.startsWith("ln:") ? ln : k.endsWith("_full") ? fu : sh).push([i + 1, k]));
-    const row = (en, zh, list) => list.length ? `<p class="kv-fine" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><b>${en}<small class="zhs">${zh}</small> (${list.length})</b>${list.map(([n, k]) => `<span class="kv-pill" style="border-color:#98a0ad;color:#98a0ad">${n} · ${esc(nj(k))}</span>`).join("")}</p>` : "";
-    let eta = ""; if (Number.isFinite(st)) { const nSh = queue.findIndex(k => !isShort(k)); const left = nSh < 0 ? queue.length : nSh; eta = `<p class="kv-fine">Short jobs (Gemma 26B / 31B) finish about <b>${hm(st + 17 * 60000 * (1 + left))}</b> at ~17 min each, an estimate<small class="zhs">短測試（約每個 17 分鐘）預估完成時間，僅供參考</small></p>`; }
-    const q = queue.length ? row("Queue · short", "排隊 · 短測試", sh) + row("Queue · full grid", "排隊 · 完整測試", fu) + row("Queue · Laguna + Nemotron", "排隊 · 另兩個模型", ln) : `<p class="kv-fine">Queue empty<small class="zhs">沒有排隊中的測試</small></p>`;
-    return S("Test status", "測試狀態", now + eta + q + `<p class="kv-fine">Done ${doneJ.length}<small class="zhs">已完成</small>${doneJ.length ? " · " + esc(doneJ.map(nj).join(", ")) : ""} · updated ${esc(String(SNAP.updated || "").slice(-5))}</p>`);
+    const nSh = queue.findIndex(k => !isShort(k)), left = nSh < 0 ? queue.length : nSh;
+    const eta = Number.isFinite(st) ? hm(st + 17 * 60000 * (1 + left)) : "";
+    const grp = { sh: queue.filter(isShort), fu: queue.filter(k => k.endsWith("_full") && !k.startsWith("ln:")), ln: queue.filter(k => k.startsWith("ln:")) };
+    const base = k => (k.startsWith("ln:") ? k.slice(3) : k);
+    const list = (en, zh, ks, suffix) => ks.length ? `<p><b>${en}</b> ${zh} (${ks.length})<br>${esc(ks.map(k => (k === "ln:mtp_q4km" ? nm("mtp_q4km") + " (Nemotron)" : suffix ? nj(base(k)) : nj(k))).join(" → "))}</p>` : "";
+    const notes = `<div class="kv-notes" tabindex="0"><b>Notes<small>備註</small></b><div>${models}${list("Short", "短測試 · Gemma 26B / 31B", grp.sh)}${list("Full grid", "完整測試", grp.fu)}${list("Laguna + Nemotron", "另兩個模型", grp.ln, true)}<p>Done 已完成: ${esc(doneJ.map(nj).join(", ") || "—")} · updated ${esc(String(SNAP.updated || "").slice(-5))}</p></div></div>`;
+    const now = run ? `<p class="kv-big">Now: ${esc(nj(cur))} · ${run.percent}%<small>目前測試 · 開始 ${esc(String(run.started || "").slice(-5))}</small></p><div style="height:10px;background:rgba(255,255,255,.12);margin:10px 0 14px"><div style="width:${run.percent}%;height:100%;background:#d4bb6a"></div></div>`
+      : `<p class="kv-big">No test is running<small>目前沒有測試在跑</small></p>`;
+    const next = queue.length ? `<p class="kv-big" style="font-size:20px">Next: ${esc(queue.slice(0, 2).map(nj).join(" → "))}<small>下一個</small></p>` : "";
+    const cnt = `<p class="kv-fine">Queue ${queue.length}<small class="zhs">排隊</small> · short ${grp.sh.length} · full grid ${grp.fu.length} · Laguna + Nemotron ${grp.ln.length}${eta ? ` · short jobs done ~${eta} (est.)<small class="zhs">短測試預估完成</small>` : ""} · done ${doneJ.length}<small class="zhs">已完成</small></p>`;
+    return `<section class="report-section kvx" style="position:relative"><header><h2>Test status<span class="zh">測試狀態</span></h2></header>${notes}${now}${next}${cnt}</section>`;
   }
   const paintLive = () => { const el = $("qLive"); if (el) el.innerHTML = liveHTML(); };
   const pollSnap = () => fetch("data/run-snapshot.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(j => { if (j) SNAP = j; paintLive(); }).catch(() => {});
