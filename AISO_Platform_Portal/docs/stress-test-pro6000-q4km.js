@@ -223,17 +223,24 @@
   const PLAN = ["baseline", "ngram_simple", "ngram_map_k", "ngram_mod", "ngram_cache", "dflash_g", "eagle3", "fa_off", "nograph", "batch2048", "kv_q8", "kv_q4", "qat", "mtp_q4km", "mtp", "w_q4", "w_q8"];
   let SNAP = null;
   const nm = k => { const t = D && D.kv_types.find(x => x.key === "c_" + k || x.key === k); return ((t && t.label) || [k])[0]; };
+  const nj = k => k.startsWith("ln:") ? (k === "ln:mtp_q4km" ? nm("mtp_q4km") + " · Nemotron only" : nj(k.slice(3)) + " · Laguna + Nemotron") : k === "baseline_full" ? "Baseline · full grid" : k === "dflash_g_full" ? "DFlash · full test" : k.endsWith("_full") ? nm(k.slice(0, -5)) + " · full grid" : nm(k);
+  const hm = ms => { const d = new Date(ms); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
   function liveHTML() {
     if (!SNAP || !D) return "";
-    const run = (SNAP.runs || []).find(r => r.page === "pro6000" && r.engine === "llama.cpp" && r.busy), cur = run ? run.variant : null;
-    const done = D.kv_types.filter(t => t.key.startsWith("c_") && (t.rows || []).length).map(t => t.key.slice(2)).filter(k => k !== cur);
-    const queue = (Array.isArray(SNAP.queue) ? SNAP.queue : PLAN.filter(k => !done.includes(k))).filter(k => k !== cur && !done.includes(k));
+    const run = (SNAP.runs || []).find(r => r.page === "pro6000" && r.engine === "llama.cpp" && r.busy), cur = run ? (run.job || run.variant) : null;
+    const doneJ = run && Array.isArray(run.done_jobs) ? run.done_jobs : D.kv_types.filter(t => t.key.startsWith("c_") && (t.rows || []).length).map(t => t.key.slice(2)).filter(k => k !== cur);
+    const queue = ((run && run.queue) || SNAP.queue || PLAN.filter(k => !doneJ.includes(k))).filter(k => k !== cur && !doneJ.includes(k));
     const ST = { pass: ["done", "完成", "#6fdc9a"], loading: ["running", "測試中", "#d4bb6a"], waiting: ["waiting", "等待中", "#98a0ad"] };
     const models = run ? run.models.map(m => { const t = ST[m.state] || [m.state, "", "#98a0ad"]; return `<li>${esc(mname(m.id))}<span class="kv-d" style="color:${t[2]}">${t[0]}<small class="zhs">${t[1]}</small> · ${m.done == null ? "" : m.done + " / " + m.total}</span></li>`; }).join("") : "";
-    const now = run ? `<p class="kv-big">${esc(nm(cur))} · ${run.percent}%<small>目前測試 · ${run.done} / ${run.total} 個條件</small></p><div style="height:10px;background:rgba(255,255,255,.12);margin:8px 0"><div style="width:${run.percent}%;height:100%;background:#d4bb6a"></div></div><ul class="kv-list">${models}</ul>`
+    const st = run && run.started ? new Date(run.started).getTime() : NaN;
+    const now = run ? `<p class="kv-big">${esc(nj(cur))} · ${run.percent}%<small>目前測試 · ${run.done} / ${run.total} 個條件${Number.isFinite(st) ? " · 開始 " + esc(run.started.slice(-5)) : ""}</small></p><div style="height:10px;background:rgba(255,255,255,.12);margin:8px 0"><div style="width:${run.percent}%;height:100%;background:#d4bb6a"></div></div><ul class="kv-list">${models}</ul>`
       : `<p class="kv-big">No test is running<small>目前沒有測試在跑</small></p>`;
-    const q = queue.length ? `<p class="kv-fine" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><b>Queue<small class="zhs">排隊</small> (${queue.length})</b>${queue.map((k, i) => `<span class="kv-pill" style="border-color:#98a0ad;color:#98a0ad">${i + 1} · ${esc(nm(k))}</span>`).join("")}</p>` : `<p class="kv-fine">Queue empty<small class="zhs">沒有排隊中的測試</small></p>`;
-    return S("Test status", "測試狀態", now + q + `<p class="kv-fine">Done ${done.length}<small class="zhs">已完成</small> · updated ${esc(String(SNAP.updated || "").slice(-5))}</p>`);
+    const isShort = k => !k.startsWith("ln:") && !k.endsWith("_full");
+    const sh = [], fu = [], ln = []; queue.forEach((k, i) => (k.startsWith("ln:") ? ln : k.endsWith("_full") ? fu : sh).push([i + 1, k]));
+    const row = (en, zh, list) => list.length ? `<p class="kv-fine" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><b>${en}<small class="zhs">${zh}</small> (${list.length})</b>${list.map(([n, k]) => `<span class="kv-pill" style="border-color:#98a0ad;color:#98a0ad">${n} · ${esc(nj(k))}</span>`).join("")}</p>` : "";
+    let eta = ""; if (Number.isFinite(st)) { const nSh = queue.findIndex(k => !isShort(k)); const left = nSh < 0 ? queue.length : nSh; eta = `<p class="kv-fine">Short jobs (Gemma 26B / 31B) finish about <b>${hm(st + 17 * 60000 * (1 + left))}</b> at ~17 min each, an estimate<small class="zhs">短測試（約每個 17 分鐘）預估完成時間，僅供參考</small></p>`; }
+    const q = queue.length ? row("Queue · short", "排隊 · 短測試", sh) + row("Queue · full grid", "排隊 · 完整測試", fu) + row("Queue · Laguna + Nemotron", "排隊 · 另兩個模型", ln) : `<p class="kv-fine">Queue empty<small class="zhs">沒有排隊中的測試</small></p>`;
+    return S("Test status", "測試狀態", now + eta + q + `<p class="kv-fine">Done ${doneJ.length}<small class="zhs">已完成</small>${doneJ.length ? " · " + esc(doneJ.map(nj).join(", ")) : ""} · updated ${esc(String(SNAP.updated || "").slice(-5))}</p>`);
   }
   const paintLive = () => { const el = $("qLive"); if (el) el.innerHTML = liveHTML(); };
   const pollSnap = () => fetch("data/run-snapshot.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(j => { if (j) SNAP = j; paintLive(); }).catch(() => {});
