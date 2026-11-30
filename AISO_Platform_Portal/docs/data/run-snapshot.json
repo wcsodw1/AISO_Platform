@@ -5,13 +5,13 @@
    "page": "pro6000",
    "engine": "llama.cpp",
    "kind": "standard",
-   "variant": "qat_dflash_b2048",
+   "variant": "mtp_b2048_n6",
    "busy": true,
    "models": [
     {
      "id": "gemma26",
      "state": "loading",
-     "done": 10,
+     "done": 8,
      "total": 12,
      "agg": null
     },
@@ -23,14 +23,10 @@
      "agg": null
     }
    ],
-   "job": "qat_dflash_b2048",
+   "job": "mtp_b2048_n6",
    "queue": [
-    "mtp_b2048_n6",
     "mtp_b4096",
     "mtp_b8192",
-    "mtp_bb_ngram",
-    "qat_dflash_bb",
-    "q4_mtp_bb",
     "baseline_full",
     "dflash_g_full",
     "ln:baseline",
@@ -73,27 +69,27 @@
     "mtp_b2048_n2",
     "mtp_b2048_n4"
    ],
-   "started": "2026-11-30T17:31",
-   "done": 10,
+   "started": "2026-11-30T17:34",
+   "done": 8,
    "total": 24,
-   "percent": 45.8,
+   "percent": 34.4,
    "case_now": {
     "model": "gemma26",
     "np": 5,
-    "input": 16384,
-    "rep": 2,
+    "input": 4096,
+    "rep": 3,
     "phase": "generate",
-    "out_done": 100,
-    "started": 1796031224
+    "out_done": 26,
+    "started": 1796031364
    },
    "rows": [
     {
      "model": "gemma26",
      "np": 1,
      "input": 4096,
-     "ttft_ms": 1222.5,
-     "tpot_ms": 5.3,
-     "tps": 155.0,
+     "ttft_ms": 711.6,
+     "tpot_ms": 4.0,
+     "tps": 215.2,
      "pass": 3,
      "n": 3
     },
@@ -101,9 +97,9 @@
      "model": "gemma26",
      "np": 1,
      "input": 16384,
-     "ttft_ms": 3265.1,
-     "tpot_ms": 5.6,
-     "tps": 114.4,
+     "ttft_ms": 1756.8,
+     "tpot_ms": 4.3,
+     "tps": 167.2,
      "pass": 3,
      "n": 3
     },
@@ -111,21 +107,11 @@
      "model": "gemma26",
      "np": 5,
      "input": 4096,
-     "ttft_ms": 4439.2,
-     "tpot_ms": 13.3,
-     "tps": 278.8,
-     "pass": 3,
-     "n": 3
-    },
-    {
-     "model": "gemma26",
-     "np": 5,
-     "input": 16384,
-     "ttft_ms": 13837.8,
-     "tpot_ms": 21.1,
-     "tps": 142.5,
-     "pass": 1,
-     "n": 1
+     "ttft_ms": 2760.0,
+     "tpot_ms": 11.3,
+     "tps": 350.2,
+     "pass": 2,
+     "n": 2
     }
    ]
   },
@@ -151,5 +137,5 @@
    "rows": []
   }
  ],
- "updated": "2026-11-30T17:35"
+ "updated": "2026-11-30T17:36"
 }
