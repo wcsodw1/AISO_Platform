@@ -46,11 +46,16 @@
   const pick = (list, key, label) => `<div class="cmp-pick"><span>${label}</span><div class="st-tabs cmp-tabs">${list.map(([v, t]) => `<button type="button" class="has${String(v) === String(sel[key]) ? " on" : ""}" data-qsel="${key}" data-v="${v}">${esc(t)}</button>`).join("")}</div></div>`;
   const SHORT = () => VER === "new" && (view !== "std" || !BYK.baseline_full);   // Standard falls back to the short new-input baseline until the full grid exists
   const inputs = () => (SHORT() ? [4096, 16384] : D.protocol.inputs), nps = () => (SHORT() ? [1, 5] : D.protocol.nps);
+  /* David 2026-11-30: model size, MoE or dense, active weights. From the GGUF headers on the host (Q4_K_M files): size label, expert_count / expert_used_count, file size.
+     Active GB = file size x active / total params, an estimate (shared layers and embeddings make the real number a little higher). Laguna has no total / active label in its header. */
+  const MINFO = { gemma26: ["MoE", "混合專家", "26B total · 4B active", "128 experts, 8 used", 17.0, 2.6], gemma31: ["Dense", "密集", "31B · all active", "—", 19.6, 19.6],
+    laguna: ["MoE", "混合專家", "256 experts × 2.2B label", "256 experts, 8 used", 20.3, null], nemotron: ["MoE", "混合專家", "30B total · 3B active", "128 experts, 6 used", 25.3, 2.5] };
+  const minfo = () => `<div class="table-wrap" style="margin-top:12px"><table class="v2-table wq-tab"><thead><tr><th>Model<small>模型</small></th><th>Type<small>架構</small></th><th>Parameters<small>參數</small></th><th>File (Q4_K_M)<small>檔案大小</small></th><th>Active / token<small>每 token 讀取（估）</small></th></tr></thead><tbody>${MODS().map(m => { const i = MINFO[m[0]]; return i ? `<tr><td><b>${esc(m[1])}</b></td><td>${i[0]}<small class="zhs">${i[1]}</small></td><td>${esc(i[2])}${i[3] !== "—" ? `<br><small class="zhs">${esc(i[3])}</small>` : ""}</td><td>${num(i[4], 1)} GB</td><td>${i[5] == null ? "—" : `~${num(i[5], 1)} GB`}</td></tr>` : ""; }).join("")}</tbody></table></div>`;
   const params = () => `<dl class="st-params"><div><dt>Machine <small class="zhs">機器</small></dt><dd>RTX PRO 6000 Blackwell · 96 GB</dd></div><div><dt>Framework</dt><dd>llama.cpp CUDA (build 11561)</dd></div>
     <div><dt>Weights <small class="zhs">權重</small></dt><dd>${view === "wt" ? "see below" : "Q4_K_M"}</dd></div><div><dt>KV cache type <small class="zhs">KV 型別</small></dt><dd>${view === "kv" ? "f16 (baseline) / q8_0 / q4_0" : "f16"}</dd></div>${view === "wt" ? '<div><dt>Weights <small class="zhs">權重（變數）</small></dt><dd>Q4_K_M (baseline) / QAT (Gemma) / Q4_K_M + MTP draft / QAT + MTP draft (Gemma) / DFlash draft (Laguna)</dd></div>' : ""}
     <div><dt>NP <small class="zhs">並發</small></dt><dd>${nps().join(" / ")}</dd></div><div><dt>Input <small class="zhs">輸入</small></dt><dd>${inputs().map(kn).join(" / ")}</dd></div>
     <div><dt>Output <small class="zhs">輸出</small></dt><dd>1024 tokens</dd></div><div><dt>Repeat <small class="zhs">重複</small></dt><dd>3 runs, median</dd></div>
-    <div><dt>Batch / ubatch</dt><dd>1024 / 512</dd></div><div><dt>Context <small class="zhs">上下文</small></dt><dd>18432 / slot</dd></div></dl>`;
+    <div><dt>Batch / ubatch</dt><dd>1024 / 512</dd></div><div><dt>Context <small class="zhs">上下文</small></dt><dd>18432 / slot</dd></div></dl>${minfo()}`;
   const legend = L => `<p class="wq-leg">${L.map(t => `<span><i style="background:${t[2]}"></i>${esc(t[1])}</span>`).join("")}</p>`;
   const groups = () => nps().map(np => ({ label: "NP" + np, sub: "", np }));
   const width = () => Math.max(320, ($("qBody").clientWidth || 860) - 100);
