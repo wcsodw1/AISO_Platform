@@ -473,3 +473,11 @@ h1 .zhs,h2 .zhs,h3 .zhs{font-size:17px}
 /* "All methods" table: five rows normally, all rows while the pointer (or keyboard focus) is on it (David 2026-11-30) */
 .wq-cap tbody tr:nth-child(n+6){display:none}.wq-cap:hover tbody tr:nth-child(n+6),.wq-cap:focus-within tbody tr:nth-child(n+6){display:table-row}
 .wq-cap .wq-more{margin:0;padding:8px 14px;font-size:16px;color:var(--muted,#98a0ad);border-bottom:1px solid rgba(244,239,228,.14)}.wq-cap:hover .wq-more,.wq-cap:focus-within .wq-more{display:none}
+
+/* Conclusion groups: type label left, chips right, 18px+ (PF_UI) */
+.st .cg{margin:0 0 18px}.st .cg .kv-pill{display:inline-block;margin-bottom:10px}.st .cg .kv-pill small{font-size:16px;opacity:.8}
+.st .cg-row{display:grid;grid-template-columns:200px 1fr;gap:8px 16px;align-items:start;padding:8px 0;border-top:1px solid rgba(255,255,255,.07)}
+.st .cg-t{font-size:16px;color:var(--muted,#98a0ad);padding-top:6px}
+.st .cg-c{display:flex;flex-wrap:wrap;gap:8px}
+.st .cg-chip{display:inline-flex;align-items:center;gap:10px;border:1px solid;padding:4px 10px;font-size:18px;color:var(--ivory,#f4efe4)}
+@media(max-width:640px){.st .cg-row{grid-template-columns:1fr}.st .cg-t{padding-top:0}}
