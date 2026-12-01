@@ -77,7 +77,7 @@
     return fallNote + S("Conclusion", "結論", `<p class="kv-big">${ok} / ${ok + fail} cases passed on all ${MODS().length} models<small>${MODS().length} 個模型 ${ok} / ${ok + fail} 個條件全數通過</small></p>
       <ul class="kv-list">${best.map(b => `<li>${esc(b[0])}<span class="kv-d">peak ${num(b[1], 0)} tok/s<small class="zhs">最高合計吞吐</small></span></li>`).join("")}</ul>`)
       + S("Select conditions", "選擇條件", pick(inputs().map(i => [i, "Input " + kn(i)]), "input", 'Input <small class="zhs">輸入</small>') + `<p class="kv-fine">NP ${nps().join(" / ")} are on the x axis of the charts.<small class="zhs">NP 在圖的橫軸。</small></p>`)
-      + S("Parameters", "測試參數", params()) + S("TTFT · TPOT · TPS", "四項指標", legend(L) + `<div>${charts}</div>`) + F("Values by scenario", `逐情境數值（${base.length} 組）`, tab);
+      + S("TTFT · TPOT · TPS", "四項指標", legend(L) + `<div>${charts}</div>`) + F("Values by scenario", `逐情境數值（${base.length} 組）`, tab);
   }
 
   function kv() {
@@ -99,7 +99,7 @@
       <p class="kv-fine">Average TPS change against the baseline; KV quantization saves memory, not speed.<small class="zhs">相對基準的平均 TPS 變化；KV 量化省的是顯存，不是速度。</small></p>`;
     return S("Conclusion", "結論", concl)
       + S("Select conditions", "選擇條件", pick(ML.map(x => [x[0], x[1]]), "model", 'Model <small class="zhs">模型</small>') + pick(ins.map(i => [i, "Input " + kn(i)]), "input", 'Input <small class="zhs">輸入</small>'))
-      + S("Parameters", "測試參數", params()) + S("TTFT · TPOT · TPS", "四項指標", legend(T) + `<div>${charts}</div>`)
+      + S("TTFT · TPOT · TPS", "四項指標", legend(T) + `<div>${charts}</div>`)
       + F("Values by scenario", `逐情境數值（${cs.length} 組）`, `<p class="v2-hint">← 左右滑動 →</p><div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead>${head}</thead><tbody>${body}</tbody></table></div>`);
   }
 
@@ -328,12 +328,15 @@
       p.insertBefore(en, z[0]); p.classList.add("en-zh");
     });
   }
+  /* Key parameters always at the top, on every tab (David 2026-12-01) */
+  function keyParams() { $("qParams").innerHTML = params(); }
   function render() {
     if (top === "sum") view = "sum"; else if (view === "sum") view = "std";
     $("qVer").innerHTML = verNav(); $("qView").hidden = top === "sum";
     if (VER === "new" && (view === "kv" || view === "wt")) { sel.grp = view; view = "ot"; }
     document.querySelectorAll('#qView button[data-view="kv"], #qView button[data-view="wt"]').forEach(b => { b.hidden = VER === "new"; });
     const ob = document.querySelector('#qView button[data-view="ot"]'); if (ob) ob.innerHTML = VER === "new" ? "Optimize<small>優化測試 · 所有有變化的方法</small>" : "Optimize · Other methods<small>優化測試 · 其他方法</small>";
+    keyParams();
     $("qBody").innerHTML = view === "chat" ? chat() : view === "flow" ? flow() : view === "sum" ? summary() :view === "ot" ? other() : view === "kv" || view === "wt" ? kv() : std();
     wrapEn();
     document.querySelectorAll("#qView button").forEach(b => { const on = b.dataset.view === view; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
