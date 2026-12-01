@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-gated>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Customize: from your needs to a machine list, in six steps backed by measured benchmark results.">
+  <title>AISO — Customize</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site-header.css?v=1.28.12">
+  <script src="access-gate.js?v=1.29.0"></script>
+  <script src="site-glow.js?v=1.28.0" defer></script>
+  <script src="back-nav.js?v=1" defer></script>
+  <link rel="stylesheet" href="benchmark.css?v=family-31">
+  <link rel="stylesheet" href="gptoss-v2.css?v=60">
+  <link rel="stylesheet" href="tesla.css?v=58m">
+  <link rel="stylesheet" href="customize.css?v=1">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="AISO home"><span class="brand-mark">AISO</span><span><strong>Local AI Systems</strong><small>VERIFIED / DEPLOYABLE</small></span></a>
+    <nav class="site-nav" aria-label="Main"><div class="nav-menu"><a href="./">Home<span class="caret" aria-hidden="true"></span></a><div class="nav-dropdown" role="menu" aria-label="Home sections"><a role="menuitem" href="./#overview">Overview<small>Platform summary</small></a><a role="menuitem" href="./#applications">Applications<small>AI agents on verified hardware</small></a><a role="menuitem" href="./#products">Products<small>Systems by tier</small></a></div></div><div class="nav-menu"><a href="benchmark-hub.html#benchmarking">Benchmark<span class="caret" aria-hidden="true"></span></a><div class="nav-dropdown" role="menu" aria-label="Benchmark menu"><a role="menuitem" href="benchmark-hub.html#benchmarking">Benchmarking<small>實測：選機型 → Run → Result</small></a><a role="menuitem" href="benchmark-result.html">Benchmark Result<small>依機台：NVIDIA · AMD · INTEL</small></a><a role="menuitem" href="framework-compare.html">Framework Comparison<small>框架比較：vLLM · SGLang · llama.cpp</small></a></div></div><a href="research.html">Research</a><div class="nav-menu"><a href="customize.html">Customize<span class="caret" aria-hidden="true"></span></a><div class="nav-dropdown" role="menu" aria-label="Customize menu"><a role="menuitem" href="customize.html">Customize Flow<small>流程導覽：六個步驟</small></a><a role="menuitem" href="./#consulting">Consulting<small>顧問諮詢</small></a><a role="menuitem" href="build-system.html">Build Your Own System<small>建造屬於您的方案</small></a><a role="menuitem" href="sizing.html">Memory Budget<small>需要多少 GPU 記憶體</small></a></div></div><a href="./#contact" hidden style="display:none">Contact</a></nav>
+    
+  </header>
+
+  <main class="v2 st cz">
+    <section class="v2-hero">
+      <a class="pg-back" href="./"><span aria-hidden="true">←</span> 返回</a>
+      <h1>Customize<small class="zhs">客製化方案</small></h1>
+      <p class="v2-sub">From your needs to a machine list.<span class="zh-i">從您的需求到設備清單</span></p>
+    </section>
+    <section class="report-section">
+      <ol class="cz-list">
+      <li class="cz-row s1"><p class="cz-stp"><i>1</i><span>Tell us your needs<small class="zhs">說出需求</small></span></p><p class="cz-key">People, use, model</p><a class="cz-go" href="./#consulting">Consulting<small class="zhs">顧問諮詢</small> →</a><span class="cz-tip">Number of users, peak share, what they use it for, input and output length, how long they can wait, the model, whether it may go down.</span></li>
+      <li class="cz-row s2"><p class="cz-stp"><i>2</i><span>Organise the inputs<small class="zhs">整理輸入</small></span></p><p class="cz-key">One head count, shared</p><a class="cz-go" href="build-system.html">Build Your Own System<small class="zhs">建造屬於您的方案</small> →</a><span class="cz-tip">The head count you type is shared by Memory Budget and Build Your Own System. Peak share and request length become requests at once.</span></li>
+      <li class="cz-row s3"><p class="cz-stp"><i>3</i><span>Does it fit?<small class="zhs">放得下嗎</small></span></p><p class="cz-key">Weights + KV cache</p><a class="cz-go" href="sizing.html">Memory Budget<small class="zhs">需要多少 GPU 記憶體</small> →</a><span class="cz-tip">Weights plus KV cache plus runtime plus headroom. Passing only this step is a capacity floor, not a recommendation.</span></li>
+      <li class="cz-row s1"><p class="cz-stp"><i>4</i><span>How many machines?<small class="zhs">要幾台</small></span></p><p class="cz-key">From measured results</p><a class="cz-go" href="build-system.html">Build Your Own System<small class="zhs">建造屬於您的方案</small> →</a><span class="cz-tip">Requests at once divided by the requests one machine holds at 15 tok/s. Only tested machines and models are counted.</span></li>
+      <li class="cz-row s2"><p class="cz-stp"><i>5</i><span>Fast enough, still up?<small class="zhs">夠快、不中斷</small></span></p><p class="cz-key">First word, N+1</p><a class="cz-go" href="build-system.html">How it is calculated<small class="zhs">計算邏輯</small> →</a><span class="cz-tip">First-word wait must meet the customer's limit; with N+1, one machine down still serves the peak. p95 latency is not measured yet.</span></li>
+      <li class="cz-row s3"><p class="cz-stp"><i>6</i><span>Prove it<small class="zhs">驗證</small></span></p><p class="cz-key">POC on your model</p><a class="cz-go" href="benchmark-hub.html#benchmarking">Benchmark<small class="zhs">實測</small> →</a><span class="cz-tip">Run the customer's own model and load on the platform; the result corrects the numbers above.</span></li>
+      </ol>
+    </section>
+  </main>
+  <script src="research-menu.js?v=7" defer></script>
+<script src="ui-min-type.js?v=2" defer></script>
+<script src="update-check.js?v=2" defer></script>
+</body>
+</html>
