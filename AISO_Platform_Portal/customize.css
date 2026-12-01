@@ -183,3 +183,11 @@
 .cz .cz-dcap b{font-size:22px;color:var(--s2)}
 .cz .cz-dcap small{display:block}
 .cz .cz-box{margin-top:10px}
+/* v13: questions vary in length (short / long range); result lines carry their units */
+.cz .cz-range{margin:0 0 12px;padding:10px 14px;border-left:4px solid var(--s2);background:rgba(79,209,176,.08);font-size:17px;color:var(--iv)}
+.cz .cz-range b{color:var(--s2)}
+.cz .cz-range small{margin-right:4px}
+.cz .cz-dlh{display:flex;justify-content:space-between;gap:8px;margin:10px 0 0;font-size:16px;font-weight:700;color:var(--mut)}
+.cz .cz-dlh span:last-child{text-align:right}
+.cz .cz-dlh small{display:block}
+.cz .cz-dalt{margin:4px 0 0;font-size:16px;color:var(--s2)}

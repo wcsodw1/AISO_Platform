@@ -344,12 +344,12 @@
 
   /* ---------- Shared by Customize "Use" (customize.js) and Memory Budget (sizing-use.js) - David 2026-12-01: one set of inputs, one number ---------- */
   const SCN = [
-    { id: "chat", en: "Chat", zh: "對話", rng: "1–4K", k: 4 },
-    { id: "cs", en: "Support", zh: "客服", rng: "2–4K", k: 4 },
-    { id: "typ", en: "Typical", zh: "一般請求", rng: "4–8K", k: 8 },
-    { id: "doc", en: "Document", zh: "文件", rng: "3–16K", k: 16 },
-    { id: "agent", en: "Agent", zh: "Agent", rng: "7–35K", k: 35 },
-    { id: "code", en: "Coding", zh: "程式", rng: "20K+", k: 40 }
+    { id: "chat", en: "Chat", zh: "對話", rng: "1–4K", lo: 1, k: 4 },
+    { id: "cs", en: "Support", zh: "客服", rng: "2–4K", lo: 2, k: 4 },
+    { id: "typ", en: "Typical", zh: "一般請求", rng: "4–8K", lo: 4, k: 8 },
+    { id: "doc", en: "Document", zh: "文件", rng: "3–16K", lo: 3, k: 16 },
+    { id: "agent", en: "Agent", zh: "Agent", rng: "7–35K", lo: 7, k: 35 },
+    { id: "code", en: "Coding", zh: "程式", rng: "20K+", lo: 20, k: 40 }
   ];
   /* models: platform-tested first (real Q4_K_M file sizes), then the public presets (Q4_K_M estimated from parameters) */
   /* Gemma 4 26B A4B: google/gemma-4-26B-A4B-it config.json (30 layers: 25 sliding window 1024 with 8 KV heads x 256, 5 global with 2 KV heads x 512,
