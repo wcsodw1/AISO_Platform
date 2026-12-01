@@ -41,7 +41,7 @@ const out={};for(const e of document.body.querySelectorAll('*')){if(e.closest('[
 ## Long lists = five, then hover (David, 2026-12-01: 「平常只秀前五，滑鼠移動展開，這種很多的請都這樣進行」)
 - Any list, chip group or table with more than 5 items shows only the first 5 by default; mouse-over (or keyboard focus) opens all of them, and mouse-out folds back.
 - Always a one-line hint while folded: `Showing 5 of N · hover to show all 只顯示 5 個 · 滑鼠移過來顯示全部` (or `+N more · hover`).
-- Tables: wrapper `.table-wrap.wq-cap` + `<p class="wq-more">` (rows 6+ hidden, `tabindex="0"`). Chip groups: `.cg` + `.cg-more`. Both in `gptoss-v2.css`; see `stress-test-pro6000-q4km.js`.
+- Tables: wrapper `.table-wrap.wq-cap` + `<p class="wq-more">` (rows 6+ hidden, `tabindex="0"`). Chip groups: `.cg` + `.cg-more`. Class cards (`.on-card`, Excellent/Great/Good…): items 6+ hidden, card hover/focus opens them, hint `.on-more`. Both in `gptoss-v2.css`; see `stress-test-pro6000-q4km.js`.
 - Never a run-on "a · b · c" line for many items; group by type, one chip per item with its value.
 
 ## Page patterns that were agreed

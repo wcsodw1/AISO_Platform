@@ -485,3 +485,7 @@ h1 .zhs,h2 .zhs,h3 .zhs{font-size:17px}
 /* Five-then-hover rule: long chip lists show 5, the rest open on hover/focus */
 .st .cg-c .cg-chip:nth-of-type(n+6){display:none}.st .cg:hover .cg-chip,.st .cg:focus-within .cg-chip{display:inline-flex!important}
 .st .cg-more{font-size:16px;color:var(--gold,#c8b875);align-self:center}.st .cg:hover .cg-more,.st .cg:focus-within .cg-more{display:none}
+
+/* Five-then-hover for the class cards: items 6+ open when the card is hovered or focused */
+.st .on-card ul li:nth-child(n+6){display:none}.st .on-card:hover ul li,.st .on-card:focus-within ul li{display:flex}
+.st .on-more{margin:8px 0 0;font-size:16px;color:var(--gold,#c8b875)}.st .on-card:hover .on-more,.st .on-card:focus-within .on-more{display:none}
