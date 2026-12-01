@@ -217,17 +217,32 @@
     "<li>Usable " + USABLE + "% of each GPU<small class=\"zhs\">每張可用比例</small></li>" +
     "<li>Multiple models: NP split equally, each model on its own GPUs<small class=\"zhs\">多模型平分 NP，各用各的 GPU</small></li>" +
     "<li>Speed: measured on one RTX PRO 6000 GPU; models without a measurement are sized by memory<small class=\"zhs\">速度依 PRO6000 單卡實測；未實測只看記憶體</small></li></ul></div></div>";
+  /* one row of 8 small squares per machine, so the number of machines is visible at a glance */
+  function miniStrip(pl) {
+    var cells = []; pl.rows.forEach(function (r) { for (var g = 0; g < r.gpus; g++) cells.push(r); });
+    var h = '<div class="cz-mini">';
+    for (var m = 0; m < pl.machines; m++) {
+      h += '<div class="cz-mrow" title="Machine ' + (m + 1) + '"><span>' + (m + 1) + "</span>";
+      for (var g = 0; g < GPU_PER; g++) { var r = cells[m * GPU_PER + g]; h += r ? '<i style="background:' + r.color + '" title="' + r.x.name + '"></i>' : '<i class="free"></i>'; }
+      h += "</div>";
+    }
+    return h + "</div>";
+  }
   function drawDash(list, pl) {
     var d = $("#czDash"); if (!d) return;
     var h = NOTES + '<p class="cz-dh">Result<small class="zhs">結果</small></p>';
     if (!np()) { d.innerHTML = h + MSG; return; }
-    var s = scn(), sum = list.reduce(function (a, x) { return a + x.total; }, 0), other = machineOpts(list)[0];
+    var s = scn(), sum = list.reduce(function (a, x) { return a + x.total; }, 0);
     var miss = pl.rows.filter(function (r) { return !r.sp; }).length;
     h += '<div class="cz-dsel"><b>' + pe.value + " people<small class=\"zhs\">人</small></b><b>NP " + np() + "</b><b>" + s.en + " " + s.k + "K</b><b>" + list.length + " model" + (list.length > 1 ? "s" : "") + '<small class="zhs">模型</small></b></div>';
     h += '<div class="cz-dm"><span>Memory<small class="zhs">記憶體</small></span><b>' + f1(sum, 0) + " GB</b></div>";
-    h += '<div class="cz-dr best"><span>RTX PRO 6000 · 8-GPU<small class="zhs">8 卡機</small></span><em><strong>' + pl.gpus + "</strong> GPU" + (pl.gpus > 1 ? "s" : "") + '<small class="zhs">張</small> · ' + pl.machines + " machine" + (pl.machines > 1 ? "s" : "") + '<small class="zhs">台</small></em><div class="cz-mini">' + pl.rows.map(function (r) { var t = ""; for (var g = 0; g < r.gpus; g++) t += '<i style="background:' + r.color + '" title="' + r.x.name + '"></i>'; return t; }).join("") + "</div>" +
+    h += '<div class="cz-dr best"><span>RTX PRO 6000 · 8-GPU<small class="zhs">8 卡機</small></span><em><strong>' + pl.gpus + "</strong> GPU" + (pl.gpus > 1 ? "s" : "") + '<small class="zhs">張</small> · ' + pl.machines + " machine" + (pl.machines > 1 ? "s" : "") + '<small class="zhs">台</small></em>' + miniStrip(pl) +
       (miss ? '<p class="cz-warn">⚠ ' + miss + " model" + (miss > 1 ? "s" : "") + ' by memory only<small class="zhs">個模型只依記憶體</small></p>' : "") + "</div>";
-    if (other) h += '<div class="cz-dr"><span>Fewest GPUs, memory only<small class="zhs">最少張數（只看記憶體）</small></span><b>' + other.g.model + "</b><em><strong>" + other.gpus + "</strong> GPU" + (other.gpus > 1 ? "s" : "") + '<small class="zhs">張</small></em></div>';
+    /* every other machine type, memory only: GPUs and machines (台), five shown, the rest on hover */
+    var VORD = { NVIDIA: 0, AMD: 1, Intel: 2 }, others = machineOpts(list).filter(function (o) { return o.g.id !== "rtxpro6000"; }).sort(function (a, b) { return (VORD[a.g.vendor] - VORD[b.g.vendor]) || (a.gpus - b.gpus) || (a.servers - b.servers); });
+    var orow = function (o) { return '<div class="cz-orow" title="' + o.g.vram + ' GB per GPU, ' + o.g.perServer + ' GPUs per machine' + (o.g.assumed ? '. Spec assumed 規格為假設' : '') + '"><b>' + o.g.model + "</b><span>" + o.gpus + ' GPU' + (o.gpus > 1 ? "s" : "") + '<small class="zhs">張</small></span><strong>' + o.servers + '<small class="zhs">台</small></strong></div>'; };
+    h += '<div class="cz-dr cz-others"><span>Other machines, memory only<small class="zhs">其他機型（只看記憶體）</small></span>' + others.slice(0, 5).map(orow).join("") +
+      (others.length > 5 ? '<div class="cz-mrest" tabindex="0"><p class="cz-more">+' + (others.length - 5) + ' AMD · Intel<small class="zhs">更多</small></p><div class="cz-olist">' + others.slice(5).map(orow).join("") + "</div></div>" : "") + "</div>";
     h += '<a class="cz-dl" href="#machines">See the layout<small class="zhs">看配置</small> ↓</a>';
     d.innerHTML = h;
   }
