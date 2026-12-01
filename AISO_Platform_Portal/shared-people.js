@@ -4,12 +4,12 @@
   if (!inp) return;
   try {
     var v = Number(localStorage.getItem(K));
-    if (v >= 1 && v <= 2000) { inp.value = String(v); inp.dispatchEvent(new Event("input", { bubbles: true })); }
+    if (v >= 1 && v <= 10000) { inp.value = String(v); inp.dispatchEvent(new Event("input", { bubbles: true })); }
   } catch (e) {}
   inp.addEventListener("input", function () {
     try {
       var n = Math.round(Number(inp.value));
-      if (n >= 1 && n <= 2000) localStorage.setItem(K, String(n)); else if (inp.value === "") localStorage.removeItem(K);
+      if (n >= 1 && n <= 10000) localStorage.setItem(K, String(n)); else if (inp.value === "") localStorage.removeItem(K);
     } catch (e) {}
   });
 })();
