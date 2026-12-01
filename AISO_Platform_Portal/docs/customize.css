@@ -11,7 +11,7 @@
 .cz .cz-stp{display:flex;align-items:center;gap:14px;margin:0;font-size:28px;font-weight:800;line-height:1.2}
 .cz .cz-stp i{flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:#10141c;font-style:normal;font-size:24px}
 .cz .cz-stp small{margin-left:10px}
-.cz .s1{--c:var(--s1)}.cz .s2{--c:var(--s2)}.cz .s3{--c:var(--s3)}
+.cz .s0{--c:var(--iv)}.cz .s1{--c:var(--s1)}.cz .s2{--c:var(--s2)}.cz .s3{--c:var(--s3)}
 .cz .cz-sec .cz-stp{color:var(--c)}.cz .cz-sec .cz-stp i{background:var(--c)}
 .cz .cz-key{margin:8px 0 0 58px;font-size:18px;color:var(--iv)}
 .cz .cz-key small{display:block;margin:4px 0 0;font-size:17px;color:var(--mut)}
@@ -72,3 +72,5 @@
 @media(max-width:900px){.cz .cz-mgrid,.cz .cz-rgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.cz .cz-toc{top:0}.cz .cz-key,.cz .cz-q,.cz .cz-mem,.cz .cz-rec{margin-left:0}.cz .cz-scn,.cz .cz-mgrid,.cz .cz-rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.cz .cz-mr{grid-template-columns:1.6fr .6fr 1fr 1fr 1fr;font-size:16px;padding:8px}}
 .cz .cz-rt{margin:2px 0 0;font-size:16px;font-weight:700;color:var(--gold,#c8b875)}
+.cz .cz-start{margin-left:58px;margin-top:0}
+@media(max-width:760px){.cz .cz-start{margin-left:0}}
