@@ -236,6 +236,13 @@
     var miss = pl.rows.filter(function (r) { return !r.sp; }).length;
     h += '<div class="cz-dsel"><b>' + pe.value + " people<small class=\"zhs\">人</small></b><b>NP " + np() + "</b><b>" + s.en + " " + s.k + "K</b><b>" + list.length + " model" + (list.length > 1 ? "s" : "") + '<small class="zhs">模型</small></b></div>';
     h += '<div class="cz-dm"><span>Memory<small class="zhs">記憶體</small></span><b>' + f1(sum, 0) + " GB</b></div>";
+    /* why the GPU count: memory alone vs memory + measured speed; the model that adds the most GPUs is named */
+    var memG = pl.rows.reduce(function (a, r) { return a + r.memGpus; }, 0), top = pl.rows.slice().sort(function (a, b) { return (b.gpus - b.memGpus) - (a.gpus - a.memGpus); })[0];
+    var mxG = Math.max(memG, pl.gpus), gb = function (v) { return '<i style="width:' + Math.max(4, v / mxG * 100) + '%"></i>'; };
+    h += '<div class="cz-dwhy"><div class="cz-dwr"><span>By memory<small class="zhs">只看記憶體</small></span><div class="cz-dwb">' + gb(memG) + "</div><b>" + memG + "</b></div>" +
+      '<div class="cz-dwr on"><span>+ measured speed<small class="zhs">加上實測速度</small></span><div class="cz-dwb">' + gb(pl.gpus) + "</div><b>" + pl.gpus + "</b></div>" +
+      (top && top.gpus > top.memGpus && top.sp ? '<p class="cz-dwn">' + top.x.name + ": " + top.sp.np + " requests per GPU at " + top.sp.len / 1024 + "K keep 15 tok/s → " + top.x.np + " ÷ " + top.sp.np + " = " + top.gpus + ' GPUs<small class="zhs">每張卡只撐 ' + top.sp.np + " 個請求，所以要 " + top.gpus + " 張</small></p>" : "") +
+      '<p class="cz-dwn">One machine = 8 × 96 GB = 768 GB, 90% usable, one model per GPU<small class="zhs">一台 768 GB，可用 90%，一張卡一個模型</small></p></div>';
     h += '<div class="cz-dr best"><span>RTX PRO 6000 · 8-GPU<small class="zhs">8 卡機</small></span><em><strong>' + pl.gpus + "</strong> GPU" + (pl.gpus > 1 ? "s" : "") + '<small class="zhs">張</small> · ' + pl.machines + " machine" + (pl.machines > 1 ? "s" : "") + '<small class="zhs">台</small></em>' + miniStrip(pl) +
       (miss ? '<p class="cz-warn">⚠ ' + miss + " model" + (miss > 1 ? "s" : "") + ' by memory only<small class="zhs">個模型只依記憶體</small></p>' : "") + "</div>";
     /* every other machine type, memory only: GPUs and machines (台), five shown, the rest on hover */

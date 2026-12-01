@@ -149,3 +149,14 @@
 .cz .cz-others .cz-mrest{margin:6px 0 0}
 .cz .cz-olist{display:none}
 .cz .cz-mrest:hover>.cz-olist,.cz .cz-mrest:focus-within>.cz-olist{display:block}
+/* v11: result panel says why the GPU count (memory alone vs + measured speed) */
+.cz .cz-dwhy{padding:10px 0 12px;border-bottom:1px solid var(--ln)}
+.cz .cz-dwr{display:grid;grid-template-columns:130px minmax(0,1fr) 40px;align-items:center;gap:8px;margin:4px 0}
+.cz .cz-dwr span{font-size:16px;font-weight:700;color:var(--mut)}
+.cz .cz-dwr span small{display:block}
+.cz .cz-dwr b{font-size:20px;color:var(--iv);text-align:right}
+.cz .cz-dwb{height:12px;background:rgba(243,239,229,.06)}
+.cz .cz-dwb i{display:block;height:100%;background:rgba(243,239,229,.35)}
+.cz .cz-dwr.on span{color:var(--s3)}.cz .cz-dwr.on .cz-dwb i{background:var(--s3)}
+.cz .cz-dwn{margin:8px 0 0;font-size:16px;color:var(--iv)}
+.cz .cz-dwn small{display:block;color:var(--mut)}
