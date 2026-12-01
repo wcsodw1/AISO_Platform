@@ -54,7 +54,8 @@
       $("szuTotal").innerHTML = `<span class="szu-wait">Enter people in Use first<small class="zhs">請先在 Use 輸入人數</small></span>`;
       $("szuTab").innerHTML = ""; return;
     }
-    const list = C.useBudgets({ np: u.np, k: sc.k, ids: u.ids, kvBits: st.kvBits, runtimeGB: st.runtime, headroomPct: st.headroom });
+    let shares = {}; try { shares = JSON.parse(localStorage.getItem("aiso.shares") || "{}") || {}; } catch (e) {}
+    const list = C.useBudgets({ np: u.np, k: sc.k, ids: u.ids, kvBits: st.kvBits, runtimeGB: st.runtime, headroomPct: st.headroom, shares });
     const sum = k => list.reduce((a, x) => a + (k ? x.b[k] : x.total), 0);
     $("szuTotal").innerHTML = `<span>Total<small class="zhs">總計</small></span><b>${f1(sum(), 0)} GB</b><em>NP ${u.np} · ${sc.k}K · Q4_K_M · KV ${st.kvBits === 8 ? "FP8" : "FP16"}</em>`;
     const cell = (v, real) => `<span>${f1(v)} GB${real === false ? '<small class="zhs">估</small>' : ""}</span>`;

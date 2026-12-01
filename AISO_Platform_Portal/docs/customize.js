@@ -101,13 +101,24 @@
     var head = MODELS.slice(0, 5), rest = MODELS.slice(5);
     var restOn = rest.some(function (m) { return ids.indexOf(m.id) >= 0; });
     $("#czMods").innerHTML = '<div class="cz-mgrid">' + head.map(card).join("") + "</div>" +
-      (rest.length ? '<div class="cz-mrest' + (restOn ? " open" : "") + '" tabindex="0"><p class="cz-more">+' + rest.length + ' More<small class="zhs">更多</small></p><div class="cz-mgrid">' + rest.map(card).join("") + "</div></div>" : "");
+      (rest.length ? '<div class="cz-mrest' + (restOn ? " open" : "") + '" tabindex="0"><p class="cz-more">+' + rest.length + ' More<small class="zhs">更多</small></p><div class="cz-mgrid">' + rest.map(card).join("") + "</div></div>" : "") + shareHtml(ids, multi);
+  }
+  /* usage share per model (David 2026-12-01: GPUs follow real usage, e.g. 80:20, not an even split) */
+  var SH = "aiso.shares";
+  function shareMap() { try { var o = JSON.parse(read(SH) || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } }
+  function weights(ids) { var o = shareMap(); return ids.map(function (id) { var v = Number(o[id]); return v > 0 ? v : 1; }); }
+  function pcts(ids) { var w = weights(ids), t = w.reduce(function (a, b) { return a + b; }, 0); return w.map(function (v) { return Math.round(v / t * 100); }); }
+  function shareHtml(ids, multi) {
+    if (!multi || ids.length < 2) return "";
+    var p = pcts(ids);
+    return '<div class="cz-share"><p class="cz-shh">Usage share<small class="zhs">使用比例</small><button type="button" data-sh="even">Even<small class="zhs">平均</small></button><button type="button" data-sh="main">First 80%<small class="zhs">主力 80%</small></button></p>' +
+      ids.map(function (id, i) { var m = MODELS.filter(function (x) { return x.id === id; })[0]; return '<label class="cz-shr"><span>' + nameOf(m) + '</span><input type="number" min="1" max="100" data-share="' + id + '" value="' + p[i] + '"><b>%</b></label>'; }).join("") + "</div>";
   }
 
   /* B. memory budget per model: (weights + KV + runtime) x (1 + headroom) */
   function budgets() {
     var n = np(), s = scn(), ids = picked();
-    var shares = C.splitConcurrency(n, ids.map(function () { return 1; }));
+    var shares = C.splitConcurrency(n, weights(ids));
     return ids.map(function (id, i) {
       var m = MODELS.filter(function (x) { return x.id === id; })[0], c = Math.max(1, shares[i]);
       var b = C.modelBudget(m, { quant: QUANT, context: s.k * 1024, concurrent: c, kvBits: KVB, runtimeGB: RUNTIME, headroomPct: HEAD });
@@ -159,7 +170,7 @@
   }
   function plan(list, kk) {
     kk = kk || scn().k;
-    var ctx = kk * 1024, m = list.length;
+    var ctx = kk * 1024, m = list.length, wt = weights(list.map(function (x) { return x.m.id; })), wsum = wt.reduce(function (a, b) { return a + b; }, 0);
     var rows = list.map(function (x, i) {
       var bud = function (c) { return C.modelBudget(x.m, { quant: QUANT, context: ctx, concurrent: c, kvBits: KVB, runtimeGB: RUNTIME, headroomPct: HEAD }).total; };
       var k = 1; while (bud(1) > k * CAP && k < 64) k *= 2;              /* GPUs one copy needs (tensor parallel when the weights do not fit one GPU) */
@@ -168,19 +179,19 @@
       var sp = speedOf(x.m.id, kk), est = null;
       if (!sp && x.m.params <= 40) { est = moe(x.m) ? "gemma4-26b" : "gemma4-31b"; sp = speedOf(est, kk); if (sp) sp.est = est; }
       var cap = sp ? Math.min(sp.np, memNp) : memNp;
-      return { x: x, i: i, k: k, memNp: memNp, sp: sp, cap: Math.max(1, cap), units: 1, color: COLORS[i % COLORS.length] };
+      return { x: x, i: i, k: k, memNp: memNp, sp: sp, cap: Math.max(1, cap), units: 1, w: wt[i] / wsum, color: COLORS[i % COLORS.length] };
     });
     /* one "set" = the fewest whole machines that give every model at least one copy (normally ONE machine) */
     var need = rows.reduce(function (a, r) { return a + r.k; }, 0), setMachines = Math.max(1, Math.ceil(need / GPU_PER)), room = setMachines * GPU_PER - need;
     /* fill the free GPUs: the next copy always goes to the model that holds the fewest requests (traffic is split equally) */
     for (;;) {
       var fit = rows.filter(function (r) { return r.k <= room; }); if (!fit.length) break;
-      var low = fit.reduce(function (a, r) { return r.units * r.cap < a.units * a.cap ? r : a; });
+      var low = fit.reduce(function (a, r) { return r.units * r.cap / r.w < a.units * a.cap / a.w ? r : a; });
       low.units++; room -= low.k;
     }
     rows.forEach(function (r) { r.gpus = r.units * r.k; r.hold = r.units * r.cap; });
     /* equal traffic per model: the machine set is full when its weakest model is full */
-    var setConc = m * Math.min.apply(null, rows.map(function (r) { return r.hold; }));
+    var setConc = Math.floor(Math.min.apply(null, rows.map(function (r) { return r.hold / r.w; })));
     var perPerson = peak() / 100, setPeople = Math.floor(setConc / perPerson);
     var sets = Math.max(1, Math.ceil(np() / setConc));
     return { rows: rows, setMachines: setMachines, setConc: setConc, setPeople: setPeople, sets: sets, machines: sets * setMachines, gpus: sets * setMachines * GPU_PER, used: rows.reduce(function (a, r) { return a + r.gpus; }, 0) };
@@ -218,7 +229,7 @@
         '<p class="cz-wl"><b>' + r.gpus + " GPU" + (r.gpus > 1 ? "s" : "") + "</b> × <b>" + r.cap + (sp && sp.plus ? "+" : "") + "</b> at once" + (r.k > 1 ? " (one copy = " + r.k + " GPUs)" : "") + " = <b>" + r.hold + '</b><small class="zhs">張 × 每張同時 = 合計</small></p>' +
         '<p class="cz-wf' + (sp && !sp.est ? "" : " warn") + '">' + (sp && !sp.est ? "" : "⚠ ") + why + "</p></div>";
     }).join("") +
-      '<p class="cz-fine">Machine full = its weakest model is full (users are split equally over the models). Speed: one RTX PRO 6000 GPU, llama.cpp, Q4_K_M, tested up to NP 5, so "5+" may hold more.<small class="zhs">最弱的模型滿了，這台就滿了；速度依 PRO6000 單卡實測，最多測到 NP 5。</small></p>';
+      '<p class="cz-fine">Machine full = its weakest model is full (users are split by the usage share). Speed: one RTX PRO 6000 GPU, llama.cpp, Q4_K_M, tested up to NP 5, so "5+" may hold more.<small class="zhs">依使用比例，最先滿的模型滿了，這台就滿了；速度依 PRO6000 單卡實測，最多測到 NP 5。</small></p>';
   }
 
   /* the result panel beside the choices: conclusion first, assumptions in Notes */
@@ -227,7 +238,7 @@
     "<li>Every request keeps 20 tok/s or more<small class=\"zhs\">每個請求至少 20 tok/s</small></li>" +
     "<li>Weights Q4_K_M; memory and machines use the long end of the scenario, the short end is shown beside it<small class=\"zhs\">記憶體與台數以情境上限估算，短問題另外列出</small></li>" +
     "<li>Runtime " + RUNTIME + " GB per model, headroom " + HEAD + "%, " + USABLE + "% of each GPU usable<small class=\"zhs\">執行開銷、餘裕、每張可用比例</small></li>" +
-    "<li>One model per GPU (no shared bandwidth); users split equally over the models<small class=\"zhs\">一張卡一個模型；使用者平均分到各模型</small></li>" +
+    "<li>One model per GPU (no shared bandwidth); users split by the usage share in 1c, even by default<small class=\"zhs\">一張卡一個模型；使用者依 1c 的使用比例分配，預設平均</small></li>" +
     "<li>LiteLLM routes requests across GPUs and machines<small class=\"zhs\">LiteLLM 分流到各卡、各台</small></li>" +
     "<li>Speed is llama.cpp, NP 1–5 only: a low floor. vLLM on the same machine held Llama-3.3-70B at 16 requests over 20 tok/s on 4 GPUs; a vLLM NP-limit test is pending<small class=\"zhs\">目前是 llama.cpp 只測到 NP 5，偏保守；vLLM 可撐更多，待實測</small></li></ul></div></div>";
   function miniStrip(pl) {
@@ -279,7 +290,15 @@
 
   $("#czScn").addEventListener("click", function (e) { var b = e.target.closest(".cz-sc"); if (!b) return; write(S, b.dataset.id); render(); });
   $("#czMode").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; write(MM, b.dataset.m); write(M, JSON.stringify(picked())); render(); });
+  $("#czMods").addEventListener("change", function (e) {
+    var inp = e.target.closest("[data-share]"); if (!inp) return;
+    var o = shareMap(), ids = picked(), w = weights(ids);
+    ids.forEach(function (id, i) { if (!(Number(o[id]) > 0)) o[id] = w[i] * 100 / w.reduce(function (a, b) { return a + b; }, 0); });
+    o[inp.dataset.share] = Math.min(100, Math.max(1, Number(inp.value) || 1)); write(SH, JSON.stringify(o)); render();
+  });
   $("#czMods").addEventListener("click", function (e) {
+    var sh = e.target.closest("[data-sh]");
+    if (sh) { var ids = picked(), o = shareMap(); ids.forEach(function (id, i) { o[id] = sh.dataset.sh === "even" ? 1 : (i === 0 ? 80 : 20 / (ids.length - 1)); }); write(SH, JSON.stringify(o)); render(); return; }
     var b = e.target.closest(".cz-mod"); if (!b) return;
     var ids = picked(), id = b.dataset.id;
     if (mode() === "single") ids = [id];

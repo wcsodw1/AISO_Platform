@@ -364,9 +364,9 @@
     const all = [GEMMA26].concat(VIS_MODELS, MODELS.filter(m => m.id !== "custom"));
     return USE_ORDER.map(id => all.find(m => m.id === id)).filter(Boolean);
   }
-  /* st = { np, k (context K), ids, kvBits, runtimeGB, headroomPct }: NP split equally, one budget per model */
+  /* st = { np, k (context K), ids, kvBits, runtimeGB, headroomPct, shares? {id: weight} from aiso.shares }: NP split by usage share (even by default), one budget per model */
   function useBudgets(st) {
-    const ms = useModels(), ids = st.ids.filter(id => ms.some(m => m.id === id)), shares = splitConcurrency(st.np, ids.map(() => 1));
+    const ms = useModels(), ids = st.ids.filter(id => ms.some(m => m.id === id)), sh = st.shares || {}, shares = splitConcurrency(st.np, ids.map(id => Number(sh[id]) > 0 ? Number(sh[id]) : 1));
     return ids.map((id, i) => {
       const m = ms.find(x => x.id === id), c = Math.max(1, shares[i]);
       const b = modelBudget(m, { quant: USE_DEF.quant, context: st.k * 1024, concurrent: c, kvBits: st.kvBits || 16, runtimeGB: st.runtimeGB, headroomPct: st.headroomPct });
