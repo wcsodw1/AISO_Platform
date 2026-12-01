@@ -357,24 +357,39 @@
   const GEMMA26 = { id: "gemma4-26b", name: "Gemma 4 26B A4B（MoE）", params: 26.54, quants: ["q8", "q4km"],
     files: { q4km: { bytes: 17035039872, repo: "bartowski/google_gemma-4-26B-A4B-it-GGUF", file: "google_gemma-4-26B-A4B-it-Q4_K_M" }, q8: { bytes: 26859861120, repo: "bartowski/google_gemma-4-26B-A4B-it-GGUF", file: "google_gemma-4-26B-A4B-it-Q8_0" } },
     groups: [{ layers: 25, kvHeads: 8, headDim: 256, window: 1024 }, { layers: 5, kvHeads: 2, headDim: 512 }], stateMB: 0 };
-  /* only models tested on the platform (David 2026-12-01: 「請放有測試過的 model 即可」): Gemma 4 26B / 31B (PRO6000 llama.cpp Q4_K_M),
-     gpt-oss-20B (PRO6000 aiDAPTIV 3.05, GB10, AISO1), gpt-oss-120B and Llama 3.3 70B (PRO6000 aiDAPTIV 3.03 vLLM). Untested presets stay in MODELS for the Advanced calculator. */
-  const USE_ORDER = ["gemma4-26b", "gemma4-31b", "gptoss-20b", "gptoss-120b", "llama33-70b"];
+  /* Use model list (David 2026-12-01): VIS (世界先進) set first - Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B - then the other models tested on PRO6000.
+     Every Use model has REAL Q4_K_M and Q8_0 GGUF file sizes (Hugging Face tree API, read 2026-12-01): weights are never estimated here.
+     Laguna / Nemotron architecture: poolside/Laguna-XS-2.1 config.json (layer_types) and the GGUF header of the file on PRO6000. */
+  const HF = (repo, file, bytes) => ({ repo, file, bytes });
+  const LAGUNA = { id: "laguna-xs-21", name: "Laguna XS 2.1（MoE）", params: 33, quants: ["q8", "q4km"],
+    files: { q4km: HF("poolside/Laguna-XS-2.1-GGUF", "Laguna-XS-2.1-Q4_K_M", 20274300032), q8: HF("bartowski/Laguna-XS-2.1-GGUF", "Laguna-XS-2.1-Q8_0", 35597116800) },
+    groups: [{ layers: 10, kvHeads: 8, headDim: 128 }, { layers: 30, kvHeads: 8, headDim: 128, window: 512 }], stateMB: 0 };      // 40 layers: every 4th full attention, the rest sliding window 512
+  const NEMOTRON = { id: "nemotron-35-30b", name: "Nemotron 3.5 Lightning 30B A3B（MoE）", params: 31.6, quants: ["q8", "q4km"],
+    files: { q4km: HF("unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF", "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_M", 25266255936), q8: HF("unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF", "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q8_0", 35004643392) },
+    groups: [{ layers: 7, kvHeads: 2, headDim: 128 }], stateMB: 48 };      // hybrid: 7 attention layers + 23 Mamba layers (fixed state ~2.07 MiB each per request, f32)
+  const USE_FILES = {
+    "gptoss-20b": { q4km: HF("bartowski/openai_gpt-oss-20b-GGUF", "openai_gpt-oss-20b-Q4_K_M", 11673418816), q8: HF("bartowski/openai_gpt-oss-20b-GGUF", "openai_gpt-oss-20b-Q8_0", 12109566016) },
+    "gptoss-120b": { q4km: HF("bartowski/openai_gpt-oss-120b-GGUF", "openai_gpt-oss-120b-Q4_K_M (2 parts)", 62841713344), q8: HF("bartowski/openai_gpt-oss-120b-GGUF", "openai_gpt-oss-120b-Q8_0 (2 parts)", 63387346368) },
+    "llama33-70b": { q4km: HF("bartowski/Llama-3.3-70B-Instruct-GGUF", "Llama-3.3-70B-Instruct-Q4_K_M", 42520398816), q8: HF("bartowski/Llama-3.3-70B-Instruct-GGUF", "Llama-3.3-70B-Instruct-Q8_0 (2 parts)", 74975055008) }
+  };
+  const USE_ORDER = ["gemma4-26b", "qwen36-35b", "qwen38-27b", "gemma4-31b", "laguna-xs-21", "nemotron-35-30b", "gptoss-20b", "gptoss-120b", "llama33-70b"];
+  const USE_VIS = ["gemma4-26b", "qwen36-35b", "qwen38-27b"];      // default example: 世界先進 (VIS)
+  const USE_QUANTS = [["q4km", "Q4_K_M", "Q4"], ["q8", "Q8_0", "Q8"]];
   /* defaults; Memory Budget "Settings" may change runtime / headroom / usable / KV precision (browser storage aiso.mb.*), weights stay Q4_K_M (baseline policy) */
   const USE_DEF = { peak: 10, runtimeGB: 5, headroomPct: 15, usable: 90, kvBits: 16, quant: "q4km" };
   function useModels() {
-    const all = [GEMMA26].concat(VIS_MODELS, MODELS.filter(m => m.id !== "custom"));
-    return USE_ORDER.map(id => all.find(m => m.id === id)).filter(Boolean);
+    const all = [GEMMA26, LAGUNA, NEMOTRON].concat(VIS_MODELS, MODELS.filter(m => m.id !== "custom"));
+    return USE_ORDER.map(id => all.find(m => m.id === id)).filter(Boolean).map(m => USE_FILES[m.id] ? Object.assign({}, m, { files: Object.assign({}, m.files, USE_FILES[m.id]) }) : m);
   }
   /* st = { np, k (context K), ids, kvBits, runtimeGB, headroomPct, shares? {id: weight} from aiso.shares }: NP split by usage share (even by default), one budget per model */
   function useBudgets(st) {
     const ms = useModels(), ids = st.ids.filter(id => ms.some(m => m.id === id)), sh = st.shares || {}, shares = splitConcurrency(st.np, ids.map(id => Number(sh[id]) > 0 ? Number(sh[id]) : 1));
     return ids.map((id, i) => {
       const m = ms.find(x => x.id === id), c = Math.max(1, shares[i]);
-      const b = modelBudget(m, { quant: USE_DEF.quant, context: st.k * 1024, concurrent: c, kvBits: st.kvBits || 16, runtimeGB: st.runtimeGB, headroomPct: st.headroomPct });
+      const b = modelBudget(m, { quant: st.quant === "q8" ? "q8" : USE_DEF.quant, context: st.k * 1024, concurrent: c, kvBits: st.kvBits || 16, runtimeGB: st.runtimeGB, headroomPct: st.headroomPct });
       return { m, np: c, b, name: m.name.replace(/（.*?）/g, ""), total: b.total };
     });
   }
 
-  return { VENDORS, refRowsHtml, focusRefRow, syncRef, physical, resEn, pickPanelHtml, tip, tabHtml, parseConfig, sci, calcBoxHtml, legendFor, MODELS, GPUS, num, weightsGB, kvBytesPerToken, kvGB, concurrentFromUsers, budget, sizeFor, pow2Up, memText, formula, gpuFormula, options, variants, kvPerRequestGB, QUANTS, VIS_MODELS, weightsOf, mtpOf, modelBudget, splitConcurrency, place, USE_SCN: SCN, GEMMA26, USE_ORDER, USE_DEF, useModels, useBudgets };
+  return { VENDORS, refRowsHtml, focusRefRow, syncRef, physical, resEn, pickPanelHtml, tip, tabHtml, parseConfig, sci, calcBoxHtml, legendFor, MODELS, GPUS, num, weightsGB, kvBytesPerToken, kvGB, concurrentFromUsers, budget, sizeFor, pow2Up, memText, formula, gpuFormula, options, variants, kvPerRequestGB, QUANTS, VIS_MODELS, weightsOf, mtpOf, modelBudget, splitConcurrency, place, USE_SCN: SCN, GEMMA26, USE_ORDER, USE_DEF, USE_VIS, USE_QUANTS, useModels, useBudgets };
 });

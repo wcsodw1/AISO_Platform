@@ -55,15 +55,17 @@
   /* runtime / headroom / usable / KV precision: Memory Budget "Settings" (aiso.mb.*), defaults otherwise */
   var mbNum = function (k, d, lo, hi) { var r = null; try { r = localStorage.getItem("aiso.mb." + k); } catch (e) {} var v = Number(r); return r !== null && r !== "" && isFinite(v) && v >= lo && v <= hi ? v : d; };
   var D0 = C.USE_DEF, DEF_PEAK = D0.peak, RUNTIME = mbNum("runtime", D0.runtimeGB, 0, 100), HEAD = mbNum("headroom", D0.headroomPct, 0, 100), USABLE = mbNum("usable", D0.usable, 50, 100), KVB = mbNum("kvBits", D0.kvBits, 8, 16), QUANT = D0.quant;
+  var Q = "aiso.quant"; try { if (localStorage.getItem(Q) === "q8") QUANT = "q8"; } catch (e) {}
+  var qLabel = function () { return QUANT === "q8" ? "Q8_0" : "Q4_K_M"; };
   /* scenario -> context per request (upper end of the typical input range) */
   var SCN = C.USE_SCN, GEMMA26 = C.GEMMA26;
   var ORDER = C.USE_ORDER;
   var ALL = [GEMMA26].concat(C.VIS_MODELS, C.MODELS.filter(function (m) { return m.id !== "custom"; }));
   /* measured speed: RTX PRO 6000, ONE GPU, llama.cpp, Q4_K_M baseline (KV f16), NP 1/2/4/5, input 4K/8K/16K, output 1K, median of 3 */
-  var MEAS_FILE = "data/benchmark-pro6000/AISO_PRO6000_llamacpp_Q4KM_20261123.json", MEAS_ID = { "gemma4-26b": "gemma26", "gemma4-31b": "gemma31" };
+  var MEAS_FILE = "data/benchmark-pro6000/AISO_PRO6000_llamacpp_Q4KM_20261123.json", MEAS_ID = { "gemma4-26b": "gemma26", "gemma4-31b": "gemma31", "laguna-xs-21": "laguna", "nemotron-35-30b": "nemotron" };
   var GPU_PER = 8;
   var COLORS = ["#d9cb8f", "#4fd1b0", "#8ab4ff", "#e79a9a", "#b79ae7", "#9ad6e7", "#e7c19a", "#a7e79a"];
-  var MODELS = ORDER.map(function (id) { for (var i = 0; i < ALL.length; i++) if (ALL[i].id === id) return ALL[i]; return null; }).filter(Boolean);
+  var MODELS = C.useModels();      /* VIS first, then the PRO6000-tested models; real Q4_K_M / Q8_0 file sizes */
   var nameOf = function (m) { return m.name.replace(/（.*?）/g, ""); };
   var moe = function (m) { return /MoE|A\d+B/.test(m.name); };
 
@@ -73,10 +75,10 @@
   function peak() { var p = Number(pk.value); return p > 0 && p <= 100 ? p : DEF_PEAK; }
   function np() { var n = Number(pe.value); return n >= 1 ? Math.max(1, Math.ceil(n * peak() / 100)) : 0; }
   function scn() { var id = read(S) || "typ"; for (var i = 0; i < SCN.length; i++) if (SCN[i].id === id) return SCN[i]; return SCN[2]; }
-  function mode() { return read(MM) === "multi" ? "multi" : "single"; }
+  function mode() { return read(MM) === "single" ? "single" : "multi"; }      /* default: multiple models (VIS example) */
   function picked() {
     var ids; try { ids = JSON.parse(read(M) || "null"); } catch (e) { ids = null; }
-    if (!Array.isArray(ids) || !ids.length) ids = ["gemma4-26b"];
+    if (!Array.isArray(ids) || !ids.length) ids = C.USE_VIS.slice();      /* default example: 世界先進 (VIS) */
     ids = ids.filter(function (id) { return MODELS.some(function (m) { return m.id === id; }); });
     if (mode() === "single") ids = ids.slice(0, 1);
     return ids.length ? ids : ["gemma4-26b"];
@@ -94,9 +96,10 @@
   function drawMods() {
     var ids = picked(), multi = mode() === "multi";
     $$("#czMode button").forEach(function (b) { var on = b.dataset.m === mode(); b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+    $$("#czQuant button").forEach(function (b) { var on = b.dataset.q === QUANT; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
     var card = function (m) {
       var on = ids.indexOf(m.id) >= 0, real = !!(m.files && m.files[QUANT]);
-      return '<button type="button" role="' + (multi ? "checkbox" : "radio") + '" aria-checked="' + on + '" class="cz-mod' + (on ? " on" : "") + '" data-id="' + m.id + '" title="' + (real ? "Q4_K_M real file size 實際檔案大小" : "Q4_K_M estimated from parameters 依參數估算") + '"><i aria-hidden="true">' + (on ? (multi ? "✓" : "●") : "") + "</i><b>" + nameOf(m) + "</b><span>" + f1(m.params, 0) + "B" + (moe(m) ? " · MoE" : "") + "</span>" + (MEAS_ID[m.id] ? '<span class="cz-meas">Speed measured<small class="zhs">有實測速度</small></span>' : "") + "</button>";
+      return '<button type="button" role="' + (multi ? "checkbox" : "radio") + '" aria-checked="' + on + '" class="cz-mod' + (on ? " on" : "") + '" data-id="' + m.id + '" title="' + (real ? qLabel() + " file " + (m.files && m.files[QUANT] ? m.files[QUANT].repo : "") + " · 實際檔案大小" : qLabel() + " estimated from parameters 依參數估算") + '"><i aria-hidden="true">' + (on ? (multi ? "✓" : "●") : "") + "</i><b>" + nameOf(m) + "</b><span>" + f1(m.params, 0) + "B" + (moe(m) ? " · MoE" : "") + '</span><span class="cz-gb">' + f1(C.weightsOf(m, QUANT).gb) + " GB<small>" + qLabel() + "</small></span>" + (MEAS_ID[m.id] ? '<span class="cz-meas">Speed measured<small class="zhs">有實測速度</small></span>' : "") + "</button>";
     };
     var head = MODELS.slice(0, 5), rest = MODELS.slice(5);
     var restOn = rest.some(function (m) { return ids.indexOf(m.id) >= 0; });
@@ -128,7 +131,7 @@
   function drawMem(list) {
     if (!np()) { $("#czMem").innerHTML = '<p class="cz-wait">Enter the number of people in 1a<small class="zhs">請先在 1a 輸入人數</small></p>'; return; }
     var sum = list.reduce(function (a, x) { return a + x.total; }, 0);
-    $("#czMem").innerHTML = '<p class="cz-total"><span>Total<small class="zhs">總計</small></span><b>' + f1(sum, 0) + " GB</b><em>NP " + np() + " · " + scn().k + "K · Q4_K_M</em></p>" +
+    $("#czMem").innerHTML = '<p class="cz-total"><span>Total<small class="zhs">總計</small></span><b>' + f1(sum, 0) + " GB</b><em>NP " + np() + " · " + scn().k + "K · " + qLabel() + "</em></p>" +
       '<div class="cz-mtab" role="table"><div class="cz-mr cz-mh" role="row"><span>Model<small class="zhs">模型</small></span><span>NP</span><span>Weights<small class="zhs">權重</small></span><span>KV cache</span><span>Subtotal<small class="zhs">小計</small></span></div>' +
       list.map(function (x) { return '<div class="cz-mr" role="row"><span>' + x.name + "</span><span>" + x.np + "</span><span>" + f1(x.b.weights) + " GB</span><span>" + f1(x.b.kv) + " GB</span><span><b>" + f1(x.total) + " GB</b></span></div>"; }).join("") + "</div>";
   }
@@ -262,7 +265,7 @@
   var NOTES = '<div class="cz-notes" tabindex="0"><span class="cz-nb">Notes<small class="zhs">備註</small></span><div class="cz-nf"><ul>' +
     "<li>At once: " + DEF_PEAK + "% when not given<small class=\"zhs\">未填時同時比例 " + DEF_PEAK + "%</small></li>" +
     "<li>Every request keeps 20 tok/s or more<small class=\"zhs\">每個請求至少 20 tok/s</small></li>" +
-    "<li>Weights Q4_K_M; memory and machines use the long end of the scenario, the short end is shown beside it<small class=\"zhs\">記憶體與台數以情境上限估算，短問題另外列出</small></li>" +
+    "<li>Weights " + qLabel() + (QUANT === "q8" ? " (speed measured at Q4_K_M; Q8_0 is slower)" : "") + "; memory and machines use the long end of the scenario, the short end is shown beside it<small class=\"zhs\">記憶體與台數以情境上限估算，短問題另外列出</small></li>" +
     "<li>Runtime " + RUNTIME + " GB per model, headroom " + HEAD + "%, " + USABLE + "% of each GPU usable<small class=\"zhs\">執行開銷、餘裕、每張可用比例</small></li>" +
     "<li>One model per GPU (no shared bandwidth); users split by the usage share in 1c, even by default<small class=\"zhs\">一張卡一個模型；使用者依 1c 的使用比例分配，預設平均</small></li>" +
     "<li>LiteLLM routes requests across GPUs and machines<small class=\"zhs\">LiteLLM 分流到各卡、各台</small></li>" +
@@ -343,6 +346,7 @@
   SRC.forEach(function (src) { fetch(src.file).then(function (r) { return r.json(); }).then(function (d) { src.rows = src.pick(d); render(); }).catch(function () {}); });
 
   $("#czScn").addEventListener("click", function (e) { var b = e.target.closest(".cz-sc"); if (!b) return; write(S, b.dataset.id); render(); });
+  $("#czQuant").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; QUANT = b.dataset.q === "q8" ? "q8" : "q4km"; write(Q, QUANT); render(); });
   $("#czMode").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; write(MM, b.dataset.m); write(M, JSON.stringify(picked())); render(); });
   $("#czMods").addEventListener("change", function (e) {
     var inp = e.target.closest("[data-share]"); if (!inp) return;
