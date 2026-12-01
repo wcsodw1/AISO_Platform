@@ -242,3 +242,5 @@
 .cz .cz-tip:hover>i,.cz .cz-tip:focus>i{display:block}
 .cz .cz-router{display:block;padding:8px 14px}
 .cz .cz-router b{font-size:18px}
+.cz .cz-q8{margin:0 0 12px;padding:10px 14px;border-left:4px solid #e0a040;background:rgba(224,160,64,.08);font-size:17px;color:#e0a040}
+.cz .cz-q8 small{display:block}

@@ -196,6 +196,8 @@
       /* no speed data yet: borrow the closest measured model (same kind, similar size) and say so; bigger models stay memory only */
       var sp = speedOf(x.m.id, kk), est = null;
       if (!sp && x.m.params <= 40) { est = moe(x.m) ? "gemma4-26b" : "gemma4-31b"; sp = speedOf(est, kk); if (sp) sp.est = est; }
+      /* David 2026-12-01: Q8_0 speed comes later - until then show it as not measured, never silently as Q4_K_M */
+      if (sp && QUANT === "q8") sp = Object.assign({}, sp, { q8: true });
       var k = 1; while (bud(1) > k * CAP && k < 64) k *= 2;              /* GPUs one copy needs (tensor parallel when the weights do not fit one GPU) */
       if (sp && !sp.est && sp.gpus > k) k = sp.gpus;                     /* measured on 4 GPUs -> one copy = 4 GPUs */
       var memNp = 1; while (memNp < 512 && bud(memNp + 1) <= k * CAP) memNp++; /* requests whose KV still fits one copy */
@@ -222,6 +224,7 @@
   function slots(pl) { var out = []; pl.rows.forEach(function (r) { for (var g = 0; g < r.gpus; g++) out.push({ r: r, head: g % r.k === 0 }); }); return out; }
   function whyText(r) {
     var sp = r.sp;
+    if (sp && sp.q8) return "Q8_0 speed not measured yet (待補); shown with " + whyText({ sp: Object.assign({}, sp, { q8: false }), memNp: r.memNp });
     if (!sp) return "memory only: KV for " + r.memNp + " requests fits; speed not measured yet";
     if (sp.est) return "estimated like " + nameOf(MODELS.filter(function (q) { return q.id === sp.est; })[0] || { name: sp.est }) + " (" + sp.np + (sp.plus ? "+" : "") + " requests at " + sp.len / 1024 + "K); its own test is pending";
     if (sp.slow) return "below 20 tok/s even with one request (" + f1(sp.tps) + " tok/s, " + sp.src + ")";
@@ -239,6 +242,7 @@
       (pl.alt ? "<i>Questions vary in length: long (" + TESTED_LEN(scn().k) / 1024 + "K) " + pl.setPeople + " people per machine · " + pl.machines + " 台; short (" + pl.alt.k + "K) " + pl.alt.people + " people · " + pl.alt.machines + " 台. Sized for long questions.<small>問題有長有短：以長問題估算，比較保險。</small></i></span>" : "") + " · " + pl.gpus + " GPUs" + '<small class="zhs">張</small></p>';
     /* David 2026-12-01: key numbers only; the long / short range and the LiteLLM routing are one hover away */
     html += '<p class="cz-router"><span class="cz-tip" tabindex="0"><b>LiteLLM</b> routing<small class="zhs">分流</small><i>Routes each request to the least busy GPU of its model; all full → waits or goes to the next machine.<small>送到該模型最空的卡；都滿了就排隊或轉下一台。</small></i></span></p>';
+    if (QUANT === "q8") html += '<p class="cz-q8">⚠ Q8_0 speed not measured yet: these numbers use Q4_K_M speed, Q8_0 will be slower<small class="zhs">Q8_0 速度尚未實測（待補），暫用 Q4_K_M 速度，實際會更慢</small></p>';
     for (var mm = 0; mm < pl.setMachines; mm++) {
       html += '<div class="cz-box">' + (pl.setMachines > 1 ? '<p class="cz-boxh">Machine ' + (mm + 1) + '<small class="zhs">第 ' + (mm + 1) + " 台</small></p>" : '<p class="cz-boxh">One RTX PRO 6000 8-GPU machine<small class="zhs">一台 8 卡機</small></p>') + '<div class="cz-slots">';
       for (var g = 0; g < GPU_PER; g++) {
@@ -257,7 +261,7 @@
       var sp = r.sp, why = whyText(r);
       return '<div class="cz-why" style="--mc:' + r.color + '"><p class="cz-wn"><i></i>' + r.x.name + "</p>" +
         '<p class="cz-wl"><b>' + r.gpus + " GPU" + (r.gpus > 1 ? "s" : "") + "</b> × <b>" + r.cap + (sp && sp.plus ? "+" : "") + "</b> at once" + (r.k > 1 ? " (one copy = " + r.k + " GPUs)" : "") + " = <b>" + r.hold + '</b><small class="zhs">張 × 每張同時 = 合計</small></p>' +
-        '<p class="cz-wf' + (sp && !sp.est && !sp.lowEst ? "" : " warn") + '">' + (sp && !sp.est && !sp.lowEst ? "" : "⚠ ") + why + "</p></div>";
+        '<p class="cz-wf' + (sp && !sp.est && !sp.lowEst && !sp.q8 ? "" : " warn") + '">' + (sp && !sp.est && !sp.lowEst && !sp.q8 ? "" : "⚠ ") + why + "</p></div>";
     }).join("") +
       '<p class="cz-fine">Machine full = its weakest model is full (users are split by the usage share). Speed: RTX PRO 6000 runs on the platform (llama.cpp Q4_K_M up to NP 5; vLLM up to NP 30 on one GPU, NP 32-100 on 4 GPUs); each model names its source, "+" means it may hold more.<small class="zhs">依使用比例，最先滿的模型滿了，這台就滿了；速度依 PRO6000 實測（llama.cpp 與 vLLM，各模型標出來源）；「+」表示可能撐更多。</small></p>';
   }
@@ -285,12 +289,12 @@
     var h = NOTES + '<p class="cz-dh">Result<small class="zhs">結果</small></p>';
     if (!np()) { d.innerHTML = h + MSG; return; }
     var s = scn(), sum = list.reduce(function (a, x) { return a + x.total; }, 0);
-    var miss = pl.rows.filter(function (r) { return !r.sp || r.sp.est || r.sp.lowEst; }).length;
+    var miss = pl.rows.filter(function (r) { return !r.sp || r.sp.est || r.sp.lowEst || r.sp.q8; }).length;
     h += '<div class="cz-dsel"><b>' + pe.value + " people<small class=\"zhs\">人</small></b><b>NP " + np() + "</b><b>" + s.en + " " + s.k + "K</b><b>" + list.length + " model" + (list.length > 1 ? "s" : "") + '<small class="zhs">模型</small></b></div>';
     h += '<div class="cz-dm"><span>Memory<small class="zhs">記憶體</small></span><b>' + f1(sum, 0) + " GB</b></div>";
     h += '<div class="cz-dr best"><span>One RTX PRO 6000 8-GPU machine<small class="zhs">一台 8 卡機</small></span>' + miniStrip(pl) +
       '<p class="cz-dlh"><span>Model<small class="zhs">模型</small></span><span>GPUs × at once each<small class="zhs">張 × 每張同時</small></span></p>' +
-      pl.rows.map(function (r) { return '<p class="cz-dline" style="--mc:' + r.color + '"' + (r.sp && !r.sp.est && !r.sp.lowEst ? "" : ' title="Not measured yet: estimated 尚未實測，估計值"') + '><i></i>' + short(r.x.name) + "<b>" + r.gpus + " × " + r.cap + (r.sp && r.sp.plus ? "+" : "") + " = " + r.hold + (r.sp && !r.sp.est && !r.sp.lowEst ? "" : " ⚠") + "</b></p>"; }).join("") +
+      pl.rows.map(function (r) { return '<p class="cz-dline" style="--mc:' + r.color + '"' + (r.sp && !r.sp.est && !r.sp.lowEst && !r.sp.q8 ? "" : ' title="Not measured yet: estimated 尚未實測，估計值"') + '><i></i>' + short(r.x.name) + "<b>" + r.gpus + " × " + r.cap + (r.sp && r.sp.plus ? "+" : "") + " = " + r.hold + (r.sp && !r.sp.est && !r.sp.lowEst && !r.sp.q8 ? "" : " ⚠") + "</b></p>"; }).join("") +
       '<p class="cz-dcap">Holds <b>' + pl.setConc + "</b> at once ≈ <b>" + pl.setPeople + '</b> people<small class="zhs">同時 ' + pl.setConc + "，約 " + pl.setPeople + " 人</small></p>" +
       '<em><strong>' + pl.machines + "</strong> machine" + (pl.machines > 1 ? "s" : "") + '<small class="zhs">台</small> for ' + pe.value + " people</em>" +
       (pl.alt ? '<p class="cz-dalt">Short questions (' + pl.alt.k + 'K): ' + pl.alt.machines + ' 台<small class="zhs">問題短時 ' + pl.alt.machines + ' 台</small></p>' : "") +
@@ -319,7 +323,7 @@
       var w = C.weightsOf(r.x.m, QUANT).gb, kv = C.kvPerRequestGB(r.x.m, avgK * 1024, KVB);
       bwNeed += copies * (w + per * kv) * TPS / 1000;  /* TB/s for all copies of this model */
       var memAvg = C.modelBudget(r.x.m, { quant: QUANT, context: avgK * 1024, concurrent: per, kvBits: KVB, runtimeGB: RUNTIME, headroomPct: HEAD }).total;
-      var memOk = PRO.vram * r.k >= memAvg * MARGIN30, sp = r.sp, est = !sp || sp.est || sp.lowEst;
+      var memOk = PRO.vram * r.k >= memAvg * MARGIN30, sp = r.sp, est = !sp || sp.est || sp.lowEst || sp.q8;
       var spOk = sp && !sp.slow && per <= sp.np;
       return { r: r, per: per, memAvg: memAvg, memOk: memOk, spOk: spOk, est: est };
     });
