@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="benchmark.css?v=family-31">
   <link rel="stylesheet" href="gptoss-v2.css?v=60">
   <link rel="stylesheet" href="tesla.css?v=58m">
-  <link rel="stylesheet" href="customize.css?v=7">
+  <link rel="stylesheet" href="customize.css?v=8">
 </head>
 <body>
   <header class="site-header">
@@ -32,17 +32,19 @@
       <p class="v2-sub">From your needs to a machine list.<span class="zh-i">從您的需求到設備清單</span></p>
     </section>
     <nav class="cz-toc" id="czToc" aria-label="Steps"><a href="#start" data-t="start"><i>0</i>Questionnaire 問卷</a><a href="#use" data-t="use"><i>1</i>Use 使用</a><a href="#memory" data-t="memory"><i>2</i>Memory 記憶體</a><a href="#machines" data-t="machines"><i>3</i>Machines 機台</a></nav>
+    <div class="cz-grid"><div class="cz-left">
     <section class="cz-sec s0" id="start" data-s="start"><header class="cz-sech"><p class="cz-stp"><i>0</i><span>Requirements questionnaire<small class="zhs">需求問卷</small></span></p><p class="cz-key">Start here: ask the customer first; the head count fills step 1.<small class="zhs">從這裡開始：先請客戶填問卷，人數會帶入第 1 步。</small></p></header><a class="cz-go cz-open cz-start" href="questionnaire.html">Open the questionnaire<small class="zhs">開啟問卷</small> →</a></section>
     <section class="cz-sec s1" id="use" data-s="use"><header class="cz-sech"><p class="cz-stp"><i>1</i><span>Use<small class="zhs">使用</small></span></p></header>
       <div class="cz-q"><p class="cz-ql"><b>a</b>People<small class="zhs">人數</small></p><div class="cz-form"><label for="czPeople" aria-label="People"><input id="czPeople" type="number" min="1" max="10000" inputmode="numeric" placeholder="e.g. 500"></label><label for="czPeak" title="Share of people sending a request at the same moment. Default 10% 預設 10%"><span>At once<small class="zhs">同時 %</small></span><input id="czPeak" type="number" min="1" max="100" inputmode="numeric" placeholder="10"></label><p class="cz-out" id="czOut">—</p></div></div>
       <div class="cz-q"><p class="cz-ql"><b>b</b>Scenario<small class="zhs">情境</small></p><div class="cz-scn" id="czScn" role="radiogroup" aria-label="Scenario"></div></div>
       <div class="cz-q"><p class="cz-ql"><b>c</b>Model<small class="zhs">模型</small></p><div class="cz-seg" id="czMode" role="tablist"><button type="button" data-m="single" class="on">Single model<small class="zhs">單一模型</small></button><button type="button" data-m="multi">Multiple models<small class="zhs">多模型</small></button></div><div class="cz-mods" id="czMods"></div></div>
     </section>
+    </div><aside class="cz-dash" id="czDash" aria-label="Result" aria-live="polite"></aside></div>
     <section class="cz-sec s2" id="memory" data-s="memory"><header class="cz-sech"><p class="cz-stp"><i>2</i><span>Memory budget<small class="zhs">記憶體預算</small></span></p><p class="cz-key">From step 1: weights + KV cache + runtime, plus 15% headroom.<small class="zhs">依第 1 步計算：權重＋KV cache＋執行開銷，再加 15% 餘裕。</small></p></header><div id="czMem" class="cz-mem"></div><a class="cz-go cz-open" href="sizing.html">Detailed calculation<small class="zhs">詳細計算</small> →</a></section>
     <section class="cz-sec s3" id="machines" data-s="machines"><header class="cz-sech"><p class="cz-stp"><i>3</i><span>Recommended machines<small class="zhs">推薦機台</small></span></p><p class="cz-key">Fewest GPUs first; models share a GPU when they fit.<small class="zhs">張數最少的排前面；放得下就共用一張 GPU。</small></p></header><div id="czRec" class="cz-rec"></div><a class="cz-go cz-open" href="build-system.html">Measured speed<small class="zhs">實測速度</small> →</a></section>
   </main>
   <script src="sizing-core.js?v=30"></script>
-  <script src="customize.js?v=5"></script>
+  <script src="customize.js?v=6"></script>
   <script src="research-menu.js?v=7" defer></script>
 <script src="ui-min-type.js?v=2" defer></script>
 <script src="update-check.js?v=2" defer></script>

@@ -117,7 +117,7 @@
     });
   }
   function drawMem(list) {
-    if (!np()) { $("#czMem").innerHTML = '<p class="cz-wait">Enter the number of people in A<small class="zhs">請先在 A 輸入人數</small></p>'; return; }
+    if (!np()) { $("#czMem").innerHTML = '<p class="cz-wait">Enter the number of people in 1a<small class="zhs">請先在 1a 輸入人數</small></p>'; return; }
     var sum = list.reduce(function (a, x) { return a + x.total; }, 0);
     $("#czMem").innerHTML = '<p class="cz-total"><span>Total<small class="zhs">總計</small></span><b>' + f1(sum, 0) + " GB</b><em>NP " + np() + " · " + scn().k + "K · Q4_K_M</em></p>" +
       '<div class="cz-mtab" role="table"><div class="cz-mr cz-mh" role="row"><span>Model<small class="zhs">模型</small></span><span>NP</span><span>Weights<small class="zhs">權重</small></span><span>KV cache</span><span>Subtotal<small class="zhs">小計</small></span></div>' +
@@ -125,10 +125,8 @@
   }
   /* 3. machines: every GPU type; models share a GPU when they fit (sizing-core place, pack); fewest GPUs first */
   function drawRec(list) {
-    if (!np()) { $("#czRec").innerHTML = '<p class="cz-wait">Enter the number of people in A<small class="zhs">請先在 A 輸入人數</small></p>'; return; }
-    var items = list.map(function (x) { return { name: x.name, total: x.total }; });
-    var opts = C.GPUS.map(function (g) { var r = C.place(items, g, USABLE, true); return { g: g, gpus: r.gpus, servers: r.servers }; })
-      .sort(function (a, b) { return (a.gpus - b.gpus) || (a.servers - b.servers) || (b.g.vram - a.g.vram); });
+    if (!np()) { $("#czRec").innerHTML = '<p class="cz-wait">Enter the number of people in 1a<small class="zhs">請先在 1a 輸入人數</small></p>'; return; }
+    var opts = machineOpts(list);
     var card = function (o, i) {
       var tip = o.g.name.replace(/（.*?）/g, "") + ": " + o.g.vram + " GB per GPU, " + o.g.perServer + " GPUs per machine" + (o.g.assumed ? ". Spec assumed, confirm 規格為假設" : "");
       return '<div class="cz-rc' + (i === 0 ? " best" : "") + '" title="' + tip + '"><p class="cz-rv">' + o.g.vendor + "</p><b>" + o.g.model + '</b>' + (TESTED[o.g.id] ? '<p class="cz-rt">Tested<small class="zhs">平台實測</small></p>' : "") + '<p class="cz-rn"><strong>' + o.gpus + '</strong> GPU' + (o.gpus > 1 ? "s" : "") + '<small class="zhs">張</small></p><p class="cz-rg">' + o.g.vram + " GB each · " + o.servers + " machine" + (o.servers > 1 ? "s" : "") + '<small class="zhs">台</small></p>' + (i === 0 ? '<p class="cz-rb">Fewest GPUs<small class="zhs">張數最少</small></p>' : "") + "</div>";
@@ -140,12 +138,42 @@
     $("#czRec").innerHTML = '<div class="cz-rgrid">' + head.map(card).join("") + "</div>" +
       (rest.length ? '<div class="cz-mrest" tabindex="0"><p class="cz-more">+' + rest.length + ' More<small class="zhs">更多</small></p><div class="cz-rgrid">' + rest.map(function (o) { return card(o, 9); }).join("") + "</div></div>" : "");
   }
+  function machineOpts(list) {
+    var items = list.map(function (x) { return { name: x.name, total: x.total }; });
+    return C.GPUS.map(function (g) { var r = C.place(items, g, USABLE, true); return { g: g, gpus: r.gpus, servers: r.servers }; })
+      .sort(function (a, b) { return (a.gpus - b.gpus) || (a.servers - b.servers) || (b.g.vram - a.g.vram); });
+  }
+  /* the result panel beside the choices: conclusion first (memory, fewest GPUs, our RTX PRO 6000), assumptions in Notes */
+  var NOTES = '<div class="cz-notes" tabindex="0"><span class="cz-nb">Notes<small class="zhs">備註</small></span><div class="cz-nf"><ul>' +
+    "<li>At once: " + DEF_PEAK + "% when not given<small class=\"zhs\">未填時同時比例 " + DEF_PEAK + "%</small></li>" +
+    "<li>Weights: Q4_K_M<small class=\"zhs\">權重量化</small></li>" +
+    "<li>Context: upper end of the scenario<small class=\"zhs\">取情境上限</small></li>" +
+    "<li>Runtime " + RUNTIME + " GB per model, headroom " + HEAD + "%<small class=\"zhs\">執行開銷與餘裕</small></li>" +
+    "<li>Usable " + USABLE + "% of each GPU<small class=\"zhs\">每張可用比例</small></li>" +
+    "<li>Multiple models: NP split equally, models share a GPU when they fit<small class=\"zhs\">多模型平分 NP，放得下就共用</small></li>" +
+    "<li>Memory only, not speed<small class=\"zhs\">只算記憶體，速度看實測</small></li></ul></div></div>";
+  function line(o, label) {
+    return '<div class="cz-dr' + (label ? "" : " best") + '"><span>' + (label || 'Fewest GPUs<small class="zhs">張數最少</small>') + "</span><b>" + o.g.model + "</b><em><strong>" + o.gpus + "</strong> GPU" + (o.gpus > 1 ? "s" : "") + '<small class="zhs">張</small> · ' + o.servers + " machine" + (o.servers > 1 ? "s" : "") + '<small class="zhs">台</small></em></div>';
+  }
+  function drawDash(list) {
+    var d = $("#czDash"); if (!d) return;
+    var h = NOTES + '<p class="cz-dh">Result<small class="zhs">結果</small></p>';
+    if (!np()) { d.innerHTML = h + '<p class="cz-wait">Enter the number of people in 1a<small class="zhs">請先在 1a 輸入人數</small></p>'; return; }
+    var s = scn(), sum = list.reduce(function (a, x) { return a + x.total; }, 0), opts = machineOpts(list);
+    var ref = opts.filter(function (o) { return o.g.id === "rtxpro6000"; })[0];
+    h += '<div class="cz-dsel"><b>' + pe.value + " people<small class=\"zhs\">人</small></b><b>NP " + np() + "</b><b>" + s.en + " " + s.k + "K</b><b>" + list.length + " model" + (list.length > 1 ? "s" : "") + '<small class="zhs">模型</small></b></div>';
+    h += '<div class="cz-dm"><span>Memory<small class="zhs">記憶體</small></span><b>' + f1(sum, 0) + " GB</b></div>";
+    h += line(opts[0]);
+    if (ref && ref !== opts[0]) h += line(ref, 'Our tested machine<small class="zhs">平台實測機</small>');
+    h += '<a class="cz-dl" href="#memory">Details<small class="zhs">明細</small> ↓</a>';
+    d.innerHTML = h;
+  }
   function render() {
     var n = np();
     out.textContent = n ? pe.value + " × " + peak() + "% = NP " + n : "—";
     drawScn(); drawMods();
     var list = n ? budgets() : [];
-    drawMem(list); drawRec(list);
+    drawMem(list); drawRec(list); drawDash(list);
   }
 
   $("#czScn").addEventListener("click", function (e) { var b = e.target.closest(".cz-sc"); if (!b) return; write(S, b.dataset.id); render(); });
