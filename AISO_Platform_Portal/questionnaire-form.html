@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="AI requirements questionnaire: fill it in online, download your answers and send them back.">
+  <meta name="robots" content="noindex,nofollow">
+  <title>AI Requirements Questionnaire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site-header.css?v=1.28.12">
+  <link rel="stylesheet" href="benchmark.css?v=family-31">
+  <link rel="stylesheet" href="gptoss-v2.css?v=60">
+  <link rel="stylesheet" href="tesla.css?v=58m">
+  <link rel="stylesheet" href="customize-questionnaire.css?v=4">
+</head>
+<body>
+  <main class="v2 st qz qz-customer">
+    <section class="v2-hero">
+      <h1>AI Requirements Questionnaire<small class="zhs">AI 需求問卷</small></h1>
+      <p class="v2-sub">Fill in what you can. 「待確認」is fine.<span class="zh-i">填得出來的先填，不確定可寫「待確認」</span></p>
+    </section>
+    <div class="qz-who">
+      <label for="qzCompany"><span>Company<small class="zhs">公司</small></span><input id="qzCompany" type="text" autocomplete="organization"></label>
+      <label for="qzContact"><span>Contact<small class="zhs">聯絡人</small></span><input id="qzContact" type="text" autocomplete="name"></label>
+    </div>
+    <div class="qz-bar" id="qzBar">
+      <span class="qz-prog" id="qzProg">0 / 33</span>
+      <span class="qz-priv">Saved in this browser only<small class="zhs">只存在本機瀏覽器</small></span>
+      <button type="button" id="qzCsv" class="qz-primary">Download .CSV<small class="zhs">下載</small></button>
+      <button type="button" id="qzJson">Download .JSON<small class="zhs">下載</small></button>
+      <label class="qz-btn" for="qzImport">Import .JSON<small class="zhs">匯入</small><input type="file" id="qzImport" accept="application/json,.json" hidden></label>
+      <button type="button" id="qzClear" class="qz-quiet">Clear<small class="zhs">清除</small></button>
+    </div>
+    <p class="qz-return">When done, download the .CSV and send it back to your TPI contact.<small class="zhs">填完請下載 .CSV，寄回給 TPI 的窗口。</small></p>
+    <p class="qz-msg" id="qzMsg" aria-live="polite" hidden></p>
+    <div id="qzBody" class="qz-body">Loading…</div>
+  </main>
+  <script src="customize-questionnaire.js?v=3"></script>
+  <script src="ui-min-type.js?v=2" defer></script>
+</body>
+</html>
