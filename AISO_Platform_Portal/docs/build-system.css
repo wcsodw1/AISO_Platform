@@ -525,3 +525,7 @@
 /* AISO1 NP5 = overload (no numbers) */
 .bs .bs-spd td.ov{color:#ff8a76;font-size:16px;font-weight:800;line-height:1.2}
 .bs .bs-spd td.ov small{display:block;font-weight:500}
+
+.bs .bs-ppl{display:flex;align-items:center;gap:14px;margin:0 0 14px;font-size:18px;font-weight:600}
+.bs .bs-ppl input{width:120px;padding:8px 12px;font:inherit;font-size:20px;font-weight:700;color:var(--ivory,#f3efe5);background:transparent;border:1px solid var(--gold,#c8b875);border-radius:0}
+.bs .bs-ppl input::placeholder{color:rgba(243,239,229,.4);font-weight:400}

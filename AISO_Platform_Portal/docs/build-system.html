@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="benchmark.css?v=family-31">
   <link rel="stylesheet" href="gptoss-v2.css?v=60">
   <link rel="stylesheet" href="tesla.css?v=58m">
-  <link rel="stylesheet" href="build-system.css?v=38">
+  <link rel="stylesheet" href="build-system.css?v=39">
 </head>
 <body>
   <header class="site-header">
@@ -54,6 +54,7 @@
           <div class="bs-dashbox">
           <div class="bs-setsum" id="bsSetSum"></div>
           <div class="bs-insum" id="bsInSum"></div>
+          <label class="bs-ppl" for="bsPpl"><span>People<small class="zhs">人數</small></span><input id="bsPpl" type="number" inputmode="numeric" min="1" max="2000" step="1" placeholder="e.g. 50" title="How many people will use it? Type your own number."></label>
           <div class="bs-dwrap"><div class="bs-dtable" id="bsShare" role="group" aria-label="Machines needed"></div><div class="bs-spd" id="bsSpdPanel" hidden></div></div>
           <div class="bs-acts"><button type="button" id="bsSpd" class="bs-spdbtn" aria-pressed="false">Speed<small class="zhs">速度</small></button><button type="button" id="bsCalc" class="bs-calcbtn" aria-expanded="false" aria-controls="bsCalcPanel">How it is calculated<small class="zhs">計算邏輯</small></button></div>
           <p class="bs-foot"><input type="checkbox" id="bsHA" hidden><span class="bs-foot2">⚠ TPS &lt; 15 tok/s<small class="zhs">TPS 低於 15 tok/s</small></span></p>
@@ -94,7 +95,7 @@
       <details class="bs-notes"><summary>Not covered yet<small class="zhs">尚未涵蓋</small></summary><ol class="bs-gates" id="bsGates"></ol></details>
     </section>
   </main>
-  <script src="build-system.js?v=42"></script>
+  <script src="build-system.js?v=44"></script>
   <script src="research-menu.js?v=7" defer></script>
 <script src="ui-min-type.js?v=2" defer></script>
 <script src="update-check.js?v=2" defer></script>

@@ -23,7 +23,7 @@
       vram: ["96 GB per GPU", "TPI server: 8 GPUs"], dram: ["—", "not on the platform yet"], ssd: ["—", "not on the platform yet"], backend: ["CUDA", "Blackwell"],
       detail: [["Server models 伺服器型號", "HPE 2-GPU · TPI 8-GPU", "both use RTX PRO 6000"], ["Tested with 測試條件", "vLLM (aiDAPTIV image), without / cold / warm", "not the same protocol as B60 / B70 / AISO1"], ["Frameworks 框架", "vLLM", "llama.cpp: smoke test only"]] },
   ];
-  const state = { machine: "All", arch: "All", moreOpen: false, spd: false, scn: "s8", use: "typ", len: 1, ha: false, set: "Nemotron", data: null, open: {}, why: { machine: "B70", type: "MoE", key: null }, ev: "matrix", mxInput: "8192" };
+  const state = { machine: "All", arch: "All", moreOpen: false, spd: false, scn: "s8", people: 0, use: "typ", len: 1, ha: false, set: "Nemotron", data: null, open: {}, why: { machine: "B70", type: "MoE", key: null }, ev: "matrix", mxInput: "8192" };
   const LABEL = { "4096": "4K", "8192": "8K", "16384": "16K" };
   /* three team sizes; one fixed assumption: 3 of every 10 people ask at the same moment, with a normal 4K prompt (our assumption, not a measurement) */
   const SCALES = [
@@ -31,7 +31,9 @@
     { id: "s8", people: 8, en: "Team", zh: "團隊" },
     { id: "s30", people: 30, en: "Department", zh: "部門" },
   ];
-  const scn = () => SCALES.find(x => x.id === state.scn) || SCALES[1];
+  /* the customer's own head count (typed in the People box) is added as one more column and drives the whole page */
+  const scales = () => state.people ? SCALES.concat([{ id: "cu", people: state.people, en: "Your number", zh: "您的人數" }]).sort((x, y) => x.people - y.people || (x.id === "cu" ? -1 : 1)).filter((x, i, l) => x.id === "cu" || !l.some(y => y.id === "cu" && y.people === x.people)) : SCALES;
+  const scn = () => scales().find(x => x.id === state.scn) || SCALES[1];
   const LENS = ["4096", "8192", "16384"], LENK = () => LENS[state.len], SHARE = 0.3;
   const needFor = n => Math.ceil(n * SHARE);
   const unitsFor = (np, n) => Math.ceil(needFor(n) / np) + (state.ha ? 1 : 0);
@@ -240,8 +242,8 @@
     const ms = ARCH.filter(m => m.measured);
     const warnText = r => r.slow.length === 1 ? "⚠ " + (SHORT[r.slow[0].mod] || r.slow[0].mod) + (r.slow[0].tps != null ? " " + Math.round(r.slow[0].tps) + " tok/s" : "") : "⚠ " + r.slow.length + " slow";
     const cellOf = (m, c) => { const r = bundle(m.id, setModels(), c.people); const lo = (() => { state.raw = true; const x = bundle(m.id, setModels(), c.people).machines; state.raw = false; return x; })(), txt = lo < r.machines ? lo + "–" + r.machines : String(r.machines); return '<td class="bs-dn' + (r.slow.length ? " warn" : "") + (c.id === state.scn ? " on" : "") + '"' + (r.slow.length ? ' title="' + esc(r.slow.map(x => (SHORT[x.mod] || x.mod) + (x.tps != null ? " " + x.tps.toFixed(1) + " tok/s" : "")).join(", ") + " is under 15 tok/s here: more machines will not make it faster") + '"' : "") + " title=\"" + (lo < r.machines ? lo + " = exactly 15 tok/s, " + r.machines + " = with a 7% margin" : "") + "\">" + txt + '<i class="bs-u">台</i>' + (r.slow.length ? '<small class="bs-wm">⚠</small>' : "") + "</td>"; };
-    $("bsShare").innerHTML = '<table class="bs-dtbl"><thead><tr><th>Machines needed<small class="zhs">所需台數</small></th>' + SCALES.map(c => '<th class="' + (c.id === state.scn ? "on" : "") + '"><button type="button" data-k="scn" data-v="' + c.id + '"><b>' + c.people + "</b><small>people 人</small></button></th>").join("") + "</tr></thead><tbody>" +
-      ms.map(m => '<tr><th scope="row">' + (m.photo ? '<img class="bs-dimg" src="' + esc(m.photo) + '" alt="' + esc(m.title) + '" loading="lazy">' : "") + esc(m.name) + "<small>" + esc(m.unit) + "</small></th>" + SCALES.map(c => cellOf(m, c)).join("") + "</tr>").join("") + "</tbody></table>";
+    $("bsShare").innerHTML = '<table class="bs-dtbl"><thead><tr><th>Machines needed<small class="zhs">所需台數</small></th>' + scales().map(c => '<th class="' + (c.id === state.scn ? "on" : "") + '"><button type="button" data-k="scn" data-v="' + c.id + '"><b>' + c.people + "</b><small>people 人</small></button></th>").join("") + "</tr></thead><tbody>" +
+      ms.map(m => '<tr><th scope="row">' + (m.photo ? '<img class="bs-dimg" src="' + esc(m.photo) + '" alt="' + esc(m.title) + '" loading="lazy">' : "") + esc(m.name) + "<small>" + esc(m.unit) + "</small></th>" + scales().map(c => cellOf(m, c)).join("") + "</tr>").join("") + "</tbody></table>";
     $("bsHA").checked = state.ha;
     renderSpd();
   }
@@ -415,6 +417,7 @@
     state[b.dataset.k] = b.dataset.v;
     renderAll();
   });
+  $("bsPpl").addEventListener("input", () => { const n = Math.round(Number($("bsPpl").value)); state.people = n >= 1 && n <= 2000 ? n : 0; state.scn = state.people ? "cu" : "s8"; if (state.data) renderAll(); });
   $("bsHA").addEventListener("change", () => { state.ha = $("bsHA").checked; renderAll(); });
   const pickUse = row => { if (!row || !state.data) return; state.use = row.dataset.use; setLen(curUse().k); };
   const pickSet = row => { if (!row || !state.data) return; state.set = row.dataset.set; if (SETS.some(x => x.more && x.id === state.set)) state.moreOpen = true; state.calcOpen = true; renderAll(); setCalc(true); };
