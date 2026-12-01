@@ -1,0 +1,16 @@
+/* Customize: six-step guide. Steps coloured in the same three colours as Build Your Own System. */
+.cz{--s1:#d9cb8f;--s2:#4fd1b0;--s3:#8ab4ff}
+.cz .cz-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.cz .cz-row{position:relative;display:grid;grid-template-columns:minmax(260px,1.2fr) minmax(160px,1fr) auto;align-items:center;gap:18px;padding:18px 20px;border:1px solid rgba(243,239,229,.14);border-radius:0;background:rgba(8,11,18,.55)}
+.cz .cz-stp{display:flex;align-items:center;gap:14px;margin:0;font-size:24px;font-weight:800;line-height:1.2}
+.cz .cz-stp i{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:#10141c;font-style:normal;font-size:22px}
+.cz .cz-stp small{margin-left:10px}
+.cz .s1 .cz-stp{color:var(--s1)}.cz .s1 .cz-stp i{background:var(--s1)}.cz .s1:hover{border-color:var(--s1)}
+.cz .s2 .cz-stp{color:var(--s2)}.cz .s2 .cz-stp i{background:var(--s2)}.cz .s2:hover{border-color:var(--s2)}
+.cz .s3 .cz-stp{color:var(--s3)}.cz .s3 .cz-stp i{background:var(--s3)}.cz .s3:hover{border-color:var(--s3)}
+.cz .cz-key{margin:0;font-size:18px;color:var(--ivory,#f3efe5)}
+.cz .cz-go{white-space:nowrap;padding:10px 16px;border:1px solid var(--gold,#c8b875);color:var(--ivory,#f3efe5);font-size:18px;font-weight:700;text-decoration:none}
+.cz .cz-go:hover,.cz .cz-go:focus-visible{background:rgba(200,184,117,.14);color:#e8d98a;outline:0}
+.cz .cz-tip{position:absolute;left:20px;right:20px;top:calc(100% - 4px);z-index:5;padding:14px 16px;font-size:16px;line-height:1.5;color:#f3efe5;background:rgba(8,11,18,.97);border:1px solid rgba(200,184,117,.32);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none}
+.cz .cz-row:hover .cz-tip,.cz .cz-row:focus-within .cz-tip{opacity:1;visibility:visible;transform:none}
+@media(max-width:760px){.cz .cz-row{grid-template-columns:1fr}.cz .cz-go{justify-self:start}}
