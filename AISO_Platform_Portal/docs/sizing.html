@@ -14,7 +14,7 @@
   <script src="site-glow.js?v=1.28.0" defer></script>
   <script src="back-nav.js?v=1" defer></script>
   <link rel="stylesheet" href="benchmark.css?v=family-33">
-  <link rel="stylesheet" href="sizing.css?v=57m">
+  <link rel="stylesheet" href="sizing.css?v=58m">
   <link rel="stylesheet" href="tesla.css?v=58m">
   <script src="embed-mode.js?v=2"></script>
 </head>
@@ -28,6 +28,17 @@
   <main>
     <section class="bm-hero"><div><a class="pg-back" href="./"><span aria-hidden="true">←</span> Back to home<span class="bz">返回首頁</span></a><h1>Memory<br><em>Budget</em></h1><p class="v2-sub">How much GPU memory does it need?<span class="zh-i">需要多少 GPU 記憶體才放得下</span> <span class="hint" tabindex="0" role="note">💡<span class="hintbox">先用 Memory Budget 算出「放得下」需要多少 GPU，再用 Throughput 與 HA 決定伺服器台數。結果是容量下限，採購前仍須用實際模型與 workload benchmark 驗證。</span></span></p></div></section>
 
+
+    <section class="report-section szu" id="szUse" aria-live="polite">
+      <header class="szu-h"><h2>From Use<span class="zh">依 Use 計算</span></h2><a class="szu-edit" href="customize.html#use">Change in Use<small class="zhs">到 Use 修改</small> →</a></header>
+      <p class="szu-from" id="szuFrom"></p>
+      <p class="szu-total" id="szuTotal"></p>
+      <div class="szu-tab" id="szuTab" role="table"></div>
+      <div class="szu-set" tabindex="0"><p class="szu-set-h">Settings<small class="zhs">設定</small><span id="szuSetSum"></span></p><div class="szu-set-b" id="szuSet"></div></div>
+      <a class="szu-next" href="customize.html#machines">Next: Recommended machines<small class="zhs">下一步：推薦機台</small> →</a>
+    </section>
+
+    <details class="szu-adv" id="szAdv"><summary>Advanced calculator<small class="zhs">進階計算：自訂模型、config.json、Q4／Q8 組合、各機型張數</small></summary>
     <div class="sz-modes" id="szMode" role="tablist" aria-label="模式"><button type="button" role="tab" class="on" aria-selected="true" data-m="single">Single model<span class="bz">單一模型</span></button><button type="button" role="tab" aria-selected="false" data-m="multi">Multi-model (VIS)<span class="bz">多模型（VIS 情境）</span></button></div>
 
     <p class="sz-top" id="szTop" aria-live="polite"></p>
@@ -192,8 +203,9 @@
       </div>
     </section>
     </div>
+    </details>
   </main>
-  <script src="sizing-core.js?v=30"></script>
+  <script src="sizing-core.js?v=31"></script>
   <script src="sizing.js?v=31"></script>
 <script>
 /* one-line conclusion at the top (PF_UI: point first): mirrors the visible mode's total + recommended configuration.
@@ -211,6 +223,7 @@
 </script>
 
   <script src="sizing-multi.js?v=20"></script>
+<script src="sizing-use.js?v=1"></script>
   <script src="shared-people.js?v=1"></script>
 <script src="research-menu.js?v=7" defer></script>
 <script src="update-check.js?v=2" defer></script>
