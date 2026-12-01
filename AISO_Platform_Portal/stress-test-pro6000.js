@@ -43,10 +43,10 @@ function notes(){
 }
 const num=(v,d=1)=>Number.isFinite(v)?v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}):"—";
 function params(){
- const p=DS.profile,r=(k,v)=>`<div><dt>${k}</dt><dd>${v}</dd></div>`;
+ const p=DS.profile,r=(k,v,c)=>`<div${c?` class="${c}"`:""}><dt>${k}</dt><dd>${v}</dd></div>`;
  $s("pParams").innerHTML=[r("Machine <small class=\"zhs\">機器</small>",esc(p.machine)),r("Framework <small class=\"zhs\">框架</small>","vLLM · runtime unverified"),r("Model <small class=\"zhs\">模型</small>",esc(MODEL)),
   r("Input <small class=\"zhs\">輸入</small>",INPUTS.map(kn).join(" / ")),r("Output <small class=\"zhs\">輸出</small>",(OUT).toLocaleString("en-US")+" tokens"),r("NP <small class=\"zhs\">並發</small>",String(NP)),
-  r("GPUs <small class=\"zhs\">GPU</small>",`${p.gpus_used} used of ${p.gpu_count_system}`),r("Modes <small class=\"zhs\">模式</small>","Without aiDAPTIV · Cold (Run1) · Warm (Run2/3 avg)"),r("Source <small class=\"zhs\">來源</small>",esc(DS.source_file))].join("");
+  r("GPUs <small class=\"zhs\">GPU</small>",`${p.gpus_used} used of ${p.gpu_count_system}`),r("Modes <small class=\"zhs\">模式</small>","Without aiDAPTIV · Cold (Run1) · Warm (Run2/3 avg)"),r("Source <small class=\"zhs\">來源</small>",esc(DS.source_file).split("; ").join("<br>"),"st-src")].join("");
 }
 function table(){
  const f=(o,k,mk,d)=>{const v=o&&o[k]&&o[k][mk];return `<td>${num(k==="ttft_ms"?v/1000:v,d)}</td>`};

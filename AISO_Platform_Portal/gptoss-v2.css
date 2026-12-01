@@ -493,3 +493,5 @@ h1 .zhs,h2 .zhs,h3 .zhs{font-size:17px}
 /* "More 更多" hints stay on one line, Chinese small beside the English */
 .st .on-more,.st .cg-more,.st .wq-more{display:flex;align-items:baseline;gap:8px;white-space:nowrap}.st .cg-more{display:inline-flex}
 .st .on-more small,.st .cg-more small,.st .wq-more small{display:inline;margin:0}
+/* long values wrap inside the page; Source is a grey sub-line (David 2026-12-01) */
+.st-params>div{min-width:0}.st-params dd{overflow-wrap:anywhere}.st-params .st-src dd{font-size:15px;font-weight:500;color:var(--muted);line-height:1.5}
