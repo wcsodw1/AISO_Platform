@@ -299,6 +299,37 @@
     h += '<a class="cz-dl" href="#machines">See the layout<small class="zhs">看配置</small> ↓</a>';
     d.innerHTML = h;
   }
+  /* David 2026-12-01: two conditions under the memory budget, ticked when met.
+     1. the machines' total VRAM and memory bandwidth are at least 30% above what the plan needs
+     2. every GPU (one model each) serves its share of users at the same time at >= 20 tok/s (measured),
+        and its memory at the scenario's AVERAGE input still has >= 30% room */
+  var BW = 1.792, MARGIN30 = 1.3; /* RTX PRO 6000: 1,792 GB/s per GPU (NVIDIA spec) */
+  function drawChecks(list, pl) {
+    var el = $("#czChk"); if (!el) return;
+    if (!pl) { el.innerHTML = ""; return; }
+    var sc = scn(), avgK = ((sc.lo || sc.k) + sc.k) / 2, gpus = pl.machines * GPU_PER, vram = gpus * PRO.vram;
+    var need = list.reduce(function (a, x) { return a + x.total; }, 0);
+    /* bandwidth: every decode step reads the weights plus the KV of every request on the GPU; 20 steps per second */
+    var bwNeed = 0, rows2 = pl.rows.map(function (r) {
+      var copies = r.units * pl.sets, per = Math.max(1, Math.ceil(r.x.np / copies));
+      var w = C.weightsOf(r.x.m, QUANT).gb, kv = C.kvPerRequestGB(r.x.m, avgK * 1024, KVB);
+      bwNeed += copies * (w + per * kv) * TPS / 1000;  /* TB/s for all copies of this model */
+      var memAvg = C.modelBudget(r.x.m, { quant: QUANT, context: avgK * 1024, concurrent: per, kvBits: KVB, runtimeGB: RUNTIME, headroomPct: HEAD }).total;
+      var memOk = PRO.vram * r.k >= memAvg * MARGIN30, sp = r.sp, est = !sp || sp.est || sp.lowEst;
+      var spOk = sp && !sp.slow && per <= sp.np;
+      return { r: r, per: per, memAvg: memAvg, memOk: memOk, spOk: spOk, est: est };
+    });
+    var bwHave = gpus * BW, ok1 = vram >= need * MARGIN30 && bwHave >= bwNeed * MARGIN30;
+    var ok2 = rows2.every(function (z) { return z.memOk && z.spOk; }), est2 = rows2.some(function (z) { return z.est; });
+    var mark = function (ok, est) { return ok ? (est ? '<b class="cz-ck est" title="Passes on an estimate">✓?</b>' : '<b class="cz-ck ok">✓</b>') : '<b class="cz-ck no">✗</b>'; };
+    var h = '<p class="cz-sub">Does it fit?<small class="zhs">是否符合條件</small></p><div class="cz-ctab">';
+    h += '<div class="cz-crow">' + mark(ok1) + '<div><p class="cz-ct">1 · Machine has 30% more than it needs<small class="zhs">整機 VRAM 與頻寬比需求多 30% 以上</small></p>' +
+      '<p class="cz-cv">VRAM ' + pl.machines + " × 8 × 96 GB = <b>" + f1(vram, 0) + " GB</b> vs " + f1(need, 0) + " GB × 1.3 = " + f1(need * MARGIN30, 0) + " GB</p>" +
+      '<p class="cz-cv">Bandwidth ' + gpus + " × " + BW + " TB/s = <b>" + f1(bwHave) + " TB/s</b> vs " + f1(bwNeed) + " TB/s × 1.3 = " + f1(bwNeed * MARGIN30) + ' TB/s<small class="zhs">每秒 20 個 token × 每次讀權重與 KV</small></p></div></div>';
+    h += '<div class="cz-crow">' + mark(ok2, est2) + '<div><p class="cz-ct">2 · Each GPU: its users at once at 20+ tok/s, 30% memory room at the average input (' + avgK + 'K)<small class="zhs">每卡一模型：分到的人同時用仍 > 20 tok/s，情境平均長度下記憶體餘裕 > 30%</small></p><ul class="cz-cl">' +
+      rows2.map(function (z) { return '<li style="--mc:' + z.r.color + '"><i></i>' + short(z.r.x.name) + ": <b>" + z.per + "</b> at once per " + (z.r.k > 1 ? z.r.k + "-GPU copy" : "GPU") + " " + (z.spOk ? "≤" : ">") + " " + (z.r.sp ? z.r.sp.np + (z.r.sp.plus ? "+" : "") : "?") + (z.spOk ? " ✓" : " ✗") + " · memory " + f1(z.memAvg) + " GB × 1.3 " + (z.memOk ? "≤" : ">") + " " + PRO.vram * z.r.k + " GB" + (z.memOk ? " ✓" : " ✗") + (z.est ? " ⚠" : "") + "</li>"; }).join("") + "</ul></div></div></div>";
+    el.innerHTML = h;
+  }
   function render() {
     var n = np();
     out.textContent = n ? pe.value + " × " + peak() + "% = NP " + n : "—";
@@ -306,7 +337,7 @@
     var list = n ? budgets() : [], pl = n ? plan(list) : null, sc = scn();
     /* questions are not all the same length: also size for the short end of the scenario; we recommend the long (safe) end */
     if (pl && sc.lo && TESTED_LEN(sc.lo) !== TESTED_LEN(sc.k)) { var ps = plan(list, sc.lo); pl.alt = { k: TESTED_LEN(sc.lo) / 1024, people: ps.setPeople, machines: ps.machines }; }
-    drawMem(list); drawPlan(pl); drawRec(list); drawDash(list, pl);
+    drawMem(list); drawChecks(list, pl); drawPlan(pl); drawRec(list); drawDash(list, pl);
   }
   /* load every PRO6000 speed source; redraw as each arrives */
   SRC.forEach(function (src) { fetch(src.file).then(function (r) { return r.json(); }).then(function (d) { src.rows = src.pick(d); render(); }).catch(function () {}); });

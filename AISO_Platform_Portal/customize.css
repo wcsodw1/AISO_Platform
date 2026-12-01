@@ -199,3 +199,22 @@
 .cz .cz-shr{display:grid;grid-template-columns:minmax(0,1fr) 90px 20px;align-items:center;gap:10px;margin:6px 0 0;font-size:17px;color:var(--iv)}
 .cz .cz-shr input{width:90px;padding:6px 10px;font:inherit;font-size:18px;font-weight:700;color:var(--iv);background:transparent;border:1px solid var(--gold,#c8b875);border-radius:0}
 .cz .cz-shr b{color:var(--mut)}
+/* v15: two condition rows under the memory budget, ticked when met */
+.cz .cz-chk{margin-left:58px}
+.cz .cz-ctab{border:1px solid var(--ln)}
+.cz .cz-crow{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:14px;border-top:1px solid var(--ln)}
+.cz .cz-crow:first-child{border-top:0}
+.cz .cz-ck{display:grid;place-items:center;width:44px;height:44px;font-size:26px;border:2px solid}
+.cz .cz-ck.ok{color:var(--s2);border-color:var(--s2)}
+.cz .cz-ck.est{color:#e0a040;border-color:#e0a040;font-size:20px}
+.cz .cz-ck.no{color:#e77a7a;border-color:#e77a7a}
+.cz .cz-ct{margin:0 0 6px;font-size:19px;font-weight:800;color:var(--iv)}
+.cz .cz-ct small{display:block;font-weight:500}
+.cz .cz-cv{margin:2px 0 0;font-size:17px;color:var(--mut)}
+.cz .cz-cv b{color:var(--iv)}
+.cz .cz-cv small{display:block}
+.cz .cz-cl{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.cz .cz-cl li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:17px;color:var(--iv)}
+.cz .cz-cl li i{width:12px;height:12px;background:var(--mc)}
+.cz .cz-cl li b{color:var(--mc)}
+@media(max-width:760px){.cz .cz-chk{margin-left:0}.cz .cz-crow{grid-template-columns:48px minmax(0,1fr);padding:10px}}
