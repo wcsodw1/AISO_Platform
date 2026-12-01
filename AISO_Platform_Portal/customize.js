@@ -235,9 +235,10 @@
     if (!pl) { el.innerHTML = MSG; $("#czWhy").innerHTML = ""; return; }
     var per = peak() / 100, sl = slots(pl);
     var html = '<p class="cz-conc">One machine holds <strong>' + pl.setConc + '</strong> at once<small class="zhs">一台同時撐</small> ≈ <strong>' + pl.setPeople + '</strong> people<small class="zhs">人</small></p>' +
-      '<p class="cz-conc2">' + pe.value + " people ÷ " + pl.setPeople + " = <strong>" + pl.machines + "</strong> machine" + (pl.machines > 1 ? "s" : "") + '<small class="zhs">台</small> · ' + pl.gpus + " GPUs" + '<small class="zhs">張</small></p>';
-    if (pl.alt) html += '<p class="cz-range">Questions vary in length<small class="zhs">問題有長有短</small>: long (' + TESTED_LEN(scn().k) / 1024 + 'K) <b>' + pl.setPeople + ' people · ' + pl.machines + ' 台</b>, short (' + pl.alt.k + 'K) <b>' + pl.alt.people + ' people · ' + pl.alt.machines + ' 台</b>. We size for long questions.<small class="zhs">以長問題估算，比較保險</small></p>';
-    html += '<div class="cz-router"><b>LiteLLM</b><span>Routes each request to the least busy GPU of its model; all full → waits or goes to the next machine<small class="zhs">分流：送到該模型最空的卡；都滿了就排隊或轉下一台</small></span></div>';
+      '<p class="cz-conc2">' + pe.value + " people ÷ " + pl.setPeople + " = " + (pl.alt ? '<span class="cz-tip" tabindex="0">' : "") + "<strong>" + pl.machines + "</strong> machine" + (pl.machines > 1 ? "s" : "") + '<small class="zhs">台</small>' +
+      (pl.alt ? "<i>Questions vary in length: long (" + TESTED_LEN(scn().k) / 1024 + "K) " + pl.setPeople + " people per machine · " + pl.machines + " 台; short (" + pl.alt.k + "K) " + pl.alt.people + " people · " + pl.alt.machines + " 台. Sized for long questions.<small>問題有長有短：以長問題估算，比較保險。</small></i></span>" : "") + " · " + pl.gpus + " GPUs" + '<small class="zhs">張</small></p>';
+    /* David 2026-12-01: key numbers only; the long / short range and the LiteLLM routing are one hover away */
+    html += '<p class="cz-router"><span class="cz-tip" tabindex="0"><b>LiteLLM</b> routing<small class="zhs">分流</small><i>Routes each request to the least busy GPU of its model; all full → waits or goes to the next machine.<small>送到該模型最空的卡；都滿了就排隊或轉下一台。</small></i></span></p>';
     for (var mm = 0; mm < pl.setMachines; mm++) {
       html += '<div class="cz-box">' + (pl.setMachines > 1 ? '<p class="cz-boxh">Machine ' + (mm + 1) + '<small class="zhs">第 ' + (mm + 1) + " 台</small></p>" : '<p class="cz-boxh">One RTX PRO 6000 8-GPU machine<small class="zhs">一台 8 卡機</small></p>') + '<div class="cz-slots">';
       for (var g = 0; g < GPU_PER; g++) {

@@ -234,3 +234,11 @@
 .cz-cmpp{font-size:18px;font-weight:800;text-align:right}
 .cz-cmpp.ok{color:#4fd1b0}.cz-cmpp.no{color:#e79a9a}
 @media(max-width:640px){.cz-cmpr{grid-template-columns:1fr 1fr 20px 1fr;}.cz-cmpr>:last-child{grid-column:1/-1;text-align:left}}
+/* key numbers on screen, details one hover away (David 2026-12-01: 「文字太攏長，重點即可，細節滑過去時描述」) */
+.cz .cz-tip{position:relative;display:inline;cursor:help;border-bottom:1px dashed rgba(243,239,229,.45);outline:none}
+.cz .cz-tip small.zhs{display:inline;margin-left:6px}
+.cz .cz-tip>i{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:40;width:min(440px,80vw);padding:12px 14px;background:#15181d;border:1px solid rgba(200,184,117,.6);font-style:normal;font-size:16px;font-weight:500;line-height:1.5;color:var(--iv);text-align:left;white-space:normal}
+.cz .cz-tip>i small{display:block;margin-top:6px;font-size:16px;color:var(--mut)}
+.cz .cz-tip:hover>i,.cz .cz-tip:focus>i{display:block}
+.cz .cz-router{display:block;padding:8px 14px}
+.cz .cz-router b{font-size:18px}
