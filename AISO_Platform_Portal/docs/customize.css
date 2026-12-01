@@ -223,3 +223,14 @@
 .cz-mod .cz-gb{display:block;margin-top:2px;color:var(--iv);font-size:16px;font-weight:700}
 .cz-mod .cz-gb small{margin-left:6px;color:var(--mut);font-size:16px;font-weight:500}
 @media(max-width:640px){.cz-qseg{margin-left:0}}
+/* Does it fit? 1 - hardware spec vs estimate (David 2026-12-01) */
+.cz-cmp{display:grid;gap:0;margin:6px 0 4px}
+.cz-cmpr{display:grid;grid-template-columns:minmax(110px,.9fr) minmax(150px,1.3fr) 28px minmax(110px,1fr) 80px;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--ln);font-size:16px;color:var(--iv)}
+.cz-cmpr small{display:block;color:var(--mut);font-size:16px;font-weight:500}
+.cz-cmphd{color:var(--mut);font-weight:700}
+.cz-cmpk{font-weight:700}
+.cz-cmph b,.cz-cmpn b{font-size:18px}
+.cz-cmps{font-size:22px;font-weight:800;color:var(--gold,#c8b875);text-align:center}
+.cz-cmpp{font-size:18px;font-weight:800;text-align:right}
+.cz-cmpp.ok{color:#4fd1b0}.cz-cmpp.no{color:#e79a9a}
+@media(max-width:640px){.cz-cmpr{grid-template-columns:1fr 1fr 20px 1fr;}.cz-cmpr>:last-child{grid-column:1/-1;text-align:left}}

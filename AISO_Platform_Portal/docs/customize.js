@@ -326,9 +326,17 @@
     var ok2 = rows2.every(function (z) { return z.memOk && z.spOk; }), est2 = rows2.some(function (z) { return z.est; });
     var mark = function (ok, est) { return ok ? (est ? '<b class="cz-ck est" title="Passes on an estimate">✓?</b>' : '<b class="cz-ck ok">✓</b>') : '<b class="cz-ck no">✗</b>'; };
     var h = '<p class="cz-sub">Does it fit?<small class="zhs">是否符合條件</small></p><div class="cz-ctab">';
-    h += '<div class="cz-crow">' + mark(ok1) + '<div><p class="cz-ct">1 · Machine has 30% more than it needs<small class="zhs">整機 VRAM 與頻寬比需求多 30% 以上</small></p>' +
-      '<p class="cz-cv">VRAM ' + pl.machines + " × 8 × 96 GB = <b>" + f1(vram, 0) + " GB</b> vs " + f1(need, 0) + " GB × 1.3 = " + f1(need * MARGIN30, 0) + " GB</p>" +
-      '<p class="cz-cv">Bandwidth ' + gpus + " × " + BW + " TB/s = <b>" + f1(bwHave) + " TB/s</b> vs " + f1(bwNeed) + " TB/s × 1.3 = " + f1(bwNeed * MARGIN30) + ' TB/s<small class="zhs">每秒 20 個 token × 每次讀權重與 KV</small></p></div></div>';
+    /* David 2026-12-01: 1 = Capacity consumption - hardware spec vs the estimate, side by side with >, <, = and how many percent more */
+    var cmp = function (en, zh, have, need, unit, d, spec) {
+      var r = need > 0 ? have / need : Infinity, sign = Math.abs(r - 1) < 0.005 ? "=" : r > 1 ? ">" : "<", pct = need > 0 ? (r - 1) * 100 : 0, ok = have >= need * MARGIN30;
+      return '<div class="cz-cmpr"><span class="cz-cmpk">' + en + '<small class="zhs">' + zh + '</small></span><span class="cz-cmph"><b>' + f1(have, d) + " " + unit + "</b><small>" + spec + "</small></span>" +
+        '<span class="cz-cmps">' + sign + '</span><span class="cz-cmpn"><b>' + f1(need, d) + " " + unit + '</b></span><span class="cz-cmpp ' + (ok ? "ok" : "no") + '">' + (pct >= 0 ? "+" : "") + f1(pct, 0) + "%</span></div>";
+    };
+    h += '<div class="cz-crow">' + mark(ok1) + '<div><p class="cz-ct">1 · Capacity consumption<small class="zhs">容量消耗：硬體規格 vs 預估，需多 30% 以上</small></p>' +
+      '<div class="cz-cmp"><div class="cz-cmpr cz-cmphd"><span></span><span>Hardware spec<small class="zhs">硬體規格</small></span><span></span><span>Estimate<small class="zhs">預估</small></span><span>More by<small class="zhs">多出</small></span></div>' +
+      cmp("VRAM", "記憶體", vram, need, "GB", 0, pl.machines + " × 8 × " + PRO.vram + " GB") +
+      cmp("Bandwidth", "頻寬", bwHave, bwNeed, "TB/s", 1, gpus + " × " + BW + " TB/s") + "</div>" +
+      '<p class="cz-cv"><small class="zhs">頻寬預估＝每秒 20 個 token × 每次讀取權重與 KV</small></p></div></div>';
     h += '<div class="cz-crow">' + mark(ok2, est2) + '<div><p class="cz-ct">2 · Each GPU: its users at once at 20+ tok/s, 30% memory room at the average input (' + avgK + 'K)<small class="zhs">每卡一模型：分到的人同時用仍 > 20 tok/s，情境平均長度下記憶體餘裕 > 30%</small></p><ul class="cz-cl">' +
       rows2.map(function (z) { return '<li style="--mc:' + z.r.color + '"><i></i>' + short(z.r.x.name) + ": <b>" + z.per + "</b> at once per " + (z.r.k > 1 ? z.r.k + "-GPU copy" : "GPU") + " " + (z.spOk ? "≤" : ">") + " " + (z.r.sp ? z.r.sp.np + (z.r.sp.plus ? "+" : "") : "?") + (z.spOk ? " ✓" : " ✗") + " · memory " + f1(z.memAvg) + " GB × 1.3 " + (z.memOk ? "≤" : ">") + " " + PRO.vram * z.r.k + " GB" + (z.memOk ? " ✓" : " ✗") + (z.est ? " ⚠" : "") + "</li>"; }).join("") + "</ul></div></div></div>";
     el.innerHTML = h;
