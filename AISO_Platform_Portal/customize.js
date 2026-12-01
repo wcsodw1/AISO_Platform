@@ -132,7 +132,7 @@
       '<div class="cz-mtab" role="table"><div class="cz-mr cz-mh" role="row"><span>Model<small class="zhs">模型</small></span><span>NP</span><span>Weights<small class="zhs">權重</small></span><span>KV cache</span><span>Subtotal<small class="zhs">小計</small></span></div>' +
       list.map(function (x) { return '<div class="cz-mr" role="row"><span>' + x.name + "</span><span>" + x.np + "</span><span>" + f1(x.b.weights) + " GB</span><span>" + f1(x.b.kv) + " GB</span><span><b>" + f1(x.total) + " GB</b></span></div>"; }).join("") + "</div>";
   }
-  /* 3. machines: every GPU type; models share a GPU when they fit (sizing-core place, pack); fewest GPUs first */
+  /* 3. other machines: every GPU type, ONE model per GPU (never share a GPU: the models would fight for memory bandwidth); fewest GPUs first */
   function drawRec(list) {
     if (!np()) { $("#czRec").innerHTML = '<p class="cz-wait">Enter the number of people in 1a<small class="zhs">請先在 1a 輸入人數</small></p>'; return; }
     var opts = machineOpts(list);
@@ -149,7 +149,7 @@
   }
   function machineOpts(list) {
     var items = list.map(function (x) { return { name: x.name, total: x.total }; });
-    return C.GPUS.map(function (g) { var r = C.place(items, g, USABLE, true); return { g: g, gpus: r.gpus, servers: r.servers }; })
+    return C.GPUS.map(function (g) { var r = C.place(items, g, USABLE, false); return { g: g, gpus: r.gpus, servers: r.servers }; })
       .sort(function (a, b) { return (a.gpus - b.gpus) || (a.servers - b.servers) || (b.g.vram - a.g.vram); });
   }
   /* ---------- 3. RTX PRO 6000 8-GPU plan: each model gets its own GPUs; GPUs per model = the larger of memory and measured speed ---------- */
