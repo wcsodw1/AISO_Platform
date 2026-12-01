@@ -160,3 +160,26 @@
 .cz .cz-dwr.on span{color:var(--s3)}.cz .cz-dwr.on .cz-dwb i{background:var(--s3)}
 .cz .cz-dwn{margin:8px 0 0;font-size:16px;color:var(--iv)}
 .cz .cz-dwn small{display:block;color:var(--mut)}
+/* v12: one machine = which model on which GPU, requests per GPU at 20 tok/s, people; LiteLLM router on top */
+.cz .cz-conc2{margin:-6px 0 14px;font-size:19px;font-weight:700;color:var(--mut)}
+.cz .cz-conc2 strong{font-size:28px;color:var(--s3);margin:0 4px}
+.cz .cz-router{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 10px;padding:10px 14px;border:1px solid var(--gold,#c8b875);background:rgba(200,184,117,.08)}
+.cz .cz-router b{font-size:20px;color:var(--gold,#c8b875)}
+.cz .cz-router span{font-size:16px;color:var(--iv)}
+.cz .cz-router span small{display:block;color:var(--mut)}
+.cz .cz-slot i{font-style:normal;font-size:16px;color:var(--iv)}
+.cz .cz-slot em small,.cz .cz-slot i small{margin-left:4px}
+.cz .cz-rep{margin:10px 0 0;font-size:18px;font-weight:700;color:var(--iv)}
+.cz .cz-rep small{display:block;font-weight:500}
+.cz .cz-wl{margin:0 0 4px 26px;font-size:18px;color:var(--iv)}
+.cz .cz-wl b{font-size:22px;color:var(--mc)}
+.cz .cz-wl small{display:block}
+.cz .cz-wf{margin:0 0 0 26px;font-size:16px;color:var(--mut)}
+.cz .cz-wf.warn{color:#e0a040}
+.cz .cz-dline{display:flex;align-items:center;gap:8px;margin:6px 0 0;font-size:17px;color:var(--iv)}
+.cz .cz-dline i{width:14px;height:14px;background:var(--mc)}
+.cz .cz-dline b{margin-left:auto;font-size:18px}
+.cz .cz-dcap{margin:10px 0 4px;font-size:17px;color:var(--iv)}
+.cz .cz-dcap b{font-size:22px;color:var(--s2)}
+.cz .cz-dcap small{display:block}
+.cz .cz-box{margin-top:10px}

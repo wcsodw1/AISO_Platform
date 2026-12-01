@@ -72,7 +72,7 @@
   var ALL = [GEMMA26].concat(C.VIS_MODELS, C.MODELS.filter(function (m) { return m.id !== "custom"; }));
   /* measured speed: RTX PRO 6000, ONE GPU, llama.cpp, Q4_K_M baseline (KV f16), NP 1/2/4/5, input 4K/8K/16K, output 1K, median of 3 */
   var MEAS_FILE = "data/benchmark-pro6000/AISO_PRO6000_llamacpp_Q4KM_20261123.json", MEAS_ID = { "gemma4-26b": "gemma26", "gemma4-31b": "gemma31" };
-  var MIN_TPS = 15, MARGIN = 1.07, meas = null, GPU_PER = 8;
+  var meas = null, GPU_PER = 8;
   var COLORS = ["#d9cb8f", "#4fd1b0", "#8ab4ff", "#e79a9a", "#b79ae7", "#9ad6e7", "#e7c19a", "#a7e79a"];
   var MODELS = ORDER.map(function (id) { for (var i = 0; i < ALL.length; i++) if (ALL[i].id === id) return ALL[i]; return null; }).filter(Boolean);
   var nameOf = function (m) { return m.name.replace(/（.*?）/g, ""); };
@@ -152,78 +152,97 @@
     return C.GPUS.map(function (g) { var r = C.place(items, g, USABLE, false); return { g: g, gpus: r.gpus, servers: r.servers }; })
       .sort(function (a, b) { return (a.gpus - b.gpus) || (a.servers - b.servers) || (b.g.vram - a.g.vram); });
   }
-  /* ---------- 3. RTX PRO 6000 8-GPU plan: each model gets its own GPUs; GPUs per model = the larger of memory and measured speed ---------- */
+  /* ---------- 3. one RTX PRO 6000 8-GPU machine: which model on which GPU, how many requests each GPU holds at >= 20 tok/s,
+     how many people one machine serves, then machines = people / people per machine. LiteLLM in front routes each request
+     to the least busy GPU of its model; when all GPUs of a model are full the request waits or goes to the next machine. ---------- */
   var PRO = C.GPUS.filter(function (g) { return g.id === "rtxpro6000"; })[0], CAP = PRO.vram * USABLE / 100;
+  var TPS = 20; /* David 2026-12-01: every request keeps >= 20 tok/s */
   var TESTED_LEN = function (k) { return k <= 4 ? 4096 : k <= 8 ? 8192 : 16384; };
-  /* highest NP on one GPU that keeps >= 15 tok/s per request (+7% margin) at the scenario's tested input; plus = still fast at the highest NP tested (5) */
+  /* measured: highest NP on ONE GPU where every request still gets >= 20 tok/s at the scenario's tested input; plus = still fast at the highest NP tested */
   function speedOf(id, k) {
     var key = MEAS_ID[id]; if (!key || !meas) return null;
     var len = TESTED_LEN(k), rows = meas.filter(function (r) { return r.model === key && r.input === len; });
     if (!rows.length) return null;
-    var top = Math.max.apply(null, rows.map(function (r) { return r.np; })), pass = rows.filter(function (r) { return r.normalized_tps >= MIN_TPS * MARGIN; });
-    if (!pass.length) return { np: 1, plus: false, tps: Math.max.apply(null, rows.map(function (r) { return r.normalized_tps; })), len: len, slow: true };
+    var top = Math.max.apply(null, rows.map(function (r) { return r.np; })), pass = rows.filter(function (r) { return r.normalized_tps >= TPS; });
+    if (!pass.length) { var one = rows.filter(function (r) { return r.np === 1; })[0]; return { np: 1, plus: false, tps: one ? one.normalized_tps : 0, len: len, slow: true }; }
     var best = pass.reduce(function (a, r) { return r.np > a.np ? r : a; });
     return { np: best.np, plus: best.np === top, tps: best.normalized_tps, len: len, slow: false };
   }
   function plan(list) {
-    var ctx = scn().k * 1024;
+    var ctx = scn().k * 1024, m = list.length;
     var rows = list.map(function (x, i) {
       var bud = function (c) { return C.modelBudget(x.m, { quant: QUANT, context: ctx, concurrent: c, kvBits: 16, runtimeGB: RUNTIME, headroomPct: HEAD }).total; };
-      var k = 1; while (bud(1) > k * CAP && k < 64) k *= 2;                        /* GPUs one copy needs (tensor parallel) */
-      var byMem = 1; while (bud(Math.ceil(x.np / byMem)) > k * CAP && byMem < x.np) byMem++;  /* copies so every copy's KV fits */
-      var sp = speedOf(x.m.id, scn().k), bySpeed = sp ? Math.ceil(x.np / (sp.np * k)) : 0;    /* copies so every GPU keeps 15 tok/s */
-      var copies = Math.max(byMem, bySpeed, 1);
-      return { x: x, i: i, k: k, memGpus: byMem * k, speedGpus: bySpeed * k, gpus: copies * k, perCopy: Math.ceil(x.np / copies), sp: sp, color: COLORS[i % COLORS.length] };
+      var k = 1; while (bud(1) > k * CAP && k < 64) k *= 2;              /* GPUs one copy needs (tensor parallel when the weights do not fit one GPU) */
+      var memNp = 1; while (memNp < 512 && bud(memNp + 1) <= k * CAP) memNp++; /* requests whose KV still fits one copy */
+      /* no speed data yet: borrow the closest measured model (same kind, similar size) and say so; bigger models stay memory only */
+      var sp = speedOf(x.m.id, scn().k), est = null;
+      if (!sp && x.m.params <= 40) { est = moe(x.m) ? "gemma4-26b" : "gemma4-31b"; sp = speedOf(est, scn().k); if (sp) sp.est = est; }
+      var cap = sp ? Math.min(sp.np, memNp) : memNp;
+      return { x: x, i: i, k: k, memNp: memNp, sp: sp, cap: Math.max(1, cap), units: 1, color: COLORS[i % COLORS.length] };
     });
-    var total = rows.reduce(function (a, r) { return a + r.gpus; }, 0);
-    return { rows: rows, gpus: total, machines: Math.max(1, Math.ceil(total / GPU_PER)) };
+    /* one "set" = the fewest whole machines that give every model at least one copy (normally ONE machine) */
+    var need = rows.reduce(function (a, r) { return a + r.k; }, 0), setMachines = Math.max(1, Math.ceil(need / GPU_PER)), room = setMachines * GPU_PER - need;
+    /* fill the free GPUs: the next copy always goes to the model that holds the fewest requests (traffic is split equally) */
+    for (;;) {
+      var fit = rows.filter(function (r) { return r.k <= room; }); if (!fit.length) break;
+      var low = fit.reduce(function (a, r) { return r.units * r.cap < a.units * a.cap ? r : a; });
+      low.units++; room -= low.k;
+    }
+    rows.forEach(function (r) { r.gpus = r.units * r.k; r.hold = r.units * r.cap; });
+    /* equal traffic per model: the machine set is full when its weakest model is full */
+    var setConc = m * Math.min.apply(null, rows.map(function (r) { return r.hold; }));
+    var perPerson = peak() / 100, setPeople = Math.floor(setConc / perPerson);
+    var sets = Math.max(1, Math.ceil(np() / setConc));
+    return { rows: rows, setMachines: setMachines, setConc: setConc, setPeople: setPeople, sets: sets, machines: sets * setMachines, gpus: sets * setMachines * GPU_PER, used: rows.reduce(function (a, r) { return a + r.gpus; }, 0) };
   }
   var MSG = '<p class="cz-wait">Enter the number of people in 1a<small class="zhs">請先在 1a 輸入人數</small></p>';
-  /* the machines drawn as 8 slots each: one square per GPU, coloured by model, with its share of NP */
+  var short = function (n) { return n.replace(/ A\dB$/, "").replace(/-A\dB$/, ""); };
+  function slots(pl) { var out = []; pl.rows.forEach(function (r) { for (var g = 0; g < r.gpus; g++) out.push({ r: r, head: g % r.k === 0 }); }); return out; }
+  /* the machine drawn: LiteLLM router on top, one square per GPU (model, requests it holds, people), free GPUs dashed */
   function drawPlan(pl) {
     var el = $("#czPlan"); if (!el) return;
     if (!pl) { el.innerHTML = MSG; $("#czWhy").innerHTML = ""; return; }
-    var slots = [];
-    pl.rows.forEach(function (r) { var left = r.x.np; for (var g = 0; g < r.gpus; g++) { var share = g % r.k === 0 ? Math.min(r.perCopy, left) : null; if (share != null) left -= share; slots.push({ r: r, share: share, shard: r.k > 1 }); } });
-    var html = '<p class="cz-conc"><strong>' + pl.gpus + '</strong> GPU' + (pl.gpus > 1 ? "s" : "") + '<small class="zhs">張</small> → <strong>' + pl.machines + "</strong> × RTX PRO 6000 8-GPU machine" + (pl.machines > 1 ? "s" : "") + '<small class="zhs">台 8 卡機</small></p><div class="cz-boxes">';
-    for (var m = 0; m < pl.machines; m++) {
-      html += '<div class="cz-box"><p class="cz-boxh">Machine ' + (m + 1) + '<small class="zhs">第 ' + (m + 1) + " 台</small></p><div class=\"cz-slots\">";
+    var per = peak() / 100, sl = slots(pl);
+    var html = '<p class="cz-conc">One machine holds <strong>' + pl.setConc + '</strong> at once<small class="zhs">一台同時撐</small> ≈ <strong>' + pl.setPeople + '</strong> people<small class="zhs">人</small></p>' +
+      '<p class="cz-conc2">' + pe.value + " people ÷ " + pl.setPeople + " = <strong>" + pl.machines + "</strong> machine" + (pl.machines > 1 ? "s" : "") + '<small class="zhs">台</small> · ' + pl.gpus + " GPUs" + '<small class="zhs">張</small></p>';
+    html += '<div class="cz-router"><b>LiteLLM</b><span>Routes each request to the least busy GPU of its model; all full → waits or goes to the next machine<small class="zhs">分流：送到該模型最空的卡；都滿了就排隊或轉下一台</small></span></div>';
+    for (var mm = 0; mm < pl.setMachines; mm++) {
+      html += '<div class="cz-box">' + (pl.setMachines > 1 ? '<p class="cz-boxh">Machine ' + (mm + 1) + '<small class="zhs">第 ' + (mm + 1) + " 台</small></p>" : '<p class="cz-boxh">One RTX PRO 6000 8-GPU machine<small class="zhs">一台 8 卡機</small></p>') + '<div class="cz-slots">';
       for (var g = 0; g < GPU_PER; g++) {
-        var sl = slots[m * GPU_PER + g];
-        html += sl ? '<div class="cz-slot" style="--mc:' + sl.r.color + '" title="' + sl.r.x.name + (sl.share != null ? ": " + sl.share + " requests at once" : ": tensor-parallel part") + '"><b>GPU ' + (g + 1) + "</b><span>" + sl.r.x.name.replace(/ A\dB$/, "").replace(/-A\dB$/, "") + "</span><em>" + (sl.share != null ? "NP " + sl.share : "TP") + "</em></div>"
-          : '<div class="cz-slot free"><b>GPU ' + (g + 1) + '</b><span>Free<small class="zhs">空</small></span></div>';
+        var s = sl[mm * GPU_PER + g];
+        if (!s) { html += '<div class="cz-slot free"><b>GPU ' + (g + 1) + '</b><span>Free<small class="zhs">空</small></span></div>'; continue; }
+        var r = s.r, ppl = Math.floor(r.cap / per);
+        html += '<div class="cz-slot" style="--mc:' + r.color + '"><b>GPU ' + (g + 1) + "</b><span>" + short(r.x.name) + "</span>" +
+          (s.head ? "<em>" + r.cap + (r.sp && r.sp.plus ? "+" : "") + ' at once<small class="zhs">同時</small></em><i>≈ ' + ppl + ' people<small class="zhs">人</small></i>' : '<em>TP part<small class="zhs">同一份模型</small></em>') + "</div>";
       }
       html += "</div></div>";
     }
-    el.innerHTML = html + "</div>";
-    /* why: memory vs measured speed per model, the larger one decides */
-    var mx = Math.max.apply(null, pl.rows.map(function (r) { return Math.max(r.memGpus, r.speedGpus, 1); }));
-    var bar = function (v, on) { return '<i class="cz-bar' + (on ? " on" : "") + '" style="width:' + Math.max(4, v / mx * 100) + '%"></i>'; };
-    $("#czWhy").innerHTML = '<p class="cz-sub">Why this many<small class="zhs">為什麼要這麼多張</small></p>' + pl.rows.map(function (r) {
-      var memOn = r.memGpus >= r.speedGpus, sp = r.sp;
-      var spText = sp ? (sp.slow ? "below 15 tok/s even with one request" : sp.np + (sp.plus ? "+" : "") + " requests per GPU at " + sp.len / 1024 + "K, " + f1(sp.tps) + " tok/s each") : null;
-      return '<div class="cz-why" style="--mc:' + r.color + '"><p class="cz-wn"><i></i>' + r.x.name + "<span>NP " + r.x.np + "</span></p>" +
-        '<div class="cz-wr"><span>Memory<small class="zhs">記憶體</small></span><div class="cz-wb">' + bar(r.memGpus, memOn) + "</div><b>" + r.memGpus + ' GPU</b><em>' + f1(r.x.total) + " GB" + (r.k > 1 ? " · one copy needs " + r.k + " GPUs" : "") + "</em></div>" +
-        '<div class="cz-wr"><span>Speed<small class="zhs">速度</small></span>' + (sp ? '<div class="cz-wb">' + bar(r.speedGpus, !memOn) + "</div><b>" + r.speedGpus + " GPU</b><em>" + spText + "</em>" : '<div class="cz-wb"></div><b class="warn">⚠</b><em>Not measured yet: sized by memory only<small class="zhs">尚未實測，只依記憶體</small></em>') + "</div></div>";
-    }).join("") + '<p class="cz-fine">Speed: RTX PRO 6000, one GPU, llama.cpp, Q4_K_M, tested up to NP 5 (so "5+" may hold more).<small class="zhs">速度：PRO6000 單卡實測，最多測到 NP 5。</small></p>';
+    if (pl.sets > 1) html += '<p class="cz-rep">× ' + pl.sets + " — the same machine repeated, LiteLLM spreads the users over them<small class=\"zhs\">同樣配置複製 " + pl.sets + " 份，由 LiteLLM 分流</small></p>";
+    el.innerHTML = html;
+    /* per model: GPUs x requests per GPU (measured at 20 tok/s, or memory only) */
+    $("#czWhy").innerHTML = '<p class="cz-sub">Per GPU<small class="zhs">每張卡撐多少</small></p>' + pl.rows.map(function (r) {
+      var sp = r.sp, estN = sp && sp.est ? nameOf(MODELS.filter(function (q) { return q.id === sp.est; })[0]) : "", why = sp && sp.est ? "estimated like " + estN + " (" + sp.np + (sp.plus ? "+" : "") + " requests at " + sp.len / 1024 + "K); its own test is pending" : sp ? (sp.slow ? "below 20 tok/s even with one request (" + f1(sp.tps) + " tok/s)" : "measured: " + sp.np + (sp.plus ? "+" : "") + " requests at " + sp.len / 1024 + "K, " + f1(sp.tps) + " tok/s each" + (r.memNp < sp.np ? "; memory limits it to " + r.memNp : ""))
+        : "memory only: KV for " + r.memNp + " requests fits; speed not measured yet";
+      return '<div class="cz-why" style="--mc:' + r.color + '"><p class="cz-wn"><i></i>' + r.x.name + "</p>" +
+        '<p class="cz-wl"><b>' + r.gpus + " GPU" + (r.gpus > 1 ? "s" : "") + "</b> × <b>" + r.cap + (sp && sp.plus ? "+" : "") + "</b> at once" + (r.k > 1 ? " (one copy = " + r.k + " GPUs)" : "") + " = <b>" + r.hold + '</b><small class="zhs">張 × 每張同時 = 合計</small></p>' +
+        '<p class="cz-wf' + (sp && !sp.est ? "" : " warn") + '">' + (sp && !sp.est ? "" : "⚠ ") + why + "</p></div>";
+    }).join("") +
+      '<p class="cz-fine">Machine full = its weakest model is full (users are split equally over the models). Speed: one RTX PRO 6000 GPU, llama.cpp, Q4_K_M, tested up to NP 5, so "5+" may hold more.<small class="zhs">最弱的模型滿了，這台就滿了；速度依 PRO6000 單卡實測，最多測到 NP 5。</small></p>';
   }
 
   /* the result panel beside the choices: conclusion first, assumptions in Notes */
   var NOTES = '<div class="cz-notes" tabindex="0"><span class="cz-nb">Notes<small class="zhs">備註</small></span><div class="cz-nf"><ul>' +
     "<li>At once: " + DEF_PEAK + "% when not given<small class=\"zhs\">未填時同時比例 " + DEF_PEAK + "%</small></li>" +
-    "<li>Weights: Q4_K_M<small class=\"zhs\">權重量化</small></li>" +
-    "<li>Context: upper end of the scenario<small class=\"zhs\">取情境上限</small></li>" +
-    "<li>Runtime " + RUNTIME + " GB per model, headroom " + HEAD + "%<small class=\"zhs\">執行開銷與餘裕</small></li>" +
-    "<li>Usable " + USABLE + "% of each GPU<small class=\"zhs\">每張可用比例</small></li>" +
-    "<li>Multiple models: NP split equally, each model on its own GPUs<small class=\"zhs\">多模型平分 NP，各用各的 GPU</small></li>" +
-    "<li>Speed: measured on one RTX PRO 6000 GPU; models without a measurement are sized by memory<small class=\"zhs\">速度依 PRO6000 單卡實測；未實測只看記憶體</small></li></ul></div></div>";
-  /* one row of 8 small squares per machine, so the number of machines is visible at a glance */
+    "<li>Every request keeps 20 tok/s or more<small class=\"zhs\">每個請求至少 20 tok/s</small></li>" +
+    "<li>Weights Q4_K_M, context = upper end of the scenario<small class=\"zhs\">權重 Q4_K_M，context 取情境上限</small></li>" +
+    "<li>Runtime " + RUNTIME + " GB per model, headroom " + HEAD + "%, " + USABLE + "% of each GPU usable<small class=\"zhs\">執行開銷、餘裕、每張可用比例</small></li>" +
+    "<li>One model per GPU (no shared bandwidth); users split equally over the models<small class=\"zhs\">一張卡一個模型；使用者平均分到各模型</small></li>" +
+    "<li>LiteLLM routes requests across GPUs and machines<small class=\"zhs\">LiteLLM 分流到各卡、各台</small></li></ul></div></div>";
   function miniStrip(pl) {
-    var cells = []; pl.rows.forEach(function (r) { for (var g = 0; g < r.gpus; g++) cells.push(r); });
-    var h = '<div class="cz-mini">';
-    for (var m = 0; m < pl.machines; m++) {
-      h += '<div class="cz-mrow" title="Machine ' + (m + 1) + '"><span>' + (m + 1) + "</span>";
-      for (var g = 0; g < GPU_PER; g++) { var r = cells[m * GPU_PER + g]; h += r ? '<i style="background:' + r.color + '" title="' + r.x.name + '"></i>' : '<i class="free"></i>'; }
+    var sl = slots(pl), h = '<div class="cz-mini">';
+    for (var mm = 0; mm < pl.setMachines; mm++) {
+      h += '<div class="cz-mrow"><span>' + (mm + 1) + "</span>";
+      for (var g = 0; g < GPU_PER; g++) { var s = sl[mm * GPU_PER + g]; h += s ? '<i style="background:' + s.r.color + '" title="' + s.r.x.name + '"></i>' : '<i class="free"></i>'; }
       h += "</div>";
     }
     return h + "</div>";
@@ -233,19 +252,15 @@
     var h = NOTES + '<p class="cz-dh">Result<small class="zhs">結果</small></p>';
     if (!np()) { d.innerHTML = h + MSG; return; }
     var s = scn(), sum = list.reduce(function (a, x) { return a + x.total; }, 0);
-    var miss = pl.rows.filter(function (r) { return !r.sp; }).length;
+    var miss = pl.rows.filter(function (r) { return !r.sp || r.sp.est; }).length;
     h += '<div class="cz-dsel"><b>' + pe.value + " people<small class=\"zhs\">人</small></b><b>NP " + np() + "</b><b>" + s.en + " " + s.k + "K</b><b>" + list.length + " model" + (list.length > 1 ? "s" : "") + '<small class="zhs">模型</small></b></div>';
     h += '<div class="cz-dm"><span>Memory<small class="zhs">記憶體</small></span><b>' + f1(sum, 0) + " GB</b></div>";
-    /* why the GPU count: memory alone vs memory + measured speed; the model that adds the most GPUs is named */
-    var memG = pl.rows.reduce(function (a, r) { return a + r.memGpus; }, 0), top = pl.rows.slice().sort(function (a, b) { return (b.gpus - b.memGpus) - (a.gpus - a.memGpus); })[0];
-    var mxG = Math.max(memG, pl.gpus), gb = function (v) { return '<i style="width:' + Math.max(4, v / mxG * 100) + '%"></i>'; };
-    h += '<div class="cz-dwhy"><div class="cz-dwr"><span>By memory<small class="zhs">只看記憶體</small></span><div class="cz-dwb">' + gb(memG) + "</div><b>" + memG + "</b></div>" +
-      '<div class="cz-dwr on"><span>+ measured speed<small class="zhs">加上實測速度</small></span><div class="cz-dwb">' + gb(pl.gpus) + "</div><b>" + pl.gpus + "</b></div>" +
-      (top && top.gpus > top.memGpus && top.sp ? '<p class="cz-dwn">' + top.x.name + ": " + top.sp.np + " requests per GPU at " + top.sp.len / 1024 + "K keep 15 tok/s → " + top.x.np + " ÷ " + top.sp.np + " = " + top.gpus + ' GPUs<small class="zhs">每張卡只撐 ' + top.sp.np + " 個請求，所以要 " + top.gpus + " 張</small></p>" : "") +
-      '<p class="cz-dwn">One machine = 8 × 96 GB = 768 GB, 90% usable, one model per GPU<small class="zhs">一台 768 GB，可用 90%，一張卡一個模型</small></p></div>';
-    h += '<div class="cz-dr best"><span>RTX PRO 6000 · 8-GPU<small class="zhs">8 卡機</small></span><em><strong>' + pl.gpus + "</strong> GPU" + (pl.gpus > 1 ? "s" : "") + '<small class="zhs">張</small> · ' + pl.machines + " machine" + (pl.machines > 1 ? "s" : "") + '<small class="zhs">台</small></em>' + miniStrip(pl) +
-      (miss ? '<p class="cz-warn">⚠ ' + miss + " model" + (miss > 1 ? "s" : "") + ' by memory only<small class="zhs">個模型只依記憶體</small></p>' : "") + "</div>";
-    /* every other machine type, memory only: GPUs and machines (台), five shown, the rest on hover */
+    h += '<div class="cz-dr best"><span>One RTX PRO 6000 8-GPU machine<small class="zhs">一台 8 卡機</small></span>' + miniStrip(pl) +
+      pl.rows.map(function (r) { return '<p class="cz-dline" style="--mc:' + r.color + '"><i></i>' + short(r.x.name) + "<b>" + r.gpus + " × " + r.cap + (r.sp && r.sp.plus ? "+" : "") + (r.sp && !r.sp.est ? "" : " ⚠") + "</b></p>"; }).join("") +
+      '<p class="cz-dcap">Holds <b>' + pl.setConc + "</b> at once ≈ <b>" + pl.setPeople + '</b> people<small class="zhs">同時 ' + pl.setConc + "，約 " + pl.setPeople + " 人</small></p>" +
+      '<em><strong>' + pl.machines + "</strong> machine" + (pl.machines > 1 ? "s" : "") + '<small class="zhs">台</small> for ' + pe.value + " people</em>" +
+      (miss ? '<p class="cz-warn">⚠ ' + miss + " model" + (miss > 1 ? "s" : "") + ' not measured yet, estimated<small class="zhs">個模型尚未實測，暫用估計</small></p>' : "") + "</div>";
+    /* every other machine type, memory only: GPUs and machines (台), NVIDIA first, the rest on hover */
     var VORD = { NVIDIA: 0, AMD: 1, Intel: 2 }, others = machineOpts(list).filter(function (o) { return o.g.id !== "rtxpro6000"; }).sort(function (a, b) { return (VORD[a.g.vendor] - VORD[b.g.vendor]) || (a.gpus - b.gpus) || (a.servers - b.servers); });
     var orow = function (o) { return '<div class="cz-orow" title="' + o.g.vram + ' GB per GPU, ' + o.g.perServer + ' GPUs per machine' + (o.g.assumed ? '. Spec assumed 規格為假設' : '') + '"><b>' + o.g.model + "</b><span>" + o.gpus + ' GPU' + (o.gpus > 1 ? "s" : "") + '<small class="zhs">張</small></span><strong>' + o.servers + '<small class="zhs">台</small></strong></div>'; };
     h += '<div class="cz-dr cz-others"><span>Other machines, memory only<small class="zhs">其他機型（只看記憶體）</small></span>' + others.slice(0, 5).map(orow).join("") +
