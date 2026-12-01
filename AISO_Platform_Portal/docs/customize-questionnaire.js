@@ -4,7 +4,7 @@
   var KEY = "aiso.questionnaire.v1", PEOPLE = "aiso.people", PEAK = "aiso.peak";
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var data = null, ans = {};
+  var data = null, ans = {}, openQ = {};
   function load() { try { ans = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { ans = {}; } }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(ans)); } catch (e) {} }
   var get = function (no) { return ans[no] || (ans[no] = { c: [], t: "" }); };
@@ -19,7 +19,11 @@
     $("qzBody").innerHTML = data.sections.map(function (s) {
       return '<h2 class="qz-sec">' + esc(s.title) + "</h2>" + s.qs.map(function (q) {
         var a = get(q.no);
-        var opts = q.options.length ? '<div class="qz-opts" role="group">' + q.options.map(function (o) { return '<button type="button" class="qz-opt' + (a.c.indexOf(o) >= 0 ? " on" : "") + '" data-o="' + esc(o) + '" aria-pressed="' + (a.c.indexOf(o) >= 0) + '">' + esc(o) + "</button>"; }).join("") + "</div>" : "";
+        var btn = function (o) { return '<button type="button" class="qz-opt' + (a.c.indexOf(o) >= 0 ? " on" : "") + '" data-o="' + esc(o) + '" aria-pressed="' + (a.c.indexOf(o) >= 0) + '">' + esc(o) + "</button>"; };
+        /* more than FIVE options (David, 2026-12-01): a bullet list that unfolds downward on hover and folds back when the mouse leaves (click or focus also opens it, for touch and keyboard) */
+        var opts = !q.options.length ? "" : q.options.length > 5
+          ? '<div class="qz-fold' + (openQ[q.no] ? " open" : "") + '" tabindex="0"><div class="qz-fold-h" data-fold="1"><span class="qz-fold-t">' + (a.c.length ? esc(a.c.join(" / ")) : 'Choose<small class="zhs">請選擇</small>') + "</span><b>" + q.options.length + ' ▾</b></div><ul class="qz-fold-list" role="group">' + q.options.map(function (o) { return "<li>" + btn(o) + "</li>"; }).join("") + "</ul></div>"
+          : '<div class="qz-opts" role="group">' + q.options.map(btn).join("") + "</div>";
         var ex = (q.example || q.note) ? '<details class="qz-ex"><summary>Example &amp; note<small class="zhs">參考範例與說明</small></summary>' + (q.example ? "<p>" + esc(q.example) + '</p><button type="button" data-use="1">Use example<small class="zhs">帶入範例</small></button>' : "") + (q.note ? "<p>" + esc(q.note) + "</p>" : "") + "</details>" : "";
         return '<div class="qz-q' + (isDone(q.no) ? " done" : "") + '" data-q="' + q.no + '"><p class="qz-qh"><i>' + q.no + "</i><span>" + esc(q.q) + (q.priority ? '<span class="qz-star" title="Priority 優先">★</span>' : "") + "</span></p>" + opts + '<textarea rows="2" placeholder="Your answer 您的回答（未確認可填「待確認」）">' + esc(a.t) + "</textarea>" + ex + "</div>";
       }).join("");
@@ -29,6 +33,7 @@
   var qOf = function (el) { var box = el.closest("[data-q]"); return box ? all().filter(function (q) { return String(q.no) === box.dataset.q; })[0] : null; };
   document.addEventListener("click", function (e) {
     var q = qOf(e.target); if (!q) return;
+    if (e.target.closest("[data-fold]")) { openQ[q.no] = !openQ[q.no]; var box = e.target.closest(".qz-fold"); if (box) box.classList.toggle("open", !!openQ[q.no]); return; }
     var o = e.target.closest(".qz-opt");
     if (o) {
       var a = get(q.no), v = o.dataset.o, i = a.c.indexOf(v);
