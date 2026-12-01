@@ -5,25 +5,25 @@
    "page": "pro6000",
    "engine": "llama.cpp",
    "kind": "standard",
-   "variant": "mtp_b4096_pmin5",
-   "busy": false,
+   "variant": "mtp_b4096",
+   "busy": true,
    "models": [
     {
      "id": "gemma26",
-     "state": "fail",
-     "done": 12,
-     "total": 12,
+     "state": "pass",
+     "done": 36,
+     "total": 36,
      "agg": null
     },
     {
      "id": "gemma31",
-     "state": "fail",
-     "done": 12,
-     "total": 12,
+     "state": "loading",
+     "done": 28,
+     "total": 36,
      "agg": null
     }
    ],
-   "job": "mtp_b4096_pmin5",
+   "job": "mtp_b4096_full",
    "queue": [],
    "done_jobs": [
     "baseline",
@@ -63,92 +63,242 @@
     "mtp_b4096_n6",
     "mtp_b4096_n6_pmin3",
     "mtp_b4096_pmin2",
-    "mtp_b4096_pmin4"
+    "mtp_b4096_pmin4",
+    "mtp_b4096_pmin3_full"
    ],
-   "started": "2026-12-01T10:29",
-   "done": 24,
-   "total": 24,
-   "percent": 100,
+   "started": "2026-12-02T00:26",
+   "done": 64,
+   "total": 72,
+   "percent": 89.0,
+   "case_now": {
+    "model": "gemma31",
+    "np": 5,
+    "input": 4096,
+    "rep": 2,
+    "phase": "generate",
+    "out_done": 11,
+    "started": 1796143726
+   },
    "rows": [
     {
      "model": "gemma26",
      "np": 1,
      "input": 4096,
-     "ttft_ms": null,
-     "tpot_ms": null,
-     "tps": null,
-     "pass": 0,
+     "ttft_ms": 673.9,
+     "tpot_ms": 3.8,
+     "tps": 223.7,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma26",
+     "np": 1,
+     "input": 8192,
+     "ttft_ms": 989.3,
+     "tpot_ms": 4.1,
+     "tps": 198.2,
+     "pass": 3,
      "n": 3
     },
     {
      "model": "gemma26",
      "np": 1,
      "input": 16384,
-     "ttft_ms": null,
-     "tpot_ms": null,
-     "tps": null,
-     "pass": 0,
+     "ttft_ms": 1620.6,
+     "tpot_ms": 4.1,
+     "tps": 176.3,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma26",
+     "np": 2,
+     "input": 4096,
+     "ttft_ms": 1233.0,
+     "tpot_ms": 5.3,
+     "tps": 304.5,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma26",
+     "np": 2,
+     "input": 8192,
+     "ttft_ms": 2190.3,
+     "tpot_ms": 5.5,
+     "tps": 260.4,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma26",
+     "np": 2,
+     "input": 16384,
+     "ttft_ms": 3363.4,
+     "tpot_ms": 6.1,
+     "tps": 210.8,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma26",
+     "np": 4,
+     "input": 4096,
+     "ttft_ms": 2778.4,
+     "tpot_ms": 10.2,
+     "tps": 304.5,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma26",
+     "np": 4,
+     "input": 8192,
+     "ttft_ms": 5140.5,
+     "tpot_ms": 12.5,
+     "tps": 224.2,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma26",
+     "np": 4,
+     "input": 16384,
+     "ttft_ms": 8385.5,
+     "tpot_ms": 13.8,
+     "tps": 180.0,
+     "pass": 3,
      "n": 3
     },
     {
      "model": "gemma26",
      "np": 5,
      "input": 4096,
-     "ttft_ms": null,
-     "tpot_ms": null,
-     "tps": null,
-     "pass": 0,
+     "ttft_ms": 3289.0,
+     "tpot_ms": 11.8,
+     "tps": 328.6,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma26",
+     "np": 5,
+     "input": 8192,
+     "ttft_ms": 6154.0,
+     "tpot_ms": 15.1,
+     "tps": 233.0,
+     "pass": 3,
      "n": 3
     },
     {
      "model": "gemma26",
      "np": 5,
      "input": 16384,
-     "ttft_ms": null,
-     "tpot_ms": null,
-     "tps": null,
-     "pass": 0,
+     "ttft_ms": 10418.1,
+     "tpot_ms": 18.0,
+     "tps": 175.8,
+     "pass": 3,
      "n": 3
     },
     {
      "model": "gemma31",
      "np": 1,
      "input": 4096,
-     "ttft_ms": null,
-     "tpot_ms": null,
-     "tps": null,
-     "pass": 0,
+     "ttft_ms": 2295.0,
+     "tpot_ms": 8.5,
+     "tps": 93.8,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma31",
+     "np": 1,
+     "input": 8192,
+     "ttft_ms": 3714.7,
+     "tpot_ms": 10.4,
+     "tps": 71.6,
+     "pass": 3,
      "n": 3
     },
     {
      "model": "gemma31",
      "np": 1,
      "input": 16384,
-     "ttft_ms": null,
-     "tpot_ms": null,
-     "tps": null,
-     "pass": 0,
+     "ttft_ms": 6348.6,
+     "tpot_ms": 9.6,
+     "tps": 63.4,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma31",
+     "np": 2,
+     "input": 4096,
+     "ttft_ms": 4748.4,
+     "tpot_ms": 11.4,
+     "tps": 122.5,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma31",
+     "np": 2,
+     "input": 8192,
+     "ttft_ms": 8432.4,
+     "tpot_ms": 13.1,
+     "tps": 92.7,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma31",
+     "np": 2,
+     "input": 16384,
+     "ttft_ms": 13167.7,
+     "tpot_ms": 13.9,
+     "tps": 74.0,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma31",
+     "np": 4,
+     "input": 4096,
+     "ttft_ms": 9122.1,
+     "tpot_ms": 16.7,
+     "tps": 152.0,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma31",
+     "np": 4,
+     "input": 8192,
+     "ttft_ms": 18943.1,
+     "tpot_ms": 22.9,
+     "tps": 95.2,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma31",
+     "np": 4,
+     "input": 16384,
+     "ttft_ms": 30548.2,
+     "tpot_ms": 29.1,
+     "tps": 66.9,
+     "pass": 3,
      "n": 3
     },
     {
      "model": "gemma31",
      "np": 5,
      "input": 4096,
-     "ttft_ms": null,
-     "tpot_ms": null,
-     "tps": null,
-     "pass": 0,
-     "n": 3
-    },
-    {
-     "model": "gemma31",
-     "np": 5,
-     "input": 16384,
-     "ttft_ms": null,
-     "tpot_ms": null,
-     "tps": null,
-     "pass": 0,
-     "n": 3
+     "ttft_ms": 10173.7,
+     "tpot_ms": 16.4,
+     "tps": 184.5,
+     "pass": 1,
+     "n": 1
     }
    ]
   },
@@ -158,7 +308,7 @@
    "engine": "vLLM",
    "kind": "smoke",
    "variant": "baseline",
-   "busy": false,
+   "busy": true,
    "models": [
     {
      "id": "GPT-OSS-20B",
@@ -174,5 +324,5 @@
    "rows": []
   }
  ],
- "updated": "2026-12-01T10:43"
+ "updated": "2026-12-02T00:49"
 }
