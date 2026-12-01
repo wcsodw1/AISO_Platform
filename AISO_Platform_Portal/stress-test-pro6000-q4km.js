@@ -186,6 +186,27 @@
       <p class="on-sec on-sec2"><b>Combinations<small class="zhs">排列組合</small></b><span>weights × speculative decoding × batch<small class="zhs">權重 × 推測解碼 × 批次</small></span></p>${slotsBox}<div class="on-grid">${comboCards}${failCard}</div>`);
   }
 
+  /* Full grid of the best combinations (David 2026-12-01: 「先跑完整矩陣」): NP 1/2/4/5 x input 4K/8K/16K for both Gemma models,
+     each cell against the full-grid baseline with the same chat requests. Shown once it is queued, running or has data. */
+  const FULL = [["mtp_b4096_pmin3_full", "QAT + MTP + Batch 4096 · confidence 0.3"], ["mtp_b4096_full", "QAT + MTP + Batch 4096"]];
+  function fullGrid(dc) {
+    const sr = SNAP && (SNAP.runs || []).find(x => x.page === "pro6000" && x.engine === "llama.cpp" && x.busy), cj = sr ? (sr.job || sr.variant) : null, qq = (sr && sr.queue) || [];
+    const FN = [1, 2, 4, 5], FI = [4096, 8192, 16384], FM = ["gemma26", "gemma31"];
+    const blocks = FULL.map(([k, name]) => {
+      const t = BYK[k], has = t && (t.rows || []).length;
+      const st = k === cj ? '<span class="wq-d" style="color:#d4bb6a;font-weight:700">▶ Testing now<small class="zhs">正在測</small></span>' : qq.includes(k) ? '<span class="wq-g">queued<small class="zhs">待測</small></span>' : "";
+      if (!has) return st ? `<p class="kv-big" style="font-size:20px">${esc(name)} ${st}</p>` : "";
+      const gs = [];
+      const body = FM.map(m => FN.map((np, j) => `<tr>${j ? "" : `<td rowspan="${FN.length}"><b>${esc(mname(m))}</b></td>`}<td>NP ${np}</td>${FI.map(i => {
+        const a = row(k, m, np, i), b = row("baseline_full", m, np, i), g = a && b ? gain(a.aggregate_tps, b.aggregate_tps, true) : null;
+        if (Number.isFinite(g)) gs.push(g);
+        return a ? `<td><b>${num(a.aggregate_tps, 0)}</b> ${dc(g)}</td>` : `<td class="wq-g">—</td>`; }).join("")}</tr>`).join("")).join("");
+      const avg = mean(gs);
+      return `<p class="kv-big" style="font-size:20px">${esc(name)} ${Number.isFinite(avg) ? dc(avg) : ""} ${st}<small>${gs.length} / 24 cases · TPS tok/s vs baseline 對照基準</small></p><div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead><tr><th>Model<small>模型</small></th><th>NP</th>${FI.map(i => `<th>Input ${kn(i)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>`;
+    }).join("");
+    return blocks ? S("Full grid", "完整矩陣", `<p class="kv-fine">NP 1 / 2 / 4 / 5 × input 4K / 8K / 16K, each cell against the full baseline with the same requests.<small class="zhs">每一格都對照同條件的完整基準。</small></p>${blocks}`) : "";
+  }
+
   function summary() {
     const SUM = [["kv_q8", "baseline", "KV cache", "KV 快取"], ["kv_q4", "baseline", "KV cache", "KV 快取"], ["qat", "baseline", "Weights", "權重"], ["mtp_q4km", "baseline", "Speculative", "推測解碼"], ["mtp", "baseline", "Weights + speculative", "權重＋推測解碼"],
       ["ngram_simple", "g7_baseline", "Speculative", "推測解碼"], ["ngram_map_k", "g7_baseline", "Speculative", "推測解碼"], ["ngram_mod", "g7_baseline", "Speculative", "推測解碼"], ["ngram_cache", "g7_baseline", "Speculative", "推測解碼"],
@@ -223,6 +244,7 @@
     return S("Conclusion", "結論", `${npPick}${cgrp("good", "Good", "好", "#6fdc9a")}${cgrp("bad", "Bad", "差", "#e0a283")}
         <p class="kv-fine">Average TPS change against each method's own baseline, over ${MS.length * NPS.length * INS.length} cases (${sel.snp ? "NP " + sel.snp : "NP 1 + NP 5"} × 2 models × 2 inputs).<small class="zhs">相對各方法自己基準的平均 TPS 變化，共 ${MS.length * NPS.length * INS.length} 個條件。</small></p>`)
       + (VER === "new" ? oldNew(SUM, MS, NPS, INS, dc) : "")
+      + (VER === "new" ? fullGrid(dc) : "")
       + S(VER === "new" ? "All methods · New input" : "All methods · Old input", VER === "new" ? "全部方法 · 新輸入" : "全部方法 · 舊輸入", `<p class="kv-fine" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">${[["#19e07a",.30,"+100% or more","+100% 以上"],["#5fdc95",.20,"+30 to +100%","+30 到 +100%"],["#a5e6c1",.12,"+10 to +30%","+10 到 +30%"],["#dba397",.12,"−5 to −15%","−5 到 −15%"],["#ee7d6c",.20,"−15 to −30%","−15 到 −30%"],["#ff4d3d",.30,"−30% or worse","−30% 以下"]].map(x => `<span class="wq-d" style="color:${x[0]};background:rgba(${rgb(x[0])},${x[1]});padding:2px 8px">${x[2]}<small class="zhs">${x[3]}</small></span>`).join("")}</p><p class="v2-hint">← 左右滑動 →</p><div class="table-wrap wq-cap" tabindex="0"><p class="wq-more">5 of ${rows.length + (VER === "new" ? 1 : 2)} · More<small class="zhs">更多</small></p><table class="v2-table v2-sc wq-tab"><thead><tr><th>Method<small>方法</small></th><th>Verdict<small>好壞</small></th><th>TPS avg<small>平均吞吐</small></th><th>TPS best<small>最好</small></th><th>TPS worst<small>最差</small></th><th>TTFT avg<small>首字平均</small></th><th>Cases<small>條件數</small></th><th>Note<small>備註</small></th></tr></thead><tbody>${baseRows}${body}</tbody></table></div>`);
   }
 
