@@ -47,5 +47,6 @@ File: `data/benchmark-pro6000/AISO_PRO6000_llamacpp_Q4KM_NPlimit_<date>.json`.
 - "5+" becomes the real limit. The machine count for 500 people is recomputed.
 
 ## Later, separate (not this run)
+- Q8_0 (David 2026-12-01: "Q8_0 資料再補即可"): the same matrix with Q8_0 weights (KV f16), after the Q4_K_M run. Until then Customize shows Q8_0 speed as "not measured yet". File: `AISO_PRO6000_llamacpp_Q8_NPlimit_<date>.json`, same shape.
 - vLLM on the same GPUs, as a comparison (continuous batching usually holds more requests). Label it as another engine. Only compare with the llama.cpp baseline.
 - Co-located test: 2-3 models on one GPU (plain or MIG 2 x 48 GB). Measure the interference ratio (TPS alone vs co-located), P95 TTFT / TPOT and failures.
