@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-qz="customer">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="benchmark.css?v=family-31">
   <link rel="stylesheet" href="gptoss-v2.css?v=60">
   <link rel="stylesheet" href="tesla.css?v=58m">
-  <link rel="stylesheet" href="customize-questionnaire.css?v=4">
+  <link rel="stylesheet" href="customize-questionnaire.css?v=5">
 </head>
 <body>
   <main class="v2 st qz qz-customer">
@@ -28,17 +28,18 @@
     </div>
     <div class="qz-bar" id="qzBar">
       <span class="qz-prog" id="qzProg">0 / 33</span>
-      <span class="qz-priv">Saved in this browser only<small class="zhs">只存在本機瀏覽器</small></span>
+      <span class="qz-co" id="qzCompanyName"></span><span class="qz-priv" id="qzSave">Saved in this browser only<small class="zhs">只存在本機瀏覽器</small></span>
       <button type="button" id="qzCsv" class="qz-primary">Download .CSV<small class="zhs">下載</small></button>
       <button type="button" id="qzJson">Download .JSON<small class="zhs">下載</small></button>
       <label class="qz-btn" for="qzImport">Import .JSON<small class="zhs">匯入</small><input type="file" id="qzImport" accept="application/json,.json" hidden></label>
-      <button type="button" id="qzClear" class="qz-quiet">Clear<small class="zhs">清除</small></button>
+      <button type="button" id="qzClear" class="qz-quiet">Clear<small class="zhs">清除</small></button><button type="button" id="qzSignOut" class="qz-quiet qz-onlyremote">Sign out<small class="zhs">登出</small></button>
     </div>
     <p class="qz-return">When done, download the .CSV and send it back to your TPI contact.<small class="zhs">填完請下載 .CSV，寄回給 TPI 的窗口。</small></p>
     <p class="qz-msg" id="qzMsg" aria-live="polite" hidden></p>
     <div id="qzBody" class="qz-body">Loading…</div>
   </main>
-  <script src="customize-questionnaire.js?v=3"></script>
+  <script src="questionnaire-config.js?v=1"></script>
+  <script src="customize-questionnaire.js?v=4"></script>
   <script src="ui-min-type.js?v=2" defer></script>
 </body>
 </html>
