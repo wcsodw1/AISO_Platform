@@ -95,7 +95,12 @@
 
   root.AISOGate={isUnlocked:store.unlocked,require,fetchProtected,lock:()=>store.clear()};
 
-  if(document.documentElement.hasAttribute("data-gated")&&!store.unlocked()){
+  /* embedded in a same-origin page (Customize): never ask for the code inside the frame; the parent page asks, and the frame opens as soon as it is unlocked (same sessionStorage) */
+  let embedded=false;try{embedded=root.parent!==root&&!!root.parent.document}catch{}
+  if(embedded&&document.documentElement.hasAttribute("data-gated")&&!store.unlocked()){
+    document.documentElement.classList.add("aiso-locked");
+    const wait=setInterval(()=>{if(store.unlocked()){clearInterval(wait);document.documentElement.classList.remove("aiso-locked")}},400);
+  }else if(document.documentElement.hasAttribute("data-gated")&&!store.unlocked()){
     document.documentElement.classList.add("aiso-locked");
     const start=()=>require(()=>document.documentElement.classList.remove("aiso-locked"),()=>root.location.replace("./"));
     if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
