@@ -357,7 +357,9 @@
   const GEMMA26 = { id: "gemma4-26b", name: "Gemma 4 26B A4B（MoE）", params: 26.54, quants: ["q8", "q4km"],
     files: { q4km: { bytes: 17035039872, repo: "bartowski/google_gemma-4-26B-A4B-it-GGUF", file: "google_gemma-4-26B-A4B-it-Q4_K_M" }, q8: { bytes: 26859861120, repo: "bartowski/google_gemma-4-26B-A4B-it-GGUF", file: "google_gemma-4-26B-A4B-it-Q8_0" } },
     groups: [{ layers: 25, kvHeads: 8, headDim: 256, window: 1024 }, { layers: 5, kvHeads: 2, headDim: 512 }], stateMB: 0 };
-  const USE_ORDER = ["gemma4-26b", "gemma4-31b", "qwen36-35b", "qwen38-27b", "gptoss-20b", "gptoss-120b", "qwen3-32b", "llama33-70b", "qwen3-235b", "qwen3-coder-480b", "llama31-405b"];
+  /* only models tested on the platform (David 2026-12-01: 「請放有測試過的 model 即可」): Gemma 4 26B / 31B (PRO6000 llama.cpp Q4_K_M),
+     gpt-oss-20B (PRO6000 aiDAPTIV 3.05, GB10, AISO1), gpt-oss-120B and Llama 3.3 70B (PRO6000 aiDAPTIV 3.03 vLLM). Untested presets stay in MODELS for the Advanced calculator. */
+  const USE_ORDER = ["gemma4-26b", "gemma4-31b", "gptoss-20b", "gptoss-120b", "llama33-70b"];
   /* defaults; Memory Budget "Settings" may change runtime / headroom / usable / KV precision (browser storage aiso.mb.*), weights stay Q4_K_M (baseline policy) */
   const USE_DEF = { peak: 10, runtimeGB: 5, headroomPct: 15, usable: 90, kvBits: 16, quant: "q4km" };
   function useModels() {
