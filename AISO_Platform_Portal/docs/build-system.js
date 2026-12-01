@@ -417,7 +417,7 @@
     state[b.dataset.k] = b.dataset.v;
     renderAll();
   });
-  $("bsPpl").addEventListener("input", () => { const n = Math.round(Number($("bsPpl").value)); state.people = n >= 1 && n <= 2000 ? n : 0; state.scn = state.people ? "cu" : "s8"; if (state.data) renderAll(); });
+  $("bsPpl").addEventListener("input", () => { const n = Math.round(Number($("bsPpl").value)); state.people = n >= 1 && n <= 10000 ? n : 0; state.scn = state.people ? "cu" : "s8"; if (state.data) renderAll(); });
   $("bsHA").addEventListener("change", () => { state.ha = $("bsHA").checked; renderAll(); });
   const pickUse = row => { if (!row || !state.data) return; state.use = row.dataset.use; setLen(curUse().k); };
   const pickSet = row => { if (!row || !state.data) return; state.set = row.dataset.set; if (SETS.some(x => x.more && x.id === state.set)) state.moreOpen = true; state.calcOpen = true; renderAll(); setCalc(true); };
