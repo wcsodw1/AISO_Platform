@@ -19,7 +19,7 @@
   const val = s => { const r = read("aiso.mb." + s.k), v = Number(r); const ok = r !== null && r !== "" && isFinite(v) && (s.opts ? s.opts.some(o => o[0] === v) : v >= s.min && v <= s.max); return ok ? v : s.def; };
 
   function use() {
-    const people = Number(read("aiso.people")), at = Number(read("aiso.peak"));
+    const people = Number(read("aiso.people")) || 500, at = Number(read("aiso.peak"));      // same start as Use: 500 people until another number is typed (#364)
     const pct = at > 0 && at <= 100 ? at : D.peak, np = people >= 1 ? Math.max(1, Math.ceil(people * pct / 100)) : 0;
     const sid = read("aiso.scenario") || "typ", scn = C.USE_SCN.find(x => x.id === sid) || C.USE_SCN[2];
     let ids; try { ids = JSON.parse(read("aiso.models") || "null"); } catch (e) { ids = null; }
