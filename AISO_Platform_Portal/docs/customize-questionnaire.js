@@ -7,6 +7,8 @@
   var data = null, ans = {}, openQ = {};
   function load() { try { ans = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { ans = {}; } }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(ans)); } catch (e) {} }
+  var meta = function () { return ans.meta || (ans.meta = { company: "", contact: "" }); };
+  function fillMeta() { var c = document.getElementById("qzCompany"), t = document.getElementById("qzContact"); if (c) c.value = meta().company || ""; if (t) t.value = meta().contact || ""; }
   var get = function (no) { return ans[no] || (ans[no] = { c: [], t: "" }); };
   var isDone = function (no) { var a = ans[no]; return !!a && (a.c.length > 0 || a.t.trim() !== ""); };
   var all = function () { return data.sections.reduce(function (l, s) { return l.concat(s.qs); }, []); };
@@ -51,24 +53,25 @@
   function download(name, mime, body) { var u = URL.createObjectURL(new Blob([body], { type: mime })); var l = document.createElement("a"); l.href = u; l.download = name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 1000); }
   var csvCell = function (s) { return '"' + String(s).replace(/"/g, '""') + '"'; };
   $("qzCsv").addEventListener("click", function () {
-    var rows = [["題號", "訪談問題", "您的回答"]].concat(all().map(function (q) { return [q.no, q.q, text(q.no)]; }));
+    var rows = [["題號", "訪談問題", "您的回答"], ["", "公司 Company", meta().company || ""], ["", "聯絡人 Contact", meta().contact || ""]].concat(all().map(function (q) { return [q.no, q.q, text(q.no)]; }));
     download("aiso-requirements-questionnaire.csv", "text/csv;charset=utf-8", "﻿" + rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n"));
   });
   $("qzJson").addEventListener("click", function () { download("aiso-requirements-questionnaire.json", "application/json", JSON.stringify({ version: "v3.1", answers: ans }, null, 1)); });
   $("qzImport").addEventListener("change", function (e) {
     var f = e.target.files[0]; if (!f) return; var r = new FileReader();
-    r.onload = function () { try { var d = JSON.parse(r.result); if (d && d.answers && typeof d.answers === "object") { ans = d.answers; save(); render(); say("Imported. 已匯入。"); } else say("Not a questionnaire file. 不是問卷檔。"); } catch (x) { say("Could not read the file. 讀不了這個檔。"); } e.target.value = ""; };
+    r.onload = function () { try { var d = JSON.parse(r.result); if (d && d.answers && typeof d.answers === "object") { ans = d.answers; save(); render(); fillMeta(); say("Imported. 已匯入。"); } else say("Not a questionnaire file. 不是問卷檔。"); } catch (x) { say("Could not read the file. 讀不了這個檔。"); } e.target.value = ""; };
     r.readAsText(f);
   });
-  $("qzClear").addEventListener("click", function () { if (window.confirm("Clear every answer in this browser? 清除這台瀏覽器裡所有答案？")) { ans = {}; save(); render(); say(""); } });
+  $("qzClear").addEventListener("click", function () { if (window.confirm("Clear every answer in this browser? 清除這台瀏覽器裡所有答案？")) { ans = {}; save(); render(); fillMeta(); say(""); } });
   function say(html) { var m = $("qzMsg"); m.hidden = !html; m.innerHTML = html; }
   var numberIn = function (s) { var m = String(s).replace(/,/g, "").match(/\d+(\.\d+)?/); return m ? Number(m[0]) : 0; };
-  $("qzSend").addEventListener("click", function () {
+  if ($("qzSend")) $("qzSend").addEventListener("click", function () {
     var people = numberIn(text(8)) || numberIn(text(3)), peak = numberIn(text(10));
     if (!(people >= 1)) { say("No head count yet: answer question 8 (or 3). 還沒有人數：請先回答第 8 題（或第 3 題）。"); return; }
     try { localStorage.setItem(PEOPLE, String(Math.round(people))); if (peak > 0 && peak <= 100) localStorage.setItem(PEAK, String(peak)); } catch (e) { say("This browser blocks saving. 這個瀏覽器不允許儲存。"); return; }
     say("Sent " + Math.round(people) + " people. Open <a href=\"build-system.html\">Build Your Own System</a> or <a href=\"sizing.html\">Memory Budget</a>. 已帶入 " + Math.round(people) + " 人。" + (peak ? " 尖峰比例 " + peak + "% 已記下，頁面尚未使用。" : ""));
   });
-  load();
+  ["qzCompany", "qzContact"].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener("input", function () { meta()[id === "qzCompany" ? "company" : "contact"] = el.value; save(); }); });
+  load(); fillMeta();
   fetch("data/customize-questionnaire.json").then(function (r) { return r.json(); }).then(function (d) { data = d; render(); }).catch(function () { $("qzBody").textContent = "Could not load the questionnaire. 讀不到問卷。"; });
 })();
