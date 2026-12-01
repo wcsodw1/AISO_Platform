@@ -63,8 +63,17 @@
     { id: "code", en: "Coding", zh: "程式", rng: "20K+", k: 40 }
   ];
   /* models: platform-tested first (real Q4_K_M file sizes), then the public presets (Q4_K_M estimated from parameters) */
-  var ORDER = ["gemma4-31b", "qwen36-35b", "qwen38-27b", "gptoss-20b", "gptoss-120b", "qwen3-32b", "llama33-70b", "qwen3-235b", "qwen3-coder-480b", "llama31-405b"];
-  var ALL = C.VIS_MODELS.concat(C.MODELS.filter(function (m) { return m.id !== "custom"; }));
+  /* Gemma 4 26B A4B: google/gemma-4-26B-A4B-it config.json (30 layers: 25 sliding window 1024 with 8 KV heads x 256, 5 global with 2 KV heads x 512,
+     K and V counted separately = conservative); Q4_K_M / Q8_0 = bartowski GGUF file sizes on Hugging Face, read 2026-12-01 */
+  var GEMMA26 = { id: "gemma4-26b", name: "Gemma 4 26B A4B（MoE）", params: 26.54, quants: ["q8", "q4km"],
+    files: { q4km: { bytes: 17035039872, repo: "bartowski/google_gemma-4-26B-A4B-it-GGUF", file: "google_gemma-4-26B-A4B-it-Q4_K_M" }, q8: { bytes: 26859861120, repo: "bartowski/google_gemma-4-26B-A4B-it-GGUF", file: "google_gemma-4-26B-A4B-it-Q8_0" } },
+    groups: [{ layers: 25, kvHeads: 8, headDim: 256, window: 1024 }, { layers: 5, kvHeads: 2, headDim: 512 }], stateMB: 0 };
+  var ORDER = ["gemma4-26b", "gemma4-31b", "qwen36-35b", "qwen38-27b", "gptoss-20b", "gptoss-120b", "qwen3-32b", "llama33-70b", "qwen3-235b", "qwen3-coder-480b", "llama31-405b"];
+  var ALL = [GEMMA26].concat(C.VIS_MODELS, C.MODELS.filter(function (m) { return m.id !== "custom"; }));
+  /* measured speed: RTX PRO 6000, ONE GPU, llama.cpp, Q4_K_M baseline (KV f16), NP 1/2/4/5, input 4K/8K/16K, output 1K, median of 3 */
+  var MEAS_FILE = "data/benchmark-pro6000/AISO_PRO6000_llamacpp_Q4KM_20261123.json", MEAS_ID = { "gemma4-26b": "gemma26", "gemma4-31b": "gemma31" };
+  var MIN_TPS = 15, MARGIN = 1.07, meas = null, GPU_PER = 8;
+  var COLORS = ["#d9cb8f", "#4fd1b0", "#8ab4ff", "#e79a9a", "#b79ae7", "#9ad6e7", "#e7c19a", "#a7e79a"];
   var MODELS = ORDER.map(function (id) { for (var i = 0; i < ALL.length; i++) if (ALL[i].id === id) return ALL[i]; return null; }).filter(Boolean);
   var nameOf = function (m) { return m.name.replace(/（.*?）/g, ""); };
   var moe = function (m) { return /MoE|A\d+B/.test(m.name); };
@@ -78,10 +87,10 @@
   function mode() { return read(MM) === "multi" ? "multi" : "single"; }
   function picked() {
     var ids; try { ids = JSON.parse(read(M) || "null"); } catch (e) { ids = null; }
-    if (!Array.isArray(ids) || !ids.length) ids = ["gemma4-31b"];
+    if (!Array.isArray(ids) || !ids.length) ids = ["gemma4-26b"];
     ids = ids.filter(function (id) { return MODELS.some(function (m) { return m.id === id; }); });
     if (mode() === "single") ids = ids.slice(0, 1);
-    return ids.length ? ids : ["gemma4-31b"];
+    return ids.length ? ids : ["gemma4-26b"];
   }
 
   /* b. scenario cards */
@@ -98,7 +107,7 @@
     $$("#czMode button").forEach(function (b) { var on = b.dataset.m === mode(); b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
     var card = function (m) {
       var on = ids.indexOf(m.id) >= 0, real = !!(m.files && m.files[QUANT]);
-      return '<button type="button" role="' + (multi ? "checkbox" : "radio") + '" aria-checked="' + on + '" class="cz-mod' + (on ? " on" : "") + '" data-id="' + m.id + '" title="' + (real ? "Q4_K_M real file size 實際檔案大小" : "Q4_K_M estimated from parameters 依參數估算") + '"><i aria-hidden="true">' + (on ? (multi ? "✓" : "●") : "") + "</i><b>" + nameOf(m) + "</b><span>" + f1(m.params, 0) + "B" + (moe(m) ? " · MoE" : "") + "</span></button>";
+      return '<button type="button" role="' + (multi ? "checkbox" : "radio") + '" aria-checked="' + on + '" class="cz-mod' + (on ? " on" : "") + '" data-id="' + m.id + '" title="' + (real ? "Q4_K_M real file size 實際檔案大小" : "Q4_K_M estimated from parameters 依參數估算") + '"><i aria-hidden="true">' + (on ? (multi ? "✓" : "●") : "") + "</i><b>" + nameOf(m) + "</b><span>" + f1(m.params, 0) + "B" + (moe(m) ? " · MoE" : "") + "</span>" + (MEAS_ID[m.id] ? '<span class="cz-meas">Speed measured<small class="zhs">有實測速度</small></span>' : "") + "</button>";
     };
     var head = MODELS.slice(0, 5), rest = MODELS.slice(5);
     var restOn = rest.some(function (m) { return ids.indexOf(m.id) >= 0; });
@@ -143,38 +152,97 @@
     return C.GPUS.map(function (g) { var r = C.place(items, g, USABLE, true); return { g: g, gpus: r.gpus, servers: r.servers }; })
       .sort(function (a, b) { return (a.gpus - b.gpus) || (a.servers - b.servers) || (b.g.vram - a.g.vram); });
   }
-  /* the result panel beside the choices: conclusion first (memory, fewest GPUs, our RTX PRO 6000), assumptions in Notes */
+  /* ---------- 3. RTX PRO 6000 8-GPU plan: each model gets its own GPUs; GPUs per model = the larger of memory and measured speed ---------- */
+  var PRO = C.GPUS.filter(function (g) { return g.id === "rtxpro6000"; })[0], CAP = PRO.vram * USABLE / 100;
+  var TESTED_LEN = function (k) { return k <= 4 ? 4096 : k <= 8 ? 8192 : 16384; };
+  /* highest NP on one GPU that keeps >= 15 tok/s per request (+7% margin) at the scenario's tested input; plus = still fast at the highest NP tested (5) */
+  function speedOf(id, k) {
+    var key = MEAS_ID[id]; if (!key || !meas) return null;
+    var len = TESTED_LEN(k), rows = meas.filter(function (r) { return r.model === key && r.input === len; });
+    if (!rows.length) return null;
+    var top = Math.max.apply(null, rows.map(function (r) { return r.np; })), pass = rows.filter(function (r) { return r.normalized_tps >= MIN_TPS * MARGIN; });
+    if (!pass.length) return { np: 1, plus: false, tps: Math.max.apply(null, rows.map(function (r) { return r.normalized_tps; })), len: len, slow: true };
+    var best = pass.reduce(function (a, r) { return r.np > a.np ? r : a; });
+    return { np: best.np, plus: best.np === top, tps: best.normalized_tps, len: len, slow: false };
+  }
+  function plan(list) {
+    var ctx = scn().k * 1024;
+    var rows = list.map(function (x, i) {
+      var bud = function (c) { return C.modelBudget(x.m, { quant: QUANT, context: ctx, concurrent: c, kvBits: 16, runtimeGB: RUNTIME, headroomPct: HEAD }).total; };
+      var k = 1; while (bud(1) > k * CAP && k < 64) k *= 2;                        /* GPUs one copy needs (tensor parallel) */
+      var byMem = 1; while (bud(Math.ceil(x.np / byMem)) > k * CAP && byMem < x.np) byMem++;  /* copies so every copy's KV fits */
+      var sp = speedOf(x.m.id, scn().k), bySpeed = sp ? Math.ceil(x.np / (sp.np * k)) : 0;    /* copies so every GPU keeps 15 tok/s */
+      var copies = Math.max(byMem, bySpeed, 1);
+      return { x: x, i: i, k: k, memGpus: byMem * k, speedGpus: bySpeed * k, gpus: copies * k, perCopy: Math.ceil(x.np / copies), sp: sp, color: COLORS[i % COLORS.length] };
+    });
+    var total = rows.reduce(function (a, r) { return a + r.gpus; }, 0);
+    return { rows: rows, gpus: total, machines: Math.max(1, Math.ceil(total / GPU_PER)) };
+  }
+  var MSG = '<p class="cz-wait">Enter the number of people in 1a<small class="zhs">請先在 1a 輸入人數</small></p>';
+  /* the machines drawn as 8 slots each: one square per GPU, coloured by model, with its share of NP */
+  function drawPlan(pl) {
+    var el = $("#czPlan"); if (!el) return;
+    if (!pl) { el.innerHTML = MSG; $("#czWhy").innerHTML = ""; return; }
+    var slots = [];
+    pl.rows.forEach(function (r) { var left = r.x.np; for (var g = 0; g < r.gpus; g++) { var share = g % r.k === 0 ? Math.min(r.perCopy, left) : null; if (share != null) left -= share; slots.push({ r: r, share: share, shard: r.k > 1 }); } });
+    var html = '<p class="cz-conc"><strong>' + pl.gpus + '</strong> GPU' + (pl.gpus > 1 ? "s" : "") + '<small class="zhs">張</small> → <strong>' + pl.machines + "</strong> × RTX PRO 6000 8-GPU machine" + (pl.machines > 1 ? "s" : "") + '<small class="zhs">台 8 卡機</small></p><div class="cz-boxes">';
+    for (var m = 0; m < pl.machines; m++) {
+      html += '<div class="cz-box"><p class="cz-boxh">Machine ' + (m + 1) + '<small class="zhs">第 ' + (m + 1) + " 台</small></p><div class=\"cz-slots\">";
+      for (var g = 0; g < GPU_PER; g++) {
+        var sl = slots[m * GPU_PER + g];
+        html += sl ? '<div class="cz-slot" style="--mc:' + sl.r.color + '" title="' + sl.r.x.name + (sl.share != null ? ": " + sl.share + " requests at once" : ": tensor-parallel part") + '"><b>GPU ' + (g + 1) + "</b><span>" + sl.r.x.name.replace(/ A\dB$/, "").replace(/-A\dB$/, "") + "</span><em>" + (sl.share != null ? "NP " + sl.share : "TP") + "</em></div>"
+          : '<div class="cz-slot free"><b>GPU ' + (g + 1) + '</b><span>Free<small class="zhs">空</small></span></div>';
+      }
+      html += "</div></div>";
+    }
+    el.innerHTML = html + "</div>";
+    /* why: memory vs measured speed per model, the larger one decides */
+    var mx = Math.max.apply(null, pl.rows.map(function (r) { return Math.max(r.memGpus, r.speedGpus, 1); }));
+    var bar = function (v, on) { return '<i class="cz-bar' + (on ? " on" : "") + '" style="width:' + Math.max(4, v / mx * 100) + '%"></i>'; };
+    $("#czWhy").innerHTML = '<p class="cz-sub">Why this many<small class="zhs">為什麼要這麼多張</small></p>' + pl.rows.map(function (r) {
+      var memOn = r.memGpus >= r.speedGpus, sp = r.sp;
+      var spText = sp ? (sp.slow ? "below 15 tok/s even with one request" : sp.np + (sp.plus ? "+" : "") + " requests per GPU at " + sp.len / 1024 + "K, " + f1(sp.tps) + " tok/s each") : null;
+      return '<div class="cz-why" style="--mc:' + r.color + '"><p class="cz-wn"><i></i>' + r.x.name + "<span>NP " + r.x.np + "</span></p>" +
+        '<div class="cz-wr"><span>Memory<small class="zhs">記憶體</small></span><div class="cz-wb">' + bar(r.memGpus, memOn) + "</div><b>" + r.memGpus + ' GPU</b><em>' + f1(r.x.total) + " GB" + (r.k > 1 ? " · one copy needs " + r.k + " GPUs" : "") + "</em></div>" +
+        '<div class="cz-wr"><span>Speed<small class="zhs">速度</small></span>' + (sp ? '<div class="cz-wb">' + bar(r.speedGpus, !memOn) + "</div><b>" + r.speedGpus + " GPU</b><em>" + spText + "</em>" : '<div class="cz-wb"></div><b class="warn">⚠</b><em>Not measured yet: sized by memory only<small class="zhs">尚未實測，只依記憶體</small></em>') + "</div></div>";
+    }).join("") + '<p class="cz-fine">Speed: RTX PRO 6000, one GPU, llama.cpp, Q4_K_M, tested up to NP 5 (so "5+" may hold more).<small class="zhs">速度：PRO6000 單卡實測，最多測到 NP 5。</small></p>';
+  }
+
+  /* the result panel beside the choices: conclusion first, assumptions in Notes */
   var NOTES = '<div class="cz-notes" tabindex="0"><span class="cz-nb">Notes<small class="zhs">備註</small></span><div class="cz-nf"><ul>' +
     "<li>At once: " + DEF_PEAK + "% when not given<small class=\"zhs\">未填時同時比例 " + DEF_PEAK + "%</small></li>" +
     "<li>Weights: Q4_K_M<small class=\"zhs\">權重量化</small></li>" +
     "<li>Context: upper end of the scenario<small class=\"zhs\">取情境上限</small></li>" +
     "<li>Runtime " + RUNTIME + " GB per model, headroom " + HEAD + "%<small class=\"zhs\">執行開銷與餘裕</small></li>" +
     "<li>Usable " + USABLE + "% of each GPU<small class=\"zhs\">每張可用比例</small></li>" +
-    "<li>Multiple models: NP split equally, models share a GPU when they fit<small class=\"zhs\">多模型平分 NP，放得下就共用</small></li>" +
-    "<li>Memory only, not speed<small class=\"zhs\">只算記憶體，速度看實測</small></li></ul></div></div>";
-  function line(o, label) {
-    return '<div class="cz-dr' + (label ? "" : " best") + '"><span>' + (label || 'Fewest GPUs<small class="zhs">張數最少</small>') + "</span><b>" + o.g.model + "</b><em><strong>" + o.gpus + "</strong> GPU" + (o.gpus > 1 ? "s" : "") + '<small class="zhs">張</small> · ' + o.servers + " machine" + (o.servers > 1 ? "s" : "") + '<small class="zhs">台</small></em></div>';
-  }
-  function drawDash(list) {
+    "<li>Multiple models: NP split equally, each model on its own GPUs<small class=\"zhs\">多模型平分 NP，各用各的 GPU</small></li>" +
+    "<li>Speed: measured on one RTX PRO 6000 GPU; models without a measurement are sized by memory<small class=\"zhs\">速度依 PRO6000 單卡實測；未實測只看記憶體</small></li></ul></div></div>";
+  function drawDash(list, pl) {
     var d = $("#czDash"); if (!d) return;
     var h = NOTES + '<p class="cz-dh">Result<small class="zhs">結果</small></p>';
-    if (!np()) { d.innerHTML = h + '<p class="cz-wait">Enter the number of people in 1a<small class="zhs">請先在 1a 輸入人數</small></p>'; return; }
-    var s = scn(), sum = list.reduce(function (a, x) { return a + x.total; }, 0), opts = machineOpts(list);
-    var ref = opts.filter(function (o) { return o.g.id === "rtxpro6000"; })[0];
+    if (!np()) { d.innerHTML = h + MSG; return; }
+    var s = scn(), sum = list.reduce(function (a, x) { return a + x.total; }, 0), other = machineOpts(list)[0];
+    var miss = pl.rows.filter(function (r) { return !r.sp; }).length;
     h += '<div class="cz-dsel"><b>' + pe.value + " people<small class=\"zhs\">人</small></b><b>NP " + np() + "</b><b>" + s.en + " " + s.k + "K</b><b>" + list.length + " model" + (list.length > 1 ? "s" : "") + '<small class="zhs">模型</small></b></div>';
     h += '<div class="cz-dm"><span>Memory<small class="zhs">記憶體</small></span><b>' + f1(sum, 0) + " GB</b></div>";
-    h += line(opts[0]);
-    if (ref && ref !== opts[0]) h += line(ref, 'Our tested machine<small class="zhs">平台實測機</small>');
-    h += '<a class="cz-dl" href="#memory">Details<small class="zhs">明細</small> ↓</a>';
+    h += '<div class="cz-dr best"><span>RTX PRO 6000 · 8-GPU<small class="zhs">8 卡機</small></span><em><strong>' + pl.gpus + "</strong> GPU" + (pl.gpus > 1 ? "s" : "") + '<small class="zhs">張</small> · ' + pl.machines + " machine" + (pl.machines > 1 ? "s" : "") + '<small class="zhs">台</small></em><div class="cz-mini">' + pl.rows.map(function (r) { var t = ""; for (var g = 0; g < r.gpus; g++) t += '<i style="background:' + r.color + '" title="' + r.x.name + '"></i>'; return t; }).join("") + "</div>" +
+      (miss ? '<p class="cz-warn">⚠ ' + miss + " model" + (miss > 1 ? "s" : "") + ' by memory only<small class="zhs">個模型只依記憶體</small></p>' : "") + "</div>";
+    if (other) h += '<div class="cz-dr"><span>Fewest GPUs, memory only<small class="zhs">最少張數（只看記憶體）</small></span><b>' + other.g.model + "</b><em><strong>" + other.gpus + "</strong> GPU" + (other.gpus > 1 ? "s" : "") + '<small class="zhs">張</small></em></div>';
+    h += '<a class="cz-dl" href="#machines">See the layout<small class="zhs">看配置</small> ↓</a>';
     d.innerHTML = h;
   }
   function render() {
     var n = np();
     out.textContent = n ? pe.value + " × " + peak() + "% = NP " + n : "—";
     drawScn(); drawMods();
-    var list = n ? budgets() : [];
-    drawMem(list); drawRec(list); drawDash(list);
+    var list = n ? budgets() : [], pl = n ? plan(list) : null;
+    drawMem(list); drawPlan(pl); drawRec(list); drawDash(list, pl);
   }
+  fetch(MEAS_FILE).then(function (r) { return r.json(); }).then(function (d) {
+    var b = (d.kv_types || []).filter(function (t) { return t.key === "baseline"; })[0];
+    meas = b ? b.rows.filter(function (r) { return r.status === "PASS"; }) : [];
+    render();
+  }).catch(function () {});
 
   $("#czScn").addEventListener("click", function (e) { var b = e.target.closest(".cz-sc"); if (!b) return; write(S, b.dataset.id); render(); });
   $("#czMode").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; write(MM, b.dataset.m); write(M, JSON.stringify(picked())); render(); });

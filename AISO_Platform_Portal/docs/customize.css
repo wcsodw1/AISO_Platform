@@ -104,3 +104,38 @@
 @media(prefers-reduced-motion:reduce){.cz .cz-nf{transition:none}}
 @media(max-width:1000px){.cz .cz-grid{grid-template-columns:1fr}.cz .cz-dash{position:static;margin-top:10px}}
 @media(max-width:760px){.cz .cz-grid .cz-scn,.cz .cz-grid .cz-mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* v9: RTX PRO 6000 8-GPU layout (one square per GPU, coloured by model) + why (memory vs measured speed) */
+.cz .cz-meas{font-size:16px;color:var(--s2)!important}
+.cz .cz-plan,.cz .cz-whyb{margin-left:58px}
+.cz .cz-conc{margin:0 0 14px;font-size:20px;font-weight:700;color:var(--iv)}
+.cz .cz-conc strong{font-size:40px;color:var(--s3);margin:0 4px}
+.cz .cz-boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px}
+.cz .cz-box{padding:12px;border:1px solid var(--ln);background:rgba(243,239,229,.03)}
+.cz .cz-boxh{margin:0 0 10px;font-size:18px;font-weight:700;color:var(--iv)}
+.cz .cz-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cz .cz-slot{display:flex;flex-direction:column;gap:2px;min-height:86px;padding:8px 10px;border:1px solid var(--mc);border-left:6px solid var(--mc);background:color-mix(in srgb,var(--mc) 14%,transparent)}
+.cz .cz-slot b{font-size:16px;color:var(--mut)}
+.cz .cz-slot span{font-size:16px;font-weight:700;color:var(--iv);line-height:1.2}
+.cz .cz-slot em{font-style:normal;font-size:17px;font-weight:700;color:var(--mc)}
+.cz .cz-slot.free{--mc:rgba(243,239,229,.25);border-style:dashed;background:transparent}
+.cz .cz-slot.free span{color:var(--mut);font-weight:500}
+.cz .cz-sub{margin:26px 0 12px;font-size:21.5px;font-weight:800;color:var(--iv)}
+.cz .cz-other{margin-left:58px}
+.cz .cz-why{padding:12px 0;border-top:1px solid var(--ln)}
+.cz .cz-wn{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:19px;font-weight:800;color:var(--iv)}
+.cz .cz-wn i{width:16px;height:16px;background:var(--mc)}
+.cz .cz-wn span{font-size:17px;font-weight:600;color:var(--mut)}
+.cz .cz-wr{display:grid;grid-template-columns:150px minmax(80px,1fr) 80px minmax(0,1.6fr);align-items:center;gap:10px;margin:4px 0 0 26px;font-size:17px}
+.cz .cz-wr>span{font-weight:700;color:var(--mut)}
+.cz .cz-wr>b{font-size:18px;color:var(--iv);text-align:right}
+.cz .cz-wr>b.warn{color:#e0a040}
+.cz .cz-wr>em{font-style:normal;font-size:16px;color:var(--mut)}
+.cz .cz-wb{height:14px;background:rgba(243,239,229,.06)}
+.cz .cz-bar{display:block;height:100%;background:rgba(243,239,229,.3)}
+.cz .cz-bar.on{background:var(--mc)}
+.cz .cz-fine{margin:12px 0 0;font-size:16px;color:var(--mut)}
+.cz .cz-fine small{display:block}
+.cz .cz-mini{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0 0}
+.cz .cz-mini i{width:18px;height:18px}
+.cz .cz-warn{margin:6px 0 0;font-size:16px;color:#e0a040}
+@media(max-width:760px){.cz .cz-plan,.cz .cz-whyb,.cz .cz-other{margin-left:0}.cz .cz-boxes{grid-template-columns:1fr}.cz .cz-slots{grid-template-columns:repeat(2,minmax(0,1fr))}.cz .cz-wr{grid-template-columns:1fr 60px;margin-left:0}.cz .cz-wr>.cz-wb{grid-column:1/-1;grid-row:2}.cz .cz-wr>em{grid-column:1/-1}}
