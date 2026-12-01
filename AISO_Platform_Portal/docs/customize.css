@@ -1,54 +1,74 @@
-/* Customize: six-step guide. Steps coloured in the same three colours as Build Your Own System. */
-.cz{--s1:#d9cb8f;--s2:#4fd1b0;--s3:#8ab4ff}
+/* Customize: three steps - 1 Use (people, scenario, model), 2 Memory budget, 3 Recommended machines.
+   Steps coloured in the same three colours as Build Your Own System. Flat square frames (no rounded corners). */
+.cz{--s1:#d9cb8f;--s2:#4fd1b0;--s3:#8ab4ff;--iv:var(--ivory,#f3efe5);--mut:#98a0ad;--ln:rgba(243,239,229,.2)}
 .cz .cz-toc{position:sticky;top:88px;z-index:15;display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;background:rgba(8,11,18,.96);border-bottom:1px solid rgba(243,239,229,.14)}
-.cz .cz-toc a{display:flex;align-items:center;gap:8px;padding:8px 14px;font-size:17px;font-weight:700;color:rgba(243,239,229,.7);text-decoration:none;border:1px solid rgba(243,239,229,.2)}
+.cz .cz-toc a{display:flex;align-items:center;gap:8px;padding:8px 14px;font-size:17px;font-weight:700;color:rgba(243,239,229,.7);text-decoration:none;border:1px solid var(--ln)}
 .cz .cz-toc a i{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:rgba(243,239,229,.2);color:#10141c;font-style:normal;font-size:15px}
 .cz .cz-toc a.on{color:#fff;border-color:var(--gold,#c8b875);background:rgba(200,184,117,.12)}
 .cz .cz-toc a.on i{background:var(--gold,#c8b875)}
 .cz .cz-sec{margin:34px 0 0;padding:0 0 10px;scroll-margin-top:170px}
-.cz .cz-sech{margin:0 0 14px}
+.cz .cz-sech{margin:0 0 16px}
 .cz .cz-stp{display:flex;align-items:center;gap:14px;margin:0;font-size:28px;font-weight:800;line-height:1.2}
 .cz .cz-stp i{flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:#10141c;font-style:normal;font-size:24px}
 .cz .cz-stp small{margin-left:10px}
-.cz .s1 .cz-stp{color:var(--s1)}.cz .s1 .cz-stp i{background:var(--s1)}
-.cz .s2 .cz-stp{color:var(--s2)}.cz .s2 .cz-stp i{background:var(--s2)}
-.cz .s3 .cz-stp{color:var(--s3)}.cz .s3 .cz-stp i{background:var(--s3)}
-.cz .cz-key{margin:8px 0 0 58px;font-size:18px;color:var(--ivory,#f3efe5)}
-.cz .cz-load{margin:0 0 8px;font-size:17px;color:#98a0ad}
-.cz .cz-frame{display:block;width:100%;height:320px;border:1px solid rgba(243,239,229,.14);background:transparent}
-.cz .cz-open{display:inline-block;margin:12px 12px 0 0}
-.cz .cz-go{white-space:nowrap;padding:10px 16px;border:1px solid var(--gold,#c8b875);color:var(--ivory,#f3efe5);font-size:18px;font-weight:700;text-decoration:none}
+.cz .s1{--c:var(--s1)}.cz .s2{--c:var(--s2)}.cz .s3{--c:var(--s3)}
+.cz .cz-sec .cz-stp{color:var(--c)}.cz .cz-sec .cz-stp i{background:var(--c)}
+.cz .cz-key{margin:8px 0 0 58px;font-size:18px;color:var(--iv)}
+.cz .cz-key small{display:block;margin:4px 0 0;font-size:17px;color:var(--mut)}
+.cz .cz-open{display:inline-block;margin:16px 12px 0 0}
+.cz .cz-go{white-space:nowrap;padding:10px 16px;border:1px solid var(--gold,#c8b875);color:var(--iv);font-size:18px;font-weight:700;text-decoration:none}
 .cz .cz-go:hover,.cz .cz-go:focus-visible{background:rgba(200,184,117,.14);color:#e8d98a;outline:0}
-.cz .cz-form{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px}
+/* 1. Use: a people, b scenario, c model */
+.cz .cz-q{margin:0 0 22px 58px}
+.cz .cz-ql{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:21.5px;font-weight:800;color:var(--iv)}
+.cz .cz-ql b{width:30px;height:30px;display:grid;place-items:center;background:var(--c);color:#10141c;font-size:17px}
+.cz .cz-form{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
 .cz .cz-form label{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:600}
-.cz .cz-form input{width:130px;padding:8px 12px;font:inherit;font-size:20px;font-weight:700;color:var(--ivory,#f3efe5);background:transparent;border:1px solid var(--gold,#c8b875);border-radius:0}
+.cz .cz-form input{width:130px;padding:8px 12px;font:inherit;font-size:20px;font-weight:700;color:var(--iv);background:transparent;border:1px solid var(--gold,#c8b875);border-radius:0}
 .cz .cz-out{margin:0;font-size:22px;font-weight:800;color:var(--s2)}
-.cz .cz-fine{margin:12px 0 0;font-size:16px;color:#98a0ad}
-.cz .cz-list2{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.cz .cz-list2 li{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:10px 14px;border:1px solid rgba(243,239,229,.14);font-size:18px}
-.cz .cz-list2 b{margin-left:auto;color:var(--ivory,#f3efe5)}
-@media(max-width:760px){.cz .cz-toc{top:0}.cz .cz-key{margin-left:0}}
-.cz .cz-key small{display:block;margin:4px 0 0;font-size:17px;color:#98a0ad}
-/* v5: two parts - 1 Needs, 2 Machine selection with A-D (A, B feed C, D) */
-.cz{--sx:#8ab4ff}
-.cz .cz-toc a.sub i{border-radius:0;background:rgba(138,180,255,.35)}
-.cz .cz-toc a.sub.on i{background:var(--sx)}
-.cz .cz-part{margin:44px 0 0;padding:18px 0 0;border-top:1px solid rgba(243,239,229,.2);scroll-margin-top:170px}
-.cz .s2.cz-part .cz-stp{color:var(--s2)}.cz .s2.cz-part .cz-stp i{background:var(--s2)}
-.cz .cz-flow{list-style:none;margin:16px 0 0 58px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.cz .cz-flow li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:12px 14px;border:1px solid rgba(138,180,255,.4);font-size:18px;font-weight:700;color:var(--ivory,#f3efe5)}
-.cz .cz-flow li i{width:28px;height:28px;display:grid;place-items:center;background:var(--sx);color:#10141c;font-style:normal;font-size:16px}
-.cz .sx{margin-left:58px}
-.cz .sx .cz-stp{font-size:24px;color:var(--sx)}
-.cz .sx .cz-stp i{flex-basis:38px;width:38px;height:38px;border-radius:0;background:var(--sx);font-size:20px}
-.cz .sx .cz-key{margin-left:52px}
-.cz .cz-scn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.cz .cz-sc{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:76px;padding:12px 14px;font:inherit;text-align:left;color:var(--ivory,#f3efe5);background:transparent;border:1px solid rgba(243,239,229,.22);border-radius:0;cursor:pointer}
-.cz .cz-sc b{font-size:19px}
-.cz .cz-sc span{font-size:16px;color:#98a0ad}
-.cz .cz-sc:hover,.cz .cz-sc:focus-visible{border-color:var(--sx);outline:0}
-.cz .cz-sc.on{border-color:var(--sx);background:rgba(138,180,255,.12)}
-.cz .cz-sc.on span{color:var(--sx)}
-.cz .cz-fed{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px;font-size:17px;color:#98a0ad}
-.cz .cz-fed b{padding:4px 10px;border:1px solid var(--sx);color:var(--ivory,#f3efe5);font-size:17px}
-@media(max-width:760px){.cz .sx{margin-left:0}.cz .sx .cz-key{margin-left:0}.cz .cz-flow{margin-left:0;grid-template-columns:repeat(2,minmax(0,1fr))}.cz .cz-scn{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cz .cz-scn,.cz .cz-mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cz .cz-mgrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.cz .cz-sc,.cz .cz-mod{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:76px;padding:12px 14px;font:inherit;text-align:left;color:var(--iv);background:transparent;border:1px solid var(--ln);border-radius:0;cursor:pointer}
+.cz .cz-sc b,.cz .cz-mod b{font-size:18px}
+.cz .cz-sc span,.cz .cz-mod span{font-size:16px;color:var(--mut)}
+.cz .cz-sc:hover,.cz .cz-mod:hover,.cz .cz-sc:focus-visible,.cz .cz-mod:focus-visible{border-color:var(--gold,#c8b875);outline:0}
+.cz .cz-sc.on,.cz .cz-mod.on{border-color:var(--gold,#c8b875);background:rgba(200,184,117,.12)}
+.cz .cz-sc.on span{color:var(--gold,#c8b875)}
+.cz .cz-mod i{position:absolute;top:10px;right:12px;font-style:normal;font-size:16px;color:var(--gold,#c8b875)}
+.cz .cz-seg{display:inline-flex;margin:0 0 12px;border:1px solid var(--ln)}
+.cz .cz-seg button{padding:10px 18px;font:inherit;font-size:18px;font-weight:700;color:rgba(243,239,229,.7);background:transparent;border:0;border-radius:0;cursor:pointer}
+.cz .cz-seg button.on{color:#10141c;background:var(--gold,#c8b875)}
+.cz .cz-seg button.on small,.cz .cz-seg button.on .zhs{color:#10141c}
+/* more than five: first five shown, the rest unfold on hover / focus */
+.cz .cz-mrest{margin:10px 0 0}
+.cz .cz-mrest>.cz-mgrid,.cz .cz-mrest>.cz-rgrid{display:none}
+.cz .cz-mrest:hover>.cz-mgrid,.cz .cz-mrest:focus-within>.cz-mgrid,.cz .cz-mrest.open>.cz-mgrid{display:grid}
+.cz .cz-mrest:hover>.cz-rgrid,.cz .cz-mrest:focus-within>.cz-rgrid{display:grid}
+.cz .cz-mrest:hover>.cz-more,.cz .cz-mrest:focus-within>.cz-more,.cz .cz-mrest.open>.cz-more{display:none}
+.cz .cz-more{display:inline-block;margin:0;padding:6px 12px;font-size:17px;font-weight:700;color:var(--mut);border:1px dashed var(--ln);cursor:default;white-space:nowrap}
+/* 2. Memory budget */
+.cz .cz-mem,.cz .cz-rec{margin-left:58px}
+.cz .cz-wait{margin:0;font-size:18px;color:var(--mut)}
+.cz .cz-total{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:0 0 14px;font-size:20px;font-weight:700}
+.cz .cz-total b{font-size:40px;color:var(--s2)}
+.cz .cz-total em{font-style:normal;font-size:17px;color:var(--mut)}
+.cz .cz-mtab{border:1px solid var(--ln)}
+.cz .cz-mr{display:grid;grid-template-columns:2.2fr .7fr 1fr 1fr 1fr;gap:8px;padding:10px 14px;font-size:18px;border-top:1px solid rgba(243,239,229,.1)}
+.cz .cz-mr:first-child{border-top:0}
+.cz .cz-mr span:not(:first-child){text-align:right}
+.cz .cz-mh{font-size:16px;font-weight:700;color:var(--mut)}
+.cz .cz-mh small{display:block}
+.cz .cz-mr b{color:var(--iv)}
+/* 3. Recommended machines */
+.cz .cz-rgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.cz .cz-rc{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid var(--ln)}
+.cz .cz-rc.best{border-color:var(--s3);background:rgba(138,180,255,.1)}
+.cz .cz-rc>b{font-size:20px;color:var(--iv)}
+.cz .cz-rv{margin:0;font-size:16px;color:var(--mut)}
+.cz .cz-rn{margin:6px 0 0;font-size:18px;font-weight:700;color:var(--iv)}
+.cz .cz-rn strong{font-size:36px;color:var(--s3);margin-right:6px}
+.cz .cz-rg{margin:0;font-size:16px;color:var(--mut)}
+.cz .cz-rb{margin:6px 0 0;font-size:16px;font-weight:700;color:var(--s3)}
+@media(max-width:900px){.cz .cz-mgrid,.cz .cz-rgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.cz .cz-toc{top:0}.cz .cz-key,.cz .cz-q,.cz .cz-mem,.cz .cz-rec{margin-left:0}.cz .cz-scn,.cz .cz-mgrid,.cz .cz-rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.cz .cz-mr{grid-template-columns:1.6fr .6fr 1fr 1fr 1fr;font-size:16px;padding:8px}}
+.cz .cz-rt{margin:2px 0 0;font-size:16px;font-weight:700;color:var(--gold,#c8b875)}
