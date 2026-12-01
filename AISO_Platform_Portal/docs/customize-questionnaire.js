@@ -5,8 +5,37 @@
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var data = null, ans = {}, openQ = {};
-  function load() { try { ans = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { ans = {}; } }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(ans)); } catch (e) {} }
+  /* Two modes. Local (no server address in questionnaire-config.js): answers stay in this browser. Company (server address set): the customer signs in with a company id and its own
+     password, and the answers are stored on the server under that company only; nothing is kept in the browser except the session token. */
+  var API = (window.QZ_API || "").replace(/\/+$/, ""), REMOTE = !!API && document.documentElement.dataset.qz === "customer", TOKEN_KEY = "aiso.qz.token", token = "", saveTimer = 0;
+  if (REMOTE) document.documentElement.classList.add("qz-remote");
+  function api(method, path, body) {
+    return fetch(API + path, { method: method, headers: Object.assign({ "Content-Type": "application/json" }, token ? { Authorization: "Bearer " + token } : {}), body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j.error || "Request failed"); e.status = r.status; throw e; } return j; }); });
+  }
+  function status(html) { var s = $("qzSave"); if (s) s.innerHTML = html; }
+  function remoteSave() {
+    clearTimeout(saveTimer); status("Saving…<small class=\"zhs\">儲存中</small>");
+    saveTimer = setTimeout(function () {
+      api("PUT", "/api/answers", { answers: ans }).then(function () { status("Saved " + new Date().toLocaleTimeString() + "<small class=\"zhs\">已儲存</small>"); })
+        .catch(function (e) { if (e.status === 401) { signOut(); say("Please sign in again. 請重新登入。"); } else status("Save failed. Check the connection.<small class=\"zhs\">儲存失敗，請檢查網路</small>"); });
+    }, 700);
+  }
+  function load() { if (REMOTE) { ans = {}; return; } try { ans = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { ans = {}; } }
+  function save() { if (REMOTE) { remoteSave(); return; } try { localStorage.setItem(KEY, JSON.stringify(ans)); } catch (e) {} }
+  function signOut() { token = ""; try { sessionStorage.removeItem(TOKEN_KEY); } catch (e) {} ans = {}; document.documentElement.classList.add("qz-locked"); showLogin(); }
+  function showLogin(msg) {
+    $("qzBody").innerHTML = '<form class="qz-login" id="qzLogin" autocomplete="off"><h2>Sign in<small class="zhs">登入</small></h2><p>Use the company id and password TPI gave you.<small class="zhs">請使用 TPI 提供的公司代號與密碼。</small></p><label for="qzCo"><span>Company id<small class="zhs">公司代號</small></span><input id="qzCo" type="text" autocapitalize="none" spellcheck="false" required></label><label for="qzPw"><span>Password<small class="zhs">密碼</small></span><input id="qzPw" type="password" required></label><p class="qz-err" id="qzErr" aria-live="polite">' + (msg ? esc(msg) : "") + '</p><button type="submit" class="qz-primary">Enter<small class="zhs">進入</small></button></form>';
+    $("qzLogin").addEventListener("submit", function (e) {
+      e.preventDefault(); var co = $("qzCo").value.trim().toLowerCase(), pw = $("qzPw").value; $("qzPw").value = "";
+      api("POST", "/api/login", { company: co, password: pw }).then(function (r) { token = r.token; try { sessionStorage.setItem(TOKEN_KEY, token); } catch (x) {} enter(r.name); })
+        .catch(function (x) { $("qzErr").textContent = x.status === 429 ? "Too many attempts. Try again in a few minutes. 嘗試次數過多，請稍後再試。" : "Wrong company id or password. 公司代號或密碼不正確。"; });
+    });
+  }
+  function enter(name) {
+    api("GET", "/api/answers").then(function (r) { ans = r.answers || {}; document.documentElement.classList.remove("qz-locked"); var n = $("qzCompanyName"); if (n) n.textContent = name || ""; render(); status(r.updated ? "Last saved " + new Date(r.updated).toLocaleString() + "<small class=\"zhs\">上次儲存</small>" : ""); })
+      .catch(function () { signOut(); showLogin("Please sign in again. 請重新登入。"); });
+  }
   var meta = function () { return ans.meta || (ans.meta = { company: "", contact: "" }); };
   function fillMeta() { var c = document.getElementById("qzCompany"), t = document.getElementById("qzContact"); if (c) c.value = meta().company || ""; if (t) t.value = meta().contact || ""; }
   var get = function (no) { return ans[no] || (ans[no] = { c: [], t: "" }); };
@@ -62,7 +91,7 @@
     r.onload = function () { try { var d = JSON.parse(r.result); if (d && d.answers && typeof d.answers === "object") { ans = d.answers; save(); render(); fillMeta(); say("Imported. 已匯入。"); } else say("Not a questionnaire file. 不是問卷檔。"); } catch (x) { say("Could not read the file. 讀不了這個檔。"); } e.target.value = ""; };
     r.readAsText(f);
   });
-  $("qzClear").addEventListener("click", function () { if (window.confirm("Clear every answer in this browser? 清除這台瀏覽器裡所有答案？")) { ans = {}; save(); render(); fillMeta(); say(""); } });
+  $("qzClear").addEventListener("click", function () { if (window.confirm(REMOTE ? "Clear every answer? 清除所有答案？" : "Clear every answer in this browser? 清除這台瀏覽器裡所有答案？")) { ans = {}; save(); render(); fillMeta(); say(""); } });
   function say(html) { var m = $("qzMsg"); m.hidden = !html; m.innerHTML = html; }
   var numberIn = function (s) { var m = String(s).replace(/,/g, "").match(/\d+(\.\d+)?/); return m ? Number(m[0]) : 0; };
   if ($("qzSend")) $("qzSend").addEventListener("click", function () {
@@ -72,6 +101,13 @@
     say("Sent " + Math.round(people) + " people. Open <a href=\"build-system.html\">Build Your Own System</a> or <a href=\"sizing.html\">Memory Budget</a>. 已帶入 " + Math.round(people) + " 人。" + (peak ? " 尖峰比例 " + peak + "% 已記下，頁面尚未使用。" : ""));
   });
   ["qzCompany", "qzContact"].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener("input", function () { meta()[id === "qzCompany" ? "company" : "contact"] = el.value; save(); }); });
+  if ($("qzSignOut")) $("qzSignOut").addEventListener("click", signOut);
   load(); fillMeta();
-  fetch("data/customize-questionnaire.json").then(function (r) { return r.json(); }).then(function (d) { data = d; render(); }).catch(function () { $("qzBody").textContent = "Could not load the questionnaire. 讀不到問卷。"; });
+  fetch("data/customize-questionnaire.json").then(function (r) { return r.json(); }).then(function (d) {
+    data = d;
+    if (!REMOTE) { render(); return; }
+    document.documentElement.classList.add("qz-locked");
+    var t = ""; try { t = sessionStorage.getItem(TOKEN_KEY) || ""; } catch (e) {}
+    if (t) { token = t; enter(); } else showLogin();
+  }).catch(function () { $("qzBody").textContent = "Could not load the questionnaire. 讀不到問卷。"; });
 })();

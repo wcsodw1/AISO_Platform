@@ -1,0 +1,13 @@
+name = "aiso-questionnaire"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+ALLOW_ORIGIN = "https://wcsodw1.github.io"
+
+# Create it once:  npx wrangler kv namespace create QZ   then paste the printed id below.
+[[kv_namespaces]]
+binding = "QZ"
+id = "REPLACE_WITH_THE_ID_PRINTED_BY_WRANGLER"
+
+# Secrets are NOT in this file or in Git:  npx wrangler secret put SESSION_SECRET   and   npx wrangler secret put ADMIN_TOKEN

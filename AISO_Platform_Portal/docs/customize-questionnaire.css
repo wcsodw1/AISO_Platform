@@ -44,3 +44,16 @@
 .qz .qz-who input:focus{outline:0;border-color:var(--gold,#c8b875)}
 .qz .qz-return{margin:12px 0 0;font-size:18px;color:var(--gold,#c8b875)}
 .qz-customer .qz-bar{top:0}
+.qz .qz-co{font-size:20px;font-weight:800;color:var(--s2)}
+.qz .qz-onlyremote{display:none}
+.qz-remote .qz-onlyremote{display:inline-block}
+.qz-remote .qz-who{display:none}
+.qz-locked .qz-bar,.qz-locked .qz-return,.qz-locked .qz-who{display:none}
+.qz .qz-login{max-width:460px;margin:28px 0;padding:24px;border:1px solid rgba(243,239,229,.2);background:rgba(8,11,18,.55)}
+.qz .qz-login h2{margin:0 0 8px;font-size:26px}
+.qz .qz-login p{margin:0 0 16px;font-size:17px;color:#cfd3da}
+.qz .qz-login label{display:flex;flex-direction:column;gap:6px;margin:0 0 14px;font-size:18px;font-weight:600}
+.qz .qz-login input{padding:10px 12px;font:inherit;font-size:19px;color:var(--ivory,#f3efe5);background:rgba(0,0,0,.25);border:1px solid rgba(243,239,229,.3);border-radius:0}
+.qz .qz-login input:focus{outline:0;border-color:var(--gold,#c8b875)}
+.qz .qz-login .qz-err{min-height:24px;margin:0 0 10px;color:#ff8a80}
+.qz .qz-login button{font:inherit;font-size:18px;font-weight:700;padding:10px 20px;color:var(--ivory,#f3efe5);background:transparent;border:1px solid var(--gold,#c8b875);border-radius:0;cursor:pointer}
