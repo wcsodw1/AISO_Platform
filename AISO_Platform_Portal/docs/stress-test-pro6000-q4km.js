@@ -311,10 +311,10 @@
     const WL = cmin >= 25 ? ["#ff4d3d", "Severe warning", "嚴重警告", "likely stuck", "很可能已卡死"] : cmin >= 20 ? ["#ee7d3d", "Deep warning", "深度警告", "far too slow", "慢到不正常"] : cmin >= 15 ? ["#e0b94a", "Warning", "警告", "taking too long", "測太久了"] : null;
     const warn = WL ? `<p class="kv-fine" style="color:${WL[0]};font-weight:700;margin:-4px 0 10px"><span style="border:1px solid ${WL[0]};padding:2px 10px;margin-right:10px">${WL[1]}<small class="zhs">${WL[2]}</small></span>${cmin} min on one case · ${WL[3]}<small class="zhs">一個案例已 ${cmin} 分鐘 · ${WL[4]}</small></p>` : "";
     const now = run ? `<p class="kv-big">Now: ${esc(nj(cur))} · ${run.percent}%<small>目前測試 · 開始 ${esc(String(run.started || "").slice(-5))}</small></p><div style="height:10px;background:rgba(255,255,255,.12);margin:10px 0 14px"><div style="width:${run.percent}%;height:100%;background:${WL ? WL[0] : "#d4bb6a"}"></div></div>${warn}`
-      : `<p class="kv-big">No test is running<small>目前沒有測試在跑</small></p>`;
+      : "";      /* idle: no text, the lamp beside the heading turns red (David 2026-12-01: 「這邊不用寫，紅色綠色閃爍發亮即可」) */
     const next = queue.length ? `<p class="kv-big" style="font-size:20px">Next: ${esc(queue.slice(0, 2).map(nj).join(" → "))}<small>下一個</small></p>` : "";
     const cnt = `<p class="kv-fine">Queue ${queue.length}<small class="zhs">排隊</small> · short ${grp.sh.length} · full grid ${grp.fu.length} · Laguna + Nemotron ${grp.ln.length}${eta ? ` · short jobs done ~${eta} (est.)<small class="zhs">短測試預估完成</small>` : ""} · done ${doneJ.length}<small class="zhs">已完成</small></p>`;
-    return `<section class="report-section kvx" style="position:relative"><header><h2>Test status<span class="zh">測試狀態</span></h2></header>${notes}${now}${next}${cnt}</section>`;
+    return `<section class="report-section kvx" style="position:relative"><header><h2>Test status<span class="zh">測試狀態</span>${`<span class="kv-lamp ${run ? "on" : "off"}" role="img" aria-label="${run ? "Running" : "Idle"}" title="${run ? "Running 測試中" : "Idle 目前沒有測試在跑"}"></span>`}</h2></header>${notes}${now}${next}${cnt}</section>`;
   }
   const paintLive = () => { const el = $("qLive"); if (el) el.innerHTML = liveHTML(); };
   let lastJob = null;
