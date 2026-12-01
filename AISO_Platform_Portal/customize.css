@@ -28,3 +28,4 @@
 .cz .cz-list2 li{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:10px 14px;border:1px solid rgba(243,239,229,.14);font-size:18px}
 .cz .cz-list2 b{margin-left:auto;color:var(--ivory,#f3efe5)}
 @media(max-width:760px){.cz .cz-toc{top:0}.cz .cz-key{margin-left:0}}
+.cz .cz-key small{display:block;margin:4px 0 0;font-size:17px;color:#98a0ad}
