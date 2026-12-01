@@ -191,3 +191,11 @@
 .cz .cz-dlh span:last-child{text-align:right}
 .cz .cz-dlh small{display:block}
 .cz .cz-dalt{margin:4px 0 0;font-size:16px;color:var(--s2)}
+/* v14: usage share per model (GPUs follow real usage) */
+.cz .cz-share{margin:14px 0 0;padding:12px 14px;border:1px solid var(--ln)}
+.cz .cz-shh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 8px;font-size:18px;font-weight:700;color:var(--iv)}
+.cz .cz-shh button{padding:6px 12px;font:inherit;font-size:16px;color:var(--iv);background:transparent;border:1px solid var(--ln);border-radius:0;cursor:pointer}
+.cz .cz-shh button:hover,.cz .cz-shh button:focus-visible{border-color:var(--gold,#c8b875);outline:0}
+.cz .cz-shr{display:grid;grid-template-columns:minmax(0,1fr) 90px 20px;align-items:center;gap:10px;margin:6px 0 0;font-size:17px;color:var(--iv)}
+.cz .cz-shr input{width:90px;padding:6px 10px;font:inherit;font-size:18px;font-weight:700;color:var(--iv);background:transparent;border:1px solid var(--gold,#c8b875);border-radius:0}
+.cz .cz-shr b{color:var(--mut)}
