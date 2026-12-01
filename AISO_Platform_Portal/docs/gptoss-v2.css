@@ -489,3 +489,7 @@ h1 .zhs,h2 .zhs,h3 .zhs{font-size:17px}
 /* Five-then-hover for the class cards: items 6+ open when the card is hovered or focused */
 .st .on-card ul li:nth-child(n+6){display:none}.st .on-card:hover ul li,.st .on-card:focus-within ul li{display:flex}
 .st .on-more{margin:8px 0 0;font-size:16px;color:var(--gold,#c8b875)}.st .on-card:hover .on-more,.st .on-card:focus-within .on-more{display:none}
+
+/* "More 更多" hints stay on one line, Chinese small beside the English */
+.st .on-more,.st .cg-more,.st .wq-more{display:flex;align-items:baseline;gap:8px;white-space:nowrap}.st .cg-more{display:inline-flex}
+.st .on-more small,.st .cg-more small,.st .wq-more small{display:inline;margin:0}
