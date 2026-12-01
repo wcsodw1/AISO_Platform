@@ -14,7 +14,8 @@
 .cz .s2 .cz-stp{color:var(--s2)}.cz .s2 .cz-stp i{background:var(--s2)}
 .cz .s3 .cz-stp{color:var(--s3)}.cz .s3 .cz-stp i{background:var(--s3)}
 .cz .cz-key{margin:8px 0 0 58px;font-size:18px;color:var(--ivory,#f3efe5)}
-.cz .cz-frame{display:block;width:100%;height:480px;border:1px solid rgba(243,239,229,.14);background:transparent}
+.cz .cz-load{margin:0 0 8px;font-size:17px;color:#98a0ad}
+.cz .cz-frame{display:block;width:100%;height:320px;border:1px solid rgba(243,239,229,.14);background:transparent}
 .cz .cz-open{display:inline-block;margin:12px 12px 0 0}
 .cz .cz-go{white-space:nowrap;padding:10px 16px;border:1px solid var(--gold,#c8b875);color:var(--ivory,#f3efe5);font-size:18px;font-weight:700;text-decoration:none}
 .cz .cz-go:hover,.cz .cz-go:focus-visible{background:rgba(200,184,117,.14);color:#e8d98a;outline:0}

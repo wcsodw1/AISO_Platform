@@ -1,6 +1,6 @@
 /* Requirements questionnaire */
 .qz{--s1:#d9cb8f;--s2:#4fd1b0;--s3:#8ab4ff}
-.qz .qz-bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 0;background:rgba(8,11,18,.96);border-bottom:1px solid rgba(243,239,229,.14)}
+.qz .qz-bar{position:sticky;top:88px;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 0;background:rgba(8,11,18,.96);border-bottom:1px solid rgba(243,239,229,.14)}
 .qz .qz-prog{font-size:22px;font-weight:800;color:var(--s1);margin-right:6px}
 .qz .qz-priv{font-size:16px;color:#98a0ad;margin-right:auto}
 .qz .qz-bar button,.qz .qz-btn{font:inherit;font-size:16px;font-weight:700;padding:9px 14px;color:var(--ivory,#f3efe5);background:transparent;border:1px solid rgba(243,239,229,.3);border-radius:0;cursor:pointer}
