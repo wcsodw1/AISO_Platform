@@ -499,3 +499,37 @@ main .bm-hero h1{color:var(--ivory,#f3efe5)}
 .sz-top:empty{display:none}.sz-top .sz-k{color:var(--gold,#d8c779);font-size:18px}.sz-top .sz-k small{margin-left:8px}
 .sz-top .sz-big{font-size:24px;font-weight:600;color:var(--ivory,#f3efe5)}.sz-top .sz-big b{font-weight:800}
 @media(max-width:640px){.sz-top .sz-big{font-size:19px}}
+/* Memory budget joined with Customize "Use" (David 2026-12-01): inputs from Use, one total, one row per model, settings on hover, old calculator folded */
+.szu-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 20px;margin-bottom:10px}
+.szu-h h2{margin:0}
+.szu-edit,.szu-next{color:var(--gold);font-size:16px;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(216,199,121,.45)}
+.szu-edit:hover,.szu-next:hover{border-bottom-color:var(--gold)}
+.szu-edit small,.szu-next small{margin-left:6px}
+.szu-from{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.szu-from span{padding:6px 12px;border:1px solid rgba(244,239,228,.28);color:var(--ivory);font-size:16px;font-weight:600}
+.szu-from small{margin-left:6px}
+.szu-total{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin:0 0 16px;padding:14px 18px;border-left:4px solid var(--gold);background:rgba(216,199,121,.08)}
+.szu-total>span{color:var(--muted);font-size:16px;font-weight:700}
+.szu-total b{color:#4fd1b0;font-size:44px;line-height:1;font-weight:800}
+.szu-total em{color:var(--muted);font-size:16px;font-style:normal}
+.szu-wait{color:var(--ivory);font-size:18px}
+.szu-tab{display:grid;gap:0;margin:0 0 16px;overflow-x:auto}
+.szu-r{display:grid;grid-template-columns:minmax(170px,1.6fr) 60px repeat(5,minmax(96px,1fr));gap:10px;align-items:baseline;padding:10px 4px;border-bottom:1px solid rgba(244,239,228,.12);color:var(--ivory);font-size:16px;min-width:760px}
+.szu-r small{display:block;color:var(--muted);font-size:16px;font-weight:500}
+.szu-hd{color:var(--muted);font-weight:700}
+.szu-sum{border-top:2px solid rgba(216,199,121,.45);border-bottom:0}
+.szu-sum b,.szu-r b{color:var(--ivory)}
+.szu-set{margin:0 0 16px;border:1px solid rgba(244,239,228,.22);outline:none}
+.szu-set-h{margin:0;padding:10px 14px;color:var(--ivory);font-size:16px;font-weight:700;cursor:default}
+.szu-set-h small{margin-left:6px}
+.szu-set-h span{margin-left:14px;color:var(--muted);font-weight:500}
+.szu-set-b{display:none;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 16px;align-items:end;padding:4px 14px 14px}
+.szu-set:hover .szu-set-b,.szu-set:focus-within .szu-set-b{display:grid}
+.szu-set-b label{display:grid;gap:6px;color:var(--muted);font-size:16px;font-weight:600}
+.szu-set-b label small{margin-left:6px}
+.szu-set-b input,.szu-set-b select{padding:8px 10px;border:1px solid rgba(244,239,228,.28);background:#10131a;color:var(--ivory);font-size:16px}
+.szu-set-b button{justify-self:start;padding:8px 14px;border:1px solid rgba(244,239,228,.28);background:transparent;color:var(--ivory);font-size:16px;cursor:pointer}
+.szu-adv{margin:28px 0 0;border-top:1px solid rgba(244,239,228,.18)}
+.szu-adv>summary{padding:16px 0;color:var(--muted);font-size:18px;font-weight:700;cursor:pointer}
+.szu-adv>summary small{margin-left:8px;font-size:16px}
+@media(max-width:640px){.szu-total b{font-size:34px}}

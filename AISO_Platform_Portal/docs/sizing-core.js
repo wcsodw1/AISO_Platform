@@ -342,5 +342,37 @@
     }).join("");
   }
 
-  return { VENDORS, refRowsHtml, focusRefRow, syncRef, physical, resEn, pickPanelHtml, tip, tabHtml, parseConfig, sci, calcBoxHtml, legendFor, MODELS, GPUS, num, weightsGB, kvBytesPerToken, kvGB, concurrentFromUsers, budget, sizeFor, pow2Up, memText, formula, gpuFormula, options, variants, kvPerRequestGB, QUANTS, VIS_MODELS, weightsOf, mtpOf, modelBudget, splitConcurrency, place };
+  /* ---------- Shared by Customize "Use" (customize.js) and Memory Budget (sizing-use.js) - David 2026-12-01: one set of inputs, one number ---------- */
+  const SCN = [
+    { id: "chat", en: "Chat", zh: "對話", rng: "1–4K", k: 4 },
+    { id: "cs", en: "Support", zh: "客服", rng: "2–4K", k: 4 },
+    { id: "typ", en: "Typical", zh: "一般請求", rng: "4–8K", k: 8 },
+    { id: "doc", en: "Document", zh: "文件", rng: "3–16K", k: 16 },
+    { id: "agent", en: "Agent", zh: "Agent", rng: "7–35K", k: 35 },
+    { id: "code", en: "Coding", zh: "程式", rng: "20K+", k: 40 }
+  ];
+  /* models: platform-tested first (real Q4_K_M file sizes), then the public presets (Q4_K_M estimated from parameters) */
+  /* Gemma 4 26B A4B: google/gemma-4-26B-A4B-it config.json (30 layers: 25 sliding window 1024 with 8 KV heads x 256, 5 global with 2 KV heads x 512,
+     K and V counted separately = conservative); Q4_K_M / Q8_0 = bartowski GGUF file sizes on Hugging Face, read 2026-12-01 */
+  const GEMMA26 = { id: "gemma4-26b", name: "Gemma 4 26B A4B（MoE）", params: 26.54, quants: ["q8", "q4km"],
+    files: { q4km: { bytes: 17035039872, repo: "bartowski/google_gemma-4-26B-A4B-it-GGUF", file: "google_gemma-4-26B-A4B-it-Q4_K_M" }, q8: { bytes: 26859861120, repo: "bartowski/google_gemma-4-26B-A4B-it-GGUF", file: "google_gemma-4-26B-A4B-it-Q8_0" } },
+    groups: [{ layers: 25, kvHeads: 8, headDim: 256, window: 1024 }, { layers: 5, kvHeads: 2, headDim: 512 }], stateMB: 0 };
+  const USE_ORDER = ["gemma4-26b", "gemma4-31b", "qwen36-35b", "qwen38-27b", "gptoss-20b", "gptoss-120b", "qwen3-32b", "llama33-70b", "qwen3-235b", "qwen3-coder-480b", "llama31-405b"];
+  /* defaults; Memory Budget "Settings" may change runtime / headroom / usable / KV precision (browser storage aiso.mb.*), weights stay Q4_K_M (baseline policy) */
+  const USE_DEF = { peak: 10, runtimeGB: 5, headroomPct: 15, usable: 90, kvBits: 16, quant: "q4km" };
+  function useModels() {
+    const all = [GEMMA26].concat(VIS_MODELS, MODELS.filter(m => m.id !== "custom"));
+    return USE_ORDER.map(id => all.find(m => m.id === id)).filter(Boolean);
+  }
+  /* st = { np, k (context K), ids, kvBits, runtimeGB, headroomPct }: NP split equally, one budget per model */
+  function useBudgets(st) {
+    const ms = useModels(), ids = st.ids.filter(id => ms.some(m => m.id === id)), shares = splitConcurrency(st.np, ids.map(() => 1));
+    return ids.map((id, i) => {
+      const m = ms.find(x => x.id === id), c = Math.max(1, shares[i]);
+      const b = modelBudget(m, { quant: USE_DEF.quant, context: st.k * 1024, concurrent: c, kvBits: st.kvBits || 16, runtimeGB: st.runtimeGB, headroomPct: st.headroomPct });
+      return { m, np: c, b, name: m.name.replace(/（.*?）/g, ""), total: b.total };
+    });
+  }
+
+  return { VENDORS, refRowsHtml, focusRefRow, syncRef, physical, resEn, pickPanelHtml, tip, tabHtml, parseConfig, sci, calcBoxHtml, legendFor, MODELS, GPUS, num, weightsGB, kvBytesPerToken, kvGB, concurrentFromUsers, budget, sizeFor, pow2Up, memText, formula, gpuFormula, options, variants, kvPerRequestGB, QUANTS, VIS_MODELS, weightsOf, mtpOf, modelBudget, splitConcurrency, place, USE_SCN: SCN, GEMMA26, USE_ORDER, USE_DEF, useModels, useBudgets };
 });

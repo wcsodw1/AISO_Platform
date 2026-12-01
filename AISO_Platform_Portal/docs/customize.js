@@ -52,23 +52,12 @@
   var P = "aiso.people", K = "aiso.peak", S = "aiso.scenario", M = "aiso.models", MM = "aiso.modelMode";
   var pe = $("#czPeople"), pk = $("#czPeak"), out = $("#czOut");
   var TESTED = { rtxpro6000: 1, aiso1: 1, b60: 1, b70: 1 };
-  var DEF_PEAK = 10, RUNTIME = 5, HEAD = 15, USABLE = 90, QUANT = "q4km";
+  /* runtime / headroom / usable / KV precision: Memory Budget "Settings" (aiso.mb.*), defaults otherwise */
+  var mbNum = function (k, d, lo, hi) { var r = null; try { r = localStorage.getItem("aiso.mb." + k); } catch (e) {} var v = Number(r); return r !== null && r !== "" && isFinite(v) && v >= lo && v <= hi ? v : d; };
+  var D0 = C.USE_DEF, DEF_PEAK = D0.peak, RUNTIME = mbNum("runtime", D0.runtimeGB, 0, 100), HEAD = mbNum("headroom", D0.headroomPct, 0, 100), USABLE = mbNum("usable", D0.usable, 50, 100), KVB = mbNum("kvBits", D0.kvBits, 8, 16), QUANT = D0.quant;
   /* scenario -> context per request (upper end of the typical input range) */
-  var SCN = [
-    { id: "chat", en: "Chat", zh: "對話", rng: "1–4K", k: 4 },
-    { id: "cs", en: "Support", zh: "客服", rng: "2–4K", k: 4 },
-    { id: "typ", en: "Typical", zh: "一般請求", rng: "4–8K", k: 8 },
-    { id: "doc", en: "Document", zh: "文件", rng: "3–16K", k: 16 },
-    { id: "agent", en: "Agent", zh: "Agent", rng: "7–35K", k: 35 },
-    { id: "code", en: "Coding", zh: "程式", rng: "20K+", k: 40 }
-  ];
-  /* models: platform-tested first (real Q4_K_M file sizes), then the public presets (Q4_K_M estimated from parameters) */
-  /* Gemma 4 26B A4B: google/gemma-4-26B-A4B-it config.json (30 layers: 25 sliding window 1024 with 8 KV heads x 256, 5 global with 2 KV heads x 512,
-     K and V counted separately = conservative); Q4_K_M / Q8_0 = bartowski GGUF file sizes on Hugging Face, read 2026-12-01 */
-  var GEMMA26 = { id: "gemma4-26b", name: "Gemma 4 26B A4B（MoE）", params: 26.54, quants: ["q8", "q4km"],
-    files: { q4km: { bytes: 17035039872, repo: "bartowski/google_gemma-4-26B-A4B-it-GGUF", file: "google_gemma-4-26B-A4B-it-Q4_K_M" }, q8: { bytes: 26859861120, repo: "bartowski/google_gemma-4-26B-A4B-it-GGUF", file: "google_gemma-4-26B-A4B-it-Q8_0" } },
-    groups: [{ layers: 25, kvHeads: 8, headDim: 256, window: 1024 }, { layers: 5, kvHeads: 2, headDim: 512 }], stateMB: 0 };
-  var ORDER = ["gemma4-26b", "gemma4-31b", "qwen36-35b", "qwen38-27b", "gptoss-20b", "gptoss-120b", "qwen3-32b", "llama33-70b", "qwen3-235b", "qwen3-coder-480b", "llama31-405b"];
+  var SCN = C.USE_SCN, GEMMA26 = C.GEMMA26;
+  var ORDER = C.USE_ORDER;
   var ALL = [GEMMA26].concat(C.VIS_MODELS, C.MODELS.filter(function (m) { return m.id !== "custom"; }));
   /* measured speed: RTX PRO 6000, ONE GPU, llama.cpp, Q4_K_M baseline (KV f16), NP 1/2/4/5, input 4K/8K/16K, output 1K, median of 3 */
   var MEAS_FILE = "data/benchmark-pro6000/AISO_PRO6000_llamacpp_Q4KM_20261123.json", MEAS_ID = { "gemma4-26b": "gemma26", "gemma4-31b": "gemma31" };
@@ -121,7 +110,7 @@
     var shares = C.splitConcurrency(n, ids.map(function () { return 1; }));
     return ids.map(function (id, i) {
       var m = MODELS.filter(function (x) { return x.id === id; })[0], c = Math.max(1, shares[i]);
-      var b = C.modelBudget(m, { quant: QUANT, context: s.k * 1024, concurrent: c, kvBits: 16, runtimeGB: RUNTIME, headroomPct: HEAD });
+      var b = C.modelBudget(m, { quant: QUANT, context: s.k * 1024, concurrent: c, kvBits: KVB, runtimeGB: RUNTIME, headroomPct: HEAD });
       return { m: m, np: c, b: b, name: nameOf(m), total: b.total };
     });
   }
@@ -171,7 +160,7 @@
   function plan(list) {
     var ctx = scn().k * 1024, m = list.length;
     var rows = list.map(function (x, i) {
-      var bud = function (c) { return C.modelBudget(x.m, { quant: QUANT, context: ctx, concurrent: c, kvBits: 16, runtimeGB: RUNTIME, headroomPct: HEAD }).total; };
+      var bud = function (c) { return C.modelBudget(x.m, { quant: QUANT, context: ctx, concurrent: c, kvBits: KVB, runtimeGB: RUNTIME, headroomPct: HEAD }).total; };
       var k = 1; while (bud(1) > k * CAP && k < 64) k *= 2;              /* GPUs one copy needs (tensor parallel when the weights do not fit one GPU) */
       var memNp = 1; while (memNp < 512 && bud(memNp + 1) <= k * CAP) memNp++; /* requests whose KV still fits one copy */
       /* no speed data yet: borrow the closest measured model (same kind, similar size) and say so; bigger models stay memory only */
