@@ -1,4 +1,4 @@
-/* Requirements questionnaire: fill in online, saved in this browser only, download as CSV or JSON, import again, and send the head count to the sizing pages. */
+/* Requirements questionnaire: fill in online, saved in this browser only, download as CSV or JSON, import again, and send the head count to Customize. */
 (function () {
   "use strict";
   var KEY = "aiso.questionnaire.v1", PEOPLE = "aiso.people", PEAK = "aiso.peak";
@@ -98,7 +98,7 @@
     var people = numberIn(text(8)) || numberIn(text(3)), peak = numberIn(text(10));
     if (!(people >= 1)) { say("No head count yet: answer question 8 (or 3). 還沒有人數：請先回答第 8 題（或第 3 題）。"); return; }
     try { localStorage.setItem(PEOPLE, String(Math.round(people))); if (peak > 0 && peak <= 100) localStorage.setItem(PEAK, String(peak)); } catch (e) { say("This browser blocks saving. 這個瀏覽器不允許儲存。"); return; }
-    say("Sent " + Math.round(people) + " people. Open <a href=\"build-system.html\">Build Your Own System</a> or <a href=\"sizing.html\">Memory Budget</a>. 已帶入 " + Math.round(people) + " 人。" + (peak ? " 尖峰比例 " + peak + "% 已記下，頁面尚未使用。" : ""));
+    say("Sent " + Math.round(people) + " people" + (peak ? ", " + peak + "% at once" : "") + ". <a href=\"customize.html#use\">Open Customize</a>. 已帶入 " + Math.round(people) + " 人" + (peak ? "、同時 " + peak + "%" : "") + "。");
   });
   ["qzCompany", "qzContact"].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener("input", function () { meta()[id === "qzCompany" ? "company" : "contact"] = el.value; save(); }); });
   if ($("qzSignOut")) $("qzSignOut").addEventListener("click", signOut);
