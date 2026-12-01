@@ -18,6 +18,17 @@
 .qz .qz-opts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .qz .qz-opt{font:inherit;font-size:16px;line-height:1.4;padding:9px 14px;text-align:left;color:var(--ivory,#f3efe5);background:transparent;border:1px solid rgba(243,239,229,.3);border-radius:0;cursor:pointer}
 .qz .qz-opt:hover{border-color:var(--gold,#c8b875)}
+/* more than five options: folded bullet list, unfolds downward on hover / focus / click, folds back when the mouse leaves */
+.qz .qz-fold{margin:0 0 12px;outline:0}
+.qz .qz-fold-h{display:flex;align-items:center;gap:14px;padding:10px 14px;font-size:17px;border:1px solid rgba(243,239,229,.3);cursor:pointer;color:var(--ivory,#f3efe5)}
+.qz .qz-fold-h b{margin-left:auto;color:var(--gold,#c8b875);white-space:nowrap}
+.qz .qz-fold-t{flex:1}
+.qz .qz-fold:hover .qz-fold-h,.qz .qz-fold:focus-within .qz-fold-h,.qz .qz-fold.open .qz-fold-h{border-color:var(--gold,#c8b875)}
+.qz .qz-fold-list{list-style:disc;margin:0;padding:0 0 0 32px;max-height:0;overflow:hidden;opacity:0;transition:max-height .28s ease,opacity .2s ease,padding .28s ease}
+.qz .qz-fold:hover .qz-fold-list,.qz .qz-fold:focus-within .qz-fold-list,.qz .qz-fold.open .qz-fold-list{max-height:900px;opacity:1;padding:10px 0 4px 32px}
+.qz .qz-fold-list li{margin:4px 0;color:var(--gold,#c8b875)}
+.qz .qz-fold-list .qz-opt{display:block;width:100%;border-color:transparent;padding:8px 12px}
+.qz .qz-fold-list .qz-opt:hover{border-color:var(--gold,#c8b875)}
 .qz .qz-opt.on{border-color:var(--s2);background:rgba(79,209,176,.16);color:#fff}
 .qz textarea{width:100%;min-height:74px;box-sizing:border-box;padding:10px 12px;font:inherit;font-size:17px;line-height:1.5;color:var(--ivory,#f3efe5);background:rgba(0,0,0,.25);border:1px solid rgba(243,239,229,.2);border-radius:0;resize:vertical}
 .qz textarea:focus{outline:0;border-color:var(--gold,#c8b875)}
