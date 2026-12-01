@@ -234,3 +234,5 @@
 .cz-cmpp{font-size:18px;font-weight:800;text-align:right}
 .cz-cmpp.ok{color:#4fd1b0}.cz-cmpp.no{color:#e79a9a}
 @media(max-width:640px){.cz-cmpr{grid-template-columns:1fr 1fr 20px 1fr;}.cz-cmpr>:last-child{grid-column:1/-1;text-align:left}}
+.cz .cz-q8{margin:0 0 12px;padding:10px 14px;border-left:4px solid #e0a040;background:rgba(224,160,64,.08);font-size:17px;color:#e0a040}
+.cz .cz-q8 small{display:block}
