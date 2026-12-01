@@ -43,7 +43,7 @@
   }
   window.addEventListener("scroll", mark, { passive: true }); mark();
   /* opened from the Customize menu (customize.html#memory): go to that step and hold it while the frame above settles; old step names still work */
-  var OLD = { needs: "use", select: "use", inputs: "use", users: "use", scenario: "use", fit: "memory", speed: "machines", prove: "machines" };
+  var OLD = { needs: "start", select: "use", inputs: "use", users: "use", scenario: "use", fit: "memory", speed: "machines", prove: "machines" };
   var h0 = (location.hash || "").slice(1); h0 = OLD[h0] || h0;
   if (h0 && document.getElementById(h0)) { frames.forEach(open); target = h0; until = Date.now() + 4000; history.replaceState(null, "", "#" + h0); holdTarget(); }
 
