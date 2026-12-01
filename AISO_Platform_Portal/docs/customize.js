@@ -196,6 +196,7 @@
       /* no speed data yet: borrow the closest measured model (same kind, similar size) and say so; bigger models stay memory only */
       var sp = speedOf(x.m.id, kk), est = null;
       if (!sp && x.m.params <= 40) { est = moe(x.m) ? "gemma4-26b" : "gemma4-31b"; sp = speedOf(est, kk); if (sp) sp.est = est; }
+      if (sp && QUANT === "q8") sp = Object.assign({}, sp, { q8: true });      /* Q8_0 speed not measured yet: flagged, not reused silently */
       var k = 1; while (bud(1) > k * CAP && k < 64) k *= 2;              /* GPUs one copy needs (tensor parallel when the weights do not fit one GPU) */
       if (sp && !sp.est && sp.gpus > k) k = sp.gpus;                     /* measured on 4 GPUs -> one copy = 4 GPUs */
       var memNp = 1; while (memNp < 512 && bud(memNp + 1) <= k * CAP) memNp++; /* requests whose KV still fits one copy */
@@ -223,6 +224,7 @@
   function whyText(r) {
     var sp = r.sp;
     if (!sp) return "memory only: KV for " + r.memNp + " requests fits; speed not measured yet";
+    if (sp.q8 && !sp.est) return "Q8_0 speed not measured yet (待補): using the " + sp.src + " run, " + sp.np + (sp.plus ? "+" : "") + " requests at " + sp.len / 1024 + "K";
     if (sp.est) return "estimated like " + nameOf(MODELS.filter(function (q) { return q.id === sp.est; })[0] || { name: sp.est }) + " (" + sp.np + (sp.plus ? "+" : "") + " requests at " + sp.len / 1024 + "K); its own test is pending";
     if (sp.slow) return "below 20 tok/s even with one request (" + f1(sp.tps) + " tok/s, " + sp.src + ")";
     var mem = r.memNp < sp.np ? "; memory limits it to " + r.memNp : "";
@@ -266,7 +268,7 @@
   var NOTES = '<div class="cz-notes" tabindex="0"><span class="cz-nb">Notes<small class="zhs">備註</small></span><div class="cz-nf"><ul>' +
     "<li>At once: " + DEF_PEAK + "% when not given<small class=\"zhs\">未填時同時比例 " + DEF_PEAK + "%</small></li>" +
     "<li>Every request keeps 20 tok/s or more<small class=\"zhs\">每個請求至少 20 tok/s</small></li>" +
-    "<li>Weights " + qLabel() + (QUANT === "q8" ? " (speed measured at Q4_K_M; Q8_0 is slower)" : "") + "; memory and machines use the long end of the scenario, the short end is shown beside it<small class=\"zhs\">記憶體與台數以情境上限估算，短問題另外列出</small></li>" +
+    "<li>Weights " + qLabel() + (QUANT === "q8" ? " (Q8_0 speed not measured yet, Q4_K_M runs used and flagged ⚠; Q8_0 is slower)" : "") + "; memory and machines use the long end of the scenario, the short end is shown beside it<small class=\"zhs\">記憶體與台數以情境上限估算，短問題另外列出</small></li>" +
     "<li>Runtime " + RUNTIME + " GB per model, headroom " + HEAD + "%, " + USABLE + "% of each GPU usable<small class=\"zhs\">執行開銷、餘裕、每張可用比例</small></li>" +
     "<li>One model per GPU (no shared bandwidth); users split by the usage share in 1c, even by default<small class=\"zhs\">一張卡一個模型；使用者依 1c 的使用比例分配，預設平均</small></li>" +
     "<li>LiteLLM routes requests across GPUs and machines<small class=\"zhs\">LiteLLM 分流到各卡、各台</small></li>" +
@@ -285,15 +287,16 @@
     var h = NOTES + '<p class="cz-dh">Result<small class="zhs">結果</small></p>';
     if (!np()) { d.innerHTML = h + MSG; return; }
     var s = scn(), sum = list.reduce(function (a, x) { return a + x.total; }, 0);
-    var miss = pl.rows.filter(function (r) { return !r.sp || r.sp.est || r.sp.lowEst; }).length;
+    var miss = pl.rows.filter(function (r) { return !r.sp || r.sp.est || r.sp.lowEst; }).length, q8 = QUANT === "q8";
     h += '<div class="cz-dsel"><b>' + pe.value + " people<small class=\"zhs\">人</small></b><b>NP " + np() + "</b><b>" + s.en + " " + s.k + "K</b><b>" + list.length + " model" + (list.length > 1 ? "s" : "") + '<small class="zhs">模型</small></b></div>';
     h += '<div class="cz-dm"><span>Memory<small class="zhs">記憶體</small></span><b>' + f1(sum, 0) + " GB</b></div>";
     h += '<div class="cz-dr best"><span>One RTX PRO 6000 8-GPU machine<small class="zhs">一台 8 卡機</small></span>' + miniStrip(pl) +
       '<p class="cz-dlh"><span>Model<small class="zhs">模型</small></span><span>GPUs × at once each<small class="zhs">張 × 每張同時</small></span></p>' +
-      pl.rows.map(function (r) { return '<p class="cz-dline" style="--mc:' + r.color + '"' + (r.sp && !r.sp.est && !r.sp.lowEst ? "" : ' title="Not measured yet: estimated 尚未實測，估計值"') + '><i></i>' + short(r.x.name) + "<b>" + r.gpus + " × " + r.cap + (r.sp && r.sp.plus ? "+" : "") + " = " + r.hold + (r.sp && !r.sp.est && !r.sp.lowEst ? "" : " ⚠") + "</b></p>"; }).join("") +
+      pl.rows.map(function (r) { return '<p class="cz-dline" style="--mc:' + r.color + '"' + (r.sp && !r.sp.est && !r.sp.lowEst && !r.sp.q8 ? "" : ' title="' + (r.sp && r.sp.q8 ? "Q8_0 speed not measured yet 待補" : "Not measured yet: estimated 尚未實測，估計值") + '"') + '><i></i>' + short(r.x.name) + "<b>" + r.gpus + " × " + r.cap + (r.sp && r.sp.plus ? "+" : "") + " = " + r.hold + (r.sp && !r.sp.est && !r.sp.lowEst && !r.sp.q8 ? "" : " ⚠") + "</b></p>"; }).join("") +
       '<p class="cz-dcap">Holds <b>' + pl.setConc + "</b> at once ≈ <b>" + pl.setPeople + '</b> people<small class="zhs">同時 ' + pl.setConc + "，約 " + pl.setPeople + " 人</small></p>" +
       '<em><strong>' + pl.machines + "</strong> machine" + (pl.machines > 1 ? "s" : "") + '<small class="zhs">台</small> for ' + pe.value + " people</em>" +
       (pl.alt ? '<p class="cz-dalt">Short questions (' + pl.alt.k + 'K): ' + pl.alt.machines + ' 台<small class="zhs">問題短時 ' + pl.alt.machines + ' 台</small></p>' : "") +
+      (q8 ? '<p class="cz-warn">⚠ Q8_0 speed not measured yet<small class="zhs">Q8_0 速度待補，暫用 Q4_K_M 實測</small></p>' : "") +
       (miss ? '<p class="cz-warn">⚠ ' + miss + " model" + (miss > 1 ? "s" : "") + ' not measured yet, estimated<small class="zhs">個模型尚未實測，暫用估計</small></p>' : "") + "</div>";
     /* every other machine type, memory only: GPUs and machines (台), NVIDIA first, the rest on hover */
     var VORD = { NVIDIA: 0, AMD: 1, Intel: 2 }, others = machineOpts(list).filter(function (o) { return o.g.id !== "rtxpro6000"; }).sort(function (a, b) { return (VORD[a.g.vendor] - VORD[b.g.vendor]) || (a.gpus - b.gpus) || (a.servers - b.servers); });
