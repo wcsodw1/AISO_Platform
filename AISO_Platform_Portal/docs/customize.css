@@ -29,3 +29,26 @@
 .cz .cz-list2 b{margin-left:auto;color:var(--ivory,#f3efe5)}
 @media(max-width:760px){.cz .cz-toc{top:0}.cz .cz-key{margin-left:0}}
 .cz .cz-key small{display:block;margin:4px 0 0;font-size:17px;color:#98a0ad}
+/* v5: two parts - 1 Needs, 2 Machine selection with A-D (A, B feed C, D) */
+.cz{--sx:#8ab4ff}
+.cz .cz-toc a.sub i{border-radius:0;background:rgba(138,180,255,.35)}
+.cz .cz-toc a.sub.on i{background:var(--sx)}
+.cz .cz-part{margin:44px 0 0;padding:18px 0 0;border-top:1px solid rgba(243,239,229,.2);scroll-margin-top:170px}
+.cz .s2.cz-part .cz-stp{color:var(--s2)}.cz .s2.cz-part .cz-stp i{background:var(--s2)}
+.cz .cz-flow{list-style:none;margin:16px 0 0 58px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cz .cz-flow li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:12px 14px;border:1px solid rgba(138,180,255,.4);font-size:18px;font-weight:700;color:var(--ivory,#f3efe5)}
+.cz .cz-flow li i{width:28px;height:28px;display:grid;place-items:center;background:var(--sx);color:#10141c;font-style:normal;font-size:16px}
+.cz .sx{margin-left:58px}
+.cz .sx .cz-stp{font-size:24px;color:var(--sx)}
+.cz .sx .cz-stp i{flex-basis:38px;width:38px;height:38px;border-radius:0;background:var(--sx);font-size:20px}
+.cz .sx .cz-key{margin-left:52px}
+.cz .cz-scn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cz .cz-sc{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:76px;padding:12px 14px;font:inherit;text-align:left;color:var(--ivory,#f3efe5);background:transparent;border:1px solid rgba(243,239,229,.22);border-radius:0;cursor:pointer}
+.cz .cz-sc b{font-size:19px}
+.cz .cz-sc span{font-size:16px;color:#98a0ad}
+.cz .cz-sc:hover,.cz .cz-sc:focus-visible{border-color:var(--sx);outline:0}
+.cz .cz-sc.on{border-color:var(--sx);background:rgba(138,180,255,.12)}
+.cz .cz-sc.on span{color:var(--sx)}
+.cz .cz-fed{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px;font-size:17px;color:#98a0ad}
+.cz .cz-fed b{padding:4px 10px;border:1px solid var(--sx);color:var(--ivory,#f3efe5);font-size:17px}
+@media(max-width:760px){.cz .sx{margin-left:0}.cz .sx .cz-key{margin-left:0}.cz .cz-flow{margin-left:0;grid-template-columns:repeat(2,minmax(0,1fr))}.cz .cz-scn{grid-template-columns:repeat(2,minmax(0,1fr))}}
