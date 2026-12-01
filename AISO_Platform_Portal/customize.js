@@ -288,7 +288,8 @@
     write(M, JSON.stringify(ids)); render();
   });
   function put() { var n = Math.round(Number(pe.value)), p = Number(pk.value); if (n >= 1 && n <= 10000) write(P, n); else if (pe.value === "") write(P, null); if (p > 0 && p <= 100) write(K, p); else if (pk.value === "") write(K, null); render(); }
-  function pull() { if (Number(read(P))) pe.value = Number(read(P)); if (Number(read(K))) pk.value = Number(read(K)); render(); }
+  /* David 2026-12-01: the scenario starts from 500 people until someone types another number */
+  function pull() { pe.value = Number(read(P)) || pe.value || 500; if (Number(read(K))) pk.value = Number(read(K)); render(); }
   pull(); pe.addEventListener("input", put); pk.addEventListener("input", put);
   window.addEventListener("storage", pull);
 })();
