@@ -373,7 +373,7 @@
     "llama33-70b": { q4km: HF("bartowski/Llama-3.3-70B-Instruct-GGUF", "Llama-3.3-70B-Instruct-Q4_K_M", 42520398816), q8: HF("bartowski/Llama-3.3-70B-Instruct-GGUF", "Llama-3.3-70B-Instruct-Q8_0 (2 parts)", 74975055008) }
   };
   const USE_ORDER = ["gemma4-26b", "qwen36-35b", "qwen38-27b", "gemma4-31b", "laguna-xs-21", "nemotron-35-30b", "gptoss-20b", "gptoss-120b", "llama33-70b"];
-  const USE_VIS = ["gemma4-26b", "qwen36-35b", "qwen38-27b"];      // default example: 世界先進 (VIS)
+  const USE_VIS = ["gemma4-26b", "gemma4-31b", "qwen36-35b", "qwen38-27b"];      // default example: 世界先進 (VIS) - both Gemma 4 sizes (David 2026-12-01: 「多模型都用」)
   const USE_QUANTS = [["q4km", "Q4_K_M", "Q4"], ["q8", "Q8_0", "Q8"]];
   /* defaults; Memory Budget "Settings" may change runtime / headroom / usable / KV precision (browser storage aiso.mb.*), weights stay Q4_K_M (baseline policy) */
   const USE_DEF = { peak: 10, runtimeGB: 5, headroomPct: 15, usable: 90, kvBits: 16, quant: "q4km" };
