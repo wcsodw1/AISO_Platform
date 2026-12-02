@@ -1,0 +1,29 @@
+{
+  "updated": "2026-12-02",
+  "note": ["Public numbers are copied from the papers and dataset pages named in each row; tokenizers differ between sources, so use them for the order of magnitude, not as exact comparisons. Chat datasets count one message, agent traces count one model call. Preprints are not peer reviewed.", "公開數字抄自每列所列的論文與資料集頁面；各來源的 tokenizer 不同，只用來看量級，不能精確互比。聊天資料集算單則訊息，agent trace 算單次模型呼叫。預印本尚未經同儕審查。"],
+  "tags": {"paper": ["Paper", "論文"], "preprint": ["Preprint", "預印本"], "blog": ["Engineering blog", "工程部落格"]},
+  "groups": [
+    {"id": "chat", "en": "Chat", "zh": "聊天", "mine": "chat", "rows": [
+      {"src": "Azure conversation trace (Splitwise)", "url": "https://arxiv.org/abs/2311.18677", "what": ["Production trace, 20 min, Nov 2023", "生產 trace，20 分鐘，2023/11"], "metric": "median", "in": "1,020", "out": "129", "tag": "paper"},
+      {"src": "LMSYS-Chat-1M", "url": "https://arxiv.org/abs/2309.11998", "what": ["1M real chats, per message", "100 萬筆真實對話，每則訊息"], "metric": "mean", "in": "69.5", "out": "214.5", "tag": "paper"},
+      {"src": "WildChat", "url": "https://arxiv.org/abs/2405.01470", "what": ["ChatGPT users, per user turn", "ChatGPT 使用者，每個使用者回合"], "metric": "mean", "in": "295.6", "out": "441.3", "tag": "paper"},
+      {"src": "ShareGPT (as measured in WildChat)", "url": "https://arxiv.org/abs/2405.01470", "what": ["Shared chats, per user turn", "分享的對話，每個使用者回合"], "metric": "mean", "in": "94.5", "out": "348.5", "tag": "paper"}
+    ]},
+    {"id": "api", "en": "Mixed API traffic", "zh": "混合 API 流量", "mine": null, "rows": [
+      {"src": "OpenRouter State of AI", "url": "https://arxiv.org/html/2601.10088v1", "what": ["All requests, late 2025 (was about 1.5K in 2023)", "全部請求，2025 年底（2023 年約 1.5K）"], "metric": "mean", "in": "over 6K", "out": "about 400", "tag": "preprint"}
+    ]},
+    {"id": "code", "en": "Coding (completion / API)", "zh": "程式碼（補全／API）", "mine": null, "rows": [
+      {"src": "Azure code trace (Splitwise)", "url": "https://arxiv.org/abs/2311.18677", "what": ["Production trace, 20 min, Nov 2023", "生產 trace，20 分鐘，2023/11"], "metric": "median", "in": "1,500", "out": "13", "tag": "paper"},
+      {"src": "OpenRouter programming category", "url": "https://arxiv.org/html/2601.10088v1", "what": ["Programming requests, 2025 (3 to 4 times general prompts)", "Programming 類請求，2025（為一般提示的 3～4 倍）"], "metric": "typical", "in": "over 20K", "out": "n/a", "tag": "preprint"}
+    ]},
+    {"id": "long", "en": "Long context / RAG", "zh": "長上下文／RAG", "mine": null, "rows": [
+      {"src": "Kimi Mooncake trace", "url": "https://arxiv.org/abs/2407.00079", "what": ["Production sample, 1 hour, 23,608 requests", "生產抽樣，1 小時，23,608 筆請求"], "metric": "mean", "in": "8,590", "out": "182", "tag": "paper"}
+    ]},
+    {"id": "agent", "en": "Coding agents (per model call)", "zh": "程式 agent（每次模型呼叫）", "mine": "coding", "rows": [
+      {"src": "TraceLab · Claude Code", "url": "https://arxiv.org/html/2606.30560v2", "what": ["2,676 sessions, 140K steps; cached prefix 126K, new about 0.9K", "2,676 個 session、14 萬步；快取前綴 126K，新增約 0.9K"], "metric": "median", "in": "127K", "out": "252", "tag": "preprint"},
+      {"src": "TraceLab · Codex", "url": "https://arxiv.org/html/2606.30560v2", "what": ["1,589 sessions, 217K steps; cached prefix 116K, new about 0.9K", "1,589 個 session、21.7 萬步；快取前綴 116K，新增約 0.9K"], "metric": "median", "in": "116K", "out": "184", "tag": "preprint"},
+      {"src": "Harvard FreeInference", "url": "https://systems.seas.harvard.edu/blog/agentic-traces-freeinference/", "what": ["13 harnesses, about 1.2M requests; about 0.5K uncached", "13 種 harness、約 120 萬請求；未快取約 0.5K"], "metric": "median", "in": "129K", "out": "227", "tag": "blog"},
+      {"src": "GitHub Copilot (v2)", "url": "https://arxiv.org/html/2608.00101", "what": ["Production, Jun to Jul 2026; 63K of 68K cached", "生產環境，2026/6～7；68K 中 63K 已快取"], "metric": "median", "in": "68K", "out": "247", "tag": "preprint"}
+    ]}
+  ]
+}
