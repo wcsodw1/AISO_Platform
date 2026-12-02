@@ -51,6 +51,7 @@
 .itc-more[open] summary{color:var(--gold,#c8b875)}
 .itc-table td,.itc-table th{white-space:nowrap}
 .itc-note{margin:14px 0 18px;font-size:16px;color:var(--muted,#98a0ad)}
+.itc-note small{white-space:normal}
 @media(max-width:900px){.itc.mw{padding:24px 20px}}
 
 .itc-d>span:first-child small.zhs{display:block;margin:2px 0 0}
