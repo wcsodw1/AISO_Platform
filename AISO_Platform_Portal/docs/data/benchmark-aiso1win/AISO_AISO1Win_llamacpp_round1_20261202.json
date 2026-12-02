@@ -1,0 +1,370 @@
+{
+ "dataset": "AISO1-Win llama.cpp Q4_K_M round 1 (reduced matrix)",
+ "evidence_until": "2026-12-02",
+ "generated_on": "2026-12-02",
+ "note": "Round 1, reduced matrix: NP 1 and 4 x Input 4K and 16K x Output 256 x Repeat 3. Output 256 (not the standard 1024), so values are not comparable with the output-1024 AISO1-Ubu data. Full matrix (NP 1/2/4/5 x 4K/8K/16K x 1024) not run yet: 待補.",
+ "comparability": {
+  "level": "reduced_matrix",
+  "text": "Round 1 reduced matrix, output 256. NP4 · 16K: repeats 2 and 3 are far slower than repeat 1 (queueing / memory pressure suspected, cause UNVERIFIED); the 3-run average hides this, see the repeat values. Gemma is unsloth UD-Q4_K_M, Inkling is DevQuasar third-party Q4_K_M: different quantizers."
+ },
+ "profile": {
+  "machine": "AISO1-Win (Radeon 8060S · Windows 11 · host MiniPC-XYZX)",
+  "framework": "llama.cpp",
+  "np": [
+   1,
+   4
+  ],
+  "input_tokens": [
+   4096,
+   16384
+  ],
+  "output_tokens": 256,
+  "repeat": 3,
+  "runtime": "version: 1.1.0-dev (build 12887, commit e89795bf7) · Vulkan0 AMD Radeon 8060S",
+  "os": "Windows-11-10.0.26200-SP0",
+  "slots": 10,
+  "per_slot_context": 18432,
+  "total_kv_by_np": {
+   "1": 18432,
+   "4": 73728
+  },
+  "split": "layer",
+  "backend": "Vulkan",
+  "prefix_cache": "OFF",
+  "kv_cache_type": "f16",
+  "flash_attention": "off",
+  "cpu_threads": 20,
+  "gpu_count": 1,
+  "metrics_version": "v4-pdf-e2e",
+  "unified_kv": "ON",
+  "cont_batching": "ON",
+  "context_shift": "OFF",
+  "gpu_layers": 999,
+  "cache_ram": "0",
+  "batch": 1024,
+  "ubatch": 512,
+  "binary_sha256": "8912792337e6932810d912c5b242ca8351ab012e29c4c6669e684aa8b2746aca",
+  "metric_definitions": {
+   "ttft": "first_content-start, seconds",
+   "tpot": "1000*(stream_done-first_content)/(actual_output_tokens-1), ms/token",
+   "aggregate": "sum actual output tokens/(last stream_done-first request_start), tokens/s",
+   "normalized": "aggregate/NP"
+  }
+ },
+ "aiso1win_runs": [
+  {
+   "model": "Gemma26",
+   "format": "GGUF UD-Q4_K_M",
+   "np": 1,
+   "input": 4096,
+   "output": 256,
+   "ttft_s": 3.497,
+   "tpot_ms": 35.196,
+   "aggregate_tps": 20.527,
+   "decode_tps": null,
+   "status": "PASS",
+   "valid_repeats": 3,
+   "ttft_over_180s": false,
+   "repeats": {
+    "ttft_s": [
+     3.538,
+     3.47,
+     3.482
+    ],
+    "tpot_ms": [
+     35.115,
+     35.036,
+     35.438
+    ],
+    "aggregate_tps": [
+     20.492,
+     20.638,
+     20.45
+    ],
+    "norm_tps": [
+     20.492,
+     20.638,
+     20.45
+    ]
+   }
+  },
+  {
+   "model": "Gemma26",
+   "format": "GGUF UD-Q4_K_M",
+   "np": 1,
+   "input": 16384,
+   "output": 256,
+   "ttft_s": 20.527,
+   "tpot_ms": 82.114,
+   "aggregate_tps": 6.174,
+   "decode_tps": null,
+   "status": "PASS",
+   "valid_repeats": 3,
+   "ttft_over_180s": false,
+   "repeats": {
+    "ttft_s": [
+     20.567,
+     20.509,
+     20.506
+    ],
+    "tpot_ms": [
+     83.488,
+     80.473,
+     82.38
+    ],
+    "aggregate_tps": [
+     6.116,
+     6.239,
+     6.167
+    ],
+    "norm_tps": [
+     6.116,
+     6.239,
+     6.167
+    ]
+   }
+  },
+  {
+   "model": "Gemma26",
+   "format": "GGUF UD-Q4_K_M",
+   "np": 4,
+   "input": 4096,
+   "output": 256,
+   "ttft_s": 18.096,
+   "tpot_ms": 163.164,
+   "aggregate_tps": 17.167,
+   "decode_tps": null,
+   "status": "PASS",
+   "valid_repeats": 3,
+   "ttft_over_180s": false,
+   "repeats": {
+    "ttft_s": [
+     14.883,
+     21.21,
+     18.194
+    ],
+    "tpot_ms": [
+     152.235,
+     186.166,
+     151.091
+    ],
+    "aggregate_tps": [
+     18.872,
+     14.766,
+     17.862
+    ],
+    "norm_tps": [
+     4.718,
+     3.692,
+     4.465
+    ]
+   }
+  },
+  {
+   "model": "Gemma26",
+   "format": "GGUF UD-Q4_K_M",
+   "np": 4,
+   "input": 16384,
+   "output": 256,
+   "ttft_s": 493.408,
+   "tpot_ms": 884.28,
+   "aggregate_tps": 2.054,
+   "decode_tps": null,
+   "status": "PASS",
+   "valid_repeats": 3,
+   "ttft_over_180s": true,
+   "repeats": {
+    "ttft_s": [
+     121.593,
+     674.916,
+     683.717
+    ],
+    "tpot_ms": [
+     508.102,
+     1090.795,
+     1053.943
+    ],
+    "aggregate_tps": [
+     4.019,
+     1.07,
+     1.071
+    ],
+    "norm_tps": [
+     1.005,
+     0.268,
+     0.268
+    ]
+   }
+  },
+  {
+   "model": "Inkling",
+   "format": "GGUF Q4_K_M",
+   "np": 1,
+   "input": 4096,
+   "output": 256,
+   "ttft_s": 10.523,
+   "tpot_ms": 41.466,
+   "aggregate_tps": 12.14,
+   "decode_tps": null,
+   "status": "PASS",
+   "valid_repeats": 3,
+   "ttft_over_180s": false,
+   "repeats": {
+    "ttft_s": [
+     11.172,
+     10.201,
+     10.197
+    ],
+    "tpot_ms": [
+     41.445,
+     41.476,
+     41.476
+    ],
+    "aggregate_tps": [
+     11.775,
+     12.321,
+     12.324
+    ],
+    "norm_tps": [
+     11.775,
+     12.321,
+     12.324
+    ]
+   }
+  },
+  {
+   "model": "Inkling",
+   "format": "GGUF Q4_K_M",
+   "np": 1,
+   "input": 16384,
+   "output": 256,
+   "ttft_s": 78.946,
+   "tpot_ms": 71.58,
+   "aggregate_tps": 2.634,
+   "decode_tps": null,
+   "status": "PASS",
+   "valid_repeats": 3,
+   "ttft_over_180s": false,
+   "repeats": {
+    "ttft_s": [
+     79.043,
+     78.996,
+     78.8
+    ],
+    "tpot_ms": [
+     71.567,
+     71.582,
+     71.592
+    ],
+    "aggregate_tps": [
+     2.631,
+     2.632,
+     2.638
+    ],
+    "norm_tps": [
+     2.631,
+     2.632,
+     2.638
+    ]
+   }
+  },
+  {
+   "model": "Inkling",
+   "format": "GGUF Q4_K_M",
+   "np": 4,
+   "input": 4096,
+   "output": 256,
+   "ttft_s": 73.396,
+   "tpot_ms": 247.228,
+   "aggregate_tps": 7.532,
+   "decode_tps": null,
+   "status": "PASS",
+   "valid_repeats": 3,
+   "ttft_over_180s": false,
+   "repeats": {
+    "ttft_s": [
+     55.433,
+     85.042,
+     79.712
+    ],
+    "tpot_ms": [
+     263.118,
+     261.37,
+     217.197
+    ],
+    "aggregate_tps": [
+     8.316,
+     6.725,
+     7.553
+    ],
+    "norm_tps": [
+     2.079,
+     1.681,
+     1.888
+    ]
+   }
+  },
+  {
+   "model": "Inkling",
+   "format": "GGUF Q4_K_M",
+   "np": 4,
+   "input": 16384,
+   "output": 256,
+   "ttft_s": 1202.259,
+   "tpot_ms": 2986.37,
+   "aggregate_tps": 0.575,
+   "decode_tps": null,
+   "status": "PASS",
+   "valid_repeats": 3,
+   "ttft_over_180s": true,
+   "repeats": {
+    "ttft_s": [
+     558.095,
+     1512.93,
+     1535.753
+    ],
+    "tpot_ms": [
+     2489.801,
+     3257.918,
+     3211.39
+    ],
+    "aggregate_tps": [
+     0.856,
+     0.436,
+     0.434
+    ],
+    "norm_tps": [
+     0.214,
+     0.109,
+     0.109
+    ]
+   }
+  }
+ ],
+ "partial_runs": [],
+ "not_run": [
+  {
+   "model": "all",
+   "conditions": "NP 2 and 5, Input 8K, Output 1024",
+   "reason": "待補 (full matrix not run yet)"
+  }
+ ],
+ "config_by_model": {
+  "Gemma26": {
+   "format": "GGUF UD-Q4_K_M",
+   "bytes": 16947541728,
+   "file": "gemma-4-26B-A4B-it-UD-Q4_K_M.gguf",
+   "sha256": "f2c28b3dc4776931ac6f879e11f203dec637ea0f14267a86ec8f6165f63f293f",
+   "source": "unsloth/gemma-4-26B-A4B-it-GGUF (UD-Q4_K_M)"
+  },
+  "Inkling": {
+   "format": "GGUF Q4_K_M",
+   "bytes": 17478094304,
+   "file": "thinkingmachines.Inkling-2-Mini.f16.gguf.Q4_K_M.gguf",
+   "sha256": "d729a5526c54de7aff5eb9445fe9e159ac7abf2a6905f4fb22120b6563e90ba8",
+   "source": "DevQuasar/thinkingmachines.Inkling-2-Mini-GGUF (Q4_K_M, third-party quantization)"
+  }
+ },
+ "source_file": "runs/round1_20261202_131629/manifest.json (D:\\AISO_Models on AISO1-windows)",
+ "provenance": "Runner aiso1win_llamacpp_round1.py, build 12887"
+}

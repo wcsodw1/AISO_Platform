@@ -53,6 +53,11 @@
    "key": "Nemotron",
    "name": "Nemotron 3.5 30B",
    "color": "#8f9bff"
+  },
+  {
+   "key": "Inkling",
+   "name": "Inkling 2 Mini",
+   "color": "#e6c35c"
   }
  ],
  "datasets": [
@@ -103,6 +108,12 @@
    "framework": "llamacpp",
    "file": "data/benchmark-aiso1/AISO_AISO1_llamacpp_B1024_20261111.json",
    "runs_key": "aiso1_runs"
+  },
+  {
+   "machine": "aiso1win",
+   "framework": "llamacpp",
+   "file": "data/benchmark-aiso1win/AISO_AISO1Win_llamacpp_round1_20261202.json",
+   "runs_key": "aiso1win_runs"
   }
  ],
  "single_machines": [
