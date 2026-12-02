@@ -495,3 +495,10 @@ h1 .zhs,h2 .zhs,h3 .zhs{font-size:17px}
 .st .on-more small,.st .cg-more small,.st .wq-more small{display:inline;margin:0}
 /* long values wrap inside the page; Source is a grey sub-line (David 2026-12-01) */
 .st-params>div{min-width:0}.st-params dd{overflow-wrap:anywhere}.st-params .st-src dd{font-size:15px;font-weight:500;color:var(--muted);line-height:1.5}
+
+/* Input cards: real fixed text in readable boxes */
+.st .in-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.st .in-card{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.st .in-h{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.st .in-h b{font-size:24px;color:var(--gold,#c8b875)}.st .in-h span{font-size:16px;color:var(--ivory,#f4efe4)}.st .in-h small{font-size:16px;color:var(--muted,#98a0ad)}
+.st .in-box{margin:0;padding:10px 12px;background:#0b0d12;border:1px solid rgba(255,255,255,.1);font:16px/1.5 ui-monospace,Menlo,monospace;color:#d9d4c4;white-space:pre-wrap;word-break:break-word;max-height:190px;overflow:auto}
+.st .in-full{font-size:16px;color:var(--gold,#c8b875)}
