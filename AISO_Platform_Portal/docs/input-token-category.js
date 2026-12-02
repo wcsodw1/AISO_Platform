@@ -15,8 +15,8 @@
   let D = null, sel = "coding", open = false;
 
   // what the harness is made of (estimated from the session log, scaled to the measured harness total)
-  const DPARTS = [["read", "Files & code read", "讀檔／程式碼"], ["cmd", "Command output", "指令輸出"], ["web", "Web & search", "網頁／搜尋"], ["other", "Other tool output", "其他工具輸出"], ["call", "Tool calls written by the model", "模型寫出的工具呼叫"], ["out", "Model replies", "模型回覆文字"]];
-  const OPARTS = [["think", "Thinking (inferred)", "思考（推算）"], ["text", "Reply text", "回覆文字"], ["cmd", "Commands written", "寫出的指令"], ["write", "Files written (edit / write)", "寫入的檔案內容"], ["web", "Web & search calls", "網頁／搜尋呼叫"], ["other", "Other tool calls", "其他工具呼叫"]];
+  const DPARTS = [["read", "Files & code read", "讀檔／程式碼"], ["cmd", "Command output", "指令輸出"], ["web", "Web & search", "網頁／搜尋"], ["other", "Other tool output", "其他工具輸出"], ["call", "Tool calls written by the model", "模型寫出的工具呼叫"], ["out", "Model replies & thinking", "模型回覆與思考"]];
+  const OPARTS = [["think", "Thinking", "思考"], ["text", "Reply text", "回覆文字"], ["cmd", "Commands written", "寫出的指令"], ["write", "Files written (edit / write)", "寫入的檔案內容"], ["web", "Web & search calls", "網頁／搜尋呼叫"], ["other", "Other tool calls", "其他工具呼叫"]];
   const PARTS = [["sys", "System prompt & tools", "系統提示、工具定義"], ["mem", "Memory & skills", "記憶、技能、提醒"], ["conv", "Conversation history", "對話歷史"],
     ["web", "Web crawl / browser", "網頁瀏覽、爬取"], ["api", "API / MCP tools", "API、MCP 工具"], ["code", "Shell & files", "指令與檔案"]];
   const grp = rs => ({ n: rs.length, ...span(rs.map(r => r.user_text + r.user_img)), t: avg(rs.map(r => r.user_text)), i: avg(rs.map(r => r.user_img)) });
@@ -129,8 +129,8 @@
   }
   function table() {
     const cs = D.categories.find(x => x.id === sel); if (cs && cs.kind === "document") return docTable();
-    const rows = D.rows.map((r, i) => ({ ...r, i: i + 1 })).filter(r => r.cat === sel);
-    return `<div class="table-wrap"><table class="v2-table itc-table"><thead><tr><th>#</th><th>${bi("Detail", "細項")}</th><th>${bi("Text", "文字")}</th><th>${bi("Image", "圖片")}</th><th>${bi("Harness", "開場")}</th><th>${bi("API calls total (calls)", "整輪（次數）")}</th><th>${bi("Computed (new)", "實際計算")}</th><th>${bi("Output", "輸出")}</th><th>${bi("Time", "時間")}</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r.i}</td><td>${bi(r.sub[0], r.sub[1])}</td><td>${k(r.user_text)}</td><td>${k(r.user_img)}${r.images ? ` (${r.images})` : ""}</td><td>${k(r.harness)}</td><td>${k(r.cum_input)} (${r.calls})</td><td>${r.cum_new != null ? k(r.cum_new) : "—"}</td><td>${k(r.output)}</td><td>${dur(r.seconds)}</td></tr>`).join("")}</tbody></table></div>
+    const rows = D.rows.map((r, i) => ({ ...r, i: i + 1 })).filter(r => r.cat === sel).reverse();      // newest first
+    return `<div class="table-wrap wq-cap" tabindex="0">${rows.length > 5 ? `<p class="wq-more">5 of ${rows.length} · More<small class="zhs">更多</small></p>` : ""}<table class="v2-table itc-table"><thead><tr><th>#</th><th>${bi("Detail", "細項")}</th><th>${bi("Text", "文字")}</th><th>${bi("Image", "圖片")}</th><th>${bi("Harness", "開場")}</th><th>${bi("API calls total (calls)", "整輪（次數）")}</th><th>${bi("Computed (new)", "實際計算")}</th><th>${bi("Output", "輸出")}</th><th>${bi("Time", "時間")}</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r.i}</td><td>${bi(r.sub[0], r.sub[1])}</td><td>${k(r.user_text)}</td><td>${k(r.user_img)}${r.images ? ` (${r.images})` : ""}</td><td>${k(r.harness)}</td><td>${k(r.cum_input)} (${r.calls})</td><td>${r.cum_new != null ? k(r.cum_new) : "—"}</td><td>${k(r.output)}</td><td>${dur(r.seconds)}</td></tr>`).join("")}</tbody></table></div>
       <p class="itc-note">${bi("All numbers are tokens. Reused = read from the cache; Computed = new input actually processed (uncached + newly cached).", "表內數字單位皆為 token。快取重用 = 讀取快取；實際計算 = 真正處理的新輸入（未快取＋新寫入快取）。")} ${bi(D.note[0], D.note[1])}</p>`;
   }
   // touch screens have no hover: a group opens when it scrolls into the middle band of the screen and closes when it leaves
@@ -140,7 +140,8 @@
     root.innerHTML =`<div class="mw itc"><div class="mw-stage">${stage(sel)}</div>
       <div class="mw-panel"><h3 class="mw-q">${bi("Choose a category", "選擇類別")}</h3>
         <div class="mw-opts" role="listbox">${D.categories.map(c => `<button type="button" class="mw-opt${c.id === sel ? " sel" : ""}${c.main ? "" : " sug"}" data-id="${c.id}"><span class="mw-l"><b>${esc(nm(c))}</b></span><span class="mw-r">${c.kind === "document" ? `${D.document.samples.length} ${bi("files", "份檔案")}` : `${usable(rowsOf(c.id)).length} ${bi("samples", "筆")}`}</span></button>`).join("")}</div>
-        <p class="itc-ref">${bi("Benchmark inputs", "Benchmark 輸入")} ${BENCH.join(" · ")}</p></div></div>
+        <p class="itc-ref">${bi("Benchmark inputs", "Benchmark 輸入")} ${BENCH.join(" · ")}</p>
+        <p class="itc-ref" title="${esc(D.note[0])}">${bi(`Data: ${D.rows.length.toLocaleString()} real prompts · ${Object.keys(D.sessions || {}).length} sessions`, `資料：${D.rows.length.toLocaleString()} 個真實提問 · ${Object.keys(D.sessions || {}).length} 個 session`)} · ${esc(D.updated || "")}</p></div></div>
       <div class="itc-tokref"><b>${bi("Rule of thumb", "換算參考")}</b>
         <span>${bi("Chinese", "中文")} ≈ 1–2 <i>tokens</i> / ${bi("char", "字")}</span>
         <span>${bi("English", "英文")} ≈ 0.25–0.33 <i>tokens</i> / ${bi("char", "字元")} (≈ 1.3 / ${bi("word", "單字")})</span>
