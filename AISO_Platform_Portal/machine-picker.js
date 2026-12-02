@@ -12,7 +12,8 @@ window.MachinePicker = (function () {
       { id: "pro6000", n: "RTX PRO 6000", t: "s", online: true, spec: "8 × RTX PRO 6000 Blackwell · 96 GB / GPU", fw: "vLLM · llama.cpp", result: "stress-test-pro6000.html", run: "benchmark.html#/pick/nvidia/pro6000-tpi" },
       { id: "gb10", n: "GB10", t: "m", online: true, spec: "NVIDIA GB10 · 128 GB unified memory", fw: "vLLM", result: "stress-test-gb10.html", run: "benchmark.html#/pick/nvidia/gb10" }] },
     { k: "amd", name: "AMD", stack: "Vulkan · ROCm", models: [
-      { id: "aiso1", compare: true, n: "AISO1 · AI MAX+ 395", t: "m", online: true, spec: "Ryzen AI Max+ 395 · Radeon iGPU", fw: "llama.cpp · vLLM · SGLang", result: "stress-test-aiso1.html", run: "benchmark.html#/pick/amd/aiso1-amd" },
+      { id: "aiso1", compare: true, n: "AISO1-Ubu", t: "m", online: true, spec: "Ryzen AI Max+ 395 · Radeon 8060S · Ubuntu", fw: "llama.cpp · vLLM · SGLang", result: "stress-test-aiso1.html", run: "benchmark.html#/pick/amd/aiso1-amd" },
+      { id: "aiso1win", n: "AISO1-Win", t: "m", online: false, note: "Testing 測試中", spec: "Ryzen AI Max+ 395 · Radeon 8060S · Windows 11", fw: "llama.cpp" },
       { id: "rog395", n: "ROG AI MAX 395", t: "c", online: false, note: "Imported results 歷史資料", spec: "ASUS ROG Flow Z13 · Ryzen AI Max+ 395 · Radeon 8060S", fw: "llama.cpp", result: "stress-test-amd-consumer.html#rog395" },
       { id: "tuf392", n: "TUF AI MAX 392", t: "c", online: false, note: "Imported results 歷史資料", spec: "ASUS TUF Gaming A14 · Ryzen AI Max+ 392 · Radeon 8060S", fw: "llama.cpp", result: "stress-test-amd-consumer.html#tuf392" },
       { id: "asrock", n: "ASRock", t: "m" }] },
@@ -20,7 +21,7 @@ window.MachinePicker = (function () {
       { id: "b70", compare: true, n: "Arc Pro B70", t: "m", online: false, note: "Shutting down 即將關閉", spec: "2 × Arc Pro B70 · 32 GB / GPU", fw: "llama.cpp · vLLM · SGLang", result: "stress-test-b70.html" },
       { id: "b60", compare: true, n: "Arc Pro B60", t: "m", online: false, note: "Returned 已歸還", spec: "Arc Pro B60 · 24 GB / GPU", fw: "llama.cpp · vLLM · SGLang", result: "stress-test-b60.html" } ] }];
   // machines that take part in the cross-machine comparison — read from the list above, so a new machine with compare:true extends this line by itself
-  const SHORT = { aiso1: "AISO1", b70: "B70", b60: "B60" };
+  const SHORT = { aiso1: "AISO1-Ubu", aiso1win: "AISO1-Win", b70: "B70", b60: "B60" };
   const compareNames = () => V.flatMap(v => v.models).filter(x => x.compare).map(x => SHORT[x.id] || x.n).join(" · ");
   const known = m => m.online !== undefined || !!m.result;
   const onlineN = v => v.models.filter(m => m.online).length, resultN = v => v.models.filter(m => m.result).length;

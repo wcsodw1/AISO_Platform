@@ -21,6 +21,8 @@ Repo: `wcsodw1/AISO_Platform`. Site: https://wcsodw1.github.io/AISO_Platform/
 
 - **PF_Sync** — every time David raises a task, first re-check what Cowork/Codex/other sessions changed, then continue their work; ask if unclear. See `.claude/skills/PF_Sync/SKILL.md`.
 
+- **TPI-benchmark** — Inkling 2 Mini / Inkling vs Gemma 4 26B A4B benchmark task on AISO1-windows (Windows 11, llama.cpp Q4_K_M). Working method: plan 3 steps first, execute, report the current stage every time. See `.claude/skills/TPI-benchmark/SKILL.md`.
+
 ## Standing instruction: listing skills
 
 The user will forget skill names. Whenever they ask something like "skill",

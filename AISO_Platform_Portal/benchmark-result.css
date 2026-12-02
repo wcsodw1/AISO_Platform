@@ -32,3 +32,10 @@
 .br-mode b{font-size:22px}.br-mode small{font-size:16px;color:var(--muted,#98a0ad)}
 .br-mode:hover{border-color:rgba(200,184,117,.8)}.br-mode.on{border-color:var(--gold,#c8b875);background:rgba(200,184,117,.12)}
 .br-lvgo{white-space:nowrap}
+/* test status (data/test-status.json): one line per machine in the list, a small block in the pane */
+.br-ts{margin:2px 0 0;font-size:16px;color:var(--gold,#c8b875)}
+.br-tsb{margin-top:16px;padding:16px 20px;border:1px solid rgba(200,184,117,.45)}
+.br-tsb h3{margin:0 0 8px;font-size:22px;color:var(--ivory,#f3efe5)}.br-tsb h3 small{margin-left:10px;font-size:16px;font-weight:400;color:var(--muted,#98a0ad)}
+.br-tl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.br-tl li{display:flex;justify-content:space-between;gap:16px;font-size:18px;color:var(--ivory,#f3efe5)}
+.br-tl li span{color:var(--muted,#98a0ad)}.br-tl li.run span{color:#4fd1b0}.br-tl li.done span{color:var(--gold,#c8b875)}

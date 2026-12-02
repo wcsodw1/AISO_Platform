@@ -1,0 +1,1 @@
+{"updated": "2026-12-02", "machines": {"aiso1win": {"step": 2, "of": 3, "stage_en": "Round 1 done", "stage_zh": "第一輪完成", "detail_en": "Efficiency round 1 finished (24/24 waves passed); results not on the page yet", "detail_zh": "效率第一輪跑完（24 輪全通過），結果尚未上頁面", "tests": [{"en": "Efficiency", "zh": "效率", "state": "done"}, {"en": "Capability", "zh": "能力", "state": "wait"}]}}}

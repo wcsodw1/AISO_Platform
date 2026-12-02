@@ -203,6 +203,7 @@ def export_catalog(base: Path, data_root: Path):
     shutil.copytree(base / "data" / "terminal", temporary / "data" / "terminal")
     shutil.copy2(base / "data" / "benchmark-registry.json", temporary / "data" / "benchmark-registry.json")
     shutil.copy2(base / "data" / "rd-list.json", temporary / "data" / "rd-list.json")
+    shutil.copy2(base / "data" / "test-status.json", temporary / "data" / "test-status.json")
     shutil.copy2(base / "data" / "rayserve-phase2.json", temporary / "data" / "rayserve-phase2.json")
     shutil.copy2(base / "data" / "lmcache-report.json", temporary / "data" / "lmcache-report.json")
     shutil.copy2(base / "data" / "gpu-usage.json", temporary / "data" / "gpu-usage.json")
