@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-gated>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>AISO — Input full text</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="access-gate.js?v=1.29.1"></script>
+  <style>
+    :root{--bg:#07090d;--panel:#10141c;--line:rgba(237,224,170,.22);--gold:#d8c779;--ivory:#f4efe4;--muted:#9197a3}
+    *{box-sizing:border-box;border-radius:0}
+    body{margin:0;background:var(--bg);color:var(--ivory);font:18px/1.6 "Space Grotesk","Noto Sans TC",sans-serif}
+    main{max-width:1000px;margin:0 auto;padding:28px 16px 60px}
+    h1{margin:0 0 6px;font-size:28px;color:var(--ivory)}
+    h1 small{font-size:16px;color:var(--muted);font-weight:500;margin-left:10px}
+    .note{margin:0 0 16px;font-size:16px;color:var(--gold)}
+    .bar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+    .bar a{padding:8px 16px;border:1px solid var(--line);color:var(--ivory);text-decoration:none;font-size:16px;font-weight:600}
+    .bar a.on,.bar a:hover{border-color:var(--gold);color:var(--gold)}
+    pre{margin:0;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);font:17px/1.6 ui-monospace,Menlo,monospace;color:#e4dfd0;white-space:pre-wrap;word-break:break-word}
+    .meta{margin:12px 0 0;font-size:16px;color:var(--muted)}
+  </style>
+</head>
+<body>
+<main>
+  <h1 id="t">Input full text<small>輸入全文</small></h1>
+  <p class="note" id="n"></p>
+  <nav class="bar" id="bar"></nav>
+  <pre id="x">Loading…</pre>
+  <p class="meta">Exact text sent to the model, between the chat-template start and the request line. 逐字內容，前後接聊天模板與「請詳細解說」。</p>
+</main>
+<script>
+const F={"input_1k.txt":["1K",1024],"input_4k.txt":["4K",4096],"input_8k.txt":["8K",8192],"input_16k.txt":["16K",16384]};
+const f=new URLSearchParams(location.search).get("f"),k=F[f]?f:"input_1k.txt";
+document.getElementById("bar").innerHTML=Object.entries(F).map(([n,v])=>`<a href="?f=${n}"${n===k?' class="on"':""}>${v[0]}</a>`).join("");
+document.getElementById("t").innerHTML=`Input ${F[k][0]}<small>輸入全文</small>`;
+fetch("data/benchmark-pro6000/inputs/"+k).then(r=>r.text()).then(t=>{document.getElementById("x").textContent=t;document.getElementById("n").textContent=`${F[k][1].toLocaleString("en-US")} tokens in total with the chat template · ${t.length.toLocaleString("en-US")} characters`}).catch(()=>{document.getElementById("x").textContent="Could not load the text."});
+</script>
+<script src="ui-min-type.js?v=2" defer></script>
+</body>
+</html>
