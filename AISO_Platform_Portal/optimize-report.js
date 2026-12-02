@@ -60,6 +60,10 @@
     var row = function (k, m, np, i) { return ((T[k] || {}).rows || []).filter(function (r) { return r.model === m && r.np === np && r.input === i; })[0]; };
     var gain = function (k) { var v = []; MS.forEach(function (m) { NP.forEach(function (np) { IN.forEach(function (i) { var a = row("c_" + k, m, np, i), b = row("c_baseline", m, np, i); if (a && b) v.push((a.aggregate_tps / b.aggregate_tps - 1) * 100); }); }); }); return v.length === 8 && !(T["c_" + k] || {}).running ? v.reduce(function (s, x) { return s + x; }, 0) / 8 : null; };
     var lab = function (k) { return ((T["c_" + k] || {}).label || [k])[0]; };
+    var CASES = []; MS.forEach(function (m) { NP.forEach(function (np) { IN.forEach(function (i) { CASES.push([m, np, i]); }); }); });
+    var MN = { gemma26: "Gemma 26B", gemma31: "Gemma 31B" };
+    var stat = function (k) { var rs = CASES.map(function (c) { return row("c_" + k, c[0], c[1], c[2]); }); if (rs.some(function (r) { return !r; }) || (T["c_" + k] || {}).running) return null; var av = function (f) { return rs.reduce(function (s, r) { return s + r[f]; }, 0) / rs.length; }; return { tps: av("aggregate_tps"), ttft: av("ttft_s"), tpot: av("tpot_ms") }; };
+    var fx = function (v, d) { return v == null ? "—" : v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }); };
     var pc = function (v) { var r = Math.round(v); return r === 0 ? "0%" : (r > 0 ? "+" : "−") + Math.abs(r) + "%"; };
     var fill = function (s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return o[k] != null ? o[k] : m; }); };
     var G = {}; SINGLE.concat(["mtp", "mtp_b2048"]).concat(TUNE.map(function (x) { return x[0]; })).forEach(function (k) { G[k] = gain(k); });
@@ -72,18 +76,28 @@
     var H = P.headline, o = { best: Math.round(best) };
     $("opHead").innerHTML = '<p class="lr-big">' + bi(H.en, H.zh) + '</p><ol class="rs-hl">' + H.items.map(function (i) { return "<li>" + bi(fill(i[0], o), fill(i[1], o)) + "</li>"; }).join("") + "</ol>";
     $("opUpd").innerHTML = "Updated " + esc(P.updated) + '<small class="zhs">更新日期</small><br>' + bi(P.note_en, P.note_zh);
+    var gk = function (k) { return k === "qat" || k === "mtp_q4km" ? gain(k) : G[k]; };
+    var tuneKeys = tuneDone.map(function (x) { return x[0]; });
     var sums = [
-      { big: pc(G[bestS]), o: { name: lab(bestS) }, s: { bad: bad, n: single.length, worst: lab(worstS), worstpct: Math.abs(Math.round(G[worstS])) },
-        rows: single.map(function (k) { return [lab(k), lab(k), pc(G[k])]; }) },
-      { big: pc(base2048), o: {}, s: { mtp: Math.round(mtp), delta: Math.round(base2048 - mtp) },
-        rows: STACK.filter(function (x) { return G[x[0]] != null || x[0] === "qat" || x[0] === "mtp_q4km"; }).map(function (x) { var v = x[0] === "qat" || x[0] === "mtp_q4km" ? gain(x[0]) : G[x[0]]; return v == null ? null : [x[1], x[2], pc(v)]; }).filter(Boolean) },
-      { big: bestT ? pc(G[bestT[0]]) : pc(base2048), o: { name: bestT ? bestT[1] : "Batch 2048" }, s: { delta: Math.max(0, Math.round((bestT ? G[bestT[0]] : base2048) - base2048)) },
-        rows: tuneDone.map(function (x) { return [x[1], x[2], pc(G[x[0]])]; }) }
+      { big: pc(G[bestS]), o: { name: lab(bestS) }, s: { bad: bad, n: single.length, worst: lab(worstS), worstpct: Math.abs(Math.round(G[worstS])) }, head: bestS,
+        rows: single.map(function (k) { return [k, lab(k), lab(k)]; }) },
+      { big: pc(base2048), o: {}, s: { mtp: Math.round(mtp), delta: Math.round(base2048 - mtp) }, head: "mtp_b2048",
+        rows: STACK.filter(function (x) { return gk(x[0]) != null; }).map(function (x) { return [x[0], x[1], x[2]]; }) },
+      { big: bestT ? pc(G[bestT[0]]) : pc(base2048), o: { name: bestT ? bestT[1] : "Batch 2048" }, s: { delta: Math.max(0, Math.round((bestT ? G[bestT[0]] : base2048) - base2048)) }, head: bestT ? bestT[0] : "mtp_b2048",
+        rows: tuneDone.map(function (x) { return [x[0], x[1], x[2]]; }) }
     ];
+    var B0 = stat("baseline");
     P.parts.forEach(function (s, idx) {
       var u = sums[idx], t = P.statuses[s.status] || [s.status, ""], c = Object.assign({}, u.o, u.s);
-      var mx = '<div class="rs-proof rs-mx"><table><thead><tr><th></th><th>' + bi(s.data_en, s.data_zh) + "</th></tr></thead><tbody>" +
-        u.rows.map(function (r) { return "<tr><td>" + bi(r[0], r[1]) + '</td><td class="rs-gain">' + esc(r[2]) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+      var td = function (v) { return "<td>" + v + "</td>"; };
+      var t1 = '<table><thead><tr><th>' + bi("Method", "方法") + "</th><th>" + bi("Words per second", "每秒輸出 tok/s") + "</th><th>" + bi("vs plain", "對原本") + "</th><th>" + bi("First word (s)", "首字延遲 s") + "</th><th>" + bi("Per word (ms)", "每字 ms") + "</th></tr></thead><tbody>" +
+        (B0 ? '<tr class="rs-base"><td>' + bi("Plain Q4_K_M", "原本 Q4_K_M") + "</td>" + td(fx(B0.tps, 1)) + td("—") + td(fx(B0.ttft, 2)) + td(fx(B0.tpot, 1)) + "</tr>" : "") +
+        u.rows.map(function (r) { var st = stat(r[0]); return "<tr><td>" + bi(r[1], r[2]) + "</td>" + td(st ? fx(st.tps, 1) : "—") + '<td class="rs-gain">' + esc(pc(gk(r[0]))) + "</td>" + td(st ? fx(st.ttft, 2) : "—") + td(st ? fx(st.tpot, 1) : "—") + "</tr>"; }).join("") + "</tbody></table>";
+      var hs = stat(u.head), hl = (u.rows.filter(function (r) { return r[0] === u.head; })[0] || [u.head, lab(u.head), lab(u.head)]);
+      var cell = function (r) { return r ? fx(r.aggregate_tps, 1) + '<span style="display:block;font-size:16px;color:#98a0ad">' + fx(r.ttft_s, 2) + " s · " + fx(r.tpot_ms, 1) + " ms</span>" : "—"; };
+      var t2 = hs && B0 ? '<p class="lm-fn">' + bi("Every case: plain vs " + hl[1] + " (words per second; first word · per word)", "每個情境：原本 vs " + hl[2] + "（每秒輸出；首字・每字）") + '</p><table><thead><tr><th>' + bi("Case", "情境") + "</th><th>" + bi("Plain", "原本") + "</th><th>" + esc(hl[1]) + "</th></tr></thead><tbody>" +
+        CASES.map(function (c) { var a = row("c_baseline", c[0], c[1], c[2]), b = row("c_" + u.head, c[0], c[1], c[2]); return "<tr><td>" + esc(MN[c[0]] + " · " + c[1] + (c[1] === 1 ? " user" : " users") + " · " + Math.round(c[2] / 1024) + "K") + "</td>" + td(cell(a)) + td(cell(b) + (a && b ? ' <b class="rs-gain">' + esc(pc((b.aggregate_tps / a.aggregate_tps - 1) * 100)) + "</b>" : "")) + "</tr>"; }).join("") + "</tbody></table>" : "";
+      var mx = '<div class="rs-proof rs-mx"><p class="lm-fn">' + bi(s.data_en + " (average of 8 cases)", s.data_zh + "（8 個情境平均）") + "</p>" + t1 + t2 + "</div>";
       $("opPh" + s.n).innerHTML = '<section class="rs-step s' + s.n + '"><h2><i>' + s.n + "</i><span>" + bi(s.en, s.zh) + "</span></h2>" +
         '<p class="rs-m"><b>Meaning<small class="zhs">意義</small></b>' + bi(s.mean_en, s.mean_zh) + "</p>" +
         '<p class="rs-big t-' + s.tone + '">' + esc(u.big) + "<span>" + bi(fill(s.big_en, c), fill(s.big_zh, c)) + "</span></p>" +
