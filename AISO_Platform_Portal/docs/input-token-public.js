@@ -23,8 +23,24 @@
       const you = !mr.length ? "" : g.id === "chat" ? yrow("Your typed message (per turn)", "你打的訊息（每輪）", mr.length, med(mr.map(x => x.user_text)), o) : yrow("Your data, whole call (incl. cached)", "你的資料，整次呼叫（含快取）", mr.length, med(mr.map(x => x.cum_input / x.calls)), o) + yrow("Your data, new part only", "你的資料，只算新增", mr.length, med(mr.map(x => x.cum_new / x.calls)), o);
       return `<section class="itp-g"><h3>${bi(g.en, g.zh)}</h3><table><thead><tr><th>${bi("Source", "來源")}</th><th>${bi("Metric", "指標")}</th><th>${bi("Input", "輸入")}</th><th>${bi("Output", "輸出")}</th><th>${bi("Type", "性質")}</th></tr></thead><tbody>${rows}${you}</tbody></table></section>`;
     }).join("");
-    pub.innerHTML = `<p class="itp-lead"><b>${bi("Chat is hundreds of tokens, coding agents send 70K–130K per call (95 %+ cached)", "聊天只有數百 token，程式 agent 每次呼叫送 7 萬～13 萬（95% 以上是快取）")}</b></p>
-      <p class="itp-sub">${nsrc} ${bi("sources", "個來源")} · ${esc(P.updated)}</p>${groups}<p class="itp-note">${bi(P.note[0], P.note[1])}</p>`;
+    const lnk = (t, url) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${t}</a>` : t;
+    const ev = e => `<li>${esc(e.en)}<small class="zhs">${esc(e.zh)}</small> <span class="itp-src">${lnk(esc(e.src), e.url)}</span></li>`;
+    const MINE = { coding: "Coding", analysis: "Analysis", ops: "Ops", document: "Document", chat: "Normal Conversation", web: "Web Crawl" };
+    const cats = (P.categories || []).map(c => `<section class="itp-c">
+      <header><h3>${bi(c.en, c.zh)}</h3><p class="itp-rec">${bi("Recommended input", "推薦測試輸入")} <b>${esc(c.rec)}</b> <span>${bi("also", "加測")} ${c.also.filter(x => x !== c.rec).map(esc).join(" · ")}</span></p></header>
+      <div class="itp-ev"><h4>${bi("Why this category", "為何有這類")}</h4><ul>${c.why.map(ev).join("")}</ul></div>
+      <div class="itp-ev"><h4>${bi("Token evidence", "Token 佐證")}</h4><ul>${c.tok.map(ev).join("")}</ul></div>
+      <p class="itp-basis">${bi(c.basis[0], c.basis[1])}</p>
+      <p class="itp-map">${bi("Your personal data", "你的個人資料")}: ${c.mine.length ? c.mine.map(m => esc(MINE[m] || m)).join(" · ") : bi("none yet", "尚無")}</p></section>`).join("");
+    const SH = P.shapes || {};
+    const dept = (P.departments || []).map(dp => dp.uses.map((u, i) => { const sh = SH[u.shape] || {};
+      return `<tr>${i ? "" : `<td rowspan="${dp.uses.length}" class="itp-dn"><b>${bi(dp.en, dp.zh)}</b><span class="itp-what">${lnk(bi(dp.share.en, dp.share.zh), dp.share.url)}</span></td>`}<td>${bi(u.en, u.zh)}</td><td>${bi(sh.en || u.shape, sh.zh || "")}</td><td class="itp-in2">${esc(u.range)}${u.est ? ` <span class="itp-est" title="Our estimate around the public anchor / 以公開數字為基礎的推估">${bi("est.", "估")}</span>` : ""}</td><td class="itp-what">${lnk(esc(sh.src || ""), sh.url)}</td></tr>`; }).join("")).join("");
+    const deptHtml = dept ? `<h2 class="itp-h">${bi("By department", "依部門")}</h2><div class="itp-g"><table class="itp-dt"><thead><tr><th>${bi("Department · share", "部門・佔比")}</th><th>${bi("Use case", "使用情境")}</th><th>${bi("Shape", "型態")}</th><th>${bi("Input", "輸入量級")}</th><th>${bi("Token basis", "Token 依據")}</th></tr></thead><tbody>${dept}</tbody></table><p class="itp-note">${bi(P.dept_note[0], P.dept_note[1])}</p></div>` : "";
+    pub.innerHTML = `<p class="itp-lead"><b>${bi("Input token categories defined from published research", "依公開研究定義的輸入類別")}</b></p>
+      <p class="itp-sub">${nsrc + 4} ${bi("sources", "個來源")} · ${esc(P.updated)}</p>
+      <div class="itp-cats">${cats}</div><p class="itp-note">${bi(P.left_out[0], P.left_out[1])}</p>
+      ${deptHtml}
+      <h2 class="itp-h">${bi("All token sources", "全部 token 來源")}</h2>${groups}<p class="itp-note">${bi(P.note[0], P.note[1])}</p>`;
   }
   function show(v) {
     bar.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
