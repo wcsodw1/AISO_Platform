@@ -13,7 +13,7 @@ window.MachinePicker = (function () {
       { id: "gb10", n: "GB10", t: "m", online: true, spec: "NVIDIA GB10 · 128 GB unified memory", fw: "vLLM", result: "stress-test-gb10.html", run: "benchmark.html#/pick/nvidia/gb10" }] },
     { k: "amd", name: "AMD", stack: "Vulkan · ROCm", models: [
       { id: "aiso1", compare: true, n: "AISO1-Ubu", t: "m", online: true, spec: "Ryzen AI Max+ 395 · Radeon 8060S · Ubuntu", fw: "llama.cpp · vLLM · SGLang", result: "stress-test-aiso1.html", run: "benchmark.html#/pick/amd/aiso1-amd" },
-      { id: "aiso1win", n: "AISO1-Win", t: "m", online: false, note: "Testing 測試中", spec: "Ryzen AI Max+ 395 · Radeon 8060S · Windows 11", fw: "llama.cpp" },
+      { id: "aiso1win", n: "AISO1-Win", t: "m", online: false, result: "stress-test-aiso1win.html", spec: "Ryzen AI Max+ 395 · Radeon 8060S · Windows 11", fw: "llama.cpp" },
       { id: "rog395", n: "ROG AI MAX 395", t: "c", online: false, note: "Imported results 歷史資料", spec: "ASUS ROG Flow Z13 · Ryzen AI Max+ 395 · Radeon 8060S", fw: "llama.cpp", result: "stress-test-amd-consumer.html#rog395" },
       { id: "tuf392", n: "TUF AI MAX 392", t: "c", online: false, note: "Imported results 歷史資料", spec: "ASUS TUF Gaming A14 · Ryzen AI Max+ 392 · Radeon 8060S", fw: "llama.cpp", result: "stress-test-amd-consumer.html#tuf392" },
       { id: "asrock", n: "ASRock", t: "m" }] },
