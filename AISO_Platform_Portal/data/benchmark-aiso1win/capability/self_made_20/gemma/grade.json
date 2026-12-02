@@ -1,0 +1,122 @@
+{
+ "bug01_binary_search": {
+  "kind": "bugfix",
+  "pass": true,
+  "finish": "stop",
+  "seconds": 4.83
+ },
+ "bug02_mutable_default": {
+  "kind": "bugfix",
+  "pass": true,
+  "finish": "stop",
+  "seconds": 3.16
+ },
+ "bug03_dedupe_order": {
+  "kind": "bugfix",
+  "pass": true,
+  "finish": "stop",
+  "seconds": 2.16
+ },
+ "bug04_average": {
+  "kind": "bugfix",
+  "pass": true,
+  "finish": "stop",
+  "seconds": 2.12
+ },
+ "bug05_lru": {
+  "kind": "bugfix",
+  "pass": true,
+  "finish": "stop",
+  "seconds": 6.73
+ },
+ "bug06_csv_quotes": {
+  "kind": "bugfix",
+  "pass": true,
+  "finish": "stop",
+  "seconds": 5.75
+ },
+ "bug07_merge_intervals": {
+  "kind": "bugfix",
+  "pass": true,
+  "finish": "stop",
+  "seconds": 10.51
+ },
+ "bug08_flatten": {
+  "kind": "bugfix",
+  "pass": true,
+  "finish": "stop",
+  "seconds": 4.44
+ },
+ "bug09_word_freq": {
+  "kind": "bugfix",
+  "pass": true,
+  "finish": "stop",
+  "seconds": 5.09
+ },
+ "bug10_rate_limit": {
+  "kind": "bugfix",
+  "pass": true,
+  "finish": "stop",
+  "seconds": 6.95
+ },
+ "bug11_transpose": {
+  "kind": "bugfix",
+  "pass": true,
+  "finish": "stop",
+  "seconds": 3.29
+ },
+ "bug12_business_days": {
+  "kind": "bugfix",
+  "pass": true,
+  "finish": "stop",
+  "seconds": 8.59
+ },
+ "qa01": {
+  "kind": "longdoc",
+  "pass": true,
+  "finish": "stop",
+  "seconds": 13.19
+ },
+ "qa02": {
+  "kind": "longdoc",
+  "pass": true,
+  "finish": "stop",
+  "seconds": 1.04
+ },
+ "qa03": {
+  "kind": "longdoc",
+  "pass": true,
+  "finish": "stop",
+  "seconds": 1.98
+ },
+ "qa04": {
+  "kind": "longdoc",
+  "pass": true,
+  "finish": "stop",
+  "seconds": 1.34
+ },
+ "qa05": {
+  "kind": "longdoc",
+  "pass": true,
+  "finish": "stop",
+  "seconds": 1.98
+ },
+ "qa06": {
+  "kind": "longdoc",
+  "pass": true,
+  "finish": "stop",
+  "seconds": 2.08
+ },
+ "qa07": {
+  "kind": "longdoc",
+  "pass": true,
+  "finish": "stop",
+  "seconds": 1.16
+ },
+ "qa08": {
+  "kind": "longdoc",
+  "pass": true,
+  "finish": "stop",
+  "seconds": 0.77
+ }
+}
