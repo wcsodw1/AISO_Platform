@@ -312,6 +312,10 @@ def parse_file(path, seen_prompt, seen_msg, shapes, recent):
         if d.get("isCompactSummary") or txt.lstrip().startswith("This session is being continued from a previous conversation"):
             keep = {k: ctx[k] for k in ("sys", "mem")}; ctx.clear(); ctx.update(keep); ctx["conv"] += tok(txt)
             continue
+        if "origin" not in d and not d.get("isMeta"):         # older logs have no origin field: infer it
+            lt = txt.lstrip()
+            if lt.startswith(("<task-notification", "<cross-session-message", "Another Claude session")): origin = "task-notification"
+            elif not lt.startswith(("[Request interrupted", "Caveat:", "The app was quit", "[Image")): origin = "human"
         human = origin == "human" and not d.get("isMeta")
         clean = SR.sub("", txt).strip()
         if human and clean.startswith(("<bash-input", "<bash-stdout", "<local-command", "<command-name")): human = False
@@ -437,15 +441,16 @@ def main():
     files = []
     for d in project_dirs(a.scope):
         for f in glob.glob(os.path.join(d, "*.jsonl")):
-            first_ts, title = None, None
+            first_ts, title, sdk = None, None, False
             with open(f, errors="ignore") as fh:
                 for line in fh:
+                    if '"entrypoint":"sdk-cli"' in line: sdk = True
                     if first_ts is None and '"timestamp"' in line:
                         m = re.search(r'"timestamp":\s*"([^"]+)"', line); first_ts = m and m.group(1)
                     if '"custom-title"' in line:
                         try: title = json.loads(line).get("customTitle") or title
                         except Exception: pass
-            files.append((first_ts or "9", f, title if d.startswith(slug) else None))
+            files.append((first_ts or "9", f, "@sdk" if sdk else title if d.startswith(slug) else None))
     files.sort()
     seen_prompt, seen_msg, shapes = set(), set(), {}
     sessions = {k: data["sessions"][k] for k in LEGACY if k in data["sessions"]}
@@ -458,7 +463,8 @@ def main():
         dup += k0 - len(turns)                  # already in the legacy rows
         if not turns: continue
         key = letters(n); n += 1
-        kind = (next((v for r, v in SESSION_KIND if r.search(title)), ("Other task session", "其他任務 session")) if title is not None
+        kind = (("Automated one-shot session", "自動化單次 session") if title == "@sdk"
+                else next((v for r, v in SESSION_KIND if r.search(title)), ("Other task session", "其他任務 session")) if title is not None
                 else ("Other project session", "其他專案 session"))
         kinds[kind] += 1
         sessions[key] = [f"{kind[0]} {kinds[kind]}", f"{kind[1]} {kinds[kind]}"]

@@ -62,12 +62,22 @@
     const med = pct(s.cnv, .5), p90 = pct(s.cnv, .9), r = recOne(pct(s.cnv, .1), p90);
     return recHtml(r, `Also test = the category's own range: 10th percentile ${k(pct(s.cnv, .1))} to 90th percentile ${k(p90)} (the single smallest / largest turns are outliers); main = the level in the middle. Median ${k(med)}, average ${k(s.comp.avg)} (pulled up by cold-start turns). / 可加測＝此類別自己的區間：第 10 百分位 ${k(pct(s.cnv, .1))} 到第 90 百分位 ${k(p90)}（最小、最大的單一輪次屬離群值）；主推薦＝中間檔位。中位數 ${k(med)}、平均 ${k(s.comp.avg)}（被冷啟動輪次拉高）。`);
   }
+  // short / medium / heavy prompts by API calls per prompt: a share and the median new input each, p90 / max on hover (David: short and heavy prompts both count)
+  const BANDS = [["Short", "短", 1, 3], ["Medium", "中", 4, 15], ["Heavy", "重", 16, Infinity]];
+  function spreadLine(rs) {
+    const sp = rs.filter(r => r.cum_new != null); if (!sp.length) return "";
+    return `<div class="itc-spr"><p class="h">${bi("Short vs heavy prompts", "短提問與重提問")} <span>· ${bi("median new input", "新輸入中位數")}</span></p><ul>${BANDS.map(([en, zh, lo, hi]) => {
+      const b = sp.filter(r => r.calls >= lo && r.calls <= hi), a = b.map(r => r.cum_new).sort((x, y) => x - y), sh = b.length / sp.length * 100, rg = hi === Infinity ? lo + "+" : lo + "–" + hi;
+      const tip = b.length ? `${b.length} ${b.length === 1 ? "prompt" : "prompts"} with ${rg} API calls. Input new: median ${k(pct(a, .5))}, 90th percentile ${k(pct(a, .9))}, max ${k(a[a.length - 1])} tokens. / ${b.length} 個提問（${rg} 次 API 呼叫）。新輸入：中位數 ${k(pct(a, .5))}、第 90 百分位 ${k(pct(a, .9))}、最大 ${k(a[a.length - 1])} tokens。` : "";
+      return `<li class="${b.length ? "" : "off"}" title="${esc(tip)}"><span class="l">${bi(en, zh)} <em>${rg} calls</em></span><span class="pb"><u style="width:${Math.min(100, sh).toFixed(1)}%"></u></span><b>${b.length && sh < 1 ? "<1" : Math.round(sh)}%</b><span class="m">${b.length ? T(pct(a, .5)) : "—"}</span></li>`; }).join("")}</ul></div>`;
+  }
   function stage(id) {
     const c0 = D.categories.find(x => x.id === id); if (c0.kind === "document") return docStage(c0);
     const c = c0, s = stats(usable(rowsOf(id))), calls = s.calls.toFixed(s.calls < 10 ? 1 : 0), pc = v => { const t = s.reuse.avg + s.comp.avg, x = t ? v / t * 100 : 0; return x.toFixed(1); };
     return `<p class="mw-kicker">${bi("Category", "類別")}${c.main ? "" : ` · ${bi("Suggested", "建議")}`}</p>
       <h2 class="mw-big">${esc(nm(c))}</h2><p class="mw-spec">${esc(c.zh)}</p>
       ${recLine(s)}
+      ${spreadLine(usable(rowsOf(id)))}
       <div class="itc-rows">
         <section class="itc-g itc-gin hv-fold hv-closed"><header><h3>${bi("Input", "輸入")}</h3><span class="itc-hv"><b>${k(s.spn ? s.comp.avg : s.cum.avg)}</b><span>tokens ${s.spn ? bi("new", "新") : bi("total", "總共")}</span></span></header><div class="itc-gb">
         ${fold("itc-par", "1 · Your input", "你的輸入", s.msg.avg, bi("All turns", "全部輪次"), s.msg)}
