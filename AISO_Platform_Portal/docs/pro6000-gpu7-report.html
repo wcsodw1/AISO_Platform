@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" data-gated>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="PRO6000 GPU 7: GDDR7 memory errors on 11/30 and 12/02, the cause, how the GPU repairs memory rows, and what we do next.">
+  <title>AISO — PRO6000 GPU 7 Fault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site-header.css?v=1.28.4">
+  <script src="access-gate.js?v=1.29.1"></script>
+  <script src="site-glow.js?v=1.28.0" defer></script>
+  <script src="back-nav.js?v=1" defer></script>
+  <link rel="stylesheet" href="benchmark.css?v=family-31">
+  <link rel="stylesheet" href="gptoss-v2.css?v=62">
+  <link rel="stylesheet" href="debug-notes.css?v=2">
+  <link rel="stylesheet" href="stress-test-aiso1-kv.css?v=97">
+  <link rel="stylesheet" href="stress-test-gb10-wq.css?v=7">
+  <link rel="stylesheet" href="tesla.css?v=47">
+  <link rel="stylesheet" href="terminal.css?v=9">
+  <link rel="stylesheet" href="stress-test-gb10.css?v=3">
+<style>
+.rp .rp-st{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:6px 0 4px}
+.rp .rp-st div{border:1px solid rgba(244,239,228,.18);padding:12px 16px}
+.rp .rp-st b{display:block;font-size:24px;color:#f3efe5}
+.rp .rp-st span{font-size:16px;color:#98a0ad}
+.rp .rp-st .bad b{color:#ff6b5a}
+.rp .rp-st .ok b{color:#3ddc84}
+.rp ol.rp-steps,.rp ul.rp-list{margin:8px 0 4px;padding-left:24px;font-size:18px;line-height:1.7}
+.rp .rp-tag{display:inline-block;margin-left:8px;padding:1px 10px;font-size:16px;border:1px solid}
+.rp .rp-tag.done{color:#3ddc84;border-color:rgba(61,220,132,.5)}
+.rp .rp-tag.todo{color:#e0b94a;border-color:rgba(224,185,74,.5)}
+.rp .rp-v{font-weight:700}
+.rp .rp-v.no{color:#ff6b5a}
+.rp .rp-v.yes{color:#3ddc84}
+.rp pre.rp-tree{margin:8px 0;padding:14px 18px;border:1px solid rgba(244,239,228,.18);background:#101318;color:#d8d2c2;font-size:16px;line-height:1.6;white-space:pre-wrap}
+.rp .rp-src a{color:#d8c779}
+.rp .kv-notes>div p,.rp .kv-notes>div li{font-size:16px}
+.rp h2 .zh{white-space:normal}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="AISO home"><span class="brand-mark">AISO</span><span><strong>Local AI Systems</strong><small>VERIFIED / DEPLOYABLE</small></span></a>
+    <nav class="site-nav" aria-label="Main"><div class="nav-menu"><a href="./">Home<span class="caret" aria-hidden="true"></span></a><div class="nav-dropdown" role="menu" aria-label="Home sections"><a role="menuitem" href="./#overview">Overview<small>Platform summary</small></a><a role="menuitem" href="./#applications">Applications<small>AI agents on verified hardware</small></a><a role="menuitem" href="./#products">Products<small>Systems by tier</small></a></div></div><div class="nav-menu"><a href="benchmark-hub.html#benchmarking" aria-current="page">Benchmark<span class="caret" aria-hidden="true"></span></a><div class="nav-dropdown" role="menu" aria-label="Benchmark menu"><a role="menuitem" href="benchmark-hub.html#benchmarking">Benchmarking<small>實測：選機型 → Run → Result</small></a><a role="menuitem" href="benchmark-result.html">Benchmark Result<small>依機台：NVIDIA · AMD · INTEL</small></a><a role="menuitem" href="framework-compare.html">Framework Comparison<small>框架比較：vLLM · SGLang · llama.cpp</small></a></div></div><a href="research.html">Research</a><div class="nav-menu"><a href="customize.html">Customize<span class="caret" aria-hidden="true"></span></a><div class="nav-dropdown" role="menu" aria-label="Customize menu"><a role="menuitem" href="customize.html#start">0 · Questionnaire<small>需求問卷（起點）</small></a><a role="menuitem" href="customize.html#use">1 · Use<small>人數、情境、模型</small></a><a role="menuitem" href="customize.html#memory">2 · Memory budget<small>記憶體預算</small></a><a role="menuitem" href="customize.html#machines">3 · Recommended machines<small>推薦機台</small></a></div></div><a href="./#contact" hidden style="display:none">Contact</a></nav>
+    <div class="bm-auth"><span>IMPORTED RESULTS / READ-ONLY</span></div>
+  </header>
+  <main class="v2 st rp">
+    <section class="v2-hero">
+      <a class="pg-back" href="stress-test-pro6000-q4km.html"><span aria-hidden="true">←</span> 返回 PRO6000 Q4_K_M</a>
+      <h1>GPU 7 Hardware Fault <small class="zhs">硬體故障報告</small></h1>
+      <p class="v2-sub">PRO6000 · GDDR7 memory errors on 11/30 and 12/02<span class="zh-i">顯示記憶體兩次無法修正錯誤 · GPU 7 停用待修</span></p>
+    </section>
+
+    <section class="report-section kvx" style="position:relative">
+      <header><h2>Conclusion<span class="zh">結論</span></h2></header>
+      <div class="kv-notes" tabindex="0"><b>Notes<small>備註</small></b><div>
+        <p>Both errors are in the same memory bank: FBPA 0, sub-partition 0.<br>兩次錯誤在同一個記憶體 bank。</p>
+        <p>The other 7 GPUs on this host: 0 errors.<br>同一台的其他 7 張卡：0 錯誤。</p>
+        <p>"Most likely" = from the logs and the use history; only the vendor's test can prove the exact cause.<br>「最可能」是依紀錄推論，確切原因要供應商檢測。</p>
+      </div></div>
+      <p class="kv-big">Cause: the GDDR7 memory on GPU 7 is failing<small>主因：GPU 7 的顯示記憶體在劣化</small></p>
+      <p class="kv-big">Not caused by the tests, the driver or the settings<small>不是測試、驅動或設定造成的</small></p>
+      <p class="kv-big">Fix: send GPU 7 for repair<small>解法：送修換卡；換好之前不再用 GPU 7 測試</small></p>
+      <div class="rp-st">
+        <div class="bad"><b>2</b><span>memory rows broken · 壞掉的記憶體列</span></div>
+        <div class="bad"><b>1 bank</b><span>both in the same bank · 都在同一個 bank</span></div>
+        <div class="bad"><b>Out</b><span>GPU 7 out of service · 停用待修</span></div>
+        <div class="ok"><b>0</b><span>errors on GPU 0–6 · 其他 7 張卡錯誤</span></div>
+      </div>
+    </section>
+
+    <section class="report-section kvx" style="position:relative">
+      <header><h2>What happened<span class="zh">發生經過</span></h2></header>
+      <div class="kv-notes" tabindex="0"><b>Notes<small>備註</small></b><div>
+        <p>Kernel log: Xid 48 (uncorrectable double-bit error) → Xid 171 (GDDR DRAM error) → Xid 63 (row marked for remapping) → Xid 154 (recovery action: drain and reset).</p>
+        <p>系統紀錄依序：無法修正錯誤 → 記憶體錯誤 → 標記換列 → 要求清空並重設。</p>
+      </div></div>
+      <div class="table-wrap"><table class="v2-table v2-sc wq-tab">
+        <thead><tr><th>Time<small>時間</small></th><th>Running<small>當時在跑</small></th><th>Address<small>位址</small></th><th>Result<small>結果</small></th></tr></thead>
+        <tbody>
+          <tr><td><b>11/30 21:00</b></td><td>Gemma · QAT + MTP + Batch 4096 · confidence 0.4</td><td>0x7900f15e0<br><small class="zhs">FBPA 0 · sub 0</small></td><td>Test stopped; row replaced after the reboot on 12/01<br><small class="zhs">測試中斷；12/01 重開機後換列生效</small></td></tr>
+          <tr><td><b>12/02 10:32</b></td><td>llama.cpp BF16 · Gemma 31B</td><td>0x7981ea240<br><small class="zhs">FBPA 0 · sub 0</small></td><td>Test stopped; second row waits for a reboot<br><small class="zhs">測試中斷；第二列等重開機生效</small></td></tr>
+        </tbody></table></div>
+      <p class="kv-fine">Until 11/30 GPU 7 had no memory error at all; all 165 errors come from these two events.<small class="zhs">11/30 之前 GPU 7 完全沒有記憶體錯誤，累計 165 筆都來自這兩次。</small></p>
+    </section>
+
+    <section class="report-section kvx" style="position:relative">
+      <header><h2>Why<span class="zh">原因</span></h2></header>
+      <div class="kv-notes" tabindex="0"><b>Notes<small>備註</small></b><div>
+        <p>Evidence: NVIDIA bug report (nvidia-bug-report, 12/02 11:24) and the GPU monitoring (DCGM).<br>證據：NVIDIA 官方診斷報告與 GPU 監控。</p>
+        <p>The card does not report memory temperature, so memory heat cannot be checked.<br>這張卡不回報記憶體溫度，無法確認記憶體本身溫度。</p>
+        <p>A public case with the same card (RTX PRO 6000 Blackwell) showed the same pattern: one memory partition failing again after each reboot; the owner sent it for repair.<br>網路上同型號案例：同一分區反覆出錯，最後送修。</p>
+      </div></div>
+      <div class="table-wrap"><table class="v2-table v2-sc wq-tab">
+        <thead><tr><th>Possible cause<small>可能原因</small></th><th>Evidence<small>證據</small></th><th>Verdict<small>判斷</small></th></tr></thead>
+        <tbody>
+          <tr><td><b>GDDR7 memory</b><br><small class="zhs">顯示記憶體</small></td><td>Only GPU 7 has DRAM errors (165); on-chip SRAM errors 0; both in the same bank<br><small class="zhs">只有 GPU 7 有記憶體錯誤；晶片內部 0 錯誤；同一個 bank</small></td><td><span class="rp-v no">Cause 主因</span></td></tr>
+          <tr><td>PCIe slot / bus<br><small class="zhs">插槽 / 匯流排</small></td><td>0 replays, no PCIe errors<br><small class="zhs">傳輸重送 0 次、無錯誤</small></td><td><span class="rp-v yes">Ruled out 排除</span></td></tr>
+          <tr><td>Heat<br><small class="zhs">過熱</small></td><td>Max 74°C; thermal slowdown 0 s<br><small class="zhs">最高 74°C，從未過熱降速</small></td><td><span class="rp-v yes">Ruled out 排除</span></td></tr>
+          <tr><td>Power<br><small class="zhs">供電</small></td><td>Power brake 0 s; at the 600 W cap only 1.2 s in total<br><small class="zhs">硬體供電煞車 0 秒</small></td><td><span class="rp-v yes">No sign 未見異常</span></td></tr>
+          <tr><td>Software / driver<br><small class="zhs">程式 / 驅動</small></td><td>ECC errors are found by the hardware; same driver, other 7 GPUs fine<br><small class="zhs">ECC 是硬體偵測；同驅動其他卡正常</small></td><td><span class="rp-v yes">Ruled out 排除</span></td></tr>
+        </tbody></table></div>
+      <p class="kv-big" style="font-size:20px">Most likely: a weak spot in one memory chip, shown by the first long full load<small>最可能：記憶體顆粒出廠就有弱點，第一次長時間滿載時顯現</small></p>
+      <div class="table-wrap"><table class="v2-table v2-sc wq-tab">
+        <thead><tr><th>GPU 7 use<small>使用紀錄</small></th><th>Average power<small>平均功耗</small></th><th>Max temp<small>最高溫度</small></th></tr></thead>
+        <tbody>
+          <tr><td>11/18 – 11/28</td><td>41 W (idle 閒置)</td><td>about 30°C</td></tr>
+          <tr><td>11/29</td><td>67 W (tests start 測試開始)</td><td>70°C</td></tr>
+          <tr><td>11/30</td><td>211 W, peak 591 W</td><td>72°C · <b>1st error 第一次</b></td></tr>
+          <tr><td>12/01 night – 12/02</td><td>full load about 11 h</td><td>74°C · <b>2nd error 第二次</b></td></tr>
+        </tbody></table></div>
+      <ul class="rp-list">
+        <li>Not wear-out: heavy use for only about one day before the first error.<small class="zhs">不是用久磨損：重度使用約一天就出錯。</small></li>
+        <li>Not a random hit: a random bit flip would not land in the same bank twice.<small class="zhs">不是隨機事件：不會兩次打在同一個 bank。</small></li>
+        <li>Load and heat stayed within spec: they only made the weak spot show.<small class="zhs">負載與溫度都在規格內，只是讓弱點顯現。</small></li>
+      </ul>
+    </section>
+
+    <section class="report-section kvx" style="position:relative">
+      <header><h2>Memory repair<span class="zh">硬體知識：換列</span></h2></header>
+      <div class="kv-notes" tabindex="0"><b>Notes<small>備註</small></b><div>
+        <p>Can we move data to another bank? No. The memory controller spreads every model over all 512 banks for speed, and software cannot choose a bank.<br>不能換 bank：資料會分散到全部 bank，程式無法指定。</p>
+        <p>Lower power (e.g. 450 W) only lowers the error rate in the public case; it never removed it.<br>降功耗只會降低出錯頻率，無法消除。</p>
+        <p>NVIDIA does not publish how many spare rows a GDDR7 bank has.<br>NVIDIA 未公開每個 bank 的備用列數量。</p>
+      </div></div>
+<pre class="rp-tree">GPU memory 96 GB  顯示記憶體
+ └─ memory chips  記憶體顆粒
+     └─ 512 banks
+         ├─ normal rows  一般列：存資料，就是這 96 GB
+         └─ spare rows   備用列：出廠預留、不算在 96 GB，平常閒置</pre>
+      <ol class="rp-steps">
+        <li><b>Detect</b> 偵測：ECC fixes a 1-bit error on the spot; a 2-bit error cannot be fixed and the running program stops.<small class="zhs">錯 1 位元當場修正；錯 2 位元修不了，程式中止。</small></li>
+        <li><b>Record</b> 登記：the driver writes the broken row's address into the GPU's own permanent storage.<small class="zhs">把壞列位址寫進 GPU 上斷電不會消失的儲存區。</small></li>
+        <li><b>Apply</b> 生效：at the next GPU reset or reboot, every access to that row goes to a spare row in the same bank, for good.<small class="zhs">重設或重開機後，改用同一個 bank 的備用列，永久有效。</small></li>
+      </ol>
+      <div class="table-wrap"><table class="v2-table v2-sc wq-tab">
+        <thead><tr><th>Spare rows left per bank<small>每個 bank 剩餘備用列</small></th><th>GPU 0 (healthy 正常)</th><th>GPU 7</th></tr></thead>
+        <tbody>
+          <tr><td>Max · all left 全部都在</td><td>512</td><td>511</td></tr>
+          <tr><td>High · a few used 用掉一點</td><td>0</td><td>0</td></tr>
+          <tr><td><b>Partial · part used 用掉一部分</b></td><td>0</td><td><b style="color:#ff6b5a">1</b></td></tr>
+          <tr><td>Low · almost none 快用完</td><td>0</td><td>0</td></tr>
+          <tr><td>None · used up 用完，再壞就無法修</td><td>0</td><td>0</td></tr>
+        </tbody></table></div>
+      <p class="kv-fine">GPU 7's two broken rows used spares of the same bank (Max → High → Partial). If that bank runs out, the next error there cannot be repaired.<small class="zhs">兩次都用同一個 bank 的備用列；用完之後再壞就無法自我修復。</small></p>
+    </section>
+
+    <section class="report-section kvx" style="position:relative">
+      <header><h2>What we do<span class="zh">解法與下一步</span></h2></header>
+      <div class="kv-notes" tabindex="0"><b>Notes<small>備註</small></b><div>
+        <p>Evidence folder on the host: ~/aiso_platform_runs_llamacpp/gpu7_ecc_evidence_20261202/ (nvidia-bug-report, kernel logs of both boots, GPU 7 state).<br>證據都在主機上的這個資料夾。</p>
+        <p>Diagnostic: dcgmi diag -r 3 -i 7 (about 15–30 min, GPU 7 only).<br>NVIDIA 記憶體診斷。</p>
+      </div></div>
+      <ol class="rp-steps">
+        <li>Collect the evidence<small class="zhs">收集證據</small><span class="rp-tag done">Done 完成</span></li>
+        <li>Open a hardware case with the vendor and ask for repair<small class="zhs">向供應商申請送修</small><span class="rp-tag todo">To do 待辦</span></li>
+        <li>Reboot after hours so the second row is replaced, then run NVIDIA's memory diagnostic<small class="zhs">下班後重開機，再跑 NVIDIA 記憶體診斷</small><span class="rp-tag todo">To do 待辦</span></li>
+        <li>Keep GPU 7 out of the benchmarks until it is replaced<small class="zhs">換卡前 GPU 7 不再測試</small><span class="rp-tag done">Done 完成</span></li>
+      </ol>
+      <p class="kv-big" style="font-size:20px">Safety added to every test<small>每次測試都加上的防護</small></p>
+      <ul class="rp-list">
+        <li>Before start: a GPU with memory errors or a row waiting for a reset is refused.<small class="zhs">開始前：有記憶體錯誤或待重設的卡，拒絕啟動。</small></li>
+        <li>While running: ECC is checked every 15 s; a new error stops the test at once.<small class="zhs">執行中：每 15 秒檢查，一出錯立刻停止。</small></li>
+        <li>Every result records the GPU's ECC state at start and end.<small class="zhs">每筆結果都記錄開始與結束時的 ECC 狀態。</small></li>
+        <li>New or repaired GPUs run the NVIDIA diagnostic before long tests.<small class="zhs">新卡或修回的卡，先做硬體診斷再長時間測試。</small></li>
+      </ul>
+      <p class="kv-fine">Suggestion for the admin: move the host's login screen off GPU 7, so one GPU can be reset without rebooting the whole host.<small class="zhs">建議：把主機登入畫面移出 GPU 7，以後單卡重設就不用整台重開機。</small></p>
+    </section>
+
+    <section class="report-section kvx">
+      <header><h2>Effect on the results<span class="zh">對測試結果的影響</span></h2></header>
+      <ul class="rp-list">
+        <li>Results before each error are valid.<small class="zhs">兩次出錯之前的結果都有效。</small></li>
+        <li>Runs hit by the errors are removed or marked failed: Laguna / Nemotron on 11/30 night, confidence 0.5, and llama.cpp BF16 Gemma 31B NP 5 · 16K (2 runs).<small class="zhs">受影響的測試已移除或標記失敗。</small></li>
+        <li>PRO6000 tests pause until GPU 7 is replaced or another GPU is free.<small class="zhs">PRO6000 測試暫停，等換卡或有空的 GPU。</small></li>
+      </ul>
+    </section>
+
+    <section class="report-section">
+      <header><h2>Sources<span class="zh">參考資料</span></h2></header>
+      <ul class="rp-list rp-src">
+        <li><a href="https://forums.developer.nvidia.com/t/silent-cuda-compute-corruption-on-rtx-pro-6000-blackwell/381759" target="_blank" rel="noopener">NVIDIA forum: same card, memory errors in one partition, sent for repair</a></li>
+        <li><a href="https://forums.developer.nvidia.com/t/volatile-uncorr-ecc/371290" target="_blank" rel="noopener">NVIDIA forum: same Xid chain on RTX PRO 6000 Server Edition</a></li>
+        <li><a href="https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/pdf/NVIDIA_GPU_Memory_Error_Management.pdf" target="_blank" rel="noopener">NVIDIA GPU Memory Error Management (row remapping)</a></li>
+        <li><a href="https://docs.nvidia.com/deploy/xid-errors/latest/working-with-xid-errors.html" target="_blank" rel="noopener">NVIDIA: Working with Xid errors</a></li>
+      </ul>
+      <p class="kv-fine">Updated 2026-12-02<small class="zhs">更新於 2026-12-02</small></p>
+    </section>
+  </main>
+<script src="ui-min-type.js?v=2" defer></script>
+<script src="research-menu.js?v=1" defer></script>
+<script src="update-check.js?v=2" defer></script>
+</body>
+</html>
