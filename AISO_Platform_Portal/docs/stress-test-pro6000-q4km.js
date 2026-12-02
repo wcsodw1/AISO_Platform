@@ -52,7 +52,17 @@
      Active GB = file size x active / total params, an estimate (shared layers and embeddings make the real number a little higher). Laguna has no total / active label in its header. */
   const MINFO = { gemma26: ["MoE", "混合專家", "26B total · 4B active", "128 experts, 8 used", 17.0, 2.6], gemma31: ["Dense", "密集", "31B · all active", "—", 19.6, 19.6],
     laguna: ["MoE", "混合專家", "256 experts × 2.2B label", "256 experts, 8 used", 20.3, null], nemotron: ["MoE", "混合專家", "30B total · 3B active", "128 experts, 6 used", 25.3, 2.5] };
-  const minfo = () => `<div class="table-wrap" style="margin-top:12px"><table class="v2-table wq-tab"><thead><tr><th>Model<small>模型</small></th><th>Type<small>架構</small></th><th>Parameters<small>參數</small></th><th>File (Q4_K_M)<small>檔案大小</small></th><th>Active / token<small>每 token 讀取（估）</small></th></tr></thead><tbody>${MODS().map(m => { const i = MINFO[m[0]]; return i ? `<tr><td><b>${esc(m[1])}</b></td><td>${i[0]}<small class="zhs">${i[1]}</small></td><td>${esc(i[2])}${i[3] !== "—" ? `<br><small class="zhs">${esc(i[3])}</small>` : ""}</td><td>${num(i[4], 1)} GB</td><td>${i[5] == null ? "—" : `~${num(i[5], 1)} GB`}</td></tr>` : ""; }).join("")}</tbody></table></div>`;
+  /* Model sources (David 2026-12-02: 「benchmark 平台都要補充來源」). Checked against Hugging Face file size / sha256 on the PRO6000. Default source from 2026-12-02 = unsloth; bartowski is the fallback. */
+  const MSRC = { gemma26: ["bartowski", "google_gemma-4-26B-A4B-it-Q4_K_M.gguf"], gemma31: ["bartowski", "google_gemma-4-31B-it-Q4_K_M.gguf"],
+    laguna: ["poolside (official)", "Laguna-XS-2.1-Q4_K_M.gguf"], nemotron: ["unsloth", "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_M.gguf"] };
+  const srcNote = () => `<p class="kv-fine"><span class="in-tip" tabindex="0">Other weights 其他權重來源<i><b>Sources of the files used by the optimizations 優化測試用到的檔案來源</b><br>
+    • QAT Q4_0 (Gemma): Google official 官方 · google/gemma-4-*-qat-q4_0-gguf<br>
+    • MTP draft (Gemma): magnitudedev · gemma-4-*-it-qat-MTP-Q4_0.gguf<br>
+    • DFlash draft: Alittlehammmer (Gemma) · Laguna DFlash community GGUF<br>
+    • EAGLE3 draft: williamliao conversions of the RedHatAI speculators<br>
+    • BF16 (framework comparison): llama.cpp = unsloth BF16 GGUF; vLLM / SGLang = Gemma 4 BF16 safetensors (repo not recorded 未記錄)<br>
+    • From 2026-12-02 new baselines use unsloth; results from different sources are not compared. 12/02 起新基準改用 unsloth，不同來源不直接比較。</i></span></p>`;
+  const minfo = () => `<div class="table-wrap" style="margin-top:12px"><table class="v2-table wq-tab"><thead><tr><th>Model<small>模型</small></th><th>Type<small>架構</small></th><th>Parameters<small>參數</small></th><th>File (Q4_K_M)<small>檔案大小</small></th><th>Active / token<small>每 token 讀取（估）</small></th><th>Source<small>來源</small></th></tr></thead><tbody>${MODS().map(m => { const i = MINFO[m[0]]; return i ? `<tr><td><b>${esc(m[1])}</b></td><td>${i[0]}<small class="zhs">${i[1]}</small></td><td>${esc(i[2])}${i[3] !== "—" ? `<br><small class="zhs">${esc(i[3])}</small>` : ""}</td><td>${num(i[4], 1)} GB</td><td>${i[5] == null ? "—" : `~${num(i[5], 1)} GB`}</td><td>${MSRC[m[0]] ? `<span class="in-tip" tabindex="0"><b>${esc(MSRC[m[0]][0])}</b><i>File 檔案: ${esc(MSRC[m[0]][1])}</i></span>` : "UNVERIFIED"}</td></tr>` : ""; }).join("")}</tbody></table></div>${srcNote()}`;
   /* What each input length is (David 2026-12-01: 「要能看到三種不同的 input 各自是什麼」), from the runner on the PRO6000 (pro6000_llamacpp_smoke.py):
      new = chat template + a passage of the Vim help files (/usr/share/vim/vim91/doc) + one request; each length reads its own part of the manual,
      15 different passages per length (3 rounds x 5 requests). File ranges are estimated from the token offsets (about 3.3 characters per token). */
@@ -225,7 +235,7 @@
       const avgRow = `<tr><td><b>Average</b><small class="zhs">平均</small></td>${avgs.map(v => `<td>${Number.isFinite(v) ? `<b style="${v === best && winner ? "color:#19e07a" : ""}">${num(v, 1)}</b> tok/s` : '<span class="wq-g">—</span>'}</td>`).join("")}</tr>`;
       return `<p class="kv-big" style="font-size:20px">${esc(mname(m))}${winner ? ` · fastest: ${winner}<small>最快</small>` : ""}</p><div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead><tr><th>Case<small>條件</small></th>${FWK.map(([k, n]) => `<th>${n}${st(k)}</th>`).join("")}</tr></thead><tbody>${body}${avgRow}</tbody></table></div>`;
     }).join("");
-    return S("Framework comparison", "框架比較", `<p class="kv-fine">Same model, BF16 on every framework, the same requests token for token; TPS = output tokens per second of all requests together.<small class="zhs">同一個模型，三個框架都用 BF16 原精度，請求逐 token 相同；TPS 是所有請求合計的輸出速度。</small></p>${blocks}`);
+    return S("Framework comparison", "框架比較", `<p class="kv-fine">Same model, BF16 on every framework, the same requests token for token; TPS = output tokens per second of all requests together. Weights: llama.cpp = unsloth BF16 GGUF; vLLM / SGLang = Gemma 4 BF16 safetensors.<small class="zhs">同一個模型，三個框架都用 BF16 原精度，請求逐 token 相同；TPS 是所有請求合計的輸出速度。權重：llama.cpp 用 unsloth BF16 GGUF，vLLM／SGLang 用 Gemma 4 BF16 safetensors。</small></p>${blocks}`);
   }
 
   function summary() {
