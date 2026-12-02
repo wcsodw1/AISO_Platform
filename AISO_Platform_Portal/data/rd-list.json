@@ -16,6 +16,19 @@
    "done": null
   },
   {
+   "category": "推論引擎與加速",
+   "category_en": "Inference engines & acceleration",
+   "task": "Optimize",
+   "zh": "效能提升",
+   "priority": "P0",
+   "owner": "David",
+   "status": "progress",
+   "desc": "PRO6000 上 Gemma 4 的優化方法：單一方法 → 疊在 QAT + MTP 上 → 微調最好的組合（Part 3 進行中）",
+   "href": "optimize-report.html",
+   "added": "2026-12-02",
+   "done": null
+  },
+  {
    "category": "模型驗測",
    "category_en": "Model validation",
    "task": "B300 大模型驗測（整體任務）",
