@@ -6,12 +6,12 @@
    "engine": "llama.cpp",
    "kind": "standard",
    "variant": "fw_llamacpp_bf16",
-   "busy": true,
+   "busy": false,
    "models": [
     {
      "id": "gemma31",
-     "state": "loading",
-     "done": 6,
+     "state": "fail",
+     "done": 12,
      "total": 12,
      "agg": null
     }
@@ -63,18 +63,9 @@
     "fw_sglang_bf16"
    ],
    "started": "2026-12-02T10:18",
-   "done": 6,
+   "done": 12,
    "total": 12,
-   "percent": 50.2,
-   "case_now": {
-    "model": "gemma31",
-    "np": 5,
-    "input": 4096,
-    "rep": 1,
-    "phase": "generate",
-    "out_done": 3,
-    "started": 1796178285
-   },
+   "percent": 100,
    "rows": [
     {
      "model": "gemma31",
@@ -95,6 +86,26 @@
      "tps": 17.6,
      "pass": 3,
      "n": 3
+    },
+    {
+     "model": "gemma31",
+     "np": 5,
+     "input": 4096,
+     "ttft_ms": 10451.3,
+     "tpot_ms": 62.6,
+     "tps": 68.6,
+     "pass": 3,
+     "n": 3
+    },
+    {
+     "model": "gemma31",
+     "np": 5,
+     "input": 16384,
+     "ttft_ms": 45871.5,
+     "tpot_ms": 90.5,
+     "tps": 36.5,
+     "pass": 1,
+     "n": 3
     }
    ]
   },
@@ -104,7 +115,7 @@
    "engine": "vLLM",
    "kind": "smoke",
    "variant": "baseline",
-   "busy": true,
+   "busy": false,
    "models": [
     {
      "id": "GPT-OSS-20B",
@@ -120,5 +131,5 @@
    "rows": []
   }
  ],
- "updated": "2026-12-02T10:25"
+ "updated": "2026-12-02T10:32"
 }
