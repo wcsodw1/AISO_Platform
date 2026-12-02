@@ -1,0 +1,50 @@
+{
+ "tokenizer": "Gemma 4 (google/gemma-4-26B-A4B-it, HF tokenizer)",
+ "request": "Explain the text above in detail, section by section, as a long technical guide for a new user.",
+ "template_before": "<bos><|turn>user\n",
+ "template_after": "\n\nExplain the text above in detail, section by section, as a long technical guide for a new user.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+ "template_tokens": 35,
+ "source": "Vim 9.1 user manual (/usr/share/vim/vim91/doc), Vim license",
+ "inputs": {
+  "1K": {
+   "file": "input_1k.txt",
+   "nominal_tokens": 1024,
+   "text_tokens": 989,
+   "prompt_tokens": 1024,
+   "chars": 3600,
+   "source_file": "usr_01.txt",
+   "source_title": "Vim user manual, usr_01: About the manuals",
+   "chapter_tokens": 2013
+  },
+  "4K": {
+   "file": "input_4k.txt",
+   "nominal_tokens": 4096,
+   "text_tokens": 4061,
+   "prompt_tokens": 4096,
+   "chars": 15505,
+   "source_file": "usr_02.txt",
+   "source_title": "Vim user manual, usr_02: The first steps in Vim",
+   "chapter_tokens": 6616
+  },
+  "8K": {
+   "file": "input_8k.txt",
+   "nominal_tokens": 8192,
+   "text_tokens": 8157,
+   "prompt_tokens": 8192,
+   "chars": 30363,
+   "source_file": "usr_05.txt",
+   "source_title": "Vim user manual, usr_05: Set your settings",
+   "chapter_tokens": 8351
+  },
+  "16K": {
+   "file": "input_16k.txt",
+   "nominal_tokens": 16384,
+   "text_tokens": 16349,
+   "prompt_tokens": 16384,
+   "chars": 58515,
+   "source_file": "usr_41.txt",
+   "source_title": "Vim user manual, usr_41: Write a Vim script",
+   "chapter_tokens": 19350
+  }
+ }
+}
