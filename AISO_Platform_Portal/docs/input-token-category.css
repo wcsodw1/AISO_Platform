@@ -130,3 +130,18 @@
 .itc-doc .itc-hv .itc-recx{font-size:16px;font-weight:400;color:#cfcabf;margin-left:10px}
 /* row titles all one colour (ivory); orange is only for NEW-token numbers, purple only for reused bars/legend */
 .itc .itc-r.itc-par>header h4,.itc .itc-r.itc-har>header h4,.itc .itc-r.itc-tot>header h4,.itc .itc-r.itc-out>header h4{color:var(--ivory,#f3efe5)}
+/* short / medium / heavy prompts (API calls per prompt) - David 2026-12-02 */
+.itc-spr{margin:16px 0 2px;cursor:help}
+.itc-spr .h{margin:0 0 4px;font-size:16px;color:var(--ivory,#f3efe5)}
+.itc-spr .h span{color:var(--muted,#98a0ad)}
+.itc-spr ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.itc-spr li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(36px,1fr) 52px minmax(96px,auto);align-items:center;gap:12px;min-height:32px;font-size:16px}
+.itc-spr .l{color:#cfcabf;font-weight:500;white-space:nowrap}
+.itc-spr .l em{font-style:normal;font-weight:400;margin-left:6px;color:var(--muted,#98a0ad)}
+.itc-spr .pb{height:6px;background:rgba(244,239,228,.12);overflow:hidden}
+.itc-spr .pb u{display:block;height:100%;background:#e0a040;text-decoration:none}
+.itc-spr b{text-align:right;font-size:18px;color:#e0a040}
+.itc-spr .m{text-align:right;font-weight:600;color:#cfcabf}
+.itc-spr .m i{font-style:normal;font-weight:400;color:var(--muted,#98a0ad)}
+.itc-spr li.off{opacity:.45}
+@media(max-width:640px){.itc-spr li{grid-template-columns:minmax(0,1fr) 46px minmax(80px,auto)}.itc-spr .pb{display:none}}
