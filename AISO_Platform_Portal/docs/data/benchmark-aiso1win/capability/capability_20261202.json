@@ -1,0 +1,8 @@
+{"dataset":"AISO1-Win capability test (Test 2), 2026-12-02",
+ "machine":"AISO1-Win (Radeon 8060S, Windows 11), llama.cpp build 12887 Vulkan, same server flags as Test 1 (NP1 = one request at a time)",
+ "questions":{"humaneval_plus":50,"mbpp_plus":30,"total":80,"seed":1202,"not_run":"repo bug fix 12 and long-document QA 8 (waiting for Diana's original questions)","versions":"HumanEval+ v0.1.10, MBPP+ v0.2.0, evalplus 0.3.1"},
+ "settings":{"temperature":0,"max_tokens":2048,"timeout_s":600,"samples_per_question":1,"thinking":"Gemma: off (enable_thinking=false). Inkling: reasoning_effort=none, which only shortens thinking, it cannot be turned off (79 of 80 answers still carry reasoning text)","grader":"evalplus in a Docker sandbox, no network; Inkling MBPP+ graded one question per container because one answer exhausted container memory (counted as fail)"},
+ "results":{
+  "gemma":{"model":"Gemma 4 26B A4B UD-Q4_K_M","humaneval_plus":{"pass":49,"of":50},"mbpp_plus":{"pass":24,"of":30},"avg_seconds_per_question":18.1,"avg_completion_tokens":472,"finish":{"stop":79,"length":1}},
+  "inkling":{"model":"Inkling 2 Mini Q4_K_M","humaneval_plus":{"pass":42,"of":50},"mbpp_plus":{"pass":23,"of":30},"avg_seconds_per_question":31.7,"avg_completion_tokens":715,"finish":{"stop":72,"length":7,"timeout":1}}},
+ "notes":["Inkling spends tokens on reasoning even with effort none: 7 answers hit the 2048 token limit with no answer, 1 request timed out (600 s); all count as fail (EvalPlus method).","One Inkling MBPP+ answer exhausted sandbox memory (counted as fail).","80 questions cannot show small gaps; Q4_K_M result, not the model's published score.","Run 1 of Inkling lost 61 answers to an SSH tunnel drop; connection errors were removed and re-asked, timeouts kept."]}
