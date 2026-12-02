@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-02",
  "note": [
-  "Public numbers are copied from the papers and dataset pages named in each row; tokenizers differ between sources, so use them for the order of magnitude, not as exact comparisons. Chat datasets count one message, agent traces count one model call. Preprints are not peer reviewed.",
-  "公開數字抄自每列所列的論文與資料集頁面；各來源的 tokenizer 不同，只用來看量級，不能精確互比。聊天資料集算單則訊息，agent trace 算單次模型呼叫。預印本尚未經同儕審查。"
+  "Public numbers are copied from the papers and dataset pages named in each row; the Mooncake medians and 90th percentiles are computed from its published trace files. Tokenizers differ between sources, so use them for the order of magnitude, not as exact comparisons. Chat datasets count one message, agent traces count one model call. Preprints are not peer reviewed.",
+  "公開數字抄自每列所列的論文與資料集頁面；Mooncake 的中位數與 90 百分位由其公開 trace 檔計算。各來源的 tokenizer 不同，只用來看量級，不能精確互比。聊天資料集算單則訊息，agent trace 算單次模型呼叫。預印本尚未經同儕審查。"
  ],
  "tags": {
   "paper": [
@@ -16,6 +16,10 @@
   "blog": [
    "Engineering blog",
    "工程部落格"
+  ],
+  "dataset": [
+   "Public dataset",
+   "公開資料集"
   ]
  },
  "groups": [
@@ -134,16 +138,28 @@
    "mine": null,
    "rows": [
     {
-     "src": "Kimi Mooncake trace",
-     "url": "https://arxiv.org/abs/2407.00079",
+     "src": "Kimi Mooncake · conversation trace",
+     "url": "https://github.com/kvcache-ai/Mooncake/tree/main/FAST25-release/traces",
      "what": [
-      "Production sample, 1 hour, 23,608 requests",
-      "生產抽樣，1 小時，23,608 筆請求"
+      "Kimi chat service (long context), 12,031 requests; mean 12,035, 90% under 27,367 (computed from the published file)",
+      "Kimi 長上下文對話服務，12,031 筆請求；平均 12,035，90% 在 27,367 以下（由公開檔案計算）"
+     ],
+     "metric": "median",
+     "in": "6,909",
+     "out": "350",
+     "tag": "dataset"
+    },
+    {
+     "src": "Exgentic agent traces · deep research",
+     "url": "https://huggingface.co/datasets/Exgentic/agent-llm-traces",
+     "what": [
+      "BrowseComp-Plus, 133 traces, 3 models; per model call",
+      "BrowseComp-Plus，133 條 trace、3 個模型；每次模型呼叫"
      ],
      "metric": "mean",
-     "in": "8,590",
-     "out": "182",
-     "tag": "paper"
+     "in": "53.4K",
+     "out": "534",
+     "tag": "dataset"
     }
    ]
   },
@@ -190,16 +206,52 @@
      "tag": "blog"
     },
     {
-     "src": "GitHub Copilot (v2)",
+     "src": "GitHub Copilot coding agent",
      "url": "https://arxiv.org/html/2608.00101",
      "what": [
-      "Production, Jun to Jul 2026; 63K of 68K cached",
-      "生產環境，2026/6～7；68K 中 63K 已快取"
+      "Production, June–July 2026; 49.5K of 61K cached",
+      "生產環境，2026/6～7；61K 中 49.5K 已快取"
      ],
      "metric": "median",
-     "in": "68K",
-     "out": "247",
+     "in": "61K",
+     "out": "179",
      "tag": "preprint"
+    },
+    {
+     "src": "Exgentic agent traces · SWE-bench",
+     "url": "https://huggingface.co/datasets/Exgentic/agent-llm-traces",
+     "what": [
+      "391 traces, 5 models (Claude, Gemini, GPT, DeepSeek, Kimi); per model call",
+      "391 條 trace、5 個模型（Claude、Gemini、GPT、DeepSeek、Kimi）；每次模型呼叫"
+     ],
+     "metric": "mean",
+     "in": "24.7K",
+     "out": "202",
+     "tag": "dataset"
+    },
+    {
+     "src": "Exgentic agent traces · customer service",
+     "url": "https://huggingface.co/datasets/Exgentic/agent-llm-traces",
+     "what": [
+      "τ²-bench airline, retail, telecom; 851 traces; per model call",
+      "τ²-bench 航空、零售、電信；851 條 trace；每次模型呼叫"
+     ],
+     "metric": "mean",
+     "in": "9.1K–9.9K",
+     "out": "92–162",
+     "tag": "dataset"
+    },
+    {
+     "src": "Kimi Mooncake · tool & agent trace",
+     "url": "https://github.com/kvcache-ai/Mooncake/tree/main/FAST25-release/traces",
+     "what": [
+      "Kimi production, 23,608 requests; mean 8,596, 90% under 16,810 (computed from the published file)",
+      "Kimi 生產環境，23,608 筆請求；平均 8,596，90% 在 16,810 以下（由公開檔案計算）"
+     ],
+     "metric": "median",
+     "in": "6,346",
+     "out": "30",
+     "tag": "dataset"
     }
    ]
   }
@@ -253,10 +305,16 @@
      "url": "https://systems.seas.harvard.edu/blog/agentic-traces-freeinference/"
     },
     {
-     "en": "Median per call 68K, of which 63K cached.",
-     "zh": "每次呼叫中位數 68K，其中 63K 已快取。",
-     "src": "GitHub Copilot paper (v2)",
+     "en": "Median per call 61K, of which 49.5K cached; median output 179.",
+     "zh": "每次呼叫中位數 61K，其中 49.5K 已快取；輸出中位數 179。",
+     "src": "GitHub Copilot coding agent, Jun–Jul 2026",
      "url": "https://arxiv.org/html/2608.00101"
+    },
+    {
+     "en": "Mean per call 24.7K on SWE-bench (5 models, 391 traces).",
+     "zh": "SWE-bench 每次呼叫平均 24.7K（5 個模型、391 條 trace）。",
+     "src": "Exgentic agent traces",
+     "url": "https://huggingface.co/datasets/Exgentic/agent-llm-traces"
     },
     {
      "en": "Programming requests routinely exceed 20K input tokens.",
@@ -266,8 +324,8 @@
     }
    ],
    "basis": [
-    "Agents send 68K–129K per call, so 64K and 128K are the realistic levels (with prefix cache); 16K covers the short prompts.",
-    "Agent 每次呼叫送 68K～129K，所以 64K、128K 是貼近實際的檔位（搭配前綴快取）；16K 涵蓋短提示。"
+    "Agents send 61K–129K per call, so 64K and 128K are the realistic levels (with prefix cache); 16K covers short tasks such as SWE-bench calls (about 25K).",
+    "Agent 每次呼叫送 61K～129K，所以 64K、128K 是貼近實際的檔位（搭配前綴快取）；16K 涵蓋短任務（如 SWE-bench 約 25K）。"
    ]
   },
   {
@@ -298,15 +356,21 @@
    ],
    "tok": [
     {
-     "en": "Mean input 8,590, mean output 182 tokens (production long-context service, 23,608 requests).",
-     "zh": "平均輸入 8,590、平均輸出 182（長上下文生產服務，23,608 筆請求）。",
-     "src": "Kimi Mooncake",
-     "url": "https://arxiv.org/abs/2407.00079"
+     "en": "Median input 6,909, 90% under 27,367; median output 350 (Kimi long-context chat, 12,031 requests).",
+     "zh": "輸入中位數 6,909，90% 在 27,367 以下；輸出中位數 350（Kimi 長上下文對話，12,031 筆請求）。",
+     "src": "Kimi Mooncake trace",
+     "url": "https://github.com/kvcache-ai/Mooncake/tree/main/FAST25-release/traces"
+    },
+    {
+     "en": "Deep-research agents read about 53K per call on average.",
+     "zh": "深度研究型 Agent 每次呼叫平均讀約 53K。",
+     "src": "Exgentic agent traces",
+     "url": "https://huggingface.co/datasets/Exgentic/agent-llm-traces"
     }
    ],
    "basis": [
-    "The production mean is 8.6K, so 8K is the main level; 4K and 32K cover short and long files.",
-    "生產環境平均 8.6K，所以主檔位 8K；4K、32K 涵蓋短檔與長檔。"
+    "The production median is 6.9K, so 8K is the main level; 4K and 32K cover short and long files (90% are under 27K).",
+    "生產環境中位數 6.9K，所以主檔位 8K；4K、32K 涵蓋短檔與長檔（90% 在 27K 以下）。"
    ]
   },
   {
@@ -408,10 +472,10 @@
    "id": "ops",
    "en": "Business operations",
    "zh": "業務營運（客服、IT、行政）",
-   "rec": "4K",
+   "rec": "8K",
    "also": [
     "4K",
-    "8K"
+    "16K"
    ],
    "mine": [],
    "why": [
@@ -430,15 +494,21 @@
    ],
    "tok": [
     {
-     "en": "No public trace gives token counts for this work; the Azure conversation median (1,020 in, 129 out) is used as the closest proxy.",
-     "zh": "沒有公開 trace 給出這類工作的 token 數；以 Azure 對話中位數（輸入 1,020、輸出 129）作為最接近的替代。",
-     "src": "Azure / Splitwise (proxy)",
+     "en": "Customer-service agents (airline, retail, telecom) send 9.1K–9.9K per call on average, output 92–162.",
+     "zh": "客服型 Agent（航空、零售、電信）每次呼叫平均送 9.1K～9.9K，輸出 92～162。",
+     "src": "Exgentic agent traces (τ²-bench)",
+     "url": "https://huggingface.co/datasets/Exgentic/agent-llm-traces"
+    },
+    {
+     "en": "A typed email or ticket is about 1K: Azure conversation median 1,020 in, 129 out.",
+     "zh": "手打的 Email 或工單約 1K：Azure 對話中位數輸入 1,020、輸出 129。",
+     "src": "Azure / Splitwise",
      "url": "https://arxiv.org/abs/2311.18677"
     }
    ],
    "basis": [
-    "Short emails, tickets and forms: 4K, with 8K for longer threads. Token level is a proxy, not measured.",
-    "短 Email、工單、表單：測 4K，較長的往來測 8K。token 量級是替代值，不是實測。"
+    "Customer-service agents that look up orders and policies send about 9K–10K per call, so 8K is the main level; 4K covers typed emails and tickets, 16K longer threads.",
+    "會查訂單、查規定的客服 Agent 每次呼叫約 9K～10K，所以主檔位 8K；4K 涵蓋手打 Email 與工單，16K 涵蓋較長的往來。"
    ]
   }
  ],
