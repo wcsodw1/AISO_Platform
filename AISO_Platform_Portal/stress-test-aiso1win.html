@@ -19,6 +19,16 @@
   <link rel="stylesheet" href="debug-notes.css?v=2">
   <link rel="stylesheet" href="stress-test-aiso1-kv.css?v=96">
   <link rel="stylesheet" href="tesla.css?v=58m">
+  <style>
+  #capCmp{position:relative}#capCmp .cap-lead{font-size:30px;font-weight:800;color:var(--ivory);margin:6px 0 18px}
+  .cap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.cap-card{border:1px solid var(--line,#2c2c2c);padding:18px 22px}
+  .cap-card h3{font-size:24px;margin:0 0 8px;color:var(--ivory)}.cap-card h4{font-size:21.33px;margin:16px 0 6px;color:#c9a24a}
+  .cap-row{display:flex;justify-content:space-between;gap:16px;font-size:18px;padding:5px 0}.cap-row b{font-size:22px;color:var(--ivory);font-weight:800}
+  .cap-notes{position:absolute;top:14px;right:18px;z-index:3}.cap-notes>span{display:block;border:1px solid #c9a24a;color:#c9a24a;padding:6px 14px;font-size:16px;cursor:default}
+  .cap-notes ul{display:none;position:absolute;right:0;top:100%;width:min(560px,86vw);margin:0;padding:14px 20px 14px 34px;background:#16161a;border:1px solid #c9a24a;font-size:16px;line-height:1.6;text-align:left}
+  .cap-notes:hover ul,.cap-notes:focus ul{display:block}
+  @media(max-width:760px){.cap-grid{grid-template-columns:1fr}}
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -36,6 +46,8 @@
       <div class="v2-setup" id="stSetup" aria-label="Purpose"></div>
       <aside class="v2-verdict" role="note" id="secVerdict" hidden><b>資料註記</b><p id="stNote"></p></aside>
     </section>
+
+    <section class="report-section st-std" id="capCmp" aria-label="Efficiency and capability"></section>
 
     <section class="report-section st-std" id="secPick">
       <header><h2>Select conditions<span class="zh">選擇條件</span></h2></header>
@@ -76,7 +88,7 @@
     <section class="report-section st-std">
       <header><h2>Data<span class="zh">AISO1-Win 資料</span></h2><a class="v2-dl" href="stress-test-compare.html">Compare<small class="zhs">B60 vs B70 vs AISO1 比對</small> →</a><a class="v2-dl" href="data/benchmark-aiso1/AISO_AISO1_llamacpp_B1024_20261111.json" download>Download .JSON · llama.cpp<small class="zhs">下載</small> ↓</a><a class="v2-dl" href="data/benchmark-aiso1/AISO_AISO1_vLLM_20261015.json" download>Download .JSON · vLLM<small class="zhs">下載</small> ↓</a></header>
       <p class="v2-fine" id="stFoot"></p><p class="v2-fine" id="stErr"></p>
-    </section></main><script src="bench-viz.js?v=62"></script><script src="stress-test-aiso1win.js?v=5dect"></script>
+    </section></main><script src="bench-viz.js?v=62"></script><script src="stress-test-aiso1win.js?v=5dect"></script><script src="stress-test-aiso1win-cap.js?v=1"></script>
 <script src="debug-notes.js?v=3"></script>
 <script src="research-menu.js?v=7" defer></script>
 <script src="update-check.js?v=2" defer></script>
