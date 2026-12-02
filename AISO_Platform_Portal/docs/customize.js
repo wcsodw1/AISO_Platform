@@ -128,10 +128,21 @@
       return { m: m, np: c, b: b, name: nameOf(m), total: b.total };
     });
   }
+  /* David 2026-12-02: the full formula behind the memory total, one hover away on the number */
+  function memFormula(list) {
+    var sum = list.reduce(function (a, x) { return a + x.total; }, 0), h = 1 + HEAD / 100;
+    var rows = list.map(function (x) {
+      var b = x.b;
+      return '<span class="cz-fl"><b>' + x.name + "</b> = (" + f1(b.weights) + " + " + f1(b.kv) + " + " + f1(b.runtime) + ") × " + h.toFixed(2) + " = <b>" + f1(x.total) + " GB</b>" +
+        '<small>weights 權重 ' + qLabel() + " " + f1(b.weights) + " GB · KV = NP " + x.np + " × " + f1(b.perReq, 3) + " GB per request (" + scn().k + "K, KV " + (KVB === 8 ? "FP8" : "FP16") + ") · runtime 執行開銷 " + f1(b.runtime) + " GB</small></span>";
+    }).join("");
+    return '<span class="cz-fl cz-flh">Memory = (weights + KV + runtime) × (1 + ' + HEAD + '% headroom)<small>記憶體 =（權重 + KV cache + 執行開銷）×（1 + 餘裕 ' + HEAD + "%）</small></span>" + rows +
+      '<span class="cz-fl cz-fls">Total 總計 = ' + list.map(function (x) { return f1(x.total); }).join(" + ") + " = <b>" + f1(sum, 0) + " GB</b></span>";
+  }
   function drawMem(list) {
     if (!np()) { $("#czMem").innerHTML = '<p class="cz-wait">Enter the number of people in 1a<small class="zhs">請先在 1a 輸入人數</small></p>'; return; }
     var sum = list.reduce(function (a, x) { return a + x.total; }, 0);
-    $("#czMem").innerHTML = '<p class="cz-total"><span>Total<small class="zhs">總計</small></span><b>' + f1(sum, 0) + " GB</b><em>NP " + np() + " · " + scn().k + "K · " + qLabel() + "</em></p>" +
+    $("#czMem").innerHTML = '<p class="cz-total"><span>Total<small class="zhs">總計</small></span><b class="cz-tip" tabindex="0">' + f1(sum, 0) + " GB<i>" + memFormula(list) + "</i></b><em>NP " + np() + " · " + scn().k + "K · " + qLabel() + "</em></p>" +
       '<div class="cz-mtab" role="table"><div class="cz-mr cz-mh" role="row"><span>Model<small class="zhs">模型</small></span><span>NP</span><span>Weights<small class="zhs">權重</small></span><span>KV cache</span><span>Subtotal<small class="zhs">小計</small></span></div>' +
       list.map(function (x) { return '<div class="cz-mr" role="row"><span>' + x.name + "</span><span>" + x.np + "</span><span>" + f1(x.b.weights) + " GB</span><span>" + f1(x.b.kv) + " GB</span><span><b>" + f1(x.total) + " GB</b></span></div>"; }).join("") + "</div>";
   }
@@ -296,7 +307,7 @@
     var s = scn(), sum = list.reduce(function (a, x) { return a + x.total; }, 0);
     var miss = pl.rows.filter(function (r) { return !r.sp || r.sp.est || r.sp.lowEst || r.sp.interp; }).length, q8 = QUANT === "q8";
     h += '<div class="cz-dsel"><b>' + pe.value + " people<small class=\"zhs\">人</small></b><b>NP " + np() + "</b><b>" + s.en + " " + s.k + "K</b><b>" + list.length + " model" + (list.length > 1 ? "s" : "") + '<small class="zhs">模型</small></b></div>';
-    h += '<div class="cz-dm"><span>Memory<small class="zhs">記憶體</small></span><b>' + f1(sum, 0) + " GB</b></div>";
+    h += '<div class="cz-dm"><span>Memory<small class="zhs">記憶體</small></span><b class="cz-tip r" tabindex="0">' + f1(sum, 0) + " GB<i>" + memFormula(list) + "</i></b></div>";
     h += '<div class="cz-dr best"><span>One RTX PRO 6000 8-GPU machine<small class="zhs">一台 8 卡機</small></span>' + miniStrip(pl) +
       '<p class="cz-dlh"><span>Model<small class="zhs">模型</small></span><span>GPUs × at once each<small class="zhs">張 × 每張同時</small></span></p>' +
       pl.rows.map(function (r) { return '<p class="cz-dline" style="--mc:' + r.color + '"' + (r.sp && !r.sp.est && !r.sp.lowEst && !r.sp.interp && !r.sp.q8 ? "" : ' title="' + (r.sp && r.sp.q8 ? "Q8_0 speed not measured yet 待補" : "Not measured yet: estimated 尚未實測，估計值") + '"') + '><i></i>' + short(r.x.name) + "<b>" + r.gpus + " × " + r.cap + (r.sp && r.sp.plus ? "+" : "") + " = " + r.hold + (r.sp && !r.sp.est && !r.sp.lowEst && !r.sp.interp && !r.sp.q8 ? "" : " ⚠") + "</b></p>"; }).join("") +

@@ -242,3 +242,12 @@
 .cz .cz-tip:hover>i,.cz .cz-tip:focus>i{display:block}
 .cz .cz-router{display:block;padding:8px 14px}
 .cz .cz-router b{font-size:18px}
+/* v19: memory formula in a hover bubble on the total (David 2026-12-02) */
+.cz .cz-tip.r>i{left:auto;right:0}
+.cz b.cz-tip>i{width:min(560px,86vw)}
+.cz .cz-fl{display:block;padding:6px 0;border-top:1px solid rgba(243,239,229,.12);font-size:16px;font-weight:500;color:var(--iv)}
+.cz .cz-fl:first-child{border-top:0}
+.cz .cz-fl b{font-size:16px;color:var(--s2)}
+.cz .cz-fl small{display:block;margin-top:2px;font-size:16px;color:var(--mut)}
+.cz .cz-flh{font-weight:700}
+.cz .cz-fls{font-weight:700}
