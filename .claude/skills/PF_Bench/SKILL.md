@@ -11,6 +11,13 @@ Trigger: a paste that has **machine + framework + model + NP × Input rows with 
 - **Machine** (B60 / B70 / AISO1 / ...): from the paste. Hostnames, container and image names beat `# Machine:` comments — a comment does not move the run to another host (the 2026-11 "AISO1 AMD" vLLM command actually ran on B60).
 - **Framework** (SGLang / vLLM / llama.cpp), **model**, **fixed load** (NP / Input / Output / Repeat), **launch params** (TP, Context, Max seqs, Prefill, Memory fraction, Prefix/Radix cache). Mark anything not stated `UNVERIFIED`; never fill defaults (e.g. never label memory 0.90 unless stated).
 
+## 1b. Model source — record it, show it (David 2026-12-02)
+- Every dataset records where the weights came from, per model: Hugging Face repo + file name (+ sha256 when known) + quantization, e.g. `"model_source": {"gemma26": {"repo": "unsloth/gemma-4-26B-A4B-it-GGUF", "file": "gemma-4-26B-A4B-it-UD-Q4_K_M.gguf", "quant": "UD-Q4_K_M"}}`.
+- **Default source = unsloth** (most used; e.g. `UD-Q4_K_M`). If unsloth has no file for a model, use **bartowski** (standard Q4_K_M) and say so. Official files are labelled as official: Google QAT Q4_0 (`google/gemma-4-*-qat-q4_0-gguf`), ggml-org (llama.cpp's own conversions: Q4_0 / Q8_0 / BF16).
+- Results from different sources are **not compared directly** (e.g. the PRO6000 Q4_K_M baseline measured until 2026-12-02 is bartowski `google_gemma-4-26B-A4B-it-Q4_K_M.gguf`, sha256 a07f7222…; re-run with unsloth before comparing).
+- Every benchmark page shows the source next to the weights (Key parameters / model table). No source known → write `UNVERIFIED`, never guess.
+- Planned: compare Google QAT Q4_0 vs ggml-org Q4_0 (Q8_0 / BF16 as the accuracy reference) vs unsloth UD-Q4_K_M on speed and capability, same machine and protocol.
+
 ## 2. Validate
 - Check `NP × Output ÷ (TTFT + (Output-1) × TPOT)` against the reported Aggregate TPS. Match within ~2% → fine. Larger gap → keep the reported value, add `consistency_note` on that row, and tell David.
 - `decode_tps` field = `aggregate_tps ÷ NP` (Normalized, per request). Do not mix with decode-only values.
