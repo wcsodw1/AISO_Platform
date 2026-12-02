@@ -5,17 +5,25 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const bi = (en, zh) => `${en}<small class="zhs">${zh}</small>`;
   const A = "assets/products/";
-  const PHOTO = { pro6000: "pro6000-server-chassis-cutout.png", gb10: "gb10-ai-workstation-cutout.png", aiso1: "aiso1-ai-max395.png", rog395: "rog-flow-z13-gz302.webp", tuf392: "tuf-gaming-a14-fa401ea.webp", b70: "sparkle-arc-pro-b70-blower.webp", b60: "sparkle-arc-pro-b60-blower.webp" };
+  const PHOTO = { pro6000: "pro6000-server-chassis-cutout.png", gb10: "gb10-ai-workstation-cutout.png", aiso1: "aiso1-ai-max395.png", aiso1win: "aiso1-ai-max395.png", rog395: "rog-flow-z13-gz302.webp", tuf392: "tuf-gaming-a14-fa401ea.webp", b70: "sparkle-arc-pro-b70-blower.webp", b60: "sparkle-arc-pro-b60-blower.webp" };
   const TIER = { c: ["Consumer", "消費級"], m: ["Mini-workstation", "迷你工作站"], s: ["Server", "伺服器"] };
   const V = window.MachinePicker.vendors;
   const all = V.flatMap(v => v.models.map(m => ({ ...m, vendor: v.name })));
-  const first = (all.find(m => m.id === (location.hash || "").slice(1) && m.result) || all.find(m => m.result) || all[0]).id;
+  const first = (all.find(m => m.id === (location.hash || "").slice(1)) || all.find(m => m.result) || all[0]).id;
+  let TS = {};
   let cur = first, mode = (location.hash === "#tier") ? "t" : "m";
   const img = (m, cls) => PHOTO[m.id] ? `<img class="${cls}" src="${A}${PHOTO[m.id]}" alt="${esc(m.n)}" loading="lazy">` : `<span class="${cls} br-noimg" aria-hidden="true"></span>`;
+  const STW = { wait: ["Waiting", "待測"], run: ["Running", "測試中"], done: ["Done", "完成"] };
+  function status(id, full) {
+    const t = TS[id]; if (!t) return "";
+    const line = `<p class="br-ts">${bi("Step " + t.step + " / " + t.of + " · " + t.stage_en, "步驟 " + t.step + " / " + t.of + " · " + t.stage_zh)}</p>`;
+    if (!full) return line;
+    return `<div class="br-tsb"><h3>${bi("Test status", "測試狀態")}</h3>${line}<p class="br-ts">${bi(t.detail_en, t.detail_zh)}</p><ul class="br-tl">${t.tests.map(x => `<li class="${x.state}"><b>${bi(x.en, x.zh)}</b><span>${bi(STW[x.state][0], STW[x.state][1])}</span></li>`).join("")}</ul></div>`;
+  }
   function side() {
     return V.map(v => `<div class="br-v"><h2>${esc(v.name)}<small>${esc(v.stack)}</small></h2>${v.models.map(m => {
       const has = !!m.result;
-      return `<button type="button" class="br-m${m.id === cur ? " on" : ""}${has ? "" : " off"}" data-id="${m.id}">${img(m, "br-ph")}<span class="br-mt"><b>${esc(m.n)}</b><small>${has ? bi("Result", "有結果") : bi("No result yet", "尚無結果")}</small></span></button>`;
+      return `<button type="button" class="br-m${m.id === cur ? " on" : ""}${has ? "" : " off"}" data-id="${m.id}">${img(m, "br-ph")}<span class="br-mt"><b>${esc(m.n)}</b><small>${has ? bi("Result", "有結果") : bi("No result yet", "尚無結果")}</small>${status(m.id, false)}</span></button>`;
     }).join("")}</div>`).join("");
   }
   function pane() {
@@ -23,8 +31,8 @@
     const open = m.result ? `<a class="br-go" href="${m.result}">${bi("Open result", "開啟結果")} →</a>` : `<p class="br-none">${bi("No result yet", "尚無結果")}</p>`;
     return `${img(m, "br-big")}<div class="br-info"><p class="br-k">${esc(m.vendor)} · ${bi(t[0], t[1])}</p><h2>${esc(m.n)}</h2>
       ${m.spec ? `<p class="br-spec">${esc(m.spec)}</p>` : ""}${m.fw ? `<p class="br-fw">${bi("Frameworks", "框架")} · ${esc(m.fw)}</p>` : ""}
-      <p class="br-st ${m.online ? "on" : ""}">${m.online ? bi("● Online", "可連線") : bi("○ Offline", "離線")}${m.note ? " · " + esc(m.note) : ""}</p>
-      <div class="br-act">${open}</div></div>`;
+      ${TS[m.id] ? "" : `<p class="br-st ${m.online ? "on" : ""}">${m.online ? bi("● Online", "可連線") : bi("○ Offline", "離線")}${m.note ? " · " + esc(m.note) : ""}</p>`}
+      ${status(m.id, true)}<div class="br-act">${open}</div></div>`;
   }
   const LV = [["m", "Workstation · Mini", "工作站 · 入門"], ["a", "Workstation · Advanced", "工作站 · 進階"], ["s", "Server", "伺服器"], ["d", "Data center", "資料中心"]];
   function levels() {
@@ -42,4 +50,5 @@
   }
   document.getElementById("brRoot").addEventListener("click", e => { const t = e.target.closest(".br-mode"); if (t) { mode = t.dataset.mode; history.replaceState(null, "", mode === "t" ? "#tier" : "#" + cur); render(); return; } const b = e.target.closest(".br-m"); if (b) { cur = b.dataset.id; history.replaceState(null, "", "#" + cur); render(); } });
   render();
+  fetch("data/test-status.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.machines) { TS = j.machines; render(); } }).catch(() => {});
 })();
