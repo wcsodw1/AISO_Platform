@@ -3403,3 +3403,14 @@ textarea{
 .button.bs-entry .copy-zh{display:inline;margin:0;font-size:clamp(20px,1.8vw,22px);font-weight:700;color:#05050a;opacity:1}
 .button.bs-entry i{font-style:normal;font-size:26px;line-height:1}
 .button.bs-entry:hover{filter:brightness(1.08);transform:translateY(-1px)}
+
+/* Home interface previews: one live chat turn per slide (showcase-chat.js) */
+.llama-message-user,.llama-message-assistant,.interface-user,.interface-answer{transition:opacity .35s ease,transform .35s ease}
+.sc-hide{opacity:0;transform:translateY(6px)}
+.sc-typing{color:var(--fashion-ivory,#f3efe5)!important}
+.sc-typing:after,.sc-caret{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-2px;background:#c8b875;animation:scBlink 1s steps(1) infinite}
+.sc-send-on{background:#c8b875!important;color:#0a0a0a!important;transform:scale(1.15);transition:transform .15s ease,background-color .15s ease}
+.sc-dots{display:inline-flex;gap:5px;align-items:center;height:1.2em}.sc-dots i{width:6px;height:6px;border-radius:50%;background:#c8b875;opacity:.25;animation:scDot 1s ease-in-out infinite}.sc-dots i:nth-child(2){animation-delay:.15s}.sc-dots i:nth-child(3){animation-delay:.3s}
+@keyframes scBlink{50%{opacity:0}}
+@keyframes scDot{0%,100%{opacity:.25}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.sc-caret,.sc-typing:after,.sc-dots i{animation:none}}

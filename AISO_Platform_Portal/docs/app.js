@@ -629,7 +629,7 @@ $("homeLink").onclick=()=>{if(window.matchMedia("(hover: none)").matches&&!homeM
 $("productsLink").onclick=goProducts;
 $("capabilitiesLink").onclick=goCapabilities;
 $("benchmarkLink").onclick=goBenchmark;
-$("guideLink").onclick=renderConsulting;
+if($("guideLink"))$("guideLink").onclick=renderConsulting; // the Consulting nav button moved into the Customize menu (12/01); without this guard the rest of app.js stopped here
 $("aboutLink").onclick=renderAbout;
 $("heroProductsLink").onclick=goProducts;
 $("heroModelsLink").onclick=renderModelList;
@@ -692,6 +692,7 @@ if(showreel){
     slides.forEach((slide,i)=>{slide.inert=i!==current;slide.setAttribute('aria-hidden',String(i!==current))});
     selectors.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===current)));
     $('interfacePosition').textContent=`0${current+1} / 03 · ${selectors[current].textContent}`;
+    if(window.ShowcaseChat)ShowcaseChat.play(slides[current]);
   };
   const playback=()=>{$('interfaceAuto').textContent=paused?'Play':'Pause';$('interfaceAuto').setAttribute('aria-label',paused?'Play automatic rotation':'Pause automatic rotation')};
   const manual=index=>{paused=true;playback();setSlide(index)};
@@ -708,8 +709,10 @@ if(showreel){
   });
   reduced.addEventListener('change',()=>{if(reduced.matches){paused=true;playback()}});
   new IntersectionObserver(entries=>{visible=entries[0].isIntersecting},{threshold:.15}).observe(showreel);
-  setInterval(()=>{if(!paused&&!hovered&&!focused&&visible&&!document.hidden&&!reduced.matches)setSlide(current+1)},2000);
+  // rotate only after the current preview finished its chat turn, then hold it 2.5 s
+  setInterval(()=>{if(!paused&&!hovered&&!focused&&visible&&!document.hidden&&!reduced.matches&&(!window.ShowcaseChat||ShowcaseChat.ready(2500)))setSlide(current+1)},500);
   playback();
+  if(window.ShowcaseChat)ShowcaseChat.play(slides[current]);
 }
 
 /* Consulting walk-through per project size. Data Center is the real reference case (static markup);
