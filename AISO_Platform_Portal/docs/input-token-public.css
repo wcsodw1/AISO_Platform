@@ -34,3 +34,35 @@
 .itp-in2{font-weight:700;color:#e0a040;white-space:nowrap}.itp-est{font-weight:400;font-size:16px;color:#98a0ad;cursor:help}.itp-est .zhs{display:inline!important;margin-left:4px}
 @media(max-width:700px){.itp-dt td{font-size:16px}.itp-dn{border-right:0}.itp-in2{white-space:normal}}
 .itp-g{overflow-x:auto}.itp-dt{table-layout:auto}.itp-dt th,.itp-dt td{word-break:normal;overflow-wrap:anywhere}.itp-dt .itp-in2{white-space:normal;min-width:110px}.itp-dn{min-width:150px}
+/* 2026-12-03 simple layout: contents, then 3 parts; only names visible, details on hover (PF_UI: big ivory title, small gold note, numbered coloured steps) */
+main .itp-pub h2.itp-h:not(.mw-big):not(.mw-q){display:flex;align-items:center;gap:14px;margin:0;font-size:28px;font-weight:700;color:#f3efe5!important}
+main .itp-pub h2.itp-h:not(.mw-big):not(.mw-q) .zhs{margin-left:4px;font-size:18px;font-weight:400;color:#98a0ad}
+main .itp-pub p.itp-gold{margin:8px 0 16px;font-size:17px;color:#c8b875!important}.itp-gold .zhs{margin-left:8px;font-size:16px;color:#c8b875;opacity:.85}
+.itp-n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:20px;font-weight:700;color:#14161b;flex:none}
+.itp-n1{background:#c8b875}.itp-n2{background:#6fc3b2}.itp-n3{background:#7aa7e8}
+.itp-toc{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 30px}
+.itp-toc a{display:flex;align-items:center;gap:10px;padding:10px 18px 10px 10px;border:1px solid rgba(244,239,228,.18);color:#f3efe5;font-size:19px;font-weight:700;text-decoration:none}
+.itp-toc a .zhs{margin-left:6px;font-size:16px;font-weight:400;color:#98a0ad}.itp-toc a:hover{border-color:#c8b875}
+.itp-toc .itp-n{width:30px;height:30px;font-size:17px}
+.itp-part{margin:0 0 40px;scroll-margin-top:90px}
+.itp-list{display:grid;gap:0;border-top:1px solid rgba(244,239,228,.14)}
+.itp-f{border-bottom:1px solid rgba(244,239,228,.14)}
+.itp-f>header{display:flex;align-items:baseline;gap:18px;padding:14px 4px;cursor:pointer}
+.itp-fn{flex:0 0 auto;font-size:20px;font-weight:700;color:#f3efe5}.itp-fn .zhs{margin-left:8px;font-size:16px;font-weight:400;color:#98a0ad}
+.itp-fv{margin-left:auto;display:flex;align-items:baseline;gap:12px}.itp-fv b{font-size:26px;color:#e0a040}.itp-fv i{font-style:normal;font-size:16px;color:#98a0ad}.itp-fv i .zhs{margin:0 4px;font-size:16px}
+.itp-fu{flex:1 1 auto;min-width:0;font-size:16px;color:#98a0ad;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.itp-car{flex:none;margin-left:8px;font-size:18px;color:#c8b875;transition:transform .2s}.itp-f:not(.hv-closed) .itp-car{transform:rotate(180deg)}
+.itp-f.hv-closed>.itp-fb{display:none}
+.itp-fb{padding:4px 4px 20px;font-size:17px;color:#d5d1c8}
+.itp-fb h4{margin:12px 0 6px;font-size:17px;font-weight:700;color:#c8b875}.itp-fb h4 .zhs{margin-left:6px;font-size:16px;font-weight:400;color:#98a0ad}
+.itp-fb ul{margin:0;padding-left:20px}.itp-fb li{margin:5px 0;line-height:1.45}.itp-fb li .zhs{display:block;font-size:16px;color:#98a0ad}
+.itp-share{margin:4px 0 10px;font-size:17px}.itp-share .zhs{margin-left:6px;font-size:16px;color:#98a0ad}
+.itp-fb table{width:100%;border-collapse:collapse;font-size:16px}.itp-fb th{padding:6px 8px;text-align:left;font-weight:400;color:#98a0ad;border-bottom:1px solid rgba(244,239,228,.2)}
+.itp-fb th .zhs,.itp-fb td .zhs{display:block;font-size:16px;color:#98a0ad}.itp-fb td{padding:8px;vertical-align:top;border-bottom:1px solid rgba(244,239,228,.08)}
+.itp-fb a{color:#d8c9a0}.itp-fb .itp-in{font-size:19px}
+.itp-foot{margin:14px 0 0;font-size:16px;color:#98a0ad;line-height:1.5}.itp-foot .zhs{display:block;margin-top:4px}
+.itp-fb{overflow-x:auto}
+@media(max-width:700px){.itp-f>header{flex-wrap:wrap;gap:6px 12px}.itp-fu{flex-basis:100%;white-space:normal}.itp-fv{margin-left:0}main .itp-pub h2.itp-h:not(.mw-big):not(.mw-q){font-size:24px}}
+.itp-pub .itp-n{border-radius:50%!important}
+.itp-pub .zhs{white-space:normal}.itp-foot,.itp-foot .zhs,.itp-fb li .zhs,.itp-fb td .zhs{white-space:normal;overflow-wrap:anywhere}
+.itp-list{grid-template-columns:minmax(0,1fr)}.itp-list>.itp-f{min-width:0}.itp-f>header{min-width:0}
