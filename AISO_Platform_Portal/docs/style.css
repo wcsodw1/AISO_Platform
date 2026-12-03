@@ -3381,18 +3381,21 @@ textarea{
 .bh-enter{display:inline-flex;align-items:center;gap:12px;margin:14px 0 6px}.bh-enter small{font-size:16px;opacity:.75}
 .bh-enter b{font-size:24px}.bh-enter{padding:16px 30px}
 
-/* Interface previews (Local AI / Interfaces): transparent, lighter glass instead of solid blue-grey panels */
-.interface-showcase{background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-color:rgba(255,255,255,.24);box-shadow:0 24px 60px rgba(0,0,0,.28)}
-.interface-showcase-head{border-bottom-color:rgba(255,255,255,.14)}
-.interface-mock{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.22)}
-.interface-windowbar{background:rgba(255,255,255,.08)}
-.interface-app aside{background:rgba(255,255,255,.05);color:#c3ccd8}
-.interface-user{background:rgba(139,172,206,.24);border-color:rgba(139,172,206,.38)}
-.interface-answer{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18)}
-.interface-composer{background:rgba(255,255,255,.07)}
-.llama-clean{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.22)}
-.llama-clean .interface-windowbar{background:rgba(255,255,255,.08)}
-.llama-message-user{background:rgba(255,255,255,.13)}
+/* Home hero + interface previews: same dark card as the rest of the site (the .mw card of "Choose a vendor"), no grey glass */
+.brand-hero{background:radial-gradient(900px 420px at 18% 30%,rgba(200,184,117,.12),transparent 60%),rgba(5,8,14,.6)!important}
+.interface-showcase{background:rgba(5,8,14,.6);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:rgba(244,239,228,.12);box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.interface-showcase-head{border-bottom-color:rgba(244,239,228,.12)}
+.interface-mock{background:rgba(255,255,255,.03);border-color:rgba(244,239,228,.12)}
+.interface-windowbar{background:rgba(255,255,255,.04)}
+.interface-app aside{background:rgba(255,255,255,.02);color:#c3ccd8}
+.interface-user{background:rgba(200,184,117,.12);border-color:rgba(200,184,117,.35)}
+.interface-answer{background:rgba(255,255,255,.03);border-color:rgba(244,239,228,.12)}
+.interface-composer{background:rgba(255,255,255,.03)}
+.llama-clean{background:rgba(255,255,255,.03);border-color:rgba(244,239,228,.12)}
+.llama-clean .interface-windowbar{background:rgba(255,255,255,.04)}
+.llama-message-user{background:rgba(200,184,117,.12)}
+.interface-showcase .llama-message-assistant{background:rgba(255,255,255,.03);border-color:rgba(244,239,228,.12)}
+.interface-showcase .llama-input{background:rgba(255,255,255,.03);border-color:rgba(244,239,228,.12)}
 
 /* home: "Build your own system" is the main entry of the products section: solid, large, right under the heading */
 .button.bs-entry{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 14px;width:auto;height:auto;margin-top:26px;padding:16px 34px;border-radius:999px;background:#d9cb8f;color:#05050a;text-decoration:none;border:0;box-shadow:0 10px 34px rgba(217,203,143,.25)}
