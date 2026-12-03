@@ -16,10 +16,8 @@ fetch("data/benchmark-aiso1win/matrix1024_20261203.json",{cache:"no-store"}).the
  const rows=["gemma26","inkling"].map(m=>[1,2,4,5].map((np,i)=>`<tr>${i?"":`<th rowspan="4" class="mx-m">${NAME[m]}</th>`}<th>NP${np}</th>${np>2?'<td colspan="3" class="mx-over">Overload<small>超負載</small></td>':[4096,8192,16384].map(n=>cell(d.cells.find(c=>c.model===m&&c.np===np&&c.input===n))).join("")}</tr>`).join("")).join("");
  const sub=(en,zh,s)=>`<li class="mx-sub"><span>${en}<small>${zh}</small></span>${s}</li>`;
  const group=(n,en,zh)=>`<li class="mx-head"><i>${n}</i><span>${en}<small>${zh}</small></span></li>`;
- box.innerHTML=`<header><h2>Test status<span class="zh">測試狀態</span></h2></header>
- <ol class="mx-items">${group(1,"Efficiency","效率")}${sub("Round 1 · output 256","第一輪",badge("ok","Done","完成"))}${sub("Full matrix · output 1024","完整矩陣（下表）",st)}</ol>
+ box.innerHTML=`<ol class="mx-items">${sub("Round 1 · output 256","第一輪",badge("ok","Done","完成"))}${sub("Full matrix · output 1024","完整矩陣（下表）",st)}</ol>
  <div class="table-wrap"><table class="mx-t"><thead><tr><th>Model<small>模型</small></th><th>NP</th><th>4K</th><th>8K</th><th>16K</th></tr></thead><tbody>${rows}</tbody></table></div>
- <p class="mx-foot">Big: first-word wait · Small: per-word gap, total speed<small>大字：首字等待；小字：每字間隔、合計速度。3 次平均。更新 ${d.updated.replace("T"," ")}</small></p>
- <ol class="mx-items">${item(2,"Capability, 100 questions","能力 100 題（分數見下方卡片）",badge("ok","Done","完成"))}</ol>`;
+ <p class="mx-foot">Big: first-word wait · Small: per-word gap, total speed<small>大字：首字等待；小字：每字間隔、合計速度。3 次平均。更新 ${d.updated.replace("T"," ")}</small></p>`;
 }).catch(e=>{box.innerHTML='<p class="mx-foot">Status unavailable<small>狀態暫時無法顯示</small></p>'});
 })();

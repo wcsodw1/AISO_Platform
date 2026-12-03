@@ -8,16 +8,17 @@
   const run=(m,np,inp)=>eff.aiso1win_runs.find(r=>r.model===m&&r.np===np&&r.input===inp)||{};
   const M=[{k:"Gemma26",c:cap.results.gemma,n:"Gemma 4 26B A4B"},{k:"Inkling",c:cap.results.inkling,n:"Inkling 2 Mini"}];
   const rows=[
-   ["Speed 速度",[["TTFT · NP1 · 4K","首字等待",m=>run(m.k,1,4096).ttft_s.toFixed(1)+" s"],["TPOT · NP1 · 4K","每字間隔",m=>run(m.k,1,4096).tpot_ms.toFixed(0)+" ms"],["TPS · NP1 · 4K","每秒輸出",m=>run(m.k,1,4096).aggregate_tps.toFixed(1)+" tok/s"]]],
    ["Capability 能力",[["HumanEval+ (50)","",m=>m.c.humaneval_plus.pass+" / "+m.c.humaneval_plus.of+" · "+pct(m.c.humaneval_plus.pass,m.c.humaneval_plus.of)],["MBPP+ (30)","",m=>m.c.mbpp_plus.pass+" / "+m.c.mbpp_plus.of+" · "+pct(m.c.mbpp_plus.pass,m.c.mbpp_plus.of)],["Self-made (20)","自編：修 bug 12 + 長文件 8",m=>m.c.self_made_20.bugfix.pass+m.c.self_made_20.longdoc.pass+" / "+(m.c.self_made_20.bugfix.of+m.c.self_made_20.longdoc.of)],["Time per question","每題時間",m=>m.c.avg_seconds_per_question.toFixed(0)+" s"]]]];
   const g=M[0].c,i=M[1].c;
-  el.innerHTML=`<header><h2>Efficiency + Capability<span class="zh">效率與能力</span></h2>
+  el.innerHTML=`<header><h2>Capability<span class="zh">能力</span></h2>
    <div class="cap-notes" tabindex="0"><span>Notes<small class="zhs">備註</small></span><ul>
     <li>Inkling cannot switch thinking off: effort “none” only shortens it. ${i.finish.length} answers hit the 2048-token limit and 1 timed out; all count as fail. 思考關不掉，被截斷的題算失敗。</li>
     <li>NP4 at 16K does not run usably on this machine (Overload 超負載).</li>
     <li>HumanEval+ 50 + MBPP+ 30 sampled from the full sets (164 + 378), one answer each, greedy. Self-made 20 (12 bug fix + 8 long document) are too easy: both 20 / 20. 抽樣題，分不出小差距；自編 20 題太簡單。</li>
     <li>Q4_K_M results, not the models' published scores. 量化版結果。</li></ul></div></header>
-   <p class="cap-lead">Gemma is faster and scores higher here<span class="zhs">Gemma 較快、分數也較高</span></p>
+   <p class="cap-lead">Gemma scores higher on the public questions<span class="zhs">公開題 Gemma 分數較高；自編題兩者滿分</span></p>
+   <div class="cap-how"><div><h4>What we test<small class="zhs">測什麼</small></h4><ul><li>Coding only: write and read Python<small class="zhs">只測寫程式、讀程式，不測聊天、翻譯、中文</small></li><li>HumanEval+ 50: write a function from a description<small class="zhs">依說明寫函式</small></li><li>MBPP+ 30: basic Python tasks<small class="zhs">基礎 Python 題</small></li><li>Self-made 20: fix a planted bug (12), answer from a long source file (8)<small class="zhs">自編：修 bug 12、長文件問答 8</small></li></ul></div>
+   <div><h4>How we test<small class="zhs">怎麼測</small></h4><ul><li>Same questions for both models, one answer each, temperature 0<small class="zhs">兩模型同題、每題一次、不隨機</small></li><li>Official tests run on the answer in a sandbox, no network<small class="zhs">答案放進沙盒跑官方測試</small></li><li>No answer, cut off or timeout = fail<small class="zhs">沒答案、被截斷、逾時都算錯</small></li></ul></div></div>
    <div class="cap-grid">${M.map(m=>`<div class="cap-card"><h3>${esc(m.n)}</h3>${rows.map(([t,items])=>`<h4>${t}</h4>${items.map(([l,z,f])=>`<div class="cap-row"><span>${l}${z?`<small class="zhs">${z}</small>`:""}</span><b>${esc(f(m))}</b></div>`).join("")}`).join("")}</div>`).join("")}</div>`;
    if(window.BV){
    const METRICS={ttft_s:{short:"TTFT",zh:"首字延遲",unit:"s",higher:false},tpot_ms:{short:"TPOT",zh:"每個字的間隔",unit:"ms/token",higher:false},norm_tps:{short:"TPS (Normalized)",zh:"每請求每秒輸出 token（含首字等待）",unit:"tok/s",higher:true},aggregate_tps:{short:"TPS (Aggregate)",zh:"NP 個請求合計每秒輸出 token（含首字等待）",unit:"tok/s",higher:true}};
