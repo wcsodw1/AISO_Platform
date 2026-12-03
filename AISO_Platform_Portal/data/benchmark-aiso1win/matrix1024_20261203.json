@@ -1,0 +1,173 @@
+{
+ "machine": "AISO1-Windows",
+ "output_tokens": 1024,
+ "repeats": 3,
+ "alive": true,
+ "updated": "2026-12-03T16:04",
+ "params": {
+  "models": [
+   "gemma26",
+   "inkling"
+  ],
+  "nps": [
+   1,
+   2
+  ],
+  "inputs": [
+   4096,
+   8192,
+   16384
+  ],
+  "output": 1024,
+  "repeats": 3,
+  "per_slot_ctx": 18432
+ },
+ "profile": {
+  "framework": "llama.cpp",
+  "backend": "Vulkan",
+  "device": "Vulkan0 AMD Radeon 8060S",
+  "build": 12887,
+  "version": "version: 1.1.0-dev (build 12887, commit e89795bf7)",
+  "binary_sha256": "8912792337e6932810d912c5b242ca8351ab012e29c4c6669e684aa8b2746aca",
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10",
+  "weights": "Q4_K_M (file per model, see models)",
+  "kv_cache": "f16",
+  "flash_attention": "off",
+  "batch": 1024,
+  "ubatch": 512,
+  "prefix_cache": "OFF",
+  "threads": 20,
+  "gpu_layers": 999,
+  "split": "layer",
+  "metrics_version": "v4-pdf-e2e"
+ },
+ "models": {
+  "gemma26": {
+   "name": "Gemma 4 26B A4B",
+   "file": "gemma-4-26B-A4B-it-UD-Q4_K_M.gguf",
+   "bytes": 16947541728,
+   "sha256": "f2c28b3dc4776931ac6f879e11f203dec637ea0f14267a86ec8f6165f63f293f",
+   "source": "unsloth/gemma-4-26B-A4B-it-GGUF (UD-Q4_K_M)"
+  },
+  "inkling": {
+   "name": "Inkling 2 Mini",
+   "file": "thinkingmachines.Inkling-2-Mini.f16.gguf.Q4_K_M.gguf",
+   "bytes": 17478094304,
+   "sha256": "d729a5526c54de7aff5eb9445fe9e159ac7abf2a6905f4fb22120b6563e90ba8",
+   "source": "DevQuasar/thinkingmachines.Inkling-2-Mini-GGUF (Q4_K_M, third-party quantization)"
+  }
+ },
+ "cells": [
+  {
+   "model": "gemma26",
+   "np": 1,
+   "input": 4096,
+   "repeats_done": 2,
+   "status": "running"
+  },
+  {
+   "model": "gemma26",
+   "np": 1,
+   "input": 8192,
+   "repeats_done": 0,
+   "status": "waiting"
+  },
+  {
+   "model": "gemma26",
+   "np": 1,
+   "input": 16384,
+   "repeats_done": 0,
+   "status": "waiting"
+  },
+  {
+   "model": "gemma26",
+   "np": 2,
+   "input": 4096,
+   "repeats_done": 0,
+   "status": "waiting"
+  },
+  {
+   "model": "gemma26",
+   "np": 2,
+   "input": 8192,
+   "repeats_done": 0,
+   "status": "waiting"
+  },
+  {
+   "model": "gemma26",
+   "np": 2,
+   "input": 16384,
+   "repeats_done": 0,
+   "status": "waiting"
+  },
+  {
+   "model": "inkling",
+   "np": 1,
+   "input": 4096,
+   "repeats_done": 0,
+   "status": "waiting"
+  },
+  {
+   "model": "inkling",
+   "np": 1,
+   "input": 8192,
+   "repeats_done": 0,
+   "status": "waiting"
+  },
+  {
+   "model": "inkling",
+   "np": 1,
+   "input": 16384,
+   "repeats_done": 0,
+   "status": "waiting"
+  },
+  {
+   "model": "inkling",
+   "np": 2,
+   "input": 4096,
+   "repeats_done": 0,
+   "status": "waiting"
+  },
+  {
+   "model": "inkling",
+   "np": 2,
+   "input": 8192,
+   "repeats_done": 0,
+   "status": "waiting"
+  },
+  {
+   "model": "inkling",
+   "np": 2,
+   "input": 16384,
+   "repeats_done": 0,
+   "status": "waiting"
+  }
+ ],
+ "waves": {
+  "gemma26|np1|in4096|R1": {
+   "status": "PASS",
+   "requests": 1,
+   "wall_s": 41.683152300000074,
+   "tps_aggregate": 24.566280223484878,
+   "tps_normalized": 24.566280223484878,
+   "ttft_ms": 3560.2496000065003,
+   "tpot_ms": 37.265789540560675,
+   "tpot_server_ms": 37.2287197265625,
+   "decode_tps": 26.834263068855257,
+   "e2e_s": 41.683152300000074
+  },
+  "gemma26|np1|in4096|R2": {
+   "status": "PASS",
+   "requests": 1,
+   "wall_s": 41.48596050000924,
+   "tps_aggregate": 24.683049100424512,
+   "tps_normalized": 24.683049100424512,
+   "ttft_ms": 3484.2830000125105,
+   "tpot_ms": 37.147289833818895,
+   "tpot_server_ms": 37.1101171875,
+   "decode_tps": 26.919864261257626,
+   "e2e_s": 41.48596050000924
+  }
+ }
+}
