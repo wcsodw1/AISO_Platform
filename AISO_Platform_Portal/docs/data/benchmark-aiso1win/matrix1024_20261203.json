@@ -3,7 +3,7 @@
  "output_tokens": 1024,
  "repeats": 3,
  "alive": true,
- "updated": "2026-12-03T16:36",
+ "updated": "2026-12-03T16:39",
  "params": {
   "models": [
    "gemma26",
@@ -135,15 +135,20 @@
    "model": "inkling",
    "np": 1,
    "input": 4096,
-   "repeats_done": 0,
-   "status": "running"
+   "repeats_done": 3,
+   "status": "pass",
+   "ttft_s": 10.224160066669961,
+   "tpot_ms": 43.009269957635645,
+   "tps_aggregate": 18.885103515426955,
+   "tps_normalized": 18.885103515426955,
+   "decode_tps": 23.250813581464243
   },
   {
    "model": "inkling",
    "np": 1,
    "input": 8192,
    "repeats_done": 0,
-   "status": "waiting"
+   "status": "running"
   },
   {
    "model": "inkling",
@@ -390,6 +395,42 @@
    "tpot_server_ms": 149.5600966796875,
    "decode_tps": 6.720559205505876,
    "e2e_s": 192.27498675000243
+  },
+  "inkling|np1|in4096|R1": {
+   "status": "PASS",
+   "requests": 1,
+   "wall_s": 54.25573289999738,
+   "tps_aggregate": 18.87358156026401,
+   "tps_normalized": 18.87358156026401,
+   "ttft_ms": 10298.320099987905,
+   "tpot_ms": 42.96912297166127,
+   "tpot_server_ms": 42.926666015625,
+   "decode_tps": 23.27252526563118,
+   "e2e_s": 54.25573289999738
+  },
+  "inkling|np1|in4096|R2": {
+   "status": "PASS",
+   "requests": 1,
+   "wall_s": 54.19302439999592,
+   "tps_aggregate": 18.895420791464023,
+   "tps_normalized": 18.895420791464023,
+   "ttft_ms": 10189.465800009202,
+   "tpot_ms": 43.014231280534425,
+   "tpot_server_ms": 42.9715751953125,
+   "decode_tps": 23.248119755485156,
+   "e2e_s": 54.19302439999592
+  },
+  "inkling|np1|in4096|R3": {
+   "status": "PASS",
+   "requests": 1,
+   "wall_s": 54.21917240000039,
+   "tps_aggregate": 18.886308194552832,
+   "tps_normalized": 18.886308194552832,
+   "ttft_ms": 10184.69430001278,
+   "tpot_ms": 43.044455620711254,
+   "tpot_server_ms": 43.0019228515625,
+   "decode_tps": 23.23179572327639,
+   "e2e_s": 54.21917240000039
   }
  }
 }
