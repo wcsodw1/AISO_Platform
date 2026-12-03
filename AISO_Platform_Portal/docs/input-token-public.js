@@ -8,7 +8,7 @@
   const med = a => { a = a.slice().sort((x, y) => x - y); return a.length ? a[Math.floor((a.length - 1) / 2)] : 0; };
   const bar = document.createElement("div"), pub = document.createElement("div");
   bar.className = "itp-seg"; pub.className = "itp-pub"; pub.hidden = true;
-  bar.innerHTML = `<button type="button" data-v="mine" class="on">${bi("Personal", "個人資料")}</button><button type="button" data-v="pub">${bi("Public evidence", "官方數據佐證")}</button>`;
+  bar.innerHTML = `<button type="button" data-v="pub" class="on">${bi("Public evidence", "官方數據佐證")}</button><button type="button" data-v="mine">${bi("Personal", "個人資料")}</button>`;
   mine.parentNode.insertBefore(bar, mine); mine.parentNode.insertBefore(pub, mine.nextSibling);
   let P = null, M = null;
   const ld = u => fetch(u).then(r => r.json());
@@ -48,4 +48,5 @@
     if (v === "pub" && !P) Promise.all([ld("data/input-token-public.json"), ld("data/input-token-category.json")]).then(r => { P = r[0]; M = r[1]; paint(); }).catch(() => { pub.innerHTML = `<p class="itp-note">${bi("Could not load the public data.", "公開資料載入失敗。")}</p>`; });
   }
   bar.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.v); });
+  show("pub");      /* official data is the main view (David 2026-12-03); personal data is second */
 })();
