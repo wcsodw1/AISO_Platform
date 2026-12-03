@@ -3,7 +3,7 @@
  "output_tokens": 1024,
  "repeats": 3,
  "alive": true,
- "updated": "2026-12-03T16:22",
+ "updated": "2026-12-03T16:27",
  "params": {
   "models": [
    "gemma26",
@@ -111,15 +111,20 @@
    "model": "gemma26",
    "np": 2,
    "input": 8192,
-   "repeats_done": 1,
-   "status": "running"
+   "repeats_done": 3,
+   "status": "pass",
+   "ttft_s": 18.591040299996774,
+   "tpot_ms": 124.43282637667447,
+   "tps_aggregate": 14.010495617107063,
+   "tps_normalized": 7.0052478085535315,
+   "decode_tps": 8.045003130074159
   },
   {
    "model": "gemma26",
    "np": 2,
    "input": 16384,
    "repeats_done": 0,
-   "status": "waiting"
+   "status": "running"
   },
   {
    "model": "inkling",
@@ -320,6 +325,30 @@
    "tpot_server_ms": 123.49461083984374,
    "decode_tps": 8.097945523838701,
    "e2e_s": 144.6453509999992
+  },
+  "gemma26|np2|in8192|R2": {
+   "status": "PASS",
+   "requests": 2,
+   "wall_s": 146.11538489999657,
+   "tps_aggregate": 14.016320056930898,
+   "tps_normalized": 7.008160028465449,
+   "ttft_ms": 19795.1067999893,
+   "tpot_ms": 123.20323660802593,
+   "tpot_server_ms": 123.08187353515625,
+   "decode_tps": 8.12404829516488,
+   "e2e_s": 145.83201784999983
+  },
+  "gemma26|np2|in8192|R3": {
+   "status": "PASS",
+   "requests": 2,
+   "wall_s": 147.470141400001,
+   "tps_aggregate": 13.887557037359604,
+   "tps_normalized": 6.943778518679802,
+   "ttft_ms": 17792.249649995938,
+   "tpot_ms": 126.47883338221826,
+   "tpot_server_ms": 126.3541728515625,
+   "decode_tps": 7.913015571218893,
+   "e2e_s": 147.1800962000052
   }
  }
 }
