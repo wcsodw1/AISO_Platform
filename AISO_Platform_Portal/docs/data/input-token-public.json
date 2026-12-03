@@ -564,6 +564,7 @@
   {
    "en": "R&D",
    "zh": "研發",
+   "cat": "coding",
    "share": {
     "en": "Coding: 55% of company AI spend",
     "zh": "寫程式佔企業 AI 支出 55%",
@@ -603,6 +604,7 @@
   {
    "en": "IT / Operations",
    "zh": "IT／維運",
+   "cat": "ops",
    "share": {
     "en": "IT: 10% of company AI spend",
     "zh": "IT 佔企業 AI 支出 10%",
@@ -628,6 +630,7 @@
   {
    "en": "Legal",
    "zh": "法務",
+   "cat": "longdoc",
    "share": {
     "en": "Legal: $650M vertical AI market",
     "zh": "法務：6.5 億美元垂直 AI 市場",
@@ -667,6 +670,7 @@
   {
    "en": "Finance",
    "zh": "財務／會計",
+   "cat": "longdoc",
    "share": {
     "en": "Finance is an OpenRouter category; no share published",
     "zh": "OpenRouter 有 Finance 類別，未公布佔比",
@@ -692,6 +696,7 @@
   {
    "en": "HR",
    "zh": "人資",
+   "cat": "writing",
    "share": {
     "en": "HR: about 5% of company AI spend",
     "zh": "人資約佔企業 AI 支出 5%",
@@ -724,6 +729,7 @@
   {
    "en": "Sales",
    "zh": "業務",
+   "cat": "writing",
    "share": {
     "en": "B2B sales emails are among common API tasks",
     "zh": "B2B 業務 Email 是常見 API 任務",
@@ -749,6 +755,7 @@
   {
    "en": "Marketing",
    "zh": "行銷",
+   "cat": "writing",
    "share": {
     "en": "Marketing: 9% of company AI spend",
     "zh": "行銷佔企業 AI 支出 9%",
@@ -774,6 +781,7 @@
   {
    "en": "Customer service",
    "zh": "客服",
+   "cat": "ops",
    "share": {
     "en": "Customer success: 9% of company AI spend",
     "zh": "客戶成功佔企業 AI 支出 9%",
@@ -799,6 +807,7 @@
   {
    "en": "Manufacturing / Quality",
    "zh": "製造／品保",
+   "cat": "longdoc",
    "share": {
     "en": "No published share",
     "zh": "無公開佔比",
@@ -831,6 +840,7 @@
   {
    "en": "Management / Admin",
    "zh": "主管／行政",
+   "cat": "longdoc",
    "share": {
     "en": "Office & admin: 13% of API use",
     "zh": "行政類佔 API 使用 13%",

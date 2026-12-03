@@ -66,3 +66,4 @@ main .itp-pub p.itp-gold{margin:8px 0 16px;font-size:17px;color:#c8b875!importan
 .itp-pub .itp-n{border-radius:50%!important}
 .itp-pub .zhs{white-space:normal}.itp-foot,.itp-foot .zhs,.itp-fb li .zhs,.itp-fb td .zhs{white-space:normal;overflow-wrap:anywhere}
 .itp-list{grid-template-columns:minmax(0,1fr)}.itp-list>.itp-f{min-width:0}.itp-f>header{min-width:0}
+@media(min-width:701px){.itp-fv{flex:none}.itp-fv i{white-space:nowrap}}
