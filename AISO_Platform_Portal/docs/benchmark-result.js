@@ -52,4 +52,5 @@
   document.getElementById("brRoot").addEventListener("click", e => { const t = e.target.closest(".br-mode"); if (t) { mode = t.dataset.mode; history.replaceState(null, "", mode === "t" ? "#tier" : mode === "k" ? "#models" : "#" + cur); render(); return; } const b = e.target.closest(".br-m"); if (b) { cur = b.dataset.id; history.replaceState(null, "", "#" + cur); render(); } });
   render();
   fetch("data/test-status.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.machines) { TS = j.machines; render(); } }).catch(() => {});
+  window.addEventListener("hashchange", () => location.reload());
 })();

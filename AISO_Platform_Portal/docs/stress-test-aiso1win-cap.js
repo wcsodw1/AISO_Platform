@@ -28,7 +28,10 @@
    const w=Math.max(320,((document.getElementById('effCharts')||el).clientWidth||860)-100);
    const host=document.getElementById("effCharts")||el,box=document.createElement("div");box.className="bv-model cap-charts";
    box.innerHTML='<h3 class="bv-mh">Efficiency charts<span class="zh-i">效率圖表 · 輸出 256 · 3 次平均</span></h3><p class="v2-fine"><a class="v2-dl" href="stress-test-aiso1win.html">Full Stress Test page<small class="zhs">完整 Stress Test 頁（各 NP、各輸入、逐情境數值）</small> →</a></p>'+BV.blocks(Object.entries(METRICS).map(([k,d])=>({k,def:d,groups,series,get,baseline:"Gemma26",width:w,context:"AISO1-Win · llama.cpp",message:"",tableNote:"NP4 · 16K 的 3 次平均含嚴重退化的第 2、3 次，見 Stress Test 頁。"})));
-   host.appendChild(box);
+   const p=eff.profile,cm=eff.config_by_model||{},kv=[["Machine 機器",p.machine],["Framework",p.framework+" · "+p.backend],["Runtime",p.runtime],["OS",p.os],["Input 輸入","4K / 16K"],["Output 輸出",p.output_tokens+" tokens"],["NP 並發","1 / 4"],["Repeat 重複",p.repeat+" 次取平均"],["Batch / Ubatch",p.batch+" / "+p.ubatch],["Context / slot",p.per_slot_context],["Slots",p.slots],["KV cache",p.kv_cache_type],["Prefix cache",p.prefix_cache],["Flash Attention",p.flash_attention],["Split",p.split],["Unified KV",p.unified_kv],["Continuous batching",p.cont_batching],["Context shift",p.context_shift],["GPU layers",p.gpu_layers],["Gemma 4 26B A4B",(cm.Gemma26||{}).format+" · "+((cm.Gemma26||{}).source||"")],["Inkling 2 Mini",(cm.Inkling||{}).format+" · "+((cm.Inkling||{}).source||"")]];
+   const det=document.createElement("details");det.className="cap-params";
+   det.innerHTML='<summary>Test parameters<small class="zhs">測試參數（兩個模型相同，只有模型檔不同）</small></summary><dl>'+kv.map(([a,b])=>'<div><dt>'+esc(a)+'</dt><dd>'+esc(b)+'</dd></div>').join("")+'</dl>';
+   host.appendChild(box);host.appendChild(det);
   }
  }).catch(e=>{el.innerHTML=`<p class="v2-fine">載入失敗：${esc(e.message)}</p>`});
 })();
