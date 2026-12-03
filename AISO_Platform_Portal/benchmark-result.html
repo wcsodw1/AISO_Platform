@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="gptoss-v2.css?v=59m">
   <link rel="stylesheet" href="tesla.css?v=58m">
   <link rel="stylesheet" href="benchmark-result.css?v=4s">
-  <link rel="stylesheet" href="model-compare.css?v=2">
+  <link rel="stylesheet" href="model-compare.css?v=3">
 </head>
 <body>
   <header class="site-header">
@@ -34,16 +34,23 @@
     <div class="br-wrap" id="brRoot"></div>
     <div id="brModels" hidden>
       <h3 class="mc-h">Gemma 4 26B A4B vs Inkling 2 Mini<small>AISO1-Windows · llama.cpp · Q4_K_M</small></h3>
-      <section class="report-section st-std" id="matrixLive" aria-label="Test status"></section>
-      <section class="report-section st-std" id="effCharts" aria-label="Efficiency charts"></section>
-      <section class="report-section st-std" id="capCmp" aria-label="Efficiency and capability"></section>
+      <section class="report-section st-std" id="purposeBox" aria-label="Purpose">
+        <header><h2>Purpose of this chapter<span class="zh">本章測試目的</span></h2></header>
+        <ol class="mx-items"><li><i>1</i><span>Efficiency<small>效率：回答多快、同時能服務幾個人</small></span></li><li><i>2</i><span>Capability<small>能力：寫程式、讀程式答得對不對</small></span></li></ol>
+      </section>
+      <section class="report-section st-std" id="effSec" aria-label="Efficiency">
+        <header><h2>Efficiency<span class="zh">效率</span></h2></header>
+        <div id="matrixLive"></div>
+        <div id="effCharts"></div>
+      </section>
+      <section class="report-section st-std" id="capCmp" aria-label="Capability"></section>
     </div>
   </main>
   <script src="machine-picker.js?v=21"></script>
   <script src="benchmark-result.js?v=10"></script>
-  <script src="stress-test-aiso1win-matrix.js?v=3"></script>
+  <script src="stress-test-aiso1win-matrix.js?v=4"></script>
   <script src="bench-viz.js?v=62"></script>
-  <script src="stress-test-aiso1win-cap.js?v=5"></script>
+  <script src="stress-test-aiso1win-cap.js?v=6"></script>
   <script src="research-menu.js?v=7" defer></script>
 <script src="update-check.js?v=2" defer></script>
 <script src="ui-min-type.js?v=2" defer></script>
