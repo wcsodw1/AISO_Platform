@@ -28,6 +28,12 @@
   .cap-notes ul{display:none;position:absolute;right:0;top:100%;width:min(560px,86vw);margin:0;padding:14px 20px 14px 34px;background:#16161a;border:1px solid #c9a24a;font-size:16px;line-height:1.6;text-align:left}
   .cap-notes:hover ul,.cap-notes:focus ul{display:block}
   @media(max-width:760px){.cap-grid{grid-template-columns:1fr}}
+  #matrixLive small{display:block;font-size:16px;font-weight:500;opacity:.8}
+  .mx-items{list-style:none;margin:0 0 18px;padding:0}.mx-items li{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line,#2c2c2c);font-size:21.33px;color:var(--ivory)}
+  .mx-items i{font-style:normal;width:36px;height:36px;border-radius:50%;border:2px solid #c9a24a;color:#c9a24a;display:flex;align-items:center;justify-content:center;flex:none}.mx-items li>span:nth-of-type(1){flex:1}
+  .mx-st{font-size:18px;font-weight:800;padding:6px 14px;border:1px solid;min-width:150px;text-align:center}.mx-st.ok{color:#4fd1b0}.mx-st.run{color:#e6c35c}.mx-st.over{color:#ff8a4c}
+  .mx-t{width:100%;border-collapse:collapse;font-size:18px}.mx-t th,.mx-t td{border:1px solid var(--line,#2c2c2c);padding:10px 14px;text-align:center}.mx-t td b{font-size:24px;color:var(--ivory)}.mx-t th.mx-m{color:var(--ivory);font-size:20px}
+  .mx-wait{opacity:.5}.mx-run{color:#e6c35c;background:rgba(230,195,92,.08)}.mx-over{color:#ff8a4c}.mx-foot{font-size:16px}
   </style>
 </head>
 <body>
@@ -46,6 +52,8 @@
       <div class="v2-setup" id="stSetup" aria-label="Purpose"></div>
       <aside class="v2-verdict" role="note" id="secVerdict" hidden><b>資料註記</b><p id="stNote"></p></aside>
     </section>
+
+    <section class="report-section st-std" id="matrixLive" aria-label="Test status"></section>
 
     <section class="report-section st-std" id="capCmp" aria-label="Efficiency and capability"></section>
 
@@ -88,6 +96,7 @@
       <header><h2>Data<span class="zh">AISO1-Windows 資料</span></h2><a class="v2-dl" href="stress-test-compare.html">Compare<small class="zhs">B60 vs B70 vs AISO1 比對</small> →</a><a class="v2-dl" href="data/benchmark-aiso1/AISO_AISO1_llamacpp_B1024_20261111.json" download>Download .JSON · llama.cpp<small class="zhs">下載</small> ↓</a><a class="v2-dl" href="data/benchmark-aiso1/AISO_AISO1_vLLM_20261015.json" download>Download .JSON · vLLM<small class="zhs">下載</small> ↓</a></header>
       <p class="v2-fine" id="stFoot"></p><p class="v2-fine" id="stErr"></p>
     </section></main><script src="bench-viz.js?v=62"></script><script src="stress-test-aiso1win.js?v=6cmp2"></script><script src="stress-test-aiso1win-cap.js?v=2"></script>
+<script src="stress-test-aiso1win-matrix.js?v=1"></script>
 <script src="debug-notes.js?v=3"></script>
 <script src="research-menu.js?v=7" defer></script>
 <script src="update-check.js?v=2" defer></script>
