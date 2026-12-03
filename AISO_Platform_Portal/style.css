@@ -3414,3 +3414,16 @@ textarea{
 @keyframes scBlink{50%{opacity:0}}
 @keyframes scDot{0%,100%{opacity:.25}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.sc-caret,.sc-typing:after,.sc-dots i{animation:none}}
+
+/* scenario label, attached file and "what the model is doing" in the home previews */
+.sc-tag{display:inline-flex;align-items:baseline;gap:6px;margin:0 10px 0 auto;padding:3px 10px;border:1px solid rgba(200,184,117,.45);border-radius:999px;color:#c8b875;font-size:12px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.sc-tag small{color:rgba(243,239,229,.7);font-weight:500;letter-spacing:0}
+.interface-chat>header{display:flex;align-items:center;gap:8px}
+.interface-chat>header .sc-tag{margin:0 0 0 auto}
+.sc-file{display:block;width:max-content;max-width:100%;margin:0 0 6px;padding:3px 9px;border:1px solid rgba(244,239,228,.2);border-radius:8px;background:rgba(255,255,255,.04);color:#e8e2d2;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.llama-input .sc-file,.interface-composer .sc-file{display:inline-block;margin:0 8px 0 0;vertical-align:middle}
+.sc-work{margin-left:10px;color:rgba(243,239,229,.75);font-size:12px}.sc-work small{margin-left:6px;color:rgba(200,184,117,.85)}
+.interface-viewport{display:flex;flex-direction:column}.interface-viewport>.interface-track{flex:1}
+.interface-slide{align-self:stretch}
+/* text the chat animation writes is set at the site minimum (16px) up front, so ui-min-type.js has nothing to lift later (no flicker, no height change) */
+.interface-showcase .llama-message-user,.interface-showcase .llama-message-assistant p,.interface-showcase .llama-input>span,.interface-showcase .interface-user,.interface-showcase .interface-answer p,.interface-showcase .sc-field,.interface-showcase .sc-file,.interface-showcase .sc-tag,.interface-showcase .sc-tag small,.interface-showcase .sc-work,.interface-showcase .sc-work small,.interface-showcase .llama-message-user .copy-zh,.interface-showcase .llama-message-assistant .copy-zh,.interface-showcase .interface-user .copy-zh,.interface-showcase .interface-answer .copy-zh{font-size:16px!important}
