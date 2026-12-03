@@ -3,7 +3,7 @@
  "output_tokens": 1024,
  "repeats": 3,
  "alive": true,
- "updated": "2026-12-03T16:20",
+ "updated": "2026-12-03T16:22",
  "params": {
   "models": [
    "gemma26",
@@ -111,7 +111,7 @@
    "model": "gemma26",
    "np": 2,
    "input": 8192,
-   "repeats_done": 0,
+   "repeats_done": 1,
    "status": "running"
   },
   {
@@ -308,6 +308,18 @@
    "tpot_server_ms": 79.0626474609375,
    "decode_tps": 12.638337914651332,
    "e2e_s": 90.9479821000059
+  },
+  "gemma26|np2|in8192|R1": {
+   "status": "PASS",
+   "requests": 2,
+   "wall_s": 144.96436660000472,
+   "tps_aggregate": 14.127609757030687,
+   "tps_normalized": 7.063804878515343,
+   "ttft_ms": 18185.76445000508,
+   "tpot_ms": 123.61640913977921,
+   "tpot_server_ms": 123.49461083984374,
+   "decode_tps": 8.097945523838701,
+   "e2e_s": 144.6453509999992
   }
  }
 }
