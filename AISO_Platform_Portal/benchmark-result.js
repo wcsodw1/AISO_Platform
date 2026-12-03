@@ -18,7 +18,7 @@
     const t = TS[id]; if (!t) return "";
     const line = `<p class="br-ts">${bi("Step " + t.step + " / " + t.of + " · " + t.stage_en, "步驟 " + t.step + " / " + t.of + " · " + t.stage_zh)}</p>`;
     if (!full) return line;
-    return `<div class="br-tsb"><h3>${bi("Test status", "測試狀態")}</h3>${line}<p class="br-ts">${bi(t.detail_en, t.detail_zh)}</p><ul class="br-tl">${t.tests.map(x => `<li class="${x.state}"><b>${bi(x.en, x.zh)}</b><span>${bi(STW[x.state][0], STW[x.state][1])}</span></li>`).join("")}</ul></div>`;
+    return `<div class="br-tsb"><h3>${bi("Test status", "測試狀態")}</h3>${line}<p class="br-ts">${bi(t.detail_en, t.detail_zh)}</p><ul class="br-tl">${t.tests.map(x => `<li class="${x.state}"><b>${bi(x.en, x.zh)}</b><span>${bi(STW[x.state][0], STW[x.state][1])}</span></li>`).join("")}</ul>${(t.tests.find(x => x.scores && x.scores.length) || { scores: [] }).scores.length ? `<table class="br-sc"><thead><tr><th>${bi("Capability score", "能力分數")}</th><th>Gemma 4 26B</th><th>Inkling 2 Mini</th></tr></thead><tbody>${t.tests.flatMap(x => x.scores || []).map(s => `<tr><td>${bi(s.en, s.zh)}</td><td>${esc(s.gemma)}</td><td>${esc(s.inkling)}</td></tr>`).join("")}</tbody></table>` : ""}</div>`;
   }
   function side() {
     return V.map(v => `<div class="br-v"><h2>${esc(v.name)}<small>${esc(v.stack)}</small></h2>${v.models.map(m => {
