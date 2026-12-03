@@ -63,15 +63,20 @@
    "model": "gemma26",
    "np": 1,
    "input": 4096,
-   "repeats_done": 2,
-   "status": "running"
+   "repeats_done": 3,
+   "status": "pass",
+   "ttft_s": 3.5126712333391574,
+   "tpot_ms": 37.1671778103587,
+   "tps_aggregate": 24.65425133200048,
+   "tps_normalized": 24.65425133200048,
+   "decode_tps": 26.90556542892792
   },
   {
    "model": "gemma26",
    "np": 1,
    "input": 8192,
    "repeats_done": 0,
-   "status": "waiting"
+   "status": "running"
   },
   {
    "model": "gemma26",
@@ -168,6 +173,18 @@
    "tpot_server_ms": 37.1101171875,
    "decode_tps": 26.919864261257626,
    "e2e_s": 41.48596050000924
+  },
+  "gemma26|np1|in4096|R3": {
+   "status": "PASS",
+   "requests": 1,
+   "wall_s": 41.43496959999902,
+   "tps_aggregate": 24.713424672092053,
+   "tps_normalized": 24.713424672092053,
+   "ttft_ms": 3493.481099998462,
+   "tpot_ms": 37.08845405669654,
+   "tpot_server_ms": 37.05151171875,
+   "decode_tps": 26.96256895667087,
+   "e2e_s": 41.43496959999902
   }
  }
 }
