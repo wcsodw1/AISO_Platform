@@ -48,7 +48,7 @@ function renderSetup(){
  $s("stSetup").innerHTML="";
  const ins=[...new Set(runs.map(x=>x.input))].map(kn).join(" / ");
  const gpu=p.gpu_evidence;
- $s("stParams").innerHTML=[r("Machine 機器","AISO1-Win · Radeon 8060S · Windows 11"),r("Framework",fwLabel(FW)),r("Model 模型",`${mName(MODEL)}${MODEL!=="all"&&runs[0]&&runs[0].format?" · "+runs[0].format:""}`),r("Input 輸入",ins),r("Output 輸出",p.output_tokens?tok(p.output_tokens)+" tokens":"1,024 tokens"),r("NP 並發",NP),r("Repeat 重複","3 次取平均"),
+ $s("stParams").innerHTML=[r("Machine 機器","AISO1-Win · Radeon 8060S · Windows 11"),r("Framework",fwLabel(FW)),r("Model 模型",CMP?[...SELM].map(mName).join("  vs  "):`${mName(MODEL)}${MODEL!=="all"&&runs[0]&&runs[0].format?" · "+runs[0].format:""}`),r("Input 輸入",ins),r("Output 輸出",p.output_tokens?tok(p.output_tokens)+" tokens":"1,024 tokens"),r("NP 並發",NP),r("Repeat 重複","3 次取平均"),
   r(lc?"Batch size":"Batch / token budget",p.batch||c.batch),lc&&r("Ubatch",p.ubatch),r("Context / slot",p.per_slot_context||c.max_context),r("Slots",p.slots||c.max_seqs),lc&&r("總 Context",p.total_kv_by_np?p.total_kv_by_np[NP]:(p.per_slot_context?p.per_slot_context*NP:"")),
   r("KV cache",p.kv_cache_type),r("Prefix cache",p.prefix_cache),r("Flash Attention",p.flash_attention),r("Split",p.split||c.tp),r("Unified KV",p.unified_kv),r("Continuous batching",p.cont_batching),r("Context shift",p.context_shift),r("GPU layers",p.gpu_layers),r("Runtime",p.runtime),r("GPU 型號佐證",gpu)].filter(Boolean).join("")||'<div><dt>參數</dt><dd>未核實</dd></div>';
  const cv=d.caveat;
@@ -58,6 +58,7 @@ function renderSetup(){
  $s("stPend").innerHTML=pend.length&&lc?`<p class="v2-fn">尚未完成（保留狀態，不填數值）：${esc(pend.map(x=>`${x.model} ${x.conditions} 組（${x.reason}）`).join("、"))}。NP5：已測但跑不動、沒有數值的標「Overload 超負載」；沒跑過的標「未測」。</p>`:"";
 }
 function renderMetrics(){
+ $s("secMetrics").hidden=CMP;if(CMP){$s("stMetrics").innerHTML="";return}
  const runs=cellRuns();
  if(!runs.length&&isOver(FW,NP)){$s("stMetrics").innerHTML='<p class="v2-fine st-empty"><b class="st-wait">未測 Not tested</b>　AISO1-Win 在 NP'+NP+' 沒有執行過，沒有數值（不估算）。</p>';return}
  if(!runs.length){$s("stMetrics").innerHTML='<p class="v2-fine st-empty">此框架、模型、NP 沒有 AISO1-Win 資料。</p>';return}
@@ -65,15 +66,18 @@ function renderMetrics(){
  $s("stMetrics").innerHTML=BV.blocks(Object.entries(METRICS).map(([k,d])=>({k,def:d,groups,series:[{key:"aiso1win",label:"AISO1-Win",color:COLOR}],get:(mk,g)=>{const x=runs.find(r=>r.input===g.i);return x&&Number.isFinite(x[k])?x:null},baseline:null,width:w,context:`${fwLabel(FW)} · ${mName(MODEL)} · NP${NP}`,message:cv&&cv.level==="historical_unverified"?"歷史診斷・未核實；單機數值，不與其他機器計算差異":"單機數值；跨機比對請見 Stress Test 比對頁",tableNote:"單機數值"})));
 }
 function renderTable(){
- const runs=cellRuns(),c=(v,d=1)=>`<td>${num(v,d)}</td>`,over=r=>r.ttft_over_180s?' class="st-over"':"";
- const rows=runs.map(r=>`<tr><td>${kn(r.input)}</td><td${over(r)}>${num(r.ttft_s,r.ttft_s<10?2:1)}</td>${c(r.tpot_ms)}${c(r.norm_tps)}${c(r.aggregate_tps)}${c(r.decode_only_tps!=null?r.decode_only_tps:r.decode_tps)}<td>${r.successful?r.successful+" requests":(r.status||"PASS")}</td></tr>`).join("");
- const ovIn=isOver(FW,NP)?[4096,8192,16384]:[],ovRows=ovIn.map(i=>`<tr class="st-ovrow"><td>${kn(i)}</td><td colspan="5"><span class="st-wait">未測 Not tested</span></td><td>沒有執行過，無數值</td></tr>`).join("");
- const part=(DATA[FW].partial||[]).filter(r=>(!r.model||r.model===MODEL)&&(!r.np||r.np===NP)).map(r=>{
-  const none=!Number.isFinite(r.aggregate_tps)&&!Number.isFinite(r.ttft_s);
-  if(none&&r.status==="DEFERRED")return `<tr class="st-ovrow"><td>${kn(r.input)}</td><td colspan="5"><b class="st-over">Overload 超負載</b></td><td>已測（有效 ${r.valid_repeats||0}/3 次），跑不動、無數值</td></tr>`;
-  return `<tr class="st-part"><td>${kn(r.input)}</td><td>${num(r.ttft_s)}</td>${c(r.tpot_ms)}<td>—</td>${c(r.aggregate_tps)}<td>—</td><td>部分結果，不計入${r.note?"（"+esc(r.note)+"）":""}</td></tr>`}).join("");
- $s("stTableSub").textContent=`${fwLabel(FW)} · ${mName(MODEL)} · NP${NP} · 每個指標為 3 次重複平均；「—」= 該欄沒有資料。TTFT ≥ 180 秒以紅字標示。`;
- $s("stTable").innerHTML=`<thead><tr><th>Input</th><th class="l">TTFT<small>s</small></th><th class="l">TPOT<small>ms</small></th><th class="l">TPS Norm<small>tok/s/請求</small></th><th class="l">Aggregate<small>tok/s</small></th><th class="l">Decode<small>tok/s</small></th><th>狀態</th></tr></thead><tbody>${rows}${part}${ovRows}</tbody>`;
+ const ms=CMP?[...SELM]:[MODEL],c=(v,d=1)=>`<td>${num(v,d)}</td>`,over=r=>r.ttft_over_180s?' class="st-over"':"",mc=m=>CMP?`<td>${esc(mName(m))}</td>`:"",ncol=CMP?1:0;
+ const body=ms.map(m=>{
+  const runs=runsOf(FW).filter(r=>r.model===m&&r.np===NP).sort((a,b)=>a.input-b.input);
+  const rows=runs.map(r=>`<tr>${mc(m)}<td>${kn(r.input)}</td><td${over(r)}>${num(r.ttft_s,r.ttft_s<10?2:1)}</td>${c(r.tpot_ms)}${c(r.norm_tps)}${c(r.aggregate_tps)}${c(r.decode_only_tps!=null?r.decode_only_tps:r.decode_tps)}<td>${r.successful?r.successful+" requests":(r.status||"PASS")}</td></tr>`).join("");
+  const ovIn=(isOver(FW,NP)&&m===MODEL)?[4096,8192,16384]:[],ovRows=ovIn.map(i=>`<tr class="st-ovrow">${mc(m)}<td>${kn(i)}</td><td colspan="5"><span class="st-wait">未測 Not tested</span></td><td>沒有執行過，無數值</td></tr>`).join("");
+  const part=(DATA[FW].partial||[]).filter(r=>(!r.model||r.model===m)&&(!r.np||r.np===NP)).map(r=>{
+   const none=!Number.isFinite(r.aggregate_tps)&&!Number.isFinite(r.ttft_s);
+   if(none&&r.status==="DEFERRED")return `<tr class="st-ovrow">${mc(m)}<td>${kn(r.input)}</td><td colspan="5"><b class="st-over">Overload 超負載</b></td><td>已測（有效 ${r.valid_repeats||0}/3 次），跑不動、無數值</td></tr>`;
+   return `<tr class="st-part">${mc(m)}<td>${kn(r.input)}</td><td>${num(r.ttft_s)}</td>${c(r.tpot_ms)}<td>—</td>${c(r.aggregate_tps)}<td>—</td><td>部分結果，不計入${r.note?"（"+esc(r.note)+"）":""}</td></tr>`}).join("");
+  return rows+part+ovRows}).join("");
+ $s("stTableSub").textContent=`${fwLabel(FW)} · ${ms.map(mName).join(" vs ")} · NP${NP} · 每個指標為 3 次重複平均；「—」= 該欄沒有資料。TTFT ≥ 180 秒以紅字標示。`;
+ $s("stTable").innerHTML=`<thead><tr>${CMP?"<th>Model</th>":""}<th>Input</th><th class="l">TTFT<small>s</small></th><th class="l">TPOT<small>ms</small></th><th class="l">TPS Norm<small>tok/s/請求</small></th><th class="l">Aggregate<small>tok/s</small></th><th class="l">Decode<small>tok/s</small></th><th>狀態</th></tr></thead><tbody>${body}</tbody>`;
 }
 function renderCover(){
  const rows=REG.frameworks.flatMap(f=>REG.models.map(m=>{const rs=runsOf(f.key).filter(r=>r.model===m.key);const n=[...new Set(rs.map(r=>r.np))].sort((a,b)=>a-b);return `<tr><td>${esc(f.label)}</td><td>${esc(m.name)}</td><td>${rs.length?`NP${n.join(" / NP")} · ${rs.length} 組`:'<span class="st-wait">無資料</span>'}</td></tr>`})).join("");
@@ -122,6 +126,7 @@ Promise.all([fetch("data/benchmark-registry.json",{cache:"no-store"}).then(r=>r.
 }).then(()=>{
  const combos=[...REG.frameworks].sort((a,b)=>(b.key==="llamacpp")-(a.key==="llamacpp")).flatMap(f=>REG.models.flatMap(m=>[...new Set(runsOf(f.key).filter(r=>r.model===m.key).map(r=>r.np))].sort((a,b)=>a-b).map(n=>[f.key,m.key,n])));
  [FW,MODEL,NP]=combos[0]||[REG.frameworks[0].key,REG.models[0].key,1];
+ CMP=true;SELF=new Set([FW]);SELM=new Set(REG.models.filter(m=>anyData(FW,m.key,NP)).map(m=>m.key));if(!SELM.size)SELM.add(MODEL);   // default: both models side by side (the point of this page)
  renderAll();renderCover();
  const last=Object.values(DATA).map(d=>d.evidence_until).sort().pop();
  $s("stFoot").textContent=`資料更新至 ${last}；由 data/benchmark-registry.json 登錄的 AISO1-Win 資料集自動帶入。`;
