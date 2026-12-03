@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="gptoss-v2.css?v=59m">
   <link rel="stylesheet" href="tesla.css?v=58m">
   <link rel="stylesheet" href="benchmark-result.css?v=4">
+  <link rel="stylesheet" href="model-compare.css?v=1">
 </head>
 <body>
   <header class="site-header">
@@ -31,9 +32,16 @@
       <p class="v2-sub">By machine, grouped by vendor<small class="zhs">依機台，按廠商分組</small></p>
     </section>
     <div class="br-wrap" id="brRoot"></div>
+    <div id="brModels" hidden>
+      <h3 class="mc-h">Gemma 4 26B A4B vs Inkling 2 Mini<small>AISO1-Windows · llama.cpp · Q4_K_M</small></h3>
+      <section class="report-section st-std" id="matrixLive" aria-label="Test status"></section>
+      <section class="report-section st-std" id="capCmp" aria-label="Efficiency and capability"></section>
+    </div>
   </main>
   <script src="machine-picker.js?v=21"></script>
-  <script src="benchmark-result.js?v=7"></script>
+  <script src="benchmark-result.js?v=8"></script>
+  <script src="stress-test-aiso1win-matrix.js?v=2"></script>
+  <script src="stress-test-aiso1win-cap.js?v=2"></script>
   <script src="research-menu.js?v=7" defer></script>
 <script src="update-check.js?v=2" defer></script>
 <script src="ui-min-type.js?v=2" defer></script>

@@ -11,7 +11,7 @@
   const all = V.flatMap(v => v.models.map(m => ({ ...m, vendor: v.name })));
   const first = (all.find(m => m.id === (location.hash || "").slice(1)) || all.find(m => m.result) || all[0]).id;
   let TS = {};
-  let cur = first, mode = (location.hash === "#tier") ? "t" : "m";
+  let cur = first, mode = location.hash === "#tier" ? "t" : location.hash === "#models" ? "k" : "m";
   const img = (m, cls) => PHOTO[m.id] ? `<img class="${cls}" src="${A}${PHOTO[m.id]}" alt="${esc(m.n)}" loading="lazy">` : `<span class="${cls} br-noimg" aria-hidden="true"></span>`;
   const STW = { wait: ["Waiting", "待測"], run: ["Running", "測試中"], done: ["Done", "完成"] };
   function status(id, full) {
@@ -43,12 +43,13 @@
       return `<div class="br-lc${ok ? "" : " off"}"><h3>${bi(en, zh)}</h3><div class="br-chips">${chips}</div>${go}</div>`;
     }).join("")}</div></section>`;
   }
-  const MODES = [["m", "By machine", "單一機台"], ["t", "By tier", "依等級比對"]];
+  const MODES = [["m", "By machine", "單一機台"], ["t", "By tier", "依等級比對"], ["k", "Model comparison", "模型比較・能力與效率"]];
   function render() {
     const tabs = `<div class="br-modes" role="tablist" aria-label="View">${MODES.map(([k, en, zh]) => `<button type="button" role="tab" class="br-mode${k === mode ? " on" : ""}" aria-selected="${k === mode}" data-mode="${k}"><b>${en}</b><small>${zh}</small></button>`).join("")}</div>`;
-    document.getElementById("brRoot").innerHTML = tabs + (mode === "t" ? levels() : `<nav class="br-side" aria-label="Machines">${side()}</nav><section class="br-pane">${pane()}</section>`);
+    document.getElementById("brRoot").innerHTML = tabs + (mode === "k" ? "" : mode === "t" ? levels() : `<nav class="br-side" aria-label="Machines">${side()}</nav><section class="br-pane">${pane()}</section>`);
+    document.getElementById("brModels").hidden = mode !== "k";
   }
-  document.getElementById("brRoot").addEventListener("click", e => { const t = e.target.closest(".br-mode"); if (t) { mode = t.dataset.mode; history.replaceState(null, "", mode === "t" ? "#tier" : "#" + cur); render(); return; } const b = e.target.closest(".br-m"); if (b) { cur = b.dataset.id; history.replaceState(null, "", "#" + cur); render(); } });
+  document.getElementById("brRoot").addEventListener("click", e => { const t = e.target.closest(".br-mode"); if (t) { mode = t.dataset.mode; history.replaceState(null, "", mode === "t" ? "#tier" : mode === "k" ? "#models" : "#" + cur); render(); return; } const b = e.target.closest(".br-m"); if (b) { cur = b.dataset.id; history.replaceState(null, "", "#" + cur); render(); } });
   render();
   fetch("data/test-status.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.machines) { TS = j.machines; render(); } }).catch(() => {});
 })();
