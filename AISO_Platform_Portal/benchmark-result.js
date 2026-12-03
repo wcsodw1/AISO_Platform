@@ -43,7 +43,7 @@
       return `<div class="br-lc${ok ? "" : " off"}"><h3>${bi(en, zh)}</h3><div class="br-chips">${chips}</div>${go}</div>`;
     }).join("")}</div></section>`;
   }
-  const MODES = [["m", "By machine", "單一機台"], ["t", "By tier", "依等級比對"], ["k", "Model comparison", "模型比較・能力與效率"]];
+  const MODES = [["m", "Single Tool", "單一工具"], ["t", "Tool Comparison", "工具比較"], ["k", "Model comparison", "模型比較・能力與效率"]];
   function render() {
     const tabs = `<div class="br-modes" role="tablist" aria-label="View">${MODES.map(([k, en, zh]) => `<button type="button" role="tab" class="br-mode${k === mode ? " on" : ""}" aria-selected="${k === mode}" data-mode="${k}"><b>${en}</b><small>${zh}</small></button>`).join("")}</div>`;
     document.getElementById("brRoot").innerHTML = tabs + (mode === "k" ? "" : mode === "t" ? levels() : `<nav class="br-side" aria-label="Machines">${side()}</nav><section class="br-pane">${pane()}</section>`);
