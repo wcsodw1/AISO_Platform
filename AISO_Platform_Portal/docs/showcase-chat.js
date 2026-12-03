@@ -1,32 +1,35 @@
 "use strict";
 /* Home > Local AI / Interfaces: every interface preview plays one real chat turn, and the turns cycle through the
-   usage scenarios of Benchmark > Input token category (Normal Conversation, Document, Coding, Web Crawl, Analysis, Ops).
+   usage scenarios of Benchmark > Input token category > Public evidence (coding agent, long documents, writing, information, business operations).
    1 (attach a file) and type the request  2 send it  3 the model works (dots, or what it is doing)  4 the answer streams in.
    app.js calls ShowcaseChat.play(slide) when a slide is shown and waits for ShowcaseChat.ready(hold) before rotating.
    With reduced motion the preview just shows the finished conversation. Files and answers are illustrations (the mock says "UI concept"). */
 window.ShowcaseChat = (function () {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  // one scenario per Input token category; cat = [English, 中文] as in the Benchmark tab
+  // one scenario per category of Benchmark > Input token category > Public evidence (data/input-token-public.json).
+  // Names and the suggested test input (rec) are read from that file at start, so the home page follows the Benchmark tab;
+  // the values below are only the fallback if the file cannot be loaded.
   const SCENARIOS = [
-    { cat: ["Normal Conversation", "一般對話"],
-      q: ["Hi, introduce yourself in one sentence.", "你好，請用一句話介紹你自己。"],
-      a: ["Hi! I can help you answer questions, organize information and write content.", "你好！我是你的 AI 助理，可以協助你解答問題、整理資訊與撰寫內容。"] },
-    { cat: ["Document", "文件"], file: "Server_Install_Guide.pdf · 50 pages",
+    { id: "coding", cat: ["Coding (agent)", "寫程式（Agent）"], rec: "64K", file: "app.js · 712 lines", work: ["Reading 3 files and running the tests…", "正在讀 3 個檔案並執行測試…"],
+      q: ["This button does nothing when I click it. Please fix it.", "這個按鈕點了沒反應，幫我修好。"],
+      a: ["The click handler pointed to an element that no longer exists. I added a check, and the tests pass again.", "點擊事件綁在一個已經不存在的元素上，我加了檢查，測試重新通過。"] },
+    { id: "longdoc", cat: ["Long documents & knowledge base", "長文件與知識庫"], rec: "8K", file: "Server_Install_Guide.pdf · 50 pages",
       q: ["Summarize this install guide in three steps.", "把這份安裝手冊整理成三個步驟。"],
       a: ["1. Check the hardware and BIOS settings. 2. Install the driver and runtime. 3. Run the health check before going live.", "一、確認硬體與 BIOS 設定；二、安裝驅動與執行環境；三、上線前先跑健康檢查。"] },
-    { cat: ["Coding", "編碼"], file: "app.js · 712 lines",
-      q: ["This button does nothing when I click it. Please fix it.", "這個按鈕點了沒反應，幫我修好。"],
-      a: ["The click handler points to an element that no longer exists. I added a check, so the rest of the script runs again.", "點擊事件綁在一個已經不存在的元素上，我加了檢查，後面的程式就能繼續執行。"] },
-    { cat: ["Web Crawl", "網頁瀏覽／爬取"], work: ["Reading 3 web pages…", "正在閱讀 3 個網頁…"],
-      q: ["Find the latest llama.cpp release notes and summarize them.", "幫我找 llama.cpp 最新的版本說明並摘要。"],
-      a: ["I read the newest release page and listed the main changes, each with its link.", "我讀了最新的版本頁面，整理出主要變更，並附上每一項的連結。"] },
-    { cat: ["Analysis", "調查分析"], file: "benchmark_result.csv · 1,200 lines", work: ["Reading the file…", "正在讀取檔案…"],
-      q: ["Which setting gives the highest tokens per second?", "哪一組設定的 tokens/s 最高？"],
-      a: ["In this file, NP 4 with an 8K input is the fastest; above NP 8 the latency rises quickly.", "這份檔案裡 NP 4、輸入 8K 最快；超過 NP 8 之後延遲明顯上升。"] },
-    { cat: ["Ops / Deploy", "維運部署"], work: ["Running a health check…", "正在檢查服務狀態…"],
-      q: ["Is the inference server up? Restart it if it is down.", "推論服務有在跑嗎？沒有的話幫我重啟。"],
-      a: ["It was down, so I restarted it. The health check now returns 200 and the model is loaded.", "服務原本沒在跑，已經重啟；健康檢查回 200，模型已載入。"] }
+    { id: "writing", cat: ["Writing & editing", "寫作與潤稿"], rec: "4K",
+      q: ["Polish this email to a customer so it sounds friendly and clear.", "幫我潤飾這封給客戶的信，語氣親切、清楚。"],
+      a: ["Here is the revised email: shorter sentences, the request in the first line, and a friendly close.", "修改後的信：句子更短、第一行就說明請求，結尾更親切。"] },
+    { id: "info", cat: ["Information & guidance", "資訊查詢與指導"], rec: "4K",
+      q: ["How should I choose a GPU for running a 30B model?", "要跑 30B 的模型，GPU 該怎麼選？"],
+      a: ["Check memory first: the weights plus the KV cache must fit. Then compare tokens per second at your expected number of users.", "先看記憶體：權重加上 KV cache 要放得下；再比較預期使用人數下的 tokens/s。"] },
+    { id: "ops", cat: ["Business operations", "業務營運（客服、IT、行政）"], rec: "8K", work: ["Looking up the help-desk guide…", "正在查客服手冊…"],
+      q: ["A customer says they cannot log in. Draft a reply and the steps to check.", "客戶說無法登入，幫我擬回覆和要檢查的步驟。"],
+      a: ["Reply drafted. Steps to check: 1. account status, 2. password reset, 3. recent sign-in errors.", "回覆已擬好。檢查步驟：一、帳號狀態；二、重設密碼；三、最近的登入錯誤紀錄。"] }
   ];
+  const fromData = fetch("data/input-token-public.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(d => {
+    (d && d.categories || []).forEach(c => { const sc = SCENARIOS.find(x => x.id === c.id); if (!sc) return;
+      if (c.en && c.zh) sc.cat = [c.en, c.zh]; if (c.rec) sc.rec = c.rec; });
+  }).catch(() => null);
   const cache = new WeakMap();
   let run = 0, busy = false, doneAt = 0, next = 0;
   const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -61,7 +64,7 @@ window.ShowcaseChat = (function () {
   }
   function typed(p, sc, text) { p.field.innerHTML = fileChip(sc.file) + esc(text); }
   function setup(p, sc) {
-    if (p.tag) p.tag.innerHTML = `${esc(sc.cat[0])}<small>${esc(sc.cat[1])}</small>`;
+    if (p.tag) { p.tag.innerHTML = `${sc.rec ? `<b>${esc(sc.rec)}</b>` : ""}${esc(sc.cat[0])}<small>${esc(sc.cat[1])}</small>`; p.tag.title = `Public evidence · suggested test input ${sc.rec || ""} 建議測試輸入`; }
     p.user.innerHTML = fileChip(sc.file) + esc(sc.q[0]) + zhSpan(sc.q[1]);
     p.ans.style.minHeight = ""; answer(p, sc.a[0], sc.a[1], false);
   }
@@ -97,7 +100,7 @@ window.ShowcaseChat = (function () {
   }
   // the first measurement waits until the page and its fonts have loaded (at most 3 s), so the first lock is already right
   const settled = Promise.race([
-    Promise.all([document.readyState === "complete" ? null : new Promise(r => window.addEventListener("load", r, { once: true })), document.fonts ? document.fonts.ready : null]),
+    Promise.all([document.readyState === "complete" ? null : new Promise(r => window.addEventListener("load", r, { once: true })), document.fonts ? document.fonts.ready : null, fromData]),
     wait(3000)]);
   async function play(slide) {
     const id0 = run + 1; await settled; if (run >= id0) return;               // a newer play started while waiting

@@ -3427,3 +3427,9 @@ textarea{
 .interface-slide{align-self:stretch}
 /* text the chat animation writes is set at the site minimum (16px) up front, so ui-min-type.js has nothing to lift later (no flicker, no height change) */
 .interface-showcase .llama-message-user,.interface-showcase .llama-message-assistant p,.interface-showcase .llama-input>span,.interface-showcase .interface-user,.interface-showcase .interface-answer p,.interface-showcase .sc-field,.interface-showcase .sc-file,.interface-showcase .sc-tag,.interface-showcase .sc-tag small,.interface-showcase .sc-work,.interface-showcase .sc-work small,.interface-showcase .llama-message-user .copy-zh,.interface-showcase .llama-message-assistant .copy-zh,.interface-showcase .interface-user .copy-zh,.interface-showcase .interface-answer .copy-zh{font-size:16px!important}
+.sc-tag{max-width:70%;overflow:hidden;text-overflow:ellipsis}
+.sc-tag b{margin:0 2px 0 0;padding:0 6px;border-radius:999px;background:rgba(200,184,117,.16);color:#e8d98a;font-weight:800}
+.interface-showcase .sc-tag b{font-size:16px!important}
+.llama-toolbar .llama-model{flex:0 0 auto;white-space:nowrap}.llama-toolbar .sc-tag{flex:0 1 auto;min-width:0;display:block;white-space:nowrap}
+.interface-chat>header .sc-tag{flex:0 1 auto;min-width:0;display:block;white-space:nowrap}
+.interface-chat>header{white-space:nowrap}.sc-tag small{margin-left:6px}
