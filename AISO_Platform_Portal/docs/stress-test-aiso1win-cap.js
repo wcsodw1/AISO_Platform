@@ -1,4 +1,4 @@
-/* AISO1-Win: Gemma 4 26B A4B vs Inkling 2 Mini, efficiency + capability in one view. Data: round-1 efficiency JSON + capability JSON. */
+/* AISO1-Windows: Gemma 4 26B A4B vs Inkling 2 Mini, efficiency + capability in one view. Data: round-1 efficiency JSON + capability JSON. */
 (function(){
  const el=document.getElementById("capCmp");if(!el)return;
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

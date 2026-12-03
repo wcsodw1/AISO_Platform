@@ -48,7 +48,7 @@ function renderSetup(){
  $s("stSetup").innerHTML="";
  const ins=[...new Set(runs.map(x=>x.input))].map(kn).join(" / ");
  const gpu=p.gpu_evidence;
- $s("stParams").innerHTML=[r("Machine 機器","AISO1-Win · Radeon 8060S · Windows 11"),r("Framework",fwLabel(FW)),r("Model 模型",CMP?[...SELM].map(mName).join("  vs  "):`${mName(MODEL)}${MODEL!=="all"&&runs[0]&&runs[0].format?" · "+runs[0].format:""}`),r("Input 輸入",ins),r("Output 輸出",p.output_tokens?tok(p.output_tokens)+" tokens":"1,024 tokens"),r("NP 並發",NP),r("Repeat 重複","3 次取平均"),
+ $s("stParams").innerHTML=[r("Machine 機器","AISO1-Windows · Radeon 8060S · Windows 11"),r("Framework",fwLabel(FW)),r("Model 模型",CMP?[...SELM].map(mName).join("  vs  "):`${mName(MODEL)}${MODEL!=="all"&&runs[0]&&runs[0].format?" · "+runs[0].format:""}`),r("Input 輸入",ins),r("Output 輸出",p.output_tokens?tok(p.output_tokens)+" tokens":"1,024 tokens"),r("NP 並發",NP),r("Repeat 重複","3 次取平均"),
   r(lc?"Batch size":"Batch / token budget",p.batch||c.batch),lc&&r("Ubatch",p.ubatch),r("Context / slot",p.per_slot_context||c.max_context),r("Slots",p.slots||c.max_seqs),lc&&r("總 Context",p.total_kv_by_np?p.total_kv_by_np[NP]:(p.per_slot_context?p.per_slot_context*NP:"")),
   r("KV cache",p.kv_cache_type),r("Prefix cache",p.prefix_cache),r("Flash Attention",p.flash_attention),r("Split",p.split||c.tp),r("Unified KV",p.unified_kv),r("Continuous batching",p.cont_batching),r("Context shift",p.context_shift),r("GPU layers",p.gpu_layers),r("Runtime",p.runtime),r("GPU 型號佐證",gpu)].filter(Boolean).join("")||'<div><dt>參數</dt><dd>未核實</dd></div>';
  const cv=d.caveat;
@@ -60,10 +60,10 @@ function renderSetup(){
 function renderMetrics(){
  $s("secMetrics").hidden=CMP;if(CMP){$s("stMetrics").innerHTML="";return}
  const runs=cellRuns();
- if(!runs.length&&isOver(FW,NP)){$s("stMetrics").innerHTML='<p class="v2-fine st-empty"><b class="st-wait">未測 Not tested</b>　AISO1-Win 在 NP'+NP+' 沒有執行過，沒有數值（不估算）。</p>';return}
- if(!runs.length){$s("stMetrics").innerHTML='<p class="v2-fine st-empty">此框架、模型、NP 沒有 AISO1-Win 資料。</p>';return}
+ if(!runs.length&&isOver(FW,NP)){$s("stMetrics").innerHTML='<p class="v2-fine st-empty"><b class="st-wait">未測 Not tested</b>　AISO1-Windows 在 NP'+NP+' 沒有執行過，沒有數值（不估算）。</p>';return}
+ if(!runs.length){$s("stMetrics").innerHTML='<p class="v2-fine st-empty">此框架、模型、NP 沒有 AISO1-Windows 資料。</p>';return}
  const w=Math.max(320,($s("stMetrics").clientWidth||860)-100),groups=[...new Set(runs.map(r=>r.input))].map(i=>({label:kn(i),sub:tok(i),i})),cv=DATA[FW].caveat;
- $s("stMetrics").innerHTML=BV.blocks(Object.entries(METRICS).map(([k,d])=>({k,def:d,groups,series:[{key:"aiso1win",label:"AISO1-Win",color:COLOR}],get:(mk,g)=>{const x=runs.find(r=>r.input===g.i);return x&&Number.isFinite(x[k])?x:null},baseline:null,width:w,context:`${fwLabel(FW)} · ${mName(MODEL)} · NP${NP}`,message:cv&&cv.level==="historical_unverified"?"歷史診斷・未核實；單機數值，不與其他機器計算差異":"單機數值；跨機比對請見 Stress Test 比對頁",tableNote:"單機數值"})));
+ $s("stMetrics").innerHTML=BV.blocks(Object.entries(METRICS).map(([k,d])=>({k,def:d,groups,series:[{key:"aiso1win",label:"AISO1-Windows",color:COLOR}],get:(mk,g)=>{const x=runs.find(r=>r.input===g.i);return x&&Number.isFinite(x[k])?x:null},baseline:null,width:w,context:`${fwLabel(FW)} · ${mName(MODEL)} · NP${NP}`,message:cv&&cv.level==="historical_unverified"?"歷史診斷・未核實；單機數值，不與其他機器計算差異":"單機數值；跨機比對請見 Stress Test 比對頁",tableNote:"單機數值"})));
 }
 function renderTable(){
  const ms=CMP?[...SELM]:[MODEL],c=(v,d=1)=>`<td>${num(v,d)}</td>`,over=r=>r.ttft_over_180s?' class="st-over"':"",mc=m=>CMP?`<td>${esc(mName(m))}</td>`:"",ncol=CMP?1:0;
@@ -81,7 +81,7 @@ function renderTable(){
 }
 function renderCover(){
  const rows=REG.frameworks.flatMap(f=>REG.models.map(m=>{const rs=runsOf(f.key).filter(r=>r.model===m.key);const n=[...new Set(rs.map(r=>r.np))].sort((a,b)=>a-b);return `<tr><td>${esc(f.label)}</td><td>${esc(m.name)}</td><td>${rs.length?`NP${n.join(" / NP")} · ${rs.length} 組`:'<span class="st-wait">無資料</span>'}</td></tr>`})).join("");
- $s("stCover").innerHTML=`<thead><tr><th>Framework</th><th>Model</th><th class="l">AISO1-Win 已有資料</th></tr></thead><tbody>${rows}</tbody>`;
+ $s("stCover").innerHTML=`<thead><tr><th>Framework</th><th>Model</th><th class="l">AISO1-Windows 已有資料</th></tr></thead><tbody>${rows}</tbody>`;
 }
 // ---- side by side: same framework + same NP -> every model; same model + same NP -> every framework ----
 const MCOL=["#8f9bff","#4fd1b0","#ff8a4c","#e6c35c"],FWCOL={sglang:"#4fd1b0",vllm:"#8f9bff",llamacpp:"#ff8a4c"};
@@ -116,7 +116,7 @@ function renderCompare(){
  const hF=`<h3 class="bv-mh">${esc(mName(MODEL))} · NP${NP}<span class="zh-i">同模型、同並發：框架並排${lacking.length?" · "+esc(lacking.join("、"))+" 尚無成績":""}</span></h3>`;
  $s("stCmpFw").innerHTML=fws.length>1
   ?cmpBlock(hF,fSeries,(fk,g)=>cmpRows(fk,MODEL,NP).find(r=>r.input===g.i)||null,base,groupsOf(fws.flatMap(f=>cmpRows(f.key,MODEL,NP))),w,`${mName(MODEL)} · NP${NP}`,"",`差異 = 其他框架相對 ${esc(fwLabel(base))}；綠色 + 表示較佳、紅色 − 表示較差；標「未核實」的資料集僅供參考`)
-  :`<div class="bv-model">${hF}<p class="v2-fine st-empty">${esc(mName(MODEL))} 在 NP${NP} 只有 ${fws.length?esc(fwLabel(fws[0].key)):"（無）"} 有 AISO1-Win 資料，無法並排框架。目前兩個框架都有資料的組合只有 Gemma 4 31B · NP2（vLLM 與 llama.cpp）。</p></div>`;
+  :`<div class="bv-model">${hF}<p class="v2-fine st-empty">${esc(mName(MODEL))} 在 NP${NP} 只有 ${fws.length?esc(fwLabel(fws[0].key)):"（無）"} 有 AISO1-Windows 資料，無法並排框架。目前兩個框架都有資料的組合只有 Gemma 4 31B · NP2（vLLM 與 llama.cpp）。</p></div>`;
 }
 function renderAll(){renderPick();renderSetup();renderMetrics();renderCompare();renderTable()}
 Promise.all([fetch("data/benchmark-registry.json",{cache:"no-store"}).then(r=>r.json())]).then(([reg])=>{
@@ -129,6 +129,6 @@ Promise.all([fetch("data/benchmark-registry.json",{cache:"no-store"}).then(r=>r.
  CMP=true;SELF=new Set([FW]);SELM=new Set(REG.models.filter(m=>anyData(FW,m.key,NP)).map(m=>m.key));if(!SELM.size)SELM.add(MODEL);   // default: both models side by side (the point of this page)
  renderAll();renderCover();
  const last=Object.values(DATA).map(d=>d.evidence_until).sort().pop();
- $s("stFoot").textContent=`資料更新至 ${last}；由 data/benchmark-registry.json 登錄的 AISO1-Win 資料集自動帶入。`;
+ $s("stFoot").textContent=`資料更新至 ${last}；由 data/benchmark-registry.json 登錄的 AISO1-Windows 資料集自動帶入。`;
  window.addEventListener("resize",()=>{clearTimeout(window.__rz);window.__rz=setTimeout(()=>{renderMetrics();renderCompare()},150)});
 }).catch(e=>{$s("stErr").textContent="載入失敗："+e.message});
