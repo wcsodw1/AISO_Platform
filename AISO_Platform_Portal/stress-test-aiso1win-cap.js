@@ -19,5 +19,15 @@
     <li>Q4_K_M results, not the models' published scores. 量化版結果。</li></ul></div></header>
    <p class="cap-lead">Gemma is faster and scores higher here<span class="zhs">Gemma 較快、分數也較高</span></p>
    <div class="cap-grid">${M.map(m=>`<div class="cap-card"><h3>${esc(m.n)}</h3>${rows.map(([t,items])=>`<h4>${t}</h4>${items.map(([l,z,f])=>`<div class="cap-row"><span>${l}${z?`<small class="zhs">${z}</small>`:""}</span><b>${esc(f(m))}</b></div>`).join("")}`).join("")}</div>`).join("")}</div>`;
+   if(window.BV){
+   const METRICS={ttft_s:{short:"TTFT",zh:"首字延遲",unit:"s",higher:false},tpot_ms:{short:"TPOT",zh:"每個字的間隔",unit:"ms/token",higher:false},norm_tps:{short:"TPS (Normalized)",zh:"每請求每秒輸出 token（含首字等待）",unit:"tok/s",higher:true},aggregate_tps:{short:"TPS (Aggregate)",zh:"NP 個請求合計每秒輸出 token（含首字等待）",unit:"tok/s",higher:true}};
+   const groups=[1,4].flatMap(np=>[4096,16384].map(inp=>({label:"NP"+np+" · "+inp/1024+"K",sub:"",np,inp})));
+   const series=[{key:"Gemma26",label:"Gemma 4 26B A4B",color:"#4fd1b0"},{key:"Inkling",label:"Inkling 2 Mini",color:"#e6c35c"}];
+   const get=(k,g)=>{const r=run(k,g.np,g.inp);return r&&Number.isFinite(r.ttft_s)?{...r,norm_tps:r.aggregate_tps/r.np}:null};
+   const w=Math.max(320,(el.clientWidth||860)-100);
+   const box=document.createElement("div");box.className="bv-model cap-charts";
+   box.innerHTML='<h3 class="bv-mh">Efficiency charts<span class="zh-i">效率圖表 · 輸出 256 · 3 次平均</span></h3><p class="v2-fine"><a class="v2-dl" href="stress-test-aiso1win.html">Full Stress Test page<small class="zhs">完整 Stress Test 頁（各 NP、各輸入、逐情境數值）</small> →</a></p>'+BV.blocks(Object.entries(METRICS).map(([k,d])=>({k,def:d,groups,series,get,baseline:"Gemma26",width:w,context:"AISO1-Win · llama.cpp",message:"",tableNote:"NP4 · 16K 的 3 次平均含嚴重退化的第 2、3 次，見 Stress Test 頁。"})));
+   el.appendChild(box);
+  }
  }).catch(e=>{el.innerHTML=`<p class="v2-fine">載入失敗：${esc(e.message)}</p>`});
 })();
