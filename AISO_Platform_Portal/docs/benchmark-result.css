@@ -39,3 +39,5 @@
 .br-tl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
 .br-tl li{display:flex;justify-content:space-between;gap:16px;font-size:18px;color:var(--ivory,#f3efe5)}
 .br-tl li span{color:var(--muted,#98a0ad)}.br-tl li.run span{color:#4fd1b0}.br-tl li.done span{color:var(--gold,#c8b875)}
+
+.br-sc{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}.br-sc th,.br-sc td{text-align:left;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.12)}.br-sc th{color:var(--gold,#c8b875);font-weight:600}
