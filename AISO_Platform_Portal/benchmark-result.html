@@ -44,16 +44,30 @@
       </section>
       <section class="report-section st-std" id="capCmp" aria-label="Capability"></section>
       <section class="report-section st-std" id="gufoSmoke" aria-label="gufo smoke test">
+        <style>#gufoSmoke{position:relative}#gufoSmoke .gs-notes{position:absolute;top:14px;right:14px;z-index:5;text-align:right}#gufoSmoke .gs-notes>span{display:inline-block;font-size:16px;color:#d4bb6a;border:1px solid rgba(212,187,106,.6);padding:6px 12px;cursor:help}#gufoSmoke .gs-pop{position:absolute;right:0;top:100%;width:min(620px,86vw);text-align:left;background:#15181d;border:1px solid rgba(212,187,106,.6);padding:12px 16px;font-size:16px;clip-path:inset(0 0 100% 100%);visibility:hidden;transition:clip-path .25s,visibility .25s}#gufoSmoke .gs-pop ul{margin:0;padding-left:20px}#gufoSmoke .gs-pop li{margin:4px 0;overflow-wrap:anywhere}#gufoSmoke .gs-notes:hover .gs-pop,#gufoSmoke .gs-notes:focus-within .gs-pop{clip-path:inset(0);visibility:visible}#gufoSmoke th,#gufoSmoke td{padding:8px;text-align:right}#gufoSmoke th:first-child,#gufoSmoke td:first-child{text-align:left}#gufoSmoke th{font-size:18px;letter-spacing:0;text-transform:none;color:#f3efe5}#gufoSmoke th small{font-size:16px}@media(max-width:640px){#gufoSmoke .gs-notes{position:relative;top:0;right:0;text-align:left}#gufoSmoke .gs-pop{left:0;right:auto}}</style>
+        <div class="gs-notes" tabindex="0"><span>Notes<small class="zhs">備註</small></span><div class="gs-pop"><ul>
+          <li>Model: lmstudio-community/gemma-4-26B-A4B-it-GGUF<small class="zhs">模型來源</small></li>
+          <li>File: gemma-4-26B-A4B-it-Q4_K_M.gguf, sha256 e19514d9…ffdfc4<small class="zhs">同一模型檔</small></li>
+          <li>Draft: Anbeeld/gemma-4-26B-A4B-it-DFlash-GGUF, Q4_K_M<small class="zhs">草稿模型</small></li>
+          <li>2 runs, second run shown<small class="zhs">跑 2 次取第 2 次</small></li>
+          <li>KV cache type not verified<small class="zhs">KV 型別未查證</small></li>
+          <li>llama.cpp first wait: not measured the same way<small class="zhs">首字等待量法不同，不列</small></li>
+          <li>Not a baseline result; full matrix not run<small class="zhs">非基準結果；完整矩陣未跑</small></li>
+        </ul></div></div>
         <header><h2>gufo vs llama.cpp<span class="zh">冒煙對照</span></h2></header>
-        <p style="font-size:22px;font-weight:700;margin:6px 0">gufo writes faster in one quick check<small class="zhs" style="font-size:18px">單一快速檢查中，gufo 輸出較快</small></p>
-        <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:18px;text-align:right">
-          <thead><tr style="border-bottom:1px solid rgba(244,239,228,.28)"><th style="text-align:left;padding:8px">Setting<small class="zhs">設定</small></th><th style="padding:8px">Output tok/s<small class="zhs">輸出速度</small></th><th style="padding:8px">Input tok/s<small class="zhs">讀入速度</small></th><th style="padding:8px">First wait<small class="zhs">首字等待</small></th></tr></thead>
-          <tbody><tr><td style="text-align:left;padding:8px">gufo 0.40.0 · draft off<small class="zhs">關草稿</small></td><td style="padding:8px"><b>68.3</b></td><td style="padding:8px">2482</td><td style="padding:8px">382 ms</td></tr>
-          <tr><td style="text-align:left;padding:8px">gufo 0.40.0 · draft on<small class="zhs">開草稿</small></td><td style="padding:8px"><b>68.8</b></td><td style="padding:8px">2442</td><td style="padding:8px">395 ms</td></tr>
-          <tr><td style="text-align:left;padding:8px">llama.cpp b12887</td><td style="padding:8px"><b>55.0</b></td><td style="padding:8px">950</td><td style="padding:8px">909 ms *</td></tr></tbody>
+        <p style="font-size:24px;font-weight:700;margin:6px 0">gufo writes faster in one quick check<small class="zhs" style="font-size:18px">單一快速檢查中，gufo 輸出較快</small></p>
+        <p style="font-size:20px;margin:6px 0;color:#d4bb6a">One case only<small class="zhs">僅單一情境</small></p>
+        <dl style="display:flex;flex-wrap:wrap;gap:8px 36px;margin:8px 0 12px">
+          <div><dt style="font-size:16px">Users<small class="zhs">人數</small></dt><dd style="font-size:22px;margin:0">1</dd></div>
+          <div><dt style="font-size:16px">Input / output<small class="zhs">輸入／輸出</small></dt><dd style="font-size:22px;margin:0">864 / 128</dd></div>
+          <div><dt style="font-size:16px">Date<small class="zhs">日期</small></dt><dd style="font-size:22px;margin:0">2026-12-04</dd></div>
+        </dl>
+        <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:20px">
+          <thead><tr style="border-bottom:1px solid rgba(244,239,228,.28)"><th>Setting<small class="zhs">設定</small></th><th>Output tok/s<small class="zhs">輸出速度</small></th><th>Input tok/s<small class="zhs">讀入速度</small></th><th>First wait<small class="zhs">首字等待</small></th></tr></thead>
+          <tbody><tr><td>gufo 0.40.0, draft off<small class="zhs">關草稿</small></td><td><b>68.3</b></td><td>2482</td><td>382 ms</td></tr>
+          <tr><td>gufo 0.40.0, draft on<small class="zhs">開草稿</small></td><td><b>68.8</b></td><td>2442</td><td>395 ms</td></tr>
+          <tr><td>llama.cpp b12887</td><td><b>55.0</b></td><td>950</td><td>—</td></tr></tbody>
         </table></div>
-        <p style="font-size:17px;border-left:4px solid #d4bb6a;padding-left:10px">One case only: NP 1 · 864 in / 128 out · 2 runs, second run shown · 2026-12-04. Not a baseline result.<small class="zhs">僅單一情境：1 人 · 輸入 864／輸出 128 · 跑 2 次取第 2 次。不是基準結果。</small></p>
-        <details style="font-size:16px"><summary style="cursor:pointer">Notes<small class="zhs">備註</small></summary><p>Gemma 4 26B A4B, lmstudio-community Q4_K_M, same model file; KV cache type not verified; full matrix not run. * llama.cpp figure is prompt processing time.<small class="zhs">lmstudio-community 的 Q4_K_M，同一模型檔；KV 型別未查證；完整矩陣未跑。* llama.cpp 該欄是提示詞處理時間。</small></p></details>
       </section>
     </div>
   </main>
