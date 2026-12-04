@@ -285,8 +285,8 @@
     {
      "en": "Does it start on one GPU?",
      "zh": "權重分放 GPU／RAM／NVMe 冒煙",
-     "state": "wait",
-     "why": "權重與轉檔已在 PRO6000；指令備好，等放行",
+     "state": "done",
+     "why": "12/05 單卡冒煙通過（Qwen3.6-35B-A3B，回答正確）；專家權重全在顯存，尚未測顯存裝不下，不是速度結果",
      "session": "TPI pro6000"
     },
     {
