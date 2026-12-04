@@ -32,17 +32,7 @@
       <p class="v2-sub">By machine, grouped by vendor<small class="zhs">依機台，按廠商分組</small></p>
     </section>
     <div class="br-wrap" id="brRoot"></div>
-    <div id="brModels" hidden>
-      <h3 class="mc-h">Gemma 4 26B A4B vs Inkling 2 Mini<small>AISO1-Windows · llama.cpp · Q4_K_M</small></h3>
-      <section class="report-section st-std" id="purposeBox" aria-label="Purpose">
-        <header><h2>Purpose<span class="zh">測試目的</span></h2></header>
-        <ol class="mx-items"><li><i>1</i><span>Speed and users<small class="zhs">效率：速度與人數</small></span></li><li><i>2</i><span>Code correctness<small class="zhs">能力：程式正確率</small></span></li></ol>
-      </section>
-      <section class="report-section st-std" id="effSec" aria-label="Efficiency">
-        <header><h2>Efficiency<span class="zh">效率</span></h2></header>
-        <div id="effCharts"></div>
-      </section>
-      <section class="report-section st-std" id="capCmp" aria-label="Capability"></section>
+    <div id="brGufo" hidden>
       <section class="report-section st-std" id="gufoSmoke" aria-label="gufo smoke test">
         <style>#gufoSmoke{position:relative}#gufoSmoke .gs-notes{position:absolute;top:14px;right:14px;z-index:5;text-align:right}#gufoSmoke .gs-notes>span{display:inline-block;font-size:16px;color:#d4bb6a;border:1px solid rgba(212,187,106,.6);padding:6px 12px;cursor:help}#gufoSmoke .gs-pop{position:absolute;right:0;top:100%;width:min(620px,86vw);text-align:left;background:#15181d;border:1px solid rgba(212,187,106,.6);padding:12px 16px;font-size:16px;clip-path:inset(0 0 100% 100%);visibility:hidden;transition:clip-path .25s,visibility .25s}#gufoSmoke .gs-pop ul{margin:0;padding-left:20px}#gufoSmoke .gs-pop li{margin:4px 0;overflow-wrap:anywhere}#gufoSmoke .gs-notes:hover .gs-pop,#gufoSmoke .gs-notes:focus-within .gs-pop{clip-path:inset(0);visibility:visible}#gufoSmoke th,#gufoSmoke td{padding:8px;text-align:right}#gufoSmoke th:first-child,#gufoSmoke td:first-child{text-align:left}#gufoSmoke th{font-size:18px;letter-spacing:0;text-transform:none;color:#f3efe5}#gufoSmoke th small{font-size:16px}@media(max-width:640px){#gufoSmoke .gs-notes{position:relative;top:0;right:0;text-align:left}#gufoSmoke .gs-pop{left:0;right:auto}}</style>
         <div class="gs-notes" tabindex="0"><span>Notes<small class="zhs">備註</small></span><div class="gs-pop"><ul>
@@ -58,6 +48,8 @@
         <p style="font-size:24px;font-weight:700;margin:6px 0">gufo writes faster in one quick check<small class="zhs" style="font-size:18px">單一快速檢查中，gufo 輸出較快</small></p>
         <p style="font-size:20px;margin:6px 0;color:#d4bb6a">One case only<small class="zhs">僅單一情境</small></p>
         <dl style="display:flex;flex-wrap:wrap;gap:8px 36px;margin:8px 0 12px">
+          <div><dt style="font-size:16px">Machine<small class="zhs">機台</small></dt><dd style="font-size:22px;margin:0">AISO1-Windows</dd></div>
+          <div><dt style="font-size:16px">Model<small class="zhs">模型</small></dt><dd style="font-size:22px;margin:0">Gemma 4 26B</dd></div>
           <div><dt style="font-size:16px">Users<small class="zhs">人數</small></dt><dd style="font-size:22px;margin:0">1</dd></div>
           <div><dt style="font-size:16px">Input / output<small class="zhs">輸入／輸出</small></dt><dd style="font-size:22px;margin:0">864 / 128</dd></div>
           <div><dt style="font-size:16px">Date<small class="zhs">日期</small></dt><dd style="font-size:22px;margin:0">2026-12-04</dd></div>
@@ -70,9 +62,21 @@
         </table></div>
       </section>
     </div>
+    <div id="brModels" hidden>
+      <h3 class="mc-h">Gemma 4 26B A4B vs Inkling 2 Mini<small>AISO1-Windows · llama.cpp · Q4_K_M</small></h3>
+      <section class="report-section st-std" id="purposeBox" aria-label="Purpose">
+        <header><h2>Purpose<span class="zh">測試目的</span></h2></header>
+        <ol class="mx-items"><li><i>1</i><span>Speed and users<small class="zhs">效率：速度與人數</small></span></li><li><i>2</i><span>Code correctness<small class="zhs">能力：程式正確率</small></span></li></ol>
+      </section>
+      <section class="report-section st-std" id="effSec" aria-label="Efficiency">
+        <header><h2>Efficiency<span class="zh">效率</span></h2></header>
+        <div id="effCharts"></div>
+      </section>
+      <section class="report-section st-std" id="capCmp" aria-label="Capability"></section>
+    </div>
   </main>
   <script src="machine-picker.js?v=21"></script>
-  <script src="benchmark-result.js?v=11"></script>
+  <script src="benchmark-result.js?v=12"></script>
   <script src="bench-viz.js?v=62"></script>
   <script src="stress-test-aiso1win-cap.js?v=18"></script>
   <script src="model-hover.js?v=2"></script>
