@@ -52,26 +52,30 @@
       <p class="v2-sub">Frontier techniques, tested on our machines.<span class="zh-i">前沿技術，在自家機器上實測</span></p>
     </section>
     <section class="bh-panel" id="tabSota">
-      <div class="sp-col bh-sota-col res"><h3>Results<small class="zhs">已有結果</small></h3><div class="spm" id="rdDone"></div></div>
-      <div class="sp-col bh-sota-col todo"><h3>On Process<small class="zhs">進行中</small></h3><div class="spm" id="rdTodo" aria-live="polite"></div></div>
+      <div class="sp-col bh-sota-col todo"><div class="spm" id="rdAll" aria-live="polite"></div></div>
     </section>
   </main>
 <script>
 (function(){
+ /* David 2026-12-04: one list grouped by category (3 R&D lines + Others); no timeline, no separate Results / On Process blocks. The state is a tag on each row. */
  fetch("data/rd-list.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
   var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
-  var S={todo:["To Do","待辦","wait"],wait:["Wait Select","待選擇","wait"],progress:["In progress","進行中","prog"],done:["Done","完成","done"]},day=function(v){return v?esc(String(v).replace(/-/g,"/")):"—"};
-  function row(x){var s=S[x.status||"wait"]||S.wait,body='<span class="sp-name">'+esc(x.task)+(x.zh?'<small class="zhs">'+esc(x.zh)+'</small>':'')+'</span><span class="sp-tier">Added<small class="zhs">加入</small> '+day(x.added)+'</span><span class="sp-tier">Completed<small class="zhs">完成時間</small> '+day(x.done)+'</span>'+((x.status!=="wait"||x.owner)?'<span class="sp-tier rd-own">Owner<small class="zhs">負責人</small> '+(x.owner?esc(x.owner):"—")+'</span>':"")+'<em class="rd-st '+s[2]+'">'+s[0]+'<small class="zhs">'+s[1]+'</small></em>';return x.href?'<a class="sp-model has rd '+s[2]+'" href="'+esc(x.href)+'">'+body+'<i class="rd-go">Benchmark Result<small class="zhs">測試結果</small> →</i></a>':'<div class="sp-model soon rd '+s[2]+'">'+body+'</div>'}
-  var months={};(d.results||[]).forEach(function(x){var m=(x.done||"").slice(0,7)||"—";(months[m]=months[m]||[]).push(x)});
-  document.getElementById("rdDone").innerHTML=Object.keys(months).sort().reverse().map(function(m){var MN=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],p=m.split("-"),lab=p.length===2&&MN[+p[1]-1]?p[0]+" "+MN[+p[1]-1]:esc(m);return '<h4 class="rd-month">'+lab+'<small class="zhs">完成 · '+months[m].length+'</small></h4>'+months[m].map(row).join("")}).join("");
-  /* planned schedule (David 2026-11-13: team sheet W1-W8): dates + a mini 8-week strip; the current week is outlined */
-  var W0=new Date((d.weeks_from||"2026-11-09")+"T00:00:00"),DAY=864e5,NOWW=Math.floor((Date.now()-W0)/DAY/7);
-  var wk=function(v){return Math.floor((new Date(v+"T00:00:00")-W0)/DAY/7)},md=function(v){return v?v.slice(5).replace("-","/"):"—"};
-  var wlab=function(n){var a=new Date(+W0+n*7*DAY),b=new Date(+a+4*DAY),f=function(t){return (t.getMonth()+1)+"/"+t.getDate()};return "W"+(n+1)+" "+f(a)+"–"+f(b)};
-  function strip(x){if(!x.start)return "";var a=wk(x.start),b=wk(x.end),h="";for(var n=0;n<8;n++)h+='<i class="'+(n>=a&&n<=b?"on":"")+(n===NOWW?" now":"")+'" title="'+wlab(n)+'"></i>';return '<span class="rd-wk" aria-label="'+wlab(a)+" to "+wlab(b)+'">'+h+"</span>"}
-  function todoRow(x){var pr=x.priority||"",live=x.start&&wk(x.start)<=NOWW&&wk(x.end)>=NOWW;return '<div class="sp-model soon rd rd-sch '+(live?"prog":"wait")+'"'+(x.desc?' title="'+esc(x.desc+(x.deliverable?" · "+x.deliverable:""))+'"':'')+'><span class="sp-name">'+esc(x.task)+'</span><span class="rd-mid">'+(pr?'<em class="rd-pr '+esc(pr.toLowerCase())+'">'+esc(pr)+'</em>':'')+'<span class="rd-date">'+md(x.start)+" → "+md(x.end)+(x.days?'<small>'+x.days+'d</small>':'')+'</span>'+strip(x)+'</span><span class="rd-who">'+(x.owner?esc(x.owner):"—")+'</span></div>'}
-  var cats=[],byCat={};d.items.forEach(function(x){var c=x.category||"Other";if(!byCat[c]){byCat[c]=[];cats.push(c)}byCat[c].push(x)});
-  document.getElementById("rdTodo").innerHTML='<p class="rd-legend"><i class="on"></i>planned week<small class="zhs">排定週</small><i class="now"></i>this week<small class="zhs">本週</small></p><div class="rd-head"><span>Item<small class="zhs">項目</small></span><span>Timeline<small class="zhs">時程</small></span><span>Owner<small class="zhs">負責人</small></span></div>'+cats.map(function(c){var f=byCat[c][0];return '<h4 class="rd-cat">'+esc(f.category_en||c)+'<small class="zhs">'+esc(c)+'</small><span class="rd-n">'+byCat[c].length+'</span></h4>'+byCat[c].map(todoRow).join("")}).join("")}).catch(function(){document.getElementById("rdTodo").innerHTML='<div class="sp-model soon"><span class="sp-name">Could not load the list</span></div>'});
+  var DAY=864e5,W0=new Date((d.weeks_from||"2026-11-09")+"T00:00:00"),NOW=Math.floor((Date.now()-W0)/DAY/7),wk=function(v){return Math.floor((new Date(v+"T00:00:00")-W0)/DAY/7)};
+  var done=d.results||[];
+  var doneOf=function(x){return done.filter(function(r){return r.task.toLowerCase().indexOf(x.task.toLowerCase())===0})[0]};
+  var ST={done:["Done","完成","done",2],prog:["On process","進行中","prog",0],wait:["Wait select","待選擇","wait",1]};
+  var CATS=[["Inference engines & acceleration","推論引擎與加速","推論引擎與加速"],["Memory & MoE optimisation","記憶體與 MoE 優化","記憶體與 MoE 優化"],["Deployment & serving","部署與服務管理","部署與服務管理"],["Others","其他",null]];
+  var named=CATS.filter(function(c){return c[2]}).map(function(c){return c[2]});
+  var rows=(d.items||[]).map(function(x){var r=doneOf(x),st=r?"done":(x.status==="progress"||(x.start&&wk(x.start)<=NOW&&wk(x.end)>=NOW)?"prog":"wait");return {task:x.task,zh:x.zh||(r&&r.zh)||"",href:(r&&r.href)||x.href,cat:x.category,pr:x.priority||"",owner:x.owner||(r&&r.owner)||"",desc:x.desc,st:st}});
+  /* finished results with no row in the list (e.g. Ray Serve) still appear, in their own category */
+  done.forEach(function(r){if(!(d.items||[]).some(function(x){return r.task.toLowerCase().indexOf(x.task.toLowerCase())===0}))rows.push({task:r.task,zh:r.zh||"",href:r.href,cat:r.category||(/^(LiteLLM|Ray Serve)/.test(r.task)?"部署與服務管理":""),pr:r.priority||"",owner:r.owner||"",st:"done"})});
+  function row(x){var s=ST[x.st],tag='<em class="rd-st '+s[2]+'">'+s[0]+'<small class="zhs">'+s[1]+'</small></em>',pr=x.pr?'<em class="rd-pr '+esc(x.pr.toLowerCase())+'">'+esc(x.pr)+'</em>':"",
+   body='<span class="sp-name">'+esc(x.task)+(x.zh?'<small class="zhs">'+esc(x.zh)+'</small>':'')+'</span><span class="rd-mid">'+pr+tag+'</span><span class="rd-who">'+(x.owner?esc(x.owner):"—")+'</span>',
+   tip=x.desc?' title="'+esc(x.desc)+'"':'';
+   return x.href?'<a class="sp-model has rd rd-sch '+s[2]+'" href="'+esc(x.href)+'"'+tip+'>'+body+'</a>':'<div class="sp-model soon rd rd-sch '+s[2]+'"'+tip+'>'+body+'</div>'}
+  document.getElementById("rdAll").innerHTML=CATS.map(function(c){var list=rows.filter(function(x){return c[2]?x.cat===c[2]:named.indexOf(x.cat)<0}).sort(function(a,b){return ST[a.st][3]-ST[b.st][3]});
+   return '<h4 class="rd-cat">'+c[0]+'<small class="zhs">'+c[1]+'</small><span class="rd-n">'+list.length+'</span></h4>'+(list.length?list.map(row).join(""):'<p class="nd-none">None right now · 目前沒有</p>')}).join("")
+ }).catch(function(){document.getElementById("rdAll").innerHTML='<div class="sp-model soon"><span class="sp-name">Could not load the list</span></div>'});
 })();
 </script>
 <script src="debug-notes.js?v=3"></script>
