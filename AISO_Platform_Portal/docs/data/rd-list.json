@@ -106,18 +106,62 @@
    "done": null,
    "days": 6,
    "start": "2026-11-23",
-   "end": "2026-11-30"
+   "end": "2026-11-30",
+   "parts": [
+    {
+     "en": "Can it run?",
+     "zh": "草稿權重與引擎備得齊嗎",
+     "state": "run",
+     "pct": 60,
+     "why": "論文與授權已讀、EAGLE3 對照數字已整理；沒找到 Gemma 草稿，引擎支援未查證（估計值）",
+     "session": "TPI-RD"
+    },
+    {
+     "en": "Is it faster?",
+     "zh": "單人加速有多少（對照 EAGLE3）",
+     "state": "wait",
+     "why": "等主模型、引擎、GPU 決定",
+     "session": "TPI pro6000"
+    },
+    {
+     "en": "Still faster with more users?",
+     "zh": "多人、長輸入與回答品質",
+     "state": "wait",
+     "session": "TPI pro6000"
+    }
+   ]
   },
   {
    "category": "推論引擎與加速",
    "category_en": "Inference engines & acceleration",
    "task": "gufo",
-   "zh": "AISO1 測試中",
+   "zh": "AISO1-Windows 測試",
    "owner": "David",
    "status": "progress",
-   "desc": "AISO1-Windows 以 gufo（Loom）測 Gemma 4 26B；12/04 下載與雜湊核對完成，冒煙測試中，尚無結果",
+   "desc": "AISO1-Windows 以 gufo（Loom）測 Gemma 4 26B；單一情境冒煙通過，完整矩陣未跑",
    "added": "2026-12-04",
-   "done": null
+   "done": null,
+   "parts": [
+    {
+     "en": "Can it run?",
+     "zh": "下載、安裝與相容性",
+     "state": "done",
+     "session": "TPI AISO1 Win/Ubu"
+    },
+    {
+     "en": "Smoke vs llama.cpp",
+     "zh": "同一模型檔冒煙對照",
+     "state": "done",
+     "why": "單一情境、只跑 2 次",
+     "session": "TPI AISO1 Win/Ubu"
+    },
+    {
+     "en": "Full matrix",
+     "zh": "1／2 人 × 4K／8K／16K",
+     "state": "wait",
+     "session": "TPI AISO1 Win/Ubu"
+    }
+   ]
   },
   {
    "category": "推論引擎與加速",
@@ -229,7 +273,29 @@
    "done": null,
    "days": 5,
    "start": "2026-11-23",
-   "end": "2026-11-27"
+   "end": "2026-11-27",
+   "parts": [
+    {
+     "en": "Can it run?",
+     "zh": "可行性與可用模型",
+     "state": "done",
+     "why": "官方不支援 Gemma，改用 Qwen3.6-35B-A3B",
+     "session": "TPI-RD"
+    },
+    {
+     "en": "Does it start on one GPU?",
+     "zh": "權重分放 GPU／RAM／NVMe 冒煙",
+     "state": "wait",
+     "why": "指令備好，等放行",
+     "session": "TPI pro6000"
+    },
+    {
+     "en": "What speed does it cost?",
+     "zh": "對照 llama.cpp 基準",
+     "state": "wait",
+     "session": "TPI pro6000"
+    }
+   ]
   },
   {
    "category": "部署與服務管理",
@@ -243,7 +309,31 @@
    "done": null,
    "days": 10,
    "start": "2026-12-07",
-   "end": "2026-12-18"
+   "end": "2026-12-18",
+   "parts": [
+    {
+     "en": "Can it run?",
+     "zh": "可行性與限制",
+     "state": "done",
+     "why": "不支援 llama.cpp",
+     "session": "TPI-RD"
+    },
+    {
+     "en": "Does cache and routing help?",
+     "zh": "快取與路由有沒有幫助",
+     "state": "run",
+     "pct": 40,
+     "why": "單卡冒煙通過、快取讓首字變快；路由貢獻還無法證明，雙卡未測（估計值）",
+     "session": "TPI pro6000"
+    },
+    {
+     "en": "Same-baseline comparison",
+     "zh": "Gemma 4 26B 同條件比較",
+     "state": "wait",
+     "why": "等權重下載與是否納入 vLLM",
+     "session": "TPI pro6000"
+    }
+   ]
   },
   {
    "category": "部署與服務管理",

@@ -40,7 +40,6 @@
 .rd-pg{width:210px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:800;color:var(--ivory,#f3efe5);font-variant-numeric:tabular-nums}
 .rd-pg .bar{display:inline-flex;gap:3px}.rd-pg .bar i{position:relative;width:34px;height:10px;border-radius:3px;background:rgba(244,239,228,.1);overflow:hidden}
 .rd-pg .bar i b{position:absolute;inset:0 auto 0 0;background:#6fdc9a}.rd-pg .bar i.run{background:repeating-linear-gradient(135deg,rgba(224,160,64,.35) 0 4px,rgba(224,160,64,.12) 4px 8px)}.rd-pg .bar i.run b{background:#e0a040}
-.rd-pg.none{font-weight:600;color:var(--muted,#9aa6b8)}
 </style>
 </head>
 <body>
@@ -75,12 +74,12 @@
   /* finished results with no row in the list (e.g. Ray Serve) still appear, in their own category */
   done.forEach(function(r){if(!(d.items||[]).some(function(x){return r.task.toLowerCase().indexOf(x.task.toLowerCase())===0}))rows.push({task:r.task,zh:r.zh||"",href:r.href,cat:r.category||(/^(LiteLLM|Ray Serve)/.test(r.task)?"部署與服務管理":""),pr:r.priority||"",owner:r.owner||"",st:"done"})});
   function pg(x){if(x.st!=="prog")return "";var p=x.parts||[];
-   if(p.length!==3)return '<span class="rd-pg none">Parts not set<small class="zhs">未拆三部分</small></span>';
+   if(p.length!==3)return '<span class="rd-pg" aria-hidden="true"></span>';
    var v=function(q){return q.state==="done"?100:q.state==="run"?(+q.pct||0):0},pct=Math.round(p.reduce(function(a,q){return a+v(q)},0)/3);
    return '<span class="rd-pg"><span class="bar" aria-hidden="true">'+p.map(function(q){return '<i class="'+esc(q.state)+'"><b style="width:'+v(q)+'%"></b></i>'}).join("")+'</span>'+pct+'%</span>'}
   function tipOf(x){var p=x.parts||[],S={done:"Done 完成",run:"Running 進行中",wait:"Not started 未開始"};
-   return (x.desc||"")+(p.length?"\n"+p.map(function(q,i){return "Part "+(i+1)+" "+q.en+" "+q.zh+"："+(S[q.state]||q.state)+(q.state==="run"&&q.pct!=null?" "+q.pct+"%":"")+(q.why?"（"+q.why+"）":"")}).join("\n"):"")}
-  function row(x){var s=ST[x.st],tag='<em class="rd-st '+s[2]+'">'+s[0]+'<small class="zhs">'+s[1]+'</small></em>'+pg(x),pr=x.pr?'<em class="rd-pr '+esc(x.pr.toLowerCase())+'">'+esc(x.pr)+'</em>':"",
+   return (x.desc||"")+(p.length?"\n"+p.map(function(q,i){return "Part "+(i+1)+" "+q.en+" "+q.zh+"："+(S[q.state]||q.state)+(q.state==="run"&&q.pct!=null?" "+q.pct+"%":"")+(q.why?"（"+q.why+"）":"")+(q.session&&q.state!=="done"?" → "+q.session:"")}).join("\n"):"")}
+  function row(x){var s=ST[x.st],tag='<em class="rd-st '+s[2]+'">'+s[0]+'<small class="zhs">'+s[1]+'</small></em>'+pg(x),pr=x.pr?'<em class="rd-pr '+esc(x.pr.toLowerCase())+'">'+esc(x.pr)+'</em>':'<em class="rd-pr p1" style="visibility:hidden">P1</em>',
    body='<span class="sp-name">'+esc(x.task)+(x.zh?'<small class="zhs">'+esc(x.zh)+'</small>':'')+'</span><span class="rd-mid">'+pr+tag+'</span><span class="rd-who">'+(x.owner?esc(x.owner):"—")+'</span>',
    tip=tipOf(x)?' title="'+esc(tipOf(x))+'"':'';
    return x.href?'<a class="sp-model has rd rd-sch '+s[2]+'" href="'+esc(x.href)+'"'+tip+'>'+body+'</a>':'<div class="sp-model soon rd rd-sch '+s[2]+'"'+tip+'>'+body+'</div>'}
