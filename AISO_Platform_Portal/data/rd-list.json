@@ -1,6 +1,6 @@
 {
  "title": "待 RD list",
- "note": "From David's task sheet (screenshot, 2026-11-11). status: wait = not started (Wait Select), progress, done. done = completion date (YYYY-MM-DD) or null. owner = who is handling it (null until David says; never guessed). Results are grouped by the month of 'done'. Pending list updated 2026-11-13 from the team R&D allocation sheet (category, owner, priority).",
+ "note": "From David's task sheet (screenshot, 2026-11-11). status: wait = not started (Wait Select), progress, done. done = completion date (YYYY-MM-DD) or null. owner = who is handling it (null until David says; never guessed). Results are grouped by the month of 'done'. Pending list updated 2026-11-13 from the team R&D allocation sheet (category, owner, priority). parts = the task's three Parts (state done / run / wait; pct 0-100 for a running Part = estimate judged from the report, basis in why). Progress = sum of the Parts / 3; a running Part without pct counts 0. Only Parts David's reports record; no parts = not split yet.",
  "items": [
   {
    "category": "推論引擎與加速",
@@ -10,10 +10,29 @@
    "priority": "P1",
    "owner": "David",
    "status": "progress",
-   "desc": "Part 1 Smoke、Part 2 LMCache v.s aiDAPTIV（GPT-OSS-20B 96/96）已完成；Part 3 CacheBlend 卡在 Layerwise KV Layout，11/28 等 GPU 重試",
+   "desc": "Part 1 Smoke、Part 2 LMCache v.s aiDAPTIV（GPT-OSS-20B 96/96）已完成；Part 3 CacheBlend 部分完成：答案已修正，尚未加速",
    "href": "lmcache-report.html",
    "added": "2026-10-29",
-   "done": null
+   "done": null,
+   "parts": [
+    {
+     "en": "Does it work?",
+     "zh": "快取有用嗎",
+     "state": "done"
+    },
+    {
+     "en": "LMCache v.s aiDAPTIV",
+     "zh": "快取效能對照",
+     "state": "done"
+    },
+    {
+     "en": "Different order? (CacheBlend)",
+     "zh": "順序不同也能用嗎",
+     "state": "run",
+     "pct": 50,
+     "why": "CacheBlend 能跑、Qwen3-0.6B 答案正確且換順序有命中快取；還沒變快，Llama-3.1-8B 換順序未命中（估計值）"
+    }
+   ]
   },
   {
    "category": "推論引擎與加速",
@@ -26,7 +45,26 @@
    "desc": "PRO6000 上 Gemma 4 的優化方法：單一方法 → 疊在 QAT + MTP 上 → 微調最好的組合（Part 3 進行中）",
    "href": "optimize-report.html",
    "added": "2026-12-02",
-   "done": null
+   "done": null,
+   "parts": [
+    {
+     "en": "One method at a time",
+     "zh": "一次只改一個",
+     "state": "done"
+    },
+    {
+     "en": "Stack on QAT + MTP",
+     "zh": "疊在 QAT + MTP 上",
+     "state": "done"
+    },
+    {
+     "en": "Fine-tune the best",
+     "zh": "微調最好的組合",
+     "state": "run",
+     "pct": 80,
+     "why": "報告列出的 10 組微調設定、80 格已量完；報告仍標進行中，結論未收尾（估計值）"
+    }
+   ]
   },
   {
    "category": "模型驗測",
