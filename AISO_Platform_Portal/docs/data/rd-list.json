@@ -111,6 +111,17 @@
   {
    "category": "推論引擎與加速",
    "category_en": "Inference engines & acceleration",
+   "task": "gufo",
+   "zh": "AISO1 測試中",
+   "owner": "David",
+   "status": "progress",
+   "desc": "AISO1-Windows 以 gufo（Loom）測 Gemma 4 26B；12/04 下載與雜湊核對完成，冒煙測試中，尚無結果",
+   "added": "2026-12-04",
+   "done": null
+  },
+  {
+   "category": "推論引擎與加速",
+   "category_en": "Inference engines & acceleration",
    "task": "Project Maya",
    "priority": "P1",
    "owner": "David",
