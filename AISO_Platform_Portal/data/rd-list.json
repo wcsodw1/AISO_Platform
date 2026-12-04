@@ -101,6 +101,7 @@
    "priority": "P1",
    "owner": "David",
    "status": "progress",
+   "href": "eagle4-report.html",
    "desc": "草稿模型預測多個 Token，再由主模型驗證，加速文字生成",
    "added": "2026-11-13",
    "done": null,
