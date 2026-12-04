@@ -41,11 +41,17 @@
           <li>Draft: Anbeeld/gemma-4-26B-A4B-it-DFlash-GGUF, Q4_K_M<small class="zhs">草稿模型</small></li>
           <li>2 runs, second run shown<small class="zhs">跑 2 次取第 2 次</small></li>
           <li>KV cache type not verified<small class="zhs">KV 型別未查證</small></li>
-          <li>llama.cpp first wait: not measured the same way<small class="zhs">首字等待量法不同，不列</small></li>
+          <li>+24%: gufo draft off 68.3 vs llama.cpp 55.0 output tok/s<small class="zhs">輸出比較基準</small></li>
+          <li>Input tok/s: gufo 2482, llama.cpp 950 (864 tokens in 909 ms)<small class="zhs">讀入速度量法未確認一致，不判定</small></li>
+          <li>First wait: gufo 382 ms; no matching llama.cpp figure<small class="zhs">llama.cpp 沒有同定義的首字等待</small></li>
           <li>Not a baseline result; full matrix not run<small class="zhs">非基準結果；完整矩陣未跑</small></li>
         </ul></div></div>
         <header><h2>gufo vs llama.cpp<span class="zh">冒煙對照</span></h2></header>
-        <p style="font-size:24px;font-weight:700;margin:6px 0">gufo writes faster in one quick check<small class="zhs" style="font-size:18px">單一快速檢查中，gufo 輸出較快</small></p>
+        <div style="display:flex;flex-direction:column;gap:8px;margin:10px 0;clear:both">
+          <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;padding:12px 16px;border:1px solid rgba(244,239,228,.16);border-left:6px solid #3ddc84"><span style="font-size:22px;min-width:230px">gufo engine<small class="zhs">換用 gufo</small></span><b style="font-size:26px;color:#3ddc84">Useful (early)<small class="zhs" style="font-size:18px">有用（初步）</small></b><span style="font-size:20px;margin-left:auto">Output +24%<small class="zhs">輸出速度</small></span></div>
+          <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;padding:12px 16px;border:1px solid rgba(244,239,228,.16);border-left:6px solid #98a0ad"><span style="font-size:22px;min-width:230px">gufo draft model<small class="zhs">gufo 草稿模型</small></span><b style="font-size:26px;color:#98a0ad">No gain here<small class="zhs" style="font-size:18px">此情境沒用</small></b><span style="font-size:20px;margin-left:auto">Output +0.7%<small class="zhs">輸出速度</small></span></div>
+          <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;padding:12px 16px;border:1px solid rgba(244,239,228,.16);border-left:6px solid #d4bb6a"><span style="font-size:22px;min-width:230px">Input speed, first wait<small class="zhs">讀入速度、首字等待</small></span><b style="font-size:26px;color:#d4bb6a">Cannot judge<small class="zhs" style="font-size:18px">不能判定</small></b><span style="font-size:20px;margin-left:auto">Method not confirmed<small class="zhs">量法未確認一致</small></span></div>
+        </div>
         <p style="font-size:20px;margin:6px 0;color:#d4bb6a">One case only<small class="zhs">僅單一情境</small></p>
         <dl style="display:flex;flex-wrap:wrap;gap:8px 36px;margin:8px 0 12px">
           <div><dt style="font-size:16px">Machine<small class="zhs">機台</small></dt><dd style="font-size:22px;margin:0">AISO1-Windows</dd></div>
@@ -55,10 +61,10 @@
           <div><dt style="font-size:16px">Date<small class="zhs">日期</small></dt><dd style="font-size:22px;margin:0">2026-12-04</dd></div>
         </dl>
         <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:20px">
-          <thead><tr style="border-bottom:1px solid rgba(244,239,228,.28)"><th>Setting<small class="zhs">設定</small></th><th>Output tok/s<small class="zhs">輸出速度</small></th><th>Input tok/s<small class="zhs">讀入速度</small></th><th>First wait<small class="zhs">首字等待</small></th></tr></thead>
-          <tbody><tr><td>gufo 0.40.0, draft off<small class="zhs">關草稿</small></td><td><b>68.3</b></td><td>2482</td><td>382 ms</td></tr>
-          <tr><td>gufo 0.40.0, draft on<small class="zhs">開草稿</small></td><td><b>68.8</b></td><td>2442</td><td>395 ms</td></tr>
-          <tr><td>llama.cpp b12887</td><td><b>55.0</b></td><td>950</td><td>—</td></tr></tbody>
+          <thead><tr style="border-bottom:1px solid rgba(244,239,228,.28)"><th>Setting<small class="zhs">設定</small></th><th>Output tok/s<small class="zhs">輸出速度</small></th></tr></thead>
+          <tbody><tr><td>gufo 0.40.0, draft off<small class="zhs">關草稿</small></td><td><b>68.3</b></td></tr>
+          <tr><td>gufo 0.40.0, draft on<small class="zhs">開草稿</small></td><td><b>68.8</b></td></tr>
+          <tr><td>llama.cpp b12887</td><td><b>55.0</b></td></tr></tbody>
         </table></div>
       </section>
     </div>
