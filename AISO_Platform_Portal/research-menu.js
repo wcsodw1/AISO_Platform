@@ -44,7 +44,7 @@
   var doneOf=function(x){return done.filter(function(r){return r.task.toLowerCase().indexOf(x.task.toLowerCase())===0})[0]};
   var CATS=[["Inference & acceleration","推論引擎與加速","推論引擎與加速"],["Memory & MoE","記憶體與 MoE 優化","記憶體與 MoE 優化"],["Deployment & serving","部署與服務管理","部署與服務管理"],["Others","其他",null]];
   var STATE={done:"Done 已完成",prog:"On process 進行中",wait:"Wait select 待選擇"};
-  var rows=(d.items||[]).map(function(x){var r=doneOf(x),st=r?"done":(x.status==="progress"||(x.start&&wk(x.start)<=NOW&&wk(x.end)>=NOW)?"prog":"wait");return {task:x.task,href:(r&&r.href)||x.href,cat:x.category,st:st}});
+  var rows=(d.items||[]).map(function(x){var r=doneOf(x),st=r?"done":(x.status==="progress"?"prog":"wait");return {task:x.task,href:(r&&r.href)||x.href,cat:x.category,st:st}});
   /* finished results that have no row in the list (e.g. Ray Serve) are still shown, in their own category */
   var CATOF=function(r){return r.category||(r.task.indexOf("LiteLLM")===0||r.task.indexOf("Ray Serve")===0?"部署與服務管理":"")};
   done.forEach(function(r){if(!(d.items||[]).some(function(x){return r.task.toLowerCase().indexOf(x.task.toLowerCase())===0}))rows.push({task:r.task,href:r.href,cat:CATOF(r),st:"done"})});
