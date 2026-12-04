@@ -113,7 +113,7 @@
      "zh": "草稿權重與引擎備得齊嗎",
      "state": "run",
      "pct": 60,
-     "why": "論文與授權已讀、EAGLE3 對照數字已整理；沒找到 Gemma 草稿，引擎支援未查證（估計值）",
+     "why": "論文與授權已讀、EAGLE3 對照數字已整理；PRO6000 已有 Qwen3.8-27B 主模型、EAGLE4 草稿（來源者未查證）與EAGLE-4 SGLang 映像，啟動指令未查證；沒找到 Gemma 草稿（估計值）",
      "session": "TPI-RD"
     },
     {
@@ -286,7 +286,7 @@
      "en": "Does it start on one GPU?",
      "zh": "權重分放 GPU／RAM／NVMe 冒煙",
      "state": "wait",
-     "why": "指令備好，等放行",
+     "why": "權重與轉檔已在 PRO6000；指令備好，等放行",
      "session": "TPI pro6000"
     },
     {
@@ -330,7 +330,7 @@
      "en": "Same-baseline comparison",
      "zh": "Gemma 4 26B 同條件比較",
      "state": "wait",
-     "why": "等權重下載與是否納入 vLLM",
+     "why": "Gemma 4 26B BF16 權重已在 PRO6000，不需下載；等是否納入 vLLM",
      "session": "TPI pro6000"
     }
    ]
