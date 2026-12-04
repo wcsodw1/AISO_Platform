@@ -404,13 +404,15 @@
   function keyParams() { $("qParams").innerHTML = params(); }
   function render() {
     if (top === "sum") view = "sum"; else if (view === "sum") view = "std";
-    $("qVer").innerHTML = verNav(); $("qView").hidden = top === "sum";
+    $("qVer").innerHTML = verNav();
+    $("qView").hidden = top === "sum" || VER === "new";   // David 2026-12-04: in New input the A Standard / B Optimize cards at the top are the only switch (one Optimize, not two)
     if (VER === "new" && (view === "kv" || view === "wt")) { sel.grp = view; view = "ot"; }
     document.querySelectorAll('#qView button[data-view="kv"], #qView button[data-view="wt"]').forEach(b => { b.hidden = VER === "new"; });
     const ob = document.querySelector('#qView button[data-view="ot"]'); if (ob) ob.innerHTML = VER === "new" ? "Optimize<small>優化測試 · 所有有變化的方法</small>" : "Optimize · Other methods<small>優化測試 · 其他方法</small>";
     keyParams();
-    $("qBody").innerHTML = view === "chat" ? chat() : view === "flow" ? flow() : view === "sum" ? summary() :view === "ot" ? other() : view === "kv" || view === "wt" ? kv() : std();
+    $("qBody").innerHTML = view === "chat" ? chat() : view === "flow" ? flow() : view === "sum" ? summary() :view === "ot" ? (VER === "new" ? `<p class="kv-fine"><a href="optimize-report.html" style="color:var(--gold,#d8c779);font-weight:700">Research summary<small class="zhs">研究摘要</small> →</a></p>` : "") + other() : view === "kv" || view === "wt" ? kv() : std();
     wrapEn();
+    document.querySelectorAll(".pro-sw a[data-pro]").forEach(a => { const on = view !== "sum" && (a.dataset.pro === "std") === (view === "std"); a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     document.querySelectorAll("#qView button").forEach(b => { const on = b.dataset.view === view; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
     if (window.HoverFold) HoverFold.init(document);
   }
@@ -419,6 +421,7 @@
     const jp = e.target.closest("[data-jump]"); if (jp && D) { const k = jp.dataset.jump; top = "new"; VER = "new"; build();
       { const OG = OTG(), g = Object.keys(OG).find(x => OG[x][2].includes(k)); view = "ot"; if (g) sel.grp = g; }
       render(); const v = $("qVer"); if (v) v.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    const pro = e.target.closest(".pro-sw a[data-pro]"); if (pro && D && !(e.metaKey || e.ctrlKey || e.shiftKey)) { e.preventDefault(); view = pro.dataset.pro; top = VER; try { history.replaceState(null, "", "#" + view); } catch (err) { } render(); return; }
     const vb = e.target.closest("#qVer button"); if (vb && D) { top = vb.dataset.top; VER = top === "old" ? "old" : "new"; build(); render(); return; }
     const b = e.target.closest("#qView button"); if (b && D) { view = b.dataset.view; render(); return; }
     const s = e.target.closest("[data-qsel]"); if (s && D) { sel[s.dataset.qsel] = ["model", "grp", "fk"].includes(s.dataset.qsel) ? s.dataset.v : Number(s.dataset.v); render(); }
