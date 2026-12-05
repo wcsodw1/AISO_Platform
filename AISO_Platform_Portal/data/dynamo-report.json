@@ -218,16 +218,16 @@
    "en": "Worth it for us?",
    "zh": "對我們值得嗎",
    "status": "planned",
-   "mean_en": "Compare with our own baseline, under heavier use.",
-   "mean_zh": "在更忙的使用下，和我們自己的基準比。",
+   "mean_en": "Within vLLM only: is routing worth it under heavier, real use?",
+   "mean_zh": "只在 vLLM 內比：在更忙、更真實的使用下，分派值不值得？",
    "tone": "",
    "big": "—",
-   "big_en": "no number yet: not comparable with our llama.cpp baseline",
-   "big_zh": "還沒有數字：不能和我們的 llama.cpp 基準比",
+   "big_en": "no number yet: heavier use not tested",
+   "big_zh": "還沒有數字：更忙的使用還沒測",
    "label_en": "The price",
    "label_zh": "代價",
-   "sum_en": "Results here use another engine and model precision. Whether that engine joins our comparison is not decided.",
-   "sum_zh": "這裡的結果用的是另一套引擎和模型精度；要不要把它納入比較還沒決定。",
+   "sum_en": "Kept as a separate test: another engine and model precision, so it only compares taking turns with cache-aware routing.",
+   "sum_zh": "維持獨立測試：引擎和模型精度都不同，所以只比「輪流分派」和「看快取分派」。",
    "plan": {
     "cap": [
      "Still open",
@@ -246,18 +246,8 @@
     "rows": [
      [
       [
-       "Compare against our baseline",
-       "和我們的基準比"
-      ],
-      [
-       "Waiting for the engine decision",
-       "等引擎是否納入的決定"
-      ]
-     ],
-     [
-      [
-       "Heavier and mixed traffic",
-       "更忙、混合的流量"
+       "Is one card enough?",
+       "一張卡是不是就夠？"
       ],
       [
        "Not tested",
@@ -266,8 +256,18 @@
      ],
      [
       [
-       "Splitting reading and writing across cards",
-       "把讀輸入和產生輸出分到不同卡"
+       "Real documents instead of random words",
+       "用真實文件代替隨機字詞"
+      ],
+      [
+       "Not tested",
+       "未測"
+      ]
+     ],
+     [
+      [
+       "More requests at once, mixed traffic",
+       "更多請求同時、混合流量"
       ],
       [
        "Not tested",
