@@ -56,7 +56,7 @@
       if (s.matrix) {
         var m = s.matrix;
         mx = '<div class="rs-proof rs-mx"><table><thead><tr>' + m.cols_en.map(function (c, i) { return "<th>" + (c ? bi(c, m.cols_zh[i]) : "") + "</th>"; }).join("") + "</tr></thead><tbody>" +
-          m.rows.map(function (r) { return "<tr><td>" + bi(r[0], r[1]) + "</td>" + r.slice(2).map(function (v) { return '<td class="rs-gain">' + esc(v) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
+          m.rows.map(function (r) { return "<tr><td>" + bi(r[0], r[1]) + "</td>" + r.slice(2).map(function (v) { return (m.plain ? "<td>" : '<td class="rs-gain">') + esc(v) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
       }
       $("lmPh" + s.n).innerHTML = '<section class="rs-step s' + s.n + '"><h2><i>' + s.n + "</i><span>" + bi(s.en, s.zh) + "</span></h2>" +
         '<p class="rs-m"><b>Meaning<small class="zhs">意義</small></b>' + bi(s.mean_en, s.mean_zh) + "</p>" +
