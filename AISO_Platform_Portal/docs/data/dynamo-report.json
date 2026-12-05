@@ -1,0 +1,301 @@
+{
+ "updated": "2026-12-06",
+ "headline": {
+  "en": "Send it to the right card · Shorter first wait",
+  "zh": "送對顯卡・首字更快",
+  "items": [
+   [
+    "The problem: with two GPUs, requests are usually handed out in turns, so a card may reread a long text the other card has already read.",
+    "問題：兩張卡通常輪流接請求，一張卡可能把另一張讀過的長文件再讀一次。"
+   ],
+   [
+    "The idea: NVIDIA Dynamo checks which card already holds that text in memory, and sends the request there.",
+    "做法：NVIDIA Dynamo 先看哪張卡的記憶體裡已經有這段文字，就把請求送過去。"
+   ],
+   [
+    "What we saw: on our two cards the first word came 32% sooner on average with one request at a time, but no sooner with four. Is it still worth it in heavier, real use?",
+    "我們看到的：兩張卡上，一次一個請求時首字平均快 32%；四個同時就沒有變快。在更忙的實際使用下值不值得？"
+   ]
+  ]
+ },
+ "arch": {
+  "without_cap": [
+   "Cards take turns, so the same long text is <b>read twice</b>.",
+   "兩張卡輪流接，同一段長文件被讀兩次"
+  ],
+  "with_cap": [
+   "The request goes to the card that <b>already holds the text</b>.",
+   "請求送到記憶體裡已經有這段文字的卡"
+  ]
+ },
+ "statuses": {
+  "done": [
+   "Done",
+   "完成"
+  ],
+  "planned": [
+   "Planned",
+   "規劃中"
+  ]
+ },
+ "parts": [
+  {
+   "n": 1,
+   "en": "Can it run?",
+   "zh": "跑得起來嗎",
+   "status": "done",
+   "mean_en": "Start Dynamo on one of our cards and see that a long text can be reused.",
+   "mean_zh": "先在我們的一張卡上啟動 Dynamo，確認讀過的長文件能重用。",
+   "tone": "good",
+   "big": "−83%",
+   "big_en": "first wait when the same long text comes again, one card (record of 12/04)",
+   "big_zh": "同一段長文件再來一次時的首字等待，單卡（12/04 紀錄）",
+   "label_en": "The price",
+   "label_zh": "代價",
+   "sum_en": "Dynamo does not run our llama.cpp engine: it needs another engine (vLLM) and another model file.",
+   "sum_zh": "Dynamo 不支援我們用的 llama.cpp：要換另一套引擎（vLLM）和另一種模型檔。",
+   "tables": [
+    {
+     "cap": [
+      "One-card start test",
+      "單卡啟動測試"
+     ],
+     "head": [
+      [
+       "Item",
+       "項目"
+      ],
+      [
+       "Record",
+       "紀錄"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "Software",
+        "軟體"
+       ],
+       [
+        "ai-dynamo 1.7.1 + vLLM 0.29.0",
+        "ai-dynamo 1.7.1 + vLLM 0.29.0"
+       ]
+      ],
+      [
+       [
+        "Model",
+        "模型"
+       ],
+       [
+        "Llama 3.1 8B",
+        "Llama 3.1 8B"
+       ]
+      ],
+      [
+       [
+        "First wait, shared long text",
+        "首字等待（共用長前文）"
+       ],
+       [
+        "391 ms first, then 53–68 ms",
+        "第一次 391 ms，之後 53–68 ms"
+       ]
+      ],
+      [
+       [
+        "What it shows",
+        "這代表什麼"
+       ],
+       [
+        "One card reusing its own memory; routing is tested in Part 2",
+        "單卡重用自己的記憶；路由在 Part 2 測"
+       ]
+      ],
+      [
+       [
+        "Source",
+        "來源"
+       ],
+       [
+        "Test record; raw files not rechecked for this page",
+        "測試紀錄；本頁沒有重新核對原始檔"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "en": "Does routing help?",
+   "zh": "路由有沒有幫助",
+   "status": "done",
+   "mean_en": "Two cards, the same requests, two rules: take turns, or go where the text already is.",
+   "mean_zh": "兩張卡、同一批請求、兩種規則：輪流接，或送到已經有那段文字的卡。",
+   "tone": "good",
+   "calc": {
+    "conc": 1
+   },
+   "big_en": "average first wait, one request at a time",
+   "big_zh": "平均首字等待，一次一個請求",
+   "label_en": "The price",
+   "label_zh": "代價",
+   "sum_en": "No gain with four requests at once. With one at a time, in two of three rounds every request went to a single card, leaving the other idle.",
+   "sum_zh": "四個請求同時時沒有好處。一次一個時，三輪裡有兩輪全部送到同一張卡，另一張閒著。",
+   "tables": [
+    {
+     "cap": [
+      "What we tested",
+      "測了什麼"
+     ],
+     "head": [
+      [
+       "Step",
+       "步驟"
+      ],
+      [
+       "Detail",
+       "內容"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "Start",
+        "啟動"
+       ],
+       [
+        "Dynamo with one vLLM worker on each of two cards, Gemma 4 26B (BF16)",
+        "Dynamo，兩張卡各一個 vLLM，Gemma 4 26B（BF16）"
+       ]
+      ],
+      [
+       [
+        "Load",
+        "負載"
+       ],
+       [
+        "48 requests, 8 groups sharing a long opening text of about 3,000 words, 64 words out",
+        "48 個請求、8 組各自共用約 3,000 詞前文、輸出 64"
+       ]
+      ],
+      [
+       [
+        "Compare",
+        "對照"
+       ],
+       [
+        "Both sides ran on Dynamo; only the routing rule changed",
+        "兩邊都用 Dynamo，只換路由規則"
+       ]
+      ],
+      [
+       [
+        "Repeat",
+        "次數"
+       ],
+       [
+        "3 rounds, averaged",
+        "3 輪取平均"
+       ]
+      ],
+      [
+       [
+        "Setting needed",
+        "必要設定"
+       ],
+       [
+        "The workers must report their cache to Dynamo; this is off by default",
+        "要讓 vLLM 回報快取內容給 Dynamo，預設是關的"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "en": "Worth it for us?",
+   "zh": "對我們值得嗎",
+   "status": "planned",
+   "mean_en": "Compare with our own baseline, under heavier use.",
+   "mean_zh": "在更忙的使用下，和我們自己的基準比。",
+   "tone": "",
+   "big": "—",
+   "big_en": "no number yet: not comparable with our llama.cpp baseline",
+   "big_zh": "還沒有數字：不能和我們的 llama.cpp 基準比",
+   "label_en": "The price",
+   "label_zh": "代價",
+   "sum_en": "Results here use another engine and model precision. Whether that engine joins our comparison is not decided.",
+   "sum_zh": "這裡的結果用的是另一套引擎和模型精度；要不要把它納入比較還沒決定。",
+   "plan": {
+    "cap": [
+     "Still open",
+     "還沒回答的"
+    ],
+    "head": [
+     [
+      "Question",
+      "問題"
+     ],
+     [
+      "State",
+      "狀態"
+     ]
+    ],
+    "rows": [
+     [
+      [
+       "Compare against our baseline",
+       "和我們的基準比"
+      ],
+      [
+       "Waiting for the engine decision",
+       "等引擎是否納入的決定"
+      ]
+     ],
+     [
+      [
+       "Heavier and mixed traffic",
+       "更忙、混合的流量"
+      ],
+      [
+       "Not tested",
+       "未測"
+      ]
+     ],
+     [
+      [
+       "Splitting reading and writing across cards",
+       "把讀輸入和產生輸出分到不同卡"
+      ],
+      [
+       "Not tested",
+       "未測"
+      ]
+     ]
+    ]
+   }
+  }
+ ],
+ "result": {
+  "en": "What we measured on two cards",
+  "zh": "兩張卡實測結果",
+  "say_en": "One request at a time: the average first wait fell by about a third. Four at once: no clear difference.",
+  "say_zh": "一次一個請求：平均首字等待少了約三分之一。四個同時：看不出明顯差別。"
+ },
+ "note_en": "Measured 2026-12-05 on two RTX PRO 6000 cards, Gemma 4 26B BF16 on vLLM, 48 requests, 3 rounds. Not comparable with our llama.cpp Q4_K_M baseline.",
+ "note_zh": "2026-12-05 在兩張 RTX PRO 6000 上量測，vLLM、Gemma 4 26B BF16、48 個請求、3 輪。不可和 llama.cpp Q4_K_M 基準比。",
+ "links": [
+  [
+   "benchmark-result.html#dynamo",
+   "Full Dynamo test on Benchmark",
+   "到 Benchmark 看 Dynamo 完整測試"
+  ],
+  [
+   "https://github.com/ai-dynamo/dynamo",
+   "NVIDIA Dynamo project",
+   "NVIDIA Dynamo 專案"
+  ]
+ ]
+}
