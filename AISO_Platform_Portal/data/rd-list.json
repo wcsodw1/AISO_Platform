@@ -112,14 +112,14 @@
      "zh": "草稿權重與引擎備得齊嗎",
      "state": "run",
      "pct": 60,
-     "why": "論文與授權已讀、EAGLE3 對照數字已整理；PRO6000 已有 Qwen3.8-27B 主模型、EAGLE4 草稿（來源者未查證）與EAGLE-4 SGLang 映像，啟動指令未查證；沒找到 Gemma 草稿（估計值）",
+     "why": "主模型 Qwen3.8-27B、引擎 SGLang、GPU 2 或 3 已定；12/06 02:38 冒煙失敗（草稿權重連結沒掛進容器）；等授權是否接受",
      "session": "TPI-RD"
     },
     {
      "en": "Is it faster?",
      "zh": "單人加速有多少（對照 EAGLE3）",
      "state": "wait",
-     "why": "等主模型、引擎、GPU 決定",
+     "why": "等授權與冒煙通過",
      "session": "TPI pro6000"
     },
     {
@@ -131,8 +131,9 @@
    ],
    "now": {
     "kind": "decide",
-    "zh": "主模型、引擎、顯卡未定",
-    "as_of": "2026-12-06"
+    "zh": "授權要不要接受（非開源、商用有營收上限）",
+    "reply": "回在 TPI-Benchmark",
+    "as_of": "2026-12-06 03:10"
    }
   },
   {
@@ -142,10 +143,10 @@
    "href": "benchmark-result.html#gufo",
    "zh": "AISO1-Windows 測試",
    "owner": "David",
-   "status": "progress",
-   "desc": "AISO1-Windows 以 gufo（Loom）測 Gemma 4 26B；單一情境冒煙通過，完整矩陣未跑",
+   "status": "done",
+   "desc": "AISO1-Windows 上 gufo 對 llama.cpp（flash attention 開）：每秒輸出多 29%–128%；草稿模型不能判定",
    "added": "2026-12-04",
-   "done": null,
+   "done": "2026-12-06",
    "parts": [
     {
      "en": "Can it run?",
@@ -163,16 +164,11 @@
     {
      "en": "Full matrix",
      "zh": "1／2 人 × 4K／8K／16K",
-     "state": "wait",
+     "state": "done",
      "session": "TPI AISO1 Win/Ubu",
-     "why": "12/05 矩陣 48/54（失敗 6 格為有草稿 16K）。12/06 補跑 llama.cpp flash-attn on 對照 18/18：llama.cpp 先前異常變慢主要來自 flash-attn off；同條件下 gufo 無草稿每秒輸出仍高 29%–128%。結果還沒上頁"
+     "why": "矩陣與對照跑完並上頁；有草稿組幾乎沒猜中（6/18412），16K 全部失敗"
     }
-   ],
-   "now": {
-    "kind": "decide",
-    "zh": "對照補完：gufo 快 29%–128%，還沒上頁",
-    "as_of": "2026-12-06"
-   }
+   ]
   },
   {
    "category": "推論引擎與加速",
@@ -302,7 +298,7 @@
     },
     {
      "en": "What speed does it cost?",
-     "zh": "對照 llama.cpp 基準",
+     "zh": "限顯存速度與 llama.cpp 對照",
      "state": "run",
      "session": "TPI-RD",
      "pct": 60,
@@ -311,8 +307,8 @@
    ],
    "now": {
     "kind": "idle",
-    "zh": "限顯存速度量完；和 llama.cpp 對照未測",
-    "as_of": "2026-12-06"
+    "zh": "下一步：和 llama.cpp 對照（未開始）",
+    "as_of": "2026-12-06 03:10"
    },
    "href": "colibri-report.html"
   },
@@ -352,7 +348,12 @@
      "why": "12/06 決定加做比較（和 llama.cpp 基準分開列）；vLLM 加重測試進行中，SGLang 之後跑",
      "session": "TPI-Benchmark"
     }
-   ]
+   ],
+   "now": {
+    "kind": "run",
+    "zh": "vLLM 加重測試跑中，之後跑 SGLang",
+    "as_of": "2026-12-06 03:10"
+   }
   },
   {
    "category": "部署與服務管理",
@@ -574,5 +575,6 @@
    "owner": "David"
   }
  ],
- "weeks_from": "2026-11-09"
+ "weeks_from": "2026-11-09",
+ "status_as_of": "2026-12-06 03:10"
 }
