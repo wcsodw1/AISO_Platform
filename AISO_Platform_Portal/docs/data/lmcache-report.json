@@ -13,8 +13,8 @@
     "價值：GPT-OSS-20B 上第一個字快 72%，每秒多輸出 64%。"
    ],
    [
-    "Next: reuse even when the documents come in a different order (CacheBlend) — partly works: right answers and cache hits on a small model, not faster yet.",
-    "下一步：文件順序不同也能重用（CacheBlend）——部分可行：小模型答案正確、換順序有命中，但還沒變快。"
+    "Different document order (CacheBlend): tried on Gemma 4 26B and closed — a repeat is 2.8x faster, a new order reuses nothing yet.",
+    "文件換順序（CacheBlend）：用 Gemma 4 26B 試完收尾——原樣重送快 2.8 倍，換順序目前還是重用不到。"
    ]
   ]
  },
@@ -145,43 +145,77 @@
    "n": 3,
    "en": "Does a different order work?",
    "zh": "文件順序不同也能用嗎",
-   "status": "partial",
+   "status": "done",
    "mean_en": "RAG sends the same documents in a new order; CacheBlend aims to reuse them anyway.",
    "mean_zh": "RAG 常把同樣的文件換順序送來；CacheBlend 目標是這樣也能重用。",
-   "big": "Partly",
-   "big_en": "answers fixed · no speedup yet",
-   "big_zh": "答案已修正・還沒變快",
+   "big": "No",
+   "big_en": "a new order reuses nothing yet",
+   "big_zh": "文件換順序，目前重用不到",
    "tone": "bad",
-   "label_en": "Where it stands",
-   "label_zh": "目前狀態",
-   "sum_en": "CacheBlend now runs and gives right answers on Qwen3-0.6B, and reordered documents hit the cache. But it is not faster yet: on Llama-3.1-8B reordered documents did not hit, and a repeat was no faster than recomputing. GPT-OSS-20B cannot run it.",
-   "sum_zh": "CacheBlend 現在能跑，Qwen3-0.6B 的答案正確，換順序的文件也能命中快取。但還沒有變快：Llama-3.1-8B 換順序沒命中，重送也沒比重算快。GPT-OSS-20B 跑不了。",
+   "label_en": "Conclusion",
+   "label_zh": "結論",
+   "sum_en": "On Gemma 4 26B CacheBlend mode runs and answers are right. Sending the same prompt again is 2.8x faster to the first word, but the first time the documents come in a new order nothing is reused. Closed until the vLLM connector supports it.",
+   "sum_zh": "Gemma 4 26B 開 CacheBlend 模式能跑、答案正確。同一份提示再送一次，第一個字快 2.8 倍；但文件第一次換順序送來，完全沒重用。先收尾，等 vLLM 端接上再測。",
    "data": [
     [
-     "Crash fixed: patched the 4D KV copy in LMCache's layerwise connector (upstream issue #6021 is still open)",
-     "已修好當機：補上 LMCache layerwise connector 的 4D KV 複製（上游 issue #6021 尚未修）"
+     "Gemma 4 26B BF16, vLLM 0.31.0 + LMCache 0.5.6 server in blend mode, one RTX PRO6000, 12/06",
+     "Gemma 4 26B BF16，vLLM 0.31.0＋LMCache 0.5.6 server（blend 模式），一張 RTX PRO6000，12/06"
     ],
     [
-     "Reordering never hit because the default separator ' # # ' never matches on Qwen; ' ###' + newline matches. With upstream fixes #5584 and #5595, reordered documents hit 965 of 965 tokens",
-     "換順序沒命中，是因為預設分隔字串 ' # # ' 在 Qwen 上永遠對不到；改用 ' ###' 加換行就對得到。套用上游 #5584、#5595 後，換順序的文件命中 965 / 965 token"
+     "5 trials, 4 documents each, about 7.9K input tokens, one request at a time; right answer in 15 of 15 requests, with and without the cache",
+     "5 組、每組 4 份文件、輸入約 7.9K tokens、一次一個請求；有無快取各 15 個請求答案都正確"
     ],
     [
-     "Wrong answers came from LMCache 0.5.6 skipping the cache load under vLLM 0.31 (it saw an empty value and returned early). Removing that early return gives correct answers on Qwen3-0.6B, for the same prompt and a reordered one",
-     "答案會錯，是因為 LMCache 0.5.6 在 vLLM 0.31 下跳過了快取載入（看到空值就提前返回）。拿掉這個提前返回後，Qwen3-0.6B 同一份提示和換順序的答案都正確"
+     "Likely cause (read from the installed code, not confirmed by the authors): this vLLM connector never calls the blend lookup, so only an exact repeated beginning is reused",
+     "可能原因（讀安裝的程式推得，未向作者確認）：這版 vLLM 的連接器沒有呼叫 blend 的查找介面，所以只重用開頭完全相同的部分"
     ],
     [
-     "Speed: Qwen3-0.6B recompute 0.13 s vs cache 0.18 s; Llama-3.1-8B repeat 0.51 s vs 0.49 s. No gain at these sizes, and Llama reordering did not hit (separator tokenizes differently)",
-     "速度：Qwen3-0.6B 重算 0.13 秒、用快取 0.18 秒；Llama-3.1-8B 重送 0.51 秒、重算 0.49 秒。這個大小沒有加速，Llama 換順序也沒命中（分隔字串切法不同）"
+     "Earlier legacy mode on Qwen3-0.6B did hit on a new order after patches, but was not faster (0.18 s with cache vs 0.13 s recompute)",
+     "先前舊版模式在 Qwen3-0.6B 修補後換順序有命中，但沒變快（用快取 0.18 秒、重算 0.13 秒）"
     ],
     [
-     "GPT-OSS-20B cannot run CacheBlend here: its sliding-window layers make vLLM pick FlashInfer, which CacheBlend rejects",
-     "GPT-OSS-20B 在這裡跑不了 CacheBlend：它的滑動視窗層讓 vLLM 選用 FlashInfer，而 CacheBlend 不接受"
-    ],
-    [
-     "All tests ran on PRO6000 GPU 7; GPU 4 and 5 were not touched",
-     "所有測試都在 PRO6000 的 GPU 7 跑，沒有動 GPU 4、5"
+     "Not comparable with the llama.cpp baseline; single run",
+     "不能和 llama.cpp 基準比；只跑一輪"
     ]
-   ]
+   ],
+   "matrix": {
+    "plain": true,
+    "cols_en": [
+     "First word (median)",
+     "No cache",
+     "LMCache blend",
+     "Reused"
+    ],
+    "cols_zh": [
+     "第一個字（中位數）",
+     "沒快取",
+     "LMCache blend",
+     "重用比例"
+    ],
+    "rows": [
+     [
+      "First time",
+      "第一次送",
+      "0.37 s",
+      "0.39 s",
+      "0%"
+     ],
+     [
+      "New order, first time",
+      "換順序第一次",
+      "0.37 s",
+      "0.37 s",
+      "0%"
+     ],
+     [
+      "That order again",
+      "換完順序再送一次",
+      "0.37 s",
+      "0.14 s",
+      "98%"
+     ]
+    ]
+   }
   }
  ]
 }

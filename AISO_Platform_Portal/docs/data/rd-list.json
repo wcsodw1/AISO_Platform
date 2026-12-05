@@ -9,11 +9,11 @@
    "zh": "KV 快取重用",
    "priority": "P1",
    "owner": "David",
-   "status": "progress",
-   "desc": "Part 1 Smoke、Part 2 LMCache v.s aiDAPTIV（GPT-OSS-20B 96/96）已完成；Part 3 CacheBlend 部分完成：答案已修正，尚未加速",
+   "status": "done",
+   "desc": "Part 1 Smoke、Part 2 LMCache v.s aiDAPTIV（GPT-OSS-20B 96/96）、Part 3 CacheBlend（Gemma 4 26B）已收尾：原樣重送快 2.8 倍，換順序重用不到",
    "href": "lmcache-report.html",
    "added": "2026-10-29",
-   "done": null,
+   "done": "2026-12-06",
    "parts": [
     {
      "en": "Does it work?",
@@ -28,16 +28,10 @@
     {
      "en": "Different order? (CacheBlend)",
      "zh": "順序不同也能用嗎",
-     "state": "run",
-     "pct": 50,
-     "why": "CacheBlend 能跑、Qwen3-0.6B 答案正確且換順序有命中快取；還沒變快，Llama-3.1-8B 換順序未命中（估計值）"
+     "state": "done",
+     "why": "12/06 用 Gemma 4 26B 試完收尾：能跑、答案對、原樣重送首字 0.37→0.13 秒；換順序第一次重用 0%，目前不能用"
     }
-   ],
-   "now": {
-    "kind": "stuck",
-    "zh": "換順序命中了但沒變快",
-    "as_of": "2026-12-06"
-   }
+   ]
   },
   {
    "category": "推論引擎與加速",
