@@ -345,18 +345,13 @@
      "session": "TPI-Benchmark"
     },
     {
-     "en": "Heavier use (vLLM only)",
-     "zh": "更忙的使用（只在 vLLM 內）",
-     "state": "wait",
-     "why": "維持獨立測試、不併入 llama.cpp 基準比較；一張卡是否就夠、真實文件、更多並行都還沒測",
-     "session": "TPI pro6000"
+     "en": "Heavier use, vLLM / SGLang",
+     "zh": "加重測試與 vLLM／SGLang 比較",
+     "state": "run",
+     "why": "12/06 決定加做比較（和 llama.cpp 基準分開列）；vLLM 加重測試進行中，SGLang 之後跑",
+     "session": "TPI-Benchmark"
     }
-   ],
-   "now": {
-    "kind": "idle",
-    "zh": "維持獨立測試，下一輪還沒開跑",
-    "as_of": "2026-12-06"
-   }
+   ]
   },
   {
    "category": "部署與服務管理",
