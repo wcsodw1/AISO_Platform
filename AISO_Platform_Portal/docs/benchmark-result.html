@@ -38,7 +38,7 @@
         <div class="gs-notes" tabindex="0"><span>Notes<small class="zhs">備註</small></span><div class="gs-pop"><ul>
           <li>Same model file and prompts; llama.cpp b12887 (Vulkan), gufo 0.40.0<small class="zhs">同一模型檔與提示</small></li>
           <li>gufo run 12/05, llama.cpp with flash attention on run 12/06<small class="zhs">兩批不同天跑</small></li>
-          <li>From 12/06 the AISO1-Windows llama.cpp baseline uses flash attention on; it was rerun the same day with it on (36 of 36 passed); older baseline pages still show the numbers measured with it off<small class="zhs">12/06 起 AISO1-Windows 的 llama.cpp 基準改為開啟 flash attention；當天已開啟重跑（36/36 通過），舊基準頁仍是關閉時的數字</small></li>
+          <li>From 12/06 the AISO1-Windows llama.cpp baseline uses flash attention on; it was rerun the same day with it on (36 of 36 passed); the new output-1024 values are on the Gemma vs Inkling tab<small class="zhs">12/06 起 AISO1-Windows 的 llama.cpp 基準改為開啟 flash attention；當天已開啟重跑（36/36 通過），輸出 1024 的新數字在 Gemma vs Inkling 分頁</small></li>
           <li>Answer quality not tested<small class="zhs">未評回答品質</small></li>
         </ul></div></div>
         <header><h2>gufo vs llama.cpp<span class="zh">完整測試</span></h2></header>
@@ -111,13 +111,20 @@
       </section>
     </div>
     <div id="brModels" hidden>
-      <h3 class="mc-h">Gemma 4 26B A4B vs Inkling 2 Mini<small>AISO1-Windows · llama.cpp · Q4_K_M · flash attention off（量測時關閉；12/06 起新基準為開啟，未重跑）</small></h3>
+      <h3 class="mc-h">Gemma 4 26B A4B vs Inkling 2 Mini<small>AISO1-Windows · llama.cpp · Q4_K_M · 輸出 1024 新基準為 flash attention on；下方輸出 256 舊結果為 off、未重跑</small></h3>
       <section class="report-section st-std" id="purposeBox" aria-label="Purpose">
         <header><h2>Purpose<span class="zh">測試目的</span></h2></header>
         <ol class="mx-items"><li><i>1</i><span>Speed and users<small class="zhs">效率：速度與人數</small></span></li><li><i>2</i><span>Code correctness<small class="zhs">能力：程式正確率</small></span></li></ol>
       </section>
+      <section class="report-section st-std" id="faOn" aria-label="Output 1024, flash attention on">
+        <header><h2>Output 1024 · flash attention on<span class="zh">新基準（12/06）</span></h2></header>
+        <p class="dy-say" style="color:#f3efe5;font-size:24px">Gemma answered sooner and wrote faster in all 6 settings<small class="zhs">6 個情境 Gemma 的首字都較快、合計速度都較高</small></p>
+        <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:20px;text-align:left"><thead><tr style="border-bottom:1px solid rgba(244,239,228,.28)"><th>Model<small class="zhs">模型</small></th><th>4K input<small class="zhs">輸入</small></th><th>8K input<small class="zhs">輸入</small></th><th>16K input<small class="zhs">輸入</small></th></tr></thead><tbody><tr><td>Gemma 4 26B A4B<small class="zhs" style="display:block;margin:2px 0 0">1 at once · 同時 1 個</small></td><td><b>3.0 s</b><small class="zhs" style="display:block;margin:2px 0 0">22 ms · 40.4 tok/s</small></td><td><b>7.4 s</b><small class="zhs" style="display:block;margin:2px 0 0">23 ms · 32.7 tok/s</small></td><td><b>22.5 s</b><small class="zhs" style="display:block;margin:2px 0 0">25 ms · 21.2 tok/s</small></td></tr><tr><td>Gemma 4 26B A4B<small class="zhs" style="display:block;margin:2px 0 0">2 at once · 同時 2 個</small></td><td><b>5.4 s</b><small class="zhs" style="display:block;margin:2px 0 0">29 ms · 57.9 tok/s</small></td><td><b>12.5 s</b><small class="zhs" style="display:block;margin:2px 0 0">33 ms · 44.5 tok/s</small></td><td><b>39.3 s</b><small class="zhs" style="display:block;margin:2px 0 0">46 ms · 23.6 tok/s</small></td></tr><tr><td>Inkling 2 Mini<small class="zhs" style="display:block;margin:2px 0 0">1 at once · 同時 1 個</small></td><td><b>6.4 s</b><small class="zhs" style="display:block;margin:2px 0 0">27 ms · 30.3 tok/s</small></td><td><b>12.7 s</b><small class="zhs" style="display:block;margin:2px 0 0">28 ms · 24.7 tok/s</small></td><td><b>27.3 s</b><small class="zhs" style="display:block;margin:2px 0 0">30 ms · 17.8 tok/s</small></td></tr><tr><td>Inkling 2 Mini<small class="zhs" style="display:block;margin:2px 0 0">2 at once · 同時 2 個</small></td><td><b>11.6 s</b><small class="zhs" style="display:block;margin:2px 0 0">39 ms · 39.6 tok/s</small></td><td><b>21.6 s</b><small class="zhs" style="display:block;margin:2px 0 0">44 ms · 30.4 tok/s</small></td><td><b>44.9 s</b><small class="zhs" style="display:block;margin:2px 0 0">54 ms · 20.3 tok/s</small></td></tr></tbody></table></div>
+        <p style="font-size:18px;margin:10px 0 0">Big: first-word wait · Small: gap per word, total speed<small class="zhs">大字：首字等待；小字：每字間隔、合計速度。3 次平均、36/36 通過；llama.cpp b12887（Vulkan）、Q4_K_M、KV f16。下方輸出 256 的舊結果是 flash attention 關閉時量的，不能放在一起比。</small></p>
+        <p style="font-size:18px;margin:8px 0 0"><a href="data/benchmark-aiso1win/matrix1024_20261206_faon.json" download style="color:#d4bb6a">Download .JSON</a></p>
+      </section>
       <section class="report-section st-std" id="effSec" aria-label="Efficiency">
-        <header><h2>Efficiency<span class="zh">效率</span></h2></header>
+        <header><h2>Efficiency · output 256, flash attention off<span class="zh">效率（舊條件）</span></h2></header>
         <div id="effCharts"></div>
       </section>
       <section class="report-section st-std" id="capCmp" aria-label="Capability"></section>
