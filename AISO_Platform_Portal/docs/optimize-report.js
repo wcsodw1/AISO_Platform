@@ -103,7 +103,7 @@
         '<p class="rs-big t-' + s.tone + '">' + esc(u.big) + "<span>" + bi(fill(s.big_en, c), fill(s.big_zh, c)) + "</span></p>" +
         '<p class="rs-sum"><b>' + bi(s.label_en, s.label_zh) + "</b>" + bi(fill(s.sum_en, c), fill(s.sum_zh, c)) + "</p>" +
         '<em class="p2-st ' + esc(s.status) + '">' + bi(t[0], t[1]) + "</em>" +
-        '<div class="lm-fold"><a class="lm-rep" href="stress-test-pro6000-q4km.html#ot">' + bi("Full results: PRO6000 New Benchmark", "完整結果：PRO6000 New Benchmark") + ' <span aria-hidden="true">→</span></a></div>' +
+        '<div class="lm-fold"><a class="lm-rep" href="stress-test-pro6000-q4km.html#' + (s.n === 1 ? "sum" : "ot-combo") + '">' + bi(s.n === 1 ? "Full test on Benchmark: every method vs plain" : "Full test on Benchmark: the stacked combinations", s.n === 1 ? "到 Benchmark 看完整測試：每個方法對照原本" : "到 Benchmark 看完整測試：疊加組合") + ' <span aria-hidden="true">→</span></a></div>' +
         '<button type="button" class="rs-tg">Data<small class="zhs">數據</small></button><div class="rs-data" hidden>' + mx + "</div></section>";
       $("lrTab" + s.n + "n").innerHTML = bi(t[0], t[1]);
     });
