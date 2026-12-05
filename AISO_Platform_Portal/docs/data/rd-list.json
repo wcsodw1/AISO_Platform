@@ -84,13 +84,37 @@
    "task": "SGLang",
    "priority": "P1",
    "owner": "David",
-   "status": "todo",
+   "status": "done",
    "desc": "透過快取重用、批次處理等方式，提升大模型推論效能",
    "added": "2026-11-13",
-   "done": null,
+   "done": "2026-12-06",
    "days": 5,
    "start": "2026-11-12",
-   "end": "2026-11-18"
+   "end": "2026-11-18",
+   "href": "sglang-report.html",
+   "parts": [
+    {
+     "en": "Can it run?",
+     "zh": "跑得起來嗎",
+     "state": "done",
+     "why": "一張 PRO6000 跑得起 Gemma 4 26B BF16（開發版映像）",
+     "session": "TPI-Benchmark"
+    },
+    {
+     "en": "Does reuse help?",
+     "zh": "重用有幫助嗎",
+     "state": "done",
+     "why": "共用開頭時首字等待少 50–69%",
+     "session": "TPI-Benchmark"
+    },
+    {
+     "en": "Faster than vLLM?",
+     "zh": "比 vLLM 快嗎",
+     "state": "done",
+     "why": "合計輸出差 6% 以內，首字較晚；沒有比 vLLM 快。不可與 llama.cpp 基準比",
+     "session": "TPI-Benchmark"
+    }
+   ]
   },
   {
    "category": "推論引擎與加速",
@@ -755,5 +779,5 @@
   }
  ],
  "weeks_from": "2026-11-09",
- "status_as_of": "2026-12-06 03:51"
+ "status_as_of": "2026-12-06 03:53"
 }
