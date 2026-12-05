@@ -176,13 +176,40 @@
    "task": "Project Maya",
    "priority": "P1",
    "owner": "David",
-   "status": "todo",
+   "status": "progress",
    "desc": "地端大型模型推論引擎，提供管理介面與相容 API",
    "added": "2026-11-13",
    "done": null,
    "days": 4,
    "start": "2026-12-07",
-   "end": "2026-12-10"
+   "end": "2026-12-10",
+   "parts": [
+    {
+     "en": "Can we use it?",
+     "zh": "可行性：來源、機器、下載、授權",
+     "state": "done",
+     "why": "官方 mw00/project-maya（MIT，v1.2.0 12/05）。大型 MoE 引擎，自帶網頁與 OpenAI 相容 API。PRO6000 顯卡與系統符合，需從原始碼編譯（CUDA 工具鏈未在主機上確認）。支援清單沒有 Qwen3.6；可用 Inkling 2 Mini UD-Q4_K_XL 17.6 GB（Apache 2.0）。Qwen4 引擎另有署名授權，先不用",
+     "session": "TPI-RD"
+    },
+    {
+     "en": "Does it start on one machine?",
+     "zh": "單機啟動得了嗎",
+     "state": "run",
+     "why": "已同意下載；模型下載完、引擎容器編譯中，還沒冒煙",
+     "pct": 20
+    },
+    {
+     "en": "Is it better than llama.cpp?",
+     "zh": "和 llama.cpp 比如何",
+     "state": "wait",
+     "why": "同檔同題比速度與顯存"
+    }
+   ],
+   "now": {
+    "kind": "run",
+    "zh": "已同意下載；模型下載完、引擎容器編譯中，還沒冒煙",
+    "as_of": "2026-12-06 03:51"
+   }
   },
   {
    "category": "推論引擎與加速",
@@ -190,13 +217,40 @@
    "task": "TensorFold",
    "priority": "P1",
    "owner": "David",
-   "status": "todo",
+   "status": "progress",
    "desc": "跨平台推論引擎，直接使用 GPU 核心執行模型，減少環境依賴",
    "added": "2026-11-13",
    "done": null,
    "days": 5,
    "start": "2026-12-14",
-   "end": "2026-12-18"
+   "end": "2026-12-18",
+   "parts": [
+    {
+     "en": "Can we use it?",
+     "zh": "可行性：來源、機器、下載、授權",
+     "state": "done",
+     "why": "ashhart/TensorFold（Apache 2.0，v1.3.10 12/05；網路上同名複本很多）。有現成 Linux 執行檔 82 MB，需 NVIDIA 驅動 R580 以上，PRO6000 為 580，符合。可用 Qwen3.6-35B-A3B MLX 4-bit 20.9 GB（Apache 2.0），我們已有同模型的 GGUF 可對照（量化格式不同）。在 RTX PRO 6000 跑這個模型未查證",
+     "session": "TPI-RD"
+    },
+    {
+     "en": "Does it start on one machine?",
+     "zh": "單機啟動得了嗎",
+     "state": "run",
+     "why": "已同意下載；執行檔已驗碼、模型下載中，還沒冒煙",
+     "pct": 20
+    },
+    {
+     "en": "Is it better than llama.cpp?",
+     "zh": "和 llama.cpp 比如何",
+     "state": "wait",
+     "why": "同模型比速度；量化格式不同要標明"
+    }
+   ],
+   "now": {
+    "kind": "run",
+    "zh": "已同意下載；執行檔已驗碼、模型下載中，還沒冒煙",
+    "as_of": "2026-12-06 03:51"
+   }
   },
   {
    "category": "推論引擎與加速",
@@ -204,13 +258,39 @@
    "task": "Kyojin",
    "priority": "P1",
    "owner": "David",
-   "status": "todo",
+   "status": "progress",
    "desc": "基於 ExLlamaV3，目標是在桌機執行大型量化模型",
    "added": "2026-11-13",
    "done": null,
    "days": 4,
    "start": "2026-12-21",
-   "end": "2026-12-24"
+   "end": "2026-12-24",
+   "parts": [
+    {
+     "en": "Can we use it?",
+     "zh": "可行性：來源、機器、下載、授權",
+     "state": "done",
+     "why": "Yamz-Labs/kyojin（MIT，v1.9.3 11/21），基於 ExLlamaV3。主打一台 128 GB Strix Halo（Linux、ROCm 7）；我們的 AISO1（Ubuntu）目前連不上。NVIDIA 路徑只在 RTX 3090 測過；最小模型 Flint-40B EXL3 17.9 GB（Apache 2.0），另需編譯與 PyTorch",
+     "session": "TPI-RD"
+    },
+    {
+     "en": "Does it start on one machine?",
+     "zh": "單機啟動得了嗎",
+     "state": "wait",
+     "why": "PRO6000 可試但未查證"
+    },
+    {
+     "en": "Is it better than llama.cpp?",
+     "zh": "和 llama.cpp 比如何",
+     "state": "wait",
+     "why": "需同模型 GGUF 對照，尚未確認有"
+    }
+   ],
+   "now": {
+    "kind": "idle",
+    "zh": "建議後做；主要價值在 128 GB Strix Halo Linux",
+    "as_of": "2026-12-06 03:40"
+   }
   },
   {
    "category": "記憶體與 MoE 優化",
@@ -218,13 +298,39 @@
    "task": "FlexGen",
    "priority": "P1",
    "owner": "David",
-   "status": "todo",
+   "status": "progress",
    "desc": "搭配 GPU、CPU 記憶體與磁碟執行大模型，偏重批次吞吐量",
    "added": "2026-11-13",
    "done": null,
    "days": 5,
    "start": "2026-11-23",
-   "end": "2026-11-27"
+   "end": "2026-11-27",
+   "parts": [
+    {
+     "en": "Can we use it?",
+     "zh": "可行性：來源、機器、下載、授權",
+     "state": "done",
+     "why": "FMInference/FlexLLMGen（Apache 2.0），官方已封存，最後更新 2024-10。範例只有 OPT 系列（opt-6.7b 13.3 GB，模型授權為 OPT 自有條款）；和新顯卡的相容性未查證",
+     "session": "TPI-RD"
+    },
+    {
+     "en": "Does it start on one machine?",
+     "zh": "單機啟動得了嗎",
+     "state": "wait",
+     "why": "若要做需下載 13.3 GB 以上"
+    },
+    {
+     "en": "Is it better than llama.cpp?",
+     "zh": "和 llama.cpp 比如何",
+     "state": "wait",
+     "why": "只適合大批次離線場景"
+    }
+   ],
+   "now": {
+    "kind": "idle",
+    "zh": "建議不做；官方已封存",
+    "as_of": "2026-12-06 03:40"
+   }
   },
   {
    "category": "記憶體與 MoE 優化",
@@ -232,13 +338,39 @@
    "task": "fMoE（候選版本）",
    "priority": "P1",
    "owner": "David",
-   "status": "todo",
+   "status": "progress",
    "desc": "細粒度管理與卸載 MoE 專家權重，降低顯存需求",
    "added": "2026-11-13",
    "done": null,
    "days": 5,
    "start": "2026-11-30",
-   "end": "2026-12-04"
+   "end": "2026-12-04",
+   "parts": [
+    {
+     "en": "Can we use it?",
+     "zh": "可行性：來源、機器、下載、授權",
+     "state": "done",
+     "why": "找到 IntelliSys-Lab/FineMoE-EuroSys26（Apache 2.0），自述是同一篇論文的示範實作，是否完整版未查證。示範模型 Qwen3.5-35B-A3B 71.9 GB，另用 lmsys-chat-1m 資料集樣本（需另外同意條款）。要求主記憶體 192 GB、磁碟 160 GB，PRO6000 符合",
+     "session": "TPI-RD"
+    },
+    {
+     "en": "Does it start on one machine?",
+     "zh": "單機啟動得了嗎",
+     "state": "wait",
+     "why": "要下載 71.9 GB 模型與資料集"
+    },
+    {
+     "en": "Is it better than llama.cpp?",
+     "zh": "和 llama.cpp 比如何",
+     "state": "wait",
+     "why": "框架建在 HuggingFace 上，和 llama.cpp 條件不同"
+    }
+   ],
+   "now": {
+    "kind": "idle",
+    "zh": "建議後做；示範版、下載大",
+    "as_of": "2026-12-06 03:40"
+   }
   },
   {
    "category": "記憶體與 MoE 優化",
@@ -246,13 +378,39 @@
    "task": "FlashMoE（候選版本）",
    "priority": "P1",
    "owner": "David",
-   "status": "todo",
+   "status": "progress",
    "desc": "融合 MoE 專家計算與多 GPU 通訊，降低執行開銷",
    "added": "2026-11-13",
    "done": null,
    "days": 5,
    "start": "2026-11-30",
-   "end": "2026-12-04"
+   "end": "2026-12-04",
+   "parts": [
+    {
+     "en": "Can we use it?",
+     "zh": "可行性：來源、機器、下載、授權",
+     "state": "done",
+     "why": "osayamenja/FlashMoE（BSD-3，NeurIPS 2025，v0.1.2）。是把專家運算和多卡通訊合在一起的元件，不是可直接服務模型的引擎；範例用合成輸入。需 NVSHMEM 與 cuBLASDx（NVIDIA 下載條款，大小未查證）和至少 2 張可互傳的卡；PRO6000 的 P2P 讀取顯示 OK",
+     "session": "TPI-RD"
+    },
+    {
+     "en": "Does it start on one machine?",
+     "zh": "單機啟動得了嗎",
+     "state": "wait",
+     "why": "要下載兩個 NVIDIA 函式庫"
+    },
+    {
+     "en": "Is it better than llama.cpp?",
+     "zh": "和 llama.cpp 比如何",
+     "state": "wait",
+     "why": "只能比元件速度，不是整套服務"
+    }
+   ],
+   "now": {
+    "kind": "idle",
+    "zh": "建議後做；是多卡運算元件、不是推論服務",
+    "as_of": "2026-12-06 03:40"
+   }
   },
   {
    "category": "記憶體與 MoE 優化",
@@ -301,14 +459,14 @@
      "zh": "限顯存速度與 llama.cpp 對照",
      "state": "run",
      "session": "TPI-RD",
-     "pct": 80,
-     "why": "12/06 GPU 3（Qwen3.6-35B-A3B Q4_K_M，3 次短提問、輸出 512）：Colibri 不限／約 17 GiB／約 9 GiB 為 215／142／99 tok/s，llama.cpp 相近顯存為 186／97／77。放不下的大模型、長輸入、多人未測"
+     "pct": 90,
+     "why": "12/06 GPU 3 長輸入＋多人（4K/8K/16K、1/2/4 人、各 3 次）：每秒輸出 Colibri 全部高於 llama.cpp，模型放顯卡時多 26%–38%，限顯存時多 136%–462%；長輸入是隨機詞彙，可能對 Colibri 有利。放不下顯卡的大模型、回答品質未測"
     }
    ],
    "now": {
     "kind": "idle",
-    "zh": "llama.cpp 對照完成；放不下的大模型、長輸入未測",
-    "as_of": "2026-12-06 03:20"
+    "zh": "長輸入與多人已測完；剩放不下顯卡的大模型",
+    "as_of": "2026-12-06 03:50"
    },
    "href": "colibri-report.html"
   },
@@ -510,14 +668,40 @@
    "task": "AMD ROCm / AI 軟體",
    "priority": "P1",
    "owner": "David",
-   "status": "todo",
+   "status": "progress",
    "desc": "AMD GPU 的 AI 軟體平台，驗證模型部署、硬體相容性及推論效能",
    "added": "2026-11-13",
    "done": null,
    "days": 6,
    "start": "2026-11-23",
    "end": "2026-11-30",
-   "deliverable": "產出 share"
+   "deliverable": "產出 share",
+   "parts": [
+    {
+     "en": "Can we use it?",
+     "zh": "可行性：來源、機器、下載、授權",
+     "state": "done",
+     "why": "AISO1-Windows（Radeon 8060S）現在用 Vulkan。llama.cpp 同一版 b12887 有 Windows ROCm 版 298 MB（MIT），模型沿用現有檔案，可直接比 ROCm 和 Vulkan。Windows 上的驅動需求未查證；AISO1（Ubuntu）目前連不上",
+     "session": "TPI-RD"
+    },
+    {
+     "en": "Does it start on one machine?",
+     "zh": "單機啟動得了嗎",
+     "state": "wait",
+     "why": "已同意下載；等 AISO1-Windows 重跑完再下載，避免干擾量測"
+    },
+    {
+     "en": "Is it better than llama.cpp?",
+     "zh": "和 llama.cpp 比如何",
+     "state": "wait",
+     "why": "同模型、同參數，只換後端"
+    }
+   ],
+   "now": {
+    "kind": "idle",
+    "zh": "已同意下載；等 AISO1-Windows 重跑完再下載，避免干擾量測",
+    "as_of": "2026-12-06 03:51"
+   }
   },
   {
    "category": "內部專案開發",
@@ -571,5 +755,5 @@
   }
  ],
  "weeks_from": "2026-11-09",
- "status_as_of": "2026-12-06 03:20"
+ "status_as_of": "2026-12-06 03:51"
 }
