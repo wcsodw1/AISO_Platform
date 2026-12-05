@@ -194,8 +194,9 @@
     {
      "en": "Does it start on one machine?",
      "zh": "單機啟動得了嗎",
-     "state": "wait",
-     "why": "要下載原始碼與模型 17.6 GB（unsloth/Inkling-2-Mini-GGUF）"
+     "state": "run",
+     "why": "已同意下載；模型下載完、引擎容器編譯中，還沒冒煙",
+     "pct": 20
     },
     {
      "en": "Is it better than llama.cpp?",
@@ -205,10 +206,9 @@
     }
    ],
    "now": {
-    "kind": "decide",
-    "zh": "可做；等同意下載約 17.6 GB",
-    "as_of": "2026-12-06 03:40",
-    "reply": "回在 TPI-RD"
+    "kind": "run",
+    "zh": "已同意下載；模型下載完、引擎容器編譯中，還沒冒煙",
+    "as_of": "2026-12-06 03:51"
    }
   },
   {
@@ -235,8 +235,9 @@
     {
      "en": "Does it start on one machine?",
      "zh": "單機啟動得了嗎",
-     "state": "wait",
-     "why": "要下載執行檔 82 MB 與模型 20.9 GB"
+     "state": "run",
+     "why": "已同意下載；執行檔已驗碼、模型下載中，還沒冒煙",
+     "pct": 20
     },
     {
      "en": "Is it better than llama.cpp?",
@@ -246,10 +247,9 @@
     }
    ],
    "now": {
-    "kind": "decide",
-    "zh": "可做；等同意下載約 21 GB",
-    "as_of": "2026-12-06 03:40",
-    "reply": "回在 TPI-RD"
+    "kind": "run",
+    "zh": "已同意下載；執行檔已驗碼、模型下載中，還沒冒煙",
+    "as_of": "2026-12-06 03:51"
    }
   },
   {
@@ -693,7 +693,7 @@
      "en": "Does it start on one machine?",
      "zh": "單機啟動得了嗎",
      "state": "wait",
-     "why": "要下載 298 MB"
+     "why": "已同意下載；等 AISO1-Windows 重跑完再下載，避免干擾量測"
     },
     {
      "en": "Is it better than llama.cpp?",
@@ -703,10 +703,9 @@
     }
    ],
    "now": {
-    "kind": "decide",
-    "zh": "可做；等同意下載約 300 MB",
-    "as_of": "2026-12-06 03:40",
-    "reply": "回在 TPI-RD"
+    "kind": "idle",
+    "zh": "已同意下載；等 AISO1-Windows 重跑完再下載，避免干擾量測",
+    "as_of": "2026-12-06 03:51"
    }
   },
   {
@@ -761,5 +760,5 @@
   }
  ],
  "weeks_from": "2026-11-09",
- "status_as_of": "2026-12-06 03:50"
+ "status_as_of": "2026-12-06 03:51"
 }
