@@ -32,7 +32,12 @@
      "pct": 50,
      "why": "CacheBlend 能跑、Qwen3-0.6B 答案正確且換順序有命中快取；還沒變快，Llama-3.1-8B 換順序未命中（估計值）"
     }
-   ]
+   ],
+   "now": {
+    "kind": "stuck",
+    "zh": "換順序命中了但沒變快",
+    "as_of": "2026-12-06"
+   }
   },
   {
    "category": "推論引擎與加速",
@@ -64,7 +69,12 @@
      "pct": 80,
      "why": "報告列出的 10 組微調設定、80 格已量完；報告仍標進行中，結論未收尾（估計值）"
     }
-   ]
+   ],
+   "now": {
+    "kind": "wrap",
+    "zh": "量完了，結論還沒收尾",
+    "as_of": "2026-12-06"
+   }
   },
   {
    "category": "模型驗測",
@@ -130,7 +140,12 @@
      "state": "wait",
      "session": "TPI pro6000"
     }
-   ]
+   ],
+   "now": {
+    "kind": "decide",
+    "zh": "主模型、引擎、顯卡未定",
+    "as_of": "2026-12-06"
+   }
   },
   {
    "category": "推論引擎與加速",
@@ -161,9 +176,15 @@
      "en": "Full matrix",
      "zh": "1／2 人 × 4K／8K／16K",
      "state": "wait",
-     "session": "TPI AISO1 Win/Ubu"
+     "session": "TPI AISO1 Win/Ubu",
+     "why": "12/05 矩陣跑完 48/54，失敗 6 格為有草稿 16K；結果還沒上頁"
     }
-   ]
+   ],
+   "now": {
+    "kind": "decide",
+    "zh": "完整矩陣跑完，還沒上頁",
+    "as_of": "2026-12-06"
+   }
   },
   {
    "category": "推論引擎與加速",
@@ -297,7 +318,12 @@
      "state": "wait",
      "session": "TPI pro6000"
     }
-   ]
+   ],
+   "now": {
+    "kind": "idle",
+    "zh": "速度對照還沒開跑",
+    "as_of": "2026-12-06"
+   }
   },
   {
    "category": "部署與服務管理",
@@ -335,7 +361,12 @@
      "why": "Gemma 4 26B BF16 權重已在 PRO6000，不需下載；等是否納入 vLLM",
      "session": "TPI pro6000"
     }
-   ]
+   ],
+   "now": {
+    "kind": "decide",
+    "zh": "同基準比較要不要納入 vLLM",
+    "as_of": "2026-12-06"
+   }
   },
   {
    "category": "部署與服務管理",
