@@ -271,6 +271,7 @@
  "note_en": "Measured 2026-11-30 on one RTX PRO 6000 card with Gemma 4, 3 runs each. That card was later noted for a memory fault; the effect is not checked.",
  "note_zh": "2026-11-30 在一張 RTX PRO 6000 上用 Gemma 4 量測，每項 3 次。這張卡之後有記憶體故障紀錄，是否影響尚未查證。",
  "links": [
+    ["stress-test-pro6000-q4km.html#ot-draft", "Full EAGLE3 test on Benchmark", "到 Benchmark 看 EAGLE3 完整測試"],
   [
    "https://github.com/eagle-hq/EAGLE-4",
    "Read the EAGLE-4 paper",
