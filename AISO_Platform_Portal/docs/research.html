@@ -91,7 +91,7 @@
    if(p.length!==3)return '<span class="rd-pg" aria-hidden="true"></span>';
    var v=function(q){return q.state==="done"?100:q.state==="run"?(+q.pct||0):0},pct=Math.round(p.reduce(function(a,q){return a+v(q)},0)/3);
    return '<span class="rd-pg"><span class="bar" aria-hidden="true">'+p.map(function(q){return '<i class="'+esc(q.state)+'"><b style="width:'+v(q)+'%"></b></i>'}).join("")+'</span>'+pct+'%</span>'}
-  var PS={done:["Done","完成"],run:["Running","進行中"],wait:["Not started","未開始"]};
+  var PS={done:["Done","完成"],run:["Partly done","做到一半"],wait:["Not started","未開始"]};
   function popOf(x){var p=x.parts||[];if(!p.length)return "";
    return '<span class="rd-pop">'+p.map(function(q,i){var s=PS[q.state]||PS.wait;return '<span class="pt '+esc(q.state)+'"><b>Part '+(i+1)+' · '+esc(q.en)+'<small class="zhs">'+esc(q.zh)+'</small></b><em>'+s[0]+' '+s[1]+(q.state==="run"&&q.pct!=null?" "+esc(q.pct)+"%":"")+'</em>'+(q.why&&q.state!=="done"?'<span>'+esc(q.why)+'</span>':'')+'</span>'}).join("")+'</span>'}
   var NW={stuck:["Stuck","卡住"],decide:["Your call","待你決定"],wrap:["Wrapping up","待收尾"],idle:["Not running","沒在跑"]};
