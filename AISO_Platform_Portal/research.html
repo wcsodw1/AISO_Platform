@@ -40,6 +40,15 @@
 .rd-pg{width:210px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:800;color:var(--ivory,#f3efe5);font-variant-numeric:tabular-nums}
 .rd-pg .bar{display:inline-flex;gap:3px}.rd-pg .bar i{position:relative;width:34px;height:10px;border-radius:3px;background:rgba(244,239,228,.1);overflow:hidden}
 .rd-pg .bar i b{position:absolute;inset:0 auto 0 0;background:#6fdc9a}.rd-pg .bar i.run{background:repeating-linear-gradient(135deg,rgba(224,160,64,.35) 0 4px,rgba(224,160,64,.12) 4px 8px)}.rd-pg .bar i.run b{background:#e0a040}
+/* David 2026-12-06: hover a row to see its three Parts (replaces the slow native tooltip) */
+.rd-sch{position:relative}.rd-sch:hover,.rd-sch:focus-visible,.rd-sch:focus-within{z-index:6}
+.rd-pop{position:absolute;left:50%;top:calc(100% - 6px);transform:translateX(-50%);width:min(660px,94%);display:none;text-align:left;white-space:normal;background:#10141b;border:1px solid rgba(216,199,121,.6);padding:10px 14px;box-shadow:0 22px 50px rgba(0,0,0,.65)}
+.rd-sch:hover>.rd-pop,.rd-sch:focus-visible>.rd-pop,.rd-sch:focus-within>.rd-pop{display:block}
+.rd-pop .pt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:8px 12px;margin:4px 0;border-left:4px solid var(--st);--st:#8b93a3}
+.rd-pop .pt.done{--st:#3ddc84}.rd-pop .pt.run{--st:#f2b441}
+.rd-pop .pt b{font-size:18px;color:#f3efe5}.rd-pop .pt em{font-style:normal;font-size:16px;font-weight:700;color:var(--st)}
+.rd-pop .pt span{grid-column:1/-1;font-size:16px;font-weight:500;line-height:1.5;color:#b9c0cc}
+@media(max-width:640px){.rd-pop{left:0;right:0;width:auto;transform:none}}
 </style>
 </head>
 <body>
@@ -77,12 +86,13 @@
    if(p.length!==3)return '<span class="rd-pg" aria-hidden="true"></span>';
    var v=function(q){return q.state==="done"?100:q.state==="run"?(+q.pct||0):0},pct=Math.round(p.reduce(function(a,q){return a+v(q)},0)/3);
    return '<span class="rd-pg"><span class="bar" aria-hidden="true">'+p.map(function(q){return '<i class="'+esc(q.state)+'"><b style="width:'+v(q)+'%"></b></i>'}).join("")+'</span>'+pct+'%</span>'}
-  function tipOf(x){var p=x.parts||[],S={done:"Done 完成",run:"Running 進行中",wait:"Not started 未開始"};
-   return (x.desc||"")+(p.length?"\n"+p.map(function(q,i){return "Part "+(i+1)+" "+q.en+" "+q.zh+"："+(S[q.state]||q.state)+(q.state==="run"&&q.pct!=null?" "+q.pct+"%":"")+(q.why?"（"+q.why+"）":"")+(q.session&&q.state!=="done"?" → "+q.session:"")}).join("\n"):"")}
+  var PS={done:["Done","完成"],run:["Running","進行中"],wait:["Not started","未開始"]};
+  function popOf(x){var p=x.parts||[];if(!p.length)return "";
+   return '<span class="rd-pop">'+p.map(function(q,i){var s=PS[q.state]||PS.wait;return '<span class="pt '+esc(q.state)+'"><b>Part '+(i+1)+' · '+esc(q.en)+'<small class="zhs">'+esc(q.zh)+'</small></b><em>'+s[0]+' '+s[1]+(q.state==="run"&&q.pct!=null?" "+esc(q.pct)+"%":"")+'</em>'+(q.why&&q.state!=="done"?'<span>'+esc(q.why)+'</span>':'')+'</span>'}).join("")+'</span>'}
   function row(x){var s=ST[x.st],tag='<em class="rd-st '+s[2]+'">'+s[0]+'<small class="zhs">'+s[1]+'</small></em>'+pg(x),pr=x.pr?'<em class="rd-pr '+esc(x.pr.toLowerCase())+'">'+esc(x.pr)+'</em>':'<em class="rd-pr p1" style="visibility:hidden">P1</em>',
-   body='<span class="sp-name">'+esc(x.task)+(x.zh?'<small class="zhs">'+esc(x.zh)+'</small>':'')+'</span><span class="rd-mid">'+pr+tag+'</span><span class="rd-who">'+(x.owner?esc(x.owner):"—")+'</span>',
-   tip=tipOf(x)?' title="'+esc(tipOf(x))+'"':'';
-   return x.href?'<a class="sp-model has rd rd-sch '+s[2]+'" href="'+esc(x.href)+'"'+tip+'>'+body+'</a>':'<div class="sp-model soon rd rd-sch '+s[2]+'"'+tip+'>'+body+'</div>'}
+   body='<span class="sp-name">'+esc(x.task)+(x.zh?'<small class="zhs">'+esc(x.zh)+'</small>':'')+'</span><span class="rd-mid">'+pr+tag+'</span><span class="rd-who">'+(x.owner?esc(x.owner):"—")+'</span>'+popOf(x),
+   tip=(!(x.parts||[]).length&&x.desc)?' title="'+esc(x.desc)+'"':'';
+   return x.href?'<a class="sp-model has rd rd-sch '+s[2]+'" href="'+esc(x.href)+'"'+tip+'>'+body+'</a>':'<div class="sp-model soon rd rd-sch '+s[2]+'" tabindex="0"'+tip+'>'+body+'</div>'}
   /* David 2026-12-04: only David's work that is in progress, placed by category (empty categories are hidden) */
   var mine=rows.filter(function(x){return x.owner==="David"&&x.st==="prog"});
   document.getElementById("rdAll").innerHTML='<p class="rd-legend">David · On process<small class="zhs">進行中</small></p>'+CATS.map(function(c){var list=mine.filter(function(x){return c[2]?x.cat===c[2]:named.indexOf(x.cat)<0});
