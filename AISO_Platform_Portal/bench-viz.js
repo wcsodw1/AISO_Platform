@@ -67,7 +67,9 @@ window.BV=(function(){
      are pushed apart (>= 20 px) so two or three close values never print on top of each other (the "2:69" bug David saw) */
   groups.forEach((g,q)=>{
    const pts=series.map((se,j)=>{const r=get(se.key,g);return r?{se,j,r,v:r[k],py:y(r[k])}:null}).filter(Boolean);
+   const side=o.perCase&&!o.dodge&&groups.length===2?(q===0?-1:1):0;      // two scenarios: numbers go on the free outer side of each column
    if(o.dodge)pts.forEach(p=>{p.ly=p.py-12});
+   else if(side){let last=-1e9;pts.slice().sort((a,b)=>a.py-b.py).forEach(p=>{p.ly=Math.max(p.py+5,last+19);last=p.ly})}
    else{
    pts.forEach(p=>{const close=pts.some(o=>o!==p&&o.py<p.py&&p.py-o.py<26);p.ly=close?p.py+24:p.py-12});
    let last=-1e9;pts.slice().sort((a,b)=>a.ly-b.ly||a.py-b.py).forEach(p=>{p.ly=Math.max(p.ly,last+20);last=p.ly});}
@@ -76,7 +78,7 @@ window.BV=(function(){
     const at=`data-s="${p.j}" class="bv-pt"`;
     s+=`<circle cx="${cx}" cy="${p.py}" r="13" fill="transparent" data-s="${p.j}" class="bv-hit"/>`;
     s+=o.dodge?mark(SHAPES[p.j%SHAPES.length],cx,p.py,6,p.se.color,tip,at):`<circle ${at} cx="${cx}" cy="${p.py}" r="5.5" fill="${p.se.color}" stroke="#0b0f17" stroke-width="2">${tip}</circle>`;
-    s+=`<text class="bl ${red?"dn":"up2"}" data-s="${p.j}" style="--dy:${(p.py-12-p.ly).toFixed(1)}px" x="${cx}" y="${p.ly}" text-anchor="middle">${fmt(k,p.v)}<tspan class="bv-ut" dx="3">${esc(def.unit)}</tspan></text>`});
+    s+=`<text class="bl ${red?"dn":"up2"}" data-s="${p.j}" style="--dy:${side?"0":(p.py-12-p.ly).toFixed(1)}px" x="${cx+side*11}" y="${p.ly}" text-anchor="${side<0?"end":side>0?"start":"middle"}">${fmt(k,p.v)}<tspan class="bv-ut" dx="3">${esc(def.unit)}</tspan></text>`});
    if(o.skip)series.forEach((se,j)=>{if(!get(se.key,g)&&o.skip(se.key,g))s+=`<text class="bl dn" x="${x(q)+off(j)}" y="${y(0)-8}" text-anchor="middle" style="font-size:20px">✕<title>${esc(se.label)} · ${esc(g.label)}: SKIP</title></text>`});
   });
   groups.forEach((g,q)=>{s+=`<text x="${x(q)}" y="${H-46}" text-anchor="middle" class="xl">${esc(g.label)}</text><text x="${x(q)}" y="${H-20}" text-anchor="middle" class="xl2">${esc(g.sub||"")}</text>`});
@@ -84,7 +86,7 @@ window.BV=(function(){
  }
  /* hover or click a line / point: that series is picked out, enlarged, its values drawn right at its points and the others dimmed; click again (or the empty chart) to release (David 2026-11-19) */
  (function(){if(window.__bvPick)return;window.__bvPick=1;const pin=new WeakMap();
-  const st=document.createElement("style");st.textContent=".v2-chart.bv-zoom{position:relative;z-index:30}.v2-chart>.v2-legend2.bv-lgside{position:absolute;right:16px;top:18px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:0;font-size:14px;max-width:none;min-width:236px}.v2-chart>.v2-legend2.bv-lgside [data-lg]{display:flex;align-items:center;gap:8px;white-space:nowrap}.v2-legend2 [data-lg]{cursor:pointer;transition:opacity .15s;user-select:none}.v2-legend2 [data-lg].off{opacity:.4;text-decoration:line-through}.v2-legend2 [data-lg].off i{background:transparent!important;box-shadow:inset 0 0 0 2px currentColor}.bv-svg [data-s].bv-off,.bv-svg.bv-on [data-s].bv-off{display:none}.v2-legend2.bv-lgon [data-lg]{opacity:.38}.v2-legend2.bv-lgon [data-lg].sel{opacity:1;font-weight:700}.bv-detail .v2-sc th,.bv-detail .v2-sc td{white-space:normal;vertical-align:top}.bv-detail .v2-sc th.l{min-width:84px}.bv-detail .v2-sc tbody td:first-child,.bv-detail .v2-sc th:first-child{width:1%;white-space:nowrap}.bv-detail .v2-sc tfoot td:first-child{width:1%;min-width:96px}.bv-mean .zhs,.bv-mean small{display:block!important;margin:2px 0 0!important}.bv-lgnote{width:0;min-width:100%;margin:12px 0 0;font-size:12px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}.bv-lgnote span{display:block}.bv-en,.bv-lgnote .bv-en{color:var(--ivory,#f3efe5)}.bv-zh,.bv-lgnote .bv-zh{color:#8fd0c4}.bv-sum .bv-bi{display:grid;grid-template-columns:1fr;gap:2px}.bv-sum .bv-bi>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bv-ut{font-size:10px;font-weight:500;opacity:.8}.bv-ax{font-size:12px}.bv-ut2{font-size:.78em;opacity:.7;white-space:nowrap}.bv-dv{display:block;font-size:.82em;margin-top:2px;white-space:nowrap}.bv-svg [data-s]{transition:opacity .15s}.bv-svg .bv-hit{cursor:pointer}.bv-svg.bv-on [data-s]{opacity:.12}.bv-svg.bv-on .bl{opacity:0}.bv-svg.bv-on [data-s].sel{opacity:1}.bv-svg.bv-on .bl.sel{opacity:1;font-size:17px;font-weight:800;transform:translateY(var(--dy,0px))}.bv-svg.bv-on .bv-ln.sel{stroke-width:5.5}.bv-svg.bv-on .bv-pt.sel{transform:scale(1.8);transform-box:fill-box;transform-origin:center}";
+  const st=document.createElement("style");st.textContent=".v2-chart.bv-zoom{position:relative;z-index:30}.v2-chart>.v2-legend2.bv-lgside{position:absolute;right:16px;top:18px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:0;font-size:14px;max-width:none;min-width:236px}.v2-chart>.v2-legend2.bv-lgside [data-lg]{display:flex;align-items:center;gap:8px;white-space:nowrap}.v2-legend2 [data-lg]{cursor:pointer;transition:opacity .15s;user-select:none}.v2-legend2 [data-lg].off{opacity:.4;text-decoration:line-through}.v2-legend2 [data-lg].off i{background:transparent!important;box-shadow:inset 0 0 0 2px currentColor}.bv-svg [data-s].bv-off,.bv-svg.bv-on [data-s].bv-off{display:none}.v2-legend2.bv-lgon [data-lg]{opacity:.38}.v2-legend2.bv-lgon [data-lg].sel{opacity:1;font-weight:700}.bv-detail .v2-sc th,.bv-detail .v2-sc td{white-space:normal;vertical-align:top}.bv-detail .v2-sc th.l{min-width:84px}.bv-detail .v2-sc tbody td:first-child,.bv-detail .v2-sc th:first-child{width:1%;white-space:nowrap}.bv-detail .v2-sc tfoot td:first-child{width:1%;min-width:96px}.bv-mean .zhs,.bv-mean small{display:block!important;margin:2px 0 0!important}.bv-lgnote{width:0;min-width:100%;margin:12px 0 0;font-size:12px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}.bv-lgnote span{display:block}.bv-en,.bv-lgnote .bv-en{color:var(--ivory,#f3efe5)}.bv-zh,.bv-lgnote .bv-zh{color:#8fd0c4}.bv-sum .bv-bi{display:grid;grid-template-columns:1fr;gap:2px}.bv-sum .bv-bi>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bv-cases{display:grid;gap:10px}.bv-case{display:grid;gap:2px;font-size:16px;line-height:1.5}.bv-ut{font-size:10px;font-weight:500;opacity:.8}.bv-ax{font-size:12px}.bv-ut2{font-size:.78em;opacity:.7;white-space:nowrap}.bv-dv{display:block;font-size:.82em;margin-top:2px;white-space:nowrap}.bv-svg [data-s]{transition:opacity .15s}.bv-svg .bv-hit{cursor:pointer}.bv-svg.bv-on [data-s]{opacity:.12}.bv-svg.bv-on .bl{opacity:0}.bv-svg.bv-on [data-s].sel{opacity:1}.bv-svg.bv-on .bl.sel{opacity:1;font-size:17px;font-weight:800;transform:translateY(var(--dy,0px))}.bv-svg.bv-on .bv-ln.sel{stroke-width:5.5}.bv-svg.bv-on .bv-pt.sel{transform:scale(1.8);transform-box:fill-box;transform-origin:center}";
   document.head.appendChild(st);
   let apply=(svg,v)=>{svg.classList.toggle("bv-on",v!=null);svg.querySelectorAll("[data-s]").forEach(e=>e.classList.toggle("sel",v!=null&&e.getAttribute("data-s")===String(v)))};
   const hit=e=>{const t=e.target.closest&&e.target.closest(".bv-svg [data-s]");return t?[t.closest("svg"),t.getAttribute("data-s")]:null};
@@ -133,8 +135,24 @@ window.BV=(function(){
    out.push(`以 ${b.label} 為基準，${s.label} 平均${m>=0?"優於":"劣於"}（${av.t}）；${ds.map(x=>`${x[0]} ${dtext(x[1],x[2],def.higher).t}`).join("、")}`)});
   return out.join("；");
  }
+ function caseSummary(o){   // opt-in (o.perCase): one line per scenario, never an average across scenarios; best first, anything slower than the baseline is said
+  const {k,def,groups,series,get,baseline}=o,b=series.find(x=>x.key===baseline);if(!b)return "";
+  const out=groups.map(g=>{
+   const c=get(baseline,g);if(!c)return "";
+   const v=series.filter(x=>x.key!==baseline).map(x=>{const a=get(x.key,g);return a?{n:esc(x.sum||x.label),m:gain(a[k],c[k],def.higher)}:null}).filter(y=>y&&Number.isFinite(y.m)).sort((p,q)=>q.m-p.m);
+   if(!v.length)return "";
+   const pc=y=>`${Math.round(y.m)>0?"+":Math.round(y.m)<0?"−":"±"}${Math.abs(y.m).toFixed(0)}%`,list=v.map(y=>`${y.n} ${pc(y)}`),zl=v.map(y=>`${y.n} ${pc(y)}`);
+   const up=v.filter(y=>Math.round(y.m)>0),dn=v.filter(y=>Math.round(y.m)<0),one=g.np===1,who=g.np?(one?"1 user":`${g.np} users`):esc(g.label),zwho=g.np?(one?"單人":`${g.np} 人`):esc(g.label);
+   let en,zt;
+   if(v.length>1&&up.length===v.length){en=`all ${v.length} faster than baseline: ${list.join(" · ")}`;zt=`${v.length} 種都比基準快，${zl.join("、")}`}
+   else if(!up.length){en=`baseline is ${dn.length===v.length?"best":"not beaten"}: ${list.join(" · ")}`;zt=`${dn.length===v.length?"基準最好":"沒有一種比基準快"}：${zl.join("、")}`}
+   else{en=v.map(y=>`${y.n} ${pc(y)}${Math.round(y.m)<0?" (slower than baseline)":""}`).join(" · ");zt=v.map(y=>`${y.n} ${pc(y)}${Math.round(y.m)<0?"（比基準慢）":""}`).join("、")}
+   return `<span class="bv-case"><span class="bv-en"><b>${who}</b>: ${en}</span><span class="bv-zh">${zwho}：${zt}</span></span>`}).join("");
+  return out?`<span class="bv-cases">${out}</span>`:"";
+ }
  function summary(o){   // ONE sentence under each chart: best against the baseline, and the worst of all
   const {k,def,groups,series,get,baseline}=o;if(!baseline)return "";
+  if(o.perCase)return caseSummary(o);
   const b=series.find(x=>x.key===baseline),short=l=>esc(String(l).replace(/^Intel /,"").replace(/ AMD$/,"")),out=[];
   series.filter(x=>x.key!==baseline).forEach(x=>{
    const ds=groups.map(g=>{const a=get(x.key,g),c=get(baseline,g);return a&&c?[gain(a[k],c[k],def.higher),a[k]/c[k]]:null}).filter(Boolean);
@@ -180,7 +198,7 @@ window.BV=(function(){
  function block(o){
   const d=o.def,chart=charts(o);
   /* best / worst line (same rule as the summary sentence: mean % gain vs the baseline over the inputs both have; if every line beats the baseline, the baseline is the worst) */
-  const bw=(()=>{const {k,def,groups,series,get,baseline}=o;if(!baseline||o.dodge)return {};const ms=[];series.forEach((x,j)=>{if(x.key===baseline)return;const ds=groups.map(g=>{const a=get(x.key,g),c=get(baseline,g);return a&&c?gain(a[k],c[k],def.higher):null}).filter(v=>v!=null&&Number.isFinite(v));if(ds.length)ms.push([j,mean(ds)])});if(ms.length<3)return {};const best=ms.reduce((p,y)=>y[1]>p[1]?y:p),worst=ms.reduce((p,y)=>y[1]<p[1]?y:p);return {best:best[0],worst:worst[1]>0?series.findIndex(x=>x.key===baseline):worst[0]}})();
+  const bw=(()=>{const {k,def,groups,series,get,baseline}=o;if(!baseline||o.dodge||o.perCase)return {};const ms=[];series.forEach((x,j)=>{if(x.key===baseline)return;const ds=groups.map(g=>{const a=get(x.key,g),c=get(baseline,g);return a&&c?gain(a[k],c[k],def.higher):null}).filter(v=>v!=null&&Number.isFinite(v));if(ds.length)ms.push([j,mean(ds)])});if(ms.length<3)return {};const best=ms.reduce((p,y)=>y[1]>p[1]?y:p),worst=ms.reduce((p,y)=>y[1]<p[1]?y:p);return {best:best[0],worst:worst[1]>0?series.findIndex(x=>x.key===baseline):worst[0]}})();
   const tag=j=>j===bw.best?'<em class="bv-bw best">Best<small class="zhs">最佳</small></em>':j===bw.worst?'<em class="bv-bw worst">Worst<small class="zhs">最差</small></em>':"";
   const legend=o.series.map((s,j)=>o.dodge?`<span data-lg="${j}"><b style="color:${s.color};font-size:18px;line-height:1">${["●","■","▲","◆"][j%4]}</b>${esc(s.label)}</span>`:`<span data-lg="${j}"><i style="background:${s.color}"></i>${esc(s.label)}${tag(j)}</span>`).join("");
   const head=`<h3 class="bv-h">${esc(d.short).replace("Decode",'<em class="bv-dec">Decode</em>')}<span class="zh-i">${esc(d.zh)}${o.context?"｜"+esc(o.context):""}</span></h3>${MEAN[o.k]?`<p class="bv-mean" title="${esc(MEAN[o.k][2])}">${esc(MEAN[o.k][0])}<small class="zhs">${esc(MEAN[o.k][1])}</small></p>`:""}
