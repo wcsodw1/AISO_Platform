@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """AISO1-windows llama.cpp runner (Windows 11, Vulkan, Radeon 8060S). Owned by the platform; copied to the machine by hand/scp.
 
-Same protocol as the AISO1 B1024 runner (V4 HTTP measurement, same server flags: Q4_K_M GGUF, KV f16, flash-attn off, batch 1024 / ubatch 512,
+Same protocol as the AISO1 B1024 runner (V4 HTTP measurement, same server flags: Q4_K_M GGUF, KV f16, flash-attn on (David 2026-12-06; runs before that date used off), batch 1024 / ubatch 512,
 prefix cache OFF, per-slot context 18432, ctx-size = NP x 18432) with the platform conventions of the PRO6000 runner:
   - pinned llama.cpp build (refuses another build), model file size + SHA256 pinned (verified against the source on 2026-12-02)
   - one llama-server per (model, NP), restarted for each model, refuses to start if another llama-server is already running
@@ -41,6 +41,7 @@ ROOT = Path(r"D:\AISO_Models")
 RUNS = ROOT / "runs"
 LOCK = ROOT / "runner.lock"
 PER_SLOT_CTX = 18432
+FLASH_ATTN = "on"  # baseline since 2026-12-06 (David)
 EXPECT_BUILD = 12887
 REQUEST_LIMIT_S = 1800          # one request; a wave over 30 minutes counts as FAIL (slow methods are skipped, David 2026-11-30)
 UNIT = ("Mini workstation inference benchmark. Measure latency throughput "
@@ -114,7 +115,7 @@ class Server:
         self.command = [exe, "--model", str(ROOT / self.model["file"]), "--device", "Vulkan0", "--n-gpu-layers", "999",
                         "--parallel", "10", "--ctx-size", str(np_ * PER_SLOT_CTX), "--kv-unified", "--kv-unified-per-slot", str(PER_SLOT_CTX),
                         "--batch-size", "1024", "--ubatch-size", "512", "--threads", "20", "--threads-batch", "20",
-                        "--flash-attn", "off", "--cache-ram", "0", "--cache-type-k", "f16", "--cache-type-v", "f16",
+                        "--flash-attn", FLASH_ATTN, "--cache-ram", "0", "--cache-type-k", "f16", "--cache-type-v", "f16",
                         "--no-context-shift", "--cont-batching", "--fit", "off", "--slots",
                         "--host", "127.0.0.1", "--port", str(port), "--split-mode", "layer"]
 
@@ -308,6 +309,8 @@ def main():
         manifest = json.loads(mpath.read_text(encoding="utf-8"))
         if canonical(manifest["params"]) != canonical(params):
             raise SystemExit("Resume parameters differ from the manifest; refusing")
+        if manifest.get("profile", {}).get("flash_attention") != FLASH_ATTN:
+            raise SystemExit("Resume would mix flash attention settings; start a new run folder")
     else:
         h = hashlib.sha256()
         with open(exe, "rb") as f:
@@ -316,7 +319,7 @@ def main():
         manifest = dict(version=1, machine="AISO1-windows", params=params, waves={},
                         profile=dict(framework="llama.cpp", backend="Vulkan", device="Vulkan0 AMD Radeon 8060S", build=build, version=version,
                                      binary_sha256=h.hexdigest(), os=platform.platform(), python=platform.python_version(),
-                                     weights="Q4_K_M (file per model, see models)", kv_cache="f16", flash_attention="off", batch=1024, ubatch=512,
+                                     weights="Q4_K_M (file per model, see models)", kv_cache="f16", flash_attention=FLASH_ATTN, batch=1024, ubatch=512,
                                      prefix_cache="OFF", threads=20, gpu_layers=999, split="layer", metrics_version="v4-pdf-e2e"),
                         models={k: {kk: MODELS[k][kk] for kk in ("name", "file", "bytes", "sha256", "source")} for k in models})
     save_manifest(folder, manifest)
