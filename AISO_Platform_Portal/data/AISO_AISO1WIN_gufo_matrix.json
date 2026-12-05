@@ -1,0 +1,133 @@
+{
+ "machine": "AISO1-Windows",
+ "model": "gemma-4-26B-A4B-it-Q4_K_M.gguf (same file for both engines)",
+ "engines": {
+  "llamacpp": "b12887, Vulkan",
+  "gufo": "0.40.0 Loom"
+ },
+ "dates": {
+  "gufo and llama.cpp flash-attn off": "2026-12-05",
+  "llama.cpp flash-attn on": "2026-12-06"
+ },
+ "output_tokens": 1024,
+ "repeats": 3,
+ "value": "median of passing runs; output tok/s = all output tokens / whole wall time",
+ "draft_tokens_accepted": 6,
+ "draft_tokens_tried": 18412,
+ "cases": [
+  {
+   "users": 1,
+   "input_tokens": 4096,
+   "llamacpp_flash_on": {
+    "output_tok_s": 46.6,
+    "first_word_ms": 3280
+   },
+   "gufo_no_draft": {
+    "output_tok_s": 60.2,
+    "first_word_ms": 1559
+   },
+   "llamacpp_flash_off": {
+    "output_tok_s": 25.9,
+    "first_word_ms": 3918
+   },
+   "gufo_draft": {
+    "output_tok_s": 59.0,
+    "first_word_ms": 1620
+   }
+  },
+  {
+   "users": 1,
+   "input_tokens": 8192,
+   "llamacpp_flash_on": {
+    "output_tok_s": 36.5,
+    "first_word_ms": 7893
+   },
+   "gufo_no_draft": {
+    "output_tok_s": 53.1,
+    "first_word_ms": 3434
+   },
+   "llamacpp_flash_off": {
+    "output_tok_s": 11.7,
+    "first_word_ms": 9055
+   },
+   "gufo_draft": {
+    "output_tok_s": 52.0,
+    "first_word_ms": 3550
+   }
+  },
+  {
+   "users": 1,
+   "input_tokens": 16384,
+   "llamacpp_flash_on": {
+    "output_tok_s": 22.3,
+    "first_word_ms": 23541
+   },
+   "gufo_no_draft": {
+    "output_tok_s": 41.7,
+    "first_word_ms": 7842
+   },
+   "llamacpp_flash_off": {
+    "output_tok_s": 9.3,
+    "first_word_ms": 21979
+   },
+   "gufo_draft": null
+  },
+  {
+   "users": 2,
+   "input_tokens": 4096,
+   "llamacpp_flash_on": {
+    "output_tok_s": 62.6,
+    "first_word_ms": 5784
+   },
+   "gufo_no_draft": {
+    "output_tok_s": 85.0,
+    "first_word_ms": 2410
+   },
+   "llamacpp_flash_off": {
+    "output_tok_s": 16.5,
+    "first_word_ms": 9699
+   },
+   "gufo_draft": {
+    "output_tok_s": 83.7,
+    "first_word_ms": 2473
+   }
+  },
+  {
+   "users": 2,
+   "input_tokens": 8192,
+   "llamacpp_flash_on": {
+    "output_tok_s": 46.5,
+    "first_word_ms": 13214
+   },
+   "gufo_no_draft": {
+    "output_tok_s": 72.7,
+    "first_word_ms": 5164
+   },
+   "llamacpp_flash_off": {
+    "output_tok_s": 13.7,
+    "first_word_ms": 18702
+   },
+   "gufo_draft": {
+    "output_tok_s": 71.7,
+    "first_word_ms": 5267
+   }
+  },
+  {
+   "users": 2,
+   "input_tokens": 16384,
+   "llamacpp_flash_on": {
+    "output_tok_s": 23.5,
+    "first_word_ms": 40810
+   },
+   "gufo_no_draft": {
+    "output_tok_s": 53.5,
+    "first_word_ms": 11402
+   },
+   "llamacpp_flash_off": {
+    "output_tok_s": 10.7,
+    "first_word_ms": 40180
+   },
+   "gufo_draft": null
+  }
+ ]
+}

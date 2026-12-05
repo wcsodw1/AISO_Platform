@@ -54,6 +54,13 @@
 .rd-now b{font-size:17px;color:var(--st)}.rd-now span{font-size:16px;color:#f3efe5;line-height:1.4}
 .rd-now.stuck{--st:#ff7a6b}.rd-now.decide{--st:#e8d27a}.rd-now.wrap{--st:#7fb2ff}
 @media(max-width:640px){.rd-end{justify-self:start;justify-content:flex-start}.rd-now{text-align:left;border-right:0;border-left:4px solid var(--st);padding:0 0 0 10px}}
+/* David 2026-12-06: four state zones */
+.rd-zone{--z:#8b93a3;margin:26px 0}.rd-zone.z-run{--z:#7fb2ff}.rd-zone.z-pend{--z:#ff9d5c}.rd-zone.z-done{--z:#3ddc84}
+.rd-zone .rd-zh{display:flex;align-items:baseline;gap:10px;font-size:24px;color:var(--z);border-bottom:2px solid var(--z);padding-bottom:8px;margin:0 0 10px}.rd-zh .rd-n{margin-left:auto;font-size:22px}
+.rd-sch .rd-st.z-run{color:#7fb2ff;border-color:#7fb2ff}.rd-sch .rd-st.z-pend{color:#15181d;background:#ff9d5c;border-color:#ff9d5c}.rd-sch .rd-st.z-pend small{color:#15181d}.rd-sch .rd-st.z-queue{color:#b9c0cc;border-color:#8b93a3}.rd-sch .rd-st.z-done{color:#3ddc84;border-color:#3ddc84}
+.rd-now.run{--st:#7fb2ff}.rd-now.pend{--st:#ff9d5c}.rd-now.queue,.rd-now.done{--st:#8b93a3}.rd-now b{line-height:1.35}.rd-now span{color:#b9c0cc}
+@media(min-width:641px) and (max-width:1400px){.sp-model.rd-sch{grid-template-columns:minmax(0,1fr) auto!important;row-gap:8px}.rd-sch .rd-mid{justify-self:end}.rd-sch .rd-end{grid-column:1/-1;justify-self:stretch;justify-content:space-between}.rd-sch .rd-now{text-align:left;border-right:0;border-left:4px solid var(--st);padding:0 0 0 10px}}
+.rd-none{font-size:17px;color:var(--muted,#9aa6b8);margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -84,7 +91,7 @@
   var ST={done:["Done","完成","done",2],prog:["On process","進行中","prog",0],wait:["Wait select","待選擇","wait",1]};
   var CATS=[["Inference engines & acceleration","推論引擎與加速","推論引擎與加速"],["Memory & MoE optimisation","記憶體與 MoE 優化","記憶體與 MoE 優化"],["Deployment & serving","部署與服務管理","部署與服務管理"],["Others","其他",null]];
   var named=CATS.filter(function(c){return c[2]}).map(function(c){return c[2]});
-  var rows=(d.items||[]).map(function(x){var r=doneOf(x),st=r?"done":(x.status==="progress"?"prog":"wait");return {task:x.task,zh:x.zh||(r&&r.zh)||"",href:(r&&r.href)||x.href,cat:x.category,pr:x.priority||"",owner:x.owner||(r&&r.owner)||"",desc:x.desc,parts:x.parts,now:x.now,st:st}});
+  var rows=(d.items||[]).map(function(x){var r=doneOf(x),st=(r||x.status==="done")?"done":(x.status==="progress"?"prog":"wait");return {task:x.task,zh:x.zh||(r&&r.zh)||"",href:(r&&r.href)||x.href,cat:x.category,pr:x.priority||"",owner:x.owner||(r&&r.owner)||"",desc:x.desc,parts:x.parts,now:x.now,st:st}});
   /* finished results with no row in the list (e.g. Ray Serve) still appear, in their own category */
   done.forEach(function(r){if(!(d.items||[]).some(function(x){return r.task.toLowerCase().indexOf(x.task.toLowerCase())===0}))rows.push({task:r.task,zh:r.zh||"",href:r.href,cat:r.category||(/^(LiteLLM|Ray Serve)/.test(r.task)?"部署與服務管理":""),pr:r.priority||"",owner:r.owner||"",st:"done"})});
   function pg(x){if(x.st!=="prog")return "";var p=x.parts||[];
@@ -100,10 +107,21 @@
    body='<span class="sp-name">'+esc(x.task)+(x.zh?'<small class="zhs">'+esc(x.zh)+'</small>':'')+'</span><span class="rd-mid">'+pr+tag+'</span><span class="rd-end">'+nowOf(x)+'<span class="rd-who">'+(x.owner?esc(x.owner):"—")+'</span></span>'+popOf(x),
    tip=(!(x.parts||[]).length&&x.desc)?' title="'+esc(x.desc)+'"':'';
    return x.href?'<a class="sp-model has rd rd-sch '+s[2]+'" href="'+esc(x.href)+'"'+tip+'>'+body+'</a>':'<div class="sp-model soon rd rd-sch '+s[2]+'" tabindex="0"'+tip+'>'+body+'</div>'}
-  /* David 2026-12-04: only David's work that is in progress, placed by category (empty categories are hidden) */
-  var mine=rows.filter(function(x){return x.owner==="David"&&x.st==="prog"});
-  document.getElementById("rdAll").innerHTML='<p class="rd-legend">David · On process<small class="zhs">進行中</small></p>'+CATS.map(function(c){var list=mine.filter(function(x){return c[2]?x.cat===c[2]:named.indexOf(x.cat)<0});
-   return list.length?'<h4 class="rd-cat">'+c[0]+'<small class="zhs">'+c[1]+'</small><span class="rd-n">'+list.length+'</span></h4>'+list.map(row).join(""):""}).join("")
+  /* David 2026-12-06: split by real state - running / waiting for David / not started yet / done. Updated by sessions (as_of), not live. */
+  var ZONES=[["run","In progress","進行中"],["pend","Pending","待你決定"],["queue","To start","待啟動"],["done","Done","完成"]];
+  var resOwner=function(x){var q=doneOf(x);return q?q.owner:""};
+  function zoneOf(x){if(x.st==="done")return "done";var k=x.now&&x.now.kind;return k==="run"?"run":(k==="decide"||k==="stuck")?"pend":"queue"}
+  var mine=rows.filter(function(x){return x.st==="done"?(x.owner==="David"||resOwner(x)==="David"):(x.owner==="David"&&x.st==="prog")});
+  function zrow(x,z){var n=x.now||{},label=ZONES.filter(function(a){return a[0]===z[0]})[0],
+   tag='<em class="rd-st z-'+z[0]+'">'+label[1]+'<small class="zhs">'+label[2]+'</small></em>'+pg(x),pr=x.pr?'<em class="rd-pr '+esc(x.pr.toLowerCase())+'">'+esc(x.pr)+'</em>':'<em class="rd-pr p1" style="visibility:hidden">P1</em>',
+   note=z[0]==="done"?(x.doneAt?'<span class="rd-now done"><span>'+esc(x.doneAt)+'</span></span>':''):'<span class="rd-now '+z[0]+'"><b>'+esc(n.zh||"")+'</b><span>'+(n.reply?esc(n.reply)+"・":"")+(n.as_of?"更新 "+esc(String(n.as_of).slice(5)):"")+'</span></span>',
+   body='<span class="sp-name">'+esc(x.task)+(x.zh?'<small class="zhs">'+esc(x.zh)+'</small>':'')+'</span><span class="rd-mid">'+pr+tag+'</span><span class="rd-end">'+note+'<span class="rd-who">'+(x.owner?esc(x.owner):"—")+'</span></span>'+popOf(x),
+   tip=(!(x.parts||[]).length&&x.desc)?' title="'+esc(x.desc)+'"':'',cls="sp-model rd rd-sch rd-z-"+z[0];
+   return x.href?'<a class="'+cls+' has" href="'+esc(x.href)+'"'+tip+'>'+body+'</a>':'<div class="'+cls+'" tabindex="0"'+tip+'>'+body+'</div>'}
+  mine.forEach(function(x){var it=(d.items||[]).filter(function(i){return i.task===x.task})[0],q=doneOf(x);x.doneAt=(it&&it.done)||(q&&q.done)||""});
+  mine.sort(function(a,b){return String(b.doneAt).localeCompare(String(a.doneAt))});
+  document.getElementById("rdAll").innerHTML=(d.status_as_of?'<p class="rd-legend">Status as of '+esc(d.status_as_of)+'<small class="zhs">狀態更新時間・由人工更新，不是自動即時</small></p>':'')+ZONES.map(function(z){var list=mine.filter(function(x){return zoneOf(x)===z[0]});
+   return '<section class="rd-zone z-'+z[0]+'"><h2 class="rd-zh">'+z[1]+'<small class="zhs">'+z[2]+'</small><span class="rd-n">'+list.length+'</span></h2>'+(list.length?list.map(function(x){return zrow(x,z)}).join(""):'<p class="rd-none">None<small class="zhs">目前沒有</small></p>')+'</section>'}).join("")
  }).catch(function(){document.getElementById("rdAll").innerHTML='<div class="sp-model soon"><span class="sp-name">Could not load the list</span></div>'});
 })();
 </script>

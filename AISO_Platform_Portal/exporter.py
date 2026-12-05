@@ -209,6 +209,7 @@ def export_catalog(base: Path, data_root: Path):
     shutil.copy2(base / "data" / "lmcache-report.json", temporary / "data" / "lmcache-report.json")
     shutil.copy2(base / "data" / "optimize-report.json", temporary / "data" / "optimize-report.json")
     shutil.copy2(base / "data" / "eagle4-report.json", temporary / "data" / "eagle4-report.json")
+    shutil.copy2(base / "data" / "AISO_AISO1WIN_gufo_matrix.json", temporary / "data" / "AISO_AISO1WIN_gufo_matrix.json")
     shutil.copy2(base / "data" / "colibri-report.json", temporary / "data" / "colibri-report.json")
     shutil.copy2(base / "data" / "AISO_PRO6000_colibri_speed.json", temporary / "data" / "AISO_PRO6000_colibri_speed.json")
     shutil.copy2(base / "data" / "dynamo-report.json", temporary / "data" / "dynamo-report.json")
