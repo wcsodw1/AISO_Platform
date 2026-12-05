@@ -165,12 +165,12 @@
      "zh": "1／2 人 × 4K／8K／16K",
      "state": "wait",
      "session": "TPI AISO1 Win/Ubu",
-     "why": "12/05 矩陣跑完 48/54，失敗 6 格為有草稿 16K；結果還沒上頁"
+     "why": "12/05 矩陣 48/54（失敗 6 格為有草稿 16K）。12/06 補跑 llama.cpp flash-attn on 對照 18/18：llama.cpp 先前異常變慢主要來自 flash-attn off；同條件下 gufo 無草稿每秒輸出仍高 29%–128%。結果還沒上頁"
     }
    ],
    "now": {
     "kind": "decide",
-    "zh": "完整矩陣跑完，還沒上頁",
+    "zh": "對照補完：gufo 快 29%–128%，還沒上頁",
     "as_of": "2026-12-06"
    }
   },
