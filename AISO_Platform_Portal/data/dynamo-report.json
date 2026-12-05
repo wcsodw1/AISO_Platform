@@ -52,8 +52,8 @@
    "big_zh": "同一段長文件再來一次時的首字等待，單卡（12/04 紀錄）",
    "label_en": "The price",
    "label_zh": "代價",
-   "sum_en": "Dynamo does not run our llama.cpp engine: it needs another engine (vLLM) and another model file.",
-   "sum_zh": "Dynamo 不支援我們用的 llama.cpp：要換另一套引擎（vLLM）和另一種模型檔。",
+   "sum_en": "Dynamo runs on SGLang, TensorRT-LLM or vLLM, not on our llama.cpp. We tested vLLM only, with a different model file (BF16).",
+   "sum_zh": "Dynamo 可用 SGLang、TensorRT-LLM 或 vLLM，不支援我們用的 llama.cpp。我們只測了 vLLM，模型檔也不同（BF16）。",
    "tables": [
     {
      "cap": [
