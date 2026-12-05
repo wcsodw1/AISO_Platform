@@ -306,9 +306,9 @@
     }
    ],
    "now": {
-    "kind": "idle",
-    "zh": "llama.cpp 對照完成；放不下的大模型、長輸入未測",
-    "as_of": "2026-12-06 03:20"
+    "kind": "run",
+    "zh": "長輸入與多人同時，對照 llama.cpp 跑中",
+    "as_of": "2026-12-06 03:30"
    },
    "href": "colibri-report.html"
   },
@@ -576,5 +576,5 @@
   }
  ],
  "weeks_from": "2026-11-09",
- "status_as_of": "2026-12-06 03:20"
+ "status_as_of": "2026-12-06 03:30"
 }
