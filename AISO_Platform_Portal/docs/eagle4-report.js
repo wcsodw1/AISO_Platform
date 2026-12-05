@@ -55,11 +55,11 @@
     var H = P.headline;
     drawArch(P.arch);
     $("opHead").innerHTML = '<p class="lr-big">' + bi(H.en, H.zh) + '</p><ol class="rs-hl">' + H.items.map(function (i) { return "<li>" + bi(i[0], i[1]) + "</li>"; }).join("") + "</ol>";
-    $("opUpd").innerHTML = "Updated " + esc(P.updated) + '<small class="zhs">更新日期</small><br>' + bi(P.note_en, P.note_zh);
+    $("opUpd").innerHTML = "Updated " + esc(P.updated) + '<small class="zhs">更新日期</small>';
     var table = function (t) { return '<p class="lm-fn">' + bi(t.cap[0], t.cap[1]) + "</p><table><thead><tr>" + t.head.map(function (c) { return "<th>" + bi(c[0], c[1]) + "</th>"; }).join("") + "</tr></thead><tbody>" + t.rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + (c[0] === c[1] ? esc(c[0]) : bi(c[0], c[1])) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>"; };
     var e3 = function (nps) {
       var rows = [];
-      ["gemma26", "gemma31"].forEach(function (m) { nps.forEach(function (np) { [4096, 16384].forEach(function (i) { var p = pair(m, np, i); if (p) rows.push("<tr><td>" + esc(MN[m] + " · " + np + (np === 1 ? " user" : " users") + " · " + Math.round(i / 1024) + "K") + "</td><td>" + p.a.aggregate_tps.toFixed(1) + "</td><td>" + p.b.aggregate_tps.toFixed(1) + '</td><td class="' + (p.g >= 0 ? "rs-gain" : "e4-bad") + '">' + esc(pc(p.g)) + "</td></tr>"); }); }); });
+      ["gemma26", "gemma31"].forEach(function (m) { nps.forEach(function (np) { [4096, 16384].forEach(function (i) { var p = pair(m, np, i); if (p) rows.push("<tr><td>" + esc(MN[m] + " · " + np + (np === 1 ? " user" : " users") + " · " + Math.round(i / 1024) + "K") + "</td><td>" + p.a.aggregate_tps.toFixed(1) + "</td><td>" + p.b.aggregate_tps.toFixed(1) + '</td><td class="' + (p.g >= 0 ? "rs-gain" : "e4-bad") + '">' + bi(pc(p.g) + (p.g >= 0 ? " faster" : " slower"), pc(p.g) + (p.g >= 0 ? " 變快" : " 變慢")) + "</td></tr>"); }); }); });
       return rows.length ? '<p class="lm-fn">' + bi("EAGLE3 on our PRO6000, words per second", "EAGLE3 在我們的 PRO6000，每秒輸出") + "</p><table><thead><tr><th>" + bi("Case", "情境") + "</th><th>" + bi("No draft", "不用草稿") + "</th><th>EAGLE3</th><th>" + bi("Change", "增減") + "</th></tr></thead><tbody>" + rows.join("") + "</tbody></table>" : "";
     };
     P.parts.forEach(function (s) {
@@ -74,7 +74,9 @@
         '<button type="button" class="rs-tg">Data<small class="zhs">數據</small></button><div class="rs-data" hidden>' + mx + "</div></section>";
       $("lrTab" + s.n + "n").innerHTML = bi(t[0], t[1]);
     });
-    $("opLinks").innerHTML = P.links.map(function (l) { return '<a class="lm-rep" href="' + esc(l[0]) + '"' + (/^https:/.test(l[0]) ? ' target="_blank" rel="noopener"' : "") + ">" + bi(l[1], l[2]) + ' <span aria-hidden="true">→</span></a>'; }).join(" ");
+    var all = e3([1, 5]);
+    $("opLinks").innerHTML = (all ? '<h2 class="e4-h">' + bi(P.prev.en, P.prev.zh) + '</h2><p class="e4-s">' + bi(P.prev.say_en, P.prev.say_zh) + '</p><div class="rs-proof rs-mx e4-prev">' + all + '</div><p class="lm-fn">' + bi(P.note_en, P.note_zh) + "</p>" : "") +
+      P.links.map(function (l) { return '<a class="lm-rep" href="' + esc(l[0]) + '" target="_blank" rel="noopener">' + bi(l[1], l[2]) + ' <span aria-hidden="true">→</span></a>'; }).join(" ");
     Array.prototype.forEach.call(document.querySelectorAll(".rs-tg"), function (b) { b.onclick = function () { var d = b.nextElementSibling; d.hidden = !d.hidden; }; });
     wrapEn();
   }).catch(function () { $("opPh1").innerHTML = '<p class="lr-resnote">The page data is not available.<small class="zhs">頁面資料暫時無法顯示</small></p>'; });

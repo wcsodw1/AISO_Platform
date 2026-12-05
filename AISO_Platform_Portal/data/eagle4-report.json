@@ -1,20 +1,20 @@
 {
  "updated": "2026-12-05",
  "headline": {
-  "en": "Draft-model speed-up · Not yet measured here",
-  "zh": "草稿模型加速・自家機器尚未量測",
+  "en": "Faster answers · Even when it is busy?",
+  "zh": "回答更快・人多時也快嗎",
   "items": [
    [
-    "Proved: nothing on our machines yet; the paper and license are read, and the draft weights, main model and server image are on the PRO6000.",
-    "已證實：自家機器上還沒有任何實測；論文與授權已讀完，草稿權重、主模型與伺服器映像已在 PRO6000 上。"
+    "The problem: a model writes its answer one word at a time, so people wait.",
+    "問題：模型回答是一個字一個字寫，使用者要等。"
    ],
    [
-    "Value if it holds: the authors report 3.59 times more words per second for one user, on much larger hardware than ours.",
-    "若成立的價值：作者回報單一使用者每秒輸出多 3.59 倍，但用的硬體比我們大很多。"
+    "The idea: a small helper guesses the next few words, and the big model checks them all in one step. Right guesses are kept.",
+    "做法：加一個小幫手先猜接下來幾個字，大模型一步檢查完，猜對的直接用。"
    ],
    [
-    "Next: choose the main model and the GPU, then one start-up check.",
-    "下一步：決定主模型與 GPU，再做一次啟動檢查。"
+    "What we need to find out: the older version was up to 32% faster for one user on our machine, but up to 42% slower with five. Does EAGLE-4 stay faster when many people use it?",
+    "要驗證的事：上一代在我們機器上，單人最多快 32%，五人同時用卻最多慢 42%。EAGLE-4 在多人使用時還能比較快嗎？"
    ]
   ]
  },
@@ -268,18 +268,19 @@
    }
   }
  ],
- "note_en": "EAGLE3 numbers: PRO6000 GPU 7, llama.cpp, Gemma 4 Q4_K_M, 1,024 words out, 3 runs, median, 2026-11-30. That GPU later had a memory fault note; whether it affected these runs is not verified.",
- "note_zh": "EAGLE3 數字：PRO6000 GPU 7、llama.cpp、Gemma 4 Q4_K_M、輸出 1,024、3 次中位數、2026-11-30。該卡有記憶體故障紀錄，是否影響這批數據未查證。",
+ "note_en": "Measured 2026-11-30 on one RTX PRO 6000 card with Gemma 4, 3 runs each. That card was later noted for a memory fault; the effect is not checked.",
+ "note_zh": "2026-11-30 在一張 RTX PRO 6000 上用 Gemma 4 量測，每項 3 次。這張卡之後有記憶體故障紀錄，是否影響尚未查證。",
  "links": [
   [
-   "stress-test-pro6000-q4km.html#ot",
-   "EAGLE3 results on the PRO6000",
-   "PRO6000 的 EAGLE3 結果"
-  ],
-  [
    "https://github.com/eagle-hq/EAGLE-4",
-   "EAGLE-4 paper and license",
-   "EAGLE-4 論文與授權"
+   "Read the EAGLE-4 paper",
+   "看 EAGLE-4 論文"
   ]
- ]
+ ],
+ "prev": {
+  "en": "Our starting point: the older version, EAGLE3",
+  "zh": "我們的起點：上一代 EAGLE3",
+  "say_en": "It helped one user in three of four cases, and slowed every case with five users.",
+  "say_zh": "單人時四種情境有三種變快；五人時每一種都變慢。"
+ }
 }
