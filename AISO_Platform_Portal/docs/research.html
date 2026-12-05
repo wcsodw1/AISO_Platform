@@ -111,10 +111,10 @@
   var ZONES=[["run","In progress","進行中"],["pend","Pending","待你決定"],["queue","To start","待啟動"],["done","Done","完成"]];
   var resOwner=function(x){var q=doneOf(x);return q?q.owner:""};
   function zoneOf(x){if(x.st==="done")return "done";var k=x.now&&x.now.kind;return k==="run"?"run":(k==="decide"||k==="stuck")?"pend":"queue"}
-  var mine=rows.filter(function(x){return x.st==="done"?(x.owner==="David"||resOwner(x)==="David"):(x.owner==="David"&&x.st==="prog")});
+  var mine=rows.filter(function(x){return x.st==="done"?(x.owner==="David"||resOwner(x)==="David"):x.owner==="David"});
   function zrow(x,z){var n=x.now||{},label=ZONES.filter(function(a){return a[0]===z[0]})[0],
    tag='<em class="rd-st z-'+z[0]+'">'+label[1]+'<small class="zhs">'+label[2]+'</small></em>'+pg(x),pr=x.pr?'<em class="rd-pr '+esc(x.pr.toLowerCase())+'">'+esc(x.pr)+'</em>':'<em class="rd-pr p1" style="visibility:hidden">P1</em>',
-   note=z[0]==="done"?(x.doneAt?'<span class="rd-now done"><span>'+esc(x.doneAt)+'</span></span>':''):'<span class="rd-now '+z[0]+'"><b>'+esc(n.zh||"")+'</b><span>'+(n.reply?esc(n.reply)+"・":"")+(n.as_of?"更新 "+esc(String(n.as_of).slice(5)):"")+'</span></span>',
+   note=z[0]==="done"?(x.doneAt?'<span class="rd-now done"><span>'+esc(x.doneAt)+'</span></span>':''):'<span class="rd-now '+z[0]+'"><b>'+esc(n.zh||(x.st==="wait"?"尚未開始":""))+'</b><span>'+(n.reply?esc(n.reply)+"・":"")+(n.as_of?"更新 "+esc(String(n.as_of).slice(5)):"")+'</span></span>',
    body='<span class="sp-name">'+esc(x.task)+(x.zh?'<small class="zhs">'+esc(x.zh)+'</small>':'')+'</span><span class="rd-mid">'+pr+tag+'</span><span class="rd-end">'+note+'<span class="rd-who">'+(x.owner?esc(x.owner):"—")+'</span></span>'+popOf(x),
    tip=(!(x.parts||[]).length&&x.desc)?' title="'+esc(x.desc)+'"':'',cls="sp-model rd rd-sch rd-z-"+z[0];
    return x.href?'<a class="'+cls+' has" href="'+esc(x.href)+'"'+tip+'>'+body+'</a>':'<div class="'+cls+'" tabindex="0"'+tip+'>'+body+'</div>'}

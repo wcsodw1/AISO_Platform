@@ -13,8 +13,8 @@
     "做法：Colibri 只把最常用的部分放在顯示卡，其他放在主記憶體。"
    ],
    [
-    "What we saw: with 59% less video memory the model still answered, at about half the speed. How does it compare with llama.cpp, and with a model that truly does not fit?",
-    "我們看到的：顯存少用 59%，模型照樣能回答，速度大約剩一半。和 llama.cpp 比如何？換一個真的放不下的模型呢？"
+    "What we saw: with 59% less video memory speed fell by about half, yet Colibri still wrote 15% to 47% more words per second than llama.cpp. What happens with a model that truly does not fit?",
+    "我們看到的：顯存少用 59%，速度大約剩一半，但每秒輸出仍比 llama.cpp 多 15% 到 47%。換一個真的放不下的模型呢？"
    ]
   ]
  },
@@ -186,8 +186,8 @@
    "big_zh": "顯存限 8 GB 時的每秒輸出",
    "label_en": "The price",
    "label_zh": "代價",
-   "sum_en": "Early result: 3 short questions, one user. Not yet compared with llama.cpp, and the disk tier was not tested.",
-   "sum_zh": "初步結果：3 個短提問、單一使用者。還沒和 llama.cpp 比，也沒測從硬碟讀取。",
+   "sum_en": "Early result: 3 short questions, one user. Against llama.cpp at about the same video memory Colibri was faster, but with the memory limit the first word came later. The disk tier was not tested.",
+   "sum_zh": "初步結果：3 個短提問、單一使用者。顯存相近時 Colibri 輸出比 llama.cpp 快，但限顯存時首字較慢。還沒測從硬碟讀取。",
    "plan": {
     "cap": [
      "Still open",
@@ -210,8 +210,8 @@
        "同一模型和 llama.cpp 比"
       ],
       [
-       "Not tested",
-       "未測"
+       "Done",
+       "完成"
       ]
      ],
      [
@@ -235,7 +235,105 @@
       ]
      ]
     ]
-   }
+   },
+   "tables": [
+    {
+     "cap": [
+      "Same model, card and questions",
+      "同模型、同卡、同問題"
+     ],
+     "head": [
+      [
+       "Video memory",
+       "顯存"
+      ],
+      [
+       "Colibri tokens/s",
+       "Colibri 每秒"
+      ],
+      [
+       "llama.cpp tokens/s",
+       "llama.cpp 每秒"
+      ],
+      [
+       "Colibri speed",
+       "Colibri 速度"
+      ],
+      [
+       "First word: Colibri / llama.cpp",
+       "首字：Colibri / llama.cpp"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "No limit",
+        "不限"
+       ],
+       [
+        "215",
+        "215"
+       ],
+       [
+        "186",
+        "186"
+       ],
+       [
+        "+15%",
+        "+15%"
+       ],
+       [
+        "0.05 s / 0.09 s",
+        "0.05 s / 0.09 s"
+       ]
+      ],
+      [
+       [
+        "About 17 GiB",
+        "約 17 GiB"
+       ],
+       [
+        "142",
+        "142"
+       ],
+       [
+        "97",
+        "97"
+       ],
+       [
+        "+47%",
+        "+47%"
+       ],
+       [
+        "0.19 s / 0.16 s",
+        "0.19 s / 0.16 s"
+       ]
+      ],
+      [
+       [
+        "About 9 GiB",
+        "約 9 GiB"
+       ],
+       [
+        "99",
+        "99"
+       ],
+       [
+        "77",
+        "77"
+       ],
+       [
+        "+28%",
+        "+28%"
+       ],
+       [
+        "0.34 s / 0.26 s",
+        "0.34 s / 0.26 s"
+       ]
+      ]
+     ]
+    }
+   ]
   }
  ],
  "result": {
@@ -244,8 +342,8 @@
   "say_en": "Each cut in video memory made answers slower.",
   "say_zh": "顯存限得越低，回答越慢。"
  },
- "note_en": "Measured 2026-12-06 on one RTX PRO 6000, Qwen3.6-35B-A3B UD-Q4_K_M (about 21 GB, so it does fit this card; the limit was set on purpose), 3 short questions, 512 tokens out, average. All experts were also held in main memory.",
- "note_zh": "2026-12-06 在一張 RTX PRO 6000 上量測，Qwen3.6-35B-A3B UD-Q4_K_M（約 21 GB，這張卡其實放得下，上限是刻意設的），3 個短提問、輸出 512 tokens、取平均。所有專家權重同時放在主記憶體。",
+ "note_en": "Measured 2026-12-06 on one RTX PRO 6000, Qwen3.6-35B-A3B UD-Q4_K_M (about 21 GB, so it does fit this card; the limit was set on purpose), 3 short questions, 512 tokens out, average. All experts were also held in main memory. llama.cpp (b11561, flash attention on) was run the same day with the same file, card and questions; answer quality was not compared.",
+ "note_zh": "2026-12-06 在一張 RTX PRO 6000 上量測，Qwen3.6-35B-A3B UD-Q4_K_M（約 21 GB，這張卡其實放得下，上限是刻意設的），3 個短提問、輸出 512 tokens、取平均。所有專家權重同時放在主記憶體。llama.cpp（b11561、開 flash attention）同日用同一檔案、顯卡與問題量測；回答品質未比較。",
  "links": [
   [
    "data/AISO_PRO6000_colibri_speed.json",

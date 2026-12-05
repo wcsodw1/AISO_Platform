@@ -101,5 +101,106 @@
    "tok_s": 110.47,
    "gpu_used_mib": 8833
   }
- ]
+ ],
+ "llama_cpp": {
+  "software": "llama.cpp server-cuda-b11561",
+  "method": "same GGUF, card, prompts and output length; flash attention on, KV f16, batch 1024; --n-cpu-moe chosen so video memory is close to the Colibri runs",
+  "n_cpu_moe": {
+   "0": 0,
+   "16": 10,
+   "8": 28
+  },
+  "runs": [
+   {
+    "matched_budget_gb": 0,
+    "rep": 1,
+    "prompt_tokens": 23,
+    "out": 512,
+    "ttft_s": 0.098,
+    "total_s": 2.851,
+    "tok_s": 185.63,
+    "gpu_used_mib": 21617
+   },
+   {
+    "matched_budget_gb": 0,
+    "rep": 2,
+    "prompt_tokens": 21,
+    "out": 512,
+    "ttft_s": 0.086,
+    "total_s": 2.813,
+    "tok_s": 187.4,
+    "gpu_used_mib": 21617
+   },
+   {
+    "matched_budget_gb": 0,
+    "rep": 3,
+    "prompt_tokens": 24,
+    "out": 512,
+    "ttft_s": 0.088,
+    "total_s": 2.835,
+    "tok_s": 186.04,
+    "gpu_used_mib": 21617
+   },
+   {
+    "matched_budget_gb": 16,
+    "rep": 1,
+    "prompt_tokens": 23,
+    "out": 512,
+    "ttft_s": 0.171,
+    "total_s": 5.417,
+    "tok_s": 97.42,
+    "gpu_used_mib": 17245
+   },
+   {
+    "matched_budget_gb": 16,
+    "rep": 2,
+    "prompt_tokens": 21,
+    "out": 512,
+    "ttft_s": 0.152,
+    "total_s": 5.386,
+    "tok_s": 97.63,
+    "gpu_used_mib": 17245
+   },
+   {
+    "matched_budget_gb": 16,
+    "rep": 3,
+    "prompt_tokens": 24,
+    "out": 512,
+    "ttft_s": 0.151,
+    "total_s": 5.501,
+    "tok_s": 95.51,
+    "gpu_used_mib": 17245
+   },
+   {
+    "matched_budget_gb": 8,
+    "rep": 1,
+    "prompt_tokens": 23,
+    "out": 512,
+    "ttft_s": 0.353,
+    "total_s": 8.288,
+    "tok_s": 64.4,
+    "gpu_used_mib": 8893
+   },
+   {
+    "matched_budget_gb": 8,
+    "rep": 2,
+    "prompt_tokens": 21,
+    "out": 512,
+    "ttft_s": 0.225,
+    "total_s": 6.236,
+    "tok_s": 85.01,
+    "gpu_used_mib": 8893
+   },
+   {
+    "matched_budget_gb": 8,
+    "rep": 3,
+    "prompt_tokens": 24,
+    "out": 512,
+    "ttft_s": 0.216,
+    "total_s": 6.461,
+    "tok_s": 81.83,
+    "gpu_used_mib": 8893
+   }
+  ]
+ }
 }
