@@ -194,9 +194,8 @@
     {
      "en": "Does it start on one machine?",
      "zh": "單機啟動得了嗎",
-     "state": "run",
-     "why": "已同意下載；模型下載完、引擎容器編譯中，還沒冒煙",
-     "pct": 20
+     "state": "done",
+     "why": "12/06 GPU 3 單卡冒煙通過（Inkling 2 Mini UD-Q4_K_XL，容器內編譯、離線執行）；36 tokens 約 172–178 tok/s，不是速度比較"
     },
     {
      "en": "Is it better than llama.cpp?",
@@ -206,9 +205,9 @@
     }
    ],
    "now": {
-    "kind": "run",
-    "zh": "已同意下載；模型下載完、引擎容器編譯中，還沒冒煙",
-    "as_of": "2026-12-06 03:51"
+    "kind": "idle",
+    "zh": "冒煙通過：PRO6000 單卡跑 Inkling 2 Mini 回答正確；正式對照未做",
+    "as_of": "2026-12-06 04:09"
    }
   },
   {
@@ -235,9 +234,8 @@
     {
      "en": "Does it start on one machine?",
      "zh": "單機啟動得了嗎",
-     "state": "run",
-     "why": "已同意下載；執行檔已驗碼、模型下載中，還沒冒煙",
-     "pct": 20
+     "state": "done",
+     "why": "12/06 GPU 3 單卡冒煙通過（官方執行檔 1.3.10、Qwen3.6-35B-A3B MLX 4-bit、離線容器）；177 tokens 約 181 tok/s，不是速度比較"
     },
     {
      "en": "Is it better than llama.cpp?",
@@ -247,9 +245,9 @@
     }
    ],
    "now": {
-    "kind": "run",
-    "zh": "已同意下載；執行檔已驗碼、模型下載中，還沒冒煙",
-    "as_of": "2026-12-06 03:51"
+    "kind": "idle",
+    "zh": "冒煙通過：PRO6000 單卡跑 Qwen3.6 回答正確；正式對照未做",
+    "as_of": "2026-12-06 04:09"
    }
   },
   {
@@ -692,8 +690,8 @@
     {
      "en": "Does it start on one machine?",
      "zh": "單機啟動得了嗎",
-     "state": "wait",
-     "why": "已同意下載；等 AISO1-Windows 重跑完再下載，避免干擾量測"
+     "state": "done",
+     "why": "12/06 冒煙通過；ROCm 版缺 hipblas.dll，借用機器上 gufo 附的函式庫（未安裝）。單次單格（1 人 4K 輸入、輸出 1024）ROCm 34.3 tok/s，同格 Vulkan 3 次平均 40.4；只跑一次，不下結論"
     },
     {
      "en": "Is it better than llama.cpp?",
@@ -704,8 +702,8 @@
    ],
    "now": {
     "kind": "idle",
-    "zh": "已同意下載；等 AISO1-Windows 重跑完再下載，避免干擾量測",
-    "as_of": "2026-12-06 03:51"
+    "zh": "冒煙通過：AISO1-Windows 用 ROCm 跑 Gemma 26B；正式對照未做",
+    "as_of": "2026-12-06 04:09"
    }
   },
   {
@@ -760,5 +758,5 @@
   }
  ],
  "weeks_from": "2026-11-09",
- "status_as_of": "2026-12-06 03:51"
+ "status_as_of": "2026-12-06 04:09"
 }
