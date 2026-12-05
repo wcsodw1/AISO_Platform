@@ -1,0 +1,105 @@
+{
+ "date": "2026-12-06",
+ "hardware": "1 x RTX PRO 6000 (PRO6000 GPU 3)",
+ "software": "colibri 2.2.0 (commit e479104)",
+ "model": "Qwen3.6-35B-A3B UD-Q4_K_M (about 21 GB)",
+ "method": "3 short prompts, one user, 512 tokens out, temperature 0; video memory budget 0 (automatic), 16 and 8 GB; all experts also held in main memory",
+ "experts_total": 10240,
+ "experts_on_gpu": {
+  "0": 10240,
+  "16": 7680,
+  "8": 3206
+ },
+ "runs": [
+  {
+   "vram_budget_gb": 0,
+   "rep": 1,
+   "prompt_tokens": 23,
+   "out": 512,
+   "ttft_s": 0.039,
+   "total_s": 2.415,
+   "tok_s": 215.09,
+   "gpu_used_mib": 21795
+  },
+  {
+   "vram_budget_gb": 0,
+   "rep": 2,
+   "prompt_tokens": 21,
+   "out": 512,
+   "ttft_s": 0.047,
+   "total_s": 2.422,
+   "tok_s": 215.14,
+   "gpu_used_mib": 21795
+  },
+  {
+   "vram_budget_gb": 0,
+   "rep": 3,
+   "prompt_tokens": 24,
+   "out": 512,
+   "ttft_s": 0.065,
+   "total_s": 2.446,
+   "tok_s": 214.66,
+   "gpu_used_mib": 21795
+  },
+  {
+   "vram_budget_gb": 16,
+   "rep": 1,
+   "prompt_tokens": 23,
+   "out": 512,
+   "ttft_s": 0.197,
+   "total_s": 4.3,
+   "tok_s": 124.55,
+   "gpu_used_mib": 17025
+  },
+  {
+   "vram_budget_gb": 16,
+   "rep": 2,
+   "prompt_tokens": 21,
+   "out": 512,
+   "ttft_s": 0.188,
+   "total_s": 3.845,
+   "tok_s": 139.71,
+   "gpu_used_mib": 17025
+  },
+  {
+   "vram_budget_gb": 16,
+   "rep": 3,
+   "prompt_tokens": 24,
+   "out": 512,
+   "ttft_s": 0.179,
+   "total_s": 3.336,
+   "tok_s": 161.88,
+   "gpu_used_mib": 17025
+  },
+  {
+   "vram_budget_gb": 8,
+   "rep": 1,
+   "prompt_tokens": 23,
+   "out": 512,
+   "ttft_s": 0.368,
+   "total_s": 6.951,
+   "tok_s": 77.63,
+   "gpu_used_mib": 8833
+  },
+  {
+   "vram_budget_gb": 8,
+   "rep": 2,
+   "prompt_tokens": 21,
+   "out": 512,
+   "ttft_s": 0.322,
+   "total_s": 5.048,
+   "tok_s": 108.14,
+   "gpu_used_mib": 8833
+  },
+  {
+   "vram_budget_gb": 8,
+   "rep": 3,
+   "prompt_tokens": 24,
+   "out": 512,
+   "ttft_s": 0.325,
+   "total_s": 4.951,
+   "tok_s": 110.47,
+   "gpu_used_mib": 8833
+  }
+ ]
+}
