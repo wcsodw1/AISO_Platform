@@ -218,16 +218,16 @@
    "en": "Worth it for us?",
    "zh": "對我們值得嗎",
    "status": "planned",
-   "mean_en": "Within vLLM only: is routing worth it under heavier, real use?",
-   "mean_zh": "只在 vLLM 內比：在更忙、更真實的使用下，分派值不值得？",
+   "mean_en": "Add a heavier test on vLLM, then give SGLang the same requests.",
+   "mean_zh": "在 vLLM 上加重測試，再讓 SGLang 跑同一批請求。",
    "tone": "",
    "big": "—",
-   "big_en": "no number yet: heavier use not tested",
-   "big_zh": "還沒有數字：更忙的使用還沒測",
+   "big_en": "no number yet: comparison running",
+   "big_zh": "還沒有數字：比較進行中",
    "label_en": "The price",
    "label_zh": "代價",
-   "sum_en": "Kept as a separate test: another engine and model precision, so it only compares taking turns with cache-aware routing.",
-   "sum_zh": "維持獨立測試：引擎和模型精度都不同，所以只比「輪流分派」和「看快取分派」。",
+   "sum_en": "Decided on 12/06 to add this comparison. It stays apart from our llama.cpp baseline: other engines and model precision.",
+   "sum_zh": "12/06 決定加做這項比較。仍和我們的 llama.cpp 基準分開列：引擎和模型精度不同。",
    "plan": {
     "cap": [
      "Still open",
@@ -246,28 +246,28 @@
     "rows": [
      [
       [
+       "Heavier use on vLLM",
+       "vLLM 上更忙的使用"
+      ],
+      [
+       "Running",
+       "進行中"
+      ]
+     ],
+     [
+      [
+       "Same requests on SGLang",
+       "SGLang 跑同一批請求"
+      ],
+      [
+       "Planned",
+       "規劃中"
+      ]
+     ],
+     [
+      [
        "Is one card enough?",
        "一張卡是不是就夠？"
-      ],
-      [
-       "Not tested",
-       "未測"
-      ]
-     ],
-     [
-      [
-       "Real documents instead of random words",
-       "用真實文件代替隨機字詞"
-      ],
-      [
-       "Not tested",
-       "未測"
-      ]
-     ],
-     [
-      [
-       "More requests at once, mixed traffic",
-       "更多請求同時、混合流量"
       ],
       [
        "Not tested",
