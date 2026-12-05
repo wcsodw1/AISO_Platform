@@ -310,10 +310,11 @@
     }
    ],
    "now": {
-    "kind": "wrap",
-    "zh": "限顯存的速度量到了：少六成顯存、慢一半",
+    "kind": "idle",
+    "zh": "限顯存速度量完；和 llama.cpp 對照未測",
     "as_of": "2026-12-06"
-   }
+   },
+   "href": "colibri-report.html"
   },
   {
    "category": "部署與服務管理",

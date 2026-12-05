@@ -1,0 +1,261 @@
+{
+ "updated": "2026-12-06",
+ "headline": {
+  "en": "Less video memory · Slower answers",
+  "zh": "顯存用得少・回答變慢",
+  "items": [
+   [
+    "The problem: a model normally has to sit in the graphics card's memory; if it is bigger than the card, it does not run well.",
+    "問題：模型通常要整個放在顯示卡記憶體裡；比顯卡大就很難跑。"
+   ],
+   [
+    "The idea: Colibri keeps only the most used parts of the model on the card and holds the rest in main memory.",
+    "做法：Colibri 只把最常用的部分放在顯示卡，其他放在主記憶體。"
+   ],
+   [
+    "What we saw: with 59% less video memory the model still answered, at about half the speed. How does it compare with llama.cpp, and with a model that truly does not fit?",
+    "我們看到的：顯存少用 59%，模型照樣能回答，速度大約剩一半。和 llama.cpp 比如何？換一個真的放不下的模型呢？"
+   ]
+  ]
+ },
+ "arch": {
+  "without_cap": [
+   "The whole model must <b>fit on the card</b>.",
+   "整個模型要放得進顯示卡"
+  ],
+  "with_cap": [
+   "The card keeps the <b>busy parts</b>; the rest waits in main memory.",
+   "顯示卡只放常用部分，其他放主記憶體"
+  ]
+ },
+ "statuses": {
+  "done": [
+   "Done",
+   "完成"
+  ],
+  "partial": [
+   "Partly done",
+   "部分完成"
+  ]
+ },
+ "parts": [
+  {
+   "n": 1,
+   "en": "Can it run?",
+   "zh": "跑得起來嗎",
+   "status": "done",
+   "mean_en": "Check which models Colibri accepts before testing.",
+   "mean_zh": "測試前先確認 Colibri 支援哪些模型。",
+   "tone": "bad",
+   "big": "No Gemma",
+   "big_en": "our usual model family is not supported",
+   "big_zh": "我們常用的 Gemma 系列不支援",
+   "label_en": "The price",
+   "label_zh": "代價",
+   "sum_en": "We used Qwen3.6-35B-A3B instead, so these numbers cannot be compared with our Gemma baseline.",
+   "sum_zh": "改用 Qwen3.6-35B-A3B，所以數字不能和我們的 Gemma 基準比。",
+   "tables": [
+    {
+     "cap": [
+      "What was checked",
+      "確認了什麼"
+     ],
+     "head": [
+      [
+       "Item",
+       "項目"
+      ],
+      [
+       "Record",
+       "紀錄"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "Software",
+        "軟體"
+       ],
+       [
+        "colibri 2.2.0",
+        "colibri 2.2.0"
+       ]
+      ],
+      [
+       [
+        "Licence",
+        "授權"
+       ],
+       [
+        "Apache 2.0",
+        "Apache 2.0"
+       ]
+      ],
+      [
+       [
+        "Model used",
+        "使用模型"
+       ],
+       [
+        "Qwen3.6-35B-A3B UD-Q4_K_M",
+        "Qwen3.6-35B-A3B UD-Q4_K_M"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "en": "Does it start on one GPU?",
+   "zh": "單張卡啟動得了嗎",
+   "status": "done",
+   "mean_en": "Start it on one card and ask a question with a known answer.",
+   "mean_zh": "在一張卡上啟動，問一題有標準答案的問題。",
+   "tone": "good",
+   "big": "Yes",
+   "big_en": "it started and answered correctly",
+   "big_zh": "啟動成功、回答正確",
+   "label_en": "The price",
+   "label_zh": "代價",
+   "sum_en": "The first try failed on a missing system library; we added it from an existing image.",
+   "sum_zh": "第一次因缺少一個系統函式庫失敗，從現有映像補上後成功。",
+   "tables": [
+    {
+     "cap": [
+      "One-card start test (12/05)",
+      "單卡啟動測試（12/05）"
+     ],
+     "head": [
+      [
+       "Item",
+       "項目"
+      ],
+      [
+       "Record",
+       "紀錄"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "Whole run",
+        "整趟時間"
+       ],
+       [
+        "30 s",
+        "30 秒"
+       ]
+      ],
+      [
+       [
+        "Video memory, highest sample",
+        "取樣到的最高顯存"
+       ],
+       [
+        "21,595 MiB",
+        "21,595 MiB"
+       ]
+      ],
+      [
+       [
+        "Parts on the card",
+        "放在顯卡的部分"
+       ],
+       [
+        "all 10,240 experts",
+        "10,240 個專家全部"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "en": "What speed does it cost?",
+   "zh": "速度要付多少代價",
+   "status": "partial",
+   "mean_en": "Same model and questions, with less and less video memory allowed.",
+   "mean_zh": "同模型、同問題，逐步限制可用顯存。",
+   "tone": "bad",
+   "calc": {
+    "budget": 8
+   },
+   "big_en": "words per second with the 8 GB budget",
+   "big_zh": "顯存限 8 GB 時的每秒輸出",
+   "label_en": "The price",
+   "label_zh": "代價",
+   "sum_en": "Early result: 3 short questions, one user. Not yet compared with llama.cpp, and the disk tier was not tested.",
+   "sum_zh": "初步結果：3 個短提問、單一使用者。還沒和 llama.cpp 比，也沒測從硬碟讀取。",
+   "plan": {
+    "cap": [
+     "Still open",
+     "還沒回答的"
+    ],
+    "head": [
+     [
+      "Question",
+      "問題"
+     ],
+     [
+      "State",
+      "狀態"
+     ]
+    ],
+    "rows": [
+     [
+      [
+       "Compare with llama.cpp on the same model",
+       "同一模型和 llama.cpp 比"
+      ],
+      [
+       "Not tested",
+       "未測"
+      ]
+     ],
+     [
+      [
+       "A model that does not fit the card",
+       "顯卡放不下的模型"
+      ],
+      [
+       "Not tested",
+       "未測"
+      ]
+     ],
+     [
+      [
+       "Long input and several users",
+       "長輸入與多人同時"
+      ],
+      [
+       "Not tested",
+       "未測"
+      ]
+     ]
+    ]
+   }
+  }
+ ],
+ "result": {
+  "en": "What we measured on one card",
+  "zh": "單卡實測結果",
+  "say_en": "Each cut in video memory made answers slower.",
+  "say_zh": "顯存限得越低，回答越慢。"
+ },
+ "note_en": "Measured 2026-12-06 on one RTX PRO 6000, Qwen3.6-35B-A3B UD-Q4_K_M (about 21 GB, so it does fit this card; the limit was set on purpose), 3 short questions, 512 tokens out, average. All experts were also held in main memory.",
+ "note_zh": "2026-12-06 在一張 RTX PRO 6000 上量測，Qwen3.6-35B-A3B UD-Q4_K_M（約 21 GB，這張卡其實放得下，上限是刻意設的），3 個短提問、輸出 512 tokens、取平均。所有專家權重同時放在主記憶體。",
+ "links": [
+  [
+   "data/AISO_PRO6000_colibri_speed.json",
+   "Download .JSON",
+   "下載原始數據"
+  ],
+  [
+   "https://github.com/JustVugg/colibri",
+   "Colibri on GitHub",
+   "Colibri 原始專案"
+  ]
+ ]
+}
