@@ -322,10 +322,9 @@
     {
      "en": "Does cache and routing help?",
      "zh": "快取與路由有沒有幫助",
-     "state": "run",
-     "pct": 40,
-     "why": "單卡冒煙通過、快取讓首字變快；路由貢獻還無法證明，雙卡未測（估計值）",
-     "session": "TPI pro6000"
+     "state": "done",
+     "why": "12/05 兩張卡測完（Gemma 4 26B BF16、vLLM）：一次一個請求時，看快取分派讓首字平均快 32%（116→78 ms）；四個同時看不出差異。不可與 llama.cpp 基準比",
+     "session": "TPI-Benchmark"
     },
     {
      "en": "Same-baseline comparison",
