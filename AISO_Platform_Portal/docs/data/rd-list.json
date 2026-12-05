@@ -355,16 +355,16 @@
      "session": "TPI-Benchmark"
     },
     {
-     "en": "Same-baseline comparison",
-     "zh": "Gemma 4 26B 同條件比較",
+     "en": "Heavier use (vLLM only)",
+     "zh": "更忙的使用（只在 vLLM 內）",
      "state": "wait",
-     "why": "Gemma 4 26B BF16 權重已在 PRO6000，不需下載；等是否納入 vLLM",
+     "why": "維持獨立測試、不併入 llama.cpp 基準比較；一張卡是否就夠、真實文件、更多並行都還沒測",
      "session": "TPI pro6000"
     }
    ],
    "now": {
-    "kind": "decide",
-    "zh": "同基準比較要不要納入 vLLM",
+    "kind": "idle",
+    "zh": "維持獨立測試，下一輪還沒開跑",
     "as_of": "2026-12-06"
    }
   },
