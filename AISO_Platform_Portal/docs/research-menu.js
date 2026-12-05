@@ -48,8 +48,8 @@
   /* finished results that have no row in the list (e.g. Ray Serve) are still shown, in their own category */
   var CATOF=function(r){return r.category||(r.task.indexOf("LiteLLM")===0||r.task.indexOf("Ray Serve")===0?"部署與服務管理":"")};
   done.forEach(function(r){if(!(d.items||[]).some(function(x){return r.task.toLowerCase().indexOf(x.task.toLowerCase())===0}))rows.push({task:r.task,href:r.href,cat:CATOF(r),st:"done"})});
-  var ORDER={prog:0,wait:1,done:2};
-  function item(x){return '<a role="menuitem" href="'+esc(x.href||"research.html#rdTodo")+'">'+esc(x.task)+'<small>'+esc(STATE[x.st])+'</small></a>'}
+  var ORDER={done:0,prog:1,wait:2};
+  function item(x){return '<a role="menuitem" class="st-'+x.st+'" href="'+esc(x.href||"research.html#rdTodo")+'">'+esc(x.task)+'<small>'+esc(STATE[x.st])+'</small></a>'}
   function grp(en,zh,list){list=list.slice().sort(function(a,b){return ORDER[a.st]-ORDER[b.st]});return '<div class="nd-g" tabindex="0" role="menuitem" aria-haspopup="true"><span class="nd-gt">'+en+'<small>'+zh+'</small></span><span class="nd-n">'+list.length+'</span><span class="nd-arrow" aria-hidden="true"></span><div class="nd-fly" role="menu">'+(list.length?list.map(item).join(""):'<p class="nd-none">None right now · 目前沒有</p>')+'</div></div>'}
   var named=CATS.filter(function(c){return c[2]}).map(function(c){return c[2]});
   dd.innerHTML=all+CATS.map(function(c){return grp(c[0],c[1],rows.filter(function(x){return c[2]?x.cat===c[2]:named.indexOf(x.cat)<0}))}).join("");
