@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27",
+ "updated": "2026-12-06",
  "headline": {
   "en": "Reuse, not recompute · Faster first answer",
   "zh": "重用而不重算・更快出第一個字",
@@ -13,8 +13,8 @@
     "價值：GPT-OSS-20B 上第一個字快 72%，每秒多輸出 64%。"
    ],
    [
-    "Next: reuse even when the documents come in a different order (CacheBlend) — blocked, retry 11/28.",
-    "下一步：文件順序不同也能重用（CacheBlend）——目前卡關，11/28 重試。"
+    "Next: reuse even when the documents come in a different order (CacheBlend) — partly works: right answers and cache hits on a small model, not faster yet.",
+    "下一步：文件順序不同也能重用（CacheBlend）——部分可行：小模型答案正確、換順序有命中，但還沒變快。"
    ]
   ]
  },
