@@ -303,13 +303,15 @@
     {
      "en": "What speed does it cost?",
      "zh": "對照 llama.cpp 基準",
-     "state": "wait",
-     "session": "TPI pro6000"
+     "state": "run",
+     "session": "TPI-RD",
+     "pct": 60,
+     "why": "12/06 GPU 3（Qwen3.6-35B-A3B Q4_K_M，3 次短提問、輸出 512）：專家全在顯存 215 tok/s；顯存限 16 GB（75% 專家在顯存）142 tok/s、慢 34%；限 8 GB（31%）99 tok/s、慢 54%。與 llama.cpp 對照尚未做（估計值）"
     }
    ],
    "now": {
-    "kind": "idle",
-    "zh": "速度對照還沒開跑",
+    "kind": "wrap",
+    "zh": "限顯存的速度量到了：少六成顯存、慢一半",
     "as_of": "2026-12-06"
    }
   },
