@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-06",
  "headline": {
   "en": "Stack the right methods · Faster answers",
   "zh": "疊對方法・回答更快",
   "items": [
-   ["Proved: three changes on the same GPU add up: a better 4-bit model file (QAT), a helper that guesses the next words (MTP), and bigger input chunks (batch).", "已證實：同一張 GPU 上三個改動可以疊加：更好的 4-bit 模型檔（QAT）、猜下一批字的小幫手（MTP）、更大的輸入批次（batch）。"],
-   ["Value: {best}% more words per second than the plain model (Gemma 4 26B and 31B).", "價值：比原本的模型每秒多輸出 {best}% 的字（Gemma 4 26B 與 31B）。"],
-   ["Next: answer quality is not measured yet; the full grid and the Laguna / Nemotron models come after.", "下一步：回答品質還沒量測；完整格測試與 Laguna / Nemotron 模型排在後面。"]
+   ["The problem: the big model writes one word per step, so answers come out slowly.", "問題：大模型一步只寫一個字，回答出得慢。"],
+   ["The idea: keep the same GPU and model family, and stack three changes: a better 4-bit model file (QAT), a helper that guesses the next words (MTP), and bigger input chunks (batch).", "做法：同一張 GPU、同一個模型系列，疊三個改動：更好的 4-bit 模型檔（QAT）、猜下一批字的小幫手（MTP）、更大的輸入批次（batch）。"],
+   ["Conclusion: worth using. The best setting gives {best}% more words per second than the plain model, faster in all 8 cases (31% to 159%), with the first word 21% sooner on average. Answer quality is not measured yet.", "結論：值得用。最好的設定比原本的模型每秒多輸出 {best}% 的字，8 個情境全部變快（31% 到 159%），首字平均快 21%。回答品質還沒量測。"]
   ]
  },
  "statuses": {"done": ["Done", "完成"], "partial": ["Running", "進行中"]},
@@ -21,10 +21,10 @@
    "tone": "good", "big_en": "words per second, QAT + MTP + Batch 2048", "big_zh": "每秒輸出的字，QAT + MTP + Batch 2048",
    "label_en": "The benefit", "label_zh": "效益", "sum_en": "QAT + MTP alone is {mtp}%; the bigger batch adds {delta} more points. DFlash cannot be added on top: this build has one helper slot.", "sum_zh": "只用 QAT + MTP 是 {mtp}%；加大批次再多 {delta} 個百分點。DFlash 不能再疊上去：這個版本只有一個小幫手的位置。",
    "data_en": "Words per second against plain Q4_K_M", "data_zh": "每秒輸出的字相對原本 Q4_K_M"},
-  {"n": 3, "en": "Fine-tune the best", "zh": "微調最好的組合", "status": "partial",
+  {"n": 3, "en": "Fine-tune the best", "zh": "微調最好的組合", "status": "done",
    "mean_en": "Change one setting at a time on the best stack: batch size, how many words the helper guesses, how sure it must be.", "mean_zh": "在最好的組合上一次只調一個設定：批次大小、小幫手一次猜幾個字、要多有把握才猜。",
    "tone": "good", "big_en": "words per second, best setting so far ({name})", "big_zh": "每秒輸出的字，目前最好的設定（{name}）",
-   "label_en": "The benefit", "label_zh": "效益", "sum_en": "Only {delta} points more than QAT + MTP + Batch 2048: the settings are near their limit. Still running.", "sum_zh": "只比 QAT + MTP + Batch 2048 多 {delta} 個百分點：設定已接近極限。仍在測試。",
+   "label_en": "The benefit", "label_zh": "效益", "sum_en": "Use batch 4096 with helper sure-ness 0.3. All fine-tuning adds only {delta} points over QAT + MTP + Batch 2048: the settings are near their limit.", "sum_zh": "採用批次 4096、小幫手把握度 0.3。全部微調只比 QAT + MTP + Batch 2048 多 {delta} 個百分點：設定已接近極限。",
    "data_en": "Words per second against plain Q4_K_M", "data_zh": "每秒輸出的字相對原本 Q4_K_M"}
  ],
  "note_en": "Short protocol: Gemma 4 26B and 31B, 1 and 5 users, 4K and 16K input, 1,024 words out, 3 runs, median. Answer quality is not measured.",
