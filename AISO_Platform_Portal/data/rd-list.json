@@ -40,11 +40,11 @@
    "zh": "效能提升",
    "priority": "P0",
    "owner": "David",
-   "status": "progress",
-   "desc": "PRO6000 上 Gemma 4 的優化方法：單一方法 → 疊在 QAT + MTP 上 → 微調最好的組合（Part 3 進行中）",
+   "status": "done",
+   "desc": "PRO6000 上 Gemma 4 的優化方法三部分完成：QAT + MTP + 批次 4096（把握度 0.3）每秒輸出 +79%；回答品質未量測",
    "href": "optimize-report.html",
    "added": "2026-12-02",
-   "done": null,
+   "done": "2026-12-06",
    "parts": [
     {
      "en": "One method at a time",
@@ -59,16 +59,10 @@
     {
      "en": "Fine-tune the best",
      "zh": "微調最好的組合",
-     "state": "run",
-     "pct": 80,
-     "why": "報告列出的 10 組微調設定、80 格已量完；報告仍標進行中，結論未收尾（估計值）"
+     "state": "done",
+     "why": "10 組微調設定、80 格量完；最好為批次 4096、把握度 0.3"
     }
-   ],
-   "now": {
-    "kind": "wrap",
-    "zh": "量完了，結論還沒收尾",
-    "as_of": "2026-12-06"
-   }
+   ]
   },
   {
    "category": "模型驗測",
