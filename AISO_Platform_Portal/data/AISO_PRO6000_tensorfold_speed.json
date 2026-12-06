@@ -1,0 +1,857 @@
+{
+ "date": "2026-12-06",
+ "gpu": "RTX PRO 6000 Blackwell Server Edition, one card",
+ "engines": {
+  "tensorfold": "TensorFold 1.3.10, Qwen3.6-35B-A3B MLX 4-bit, drafts off, no prompt cache",
+  "llama": "llama.cpp b11561, Qwen3.6-35B-A3B UD-Q4_K_M, flash attention on, KV f16"
+ },
+ "output_tokens": 256,
+ "runs": [
+  {
+   "engine": "tensorfold",
+   "np": 1,
+   "input": 4096,
+   "rep": 1,
+   "ok": true,
+   "gpu_mib": 22227,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521538.4161081,
+     "end": 1796521540.0839427,
+     "ttft_s": 0.173,
+     "out": 256,
+     "prompt_tokens": 4097,
+     "cached": 0
+    }
+   ],
+   "tok_s": 153.49,
+   "ttft_s": 0.173
+  },
+  {
+   "engine": "tensorfold",
+   "np": 1,
+   "input": 4096,
+   "rep": 2,
+   "ok": true,
+   "gpu_mib": 22227,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521540.5784771,
+     "end": 1796521542.2398515,
+     "ttft_s": 0.168,
+     "out": 256,
+     "prompt_tokens": 4092,
+     "cached": 0
+    }
+   ],
+   "tok_s": 154.09,
+   "ttft_s": 0.168
+  },
+  {
+   "engine": "tensorfold",
+   "np": 1,
+   "input": 4096,
+   "rep": 3,
+   "ok": true,
+   "gpu_mib": 22227,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521542.7278187,
+     "end": 1796521544.3945608,
+     "ttft_s": 0.172,
+     "out": 256,
+     "prompt_tokens": 4098,
+     "cached": 0
+    }
+   ],
+   "tok_s": 153.59,
+   "ttft_s": 0.172
+  },
+  {
+   "engine": "tensorfold",
+   "np": 1,
+   "input": 8192,
+   "rep": 1,
+   "ok": true,
+   "gpu_mib": 22227,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521544.8751652,
+     "end": 1796521546.723999,
+     "ttft_s": 0.325,
+     "out": 256,
+     "prompt_tokens": 8195,
+     "cached": 0
+    }
+   ],
+   "tok_s": 138.47,
+   "ttft_s": 0.325
+  },
+  {
+   "engine": "tensorfold",
+   "np": 1,
+   "input": 8192,
+   "rep": 2,
+   "ok": true,
+   "gpu_mib": 22227,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521547.0226636,
+     "end": 1796521548.8689768,
+     "ttft_s": 0.321,
+     "out": 256,
+     "prompt_tokens": 8192,
+     "cached": 0
+    }
+   ],
+   "tok_s": 138.65,
+   "ttft_s": 0.321
+  },
+  {
+   "engine": "tensorfold",
+   "np": 1,
+   "input": 8192,
+   "rep": 3,
+   "ok": true,
+   "gpu_mib": 22227,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521549.175935,
+     "end": 1796521551.0303798,
+     "ttft_s": 0.332,
+     "out": 256,
+     "prompt_tokens": 8196,
+     "cached": 0
+    }
+   ],
+   "tok_s": 138.05,
+   "ttft_s": 0.332
+  },
+  {
+   "engine": "tensorfold",
+   "np": 1,
+   "input": 16384,
+   "rep": 1,
+   "ok": true,
+   "gpu_mib": 22227,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521551.327205,
+     "end": 1796521553.539708,
+     "ttft_s": 0.659,
+     "out": 256,
+     "prompt_tokens": 16378,
+     "cached": 0
+    }
+   ],
+   "tok_s": 115.71,
+   "ttft_s": 0.659
+  },
+  {
+   "engine": "tensorfold",
+   "np": 1,
+   "input": 16384,
+   "rep": 2,
+   "ok": true,
+   "gpu_mib": 22227,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521554.009081,
+     "end": 1796521556.2187955,
+     "ttft_s": 0.659,
+     "out": 256,
+     "prompt_tokens": 16382,
+     "cached": 0
+    }
+   ],
+   "tok_s": 115.85,
+   "ttft_s": 0.659
+  },
+  {
+   "engine": "tensorfold",
+   "np": 1,
+   "input": 16384,
+   "rep": 3,
+   "ok": true,
+   "gpu_mib": 22227,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521556.6889484,
+     "end": 1796521558.9197922,
+     "ttft_s": 0.676,
+     "out": 256,
+     "prompt_tokens": 16387,
+     "cached": 0
+    }
+   ],
+   "tok_s": 114.75,
+   "ttft_s": 0.676
+  },
+  {
+   "engine": "tensorfold",
+   "np": 2,
+   "input": 4096,
+   "rep": 1,
+   "ok": true,
+   "gpu_mib": 22227,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521559.375659,
+     "end": 1796521561.2359185,
+     "ttft_s": 0.172,
+     "out": 256,
+     "prompt_tokens": 4100,
+     "cached": 0
+    },
+    {
+     "ok": true,
+     "start": 1796521559.3770297,
+     "end": 1796521561.2472556,
+     "ttft_s": 0.335,
+     "out": 256,
+     "prompt_tokens": 4098,
+     "cached": 0
+    }
+   ],
+   "tok_s": 273.56,
+   "ttft_s": 0.254
+  },
+  {
+   "engine": "tensorfold",
+   "np": 2,
+   "input": 4096,
+   "rep": 2,
+   "ok": true,
+   "gpu_mib": 22227,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521561.534282,
+     "end": 1796521563.3956885,
+     "ttft_s": 0.172,
+     "out": 256,
+     "prompt_tokens": 4099,
+     "cached": 0
+    },
+    {
+     "ok": true,
+     "start": 1796521561.5328279,
+     "end": 1796521563.4074256,
+     "ttft_s": 0.336,
+     "out": 256,
+     "prompt_tokens": 4097,
+     "cached": 0
+    }
+   ],
+   "tok_s": 273.13,
+   "ttft_s": 0.254
+  },
+  {
+   "engine": "tensorfold",
+   "np": 2,
+   "input": 4096,
+   "rep": 3,
+   "ok": true,
+   "gpu_mib": 22227,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521563.6880317,
+     "end": 1796521565.5213165,
+     "ttft_s": 0.162,
+     "out": 256,
+     "prompt_tokens": 4094,
+     "cached": 0
+    },
+    {
+     "ok": true,
+     "start": 1796521563.6893072,
+     "end": 1796521565.5332842,
+     "ttft_s": 0.325,
+     "out": 256,
+     "prompt_tokens": 4101,
+     "cached": 0
+    }
+   ],
+   "tok_s": 277.47,
+   "ttft_s": 0.243
+  },
+  {
+   "engine": "tensorfold",
+   "np": 4,
+   "input": 4096,
+   "rep": 1,
+   "ok": true,
+   "gpu_mib": 22227,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521565.8398695,
+     "end": 1796521568.1025467,
+     "ttft_s": 0.162,
+     "out": 256,
+     "prompt_tokens": 4093,
+     "cached": 0
+    },
+    {
+     "ok": true,
+     "start": 1796521565.8387442,
+     "end": 1796521568.1079202,
+     "ttft_s": 0.314,
+     "out": 256,
+     "prompt_tokens": 4094,
+     "cached": 0
+    },
+    {
+     "ok": true,
+     "start": 1796521565.8411543,
+     "end": 1796521568.1139166,
+     "ttft_s": 0.462,
+     "out": 256,
+     "prompt_tokens": 4095,
+     "cached": 0
+    },
+    {
+     "ok": true,
+     "start": 1796521565.8430586,
+     "end": 1796521568.1254337,
+     "ttft_s": 0.627,
+     "out": 256,
+     "prompt_tokens": 4100,
+     "cached": 0
+    }
+   ],
+   "tok_s": 447.81,
+   "ttft_s": 0.391
+  },
+  {
+   "engine": "tensorfold",
+   "np": 4,
+   "input": 4096,
+   "rep": 2,
+   "ok": true,
+   "gpu_mib": 22227,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521568.5295086,
+     "end": 1796521570.7946677,
+     "ttft_s": 0.168,
+     "out": 256,
+     "prompt_tokens": 4100,
+     "cached": 0
+    },
+    {
+     "ok": true,
+     "start": 1796521568.5287097,
+     "end": 1796521570.8003893,
+     "ttft_s": 0.319,
+     "out": 256,
+     "prompt_tokens": 4094,
+     "cached": 0
+    },
+    {
+     "ok": true,
+     "start": 1796521568.5276399,
+     "end": 1796521570.8124104,
+     "ttft_s": 0.485,
+     "out": 256,
+     "prompt_tokens": 4097,
+     "cached": 0
+    },
+    {
+     "ok": true,
+     "start": 1796521568.5306804,
+     "end": 1796521570.8239176,
+     "ttft_s": 0.648,
+     "out": 256,
+     "prompt_tokens": 4097,
+     "cached": 0
+    }
+   ],
+   "tok_s": 445.94,
+   "ttft_s": 0.405
+  },
+  {
+   "engine": "tensorfold",
+   "np": 4,
+   "input": 4096,
+   "rep": 3,
+   "ok": true,
+   "gpu_mib": 22227,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521571.214844,
+     "end": 1796521573.4751434,
+     "ttft_s": 0.164,
+     "out": 256,
+     "prompt_tokens": 4091,
+     "cached": 0
+    },
+    {
+     "ok": true,
+     "start": 1796521571.2182665,
+     "end": 1796521573.4807606,
+     "ttft_s": 0.312,
+     "out": 256,
+     "prompt_tokens": 4092,
+     "cached": 0
+    },
+    {
+     "ok": true,
+     "start": 1796521571.2157,
+     "end": 1796521573.4927354,
+     "ttft_s": 0.479,
+     "out": 256,
+     "prompt_tokens": 4098,
+     "cached": 0
+    },
+    {
+     "ok": true,
+     "start": 1796521571.2164464,
+     "end": 1796521573.5037746,
+     "ttft_s": 0.644,
+     "out": 256,
+     "prompt_tokens": 4099,
+     "cached": 0
+    }
+   ],
+   "tok_s": 447.37,
+   "ttft_s": 0.4
+  },
+  {
+   "engine": "llama",
+   "np": 1,
+   "input": 4096,
+   "rep": 1,
+   "ok": true,
+   "gpu_mib": 23115,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521595.7610388,
+     "end": 1796521597.597759,
+     "ttft_s": 0.484,
+     "out": 256,
+     "prompt_tokens": 4097,
+     "cached": 0
+    }
+   ],
+   "tok_s": 139.38,
+   "ttft_s": 0.484
+  },
+  {
+   "engine": "llama",
+   "np": 1,
+   "input": 4096,
+   "rep": 2,
+   "ok": true,
+   "gpu_mib": 23115,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521597.916907,
+     "end": 1796521599.7429235,
+     "ttft_s": 0.465,
+     "out": 256,
+     "prompt_tokens": 4092,
+     "cached": 0
+    }
+   ],
+   "tok_s": 140.2,
+   "ttft_s": 0.465
+  },
+  {
+   "engine": "llama",
+   "np": 1,
+   "input": 4096,
+   "rep": 3,
+   "ok": true,
+   "gpu_mib": 23115,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521600.070747,
+     "end": 1796521601.8503742,
+     "ttft_s": 0.472,
+     "out": 256,
+     "prompt_tokens": 4098,
+     "cached": 0
+    }
+   ],
+   "tok_s": 143.85,
+   "ttft_s": 0.472
+  },
+  {
+   "engine": "llama",
+   "np": 1,
+   "input": 8192,
+   "rep": 1,
+   "ok": true,
+   "gpu_mib": 23115,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521602.2203176,
+     "end": 1796521604.4597108,
+     "ttft_s": 0.87,
+     "out": 256,
+     "prompt_tokens": 8195,
+     "cached": 0
+    }
+   ],
+   "tok_s": 114.32,
+   "ttft_s": 0.87
+  },
+  {
+   "engine": "llama",
+   "np": 1,
+   "input": 8192,
+   "rep": 2,
+   "ok": true,
+   "gpu_mib": 23115,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521604.905532,
+     "end": 1796521607.130845,
+     "ttft_s": 0.857,
+     "out": 256,
+     "prompt_tokens": 8192,
+     "cached": 0
+    }
+   ],
+   "tok_s": 115.04,
+   "ttft_s": 0.857
+  },
+  {
+   "engine": "llama",
+   "np": 1,
+   "input": 8192,
+   "rep": 3,
+   "ok": true,
+   "gpu_mib": 23115,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521607.5918372,
+     "end": 1796521609.811393,
+     "ttft_s": 0.87,
+     "out": 256,
+     "prompt_tokens": 8196,
+     "cached": 0
+    }
+   ],
+   "tok_s": 115.34,
+   "ttft_s": 0.87
+  },
+  {
+   "engine": "llama",
+   "np": 1,
+   "input": 16384,
+   "rep": 1,
+   "ok": true,
+   "gpu_mib": 23115,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521610.2751765,
+     "end": 1796521613.346801,
+     "ttft_s": 1.682,
+     "out": 256,
+     "prompt_tokens": 16378,
+     "cached": 0
+    }
+   ],
+   "tok_s": 83.34,
+   "ttft_s": 1.682
+  },
+  {
+   "engine": "llama",
+   "np": 1,
+   "input": 16384,
+   "rep": 2,
+   "ok": true,
+   "gpu_mib": 23115,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521613.4836743,
+     "end": 1796521616.5359144,
+     "ttft_s": 1.685,
+     "out": 256,
+     "prompt_tokens": 16382,
+     "cached": 0
+    }
+   ],
+   "tok_s": 83.87,
+   "ttft_s": 1.685
+  },
+  {
+   "engine": "llama",
+   "np": 1,
+   "input": 16384,
+   "rep": 3,
+   "ok": true,
+   "gpu_mib": 23115,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521616.7015247,
+     "end": 1796521619.7886486,
+     "ttft_s": 1.678,
+     "out": 256,
+     "prompt_tokens": 16387,
+     "cached": 0
+    }
+   ],
+   "tok_s": 82.93,
+   "ttft_s": 1.678
+  },
+  {
+   "engine": "llama",
+   "np": 2,
+   "input": 4096,
+   "rep": 1,
+   "ok": true,
+   "gpu_mib": 23115,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521619.9222834,
+     "end": 1796521622.4084702,
+     "ttft_s": 0.652,
+     "out": 256,
+     "prompt_tokens": 4100,
+     "cached": 0
+    },
+    {
+     "ok": true,
+     "start": 1796521619.923819,
+     "end": 1796521622.4390574,
+     "ttft_s": 0.97,
+     "out": 256,
+     "prompt_tokens": 4098,
+     "cached": 0
+    }
+   ],
+   "tok_s": 203.44,
+   "ttft_s": 0.811
+  },
+  {
+   "engine": "llama",
+   "np": 2,
+   "input": 4096,
+   "rep": 2,
+   "ok": true,
+   "gpu_mib": 23115,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521622.604908,
+     "end": 1796521625.0962381,
+     "ttft_s": 0.77,
+     "out": 256,
+     "prompt_tokens": 4097,
+     "cached": 0
+    },
+    {
+     "ok": true,
+     "start": 1796521622.6063366,
+     "end": 1796521625.1238759,
+     "ttft_s": 0.985,
+     "out": 256,
+     "prompt_tokens": 4099,
+     "cached": 0
+    }
+   ],
+   "tok_s": 203.26,
+   "ttft_s": 0.877
+  },
+  {
+   "engine": "llama",
+   "np": 2,
+   "input": 4096,
+   "rep": 3,
+   "ok": true,
+   "gpu_mib": 23115,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521625.2892904,
+     "end": 1796521627.7822797,
+     "ttft_s": 0.667,
+     "out": 256,
+     "prompt_tokens": 4101,
+     "cached": 0
+    },
+    {
+     "ok": true,
+     "start": 1796521625.2877681,
+     "end": 1796521627.812924,
+     "ttft_s": 0.981,
+     "out": 256,
+     "prompt_tokens": 4094,
+     "cached": 0
+    }
+   ],
+   "tok_s": 202.76,
+   "ttft_s": 0.824
+  },
+  {
+   "engine": "llama",
+   "np": 4,
+   "input": 4096,
+   "rep": 1,
+   "ok": true,
+   "gpu_mib": 23115,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521627.9790864,
+     "end": 1796521632.2015285,
+     "ttft_s": 0.774,
+     "out": 256,
+     "prompt_tokens": 4094,
+     "cached": 0
+    },
+    {
+     "ok": true,
+     "start": 1796521627.9829924,
+     "end": 1796521632.2486231,
+     "ttft_s": 1.283,
+     "out": 256,
+     "prompt_tokens": 4100,
+     "cached": 0
+    },
+    {
+     "ok": true,
+     "start": 1796521627.980153,
+     "end": 1796521632.2734208,
+     "ttft_s": 1.698,
+     "out": 256,
+     "prompt_tokens": 4093,
+     "cached": 0
+    },
+    {
+     "ok": true,
+     "start": 1796521627.9815297,
+     "end": 1796521632.2997825,
+     "ttft_s": 2.024,
+     "out": 256,
+     "prompt_tokens": 4095,
+     "cached": 0
+    }
+   ],
+   "tok_s": 237.0,
+   "ttft_s": 1.445
+  },
+  {
+   "engine": "llama",
+   "np": 4,
+   "input": 4096,
+   "rep": 2,
+   "ok": true,
+   "gpu_mib": 23115,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521632.7902024,
+     "end": 1796521637.0490963,
+     "ttft_s": 0.674,
+     "out": 256,
+     "prompt_tokens": 4094,
+     "cached": 0
+    },
+    {
+     "ok": true,
+     "start": 1796521632.7916725,
+     "end": 1796521637.0904162,
+     "ttft_s": 1.192,
+     "out": 256,
+     "prompt_tokens": 4100,
+     "cached": 0
+    },
+    {
+     "ok": true,
+     "start": 1796521632.7887712,
+     "end": 1796521637.1217556,
+     "ttft_s": 1.725,
+     "out": 256,
+     "prompt_tokens": 4097,
+     "cached": 0
+    },
+    {
+     "ok": true,
+     "start": 1796521632.7927954,
+     "end": 1796521637.1496112,
+     "ttft_s": 2.067,
+     "out": 256,
+     "prompt_tokens": 4097,
+     "cached": 0
+    }
+   ],
+   "tok_s": 234.82,
+   "ttft_s": 1.415
+  },
+  {
+   "engine": "llama",
+   "np": 4,
+   "input": 4096,
+   "rep": 3,
+   "ok": true,
+   "gpu_mib": 23115,
+   "requests": [
+    {
+     "ok": true,
+     "start": 1796521637.593693,
+     "end": 1796521641.8809676,
+     "ttft_s": 0.673,
+     "out": 256,
+     "prompt_tokens": 4099,
+     "cached": 0
+    },
+    {
+     "ok": true,
+     "start": 1796521637.5920992,
+     "end": 1796521641.9225638,
+     "ttft_s": 1.214,
+     "out": 256,
+     "prompt_tokens": 4098,
+     "cached": 0
+    },
+    {
+     "ok": true,
+     "start": 1796521637.5906713,
+     "end": 1796521641.9534154,
+     "ttft_s": 1.75,
+     "out": 256,
+     "prompt_tokens": 4091,
+     "cached": 0
+    },
+    {
+     "ok": true,
+     "start": 1796521637.5953367,
+     "end": 1796521641.9826632,
+     "ttft_s": 2.075,
+     "out": 256,
+     "prompt_tokens": 4092,
+     "cached": 0
+    }
+   ],
+   "tok_s": 233.15,
+   "ttft_s": 1.428
+  }
+ ]
+}
