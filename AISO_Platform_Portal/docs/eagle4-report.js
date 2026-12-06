@@ -54,7 +54,7 @@
     var MN = { gemma26: "Gemma 26B", gemma31: "Gemma 31B" };
     var H = P.headline;
     drawArch(P.arch);
-    $("opHead").innerHTML = '<p class="lr-big">' + bi(H.en, H.zh) + '</p><ol class="rs-hl">' + H.items.map(function (i) { return "<li>" + bi(i[0], i[1]) + "</li>"; }).join("") + "</ol>";
+    $("opHead").innerHTML = '<p class="lr-big">' + bi(H.en, H.zh) + '</p><p class="e4-one">' + bi(H.items[0][0], H.items[0][1]) + "</p>";
     $("opUpd").innerHTML = "Updated " + esc(P.updated) + '<small class="zhs">更新日期</small>';
     var table = function (t) { return '<p class="lm-fn">' + bi(t.cap[0], t.cap[1]) + "</p><table><thead><tr>" + t.head.map(function (c) { return "<th>" + bi(c[0], c[1]) + "</th>"; }).join("") + "</tr></thead><tbody>" + t.rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + (c[0] === c[1] ? esc(c[0]) : bi(c[0], c[1])) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>"; };
     var e3 = function (nps) {
@@ -67,17 +67,15 @@
       if (s.calc) { var p = pair(s.calc.model, s.calc.np, s.calc.input); big = p ? pc(p.g) : "—"; }
       var mx = '<div class="rs-proof rs-mx">' + (s.tables || []).map(table).join("") + (s.np ? e3(s.np) : "") + (s.plan ? table(s.plan) : "") + "</div>";
       $("opPh" + s.n).innerHTML = '<section class="rs-step s' + s.n + '"><h2><i>' + s.n + "</i><span>" + bi(s.en, s.zh) + "</span></h2>" +
-        '<p class="rs-m"><b>Meaning<small class="zhs">意義</small></b>' + bi(s.mean_en, s.mean_zh) + "</p>" +
+        
         '<p class="rs-big' + (s.tone ? " t-" + s.tone : "") + '">' + esc(big) + "<span>" + bi(s.big_en, s.big_zh) + "</span></p>" +
-        '<p class="rs-sum"><b>' + bi(s.label_en, s.label_zh) + "</b>" + bi(s.sum_en, s.sum_zh) + "</p>" +
+        '<p class="rs-sum">' + bi(s.sum_en, s.sum_zh) + "</p>" +
         '<em class="p2-st ' + esc(s.status) + '">' + bi(t[0], t[1]) + "</em>" +
-        '<button type="button" class="rs-tg">Data<small class="zhs">數據</small></button><div class="rs-data" hidden>' + mx + "</div></section>";
+        "</section>";
       $("lrTab" + s.n + "n").innerHTML = bi(t[0], t[1]);
     });
-    var all = e3([1, 5]);
-    $("opLinks").innerHTML = (all ? '<h2 class="e4-h">' + bi(P.prev.en, P.prev.zh) + '</h2><p class="e4-s">' + bi(P.prev.say_en, P.prev.say_zh) + '</p><div class="rs-proof rs-mx e4-prev">' + all + '</div><p class="lm-fn">' + bi(P.note_en, P.note_zh) + "</p>" : "") +
-      P.links.map(function (l) { return '<a class="lm-rep" href="' + esc(l[0]) + '"' + (/^https?:/.test(l[0]) ? ' target="_blank" rel="noopener"' : '') + '>' + bi(l[1], l[2]) + ' <span aria-hidden="true">→</span></a>'; }).join(" ");
-    if (P.attribution) $("opLinks").insertAdjacentHTML("beforeend", '<p class="lm-fn" lang="en">' + esc(P.attribution) + "</p>");
+    $("opLinks").innerHTML = P.links.map(function (l) { return '<a class="lm-rep" href="' + esc(l[0]) + '">' + bi(l[1], l[2]) + ' <span aria-hidden="true">→</span></a>'; }).join(" ") +
+      '<p class="lm-fn" lang="en">' + esc(P.attribution_short) + '</p><details class="e4-lic"><summary>License<small class="zhs">授權全文</small></summary><p class="lm-fn" lang="en">' + esc(P.attribution) + "</p></details>";
     Array.prototype.forEach.call(document.querySelectorAll(".rs-tg"), function (b) { b.onclick = function () { var d = b.nextElementSibling; d.hidden = !d.hidden; }; });
     wrapEn();
   }).catch(function () { $("opPh1").innerHTML = '<p class="lr-resnote">The page data is not available.<small class="zhs">頁面資料暫時無法顯示</small></p>'; });
