@@ -225,13 +225,14 @@
      "en": "Is it better than llama.cpp?",
      "zh": "和 llama.cpp 比如何",
      "state": "wait",
-     "why": "同檔同題比速度與顯存"
+     "why": "同檔同題比速度與顯存。卡住：現有 llama.cpp（含 Maya 固定的版本）讀不了 Inkling 2 Mini，需下載 llama.cpp b12887 原始碼在容器內編譯 GPU 版"
     }
    ],
    "now": {
-    "kind": "idle",
-    "zh": "冒煙通過：PRO6000 單卡跑 Inkling 2 Mini 回答正確；正式對照未做",
-    "as_of": "2026-12-06 04:09"
+    "kind": "decide",
+    "zh": "卡住：現有 llama.cpp 讀不了 Inkling 2 Mini；要不要下載原始碼編譯來對照",
+    "reply": "回在 TPI-RD",
+    "as_of": "2026-12-06 09:53"
    }
   },
   {
@@ -716,14 +717,16 @@
     {
      "en": "Is it better than llama.cpp?",
      "zh": "和 llama.cpp 比如何",
-     "state": "wait",
-     "why": "同模型、同參數，只換後端"
+     "state": "run",
+     "session": "TPI-RD",
+     "pct": 35,
+     "why": "同模型、同參數，只換後端。12/06 完整對照執行中；目前 Gemma 26B 單人 4K／8K／16K 輸入每秒輸出 34.5／27.1／20.3 tokens，Vulkan 為 40.4／32.7／21.2"
     }
    ],
    "now": {
-    "kind": "idle",
-    "zh": "冒煙通過：AISO1-Windows 用 ROCm 跑 Gemma 26B；正式對照未做",
-    "as_of": "2026-12-06 04:09"
+    "kind": "run",
+    "zh": "完整對照執行中：Gemma 26B 單人比 Vulkan 慢約 4–17%，其餘組合未跑完",
+    "as_of": "2026-12-06 09:53"
    }
   },
   {
@@ -778,5 +781,5 @@
   }
  ],
  "weeks_from": "2026-11-09",
- "status_as_of": "2026-12-06 04:20"
+ "status_as_of": "2026-12-06 09:53"
 }
