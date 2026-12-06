@@ -484,8 +484,6 @@
    ]
   }
  },
- "note_en": "30 of 30 runs passed, 256 tokens of output per request, prompt cache not used.",
- "note_zh": "30／30 次成功，每個請求輸出 256 tokens，沒有用到提示快取。",
  "links": [
   [
    "stress-test-pro6000-q4km.html#ot-engines_maya",
@@ -502,5 +500,8 @@
    "Project Maya on GitHub",
    "Project Maya 原始專案"
   ]
+ ],
+ "notes": [
+  "30／30 次成功；每個請求輸出 256 tokens，沒有用提示快取"
  ]
 }

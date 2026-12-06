@@ -828,8 +828,6 @@
   "say_en": "Each cut in video memory made answers slower.",
   "say_zh": "顯存限得越低，回答越慢。"
  },
- "note_en": "Measured 2026-12-06 on one RTX PRO 6000, Qwen3.6-35B-A3B UD-Q4_K_M (about 21 GB, so it does fit this card; the limit was set on purpose), 3 short questions, 512 tokens out, average. All experts were also held in main memory. llama.cpp (b11561, flash attention on) was run the same day with the same file, card and questions; answer quality was not compared. Long-input and multi-user runs: same day, 256 tokens out, 3 repeats, all 60 runs passed.",
- "note_zh": "2026-12-06 在一張 RTX PRO 6000 上量測，Qwen3.6-35B-A3B UD-Q4_K_M（約 21 GB，這張卡其實放得下，上限是刻意設的），3 個短提問、輸出 512 tokens、取平均。所有專家權重同時放在主記憶體。llama.cpp（b11561、開 flash attention）同日用同一檔案、顯卡與問題量測；回答品質未比較。長輸入與多人：同日量測、輸出 256 tokens、各 3 次，60 次全部通過。",
  "links": [
   [
    "data/AISO_PRO6000_colibri_speed.json",
@@ -841,5 +839,9 @@
    "Colibri on GitHub",
    "Colibri 原始專案"
   ]
+ ],
+ "notes": [
+  "12/06 一張 PRO6000；Qwen3.6-35B（約 22 GB，放得下，顯存上限是刻意設的）",
+  "llama.cpp 同日、同檔案、同卡；長輸入與多人 60 次全過；回答品質未比"
  ]
 }

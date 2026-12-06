@@ -58,7 +58,7 @@
       $("lrTab" + s.n + "n").innerHTML = bi(t[0], t[1]);
     });
     var R = P.result;
-    $("opLinks").innerHTML = (R ? '<h2 class="e4-h">' + bi(R.en, R.zh) + '</h2><p class="e4-s">' + bi(R.say_en, R.say_zh) + '</p><div class="rs-proof rs-mx e4-prev">' + table(R.table) + '</div><p class="lm-fn">' + bi(P.note_en, P.note_zh) + "</p>" : "") + P.links.map(link).join(" ");
+    $("opLinks").innerHTML = (R ? '<h2 class="e4-h">' + bi(R.en, R.zh) + '</h2><p class="e4-s">' + bi(R.say_en, R.say_zh) + '</p><div class="rs-proof rs-mx e4-prev">' + table(R.table) + '</div>' : "") + reportFoot(P.notes, P.links);
     Array.prototype.forEach.call(document.querySelectorAll(".rs-tg"), function (b) { b.onclick = function () { var d = b.nextElementSibling; d.hidden = !d.hidden; }; });
     wrapEn();
   }).catch(function () { $("opPh1").innerHTML = '<p class="lr-resnote">The page data is not available.<small class="zhs">頁面資料暫時無法顯示</small></p>'; });

@@ -75,7 +75,7 @@
     var base2048 = G.mtp_b2048, mtp = G.mtp;
     var H = P.headline, o = { best: Math.round(best) };
     $("opHead").innerHTML = '<p class="lr-big">' + bi(H.en, H.zh) + '</p><ol class="rs-hl">' + H.items.map(function (i) { return "<li>" + bi(fill(i[0], o), fill(i[1], o)) + "</li>"; }).join("") + "</ol>";
-    $("opUpd").innerHTML = "Updated " + esc(P.updated) + '<small class="zhs">更新日期</small><br>' + bi(P.note_en, P.note_zh);
+    $("opUpd").innerHTML = "Updated " + esc(P.updated) + '<small class="zhs">更新日期</small>' + reportFoot(P.notes, []);
     var gk = function (k) { return k === "qat" || k === "mtp_q4km" ? gain(k) : G[k]; };
     var tuneKeys = tuneDone.map(function (x) { return x[0]; });
     var sums = [
