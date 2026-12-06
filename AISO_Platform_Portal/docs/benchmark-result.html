@@ -112,15 +112,16 @@
     </div>
     <div id="brEagle" hidden>
       <section class="report-section st-std" id="eagleMatrix" aria-label="EAGLE-4 against no draft">
-        <div class="gs-notes" tabindex="0"><span>Notes<small class="zhs">備註</small></span><div class="gs-pop"><ul>
-          <li>One PRO6000 card, Qwen3.8-27B BF16, output 256, 3 waves<small class="zhs">一張卡、輸出 256、3 波</small></li>
-          <li>EAGLE-4 could run only 8 requests at once<small class="zhs">EAGLE-4 同時只能跑 8 個請求</small></li>
-          <li>Answer quality not scored, long inputs not in this table<small class="zhs">未評回答品質；本表不含長輸入</small></li>
-        </ul></div></div>
+        
         <header><h2>EAGLE-4<span class="zh">草稿加速</span></h2></header>
         <p class="dy-say" style="color:#f3efe5;font-size:28px">1 user 3.1× faster · 32 users 43% slower<small class="zhs">單人快 3.1 倍・32 人慢 43%</small></p>
         <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:22px;text-align:left"><thead><tr style="border-bottom:1px solid rgba(244,239,228,.28)"><th>Users<span style="display:block;font-size:16px;font-weight:500;color:#cfc8b8">人數</span></th><th>Total tok/s<span style="display:block;font-size:16px;font-weight:500;color:#cfc8b8">合計每秒輸出</span></th><th>First word (s)<span style="display:block;font-size:16px;font-weight:500;color:#cfc8b8">首字（秒）</span></th><th>Per word (ms)<span style="display:block;font-size:16px;font-weight:500;color:#cfc8b8">每字（毫秒）</span></th></tr></thead><tbody><tr><td>1</td><td>27 → <b>85</b></td><td>0.06 → <b>0.06</b></td><td>37 → <b>12</b></td></tr><tr><td>8</td><td>203 → <b>293</b></td><td>0.12 → <b>0.12</b></td><td>39 → <b>16</b></td></tr><tr><td>32</td><td>685 → <b>389</b></td><td>0.24 → <b>6.78</b></td><td>46 → <b>18</b></td></tr></tbody></table></div>
         <p style="font-size:18px;margin:10px 0 0">No draft → <b>EAGLE-4</b><small class="zhs">不用草稿 → EAGLE-4</small></p>
+        <details><summary style="font-size:18px;cursor:pointer">Notes<small class="zhs">備註</small></summary><div style="font-size:16px"><ul>
+          <li>One PRO6000 card, Qwen3.8-27B BF16, output 256, 3 waves<span style="color:#cfc8b8"> · 一張卡、輸出 256、3 波</span></li>
+          <li>EAGLE-4 could run only 8 requests at once<span style="color:#cfc8b8"> · EAGLE-4 同時只能跑 8 個請求</span></li>
+          <li>Answer quality not scored, long inputs not in this table<span style="color:#cfc8b8"> · 未評回答品質；本表不含長輸入</span></li>
+        </ul></div></details>
         <p style="font-size:18px;margin:10px 0 0"><a href="data/AISO_PRO6000_eagle4_vs_plain.json" download style="color:#d4bb6a">Download .JSON</a> · <a href="eagle4-report.html" style="color:#d4bb6a">Research page<small class="zhs">研究頁</small></a></p>
         <p style="font-size:16px;color:#bdb7a9;margin:14px 0 0" lang="en">This project includes or is derived from Eagle 4 technology developed by Eagle AI Corp. It is not an official Eagle AI Corp project unless expressly stated otherwise.</p><details style="margin-top:6px"><summary style="font-size:16px;cursor:pointer">License<small class="zhs">授權全文</small></summary><p style="font-size:16px;color:#bdb7a9" lang="en">This project includes or is derived from Eagle 4 technology developed by Eagle AI Corp. It is not an official Eagle AI Corp project unless expressly stated otherwise. Eagle 4 is provided under the Eagle 4 Source-Available License, which is not an OSI-approved open-source license and incorporates the Eagle Trademark Policy. The applicable LICENSE file, NOTICE file, source-file notices, and modification notices accompany this distribution. Downloading, cloning, forking, copying, accessing, modifying, using, hosting, distributing, or otherwise exercising any licensed right constitutes acceptance of that license and policy.</p></details>
       </section>
