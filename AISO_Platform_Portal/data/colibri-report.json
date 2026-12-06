@@ -220,8 +220,8 @@
        "顯卡放不下的模型"
       ],
       [
-       "Not done: choosing a model (card 102.6 GB; suggested file 155.1 GB)",
-       "未做：選模型中（顯卡 102.6 GB；建議檔案 155.1 GB）"
+       "Not done: choosing a model (card 102.6 GB; suggested file 129.9 GB)",
+       "未做：選模型中（顯卡 102.6 GB；建議檔案 129.9 GB）"
       ]
      ],
      [
@@ -615,8 +615,8 @@
     },
     {
      "cap": [
-      "Model sizes against the card (GB)",
-      "模型大小對顯卡容量（GB）"
+      "Models against the card (102.6 GB), smallest first. None is downloaded yet except the tested one.",
+      "模型對顯卡容量（102.6 GB），由小到大。除已測的以外都還沒下載"
      ],
      "head": [
       [
@@ -632,32 +632,18 @@
        "和顯卡比"
       ],
       [
-       "Licence / where",
-       "授權／位置"
+       "Can Colibri read it",
+       "Colibri 讀得了嗎"
+      ],
+      [
+       "Licence",
+       "授權"
       ]
      ],
      "rows": [
       [
        [
-        "Card we test on",
-        "測試用顯卡"
-       ],
-       [
-        "102.6 GB (sold as 96 GB)",
-        "102.6 GB（標示 96 GB）"
-       ],
-       [
-        "—",
-        "—"
-       ],
-       [
-        "—",
-        "—"
-       ]
-      ],
-      [
-       [
-        "Tested so far: Qwen3.6-35B Q4_K_M",
+        "Tested: Qwen3.6-35B Q4_K_M",
         "已測：Qwen3.6-35B Q4_K_M"
        ],
        [
@@ -669,14 +655,128 @@
         "放得下"
        ],
        [
-        "on the host",
-        "主機已有"
+        "Yes: we ran it",
+        "可以：已跑過"
+       ],
+       [
+        "Apache 2.0",
+        "Apache 2.0"
        ]
       ],
       [
        [
-        "DeepSeek V4 Flash UD-Q4_K_XL (suggested)",
-        "DeepSeek V4 Flash UD-Q4_K_XL（建議）"
+        "DeepSeek V4 Flash UD-IQ3_XXS",
+        "DeepSeek V4 Flash UD-IQ3_XXS"
+       ],
+       [
+        "103.0 GB",
+        "103.0 GB"
+       ],
+       [
+        "over by 0.4 GB",
+        "超出 0.4 GB"
+       ],
+       [
+        "Listed, not tried",
+        "文件列支援，未試"
+       ],
+       [
+        "MIT",
+        "MIT"
+       ]
+      ],
+      [
+       [
+        "Qwen3.5-397B UD-IQ1_M (very low precision)",
+        "Qwen3.5-397B UD-IQ1_M（精度很低）"
+       ],
+       [
+        "106.8 GB",
+        "106.8 GB"
+       ],
+       [
+        "over by 4.2 GB",
+        "超出 4.2 GB"
+       ],
+       [
+        "Yes: same type as the one we ran",
+        "可以：和已跑過的同類型"
+       ],
+       [
+        "Apache 2.0",
+        "Apache 2.0"
+       ]
+      ],
+      [
+       [
+        "Qwen3.8-Flash-Next UD-Q4_K_XL (a large table stays off the card)",
+        "Qwen3.8-Flash-Next UD-Q4_K_XL（有一張大表本來就不放顯卡）"
+       ],
+       [
+        "111.3 GB",
+        "111.3 GB"
+       ],
+       [
+        "over by 8.7 GB",
+        "超出 8.7 GB"
+       ],
+       [
+        "Listed, not tried",
+        "文件列支援，未試"
+       ],
+       [
+        "Qwen community",
+        "Qwen community"
+       ]
+      ],
+      [
+       [
+        "Qwen3.5-122B UD-Q6_K_XL",
+        "Qwen3.5-122B UD-Q6_K_XL"
+       ],
+       [
+        "112.4 GB",
+        "112.4 GB"
+       ],
+       [
+        "over by 9.8 GB",
+        "超出 9.8 GB"
+       ],
+       [
+        "Yes: same type as the one we ran",
+        "可以：和已跑過的同類型"
+       ],
+       [
+        "Apache 2.0",
+        "Apache 2.0"
+       ]
+      ],
+      [
+       [
+        "Qwen3.5-122B Q8_0 (suggested)",
+        "Qwen3.5-122B Q8_0（建議）"
+       ],
+       [
+        "129.9 GB",
+        "129.9 GB"
+       ],
+       [
+        "over by 27.3 GB",
+        "超出 27.3 GB"
+       ],
+       [
+        "Yes: same type as the one we ran",
+        "可以：和已跑過的同類型"
+       ],
+       [
+        "Apache 2.0",
+        "Apache 2.0"
+       ]
+      ],
+      [
+       [
+        "DeepSeek V4 Flash UD-Q4_K_XL",
+        "DeepSeek V4 Flash UD-Q4_K_XL"
        ],
        [
         "155.1 GB",
@@ -687,8 +787,12 @@
         "超出 52.5 GB"
        ],
        [
-        "MIT · to download",
-        "MIT・需下載"
+        "Listed, not tried",
+        "文件列支援，未試"
+       ],
+       [
+        "MIT",
+        "MIT"
        ]
       ],
       [
@@ -705,62 +809,12 @@
         "超出 141.5 GB"
        ],
        [
-        "Apache 2.0 · to download",
-        "Apache 2.0・需下載"
-       ]
-      ],
-      [
-       [
-        "DeepSeek V4 Flash UD-IQ3_XXS (about 3-bit)",
-        "DeepSeek V4 Flash UD-IQ3_XXS（約 3-bit）"
+        "Yes: same type as the one we ran",
+        "可以：和已跑過的同類型"
        ],
        [
-        "103.0 GB",
-        "103.0 GB"
-       ],
-       [
-        "over by 0.4 GB",
-        "超出 0.4 GB"
-       ],
-       [
-        "MIT · to download",
-        "MIT・需下載"
-       ]
-      ],
-      [
-       [
-        "Qwen3.8-Flash-Next UD-Q4_K_XL",
-        "Qwen3.8-Flash-Next UD-Q4_K_XL"
-       ],
-       [
-        "111.3 GB",
-        "111.3 GB"
-       ],
-       [
-        "a large table stays off the card anyway",
-        "其中一張大表本來就不放顯卡"
-       ],
-       [
-        "to download",
-        "需下載"
-       ]
-      ],
-      [
-       [
-        "Step-3.7-flash Q8_0 / Devstral-2-123B Q8",
-        "Step-3.7-flash Q8_0／Devstral-2-123B Q8"
-       ],
-       [
-        "209.4 / 146.1 GB",
-        "209.4 / 146.1 GB"
-       ],
-       [
-        "Colibri cannot read them",
-        "Colibri 讀不了"
-       ],
-       [
-        "on the host",
-        "主機已有"
+        "Apache 2.0",
+        "Apache 2.0"
        ]
       ]
      ]
