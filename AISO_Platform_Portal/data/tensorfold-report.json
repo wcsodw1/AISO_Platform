@@ -494,8 +494,8 @@
    ]
   }
  },
- "note_en": "45 of 45 runs passed, 256 words of output per request. Quality not compared.",
- "note_zh": "45／45 次成功，每個請求輸出 256 tokens；品質未比較。",
+ "note_en": "30 of 30 runs passed, 256 tokens of output per request. Quality not compared.",
+ "note_zh": "30／30 次成功，每個請求輸出 256 tokens；品質未比較。",
  "links": [
   [
    "data/AISO_PRO6000_tensorfold_speed.json",
