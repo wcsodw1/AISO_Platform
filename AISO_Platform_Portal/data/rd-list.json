@@ -484,14 +484,14 @@
      "state": "run",
      "session": "TPI-RD",
      "pct": 90,
-     "why": "12/06 GPU 3 長輸入＋多人（4K/8K/16K、1/2/4 人、各 3 次）：每秒輸出 Colibri 全部高於 llama.cpp，模型放顯卡時多 26%–38%，限顯存時多 136%–462%；長輸入是隨機詞彙，可能對 Colibri 有利。放不下顯卡的大模型、回答品質未測。下一步：unsloth/Qwen3.5-397B-A17B-GGUF UD-Q4_K_M（244.1 GB），Colibri 與 llama.cpp 對照"
+     "why": "12/06 GPU 3 長輸入＋多人（4K/8K/16K、1/2/4 人、各 3 次）：每秒輸出 Colibri 全部高於 llama.cpp，模型放顯卡時多 26%–38%，限顯存時多 136%–462%；長輸入是隨機詞彙，可能對 Colibri 有利。放不下顯卡的大模型、回答品質未測。下一步：換放不下顯卡（102.6 GB）的模型做 Colibri 與 llama.cpp 對照，建議 DeepSeek V4 Flash UD-Q4_K_XL（155.1 GB）"
     }
    ],
    "now": {
     "kind": "decide",
-    "zh": "要做放不下顯卡的大模型：Qwen3.5-397B（Q4_K_M，244 GB，Apache 2.0），等同意下載",
+    "zh": "顯卡 102.6 GB、已測模型 22.1 GB；放不下的對照待選模型（建議 DeepSeek V4 Flash 155.1 GB）",
     "reply": "回在 TPI-RD",
-    "as_of": "2026-12-06 10:50"
+    "as_of": "2026-12-06 11:05"
    },
    "href": "colibri-report.html"
   },
@@ -781,5 +781,5 @@
   }
  ],
  "weeks_from": "2026-11-09",
- "status_as_of": "2026-12-06 10:50"
+ "status_as_of": "2026-12-06 11:05"
 }
