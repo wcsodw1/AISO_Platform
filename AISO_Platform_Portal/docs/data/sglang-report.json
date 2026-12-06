@@ -1,0 +1,194 @@
+{
+ "updated": "2026-12-06",
+ "headline": {
+  "en": "Reuse and batch · Faster for many users",
+  "zh": "重用＋批次・多人時快很多",
+  "items": [
+   [
+    "The problem: many users send requests that start with the same long text, and the server reads it again and again.",
+    "問題：很多人送來的請求開頭是同一段長文，伺服器一讀再讀。"
+   ],
+   [
+    "What we saw: reusing that text cut the first-word wait by 50–69%; with 64 users at once SGLang produced 12.5x the words of a single user.",
+    "我們看到的：重用那段文字讓首字等待少 50–69%；64 人同時時，SGLang 合計輸出是單人的 12.5 倍。"
+   ],
+   [
+    "Against vLLM on the same card and requests, SGLang (a development build, default settings) was not faster.",
+    "同一張卡、同一批請求和 vLLM 比，SGLang（開發版、預設設定）沒有比較快。"
+   ]
+  ]
+ },
+ "statuses": {
+  "done": [
+   "Done",
+   "完成"
+  ]
+ },
+ "parts": [
+  {
+   "n": 1,
+   "en": "Can it run?",
+   "zh": "跑得起來嗎",
+   "status": "done",
+   "mean_en": "Start SGLang with our model on one card.",
+   "mean_zh": "在一張卡上用我們的模型啟動 SGLang。",
+   "big": "Yes",
+   "big_en": "runs Gemma 4 26B on one card",
+   "big_zh": "一張卡跑得起 Gemma 4 26B",
+   "tone": "good",
+   "label_en": "The price",
+   "label_zh": "代價",
+   "sum_en": "Not llama.cpp: a different engine and model precision (BF16), so these numbers cannot be compared with our baseline. Answer quality was not tested.",
+   "sum_zh": "不是 llama.cpp：引擎和模型精度（BF16）不同，不能和基準比。沒有評回答品質。",
+   "data": [
+    [
+     "Gemma 4 26B BF16, one RTX PRO6000, 12/06",
+     "Gemma 4 26B BF16，一張 RTX PRO6000，12/06"
+    ],
+    [
+     "SGLang: a development build made for Qwen3.8, default settings; vLLM 0.29.0",
+     "SGLang：為 Qwen3.8 做的開發版、預設設定；vLLM 0.29.0"
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "en": "Does reusing text help?",
+   "zh": "重用文字有幫助嗎",
+   "status": "done",
+   "mean_en": "Same requests with reuse switched on and off, on both engines.",
+   "mean_zh": "同一批請求，兩個引擎各開、關重用。",
+   "big": "−69%",
+   "big_en": "SGLang first-word wait, 8 users sharing an opening",
+   "big_zh": "SGLang 首字等待，8 人共用開頭",
+   "tone": "good",
+   "label_en": "The benefit",
+   "label_zh": "效益",
+   "sum_en": "Both engines gain: 50–69% less wait and more total output. With no shared text, switching reuse off changed little.",
+   "sum_zh": "兩個引擎都受益：等待少 50–69%、合計輸出更多。沒有共用文字時，開關重用幾乎沒差。",
+   "matrix": {
+    "plain": true,
+    "cols_en": [
+     "Reuse off → on",
+     "vLLM first word",
+     "SGLang first word",
+     "vLLM tok/s",
+     "SGLang tok/s"
+    ],
+    "cols_zh": [
+     "重用關 → 開",
+     "vLLM 首字",
+     "SGLang 首字",
+     "vLLM 每秒輸出",
+     "SGLang 每秒輸出"
+    ],
+    "rows": [
+     [
+      "8 at once",
+      "同時 8 個",
+      "583 → 202 ms",
+      "714 → 224 ms",
+      "296 → 469",
+      "271 → 464"
+     ],
+     [
+      "32 at once",
+      "同時 32 個",
+      "1367 → 687 ms",
+      "2159 → 809 ms",
+      "433 → 888",
+      "386 → 925"
+     ]
+    ]
+   },
+   "data": [
+    [
+     "64 requests, 8 groups sharing about 3K tokens of documentation text, 64 output tokens, 3 waves averaged",
+     "64 個請求、8 組各共用約 3K token 說明文件、輸出 64、3 波平均"
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "en": "Is SGLang faster than vLLM?",
+   "zh": "SGLang 比 vLLM 快嗎",
+   "status": "done",
+   "mean_en": "No shared text, more and more users: how well does each engine batch them?",
+   "mean_zh": "沒有共用文字、人數越來越多：兩個引擎批次處理得如何？",
+   "big": "No",
+   "big_en": "similar total output, longer first-word wait",
+   "big_zh": "合計輸出相近，首字等待較久",
+   "tone": "bad",
+   "label_en": "The price",
+   "label_zh": "代價",
+   "sum_en": "Total output was within 6% of vLLM; the first word came 15–46% later with no shared text. With shared text and 32 users SGLang produced 4% more.",
+   "sum_zh": "合計輸出和 vLLM 差 6% 以內；沒有共用文字時首字晚 15–46%。有共用文字、32 人時 SGLang 多輸出 4%。",
+   "matrix": {
+    "plain": true,
+    "cols_en": [
+     "Users",
+     "vLLM first word",
+     "SGLang first word",
+     "vLLM output",
+     "SGLang output"
+    ],
+    "cols_zh": [
+     "人數",
+     "vLLM 首字",
+     "SGLang 首字",
+     "vLLM 合計輸出",
+     "SGLang 合計輸出"
+    ],
+    "rows": [
+     [
+      "1 at once",
+      "同時 1 個",
+      "73 ms",
+      "84 ms",
+      "129 tok/s",
+      "121 tok/s"
+     ],
+     [
+      "8 at once",
+      "同時 8 個",
+      "271 ms",
+      "313 ms",
+      "509 tok/s",
+      "490 tok/s"
+     ],
+     [
+      "32 at once",
+      "同時 32 個",
+      "638 ms",
+      "864 ms",
+      "1089 tok/s",
+      "1078 tok/s"
+     ],
+     [
+      "64 at once",
+      "同時 64 個",
+      "951 ms",
+      "1386 ms",
+      "1580 tok/s",
+      "1510 tok/s"
+     ]
+    ]
+   },
+   "data": [
+    [
+     "About 1K input, 256 output tokens, reuse on, 3 waves averaged",
+     "輸入約 1K、輸出 256、重用開、3 波平均"
+    ],
+    [
+     "Default settings on both; tuning could change the order",
+     "兩邊都是預設設定；調校後結果可能不同"
+    ]
+   ],
+   "report": {
+    "href": "data/AISO_PRO6000_sglang_vs_vllm.json",
+    "en": "Download .JSON (all runs)",
+    "zh": "下載全部數據"
+   }
+  }
+ ]
+}

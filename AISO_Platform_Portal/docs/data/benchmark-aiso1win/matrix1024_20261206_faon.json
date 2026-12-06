@@ -1,0 +1,218 @@
+{
+ "machine": "AISO1-Windows",
+ "date": "2026-12-06",
+ "output_tokens": 1024,
+ "repeats": 3,
+ "params": {
+  "models": [
+   "gemma26",
+   "inkling"
+  ],
+  "nps": [
+   1,
+   2
+  ],
+  "inputs": [
+   4096,
+   8192,
+   16384
+  ],
+  "output": 1024,
+  "repeats": 3,
+  "per_slot_ctx": 18432
+ },
+ "profile": {
+  "framework": "llama.cpp",
+  "backend": "Vulkan",
+  "device": "Vulkan0 AMD Radeon 8060S",
+  "build": 12887,
+  "version": "version: 1.1.0-dev (build 12887, commit e89795bf7)",
+  "binary_sha256": "8912792337e6932810d912c5b242ca8351ab012e29c4c6669e684aa8b2746aca",
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10",
+  "weights": "Q4_K_M (file per model, see models)",
+  "kv_cache": "f16",
+  "flash_attention": "on",
+  "batch": 1024,
+  "ubatch": 512,
+  "prefix_cache": "OFF",
+  "threads": 20,
+  "gpu_layers": 999,
+  "split": "layer",
+  "metrics_version": "v4-pdf-e2e"
+ },
+ "models": {
+  "gemma26": {
+   "name": "Gemma 4 26B A4B",
+   "file": "gemma-4-26B-A4B-it-UD-Q4_K_M.gguf",
+   "bytes": 16947541728,
+   "sha256": "f2c28b3dc4776931ac6f879e11f203dec637ea0f14267a86ec8f6165f63f293f",
+   "source": "unsloth/gemma-4-26B-A4B-it-GGUF (UD-Q4_K_M)"
+  },
+  "inkling": {
+   "name": "Inkling 2 Mini",
+   "file": "thinkingmachines.Inkling-2-Mini.f16.gguf.Q4_K_M.gguf",
+   "bytes": 17478094304,
+   "sha256": "d729a5526c54de7aff5eb9445fe9e159ac7abf2a6905f4fb22120b6563e90ba8",
+   "source": "DevQuasar/thinkingmachines.Inkling-2-Mini-GGUF (Q4_K_M, third-party quantization)"
+  }
+ },
+ "cells": [
+  {
+   "model": "gemma26",
+   "np": 1,
+   "input": 4096,
+   "repeats_done": 3,
+   "status": "pass",
+   "ttft_s": 3.0418156000087038,
+   "tpot_ms": 21.799517432371115,
+   "tps_aggregate": 40.406769028631516,
+   "tps_normalized": 40.406769028631516,
+   "decode_tps": 45.873149923225895,
+   "e2e_s": 25.342721933324356
+  },
+  {
+   "model": "gemma26",
+   "np": 1,
+   "input": 8192,
+   "repeats_done": 3,
+   "status": "pass",
+   "ttft_s": 7.3852611666467665,
+   "tpot_ms": 23.348559270131606,
+   "tps_aggregate": 32.74618902746398,
+   "tps_normalized": 32.74618902746398,
+   "decode_tps": 42.82920224756521,
+   "e2e_s": 31.2708372999914
+  },
+  {
+   "model": "gemma26",
+   "np": 1,
+   "input": 16384,
+   "repeats_done": 3,
+   "status": "pass",
+   "ttft_s": 22.458378866683535,
+   "tpot_ms": 25.328513489742228,
+   "tps_aggregate": 21.17114889209554,
+   "tps_normalized": 21.17114889209554,
+   "decode_tps": 39.48121059088726,
+   "e2e_s": 48.369448166689835
+  },
+  {
+   "model": "gemma26",
+   "np": 2,
+   "input": 4096,
+   "repeats_done": 3,
+   "status": "pass",
+   "ttft_s": 5.391483249996479,
+   "tpot_ms": 29.243092521998253,
+   "tps_aggregate": 57.923910211300964,
+   "tps_normalized": 28.961955105650482,
+   "decode_tps": 34.22619043822158,
+   "e2e_s": 35.30716690000069
+  },
+  {
+   "model": "gemma26",
+   "np": 2,
+   "input": 8192,
+   "repeats_done": 3,
+   "status": "pass",
+   "ttft_s": 12.457912900000034,
+   "tpot_ms": 32.68939002930864,
+   "tps_aggregate": 44.54189188605007,
+   "tps_normalized": 22.270945943025033,
+   "decode_tps": 30.86986191640052,
+   "e2e_s": 45.89915889998277
+  },
+  {
+   "model": "gemma26",
+   "np": 2,
+   "input": 16384,
+   "repeats_done": 3,
+   "status": "pass",
+   "ttft_s": 39.25147553332499,
+   "tpot_ms": 46.433514907146865,
+   "tps_aggregate": 23.551140752451477,
+   "tps_normalized": 11.775570376225739,
+   "decode_tps": 23.176100747314162,
+   "e2e_s": 86.75296128333623
+  },
+  {
+   "model": "inkling",
+   "np": 1,
+   "input": 4096,
+   "repeats_done": 3,
+   "status": "pass",
+   "ttft_s": 6.428717533339902,
+   "tpot_ms": 26.785060768973104,
+   "tps_aggregate": 30.271435322709316,
+   "tps_normalized": 30.271435322709316,
+   "decode_tps": 37.33428632979412,
+   "e2e_s": 33.82983469999939
+  },
+  {
+   "model": "inkling",
+   "np": 1,
+   "input": 8192,
+   "repeats_done": 3,
+   "status": "pass",
+   "ttft_s": 12.700531333335675,
+   "tpot_ms": 28.09519406973875,
+   "tps_aggregate": 24.709302116134104,
+   "tps_normalized": 24.709302116134104,
+   "decode_tps": 35.59327667424754,
+   "e2e_s": 41.44191486667842
+  },
+  {
+   "model": "inkling",
+   "np": 1,
+   "input": 16384,
+   "repeats_done": 3,
+   "status": "pass",
+   "ttft_s": 27.251926233351696,
+   "tpot_ms": 29.647793059611168,
+   "tps_aggregate": 17.783493647923002,
+   "tps_normalized": 17.783493647923002,
+   "decode_tps": 33.729324845469215,
+   "e2e_s": 57.581618533333916
+  },
+  {
+   "model": "inkling",
+   "np": 2,
+   "input": 4096,
+   "repeats_done": 3,
+   "status": "pass",
+   "ttft_s": 11.602437016689995,
+   "tpot_ms": 39.13224498206593,
+   "tps_aggregate": 39.62012448207999,
+   "tps_normalized": 19.810062241039994,
+   "decode_tps": 25.592087210136224,
+   "e2e_s": 51.634723633343434
+  },
+  {
+   "model": "inkling",
+   "np": 2,
+   "input": 8192,
+   "repeats_done": 3,
+   "status": "pass",
+   "ttft_s": 21.621160533317987,
+   "tpot_ms": 44.48950472468393,
+   "tps_aggregate": 30.449900295976146,
+   "tps_normalized": 15.224950147988073,
+   "decode_tps": 22.773432786512302,
+   "e2e_s": 67.13392386666965
+  },
+  {
+   "model": "inkling",
+   "np": 2,
+   "input": 16384,
+   "repeats_done": 3,
+   "status": "pass",
+   "ttft_s": 44.901885333344886,
+   "tpot_ms": 54.2750586184308,
+   "tps_aggregate": 20.34325576482016,
+   "tps_normalized": 10.17162788241008,
+   "decode_tps": 19.45617464249623,
+   "e2e_s": 100.42527029999958
+  }
+ ]
+}

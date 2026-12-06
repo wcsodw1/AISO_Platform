@@ -84,13 +84,37 @@
    "task": "SGLang",
    "priority": "P1",
    "owner": "David",
-   "status": "todo",
+   "status": "done",
    "desc": "透過快取重用、批次處理等方式，提升大模型推論效能",
    "added": "2026-11-13",
-   "done": null,
+   "done": "2026-12-06",
    "days": 5,
    "start": "2026-11-12",
-   "end": "2026-11-18"
+   "end": "2026-11-18",
+   "href": "sglang-report.html",
+   "parts": [
+    {
+     "en": "Can it run?",
+     "zh": "跑得起來嗎",
+     "state": "done",
+     "why": "一張 PRO6000 跑得起 Gemma 4 26B BF16（開發版映像）",
+     "session": "TPI-Benchmark"
+    },
+    {
+     "en": "Does reuse help?",
+     "zh": "重用有幫助嗎",
+     "state": "done",
+     "why": "共用開頭時首字等待少 50–69%",
+     "session": "TPI-Benchmark"
+    },
+    {
+     "en": "Faster than vLLM?",
+     "zh": "比 vLLM 快嗎",
+     "state": "done",
+     "why": "合計輸出差 6% 以內，首字較晚；沒有比 vLLM 快。不可與 llama.cpp 基準比",
+     "session": "TPI-Benchmark"
+    }
+   ]
   },
   {
    "category": "推論引擎與加速",
@@ -119,7 +143,7 @@
      "en": "Is it faster?",
      "zh": "單人加速有多少（對照 EAGLE3）",
      "state": "wait",
-     "why": "等授權與冒煙通過",
+     "why": "等授權與冒煙通過；12/06 先量了無草稿對照（官方 SGLang 映像）：1 人 27、8 人 204 tok/s，正式比較時要在同一映像重跑",
      "session": "TPI pro6000"
     },
     {
@@ -475,10 +499,10 @@
    "href": "dynamo-report.html",
    "priority": "P1",
    "owner": "David",
-   "status": "progress",
+   "status": "done",
    "desc": "協調分散式推論，管理請求路由、KV Cache 與 Prefill / Decode 分離",
    "added": "2026-11-13",
-   "done": null,
+   "done": "2026-12-06",
    "days": 10,
    "start": "2026-12-07",
    "end": "2026-12-18",
@@ -500,16 +524,11 @@
     {
      "en": "Heavier use, vLLM / SGLang",
      "zh": "加重測試與 vLLM／SGLang 比較",
-     "state": "run",
-     "why": "12/06 決定加做比較（和 llama.cpp 基準分開列）；vLLM 加重測試進行中，SGLang 之後跑",
+     "state": "done",
+     "why": "12/06 跑完：16 人時第二張卡讓首字短約 30%、合計輸出多 11–22%；看快取比輪流只多一點；SGLang 單卡沒有贏過 vLLM。不可與 llama.cpp 基準比",
      "session": "TPI-Benchmark"
     }
-   ],
-   "now": {
-    "kind": "run",
-    "zh": "vLLM 加重測試跑中，之後跑 SGLang",
-    "as_of": "2026-12-06 03:10"
-   }
+   ]
   },
   {
    "category": "部署與服務管理",
@@ -758,5 +777,5 @@
   }
  ],
  "weeks_from": "2026-11-09",
- "status_as_of": "2026-12-06 04:09"
+ "status_as_of": "2026-12-06 04:20"
 }
