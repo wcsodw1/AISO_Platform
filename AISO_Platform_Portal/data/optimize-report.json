@@ -27,6 +27,5 @@
    "label_en": "The benefit", "label_zh": "效益", "sum_en": "Use batch 4096 with helper sure-ness 0.3. All fine-tuning adds only {delta} points over QAT + MTP + Batch 2048: the settings are near their limit.", "sum_zh": "採用批次 4096、小幫手把握度 0.3。全部微調只比 QAT + MTP + Batch 2048 多 {delta} 個百分點：設定已接近極限。",
    "data_en": "Words per second against plain Q4_K_M", "data_zh": "每秒輸出的字相對原本 Q4_K_M"}
  ],
- "note_en": "Short protocol: Gemma 4 26B and 31B, 1 and 5 users, 4K and 16K input, 1,024 words out, 3 runs, median. Answer quality is not measured.",
- "note_zh": "短協定：Gemma 4 26B 與 31B、1 與 5 人、4K 與 16K 輸入、輸出 1,024 字、3 次取中位數。回答品質沒有量測。"
+ "notes": ["Gemma 4 26B 與 31B、1 與 5 人、4K 與 16K 輸入、輸出 1,024 字、3 次取中位數", "回答品質沒有量測"]
 }

@@ -334,8 +334,6 @@
   "say_en": "One request at a time: the average first wait fell by about a third. Four at once: no clear difference.",
   "say_zh": "一次一個請求：平均首字等待少了約三分之一。四個同時：看不出明顯差別。"
  },
- "note_en": "Measured 2026-12-05 on two RTX PRO 6000 cards, Gemma 4 26B BF16 on vLLM, 48 requests, 3 rounds. Not comparable with our llama.cpp Q4_K_M baseline.",
- "note_zh": "2026-12-05 在兩張 RTX PRO 6000 上量測，vLLM、Gemma 4 26B BF16、48 個請求、3 輪。不可和 llama.cpp Q4_K_M 基準比。",
  "links": [
   [
    "benchmark-result.html#dynamo",
@@ -347,5 +345,9 @@
    "NVIDIA Dynamo project",
    "NVIDIA Dynamo 專案"
   ]
+ ],
+ "notes": [
+  "12/05 兩張 PRO6000；vLLM、Gemma 4 26B BF16、48 個請求、3 輪",
+  "不可和 llama.cpp Q4_K_M 基準比"
  ]
 }

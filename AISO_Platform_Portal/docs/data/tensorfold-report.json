@@ -494,8 +494,6 @@
    ]
   }
  },
- "note_en": "30 of 30 runs passed, 256 tokens of output per request. Quality not compared.",
- "note_zh": "30／30 次成功，每個請求輸出 256 tokens；品質未比較。",
  "links": [
   [
    "stress-test-pro6000-q4km.html#ot-engines_tensorfold",
@@ -512,5 +510,8 @@
    "TensorFold on GitHub",
    "TensorFold 原始專案"
   ]
+ ],
+ "notes": [
+  "30／30 次成功；每個請求輸出 256 tokens；回答品質未比"
  ]
 }
