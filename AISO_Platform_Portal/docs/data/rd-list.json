@@ -122,11 +122,11 @@
    "task": "EAGLE-4",
    "priority": "P1",
    "owner": "David",
-   "status": "progress",
+   "status": "done",
    "href": "eagle4-report.html",
    "desc": "草稿模型預測多個 Token，再由主模型驗證，加速文字生成",
    "added": "2026-11-13",
-   "done": null,
+   "done": "2026-12-06",
    "days": 6,
    "start": "2026-11-23",
    "end": "2026-11-30",
@@ -148,17 +148,11 @@
     {
      "en": "Still faster with more users?",
      "zh": "多人、長輸入與回答品質",
-     "state": "run",
+     "state": "done",
      "session": "TPI-Benchmark",
-     "why": "8 人快 44%；32 人合計輸出少 43%、首字等 6.8 秒。回答品質與長輸入 12/06 10:40 起在 GPU 2 量測中",
-     "pct": 60
+     "why": "回答品質 100 題：不用草稿 91、EAGLE-4 93，沒變差；長輸入（1、2 人到 16K）快 2.6–3.4 倍。同模型比草稿：EAGLE-4 四種情境贏三種，5 人 16K 是 MTP 較快"
     }
-   ],
-   "now": {
-    "kind": "run",
-    "zh": "GPU 2 正在量回答品質與長輸入",
-    "as_of": "2026-12-06 10:43"
-   }
+   ]
   },
   {
    "category": "推論引擎與加速",
@@ -781,5 +775,5 @@
   }
  ],
  "weeks_from": "2026-11-09",
- "status_as_of": "2026-12-06 11:07"
+ "status_as_of": "2026-12-06 12:45"
 }
