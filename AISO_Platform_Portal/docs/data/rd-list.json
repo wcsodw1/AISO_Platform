@@ -238,12 +238,13 @@
    "category": "推論引擎與加速",
    "category_en": "Inference engines & acceleration",
    "task": "TensorFold",
+   "href": "tensorfold-report.html",
    "priority": "P1",
    "owner": "David",
-   "status": "progress",
+   "status": "done",
    "desc": "跨平台推論引擎，直接使用 GPU 核心執行模型，減少環境依賴",
    "added": "2026-11-13",
-   "done": null,
+   "done": "2026-12-06",
    "days": 5,
    "start": "2026-12-14",
    "end": "2026-12-18",
@@ -264,14 +265,14 @@
     {
      "en": "Is it better than llama.cpp?",
      "zh": "和 llama.cpp 比如何",
-     "state": "wait",
-     "why": "同模型比速度；量化格式不同要標明"
+     "state": "done",
+     "why": "12/06 同卡（PRO6000 GPU 3）、同提示、各輸出 256 tokens、各 3 次，總速度 tok/s（TensorFold／llama.cpp b11561）：單人 4K 154／141（+9%）、8K 138／115（+20%）、16K 115／83（+38%）；2 人 4K 275／203（+35%）；4 人 4K 447／235（+90%）。首字等待 0.17–0.66 秒對 0.47–1.68 秒；顯存約 21.7 對 22.6 GiB。45／45 成功。限制：量化格式不同（TensorFold 用 MLX 4-bit，llama.cpp 用 GGUF UD-Q4_K_M），回答品質未比較；提示為隨機詞；推測解碼與提示快取兩邊都關"
     }
    ],
    "now": {
     "kind": "idle",
-    "zh": "冒煙通過：PRO6000 單卡跑 Qwen3.6 回答正確；正式對照未做",
-    "as_of": "2026-12-06 04:09"
+    "zh": "正式對照完成：比 llama.cpp 快 9–90%（量化格式不同，品質未比）",
+    "as_of": "2026-12-06 10:05"
    }
   },
   {
