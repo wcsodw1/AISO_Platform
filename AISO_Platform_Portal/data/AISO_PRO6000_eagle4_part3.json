@@ -1,0 +1,71 @@
+{
+ "test": "EAGLE-4 part 3: long input and answer quality",
+ "date": "2026-12-06",
+ "machine": "RTX PRO 6000, one card (GPU 2)",
+ "model": "Qwen3.8-27B BF16",
+ "output_tokens": 1024,
+ "repeats": 3,
+ "long_input": [
+  {
+   "input": 4096,
+   "users": 1,
+   "plain_tok_s": 26.5,
+   "eagle4_tok_s": 87.7,
+   "times": 3.3
+  },
+  {
+   "input": 4096,
+   "users": 2,
+   "plain_tok_s": 51.5,
+   "eagle4_tok_s": 157.4,
+   "times": 3.1
+  },
+  {
+   "input": 8192,
+   "users": 1,
+   "plain_tok_s": 25.9,
+   "eagle4_tok_s": 87.7,
+   "times": 3.4
+  },
+  {
+   "input": 8192,
+   "users": 2,
+   "plain_tok_s": 49.5,
+   "eagle4_tok_s": 141.8,
+   "times": 2.9
+  },
+  {
+   "input": 16384,
+   "users": 1,
+   "plain_tok_s": 24.9,
+   "eagle4_tok_s": 79.2,
+   "times": 3.2
+  },
+  {
+   "input": 16384,
+   "users": 2,
+   "plain_tok_s": 46.1,
+   "eagle4_tok_s": 118.6,
+   "times": 2.6
+  }
+ ],
+ "quality": {
+  "questions": 100,
+  "plain": {
+   "humaneval_plus": "45/50",
+   "mbpp_plus": "26/30",
+   "bugfix": "12/12",
+   "longdoc": "8/8",
+   "total": 91
+  },
+  "eagle4": {
+   "humaneval_plus": "47/50",
+   "mbpp_plus": "26/30",
+   "bugfix": "12/12",
+   "longdoc": "8/8",
+   "total": 93
+  },
+  "note": "Same 100 questions, same server limits (memory 0.90, 8 requests at once), temperature 0, answer length up to 2048 tokens; code run in a network-off container. Plain truncated 2 answers, EAGLE-4 1."
+ },
+ "attribution": "This project includes or is derived from Eagle 4 technology developed by Eagle AI Corp. It is not an official Eagle AI Corp project unless expressly stated otherwise."
+}

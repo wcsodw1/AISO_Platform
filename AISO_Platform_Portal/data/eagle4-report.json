@@ -5,8 +5,8 @@
   "zh": "人少時快很多・人一多反而慢",
   "items": [
    [
-    "One card: one user got 3.1× the speed, but 32 users together got 43% less.",
-    "一張卡：單人快 3.1 倍，但 32 人合計慢 43%。"
+    "One card: one user 3.1× faster, 32 users 43% slower; answer quality unchanged.",
+    "一張卡：單人快 3.1 倍、32 人慢 43%；回答品質沒變。"
    ]
   ]
  },
@@ -73,19 +73,19 @@
   },
   {
    "n": 3,
-   "en": "Still faster with more users?",
-   "zh": "多人時還快嗎",
-   "status": "partial",
-   "mean_en": "Eight and 32 users, and whether the answers stay the same.",
-   "mean_zh": "8 人與 32 人，並看回答是否一樣。",
-   "tone": "bad",
-   "big_en": "32 users, against no draft",
-   "big_zh": "32 人、對照不用草稿",
+   "en": "Same answers? Long inputs?",
+   "zh": "回答一樣好嗎、長輸入呢",
+   "status": "done",
+   "mean_en": "100 questions, and inputs up to 16K for 1 and 2 users.",
+   "mean_zh": "100 題，以及 1、2 人輸入到 16K。",
+   "tone": "good",
+   "big_en": "questions right (no draft 91)",
+   "big_zh": "題答對（不用草稿 91）",
    "label_en": "The price",
    "label_zh": "代價",
-   "sum_en": "8 users still faster; 32 users slower.",
-   "sum_zh": "8 人仍較快；32 人反而慢。",
-   "big": "−43%"
+   "sum_en": "Answers as good; long input 2.6–3.4× faster.",
+   "sum_zh": "回答一樣好；長輸入快 2.6–3.4 倍。",
+   "big": "93/100"
   }
  ],
  "links": [
