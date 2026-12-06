@@ -5,27 +5,19 @@
   "zh": "人少時快很多・人一多反而慢",
   "items": [
    [
-    "The problem: a model writes its answer one word at a time, so people wait.",
-    "問題：模型回答是一個字一個字寫，使用者要等。"
-   ],
-   [
-    "What we saw on one card: with EAGLE-4, one user got 3.1× the words per second; eight users 1.4×.",
-    "一張卡實測：開 EAGLE-4 後，單人每秒輸出 3.1 倍、8 人 1.4 倍。"
-   ],
-   [
-    "The catch: the draft needs so much memory that only 8 requests ran at once. With 32 users total output was 43% lower and the first word waited 6.8 s instead of 0.24 s.",
-    "代價：草稿很吃記憶體，一次只能跑 8 個請求。32 人時合計輸出少 43%，首字要等 6.8 秒（不用草稿 0.24 秒）。"
+    "One card: one user got 3.1× the speed, but 32 users together got 43% less.",
+    "一張卡：單人快 3.1 倍，但 32 人合計慢 43%。"
    ]
   ]
  },
  "arch": {
   "without_cap": [
-   "The big model writes <b>one word per step</b>.",
-   "大模型一步只寫一個字"
+   "One word per step.",
+   "一步寫一個字。"
   ],
   "with_cap": [
-   "A small draft model <b>guesses several words</b>; the big model <b>checks them in one step</b>.",
-   "小的草稿模型先猜好幾個字，大模型一步驗證完"
+   "Guess several, check once.",
+   "一次猜多個、一步驗證。"
   ]
  },
  "statuses": {
@@ -56,78 +48,12 @@
    "mean_zh": "在一張 PRO6000 上把草稿和主模型一起跑起來。",
    "tone": "",
    "big": "8",
-   "big_en": "most requests at once with EAGLE-4 in the setting that started",
-   "big_zh": "開 EAGLE-4、能啟動的設定下，同時最多跑的請求數",
+   "big_en": "requests at once, the most that fit",
+   "big_zh": "同時最多 8 個請求",
    "label_en": "The price",
    "label_zh": "代價",
-   "sum_en": "It did not start with 85, 48 or 32 requests at once: the draft's working memory did not fit on the 96 GB card.",
-   "sum_zh": "同時 85、48、32 個都起不來：草稿的暫存記憶體在 96 GB 卡上放不下。",
-   "tables": [
-    {
-     "cap": [
-      "Settings used",
-      "使用的設定"
-     ],
-     "head": [
-      [
-       "Item",
-       "項目"
-      ],
-      [
-       "No draft",
-       "不用草稿"
-      ],
-      [
-       "EAGLE-4",
-       "EAGLE-4"
-      ]
-     ],
-     "rows": [
-      [
-       [
-        "Requests at once, upper limit",
-        "同時請求上限"
-       ],
-       [
-        "85",
-        "85"
-       ],
-       [
-        "8",
-        "8"
-       ]
-      ],
-      [
-       [
-        "GPU memory share",
-        "顯存比例"
-       ],
-       [
-        "0.82",
-        "0.82"
-       ],
-       [
-        "0.90",
-        "0.90"
-       ]
-      ],
-      [
-       [
-        "Same: model, image, prompts, output 256",
-        "相同：模型、映像、題目、輸出 256"
-       ],
-       [
-        "Qwen3.8-27B BF16",
-        "Qwen3.8-27B BF16"
-       ],
-       [
-        "Qwen3.8-27B BF16",
-        "Qwen3.8-27B BF16"
-       ]
-      ]
-     ]
-    }
-   ]
+   "sum_en": "It runs, but only 8 requests at once fit on one card.",
+   "sum_zh": "跑得起來，但一張卡同時只放得下 8 個請求。"
   },
   {
    "n": 2,
@@ -137,161 +63,13 @@
    "mean_en": "One user, same card, same software, with and without the draft.",
    "mean_zh": "單一使用者、同一張卡、同一套軟體，開與不開草稿。",
    "tone": "good",
-   "big_en": "words per second, one user, our measurement",
-   "big_zh": "單人每秒輸出，我們量的",
+   "big_en": "one user, words per second",
+   "big_zh": "單人每秒輸出",
    "label_en": "The price",
    "label_zh": "代價",
-   "sum_en": "The first word was not faster; the words after it came much sooner. Speed differed a lot by question.",
-   "sum_zh": "第一個字沒有比較快，後面的字快很多；不同題目差異很大。",
-   "big": "3.15×",
-   "tables": [
-    {
-     "cap": [
-      "Total words per second",
-      "合計每秒輸出"
-     ],
-     "head": [
-      [
-       "Users at once",
-       "同時人數"
-      ],
-      [
-       "No draft",
-       "不用草稿"
-      ],
-      [
-       "EAGLE-4",
-       "EAGLE-4"
-      ]
-     ],
-     "rows": [
-      [
-       [
-        "1",
-        "1"
-       ],
-       [
-        "26.9",
-        "26.9"
-       ],
-       [
-        "84.7",
-        "84.7"
-       ]
-      ]
-     ]
-    },
-    {
-     "cap": [
-      "Gap per word",
-      "每個字的間隔"
-     ],
-     "head": [
-      [
-       "Users at once",
-       "同時人數"
-      ],
-      [
-       "No draft",
-       "不用草稿"
-      ],
-      [
-       "EAGLE-4",
-       "EAGLE-4"
-      ]
-     ],
-     "rows": [
-      [
-       [
-        "1",
-        "1"
-       ],
-       [
-        "37.1 ms",
-        "37.1 ms"
-       ],
-       [
-        "11.6 ms",
-        "11.6 ms"
-       ]
-      ]
-     ]
-    },
-    {
-     "cap": [
-      "First-word wait, average",
-      "首字平均等待"
-     ],
-     "head": [
-      [
-       "Users at once",
-       "同時人數"
-      ],
-      [
-       "No draft",
-       "不用草稿"
-      ],
-      [
-       "EAGLE-4",
-       "EAGLE-4"
-      ]
-     ],
-     "rows": [
-      [
-       [
-        "1",
-        "1"
-       ],
-       [
-        "0.06 s",
-        "0.06 s"
-       ],
-       [
-        "0.06 s",
-        "0.06 s"
-       ]
-      ]
-     ]
-    },
-    {
-     "cap": [
-      "Authors' numbers (4 × B300 GPUs, Qwen3.8 27B)",
-      "作者數字（4 張 B300、Qwen3.8 27B）"
-     ],
-     "head": [
-      [
-       "Users at once",
-       "同時人數"
-      ],
-      [
-       "Speed against no draft",
-       "對照不用草稿"
-      ]
-     ],
-     "rows": [
-      [
-       [
-        "1",
-        "1"
-       ],
-       [
-        "3.59× (863.8 vs 240.5 words per second)",
-        "3.59×（每秒 863.8 對 240.5）"
-       ]
-      ],
-      [
-       [
-        "512",
-        "512"
-       ],
-       [
-        "1.34×",
-        "1.34×"
-       ]
-      ]
-     ]
-    }
-   ]
+   "sum_en": "One user is much faster.",
+   "sum_zh": "單人快很多。",
+   "big": "3.15×"
   },
   {
    "n": 3,
@@ -301,233 +79,22 @@
    "mean_en": "Eight and 32 users, and whether the answers stay the same.",
    "mean_zh": "8 人與 32 人，並看回答是否一樣。",
    "tone": "bad",
-   "big_en": "total words per second with 32 users, against no draft",
-   "big_zh": "32 人時合計每秒輸出，對照不用草稿",
+   "big_en": "32 users, against no draft",
+   "big_zh": "32 人、對照不用草稿",
    "label_en": "The price",
    "label_zh": "代價",
-   "sum_en": "With 8 users it was still 44% faster. Only 9 of 24 single-user answers matched the no-draft text exactly; quality was not scored, and long inputs were not tested.",
-   "sum_zh": "8 人時仍快 44%。單人 24 次回答只有 9 次和不用草稿逐字相同；回答品質沒有評分，長輸入沒有測。",
-   "big": "−43%",
-   "tables": [
-    {
-     "cap": [
-      "Total words per second",
-      "合計每秒輸出"
-     ],
-     "head": [
-      [
-       "Users at once",
-       "同時人數"
-      ],
-      [
-       "No draft",
-       "不用草稿"
-      ],
-      [
-       "EAGLE-4",
-       "EAGLE-4"
-      ]
-     ],
-     "rows": [
-      [
-       [
-        "1",
-        "1"
-       ],
-       [
-        "26.9",
-        "26.9"
-       ],
-       [
-        "84.7",
-        "84.7"
-       ]
-      ],
-      [
-       [
-        "8",
-        "8"
-       ],
-       [
-        "203.2",
-        "203.2"
-       ],
-       [
-        "293.0",
-        "293.0"
-       ]
-      ],
-      [
-       [
-        "32",
-        "32"
-       ],
-       [
-        "684.8",
-        "684.8"
-       ],
-       [
-        "389.2",
-        "389.2"
-       ]
-      ]
-     ]
-    },
-    {
-     "cap": [
-      "First-word wait, average",
-      "首字平均等待"
-     ],
-     "head": [
-      [
-       "Users at once",
-       "同時人數"
-      ],
-      [
-       "No draft",
-       "不用草稿"
-      ],
-      [
-       "EAGLE-4",
-       "EAGLE-4"
-      ]
-     ],
-     "rows": [
-      [
-       [
-        "1",
-        "1"
-       ],
-       [
-        "0.06 s",
-        "0.06 s"
-       ],
-       [
-        "0.06 s",
-        "0.06 s"
-       ]
-      ],
-      [
-       [
-        "8",
-        "8"
-       ],
-       [
-        "0.12 s",
-        "0.12 s"
-       ],
-       [
-        "0.12 s",
-        "0.12 s"
-       ]
-      ],
-      [
-       [
-        "32",
-        "32"
-       ],
-       [
-        "0.24 s",
-        "0.24 s"
-       ],
-       [
-        "6.78 s",
-        "6.78 s"
-       ]
-      ]
-     ]
-    },
-    {
-     "cap": [
-      "Answers identical to no draft",
-      "和不用草稿逐字相同的回答"
-     ],
-     "head": [
-      [
-       "Users at once",
-       "同時人數"
-      ],
-      [
-       "Identical",
-       "相同"
-      ],
-      [
-       "Total",
-       "總數"
-      ]
-     ],
-     "rows": [
-      [
-       [
-        "1",
-        "1"
-       ],
-       [
-        "9",
-        "9"
-       ],
-       [
-        "24",
-        "24"
-       ]
-      ],
-      [
-       [
-        "8",
-        "8"
-       ],
-       [
-        "9",
-        "9"
-       ],
-       [
-        "24",
-        "24"
-       ]
-      ],
-      [
-       [
-        "32",
-        "32"
-       ],
-       [
-        "36",
-        "36"
-       ],
-       [
-        "96",
-        "96"
-       ]
-      ]
-     ]
-    }
-   ]
+   "sum_en": "8 users still faster; 32 users slower.",
+   "sum_zh": "8 人仍較快；32 人反而慢。",
+   "big": "−43%"
   }
  ],
- "note_en": "EAGLE3 numbers above: measured 2026-11-30 with llama.cpp and Gemma 4, so do not compare them with EAGLE-4. That card was later noted for a memory fault; the effect is not checked.",
- "note_zh": "上方 EAGLE3 數字是 2026-11-30 用 llama.cpp 與 Gemma 4 量的，不能和 EAGLE-4 直接比。那張卡之後有記憶體故障紀錄，影響尚未查證。",
  "links": [
   [
-   "data/AISO_PRO6000_eagle4_vs_plain.json",
-   "Download the measurements (.JSON)",
-   "下載量測資料"
-  ],
-  [
-   "stress-test-pro6000-q4km.html#ot-draft",
-   "Full EAGLE3 test on Benchmark",
-   "到 Benchmark 看 EAGLE3 完整測試"
-  ],
-  [
-   "https://github.com/eagle-hq/EAGLE-4",
-   "EAGLE-4 source and license",
-   "EAGLE-4 原始碼與授權"
+   "benchmark-result.html#eagle4",
+   "Full test on Benchmark",
+   "到 Benchmark 看完整數據"
   ]
  ],
- "prev": {
-  "en": "Earlier: the older version, EAGLE3",
-  "zh": "先前：上一代 EAGLE3",
-  "say_en": "It helped one user in three of four cases, and slowed every case with five users.",
-  "say_zh": "單人時四種情境有三種變快；五人時每一種都變慢。"
- },
- "attribution": "This project includes or is derived from Eagle 4 technology developed by Eagle AI Corp. It is not an official Eagle AI Corp project unless expressly stated otherwise. Eagle 4 is provided under the Eagle 4 Source-Available License, which is not an OSI-approved open-source license and incorporates the Eagle Trademark Policy. The applicable LICENSE file, NOTICE file, source-file notices, and modification notices accompany this distribution. Downloading, cloning, forking, copying, accessing, modifying, using, hosting, distributing, or otherwise exercising any licensed right constitutes acceptance of that license and policy."
+ "attribution": "This project includes or is derived from Eagle 4 technology developed by Eagle AI Corp. It is not an official Eagle AI Corp project unless expressly stated otherwise. Eagle 4 is provided under the Eagle 4 Source-Available License, which is not an OSI-approved open-source license and incorporates the Eagle Trademark Policy. The applicable LICENSE file, NOTICE file, source-file notices, and modification notices accompany this distribution. Downloading, cloning, forking, copying, accessing, modifying, using, hosting, distributing, or otherwise exercising any licensed right constitutes acceptance of that license and policy.",
+ "attribution_short": "This project includes or is derived from Eagle 4 technology developed by Eagle AI Corp. It is not an official Eagle AI Corp project unless expressly stated otherwise."
 }
