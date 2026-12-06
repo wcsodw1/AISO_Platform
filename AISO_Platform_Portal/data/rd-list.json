@@ -135,29 +135,29 @@
      "en": "Can it run?",
      "zh": "草稿權重與引擎備得齊嗎",
      "state": "run",
-     "pct": 60,
-     "why": "主模型 Qwen3.8-27B、引擎 SGLang、GPU 2 或 3 已定；12/06 02:38 冒煙失敗（草稿權重連結沒掛進容器）；等授權是否接受",
-     "session": "TPI-RD"
+     "pct": 70,
+     "why": "12/06 David 接受授權；主模型 Qwen3.8-27B、官方 EAGLE-4 映像、PRO6000 GPU 2。02:38 那次失敗是草稿權重連結沒掛進容器，這次已改掛載",
+     "session": "TPI-Benchmark"
     },
     {
      "en": "Is it faster?",
      "zh": "單人加速有多少（對照 EAGLE3）",
      "state": "wait",
-     "why": "等授權與冒煙通過；12/06 先量了無草稿對照（官方 SGLang 映像）：1 人 27、8 人 204 tok/s，正式比較時要在同一映像重跑",
-     "session": "TPI pro6000"
+     "why": "同一映像先跑無草稿、再跑 EAGLE-4（1／8 人，temperature 0）；結果未出",
+     "session": "TPI-Benchmark"
     },
     {
      "en": "Still faster with more users?",
      "zh": "多人、長輸入與回答品質",
      "state": "wait",
-     "session": "TPI pro6000"
+     "session": "TPI-Benchmark",
+     "why": "同一輪加測 32 人；長輸入與回答品質尚未排"
     }
    ],
    "now": {
-    "kind": "decide",
-    "zh": "授權要不要接受（非開源、商用有營收上限）",
-    "reply": "回在 TPI-Benchmark",
-    "as_of": "2026-12-06 03:10"
+    "kind": "run",
+    "zh": "授權已接受；GPU 2 跑無草稿對 EAGLE-4 比較中",
+    "as_of": "2026-12-06 09:48"
    }
   },
   {
@@ -777,5 +777,5 @@
   }
  ],
  "weeks_from": "2026-11-09",
- "status_as_of": "2026-12-06 04:20"
+ "status_as_of": "2026-12-06 09:48"
 }
