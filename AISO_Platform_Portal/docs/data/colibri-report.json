@@ -13,8 +13,8 @@
     "做法：Colibri 只把最常用的部分放在顯示卡，其他放在主記憶體。"
    ],
    [
-    "What we saw: with long input and up to 4 users, Colibri wrote more words per second than llama.cpp in all cases: 26% to 38% more with the model on the card, 136% to 462% more with memory limited. What happens with a model that truly does not fit?",
-    "我們看到的：長輸入與最多 4 人時，Colibri 每秒輸出在所有情境都比 llama.cpp 多：模型放顯卡時多 26% 到 38%，限制顯存時多 136% 到 462%。換一個真的放不下的模型呢？"
+    "What we saw: with long input and up to 4 users, Colibri wrote more words per second than llama.cpp in all cases: 26% to 38% more with the model on the card, 136% to 462% more with memory limited. What happens with a model that truly does not fit? So far the model was 22.1 GB on a 102.6 GB card.",
+    "我們看到的：長輸入與最多 4 人時，Colibri 每秒輸出在所有情境都比 llama.cpp 多：模型放顯卡時多 26% 到 38%，限制顯存時多 136% 到 462%。換一個真的放不下的模型呢？目前測的模型 22.1 GB，顯卡 102.6 GB。"
    ]
   ]
  },
@@ -220,8 +220,8 @@
        "顯卡放不下的模型"
       ],
       [
-       "Planned: Qwen3.5-397B (244 GB), not downloaded yet",
-       "預定：Qwen3.5-397B（244 GB），尚未下載"
+       "Not done: choosing a model (card 102.6 GB; suggested file 155.1 GB)",
+       "未做：選模型中（顯卡 102.6 GB；建議檔案 155.1 GB）"
       ]
      ],
      [
@@ -609,6 +609,158 @@
        [
         "1.7 s / 16.4 s",
         "1.7 秒 / 16.4 秒"
+       ]
+      ]
+     ]
+    },
+    {
+     "cap": [
+      "Model sizes against the card (GB)",
+      "模型大小對顯卡容量（GB）"
+     ],
+     "head": [
+      [
+       "Model",
+       "模型"
+      ],
+      [
+       "File size",
+       "檔案大小"
+      ],
+      [
+       "Against the card",
+       "和顯卡比"
+      ],
+      [
+       "Licence / where",
+       "授權／位置"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "Card we test on",
+        "測試用顯卡"
+       ],
+       [
+        "102.6 GB (sold as 96 GB)",
+        "102.6 GB（標示 96 GB）"
+       ],
+       [
+        "—",
+        "—"
+       ],
+       [
+        "—",
+        "—"
+       ]
+      ],
+      [
+       [
+        "Tested so far: Qwen3.6-35B Q4_K_M",
+        "已測：Qwen3.6-35B Q4_K_M"
+       ],
+       [
+        "22.1 GB",
+        "22.1 GB"
+       ],
+       [
+        "fits",
+        "放得下"
+       ],
+       [
+        "on the host",
+        "主機已有"
+       ]
+      ],
+      [
+       [
+        "DeepSeek V4 Flash UD-Q4_K_XL (suggested)",
+        "DeepSeek V4 Flash UD-Q4_K_XL（建議）"
+       ],
+       [
+        "155.1 GB",
+        "155.1 GB"
+       ],
+       [
+        "over by 52.5 GB",
+        "超出 52.5 GB"
+       ],
+       [
+        "MIT · to download",
+        "MIT・需下載"
+       ]
+      ],
+      [
+       [
+        "Qwen3.5-397B UD-Q4_K_M",
+        "Qwen3.5-397B UD-Q4_K_M"
+       ],
+       [
+        "244.1 GB",
+        "244.1 GB"
+       ],
+       [
+        "over by 141.5 GB",
+        "超出 141.5 GB"
+       ],
+       [
+        "Apache 2.0 · to download",
+        "Apache 2.0・需下載"
+       ]
+      ],
+      [
+       [
+        "DeepSeek V4 Flash UD-IQ3_XXS (about 3-bit)",
+        "DeepSeek V4 Flash UD-IQ3_XXS（約 3-bit）"
+       ],
+       [
+        "103.0 GB",
+        "103.0 GB"
+       ],
+       [
+        "over by 0.4 GB",
+        "超出 0.4 GB"
+       ],
+       [
+        "MIT · to download",
+        "MIT・需下載"
+       ]
+      ],
+      [
+       [
+        "Qwen3.8-Flash-Next UD-Q4_K_XL",
+        "Qwen3.8-Flash-Next UD-Q4_K_XL"
+       ],
+       [
+        "111.3 GB",
+        "111.3 GB"
+       ],
+       [
+        "a large table stays off the card anyway",
+        "其中一張大表本來就不放顯卡"
+       ],
+       [
+        "to download",
+        "需下載"
+       ]
+      ],
+      [
+       [
+        "Step-3.7-flash Q8_0 / Devstral-2-123B Q8",
+        "Step-3.7-flash Q8_0／Devstral-2-123B Q8"
+       ],
+       [
+        "209.4 / 146.1 GB",
+        "209.4 / 146.1 GB"
+       ],
+       [
+        "Colibri cannot read them",
+        "Colibri 讀不了"
+       ],
+       [
+        "on the host",
+        "主機已有"
        ]
       ]
      ]
