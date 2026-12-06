@@ -145,7 +145,7 @@
     const body = E4G && E4G.status === "done" && T.length > 1
       ? `<p class="kv-big">${esc(E4G.headline_en)}<small>${esc(E4G.headline_zh)}</small></p>${legend(T)}<div>${BV.blocks(Object.entries(M).map(([k, def]) => ({ k, def, groups: [1, 5].map(np => ({ label: "NP" + np, sub: "", np })), width: width(), context: `Qwen3.8 27B · ${kn(sel.input)} in · 1024 out`, rowHead: "NP",
         series: T.map(t => ({ key: t[0], label: t[1], sum: t[1], color: t[2] })), get: (key, g) => { const r = at(key, g.np); return r && Number.isFinite(r[k]) ? r : null; }, baseline: "none", message: "", perCase: true })))}</div>`
-      : `<p class="kv-big">Testing now: no draft · MTP · EAGLE-4<small>GPU 2 測量中：同一模型、同一組題目</small></p>`;
+      : `<p class="kv-big">EAGLE-4 tested: 1 user 3.1× faster · 32 users 43% slower<small>EAGLE-4 已測（對無草稿）：單人快 3.1 倍・32 人慢 43%</small></p><p class="kv-fine">Not in the Gemma chart: EAGLE-4 has no Gemma 4 version. MTP on the same grid is being measured.<small class="zhs">不在 Gemma 那張圖：EAGLE-4 沒有 Gemma 4 版。同條件加測 MTP 中。</small></p>`;
     return S("Same model: draft vs draft", "同模型比草稿 · Qwen3.8 27B · SGLang", body + `<p class="kv-fine"><a href="benchmark-result.html#eagle4">EAGLE-4 details<small class="zhs">EAGLE-4 完整結果</small></a></p>${E4G && E4G.attribution_short ? `<p class="kv-fine" style="opacity:.7">${esc(E4G.attribution_short)}</p>` : ""}`);
   }
 
@@ -188,7 +188,8 @@
       <div><dt>Weights <small class="zhs">權重</small></dt><dd>Q4_K_M (QAT Q4_0, Q4_0, Q8_0 only where named)</dd></div><div><dt>KV cache type <small class="zhs">KV 型別</small></dt><dd>f16</dd></div><div><dt>NP <small class="zhs">並發</small></dt><dd>1 / 5</dd></div><div><dt>Input <small class="zhs">輸入</small></dt><dd>4K / 16K</dd></div>
       <div><dt>Output <small class="zhs">輸出</small></dt><dd>1024 tokens</dd></div><div><dt>Repeat <small class="zhs">重複</small></dt><dd>3 runs, mean</dd></div><div><dt>Batch / ubatch</dt><dd>1024 / 512</dd></div><div><dt>Context <small class="zhs">上下文</small></dt><dd>18432 / slot</dd></div></dl>`;
     return S("Select conditions", "選擇條件", pickG + pick(OM.map(x => [x[0], x[1]]), "model", 'Model <small class="zhs">模型</small>') + pick(OI.map(i => [i, "Input " + kn(i)]), "input", 'Input <small class="zhs">輸入</small>')) + C("Parameters", "測試參數", prm) + C("What each method does", "方法說明", descs) + concl
-      + (T.length > 1 ? S("TTFT · TPOT · TPS", "四項指標", legend(T) + `<div>${charts}</div>`) + (gk === "draft" ? draftSame() : "") + F("Values by scenario", `逐情境數值（${cs.length} 組）`, `<p class="v2-hint">← 左右滑動 →</p><div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead>${head}</thead><tbody>${body}</tbody></table></div>`) : S("TTFT · TPOT · TPS", "四項指標", charts) + (gk === "draft" ? draftSame() : ""));
+      + (gk === "draft" ? draftSame() : "")
+      + (T.length > 1 ? S("TTFT · TPOT · TPS", "四項指標", legend(T) + `<div>${charts}</div>`) + F("Values by scenario", `逐情境數值（${cs.length} 組）`, `<p class="v2-hint">← 左右滑動 →</p><div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead>${head}</thead><tbody>${body}</tbody></table></div>`) : S("TTFT · TPOT · TPS", "四項指標", charts));
   }
 
   /* Summary table (David 2026-11-30: 「好壞的 table 也要」): every method against its own baseline on the SAME 24 conditions (Gemma 26B / 31B, NP 1 and 5, input 4K and 16K), best first. + is better. Verdict: Good >= +10% TPS, Bad <= -5%, otherwise Flat. */
