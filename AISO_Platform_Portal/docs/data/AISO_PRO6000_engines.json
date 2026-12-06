@@ -1,0 +1,468 @@
+{
+ "updated": "2026-12-06",
+ "machine": [
+  [
+   "Card",
+   "顯卡",
+   "RTX PRO 6000 Blackwell Server Edition, 97,887 MiB, one card (GPU 3)"
+  ],
+  [
+   "Driver",
+   "驅動",
+   "NVIDIA 580.159.04"
+  ],
+  [
+   "CPU",
+   "處理器",
+   "Intel Xeon 6515P"
+  ],
+  [
+   "Isolation",
+   "隔離",
+   "Docker, network off while running · 容器內離線執行"
+  ],
+  [
+   "Date",
+   "日期",
+   "2026-12-06"
+  ]
+ ],
+ "method": [
+  [
+   "Cases",
+   "情境",
+   "1 user at 4K / 8K / 16K input; 2 and 4 users at 4K · 3 runs each"
+  ],
+  [
+   "Output",
+   "輸出",
+   "256 tokens per request, temperature 0, thinking off, one warm-up request first"
+  ],
+  [
+   "tokens/s",
+   "每秒輸出",
+   "all output tokens ÷ (last answer finished − first request sent), so waiting for the first token is included"
+  ],
+  [
+   "First token",
+   "首字",
+   "time from sending to the first token, average of all requests"
+  ],
+  [
+   "After first token",
+   "首字之後",
+   "(tokens − 1) ÷ writing time, per user"
+  ],
+  [
+   "GPU memory",
+   "顯存",
+   "highest nvidia-smi sample during the case"
+  ]
+ ],
+ "engines": [
+  {
+   "id": "tensorfold",
+   "name": "TensorFold",
+   "a": "TensorFold 1.3.10",
+   "b": "llama.cpp b11561",
+   "report": "tensorfold-report.html",
+   "data": "data/AISO_PRO6000_tensorfold_speed.json",
+   "cases": [
+    {
+     "np": 1,
+     "en": "1 user · 4K",
+     "zh": "1 人・4K",
+     "a": {
+      "tok_s": 153.7,
+      "min": 153.5,
+      "max": 154.1,
+      "ttft_s": 0.17,
+      "decode_per_user": 170.6,
+      "gpu_mib": 22227,
+      "input_tokens": 4096
+     },
+     "b": {
+      "tok_s": 141.1,
+      "min": 139.4,
+      "max": 143.8,
+      "ttft_s": 0.47,
+      "decode_per_user": 190.3,
+      "gpu_mib": 23115,
+      "input_tokens": 4096
+     }
+    },
+    {
+     "np": 1,
+     "en": "1 user · 8K",
+     "zh": "1 人・8K",
+     "a": {
+      "tok_s": 138.4,
+      "min": 138.1,
+      "max": 138.7,
+      "ttft_s": 0.33,
+      "decode_per_user": 167.3,
+      "gpu_mib": 22227,
+      "input_tokens": 8194
+     },
+     "b": {
+      "tok_s": 114.9,
+      "min": 114.3,
+      "max": 115.3,
+      "ttft_s": 0.87,
+      "decode_per_user": 187.2,
+      "gpu_mib": 23115,
+      "input_tokens": 8194
+     }
+    },
+    {
+     "np": 1,
+     "en": "1 user · 16K",
+     "zh": "1 人・16K",
+     "a": {
+      "tok_s": 115.4,
+      "min": 114.8,
+      "max": 115.8,
+      "ttft_s": 0.66,
+      "decode_per_user": 164.2,
+      "gpu_mib": 22227,
+      "input_tokens": 16382
+     },
+     "b": {
+      "tok_s": 83.4,
+      "min": 82.9,
+      "max": 83.9,
+      "ttft_s": 1.68,
+      "decode_per_user": 183.7,
+      "gpu_mib": 23115,
+      "input_tokens": 16382
+     }
+    },
+    {
+     "np": 2,
+     "en": "2 users · 4K",
+     "zh": "2 人・4K",
+     "a": {
+      "tok_s": 274.7,
+      "min": 273.1,
+      "max": 277.5,
+      "ttft_s": 0.25,
+      "decode_per_user": 159.0,
+      "gpu_mib": 22227,
+      "input_tokens": 4098
+     },
+     "b": {
+      "tok_s": 203.2,
+      "min": 202.8,
+      "max": 203.4,
+      "ttft_s": 0.84,
+      "decode_per_user": 153.9,
+      "gpu_mib": 23115,
+      "input_tokens": 4098
+     }
+    },
+    {
+     "np": 4,
+     "en": "4 users · 4K",
+     "zh": "4 人・4K",
+     "a": {
+      "tok_s": 447.0,
+      "min": 445.9,
+      "max": 447.8,
+      "ttft_s": 0.4,
+      "decode_per_user": 137.1,
+      "gpu_mib": 22227,
+      "input_tokens": 4096
+     },
+     "b": {
+      "tok_s": 235.0,
+      "min": 233.2,
+      "max": 237.0,
+      "ttft_s": 1.43,
+      "decode_per_user": 91.0,
+      "gpu_mib": 23115,
+      "input_tokens": 4096
+     }
+    }
+   ],
+   "prompt": [
+    "Random common words, a different prompt for every request; both engines get the same prompts.",
+    "隨機常用詞，每個請求不同；兩邊用同一批提示"
+   ],
+   "warn": [
+    "Model files differ: MLX 4-bit against GGUF Q4_K_M. Answer quality not compared.",
+    "模型檔格式不同（MLX 4-bit 對 GGUF Q4_K_M），回答品質未比較"
+   ],
+   "tech": [
+    {
+     "en": "Program",
+     "zh": "程式來源",
+     "a": "Official Linux binary (github.com/ashhart/TensorFold), 82.9 MB archive, Apache 2.0",
+     "b": "Official image ghcr.io/ggml-org/llama.cpp:server-cuda-b11561"
+    },
+    {
+     "en": "Model",
+     "zh": "模型",
+     "a": "Qwen3.6-35B-A3B",
+     "b": "Qwen3.6-35B-A3B"
+    },
+    {
+     "en": "Model file",
+     "zh": "模型檔",
+     "a": "MLX 4-bit · TensorFold/Qwen3.6-35B-A3B-MLX-4bit-MTP (rev 81169a9), 20.9 GB",
+     "b": "GGUF UD-Q4_K_M, 22.13 GB"
+    },
+    {
+     "en": "Context",
+     "zh": "上下文",
+     "a": "18,432 per request, 4 at once",
+     "b": "73,728 over 4 slots = 18,432 each"
+    },
+    {
+     "en": "KV cache",
+     "zh": "KV 快取",
+     "a": "Engine default (log: 0.56 GiB per stream)",
+     "b": "f16"
+    },
+    {
+     "en": "Compute",
+     "zh": "運算",
+     "a": "Its own CUDA kernels (sm_120); prompt passes up to 4,096 rows",
+     "b": "Flash attention on · batch 1024 / ubatch 512 · 32 threads · all layers on GPU"
+    },
+    {
+     "en": "Prompt cache",
+     "zh": "提示快取",
+     "a": "Off",
+     "b": "Off"
+    },
+    {
+     "en": "Draft (speculative)",
+     "zh": "推測解碼",
+     "a": "Off (the engine's default is on)",
+     "b": "Off"
+    },
+    {
+     "en": "Fixed length",
+     "zh": "固定長度",
+     "a": "Not forced; every answer still reached 256",
+     "b": "ignore_eos on"
+    },
+    {
+     "en": "Loaded model",
+     "zh": "載入佔用",
+     "a": "18.98 GiB (engine log)",
+     "b": "—"
+    }
+   ],
+   "cmd": [
+    [
+     "TensorFold",
+     "tensorfold-native serve /m --backend cuda --context 18432 --parallel 4 --max-inflight 8 --prompt-cache-gib 0 --no-drafts --no-thinking --no-update-check"
+    ],
+    [
+     "llama.cpp",
+     "llama-server -m Qwen3.6-35B-A3B-UD-Q4_K_M.gguf --n-gpu-layers 999 --parallel 4 --ctx-size 73728 --batch-size 1024 --ubatch-size 512 --threads 32 --threads-batch 32 --flash-attn on --cache-type-k f16 --cache-type-v f16 --cache-ram 0 --fit off --jinja"
+    ]
+   ]
+  },
+  {
+   "id": "maya",
+   "name": "Project Maya",
+   "a": "Maya v1.2.0",
+   "b": "llama.cpp b12887",
+   "report": "maya-report.html",
+   "data": "data/AISO_PRO6000_maya_speed.json",
+   "cases": [
+    {
+     "np": 1,
+     "en": "1 user · 4K",
+     "zh": "1 人・4K",
+     "a": {
+      "tok_s": 101.0,
+      "min": 100.7,
+      "max": 101.3,
+      "ttft_s": 0.72,
+      "decode_per_user": 140.8,
+      "gpu_mib": 22413,
+      "input_tokens": 4118
+     },
+     "b": {
+      "tok_s": 71.6,
+      "min": 70.5,
+      "max": 72.8,
+      "ttft_s": 1.05,
+      "decode_per_user": 101.1,
+      "gpu_mib": 20601,
+      "input_tokens": 4118
+     }
+    },
+    {
+     "np": 1,
+     "en": "1 user · 8K",
+     "zh": "1 人・8K",
+     "a": {
+      "tok_s": 83.3,
+      "min": 83.0,
+      "max": 83.6,
+      "ttft_s": 1.24,
+      "decode_per_user": 139.5,
+      "gpu_mib": 22413,
+      "input_tokens": 8208
+     },
+     "b": {
+      "tok_s": 58.5,
+      "min": 58.1,
+      "max": 58.8,
+      "ttft_s": 1.84,
+      "decode_per_user": 100.6,
+      "gpu_mib": 20601,
+      "input_tokens": 8208
+     }
+    },
+    {
+     "np": 1,
+     "en": "1 user · 16K",
+     "zh": "1 人・16K",
+     "a": {
+      "tok_s": 61.7,
+      "min": 61.6,
+      "max": 61.8,
+      "ttft_s": 2.27,
+      "decode_per_user": 135.7,
+      "gpu_mib": 22413,
+      "input_tokens": 16400
+     },
+     "b": {
+      "tok_s": 40.3,
+      "min": 39.6,
+      "max": 40.6,
+      "ttft_s": 3.76,
+      "decode_per_user": 98.1,
+      "gpu_mib": 20601,
+      "input_tokens": 16400
+     }
+    },
+    {
+     "np": 2,
+     "en": "2 users · 4K",
+     "zh": "2 人・4K",
+     "a": {
+      "tok_s": 130.2,
+      "min": 130.1,
+      "max": 130.3,
+      "ttft_s": 1.09,
+      "decode_per_user": 91.4,
+      "gpu_mib": 22419,
+      "input_tokens": 4115
+     },
+     "b": {
+      "tok_s": 102.3,
+      "min": 101.9,
+      "max": 102.8,
+      "ttft_s": 1.92,
+      "decode_per_user": 83.8,
+      "gpu_mib": 20601,
+      "input_tokens": 4115
+     }
+    },
+    {
+     "np": 4,
+     "en": "4 users · 4K",
+     "zh": "4 人・4K",
+     "a": {
+      "tok_s": 156.0,
+      "min": 154.9,
+      "max": 157.8,
+      "ttft_s": 1.87,
+      "decode_per_user": 56.3,
+      "gpu_mib": 22445,
+      "input_tokens": 4114
+     },
+     "b": {
+      "tok_s": 125.2,
+      "min": 124.9,
+      "max": 125.4,
+      "ttft_s": 3.22,
+      "decode_per_user": 54.1,
+      "gpu_mib": 20601,
+      "input_tokens": 4114
+     }
+    }
+   ],
+   "prompt": [
+    "A random word list, then a request to write the numbers one to one thousand, so every answer reaches 256 tokens; same prompts for both.",
+    "隨機詞表＋要求寫出一到一千，讓每個回答都寫滿 256；兩邊同一批提示"
+   ],
+   "warn": [
+    "Same model file on both sides. Answer quality not compared. Maya cannot force the answer length: a first round with story prompts gave 39–256 tokens and was not used.",
+    "兩邊同一個模型檔；回答品質未比較。Maya 不能強制長度：第一輪寫故事的題目長度 39–256，未採用"
+   ],
+   "tech": [
+    {
+     "en": "Program",
+     "zh": "程式來源",
+     "a": "Built from source (github.com/mw00/project-maya, commit f82df99), target maya-ik2, CUDA 13.0, sm_120, MIT",
+     "b": "Built from source tarball b12887 (40,175,141 bytes, sha256 45bac364…de49b1), same container and CUDA 13.0, offline; web UI and curl off"
+    },
+    {
+     "en": "Model",
+     "zh": "模型",
+     "a": "Inkling 2 Mini",
+     "b": "Inkling 2 Mini"
+    },
+    {
+     "en": "Model file",
+     "zh": "模型檔",
+     "a": "Inkling-2-Mini-UD-Q4_K_XL.gguf, 17.63 GB",
+     "b": "The same file"
+    },
+    {
+     "en": "Context",
+     "zh": "上下文",
+     "a": "73,728, 4 places = 18,432 each",
+     "b": "73,728 over 4 slots = 18,432 each"
+    },
+    {
+     "en": "KV cache",
+     "zh": "KV 快取",
+     "a": "FP16 (IK2_KV=fp16)",
+     "b": "f16"
+    },
+    {
+     "en": "Compute",
+     "zh": "運算",
+     "a": "Engine written for this model; all experts on the card (log: 100% hit)",
+     "b": "Flash attention on · batch 1024 / ubatch 512 · 32 threads · all layers on GPU"
+    },
+    {
+     "en": "Prompt cache",
+     "zh": "提示快取",
+     "a": "No reuse (0 cached tokens reported)",
+     "b": "Off (0 cached tokens)"
+    },
+    {
+     "en": "Draft (speculative)",
+     "zh": "推測解碼",
+     "a": "Off (no drafter file)",
+     "b": "Off"
+    },
+    {
+     "en": "Fixed length",
+     "zh": "固定長度",
+     "a": "Not supported (no ignore_eos); the prompt makes it write on",
+     "b": "ignore_eos on"
+    }
+   ],
+   "cmd": [
+    [
+     "Maya",
+     "IK2_KV=fp16 python3 serve/server.py --engine maya  (engine args: --model Inkling-2-Mini-UD-Q4_K_XL.gguf --max-context 73728 --parallel 4)"
+    ],
+    [
+     "llama.cpp",
+     "llama-server -m Inkling-2-Mini-UD-Q4_K_XL.gguf --n-gpu-layers 999 --parallel 4 --ctx-size 73728 --batch-size 1024 --ubatch-size 512 --threads 32 --threads-batch 32 --flash-attn on --cache-type-k f16 --cache-type-v f16 --cache-ram 0 --fit off --jinja"
+    ]
+   ]
+  }
+ ]
+}
