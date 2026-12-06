@@ -498,6 +498,11 @@
  "note_zh": "30／30 次成功，每個請求輸出 256 tokens；品質未比較。",
  "links": [
   [
+   "stress-test-pro6000-q4km.html#ot-engines_tensorfold",
+   "Full test details on Benchmark",
+   "Benchmark 完整技術細節"
+  ],
+  [
    "data/AISO_PRO6000_tensorfold_speed.json",
    "Download .JSON",
    "下載原始數據"
