@@ -1,0 +1,501 @@
+{
+ "updated": "2026-12-06",
+ "headline": {
+  "en": "Faster answers · A little more memory",
+  "zh": "回答比較快・顯存多用一點",
+  "items": [
+   [
+    "The problem: llama.cpp is our usual engine. Can an engine built for one model run the same file faster?",
+    "問題：llama.cpp 是我們平常用的引擎。為單一模型特製的引擎，跑同一個檔能不能更快？"
+   ],
+   [
+    "The idea: Project Maya has its own engine for each model it supports.",
+    "做法：Project Maya 為每個支援的模型寫專用引擎。"
+   ],
+   [
+    "What we saw: Maya wrote 25% to 53% more words per second than llama.cpp in all five cases, and used about 1.8 GiB more video memory. Does it hold for a model too big for the card?",
+    "我們看到的：五個情境 Maya 每秒輸出都比 llama.cpp 多 25% 到 53%，顯存多用約 1.8 GiB。換放不下顯卡的大模型還成立嗎？"
+   ]
+  ]
+ },
+ "arch": {
+  "without": {
+   "title": [
+    "Without Maya",
+    "不用 Maya"
+   ],
+   "box": [
+    "llama.cpp",
+    "one engine, many models",
+    "our usual engine"
+   ],
+   "cap": [
+    "One general engine runs <b>many kinds of model</b>.",
+    "一個通用引擎跑很多種模型"
+   ]
+  },
+  "with": {
+   "title": [
+    "With Maya",
+    "使用 Maya"
+   ],
+   "box": [
+    "Maya",
+    "same model file",
+    "engine made for this model"
+   ],
+   "cap": [
+    "An engine <b>made for this model</b> reads the same file.",
+    "為這個模型特製的引擎讀同一個檔"
+   ]
+  }
+ },
+ "statuses": {
+  "done": [
+   "Done",
+   "完成"
+  ]
+ },
+ "parts": [
+  {
+   "n": 1,
+   "en": "Can we use it?",
+   "zh": "可以用嗎",
+   "status": "done",
+   "mean_en": "Check the source, licence and which of our models it supports.",
+   "mean_zh": "確認來源、授權、支援哪些模型。",
+   "tone": "bad",
+   "big": "No Qwen3.6",
+   "big_en": "we used Inkling 2 Mini instead",
+   "big_zh": "改用 Inkling 2 Mini",
+   "label_en": "Note",
+   "label_zh": "注意",
+   "sum_en": "The licence of the engine we tested is MIT. It must be built from source.",
+   "sum_zh": "測試用的引擎是 MIT 授權，需從原始碼編譯。",
+   "tables": [
+    {
+     "cap": [
+      "What was checked",
+      "確認了什麼"
+     ],
+     "head": [
+      [
+       "Item",
+       "項目"
+      ],
+      [
+       "Record",
+       "紀錄"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "Software",
+        "軟體"
+       ],
+       [
+        "Project Maya v1.2.0",
+        "Project Maya v1.2.0"
+       ]
+      ],
+      [
+       [
+        "Licence",
+        "授權"
+       ],
+       [
+        "MIT",
+        "MIT"
+       ]
+      ],
+      [
+       [
+        "Model used",
+        "使用模型"
+       ],
+       [
+        "Inkling 2 Mini UD-Q4_K_XL (17.6 GB)",
+        "Inkling 2 Mini UD-Q4_K_XL (17.6 GB)"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "en": "Does it start on one GPU?",
+   "zh": "單張卡啟動得了嗎",
+   "status": "done",
+   "mean_en": "Build it, start it on one card without network, and ask a question.",
+   "mean_zh": "編譯後在一張卡、不連網路下啟動並問一題。",
+   "tone": "good",
+   "big": "Yes",
+   "big_en": "it started and answered correctly",
+   "big_zh": "啟動成功、回答正確",
+   "label_en": "Note",
+   "label_zh": "注意",
+   "sum_en": "Our older llama.cpp could not read this model, so we built a newer one from source to compare.",
+   "sum_zh": "原有的 llama.cpp 讀不了這個模型，所以另外從原始碼編譯新版來比。",
+   "tables": [
+    {
+     "cap": [
+      "Start test (12/06)",
+      "啟動測試（12/06）"
+     ],
+     "head": [
+      [
+       "Item",
+       "項目"
+      ],
+      [
+       "Record",
+       "紀錄"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "Card",
+        "顯卡"
+       ],
+       [
+        "one RTX PRO 6000",
+        "一張 RTX PRO 6000"
+       ]
+      ],
+      [
+       [
+        "Network while running",
+        "執行時網路"
+       ],
+       [
+        "off",
+        "關閉"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "en": "Is it better than llama.cpp?",
+   "zh": "和 llama.cpp 比如何",
+   "status": "done",
+   "mean_en": "Same model file and prompts; longer input and up to 4 users.",
+   "mean_zh": "同模型檔同提示；加長輸入、最多 4 人。",
+   "tone": "good",
+   "big": "+25~53%",
+   "big_en": "more words per second than llama.cpp",
+   "big_zh": "每秒輸出比 llama.cpp 多",
+   "label_en": "Limits",
+   "label_zh": "限制",
+   "sum_en": "Answer quality was not compared. The prompts ask for a long list of numbers so that every answer reaches 256 words; real documents were not tested.",
+   "sum_zh": "回答品質未比較。提示要求寫一長串數字，讓每個回答都寫滿 256 個 token；真實文件未測。",
+   "tables": [
+    {
+     "cap": [
+      "Words per second (tokens/s), same card, same model file, same prompts, 3 runs each",
+      "每秒輸出（tokens/s）：同卡、同模型檔、同提示、各 3 次"
+     ],
+     "head": [
+      [
+       "Case",
+       "情境"
+      ],
+      [
+       "Maya",
+       "Maya"
+      ],
+      [
+       "llama.cpp",
+       "llama.cpp"
+      ],
+      [
+       "Change",
+       "差異"
+      ],
+      [
+       "First word (Maya / llama)",
+       "首字（Maya／llama）"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "1 user · 4K input",
+        "1 人・4K"
+       ],
+       [
+        "101",
+        "101"
+       ],
+       [
+        "72",
+        "72"
+       ],
+       [
+        "+41%",
+        "+41%"
+       ],
+       [
+        "0.72 / 1.05 s",
+        "0.72 / 1.05 s"
+       ]
+      ],
+      [
+       [
+        "1 user · 8K input",
+        "1 人・8K"
+       ],
+       [
+        "83",
+        "83"
+       ],
+       [
+        "59",
+        "59"
+       ],
+       [
+        "+42%",
+        "+42%"
+       ],
+       [
+        "1.24 / 1.84 s",
+        "1.24 / 1.84 s"
+       ]
+      ],
+      [
+       [
+        "1 user · 16K input",
+        "1 人・16K"
+       ],
+       [
+        "62",
+        "62"
+       ],
+       [
+        "40",
+        "40"
+       ],
+       [
+        "+53%",
+        "+53%"
+       ],
+       [
+        "2.27 / 3.76 s",
+        "2.27 / 3.76 s"
+       ]
+      ],
+      [
+       [
+        "2 users · 4K input",
+        "2 人・4K"
+       ],
+       [
+        "130",
+        "130"
+       ],
+       [
+        "102",
+        "102"
+       ],
+       [
+        "+27%",
+        "+27%"
+       ],
+       [
+        "1.09 / 1.92 s",
+        "1.09 / 1.92 s"
+       ]
+      ],
+      [
+       [
+        "4 users · 4K input",
+        "4 人・4K"
+       ],
+       [
+        "156",
+        "156"
+       ],
+       [
+        "125",
+        "125"
+       ],
+       [
+        "+25%",
+        "+25%"
+       ],
+       [
+        "1.87 / 3.22 s",
+        "1.87 / 3.22 s"
+       ]
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "result": {
+  "en": "Result",
+  "zh": "結果",
+  "say_en": "Maya was faster in every case; video memory 21.9 against 20.1 GiB.",
+  "say_zh": "每個情境 Maya 都比較快；顯存 21.9 對 20.1 GiB。",
+  "table": {
+   "cap": [
+    "Words per second (tokens/s), same card, same model file, same prompts, 3 runs each",
+    "每秒輸出（tokens/s）：同卡、同模型檔、同提示、各 3 次"
+   ],
+   "head": [
+    [
+     "Case",
+     "情境"
+    ],
+    [
+     "Maya",
+     "Maya"
+    ],
+    [
+     "llama.cpp",
+     "llama.cpp"
+    ],
+    [
+     "Change",
+     "差異"
+    ],
+    [
+     "First word (Maya / llama)",
+     "首字（Maya／llama）"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "1 user · 4K input",
+      "1 人・4K"
+     ],
+     [
+      "101",
+      "101"
+     ],
+     [
+      "72",
+      "72"
+     ],
+     [
+      "+41%",
+      "+41%"
+     ],
+     [
+      "0.72 / 1.05 s",
+      "0.72 / 1.05 s"
+     ]
+    ],
+    [
+     [
+      "1 user · 8K input",
+      "1 人・8K"
+     ],
+     [
+      "83",
+      "83"
+     ],
+     [
+      "59",
+      "59"
+     ],
+     [
+      "+42%",
+      "+42%"
+     ],
+     [
+      "1.24 / 1.84 s",
+      "1.24 / 1.84 s"
+     ]
+    ],
+    [
+     [
+      "1 user · 16K input",
+      "1 人・16K"
+     ],
+     [
+      "62",
+      "62"
+     ],
+     [
+      "40",
+      "40"
+     ],
+     [
+      "+53%",
+      "+53%"
+     ],
+     [
+      "2.27 / 3.76 s",
+      "2.27 / 3.76 s"
+     ]
+    ],
+    [
+     [
+      "2 users · 4K input",
+      "2 人・4K"
+     ],
+     [
+      "130",
+      "130"
+     ],
+     [
+      "102",
+      "102"
+     ],
+     [
+      "+27%",
+      "+27%"
+     ],
+     [
+      "1.09 / 1.92 s",
+      "1.09 / 1.92 s"
+     ]
+    ],
+    [
+     [
+      "4 users · 4K input",
+      "4 人・4K"
+     ],
+     [
+      "156",
+      "156"
+     ],
+     [
+      "125",
+      "125"
+     ],
+     [
+      "+25%",
+      "+25%"
+     ],
+     [
+      "1.87 / 3.22 s",
+      "1.87 / 3.22 s"
+     ]
+    ]
+   ]
+  }
+ },
+ "note_en": "30 of 30 runs passed, 256 tokens of output per request, prompt cache not used.",
+ "note_zh": "30／30 次成功，每個請求輸出 256 tokens，沒有用到提示快取。",
+ "links": [
+  [
+   "data/AISO_PRO6000_maya_speed.json",
+   "Download .JSON",
+   "下載原始數據"
+  ],
+  [
+   "https://github.com/mw00/project-maya",
+   "Project Maya on GitHub",
+   "Project Maya 原始專案"
+  ]
+ ]
+}

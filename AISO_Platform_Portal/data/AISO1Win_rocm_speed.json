@@ -1,0 +1,211 @@
+{
+ "date": "2026-12-06",
+ "machine": "AISO1-Windows, AMD Radeon 8060S",
+ "engine": "llama.cpp build 12887 (e89795bf7), flash attention on, KV f16, batch 1024, output 1024, 3 runs",
+ "cases": [
+  {
+   "model": "gemma26",
+   "np": 1,
+   "input_tokens": 4096,
+   "rocm": {
+    "tps_aggregate": "34.49338950415599",
+    "ttft_ms": "2884.133166652949",
+    "decode_tps": "38.16766963337514",
+    "status": "PASS"
+   },
+   "vulkan": {
+    "tps_aggregate": "40.406769028631516",
+    "ttft_ms": "3041.8156000087038",
+    "decode_tps": "45.873149923225895",
+    "status": "PASS"
+   }
+  },
+  {
+   "model": "gemma26",
+   "np": 1,
+   "input_tokens": 8192,
+   "rocm": {
+    "tps_aggregate": "27.076291043192292",
+    "ttft_ms": "6579.369666656324",
+    "decode_tps": "32.746803857952386",
+    "status": "PASS"
+   },
+   "vulkan": {
+    "tps_aggregate": "32.74618902746398",
+    "ttft_ms": "7385.2611666467665",
+    "decode_tps": "42.82920224756521",
+    "status": "PASS"
+   }
+  },
+  {
+   "model": "gemma26",
+   "np": 1,
+   "input_tokens": 16384,
+   "rocm": {
+    "tps_aggregate": "20.32348983340222",
+    "ttft_ms": "16418.055700002395",
+    "decode_tps": "30.117279393555773",
+    "status": "PASS"
+   },
+   "vulkan": {
+    "tps_aggregate": "21.17114889209554",
+    "ttft_ms": "22458.378866683535",
+    "decode_tps": "39.48121059088726",
+    "status": "PASS"
+   }
+  },
+  {
+   "model": "gemma26",
+   "np": 2,
+   "input_tokens": 4096,
+   "rocm": {
+    "tps_aggregate": "46.94598743688677",
+    "ttft_ms": "6929.555483346728",
+    "decode_tps": "27.941844000646846",
+    "status": "PASS"
+   },
+   "vulkan": {
+    "tps_aggregate": "57.923910211300964",
+    "ttft_ms": "5391.483249996479",
+    "decode_tps": "34.22619043822158",
+    "status": "PASS"
+   }
+  },
+  {
+   "model": "gemma26",
+   "np": 2,
+   "input_tokens": 8192,
+   "rocm": {
+    "tps_aggregate": "34.97944467185891",
+    "ttft_ms": "17435.62703333252",
+    "decode_tps": "25.18177834919393",
+    "status": "PASS"
+   },
+   "vulkan": {
+    "tps_aggregate": "44.54189188605007",
+    "ttft_ms": "12457.912900000034",
+    "decode_tps": "30.86986191640052",
+    "status": "PASS"
+   }
+  },
+  {
+   "model": "gemma26",
+   "np": 2,
+   "input_tokens": 16384,
+   "rocm": {
+    "tps_aggregate": "21.877725254718055",
+    "ttft_ms": "42343.33254999365",
+    "decode_tps": "21.140162315352434",
+    "status": "PASS"
+   },
+   "vulkan": {
+    "tps_aggregate": "23.551140752451477",
+    "ttft_ms": "39251.47553332499",
+    "decode_tps": "23.176100747314162",
+    "status": "PASS"
+   }
+  },
+  {
+   "model": "inkling",
+   "np": 1,
+   "input_tokens": 4096,
+   "rocm": {
+    "tps_aggregate": "23.81823327553186",
+    "ttft_ms": "6242.199500013764",
+    "decode_tps": "27.836929081626817",
+    "status": "PASS"
+   },
+   "vulkan": {
+    "tps_aggregate": "30.271435322709316",
+    "ttft_ms": "6428.717533339902",
+    "decode_tps": "37.33428632979412",
+    "status": "PASS"
+   }
+  },
+  {
+   "model": "inkling",
+   "np": 1,
+   "input_tokens": 8192,
+   "rocm": {
+    "tps_aggregate": "16.136013502682932",
+    "ttft_ms": "16139.143400010653",
+    "decode_tps": "21.61844604374415",
+    "status": "PASS"
+   },
+   "vulkan": {
+    "tps_aggregate": "24.709302116134104",
+    "ttft_ms": "12700.531333335675",
+    "decode_tps": "35.59327667424754",
+    "status": "PASS"
+   }
+  },
+  {
+   "model": "inkling",
+   "np": 1,
+   "input_tokens": 16384,
+   "rocm": {
+    "tps_aggregate": "8.892598273286755",
+    "ttft_ms": "55244.04779998198",
+    "decode_tps": "17.0758289048678",
+    "status": "PASS"
+   },
+   "vulkan": {
+    "tps_aggregate": "17.783493647923002",
+    "ttft_ms": "27251.926233351696",
+    "decode_tps": "33.729324845469215",
+    "status": "PASS"
+   }
+  },
+  {
+   "model": "inkling",
+   "np": 2,
+   "input_tokens": 4096,
+   "rocm": {
+    "tps_aggregate": "25.99576353503157",
+    "ttft_ms": "22865.497616653254",
+    "decode_tps": "18.19351273981111",
+    "status": "PASS"
+   },
+   "vulkan": {
+    "tps_aggregate": "39.62012448207999",
+    "ttft_ms": "11602.437016689995",
+    "decode_tps": "25.592087210136224",
+    "status": "PASS"
+   }
+  },
+  {
+   "model": "inkling",
+   "np": 2,
+   "input_tokens": 8192,
+   "rocm": {
+    "tps_aggregate": "14.387491915811989",
+    "ttft_ms": "70534.98903332122",
+    "decode_tps": "14.728463236441208",
+    "status": "PASS"
+   },
+   "vulkan": {
+    "tps_aggregate": "30.449900295976146",
+    "ttft_ms": "21621.160533317987",
+    "decode_tps": "22.773432786512302",
+    "status": "PASS"
+   }
+  },
+  {
+   "model": "inkling",
+   "np": 2,
+   "input_tokens": 16384,
+   "rocm": {
+    "tps_aggregate": "6.029912644736207",
+    "ttft_ms": "218471.62690000064",
+    "decode_tps": "10.65030708335646",
+    "status": "PASS"
+   },
+   "vulkan": {
+    "tps_aggregate": "20.34325576482016",
+    "ttft_ms": "44901.885333344886",
+    "decode_tps": "19.45617464249623",
+    "status": "PASS"
+   }
+  }
+ ]
+}
