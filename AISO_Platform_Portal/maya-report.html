@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-gated>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Project Maya against llama.cpp: speed test on one RTX PRO 6000.">
+  <title>AISO — Project Maya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site-header.css?v=1.29.2">
+  <script src="access-gate.js?v=1.29.1"></script>
+  <script src="site-glow.js?v=1.28.0" defer></script>
+  <script src="back-nav.js?v=1" defer></script>
+  <link rel="stylesheet" href="benchmark.css?v=family-31">
+  <link rel="stylesheet" href="gptoss-v2.css?v=60">
+  <link rel="stylesheet" href="tesla.css?v=49">
+  <link rel="stylesheet" href="litellm-report.css?v=40">
+  <link rel="stylesheet" href="rayserve-report.css?v=40">
+  <style>.lm-rep{grid-column:1/-1;display:inline-block;justify-self:start;margin:6px 0;padding:10px 16px;border:1px solid var(--gold,#c8b875);color:var(--gold,#c8b875);font-size:1.1rem;font-weight:700;text-decoration:none}.lm-rep:hover{background:rgba(200,184,117,.12)}.lm-fold{grid-column:1/-1;position:relative}.lm-fold-b{display:none;margin:4px 0 8px;padding:14px 16px;background:#14161a;border:1px solid var(--gold,#c8b875);overflow-x:auto}.lm-fold:hover .lm-fold-b,.lm-fold:focus-within .lm-fold-b{display:block;animation:lmUnroll .25s ease-out}@keyframes lmUnroll{from{clip-path:inset(0 0 100% 100%)}to{clip-path:inset(0)}}.e4-bad{color:var(--red,#ed786f)}#opLinks{margin:28px 0}.e4-h{font-size:1.5rem;color:var(--ivory,#f3efe5);margin:0 0 6px}.e4-s{font-size:1.15rem;color:var(--gold,#c8b875);margin:0 0 12px}.e4-prev{overflow-x:auto;margin-bottom:8px}.e4-prev table{width:100%;border-collapse:collapse;font-size:1.05rem}.e4-prev th,.e4-prev td{padding:9px 12px;text-align:left;border-bottom:1px solid rgba(243,239,229,.14)}.e4-prev th{color:var(--gold,#c8b875)}.e4-prev td.e4-bad{color:var(--red,#ed786f)!important;font-weight:700}.lm-ft{width:100%;border-collapse:collapse;font-size:1rem;white-space:nowrap}.lm-ft th{padding:4px 10px;color:var(--gold,#c8b875);text-align:center;font-weight:600;border-bottom:1px solid rgba(243,239,229,.15)}.lm-ft td{padding:5px 10px;text-align:center;color:var(--ivory,#f3efe5)}.lm-ft td:first-child{text-align:left}.lm-ft td.g{color:var(--green,#70d3a2);font-weight:700}.lm-ft td.b{color:var(--red,#ed786f)}.lm-ft small.zhs,.lm-fn small.zhs{font-size:16px!important;margin-left:6px}.lm-fn{margin:8px 0 0;font-size:1rem;color:rgba(243,239,229,.7)}.e4-prev .e4-sub{display:block;font-size:16px;color:#98a0ad}@media(max-width:640px){.e4-prev .e4-sub{display:none}.e4-prev th,.e4-prev td{padding-left:4px;padding-right:4px;letter-spacing:0}}.rs-proof{overflow-x:auto}.rs-proof table{min-width:600px}</style><link rel="stylesheet" href="rayserve-report.css?v=40">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="AISO home"><span class="brand-mark">AISO</span><span><strong>Local AI Systems</strong><small>VERIFIED / DEPLOYABLE</small></span></a>
+    <nav class="site-nav" aria-label="Main"><div class="nav-menu"><a href="./">Home<span class="caret" aria-hidden="true"></span></a><div class="nav-dropdown" role="menu" aria-label="Home sections"><a role="menuitem" href="./#overview">Overview<small>Platform summary</small></a><a role="menuitem" href="./#applications">Applications<small>AI agents on verified hardware</small></a><a role="menuitem" href="./#products">Products<small>Systems by tier</small></a></div></div><div class="nav-menu"><a href="benchmark-hub.html#benchmarking">Benchmark<span class="caret" aria-hidden="true"></span></a><div class="nav-dropdown" role="menu" aria-label="Benchmark menu"><a role="menuitem" href="benchmark-hub.html#benchmarking">Benchmarking<small>實測：選機型 → Run → Result</small></a><a role="menuitem" href="benchmark-result.html">Benchmark Result<small>依機台：NVIDIA · AMD · INTEL</small></a><a role="menuitem" href="framework-compare.html">Framework Comparison<small>框架比較：vLLM · SGLang · llama.cpp</small></a></div></div><a href="research.html" aria-current="page">Research</a><div class="nav-menu"><a href="customize.html">Customize<span class="caret" aria-hidden="true"></span></a><div class="nav-dropdown" role="menu" aria-label="Customize menu"><a role="menuitem" href="customize.html#start">0 · Questionnaire<small>需求問卷（起點）</small></a><a role="menuitem" href="customize.html#use">1 · Use<small>人數、情境、模型</small></a><a role="menuitem" href="customize.html#memory">2 · Memory budget<small>記憶體預算</small></a><a role="menuitem" href="customize.html#machines">3 · Recommended machines<small>推薦機台</small></a></div></div><div class="nav-menu"><button type="button" onclick="location.href='ai-server-intake.html'">Others<span class="caret" aria-hidden="true"></span></button><div class="nav-dropdown" role="menu" aria-label="Others menu"><a role="menuitem" href="ai-server-intake.html">AI Server Intake<small>進機與維運流程</small></a></div></div><a href="./#contact" hidden style="display:none">Contact</a></nav>
+    
+  </header>
+
+  <main class="v2 st lr" data-src="data/maya-report.json">
+    <section class="v2-hero">
+      <a class="pg-back" href="research.html"><span aria-hidden="true">←</span> 返回 Research</a>
+      <h1>Project Maya<small class="zhs">推論引擎比較</small></h1>
+      <p class="v2-sub">An Engine Made for the Model<span class="zh-i">為模型特製的引擎</span></p>
+    </section>
+    <div class="lr-box lr-concl rs-head" id="opHead"></div>
+    <p class="lr-stp s1"><i>1</i><span>Architecture<small class="zhs">架構</small></span></p>
+    <div class="lr-box" id="opArch"></div>
+    <div class="lr-ptabs" role="tablist" aria-label="Part">
+      <button type="button" class="lr-ptab p1c" role="tab" data-ph="1" id="lrTab1" aria-controls="opPh1">Part 1<small class="zhs">第一部分</small><em id="lrTab1n"></em><span class="lr-pdesc">Can we use it?<small class="zhs">可以用嗎</small></span></button>
+      <button type="button" class="lr-ptab p2c" role="tab" data-ph="2" id="lrTab2" aria-controls="opPh2">Part 2<small class="zhs">第二部分</small><em id="lrTab2n"></em><span class="lr-pdesc">Does it start on one GPU?<small class="zhs">單張卡啟動得了嗎</small></span></button>
+      <button type="button" class="lr-ptab p3c" role="tab" data-ph="3" id="lrTab3" aria-controls="opPh3">Part 3<small class="zhs">第三部分</small><em id="lrTab3n"></em><span class="lr-pdesc">Is it better than llama.cpp?<small class="zhs">和 llama.cpp 比如何</small></span></button>
+    </div>
+    <section class="report-section lr-ph2" id="opPh1" role="tabpanel" aria-labelledby="lrTab1"></section>
+    <section class="report-section lr-ph2" id="opPh2" role="tabpanel" aria-labelledby="lrTab2"></section>
+    <section class="report-section lr-ph2" id="opPh3" role="tabpanel" aria-labelledby="lrTab3"></section>
+    <div id="opLinks"></div>
+    <p class="rs-upd" id="opUpd"></p>
+  </main>
+    <script src="poc-report.js?v=2"></script>
+  <script src="research-menu.js?v=9" defer></script>
+  <script src="ui-min-type.js?v=2" defer></script>
+<script src="update-check.js?v=2" defer></script>
+</body>
+</html>
