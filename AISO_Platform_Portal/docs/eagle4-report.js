@@ -77,6 +77,7 @@
     var all = e3([1, 5]);
     $("opLinks").innerHTML = (all ? '<h2 class="e4-h">' + bi(P.prev.en, P.prev.zh) + '</h2><p class="e4-s">' + bi(P.prev.say_en, P.prev.say_zh) + '</p><div class="rs-proof rs-mx e4-prev">' + all + '</div><p class="lm-fn">' + bi(P.note_en, P.note_zh) + "</p>" : "") +
       P.links.map(function (l) { return '<a class="lm-rep" href="' + esc(l[0]) + '"' + (/^https?:/.test(l[0]) ? ' target="_blank" rel="noopener"' : '') + '>' + bi(l[1], l[2]) + ' <span aria-hidden="true">→</span></a>'; }).join(" ");
+    if (P.attribution) $("opLinks").insertAdjacentHTML("beforeend", '<p class="lm-fn" lang="en">' + esc(P.attribution) + "</p>");
     Array.prototype.forEach.call(document.querySelectorAll(".rs-tg"), function (b) { b.onclick = function () { var d = b.nextElementSibling; d.hidden = !d.hidden; }; });
     wrapEn();
   }).catch(function () { $("opPh1").innerHTML = '<p class="lr-resnote">The page data is not available.<small class="zhs">頁面資料暫時無法顯示</small></p>'; });
