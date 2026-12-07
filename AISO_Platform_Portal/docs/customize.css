@@ -577,3 +577,8 @@
 .cz .cz-vsol.no{opacity:.62;align-self:stretch}
 .cz .cz-vsol .cz-vt td small.zhs{display:block;white-space:normal}
 .cz .cz-vsrc ul{max-height:70vh;overflow-y:auto}
+.cz .cz-vill{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:10px;height:120px;margin:0;border:1px solid var(--ln)}
+.cz .cz-vill svg{width:120px;height:116px}
+.cz .cz-vill figcaption{font-size:16px;color:var(--mut)}
+.cz .cz-vill figcaption small.zhs{display:block;white-space:normal}
+.cz .cz-vsol{grid-template-rows:auto 120px auto 1fr}
