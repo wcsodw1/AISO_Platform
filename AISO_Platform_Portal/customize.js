@@ -49,16 +49,21 @@
     document.querySelector("main.cz").classList.add("cz-custmode"); sec.hidden = false;
     $$("#czCust button").forEach(function (b) { var on = b.dataset.c === id; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
     links.forEach(function (a) { a.classList.remove("on"); });
+    var already = id === "plan" && document.querySelector("main.cz-custmode") && !sec.hidden && sec.dataset.shown === "1";
     if (id === "plan") {
+      var y = window.scrollY;
       visPhaseNumber = phase || 1;
       drawPlanTables();
+      /* switching Phase 1 / Phase 2: same layout, other numbers; keep the reader where they are */
+      if (already) { window.scrollTo(0, y); return; }
+      sec.dataset.shown = "1";
     }
     sec.scrollIntoView({ block: "start" });
     if (id !== "plan" || !phaseFromHash(location.hash)) history.pushState(null, "", "#" + id);
   }
   function custOff() {
     var m = document.querySelector("main.cz"); if (!m || !m.classList.contains("cz-custmode")) return;
-    m.classList.remove("cz-custmode"); $$(".cz-cust").forEach(function (x) { x.hidden = true; });
+    m.classList.remove("cz-custmode"); $$(".cz-cust").forEach(function (x) { x.hidden = true; x.dataset.shown = ""; });
     $$("#czCust button").forEach(function (b) { b.classList.remove("on"); b.setAttribute("aria-pressed", "false"); });
   }
   /* keep the Customers row pinned right under the General row */
@@ -939,17 +944,18 @@
       '<li>H100／H200／B300 只看記憶體，實測速度後台數可能更多。' + vdot("e", "H100 / H200 / B300 are sized by memory only; real counts may be higher once speed is tested. Not listed: NVIDIA B200 180 GB HBM3e; Vera Rubin to be added.", "未列：NVIDIA B200 單卡 180 GB HBM3e；Vera Rubin 待補。") + "</li>" +
       '<li>推薦：PRO6000 在 ' + VIS_UP_FROM + ' 台以內優先，超過則選台數最少者。' + vdot("k", "Recommended: PRO6000 while it needs " + VIS_UP_FROM + " servers or fewer, otherwise the option with the fewest servers.", "") + "</li></ul>";
   }
-  function visSumHw(rs) {
+  /* David 2026-12-08 「點擊後下面應該是不同的計算同一個邏輯」: the Summary shows only the selected phase (same layout, other numbers) */
+  function visSumHw(rs, phase) {
     var fmt = function (x) { return x.toLocaleString("en-US"); }, SHORT = { pro: "PRO6000", h100: "H100", h200: "H200", b300: "B300" };
-    var all = rs.map(function (r, i) { return visMachineRows(r, VPH[i].people); });
+    var all = rs.map(function (r) { return visMachineRows(r, phase.people); });
     var cell = function (r) { return r ? '<span class="cz-vlc' + (r.pick ? " pick" : "") + '" title="' + r.howEn + " / " + r.howZh + '">' + r.servers + "台·" + r.gpus + "張·≈" + fmt(r.users) + (r.pick ? ' <b>推薦</b>' : "") + "</span>" : "—"; };
     var rows = VIS_MACHINES.map(function (m, i) {
-      var r0 = all[0][i] || {}, r1 = all[1][i] || {};
-      var tipEn = m.en + ": " + m.spec + ". " + (r0.basis === "speed" ? "Sized by the speed target, NP " + PLAN.cHi + " per GPU." : "Sized by memory only, not tested.") + " Phase 1: " + (r0.howEn || "—") + ". Phase 2: " + (r1.howEn || "—") + ". + " + m.pros[0] + ". − " + m.cons[0] + ".";
-      var tipZh = m.zh + "：" + m.specZh + "。" + (r0.basis === "speed" ? "依速度要求，每卡 NP " + PLAN.cHi + "。" : "僅記憶體估算，未實測。") + "第一階段：" + (r0.howZh || "—") + "。第二階段：" + (r1.howZh || "—") + "。＋" + m.pros[1] + "；－" + m.cons[1] + "。";
+      var r0 = all[0][i] || {};
+      var tipEn = m.en + ": " + m.spec + ". " + (r0.basis === "speed" ? "Sized by the speed target, NP " + PLAN.cHi + " per GPU." : "Sized by memory only, not tested.") + " " + (r0.howEn || "—") + ". + " + m.pros[0] + ". − " + m.cons[0] + ".";
+      var tipZh = m.zh + "：" + m.specZh + "。" + (r0.basis === "speed" ? "依速度要求，每卡 NP " + PLAN.cHi + "。" : "僅記憶體估算，未實測。") + (r0.howZh || "—") + "。＋" + m.pros[1] + "；－" + m.cons[1] + "。";
       return '<span class="cz-vln">' + SHORT[m.id] + vdot("e", tipEn, tipZh) + "</span>" + all.map(function (list) { return cell(list[i]); }).join("");
     }).join("");
-    return '<div class="cz-vlist"><span></span><span class="cz-vlh">Phase 1</span><span class="cz-vlh">Phase 2</span>' + rows + "</div>" +
+    return '<div class="cz-vlist cz-vlist1"><span></span><span class="cz-vlh">Phase ' + phase.n + '<small class="zhs">' + phase.people.toLocaleString("en-US") + " 人</small></span>" + rows + "</div>" +
       '<p class="cz-vupnote">Hover or tap ○ for details · full cards in 3' + vdot("e", "PRO6000 by the speed target (NP " + PLAN.cHi + " per GPU); H100 / H200 / B300 by memory only, not tested. Q4 MoE models: Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B. Workstation (max " + VIS_WS_MAX_GPUS + " GPUs) is too small, not listed.", "PRO6000 依速度（每卡 NP " + PLAN.cHi + "）；H100／H200／B300 僅記憶體估算、未實測。以 Q4 MoE 模型（Gemma 4 26B、Qwen3.6-35B、Qwen3.8-27B）估算。工作站最多 " + VIS_WS_MAX_GPUS + " 張，容納不下，不列。") + '<small class="zhs">滑過或點 ○ 看細節 · 完整卡片見 3</small></p>';
   }
   function visUpgrade(res, people) {
@@ -1020,13 +1026,13 @@
   function vh(mark, en, zh) { return '<h3 class="cz-vh"><i>' + mark + "</i><span>" + en + '<small class="zhs">' + zh + "</small></span></h3>"; }
   /* Summary (David 2026-12-07): three parts only - 1 use case and shares, 2 total need from the Methodology, 3 hardware to buy.
      One plain sentence each plus the key numbers; levels, NP per GPU and prices live in the sections below. */
-  function visSummary(rows) {
-    var rs = VPH.map(function (ph) { var r = visCalc(rows, ph); r.pick = visPickFor(r); return r; });
+  function visSummary(rows, phase) {
+    var rs = [phase].map(function (ph) { var r = visCalc(rows, ph); r.pick = visPickFor(r); return r; });
     var ws = window.InputTokenSizing && window.InputTokenSizing.data ? window.InputTokenSizing.data.workforceSizing : {};
     var EM = function () { return ""; };
     var mix = rs[0].groups.map(function (g) { return "<b>" + g.input + "K</b> " + f1(g.count, 2) + "%"; }).join(" · ");
     var pair = function (en, zh, f, dot) { return "<tr><th>" + en + '<small class="zhs">' + zh + "</small></th>" + rs.map(function (r) { return "<td>" + f(r) + dot + "</td>"; }).join("") + "</tr>"; };
-    var head = '<tr><th></th><th>Phase 1</th><th>Phase 2</th></tr>';
+    var head = '<tr><th></th><th>Phase ' + phase.n + '<small class="zhs">' + phase.people.toLocaleString("en-US") + " 人</small></th></tr>";
     var part = function (n, en, zh, sayEn, sayZh, body) { return '<div class="cz-vpart" role="link" tabindex="0" data-go="plan-s' + n + '" aria-label="' + en + ' – go to section ' + n + '"><p class="cz-vpn"><i>' + n + "</i><span>" + en + '<small class="zhs">' + zh + "</small></span></p>" + (sayEn ? '<p class="cz-vsay">' + sayEn + '<small class="zhs">' + sayZh + "</small></p>" : "") + body + "</div>"; };
     var p1 = part(1, "Use case and shares", "使用情境與佔比",
       "Each department sends questions of a typical length; together they make this mix.",
@@ -1040,7 +1046,7 @@
         pair("Total Memory Budget", "總記憶體預算", function (r) { return f1(r.budget, 0) + " GB"; }, EM("Weights + KV + runtime, from the assumed mix", "依假設的部門比例推算")) + "</table>");
     var p3 = part(3, "Hardware to buy", "需購買的硬體",
       "", "",
-      visSumHw(rs));
+      visSumHw(rs, phase));
     return '<section class="cz-vsumm"><header class="cz-vsh">' + vh("Σ", "Summary", "摘要") + '<p class="cz-vnote">All figures are estimates until tested<small class="zhs">實測前皆為預估</small></p></header>' +
       '<div class="cz-vparts">' + p1 + p2 + p3 + "</div></section>";
   }
@@ -1205,7 +1211,7 @@
       vsrcItem("H100 spec", "H100 規格", 'NVIDIA H100 page', "https://www.nvidia.com/en-us/data-center/h100/") +
       vsrcItem("H200 / B300 spec", "H200／B300 規格", 'NVIDIA HGX AI Factory reference architecture', NV_RA) +
       vsrcItem("Images", "圖片", 'Sources listed under each image<small class="zhs">來源標在每張圖下方</small>'))) + visStep3M(res, phase.people) + (phase.n === 2 && res.totals[1] ? '<div class="cz-vwhy"><p class="cz-sub">Why Server → Cluster<small class="zhs">為什麼從 Server 走到 Cluster</small></p><p>' + phase.people.toLocaleString("en-US") + " people need " + res.totals[1].gpus + " GPUs; one server holds " + GPU_PER + ", so " + res.totals[1].machines + " servers join one pool behind LiteLLM. Same per-GPU logic as Phase 1, only more servers." + '<small class="zhs">' + phase.people.toLocaleString("en-US") + " 人需要 " + res.totals[1].gpus + " 張 GPU；一台最多 " + GPU_PER + " 張，所以 " + res.totals[1].machines + " 台組成一個資源池，由 LiteLLM 分流。每卡的算法和第一階段相同，只是台數變多。</small></p></div>" : "") + "</section>";
-    el.innerHTML = '<div class="cz-vb cz-vis-phase-content">' + visSummary(rows) + s1 + s2 + s3 + "</div>";
+    el.innerHTML = '<div class="cz-vb cz-vis-phase-content">' + visSummary(rows, phase) + s1 + s2 + s3 + "</div>";
   }
   function renderWorkforce(data, toNP) {
     var tool = window.InputTokenSizing, ids = picked();

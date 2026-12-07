@@ -698,3 +698,10 @@ body .site-header{background:#0b0c0f!important}
 .cz .cz-bk>i a{color:var(--s3)}
 .cz .cz-bk:hover>i,.cz .cz-bk:focus>i,.cz .cz-bk:focus-within>i{display:block}
 @media(max-width:700px){.cz .cz-bk>i{position:fixed;left:16px;right:16px;top:auto;bottom:16px;width:auto}}
+/* Phase cards are the switch (David 2026-12-08): the chosen one is framed and says Viewing; the other is dimmer, lights up on hover */
+.cz .cz-vis-pages a{cursor:pointer;transition:opacity .15s,border-color .15s,box-shadow .15s}
+.cz .cz-vis-pages a:not([aria-current="page"]){opacity:.62}
+.cz .cz-vis-pages a:not([aria-current="page"]):hover,.cz .cz-vis-pages a:not([aria-current="page"]):focus-visible{opacity:1;box-shadow:0 0 0 1px var(--vis-phase-accent)}
+.cz .cz-vis-pages a[aria-current="page"]{opacity:1;box-shadow:0 0 0 2px var(--vis-phase-accent)}
+.cz .cz-vlist1{grid-template-columns:auto minmax(0,1fr)}
+.cz .cz-vlist1 .cz-vlh small.zhs{margin-left:6px}
