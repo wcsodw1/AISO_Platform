@@ -43,7 +43,7 @@
     const toc = [["itp-p1", "Input token category", "輸入類別"], ["itp-p2", "By department", "套用到公司情境"], ["itp-p3", "Source", "來源"]].map((t, i) => `<a href="#${t[0]}" data-go="${t[0]}"><span class="itp-n itp-n${i + 1}">${i + 1}</span>${bi(t[1], t[2])}</a>`).join("");
     pub.innerHTML = `<nav class="itp-toc" aria-label="Contents">${toc}</nav>
       ${part(1, "itp-p1", "Input token category", "輸入類別", "Defined from published research · hover for sources", "依公開研究定義・滑過看來源", `<div class="itp-list">${cats}</div><p class="itp-foot">${bi(P.left_out[0], P.left_out[1])}</p>`)}
-      ${part(2, "itp-p2", "By department", "套用到公司情境", "Each department, its use cases and input size", "各部門的使用情境與輸入量級", `<div class="itp-list">${depts}</div><p class="itp-foot">${bi(P.dept_note[0], P.dept_note[1])}</p>`)}
+      ${part(2, "itp-p2", "By department", "套用到公司情境", "Each department, its use cases and input size", "各部門的使用情境與輸入量級", `<div class="itp-list">${depts}</div><p class="itp-foot">${bi(P.dept_note[0], P.dept_note[1])}</p>${window.InputTokenSizing.workforce(P)}${window.InputTokenSizing.machines(P)}`)}
       ${part(3, "itp-p3", "Source", "來源", "Every token number and where it comes from", "每個 token 數字與出處", `<div class="itp-list">${srcs}</div><p class="itp-foot">${bi(P.note[0], P.note[1])}</p>`)}`;
     if (window.HoverFold) window.HoverFold.init(pub);
     pub.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); const t = document.getElementById(a.dataset.go); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }));
@@ -51,7 +51,7 @@
   function show(v) {
     bar.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
     mine.hidden = v !== "mine"; pub.hidden = v !== "pub";
-    if (v === "pub" && !P) Promise.all([ld("data/input-token-public.json"), ld("data/input-token-category.json")]).then(r => { P = r[0]; M = r[1]; paint(); }).catch(() => { pub.innerHTML = `<p class="itp-note">${bi("Could not load the public data.", "公開資料載入失敗。")}</p>`; });
+    if (v === "pub" && !P) Promise.all([ld("data/input-token-public.json?v=workforce-1"), ld("data/input-token-category.json")]).then(r => { P = r[0]; M = r[1]; paint(); }).catch(() => { pub.innerHTML = `<p class="itp-note">${bi("Could not load the public data.", "公開資料載入失敗。")}</p>`; });
   }
   bar.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.v); });
   show("pub");      /* official data is the main view (David 2026-12-03); personal data is second */

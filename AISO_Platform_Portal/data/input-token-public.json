@@ -867,5 +867,72 @@
  "dept_note": [
   "Department share bases differ: Menlo = share of company AI spend (Dec 2025); Anthropic = share of conversations. Input ranges marked 'est.' are our estimates around the public anchor in the Token basis column (and the 30 measured documents); unmarked ranges match the public figure.",
   "部門佔比基準不同：Menlo＝企業 AI 支出比例（2025/12）；Anthropic＝對話比例。標「估」的輸入區間是以 Token 依據欄的公開數字（加上 30 份實測文件）為基礎的推估；未標的與公開數字一致。"
- ]
+ ],
+ "workforceSizing": {
+  "total": 392080,
+  "source": "https://www.bls.gov/oes/2023/may/naics4_334400.htm",
+  "otherInput": 8,
+  "occupations": {
+   "R&D": 18950,
+   "IT / Operations": 10820,
+   "Legal": 730,
+   "Finance": 9710,
+   "HR": 4830,
+   "Sales": 10840,
+   "Marketing": 3630,
+   "Customer service": 2320,
+   "Manufacturing / Quality": 154070,
+   "Management / Admin": 11950
+  },
+  "machineCases": [
+   {
+    "label": [
+     "Memory fit only",
+     "只看記憶體"
+    ],
+    "phases": [
+     [
+      4,
+      1
+     ],
+     [
+      30,
+      4
+     ]
+    ]
+   },
+   {
+    "label": [
+     "If each GPU sustains NP 30",
+     "每卡 NP 30 達速時"
+    ],
+    "phases": [
+     [
+      12,
+      2
+     ],
+     [
+      96,
+      12
+     ]
+    ]
+   },
+   {
+    "label": [
+     "If each GPU sustains NP 20",
+     "每卡 NP 20 達速時"
+    ],
+    "phases": [
+     [
+      18,
+      3
+     ],
+     [
+      141,
+      18
+     ]
+    ]
+   }
+  ]
+ }
 }
