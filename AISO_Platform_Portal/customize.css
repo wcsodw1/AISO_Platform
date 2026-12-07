@@ -582,3 +582,36 @@
 .cz .cz-vill figcaption{font-size:16px;color:var(--mut)}
 .cz .cz-vill figcaption small.zhs{display:block;white-space:normal}
 .cz .cz-vsol{grid-template-rows:auto 120px auto 1fr}
+/* Summary card 3: option blocks, no table, no sideways scroll */
+.cz .cz-vopts{display:grid;gap:8px}
+.cz .cz-vgrp{margin:6px 0 0;font-size:17px;font-weight:800;color:var(--gold,#c8b875)}
+.cz .cz-vgrp small.zhs{margin-left:6px}
+.cz .cz-vopt{padding:8px 10px;border:1px solid var(--ln)}
+.cz .cz-vopt.pick{border-color:var(--s3)}
+.cz .cz-vopth{margin:0 0 4px;font-size:18px;font-weight:800;color:var(--iv)}
+.cz .cz-vopth small.zhs{margin-left:6px}
+.cz .cz-vopt dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:16px;color:var(--iv)}
+.cz .cz-vopt dt{color:var(--mut);font-weight:700}
+.cz .cz-vopt dd{margin:0;font-weight:600;min-width:0}
+.cz .cz-vopt .cz-vrec{display:inline;margin-right:8px}
+.cz .cz-vno{color:var(--mut);font-weight:500}
+.cz .cz-vno small.zhs{display:inline;margin-left:6px;white-space:normal}
+/* four AI Server machine cards */
+.cz .cz-vsols4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1200px){.cz .cz-vsols4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.cz .cz-vsols4{grid-template-columns:1fr}}
+.cz .cz-vmach{grid-template-rows:auto 120px auto 1fr}
+.cz .cz-vmach img{background:rgba(243,239,229,.03)}
+.cz .cz-vimgsrc{margin:0;font-size:16px;color:var(--mut)}
+.cz .cz-vimgsrc a{color:var(--mut)}
+.cz .cz-vimgsrc small.zhs{display:block;white-space:normal}
+/* Summary card 3: one compact list */
+.cz .cz-vlist{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px 10px;font-size:16px;color:var(--iv);align-items:baseline}
+.cz .cz-vlh{color:var(--mut);font-weight:700}
+.cz .cz-vln{font-weight:800}
+.cz .cz-vlc{font-weight:600;white-space:normal;min-width:0}
+.cz .cz-vlc.pick{color:var(--s3)}
+.cz .cz-vlc b{display:inline-block;padding:0 4px;border:1px solid var(--s3);font-size:16px;font-weight:700}
+@media(max-width:420px){.cz .cz-vlc{white-space:normal}}
+.cz .cz-vlist{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr)}.cz .cz-vln{white-space:nowrap}
+.cz .cz-vln .cz-dot>i{left:-6px;right:auto;max-width:min(340px,80vw)}
