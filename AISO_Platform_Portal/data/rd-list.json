@@ -295,13 +295,13 @@
      "en": "Does it start on one machine?",
      "zh": "單機啟動得了嗎",
      "state": "wait",
-     "why": "PRO6000 可試但未查證"
+     "why": "選型偏好 Gemma 4 26B：候選 turboderp Gemma-4-26B-A4B EXL3 4.10bpw 16.9 GB（Apache 2.0，上游 ExLlamaV3 支援 Gemma 4，Kyojin 本身只測過別的模型，未驗）；需下載，等 David 同意"
     },
     {
      "en": "Is it better than llama.cpp?",
      "zh": "和 llama.cpp 比如何",
      "state": "wait",
-     "why": "需同模型 GGUF 對照，尚未確認有"
+     "why": "對照用 unsloth gemma-4-26B-A4B UD-Q4_K_M 16.9 GB（和基準同檔）"
     }
    ],
    "now": {
@@ -335,7 +335,7 @@
      "en": "Does it start on one machine?",
      "zh": "單機啟動得了嗎",
      "state": "wait",
-     "why": "若要做需下載 13.3 GB 以上"
+     "why": "只支援 OPT 系列，沒有 Gemma 或 Qwen；若做用 opt-6.7b 13.3 GB（OPT 自有授權），等 David 同意"
     },
     {
      "en": "Is it better than llama.cpp?",
@@ -368,14 +368,14 @@
      "en": "Can we use it?",
      "zh": "可行性：來源、機器、下載、授權",
      "state": "done",
-     "why": "找到 IntelliSys-Lab/FineMoE-EuroSys26（Apache 2.0），自述是同一篇論文的示範實作，是否完整版未查證。示範模型 Qwen3.5-35B-A3B 71.9 GB，另用 lmsys-chat-1m 資料集樣本（需另外同意條款）。要求主記憶體 192 GB、磁碟 160 GB，PRO6000 符合",
+     "why": "找到 IntelliSys-Lab/FineMoE-EuroSys26（Apache 2.0），自述是同一篇論文的示範實作，是否完整版未查證。示範模型 Qwen3.5-35B-A3B 71.9 GB，另用 lmsys-chat-1m 的小樣本（已附在程式內，不需另外下載）。要求主記憶體 192 GB、磁碟 160 GB，PRO6000 符合",
      "session": "TPI-RD"
     },
     {
      "en": "Does it start on one machine?",
      "zh": "單機啟動得了嗎",
      "state": "wait",
-     "why": "要下載 71.9 GB 模型與資料集"
+     "why": "示範只支援 Qwen、沒有 Gemma；候選 Qwen3.6-35B-A3B 71.9 GB（Apache 2.0，程式相容未驗），不行就用示範的 Qwen3.5-35B-A3B 71.9 GB；等 David 同意"
     },
     {
      "en": "Is it better than llama.cpp?",
@@ -415,7 +415,7 @@
      "en": "Does it start on one machine?",
      "zh": "單機啟動得了嗎",
      "state": "wait",
-     "why": "要下載兩個 NVIDIA 函式庫"
+     "why": "不需模型；只下載 NVSHMEM（182 MB）與 MathDx（23 MB，NVIDIA Math Libraries 授權），並需 GPU 2 與 3 兩張；等 David 同意"
     },
     {
      "en": "Is it better than llama.cpp?",
@@ -483,9 +483,9 @@
    ],
    "now": {
     "kind": "decide",
-    "zh": "顯卡 102.6 GB；放不下的模型待選（103–244 GB，建議 Qwen3.5-122B Q8_0 129.9 GB）",
+    "zh": "Colibri 不支援 Gemma；Qwen3.6-35B 與 Qwen3.8-27B 都放得下顯卡（102.6 GB），要測放不下須用更大的 Qwen：Qwen3.5-122B Q8_0 129.9 GB（建議）或 Qwen3.8-Flash-Next UD-Q4_K_XL 111.3 GB；等 David 選",
     "reply": "回在 TPI-RD",
-    "as_of": "2026-12-06 11:07"
+    "as_of": "2026-12-07 10:05"
    },
    "href": "colibri-report.html"
   },
