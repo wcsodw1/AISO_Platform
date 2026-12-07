@@ -563,3 +563,17 @@
 .cz .cz-vpart[data-go]:hover,.cz .cz-vpart[data-go]:focus-visible{border-color:var(--gold,#c8b875);background:rgba(200,184,117,.08);outline:0}
 .cz .cz-vpart[data-go]:focus-visible{box-shadow:0 0 0 2px var(--gold,#c8b875)}
 .cz #plan-s1,.cz #plan-s2,.cz #plan-s3{scroll-margin-top:220px}
+.cz .cz-vupmini td{white-space:normal;font-weight:600}
+.cz .cz-vupmini td small.zhs,.cz .cz-vupmini th small.zhs{display:block;white-space:normal}
+.cz .cz-vupmini{min-width:600px}
+.cz .cz-vupnote{margin:0;font-size:16px;color:var(--mut)}
+.cz .cz-vupnote small.zhs{display:block;white-space:normal}
+.cz .cz-vhwt{min-width:520px}
+.cz .cz-vhwt td{white-space:normal;font-weight:600}
+.cz .cz-vhwt td small.zhs,.cz .cz-vhwt th small.zhs{display:block;white-space:normal}
+.cz .cz-vrec{display:block;color:var(--s3);font-size:16px}
+.cz .cz-vrec small.zhs{display:inline!important;margin-left:6px}
+.cz .cz-vsols{align-items:stretch}
+.cz .cz-vsol.no{opacity:.62;align-self:stretch}
+.cz .cz-vsol .cz-vt td small.zhs{display:block;white-space:normal}
+.cz .cz-vsrc ul{max-height:70vh;overflow-y:auto}

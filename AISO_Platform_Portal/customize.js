@@ -819,7 +819,7 @@
   /* the three classes; which one is recommended is decided by the GPU count from step 2, never fixed per phase */
   /* ONE threshold for the level, to be chosen by David (not decided here): from this many 8-GPU servers it is an AI Cluster.
      AI Workstation = up to VIS_WS_MAX_GPUS GPUs in one box (also to confirm). */
-  var VIS_CLUSTER_FROM = 2, VIS_WS_MAX_GPUS = 2;
+  var VIS_CLUSTER_FROM = 4, VIS_WS_MAX_GPUS = 2;   /* David 2026-12-07: Phase 1 (2 servers) = AI Server, Phase 2 (12) = AI Cluster; 4 servers is the cut, to be confirmed by David 待 David 確認 */
   var EXP_TAG = 'Estimate<small class="zhs">預估</small>';
   /* David 2026-12-07: known / expected as a small dot (filled = known, hollow = expected, to be tested); the meaning sits once in the
      summary header, each dot explains itself on hover or keyboard focus */
@@ -841,13 +841,52 @@
     { name: "NVIDIA B300 (HGX, 8 GPUs)", vram: 288, mem: "288 GB HBM3e · up to 8 TB/s", link: "5th-gen NVLink / NVSwitch, 1,800 GB/s GPU-to-GPU", linkZh: "第五代 NVLink／NVSwitch，GPU 間 1,800 GB/s" },
     { name: "NVIDIA Vera Rubin", vram: 0 }
   ];
+  /* one calculation for both places (Summary card 3 and section 3), so the numbers always match */
+  function visUpRows(res, people) {
+    var budget = res.budget, fmt = function (x) { return x.toLocaleString("en-US"); };
+    return VIS_UPGRADES.map(function (u) {
+      if (!u.vram) return { u: u, ok: false };
+      var g = Math.ceil(budget / u.vram), sv = Math.ceil(g / GPU_PER), users = Math.floor(sv * GPU_PER * u.vram / budget * people);
+      return { u: u, ok: true, gpus: g, servers: sv, users: users,
+        howEn: sv + " × 8 × " + u.vram + " GB ÷ " + fmt(Math.round(budget)) + " GB × " + fmt(people) + " people (memory only)",
+        howZh: sv + " × 8 × " + u.vram + " GB ÷ " + fmt(Math.round(budget)) + " GB × " + fmt(people) + " 人（僅記憶體）" };
+    });
+  }
+  /* Summary card 3: the same three classes as section 3 (+ B200 / B300 / Vera Rubin when PRO6000 needs more than 3 servers) */
+  function visSumHw(rs) {
+    var fmt = function (x) { return x.toLocaleString("en-US"); };
+    var cls = rs.map(function (r) { return visClassRows(r); });
+    var cell = function (c) {
+      if (!c) return "—";
+      if (!c.fits) return 'Does not fit<small class="zhs">放不下：需要 ' + c.need + " 張，此等級最多 " + c.k.maxGpus + " 張</small>";
+      return (c.pick ? '<b class="cz-vrec">Recommended<small class="zhs">推薦</small></b>' : "") + c.servers + " 台 · " + c.gpus + " 張 · ≈ " + fmt(c.users) + " 人" +
+        vdot("e", c.gpus + " GPUs × NP " + PLAN.cHi + " ÷ " + VIS_AT_ONCE + "%", c.gpus + " 張 × 每卡 NP " + PLAN.cHi + " ÷ " + VIS_AT_ONCE + "%");
+    };
+    var rows = VIS_CLASSES.map(function (k, i) {
+      return "<tr><th>" + k.en + '<small class="zhs">' + k.zh + " · PRO6000</small></th>" + cls.map(function (list) { return "<td>" + cell(list[i]) + "</td>"; }).join("") + "</tr>";
+    }).join("");
+    var up = rs.map(function (r, i) { return { r: r, show: r.pick && r.pick.servers > VIS_UP_FROM, people: VPH[i].people }; });
+    if (up.some(function (x) { return x.show; })) {
+      rows += VIS_UPGRADES.map(function (u) {
+        return "<tr><th>" + u.name.replace(/ \(HGX, 8 GPUs\)/, "") + '<small class="zhs">升級選項</small></th>' + up.map(function (x) {
+          if (!x.show) return '<td>Not needed<small class="zhs">不需要（' + (x.r.pick ? x.r.pick.servers : "—") + " 台 ≤ " + VIS_UP_FROM + "）</small></td>";
+          var c = visUpRows(x.r, x.people).filter(function (y) { return y.u === u; })[0];
+          if (!c.ok) return '<td>To be added<small class="zhs">待補</small></td>';
+          return "<td>" + c.servers + " 台 · " + c.gpus + " 張 · ≈ " + fmt(c.users) + " 人" + vdot("e", c.howEn + "; not tested", c.howZh + "；尚無實測") + "</td>";
+        }).join("") + "</tr>";
+      }).join("");
+    }
+    return '<div class="cz-tw"><table class="cz-vmini cz-vhwt"><tr><th></th><th>Phase 1</th><th>Phase 2</th></tr>' + rows + "</table></div>" +
+      '<p class="cz-vupnote">Same three solutions as section 3. Upgrades shown when PRO6000 needs more than ' + VIS_UP_FROM + ' servers; estimated with Q4 MoE models (Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B), memory only.' +
+      '<small class="zhs">與第 3 段相同的三種方案。PRO6000 超過 ' + VIS_UP_FROM + " 台時才列升級選項；以 Q4 MoE 模型（Gemma 4 26B、Qwen3.6-35B、Qwen3.8-27B）估算，僅記憶體。</small></p>";
+  }
   function visUpgrade(res, people) {
     var need = res.totals[1]; if (!need || need.machines <= VIS_UP_FROM) return "";
     var fmt = function (x) { return x.toLocaleString("en-US"); }, budget = res.budget, proMem = Math.ceil(budget / PRO.vram);
     var tba = 'To be added<small class="zhs">待補</small>';
     var rows = VIS_UPGRADES.map(function (u) {
       if (!u.vram) return "<tr><th>" + u.name + "</th><td>" + tba + "</td><td>" + tba + "</td><td>" + tba + "</td><td>" + tba + "</td></tr>";
-      var g = Math.ceil(budget / u.vram), sv = Math.ceil(g / GPU_PER), users = Math.floor(sv * GPU_PER * u.vram / budget * people);
+      var c = visUpRows(res, people).filter(function (x) { return x.u === u; })[0], g = c.gpus, sv = c.servers, users = c.users;
       return "<tr><th>" + u.name + "</th><td>" + u.mem + ' <a href="' + VIS_UP_SRC + '">NVIDIA</a></td><td>' + u.link + '<small class="zhs">' + u.linkZh + "</small></td><td>" +
         g + " GPUs · " + sv + (sv === 1 ? " server" : " servers") + vdot("e", "Memory only, not tested", "僅記憶體估算，尚無實測") + "</td><td>≈ " + fmt(users) + vdot("e", sv + " × 8 × " + u.vram + " GB ÷ " + fmt(Math.round(budget)) + " GB × " + fmt(people) + " people", sv + " × 8 × " + u.vram + " GB ÷ " + fmt(Math.round(budget)) + " GB × " + fmt(people) + " 人") + "</td></tr>";
     }).join("");
@@ -859,26 +898,34 @@
       "Pros: room for larger or better models, more bandwidth and NVLink. Cons: higher price, not tested on this platform." +
       '<small class="zhs">僅記憶體：GPU 數 ＝ 總記憶體預算 ' + fmt(Math.round(budget)) + " GB ÷ 單卡記憶體；人數 ＝ 機台記憶體 ÷ 預算 × " + fmt(people) + "。未計速度：只看記憶體 PRO6000 也只要 " + proMem + " 張，" + need.gpus + " 張是速度要求算出來的。優點：可跑更大／更好的模型，頻寬更高、有 NVLink。缺點：價格高，本平台尚無實測。</small></p></div>";
   }
+  /* the three solution classes, ONE calculation used by section 3 AND Summary card 3 (David 2026-12-07) */
+  function visClassRows(res) {
+    var need = res.totals[1]; if (!need) return [];
+    var pick = VIS_CLASSES.filter(function (k) { return need.gpus <= k.maxGpus; })[0];
+    return VIS_CLASSES.map(function (k) {
+      var fits = need.gpus <= k.maxGpus, servers = k.id === "cl" ? Math.max(VIS_CLUSTER_FROM, need.machines) : k.id === "srv" ? Math.max(1, need.machines) : 1;
+      var gpus = k.id === "ws" ? Math.min(need.gpus, k.maxGpus) : servers * GPU_PER, capNP = gpus * PLAN.cHi;
+      return { k: k, fits: fits, pick: k === pick, need: need.gpus, servers: servers, gpus: gpus, capNP: capNP, users: Math.floor(capNP / (VIS_AT_ONCE / 100)) };
+    });
+  }
   function visStep3(res) {
     var need = res.totals[1], low = res.totals[2], floor = res.totals[0];      /* [memory only, NP 30, NP 20] */
     if (!need) return '<p class="cz-warn">A model does not fit one GPU at this input; a multi-GPU copy is needed.<small class="zhs">某模型在此輸入長度放不下單卡，需跨卡配置。</small></p>';
     var pick = VIS_CLASSES.filter(function (k) { return need.gpus <= k.maxGpus; })[0];
-    var cards = VIS_CLASSES.map(function (k) {
-      var fits = need.gpus <= k.maxGpus, servers = k.id === "cl" ? Math.max(VIS_CLUSTER_FROM, need.machines) : k.id === "srv" ? Math.max(1, need.machines) : 1;
-      var gpus = k.id === "ws" ? Math.min(need.gpus, k.maxGpus) : servers * GPU_PER;
-      var capNP = gpus * PLAN.cHi, users = Math.floor(capNP / (VIS_AT_ONCE / 100));
+    var cards = visClassRows(res).map(function (c) {
+      var k = c.k, fits = c.fits, servers = c.servers, gpus = c.gpus, capNP = c.capNP, users = c.users;
       var reason = fits ? (k === pick ? "Smallest class that holds " + need.gpus + " GPUs (NP " + PLAN.cHi + " per GPU) for NP " + res.np.toLocaleString("en-US") + "<small class=\"zhs\">能放下 " + need.gpus + " 張（每卡 NP " + PLAN.cHi + "）、承載 NP " + res.np.toLocaleString("en-US") + " 的最小等級</small>" : "Also fits, larger than needed<small class=\"zhs\">也放得下，但超出需求</small>")
         : "Needs " + need.gpus + " GPUs, this class holds up to " + k.maxGpus + "<small class=\"zhs\">需要 " + need.gpus + " 張，此等級最多 " + k.maxGpus + " 張</small>";
+      var NO = 'Does not fit<small class="zhs">放不下：需要 ' + need.gpus + " 張，此等級最多 " + k.maxGpus + " 張</small>", NA = 'Not applicable<small class="zhs">不適用</small>';
       var row = function (en, zh, v) { return "<tr><th>" + en + '<small class="zhs">' + zh + "</small></th><td>" + v + "</td></tr>"; };
       return '<article class="cz-vsol' + (k === pick ? " pick" : "") + (fits ? "" : " no") + '"><header><b>' + k.en + '<small class="zhs">' + k.zh + "</small></b>" + (k === pick ? '<em>Recommended<small class="zhs">推薦</small></em>' : "") + "</header>" +
         (fits && k.img ? '<img src="' + k.img + '" alt="' + k.name + '" loading="lazy">' : "") +
         '<p class="cz-vnote">' + k.name + '<small class="zhs">' + k.note[1] + "</small></p><table class=\"cz-vt\"><tbody>" +
-        (!fits ? row("Why", "推薦原因", reason) + "</tbody></table></article>" :
-        row("GPU", "型號與單卡記憶體", "RTX PRO 6000 Blackwell · " + PRO.vram + " GB") +
-        row("GPUs", "GPU 數量", fits ? gpus + (k.id === "ws" ? " (max " + k.maxGpus + ")" : "") + vdot("e", "NP " + PLAN.cHi + " per GPU, an estimate", "以每卡 NP " + PLAN.cHi + " 估算") : "—") +
-        row("Servers", "台數", fits ? servers + vdot("e", "NP " + PLAN.cHi + " per GPU, an estimate", "以每卡 NP " + PLAN.cHi + " 估算") : "—") +
-        row("Recommended users", "建議使用人數", fits ? "≈ " + users.toLocaleString("en-US") + vdot("e", "GPUs × NP " + PLAN.cHi + " ÷ " + VIS_AT_ONCE + "%", "GPU 數 × 每卡 NP " + PLAN.cHi + " ÷ " + VIS_AT_ONCE + "%") : "—") +
-        row("Concurrent requests", "同時請求", fits ? "≈ " + capNP.toLocaleString("en-US") + " (" + gpus + " × " + PLAN.cHi + ")" + vdot("e", "NP " + PLAN.cHi + " per GPU, an estimate", "以每卡 NP " + PLAN.cHi + " 估算") : "—") +
+        (row("GPU", "型號與單卡記憶體", "RTX PRO 6000 Blackwell · " + PRO.vram + " GB") +
+        row("GPUs", "GPU 數量", fits ? gpus + (k.id === "ws" ? " (max " + k.maxGpus + ")" : "") + vdot("e", "NP " + PLAN.cHi + " per GPU, an estimate", "以每卡 NP " + PLAN.cHi + " 估算") : NO) +
+        row("Servers", "台數", fits ? servers + vdot("e", "NP " + PLAN.cHi + " per GPU, an estimate", "以每卡 NP " + PLAN.cHi + " 估算") : NA) +
+        row("Recommended users", "建議使用人數", fits ? "≈ " + users.toLocaleString("en-US") + vdot("e", "GPUs × NP " + PLAN.cHi + " ÷ " + VIS_AT_ONCE + "%", "GPU 數 × 每卡 NP " + PLAN.cHi + " ÷ " + VIS_AT_ONCE + "%") : NA) +
+        row("Concurrent requests", "同時請求", fits ? "≈ " + capNP.toLocaleString("en-US") + " (" + gpus + " × " + PLAN.cHi + ")" + vdot("e", "NP " + PLAN.cHi + " per GPU, an estimate", "以每卡 NP " + PLAN.cHi + " 估算") : NA) +
         row("Price", "預估價格", "To be provided<small class=\"zhs\">待提供</small>") +
         row("Why", "推薦原因", reason) +
         row("Benchmark", "驗證狀態", 'Not tested yet<small class="zhs">待測</small>') + "</tbody></table></article>");
@@ -889,11 +936,10 @@
   }
   /* one-page meeting summary: Phase 1 / Phase 2 side by side, every number tagged Known or Estimate (0 measured so far) */
   function visPickFor(res) {
-    var need = res.totals[1]; if (!need) return null;
-    var k = VIS_CLASSES.filter(function (c) { return need.gpus <= c.maxGpus; })[0];
-    var servers = k.id === "ws" ? 1 : Math.max(k.id === "cl" ? VIS_CLUSTER_FROM : 1, need.machines), gpus = k.id === "ws" ? need.gpus : servers * GPU_PER;
-    return { k: k, need: need.gpus, servers: servers, users: Math.floor(gpus * PLAN.cHi / (VIS_AT_ONCE / 100)) };
+    var c = visClassRows(res).filter(function (x) { return x.pick; })[0]; if (!c) return null;
+    return { k: c.k, need: c.need, gpus: c.gpus, servers: c.servers, users: c.users };
   }
+
   /* per-section Sources / Basis box (same style everywhere; the Known/Estimate legend stays once, in Summary) */
   function vsrcItem(en, zh, how, link) { return "<li><b>" + en + '<small class="zhs">' + zh + "</small></b> " + (link ? '<a href="' + link + '">' + how + "</a>" : how) + "</li>"; }
   function vsrcBox(en, zh, items) { return '<span class="cz-vsrc" tabindex="0"><b class="cz-vsrcb">' + en + '<small class="zhs">' + zh + "</small></b><ul>" + items + "</ul></span>"; }
@@ -923,12 +969,9 @@
     var p3 = part(3, "Hardware to buy", "需購買的硬體",
       "That memory and speed decide how many GPUs and 8-GPU servers to buy, and how many people they serve.",
       "依記憶體與速度，算出要買幾張 GPU、幾台 8 卡伺服器，以及可服務多少人。",
-      '<table class="cz-vmini">' + head +
-        pair("GPUs", "GPU 張數", function (r) { return r.pick ? r.pick.need + " 張" : "—"; }, EM("NP " + PLAN.cHi + " per GPU, an estimate", "以每卡 NP " + PLAN.cHi + " 估算")) +
-        pair("Servers", "機台數", function (r) { return r.pick ? r.pick.servers + " 台" : "—"; }, EM("GPUs ÷ 8 per server, rounded up", "GPU ÷ 每台 8 張，進位")) +
-        pair("Recommended users", "建議使用人數", function (r) { return r.pick ? "≈ " + r.pick.users.toLocaleString("en-US") : "—"; }, EM("GPUs × NP " + PLAN.cHi + " ÷ " + VIS_AT_ONCE + "%", "GPU 數 × 每卡 NP " + PLAN.cHi + " ÷ " + VIS_AT_ONCE + "%")) + "</table>");
+      visSumHw(rs));
     return '<section class="cz-vsumm"><header class="cz-vsh">' + vh("Σ", "Summary", "摘要") + '<p class="cz-vnote">All figures are estimates until tested<small class="zhs">實測前皆為預估</small></p></header>' +
-      '<div class="cz-vparts">' + p1 + p2 + p3.replace(/<\/div>$/, (rs[1].pick && rs[1].pick.servers > VIS_UP_FROM ? '<p class="cz-vsay">Phase 2: ' + rs[1].pick.servers + " servers is more than " + VIS_UP_FROM + "; consider B200 / B300 / Vera Rubin (see 3)." + '<small class="zhs">第二階段 ' + rs[1].pick.servers + " 台超過 " + VIS_UP_FROM + " 台，可考慮升級 B200／B300／Vera Rubin（見 3）。</small></p>" : "") + "</div>") + "</div></section>";
+      '<div class="cz-vparts">' + p1 + p2 + p3 + "</div></section>";
   }
   /* ---------- Routing 分流 (David 2026-12-07): one LiteLLM entry -> three model pools -> each GPU; peak load per GPU; what happens when a GPU or a server fails.
      Every number is an estimate (NP 30 per GPU assumed); the LiteLLM evidence is quoted from the research page as it states it. ---------- */
@@ -1011,10 +1054,12 @@
         r.use[0] + '<small class="zhs">' + r.use[1] + "</small>", r.input + "K"];
     });
     var s1 = '<section class="cz-vis-step" id="plan-s1">' + vhead(vh(1, "Use Case", "使用情境"), vsrcBox("Sources", "資料來源",
-      vsrcItem("Department shares", "部門比例", 'BLS OEWS May 2023, semiconductor and electronic component manufacturing (U.S.)<small class="zhs">美國 BLS 產業職類參考</small>', (window.InputTokenSizing && window.InputTokenSizing.data && window.InputTokenSizing.data.workforceSizing || {}).source) +
-      vsrcItem("Taiwan government statistics", "台灣政府統計", 'To be added<small class="zhs">待補</small>') +
+      vsrcItem("Department shares", "部門比例", 'Taiwan Ministry of Labor, occupational wage survey 2025 (ROC 114), employees by detailed occupation in electronic component manufacturing (26). Shares on this page are not yet recalculated from it (CSV not read yet); they still come from the U.S. reference below.<small class="zhs">勞動部 職類別薪資調查（114 年），電子零組件製造業細職類受僱人數。本頁比例尚未用它重算（CSV 尚未讀取），目前數字仍來自下方美國參考。最細行業層級為電子零組件製造業（26），非單獨半導體製造業（261）；部門對應為建議映射，非政府公布分類。</small>', "https://data.gov.tw/dataset/41685") +
+      vsrcItem("Survey notes", "調查說明", 'Ministry of Labor<small class="zhs">勞動部調查說明</small>', "https://www.mol.gov.tw/1607/1632/1633/90814/post") +
+      vsrcItem("US reference", "美國參考資料", 'BLS OEWS May 2023, semiconductor and electronic component manufacturing (current shares)<small class="zhs">美國 BLS 產業職類（目前比例來源）</small>', (window.InputTokenSizing && window.InputTokenSizing.data && window.InputTokenSizing.data.workforceSizing || {}).source) +
+      vsrcItem("AI use cases", "AI 使用情境", 'Workforce Development Agency, 2024 Taoyuan-Hsinchu-Miaoli survey on AI talent in semiconductor manufacturing (80 companies). Helps design the use cases only; not an AI usage rate or an at-once ratio.<small class="zhs">勞動部勞動力發展署 2024 桃竹苗地區半導體製造業 AI 人才運用及產業趨勢調查（80 份企業樣本）。只輔助設計 Use Case，不能當員工 AI 使用率或同時請求比例。</small>', "https://thmr.wda.gov.tw/News_Content.aspx?n=111AB770893608B1&s=C9EEBFB369654E43&sms=C45AA39E4D3F872F") +
       vsrcItem("Taiwan company data", "台灣公司資料", 'To be added<small class="zhs">待補</small>') +
-      vsrcItem("Usage shares and " + VIS_AT_ONCE + "% at once", "使用比例與同時 " + VIS_AT_ONCE + "%", 'Assumption<small class="zhs">假設</small>')), true) +
+      vsrcItem("Usage shares and " + VIS_AT_ONCE + "% at once", "使用比例與同時 " + VIS_AT_ONCE + "%", 'Assumption, to be confirmed by the customer<small class="zhs">假設，待客戶確認</small>')), true) +
       '<p class="cz-vsum">People<small class="zhs">人數</small> <b>' + phase.people.toLocaleString("en-US") + "</b>" + vdot("k", "Customer input", "客戶提供") + ' · Department shares<small class="zhs">部門比例</small>' + vdot("e", "BLS industry reference, not VIS data", "BLS 產業參考，非 VIS 實際資料") + "</p>" +
       '<p class="cz-fine">BLS industry occupation shares, a reference estimate, not the customer\'s real departments. Edit a share: the total is normalised to 100%.<small class="zhs">BLS 產業職類比例參考估算，非 VIS 實際部門人數；可調整比例，總和自動正規化為 100%。</small> <a href="' + ws.source + '">BLS OEWS</a> · <a href="benchmark-hub.html#tokens">By department</a></p>' +
       tbl(['Department<small class="zhs">部門</small>', 'Share<small class="zhs">比例</small>', 'Use case<small class="zhs">使用情境</small>', 'Input<small class="zhs">輸入</small>'], deptRows) +
