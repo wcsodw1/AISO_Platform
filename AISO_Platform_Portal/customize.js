@@ -909,7 +909,7 @@
     var mix = rs[0].groups.map(function (g) { return "<b>" + g.input + "K</b> " + f1(g.count, 2) + "%"; }).join(" · ");
     var pair = function (en, zh, f, dot) { return "<tr><th>" + en + '<small class="zhs">' + zh + "</small></th>" + rs.map(function (r) { return "<td>" + f(r) + dot + "</td>"; }).join("") + "</tr>"; };
     var head = '<tr><th></th><th>Phase 1</th><th>Phase 2</th></tr>';
-    var part = function (n, en, zh, sayEn, sayZh, body) { return '<div class="cz-vpart"><p class="cz-vpn"><i>' + n + "</i><span>" + en + '<small class="zhs">' + zh + "</small></span></p>" + '<p class="cz-vsay">' + sayEn + '<small class="zhs">' + sayZh + "</small></p>" + body + "</div>"; };
+    var part = function (n, en, zh, sayEn, sayZh, body) { return '<div class="cz-vpart" role="link" tabindex="0" data-go="plan-s' + n + '" aria-label="' + en + ' – go to section ' + n + '"><p class="cz-vpn"><i>' + n + "</i><span>" + en + '<small class="zhs">' + zh + "</small></span></p>" + '<p class="cz-vsay">' + sayEn + '<small class="zhs">' + sayZh + "</small></p>" + body + "</div>"; };
     var p1 = part(1, "Use case and shares", "使用情境與佔比",
       "Each department sends questions of a typical length; together they make this mix.",
       "各部門的提問長度不同，合起來就是下面的比例。",
@@ -1010,7 +1010,7 @@
       return [r.en + '<small class="zhs">' + r.zh + "</small>", '<input class="cz-vmix" type="number" min="0" max="100" step="0.01" data-k="' + r.key.replace(/"/g, "&quot;") + '" value="' + f1(r.share, 2) + '" aria-label="' + r.en + ' share"> %',
         r.use[0] + '<small class="zhs">' + r.use[1] + "</small>", r.input + "K"];
     });
-    var s1 = '<section class="cz-vis-step">' + vhead(vh(1, "Use Case", "使用情境"), vsrcBox("Sources", "資料來源",
+    var s1 = '<section class="cz-vis-step" id="plan-s1">' + vhead(vh(1, "Use Case", "使用情境"), vsrcBox("Sources", "資料來源",
       vsrcItem("Department shares", "部門比例", 'BLS OEWS May 2023, semiconductor and electronic component manufacturing (U.S.)<small class="zhs">美國 BLS 產業職類參考</small>', (window.InputTokenSizing && window.InputTokenSizing.data && window.InputTokenSizing.data.workforceSizing || {}).source) +
       vsrcItem("Taiwan government statistics", "台灣政府統計", 'To be added<small class="zhs">待補</small>') +
       vsrcItem("Taiwan company data", "台灣公司資料", 'To be added<small class="zhs">待補</small>') +
@@ -1029,7 +1029,7 @@
     });
     /* David's mock (2026-12-07): three cells - requests, memory, GPUs - then the hardware line, then the folded calculations */
     var gp = res.totals[1], gpLow = res.totals[2];
-    var s2 = '<section class="cz-vis-step">' + vhead(vh(2, "Calculation", "計算"), vsrcBox("Basis", "依據",
+    var s2 = '<section class="cz-vis-step" id="plan-s2">' + vhead(vh(2, "Calculation", "計算"), vsrcBox("Basis", "依據",
       vsrcItem("Concurrent requests", "同時請求", 'People × ' + VIS_AT_ONCE + '% at once (assumption)<small class="zhs">人數 × 同時 ' + VIS_AT_ONCE + '%（假設）</small>') +
       vsrcItem("Memory Budget", "記憶體預算", 'Methodology formula: weights + KV cache + runtime, 15% headroom once (View calculations)<small class="zhs">Methodology 公式：權重＋KV＋執行開銷，15% 餘裕只算一次（查看計算過程）</small>') +
       vsrcItem("NP " + PLAN.cHi + " per GPU", "每卡 NP", 'Assumption, not measured<small class="zhs">假設，未實測</small>') +
@@ -1050,7 +1050,7 @@
       tbl(['Model<small class="zhs">模型</small>', 'Input<small class="zhs">輸入</small>', 'Requests<small class="zhs">請求數</small>', 'KV / request<small class="zhs">每請求 KV</small>', 'KV / Memory<small class="zhs">KV／記憶體</small>'], detail) +
       '<p>Total Memory Budget = ' + res.rows.map(function (r) { return f1(r.memory, 1); }).join(" + ") + " = <b>" + f1(res.budget, 0) + ' GB</b></p></details>' +
       '<p class="cz-vbridge">Based on the memory need and the speed requirement above, we recommend the following equipment.<small class="zhs">依據上述記憶體需求及推論效能要求，推薦以下設備方案。</small></p></section>';
-    var s3 = '<section class="cz-vis-step">' + vhead(vh(3, "Recommended Solutions", "設備推薦"), vsrcBox("Basis", "依據",
+    var s3 = '<section class="cz-vis-step" id="plan-s3">' + vhead(vh(3, "Recommended Solutions", "設備推薦"), vsrcBox("Basis", "依據",
       vsrcItem("Prices", "設備價格", 'To be provided<small class="zhs">待提供</small>') +
       vsrcItem("Benchmark", "效能驗證", 'Not tested yet: per-GPU limits for the 3 models on PRO6000<small class="zhs">待測：PRO6000 上 3 個模型的每卡上限</small>'))) + visStep3(res) + visUpgrade(res, phase.people) + (phase.n === 2 && res.totals[1] ? '<div class="cz-vwhy"><p class="cz-sub">Why Server → Cluster<small class="zhs">為什麼從 Server 走到 Cluster</small></p><p>' + phase.people.toLocaleString("en-US") + " people need " + res.totals[1].gpus + " GPUs; one server holds " + GPU_PER + ", so " + res.totals[1].machines + " servers join one pool behind LiteLLM. Same per-GPU logic as Phase 1, only more servers." + '<small class="zhs">' + phase.people.toLocaleString("en-US") + " 人需要 " + res.totals[1].gpus + " 張 GPU；一台最多 " + GPU_PER + " 張，所以 " + res.totals[1].machines + " 台組成一個資源池，由 LiteLLM 分流。每卡的算法和第一階段相同，只是台數變多。</small></p></div>" : "") + "</section>";
     el.innerHTML = '<div class="cz-vb cz-vis-phase-content">' + visSummary(rows) + s1 + s2 + s3 + "</div>";
@@ -1102,7 +1102,10 @@
   SRC.forEach(function (src) { fetch(src.file).then(function (r) { return r.json(); }).then(function (d) { src.rows = src.pick.call(src, d); render(); }).catch(function () {}); });
 
   $("#czDash").addEventListener("click", function (e) { var b = e.target.closest("[data-ph]"); if (!b || e.target.closest(".cz-tip")) return; PHASE = Number(b.dataset.ph) === 2 ? 2 : 1; render(); });
-  $("#czPlanT").addEventListener("click", function (e) { if (e.target.closest("#czVmixReset")) { try { localStorage.removeItem(VMIX); } catch (x) {} drawPlanTables(); } });
+  /* Summary cards jump to their section (David 2026-12-07); no hash change, so the phase router is not touched */
+  function goPart(e) { var c = e.target.closest(".cz-vpart[data-go]"); if (!c || e.target.closest(".cz-dot")) return false; var t = document.getElementById(c.dataset.go); if (t) t.scrollIntoView({ block: "start" }); return true; }
+  $("#czPlanT").addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".cz-vpart[data-go]")) { e.preventDefault(); goPart(e); } });
+  $("#czPlanT").addEventListener("click", function (e) { if (goPart(e)) return; if (e.target.closest("#czVmixReset")) { try { localStorage.removeItem(VMIX); } catch (x) {} drawPlanTables(); } });
   window.addEventListener("aiso-workforce", function () { if (!$("#plan").hidden) drawPlanTables(); });
   $("#czPlanT").addEventListener("change", function (e) {
     if (e.target.classList.contains("cz-vmix")) { var o = {}; try { o = JSON.parse(localStorage.getItem(VMIX) || "{}") || {}; } catch (x) {} $$("#czPlanT .cz-vmix").forEach(function (i) { o[i.dataset.k] = Math.max(0, Number(i.value) || 0); }); try { localStorage.setItem(VMIX, JSON.stringify(o)); } catch (x) {} drawPlanTables(); return; }
