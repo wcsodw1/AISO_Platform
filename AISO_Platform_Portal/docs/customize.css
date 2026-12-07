@@ -251,3 +251,10 @@
 .cz .cz-fl small{display:block;margin-top:2px;font-size:16px;color:var(--mut)}
 .cz .cz-flh{font-weight:700}
 .cz .cz-fls{font-weight:700}
+
+/* real case row (David 2026-12-07): one click loads the example into step 1 */
+.cz .cz-case{margin:0 0 18px 58px}.cz .cz-case .cz-form{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.cz .cz-casebtn{padding:10px 18px;font:inherit;font-size:18px;font-weight:700;color:var(--iv);background:transparent;border:1px solid var(--ln);border-radius:0;cursor:pointer}
+.cz .cz-casebtn:hover,.cz .cz-casebtn:focus-visible{border-color:var(--gold,#c8b875)}
+.cz .cz-casebtn.on{color:#10141c;background:var(--gold,#c8b875);border-color:var(--gold,#c8b875)}.cz .cz-casebtn.on small,.cz .cz-casebtn.on .zhs{color:#10141c!important}
+@media(max-width:760px){.cz .cz-case{margin-left:0}}

@@ -372,10 +372,33 @@
       rows2.map(function (z) { return '<li style="--mc:' + z.r.color + '"><i></i>' + short(z.r.x.name) + ": <b>" + z.per + "</b> at once per " + (z.r.k > 1 ? z.r.k + "-GPU copy" : "GPU") + " " + (z.spOk ? "≤" : ">") + " " + (z.r.sp ? z.r.sp.np + (z.r.sp.plus ? "+" : "") : "?") + (z.spOk ? " ✓" : " ✗") + " · memory " + f1(z.memAvg) + " GB × 1.3 " + (z.memOk ? "≤" : ">") + " " + PRO.vram * z.r.k + " GB" + (z.memOk ? " ✓" : " ✗") + (z.est ? " ⚠" : "") + "</li>"; }).join("") + "</ul></div></div></div>";
     el.innerHTML = h;
   }
+  /* Real case (David 2026-12-07): one click loads a real customer example into step 1. The customer is not named on the public page.
+     Given: 500 people, 3 models. Not given yet, so assumed and marked "to confirm": 10% at once, Typical 8K, even usage share. */
+  var CASE = { people: 500, ids: ["gemma4-26b", "qwen36-35b", "qwen38-27b"] };
+  function caseOn() {
+    var ids = picked(), sh = shareMap();
+    return mode() === "multi" && Number(pe.value) === CASE.people && ids.length === CASE.ids.length && CASE.ids.every(function (id) { return ids.indexOf(id) >= 0; }) && !Object.keys(sh).length;
+  }
+  function drawCase() {
+    var on = caseOn(), est = CASE.ids.filter(function (id) { return !MEAS_ID[id]; }).map(function (id) { var m = MODELS.filter(function (x) { return x.id === id; })[0]; return m ? nameOf(m) : id; });
+    var names = CASE.ids.map(function (id) { var m = MODELS.filter(function (x) { return x.id === id; })[0]; return m ? nameOf(m) : id; });
+    $("#czCase").innerHTML = '<p class="cz-ql"><b>★</b>Real case<small class="zhs">真實案例</small></p><div class="cz-form">' +
+      '<button type="button" class="cz-casebtn' + (on ? " on" : "") + '" data-case="load" aria-pressed="' + on + '">' + (on ? "Loaded ✓" : "Load") + '<small class="zhs">' + (on ? "已載入" : "載入") + '</small> · ' + CASE.people + ' people<small class="zhs">人</small> · ' + CASE.ids.length + ' models<small class="zhs">個模型</small></button>' +
+      '<button type="button" class="cz-casebtn" data-case="reset">Reset<small class="zhs">重設</small></button>' +
+      '<span class="cz-tip" tabindex="0">Details<small class="zhs">說明</small><i>' + names.join(" · ") + '<small>Given 已知: ' + CASE.people + ' people 人, ' + CASE.ids.length + ' models 個模型.</small><small>Assumed, to confirm 假設待確認: ' + DEF_PEAK + '% at once 同時使用, Typical 8K 一般輸入, even usage share 平均分配.</small>' +
+      (est.length ? '<small>Speed 速度: ' + est.join(", ") + ' estimated like the closest tested model, its own test is pending 以最接近的已測模型估算，自己的測試待補.</small>' : "") + '</i></span></div>';
+  }
+  function loadCase() {
+    write(P, CASE.people); write(K, null); write(S, null); write(MM, "multi"); write(M, JSON.stringify(CASE.ids)); write(SH, null);
+    pe.value = CASE.people; pk.value = DEF_PEAK; render();
+  }
+  function resetCase() { write(P, null); write(K, null); write(S, null); write(MM, null); write(M, null); write(SH, null); pe.value = 500; pk.value = DEF_PEAK; render(); }
+  $("#czCase").addEventListener("click", function (e) { var b = e.target.closest("[data-case]"); if (!b) return; b.dataset.case === "load" ? loadCase() : resetCase(); });
+  try { if (/(^|[?&])case=real500(&|$)/.test(location.search)) loadCase(); } catch (e) {}
   function render() {
     var n = np();
     out.textContent = n ? pe.value + " × " + peak() + "% = NP " + n : "—";
-    drawScn(); drawMods();
+    drawCase(); drawScn(); drawMods();
     var list = n ? budgets() : [], pl = n ? plan(list) : null, sc = scn();
     /* questions are not all the same length: also size for the short end of the scenario; we recommend the long (safe) end */
     if (pl && sc.lo && TESTED_LEN(sc.lo) !== TESTED_LEN(sc.k)) { var ps = plan(list, sc.lo); pl.alt = { k: TESTED_LEN(sc.lo) / 1024, people: ps.setPeople, machines: ps.machines }; }

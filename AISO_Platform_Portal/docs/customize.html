@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="benchmark.css?v=family-31">
   <link rel="stylesheet" href="gptoss-v2.css?v=60">
   <link rel="stylesheet" href="tesla.css?v=58m">
-  <link rel="stylesheet" href="customize.css?v=19">
+  <link rel="stylesheet" href="customize.css?v=20">
 </head>
 <body>
   <header class="site-header">
@@ -35,6 +35,7 @@
     <div class="cz-grid"><div class="cz-left">
     <section class="cz-sec s0" id="start" data-s="start"><header class="cz-sech"><p class="cz-stp"><i>0</i><span>Requirements questionnaire<small class="zhs">需求問卷</small></span></p><p class="cz-key">Start here: ask the customer first; the head count fills step 1.<small class="zhs">從這裡開始：先請客戶填問卷，人數會帶入第 1 步。</small></p></header><a class="cz-go cz-open cz-start" href="questionnaire.html">Open the questionnaire<small class="zhs">開啟問卷</small> →</a></section>
     <section class="cz-sec s1" id="use" data-s="use"><header class="cz-sech"><p class="cz-stp"><i>1</i><span>Use<small class="zhs">使用</small></span></p></header>
+      <div class="cz-case" id="czCase"></div>
       <div class="cz-q"><p class="cz-ql"><b>a</b>People<small class="zhs">人數</small></p><div class="cz-form"><label for="czPeople" aria-label="People"><input id="czPeople" type="number" min="1" max="10000" inputmode="numeric" placeholder="e.g. 500"></label><label for="czPeak" title="Share of people sending a request at the same moment. Default 10% 預設 10%"><span>At once<small class="zhs">同時 %</small></span><input id="czPeak" type="number" min="1" max="100" inputmode="numeric" placeholder="10"></label><p class="cz-out" id="czOut">—</p></div></div>
       <div class="cz-q"><p class="cz-ql"><b>b</b>Scenario<small class="zhs">情境</small></p><div class="cz-scn" id="czScn" role="radiogroup" aria-label="Scenario"></div></div>
       <div class="cz-q"><p class="cz-ql"><b>c</b>Model<small class="zhs">模型</small></p><div class="cz-seg" id="czMode" role="tablist"><button type="button" data-m="single" class="on">Single model<small class="zhs">單一模型</small></button><button type="button" data-m="multi">Multiple models<small class="zhs">多模型</small></button></div><div class="cz-seg cz-qseg" id="czQuant" role="tablist" aria-label="Weights precision"><button type="button" data-q="q4km" class="on">Q4_K_M<small class="zhs">4-bit</small></button><button type="button" data-q="q8">Q8_0<small class="zhs">8-bit</small></button></div><div class="cz-mods" id="czMods"></div></div>
@@ -44,7 +45,7 @@
     <section class="cz-sec s3" id="machines" data-s="machines"><header class="cz-sech"><p class="cz-stp"><i>3</i><span>Recommended machines<small class="zhs">推薦機台</small></span></p><p class="cz-key"><span class="cz-tip" tabindex="0">RTX PRO 6000 · 8 GPUs, one model each<small class="zhs">8 卡機，每卡一模型</small><i>Which model runs on which GPU, and how many requests each GPU holds at 20 tok/s or more.<small>每張卡跑哪個模型、每張在 20 tok/s 以上撐幾個同時請求。</small></i></span></p></header><div id="czPlan" class="cz-plan"></div><div id="czWhy" class="cz-whyb"></div><p class="cz-sub cz-other">Other GPUs, memory only<small class="zhs">其他 GPU（只看記憶體）</small></p><div id="czRec" class="cz-rec"></div><a class="cz-go cz-open" href="build-system.html">Measured speed<small class="zhs">實測速度</small> →</a></section>
   </main>
   <script src="sizing-core.js?v=36"></script>
-  <script src="customize.js?v=24"></script>
+  <script src="customize.js?v=25"></script>
   <script src="research-menu.js?v=9" defer></script>
 <script src="ui-min-type.js?v=2" defer></script>
 <script src="update-check.js?v=2" defer></script>
