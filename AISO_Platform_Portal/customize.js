@@ -864,20 +864,20 @@
      H100 / H200 / B300 have no speed data on this platform, so they are sized by memory only (marked estimate). */
   var NV_RA = "https://docs.nvidia.com/reference-architectures/hgx-ai-factory/components";
   var VIS_MACHINES = [
-    { id: "pro", en: "RTX PRO 6000 8-GPU server", zh: "RTX PRO 6000 八卡伺服器", vram: 96, spec: "96 GB GDDR7 per GPU", specZh: "單卡 96 GB",
-      specLink: "https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/", img: "assets/products/pro6000-8gpu-server-cutout.png",
+    { id: "pro", pro2: ["Tested on this platform", "本平台已實測"], con2: ["No NVLink; many servers at scale", "無 NVLink，人多時台數多"], en: "RTX PRO 6000 8-GPU server", zh: "RTX PRO 6000 八卡伺服器", vram: 96, spec: "96 GB GDDR7 per GPU", specZh: "單卡 96 GB",
+      specLink: "https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/", img: "assets/products/pro6000-8gpu-server-cutout.png", imgScale: 1.12,
       imgSrc: "Configuration reference from the AISO / TPI server presentation", imgSrcZh: "AISO／TPI 伺服器簡報的配置參考圖",
       pros: ["PRO6000 is already benchmarked on this platform", "本平台已有 PRO6000 實測資料"], cons: ["96 GB per GPU, no NVLink; many servers for 4,000 people", "單卡 96 GB、無 NVLink；4,000 人需要很多台"] },
-    { id: "h100", en: "NVIDIA H100 (8-GPU HGX)", zh: "NVIDIA H100 八卡", vram: 80, spec: "80 GB per GPU · 3.35 TB/s (H100 SXM)", specZh: "單卡 80 GB · 3.35 TB/s",
-      specLink: "https://www.nvidia.com/en-us/data-center/h100/", img: "assets/products/hgx-h100-supermicro.jpg",
+    { id: "h100", pro2: ["Higher memory bandwidth", "頻寬較 PRO6000 高"], con2: ["80 GB per GPU, the smallest", "單卡 80 GB，四者最小"], en: "NVIDIA H100 (8-GPU HGX)", zh: "NVIDIA H100 八卡", vram: 80, spec: "80 GB per GPU · 3.35 TB/s (H100 SXM)", specZh: "單卡 80 GB · 3.35 TB/s",
+      specLink: "https://www.nvidia.com/en-us/data-center/h100/", img: "assets/products/hgx-h100-supermicro-cutout.png",
       imgSrc: "Supermicro SYS-821GE-TNHR product page", imgSrcZh: "Supermicro 產品頁", imgLink: "https://www.supermicro.com/en/products/system/GPU/8U/SYS-821GE-TNHR",
       pros: ["Higher memory bandwidth than PRO6000", "記憶體頻寬高於 PRO6000"], cons: ["80 GB per GPU, the smallest of the four; not tested here", "單卡 80 GB，四者最小；本平台未實測"] },
-    { id: "h200", en: "NVIDIA H200 (8-GPU HGX)", zh: "NVIDIA H200 八卡", vram: 141, spec: "141 GB HBM3e per GPU · 4.8 TB/s", specZh: "單卡 141 GB HBM3e · 4.8 TB/s",
-      specLink: NV_RA, img: "assets/products/dgx-h200-system.jpg",
+    { id: "h200", pro2: ["141 GB per GPU", "單卡 141 GB，空間較大"], con2: ["About half the memory of B300", "單卡記憶體約 B300 一半"], en: "NVIDIA H200 (8-GPU HGX)", zh: "NVIDIA H200 八卡", vram: 141, spec: "141 GB HBM3e per GPU · 4.8 TB/s", specZh: "單卡 141 GB HBM3e · 4.8 TB/s",
+      specLink: NV_RA, img: "assets/products/dgx-h200-system-cutout.png",
       imgSrc: "START CDC DGX H200 product gallery", imgSrcZh: "START CDC 產品圖", imgLink: "https://startcdc.com/produkt/dgx-h200",
       pros: ["141 GB per GPU: more room for long inputs and larger models", "單卡 141 GB，長輸入與較大模型空間較多"], cons: ["Price to be provided; not tested here", "價格待提供；本平台未實測"] },
-    { id: "b300", en: "NVIDIA B300 (8-GPU HGX)", zh: "NVIDIA B300 八卡", vram: 288, spec: "288 GB HBM3e per GPU · up to 8 TB/s · 5th-gen NVLink 1,800 GB/s", specZh: "單卡 288 GB HBM3e · 最高 8 TB/s · 第五代 NVLink 1,800 GB/s",
-      specLink: NV_RA, img: "assets/products/dgx-b300-cutout.png",
+    { id: "b300", pro2: ["Most memory and bandwidth", "記憶體與頻寬最大"], con2: ["Highest price class", "價格最高等級"], en: "NVIDIA B300 (8-GPU HGX)", zh: "NVIDIA B300 八卡", vram: 288, spec: "288 GB HBM3e per GPU · up to 8 TB/s · 5th-gen NVLink 1,800 GB/s", specZh: "單卡 288 GB HBM3e · 最高 8 TB/s · 第五代 NVLink 1,800 GB/s",
+      specLink: NV_RA, img: "assets/products/dgx-b300-cutout.png", imgScale: 1.28,
       imgSrc: "NVIDIA DGX B300 product page", imgSrcZh: "NVIDIA 官方產品頁", imgLink: "https://www.nvidia.com/en-us/data-center/dgx-b300/",
       pros: ["Most memory and bandwidth: room for larger, better models", "記憶體與頻寬最高，可跑更大更好的模型"], cons: ["Highest price class (price to be provided); not tested here", "價格最高等級（待提供）；本平台未實測"] }
   ];
@@ -904,27 +904,33 @@
   function visStep3M(res, people) {
     var fmt = function (x) { return x.toLocaleString("en-US"); }, rows = visMachineRows(res, people);
     if (!rows.length) return '<p class="cz-warn">A model does not fit one GPU at this input; a multi-GPU copy is needed.<small class="zhs">某模型在此輸入長度放不下單卡，需跨卡配置。</small></p>';
-    var tr = function (en, zh, v) { return "<tr><th>" + en + '<small class="zhs">' + zh + "</small></th><td>" + v + "</td></tr>"; };
+    /* David 2026-12-07 「太隆長」: each card keeps only what decides - name, servers · GPUs, users, one pro, one con, Recommended.
+       Spec + source, basis, level and image source sit behind the ○ (hover / tap). Price and benchmark status are the same for
+       all four, so they are said once next to the section 3 title. */
+    var SHORT = { pro: "PRO6000", h100: "H100", h200: "H200", b300: "B300" };
     var cards = rows.map(function (r) {
-      var m = r.m, dot = vdot("e", r.howEn, r.howZh);
-      return '<article class="cz-vsol cz-vmach' + (r.pick ? " pick" : "") + '"><header><b>' + m.en + '<small class="zhs">' + m.zh + "</small></b>" + (r.pick ? '<em>Recommended<small class="zhs">推薦</small></em>' : "") + "</header>" +
-        '<img src="' + m.img + '" alt="' + m.en + '" loading="lazy"><p class="cz-vimgsrc">Image: ' + (m.imgLink ? '<a href="' + m.imgLink + '">' + m.imgSrc + "</a>" : m.imgSrc) + '<small class="zhs">圖片來源：' + m.imgSrcZh + "</small></p>" +
-        '<table class="cz-vt"><tbody>' +
-        tr("GPU", "型號與單卡記憶體", m.spec + ' <a href="' + m.specLink + '">source</a><small class="zhs">' + m.specZh + "</small>") +
-        tr("GPUs", "GPU 張數", r.gpus + dot) +
-        tr("Servers", "台數", r.servers + " · " + r.level[0] + '<small class="zhs">' + r.level[1] + "</small>") +
-        tr("Users (estimate)", "可承載人數", "≈ " + fmt(r.users) + dot) +
-        tr("Basis", "估算依據", r.basis === "speed" ? 'Speed target, NP ' + PLAN.cHi + ' per GPU<small class="zhs">速度要求，每卡 NP ' + PLAN.cHi + "</small>" : 'Memory only (needs ' + r.need + ' GPUs)<small class="zhs">僅記憶體（需 ' + r.need + " 張）</small>") +
-        tr("Price", "價格", 'To be provided<small class="zhs">待提供</small>') +
-        tr("Pros / cons", "優缺", "+ " + m.pros[0] + '<small class="zhs">＋ ' + m.pros[1] + "</small>− " + m.cons[0] + '<small class="zhs">－ ' + m.cons[1] + "</small>") +
-        tr("Benchmark", "驗證狀態", 'Not tested yet<small class="zhs">待測</small>') + "</tbody></table></article>";
+      var m = r.m, more = '<span class="cz-dot k cz-vmd" tabindex="0" role="button" aria-label="Details 詳細：' + m.en + '"><i>' +
+        '<b>' + m.en + '</b><small class="zhs">' + m.zh + "</small>" +
+        "Spec: " + m.spec + ' · <a href="' + m.specLink + '">source</a><small class="zhs">規格：' + m.specZh + "</small>" +
+        "Level: " + r.level[0] + '<small class="zhs">等級：' + r.level[1] + "</small>" +
+        "Basis: " + (r.basis === "speed" ? "speed target, NP " + PLAN.cHi + " per GPU (estimate)" : "memory only, needs " + r.need + " GPUs (not tested)") +
+        '<small class="zhs">估算依據：' + (r.basis === "speed" ? "速度要求，每卡 NP " + PLAN.cHi + "（預估）" : "僅記憶體，需 " + r.need + " 張（未實測）") + "</small>" +
+        "Users: " + r.howEn + '<small class="zhs">人數算法：' + r.howZh + "</small>" +
+        "Image: " + (m.imgLink ? '<a href="' + m.imgLink + '">' + m.imgSrc + "</a>" : m.imgSrc) + '<small class="zhs">圖片來源：' + m.imgSrcZh + "</small></i></span>";
+      return '<article class="cz-vsol cz-vmach' + (r.pick ? " pick" : "") + '"><header><b>' + SHORT[m.id] + more + "</b>" +
+        '<em' + (r.pick ? "" : ' class="off" aria-hidden="true"') + '>Recommended<small class="zhs">推薦</small></em></header>' +
+        '<figure class="cz-vmimg"><img src="' + m.img + '" alt="' + m.en + '" loading="lazy"' + (m.imgScale ? ' style="transform:scale(' + m.imgScale + ')"' : "") + "></figure>" +
+        '<p class="cz-vbig">' + r.servers + " 台 · " + r.gpus + ' 張<small>' + r.servers + (r.servers > 1 ? " servers" : " server") + " · " + r.gpus + " GPUs</small></p>" +
+        '<p class="cz-vbig">≈ ' + fmt(r.users) + ' 人' + vdot("e", r.howEn, r.howZh) + "<small>users</small></p>" +
+        '<p class="cz-vpc"><i>＋</i>' + m.pro2[0] + '<small class="zhs">' + m.pro2[1] + "</small></p>" +
+        '<p class="cz-vpc"><i>－</i>' + m.con2[0] + '<small class="zhs">' + m.con2[1] + "</small></p></article>";
     }).join("");
     return '<div class="cz-vsols cz-vsols4">' + cards + "</div>" +
-      '<p class="cz-fine">Estimated with Q4 MoE models (Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B); a larger or better model needs a new calculation. H100 / H200 / B300 are sized by memory only, so real counts may be higher once speed is tested; by memory alone PRO6000 would need ' + Math.ceil(res.budget / PRO.vram) + ' GPUs. ' +
-      'AI Workstation (max ' + VIS_WS_MAX_GPUS + ' GPUs) is too small and not listed. Other: NVIDIA B200 180 GB HBM3e (<a href="' + NV_RA + '">NVIDIA</a>), not an option here; Vera Rubin to be added. ' +
-      'Recommended: PRO6000 while it needs ' + VIS_UP_FROM + ' servers or fewer, otherwise the option with the fewest servers (recommended by fewest servers).' +
-      '<small class="zhs">以 Q4 MoE 模型（Gemma 4 26B、Qwen3.6-35B、Qwen3.8-27B）估算，換更大或更好的模型要重算。H100／H200／B300 只看記憶體，實測速度後台數可能更多；只看記憶體 PRO6000 也只要 ' + Math.ceil(res.budget / PRO.vram) + ' 張。' +
-      'AI 工作站最多 ' + VIS_WS_MAX_GPUS + ' 張，容納不下，故不列。其他：NVIDIA B200 單卡 180 GB HBM3e，不列為選項；Vera Rubin 待補。推薦規則：PRO6000 在 ' + VIS_UP_FROM + ' 台以內就推 PRO6000，超過則推台數最少的機型（依台數最少推薦）。</small></p>';
+      /* David 2026-12-07 「一樣 精簡」: three short lines; the rest behind the ○ */
+      '<ul class="cz-vfine">' +
+      '<li>以 Q4 MoE 模型（Gemma 4 26B、Qwen3.6-35B、Qwen3.8-27B）估算；換更大或更好的模型要重算。' + vdot("e", "Estimated with Q4 MoE models (Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B); a larger or better model needs a new calculation.", "") + "</li>" +
+      '<li>H100／H200／B300 只看記憶體，實測速度後台數可能更多。' + vdot("e", "H100 / H200 / B300 are sized by memory only; real counts may be higher once speed is tested. Not listed: NVIDIA B200 180 GB HBM3e; Vera Rubin to be added.", "未列：NVIDIA B200 單卡 180 GB HBM3e；Vera Rubin 待補。") + "</li>" +
+      '<li>推薦：PRO6000 在 ' + VIS_UP_FROM + ' 台以內優先，超過則選台數最少者。' + vdot("k", "Recommended: PRO6000 while it needs " + VIS_UP_FROM + " servers or fewer, otherwise the option with the fewest servers.", "") + "</li></ul>";
   }
   function visSumHw(rs) {
     var fmt = function (x) { return x.toLocaleString("en-US"); }, SHORT = { pro: "PRO6000", h100: "H100", h200: "H200", b300: "B300" };
@@ -1163,7 +1169,7 @@
       tbl(['Model<small class="zhs">模型</small>', 'Input<small class="zhs">輸入</small>', 'Requests<small class="zhs">請求數</small>', 'KV / request<small class="zhs">每請求 KV</small>', 'KV / Memory<small class="zhs">KV／記憶體</small>'], detail) +
       '<p>Total Memory Budget = ' + res.rows.map(function (r) { return f1(r.memory, 1); }).join(" + ") + " = <b>" + f1(res.budget, 0) + ' GB</b></p></details>' +
       '<p class="cz-vbridge">Based on the memory need and the speed requirement above, we recommend the following equipment.<small class="zhs">依據上述記憶體需求及推論效能要求，推薦以下設備方案。</small></p></section>';
-    var s3 = '<section class="cz-vis-step" id="plan-s3">' + vhead(vh(3, "Recommended Solutions", "設備推薦"), vsrcBox("Basis", "依據",
+    var s3 = '<section class="cz-vis-step" id="plan-s3">' + vhead(vh(3, "Recommended Solutions", "設備推薦").replace("</small></span></h3>", '</small></span><em class="cz-vhnote">Price to be provided · not tested here<small class="zhs">價格待提供・本平台尚未實測</small></em></h3>'), vsrcBox("Basis", "依據",
       vsrcItem("Prices", "設備價格", 'To be provided<small class="zhs">待提供</small>') +
       vsrcItem("Benchmark", "效能驗證", 'Not tested yet: per-GPU limits for the 3 models<small class="zhs">待測：3 個模型的每卡上限</small>') +
       vsrcItem("H100 spec", "H100 規格", 'NVIDIA H100 page', "https://www.nvidia.com/en-us/data-center/h100/") +
