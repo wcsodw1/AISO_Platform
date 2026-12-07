@@ -823,6 +823,13 @@
   var EXP_TAG = 'Estimate<small class="zhs">預估</small>';
   /* David 2026-12-07: known / expected as a small dot (filled = known, hollow = expected, to be tested); the meaning sits once in the
      summary header, each dot explains itself on hover or keyboard focus */
+  /* David 2026-12-07 「背書ㄋㄜ」: a visible Backing tag next to a number; kind = paper 佐證 / derived 推導 / data 資料 / assume 假設.
+     One short line on the page, the sources and what they support float up on hover / tap. Only facts checked on the source page. */
+  var BK = { paper: ["Paper", "佐證"], derived: ["Derived", "推導"], data: ["Data", "資料"], assume: ["Assumption", "假設"] };
+  function vbk(kind, html) {
+    return '<span class="cz-bk cz-bk-' + kind + '" tabindex="0" role="button" aria-label="Backing 背書: ' + BK[kind][0] + '">Backing<small class="zhs">背書</small> · ' + BK[kind][0] + '<small class="zhs">' + BK[kind][1] + "</small><i>" + html + "</i></span>";
+  }
+  function vbkLine(en, zh, link, label) { return "<span>" + (link ? '<a href="' + link + '">' + label + "</a>: " : "") + en + '<small class="zhs">' + zh + "</small></span>"; }
   function vdot(kind, en, zh) {
     var lab = kind === "k" ? "Known 已知" : "Estimate 預估";
     return '<span class="cz-dot ' + kind + '" tabindex="0" role="img" aria-label="' + lab + ": " + en + " " + zh + '"><i>' + en + '<small class="zhs">' + zh + "</small></i></span>";
@@ -1134,18 +1141,37 @@
         '<small class="zhs">四百多萬則對話；軟體開發與寫作合計近一半。</small>' +
         'Azure LLM inference traces: to be checked<small class="zhs">Azure 推論紀錄相關論文：待核對</small>') +
       vsrcItem("Usage shares and " + VIS_AT_ONCE + "% at once", "使用比例與同時 " + VIS_AT_ONCE + "%", 'Assumption, to be confirmed by the customer<small class="zhs">假設，待客戶確認</small>')), true) +
-      '<p class="cz-vsum">People<small class="zhs">人數</small> <b>' + phase.people.toLocaleString("en-US") + "</b>" + vdot("k", "Customer input", "客戶提供") + ' · Department shares<small class="zhs">部門比例</small>' + vdot("e", "BLS industry reference, not VIS data", "BLS 產業參考，非 VIS 實際資料") + "</p>" +
-      '<p class="cz-fine">BLS industry occupation shares, a reference estimate, not the customer\'s real departments. Edit a share: the total is normalised to 100%.<small class="zhs">BLS 產業職類比例參考估算，非 VIS 實際部門人數；可調整比例，總和自動正規化為 100%。</small> <a href="' + ws.source + '">BLS OEWS</a> · <a href="benchmark-hub.html#tokens">By department</a></p>' +
-      tbl(['Department<small class="zhs">部門</small>', 'Share<small class="zhs">比例</small>', 'Use case<small class="zhs">使用情境</small>', 'Input<small class="zhs">輸入</small>'], deptRows) +
-      '<p class="cz-vsum">' + res.groups.map(function (g) { return "<b>" + g.input + "K</b> " + f1(g.count, 2) + "%"; }).join(" · ") + ' · weighted ≈ ' + f1(avg, 2) + 'K<small class="zhs">加權平均只作摘要；記憶體依各輸入長度分別計算</small></p>' +
+      '<p class="cz-vsum cz-v1line"><span class="cz-nw">People<small class="zhs">人數</small> <b>' + phase.people.toLocaleString("en-US") + "</b>" + vdot("k", "Customer input", "客戶提供") + '</span><span class="cz-nw">Department shares<small class="zhs">部門比例</small>' +
+        vbk("data", vbkLine("U.S. BLS OEWS May 2023, semiconductor and electronic component manufacturing: the current shares. A reference estimate, not VIS's real departments.", "美國 BLS 產業職類（目前比例來源），參考估算，非 VIS 實際部門人數。", ws.source, "BLS OEWS") +
+          vbkLine("Taiwan Ministry of Labor occupational survey: shares not yet recalculated from it.", "台灣勞動部職類調查：尚未用它重算。", "https://data.gov.tw/dataset/41685", "MOL") +
+          vbkLine("A data source, not a paper.", "這是資料來源，不是論文背書。")) + "</span></p>" +
+      '<p class="cz-fine cz-v1fine">Shares are an industry reference; edit one, the total stays 100%.<small class="zhs">比例為產業參考，可調整，總和自動 100%。</small> <a href="' + ws.source + '">BLS OEWS</a> · <a href="benchmark-hub.html#tokens">By department</a></p>' +
+      '<div class="wq-cap cz-vcap" tabindex="0">' + tbl(['Department<small class="zhs">部門</small>', 'Share<small class="zhs">比例</small>', 'Use case<small class="zhs">使用情境</small>', 'Input<small class="zhs">輸入</small>'], deptRows) +
+        (deptRows.length > 5 ? '<p class="wq-more">5 of ' + deptRows.length + ' · More<small class="zhs">更多</small></p>' : "") + "</div>" +
+      '<p class="cz-vsum">' + res.groups.map(function (g) { return "<b>" + g.input + "K</b> " + f1(g.count, 2) + "%"; }).join(" · ") + ' · weighted ≈ ' + f1(avg, 2) + 'K<small class="zhs">加權平均只作摘要；記憶體依各輸入長度分別計算</small>' +
+        vbk("paper", vbkLine("Everyday chat prompts are short: 1,000,000 conversations, on average 69.5 tokens per prompt, 214.5 per response, 2.0 turns (Table 1). 4K is our conservative cap that also holds system prompts and documents (derived).", "一般對話輸入很短：100 萬則對話，平均每則提示 69.5 tokens、回答 214.5、2.0 輪（表 1）。4K 是含系統提示與文件的保守上限（推導）。", "https://arxiv.org/abs/2309.11998", "LMSYS-Chat-1M") +
+          vbkLine("Coding agents carry long inputs: successful mini-SWE-agent runs typically stay under 20k-30k tokens.", "Coding Agent 輸入很長：mini-SWE-agent 成功的對話多在 2 萬～3 萬 tokens 以下。", "https://arxiv.org/abs/2602.16069", "arXiv 2602.16069") +
+          vbkLine("Claude Code traces on SWE-bench: input per turn median about 33K-72K tokens depending on the model.", "Claude Code 在 SWE-bench 的紀錄：每輪輸入中位數約 3.3 萬～7.2 萬 tokens，依模型而異。", "https://huggingface.co/datasets/netpreme/coding_agent_traces", "netpreme/coding_agent_traces") +
+          vbkLine("Sources differ widely (about 20K-72K), so R&D coding uses a 64K-class input as a range, not one exact number. The share of each length is still our assumption.", "各來源差異大（約 2 萬～7.2 萬），所以研發 Coding 用 64K 級輸入當區間而非單一數字；各長度佔比仍是假設。")) + '</p>' +
       '<button type="button" class="cz-casebtn" id="czVmixReset">Reset to BLS<small class="zhs">還原 BLS 比例</small></button></section>';
     /* step 2: calculation, Total Memory Budget first */
-    var h = 1 + HEAD / 100, detail = [];
-    res.rows.forEach(function (r, i) {
-      var w = C.weightsOf(res.models[i], QUANT).gb;
-      r.groups.forEach(function (g) { if (g.count) detail.push([short(nameOf(res.models[i])), g.input + "K", g.count, f1(g.perRequest, 3) + " GB", f1(g.count * g.perRequest, 1) + " GB"]); });
-      detail.push(['<b>' + short(nameOf(res.models[i])) + "</b>", "", r.groups.reduce(function (a, g) { return a + g.count; }, 0), "", "(" + f1(w, 1) + " + KV " + f1(r.groups.reduce(function (a, g) { return a + g.count * g.perRequest; }, 0), 1) + " + " + RUNTIME + ") × " + h.toFixed(2) + " = <b>" + f1(r.memory, 1) + " GB</b>"]);
+    /* David 2026-12-07 「一樣的跟加總的」「同一塊可以呈現得更好理解 加總的也是」: one block per model (name once, subtotal in the block
+       title), the total as one line of subtotals joined by + ; the 4K / 8K / 64K rows stay small inside each block */
+    var h = 1 + HEAD / 100;
+    var memBlocks = res.rows.map(function (r, i) {
+      var w = C.weightsOf(res.models[i], QUANT).gb, nm = short(nameOf(res.models[i]));
+      var req = r.groups.reduce(function (a, g) { return a + g.count; }, 0), kv = r.groups.reduce(function (a, g) { return a + g.count * g.perRequest; }, 0);
+      var lines = r.groups.filter(function (g) { return g.count; }).map(function (g) {
+        return "<tr><th>" + g.input + "K</th><td>" + g.count + " × " + f1(g.perRequest, 3) + "</td><td>" + f1(g.count * g.perRequest, 1) + " GB</td></tr>";
+      }).join("");
+      return { nm: nm, mem: r.memory, html: '<section class="cz-mbm"><header><b>' + nm + '</b><span>' + req + ' requests<small class="zhs">請求</small></span><strong>' + f1(r.memory, 1) + ' GB</strong></header>' +
+        '<p class="cz-mbf">(' + f1(w, 1) + ' weights + ' + f1(kv, 1) + ' KV + ' + RUNTIME + ' runtime) × ' + h.toFixed(2) + '<small class="zhs">（權重 + KV + 執行開銷）×（1 + 預留 ' + HEAD + '%）</small></p>' +
+        '<p class="cz-mbcap">KV: requests × GB each<small class="zhs">KV：請求數 × 每個 GB</small></p>' +
+        '<table class="cz-mbt"><tbody>' + lines + "</tbody></table></section>" };
     });
+    var memTotal = '<div class="cz-mbsum"><p class="cz-mbl">Total Memory Budget<small class="zhs">記憶體總需求</small></p><p class="cz-mbeq">' +
+      memBlocks.map(function (b) { return '<span><b>' + f1(b.mem, 1) + '</b><small>' + b.nm + "</small></span>"; }).join('<i>+</i>') +
+      '<i>=</i><span class="tot"><b>' + f1(res.budget, 0) + ' GB</b><small>Total 總計</small></span></p></div>';
     /* David's mock (2026-12-07): three cells - requests, memory, GPUs - then the hardware line, then the folded calculations */
     var gp = res.totals[1], gpLow = res.totals[2];
     var s2 = '<section class="cz-vis-step" id="plan-s2">' + vhead(vh(2, "Calculation", "計算"), vsrcBox("Basis", "依據",
@@ -1154,7 +1180,11 @@
       vsrcItem("NP " + PLAN.cHi + " per GPU", "每卡 NP", 'Assumption, not measured<small class="zhs">假設，未實測</small>') +
       vsrcItem("Routing and backup", "分流與備援", 'LiteLLM research, as the page states it<small class="zhs">LiteLLM 研究，頁面自述</small>', "litellm-report.html") +
       vsrcItem("Where routing was measured", "分流實測範圍", '2 PRO6000 GPUs and AISO1 + PRO6000, not this cluster<small class="zhs">PRO6000 兩張卡與 AISO1＋PRO6000，非本機群</small>')), true) +
-      '<p class="cz-vsum">People<small class="zhs">人數</small> <b>' + phase.people.toLocaleString("en-US") + "</b>" + vdot("k", "Customer input", "客戶提供") + " × " + VIS_AT_ONCE + '% at once<small class="zhs">同時使用</small>' + vdot("e", "Assumption", "假設") + "</p>" +
+      '<p class="cz-vsum">People<small class="zhs">人數</small> <b>' + phase.people.toLocaleString("en-US") + "</b>" + vdot("k", "Customer input", "客戶提供") + " × " + VIS_AT_ONCE + '% at once<small class="zhs">同時使用</small>' + vdot("e", "Assumption", "假設") +
+        vbk("assume", vbkLine(VIS_AT_ONCE + "% is a design stress case (assumption); no paper supports " + VIS_AT_ONCE + "%.", VIS_AT_ONCE + "% 是設計壓力情境（假設），沒有論文支持 " + VIS_AT_ONCE + "%。") +
+          vbkLine("Public sizing uses lower peaks: 10% of users as the base case, with 6%-30% variants.", "公開規劃用較低的尖峰：以使用者 10% 為基準，另有 6%～30% 情境。", "https://docs.nvidia.com/enterprise-reference-architectures/enterprise-rag-retrieval-scaling-and-sizing-guide/latest/rag-sizing-guidelines.html", "NVIDIA RAG sizing guide") +
+          vbkLine("Agents and reasoning keep each request on the GPU longer, so real use can be higher.", "Agent／推理讓每個請求佔用 GPU 更久，實際可能更高。") +
+          vbkLine("Derived (Little's law): requests at once ≈ people × questions per minute × seconds per answer ÷ 60; at 20 tokens/s a 1,024-token answer takes about 51 s.", "推導（Little's law）：同時請求 ≈ 人數 × 每分鐘提問數 × 每個回答佔用秒數 ÷ 60；每秒 20 tokens、輸出 1,024 tokens ≈ 每回答佔 51 秒。")) + "</p>" +
       '<div class="cz-vkpi cz-vkpi3"><p><span>Concurrent Requests<small class="zhs">同時請求數</small></span><b>' + np.toLocaleString("en-US") + vdot("e", "From the " + VIS_AT_ONCE + "% at-once assumption", "由同時 " + VIS_AT_ONCE + "% 假設推算") + '</b><em>' + phase.people.toLocaleString("en-US") + " × " + VIS_AT_ONCE + '%</em></p>' +
       '<p><span>Memory Budget<small class="zhs">記憶體需求</small></span><b>' + f1(res.budget, 0) + ' GB' + vdot("e", "Weights + KV + runtime, from the assumed mix", "依假設的部門比例推算") + '</b><em>Total Memory Budget · ' + res.models.length + ' models · ' + qLabel() + '</em></p>' +
       /* David 2026-12-07: show machines first; GPUs stay as the small line (servers = GPUs ÷ 8, rounded up) */
@@ -1164,10 +1194,10 @@
       '<p class="cz-vhwg">Required GPUs and servers are calculated from the memory need and the inference speed.<small class="zhs">依據記憶體需求與推論效能，自動計算所需 GPU 數量及 Server 台數。</small></p></div>' +
       visRouting(res, phase) +
       '<details class="cz-vis-method" id="czVisMethod"' + (open ? " open" : "") + '><summary>View calculations<small class="zhs">查看計算過程</small></summary>' +
-      '<p>Memory = (Model Weights + KV Cache + Runtime Overhead ' + RUNTIME + ' GB) × (1 + Capacity Headroom ' + HEAD + '%), per model; KV Cache = Σ over 4K / 8K / 64K of requests × KV per request. Requests are split over the input lengths by the department mix, then evenly over the 3 models.<small class="zhs">每個模型：（權重 + KV + 執行開銷 ' + RUNTIME + ' GB）×（1 + 預留容量 ' + HEAD + '%）；KV 依 4K／8K／64K 各自的請求數 × 每請求 KV 加總，不用單一平均長度。請求先依部門比例分到各輸入長度，再平均分給 3 個模型。</small></p>' +
-      '<p>Reserve counted once: the ' + HEAD + '% headroom is inside the budget; each GPU is then compared with its full ' + PRO.vram + ' GB (no second usable-% cut).<small class="zhs">預留容量只算一次：' + HEAD + '% 已含在預算裡，單卡直接以 ' + PRO.vram + ' GB 比較，不再另扣可用比例。</small></p>' +
-      tbl(['Model<small class="zhs">模型</small>', 'Input<small class="zhs">輸入</small>', 'Requests<small class="zhs">請求數</small>', 'KV / request<small class="zhs">每請求 KV</small>', 'KV / Memory<small class="zhs">KV／記憶體</small>'], detail) +
-      '<p>Total Memory Budget = ' + res.rows.map(function (r) { return f1(r.memory, 1); }).join(" + ") + " = <b>" + f1(res.budget, 0) + ' GB</b></p></details>' +
+      memTotal + '<div class="cz-mbgrid">' + memBlocks.map(function (b) { return b.html; }).join("") + "</div>" +
+      '<p class="cz-mbnote">Memory = (Model Weights + KV Cache + Runtime Overhead ' + RUNTIME + ' GB) × (1 + Capacity Headroom ' + HEAD + '%), per model; KV Cache = Σ over 4K / 8K / 64K of requests × KV per request. Requests are split over the input lengths by the department mix, then evenly over the 3 models.<small class="zhs">每個模型：（權重 + KV + 執行開銷 ' + RUNTIME + ' GB）×（1 + 預留容量 ' + HEAD + '%）；KV 依 4K／8K／64K 各自的請求數 × 每請求 KV 加總，不用單一平均長度。請求先依部門比例分到各輸入長度，再平均分給 3 個模型。</small></p>' +
+      '<p class="cz-mbnote">Reserve counted once: the ' + HEAD + '% headroom is inside the budget; each GPU is then compared with its full ' + PRO.vram + ' GB (no second usable-% cut).<small class="zhs">預留容量只算一次：' + HEAD + '% 已含在預算裡，單卡直接以 ' + PRO.vram + ' GB 比較，不再另扣可用比例。</small></p>' +
+      '</details>' +
       '<p class="cz-vbridge">Based on the memory need and the speed requirement above, we recommend the following equipment.<small class="zhs">依據上述記憶體需求及推論效能要求，推薦以下設備方案。</small></p></section>';
     var s3 = '<section class="cz-vis-step" id="plan-s3">' + vhead(vh(3, "Recommended Solutions", "設備推薦").replace("</small></span></h3>", '</small></span><em class="cz-vhnote">Price to be provided · not tested here<small class="zhs">價格待提供・本平台尚未實測</small></em></h3>'), vsrcBox("Basis", "依據",
       vsrcItem("Prices", "設備價格", 'To be provided<small class="zhs">待提供</small>') +

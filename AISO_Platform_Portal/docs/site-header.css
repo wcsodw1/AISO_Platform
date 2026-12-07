@@ -24,6 +24,10 @@
 .site-header .site-nav>a[aria-current]{color:#f3efe5}
 @media(min-width:1180px){.site-header{display:grid;grid-template-columns:1fr auto 1fr;column-gap:28px}.site-header .site-nav{justify-self:center}.site-header .bm-auth{justify-self:end}}
 @media(max-width:760px){.site-header{position:static;flex-direction:column;align-items:flex-start}.site-header .site-nav{flex-wrap:wrap}}
+/* David 2026-12-07 「超出絕對不允許」: below 1180px the logo, the five menus and the auth box stayed on one row (874-1212px wide at 768/1024)
+   -> let them wrap; the last two dropdowns (Customize, Others) open to the left so they stay inside the window */
+@media(max-width:1179px){.site-header{flex-wrap:wrap;row-gap:6px}.site-header .site-nav{flex-wrap:wrap;max-width:100%}.site-header .bm-auth{min-width:0;max-width:100%;flex-wrap:wrap}.site-header .bm-auth span{white-space:normal}}
+.site-nav>.nav-menu:nth-child(n+4) .nav-dropdown{left:auto;right:0}
 @media(prefers-reduced-motion:reduce){.nav-dropdown,.nav-menu>button .caret:after{transition:none}}
 
 /* Access prompt */
