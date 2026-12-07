@@ -647,6 +647,54 @@
 .cz .cz-vfine{margin:10px 0 0;padding:0 0 0 18px;font-size:16px;line-height:1.45;color:var(--mut)}
 .cz .cz-vfine li{margin:2px 0;white-space:normal;overflow-wrap:anywhere}
 .cz .cz-vfine .cz-dot>i{left:auto;right:-6px;max-width:min(340px,80vw)}
-/* 1024px: the last two nav dropdowns (Customize, Others) opened past the right edge even while hidden -> page scrolled sideways.
-   Page-local fix: anchor them to the right of their menu. (Same issue lives in the shared site-header.css.) */
-.site-nav>.nav-menu:nth-child(n+4) .nav-dropdown{left:auto;right:0}
+/* the hover Notes panel (hidden until hover) still widened the page: its Chinese lines did not wrap (li 1329px) */
+.cz .cz-nf li{min-width:0;overflow-wrap:anywhere}.cz .cz-nf li small,.cz .cz-nf small.zhs{white-space:normal}
+/* memory detail (David 2026-12-07): total first as one + line, then one block per model, name once, subtotal in gold */
+.cz .cz-mbsum{margin:12px 0;padding:12px 14px;border:1px solid rgba(200,184,117,.55);background:rgba(200,184,117,.06)}
+.cz .cz-mbl{margin:0 0 6px;font-size:16px;color:var(--mut)}
+.cz .cz-mbeq{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.cz .cz-mbeq span{display:inline-grid;justify-items:center;line-height:1.2}
+.cz .cz-mbeq span b{font-size:24px;color:var(--gold,#c8b875)}
+.cz .cz-mbeq span small{font-size:14px;color:var(--mut);white-space:nowrap}
+.cz .cz-mbeq span.tot b{font-size:28px;color:var(--iv)}
+.cz .cz-mbeq i{font-style:normal;font-size:24px;color:var(--mut)}
+.cz .cz-mbgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 12px}
+@media(max-width:900px){.cz .cz-mbgrid{grid-template-columns:1fr}}
+.cz .cz-mbm{padding:10px 12px;border:1px solid var(--ln);background:rgba(243,239,229,.03);min-width:0}
+.cz .cz-mbm header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding-bottom:6px;border-bottom:1px solid var(--ln)}
+.cz .cz-mbm header b{font-size:18px;color:var(--iv)}
+.cz .cz-mbm header span{font-size:16px;color:var(--mut)}
+.cz .cz-mbm header strong{margin-left:auto;font-size:22px;color:var(--gold,#c8b875)}
+.cz .cz-mbf{margin:6px 0;font-size:16px;color:var(--mut);font-variant-numeric:tabular-nums}
+.cz .cz-mbf small.zhs{display:block;white-space:normal;margin:0}
+.cz .cz-mbt{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums;table-layout:fixed}
+.cz .cz-mbt th,.cz .cz-mbt td{padding:3px 4px;text-align:right;border:0;color:var(--iv);font-weight:500}
+.cz .cz-mbt thead th{font-size:14px;color:var(--mut);vertical-align:bottom}
+.cz .cz-mbt thead th small.zhs{display:inline;margin:0 0 0 4px;font-size:14px;white-space:normal}
+.cz .cz-mbt tbody th{text-align:left;color:var(--mut)}
+.cz .cz-mbt th:first-child{text-align:left}
+.cz .cz-mbnote{font-size:16px;color:var(--mut)}
+.cz .cz-mbnote small.zhs{display:block;white-space:normal}
+/* sticky bars were 96% opaque: page text showed through (David 2026-12-07 screenshot) -> solid */
+.cz .cz-toc,.cz .cz-ctabs{background:#080b12}
+body .site-header{background:#0b0c0f!important}
+.cz .cz-mbcap{margin:6px 0 2px;font-size:14px;color:var(--mut)}.cz .cz-mbcap small.zhs{margin-left:6px;font-size:14px;white-space:normal}
+.cz .cz-mbt th:first-child{width:3.2em}.cz .cz-mbt td:last-child{width:6.5em}
+/* 1 Use Case: one line for People + Department shares; dot stays next to its value */
+.cz .cz-v1line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px}
+.cz .cz-nw{display:inline-flex;align-items:center;gap:0 6px;white-space:nowrap}
+.cz .cz-nw small.zhs{margin:0}
+.cz .cz-v1fine small.zhs{display:inline;margin-left:6px;white-space:normal}
+.cz .cz-vcap{outline:0}.cz .cz-vcap .wq-more{cursor:default}.cz .cz-vcap .wq-more small.zhs{display:inline;margin-left:6px}
+/* Backing 背書 tag: one short visible line; sources float on hover / focus */
+.cz .cz-bk{position:relative;display:inline-flex;align-items:baseline;gap:0 4px;margin-left:10px;padding:1px 8px;font-size:14px;font-weight:600;line-height:1.5;white-space:nowrap;border:1px solid currentColor;cursor:help;vertical-align:middle}
+.cz .cz-bk small.zhs{margin:0;font-size:14px;color:inherit;opacity:.85}
+.cz .cz-bk-paper{color:#7fd1a8}.cz .cz-bk-data{color:#8ab4ff}.cz .cz-bk-derived{color:#c8b875}.cz .cz-bk-assume{color:#e0a040}
+.cz .cz-bk:focus-visible{outline:2px solid var(--iv);outline-offset:2px}
+.cz .cz-bk>i{display:none;position:absolute;left:0;top:calc(100% + 8px);z-index:70;width:min(420px,84vw);padding:10px 12px;font-style:normal;font-size:16px;font-weight:500;line-height:1.45;white-space:normal;color:var(--iv);background:#15181d;border:1px solid rgba(200,184,117,.6)}
+.cz .cz-bk>i::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.cz .cz-bk>i>span{display:block;margin:0 0 8px}.cz .cz-bk>i>span:last-child{margin:0}
+.cz .cz-bk>i small.zhs{display:block;margin:2px 0 0;font-size:14px;color:var(--mut);opacity:1;white-space:normal}
+.cz .cz-bk>i a{color:var(--s3)}
+.cz .cz-bk:hover>i,.cz .cz-bk:focus>i,.cz .cz-bk:focus-within>i{display:block}
+@media(max-width:700px){.cz .cz-bk>i{position:fixed;left:16px;right:16px;top:auto;bottom:16px;width:auto}}
