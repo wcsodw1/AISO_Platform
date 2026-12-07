@@ -558,3 +558,8 @@
 .cz .cz-vwhy small.zhs{display:block;white-space:normal}
 @media(max-width:640px){.cz .cz-vis-pages a{min-height:144px}}
 .cz .cz-vup{margin-top:22px}.cz .cz-vup>p{font-size:17px;color:var(--iv)}.cz .cz-vup small.zhs{display:block;white-space:normal}
+/* Summary cards = links to their section */
+.cz .cz-vpart[data-go]{cursor:pointer;border-radius:0;transition:border-color .15s,background-color .15s}
+.cz .cz-vpart[data-go]:hover,.cz .cz-vpart[data-go]:focus-visible{border-color:var(--gold,#c8b875);background:rgba(200,184,117,.08);outline:0}
+.cz .cz-vpart[data-go]:focus-visible{box-shadow:0 0 0 2px var(--gold,#c8b875)}
+.cz #plan-s1,.cz #plan-s2,.cz #plan-s3{scroll-margin-top:220px}
