@@ -828,6 +828,12 @@
     return '<span class="cz-dot ' + kind + '" tabindex="0" role="img" aria-label="' + lab + ": " + en + " " + zh + '"><i>' + en + '<small class="zhs">' + zh + "</small></i></span>";
   }
   var VDOT_LEGEND = '<span class="cz-dleg"><span class="cz-dot k" aria-hidden="true"></span>Known<small class="zhs">已知</small><span class="cz-dot e" aria-hidden="true"></span>Estimate<small class="zhs">預估</small></span>';
+  /* AI Workstation has no checked RTX PRO 6000 workstation photo yet: a drawn illustration, clearly labelled, never the GB10 photo */
+  var VIS_WS_ILLU = '<figure class="cz-vill" role="img" aria-label="Illustration: RTX PRO 6000 workstation"><svg viewBox="0 0 120 120" aria-hidden="true">' +
+    '<rect x="38" y="10" width="44" height="96" fill="#1d222b" stroke="#c8b875" stroke-width="2"/><rect x="45" y="20" width="30" height="6" fill="#c8b875"/>' +
+    '<rect x="45" y="34" width="30" height="40" fill="none" stroke="#8ab4ff" stroke-width="2"/><line x1="49" y1="44" x2="71" y2="44" stroke="#8ab4ff" stroke-width="2"/><line x1="49" y1="54" x2="71" y2="54" stroke="#8ab4ff" stroke-width="2"/><line x1="49" y1="64" x2="71" y2="64" stroke="#8ab4ff" stroke-width="2"/>' +
+    '<circle cx="60" cy="90" r="5" fill="none" stroke="#c8b875" stroke-width="2"/><rect x="34" y="106" width="52" height="4" fill="#c8b875"/></svg>' +
+    '<figcaption>Illustration<small class="zhs">示意圖，實機照片待補</small></figcaption></figure>';
   var VIS_CLASSES = [
     { id: "ws", en: "AI Workstation", zh: "AI 工作站", note: ["One standalone workstation", "獨立工作站"], maxGpus: VIS_WS_MAX_GPUS, img: null, name: "RTX PRO 6000 workstation" },
     { id: "srv", en: "AI Server", zh: "AI 伺服器", note: ["Below the cluster threshold", "未達叢集門檻"], maxGpus: GPU_PER * (VIS_CLUSTER_FROM - 1), img: "assets/products/pro6000-8gpu-server-cutout.png", name: "PRO6000 8-GPU server" },
@@ -915,11 +921,11 @@
     var cards = visClassRows(res).map(function (c) {
       var k = c.k, fits = c.fits, servers = c.servers, gpus = c.gpus, capNP = c.capNP, users = c.users;
       var reason = fits ? (k === pick ? "Smallest class that holds " + need.gpus + " GPUs (NP " + PLAN.cHi + " per GPU) for NP " + res.np.toLocaleString("en-US") + "<small class=\"zhs\">能放下 " + need.gpus + " 張（每卡 NP " + PLAN.cHi + "）、承載 NP " + res.np.toLocaleString("en-US") + " 的最小等級</small>" : "Also fits, larger than needed<small class=\"zhs\">也放得下，但超出需求</small>")
-        : "Needs " + need.gpus + " GPUs, this class holds up to " + k.maxGpus + "<small class=\"zhs\">需要 " + need.gpus + " 張，此等級最多 " + k.maxGpus + " 張</small>";
+        : "Does not fit: needs " + need.gpus + " GPUs" + (need.machines > 1 ? " (" + need.machines + " servers = " + need.machines * GPU_PER + " slots)" : "") + ", this class holds up to " + k.maxGpus + "<small class=\"zhs\">放不下：需要 " + need.gpus + " 張" + (need.machines > 1 ? "（" + need.machines + " 台共 " + need.machines * GPU_PER + " 張）" : "") + "，此等級最多 " + k.maxGpus + " 張</small>";
       var NO = 'Does not fit<small class="zhs">放不下：需要 ' + need.gpus + " 張，此等級最多 " + k.maxGpus + " 張</small>", NA = 'Not applicable<small class="zhs">不適用</small>';
       var row = function (en, zh, v) { return "<tr><th>" + en + '<small class="zhs">' + zh + "</small></th><td>" + v + "</td></tr>"; };
       return '<article class="cz-vsol' + (k === pick ? " pick" : "") + (fits ? "" : " no") + '"><header><b>' + k.en + '<small class="zhs">' + k.zh + "</small></b>" + (k === pick ? '<em>Recommended<small class="zhs">推薦</small></em>' : "") + "</header>" +
-        (fits && k.img ? '<img src="' + k.img + '" alt="' + k.name + '" loading="lazy">' : "") +
+        (k.img ? '<img src="' + k.img + '" alt="' + k.name + '" loading="lazy">' : VIS_WS_ILLU) +
         '<p class="cz-vnote">' + k.name + '<small class="zhs">' + k.note[1] + "</small></p><table class=\"cz-vt\"><tbody>" +
         (row("GPU", "型號與單卡記憶體", "RTX PRO 6000 Blackwell · " + PRO.vram + " GB") +
         row("GPUs", "GPU 數量", fits ? gpus + (k.id === "ws" ? " (max " + k.maxGpus + ")" : "") + vdot("e", "NP " + PLAN.cHi + " per GPU, an estimate", "以每卡 NP " + PLAN.cHi + " 估算") : NO) +
