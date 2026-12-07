@@ -343,21 +343,37 @@
   }
 
   /* ---------- Shared by Customize "Use" (customize.js) and Memory Budget (sizing-use.js) - David 2026-12-01: one set of inputs, one number ---------- */
+  /* scenarios = the input token categories on benchmark-hub.html#tokens (data/input-token-public.json, published research):
+     k = the recommended test length of the category, lo = its shortest level (David 2026-12-07). Order keeps index 2 = the default. */
+  /* Scenarios = the "Input token category" list of benchmark-hub.html#tokens, read from the SAME file (data/input-token-public.json):
+     k = the category's recommended input length, lo / hi = its shortest / longest level. In the browser the list below is
+     replaced in place as soon as that file loads (event "aiso-scn"), so Customize and Memory Budget always show the data, not a copy.
+     The list below is only a fallback for tests / a failed load, kept in the same order (sorted by length, index 2 = default). */
   const SCN = [
-    { id: "chat", en: "Chat", zh: "對話", rng: "1–4K", lo: 1, k: 4 },
-    { id: "cs", en: "Support", zh: "客服", rng: "2–4K", lo: 2, k: 4 },
-    { id: "typ", en: "Typical", zh: "一般請求", rng: "4–8K", lo: 4, k: 8 },
-    { id: "doc", en: "Document", zh: "文件", rng: "3–16K", lo: 3, k: 16 },
-    { id: "agent", en: "Agent", zh: "Agent", rng: "7–35K", lo: 7, k: 35 },
-    { id: "code", en: "Coding", zh: "程式", rng: "20K+", lo: 20, k: 40 }
+    { id: "writing", en: "Writing & editing", zh: "寫作與潤稿", rng: "4–8K", lo: 4, k: 4, hi: 8 },
+    { id: "info", en: "Information & guidance", zh: "資訊查詢與指導", rng: "4–8K", lo: 4, k: 4, hi: 8 },
+    { id: "longdoc", en: "Long documents & knowledge base", zh: "長文件與知識庫", rng: "4–32K", lo: 4, k: 8, hi: 32 },
+    { id: "ops", en: "Business operations", zh: "業務營運（客服、IT、行政）", rng: "4–16K", lo: 4, k: 8, hi: 16 },
+    { id: "coding", en: "Coding (agent)", zh: "寫程式（Agent）", rng: "16–128K", lo: 16, k: 64, hi: 128 }
   ];
+  const SCN_SRC = "data/input-token-public.json";
+  const parseK = v => { const m = String(v).match(/(\d+(?:\.\d+)?)\s*K/i); return m ? +m[1] : null; };
+  function scnFromData(d) {
+    return (d.categories || []).map(c => {
+      const ks = [c.rec].concat(c.also || []).map(parseK).filter(x => x), k = parseK(c.rec), lo = Math.min(...ks), hi = Math.max(...ks);
+      return { id: c.id, en: c.en, zh: c.zh, rng: lo === hi ? lo + "K" : lo + "–" + hi + "K", lo, k, hi, basis: c.basis || null };
+    }).filter(x => x.k).sort((a, b) => (a.k - b.k) || (a.lo - b.lo));
+  }
+  if (typeof window !== "undefined" && typeof fetch === "function") {
+    fetch(SCN_SRC).then(r => r.json()).then(d => { const n = scnFromData(d); if (n.length) { SCN.splice(0, SCN.length, ...n); window.dispatchEvent(new Event("aiso-scn")); } }).catch(() => {});
+  }
   /* models: platform-tested first (real Q4_K_M file sizes), then the public presets (Q4_K_M estimated from parameters) */
   /* Gemma 4 26B A4B: google/gemma-4-26B-A4B-it config.json (30 layers: 25 sliding window 1024 with 8 KV heads x 256, 5 global with 2 KV heads x 512,
      K and V counted separately = conservative); Q4_K_M / Q8_0 = bartowski GGUF file sizes on Hugging Face, read 2026-12-01 */
   const GEMMA26 = { id: "gemma4-26b", name: "Gemma 4 26B A4B（MoE）", params: 26.54, quants: ["q8", "q4km"],
     files: { q4km: { bytes: 17035039872, repo: "bartowski/google_gemma-4-26B-A4B-it-GGUF", file: "google_gemma-4-26B-A4B-it-Q4_K_M" }, q8: { bytes: 26859861120, repo: "bartowski/google_gemma-4-26B-A4B-it-GGUF", file: "google_gemma-4-26B-A4B-it-Q8_0" } },
     groups: [{ layers: 25, kvHeads: 8, headDim: 256, window: 1024 }, { layers: 5, kvHeads: 2, headDim: 512 }], stateMB: 0 };
-  /* Use model list (David 2026-12-01): VIS (世界先進) set first - Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B - then the other models tested on PRO6000.
+  /* Use model list (David 2026-12-01): VIS set first - Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B - then the other models tested on PRO6000.
      Every Use model has REAL Q4_K_M and Q8_0 GGUF file sizes (Hugging Face tree API, read 2026-12-01): weights are never estimated here.
      Laguna / Nemotron architecture: poolside/Laguna-XS-2.1 config.json (layer_types) and the GGUF header of the file on PRO6000. */
   const HF = (repo, file, bytes) => ({ repo, file, bytes });
@@ -373,7 +389,7 @@
     "llama33-70b": { q4km: HF("bartowski/Llama-3.3-70B-Instruct-GGUF", "Llama-3.3-70B-Instruct-Q4_K_M", 42520398816), q8: HF("bartowski/Llama-3.3-70B-Instruct-GGUF", "Llama-3.3-70B-Instruct-Q8_0 (2 parts)", 74975055008) }
   };
   const USE_ORDER = ["gemma4-26b", "qwen36-35b", "qwen38-27b", "gemma4-31b", "laguna-xs-21", "nemotron-35-30b", "gptoss-20b", "gptoss-120b", "llama33-70b"];
-  const USE_VIS = ["gemma4-26b", "gemma4-31b", "qwen36-35b", "qwen38-27b"];      // default example: 世界先進 (VIS) - both Gemma 4 sizes (David 2026-12-01: 「多模型都用」)
+  const USE_VIS = ["gemma4-26b", "gemma4-31b", "qwen36-35b", "qwen38-27b"];      // default example: customer case (VIS) - both Gemma 4 sizes (David 2026-12-01: 「多模型都用」)
   const USE_QUANTS = [["q4km", "Q4_K_M", "Q4"], ["q8", "Q8_0", "Q8"]];
   /* defaults; Memory Budget "Settings" may change runtime / headroom / usable / KV precision (browser storage aiso.mb.*), weights stay Q4_K_M (baseline policy) */
   const USE_DEF = { peak: 10, runtimeGB: 5, headroomPct: 15, usable: 90, kvBits: 16, quant: "q4km" };
@@ -391,5 +407,5 @@
     });
   }
 
-  return { VENDORS, refRowsHtml, focusRefRow, syncRef, physical, resEn, pickPanelHtml, tip, tabHtml, parseConfig, sci, calcBoxHtml, legendFor, MODELS, GPUS, num, weightsGB, kvBytesPerToken, kvGB, concurrentFromUsers, budget, sizeFor, pow2Up, memText, formula, gpuFormula, options, variants, kvPerRequestGB, QUANTS, VIS_MODELS, weightsOf, mtpOf, modelBudget, splitConcurrency, place, USE_SCN: SCN, GEMMA26, USE_ORDER, USE_DEF, USE_VIS, USE_QUANTS, useModels, useBudgets };
+  return { VENDORS, refRowsHtml, focusRefRow, syncRef, physical, resEn, pickPanelHtml, tip, tabHtml, parseConfig, sci, calcBoxHtml, legendFor, MODELS, GPUS, num, weightsGB, kvBytesPerToken, kvGB, concurrentFromUsers, budget, sizeFor, pow2Up, memText, formula, gpuFormula, options, variants, kvPerRequestGB, QUANTS, VIS_MODELS, weightsOf, mtpOf, modelBudget, splitConcurrency, place, USE_SCN: SCN, scnFromData, GEMMA26, USE_ORDER, USE_DEF, USE_VIS, USE_QUANTS, useModels, useBudgets };
 });
