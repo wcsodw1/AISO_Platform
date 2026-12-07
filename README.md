@@ -228,6 +228,8 @@ AISO_FILE_PASSWORD=<存取碼> make export  # 重建 docs/；未設定時不會�
 
 匯出會同時複製 `assets/cosmic/`、`assets/products/` 與 `assets/models/`，再加入各設備可公開的文件、Benchmark 與 Scripts。官方素材會保留來源紀錄；使用者提供的 AISO 產品照會註明取得方式。組裝系統若僅有 GPU 圖，介面會明確標示為 GPU platform reference、不是機箱照。
 
+`make export` 依 `AISO_Platform_Portal/exporter.py` 的清單重建公開站，包含 SGLang 報告、LMCache Blend 與 PRO6000 的研究資料。新增公開報告時，請同步登記頁面及其資料檔，並確認匯出後仍在 `docs/`。
+
 `AISO_Platform_Portal/docs/` 是 GitHub Pages 的正式靜態輸出，應與 Portal 版本一起提交。因它位於 monorepo 子目錄，連接 GitHub remote 後建議用 GitHub Actions 發布該資料夾；不直接把整個 repository 根目錄公開。
 
 ## 版本管理建議

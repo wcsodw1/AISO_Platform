@@ -229,6 +229,20 @@ def export_catalog(base: Path, data_root: Path):
     shutil.copy2(base / "data" / "sizing-capacity.json", temporary / "data" / "sizing-capacity.json")
     shutil.copy2(base / "data" / "customize-questionnaire.json", temporary / "data" / "customize-questionnaire.json")
     shutil.copytree(base / "data" / "benchmark-troubleshooting", temporary / "data" / "benchmark-troubleshooting", ignore=shutil.ignore_patterns("*.md"))
+    for path in (
+        "sglang-report.html",
+        "sglang-report.js",
+        "data/sglang-report.json",
+        "data/lmcache-blend-gemma4.json",
+        "data/AISO_PRO6000_draft_grid_qwen.json",
+        "data/AISO_PRO6000_dynamo_heavy.json",
+        "data/AISO_PRO6000_dynamo_onecard.json",
+        "data/AISO_PRO6000_eagle4_part3.json",
+        "data/AISO_PRO6000_eagle4_vs_plain.json",
+        "data/AISO_PRO6000_engines.json",
+        "data/AISO_PRO6000_sglang_vs_vllm.json",
+    ):
+        shutil.copy2(base / path, temporary / path)
     key = file_key_from_env()
     products = [sanitized_product(product, data_root, temporary, key, output) for product in catalog.get("products", []) if product.get("publish", {}).get("enabled", True)]
     published = {
