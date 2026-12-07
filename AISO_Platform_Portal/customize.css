@@ -615,3 +615,6 @@
 @media(max-width:420px){.cz .cz-vlc{white-space:normal}}
 .cz .cz-vlist{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr)}.cz .cz-vln{white-space:nowrap}
 .cz .cz-vln .cz-dot>i{left:-6px;right:auto;max-width:min(340px,80vw)}
+.cz .cz-vsrc li a{display:block;margin-top:6px}
+.cz .cz-vis-method small.zhs{white-space:normal}.cz .cz-vis-method p{overflow-wrap:anywhere}
+.cz .cz-vsols4+.cz-fine small.zhs,.cz .cz-fine small.zhs{display:block;white-space:normal}

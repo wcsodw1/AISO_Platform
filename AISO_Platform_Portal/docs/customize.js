@@ -896,7 +896,7 @@
         howEn: s2 + " × 8 × " + m.vram + " GB ÷ " + Math.round(res.budget).toLocaleString("en-US") + " GB × " + people.toLocaleString("en-US") + " people (memory only, not tested)",
         howZh: s2 + " × 8 × " + m.vram + " GB ÷ " + Math.round(res.budget).toLocaleString("en-US") + " GB × " + people.toLocaleString("en-US") + " 人（僅記憶體，未實測）" };
     });
-    /* recommendation rule (to be confirmed by David): PRO6000 while it needs <= VIS_UP_FROM servers; above that, the option with the fewest servers */
+    /* recommendation rule, chosen by David 2026-12-07 (option a, fewest servers): PRO6000 while it needs <= VIS_UP_FROM servers; above that, the option with the fewest servers */
     var pro = rows[0], pick = pro.servers <= VIS_UP_FROM ? pro : rows.slice(1).reduce(function (a, b) { return b.servers < a.servers ? b : a; });
     rows.forEach(function (r) { r.pick = r === pick; r.level = visLevel(r.servers); });
     return rows;
@@ -922,9 +922,9 @@
     return '<div class="cz-vsols cz-vsols4">' + cards + "</div>" +
       '<p class="cz-fine">Estimated with Q4 MoE models (Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B); a larger or better model needs a new calculation. H100 / H200 / B300 are sized by memory only, so real counts may be higher once speed is tested; by memory alone PRO6000 would need ' + Math.ceil(res.budget / PRO.vram) + ' GPUs. ' +
       'AI Workstation (max ' + VIS_WS_MAX_GPUS + ' GPUs) is too small and not listed. Other: NVIDIA B200 180 GB HBM3e (<a href="' + NV_RA + '">NVIDIA</a>), not an option here; Vera Rubin to be added. ' +
-      'Recommended: PRO6000 while it needs ' + VIS_UP_FROM + ' servers or fewer, otherwise the option with the fewest servers (rule to be confirmed by David).' +
+      'Recommended: PRO6000 while it needs ' + VIS_UP_FROM + ' servers or fewer, otherwise the option with the fewest servers (recommended by fewest servers).' +
       '<small class="zhs">以 Q4 MoE 模型（Gemma 4 26B、Qwen3.6-35B、Qwen3.8-27B）估算，換更大或更好的模型要重算。H100／H200／B300 只看記憶體，實測速度後台數可能更多；只看記憶體 PRO6000 也只要 ' + Math.ceil(res.budget / PRO.vram) + ' 張。' +
-      'AI 工作站最多 ' + VIS_WS_MAX_GPUS + ' 張，容納不下，故不列。其他：NVIDIA B200 單卡 180 GB HBM3e，不列為選項；Vera Rubin 待補。推薦規則：PRO6000 在 ' + VIS_UP_FROM + ' 台以內就推 PRO6000，超過則推台數最少的機型（規則待 David 確認）。</small></p>';
+      'AI 工作站最多 ' + VIS_WS_MAX_GPUS + ' 張，容納不下，故不列。其他：NVIDIA B200 單卡 180 GB HBM3e，不列為選項；Vera Rubin 待補。推薦規則：PRO6000 在 ' + VIS_UP_FROM + ' 台以內就推 PRO6000，超過則推台數最少的機型（依台數最少推薦）。</small></p>';
   }
   function visSumHw(rs) {
     var fmt = function (x) { return x.toLocaleString("en-US"); }, SHORT = { pro: "PRO6000", h100: "H100", h200: "H200", b300: "B300" };
@@ -1117,6 +1117,16 @@
       vsrcItem("US reference", "美國參考資料", 'BLS OEWS May 2023, semiconductor and electronic component manufacturing (current shares)<small class="zhs">美國 BLS 產業職類（目前比例來源）</small>', (window.InputTokenSizing && window.InputTokenSizing.data && window.InputTokenSizing.data.workforceSizing || {}).source) +
       vsrcItem("AI use cases", "AI 使用情境", 'Workforce Development Agency, 2024 Taoyuan-Hsinchu-Miaoli survey on AI talent in semiconductor manufacturing (80 companies). Helps design the use cases only; not an AI usage rate or an at-once ratio.<small class="zhs">勞動部勞動力發展署 2024 桃竹苗地區半導體製造業 AI 人才運用及產業趨勢調查（80 份企業樣本）。只輔助設計 Use Case，不能當員工 AI 使用率或同時請求比例。</small>', "https://thmr.wda.gov.tw/News_Content.aspx?n=111AB770893608B1&s=C9EEBFB369654E43&sms=C45AA39E4D3F872F") +
       vsrcItem("Taiwan company data", "台灣公司資料", 'To be added<small class="zhs">待補</small>') +
+      vsrcItem("Usage mix and token length: papers", "使用情境與輸入長度：論文佐證",
+        'Support that inputs are mostly short with a long tail, and how use is spread across task types; they do not give this page\'s department shares or the 4K / 8K / 64K split.' +
+        '<small class="zhs">佐證輸入長度偏短、長尾，以及使用類別分佈，並非直接給出本頁的部門百分比或 4K／8K／64K 佔比。</small>' +
+        '<a href="https://www.nber.org/papers/w34255">NBER w34255, How People Use ChatGPT (2025)</a>: practical guidance, seeking information and writing are nearly 80% of conversations; non-work messages are over 70%.' +
+        '<small class="zhs">實用指引、查資料、寫作合計近八成；非工作訊息超過七成。</small>' +
+        '<a href="https://arxiv.org/abs/2505.09999">ServeGen (arXiv 2505.09999)</a>: characterization of production LLM serving workloads from a worldwide cloud inference service.' +
+        '<small class="zhs">全球雲端推論服務的正式環境負載特性分析（請求與長度建模依據）。</small>' +
+        '<a href="https://arxiv.org/abs/2503.04761">Anthropic Economic Index (arXiv 2503.04761)</a>: over four million conversations; software development and writing are nearly half of use.' +
+        '<small class="zhs">四百多萬則對話；軟體開發與寫作合計近一半。</small>' +
+        'Azure LLM inference traces: to be checked<small class="zhs">Azure 推論紀錄相關論文：待核對</small>') +
       vsrcItem("Usage shares and " + VIS_AT_ONCE + "% at once", "使用比例與同時 " + VIS_AT_ONCE + "%", 'Assumption, to be confirmed by the customer<small class="zhs">假設，待客戶確認</small>')), true) +
       '<p class="cz-vsum">People<small class="zhs">人數</small> <b>' + phase.people.toLocaleString("en-US") + "</b>" + vdot("k", "Customer input", "客戶提供") + ' · Department shares<small class="zhs">部門比例</small>' + vdot("e", "BLS industry reference, not VIS data", "BLS 產業參考，非 VIS 實際資料") + "</p>" +
       '<p class="cz-fine">BLS industry occupation shares, a reference estimate, not the customer\'s real departments. Edit a share: the total is normalised to 100%.<small class="zhs">BLS 產業職類比例參考估算，非 VIS 實際部門人數；可調整比例，總和自動正規化為 100%。</small> <a href="' + ws.source + '">BLS OEWS</a> · <a href="benchmark-hub.html#tokens">By department</a></p>' +
