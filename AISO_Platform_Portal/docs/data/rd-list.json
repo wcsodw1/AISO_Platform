@@ -436,13 +436,14 @@
    "task": "Edge0",
    "priority": "P0",
    "owner": "Howie",
-   "status": "todo",
+   "status": "done",
    "desc": "從 SSD 按需載入專家權重，並預測下一步需求，降低記憶體用量",
    "added": "2026-11-13",
    "done": null,
    "days": 10,
    "start": "2026-11-13",
-   "end": "2026-11-26"
+   "end": "2026-11-26",
+   "source_note": "David sheet 12/07: Done 100%; completion date not on the sheet (未查證)"
   },
   {
    "category": "記憶體與 MoE 優化",
@@ -532,14 +533,28 @@
    "category_en": "Deployment & serving",
    "task": "LiteLLM",
    "priority": "P0",
-   "owner": "Howard",
-   "status": "todo",
+   "owner": "David",
+   "status": "done",
    "desc": "統一雲端與地端模型 API，集中管理金鑰、用量、成本與備援",
    "added": "2026-11-13",
-   "done": null,
+   "done": "2026-11-17",
    "days": 3,
    "start": "2026-11-12",
-   "end": "2026-11-16"
+   "end": "2026-11-16",
+   "href": "litellm-report.html"
+  },
+  {
+   "category": "部署與服務管理",
+   "category_en": "Deployment & serving",
+   "task": "Ray Serve",
+   "zh": "服務層：隨使用人數自動增減 GPU",
+   "priority": "P0",
+   "owner": "David",
+   "status": "done",
+   "desc": "模型服務部署平台，處理多模型管理、負載平衡及自動擴縮",
+   "href": "rayserve-report.html",
+   "added": "2026-11-13",
+   "done": "2026-11-26"
   },
   {
    "category": "Agent 與開發工具",
@@ -775,5 +790,5 @@
   }
  ],
  "weeks_from": "2026-11-09",
- "status_as_of": "2026-12-06 12:45"
+ "status_as_of": "2026-12-07 12:00"
 }
