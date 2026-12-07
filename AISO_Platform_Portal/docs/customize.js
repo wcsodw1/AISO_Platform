@@ -859,32 +859,85 @@
     });
   }
   /* Summary card 3: the same three classes as section 3 (+ B200 / B300 / Vera Rubin when PRO6000 needs more than 3 servers) */
-  function visSumHw(rs) {
-    var fmt = function (x) { return x.toLocaleString("en-US"); };
-    var cls = rs.map(function (r) { return visClassRows(r); });
-    var cell = function (c) {
-      if (!c) return "—";
-      if (!c.fits) return 'Does not fit<small class="zhs">放不下：需要 ' + c.need + " 張，此等級最多 " + c.k.maxGpus + " 張</small>";
-      return (c.pick ? '<b class="cz-vrec">Recommended<small class="zhs">推薦</small></b>' : "") + c.servers + " 台 · " + c.gpus + " 張 · ≈ " + fmt(c.users) + " 人" +
-        vdot("e", c.gpus + " GPUs × NP " + PLAN.cHi + " ÷ " + VIS_AT_ONCE + "%", c.gpus + " 張 × 每卡 NP " + PLAN.cHi + " ÷ " + VIS_AT_ONCE + "%");
-    };
-    var rows = VIS_CLASSES.map(function (k, i) {
-      return "<tr><th>" + k.en + '<small class="zhs">' + k.zh + " · PRO6000</small></th>" + cls.map(function (list) { return "<td>" + cell(list[i]) + "</td>"; }).join("") + "</tr>";
+  /* Four AI Server options (David 2026-12-07: "pro6000 h100 h200 b300 都是選項"; Workstation is too small and not listed).
+     Specs only from pages opened and checked 2026-12-07. PRO6000 is sized by the speed target (NP per GPU, an estimate);
+     H100 / H200 / B300 have no speed data on this platform, so they are sized by memory only (marked estimate). */
+  var NV_RA = "https://docs.nvidia.com/reference-architectures/hgx-ai-factory/components";
+  var VIS_MACHINES = [
+    { id: "pro", en: "RTX PRO 6000 8-GPU server", zh: "RTX PRO 6000 八卡伺服器", vram: 96, spec: "96 GB GDDR7 per GPU", specZh: "單卡 96 GB",
+      specLink: "https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/", img: "assets/products/pro6000-8gpu-server-cutout.png",
+      imgSrc: "Configuration reference from the AISO / TPI server presentation", imgSrcZh: "AISO／TPI 伺服器簡報的配置參考圖",
+      pros: ["PRO6000 is already benchmarked on this platform", "本平台已有 PRO6000 實測資料"], cons: ["96 GB per GPU, no NVLink; many servers for 4,000 people", "單卡 96 GB、無 NVLink；4,000 人需要很多台"] },
+    { id: "h100", en: "NVIDIA H100 (8-GPU HGX)", zh: "NVIDIA H100 八卡", vram: 80, spec: "80 GB per GPU · 3.35 TB/s (H100 SXM)", specZh: "單卡 80 GB · 3.35 TB/s",
+      specLink: "https://www.nvidia.com/en-us/data-center/h100/", img: "assets/products/hgx-h100-supermicro.jpg",
+      imgSrc: "Supermicro SYS-821GE-TNHR product page", imgSrcZh: "Supermicro 產品頁", imgLink: "https://www.supermicro.com/en/products/system/GPU/8U/SYS-821GE-TNHR",
+      pros: ["Higher memory bandwidth than PRO6000", "記憶體頻寬高於 PRO6000"], cons: ["80 GB per GPU, the smallest of the four; not tested here", "單卡 80 GB，四者最小；本平台未實測"] },
+    { id: "h200", en: "NVIDIA H200 (8-GPU HGX)", zh: "NVIDIA H200 八卡", vram: 141, spec: "141 GB HBM3e per GPU · 4.8 TB/s", specZh: "單卡 141 GB HBM3e · 4.8 TB/s",
+      specLink: NV_RA, img: "assets/products/dgx-h200-system.jpg",
+      imgSrc: "START CDC DGX H200 product gallery", imgSrcZh: "START CDC 產品圖", imgLink: "https://startcdc.com/produkt/dgx-h200",
+      pros: ["141 GB per GPU: more room for long inputs and larger models", "單卡 141 GB，長輸入與較大模型空間較多"], cons: ["Price to be provided; not tested here", "價格待提供；本平台未實測"] },
+    { id: "b300", en: "NVIDIA B300 (8-GPU HGX)", zh: "NVIDIA B300 八卡", vram: 288, spec: "288 GB HBM3e per GPU · up to 8 TB/s · 5th-gen NVLink 1,800 GB/s", specZh: "單卡 288 GB HBM3e · 最高 8 TB/s · 第五代 NVLink 1,800 GB/s",
+      specLink: NV_RA, img: "assets/products/dgx-b300-cutout.png",
+      imgSrc: "NVIDIA DGX B300 product page", imgSrcZh: "NVIDIA 官方產品頁", imgLink: "https://www.nvidia.com/en-us/data-center/dgx-b300/",
+      pros: ["Most memory and bandwidth: room for larger, better models", "記憶體與頻寬最高，可跑更大更好的模型"], cons: ["Highest price class (price to be provided); not tested here", "價格最高等級（待提供）；本平台未實測"] }
+  ];
+  function visLevel(servers) { return servers >= VIS_CLUSTER_FROM ? ["AI Cluster", "AI 叢集"] : ["AI Server", "AI 伺服器"]; }
+  /* ONE calculation for section 3 and Summary card 3 */
+  function visMachineRows(res, people) {
+    var need = res.totals[1]; if (!need) return [];
+    var rows = VIS_MACHINES.map(function (m) {
+      if (m.id === "pro") {
+        var sv = Math.max(1, need.machines), g = sv * GPU_PER;
+        return { m: m, basis: "speed", servers: sv, gpus: g, users: Math.floor(g * PLAN.cHi / (VIS_AT_ONCE / 100)),
+          howEn: g + " GPUs × NP " + PLAN.cHi + " ÷ " + VIS_AT_ONCE + "% (speed target, an estimate)", howZh: g + " 張 × 每卡 NP " + PLAN.cHi + " ÷ " + VIS_AT_ONCE + "%（速度要求，預估）" };
+      }
+      var gm = Math.ceil(res.budget / m.vram), s2 = Math.ceil(gm / GPU_PER), g2 = s2 * GPU_PER;
+      return { m: m, basis: "memory", need: gm, servers: s2, gpus: g2, users: Math.floor(g2 * m.vram / res.budget * people),
+        howEn: s2 + " × 8 × " + m.vram + " GB ÷ " + Math.round(res.budget).toLocaleString("en-US") + " GB × " + people.toLocaleString("en-US") + " people (memory only, not tested)",
+        howZh: s2 + " × 8 × " + m.vram + " GB ÷ " + Math.round(res.budget).toLocaleString("en-US") + " GB × " + people.toLocaleString("en-US") + " 人（僅記憶體，未實測）" };
+    });
+    /* recommendation rule (to be confirmed by David): PRO6000 while it needs <= VIS_UP_FROM servers; above that, the option with the fewest servers */
+    var pro = rows[0], pick = pro.servers <= VIS_UP_FROM ? pro : rows.slice(1).reduce(function (a, b) { return b.servers < a.servers ? b : a; });
+    rows.forEach(function (r) { r.pick = r === pick; r.level = visLevel(r.servers); });
+    return rows;
+  }
+  function visStep3M(res, people) {
+    var fmt = function (x) { return x.toLocaleString("en-US"); }, rows = visMachineRows(res, people);
+    if (!rows.length) return '<p class="cz-warn">A model does not fit one GPU at this input; a multi-GPU copy is needed.<small class="zhs">某模型在此輸入長度放不下單卡，需跨卡配置。</small></p>';
+    var tr = function (en, zh, v) { return "<tr><th>" + en + '<small class="zhs">' + zh + "</small></th><td>" + v + "</td></tr>"; };
+    var cards = rows.map(function (r) {
+      var m = r.m, dot = vdot("e", r.howEn, r.howZh);
+      return '<article class="cz-vsol cz-vmach' + (r.pick ? " pick" : "") + '"><header><b>' + m.en + '<small class="zhs">' + m.zh + "</small></b>" + (r.pick ? '<em>Recommended<small class="zhs">推薦</small></em>' : "") + "</header>" +
+        '<img src="' + m.img + '" alt="' + m.en + '" loading="lazy"><p class="cz-vimgsrc">Image: ' + (m.imgLink ? '<a href="' + m.imgLink + '">' + m.imgSrc + "</a>" : m.imgSrc) + '<small class="zhs">圖片來源：' + m.imgSrcZh + "</small></p>" +
+        '<table class="cz-vt"><tbody>' +
+        tr("GPU", "型號與單卡記憶體", m.spec + ' <a href="' + m.specLink + '">source</a><small class="zhs">' + m.specZh + "</small>") +
+        tr("GPUs", "GPU 張數", r.gpus + dot) +
+        tr("Servers", "台數", r.servers + " · " + r.level[0] + '<small class="zhs">' + r.level[1] + "</small>") +
+        tr("Users (estimate)", "可承載人數", "≈ " + fmt(r.users) + dot) +
+        tr("Basis", "估算依據", r.basis === "speed" ? 'Speed target, NP ' + PLAN.cHi + ' per GPU<small class="zhs">速度要求，每卡 NP ' + PLAN.cHi + "</small>" : 'Memory only (needs ' + r.need + ' GPUs)<small class="zhs">僅記憶體（需 ' + r.need + " 張）</small>") +
+        tr("Price", "價格", 'To be provided<small class="zhs">待提供</small>') +
+        tr("Pros / cons", "優缺", "+ " + m.pros[0] + '<small class="zhs">＋ ' + m.pros[1] + "</small>− " + m.cons[0] + '<small class="zhs">－ ' + m.cons[1] + "</small>") +
+        tr("Benchmark", "驗證狀態", 'Not tested yet<small class="zhs">待測</small>') + "</tbody></table></article>";
     }).join("");
-    var up = rs.map(function (r, i) { return { r: r, show: r.pick && r.pick.servers > VIS_UP_FROM, people: VPH[i].people }; });
-    if (up.some(function (x) { return x.show; })) {
-      rows += VIS_UPGRADES.map(function (u) {
-        return "<tr><th>" + u.name.replace(/ \(HGX, 8 GPUs\)/, "") + '<small class="zhs">升級選項</small></th>' + up.map(function (x) {
-          if (!x.show) return '<td>Not needed<small class="zhs">不需要（' + (x.r.pick ? x.r.pick.servers : "—") + " 台 ≤ " + VIS_UP_FROM + "）</small></td>";
-          var c = visUpRows(x.r, x.people).filter(function (y) { return y.u === u; })[0];
-          if (!c.ok) return '<td>To be added<small class="zhs">待補</small></td>';
-          return "<td>" + c.servers + " 台 · " + c.gpus + " 張 · ≈ " + fmt(c.users) + " 人" + vdot("e", c.howEn + "; not tested", c.howZh + "；尚無實測") + "</td>";
-        }).join("") + "</tr>";
-      }).join("");
-    }
-    return '<div class="cz-tw"><table class="cz-vmini cz-vhwt"><tr><th></th><th>Phase 1</th><th>Phase 2</th></tr>' + rows + "</table></div>" +
-      '<p class="cz-vupnote">Same three solutions as section 3. Upgrades shown when PRO6000 needs more than ' + VIS_UP_FROM + ' servers; estimated with Q4 MoE models (Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B), memory only.' +
-      '<small class="zhs">與第 3 段相同的三種方案。PRO6000 超過 ' + VIS_UP_FROM + " 台時才列升級選項；以 Q4 MoE 模型（Gemma 4 26B、Qwen3.6-35B、Qwen3.8-27B）估算，僅記憶體。</small></p>";
+    return '<div class="cz-vsols cz-vsols4">' + cards + "</div>" +
+      '<p class="cz-fine">Estimated with Q4 MoE models (Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B); a larger or better model needs a new calculation. H100 / H200 / B300 are sized by memory only, so real counts may be higher once speed is tested; by memory alone PRO6000 would need ' + Math.ceil(res.budget / PRO.vram) + ' GPUs. ' +
+      'AI Workstation (max ' + VIS_WS_MAX_GPUS + ' GPUs) is too small and not listed. Other: NVIDIA B200 180 GB HBM3e (<a href="' + NV_RA + '">NVIDIA</a>), not an option here; Vera Rubin to be added. ' +
+      'Recommended: PRO6000 while it needs ' + VIS_UP_FROM + ' servers or fewer, otherwise the option with the fewest servers (rule to be confirmed by David).' +
+      '<small class="zhs">以 Q4 MoE 模型（Gemma 4 26B、Qwen3.6-35B、Qwen3.8-27B）估算，換更大或更好的模型要重算。H100／H200／B300 只看記憶體，實測速度後台數可能更多；只看記憶體 PRO6000 也只要 ' + Math.ceil(res.budget / PRO.vram) + ' 張。' +
+      'AI 工作站最多 ' + VIS_WS_MAX_GPUS + ' 張，容納不下，故不列。其他：NVIDIA B200 單卡 180 GB HBM3e，不列為選項；Vera Rubin 待補。推薦規則：PRO6000 在 ' + VIS_UP_FROM + ' 台以內就推 PRO6000，超過則推台數最少的機型（規則待 David 確認）。</small></p>';
+  }
+  function visSumHw(rs) {
+    var fmt = function (x) { return x.toLocaleString("en-US"); }, SHORT = { pro: "PRO6000", h100: "H100", h200: "H200", b300: "B300" };
+    var all = rs.map(function (r, i) { return visMachineRows(r, VPH[i].people); });
+    var cell = function (r) { return r ? '<span class="cz-vlc' + (r.pick ? " pick" : "") + '" title="' + r.howEn + " / " + r.howZh + '">' + r.servers + "台·" + r.gpus + "張·≈" + fmt(r.users) + (r.pick ? ' <b>推薦</b>' : "") + "</span>" : "—"; };
+    var rows = VIS_MACHINES.map(function (m, i) {
+      var r0 = all[0][i] || {}, r1 = all[1][i] || {};
+      var tipEn = m.en + ": " + m.spec + ". " + (r0.basis === "speed" ? "Sized by the speed target, NP " + PLAN.cHi + " per GPU." : "Sized by memory only, not tested.") + " Phase 1: " + (r0.howEn || "—") + ". Phase 2: " + (r1.howEn || "—") + ". + " + m.pros[0] + ". − " + m.cons[0] + ".";
+      var tipZh = m.zh + "：" + m.specZh + "。" + (r0.basis === "speed" ? "依速度要求，每卡 NP " + PLAN.cHi + "。" : "僅記憶體估算，未實測。") + "第一階段：" + (r0.howZh || "—") + "。第二階段：" + (r1.howZh || "—") + "。＋" + m.pros[1] + "；－" + m.cons[1] + "。";
+      return '<span class="cz-vln">' + SHORT[m.id] + vdot("e", tipEn, tipZh) + "</span>" + all.map(function (list) { return cell(list[i]); }).join("");
+    }).join("");
+    return '<div class="cz-vlist"><span></span><span class="cz-vlh">Phase 1</span><span class="cz-vlh">Phase 2</span>' + rows + "</div>" +
+      '<p class="cz-vupnote">Hover or tap ○ for details · full cards in 3' + vdot("e", "PRO6000 by the speed target (NP " + PLAN.cHi + " per GPU); H100 / H200 / B300 by memory only, not tested. Q4 MoE models: Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B. Workstation (max " + VIS_WS_MAX_GPUS + " GPUs) is too small, not listed.", "PRO6000 依速度（每卡 NP " + PLAN.cHi + "）；H100／H200／B300 僅記憶體估算、未實測。以 Q4 MoE 模型（Gemma 4 26B、Qwen3.6-35B、Qwen3.8-27B）估算。工作站最多 " + VIS_WS_MAX_GPUS + " 張，容納不下，不列。") + '<small class="zhs">滑過或點 ○ 看細節 · 完整卡片見 3</small></p>';
   }
   function visUpgrade(res, people) {
     var need = res.totals[1]; if (!need || need.machines <= VIS_UP_FROM) return "";
@@ -961,7 +1014,7 @@
     var mix = rs[0].groups.map(function (g) { return "<b>" + g.input + "K</b> " + f1(g.count, 2) + "%"; }).join(" · ");
     var pair = function (en, zh, f, dot) { return "<tr><th>" + en + '<small class="zhs">' + zh + "</small></th>" + rs.map(function (r) { return "<td>" + f(r) + dot + "</td>"; }).join("") + "</tr>"; };
     var head = '<tr><th></th><th>Phase 1</th><th>Phase 2</th></tr>';
-    var part = function (n, en, zh, sayEn, sayZh, body) { return '<div class="cz-vpart" role="link" tabindex="0" data-go="plan-s' + n + '" aria-label="' + en + ' – go to section ' + n + '"><p class="cz-vpn"><i>' + n + "</i><span>" + en + '<small class="zhs">' + zh + "</small></span></p>" + '<p class="cz-vsay">' + sayEn + '<small class="zhs">' + sayZh + "</small></p>" + body + "</div>"; };
+    var part = function (n, en, zh, sayEn, sayZh, body) { return '<div class="cz-vpart" role="link" tabindex="0" data-go="plan-s' + n + '" aria-label="' + en + ' – go to section ' + n + '"><p class="cz-vpn"><i>' + n + "</i><span>" + en + '<small class="zhs">' + zh + "</small></span></p>" + (sayEn ? '<p class="cz-vsay">' + sayEn + '<small class="zhs">' + sayZh + "</small></p>" : "") + body + "</div>"; };
     var p1 = part(1, "Use case and shares", "使用情境與佔比",
       "Each department sends questions of a typical length; together they make this mix.",
       "各部門的提問長度不同，合起來就是下面的比例。",
@@ -973,8 +1026,7 @@
         pair("Concurrent requests", "同時請求", function (r) { return r.np.toLocaleString("en-US"); }, EM("From the " + VIS_AT_ONCE + "% at-once assumption", "由同時 " + VIS_AT_ONCE + "% 假設推算")) +
         pair("Total Memory Budget", "總記憶體預算", function (r) { return f1(r.budget, 0) + " GB"; }, EM("Weights + KV + runtime, from the assumed mix", "依假設的部門比例推算")) + "</table>");
     var p3 = part(3, "Hardware to buy", "需購買的硬體",
-      "That memory and speed decide how many GPUs and 8-GPU servers to buy, and how many people they serve.",
-      "依記憶體與速度，算出要買幾張 GPU、幾台 8 卡伺服器，以及可服務多少人。",
+      "", "",
       visSumHw(rs));
     return '<section class="cz-vsumm"><header class="cz-vsh">' + vh("Σ", "Summary", "摘要") + '<p class="cz-vnote">All figures are estimates until tested<small class="zhs">實測前皆為預估</small></p></header>' +
       '<div class="cz-vparts">' + p1 + p2 + p3 + "</div></section>";
@@ -1103,7 +1155,10 @@
       '<p class="cz-vbridge">Based on the memory need and the speed requirement above, we recommend the following equipment.<small class="zhs">依據上述記憶體需求及推論效能要求，推薦以下設備方案。</small></p></section>';
     var s3 = '<section class="cz-vis-step" id="plan-s3">' + vhead(vh(3, "Recommended Solutions", "設備推薦"), vsrcBox("Basis", "依據",
       vsrcItem("Prices", "設備價格", 'To be provided<small class="zhs">待提供</small>') +
-      vsrcItem("Benchmark", "效能驗證", 'Not tested yet: per-GPU limits for the 3 models on PRO6000<small class="zhs">待測：PRO6000 上 3 個模型的每卡上限</small>'))) + visStep3(res) + visUpgrade(res, phase.people) + (phase.n === 2 && res.totals[1] ? '<div class="cz-vwhy"><p class="cz-sub">Why Server → Cluster<small class="zhs">為什麼從 Server 走到 Cluster</small></p><p>' + phase.people.toLocaleString("en-US") + " people need " + res.totals[1].gpus + " GPUs; one server holds " + GPU_PER + ", so " + res.totals[1].machines + " servers join one pool behind LiteLLM. Same per-GPU logic as Phase 1, only more servers." + '<small class="zhs">' + phase.people.toLocaleString("en-US") + " 人需要 " + res.totals[1].gpus + " 張 GPU；一台最多 " + GPU_PER + " 張，所以 " + res.totals[1].machines + " 台組成一個資源池，由 LiteLLM 分流。每卡的算法和第一階段相同，只是台數變多。</small></p></div>" : "") + "</section>";
+      vsrcItem("Benchmark", "效能驗證", 'Not tested yet: per-GPU limits for the 3 models<small class="zhs">待測：3 個模型的每卡上限</small>') +
+      vsrcItem("H100 spec", "H100 規格", 'NVIDIA H100 page', "https://www.nvidia.com/en-us/data-center/h100/") +
+      vsrcItem("H200 / B300 spec", "H200／B300 規格", 'NVIDIA HGX AI Factory reference architecture', NV_RA) +
+      vsrcItem("Images", "圖片", 'Sources listed under each image<small class="zhs">來源標在每張圖下方</small>'))) + visStep3M(res, phase.people) + (phase.n === 2 && res.totals[1] ? '<div class="cz-vwhy"><p class="cz-sub">Why Server → Cluster<small class="zhs">為什麼從 Server 走到 Cluster</small></p><p>' + phase.people.toLocaleString("en-US") + " people need " + res.totals[1].gpus + " GPUs; one server holds " + GPU_PER + ", so " + res.totals[1].machines + " servers join one pool behind LiteLLM. Same per-GPU logic as Phase 1, only more servers." + '<small class="zhs">' + phase.people.toLocaleString("en-US") + " 人需要 " + res.totals[1].gpus + " 張 GPU；一台最多 " + GPU_PER + " 張，所以 " + res.totals[1].machines + " 台組成一個資源池，由 LiteLLM 分流。每卡的算法和第一階段相同，只是台數變多。</small></p></div>" : "") + "</section>";
     el.innerHTML = '<div class="cz-vb cz-vis-phase-content">' + visSummary(rows) + s1 + s2 + s3 + "</div>";
   }
   function renderWorkforce(data, toNP) {
