@@ -156,10 +156,13 @@
    "key": "wq",
    "en": "Weight quantization",
    "zh": "權重量化",
-   "chips": [],
-   "none_en": "No usable file (no official QAT)",
-   "none_zh": "沒有可用檔案（無官方 QAT）",
-   "pct": null
+   "chips": [
+    {
+     "label": "Q4_0 weights (int4)",
+     "pct": 1.9
+    }
+   ],
+   "pct": 1.9
   },
   {
    "key": "draft",
