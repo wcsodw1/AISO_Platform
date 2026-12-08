@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-08",
  "headline": {
   "en": "Faster when few use it · Slower when crowded",
   "zh": "人少時快很多・人一多反而慢",
@@ -88,6 +88,11 @@
    "big": "93/100"
   }
  ],
+ "tune": {"en": "Tuning: use a shorter draft (8 steps, 12 words)", "zh": "調校結果：草稿改短（8 步、12 字）",
+  "sum_en": "5 users with 16K input: 145 → 187 words per second (+29%), now ahead of MTP (172). The other three cases are 2–3% slower, still ahead of MTP. Quality: 94 of 100 right (before 93).", "sum_zh": "5 人、16K 輸入：每秒輸出 145 → 187（+29%），超過 MTP（172）。另外三種情境慢 2–3%，仍贏 MTP。回答品質 100 題答對 94（調前 93）。",
+  "head": [["Case", "情境"], ["Before", "調前"], ["Tuned", "調後"], ["MTP", "MTP"]],
+  "rows": [["1 · 4K", "86.8", "84.3", "63.8"], ["5 · 4K", "290", "284", "249"], ["1 · 16K", "76.6", "75.3", "57.0"], ["5 · 16K", "145", "187", "172"]],
+  "foot_en": "Words per second; case = users · input length. Longer draft (16 steps, 24 words) did not start: no GPU memory left. Limiting requests to 2 or 4 made 5 users slower: keep 8.", "foot_zh": "數字是每秒輸出；情境＝人數・輸入長度。草稿加長（16 步、24 字）起不來：顯示卡記憶體不夠。同時請求限到 2 或 4，5 人反而變慢：維持 8。32 人的情況沒有用新設定重測。"},
  "links": [
   [
    "benchmark-result.html#eagle4",
