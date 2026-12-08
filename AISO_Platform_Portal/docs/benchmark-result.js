@@ -40,11 +40,18 @@
   const STD_TAG = { pro6000: ["Q4_K_M · llama.cpp", "Q4_K_M · llama.cpp"] };
   function standard() {
     const ms = STD_SHOW.map(id => all.find(m => m.id === id)).filter(m => m && m.result);   // David 2026-12-08: for now only PRO6000 and AISO1-Windows have a Standard result
-    return `<section class="br-std">${ms.map(m => {
+    const rest = all.filter(m => !STD_SHOW.includes(m.id));
+    const card = m => {
       const t = TIER[m.t] || ["", ""], tag = STD_TAG[m.id];
       return `<a class="br-sc" href="${STD_LINK[m.id] || m.result}">${img(m, "br-scp")}<span class="br-sct"><b>${esc(m.n)}</b><small>${esc(m.vendor)} · ${bi(t[0], t[1])}</small>${tag ? `<small class="br-sctag">${esc(tag[0])}</small>` : ""}${status(m.id, false)}</span><span class="br-scg">${bi("Open result", "開啟結果")} →</span></a>`;
-    }).join("")}</section>`;
+    };
+    const dim = m => {
+      const t = TIER[m.t] || ["", ""];
+      return `<${m.result ? `a href="${m.result}"` : "div"} class="br-sc br-sd">${img(m, "br-scp")}<span class="br-sct"><b>${esc(m.n)}</b><small>${esc(m.vendor)} · ${bi(t[0], t[1])}</small></span><span class="br-scg">${m.result ? bi("No Standard yet · older result", "尚無標準測試・舊結果") + " →" : bi("No result yet", "尚無結果")}</span></${m.result ? "a" : "div"}>`;
+    };
+    return `<section class="br-std">${ms.map(card).join("")}</section>` + (rest.length ? `<p class="br-k br-sh">${bi("Other machines", "其他機器")}</p><section class="br-std">${rest.map(dim).join("")}</section>` : "");
   }
+
   const LV = [["m", "Workstation · Mini", "工作站 · 入門"], ["a", "Workstation · Advanced", "工作站 · 進階"], ["s", "Server", "伺服器"], ["d", "Data center", "資料中心"]];
   function levels() {
     return `<section class="br-lv"><div class="br-lvs">${LV.map(([k, en, zh]) => {
