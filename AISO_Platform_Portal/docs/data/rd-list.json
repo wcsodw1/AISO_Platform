@@ -570,10 +570,10 @@
    "href": "dynamo-report.html",
    "priority": "P1",
    "owner": "David",
-   "status": "done",
+   "status": "progress",
    "desc": "協調分散式推論，管理請求路由、KV Cache 與 Prefill / Decode 分離",
    "added": "2026-11-13",
-   "done": "2026-12-06",
+   "done": null,
    "days": 10,
    "start": "2026-12-07",
    "end": "2026-12-18",
@@ -599,7 +599,19 @@
      "why": "12/06 跑完：16 人時第二張卡讓首字短約 30%、合計輸出多 11–22%；看快取比輪流只多一點；SGLang 單卡沒有贏過 vLLM。不可與 llama.cpp 基準比",
      "session": "TPI-Benchmark"
     }
-   ]
+   ],
+   "stages": [
+    "part",
+    "wait",
+    "wait",
+    "wait"
+   ],
+   "now": {
+    "kind": "decide",
+    "zh": "單卡冒煙通過（Llama 8B）；完整測試等下載同意：Gemma 4 26B A4B 原始權重約 51.6 GB（vLLM 需要，沒有 Q4_K_M 版）",
+    "reply": "回在 TPI-RD",
+    "as_of": "2026-12-08 15:00"
+   }
   },
   {
    "category": "部署與服務管理",
@@ -607,14 +619,25 @@
    "task": "LiteLLM",
    "priority": "P0",
    "owner": "David",
-   "status": "done",
+   "status": "progress",
    "desc": "統一雲端與地端模型 API，集中管理金鑰、用量、成本與備援",
    "added": "2026-11-13",
-   "done": "2026-11-17",
+   "done": null,
    "days": 3,
    "start": "2026-11-12",
    "end": "2026-11-16",
-   "href": "litellm-report.html"
+   "href": "litellm-report.html",
+   "stages": [
+    "done",
+    "wait",
+    "wait",
+    "wait"
+   ],
+   "now": {
+    "kind": "idle",
+    "zh": "下一步：第二階段補證據・調優（多人、品質）；基本測試只做了分流冒煙",
+    "as_of": "2026-12-08 15:00"
+   }
   },
   {
    "category": "部署與服務管理",
@@ -623,11 +646,22 @@
    "zh": "服務層：隨使用人數自動增減 GPU",
    "priority": "P0",
    "owner": "David",
-   "status": "done",
+   "status": "progress",
    "desc": "模型服務部署平台，處理多模型管理、負載平衡及自動擴縮",
    "href": "rayserve-report.html",
    "added": "2026-11-13",
-   "done": "2026-11-26"
+   "done": null,
+   "stages": [
+    "part",
+    "wait",
+    "wait",
+    "wait"
+   ],
+   "now": {
+    "kind": "idle",
+    "zh": "下一步：額外延遲・擴展、GPU 監控、真實情境驗證三項還沒測",
+    "as_of": "2026-12-08 15:00"
+   }
   },
   {
    "category": "Agent 與開發工具",
@@ -776,10 +810,10 @@
    "href": "rocm-report.html",
    "priority": "P1",
    "owner": "David",
-   "status": "done",
+   "status": "progress",
    "desc": "AMD GPU 的 AI 軟體平台，驗證模型部署、硬體相容性及推論效能",
    "added": "2026-11-13",
-   "done": "2026-12-06",
+   "done": null,
    "days": 6,
    "start": "2026-11-23",
    "end": "2026-11-30",
@@ -807,9 +841,15 @@
    ],
    "now": {
     "kind": "idle",
-    "zh": "完整對照完成：比 Vulkan 慢 4–70%",
-    "as_of": "2026-12-06 10:47"
-   }
+    "zh": "完整對照完成：比 Vulkan 慢 4–70%；tuning 尚無紀錄（未查證）",
+    "as_of": "2026-12-08 15:00"
+   },
+   "stages": [
+    "done",
+    "done",
+    "done",
+    "wait"
+   ]
   },
   {
    "category": "內部專案開發",
@@ -840,28 +880,7 @@
    "end": "2026-11-26"
   }
  ],
- "results": [
-  {
-   "task": "LiteLLM Gateway",
-   "zh": "閘道：一個入口接多台機器",
-   "href": "litellm-report.html",
-   "status": "done",
-   "added": "2026-11-17",
-   "done": "2026-11-17",
-   "source": "LiteLLM gateway test, 2026-11-17 (two machines)",
-   "owner": "David"
-  },
-  {
-   "task": "Ray Serve",
-   "zh": "服務層：隨使用人數自動增減 GPU",
-   "href": "rayserve-report.html",
-   "status": "done",
-   "added": "2026-11-13",
-   "done": "2026-11-26",
-   "source": "Ray Serve test on PRO6000, 2026-11-26 (GPU 1 + 6)",
-   "owner": "David"
-  }
- ],
+ "results": [],
  "weeks_from": "2026-11-09",
- "status_as_of": "2026-12-08 14:07"
+ "status_as_of": "2026-12-08 15:00"
 }
