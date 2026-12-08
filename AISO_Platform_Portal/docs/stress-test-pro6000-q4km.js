@@ -100,6 +100,11 @@
   let INK = null;
   const INKS = [["inkling_m", "Inkling 2 Mini", "#e0a283"], ["gemma26_b12887", "Gemma 4 26B · b12887", "#4fd1b0"]];
   const irow = (k, np, i) => (((INK.groups || []).find(g => g.key === k) || {})[sel.itext === "fixed" ? "rows_fixed" : "rows"] || []).find(r => r.np === np && r.input === i && Number.isFinite(r.aggregate_tps));
+  const inkRows = k => ((((INK && INK.groups) || []).find(g => g.key === k) || {}).rows || []).filter(r => Number.isFinite(r.aggregate_tps));
+  const inkCell = (np, i) => inkRows("inkling_m").find(r => r.np === np && r.input === i);
+  function inkNote() {
+    return `<p class="kv-fine"><span class="in-tip" tabindex="0">Inkling uses a newer engine version 引擎版本不同<i><b>Why 為什麼</b><br>Inkling only runs on a newer llama.cpp (b12887). The two Gemma lines use the older one (b11561), which is about 30% slower. On the same newer engine, Inkling is 0.25x to 0.46x of Gemma 4 26B in total speed.<br>Inkling 只能用較新的 llama.cpp（b12887）。兩條 Gemma 用舊版（b11561），舊版約慢 30%。同樣用新版時，Inkling 的總速度是 Gemma 4 26B 的 0.25 到 0.46 倍。</i></span></p>`;
+  }
   function inkStd() {
     if (VER !== "new" || !INK || !(INK.groups || []).length) return "";
     if (sel.itext !== "fixed") sel.itext = "chat";
@@ -129,13 +134,16 @@
     const base = (BYK[SK] || {}).rows || [], ok = (BYK[SK].results ? Object.values(BYK[SK].results).reduce((s, r) => s + r.pass, 0) : base.length);
     const fail = Object.values(BYK[SK].results || {}).reduce((s, r) => s + r.fail, 0);
     const best = MODS().map(m => [m[1], Math.max(...base.filter(r => r.model === m[0]).map(r => r.aggregate_tps))]).sort((a, b) => b[1] - a[1]);
+    const withInk = VER === "new" && SK === "baseline_full" && INK && inkRows("inkling_m").length;
+    const L3 = withInk ? L.concat([INKS[0]]) : L;
     const charts = BV.blocks(Object.entries(M).map(([k, def]) => ({ k, def, groups: groups(), width: width(), context: `${kn(sel.input)} in · 1024 out`, rowHead: "NP",
-      series: L.map(t => ({ key: t[0], label: t[1], sum: t[1], color: t[2] })), get: (key, g) => { const r = row(SK, key, g.np, sel.input); return r && Number.isFinite(r[k]) ? r : null; }, baseline: null, message: "" })));
-    const tab = `<p class="v2-hint">← 左右滑動 →</p><div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead><tr><th>Model<small>模型</small></th><th>NP</th><th>Input</th><th>TTFT s</th><th>TPOT ms</th><th>TPS (Norm.)</th><th>TPS (Agg.)</th></tr></thead><tbody>${base.map(r => `<tr><td>${esc(mname(r.model))}</td><td>${r.np}</td><td>${kn(r.input)}</td><td>${num(r.ttft_s, 2)}</td><td>${num(r.tpot_ms, 1)}</td><td>${num(r.normalized_tps, 2)}</td><td><b>${num(r.aggregate_tps, 1)}</b></td></tr>`).join("")}</tbody></table></div>`;
+      series: L3.map(t => ({ key: t[0], label: t[1], sum: t[1], color: t[2] })), get: (key, g) => { const r = key === "inkling_m" ? inkCell(g.np, sel.input) : row(SK, key, g.np, sel.input); return r && Number.isFinite(r[k]) ? r : null; }, baseline: null, message: "" })));
+    const inkTab = withInk ? inkRows("inkling_m").map(r => ({ model: "inkling_m", np: r.np, input: r.input, ttft_s: r.ttft_s, tpot_ms: r.tpot_ms, normalized_tps: r.normalized_tps, aggregate_tps: r.aggregate_tps })) : [];
+    const tab = `<p class="v2-hint">← 左右滑動 →</p><div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead><tr><th>Model<small>模型</small></th><th>NP</th><th>Input</th><th>TTFT s</th><th>TPOT ms</th><th>TPS (Norm.)</th><th>TPS (Agg.)</th></tr></thead><tbody>${base.concat(inkTab).map(r => `<tr><td>${esc(r.model === "inkling_m" ? INKS[0][1] : mname(r.model))}</td><td>${r.np}</td><td>${kn(r.input)}</td><td>${num(r.ttft_s, 2)}</td><td>${num(r.tpot_ms, 1)}</td><td>${num(r.normalized_tps, 2)}</td><td><b>${num(r.aggregate_tps, 1)}</b></td></tr>`).join("")}</tbody></table></div>`;
     return fallNote + S("Conclusion", "結論", `<p class="kv-big">${ok} / ${ok + fail} cases passed on all ${MODS().length} models<small>${MODS().length} 個模型 ${ok} / ${ok + fail} 個條件全數通過</small></p>
       <ul class="kv-list">${best.map(b => `<li>${esc(b[0])}<span class="kv-d">peak ${num(b[1], 0)} tok/s<small class="zhs">最高合計吞吐</small></span></li>`).join("")}</ul>`)
       + S("Select conditions", "選擇條件", pick(inputs().map(i => [i, "Input " + kn(i)]), "input", 'Input <small class="zhs">輸入</small>') + `<p class="kv-fine">NP ${nps().join(" / ")} are on the x axis of the charts.<small class="zhs">NP 在圖的橫軸。</small></p>`)
-      + S("TTFT · TPOT · TPS", "四項指標", legend(L) + `<div>${charts}</div>`) + F("Values by scenario", `逐情境數值（${base.length} 組）`, tab) + inkStd();
+      + S("TTFT · TPOT · TPS", "四項指標", legend(L3) + (withInk ? inkNote() : "") + `<div>${charts}</div>`) + F("Values by scenario", `逐情境數值（${base.length + inkTab.length} 組）`, tab);
   }
 
   function kv() {
