@@ -112,10 +112,10 @@
     npl.forEach(np => ins.forEach(x => INKS.forEach(t => { const r = irow(t[0], np, x); if (r) rows.push(`<tr><td>${esc(t[1])}</td><td>${np}</td><td>${kn(x)}</td><td>${num(r.ttft_s, 2)}</td><td>${num(r.tpot_ms, 1)}</td><td>${num(r.normalized_tps, 2)}</td><td><b>${num(r.aggregate_tps, 1)}</b></td></tr>`); })));
     const tab = `<p class="v2-hint">← 左右滑動 →</p><div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead><tr><th>Model<small>模型</small></th><th>NP</th><th>Input</th><th>TTFT s</th><th>TPOT ms</th><th>TPS (Norm.)</th><th>TPS (Agg.)</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
     const src = (INK.groups || []).map(g => `• ${esc(g.label)}: ${esc(g.gguf_source || "")}`).join("<br>");
-    return S("Inkling 2 Mini vs Gemma 4 26B", "Inkling 2 Mini 對照 Gemma 4 26B", concl
+    return `<div id="inkling">` + S("Inkling 2 Mini vs Gemma 4 26B", "Inkling 2 Mini 對照 Gemma 4 26B", concl
       + `<p class="kv-fine"><span class="in-tip" tabindex="0">Build b12887, not b11561 above 版本與上面不同<i><b>Why a separate group 為什麼獨立一組</b><br>Inkling needs llama.cpp b12887; the Gemma rows above were measured on b11561, and b12887 is about 30% faster. So Gemma 4 26B was measured again on b12887 and only that Gemma is compared with Inkling.<br>Inkling 需要 b12887；上面的 Gemma 是 b11561 測的，b12887 約快 30%，所以 Gemma 4 26B 在 b12887 上重測，只拿它和 Inkling 比。<br><br>${src}</i></span></p>`
       + pick(ins.map(x => [x, "Input " + kn(x)]), "input", 'Input <small class="zhs">輸入</small>')
-      + legend(INKS) + `<div>${charts}</div>`) + F("Values by scenario", `逐情境數值（${rows.length} 組）`, tab);
+      + legend(INKS) + `<div>${charts}</div>`) + F("Values by scenario", `逐情境數值（${rows.length} 組）`, tab) + `</div>`;
   }
 
   function std() {
@@ -477,6 +477,7 @@
     document.querySelectorAll(".pro-sw a[data-pro]").forEach(a => { const on = view !== "sum" && (a.dataset.pro === "std") === (view === "std"); a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     document.querySelectorAll("#qView button").forEach(b => { const on = b.dataset.view === view; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
     if (window.HoverFold) HoverFold.init(document);
+    if (location.hash === "#inkling" && view === "std") { const ik = $("inkling"); if (ik) setTimeout(() => ik.scrollIntoView({ block: "start" }), 50); }
   }
   document.addEventListener("click", e => {
     /* David 2026-11-30: a method in the Summary class cards opens New input on the tab that holds it */
@@ -492,6 +493,6 @@
   fetch("data/benchmark-pro6000/AISO_PRO6000_inkling_standard_20261208.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(j => { INK = j; if (D) render(); }).catch(() => {});
   fetch("data/AISO_PRO6000_engines.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : Promise.reject())).then(d => { EN = d; if (D && view === "ot" && sel.grp === "engines") render(); }).catch(() => { });
   fetch("data/benchmark-pro6000/AISO_PRO6000_llamacpp_Q4KM_20261123.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : Promise.reject())).then(d => {
-    D = d; build(); if (location.hash === "#kv") view = "kv"; if (location.hash === "#wt") view = "wt"; if (location.hash === "#ot") view = "ot"; if (/^#ot-\w+$/.test(location.hash)) { view = "ot"; sel.grp = location.hash.slice(4); const em = sel.grp.match(/^engines(?:_(\w+))?$/); if (em) { sel.grp = "engines"; sel.eng = em[1]; } } if (location.hash === "#std") view = "std"; if (location.hash === "#sum") view = "sum"; if (location.hash === "#flow") view = "flow"; if (location.hash === "#chat") view = "chat"; top = view === "sum" ? (VER === "old" ? "old" : "sum") : VER; if (top === "old" && view === "sum") view = "std"; render(); if (/^#ot-\w+$/.test(location.hash)) setTimeout(function () { var f = [].filter.call(document.querySelectorAll("#qBody .hv-fold"), function (s) { return /Values by scenario/.test(s.textContent); })[0]; if (!f) return; var h = f.querySelector("header"); if (f.classList.contains("hv-closed") && h) h.click(); f.scrollIntoView(); window.scrollBy(0, -90); var w = f.querySelector(".table-wrap"); if (w) w.scrollLeft = w.scrollWidth; }, 600); pollSnap(); setInterval(pollSnap, 20000);
+    D = d; build(); if (location.hash === "#kv") view = "kv"; if (location.hash === "#wt") view = "wt"; if (location.hash === "#ot") view = "ot"; if (/^#ot-\w+$/.test(location.hash)) { view = "ot"; sel.grp = location.hash.slice(4); const em = sel.grp.match(/^engines(?:_(\w+))?$/); if (em) { sel.grp = "engines"; sel.eng = em[1]; } } if (location.hash === "#std" || location.hash === "#inkling") view = "std"; if (location.hash === "#sum") view = "sum"; if (location.hash === "#flow") view = "flow"; if (location.hash === "#chat") view = "chat"; top = view === "sum" ? (VER === "old" ? "old" : "sum") : VER; if (top === "old" && view === "sum") view = "std"; render(); if (/^#ot-\w+$/.test(location.hash)) setTimeout(function () { var f = [].filter.call(document.querySelectorAll("#qBody .hv-fold"), function (s) { return /Values by scenario/.test(s.textContent); })[0]; if (!f) return; var h = f.querySelector("header"); if (f.classList.contains("hv-closed") && h) h.click(); f.scrollIntoView(); window.scrollBy(0, -90); var w = f.querySelector(".table-wrap"); if (w) w.scrollLeft = w.scrollWidth; }, 600); pollSnap(); setInterval(pollSnap, 20000);
   }).catch(() => { $("stErr").textContent = "Data not available. 資料暫時無法顯示。"; });
 })();
