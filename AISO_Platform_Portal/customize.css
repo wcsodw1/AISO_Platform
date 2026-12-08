@@ -807,3 +807,14 @@ body .site-header{background:#0b0c0f!important}
 .cz .cz-vtot>b{font-size:22px;color:var(--gold,#c8b875);white-space:nowrap}
 .cz .cz-vtot>small{font-size:16px;color:var(--mut);white-space:nowrap}
 .cz .cz-vtot .cz-cite{font-size:16px;margin-left:4px}
+/* David 2026-12-08: View Calculation subtitle - English first, Chinese on hover / focus / tap; both stacked in one cell so the height never jumps */
+.cz .cz-vct em.cz-vswap{display:grid}
+.cz .cz-vswap>span{grid-area:1/1;transition:opacity .12s}
+.cz .cz-vswap>.zh{opacity:0}
+.cz .cz-vis-method>summary:hover .cz-vswap>.en,.cz .cz-vis-method>summary:focus-visible .cz-vswap>.en,.cz .cz-vis-method>summary:active .cz-vswap>.en{opacity:0}
+.cz .cz-vis-method>summary:hover .cz-vswap>.zh,.cz .cz-vis-method>summary:focus-visible .cz-vswap>.zh,.cz .cz-vis-method>summary:active .cz-vswap>.zh{opacity:1}
+/* merged Sources / Basis inside References */
+.cz .cz-vrefh{margin:16px 0 6px}
+.cz .cz-vrefh small.zhs{margin-left:6px}
+.cz .cz-vrefo li small.zhs,.cz .cz-vrefa li small.zhs{display:block;white-space:normal;margin-top:2px}
+.cz .cz-vrefa li{border-left-color:#e0a040}

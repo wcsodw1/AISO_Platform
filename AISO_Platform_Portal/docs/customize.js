@@ -878,16 +878,20 @@
     return '<span class="cz-asm" tabindex="0" role="button" aria-label="Assumption, no reference: ' + en + '">Assumption<small class="zhs">假設（無文獻）</small><i>' + en + '<small class="zhs">' + zh + "</small></i></span>";
   }
   /* David (2026-12-08): "位置通常都在那個大題的最下面" - each section ends with the references it cites; numbers stay page-wide */
-  function visRefs(html, key) {
+  function visRefs(html, key, ex) {
     var used = {}; html.replace(/data-ref="(\d+)"/g, function (m, n) { used[n] = 1; return m; });
     var list = VREFS.filter(function (r) { return used[r.n]; });
-    if (!list.length) return html;
+    if (!list.length && !ex) return html;
     html = html.replace(/href="#czRef(\d+)"/g, 'href="#czRef' + key + '-$1"');
     var li = function (r) { return '<li id="czRef' + key + "-" + r.n + '"><b>[' + r.n + "]</b> " + r.ref + ' <a href="' + r.url + '">' + r.url.replace(/^https?:\/\//, "").split("/")[0] + "</a></li>"; };
     /* David 2026-12-08 「收合呢？？？？」: each section's References is one folded block, title shows the count; the
        citations open it (click handler opens the closest <details>). The older "Show all N" partial fold is gone. */
     var box = '<details class="cz-vis-method cz-vrefs"><summary class="cz-vcalc"><i class="cz-vcarr" aria-hidden="true">▶</i><span class="cz-vct">' +
       'References<small class="zhs">參考文獻（' + list.length + '）</small></span></summary><ol class="cz-vrefl">' + list.map(li).join("") + "</ol>" +
+      (ex && ex.other && ex.other.length ? '<p class="cz-sub cz-vrefh">Other sources<small class="zhs">其他來源</small></p><ul class="cz-vrefl cz-vrefo">' +
+        ex.other.map(function (o) { return "<li>" + (o[2] ? '<a href="' + o[2] + '">' + o[0] + "</a>" : o[0]) + '<small class="zhs">' + o[1] + "</small></li>"; }).join("") + "</ul>" : "") +
+      (ex && ex.asm && ex.asm.length ? '<p class="cz-sub cz-vrefh">Assumptions<small class="zhs">假設（無文獻）</small></p><ul class="cz-vrefl cz-vrefa">' +
+        ex.asm.map(function (o) { return "<li>" + o[0] + '<small class="zhs">' + o[1] + "</small></li>"; }).join("") + "</ul>" : "") +
       '<p class="cz-vrefn">Some details (year, page title) were not found on the source page and are omitted.<small class="zhs">部分來源頁面未標示年份或頁面標題，故省略。</small></p></details>';
     var i = html.lastIndexOf("</section>");
     return html.slice(0, i) + box + html.slice(i);
@@ -1207,23 +1211,7 @@
       return [r.en + '<small class="zhs">' + r.zh + "</small>", '<input class="cz-vmix" type="number" min="0" max="100" step="0.01" data-k="' + r.key.replace(/"/g, "&quot;") + '" value="' + f1(r.share, 2) + '" aria-label="' + r.en + ' share"> %',
         r.use[0] + '<small class="zhs">' + r.use[1] + "</small>", r.input + "K"];
     });
-    var s1 = '<section class="cz-vis-step" id="plan-s1">' + vhead(vh(1, "Use Case", "使用情境"), vsrcBox("Sources", "資料來源",
-      vsrcItem("Department shares", "部門比例", 'Taiwan Ministry of Labor, occupational wage survey 2025 (ROC 114), employees by detailed occupation in electronic component manufacturing (26). Shares on this page are not yet recalculated from it (CSV not read yet); they still come from the U.S. reference below.<small class="zhs">勞動部 職類別薪資調查（114 年），電子零組件製造業細職類受僱人數。本頁比例尚未用它重算（CSV 尚未讀取），目前數字仍來自下方美國參考。最細行業層級為電子零組件製造業（26），非單獨半導體製造業（261）；部門對應為建議映射，非政府公布分類。</small>', "https://data.gov.tw/dataset/41685") +
-      vsrcItem("Survey notes", "調查說明", 'Ministry of Labor<small class="zhs">勞動部調查說明</small>', "https://www.mol.gov.tw/1607/1632/1633/90814/post") +
-      vsrcItem("US reference", "美國參考資料", 'BLS OEWS May 2023, semiconductor and electronic component manufacturing (current shares)<small class="zhs">美國 BLS 產業職類（目前比例來源）</small>', (window.InputTokenSizing && window.InputTokenSizing.data && window.InputTokenSizing.data.workforceSizing || {}).source) +
-      vsrcItem("AI use cases", "AI 使用情境", 'Workforce Development Agency, 2024 Taoyuan-Hsinchu-Miaoli survey on AI talent in semiconductor manufacturing (80 companies). Helps design the use cases only; not an AI usage rate or an at-once ratio.<small class="zhs">勞動部勞動力發展署 2024 桃竹苗地區半導體製造業 AI 人才運用及產業趨勢調查（80 份企業樣本）。只輔助設計 Use Case，不能當員工 AI 使用率或同時請求比例。</small>', "https://thmr.wda.gov.tw/News_Content.aspx?n=111AB770893608B1&s=C9EEBFB369654E43&sms=C45AA39E4D3F872F") +
-      vsrcItem("Taiwan company data", "台灣公司資料", 'To be added<small class="zhs">待補</small>') +
-      vsrcItem("Usage mix and token length: papers", "使用情境與輸入長度：論文佐證",
-        'Support that inputs are mostly short with a long tail, and how use is spread across task types; they do not give this page\'s department shares or the 4K / 8K / 64K split.' +
-        '<small class="zhs">佐證輸入長度偏短、長尾，以及使用類別分佈，並非直接給出本頁的部門百分比或 4K／8K／64K 佔比。</small>' +
-        '<a href="https://www.nber.org/papers/w34255">NBER w34255, How People Use ChatGPT (2025)</a>: practical guidance, seeking information and writing are nearly 80% of conversations; non-work messages are over 70%.' +
-        '<small class="zhs">實用指引、查資料、寫作合計近八成；非工作訊息超過七成。</small>' +
-        '<a href="https://arxiv.org/abs/2505.09999">ServeGen (arXiv 2505.09999)</a>: characterization of production LLM serving workloads from a worldwide cloud inference service.' +
-        '<small class="zhs">全球雲端推論服務的正式環境負載特性分析（請求與長度建模依據）。</small>' +
-        '<a href="https://arxiv.org/abs/2503.04761">Anthropic Economic Index (arXiv 2503.04761)</a>: over four million conversations; software development and writing are nearly half of use.' +
-        '<small class="zhs">四百多萬則對話；軟體開發與寫作合計近一半。</small>' +
-        'Azure LLM inference traces: to be checked<small class="zhs">Azure 推論紀錄相關論文：待核對</small>') +
-      vsrcItem("Usage shares and " + VIS_AT_ONCE + "% at once", "使用比例與同時 " + VIS_AT_ONCE + "%", 'Assumption, to be confirmed by the customer<small class="zhs">假設，待客戶確認</small>')), true) +
+    var s1 = '<section class="cz-vis-step" id="plan-s1">' + vhead(vh(1, "Use Case", "使用情境"), "", true) +
       '<p class="cz-vsum cz-v1line"><span class="cz-nw">People<small class="zhs">人數</small> <b>' + phase.people.toLocaleString("en-US") + "</b>" + vdot("k", "Customer input", "客戶提供") + '</span><span class="cz-nw">Department shares<small class="zhs">部門比例</small>' +
         vcite([1, 2]) + "</span></p>" +
       '<p class="cz-fine cz-v1fine">Shares are an industry reference; edit one, the total stays 100%.<small class="zhs">比例為產業參考，可調整，總和自動 100%。</small> <a href="benchmark-hub.html#tokens">By department</a></p>' +
@@ -1255,12 +1243,7 @@
       '<i>=</i><span class="tot"><b>' + f1(res.budget, 0) + ' GB</b><small>Total 總計</small></span></p></div>';
     /* David's mock (2026-12-07): three cells - requests, memory, GPUs - then the hardware line, then the folded calculations */
     var gp = res.totals[1], gpLow = res.totals[2];
-    var s2 = '<section class="cz-vis-step" id="plan-s2">' + vhead(vh(2, "Calculation", "計算"), vsrcBox("Basis", "依據",
-      vsrcItem("Concurrent requests", "同時請求", 'People × ' + VIS_AT_ONCE + '% at once (assumption)<small class="zhs">人數 × 同時 ' + VIS_AT_ONCE + '%（假設）</small>') +
-      vsrcItem("Memory Budget", "記憶體預算", 'Methodology formula: weights + KV cache + runtime, 15% headroom once (View calculations)<small class="zhs">Methodology 公式：權重＋KV＋執行開銷，15% 餘裕只算一次（查看計算過程）</small>') +
-      vsrcItem("NP " + PLAN.cHi + " per GPU", "每卡 NP", 'Assumption, not measured<small class="zhs">假設，未實測</small>') +
-      vsrcItem("Routing and backup", "分流與備援", 'LiteLLM research, as the page states it<small class="zhs">LiteLLM 研究，頁面自述</small>', "litellm-report.html") +
-      vsrcItem("Where routing was measured", "分流實測範圍", '2 PRO6000 GPUs and AISO1 + PRO6000, not this cluster<small class="zhs">PRO6000 兩張卡與 AISO1＋PRO6000，非本機群</small>')), true) +
+    var s2 = '<section class="cz-vis-step" id="plan-s2">' + vhead(vh(2, "Calculation", "計算"), "", true) +
       '<p class="cz-vsum">People<small class="zhs">人數</small> <b>' + phase.people.toLocaleString("en-US") + "</b>" + vdot("k", "Customer input", "客戶提供") + " × " + VIS_AT_ONCE + '% at once<small class="zhs">同時使用</small>' + vdot("e", "Assumption", "假設") +
         vasm(VIS_AT_ONCE + "% at once is a design stress case; no paper supports it. Public sizing uses a lower peak (10% of users, 6%-30% variants) [10]; agents and reasoning keep requests on the GPU longer, so real use can be higher. Little's law: requests at once ≈ people × questions per minute × seconds per answer ÷ 60; at 20 tokens/s a 1,024-token answer takes about 51 s.",
           "同時 " + VIS_AT_ONCE + "% 是設計壓力情境，沒有論文支持。公開規劃用較低尖峰（使用者 10%，另有 6%～30% 情境）[10]；Agent／推理佔用 GPU 更久，實際可能更高。Little's law：同時請求 ≈ 人數 × 每分鐘提問數 × 每個回答佔用秒數 ÷ 60；每秒 20 tokens、1,024 tokens 的回答約 51 秒。") + vcite([10]) + "</p>" +
@@ -1271,20 +1254,32 @@
         (gp ? '<em>' + gp.gpus + " GPUs ÷ " + GPU_PER + " per server, rounded up" + '<small class="zhs">' + gp.gpus + " 張 GPU ÷ " + GPU_PER + " 張／台，進位</small></em>" : "") + '</p></div>' +
       '<div class="cz-vhw"><p class="cz-vhwl">Recommended Hardware<small class="zhs">建議設備</small></p><p class="cz-vhwn">RTX PRO 6000 · ' + PRO.vram + ' GB / GPU · ' + GPU_PER + ' GPUs / server' + (gp ? " · " + gp.gpus + " GPUs" : "") + '<small class="zhs">每台 ' + GPU_PER + ' 張' + (gp ? "，共 " + gp.gpus + " 張" : "") + '</small></p>' +
       '<p class="cz-vhwg">Required GPUs and servers are calculated from the memory need and the inference speed.<small class="zhs">依據記憶體需求與推論效能，自動計算所需 GPU 數量及 Server 台數。</small></p></div>' +
-      '<details class="cz-vis-method" id="czVisMethod"' + (open ? " open" : "") + '><summary class="cz-vcalc"><i class="cz-vcarr" aria-hidden="true">▶</i><span class="cz-vct"><span class="cz-vshow">View Calculation<small class="zhs">科學化計算方法</small></span><span class="cz-vhide">Hide<small class="zhs">收起</small></span><em>Arithmetic · Memory budget<small class="zhs">算術推導・記憶體預算</small></em></span><b class="cz-vcres">Total ' + f1(res.budget, 0) + ' GB<small class="zhs">Phase ' + phase.n + '</small></b></summary>' +
+      '<details class="cz-vis-method" id="czVisMethod"' + (open ? " open" : "") + '><summary class="cz-vcalc"><i class="cz-vcarr" aria-hidden="true">▶</i><span class="cz-vct"><span class="cz-vshow">View Calculation<small class="zhs">科學化計算方法</small></span><span class="cz-vhide">Hide<small class="zhs">收起</small></span><em class="cz-vswap"><span class="en">Arithmetic · Memory budget</span><span class="zh" lang="zh-Hant">算術推導・記憶體預算</span></em></span><b class="cz-vcres">Total ' + f1(res.budget, 0) + ' GB<small class="zhs">Phase ' + phase.n + '</small></b></summary>' +
       memTotal + '<div class="cz-mbgrid">' + memBlocks.map(function (b) { return b.html; }).join("") + "</div>" +
       '<p class="cz-mbnote">Memory = (Model Weights + KV Cache + Runtime Overhead ' + RUNTIME + ' GB) × (1 + Capacity Headroom ' + HEAD + '%), per model; KV Cache = Σ over 4K / 8K / 64K of requests × KV per request. Requests are split over the input lengths by the department mix, then evenly over the 3 models.<small class="zhs">每個模型：（權重 + KV + 執行開銷 ' + RUNTIME + ' GB）×（1 + 預留容量 ' + HEAD + '%）；KV 依 4K／8K／64K 各自的請求數 × 每請求 KV 加總，不用單一平均長度。請求先依部門比例分到各輸入長度，再平均分給 3 個模型。</small></p>' +
       '<p class="cz-mbnote">Reserve counted once: the ' + HEAD + '% headroom is inside the budget; each GPU is then compared with its full ' + PRO.vram + ' GB (no second usable-% cut).<small class="zhs">預留容量只算一次：' + HEAD + '% 已含在預算裡，單卡直接以 ' + PRO.vram + ' GB 比較，不再另扣可用比例。</small></p>' +
       '</details>' +
       visRouting(res, phase) +
       '<p class="cz-vbridge">Based on the memory need and the speed requirement above, we recommend the following equipment.<small class="zhs">依據上述記憶體需求及推論效能要求，推薦以下設備方案。</small></p></section>';
-    var s3 = '<section class="cz-vis-step" id="plan-s3">' + vhead(vh(3, "Recommended Solutions", "設備推薦"), vsrcBox("Basis", "依據",
-      vsrcItem("Prices", "設備價格", 'Public list prices, checked ' + VPRICE_DAY + '; H200 has none<small class="zhs">公開售價，' + VPRICE_DAY + ' 查價；H200 查無公開售價</small>') +
-      vsrcItem("Benchmark", "效能驗證", 'Not tested yet: per-GPU limits for the 3 models<small class="zhs">待測：3 個模型的每卡上限</small>') +
-      vsrcItem("H100 spec", "H100 規格", 'NVIDIA H100 page', "https://www.nvidia.com/en-us/data-center/h100/") +
-      vsrcItem("H200 / B300 spec", "H200／B300 規格", 'NVIDIA HGX AI Factory reference architecture', NV_RA) +
-      vsrcItem("Images", "圖片", 'Sources listed under each image<small class="zhs">來源標在每張圖下方</small>'))) + visStep3M(res, phase.people) + (phase.n === 2 && res.totals[1] ? '<div class="cz-vwhy"><p class="cz-sub">Why Server → Cluster<small class="zhs">為什麼從 Server 走到 Cluster</small></p><p>' + phase.people.toLocaleString("en-US") + " people need " + res.totals[1].gpus + " GPUs; one server holds " + GPU_PER + ", so " + res.totals[1].machines + " servers join one pool behind LiteLLM. Same per-GPU logic as Phase 1, only more servers." + '<small class="zhs">' + phase.people.toLocaleString("en-US") + " 人需要 " + res.totals[1].gpus + " 張 GPU；一台最多 " + GPU_PER + " 張，所以 " + res.totals[1].machines + " 台組成一個資源池，由 LiteLLM 分流。每卡的算法和第一階段相同，只是台數變多。</small></p></div>" : "") + "</section>";
-    el.innerHTML = '<div class="cz-vb cz-vis-phase-content">' + visRefs(visSummary(rows, phase), "S") + visRefs(s1, "1") + visRefs(s2, "2") + visRefs(s3, "3") + "</div>";
+    var s3 = '<section class="cz-vis-step" id="plan-s3">' + vhead(vh(3, "Recommended Solutions", "設備推薦"), "") + visStep3M(res, phase.people) + (phase.n === 2 && res.totals[1] ? '<div class="cz-vwhy"><p class="cz-sub">Why Server → Cluster<small class="zhs">為什麼從 Server 走到 Cluster</small></p><p>' + phase.people.toLocaleString("en-US") + " people need " + res.totals[1].gpus + " GPUs; one server holds " + GPU_PER + ", so " + res.totals[1].machines + " servers join one pool behind LiteLLM. Same per-GPU logic as Phase 1, only more servers." + '<small class="zhs">' + phase.people.toLocaleString("en-US") + " 人需要 " + res.totals[1].gpus + " 張 GPU；一台最多 " + GPU_PER + " 張，所以 " + res.totals[1].machines + " 台組成一個資源池，由 LiteLLM 分流。每卡的算法和第一階段相同，只是台數變多。</small></p></div>" : "") + "</section>";
+    /* David 2026-12-08 「依據的意義跟 reference 差不多，合併即可」: the old Sources / Basis boxes now live inside each section's References block;
+       links already numbered are not repeated, links not cited go under Other sources, items without literature under Assumptions */
+    var VX = {
+      s1: { other: [["Ministry of Labor survey notes", "勞動部調查說明", "https://www.mol.gov.tw/1607/1632/1633/90814/post"]],
+        asm: [["Department shares still come from the U.S. reference [1]; the Ministry of Labor data [2] has not been recalculated yet. Its finest level is electronic component manufacturing (26), not semiconductor manufacturing (261) alone; the department mapping is ours.", "部門比例目前仍來自美國參考 [1]，勞動部資料 [2] 尚未重算；其最細行業為電子零組件製造業（26），非單獨半導體製造業（261）；部門對應為本頁建議映射。"],
+          ["The WDA survey [3] helps design the use cases only; it is not an AI usage rate or an at-once ratio.", "勞動力發展署調查 [3] 只輔助設計使用情境，不是員工 AI 使用率或同時使用比例。"],
+          ["Usage shares and " + VIS_AT_ONCE + "% at once: assumption, to be confirmed by the customer.", "使用比例與同時 " + VIS_AT_ONCE + "%：假設，待客戶確認。"],
+          ["Taiwan company data: to be added.", "台灣公司資料：待補。"],
+          ["Azure LLM inference traces: to be checked.", "Azure 推論紀錄相關論文：待核對。"]] },
+      s2: { other: [["LiteLLM research (routing and backup, as the page states it)", "LiteLLM 研究（分流與備援，頁面自述）", "litellm-report.html"]],
+        asm: [["Concurrent requests = people × " + VIS_AT_ONCE + "% at once.", "同時請求 = 人數 × 同時 " + VIS_AT_ONCE + "%。"],
+          ["Memory budget: our formula (weights + KV cache + runtime, 15% headroom once), shown in View Calculation.", "記憶體預算：本頁公式（權重＋KV＋執行開銷，15% 餘裕只算一次），見 View Calculation。"],
+          ["NP " + PLAN.cHi + " per GPU: not measured.", "每卡 NP " + PLAN.cHi + "：未實測。"],
+          ["Routing was measured on 2 PRO6000 GPUs and on AISO1 + PRO6000, not on this cluster.", "分流實測範圍：PRO6000 兩張卡與 AISO1＋PRO6000，非本機群。"]] },
+      s3: { other: [["Images: the source of each picture is in the card's ● details", "圖片：來源在各卡 ● 詳細裡", ""]],
+        asm: [["Prices: public list prices checked " + VPRICE_DAY + "; H200 has no public price.", "價格：" + VPRICE_DAY + " 查公開售價；H200 查無公開售價。"],
+          ["Benchmark: per-GPU limits for the 3 models not tested yet.", "效能驗證：3 個模型的每卡上限待測。"]] } };
+    el.innerHTML = '<div class="cz-vb cz-vis-phase-content">' + visRefs(visSummary(rows, phase), "S") + visRefs(s1, "1", VX.s1) + visRefs(s2, "2", VX.s2) + visRefs(s3, "3", VX.s3) + "</div>";
   }
   function renderWorkforce(data, toNP) {
     var tool = window.InputTokenSizing, ids = picked();
