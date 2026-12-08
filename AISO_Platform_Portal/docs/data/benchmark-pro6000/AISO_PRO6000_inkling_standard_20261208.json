@@ -158,7 +158,154 @@
      "aggregate_tps": 58.753,
      "normalized_tps": 11.751
     }
-   ]
+   ],
+   "rows_fixed": [
+    {
+     "model": "inkling_m",
+     "np": 1,
+     "input": 4096,
+     "output": 1024,
+     "status": "PASS",
+     "repeats": 3,
+     "ttft_s": 1.123,
+     "tpot_ms": 10.067,
+     "aggregate_tps": 89.892,
+     "normalized_tps": 89.892
+    },
+    {
+     "model": "inkling_m",
+     "np": 1,
+     "input": 8192,
+     "output": 1024,
+     "status": "PASS",
+     "repeats": 3,
+     "ttft_s": 2.817,
+     "tpot_ms": 11.1,
+     "aggregate_tps": 72.245,
+     "normalized_tps": 72.245
+    },
+    {
+     "model": "inkling_m",
+     "np": 1,
+     "input": 16384,
+     "output": 1024,
+     "status": "PASS",
+     "repeats": 3,
+     "ttft_s": 5.506,
+     "tpot_ms": 11.085,
+     "aggregate_tps": 60.904,
+     "normalized_tps": 60.904
+    },
+    {
+     "model": "inkling_m",
+     "np": 2,
+     "input": 4096,
+     "output": 1024,
+     "status": "PASS",
+     "repeats": 3,
+     "ttft_s": 2.713,
+     "tpot_ms": 12.993,
+     "aggregate_tps": 132.023,
+     "normalized_tps": 66.011
+    },
+    {
+     "model": "inkling_m",
+     "np": 2,
+     "input": 8192,
+     "output": 1024,
+     "status": "PASS",
+     "repeats": 3,
+     "ttft_s": 6.56,
+     "tpot_ms": 14.853,
+     "aggregate_tps": 96.156,
+     "normalized_tps": 48.078
+    },
+    {
+     "model": "inkling_m",
+     "np": 2,
+     "input": 16384,
+     "output": 1024,
+     "status": "PASS",
+     "repeats": 3,
+     "ttft_s": 12.685,
+     "tpot_ms": 16.811,
+     "aggregate_tps": 69.106,
+     "normalized_tps": 34.553
+    },
+    {
+     "model": "inkling_m",
+     "np": 4,
+     "input": 4096,
+     "output": 1024,
+     "status": "PASS",
+     "repeats": 3,
+     "ttft_s": 6.033,
+     "tpot_ms": 18.994,
+     "aggregate_tps": 164.819,
+     "normalized_tps": 41.205
+    },
+    {
+     "model": "inkling_m",
+     "np": 4,
+     "input": 8192,
+     "output": 1024,
+     "status": "PASS",
+     "repeats": 3,
+     "ttft_s": 14.79,
+     "tpot_ms": 25.506,
+     "aggregate_tps": 102.146,
+     "normalized_tps": 25.536
+    },
+    {
+     "model": "inkling_m",
+     "np": 4,
+     "input": 16384,
+     "output": 1024,
+     "status": "PASS",
+     "repeats": 3,
+     "ttft_s": 29.8,
+     "tpot_ms": 35.069,
+     "aggregate_tps": 62.93,
+     "normalized_tps": 15.732
+    },
+    {
+     "model": "inkling_m",
+     "np": 5,
+     "input": 4096,
+     "output": 1024,
+     "status": "PASS",
+     "repeats": 3,
+     "ttft_s": 8.227,
+     "tpot_ms": 25.885,
+     "aggregate_tps": 150.16,
+     "normalized_tps": 30.032
+    },
+    {
+     "model": "inkling_m",
+     "np": 5,
+     "input": 8192,
+     "output": 1024,
+     "status": "PASS",
+     "repeats": 3,
+     "ttft_s": 20.956,
+     "tpot_ms": 36.464,
+     "aggregate_tps": 89.281,
+     "normalized_tps": 17.856
+    },
+    {
+     "model": "inkling_m",
+     "np": 5,
+     "input": 16384,
+     "output": 1024,
+     "status": "PASS",
+     "repeats": 3,
+     "ttft_s": 42.289,
+     "tpot_ms": 52.388,
+     "aggregate_tps": 54.075,
+     "normalized_tps": 10.815
+    }
+   ],
+   "run_id_fixed": "standard_20261208_120858"
   },
   {
    "key": "gemma26_b12887",
@@ -310,7 +457,158 @@
      "aggregate_tps": 235.363,
      "normalized_tps": 47.073
     }
-   ]
+   ],
+   "rows_fixed": [
+    {
+     "model": "gemma26",
+     "np": 1,
+     "input": 4096,
+     "output": 1024,
+     "status": "PASS",
+     "repeats": 3,
+     "ttft_s": 0.536,
+     "tpot_ms": 4.83,
+     "aggregate_tps": 185.263,
+     "normalized_tps": 185.263
+    },
+    {
+     "model": "gemma26",
+     "np": 1,
+     "input": 8192,
+     "output": 1024,
+     "status": "PASS",
+     "repeats": 3,
+     "ttft_s": 0.821,
+     "tpot_ms": 5.016,
+     "aggregate_tps": 171.323,
+     "normalized_tps": 171.323
+    },
+    {
+     "model": "gemma26",
+     "np": 1,
+     "input": 16384,
+     "output": 1024,
+     "status": "PASS",
+     "repeats": 3,
+     "ttft_s": 1.519,
+     "tpot_ms": 5.171,
+     "aggregate_tps": 150.311,
+     "normalized_tps": 150.311
+    },
+    {
+     "model": "gemma26",
+     "np": 2,
+     "input": 4096,
+     "output": 1024,
+     "status": "PASS",
+     "repeats": 3,
+     "ttft_s": 0.845,
+     "tpot_ms": 6.496,
+     "aggregate_tps": 272.775,
+     "normalized_tps": 136.388
+    },
+    {
+     "model": "gemma26",
+     "np": 2,
+     "input": 8192,
+     "output": 1024,
+     "status": "PASS",
+     "repeats": 3,
+     "ttft_s": 1.336,
+     "tpot_ms": 6.872,
+     "aggregate_tps": 243.889,
+     "normalized_tps": 121.944
+    },
+    {
+     "model": "gemma26",
+     "np": 2,
+     "input": 16384,
+     "output": 1024,
+     "status": "PASS",
+     "repeats": 3,
+     "ttft_s": 2.525,
+     "tpot_ms": 7.617,
+     "aggregate_tps": 197.429,
+     "normalized_tps": 98.715
+    },
+    {
+     "model": "gemma26",
+     "np": 4,
+     "input": 4096,
+     "output": 1024,
+     "status": "PASS",
+     "repeats": 3,
+     "ttft_s": 1.373,
+     "tpot_ms": 9.245,
+     "aggregate_tps": 373.024,
+     "normalized_tps": 93.256
+    },
+    {
+     "model": "gemma26",
+     "np": 4,
+     "input": 8192,
+     "output": 1024,
+     "status": "PASS",
+     "repeats": 3,
+     "ttft_s": 2.321,
+     "tpot_ms": 10.182,
+     "aggregate_tps": 319.368,
+     "normalized_tps": 79.842
+    },
+    {
+     "model": "gemma26",
+     "np": 4,
+     "input": 16384,
+     "output": 1024,
+     "status": "PASS",
+     "repeats": 3,
+     "ttft_s": 4.734,
+     "tpot_ms": 12.402,
+     "aggregate_tps": 232.815,
+     "normalized_tps": 58.204
+    },
+    {
+     "model": "gemma26",
+     "np": 5,
+     "input": 4096,
+     "output": 1024,
+     "status": "PASS",
+     "repeats": 3,
+     "ttft_s": 1.722,
+     "tpot_ms": 10.689,
+     "aggregate_tps": 404.141,
+     "normalized_tps": 80.828
+    },
+    {
+     "model": "gemma26",
+     "np": 5,
+     "input": 8192,
+     "output": 1024,
+     "status": "PASS",
+     "repeats": 3,
+     "ttft_s": 2.854,
+     "tpot_ms": 11.975,
+     "aggregate_tps": 336.318,
+     "normalized_tps": 67.264
+    },
+    {
+     "model": "gemma26",
+     "np": 5,
+     "input": 16384,
+     "output": 1024,
+     "status": "PASS",
+     "repeats": 3,
+     "ttft_s": 5.807,
+     "tpot_ms": 14.835,
+     "aggregate_tps": 241.2,
+     "normalized_tps": 48.24
+    }
+   ],
+   "run_id_fixed": "standard_20261208_120143"
   }
- ]
+ ],
+ "text_modes": {
+  "chat": "real chat requests (default)",
+  "fixed": "fixed texts"
+ }
 }

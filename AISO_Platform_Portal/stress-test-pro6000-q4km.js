@@ -99,9 +99,10 @@
      (scripts/export_inkling_standard.py). It is a separate group: the Gemma 4 26B rows above were measured on b11561, these on b12887 (about 30% faster), so the two are never mixed. */
   let INK = null;
   const INKS = [["inkling_m", "Inkling 2 Mini", "#e0a283"], ["gemma26_b12887", "Gemma 4 26B · b12887", "#4fd1b0"]];
-  const irow = (k, np, i) => (((INK.groups || []).find(g => g.key === k) || {}).rows || []).find(r => r.np === np && r.input === i && Number.isFinite(r.aggregate_tps));
+  const irow = (k, np, i) => (((INK.groups || []).find(g => g.key === k) || {})[sel.itext === "fixed" ? "rows_fixed" : "rows"] || []).find(r => r.np === np && r.input === i && Number.isFinite(r.aggregate_tps));
   function inkStd() {
     if (VER !== "new" || !INK || !(INK.groups || []).length) return "";
+    if (sel.itext !== "fixed") sel.itext = "chat";
     const ins = [4096, 8192, 16384], npl = [1, 2, 4, 5], i = ins.includes(sel.input) ? sel.input : 4096;
     const rat = []; npl.forEach(np => ins.forEach(x => { const a = irow("inkling_m", np, x), b = irow("gemma26_b12887", np, x); if (a && b) rat.push(a.aggregate_tps / b.aggregate_tps); }));
     const lo = rat.length ? Math.min(...rat) : null, hi = rat.length ? Math.max(...rat) : null;
@@ -114,6 +115,7 @@
     const src = (INK.groups || []).map(g => `• ${esc(g.label)}: ${esc(g.gguf_source || "")}`).join("<br>");
     return `<div id="inkling">` + S("Inkling 2 Mini vs Gemma 4 26B", "Inkling 2 Mini 對照 Gemma 4 26B", concl
       + `<p class="kv-fine"><span class="in-tip" tabindex="0">Build b12887, not b11561 above 版本與上面不同<i><b>Why a separate group 為什麼獨立一組</b><br>Inkling needs llama.cpp b12887; the Gemma rows above were measured on b11561, and b12887 is about 30% faster. So Gemma 4 26B was measured again on b12887 and only that Gemma is compared with Inkling.<br>Inkling 需要 b12887；上面的 Gemma 是 b11561 測的，b12887 約快 30%，所以 Gemma 4 26B 在 b12887 上重測，只拿它和 Inkling 比。<br><br>${src}</i></span></p>`
+      + pick([["chat", "Real chat 真實對話"], ["fixed", "Fixed text 固定文字"]], "itext", 'Text <small class="zhs">文字</small>')
       + pick(ins.map(x => [x, "Input " + kn(x)]), "input", 'Input <small class="zhs">輸入</small>')
       + legend(INKS) + `<div>${charts}</div>`) + F("Values by scenario", `逐情境數值（${rows.length} 組）`, tab) + `</div>`;
   }
@@ -487,7 +489,7 @@
     const pro = e.target.closest(".pro-sw a[data-pro]"); if (pro && D && !(e.metaKey || e.ctrlKey || e.shiftKey)) { e.preventDefault(); view = pro.dataset.pro; top = VER; try { history.replaceState(null, "", "#" + view); } catch (err) { } render(); return; }
     const vb = e.target.closest("#qVer button"); if (vb && D) { top = vb.dataset.top; VER = top === "old" ? "old" : "new"; build(); render(); return; }
     const b = e.target.closest("#qView button"); if (b && D) { view = b.dataset.view; render(); return; }
-    const s = e.target.closest("[data-qsel]"); if (s && D) { sel[s.dataset.qsel] = ["model", "grp", "fk", "eng"].includes(s.dataset.qsel) ? s.dataset.v : Number(s.dataset.v); render(); }
+    const s = e.target.closest("[data-qsel]"); if (s && D) { sel[s.dataset.qsel] = ["model", "grp", "fk", "eng", "itext"].includes(s.dataset.qsel) ? s.dataset.v : Number(s.dataset.v); render(); }
   });
   fetch("data/AISO_PRO6000_draft_grid_qwen.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(j => { E4G = j; if (D) render(); }).catch(() => {});
   fetch("data/benchmark-pro6000/AISO_PRO6000_inkling_standard_20261208.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(j => { INK = j; if (D) render(); }).catch(() => {});
