@@ -485,6 +485,13 @@
     const r = SNAP && (SNAP.runs || []).find(x => x.page === "pro6000" && x.engine === "llama.cpp" && x.busy), job = r ? (r.job || r.variant) : null;
     if (job !== lastJob) { lastJob = job; if (view === "sum") render(); } }).catch(() => {});
 
+  /* David 2026-12-08: Benchmark Result > Optimize shows these six rows. ?embed=1 = only the rows (no header, cards, parameters), height sent to the parent page. */
+  if (/[?&]embed=1/.test(location.search)) {
+    document.head.insertAdjacentHTML("beforeend", "<style>.site-header,.v2-hero,.pro-sw,#qVer,#qView,#qWhat,#qParamsSec,#qLive,#qAiv,#stErr,.rp-alert,.ob-det,.ob-rows~*,#qBody>.kv-fine,footer,.update-bar{display:none!important}main.v2{padding:0!important;margin:0!important;max-width:none!important}body{background:transparent!important}</style>");
+    const tell = () => { try { parent.postMessage({ aisoEmbedH: Math.ceil((document.querySelector(".ob-rows") || document.body).getBoundingClientRect().bottom + window.scrollY) }, "*"); } catch (e) { } };
+    new MutationObserver(tell).observe(document.body, { childList: true, subtree: true, attributes: true }); window.addEventListener("load", tell); window.addEventListener("resize", tell); document.addEventListener("toggle", tell, true); setInterval(tell, 1000);
+    location.hash = "#ot";
+  }
   function build() {      // the tabs read keys like "baseline" / "kv_q8"; in the new version those point at the new-input runs (c_<key>)
     BYK = {};
     D.kv_types.forEach(t => { if (VER === "old" && !t.key.startsWith("c_")) BYK[t.key] = t; if (VER === "new" && t.key.startsWith("c_")) BYK[t.key.slice(2)] = t; });
