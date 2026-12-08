@@ -335,7 +335,7 @@
       if (t.length !== NEED) return;                      // a method still running or with fewer cases is not listed
       const c = catOf(k), v = mean(t); if (!best[c] || v > best[c].v) best[c] = { k, v };
     });
-    const B = [["wq", "Weight quantization", "權重量化"], ["draft", "Draft models", "草稿模型"], ["ng", "N-gram", "N-gram 推測解碼"], ["kv", "KV cache", "KV 快取"], ["eng", "Engine settings", "引擎設定"], ["combo", "Combine", "組合最佳調參"]];
+    const B = [["combo", "Combine", "組合最佳調參"], ["wq", "Weight quantization", "權重量化"], ["draft", "Draft models", "草稿模型"], ["ng", "N-gram", "N-gram 推測解碼"], ["kv", "KV cache", "KV 快取"], ["eng", "Engine settings", "引擎設定"]];
     const sg = v => `${v > 0.05 ? "+" : v < -0.05 ? "−" : ""}${Math.abs(v).toFixed(1)}%`;
     return `<div class="ob-grid">${B.map(([c, en, zh]) => { const b = best[c]; if (!b) return ""; const up = b.v >= 5, dn = b.v < 0;
       return `<div class="ob-b${c === "combo" ? " ob-c" : ""}"><p class="ob-n">${en}<small class="zhs">${zh}</small></p><p class="ob-v" style="color:${up ? "#6fdc9a" : dn ? "#e0a283" : "#d8c779"}">${sg(b.v)}</p><p class="ob-m">${esc(lab(b.k))}${dn ? `<small class="zhs">沒有變快</small>` : ""}</p></div>`; }).join("")}</div>`;
