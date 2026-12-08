@@ -74,7 +74,10 @@
         "</section>";
       $("lrTab" + s.n + "n").innerHTML = bi(t[0], t[1]);
     });
-    $("opLinks").innerHTML = P.links.map(function (l) { return '<a class="lm-rep" href="' + esc(l[0]) + '">' + bi(l[1], l[2]) + ' <span aria-hidden="true">→</span></a>'; }).join(" ") +
+    var U = P.tune;
+    var tune = U ? '<section class="e4-tune"><h2>' + bi(U.en, U.zh) + "</h2><p>" + bi(U.sum_en, U.sum_zh) + "</p><table><thead><tr>" + U.head.map(function (c) { return "<th>" + (c[0] === c[1] ? esc(c[0]) : bi(c[0], c[1])) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      U.rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + esc(c) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>" + reportFoot([U.foot_zh], []) + "</section>" : "";
+    $("opLinks").innerHTML = tune + P.links.map(function (l) { return '<a class="lm-rep" href="' + esc(l[0]) + '">' + bi(l[1], l[2]) + ' <span aria-hidden="true">→</span></a>'; }).join(" ") +
       '<p class="lm-fn" lang="en">' + esc(P.attribution_short) + '</p><details class="e4-lic"><summary>License<small class="zhs">授權全文</small></summary><p class="lm-fn" lang="en">' + esc(P.attribution) + "</p></details>";
     Array.prototype.forEach.call(document.querySelectorAll(".rs-tg"), function (b) { b.onclick = function () { var d = b.nextElementSibling; d.hidden = !d.hidden; }; });
     wrapEn();
