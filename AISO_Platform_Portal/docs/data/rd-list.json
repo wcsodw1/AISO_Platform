@@ -51,11 +51,11 @@
    "zh": "效能提升",
    "priority": "P0",
    "owner": "David",
-   "status": "progress",
-   "desc": "PRO6000 上 Gemma 4 的優化方法三部分完成：QAT + MTP + 批次 4096（把握度 0.3）每秒輸出 +79%；回答品質未量測",
+   "status": "done",
+   "desc": "PRO6000 上的 Gemma 4：QAT + MTP + 批次 4096（把握度 0.3）每秒輸出 +79%，100 題品質沒有下降（26B 91→90、31B 92→93）",
    "href": "optimize-report.html",
    "added": "2026-12-02",
-   "done": "2026-12-06",
+   "done": "2026-12-08",
    "parts": [
     {
      "en": "One method at a time",
@@ -76,14 +76,14 @@
    ],
    "stages": [
     "done",
-    "part",
-    "part",
+    "done",
+    "done",
     "done"
    ],
    "now": {
-    "kind": "run",
-    "zh": "下一步：回答品質測試進行中（PRO6000 GPU 2，100 題）",
-    "as_of": "2026-12-08 18:14"
+    "kind": "idle",
+    "zh": "四階段完成：建議採用這組設定",
+    "as_of": "2026-12-08 19:15"
    }
   },
   {
@@ -907,5 +907,5 @@
  ],
  "results": [],
  "weeks_from": "2026-11-09",
- "status_as_of": "2026-12-08 18:14"
+ "status_as_of": "2026-12-08 19:15"
 }

@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-08",
  "headline": {
   "en": "Stack the right methods · Faster answers",
   "zh": "疊對方法・回答更快",
   "items": [
    ["The problem: the big model writes one word per step, so answers come out slowly.", "問題：大模型一步只寫一個字，回答出得慢。"],
    ["The idea: keep the same GPU and model family, and stack three changes: a better 4-bit model file (QAT), a helper that guesses the next words (MTP), and bigger input chunks (batch).", "做法：同一張 GPU、同一個模型系列，疊三個改動：更好的 4-bit 模型檔（QAT）、猜下一批字的小幫手（MTP）、更大的輸入批次（batch）。"],
-   ["Conclusion: worth using. The best setting gives {best}% more words per second than the plain model, faster in all 8 cases (31% to 159%), with the first word 21% sooner on average. Answer quality is not measured yet.", "結論：值得用。最好的設定比原本的模型每秒多輸出 {best}% 的字，8 個情境全部變快（31% 到 159%），首字平均快 21%。回答品質還沒量測。"]
+   ["Conclusion: worth using. The best setting gives {best}% more words per second than the plain model, faster in all 8 cases (31% to 159%), with the first word 21% sooner on average. Answer quality holds: 26B 91 → 90, 31B 92 → 93 out of 100.", "結論：值得用。最好的設定比原本的模型每秒多輸出 {best}% 的字，8 個情境全部變快（31% 到 159%），首字平均快 21%。回答品質沒有下降：100 題裡 26B 91 → 90、31B 92 → 93。"]
   ]
  },
  "statuses": {"done": ["Done", "完成"], "partial": ["Running", "進行中"]},
@@ -27,5 +27,7 @@
    "label_en": "The benefit", "label_zh": "效益", "sum_en": "Use batch 4096 with helper sure-ness 0.3. All fine-tuning adds only {delta} points over QAT + MTP + Batch 2048: the settings are near their limit.", "sum_zh": "採用批次 4096、小幫手把握度 0.3。全部微調只比 QAT + MTP + Batch 2048 多 {delta} 個百分點：設定已接近極限。",
    "data_en": "Words per second against plain Q4_K_M", "data_zh": "每秒輸出的字相對原本 Q4_K_M"}
  ],
- "notes": ["Gemma 4 26B 與 31B、1 與 5 人、4K 與 16K 輸入、輸出 1,024 字、3 次取中位數", "回答品質沒有量測"]
+ "notes": ["Gemma 4 26B 與 31B、1 與 5 人、4K 與 16K 輸入、輸出 1,024 字、3 次取中位數", "品質：100 題以寫程式為主（HumanEval+ 50、MBPP+ 30、修 bug 12、長文件 8），每組跑 1 次、溫度 0、關閉思考；沒有測中文對話"],
+ "quality": {"en": "Answer quality: same 100 questions, plain → best setting", "zh": "回答品質：同樣 100 題，原本 → 最好設定",
+  "rows": [["HumanEval+ (50)", "寫函式", "48 → 47", "48 → 48"], ["MBPP+ (30)", "寫程式", "23 → 23", "25 → 25"], ["Bug fix (12)", "修 bug", "12 → 12", "11 → 12"], ["Long document (8)", "長文件問答", "8 → 8", "8 → 8"], ["Total (100)", "合計", "91 → 90", "92 → 93"]]}
 }
