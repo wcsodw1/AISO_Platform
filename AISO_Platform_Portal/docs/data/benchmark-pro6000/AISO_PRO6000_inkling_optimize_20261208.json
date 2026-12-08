@@ -5,59 +5,6 @@
  "text_mode": "chat (real chat requests)",
  "weights": "Q4_K_M",
  "kv": "f16",
- "cards": [
-  {
-   "key": "combo",
-   "en": "Combine",
-   "zh": "組合最佳調參",
-   "pct": 5.1,
-   "method": "Batch 2048 (only helpful method)",
-   "zh_method": "批次 2048（唯一有幫助）",
-   "cells": 12
-  },
-  {
-   "key": "wq",
-   "en": "Weight quantization",
-   "zh": "權重量化",
-   "pct": null,
-   "method": "No usable file",
-   "zh_method": "沒有可用檔案（無官方 QAT）"
-  },
-  {
-   "key": "draft",
-   "en": "Draft models",
-   "zh": "草稿模型",
-   "pct": null,
-   "method": "No usable file yet",
-   "zh_method": "尚無可用檔案（草稿檔待下載）"
-  },
-  {
-   "key": "ng",
-   "en": "N-gram",
-   "zh": "N-gram 推測解碼",
-   "pct": -2.8,
-   "method": "N-gram map-k",
-   "cells": 4,
-   "slow": true
-  },
-  {
-   "key": "kv",
-   "en": "KV cache",
-   "zh": "KV 快取",
-   "pct": -4.8,
-   "method": "KV q8_0",
-   "cells": 4,
-   "slow": true
-  },
-  {
-   "key": "eng",
-   "en": "Engine settings",
-   "zh": "引擎設定",
-   "pct": 5.1,
-   "method": "Batch 2048",
-   "cells": 12
-  }
- ],
  "batch_rows": [
   {
    "np": 1,
@@ -191,5 +138,95 @@
    "ttft_pct": 5.0,
    "tpot_pct": -3.4
   }
- ]
+ ],
+ "rows": [
+  {
+   "key": "combo",
+   "en": "Combine",
+   "zh": "組合最佳調參",
+   "chips": [
+    {
+     "label": "Batch 2048",
+     "pct": 3.0
+    }
+   ],
+   "pct": 3.0
+  },
+  {
+   "key": "wq",
+   "en": "Weight quantization",
+   "zh": "權重量化",
+   "chips": [],
+   "none_en": "No usable file (no official QAT)",
+   "none_zh": "沒有可用檔案（無官方 QAT）",
+   "pct": null
+  },
+  {
+   "key": "draft",
+   "en": "Draft models",
+   "zh": "草稿模型",
+   "chips": [],
+   "none_en": "No usable file yet (draft file awaits download)",
+   "none_zh": "尚無可用檔案（草稿檔待下載）",
+   "pct": null
+  },
+  {
+   "key": "ng",
+   "en": "N-gram",
+   "zh": "N-gram 推測解碼",
+   "chips": [
+    {
+     "label": "N-gram map-k",
+     "pct": -2.8
+    },
+    {
+     "label": "N-gram simple",
+     "pct": -2.9
+    },
+    {
+     "label": "N-gram mod",
+     "pct": -4.5
+    }
+   ],
+   "pct": -2.8
+  },
+  {
+   "key": "kv",
+   "en": "KV cache",
+   "zh": "KV 快取",
+   "chips": [
+    {
+     "label": "KV q8_0",
+     "pct": -4.8
+    },
+    {
+     "label": "KV q4_0",
+     "pct": -5.5
+    }
+   ],
+   "pct": -4.8
+  },
+  {
+   "key": "eng",
+   "en": "Engine settings",
+   "zh": "引擎設定",
+   "chips": [
+    {
+     "label": "Batch 2048",
+     "pct": 3.0
+    },
+    {
+     "label": "Batch 4096",
+     "pct": 1.7
+    },
+    {
+     "label": "Flash attention off",
+     "pct": -49.0
+    }
+   ],
+   "pct": 3.0
+  }
+ ],
+ "batch_full_mean_pct": 5.1,
+ "note": "Mean change in total TPS over 4 screened cells (NP1 / NP5 x 4K / 16K) against the Inkling Q4_K_M Standard baseline, same engine b12887, real chat input."
 }
