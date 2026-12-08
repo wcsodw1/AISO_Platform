@@ -776,3 +776,4 @@ body .site-header{background:#0b0c0f!important}
 .cz .cz-vreset small.zhs{margin-left:6px}
 .cz .cz-vreset:hover,.cz .cz-vreset:focus-visible{background:rgba(200,184,117,.26);box-shadow:0 0 14px rgba(200,184,117,.4)}
 .cz .cz-vreset:focus-visible{outline:3px solid #8ab4ff;outline-offset:2px}
+.cz details.cz-vrefs{margin:18px 0 0;padding:0;border:0}.cz details.cz-vrefs>.cz-vrefl,.cz details.cz-vrefs>.cz-vrefn{padding:0 2px}
