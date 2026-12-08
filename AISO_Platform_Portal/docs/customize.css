@@ -727,3 +727,4 @@ body .site-header{background:#0b0c0f!important}
 .cz .cz-vrefl li a{color:var(--mut)}
 .cz .cz-vrefl li.hit{animation:czRefHit 1.6s ease}
 @keyframes czRefHit{0%,40%{background:rgba(138,180,255,.18);border-left-color:var(--s3,#8ab4ff)}100%{background:transparent}}
+.cz .cz-vrefs{margin-top:18px;padding-top:12px;border-top:1px solid var(--ln)}

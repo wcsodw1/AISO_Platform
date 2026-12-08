@@ -829,7 +829,7 @@
   /* David 2026-12-07: known / expected as a small dot (filled = known, hollow = expected, to be tested); the meaning sits once in the
      summary header, each dot explains itself on hover or keyboard focus */
   /* David 2026-12-08 「不是這樣 是論文的reference」: paper-style references. A number in brackets next to a claim, hover / focus shows one
-     line about the source, click jumps to the References list at the end of the plan. Only sources opened and checked
+     line about the source, click jumps to the References at the end of that section. Only sources opened and checked
      (titles, authors and years as shown on each page; what a page does not show is written 待補). Numbers without a source get an
      Assumption tag instead, so it is clear at a glance what is backed and what is assumed. */
   var VREFS = [
@@ -867,10 +867,16 @@
   function vasm(en, zh) {
     return '<span class="cz-asm" tabindex="0" role="button" aria-label="Assumption, no reference: ' + en + '">Assumption<small class="zhs">假設（無文獻）</small><i>' + en + '<small class="zhs">' + zh + "</small></i></span>";
   }
-  function visRefs() {
-    return '<section class="cz-vis-step cz-vrefs" id="plan-refs"><h3 class="cz-vh"><i>R</i><span>References<small class="zhs">參考文獻</small></span></h3>' +
-      '<p class="cz-vnote">Only sources opened and checked; what a page does not show is marked 待補.<small class="zhs">只列已打開原頁核對的來源；頁面上查不到的寫「待補」。</small></p><ol class="cz-vrefl">' +
-      VREFS.map(function (r) { return '<li id="czRef' + r.n + '"><b>[' + r.n + "]</b> " + r.ref + ' <a href="' + r.url + '">' + r.url.replace(/^https?:\/\//, "").split("/")[0] + "</a></li>"; }).join("") + "</ol></section>";
+  /* David (2026-12-08): "位置通常都在那個大題的最下面" - each section ends with the references it cites; numbers stay page-wide */
+  function visRefs(html, key) {
+    var used = {}; html.replace(/data-ref="(\d+)"/g, function (m, n) { used[n] = 1; return m; });
+    var list = VREFS.filter(function (r) { return used[r.n]; });
+    if (!list.length) return html;
+    html = html.replace(/href="#czRef(\d+)"/g, 'href="#czRef' + key + '-$1"');
+    var box = '<div class="cz-vrefs"><p class="cz-sub">References<small class="zhs">參考文獻</small></p><ol class="cz-vrefl">' +
+      list.map(function (r) { return '<li id="czRef' + key + "-" + r.n + '"><b>[' + r.n + "]</b> " + r.ref + ' <a href="' + r.url + '">' + r.url.replace(/^https?:\/\//, "").split("/")[0] + "</a></li>"; }).join("") + "</ol></div>";
+    var i = html.lastIndexOf("</section>");
+    return html.slice(0, i) + box + html.slice(i);
   }
   function vdot(kind, en, zh) {
     var lab = kind === "k" ? "Known 已知" : "Estimate 預估";
@@ -1241,7 +1247,7 @@
       vsrcItem("H100 spec", "H100 規格", 'NVIDIA H100 page', "https://www.nvidia.com/en-us/data-center/h100/") +
       vsrcItem("H200 / B300 spec", "H200／B300 規格", 'NVIDIA HGX AI Factory reference architecture', NV_RA) +
       vsrcItem("Images", "圖片", 'Sources listed under each image<small class="zhs">來源標在每張圖下方</small>'))) + visStep3M(res, phase.people) + (phase.n === 2 && res.totals[1] ? '<div class="cz-vwhy"><p class="cz-sub">Why Server → Cluster<small class="zhs">為什麼從 Server 走到 Cluster</small></p><p>' + phase.people.toLocaleString("en-US") + " people need " + res.totals[1].gpus + " GPUs; one server holds " + GPU_PER + ", so " + res.totals[1].machines + " servers join one pool behind LiteLLM. Same per-GPU logic as Phase 1, only more servers." + '<small class="zhs">' + phase.people.toLocaleString("en-US") + " 人需要 " + res.totals[1].gpus + " 張 GPU；一台最多 " + GPU_PER + " 張，所以 " + res.totals[1].machines + " 台組成一個資源池，由 LiteLLM 分流。每卡的算法和第一階段相同，只是台數變多。</small></p></div>" : "") + "</section>";
-    el.innerHTML = '<div class="cz-vb cz-vis-phase-content">' + visSummary(rows, phase) + s1 + s2 + s3 + visRefs() + "</div>";
+    el.innerHTML = '<div class="cz-vb cz-vis-phase-content">' + visRefs(visSummary(rows, phase), "S") + visRefs(s1, "1") + visRefs(s2, "2") + visRefs(s3, "3") + "</div>";
   }
   function renderWorkforce(data, toNP) {
     var tool = window.InputTokenSizing, ids = picked();
@@ -1293,7 +1299,7 @@
   /* Summary cards jump to their section (David 2026-12-07); no hash change, so the phase router is not touched */
   function goPart(e) { var c = e.target.closest(".cz-vpart[data-go]"); if (!c || e.target.closest(".cz-dot")) return false; var t = document.getElementById(c.dataset.go); if (t) t.scrollIntoView({ block: "start" }); return true; }
   $("#czPlanT").addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".cz-vpart[data-go]")) { e.preventDefault(); goPart(e); } });
-  $("#czPlanT").addEventListener("click", function (e) { var cn = e.target.closest(".cz-cn"); if (cn) { e.preventDefault(); var li = document.getElementById("czRef" + cn.dataset.ref); if (li) { li.scrollIntoView({ block: "center" }); li.classList.remove("hit"); void li.offsetWidth; li.classList.add("hit"); } return; } if (goPart(e)) return; if (e.target.closest("#czVmixReset")) { try { localStorage.removeItem(VMIX); } catch (x) {} drawPlanTables(); } });
+  $("#czPlanT").addEventListener("click", function (e) { var cn = e.target.closest(".cz-cn"); if (cn) { e.preventDefault(); var li = document.getElementById(cn.getAttribute("href").slice(1)); if (li) { li.scrollIntoView({ block: "center" }); li.classList.remove("hit"); void li.offsetWidth; li.classList.add("hit"); } return; } if (goPart(e)) return; if (e.target.closest("#czVmixReset")) { try { localStorage.removeItem(VMIX); } catch (x) {} drawPlanTables(); } });
   window.addEventListener("aiso-workforce", function () { if (!$("#plan").hidden) drawPlanTables(); });
   $("#czPlanT").addEventListener("change", function (e) {
     if (e.target.classList.contains("cz-vmix")) { var o = {}; try { o = JSON.parse(localStorage.getItem(VMIX) || "{}") || {}; } catch (x) {} $$("#czPlanT .cz-vmix").forEach(function (i) { o[i.dataset.k] = Math.max(0, Number(i.value) || 0); }); try { localStorage.setItem(VMIX, JSON.stringify(o)); } catch (x) {} drawPlanTables(); return; }
