@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-08",
  "headline": {
   "en": "Faster answers · A little more memory",
   "zh": "回答比較快・顯存多用一點",
@@ -13,8 +13,8 @@
     "做法：Project Maya 為每個支援的模型寫專用引擎。"
    ],
    [
-    "What we saw: Maya wrote 25% to 53% more words per second than llama.cpp in all five cases, and used about 1.8 GiB more video memory. Does it hold for a model too big for the card?",
-    "我們看到的：五個情境 Maya 每秒輸出都比 llama.cpp 多 25% 到 53%，顯存多用約 1.8 GiB。換放不下顯卡的大模型還成立嗎？"
+    "Conclusion: faster on the same model file with no loss in quality. On real documents 10% to 28% more words per second; 93 of 100 questions right against 88. About 1.8 GiB more video memory.",
+    "結論：同一個模型檔更快、品質沒有下降。真實文件每秒多輸出 10% 到 28%；100 題答對 93，llama.cpp 88。顯存多用約 1.8 GiB。"
    ]
   ]
  },
@@ -187,13 +187,13 @@
    "mean_en": "Same model file and prompts; longer input and up to 4 users.",
    "mean_zh": "同模型檔同提示；加長輸入、最多 4 人。",
    "tone": "good",
-   "big": "+25~53%",
-   "big_en": "more words per second than llama.cpp",
-   "big_zh": "每秒輸出比 llama.cpp 多",
+   "big": "+10~28%",
+   "big_en": "more words per second on real documents",
+   "big_zh": "真實文件每秒輸出比 llama.cpp 多",
    "label_en": "Limits",
    "label_zh": "限制",
-   "sum_en": "Answer quality was not compared. The prompts ask for a long list of numbers so that every answer reaches 256 words; real documents were not tested.",
-   "sum_zh": "回答品質未比較。提示要求寫一長串數字，讓每個回答都寫滿 256 個 token；真實文件未測。",
+   "sum_en": "The earlier +25% to +53% came from a number-listing prompt; real documents gain less. Tested up to 4 users.",
+   "sum_zh": "之前的 +25% 到 +53% 是寫數字的提示；真實文件的差距較小。最多測到 4 人。",
    "tables": [
     {
      "cap": [
@@ -341,12 +341,12 @@
  "result": {
   "en": "Result",
   "zh": "結果",
-  "say_en": "Maya was faster in every case; video memory 21.9 against 20.1 GiB.",
-  "say_zh": "每個情境 Maya 都比較快；顯存 21.9 對 20.1 GiB。",
+  "say_en": "Maya was faster in every case, and its answers were no worse.",
+  "say_zh": "每個情境 Maya 都比較快，回答品質沒有比較差。",
   "table": {
    "cap": [
-    "Words per second (tokens/s), same card, same model file, same prompts, 3 runs each",
-    "每秒輸出（tokens/s）：同卡、同模型檔、同提示、各 3 次"
+    "Number-listing prompt (12/06): words per second",
+    "寫數字的提示（12/06）：每秒輸出"
    ],
    "head": [
     [
@@ -364,10 +364,6 @@
     [
      "Change",
      "差異"
-    ],
-    [
-     "First word (Maya / llama)",
-     "首字（Maya／llama）"
     ]
    ],
    "rows": [
@@ -387,10 +383,6 @@
      [
       "+41%",
       "+41%"
-     ],
-     [
-      "0.72 / 1.05 s",
-      "0.72 / 1.05 s"
      ]
     ],
     [
@@ -409,10 +401,6 @@
      [
       "+42%",
       "+42%"
-     ],
-     [
-      "1.24 / 1.84 s",
-      "1.24 / 1.84 s"
      ]
     ],
     [
@@ -431,10 +419,6 @@
      [
       "+53%",
       "+53%"
-     ],
-     [
-      "2.27 / 3.76 s",
-      "2.27 / 3.76 s"
      ]
     ],
     [
@@ -453,10 +437,6 @@
      [
       "+27%",
       "+27%"
-     ],
-     [
-      "1.09 / 1.92 s",
-      "1.09 / 1.92 s"
      ]
     ],
     [
@@ -475,14 +455,220 @@
      [
       "+25%",
       "+25%"
-     ],
-     [
-      "1.87 / 3.22 s",
-      "1.87 / 3.22 s"
      ]
     ]
    ]
-  }
+  },
+  "more": [
+   {
+    "cap": [
+     "Real documents: words per second",
+     "真實文件：每秒輸出"
+    ],
+    "head": [
+     [
+      "Case",
+      "情境"
+     ],
+     [
+      "Maya",
+      "Maya"
+     ],
+     [
+      "llama.cpp",
+      "llama.cpp"
+     ],
+     [
+      "Change",
+      "差異"
+     ]
+    ],
+    "rows": [
+     [
+      [
+       "1 user · 4K",
+       "1 人・4K"
+      ],
+      [
+       "90.8",
+       "90.8"
+      ],
+      [
+       "70.7",
+       "70.7"
+      ],
+      [
+       "+28%",
+       "+28%"
+      ]
+     ],
+     [
+      [
+       "1 user · 8K",
+       "1 人・8K"
+      ],
+      [
+       "69.5",
+       "69.5"
+      ],
+      [
+       "54.4",
+       "54.4"
+      ],
+      [
+       "+28%",
+       "+28%"
+      ]
+     ],
+     [
+      [
+       "1 user · 16K",
+       "1 人・16K"
+      ],
+      [
+       "51.3",
+       "51.3"
+      ],
+      [
+       "40.2",
+       "40.2"
+      ],
+      [
+       "+28%",
+       "+28%"
+      ]
+     ],
+     [
+      [
+       "2 users · 4K",
+       "2 人・4K"
+      ],
+      [
+       "109.7",
+       "109.7"
+      ],
+      [
+       "96.5",
+       "96.5"
+      ],
+      [
+       "+14%",
+       "+14%"
+      ]
+     ],
+     [
+      [
+       "4 users · 4K",
+       "4 人・4K"
+      ],
+      [
+       "126.9",
+       "126.9"
+      ],
+      [
+       "115.2",
+       "115.2"
+      ],
+      [
+       "+10%",
+       "+10%"
+      ]
+     ]
+    ]
+   },
+   {
+    "cap": [
+     "Answer quality, 100 questions",
+     "回答品質：100 題答對數"
+    ],
+    "head": [
+     [
+      "Test",
+      "題型"
+     ],
+     [
+      "Maya",
+      "Maya"
+     ],
+     [
+      "llama.cpp",
+      "llama.cpp"
+     ]
+    ],
+    "rows": [
+     [
+      [
+       "HumanEval+ (50)",
+       "寫函式"
+      ],
+      [
+       "48",
+       "48"
+      ],
+      [
+       "45",
+       "45"
+      ]
+     ],
+     [
+      [
+       "MBPP+ (30)",
+       "寫程式"
+      ],
+      [
+       "25",
+       "25"
+      ],
+      [
+       "23",
+       "23"
+      ]
+     ],
+     [
+      [
+       "Bug fix (12)",
+       "修 bug"
+      ],
+      [
+       "12",
+       "12"
+      ],
+      [
+       "12",
+       "12"
+      ]
+     ],
+     [
+      [
+       "Long document (8)",
+       "長文件"
+      ],
+      [
+       "8",
+       "8"
+      ],
+      [
+       "8",
+       "8"
+      ]
+     ],
+     [
+      [
+       "Total (100)",
+       "合計"
+      ],
+      [
+       "93",
+       "93"
+      ],
+      [
+       "88",
+       "88"
+      ]
+     ]
+    ]
+   }
+  ]
  },
  "links": [
   [
@@ -502,6 +688,8 @@
   ]
  ],
  "notes": [
-  "30／30 次成功；每個請求輸出 256 tokens，沒有用提示快取"
+  "速度：30／30 次成功，每個請求輸出 256 tokens，沒有用提示快取",
+  "品質：兩邊同一模型檔、思考強度都設 minimal，題目以寫程式為主、每組跑一次",
+  "16K 的真實文件在 Inkling 的分詞下約 16K tokens；Maya 引擎只支援特定模型"
  ]
 }

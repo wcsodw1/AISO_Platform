@@ -254,7 +254,7 @@
    "priority": "P1",
    "owner": "David",
    "status": "progress",
-   "desc": "地端大型模型推論引擎，提供管理介面與相容 API",
+   "desc": "同一模型檔比 llama.cpp 快（真實文件 +10~28%），100 題答對 93 對 88；顯存多 1.8 GiB",
    "added": "2026-11-13",
    "done": "2026-12-06",
    "days": 4,
@@ -282,14 +282,14 @@
     }
    ],
    "now": {
-    "kind": "run",
-    "zh": "下一步：回答品質 100 題跑中（PRO6000 GPU 3）",
-    "as_of": "2026-12-08 20:33"
+    "kind": "idle",
+    "zh": "下一步：tuning（記憶格式、同時人數）",
+    "as_of": "2026-12-08 21:58"
    },
    "stages": [
     "done",
-    "part",
-    "part",
+    "done",
+    "done",
     "part"
    ],
    "zh": "地端推論引擎"
@@ -302,7 +302,7 @@
    "priority": "P1",
    "owner": "David",
    "status": "progress",
-   "desc": "跨平台推論引擎，直接使用 GPU 核心執行模型，減少環境依賴",
+   "desc": "真實文件比 llama.cpp 快 19~125%，100 題答對 88 對 91；兩邊模型檔格式不同",
    "added": "2026-11-13",
    "done": "2026-12-06",
    "days": 5,
@@ -330,14 +330,14 @@
     }
    ],
    "now": {
-    "kind": "run",
-    "zh": "下一步：回答品質 100 題跑中（PRO6000 GPU 2）",
-    "as_of": "2026-12-08 20:33"
+    "kind": "idle",
+    "zh": "下一步：tuning（開啟草稿推測與提示快取）",
+    "as_of": "2026-12-08 21:58"
    },
    "stages": [
     "done",
-    "part",
-    "part",
+    "done",
+    "done",
     "part"
    ],
    "zh": "跨平台推論引擎"
@@ -907,5 +907,5 @@
  ],
  "results": [],
  "weeks_from": "2026-11-09",
- "status_as_of": "2026-12-08 20:33"
+ "status_as_of": "2026-12-08 21:58"
 }
