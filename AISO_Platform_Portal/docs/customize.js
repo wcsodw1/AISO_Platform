@@ -1159,7 +1159,7 @@
         '<span class="cz-rbar"><i style="width:' + Math.min(100, pct) + '%;background:' + (pct > 100 ? "#e77a7a" : p.color) + '"></i></span>' + pct + "% of " + C30 + est("NP " + C30 + " per GPU, an estimate", "以每卡 NP " + C30 + " 估算")];
     });
     /* failover */
-    var lines = [], ok = function (b) { return b === "spare" ? '<b class="cz-rok">OK with spare<small class="zhs">備援接手</small></b>' : b ? '<b class="cz-rok">OK<small class="zhs">撐得住</small></b>' : '<b class="cz-rno">Short<small class="zhs">不足</small></b>'; };
+    var lines = [];
     lines.push(["(a) A GPU is full or slow", "某張卡滿了或變慢", "LiteLLM sends new requests to the least-busy GPU of the same pool.", "LiteLLM 把新請求送到同池最空的卡。", null]);
     pools.forEach(function (p) {
       var left = p.per * p.gpus / (p.gpus - 1);
@@ -1174,21 +1174,24 @@
     } else {
       lines.push(["(c) A whole server fails", "整台機器故障", (servers - 1) + (servers - 1 === 1 ? " server" : " servers") + " × 8 × " + C30 + " = " + fmt(after) + " vs " + fmt(need) + (after < need ? ": short by " + fmt(need - after) + ", requests wait in a queue" : ""), "剩 " + (servers - 1) + " 台 × 8 × " + C30 + " = " + fmt(after) + "，需要 " + fmt(need) + (after < need ? "：不足 " + fmt(need - after) + "，請求會排隊變慢" : ""), after >= need]);
     }
-    var failRows = lines.map(function (l) { return [l[0] + '<small class="zhs">' + l[1] + "</small>", l[2] + (l[4] === null ? "" : est("Uses NP " + C30 + " per GPU", "以每卡 NP " + C30 + " 估算")) + '<small class="zhs">' + l[3] + "</small>", l[4] === null ? '<b class="cz-rok">Automatic<small class="zhs">自動</small></b>' : ok(l[4])]; });
-    /* evidence quoted from the LiteLLM research page */
-    var ev = '<ul class="cz-rev">' +
-      "<li>Two GPUs behind LiteLLM did up to 1.85× the work of one (8 at once); 1.79× with 32 users.<small class=\"zhs\">LiteLLM 後兩張卡最多 1.85 倍處理量（同時 8 個）；32 人時 1.79 倍。</small></li>" +
-      "<li>At 32 users the longest wait went from 13.5 s to 7.5 s.<small class=\"zhs\">32 人時最久等待從 13.5 秒降到 7.5 秒。</small></li>" +
-      "<li>One backend killed and restarted: 728 requests, 0 failed (3 retries).<small class=\"zhs\">關掉並重啟一個後端：728 個請求 0 失敗（重試 3 次）。</small></li>" +
-      "<li>A team at its limit was blocked; the other team never noticed.<small class=\"zhs\">用到上限的團隊被擋下，另一個團隊無感。</small></li></ul>" +
-      '<p class="cz-fine">Source: <a href="litellm-report.html">LiteLLM research</a>, as the page states it (data/litellm-phase2.json); measured on 2 PRO6000 GPUs and AISO1 + PRO6000, not on an 8-GPU cluster with 3 models, so this block is an estimate.<small class="zhs">來源：LiteLLM 研究，頁面自述；實測是在 PRO6000 兩張卡與 AISO1＋PRO6000，不是 8 卡機群加 3 個模型，所以本區為預估。</small></p>';
+    /* David 2026-12-08: failure and evidence are one sentence each; the full cases and numbers are one hover away */
+    var lefts = pools.map(function (p) { return p.per * p.gpus / (p.gpus - 1); }), gpuOk = lefts.every(function (x) { return x <= C30; });
+    var gpuEn = gpuOk ? "still covered" : spare ? "covered by the spare server" : "not covered", gpuZh = gpuOk ? "撐得住" : spare ? "由備援台接手" : "撐不住";
+    var srvEn = after >= need ? "still covered" : "short by " + fmt(need - after) + " requests" + (phase.n === 2 && full >= need ? " (add 1 spare server)" : ", they wait in a queue");
+    var srvZh = after >= need ? "撐得住" : "少 " + fmt(need - after) + " 個請求" + (phase.n === 2 && full >= need ? "（需加 1 台備援）" : "，需排隊");
+    var detail = function (title, body) { return '<span class="cz-tip" tabindex="0">' + title + "<i>" + body + "</i></span>"; };
+    var failOne = '<p class="cz-rlead">One GPU fails: ' + gpuEn + "; a whole server fails: " + srvEn + ". " +
+      detail("Details", lines.map(function (l) { return l[0] + ": " + l[2] + "<small>" + l[1] + "：" + l[3] + "</small>"; }).join("<br>")) + est("Uses NP " + C30 + " per GPU", "以每卡 NP " + C30 + " 估算") +
+      '<small class="zhs">壞一張卡' + gpuZh + "；整台故障" + srvZh + "。</small></p>";
+    var evOne = '<p class="cz-rlead">Tested with LiteLLM: two GPUs did up to 1.85× the work of one, and restarting a backend failed 0 of 728 requests. ' +
+      detail("Details", "32 users: 1.79× the work, longest wait 13.5 s → 7.5 s<br>A team at its limit was blocked; the other team never noticed<br>Measured on 2 PRO6000 GPUs and AISO1 + PRO6000, not on this cluster, so it is an estimate<small>32 人時 1.79 倍，最久等待 13.5 → 7.5 秒；超限團隊被擋、他隊無感；非本機群實測，屬預估。</small>") +
+      ' · <a href="litellm-report.html">Source</a>' + est("Not measured on this cluster", "非本機群實測，屬預估") + '<small class="zhs">LiteLLM 實測：兩張卡最多 1.85 倍處理量，重啟一個後端 728 個請求 0 失敗。</small></p>';
     return '<div class="cz-route cz-vroute" id="plan-routing"><p class="cz-sub">Routing<small class="zhs">分流</small></p>' +
       '<p class="cz-rlead">At peak, LiteLLM spreads ' + need.toLocaleString("en-US") + " requests over " + gpus + " GPUs in " + servers + " servers" + (spare ? " (+1 spare recommended)" : "") + "; a busy or failed GPU is skipped." + est("Not tested on this cluster", "尚未在此機群實測") + '<small class="zhs">尖峰時 LiteLLM 把 ' + need.toLocaleString("en-US") + " 個請求分到 " + servers + " 台、" + gpus + " 張卡" + (spare ? "（建議另加 1 台備援）" : "") + "；忙或故障的卡自動略過。</small></p>" +
       svg + '<p class="cz-sub">Peak load per GPU<small class="zhs">尖峰時每卡負載</small></p>' +
       tbl(['Pool<small class="zhs">模型池</small>', 'Requests<small class="zhs">請求</small>', 'GPUs<small class="zhs">張</small>', 'Per GPU<small class="zhs">每卡</small>', 'Of capacity<small class="zhs">佔容量</small>'], peakRows) +
-      '<p class="cz-sub">When something fails<small class="zhs">故障時自動轉移</small></p>' +
-      tbl(['Case<small class="zhs">情況</small>', 'Calculation<small class="zhs">算式</small>', 'Result<small class="zhs">結果</small>'], failRows) +
-      '<p class="cz-sub">Evidence<small class="zhs">依據</small></p>' + ev + "</div>";
+      '<p class="cz-sub">When something fails<small class="zhs">故障時自動轉移</small></p>' + failOne +
+      '<p class="cz-sub">Evidence<small class="zhs">依據</small></p>' + evOne + "</div>";
   }
   function drawPlanTables() {
     var el = $("#czPlanT"); if (!el) return;
