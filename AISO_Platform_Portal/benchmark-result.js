@@ -76,13 +76,15 @@
     /* David 2026-12-08: same category together, one row per category, categories as in the research sheet (歸屬). */
     const OPTM = Object.fromEntries(OPT.map(o => [o[0], o])), btn = k => { const [, en, zh] = OPTM[k]; return `<button type="button" role="tab" class="br-mode${k === mode ? " on" : ""}" aria-selected="${k === mode}" data-mode="${k}"><b>${en}</b><small>${zh}</small></button>`; };
     const subs = grp === "o" ? `<div class="br-cats" role="tablist" aria-label="Optimize">${CATS.map(([zh, en, ks]) => `<div class="br-cat"><p class="br-cn"><b>${zh}</b><small>${en}</small></p>${ks.length ? `<div class="br-modes">${ks.map(btn).join("")}</div>` : `<p class="br-none">${bi("No result yet", "尚無結果")}</p>`}</div>`).join("")}</div>` : "";
-    document.getElementById("brRoot").innerHTML = top + subs + (mode === "k" || mode === "g" || mode === "d" || mode === "e" ? "" : mode === "a" ? aidaptiv() : mode === "t" ? levels() : standard());
+    const emb = grp === "o" ? `<section class="br-emb"><p class="br-k">${bi("PRO6000 · Performance optimisation", "PRO6000 · 效能優化")} <a class="br-el" href="stress-test-pro6000-q4km.html#ot">${bi("Open full page", "開啟完整頁")} →</a></p><iframe class="br-ef" src="stress-test-pro6000-q4km.html?embed=1#ot" title="PRO6000 Optimize" loading="lazy" scrolling="no"></iframe></section>` : "";
+    document.getElementById("brRoot").innerHTML = top + emb + subs + (mode === "k" || mode === "g" || mode === "d" || mode === "e" ? "" : mode === "a" ? aidaptiv() : mode === "t" ? levels() : standard());
     document.getElementById("brModels").hidden = mode !== "k";
     document.getElementById("brGufo").hidden = mode !== "g";
     document.getElementById("brDynamo").hidden = mode !== "d";
     document.getElementById("brEagle").hidden = mode !== "e";
   }
   document.getElementById("brRoot").addEventListener("click", e => { const gb = e.target.closest(".br-grp"); if (gb) { mode = gb.dataset.grp === "s" ? "m" : lastOpt; history.replaceState(null, "", mode === "m" ? "#" + cur : mode === "t" ? "#tier" : mode === "k" ? "#models" : mode === "g" ? "#gufo" : mode === "e" ? "#eagle4" : mode === "d" ? "#dynamo" : "#aidaptiv"); render(); return; } const t = e.target.closest(".br-mode"); if (t) { mode = t.dataset.mode; lastOpt = mode; history.replaceState(null, "", mode === "a" ? "#aidaptiv" : mode === "t" ? "#tier" : mode === "k" ? "#models" : mode === "g" ? "#gufo" : mode === "e" ? "#eagle4" : mode === "d" ? "#dynamo" : "#" + cur); render(); return; } const b = e.target.closest(".br-m"); if (b) { cur = b.dataset.id; history.replaceState(null, "", "#" + cur); render(); } });
+  window.addEventListener("message", e => { if (e.data && e.data.aisoEmbedH) { const f = document.querySelector(".br-ef"); if (f) f.style.height = Math.min(4000, e.data.aisoEmbedH + 8) + "px"; } });
   render();
   fetch("data/test-status.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.machines) { TS = j.machines; render(); } }).catch(() => {});
   window.addEventListener("hashchange", () => location.reload());
