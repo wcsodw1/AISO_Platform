@@ -63,7 +63,7 @@
   }
   /* David 2026-12-08: two classes - A Standard (per machine, PRO6000 stays clickable) and B Optimize (every comparison, aiDAPTIV included) */
   const OPT = [["t", "Tool Comparison", "工具比較"], ["k", "Model comparison", "模型比較・能力與效率"], ["g", "gufo vs llama.cpp", "推論引擎比較・AISO1-Windows"], ["d", "Dynamo routing", "雙卡路由・PRO6000"], ["e", "EAGLE-4", "草稿加速・PRO6000"], ["a", "aiDAPTIV", "Without / Cold / Warm・PRO6000"]];
-  const CATS = [["模型驗測", "Model validation", ["k"]], ["推論引擎與加速", "Inference engines & acceleration", ["e", "g", "a"]], ["記憶體與 MoE 優化", "Memory & MoE optimisation", []], ["部署與服務管理", "Deployment & serving", ["d"]], ["其他", "Others", ["t"]]];
+  const CATS = [["模型驗測", "Model validation", ["k"]], ["推論引擎與加速", "Inference engines & acceleration", ["e", "g"]], ["記憶體與 MoE 優化", "Memory & MoE optimisation", []], ["部署與服務管理", "Deployment & serving", ["d"]], ["其他", "Others", ["t"]]];
   const GRP = [["s", "A", "Standard", "標準測試・依機台看結果"], ["o", "B", "Optimize", "優化測試・所有有變化的比較"]];
   let lastOpt = mode !== "m" ? mode : "t";
   const AIV = [["3.03", "Llama-3.3-70B · GPT-OSS-120B · vLLM", "stress-test-pro6000.html"], ["3.05", "GPT-OSS-20B · Gemma4-26B · vLLM", "stress-test-pro6000-305.html"]];
