@@ -1234,12 +1234,12 @@
         (gp ? '<em>' + gp.gpus + " GPUs ÷ " + GPU_PER + " per server, rounded up" + '<small class="zhs">' + gp.gpus + " 張 GPU ÷ " + GPU_PER + " 張／台，進位</small></em>" : "") + '</p></div>' +
       '<div class="cz-vhw"><p class="cz-vhwl">Recommended Hardware<small class="zhs">建議設備</small></p><p class="cz-vhwn">RTX PRO 6000 · ' + PRO.vram + ' GB / GPU · ' + GPU_PER + ' GPUs / server' + (gp ? " · " + gp.gpus + " GPUs" : "") + '<small class="zhs">每台 ' + GPU_PER + ' 張' + (gp ? "，共 " + gp.gpus + " 張" : "") + '</small></p>' +
       '<p class="cz-vhwg">Required GPUs and servers are calculated from the memory need and the inference speed.<small class="zhs">依據記憶體需求與推論效能，自動計算所需 GPU 數量及 Server 台數。</small></p></div>' +
-      visRouting(res, phase) +
-      '<details class="cz-vis-method" id="czVisMethod"' + (open ? " open" : "") + '><summary>View calculations<small class="zhs">查看計算過程</small></summary>' +
+      '<details class="cz-vis-method" id="czVisMethod"' + (open ? " open" : "") + '><summary class="cz-vcalc"><i class="cz-vcarr" aria-hidden="true">▶</i><span class="cz-vct"><span class="cz-vshow">View calculations<small class="zhs">查看計算過程</small></span><span class="cz-vhide">Hide<small class="zhs">收起</small></span><em>Memory per model and how each machine is counted<small class="zhs">記憶體明細與每台機器怎麼算</small></em></span><b class="cz-vcres">Total ' + f1(res.budget, 0) + ' GB<small class="zhs">Phase ' + phase.n + '</small></b></summary>' +
       memTotal + '<div class="cz-mbgrid">' + memBlocks.map(function (b) { return b.html; }).join("") + "</div>" +
       '<p class="cz-mbnote">Memory = (Model Weights + KV Cache + Runtime Overhead ' + RUNTIME + ' GB) × (1 + Capacity Headroom ' + HEAD + '%), per model; KV Cache = Σ over 4K / 8K / 64K of requests × KV per request. Requests are split over the input lengths by the department mix, then evenly over the 3 models.<small class="zhs">每個模型：（權重 + KV + 執行開銷 ' + RUNTIME + ' GB）×（1 + 預留容量 ' + HEAD + '%）；KV 依 4K／8K／64K 各自的請求數 × 每請求 KV 加總，不用單一平均長度。請求先依部門比例分到各輸入長度，再平均分給 3 個模型。</small></p>' +
       '<p class="cz-mbnote">Reserve counted once: the ' + HEAD + '% headroom is inside the budget; each GPU is then compared with its full ' + PRO.vram + ' GB (no second usable-% cut).<small class="zhs">預留容量只算一次：' + HEAD + '% 已含在預算裡，單卡直接以 ' + PRO.vram + ' GB 比較，不再另扣可用比例。</small></p>' +
       '</details>' +
+      visRouting(res, phase) +
       '<p class="cz-vbridge">Based on the memory need and the speed requirement above, we recommend the following equipment.<small class="zhs">依據上述記憶體需求及推論效能要求，推薦以下設備方案。</small></p></section>';
     var s3 = '<section class="cz-vis-step" id="plan-s3">' + vhead(vh(3, "Recommended Solutions", "設備推薦").replace("</small></span></h3>", '</small></span><em class="cz-vhnote">Price to be provided · not tested here<small class="zhs">價格待提供・本平台尚未實測</small></em></h3>'), vsrcBox("Basis", "依據",
       vsrcItem("Prices", "設備價格", 'To be provided<small class="zhs">待提供</small>') +

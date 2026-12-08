@@ -728,3 +728,31 @@ body .site-header{background:#0b0c0f!important}
 .cz .cz-vrefl li.hit{animation:czRefHit 1.6s ease}
 @keyframes czRefHit{0%,40%{background:rgba(138,180,255,.18);border-left-color:var(--s3,#8ab4ff)}100%{background:transparent}}
 .cz .cz-vrefs{margin-top:18px;padding-top:12px;border-top:1px solid var(--ln)}
+/* David 2026-12-08 「這邊有點太不明顯了！」: every fold row is one solid, full-width button */
+.cz .cz-vis-method{padding:0;border:0;margin:18px 0}
+.cz .cz-vis-method>summary{list-style:none;display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 16px;box-sizing:border-box;width:100%;
+  background:rgba(138,180,255,.12);border:2px solid #8ab4ff;color:var(--iv);font-size:19px;font-weight:700;cursor:pointer;transition:background .15s,box-shadow .15s}
+.cz .cz-vis-method>summary::-webkit-details-marker{display:none}
+.cz .cz-vis-method>summary:hover{background:rgba(138,180,255,.22);box-shadow:0 0 14px rgba(138,180,255,.45)}
+.cz .cz-vis-method>summary:focus-visible{outline:3px solid var(--gold,#c8b875);outline-offset:2px}
+.cz .cz-vis-method[open]>summary{margin-bottom:12px;background:rgba(138,180,255,.2)}
+.cz .cz-vis-method>div,.cz .cz-vis-method>p,.cz .cz-vis-method>.cz-mbsum{padding:0 2px}
+.cz .cz-vcarr{font-style:normal;font-size:20px;color:#8ab4ff;transition:transform .15s;flex:none}
+.cz .cz-vis-method[open] .cz-vcarr{transform:rotate(90deg)}
+.cz .cz-vct{flex:1;min-width:0}
+.cz .cz-vct small.zhs{margin-left:6px}
+.cz .cz-vct em{display:block;font-style:normal;font-weight:400;font-size:16px;color:var(--mut);margin-top:2px}
+.cz .cz-vct em small.zhs{display:inline;white-space:normal}
+.cz .cz-vhide{display:none}
+.cz .cz-vis-method[open] .cz-vhide{display:inline}.cz .cz-vis-method[open] .cz-vshow{display:none}
+.cz .cz-vcres{flex:none;font-size:20px;color:var(--gold,#c8b875);text-align:right}
+.cz .cz-vcres small.zhs{display:block;font-size:16px;color:var(--mut);font-weight:400}
+@media(max-width:600px){.cz .cz-vis-method>summary{flex-wrap:wrap}.cz .cz-vcres{width:100%;text-align:left;padding-left:34px}.cz .cz-vcres small.zhs{display:inline;margin-left:6px}}
+/* Sources / Basis chips: same solid look as the fold button (they open on hover / tap) */
+.cz .cz-vsrcb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;box-sizing:border-box;background:rgba(200,184,117,.14);border:2px solid var(--gold,#c8b875);color:var(--gold,#c8b875);font-size:18px;font-weight:700;cursor:pointer;transition:background .15s,box-shadow .15s}
+.cz .cz-vsrcb::before{content:"▶";font-size:15px;transition:transform .15s}
+.cz .cz-vsrc:hover .cz-vsrcb,.cz .cz-vsrc:focus-within .cz-vsrcb{background:rgba(200,184,117,.26);box-shadow:0 0 14px rgba(200,184,117,.4)}
+.cz .cz-vsrc:hover .cz-vsrcb::before,.cz .cz-vsrc:focus-within .cz-vsrcb::before{transform:rotate(90deg)}
+.cz .cz-vsrc:focus-visible{outline:3px solid #8ab4ff;outline-offset:2px}
+.cz .cz-vshow small.zhs,.cz .cz-vhide small.zhs{white-space:nowrap;display:inline-block}
+.cz .cz-vcarr,.cz .cz-vsrcb::before{display:inline-block;width:20px;text-align:center}
