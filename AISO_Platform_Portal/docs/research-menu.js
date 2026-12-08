@@ -25,7 +25,7 @@
     ask().catch(() => ({ to: "" })).then(v => { if (v.to && !sameRunPage(v)) jump(v); else { passing = true; a.click(); passing = false; } });
   }, true);
 })();
-/* Research nav dropdown: In progress 進行中 / Done 已完成, read from data/rd-list.json (same source as research.html). */
+/* Research nav dropdown: read from data/rd-list.json with the same state rule as research.html (In progress / Pending / To start / Done); items nobody started say Not started. */
 (function(){
  var nav=document.querySelector(".site-nav");if(!nav)return;
  var el=nav.querySelector("#researchLink")||nav.querySelector('a[href="research.html"]');if(!el||el.closest(".nav-menu"))return;
@@ -43,18 +43,21 @@
   /* David 2026-12-04: the menu is grouped by category (3 R&D lines + Others), the state is a small tag on each row */
   var doneOf=function(x){return done.filter(function(r){return r.task.toLowerCase().indexOf(x.task.toLowerCase())===0})[0]};
   var CATS=[["Inference & acceleration","推論引擎與加速","推論引擎與加速"],["Memory & MoE","記憶體與 MoE 優化","記憶體與 MoE 優化"],["Deployment & serving","部署與服務管理","部署與服務管理"],["Others","其他",null]];
-  var STATE={done:"Done 已完成",prog:"On process 進行中",wait:"Wait select 待選擇"};
-  var rows=(d.items||[]).map(function(x){var r=doneOf(x),st=r?"done":(x.status==="progress"?"prog":"wait");return {task:x.task,href:(r&&r.href)||x.href,cat:x.category,st:st}});
+  var STATE={run:["In progress 進行中","#f2b441"],pend:["Pending 待你決定","#e8935a"],queue:["To start 待啟動","#7fb0ff"],done:["Done 完成","#3ddc84"],todo:["Not started 未開始","#8b93a3"]};
+  var zone=function(x,r){if(r||x.status==="done")return "done";if(x.status!=="progress")return "todo";var k=x.now&&x.now.kind;return k==="run"?"run":(k==="decide"||k==="stuck")?"pend":"queue"};
+  var rows=(d.items||[]).map(function(x){var r=doneOf(x),st=zone(x,r);return {task:x.task,href:(r&&r.href)||x.href,cat:x.category,st:st}});
   /* finished results that have no row in the list (e.g. Ray Serve) are still shown, in their own category */
   var CATOF=function(r){return r.category||(r.task.indexOf("LiteLLM")===0||r.task.indexOf("Ray Serve")===0?"部署與服務管理":"")};
   done.forEach(function(r){if(!(d.items||[]).some(function(x){return r.task.toLowerCase().indexOf(x.task.toLowerCase())===0}))rows.push({task:r.task,href:r.href,cat:CATOF(r),st:"done"})});
-  var ORDER={done:0,prog:1,wait:2};
-  function item(x){return '<a role="menuitem" class="st-'+x.st+'" href="'+esc(x.href||"research.html#rdTodo")+'">'+esc(x.task)+'<small>'+esc(STATE[x.st])+'</small></a>'}
+  var ORDER={run:0,pend:1,queue:2,done:3,todo:4};
+  function item(x){return '<a role="menuitem" class="st-'+x.st+'" style="--st:'+STATE[x.st][1]+'" href="'+esc(x.href||"research.html")+'">'+esc(x.task)+'<small>'+esc(STATE[x.st][0])+'</small></a>'}
   function grp(en,zh,list){list=list.slice().sort(function(a,b){return ORDER[a.st]-ORDER[b.st]});return '<div class="nd-g" tabindex="0" role="menuitem" aria-haspopup="true"><span class="nd-gt">'+en+'<small>'+zh+'</small></span><span class="nd-n">'+list.length+'</span><span class="nd-arrow" aria-hidden="true"></span><div class="nd-fly" role="menu">'+(list.length?list.map(item).join(""):'<p class="nd-none">None right now · 目前沒有</p>')+'</div></div>'}
   var named=CATS.filter(function(c){return c[2]}).map(function(c){return c[2]});
   dd.innerHTML=all+CATS.map(function(c){return grp(c[0],c[1],rows.filter(function(x){return c[2]?x.cat===c[2]:named.indexOf(x.cat)<0}))}).join("");
   /* open to the right; flip to the left when there is no room */
-  dd.querySelectorAll(".nd-g").forEach(function(g){var f=g.querySelector(".nd-fly"),chk=function(){g.classList.remove("flip");var r=g.getBoundingClientRect();if(r.right+f.offsetWidth>innerWidth-8)g.classList.add("flip")};g.addEventListener("mouseenter",chk);g.addEventListener("focus",chk)});
+  dd.querySelectorAll(".nd-g").forEach(function(g){var f=g.querySelector(".nd-fly"),chk=function(){g.classList.remove("flip");f.style.top=f.style.maxHeight="";if(matchMedia("(max-width:700px)").matches)return;var r=g.getBoundingClientRect();if(r.right+f.offsetWidth>innerWidth-8)g.classList.add("flip");
+   /* keep the whole list on screen: slide it up, and scroll inside when it is longer than the window */
+   f.style.maxHeight=(innerHeight-16)+"px";var h=f.offsetHeight,top=Math.min(-8,innerHeight-8-r.top-h);f.style.top=Math.max(8-r.top,top)+"px"};g.addEventListener("mouseenter",chk);g.addEventListener("focus",chk)});
  }).catch(function(){});
 })();
 
