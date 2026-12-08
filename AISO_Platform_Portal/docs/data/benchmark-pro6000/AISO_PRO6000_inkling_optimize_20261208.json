@@ -1,0 +1,195 @@
+{
+ "model": "Inkling 2 Mini",
+ "build": "llama.cpp b12887",
+ "gpu": "PRO6000 GPU 3",
+ "text_mode": "chat (real chat requests)",
+ "weights": "Q4_K_M",
+ "kv": "f16",
+ "cards": [
+  {
+   "key": "combo",
+   "en": "Combine",
+   "zh": "組合最佳調參",
+   "pct": 5.1,
+   "method": "Batch 2048 (only helpful method)",
+   "zh_method": "批次 2048（唯一有幫助）",
+   "cells": 12
+  },
+  {
+   "key": "wq",
+   "en": "Weight quantization",
+   "zh": "權重量化",
+   "pct": null,
+   "method": "No usable file",
+   "zh_method": "沒有可用檔案（無官方 QAT）"
+  },
+  {
+   "key": "draft",
+   "en": "Draft models",
+   "zh": "草稿模型",
+   "pct": null,
+   "method": "No usable file yet",
+   "zh_method": "尚無可用檔案（草稿檔待下載）"
+  },
+  {
+   "key": "ng",
+   "en": "N-gram",
+   "zh": "N-gram 推測解碼",
+   "pct": -2.8,
+   "method": "N-gram map-k",
+   "cells": 4,
+   "slow": true
+  },
+  {
+   "key": "kv",
+   "en": "KV cache",
+   "zh": "KV 快取",
+   "pct": -4.8,
+   "method": "KV q8_0",
+   "cells": 4,
+   "slow": true
+  },
+  {
+   "key": "eng",
+   "en": "Engine settings",
+   "zh": "引擎設定",
+   "pct": 5.1,
+   "method": "Batch 2048",
+   "cells": 12
+  }
+ ],
+ "batch_rows": [
+  {
+   "np": 1,
+   "input": 4096,
+   "ttft_s": 1.3526,
+   "tpot_ms": 10.823,
+   "aggregate_tps": 82.647,
+   "normalized_tps": 82.647,
+   "tps_pct": 5.1,
+   "ttft_pct": -8.5,
+   "tpot_pct": -4.5
+  },
+  {
+   "np": 1,
+   "input": 8192,
+   "ttft_s": 2.9322,
+   "tpot_ms": 11.017,
+   "aggregate_tps": 72.238,
+   "normalized_tps": 72.238,
+   "tps_pct": 6.3,
+   "ttft_pct": -9.1,
+   "tpot_pct": -4.6
+  },
+  {
+   "np": 1,
+   "input": 16384,
+   "ttft_s": 4.9073,
+   "tpot_ms": 11.143,
+   "aggregate_tps": 62.242,
+   "normalized_tps": 62.242,
+   "tps_pct": 5.0,
+   "ttft_pct": -11.4,
+   "tpot_pct": -3.1
+  },
+  {
+   "np": 2,
+   "input": 4096,
+   "ttft_s": 3.4737,
+   "tpot_ms": 13.133,
+   "aggregate_tps": 123.268,
+   "normalized_tps": 61.634,
+   "tps_pct": 7.7,
+   "ttft_pct": -5.6,
+   "tpot_pct": -7.8
+  },
+  {
+   "np": 2,
+   "input": 8192,
+   "ttft_s": 7.4341,
+   "tpot_ms": 14.266,
+   "aggregate_tps": 95.937,
+   "normalized_tps": 47.968,
+   "tps_pct": 7.0,
+   "ttft_pct": 4.1,
+   "tpot_pct": -9.4
+  },
+  {
+   "np": 2,
+   "input": 16384,
+   "ttft_s": 12.5631,
+   "tpot_ms": 16.158,
+   "aggregate_tps": 72.924,
+   "normalized_tps": 36.462,
+   "tps_pct": 7.5,
+   "ttft_pct": 1.7,
+   "tpot_pct": -9.8
+  },
+  {
+   "np": 4,
+   "input": 4096,
+   "ttft_s": 7.7728,
+   "tpot_ms": 19.645,
+   "aggregate_tps": 151.835,
+   "normalized_tps": 37.959,
+   "tps_pct": 7.7,
+   "ttft_pct": 8.3,
+   "tpot_pct": -10.9
+  },
+  {
+   "np": 4,
+   "input": 8192,
+   "ttft_s": 18.0385,
+   "tpot_ms": 24.792,
+   "aggregate_tps": 98.683,
+   "normalized_tps": 24.671,
+   "tps_pct": 6.7,
+   "ttft_pct": 10.0,
+   "tpot_pct": -12.0
+  },
+  {
+   "np": 4,
+   "input": 16384,
+   "ttft_s": 30.153,
+   "tpot_ms": 33.151,
+   "aggregate_tps": 65.926,
+   "normalized_tps": 16.482,
+   "tps_pct": 6.0,
+   "ttft_pct": 4.4,
+   "tpot_pct": -10.1
+  },
+  {
+   "np": 5,
+   "input": 4096,
+   "ttft_s": 9.6448,
+   "tpot_ms": 24.045,
+   "aggregate_tps": 155.794,
+   "normalized_tps": 31.159,
+   "tps_pct": 0.3,
+   "ttft_pct": 14.9,
+   "tpot_pct": -2.8
+  },
+  {
+   "np": 5,
+   "input": 8192,
+   "ttft_s": 21.8725,
+   "tpot_ms": 33.365,
+   "aggregate_tps": 95.07,
+   "normalized_tps": 19.014,
+   "tps_pct": 1.1,
+   "ttft_pct": 9.8,
+   "tpot_pct": -3.6
+  },
+  {
+   "np": 5,
+   "input": 16384,
+   "ttft_s": 40.9278,
+   "tpot_ms": 46.209,
+   "aggregate_tps": 59.302,
+   "normalized_tps": 11.86,
+   "tps_pct": 0.9,
+   "ttft_pct": 5.0,
+   "tpot_pct": -3.4
+  }
+ ]
+}
