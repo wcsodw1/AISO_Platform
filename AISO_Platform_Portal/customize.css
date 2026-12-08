@@ -756,3 +756,15 @@ body .site-header{background:#0b0c0f!important}
 .cz .cz-vsrc:focus-visible{outline:3px solid #8ab4ff;outline-offset:2px}
 .cz .cz-vshow small.zhs,.cz .cz-vhide small.zhs{white-space:nowrap;display:inline-block}
 .cz .cz-vcarr,.cz .cz-vsrcb::before{display:inline-block;width:20px;text-align:center}
+.cz .cz-vrefn{margin:10px 0 0;font-size:16px;color:var(--mut)}.cz .cz-vrefn small.zhs{display:block;white-space:normal;margin:2px 0 0}
+/* reference prices on the machine cards (2026-12-08) */
+.cz .cz-vprice{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:6px 0 0;font-size:16px;color:var(--mut)}
+.cz .cz-vprice>span small.zhs{margin-left:4px}
+.cz .cz-vprice b{font-size:18px;color:var(--iv);text-align:right}
+.cz .cz-vprice b>small.zhs{display:block;font-size:16px;color:var(--mut);font-weight:400}
+.cz .cz-vprice.tot b{color:var(--gold,#c8b875)}
+.cz .cz-vpnote{margin:14px 0 0;font-size:16px;color:var(--mut)}
+.cz .cz-vpnote small.zhs{display:block;white-space:normal;margin-top:2px}
+.cz .cz-vlp{display:block;font-style:normal;color:var(--gold,#c8b875)}
+.cz .cz-vprice>span{flex:none}.cz .cz-vprice>span small.zhs{display:block;margin:0;white-space:nowrap}.cz .cz-vprice b{white-space:nowrap}.cz .cz-vprice b>small.zhs{white-space:nowrap}
+.cz .cz-vprice b{white-space:normal;min-width:0}.cz .cz-vprice b>small.zhs{white-space:normal}
