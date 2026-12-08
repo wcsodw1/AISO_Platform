@@ -9,7 +9,7 @@
    "zh": "KV 快取重用",
    "priority": "P1",
    "owner": "David",
-   "status": "done",
+   "status": "progress",
    "desc": "Part 1 Smoke、Part 2 LMCache v.s aiDAPTIV（GPT-OSS-20B 96/96）、Part 3 CacheBlend（Gemma 4 26B）已收尾：原樣重送快 2.8 倍，換順序重用不到",
    "href": "lmcache-report.html",
    "added": "2026-10-29",
@@ -31,7 +31,18 @@
      "state": "done",
      "why": "12/06 用 Gemma 4 26B 試完收尾：能跑、答案對、原樣重送首字 0.37→0.13 秒；換順序第一次重用 0%，目前不能用"
     }
-   ]
+   ],
+   "stages": [
+    "done",
+    "part",
+    "part",
+    "part"
+   ],
+   "now": {
+    "kind": "idle",
+    "zh": "下一步：同一引擎開／關快取的完整對照（多人、品質）；一張 GPU",
+    "as_of": "2026-12-08 14:07"
+   }
   },
   {
    "category": "推論引擎與加速",
@@ -40,7 +51,7 @@
    "zh": "效能提升",
    "priority": "P0",
    "owner": "David",
-   "status": "done",
+   "status": "progress",
    "desc": "PRO6000 上 Gemma 4 的優化方法三部分完成：QAT + MTP + 批次 4096（把握度 0.3）每秒輸出 +79%；回答品質未量測",
    "href": "optimize-report.html",
    "added": "2026-12-02",
@@ -62,7 +73,18 @@
      "state": "done",
      "why": "10 組微調設定、80 格量完；最好為批次 4096、把握度 0.3"
     }
-   ]
+   ],
+   "stages": [
+    "done",
+    "part",
+    "part",
+    "done"
+   ],
+   "now": {
+    "kind": "idle",
+    "zh": "下一步：最好設定的回答品質測試（對照原模型）；一張 GPU，不用下載",
+    "as_of": "2026-12-08 14:07"
+   }
   },
   {
    "category": "模型驗測",
@@ -84,7 +106,7 @@
    "task": "SGLang",
    "priority": "P1",
    "owner": "David",
-   "status": "done",
+   "status": "progress",
    "desc": "透過快取重用、批次處理等方式，提升大模型推論效能",
    "added": "2026-11-13",
    "done": "2026-12-06",
@@ -114,7 +136,18 @@
      "why": "合計輸出差 6% 以內，首字較晚；沒有比 vLLM 快。不可與 llama.cpp 基準比",
      "session": "TPI-Benchmark"
     }
-   ]
+   ],
+   "stages": [
+    "done",
+    "part",
+    "done",
+    "part"
+   ],
+   "now": {
+    "kind": "idle",
+    "zh": "下一步：回答品質＋調參後再比 vLLM；一張 GPU",
+    "as_of": "2026-12-08 14:07"
+   }
   },
   {
    "category": "推論引擎與加速",
@@ -122,7 +155,7 @@
    "task": "EAGLE-4",
    "priority": "P1",
    "owner": "David",
-   "status": "done",
+   "status": "progress",
    "href": "eagle4-report.html",
    "desc": "草稿模型預測多個 Token，再由主模型驗證，加速文字生成",
    "added": "2026-11-13",
@@ -152,7 +185,18 @@
      "session": "TPI-Benchmark",
      "why": "回答品質 100 題：不用草稿 91、EAGLE-4 93，沒變差；長輸入（1、2 人到 16K）快 2.6–3.4 倍。同模型比草稿：EAGLE-4 四種情境贏三種，5 人 16K 是 MTP 較快"
     }
-   ]
+   ],
+   "stages": [
+    "done",
+    "done",
+    "done",
+    "part"
+   ],
+   "now": {
+    "kind": "idle",
+    "zh": "下一步：tuning（草稿長度、同時請求上限）；一張 GPU，不用下載",
+    "as_of": "2026-12-08 14:07"
+   }
   },
   {
    "category": "推論引擎與加速",
@@ -161,7 +205,7 @@
    "href": "benchmark-result.html#gufo",
    "zh": "AISO1-Windows 測試",
    "owner": "David",
-   "status": "done",
+   "status": "progress",
    "desc": "AISO1-Windows 上 gufo 對 llama.cpp（flash attention 開）：每秒輸出多 29%–128%；草稿模型不能判定",
    "added": "2026-12-04",
    "done": "2026-12-06",
@@ -186,7 +230,18 @@
      "session": "TPI AISO1 Win/Ubu",
      "why": "矩陣與對照跑完並上頁；有草稿組幾乎沒猜中（6/18412），16K 全部失敗"
     }
-   ]
+   ],
+   "stages": [
+    "done",
+    "part",
+    "part",
+    "wait"
+   ],
+   "now": {
+    "kind": "idle",
+    "zh": "下一步：查草稿猜不中與 16K 失敗、量品質；AISO1-Windows；還沒有研究頁",
+    "as_of": "2026-12-08 14:07"
+   }
   },
   {
    "category": "推論引擎與加速",
@@ -195,7 +250,7 @@
    "href": "maya-report.html",
    "priority": "P1",
    "owner": "David",
-   "status": "done",
+   "status": "progress",
    "desc": "地端大型模型推論引擎，提供管理介面與相容 API",
    "added": "2026-11-13",
    "done": "2026-12-06",
@@ -225,9 +280,15 @@
    ],
    "now": {
     "kind": "idle",
-    "zh": "正式對照完成：比 llama.cpp 快 25–53%",
-    "as_of": "2026-12-06 10:47"
-   }
+    "zh": "下一步：真實文件與回答品質、更多人數；一張 GPU",
+    "as_of": "2026-12-08 14:07"
+   },
+   "stages": [
+    "done",
+    "part",
+    "part",
+    "part"
+   ]
   },
   {
    "category": "推論引擎與加速",
@@ -236,7 +297,7 @@
    "href": "tensorfold-report.html",
    "priority": "P1",
    "owner": "David",
-   "status": "done",
+   "status": "progress",
    "desc": "跨平台推論引擎，直接使用 GPU 核心執行模型，減少環境依賴",
    "added": "2026-11-13",
    "done": "2026-12-06",
@@ -266,9 +327,15 @@
    ],
    "now": {
     "kind": "idle",
-    "zh": "正式對照完成：比 llama.cpp 快 9–90%（量化格式不同，品質未比）",
-    "as_of": "2026-12-06 09:50"
-   }
+    "zh": "下一步：真實文件與回答品質（量化格式不同）；一張 GPU",
+    "as_of": "2026-12-08 14:07"
+   },
+   "stages": [
+    "done",
+    "part",
+    "part",
+    "part"
+   ]
   },
   {
    "category": "推論引擎與加速",
@@ -306,9 +373,15 @@
    ],
    "now": {
     "kind": "idle",
-    "zh": "等下載同意：Gemma 4 26B EXL3 4.10bpw 16.9 GB（4-bit，不是 Q4_K_M 格式）＋對照 UD-Q4_K_M 16.9 GB",
-    "as_of": "2026-12-08 13:48"
-   }
+    "zh": "下一步：基本測試（裝起來、跑第一個數字）；要先下載並用一張 GPU",
+    "as_of": "2026-12-08 14:07"
+   },
+   "stages": [
+    "wait",
+    "wait",
+    "wait",
+    "wait"
+   ]
   },
   {
    "category": "記憶體與 MoE 優化",
@@ -790,5 +863,5 @@
   }
  ],
  "weeks_from": "2026-11-09",
- "status_as_of": "2026-12-08 13:48"
+ "status_as_of": "2026-12-08 14:07"
 }
