@@ -133,14 +133,18 @@
     const L = MODS().map(m => [m[0], m[1], m[2]]);
     const base = (BYK[SK] || {}).rows || [], ok = (BYK[SK].results ? Object.values(BYK[SK].results).reduce((s, r) => s + r.pass, 0) : base.length);
     const fail = Object.values(BYK[SK].results || {}).reduce((s, r) => s + r.fail, 0);
-    const best = MODS().map(m => [m[1], Math.max(...base.filter(r => r.model === m[0]).map(r => r.aggregate_tps))]).sort((a, b) => b[1] - a[1]);
+    const best = MODS().map(m => [m[1], Math.max(...base.filter(r => r.model === m[0]).map(r => r.aggregate_tps))]);
+    const inkOn = VER === "new" && SK === "baseline_full" && INK && inkRows("inkling_m").length;
+    if (inkOn) best.push([INKS[0][1], Math.max(...inkRows("inkling_m").map(r => r.aggregate_tps))]);
+    best.sort((a, b) => b[1] - a[1]);
+    const inkCases = inkOn ? inkRows("inkling_m").reduce((s, r) => s + (r.repeats || 3), 0) : 0, nMod = MODS().length + (inkOn ? 1 : 0);
     const withInk = VER === "new" && SK === "baseline_full" && INK && inkRows("inkling_m").length;
     const L3 = withInk ? L.concat([INKS[0]]) : L;
     const charts = BV.blocks(Object.entries(M).map(([k, def]) => ({ k, def, groups: groups(), width: width(), context: `${kn(sel.input)} in · 1024 out`, rowHead: "NP",
       series: L3.map(t => ({ key: t[0], label: t[1], sum: t[1], color: t[2] })), get: (key, g) => { const r = key === "inkling_m" ? inkCell(g.np, sel.input) : row(SK, key, g.np, sel.input); return r && Number.isFinite(r[k]) ? r : null; }, baseline: null, message: "" })));
     const inkTab = withInk ? inkRows("inkling_m").map(r => ({ model: "inkling_m", np: r.np, input: r.input, ttft_s: r.ttft_s, tpot_ms: r.tpot_ms, normalized_tps: r.normalized_tps, aggregate_tps: r.aggregate_tps })) : [];
     const tab = `<p class="v2-hint">← 左右滑動 →</p><div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead><tr><th>Model<small>模型</small></th><th>NP</th><th>Input</th><th>TTFT s</th><th>TPOT ms</th><th>TPS (Norm.)</th><th>TPS (Agg.)</th></tr></thead><tbody>${base.concat(inkTab).map(r => `<tr><td>${esc(r.model === "inkling_m" ? INKS[0][1] : mname(r.model))}</td><td>${r.np}</td><td>${kn(r.input)}</td><td>${num(r.ttft_s, 2)}</td><td>${num(r.tpot_ms, 1)}</td><td>${num(r.normalized_tps, 2)}</td><td><b>${num(r.aggregate_tps, 1)}</b></td></tr>`).join("")}</tbody></table></div>`;
-    return fallNote + S("Conclusion", "結論", `<p class="kv-big">${ok} / ${ok + fail} cases passed on all ${MODS().length} models<small>${MODS().length} 個模型 ${ok} / ${ok + fail} 個條件全數通過</small></p>
+    return fallNote + S("Conclusion", "結論", `<p class="kv-big">${ok + inkCases} / ${ok + fail + inkCases} cases passed on all ${nMod} models<small>${nMod} 個模型 ${ok + inkCases} / ${ok + fail + inkCases} 個條件全數通過</small></p>
       <ul class="kv-list">${best.map(b => `<li>${esc(b[0])}<span class="kv-d">peak ${num(b[1], 0)} tok/s<small class="zhs">最高合計吞吐</small></span></li>`).join("")}</ul>`)
       + S("Select conditions", "選擇條件", pick(inputs().map(i => [i, "Input " + kn(i)]), "input", 'Input <small class="zhs">輸入</small>') + `<p class="kv-fine">NP ${nps().join(" / ")} are on the x axis of the charts.<small class="zhs">NP 在圖的橫軸。</small></p>`)
       + S("TTFT · TPOT · TPS", "四項指標", legend(L3) + `<div>${charts}</div>`) + F("Values by scenario", `逐情境數值（${base.length + inkTab.length} 組）`, tab);
@@ -477,7 +481,13 @@
     });
   }
   /* Key parameters always at the top, on every tab (David 2026-12-01) */
-  function keyParams() { $("qParams").innerHTML = params(); }
+  function keyParams() {
+    $("qParams").innerHTML = params();
+    const w = $("qWhat"); if (!w) return;
+    const ms = MODS().map(m => m[1]); if (VER === "new" && INK && inkRows("inkling_m").length) ms.push(INKS[0][1]);
+    w.hidden = view === "ot" || VER !== "new";
+    w.innerHTML = `<b>What we test<small class="zhs">測什麼</small></b> ${esc(ms.join(" · "))} · llama.cpp · Q4_K_M · NP ${nps().join(" / ")} · Input ${inputs().map(kn).join(" / ")}<small class="zhs">每個模型在不同並發與輸入長度下，測首字延遲、每字延遲與吞吐</small>`;
+  }
   function render() {
     if (top === "sum") view = "sum"; else if (view === "sum") view = "std";
     $("qVer").innerHTML = verNav();
