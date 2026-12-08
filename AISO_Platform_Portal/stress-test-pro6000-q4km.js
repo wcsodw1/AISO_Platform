@@ -107,6 +107,16 @@
   function inkNote() {
     return `<p class="kv-fine"><span class="in-tip" tabindex="0">Inkling uses a newer engine version 引擎版本不同<i><b>Why 為什麼</b><br>Inkling only runs on a newer llama.cpp (b12887). The two Gemma lines use the older one (b11561), which is about 30% slower. On the same newer engine, Inkling is 0.25x to 0.46x of Gemma 4 26B in total speed.<br>Inkling 只能用較新的 llama.cpp（b12887）。兩條 Gemma 用舊版（b11561），舊版約慢 30%。同樣用新版時，Inkling 的總速度是 Gemma 4 26B 的 0.25 到 0.46 倍。</i></span></p>`;
   }
+  let INKO = null;
+  function inkOpt() {
+    if (VER !== "new" || !INKO) return "";
+    const sg = v => `${v > 0.05 ? "+" : v < -0.05 ? "−" : ""}${Math.abs(v).toFixed(1)}%`;
+    const cards = INKO.cards.map(c => { const has = Number.isFinite(c.pct), up = has && c.pct >= 5, dn = has && c.pct < 0, col = has ? (up ? "#6fdc9a" : dn ? "#e0a283" : "#d8c779") : "#98a0ad", first = c.key === "combo";
+      return `<div style="border:1px solid ${first ? "var(--gold,#d8c779)" : "rgba(255,255,255,.14)"};background:${first ? "rgba(200,184,117,.10)" : "rgba(255,255,255,.03)"};padding:14px 18px"><p style="margin:0;font-size:18px;font-weight:700">${esc(c.en)}<small class="zhs" style="font-size:16px;font-weight:400;margin-left:8px">${esc(c.zh)}</small></p><p style="margin:6px 0;font-size:${has ? "40px" : "28px"};font-weight:700;color:${col}">${has ? sg(c.pct) : "—"}</p><p style="margin:0;font-size:16px;color:var(--muted,#98a0ad)">${esc(c.method)}${dn ? `<small class="zhs" style="margin-left:8px">沒有變快</small>` : ""}${has ? "" : `<small class="zhs" style="margin-left:8px">${esc(c.zh_method || "")}</small>`}</p></div>`; }).join("");
+    const rows = INKO.batch_rows.map(r => `<tr><td>${r.np}</td><td>${kn(r.input)}</td><td>${num(r.ttft_s, 2)}</td><td>${num(r.tpot_ms, 1)}</td><td><b>${num(r.aggregate_tps, 1)}</b></td><td>${sg(r.tps_pct)}</td><td>${sg(r.ttft_pct)}</td><td>${sg(r.tpot_pct)}</td></tr>`).join("");
+    const tab = `<p class="v2-hint">← 左右滑動 →</p><div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead><tr><th>NP</th><th>Input</th><th>TTFT s</th><th>TPOT ms</th><th>TPS (Agg.)</th><th>TPS vs base</th><th>TTFT vs base</th><th>TPOT vs base</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    return `<div id="inkopt">` + S("Inkling 2 Mini · Optimize", "Inkling 2 Mini 優化", `<p class="kv-fine">Change in total speed against Inkling Q4_K_M Standard, same engine (llama.cpp b12887), real chat input. Only the most helpful method per category is kept.<small class="zhs">相對 Inkling Q4_K_M 基準的總速度變化，同一個引擎版本、真實對話輸入。每一類只留最有幫助的方法。</small></p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px">${cards}</div>`) + F("Batch 2048 · all 12 cells", "Batch 2048 全 12 格", tab) + `</div>`;
+  }
   function inkStd() {
     if (VER !== "new" || !INK || !(INK.groups || []).length) return "";
     if (sel.itext !== "fixed") sel.itext = "chat";
@@ -527,7 +537,7 @@
     const ob = document.querySelector('#qView button[data-view="ot"]'); if (ob) ob.innerHTML = VER === "new" ? "Optimize<small>優化測試 · 所有有變化的方法</small>" : "Optimize · Other methods<small>優化測試 · 其他方法</small>";
     keyParams();
     $("qParamsSec").hidden = view === "ot";   // the Optimize view has its own click-to-open parameters under the choices
-    $("qBody").innerHTML = view === "chat" ? chat() : view === "flow" ? flow() : view === "sum" ? summary() :view === "ot" ? (VER === "new" ? `<p class="kv-fine"><a href="optimize-report.html" style="color:var(--gold,#d8c779);font-weight:700">Research summary<small class="zhs">研究摘要</small> →</a></p>` + topBlocks() + `<details class="ob-det" id="optDet"${optOpen ? " open" : ""}><summary>Details<small class="zhs">明細：好壞清單與選擇條件</small><em>Click to open<small class="zhs">點開</small></em></summary>` + summary() + other() + `</details>` : other()) : view === "kv" || view === "wt" ? kv() : std();
+    $("qBody").innerHTML = view === "chat" ? chat() : view === "flow" ? flow() : view === "sum" ? summary() :view === "ot" ? (VER === "new" ? `<p class="kv-fine"><a href="optimize-report.html" style="color:var(--gold,#d8c779);font-weight:700">Research summary<small class="zhs">研究摘要</small> →</a></p>` + topBlocks() + inkOpt() + `<details class="ob-det" id="optDet"${optOpen ? " open" : ""}><summary>Details<small class="zhs">明細：好壞清單與選擇條件</small><em>Click to open<small class="zhs">點開</small></em></summary>` + summary() + other() + `</details>` : other()) : view === "kv" || view === "wt" ? kv() : std();
     wrapEn();
     document.querySelectorAll(".pro-sw a[data-pro]").forEach(a => { const on = view !== "sum" && (a.dataset.pro === "std") === (view === "std"); a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     document.querySelectorAll("#qView button").forEach(b => { const on = b.dataset.view === view; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
@@ -546,6 +556,7 @@
     const s = e.target.closest("[data-qsel]"); if (s && D) { sel[s.dataset.qsel] = ["model", "grp", "fk", "eng", "itext"].includes(s.dataset.qsel) ? s.dataset.v : Number(s.dataset.v); render(); }
   });
   fetch("data/AISO_PRO6000_draft_grid_qwen.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(j => { E4G = j; if (D) render(); }).catch(() => {});
+  fetch("data/benchmark-pro6000/AISO_PRO6000_inkling_optimize_20261208.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(j => { INKO = j; if (D) render(); }).catch(() => {});
   fetch("data/benchmark-pro6000/AISO_PRO6000_inkling_standard_20261208.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(j => { INK = j; if (D) render(); }).catch(() => {});
   fetch("data/AISO_PRO6000_engines.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : Promise.reject())).then(d => { EN = d; if (D && view === "ot" && sel.grp === "engines") render(); }).catch(() => { });
   fetch("data/benchmark-pro6000/AISO_PRO6000_llamacpp_Q4KM_20261123.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : Promise.reject())).then(d => {
