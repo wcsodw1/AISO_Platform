@@ -11,7 +11,7 @@
   const all = V.flatMap(v => v.models.map(m => ({ ...m, vendor: v.name })));
   const first = (all.find(m => m.id === (location.hash || "").slice(1)) || all.find(m => m.result) || all[0]).id;
   let TS = {};
-  let cur = first, mode = location.hash === "#tier" ? "t" : location.hash === "#models" ? "k" : /^#gufo(Smoke)?$/.test(location.hash) ? "g" : /^#dynamo$/.test(location.hash) ? "d" : /^#eagle4$/.test(location.hash) ? "e" : "m";
+  let cur = first, mode = location.hash === "#tier" ? "t" : location.hash === "#models" ? "k" : /^#gufo(Smoke)?$/.test(location.hash) ? "g" : /^#dynamo$/.test(location.hash) ? "d" : /^#eagle4$/.test(location.hash) ? "e" : /^#aidaptiv$/.test(location.hash) ? "a" : "m";
   const img = (m, cls) => PHOTO[m.id] ? `<img class="${cls}" src="${A}${PHOTO[m.id]}" alt="${esc(m.n)}" loading="lazy">` : `<span class="${cls} br-noimg" aria-hidden="true"></span>`;
   const STW = { wait: ["Waiting", "待測"], run: ["Running", "測試中"], done: ["Done", "完成"] };
   function status(id, full) {
@@ -43,16 +43,25 @@
       return `<div class="br-lc${ok ? "" : " off"}"><h3>${bi(en, zh)}</h3><div class="br-chips">${chips}</div>${go}</div>`;
     }).join("")}</div></section>`;
   }
-  const MODES = [["m", "Single Tool", "單一工具"], ["t", "Tool Comparison", "工具比較"], ["k", "Model comparison", "模型比較・能力與效率"], ["g", "gufo vs llama.cpp", "推論引擎比較・AISO1-Windows"], ["d", "Dynamo routing", "雙卡路由・PRO6000"], ["e", "EAGLE-4", "草稿加速・PRO6000"]];
+  /* David 2026-12-08: two classes - A Standard (per machine, PRO6000 stays clickable) and B Optimize (every comparison, aiDAPTIV included) */
+  const OPT = [["t", "Tool Comparison", "工具比較"], ["k", "Model comparison", "模型比較・能力與效率"], ["g", "gufo vs llama.cpp", "推論引擎比較・AISO1-Windows"], ["d", "Dynamo routing", "雙卡路由・PRO6000"], ["e", "EAGLE-4", "草稿加速・PRO6000"], ["a", "aiDAPTIV", "Without / Cold / Warm・PRO6000"]];
+  const GRP = [["s", "A", "Standard", "標準測試・依機台看結果"], ["o", "B", "Optimize", "優化測試・所有有變化的比較"]];
+  let lastOpt = mode !== "m" ? mode : "t";
+  const AIV = [["3.03", "Llama-3.3-70B · GPT-OSS-120B · vLLM", "stress-test-pro6000.html"], ["3.05", "GPT-OSS-20B · Gemma4-26B · vLLM", "stress-test-pro6000-305.html"]];
+  function aidaptiv() {
+    return `<section class="br-aiv"><p class="br-k">${bi("aiDAPTIV · Without / Cold / Warm", "aiDAPTIV・無／冷／熱快取")}</p><div class="br-aivs">${AIV.map(([v, d, h]) => `<a class="br-go br-aivc" href="${h}"><b>${v}</b><small>${esc(d)}</small><span>${bi("Open result", "開啟結果")} →</span></a>`).join("")}</div></section>`;
+  }
   function render() {
-    const tabs = `<div class="br-modes" role="tablist" aria-label="View">${MODES.map(([k, en, zh]) => `<button type="button" role="tab" class="br-mode${k === mode ? " on" : ""}" aria-selected="${k === mode}" data-mode="${k}"><b>${en}</b><small>${zh}</small></button>`).join("")}</div>`;
-    document.getElementById("brRoot").innerHTML = tabs + (mode === "k" || mode === "g" || mode === "d" || mode === "e" ? "" : mode === "t" ? levels() : `<nav class="br-side" aria-label="Machines">${side()}</nav><section class="br-pane">${pane()}</section>`);
+    const grp = mode === "m" ? "s" : "o";
+    const top = `<div class="br-groups" role="tablist" aria-label="Class">${GRP.map(([k, n, en, zh]) => `<button type="button" role="tab" class="br-grp${k === grp ? " on" : ""}" aria-selected="${k === grp}" data-grp="${k}"><i>${n}</i><b>${en}</b><small>${zh}</small></button>`).join("")}</div>`;
+    const subs = grp === "o" ? `<div class="br-modes" role="tablist" aria-label="Optimize">${OPT.map(([k, en, zh]) => `<button type="button" role="tab" class="br-mode${k === mode ? " on" : ""}" aria-selected="${k === mode}" data-mode="${k}"><b>${en}</b><small>${zh}</small></button>`).join("")}</div>` : "";
+    document.getElementById("brRoot").innerHTML = top + subs + (mode === "k" || mode === "g" || mode === "d" || mode === "e" ? "" : mode === "a" ? aidaptiv() : mode === "t" ? levels() : `<nav class="br-side" aria-label="Machines">${side()}</nav><section class="br-pane">${pane()}</section>`);
     document.getElementById("brModels").hidden = mode !== "k";
     document.getElementById("brGufo").hidden = mode !== "g";
     document.getElementById("brDynamo").hidden = mode !== "d";
     document.getElementById("brEagle").hidden = mode !== "e";
   }
-  document.getElementById("brRoot").addEventListener("click", e => { const t = e.target.closest(".br-mode"); if (t) { mode = t.dataset.mode; history.replaceState(null, "", mode === "t" ? "#tier" : mode === "k" ? "#models" : mode === "g" ? "#gufo" : mode === "e" ? "#eagle4" : mode === "d" ? "#dynamo" : "#" + cur); render(); return; } const b = e.target.closest(".br-m"); if (b) { cur = b.dataset.id; history.replaceState(null, "", "#" + cur); render(); } });
+  document.getElementById("brRoot").addEventListener("click", e => { const gb = e.target.closest(".br-grp"); if (gb) { mode = gb.dataset.grp === "s" ? "m" : lastOpt; history.replaceState(null, "", mode === "m" ? "#" + cur : mode === "t" ? "#tier" : mode === "k" ? "#models" : mode === "g" ? "#gufo" : mode === "e" ? "#eagle4" : mode === "d" ? "#dynamo" : "#aidaptiv"); render(); return; } const t = e.target.closest(".br-mode"); if (t) { mode = t.dataset.mode; lastOpt = mode; history.replaceState(null, "", mode === "a" ? "#aidaptiv" : mode === "t" ? "#tier" : mode === "k" ? "#models" : mode === "g" ? "#gufo" : mode === "e" ? "#eagle4" : mode === "d" ? "#dynamo" : "#" + cur); render(); return; } const b = e.target.closest(".br-m"); if (b) { cur = b.dataset.id; history.replaceState(null, "", "#" + cur); render(); } });
   render();
   fetch("data/test-status.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.machines) { TS = j.machines; render(); } }).catch(() => {});
   window.addEventListener("hashchange", () => location.reload());
