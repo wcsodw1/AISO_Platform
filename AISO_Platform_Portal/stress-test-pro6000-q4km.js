@@ -88,7 +88,7 @@
   /* Visual input boxes (David 2026-12-02: 「用可視化的框框秀出文字」): one card per length with the real text. */
   /* Inputs (David 2026-12-04: 「不用全部露出來」「滑鼠點擊再秀即可」): one closed row per length; a click on the row shows the text, a second click hides it; Full text link kept. No hover. */
   const inputCards = () => VER !== "new" ? "" : `<p class="on-sec" style="margin:18px 0 8px"><b>Input Token Detail<small class="zhs">輸入 Token 明細</small></b><span>Four fixed texts, each from its own chapter, same in every request<small class="zhs">四份固定文字，各用不同章節，每個請求都一樣</small></span></p><div class="in-list">${[1024, 4096, 8192, 16384].map(i => { const f = FIXED_IN[i]; return f ? `<details class="in-row"><summary><b>${f[4]}</b><span>${esc(f[0])}</span><small title="text + chat template 文字 + 模板">${f[1].toLocaleString("en-US")} + 35 = ${i.toLocaleString("en-US")} tokens</small><a class="in-full" href="input-view.html?f=${f[2]}" target="_blank" rel="noopener">Full text<small class="zhs">全文</small></a><em><i class="shw">Click to show<small class="zhs">點擊顯示</small></i><i class="hid">Click to hide<small class="zhs">點擊收起</small></i></em></summary><pre class="in-box">${esc(f[3])}…</pre></details>` : ""; }).join("")}</div><p class="kv-fine">Results so far were measured with the earlier 15-passage input; fixed-input runs are not made yet.<small class="zhs">目前結果用先前的 15 段內容測的，固定輸入尚未重測。</small></p>`;
-  const params = () => `<dl class="st-params"><div><dt>Machine <small class="zhs">機器</small></dt><dd>RTX PRO 6000 Blackwell · 96 GB</dd></div><div><dt>Framework <small class="zhs">框架</small></dt><dd>llama.cpp CUDA<small>Version: Gemma 4 26B / 31B · b11561<br>Version: Inkling 2 Mini · b12887<br>版本號（llama.cpp 官方 release）</small></dd></div>
+  const params = () => `<dl class="st-params"><div><dt>Machine <small class="zhs">機器</small></dt><dd>RTX PRO 6000 Blackwell · 96 GB</dd></div><div><dt>Models <small class="zhs">模型</small></dt><dd>${view === "std" && VER === "new" ? "Gemma 4 26B · Gemma 4 31B · Inkling 2 Mini" + (LAD ? " · Qwen3.6-35B-A3B · Qwen3.8-27B (ladder 階梯)" : "") : MODS().map(m => m[1]).join(" · ")}</dd></div><div><dt>Framework <small class="zhs">框架</small></dt><dd>llama.cpp CUDA<small>Version: Gemma 4 26B / 31B · b11561<br>Version: Inkling 2 Mini · b12887<br>版本號（llama.cpp 官方 release）</small></dd></div>
     <div><dt>Weights <small class="zhs">權重</small></dt><dd>${view === "wt" ? "see below" : "Q4_K_M"}<small>GGUF from bartowski (baseline measured so far) · unsloth from 2026-12-02 · 目前基準用 bartowski，12/02 起改用 unsloth，兩者不直接比較</small></dd></div><div><dt>KV cache type <small class="zhs">KV 型別</small></dt><dd>${view === "kv" ? "f16 (baseline) / q8_0 / q4_0" : "f16"}</dd></div>${view === "wt" ? '<div><dt>Weights <small class="zhs">權重（變數）</small></dt><dd>Q4_K_M (baseline) / QAT (Gemma) / Q4_K_M + MTP draft / QAT + MTP draft (Gemma) / DFlash draft (Laguna)</dd></div>' : ""}
     <div><dt>NP <small class="zhs">並發</small></dt><dd>${nps().join(" / ")}</dd></div><div><dt>Input <small class="zhs">輸入</small></dt><dd>${inputs().map(i => `<span class="in-tip" tabindex="0">${kn(i)}<i>${inTip(i)}</i></span>`).join(" / ")}</dd></div>
     <div><dt>Output <small class="zhs">輸出</small></dt><dd>1024 tokens</dd></div><div><dt>Repeat <small class="zhs">重複</small></dt><dd>3 runs, median</dd></div>
@@ -139,6 +139,23 @@
       + legend(INKS) + `<div>${charts}</div>`) + F("Values by scenario", `逐情境數值（${rows.length} 組）`, tab) + `</div>`;
   }
 
+  /* David 2026-12-08 「standard」: the single-card capacity ladder (Customize runs) sits in the Standard view, right after the Conclusion. Values and status come from the data file. */
+  let LAD = null;
+  function ladder() {
+    if (!LAD) return "";
+    const LM = [["gemma26", "Gemma 4 26B"], ["qwen36", "Qwen3.6-35B-A3B"], ["qwen38", "Qwen3.8-27B"]], NPS = [10, 20, 30, 50, 100], INS = [4096, 8192, 16384];
+    const rows = (LAD.kv_types && LAD.kv_types[0] ? LAD.kv_types[0].rows : []);
+    const nt = `<small class="zhs">未測</small>`;
+    const cell = (m, np, i) => {
+      const r = rows.find(x => x.model === m && x.np === np && x.input === i), k = `${i / 1024}K`;
+      if (!r) return `<span class="ld-c off"><i>${k}</i>Not tested${nt}</span>`;
+      if (r.status === "PASS") { const v = r.normalized_tps; return `<span class="ld-c ${v >= 20 ? "ok" : "no"}" title="ctx ${r.ctx_total} · batch ${r.batch} · load ${r.load_s}s · TTFT ${r.ttft_s}s · TPOT ${r.tpot_ms}ms"><i>${k}</i><b>${v.toFixed(1)}</b></span>`; }
+      if (r.status === "SKIPPED") return `<span class="ld-c off" title="${esc(r.note || "")}"><i>${k}</i>Skipped<small class="zhs">略過</small></span>`;
+      return `<span class="ld-c off" title="${esc(r.note || "")}"><i>${k}</i>Not tested${nt}</span>`;
+    };
+    const style = '<style>.st .ld-w{overflow-x:auto}.st .ld-t{border-collapse:collapse;width:100%;font-size:16px}.st .ld-t th,.st .ld-t td{border:1px solid rgba(244,239,228,.2);padding:8px 10px;text-align:left;vertical-align:top}.st .ld-t thead th{color:#d4bb6a}.st .ld-t tbody th{white-space:nowrap}.st .ld-c{display:flex;gap:8px;align-items:baseline;white-space:nowrap}.st .ld-c i{font-style:normal;color:var(--muted,#98a0ad);min-width:2.4em}.st .ld-c.ok b{color:#6fdc9a}.st .ld-c.no b{color:#e0a283}.st .ld-c.off{color:var(--muted,#98a0ad)}</style>';
+    return S("Single-card ladder · many users", "單卡階梯 · 多人同時", `${style}<p class="kv-fine">Tokens per second for each of the N users (median of 3); green = 20 or more. llama.cpp b11561, one GPU, Q4_K_M, KV f16. Different protocol from the Standard test above.<small class="zhs">每位使用者每秒 token（3 次中位數），綠色 = 20 以上。協定與上面的標準測試不同。</small></p><div class="ld-w"><table class="ld-t"><thead><tr><th></th>${NPS.map(n => `<th>NP ${n}</th>`).join("")}</tr></thead><tbody>${LM.map(([m, n]) => `<tr><th>${esc(n)}</th>${NPS.map(np => `<td>${INS.map(i => cell(m, np, i)).join("")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+  }
   function std() {
     const SK = VER === "new" && BYK.baseline_full ? "baseline_full" : "baseline";
     if (!BYK[SK]) return S("Standard", "標準測試", `<p class="kv-big">Queued<small>排隊中，完成後出現數據</small></p>`);
@@ -158,8 +175,8 @@
       series: L3.map(t => ({ key: t[0], label: t[1], sum: t[1], color: t[2] })), get: (key, g) => { const r = key === "inkling_m" ? inkCell(g.np, sel.input) : row(SK, key, g.np, sel.input); return r && Number.isFinite(r[k]) ? r : null; }, baseline: null, message: "" })));
     const inkTab = withInk ? inkRows("inkling_m").map(r => ({ model: "inkling_m", np: r.np, input: r.input, ttft_s: r.ttft_s, tpot_ms: r.tpot_ms, normalized_tps: r.normalized_tps, aggregate_tps: r.aggregate_tps })) : [];
     const tab = `<p class="v2-hint">← 左右滑動 →</p><div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead><tr><th>Model<small>模型</small></th><th>NP</th><th>Input</th><th>TTFT s</th><th>TPOT ms</th><th>TPS (Norm.)</th><th>TPS (Agg.)</th></tr></thead><tbody>${base.concat(inkTab).map(r => `<tr><td>${esc(r.model === "inkling_m" ? INKS[0][1] : mname(r.model))}</td><td>${r.np}</td><td>${kn(r.input)}</td><td>${num(r.ttft_s, 2)}</td><td>${num(r.tpot_ms, 1)}</td><td>${num(r.normalized_tps, 2)}</td><td><b>${num(r.aggregate_tps, 1)}</b></td></tr>`).join("")}</tbody></table></div>`;
-    return fallNote + S("Conclusion", "結論", `<p class="kv-big">${ok + inkCases} / ${ok + fail + inkCases} cases passed on all ${nMod} models<small>${nMod} 個模型 ${ok + inkCases} / ${ok + fail + inkCases} 個條件全數通過</small></p>
-      <ul class="kv-list">${best.map(b => `<li>${esc(b[0])}<span class="kv-d">peak ${num(b[1], 0)} tok/s<small class="zhs">最高合計吞吐</small></span></li>`).join("")}</ul>`)
+    return fallNote
+      + ladder()
       + S("Select conditions", "選擇條件", pick(inputs().map(i => [i, "Input " + kn(i)]), "input", 'Input <small class="zhs">輸入</small>') + `<p class="kv-fine">NP ${nps().join(" / ")} are on the x axis of the charts.<small class="zhs">NP 在圖的橫軸。</small></p>`)
       + S("TTFT · TPOT · TPS", "四項指標", legend(L3) + `<div>${charts}</div>`) + F("Values by scenario", `逐情境數值（${base.length + inkTab.length} 組）`, tab);
   }
@@ -562,6 +579,7 @@
   });
   fetch("data/AISO_PRO6000_draft_grid_qwen.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(j => { E4G = j; if (D) render(); }).catch(() => {});
   fetch("data/benchmark-pro6000/AISO_PRO6000_inkling_optimize_20261208.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(j => { INKO = j; if (D) render(); }).catch(() => {});
+  fetch("data/benchmark-pro6000/customize-ladder-20261208.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(j => { LAD = j; if (D) render(); }).catch(() => {});
   fetch("data/benchmark-pro6000/AISO_PRO6000_inkling_standard_20261208.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(j => { INK = j; if (D) render(); }).catch(() => {});
   fetch("data/AISO_PRO6000_engines.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : Promise.reject())).then(d => { EN = d; if (D && view === "ot" && sel.grp === "engines") render(); }).catch(() => { });
   fetch("data/benchmark-pro6000/AISO_PRO6000_llamacpp_Q4KM_20261123.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : Promise.reject())).then(d => {
