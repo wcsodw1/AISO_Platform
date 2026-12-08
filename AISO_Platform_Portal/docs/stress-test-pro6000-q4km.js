@@ -559,7 +559,7 @@
     const ob = document.querySelector('#qView button[data-view="ot"]'); if (ob) ob.innerHTML = VER === "new" ? "Optimize<small>優化測試 · 所有有變化的方法</small>" : "Optimize · Other methods<small>優化測試 · 其他方法</small>";
     keyParams();
     $("qParamsSec").hidden = view === "ot";   // the Optimize view has its own click-to-open parameters under the choices
-    $("qBody").innerHTML = view === "chat" ? chat() : view === "flow" ? flow() : view === "sum" ? summary() :view === "ot" ? (VER === "new" ? `<p class="kv-fine"><a href="optimize-report.html" style="color:var(--gold,#d8c779);font-weight:700">Research summary<small class="zhs">研究摘要</small> →</a></p>` + topBlocks() + inkOpt() + `<details class="ob-det" id="optDet"${optOpen ? " open" : ""}><summary>Details<small class="zhs">明細：好壞清單與選擇條件</small><em>Click to open<small class="zhs">點開</small></em></summary>` + summary() + other() + `</details>` : other()) : view === "kv" || view === "wt" ? kv() : std();
+    $("qBody").innerHTML = view === "chat" ? chat() : view === "flow" ? flow() : view === "sum" ? summary() :view === "ot" ? (VER === "new" ? `<p class="kv-fine"><a href="optimize-report.html" style="color:var(--gold,#d8c779);font-weight:700">Research summary<small class="zhs">研究摘要</small> →</a></p>` + (INKO ? pick([["gemma", "Gemma 4 26B / 31B"], ["inkling", "Inkling 2 Mini"]], "omodel", 'Model <small class="zhs">模型</small>') : "") + (sel.omodel === "inkling" && INKO ? inkOpt() : S("Gemma 4 26B / 31B · Optimize", "Gemma 4 26B / 31B 優化", topBlocks())) + `<details class="ob-det" id="optDet"${optOpen ? " open" : ""}><summary>Details<small class="zhs">明細：好壞清單與選擇條件</small><em>Click to open<small class="zhs">點開</small></em></summary>` + summary() + other() + `</details>` : other()) : view === "kv" || view === "wt" ? kv() : std();
     wrapEn();
     document.querySelectorAll(".pro-sw a[data-pro]").forEach(a => { const on = view !== "sum" && (a.dataset.pro === "std") === (view === "std"); a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     document.querySelectorAll("#qView button").forEach(b => { const on = b.dataset.view === view; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
@@ -575,7 +575,7 @@
     const pro = e.target.closest(".pro-sw a[data-pro]"); if (pro && D && !(e.metaKey || e.ctrlKey || e.shiftKey)) { e.preventDefault(); view = pro.dataset.pro; top = VER; try { history.replaceState(null, "", "#" + view); } catch (err) { } render(); return; }
     const vb = e.target.closest("#qVer button"); if (vb && D) { top = vb.dataset.top; VER = top === "old" ? "old" : "new"; build(); render(); return; }
     const b = e.target.closest("#qView button"); if (b && D) { view = b.dataset.view; render(); return; }
-    const s = e.target.closest("[data-qsel]"); if (s && D) { sel[s.dataset.qsel] = ["model", "grp", "fk", "eng", "itext"].includes(s.dataset.qsel) ? s.dataset.v : Number(s.dataset.v); render(); }
+    const s = e.target.closest("[data-qsel]"); if (s && D) { sel[s.dataset.qsel] = ["model", "grp", "fk", "eng", "itext", "omodel"].includes(s.dataset.qsel) ? s.dataset.v : Number(s.dataset.v); render(); }
   });
   fetch("data/AISO_PRO6000_draft_grid_qwen.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(j => { E4G = j; if (D) render(); }).catch(() => {});
   fetch("data/benchmark-pro6000/AISO_PRO6000_inkling_optimize_20261208.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(j => { INKO = j; if (D) render(); }).catch(() => {});
