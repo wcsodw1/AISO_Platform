@@ -9,11 +9,11 @@
    "zh": "KV 快取重用",
    "priority": "P1",
    "owner": "David",
-   "status": "progress",
-   "desc": "Part 1 Smoke、Part 2 LMCache v.s aiDAPTIV（GPT-OSS-20B 96/96）、Part 3 CacheBlend（Gemma 4 26B）已收尾：原樣重送快 2.8 倍，換順序重用不到",
+   "status": "done",
+   "desc": "文件被顯示卡丟掉後再送來：首字比 vLLM 內建重用快 3~4 倍（8 人 743→202 ms），品質相當；超過記憶體配額就沒有好處",
    "href": "lmcache-report.html",
    "added": "2026-10-29",
-   "done": "2026-12-06",
+   "done": "2026-12-09",
    "parts": [
     {
      "en": "Does it work?",
@@ -34,14 +34,14 @@
    ],
    "stages": [
     "done",
-    "part",
-    "part",
-    "part"
+    "done",
+    "done",
+    "done"
    ],
    "now": {
     "kind": "idle",
-    "zh": "下一步：同一引擎開／關快取的完整對照（多人、品質）；一張 GPU",
-    "as_of": "2026-12-08 14:07"
+    "zh": "四階段完成：記憶體配額要大於會回頭的文件量",
+    "as_of": "2026-12-09 00:47"
    }
   },
   {
@@ -907,5 +907,5 @@
  ],
  "results": [],
  "weeks_from": "2026-11-09",
- "status_as_of": "2026-12-09 00:43"
+ "status_as_of": "2026-12-09 00:47"
 }

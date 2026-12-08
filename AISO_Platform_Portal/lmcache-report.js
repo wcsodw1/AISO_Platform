@@ -66,6 +66,13 @@
         (s.report ? '<div class="lm-fold"><a class="lm-rep" href="' + esc(s.report.href) + '">' + bi(s.report.en, s.report.zh) + ' <span aria-hidden="true">→</span></a>' + (s.report.fold ? '<div class="lm-fold-b" id="lmFold' + s.n + '"></div>' : "") + "</div>" : "") + '<button type="button" class="rs-tg">Data<small class="zhs">數據</small></button><div class="rs-data" hidden><ul class="rs-calc">' + s.data.map(function (i) { return "<li>" + bi(i[0], i[1]) + "</li>"; }).join("") + "</ul></div></section>";
       $("lrTab" + s.n + "n").innerHTML = bi(t[0], t[1]);
     });
+    var F = P.full;
+    if (F && !$("lmFull")) {
+      var sec = document.createElement("div"); sec.id = "lmFull";
+      sec.innerHTML = "<h2>" + bi(F.en, F.zh) + "</h2><table><thead><tr>" + F.head.map(function (c) { return "<th>" + bi(c[0], c[1]) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        F.rows.map(function (r) { return "<tr><td>" + bi(r[0], r[1]) + "</td>" + r.slice(2).map(function (v) { return "<td>" + esc(v) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>" + reportFoot(F.notes, []);
+      $("lmUpd").parentNode.insertBefore(sec, $("lmUpd"));
+    }
     Array.prototype.forEach.call(document.querySelectorAll(".rs-tg"), function (b) { b.onclick = function () { var d = b.nextElementSibling; d.hidden = !d.hidden; }; });
     wrapEn();
   }).catch(function () { $("lmPh1").innerHTML = '<p class="lr-resnote">The page data is not available.<small class="zhs">頁面資料暫時無法顯示</small></p>'; });
