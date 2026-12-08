@@ -59,7 +59,7 @@
   let lastOpt = mode !== "m" ? mode : "t";
   const AIV = [["3.03", "Llama-3.3-70B · GPT-OSS-120B · vLLM", "stress-test-pro6000.html"], ["3.05", "GPT-OSS-20B · Gemma4-26B · vLLM", "stress-test-pro6000-305.html"]];
   function aidaptiv() {
-    return `<section class="br-aiv"><p class="br-k">${bi("aiDAPTIV · Without / Cold / Warm", "aiDAPTIV・無／冷／熱快取")}</p><div class="br-aivs">${AIV.map(([v, d, h]) => `<a class="br-go br-aivc" href="${h}"><b>${v}</b><small>${esc(d)}</small><span>${bi("Open result", "開啟結果")} →</span></a>`).join("")}</div></section>`;
+    return `<section class="br-aiv"><p class="br-k">${bi("Without / Cold / Warm", "無／冷／熱快取")}</p><div class="br-aivs">${AIV.map(([v, d, h]) => `<a class="br-aivc" href="${h}"><b>${v}</b><small>${esc(d)}</small><span>${bi("Open result", "開啟結果")} →</span></a>`).join("")}</div></section>`;
   }
   function render() {
     const grp = mode === "m" ? "s" : "o";
