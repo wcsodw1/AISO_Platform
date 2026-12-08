@@ -36,9 +36,10 @@
   }
   /* David 2026-12-08: choosing Standard shows the machines that have a Standard result right away (one click opens it), no picker. PRO6000 opens its Q4_K_M Standard page. */
   const STD_LINK = { pro6000: "stress-test-pro6000-q4km.html#std" };
+  const STD_SHOW = ["pro6000", "aiso1win"];
   const STD_TAG = { pro6000: ["Q4_K_M · llama.cpp", "Q4_K_M · llama.cpp"] };
   function standard() {
-    const ms = all.filter(m => m.result);
+    const ms = STD_SHOW.map(id => all.find(m => m.id === id)).filter(m => m && m.result);   // David 2026-12-08: for now only PRO6000 and AISO1-Windows have a Standard result
     return `<section class="br-std">${ms.map(m => {
       const t = TIER[m.t] || ["", ""], tag = STD_TAG[m.id];
       return `<a class="br-sc" href="${STD_LINK[m.id] || m.result}">${img(m, "br-scp")}<span class="br-sct"><b>${esc(m.n)}</b><small>${esc(m.vendor)} · ${bi(t[0], t[1])}</small>${tag ? `<small class="br-sctag">${esc(tag[0])}</small>` : ""}${status(m.id, false)}</span><span class="br-scg">${bi("Open result", "開啟結果")} →</span></a>`;
