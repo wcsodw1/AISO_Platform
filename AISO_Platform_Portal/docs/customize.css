@@ -768,3 +768,11 @@ body .site-header{background:#0b0c0f!important}
 .cz .cz-vlp{display:block;font-style:normal;color:var(--gold,#c8b875)}
 .cz .cz-vprice>span{flex:none}.cz .cz-vprice>span small.zhs{display:block;margin:0;white-space:nowrap}.cz .cz-vprice b{white-space:nowrap}.cz .cz-vprice b>small.zhs{white-space:nowrap}
 .cz .cz-vprice b{white-space:normal;min-width:0}.cz .cz-vprice b>small.zhs{white-space:normal}
+/* Reset shares button beside the department table (2026-12-08) */
+.cz .cz-vmixbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:8px 0 10px}
+.cz .cz-vmixbar p{margin:0;font-size:16px;color:var(--mut);min-width:0}
+.cz .cz-vmixbar p small.zhs{display:block;white-space:normal}
+.cz .cz-vreset{min-height:48px;border:2px solid var(--gold,#c8b875);background:rgba(200,184,117,.12);transition:background .15s,box-shadow .15s}
+.cz .cz-vreset small.zhs{margin-left:6px}
+.cz .cz-vreset:hover,.cz .cz-vreset:focus-visible{background:rgba(200,184,117,.26);box-shadow:0 0 14px rgba(200,184,117,.4)}
+.cz .cz-vreset:focus-visible{outline:3px solid #8ab4ff;outline-offset:2px}
