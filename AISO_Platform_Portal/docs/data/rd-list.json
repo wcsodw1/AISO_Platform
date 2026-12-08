@@ -205,13 +205,13 @@
    "category": "推論引擎與加速",
    "category_en": "Inference engines & acceleration",
    "task": "gufo",
-   "href": "benchmark-result.html#gufo",
+   "href": "gufo-report.html",
    "zh": "引擎速度對照",
    "owner": "David",
-   "status": "progress",
-   "desc": "AISO1-Windows 上 gufo 對 llama.cpp（flash attention 開）：每秒輸出多 29%–128%；草稿模型不能判定",
+   "status": "done",
+   "desc": "AMD 迷你電腦、同一模型檔：單人比 llama.cpp 快 30~98%、首字快 2~3 倍；100 題答對 91 對 93",
    "added": "2026-12-04",
-   "done": "2026-12-06",
+   "done": "2026-12-09",
    "parts": [
     {
      "en": "Can it run?",
@@ -236,14 +236,14 @@
    ],
    "stages": [
     "done",
-    "part",
-    "part",
-    "wait"
+    "done",
+    "done",
+    "done"
    ],
    "now": {
     "kind": "idle",
-    "zh": "下一步：查草稿猜不中與 16K 失敗、量品質；AISO1-Windows；還沒有研究頁",
-    "as_of": "2026-12-08 14:07"
+    "zh": "四階段完成：長文件建議用 gufo",
+    "as_of": "2026-12-09 00:43"
    }
   },
   {
@@ -907,5 +907,5 @@
  ],
  "results": [],
  "weeks_from": "2026-11-09",
- "status_as_of": "2026-12-08 23:46"
+ "status_as_of": "2026-12-09 00:43"
 }
