@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-09",
  "headline": {
   "en": "Reuse, not recompute · Faster first answer",
   "zh": "重用而不重算・更快出第一個字",
@@ -15,6 +15,10 @@
    [
     "Different document order (CacheBlend): tried on Gemma 4 26B and closed — a repeat is 2.8x faster, a new order reuses nothing yet.",
     "文件換順序（CacheBlend）：用 Gemma 4 26B 試完收尾——原樣重送快 2.8 倍，換順序目前還是重用不到。"
+   ],
+   [
+    "Conclusion: worth using when documents come back after the graphics card has dropped them. Against vLLM's own reuse the first word came 3 to 4 times sooner; answers were as good.",
+    "結論：文件被顯示卡丟掉後又再送來時值得用。比 vLLM 內建的重用，首字快 3 到 4 倍；回答品質相當。"
    ]
   ]
  },
@@ -217,5 +221,63 @@
     ]
    }
   }
- ]
+ ],
+ "full": {
+  "en": "Full comparison: first word wait when the same documents return",
+  "zh": "完整對照：同一批文件再送一次的首字等待（Gemma 4 26B，毫秒）",
+  "head": [
+   [
+    "Case",
+    "情境"
+   ],
+   [
+    "No reuse",
+    "不重用"
+   ],
+   [
+    "vLLM",
+    "vLLM 內建"
+   ],
+   [
+    "+ LMCache",
+    "加 LMCache"
+   ]
+  ],
+  "rows": [
+   [
+    "32 docs · 1 user",
+    "32 份・1 人",
+    "378",
+    "319",
+    "121"
+   ],
+   [
+    "32 docs · 8 users",
+    "32 份・8 人",
+    "1150",
+    "743",
+    "202"
+   ],
+   [
+    "8 docs · 8 users",
+    "8 份・8 人",
+    "1560",
+    "1277",
+    "256"
+   ],
+   [
+    "64 docs · 8 users",
+    "64 份・8 人",
+    "1110",
+    "1239",
+    "1306"
+   ]
+  ],
+  "notes": [
+   "每份文件約 8K tokens；顯示卡的快取約放得下 105K tokens，LMCache 另用主記憶體 80 GB",
+   "64 份（約 51 萬 tokens）超過這 80 GB：依序重送時全部已被擠掉，沒有任何好處——記憶體配額要大於會回頭的文件量",
+   "同一張 PRO6000、vLLM 0.31.0、LMCache 0.5.6；每份文件裡藏一個代碼，三種做法都全部答對",
+   "回答品質 100 題：不重用 93、94（兩輪），加 LMCache 92（第二輪）"
+  ]
+ }
 }
