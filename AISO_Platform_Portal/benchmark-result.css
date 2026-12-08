@@ -58,3 +58,4 @@
 .br-scp{width:96px;height:64px;object-fit:contain}.br-scp.br-noimg{display:block}
 .br-sct{display:flex;flex-direction:column;gap:2px;min-width:0}.br-sct b{font-size:24px;overflow-wrap:anywhere}.br-sct small{font-size:16px;color:var(--muted,#98a0ad)}
 .br-sctag{color:var(--gold,#d8c779)!important}.br-scg{grid-column:1/-1;font-size:18px;color:var(--gold,#d8c779)}
+.br-aivc:hover{border-color:var(--gold,#c8b875);background:rgba(200,184,117,.08)}
