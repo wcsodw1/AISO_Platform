@@ -75,7 +75,7 @@
     const grp = mode === "m" ? "s" : "o";
     const top = `<div class="br-groups" role="tablist" aria-label="Class">${GRP.map(([k, n, en, zh]) => `<button type="button" role="tab" class="br-grp${k === grp ? " on" : ""}" aria-selected="${k === grp}" data-grp="${k}"><i>${n}</i><b>${en}</b><small>${zh}</small></button>`).join("")}</div>`;
     /* David 2026-12-08: same category together, one row per category, categories as in the research sheet (歸屬). */
-    const OPTM = Object.fromEntries(OPT.map(o => [o[0], o])), btn = k => { const [, en, zh] = OPTM[k]; return `<button type="button" role="tab" class="br-mode${k === mode ? " on" : ""}" aria-selected="${k === mode}" data-mode="${k}"><b>${en}</b><small>${zh}</small></button>`; };
+    const OPTM = Object.fromEntries(OPT.map(o => [o[0], o])), btn = k => { const [, en, zh] = OPTM[k]; return `<button type="button" role="tab" class="br-mode br-or${k === mode ? " on" : ""}" aria-selected="${k === mode}" data-mode="${k}"><span class="br-on">${en}<small>${zh}</small></span><span class="br-ov">${bi("Open", "開啟")} →</span></button>`; };
     const subs = grp === "o" ? `<div class="br-cats" role="tablist" aria-label="Optimize">${CATS.map(([zh, en, ks]) => `<div class="br-cat"><p class="br-cn"><b>${zh}</b><small>${en}</small></p>${ks.length ? `<div class="br-modes">${ks.map(btn).join("")}</div>` : `<p class="br-none">${bi("No result yet", "尚無結果")}</p>`}${zh === "推論引擎與加速" ? EMB : ""}</div>`).join("")}</div>` : "";
     document.getElementById("brRoot").innerHTML = top + subs + (mode === "k" || mode === "g" || mode === "d" || mode === "e" ? "" : mode === "a" ? aidaptiv() : mode === "t" ? levels() : standard());
     document.getElementById("brModels").hidden = mode !== "k";
