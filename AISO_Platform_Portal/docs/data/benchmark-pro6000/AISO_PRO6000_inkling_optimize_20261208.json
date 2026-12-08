@@ -166,8 +166,8 @@
    "en": "Draft models",
    "zh": "草稿模型",
    "chips": [],
-   "none_en": "No usable file yet (draft file awaits download)",
-   "none_zh": "尚無可用檔案（草稿檔待下載）",
+   "none_en": "DSpark (official MTP weights, GGUF 0.65 GB) / DFlash 2 (third-party GGUF 0.30-0.54 GB) · PRO6000 to be verified",
+   "none_zh": "DSpark（官方 MTP 權重轉 GGUF）／DFlash 2（第三方 GGUF）｜PRO6000 待驗證",
    "pct": null
   },
   {
