@@ -830,11 +830,11 @@
      summary header, each dot explains itself on hover or keyboard focus */
   /* David 2026-12-08 「不是這樣 是論文的reference」: paper-style references. A number in brackets next to a claim, hover / focus shows one
      line about the source, click jumps to the References at the end of that section. Only sources opened and checked
-     (titles, authors and years as shown on each page; what a page does not show is written 待補). Numbers without a source get an
+     (titles, authors and years as shown on each page; what a page does not show is omitted, with one note under each list). Numbers without a source get an
      Assumption tag instead, so it is clear at a glance what is backed and what is assumed. */
   var VREFS = [
     { n: 1, tip: ["BLS: occupation shares in U.S. semiconductor and electronic component manufacturing (the current department shares)", "美國 BLS 產業職類比例（目前部門比例的來源）"],
-      ref: 'U.S. Bureau of Labor Statistics. Occupational Employment and Wage Statistics (OEWS), May 2023, NAICS 334400. Page title 待補.', url: "https://www.bls.gov/oes/2023/may/naics4_334400.htm" },
+      ref: 'U.S. Bureau of Labor Statistics. Occupational Employment and Wage Statistics (OEWS), May 2023, NAICS 334400.', url: "https://www.bls.gov/oes/2023/may/naics4_334400.htm" },
     { n: 2, tip: ["Taiwan Ministry of Labor: employees by occupation in manufacturing (shares not yet recalculated from it)", "勞動部 製造業按職類別受僱人數（本頁比例尚未用它重算）"],
       ref: '勞動部 Ministry of Labor. 受僱員工人數、每人薪資-製造業(按職類別分). Government open data, listed 2016-12-26, updated yearly.', url: "https://data.gov.tw/dataset/41685" },
     { n: 3, tip: ["Workforce Development Agency survey of 80 semiconductor companies: AI use cases (not a usage rate)", "勞動力發展署 80 家半導體企業調查：AI 使用情境（非使用率）"],
@@ -850,15 +850,25 @@
     { n: 8, tip: ["Coding agents: successful mini-SWE-agent runs typically stay under 20k-30k tokens", "Coding Agent：成功的 mini-SWE-agent 對話多在 2 萬～3 萬 tokens 以下"],
       ref: 'Raju, R., et al. (5 authors). The Limits of Long-Context Reasoning in Automated Bug Fixing. arXiv:2602.16069, 2026.', url: "https://arxiv.org/abs/2602.16069" },
     { n: 9, tip: ["Claude Code traces on SWE-bench: input per turn median about 33K-72K tokens, by model", "Claude Code 在 SWE-bench：每輪輸入中位數約 3.3 萬～7.2 萬 tokens，依模型而異"],
-      ref: 'Netpreme. netpreme/coding_agent_traces (dataset card). Hugging Face. Year 待補.', url: "https://huggingface.co/datasets/netpreme/coding_agent_traces" },
+      ref: 'Netpreme. netpreme/coding_agent_traces (dataset card). Hugging Face.', url: "https://huggingface.co/datasets/netpreme/coding_agent_traces" },
     { n: 10, tip: ["NVIDIA sizing guide: peak 10% of users at once as the base case, 6%-30% variants", "NVIDIA 規劃指南：尖峰同時 10% 為基準，另有 6%～30% 情境"],
-      ref: 'NVIDIA. RAG Sizing Guidelines. Enterprise RAG Retrieval Scaling and Sizing Guide. Year 待補.', url: "https://docs.nvidia.com/enterprise-reference-architectures/enterprise-rag-retrieval-scaling-and-sizing-guide/latest/rag-sizing-guidelines.html" },
+      ref: 'NVIDIA. RAG Sizing Guidelines. Enterprise RAG Retrieval Scaling and Sizing Guide.', url: "https://docs.nvidia.com/enterprise-reference-architectures/enterprise-rag-retrieval-scaling-and-sizing-guide/latest/rag-sizing-guidelines.html" },
     { n: 11, tip: ["RTX PRO 6000 Server Edition: 96 GB GDDR7 per GPU", "RTX PRO 6000 Server Edition：單卡 96 GB GDDR7"],
-      ref: 'NVIDIA. NVIDIA RTX PRO 6000 Blackwell Server Edition (product page). Year 待補.', url: "https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/" },
+      ref: 'NVIDIA. NVIDIA RTX PRO 6000 Blackwell Server Edition (product page).', url: "https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/" },
     { n: 12, tip: ["H100: 80 GB per GPU, 3.35 TB/s (H100 SXM)", "H100：單卡 80 GB、3.35 TB/s"],
-      ref: 'NVIDIA. NVIDIA H100 GPU (product page). Year 待補.', url: "https://www.nvidia.com/en-us/data-center/h100/" },
+      ref: 'NVIDIA. NVIDIA H100 GPU (product page).', url: "https://www.nvidia.com/en-us/data-center/h100/" },
     { n: 13, tip: ["HGX AI Factory components: H200 141 GB, B300 288 GB HBM3e, NVLink 1,800 GB/s", "HGX AI Factory 元件：H200 141 GB、B300 288 GB HBM3e、NVLink 1,800 GB/s"],
-      ref: 'NVIDIA. Components. NVIDIA HGX AI Factory reference architecture. Year 待補.', url: "https://docs.nvidia.com/reference-architectures/hgx-ai-factory/components" }
+      ref: 'NVIDIA. Components. NVIDIA HGX AI Factory reference architecture.', url: "https://docs.nvidia.com/reference-architectures/hgx-ai-factory/components" },
+    { n: 14, tip: ["NodeX: 8× PRO 6000 server from US$121,384 (indicative, 10 Nov 2026)", "NodeX：PRO 6000 八卡整機 US$121,384 起（參考價，2026-11-10）"],
+      ref: "NodeX. 8× RTX PRO 6000 Server: Configuration & Price. Updated 10 November 2026.", url: "https://nodexservers.com/8x-rtx-pro-6000-server/" },
+    { n: 15, tip: ["UpStation: 8× PRO 6000 server US$177,430 net (3 Nov 2026)", "UpStation：PRO 6000 八卡整機 US$177,430（2026-11-03）"],
+      ref: "UpStation. 8x NVIDIA RTX PRO 6000 Blackwell Server Edition, Intel (UPS-GPU-RTXPRO-8). Prices as of 2026-11-03.", url: "https://ai.upstation.io/p/UPS-GPU-RTXPRO-8" },
+    { n: 16, tip: ["Gatewell USA: HGX H100 8-GPU, US$295,000–320,000 per system (27 Nov 2026)", "Gatewell USA：HGX H100 八卡每台 US$295,000–320,000（2026-11-27）"],
+      ref: "Gatewell USA. NVIDIA HGX H100 8 GPU system. Prices posted November 27, 2026.", url: "https://gatewellusa.com/ai-compute/p/nvidia-hgx-h100-8gpu" },
+    { n: 17, tip: ["GPU World: DGX B300 (8 GPUs), US$658,100 per unit", "GPU World：DGX B300 八卡每台 US$658,100"],
+      ref: "GPU World. NVIDIA DGX B300 Price & Quote.", url: "https://gpuworld.ai/intl/hardware-part/nvidia-dgx-b300" },
+    { n: 18, tip: ["Bank of Taiwan USD spot sell 33.045 (8 Dec 2026)", "臺灣銀行美金即期賣出 33.045（2026-12-08）"],
+      ref: "臺灣銀行 Bank of Taiwan. 美金即期匯率 USD spot rate history. 2026-12-08.", url: "https://rate.bot.com.tw/xrt/quote/l6m/USD/spot" }
   ];
   function vcite(ns) {
     return '<sup class="cz-cite">' + ns.map(function (n) { var r = VREFS[n - 1];
@@ -873,8 +883,13 @@
     var list = VREFS.filter(function (r) { return used[r.n]; });
     if (!list.length) return html;
     html = html.replace(/href="#czRef(\d+)"/g, 'href="#czRef' + key + '-$1"');
-    var box = '<div class="cz-vrefs"><p class="cz-sub">References<small class="zhs">參考文獻</small></p><ol class="cz-vrefl">' +
-      list.map(function (r) { return '<li id="czRef' + key + "-" + r.n + '"><b>[' + r.n + "]</b> " + r.ref + ' <a href="' + r.url + '">' + r.url.replace(/^https?:\/\//, "").split("/")[0] + "</a></li>"; }).join("") + "</ol></div>";
+    var li = function (r) { return '<li id="czRef' + key + "-" + r.n + '"><b>[' + r.n + "]</b> " + r.ref + ' <a href="' + r.url + '">' + r.url.replace(/^https?:\/\//, "").split("/")[0] + "</a></li>"; };
+    /* David 2026-12-08 「這邊也是五個收合」: show 5, fold the rest behind the same button as View calculations */
+    var more = list.length > 5 ? '<details class="cz-vis-method cz-vrefmore"><summary class="cz-vcalc"><i class="cz-vcarr" aria-hidden="true">▶</i><span class="cz-vct">' +
+      '<span class="cz-vshow">Show all ' + list.length + ' references<small class="zhs">顯示全部 ' + list.length + ' 筆</small></span><span class="cz-vhide">Hide<small class="zhs">收起</small></span></span></summary>' +
+      '<ol class="cz-vrefl">' + list.slice(5).map(li).join("") + "</ol></details>" : "";
+    var box = '<div class="cz-vrefs"><p class="cz-sub">References<small class="zhs">參考文獻</small></p><ol class="cz-vrefl">' + list.slice(0, 5).map(li).join("") + "</ol>" + more +
+      '<p class="cz-vrefn">Some details (year, page title) were not found on the source page and are omitted.<small class="zhs">部分來源頁面未標示年份或頁面標題，故省略。</small></p></div>';
     var i = html.lastIndexOf("</section>");
     return html.slice(0, i) + box + html.slice(i);
   }
@@ -930,13 +945,21 @@
     { id: "h200", pro2: ["141 GB per GPU", "單卡 141 GB，空間較大"], con2: ["About half the memory of B300", "單卡記憶體約 B300 一半"], en: "NVIDIA H200 (8-GPU HGX)", zh: "NVIDIA H200 八卡", vram: 141, spec: "141 GB HBM3e per GPU · 4.8 TB/s", specZh: "單卡 141 GB HBM3e · 4.8 TB/s",
       specLink: NV_RA, img: "assets/products/dgx-h200-system-cutout.png",
       imgSrc: "START CDC DGX H200 product gallery", imgSrcZh: "START CDC 產品圖", imgLink: "https://startcdc.com/produkt/dgx-h200",
-      pros: ["141 GB per GPU: more room for long inputs and larger models", "單卡 141 GB，長輸入與較大模型空間較多"], cons: ["Price to be provided; not tested here", "價格待提供；本平台未實測"] },
+      pros: ["141 GB per GPU: more room for long inputs and larger models", "單卡 141 GB，長輸入與較大模型空間較多"], cons: ["No public price found; not tested here", "查無公開售價；本平台未實測"] },
     { id: "b300", pro2: ["Most memory and bandwidth", "記憶體與頻寬最大"], con2: ["Highest price class", "價格最高等級"], en: "NVIDIA B300 (8-GPU HGX)", zh: "NVIDIA B300 八卡", vram: 288, spec: "288 GB HBM3e per GPU · up to 8 TB/s · 5th-gen NVLink 1,800 GB/s", specZh: "單卡 288 GB HBM3e · 最高 8 TB/s · 第五代 NVLink 1,800 GB/s",
       specLink: NV_RA, img: "assets/products/dgx-b300-cutout.png", imgScale: 1.28,
       imgSrc: "NVIDIA DGX B300 product page", imgSrcZh: "NVIDIA 官方產品頁", imgLink: "https://www.nvidia.com/en-us/data-center/dgx-b300/",
-      pros: ["Most memory and bandwidth: room for larger, better models", "記憶體與頻寬最高，可跑更大更好的模型"], cons: ["Highest price class (price to be provided); not tested here", "價格最高等級（待提供）；本平台未實測"] }
+      pros: ["Most memory and bandwidth: room for larger, better models", "記憶體與頻寬最高，可跑更大更好的模型"], cons: ["Highest price class; not tested here", "價格最高等級；本平台未實測"] }
   ];
   function visLevel(servers) { return servers >= VIS_CLUSTER_FROM ? ["AI Cluster", "AI 叢集"] : ["AI Server", "AI 伺服器"]; }
+  /* David 2026-12-08 「依據目前現有可循售價供參考 實際數字依照市場變化調整」: public list prices only, checked 2026-12-08; H200 has no public purchase price */
+  var VPRICE_FX = 33.045, VPRICE_DAY = "2026-12-08";
+  var VPRICE = { pro: { usd: [121384, 177430], refs: [14, 15] }, h100: { usd: [295000, 320000], refs: [16] }, h200: null, b300: { usd: [658100, 658100], refs: [17] } };
+  function vUsdK(a) { return "US$" + (a[0] === a[1] ? Math.round(a[0] / 1000).toLocaleString("en-US") + "K" : Math.round(a[0] / 1000).toLocaleString("en-US") + "K–" + Math.round(a[1] / 1000).toLocaleString("en-US") + "K"); }
+  function vNtd(a) { var w = a.map(function (x) { return Math.round(x * VPRICE_FX / 1e4).toLocaleString("en-US"); }); return "NT$" + (w[0] === w[1] ? w[0] : w[0] + "–" + w[1]) + "萬"; }
+  function vPriceTotal(r) { var p = VPRICE[r.m.id]; if (!p) return null; var t = p.usd.map(function (x) { return x * r.servers; });
+    var f = r.servers + " × " + vUsdK(p.usd) + " = " + vUsdK(t) + " × " + VPRICE_FX + " ≈ " + vNtd(t);
+    return { usd: t, en: f + " (servers × reference price, an estimate)", zh: "台數 × 單台參考價，估算" }; }
   /* ONE calculation for section 3 and Summary card 3 */
   function visMachineRows(res, people) {
     var need = res.totals[1]; if (!need) return [];
@@ -977,6 +1000,10 @@
         '<figure class="cz-vmimg"><img src="' + m.img + '" alt="' + m.en + '" loading="lazy"' + (m.imgScale ? ' style="transform:scale(' + m.imgScale + ')"' : "") + "></figure>" +
         '<p class="cz-vbig">' + r.servers + " 台 · " + r.gpus + ' 張<small>' + r.servers + (r.servers > 1 ? " servers" : " server") + " · " + r.gpus + " GPUs</small></p>" +
         '<p class="cz-vbig">≈ ' + fmt(r.users) + ' 人' + vdot("e", r.howEn, r.howZh) + "<small>users</small></p>" +
+        (function () { var p = VPRICE[m.id], t = vPriceTotal(r);
+          if (!p) return '<p class="cz-vprice"><span>Reference<small class="zhs">參考價</small></span><b>No public price<small class="zhs">查無公開售價</small></b></p>';
+          return '<p class="cz-vprice"><span>Reference<small class="zhs">參考價</small></span><b>' + vUsdK(p.usd) + vcite(p.refs) + '<small class="zhs">≈ ' + vNtd(p.usd) + " / 台</small></b></p>" +
+            '<p class="cz-vprice tot"><span>Total<small class="zhs">總價參考</small></span><b>' + vNtd(t.usd) + vdot("e", t.en, t.zh) + '<small class="zhs">' + vUsdK(t.usd) + "</small></b></p>"; })() +
         '<p class="cz-vpc"><i>＋</i>' + m.pro2[0] + '<small class="zhs">' + m.pro2[1] + "</small></p>" +
         '<p class="cz-vpc"><i>－</i>' + m.con2[0] + '<small class="zhs">' + m.con2[1] + "</small></p></article>";
     }).join("");
@@ -985,13 +1012,14 @@
       '<ul class="cz-vfine">' +
       '<li>以 Q4 MoE 模型（Gemma 4 26B、Qwen3.6-35B、Qwen3.8-27B）估算；換更大或更好的模型要重算。' + vdot("e", "Estimated with Q4 MoE models (Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B); a larger or better model needs a new calculation.", "") + "</li>" +
       '<li>H100／H200／B300 只看記憶體，實測速度後台數可能更多。' + vdot("e", "H100 / H200 / B300 are sized by memory only; real counts may be higher once speed is tested. Not listed: NVIDIA B200 180 GB HBM3e; Vera Rubin to be added.", "未列：NVIDIA B200 單卡 180 GB HBM3e；Vera Rubin 待補。") + "</li>" +
-      '<li>推薦：PRO6000 在 ' + VIS_UP_FROM + ' 台以內優先，超過則選台數最少者。' + vdot("k", "Recommended: PRO6000 while it needs " + VIS_UP_FROM + " servers or fewer, otherwise the option with the fewest servers.", "") + "</li></ul>";
+      '<li>推薦：PRO6000 在 ' + VIS_UP_FROM + ' 台以內優先，超過則選台數最少者。' + vdot("k", "Recommended: PRO6000 while it needs " + VIS_UP_FROM + " servers or fewer, otherwise the option with the fewest servers.", "") + "</li></ul>" +
+      '<p class="cz-vpnote">Reference list prices found online on ' + VPRICE_DAY + '; actual prices vary with the market. US$1 = NT$' + VPRICE_FX + ' (Bank of Taiwan spot sell)' + vcite([18]) + '.<small class="zhs">以下為目前可查之公開售價供參考，實際價格依市場變化調整。匯率 1 美元 = ' + VPRICE_FX + ' 台幣（臺灣銀行即期賣出，' + VPRICE_DAY + '）。</small></p>';
   }
   /* David 2026-12-08 「點擊後下面應該是不同的計算同一個邏輯」: the Summary shows only the selected phase (same layout, other numbers) */
   function visSumHw(rs, phase) {
     var fmt = function (x) { return x.toLocaleString("en-US"); }, SHORT = { pro: "PRO6000", h100: "H100", h200: "H200", b300: "B300" };
     var all = rs.map(function (r) { return visMachineRows(r, phase.people); });
-    var cell = function (r) { return r ? '<span class="cz-vlc' + (r.pick ? " pick" : "") + '" title="' + r.howEn + " / " + r.howZh + '">' + r.servers + "台·" + r.gpus + "張·≈" + fmt(r.users) + (r.pick ? ' <b>推薦</b>' : "") + "</span>" : "—"; };
+    var cell = function (r) { return r ? '<span class="cz-vlc' + (r.pick ? " pick" : "") + '" title="' + r.howEn + " / " + r.howZh + '">' + r.servers + "台·" + r.gpus + "張·≈" + fmt(r.users) + (r.pick ? ' <b>推薦</b>' : "") + (function () { var t = vPriceTotal(r); return '<em class="cz-vlp">' + (t ? vNtd(t.usd) + vdot("e", t.en, t.zh) : "查無公開售價") + "</em>"; })() + "</span>" : "—"; };
     var rows = VIS_MACHINES.map(function (m, i) {
       var r0 = all[0][i] || {};
       var tipEn = m.en + ": " + m.spec + ". " + (r0.basis === "speed" ? "Sized by the speed target, NP " + PLAN.cHi + " per GPU." : "Sized by memory only, not tested.") + " " + (r0.howEn || "—") + ". + " + m.pros[0] + ". − " + m.cons[0] + ".";
@@ -1241,8 +1269,8 @@
       '</details>' +
       visRouting(res, phase) +
       '<p class="cz-vbridge">Based on the memory need and the speed requirement above, we recommend the following equipment.<small class="zhs">依據上述記憶體需求及推論效能要求，推薦以下設備方案。</small></p></section>';
-    var s3 = '<section class="cz-vis-step" id="plan-s3">' + vhead(vh(3, "Recommended Solutions", "設備推薦").replace("</small></span></h3>", '</small></span><em class="cz-vhnote">Price to be provided · not tested here<small class="zhs">價格待提供・本平台尚未實測</small></em></h3>'), vsrcBox("Basis", "依據",
-      vsrcItem("Prices", "設備價格", 'To be provided<small class="zhs">待提供</small>') +
+    var s3 = '<section class="cz-vis-step" id="plan-s3">' + vhead(vh(3, "Recommended Solutions", "設備推薦").replace("</small></span></h3>", '</small></span><em class="cz-vhnote">Reference prices · not tested here<small class="zhs">公開售價參考・本平台尚未實測</small></em></h3>'), vsrcBox("Basis", "依據",
+      vsrcItem("Prices", "設備價格", 'Public list prices, checked ' + VPRICE_DAY + '; H200 has none<small class="zhs">公開售價，' + VPRICE_DAY + ' 查價；H200 查無公開售價</small>') +
       vsrcItem("Benchmark", "效能驗證", 'Not tested yet: per-GPU limits for the 3 models<small class="zhs">待測：3 個模型的每卡上限</small>') +
       vsrcItem("H100 spec", "H100 規格", 'NVIDIA H100 page', "https://www.nvidia.com/en-us/data-center/h100/") +
       vsrcItem("H200 / B300 spec", "H200／B300 規格", 'NVIDIA HGX AI Factory reference architecture', NV_RA) +
@@ -1299,7 +1327,7 @@
   /* Summary cards jump to their section (David 2026-12-07); no hash change, so the phase router is not touched */
   function goPart(e) { var c = e.target.closest(".cz-vpart[data-go]"); if (!c || e.target.closest(".cz-dot")) return false; var t = document.getElementById(c.dataset.go); if (t) t.scrollIntoView({ block: "start" }); return true; }
   $("#czPlanT").addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".cz-vpart[data-go]")) { e.preventDefault(); goPart(e); } });
-  $("#czPlanT").addEventListener("click", function (e) { var cn = e.target.closest(".cz-cn"); if (cn) { e.preventDefault(); var li = document.getElementById(cn.getAttribute("href").slice(1)); if (li) { li.scrollIntoView({ block: "center" }); li.classList.remove("hit"); void li.offsetWidth; li.classList.add("hit"); } return; } if (goPart(e)) return; if (e.target.closest("#czVmixReset")) { try { localStorage.removeItem(VMIX); } catch (x) {} drawPlanTables(); } });
+  $("#czPlanT").addEventListener("click", function (e) { var cn = e.target.closest(".cz-cn"); if (cn) { e.preventDefault(); var li = document.getElementById(cn.getAttribute("href").slice(1)); if (li) { var fold = li.closest("details"); if (fold && !fold.open) fold.open = true; li.scrollIntoView({ block: "center" }); li.classList.remove("hit"); void li.offsetWidth; li.classList.add("hit"); } return; } if (goPart(e)) return; if (e.target.closest("#czVmixReset")) { try { localStorage.removeItem(VMIX); } catch (x) {} drawPlanTables(); } });
   window.addEventListener("aiso-workforce", function () { if (!$("#plan").hidden) drawPlanTables(); });
   $("#czPlanT").addEventListener("change", function (e) {
     if (e.target.classList.contains("cz-vmix")) { var o = {}; try { o = JSON.parse(localStorage.getItem(VMIX) || "{}") || {}; } catch (x) {} $$("#czPlanT .cz-vmix").forEach(function (i) { o[i.dataset.k] = Math.max(0, Number(i.value) || 0); }); try { localStorage.setItem(VMIX, JSON.stringify(o)); } catch (x) {} drawPlanTables(); return; }
