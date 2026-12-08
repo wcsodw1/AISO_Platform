@@ -220,8 +220,8 @@
        "顯卡放不下的模型"
       ],
       [
-       "Not done: choosing a model (card 102.6 GB; suggested file 129.9 GB)",
-       "未做：選模型中（顯卡 102.6 GB；建議檔案 129.9 GB）"
+       "Not done: choosing a model (card 102.6 GB; Q4_K_M file 244.1 GB)",
+       "未做：選模型中（顯卡 102.6 GB；Q4_K_M 檔案 244.1 GB）"
       ]
      ],
      [
@@ -753,8 +753,8 @@
       ],
       [
        [
-        "Qwen3.5-122B Q8_0 (suggested)",
-        "Qwen3.5-122B Q8_0（建議）"
+        "Qwen3.5-122B Q8_0",
+        "Qwen3.5-122B Q8_0"
        ],
        [
         "129.9 GB",
@@ -797,8 +797,8 @@
       ],
       [
        [
-        "Qwen3.5-397B UD-Q4_K_M",
-        "Qwen3.5-397B UD-Q4_K_M"
+        "Qwen3.5-397B UD-Q4_K_M (our pick)",
+        "Qwen3.5-397B UD-Q4_K_M（選用）"
        ],
        [
         "244.1 GB",
