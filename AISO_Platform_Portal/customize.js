@@ -828,13 +828,50 @@
   var EXP_TAG = 'Estimate<small class="zhs">預估</small>';
   /* David 2026-12-07: known / expected as a small dot (filled = known, hollow = expected, to be tested); the meaning sits once in the
      summary header, each dot explains itself on hover or keyboard focus */
-  /* David 2026-12-07 「背書ㄋㄜ」: a visible Backing tag next to a number; kind = paper 佐證 / derived 推導 / data 資料 / assume 假設.
-     One short line on the page, the sources and what they support float up on hover / tap. Only facts checked on the source page. */
-  var BK = { paper: ["Paper", "佐證"], derived: ["Derived", "推導"], data: ["Data", "資料"], assume: ["Assumption", "假設"] };
-  function vbk(kind, html) {
-    return '<span class="cz-bk cz-bk-' + kind + '" tabindex="0" role="button" aria-label="Backing 背書: ' + BK[kind][0] + '">Backing<small class="zhs">背書</small> · ' + BK[kind][0] + '<small class="zhs">' + BK[kind][1] + "</small><i>" + html + "</i></span>";
+  /* David 2026-12-08 「不是這樣 是論文的reference」: paper-style references. A number in brackets next to a claim, hover / focus shows one
+     line about the source, click jumps to the References list at the end of the plan. Only sources opened and checked
+     (titles, authors and years as shown on each page; what a page does not show is written 待補). Numbers without a source get an
+     Assumption tag instead, so it is clear at a glance what is backed and what is assumed. */
+  var VREFS = [
+    { n: 1, tip: ["BLS: occupation shares in U.S. semiconductor and electronic component manufacturing (the current department shares)", "美國 BLS 產業職類比例（目前部門比例的來源）"],
+      ref: 'U.S. Bureau of Labor Statistics. Occupational Employment and Wage Statistics (OEWS), May 2023, NAICS 334400. Page title 待補.', url: "https://www.bls.gov/oes/2023/may/naics4_334400.htm" },
+    { n: 2, tip: ["Taiwan Ministry of Labor: employees by occupation in manufacturing (shares not yet recalculated from it)", "勞動部 製造業按職類別受僱人數（本頁比例尚未用它重算）"],
+      ref: '勞動部 Ministry of Labor. 受僱員工人數、每人薪資-製造業(按職類別分). Government open data, listed 2016-12-26, updated yearly.', url: "https://data.gov.tw/dataset/41685" },
+    { n: 3, tip: ["Workforce Development Agency survey of 80 semiconductor companies: AI use cases (not a usage rate)", "勞動力發展署 80 家半導體企業調查：AI 使用情境（非使用率）"],
+      ref: '勞動部勞動力發展署 Workforce Development Agency. 2024 桃竹苗地區半導體製造業 AI 人才運用及產業趨勢調查. 2024.', url: "https://thmr.wda.gov.tw/News_Content.aspx?n=111AB770893608B1&s=C9EEBFB369654E43&sms=C45AA39E4D3F872F" },
+    { n: 4, tip: ["How people use ChatGPT: practical guidance, seeking information and writing are nearly 80% of conversations", "ChatGPT 使用方式：實用指引、查資料、寫作合計近八成"],
+      ref: 'Chatterji, A., et al. (7 authors). How People Use ChatGPT. NBER Working Paper 34255, September 2025. DOI 10.3386/w34255.', url: "https://www.nber.org/papers/w34255" },
+    { n: 5, tip: ["Millions of Claude conversations: software development and writing are nearly half of use", "數百萬則 Claude 對話：軟體開發與寫作合計近一半"],
+      ref: 'Handa, K., et al. (15 authors). Which Economic Tasks are Performed with AI? Evidence from Millions of Claude Conversations. arXiv:2503.04761, 2025.', url: "https://arxiv.org/abs/2503.04761" },
+    { n: 6, tip: ["Production LLM serving workloads: how requests and their lengths behave", "正式環境 LLM 服務負載：請求與長度的特性"],
+      ref: 'Xiang, Y., et al. (6 authors). ServeGen: Workload Characterization and Generation of Large Language Model Serving in Production. arXiv:2505.09999, 2025 (NSDI\'26).', url: "https://arxiv.org/abs/2505.09999" },
+    { n: 7, tip: ["1M chat conversations: on average 69.5 tokens per prompt, 214.5 per response, 2.0 turns", "100 萬則對話：平均每則提示 69.5 tokens、回答 214.5、2.0 輪"],
+      ref: 'Zheng, L., et al. (13 authors). LMSYS-Chat-1M: A Large-Scale Real-World LLM Conversation Dataset. arXiv:2309.11998, 2023.', url: "https://arxiv.org/abs/2309.11998" },
+    { n: 8, tip: ["Coding agents: successful mini-SWE-agent runs typically stay under 20k-30k tokens", "Coding Agent：成功的 mini-SWE-agent 對話多在 2 萬～3 萬 tokens 以下"],
+      ref: 'Raju, R., et al. (5 authors). The Limits of Long-Context Reasoning in Automated Bug Fixing. arXiv:2602.16069, 2026.', url: "https://arxiv.org/abs/2602.16069" },
+    { n: 9, tip: ["Claude Code traces on SWE-bench: input per turn median about 33K-72K tokens, by model", "Claude Code 在 SWE-bench：每輪輸入中位數約 3.3 萬～7.2 萬 tokens，依模型而異"],
+      ref: 'Netpreme. netpreme/coding_agent_traces (dataset card). Hugging Face. Year 待補.', url: "https://huggingface.co/datasets/netpreme/coding_agent_traces" },
+    { n: 10, tip: ["NVIDIA sizing guide: peak 10% of users at once as the base case, 6%-30% variants", "NVIDIA 規劃指南：尖峰同時 10% 為基準，另有 6%～30% 情境"],
+      ref: 'NVIDIA. RAG Sizing Guidelines. Enterprise RAG Retrieval Scaling and Sizing Guide. Year 待補.', url: "https://docs.nvidia.com/enterprise-reference-architectures/enterprise-rag-retrieval-scaling-and-sizing-guide/latest/rag-sizing-guidelines.html" },
+    { n: 11, tip: ["RTX PRO 6000 Server Edition: 96 GB GDDR7 per GPU", "RTX PRO 6000 Server Edition：單卡 96 GB GDDR7"],
+      ref: 'NVIDIA. NVIDIA RTX PRO 6000 Blackwell Server Edition (product page). Year 待補.', url: "https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/" },
+    { n: 12, tip: ["H100: 80 GB per GPU, 3.35 TB/s (H100 SXM)", "H100：單卡 80 GB、3.35 TB/s"],
+      ref: 'NVIDIA. NVIDIA H100 GPU (product page). Year 待補.', url: "https://www.nvidia.com/en-us/data-center/h100/" },
+    { n: 13, tip: ["HGX AI Factory components: H200 141 GB, B300 288 GB HBM3e, NVLink 1,800 GB/s", "HGX AI Factory 元件：H200 141 GB、B300 288 GB HBM3e、NVLink 1,800 GB/s"],
+      ref: 'NVIDIA. Components. NVIDIA HGX AI Factory reference architecture. Year 待補.', url: "https://docs.nvidia.com/reference-architectures/hgx-ai-factory/components" }
+  ];
+  function vcite(ns) {
+    return '<sup class="cz-cite">' + ns.map(function (n) { var r = VREFS[n - 1];
+      return '<a class="cz-cn" href="#czRef' + n + '" data-ref="' + n + '" aria-label="Reference ' + n + ": " + r.tip[0] + '">[' + n + "]<i>" + r.tip[0] + '<small class="zhs">' + r.tip[1] + "</small></i></a>"; }).join("") + "</sup>";
   }
-  function vbkLine(en, zh, link, label) { return "<span>" + (link ? '<a href="' + link + '">' + label + "</a>: " : "") + en + '<small class="zhs">' + zh + "</small></span>"; }
+  function vasm(en, zh) {
+    return '<span class="cz-asm" tabindex="0" role="button" aria-label="Assumption, no reference: ' + en + '">Assumption<small class="zhs">假設（無文獻）</small><i>' + en + '<small class="zhs">' + zh + "</small></i></span>";
+  }
+  function visRefs() {
+    return '<section class="cz-vis-step cz-vrefs" id="plan-refs"><h3 class="cz-vh"><i>R</i><span>References<small class="zhs">參考文獻</small></span></h3>' +
+      '<p class="cz-vnote">Only sources opened and checked; what a page does not show is marked 待補.<small class="zhs">只列已打開原頁核對的來源；頁面上查不到的寫「待補」。</small></p><ol class="cz-vrefl">' +
+      VREFS.map(function (r) { return '<li id="czRef' + r.n + '"><b>[' + r.n + "]</b> " + r.ref + ' <a href="' + r.url + '">' + r.url.replace(/^https?:\/\//, "").split("/")[0] + "</a></li>"; }).join("") + "</ol></section>";
+  }
   function vdot(kind, en, zh) {
     var lab = kind === "k" ? "Known 已知" : "Estimate 預估";
     return '<span class="cz-dot ' + kind + '" tabindex="0" role="img" aria-label="' + lab + ": " + en + " " + zh + '"><i>' + en + '<small class="zhs">' + zh + "</small></i></span>";
@@ -929,7 +966,7 @@
         '<small class="zhs">估算依據：' + (r.basis === "speed" ? "速度要求，每卡 NP " + PLAN.cHi + "（預估）" : "僅記憶體，需 " + r.need + " 張（未實測）") + "</small>" +
         "Users: " + r.howEn + '<small class="zhs">人數算法：' + r.howZh + "</small>" +
         "Image: " + (m.imgLink ? '<a href="' + m.imgLink + '">' + m.imgSrc + "</a>" : m.imgSrc) + '<small class="zhs">圖片來源：' + m.imgSrcZh + "</small></i></span>";
-      return '<article class="cz-vsol cz-vmach' + (r.pick ? " pick" : "") + '"><header><b>' + SHORT[m.id] + more + "</b>" +
+      return '<article class="cz-vsol cz-vmach' + (r.pick ? " pick" : "") + '"><header><b>' + SHORT[m.id] + vcite([{ pro: 11, h100: 12, h200: 13, b300: 13 }[m.id]]) + more + "</b>" +
         '<em' + (r.pick ? "" : ' class="off" aria-hidden="true"') + '>Recommended<small class="zhs">推薦</small></em></header>' +
         '<figure class="cz-vmimg"><img src="' + m.img + '" alt="' + m.en + '" loading="lazy"' + (m.imgScale ? ' style="transform:scale(' + m.imgScale + ')"' : "") + "></figure>" +
         '<p class="cz-vbig">' + r.servers + " 台 · " + r.gpus + ' 張<small>' + r.servers + (r.servers > 1 ? " servers" : " server") + " · " + r.gpus + " GPUs</small></p>" +
@@ -1148,17 +1185,12 @@
         'Azure LLM inference traces: to be checked<small class="zhs">Azure 推論紀錄相關論文：待核對</small>') +
       vsrcItem("Usage shares and " + VIS_AT_ONCE + "% at once", "使用比例與同時 " + VIS_AT_ONCE + "%", 'Assumption, to be confirmed by the customer<small class="zhs">假設，待客戶確認</small>')), true) +
       '<p class="cz-vsum cz-v1line"><span class="cz-nw">People<small class="zhs">人數</small> <b>' + phase.people.toLocaleString("en-US") + "</b>" + vdot("k", "Customer input", "客戶提供") + '</span><span class="cz-nw">Department shares<small class="zhs">部門比例</small>' +
-        vbk("data", vbkLine("U.S. BLS OEWS May 2023, semiconductor and electronic component manufacturing: the current shares. A reference estimate, not VIS's real departments.", "美國 BLS 產業職類（目前比例來源），參考估算，非 VIS 實際部門人數。", ws.source, "BLS OEWS") +
-          vbkLine("Taiwan Ministry of Labor occupational survey: shares not yet recalculated from it.", "台灣勞動部職類調查：尚未用它重算。", "https://data.gov.tw/dataset/41685", "MOL") +
-          vbkLine("A data source, not a paper.", "這是資料來源，不是論文背書。")) + "</span></p>" +
+        vcite([1, 2]) + "</span></p>" +
       '<p class="cz-fine cz-v1fine">Shares are an industry reference; edit one, the total stays 100%.<small class="zhs">比例為產業參考，可調整，總和自動 100%。</small> <a href="' + ws.source + '">BLS OEWS</a> · <a href="benchmark-hub.html#tokens">By department</a></p>' +
-      '<div class="wq-cap cz-vcap" tabindex="0">' + tbl(['Department<small class="zhs">部門</small>', 'Share<small class="zhs">比例</small>', 'Use case<small class="zhs">使用情境</small>', 'Input<small class="zhs">輸入</small>'], deptRows) +
+      '<div class="wq-cap cz-vcap" tabindex="0">' + tbl(['Department<small class="zhs">部門</small>', 'Share<small class="zhs">比例</small>', 'Use case<small class="zhs">使用情境</small>' + vcite([3, 4, 5]), 'Input<small class="zhs">輸入</small>'], deptRows) +
         (deptRows.length > 5 ? '<p class="wq-more">5 of ' + deptRows.length + ' · More<small class="zhs">更多</small></p>' : "") + "</div>" +
       '<p class="cz-vsum">' + res.groups.map(function (g) { return "<b>" + g.input + "K</b> " + f1(g.count, 2) + "%"; }).join(" · ") + ' · weighted ≈ ' + f1(avg, 2) + 'K<small class="zhs">加權平均只作摘要；記憶體依各輸入長度分別計算</small>' +
-        vbk("paper", vbkLine("Everyday chat prompts are short: 1,000,000 conversations, on average 69.5 tokens per prompt, 214.5 per response, 2.0 turns (Table 1). 4K is our conservative cap that also holds system prompts and documents (derived).", "一般對話輸入很短：100 萬則對話，平均每則提示 69.5 tokens、回答 214.5、2.0 輪（表 1）。4K 是含系統提示與文件的保守上限（推導）。", "https://arxiv.org/abs/2309.11998", "LMSYS-Chat-1M") +
-          vbkLine("Coding agents carry long inputs: successful mini-SWE-agent runs typically stay under 20k-30k tokens.", "Coding Agent 輸入很長：mini-SWE-agent 成功的對話多在 2 萬～3 萬 tokens 以下。", "https://arxiv.org/abs/2602.16069", "arXiv 2602.16069") +
-          vbkLine("Claude Code traces on SWE-bench: input per turn median about 33K-72K tokens depending on the model.", "Claude Code 在 SWE-bench 的紀錄：每輪輸入中位數約 3.3 萬～7.2 萬 tokens，依模型而異。", "https://huggingface.co/datasets/netpreme/coding_agent_traces", "netpreme/coding_agent_traces") +
-          vbkLine("Sources differ widely (about 20K-72K), so R&D coding uses a 64K-class input as a range, not one exact number. The share of each length is still our assumption.", "各來源差異大（約 2 萬～7.2 萬），所以研發 Coding 用 64K 級輸入當區間而非單一數字；各長度佔比仍是假設。")) + '</p>' +
+        vcite([6, 7, 8, 9]) + vasm("The split over 4K / 8K / 64K is ours: 4K is a conservative cap that also holds system prompts and documents; R&D coding uses a 64K-class input because the sources range from about 20K to 72K.", "4K／8K／64K 的佔比是我們的設定：4K 是含系統提示與文件的保守上限；研發 Coding 用 64K 級，因為來源從約 2 萬到 7.2 萬都有。") + '</p>' +
       '<button type="button" class="cz-casebtn" id="czVmixReset">Reset to BLS<small class="zhs">還原 BLS 比例</small></button></section>';
     /* step 2: calculation, Total Memory Budget first */
     /* David 2026-12-07 「一樣的跟加總的」「同一塊可以呈現得更好理解 加總的也是」: one block per model (name once, subtotal in the block
@@ -1187,14 +1219,12 @@
       vsrcItem("Routing and backup", "分流與備援", 'LiteLLM research, as the page states it<small class="zhs">LiteLLM 研究，頁面自述</small>', "litellm-report.html") +
       vsrcItem("Where routing was measured", "分流實測範圍", '2 PRO6000 GPUs and AISO1 + PRO6000, not this cluster<small class="zhs">PRO6000 兩張卡與 AISO1＋PRO6000，非本機群</small>')), true) +
       '<p class="cz-vsum">People<small class="zhs">人數</small> <b>' + phase.people.toLocaleString("en-US") + "</b>" + vdot("k", "Customer input", "客戶提供") + " × " + VIS_AT_ONCE + '% at once<small class="zhs">同時使用</small>' + vdot("e", "Assumption", "假設") +
-        vbk("assume", vbkLine(VIS_AT_ONCE + "% is a design stress case (assumption); no paper supports " + VIS_AT_ONCE + "%.", VIS_AT_ONCE + "% 是設計壓力情境（假設），沒有論文支持 " + VIS_AT_ONCE + "%。") +
-          vbkLine("Public sizing uses lower peaks: 10% of users as the base case, with 6%-30% variants.", "公開規劃用較低的尖峰：以使用者 10% 為基準，另有 6%～30% 情境。", "https://docs.nvidia.com/enterprise-reference-architectures/enterprise-rag-retrieval-scaling-and-sizing-guide/latest/rag-sizing-guidelines.html", "NVIDIA RAG sizing guide") +
-          vbkLine("Agents and reasoning keep each request on the GPU longer, so real use can be higher.", "Agent／推理讓每個請求佔用 GPU 更久，實際可能更高。") +
-          vbkLine("Derived (Little's law): requests at once ≈ people × questions per minute × seconds per answer ÷ 60; at 20 tokens/s a 1,024-token answer takes about 51 s.", "推導（Little's law）：同時請求 ≈ 人數 × 每分鐘提問數 × 每個回答佔用秒數 ÷ 60；每秒 20 tokens、輸出 1,024 tokens ≈ 每回答佔 51 秒。")) + "</p>" +
+        vasm(VIS_AT_ONCE + "% at once is a design stress case; no paper supports it. Public sizing uses a lower peak (10% of users, 6%-30% variants) [10]; agents and reasoning keep requests on the GPU longer, so real use can be higher. Little's law: requests at once ≈ people × questions per minute × seconds per answer ÷ 60; at 20 tokens/s a 1,024-token answer takes about 51 s.",
+          "同時 " + VIS_AT_ONCE + "% 是設計壓力情境，沒有論文支持。公開規劃用較低尖峰（使用者 10%，另有 6%～30% 情境）[10]；Agent／推理佔用 GPU 更久，實際可能更高。Little's law：同時請求 ≈ 人數 × 每分鐘提問數 × 每個回答佔用秒數 ÷ 60；每秒 20 tokens、1,024 tokens 的回答約 51 秒。") + vcite([10]) + "</p>" +
       '<div class="cz-vkpi cz-vkpi3"><p><span>Concurrent Requests<small class="zhs">同時請求數</small></span><b>' + np.toLocaleString("en-US") + vdot("e", "From the " + VIS_AT_ONCE + "% at-once assumption", "由同時 " + VIS_AT_ONCE + "% 假設推算") + '</b><em>' + phase.people.toLocaleString("en-US") + " × " + VIS_AT_ONCE + '%</em></p>' +
       '<p><span>Memory Budget<small class="zhs">記憶體需求</small></span><b>' + f1(res.budget, 0) + ' GB' + vdot("e", "Weights + KV + runtime, from the assumed mix", "依假設的部門比例推算") + '</b><em>Total Memory Budget · ' + res.models.length + ' models · ' + qLabel() + '</em></p>' +
       /* David 2026-12-07: show machines first; GPUs stay as the small line (servers = GPUs ÷ 8, rounded up) */
-      '<p><span>Servers<small class="zhs">機台數量</small></span><b>' + (gp ? gp.machines + ' <small class="cz-unit">台</small>' : "—") + vdot("e", "NP " + PLAN.cHi + " per GPU, an estimate" + (gpLow ? "; NP 20 would need " + gpLow.machines + " servers" : ""), "以每卡 NP " + PLAN.cHi + " 估算" + (gpLow ? "；若每卡 NP 20 需 " + gpLow.machines + " 台" : "")) + '</b>' +
+      '<p><span>Servers<small class="zhs">機台數量</small>' + vasm("NP " + PLAN.cHi + " per GPU is assumed, not measured for these 3 models; no paper gives it.", "每卡 NP " + PLAN.cHi + " 是假設，這 3 個模型未實測，沒有文獻。") + '</span><b>' + (gp ? gp.machines + ' <small class="cz-unit">台</small>' : "—") + vdot("e", "NP " + PLAN.cHi + " per GPU, an estimate" + (gpLow ? "; NP 20 would need " + gpLow.machines + " servers" : ""), "以每卡 NP " + PLAN.cHi + " 估算" + (gpLow ? "；若每卡 NP 20 需 " + gpLow.machines + " 台" : "")) + '</b>' +
         (gp ? '<em>' + gp.gpus + " GPUs ÷ " + GPU_PER + " per server, rounded up" + '<small class="zhs">' + gp.gpus + " 張 GPU ÷ " + GPU_PER + " 張／台，進位</small></em>" : "") + '</p></div>' +
       '<div class="cz-vhw"><p class="cz-vhwl">Recommended Hardware<small class="zhs">建議設備</small></p><p class="cz-vhwn">RTX PRO 6000 · ' + PRO.vram + ' GB / GPU · ' + GPU_PER + ' GPUs / server' + (gp ? " · " + gp.gpus + " GPUs" : "") + '<small class="zhs">每台 ' + GPU_PER + ' 張' + (gp ? "，共 " + gp.gpus + " 張" : "") + '</small></p>' +
       '<p class="cz-vhwg">Required GPUs and servers are calculated from the memory need and the inference speed.<small class="zhs">依據記憶體需求與推論效能，自動計算所需 GPU 數量及 Server 台數。</small></p></div>' +
@@ -1211,7 +1241,7 @@
       vsrcItem("H100 spec", "H100 規格", 'NVIDIA H100 page', "https://www.nvidia.com/en-us/data-center/h100/") +
       vsrcItem("H200 / B300 spec", "H200／B300 規格", 'NVIDIA HGX AI Factory reference architecture', NV_RA) +
       vsrcItem("Images", "圖片", 'Sources listed under each image<small class="zhs">來源標在每張圖下方</small>'))) + visStep3M(res, phase.people) + (phase.n === 2 && res.totals[1] ? '<div class="cz-vwhy"><p class="cz-sub">Why Server → Cluster<small class="zhs">為什麼從 Server 走到 Cluster</small></p><p>' + phase.people.toLocaleString("en-US") + " people need " + res.totals[1].gpus + " GPUs; one server holds " + GPU_PER + ", so " + res.totals[1].machines + " servers join one pool behind LiteLLM. Same per-GPU logic as Phase 1, only more servers." + '<small class="zhs">' + phase.people.toLocaleString("en-US") + " 人需要 " + res.totals[1].gpus + " 張 GPU；一台最多 " + GPU_PER + " 張，所以 " + res.totals[1].machines + " 台組成一個資源池，由 LiteLLM 分流。每卡的算法和第一階段相同，只是台數變多。</small></p></div>" : "") + "</section>";
-    el.innerHTML = '<div class="cz-vb cz-vis-phase-content">' + visSummary(rows, phase) + s1 + s2 + s3 + "</div>";
+    el.innerHTML = '<div class="cz-vb cz-vis-phase-content">' + visSummary(rows, phase) + s1 + s2 + s3 + visRefs() + "</div>";
   }
   function renderWorkforce(data, toNP) {
     var tool = window.InputTokenSizing, ids = picked();
@@ -1263,7 +1293,7 @@
   /* Summary cards jump to their section (David 2026-12-07); no hash change, so the phase router is not touched */
   function goPart(e) { var c = e.target.closest(".cz-vpart[data-go]"); if (!c || e.target.closest(".cz-dot")) return false; var t = document.getElementById(c.dataset.go); if (t) t.scrollIntoView({ block: "start" }); return true; }
   $("#czPlanT").addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".cz-vpart[data-go]")) { e.preventDefault(); goPart(e); } });
-  $("#czPlanT").addEventListener("click", function (e) { if (goPart(e)) return; if (e.target.closest("#czVmixReset")) { try { localStorage.removeItem(VMIX); } catch (x) {} drawPlanTables(); } });
+  $("#czPlanT").addEventListener("click", function (e) { var cn = e.target.closest(".cz-cn"); if (cn) { e.preventDefault(); var li = document.getElementById("czRef" + cn.dataset.ref); if (li) { li.scrollIntoView({ block: "center" }); li.classList.remove("hit"); void li.offsetWidth; li.classList.add("hit"); } return; } if (goPart(e)) return; if (e.target.closest("#czVmixReset")) { try { localStorage.removeItem(VMIX); } catch (x) {} drawPlanTables(); } });
   window.addEventListener("aiso-workforce", function () { if (!$("#plan").hidden) drawPlanTables(); });
   $("#czPlanT").addEventListener("change", function (e) {
     if (e.target.classList.contains("cz-vmix")) { var o = {}; try { o = JSON.parse(localStorage.getItem(VMIX) || "{}") || {}; } catch (x) {} $$("#czPlanT .cz-vmix").forEach(function (i) { o[i.dataset.k] = Math.max(0, Number(i.value) || 0); }); try { localStorage.setItem(VMIX, JSON.stringify(o)); } catch (x) {} drawPlanTables(); return; }
