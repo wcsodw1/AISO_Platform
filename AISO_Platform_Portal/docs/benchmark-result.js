@@ -34,6 +34,16 @@
       ${TS[m.id] ? "" : `<p class="br-st ${m.online ? "on" : ""}">${m.online ? bi("● Online", "可連線") : bi("○ Offline", "離線")}${m.note ? " · " + esc(m.note) : ""}</p>`}
       ${status(m.id, true)}<div class="br-act">${open}</div></div>`;
   }
+  /* David 2026-12-08: choosing Standard shows the machines that have a Standard result right away (one click opens it), no picker. PRO6000 opens its Q4_K_M Standard page. */
+  const STD_LINK = { pro6000: "stress-test-pro6000-q4km.html#std" };
+  const STD_TAG = { pro6000: ["Q4_K_M · llama.cpp", "Q4_K_M · llama.cpp"] };
+  function standard() {
+    const ms = all.filter(m => m.result);
+    return `<section class="br-std">${ms.map(m => {
+      const t = TIER[m.t] || ["", ""], tag = STD_TAG[m.id];
+      return `<a class="br-sc" href="${STD_LINK[m.id] || m.result}">${img(m, "br-scp")}<span class="br-sct"><b>${esc(m.n)}</b><small>${esc(m.vendor)} · ${bi(t[0], t[1])}</small>${tag ? `<small class="br-sctag">${esc(tag[0])}</small>` : ""}${status(m.id, false)}</span><span class="br-scg">${bi("Open result", "開啟結果")} →</span></a>`;
+    }).join("")}</section>`;
+  }
   const LV = [["m", "Workstation · Mini", "工作站 · 入門"], ["a", "Workstation · Advanced", "工作站 · 進階"], ["s", "Server", "伺服器"], ["d", "Data center", "資料中心"]];
   function levels() {
     return `<section class="br-lv"><div class="br-lvs">${LV.map(([k, en, zh]) => {
@@ -55,7 +65,7 @@
     const grp = mode === "m" ? "s" : "o";
     const top = `<div class="br-groups" role="tablist" aria-label="Class">${GRP.map(([k, n, en, zh]) => `<button type="button" role="tab" class="br-grp${k === grp ? " on" : ""}" aria-selected="${k === grp}" data-grp="${k}"><i>${n}</i><b>${en}</b><small>${zh}</small></button>`).join("")}</div>`;
     const subs = grp === "o" ? `<div class="br-modes" role="tablist" aria-label="Optimize">${OPT.map(([k, en, zh]) => `<button type="button" role="tab" class="br-mode${k === mode ? " on" : ""}" aria-selected="${k === mode}" data-mode="${k}"><b>${en}</b><small>${zh}</small></button>`).join("")}</div>` : "";
-    document.getElementById("brRoot").innerHTML = top + subs + (mode === "k" || mode === "g" || mode === "d" || mode === "e" ? "" : mode === "a" ? aidaptiv() : mode === "t" ? levels() : `<nav class="br-side" aria-label="Machines">${side()}</nav><section class="br-pane">${pane()}</section>`);
+    document.getElementById("brRoot").innerHTML = top + subs + (mode === "k" || mode === "g" || mode === "d" || mode === "e" ? "" : mode === "a" ? aidaptiv() : mode === "t" ? levels() : standard());
     document.getElementById("brModels").hidden = mode !== "k";
     document.getElementById("brGufo").hidden = mode !== "g";
     document.getElementById("brDynamo").hidden = mode !== "d";
