@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-08",
  "headline": {
   "en": "Reuse and batch · Faster for many users",
   "zh": "重用＋批次・多人時快很多",
@@ -13,8 +13,8 @@
     "我們看到的：重用那段文字讓首字等待少 50–69%；64 人同時時，SGLang 合計輸出是單人的 12.5 倍。"
    ],
    [
-    "Against vLLM on the same card and requests, SGLang (a development build, default settings) was not faster.",
-    "同一張卡、同一批請求和 vLLM 比，SGLang（開發版、預設設定）沒有比較快。"
+    "Conclusion: no reason to switch. After tuning, SGLang still gave the first word later than vLLM; total output is about the same and answers are as good (93 against 94 of 100).",
+    "結論：目前不必換。SGLang 調校後首字仍比 vLLM 晚；合計輸出相近、回答品質相當（100 題答對 93，vLLM 94）。"
    ]
   ]
  },
@@ -121,8 +121,8 @@
    "tone": "bad",
    "label_en": "The price",
    "label_zh": "代價",
-   "sum_en": "Total output was within 6% of vLLM; the first word came 15–46% later with no shared text. With shared text and 32 users SGLang produced 4% more.",
-   "sum_zh": "合計輸出和 vLLM 差 6% 以內；沒有共用文字時首字晚 15–46%。有共用文字、32 人時 SGLang 多輸出 4%。",
+   "sum_en": "Total output was within 6% of vLLM; the first word came 15–46% later with no shared text. With shared text and 32 users SGLang produced 4% more. Tuning: only the scheduling order (longest shared text first) helped, a little: 32 users with shared text 937 tok/s and 759 ms against vLLM 901 and 692.",
+   "sum_zh": "合計輸出和 vLLM 差 6% 以內；沒有共用文字時首字晚 15–46%。有共用文字、32 人時 SGLang 多輸出 4%。調校：只有改調度順序（共用開頭長的先做）小幅改善：32 人共用開頭 937 tok/s、首字 759 ms，vLLM 是 901、692。",
    "matrix": {
     "plain": true,
     "cols_en": [
@@ -180,8 +180,12 @@
      "輸入約 1K、輸出 256、重用開、3 波平均"
     ],
     [
-     "Default settings on both; tuning could change the order",
-     "兩邊都是預設設定；調校後結果可能不同"
+     "Tuned on 12/08 (first word, 32 users, shared text): default 809 ms, order lpm 759 ms, bigger prefill chunk 1115 ms, mixed chunk 1051 ms",
+     "12/08 調校（32 人共用開頭的首字）：預設 809 ms、lpm 759 ms、加大預讀區塊 1115 ms、混合區塊 1051 ms"
+    ],
+    [
+     "Quality, same 100 questions: vLLM 94, SGLang 93 (HumanEval+ 49/49, MBPP+ 25/24, bug fix 12/12, long document 8/8)",
+     "品質同樣 100 題：vLLM 94、SGLang 93（HumanEval+ 49/49、MBPP+ 25/24、修 bug 12/12、長文件 8/8）"
     ]
    ],
    "report": {
