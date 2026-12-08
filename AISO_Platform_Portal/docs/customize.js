@@ -884,11 +884,12 @@
     if (!list.length) return html;
     html = html.replace(/href="#czRef(\d+)"/g, 'href="#czRef' + key + '-$1"');
     var li = function (r) { return '<li id="czRef' + key + "-" + r.n + '"><b>[' + r.n + "]</b> " + r.ref + ' <a href="' + r.url + '">' + r.url.replace(/^https?:\/\//, "").split("/")[0] + "</a></li>"; };
-    /* David 2026-12-08 「這邊也是五個收合」: show 5, fold the rest behind the same button as View calculations */
-    var more = list.length > 5 ? '<details class="cz-vis-method cz-vrefmore"><summary class="cz-vcalc"><i class="cz-vcarr" aria-hidden="true">▶</i><span class="cz-vct">' +
+    /* David 2026-12-08 「9 跟8不用 show all reference」: lists up to 12 show in full; only a longer list keeps 5 and folds the rest (same button as View calculations) */
+    var FOLD = 12, keep = list.length > FOLD ? 5 : list.length;
+    var more = list.length > FOLD ? '<details class="cz-vis-method cz-vrefmore"><summary class="cz-vcalc"><i class="cz-vcarr" aria-hidden="true">▶</i><span class="cz-vct">' +
       '<span class="cz-vshow">Show all ' + list.length + ' references<small class="zhs">顯示全部 ' + list.length + ' 筆</small></span><span class="cz-vhide">Hide<small class="zhs">收起</small></span></span></summary>' +
-      '<ol class="cz-vrefl">' + list.slice(5).map(li).join("") + "</ol></details>" : "";
-    var box = '<div class="cz-vrefs"><p class="cz-sub">References<small class="zhs">參考文獻</small></p><ol class="cz-vrefl">' + list.slice(0, 5).map(li).join("") + "</ol>" + more +
+      '<ol class="cz-vrefl">' + list.slice(keep).map(li).join("") + "</ol></details>" : "";
+    var box = '<div class="cz-vrefs"><p class="cz-sub">References<small class="zhs">參考文獻</small></p><ol class="cz-vrefl">' + list.slice(0, keep).map(li).join("") + "</ol>" + more +
       '<p class="cz-vrefn">Some details (year, page title) were not found on the source page and are omitted.<small class="zhs">部分來源頁面未標示年份或頁面標題，故省略。</small></p></div>';
     var i = html.lastIndexOf("</section>");
     return html.slice(0, i) + box + html.slice(i);
