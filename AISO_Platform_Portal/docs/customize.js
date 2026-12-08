@@ -993,25 +993,32 @@
         "Basis: " + (r.basis === "speed" ? "speed target, NP " + PLAN.cHi + " per GPU (estimate)" : "memory only, needs " + r.need + " GPUs (not tested)") +
         '<small class="zhs">估算依據：' + (r.basis === "speed" ? "速度要求，每卡 NP " + PLAN.cHi + "（預估）" : "僅記憶體，需 " + r.need + " 張（未實測）") + "</small>" +
         "Users: " + r.howEn + '<small class="zhs">人數算法：' + r.howZh + "</small>" +
+        "Pro: " + m.pro2[0] + '<small class="zhs">優點：' + m.pro2[1] + "</small>" +
+        "Con: " + m.con2[0] + '<small class="zhs">缺點：' + m.con2[1] + "</small>" +
         "Image: " + (m.imgLink ? '<a href="' + m.imgLink + '">' + m.imgSrc + "</a>" : m.imgSrc) + '<small class="zhs">圖片來源：' + m.imgSrcZh + "</small></i></span>";
       return '<article class="cz-vsol cz-vmach' + (r.pick ? " pick" : "") + '"><header><b>' + SHORT[m.id] + vcite([{ pro: 11, h100: 12, h200: 13, b300: 13 }[m.id]]) + more + "</b>" +
-        '<em' + (r.pick ? "" : ' class="off" aria-hidden="true"') + '>Recommended<small class="zhs">推薦</small></em></header>' +
+        "</header>" + (r.pick ? '<em class="cz-vbadge">Recommended<small class="zhs">推薦</small></em>' : "") +
         '<figure class="cz-vmimg"><img src="' + m.img + '" alt="' + m.en + '" loading="lazy"' + (m.imgScale ? ' style="transform:scale(' + m.imgScale + ')"' : "") + "></figure>" +
-        '<p class="cz-vbig">' + r.servers + " 台 · " + r.gpus + ' 張<small>' + r.servers + (r.servers > 1 ? " servers" : " server") + " · " + r.gpus + " GPUs</small></p>" +
-        '<p class="cz-vbig">≈ ' + fmt(r.users) + ' 人' + vdot("e", r.howEn, r.howZh) + "<small>users</small></p>" +
+        '<p class="cz-vbig">' + r.servers + (r.servers > 1 ? " servers" : " server") + " · " + r.gpus + ' GPUs<small class="zhs">' + r.servers + " 台 · " + r.gpus + " 張</small></p>" +
+        '<p class="cz-vbig">≈ ' + fmt(r.users) + " users" + vdot("e", r.howEn, r.howZh) + '<small class="zhs">約 ' + fmt(r.users) + " 人</small></p>" +
+        /* David 2026-12-08 「非常擁擠！！」: one price on the face (Total); the per-server reference price and its sources sit behind the ○ */
         (function () { var p = VPRICE[m.id], t = vPriceTotal(r);
-          if (!p) return '<p class="cz-vprice"><span>Reference<small class="zhs">參考價</small></span><b>No public price<small class="zhs">查無公開售價</small></b></p>';
-          return '<p class="cz-vprice"><span>Reference<small class="zhs">參考價</small></span><b>' + vUsdK(p.usd) + vcite(p.refs) + '<small class="zhs">≈ ' + vNtd(p.usd) + " / 台</small></b></p>" +
-            '<p class="cz-vprice tot"><span>Total<small class="zhs">總價參考</small></span><b>' + vNtd(t.usd) + vdot("e", t.en, t.zh) + '<small class="zhs">' + vUsdK(t.usd) + "</small></b></p>"; })() +
-        '<p class="cz-vpc"><i>＋</i>' + m.pro2[0] + '<small class="zhs">' + m.pro2[1] + "</small></p>" +
-        '<p class="cz-vpc"><i>－</i>' + m.con2[0] + '<small class="zhs">' + m.con2[1] + "</small></p></article>";
+          if (!p) return '<p class="cz-vtot"><span class="cz-vtl">Total<small class="zhs">總價參考</small></span><b>—</b> <small class="zhs">No public price · 查無公開售價</small></p>';
+          var unitEn = "Reference per server: " + vUsdK(p.usd) + " ≈ " + vNtd(p.usd) + ". " + t.en;
+          var unitZh = "單台參考價：" + vUsdK(p.usd) + "，約 " + vNtd(p.usd) + "。" + t.zh;
+          return '<p class="cz-vtot"><span class="cz-vtl">Total<small class="zhs">總價參考</small>' + vcite(p.refs) + "</span><b>" + vNtd(t.usd) + "</b>" + vdot("e", unitEn, unitZh) + ' <small class="cz-vusd">' + vUsdK(t.usd) + "</small></p>"; })() +
+        "</article>";
     }).join("");
     return '<div class="cz-vsols cz-vsols4">' + cards + "</div>" +
       /* David 2026-12-07 「一樣 精簡」: three short lines; the rest behind the ○ */
       '<ul class="cz-vfine">' +
-      '<li>以 Q4 MoE 模型（Gemma 4 26B、Qwen3.6-35B、Qwen3.8-27B）估算；換更大或更好的模型要重算。' + vdot("e", "Estimated with Q4 MoE models (Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B); a larger or better model needs a new calculation.", "") + "</li>" +
-      '<li>H100／H200／B300 只看記憶體，實測速度後台數可能更多。' + vdot("e", "H100 / H200 / B300 are sized by memory only; real counts may be higher once speed is tested. Not listed: NVIDIA B200 180 GB HBM3e; Vera Rubin to be added.", "未列：NVIDIA B200 單卡 180 GB HBM3e；Vera Rubin 待補。") + "</li>" +
-      '<li>推薦：PRO6000 在 ' + VIS_UP_FROM + ' 台以內優先，超過則選台數最少者。' + vdot("k", "Recommended: PRO6000 while it needs " + VIS_UP_FROM + " servers or fewer, otherwise the option with the fewest servers.", "") + "</li></ul>" +
+      '<li>Estimated with Q4 MoE models (Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B); a larger or better model needs a new calculation.<small class="zhs">以 Q4 MoE 模型（Gemma 4 26B、Qwen3.6-35B、Qwen3.8-27B）估算；換更大或更好的模型要重算。</small></li>' +
+      '<li>H100 / H200 / B300 are sized by memory only; real counts may be higher once speed is tested.' + vdot("e", "Not listed: NVIDIA B200 180 GB HBM3e; Vera Rubin to be added.", "未列：NVIDIA B200 單卡 180 GB HBM3e；Vera Rubin 待補。") + '<small class="zhs">H100／H200／B300 只看記憶體，實測速度後台數可能更多。</small></li>' +
+      '<li>Recommended: PRO6000 while it needs ' + VIS_UP_FROM + ' servers or fewer, otherwise the option with the fewest servers.<small class="zhs">推薦：PRO6000 在 ' + VIS_UP_FROM + ' 台以內優先，超過則選台數最少者。</small></li></ul>' +
+      /* David 2026-12-08: one-line legend for the dots */
+      '<p class="cz-vleg"><span class="cz-nw"><span class="cz-dot k" aria-hidden="true"></span>Platform data<small class="zhs">依本平台數據</small></span>' +
+      '<span class="cz-nw"><span class="cz-dot e" aria-hidden="true"></span>Assumption or estimate<small class="zhs">假設或估算</small></span>' +
+      vdot("k", "● green: a known value or this platform's own data. ○ orange: an assumption or an estimate. Hover or tap any dot for its details.", "● 綠點：已知值或本平台數據；○ 橘圈：假設或估算。滑過或點任一圓點看說明。") + "</p>" +
       '<p class="cz-vpnote">Reference list prices found online on ' + VPRICE_DAY + '; actual prices vary with the market. US$1 = NT$' + VPRICE_FX + ' (Bank of Taiwan spot sell)' + vcite([18]) + '.<small class="zhs">以下為目前可查之公開售價供參考，實際價格依市場變化調整。匯率 1 美元 = ' + VPRICE_FX + ' 台幣（臺灣銀行即期賣出，' + VPRICE_DAY + '）。</small></p>';
   }
   /* David 2026-12-08 「點擊後下面應該是不同的計算同一個邏輯」: the Summary shows only the selected phase (same layout, other numbers) */
@@ -1264,14 +1271,14 @@
         (gp ? '<em>' + gp.gpus + " GPUs ÷ " + GPU_PER + " per server, rounded up" + '<small class="zhs">' + gp.gpus + " 張 GPU ÷ " + GPU_PER + " 張／台，進位</small></em>" : "") + '</p></div>' +
       '<div class="cz-vhw"><p class="cz-vhwl">Recommended Hardware<small class="zhs">建議設備</small></p><p class="cz-vhwn">RTX PRO 6000 · ' + PRO.vram + ' GB / GPU · ' + GPU_PER + ' GPUs / server' + (gp ? " · " + gp.gpus + " GPUs" : "") + '<small class="zhs">每台 ' + GPU_PER + ' 張' + (gp ? "，共 " + gp.gpus + " 張" : "") + '</small></p>' +
       '<p class="cz-vhwg">Required GPUs and servers are calculated from the memory need and the inference speed.<small class="zhs">依據記憶體需求與推論效能，自動計算所需 GPU 數量及 Server 台數。</small></p></div>' +
-      '<details class="cz-vis-method" id="czVisMethod"' + (open ? " open" : "") + '><summary class="cz-vcalc"><i class="cz-vcarr" aria-hidden="true">▶</i><span class="cz-vct"><span class="cz-vshow">View calculations<small class="zhs">查看計算過程</small></span><span class="cz-vhide">Hide<small class="zhs">收起</small></span><em>Memory per model and how each machine is counted<small class="zhs">記憶體明細與每台機器怎麼算</small></em></span><b class="cz-vcres">Total ' + f1(res.budget, 0) + ' GB<small class="zhs">Phase ' + phase.n + '</small></b></summary>' +
+      '<details class="cz-vis-method" id="czVisMethod"' + (open ? " open" : "") + '><summary class="cz-vcalc"><i class="cz-vcarr" aria-hidden="true">▶</i><span class="cz-vct"><span class="cz-vshow">View Calculation<small class="zhs">科學化計算方法</small></span><span class="cz-vhide">Hide<small class="zhs">收起</small></span><em>Arithmetic · Memory budget<small class="zhs">算術推導・記憶體預算</small></em></span><b class="cz-vcres">Total ' + f1(res.budget, 0) + ' GB<small class="zhs">Phase ' + phase.n + '</small></b></summary>' +
       memTotal + '<div class="cz-mbgrid">' + memBlocks.map(function (b) { return b.html; }).join("") + "</div>" +
       '<p class="cz-mbnote">Memory = (Model Weights + KV Cache + Runtime Overhead ' + RUNTIME + ' GB) × (1 + Capacity Headroom ' + HEAD + '%), per model; KV Cache = Σ over 4K / 8K / 64K of requests × KV per request. Requests are split over the input lengths by the department mix, then evenly over the 3 models.<small class="zhs">每個模型：（權重 + KV + 執行開銷 ' + RUNTIME + ' GB）×（1 + 預留容量 ' + HEAD + '%）；KV 依 4K／8K／64K 各自的請求數 × 每請求 KV 加總，不用單一平均長度。請求先依部門比例分到各輸入長度，再平均分給 3 個模型。</small></p>' +
       '<p class="cz-mbnote">Reserve counted once: the ' + HEAD + '% headroom is inside the budget; each GPU is then compared with its full ' + PRO.vram + ' GB (no second usable-% cut).<small class="zhs">預留容量只算一次：' + HEAD + '% 已含在預算裡，單卡直接以 ' + PRO.vram + ' GB 比較，不再另扣可用比例。</small></p>' +
       '</details>' +
       visRouting(res, phase) +
       '<p class="cz-vbridge">Based on the memory need and the speed requirement above, we recommend the following equipment.<small class="zhs">依據上述記憶體需求及推論效能要求，推薦以下設備方案。</small></p></section>';
-    var s3 = '<section class="cz-vis-step" id="plan-s3">' + vhead(vh(3, "Recommended Solutions", "設備推薦").replace("</small></span></h3>", '</small></span><em class="cz-vhnote">Reference prices · not tested here<small class="zhs">公開售價參考・本平台尚未實測</small></em></h3>'), vsrcBox("Basis", "依據",
+    var s3 = '<section class="cz-vis-step" id="plan-s3">' + vhead(vh(3, "Recommended Solutions", "設備推薦"), vsrcBox("Basis", "依據",
       vsrcItem("Prices", "設備價格", 'Public list prices, checked ' + VPRICE_DAY + '; H200 has none<small class="zhs">公開售價，' + VPRICE_DAY + ' 查價；H200 查無公開售價</small>') +
       vsrcItem("Benchmark", "效能驗證", 'Not tested yet: per-GPU limits for the 3 models<small class="zhs">待測：3 個模型的每卡上限</small>') +
       vsrcItem("H100 spec", "H100 規格", 'NVIDIA H100 page', "https://www.nvidia.com/en-us/data-center/h100/") +

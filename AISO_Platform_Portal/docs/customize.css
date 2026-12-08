@@ -777,3 +777,33 @@ body .site-header{background:#0b0c0f!important}
 .cz .cz-vreset:hover,.cz .cz-vreset:focus-visible{background:rgba(200,184,117,.26);box-shadow:0 0 14px rgba(200,184,117,.4)}
 .cz .cz-vreset:focus-visible{outline:3px solid #8ab4ff;outline-offset:2px}
 .cz details.cz-vrefs{margin:18px 0 0;padding:0;border:0}.cz details.cz-vrefs>.cz-vrefl,.cz details.cz-vrefs>.cz-vrefn{padding:0 2px}
+/* David 2026-12-08: machine cards - every row at the same height across the four cards (subgrid), badge in the corner, only servers / users / prices on the face */
+.cz .cz-vsols4{row-gap:16px}
+.cz .cz-vmach{position:relative;grid-row:span 6;grid-template-rows:subgrid;row-gap:8px;align-content:stretch}
+.cz .cz-vmach>*{margin:0;min-width:0}
+.cz .cz-vmach header{padding-right:0}
+.cz .cz-vmach header b{white-space:nowrap}
+.cz .cz-vmach.pick header{padding-right:118px}
+.cz .cz-vbadge{position:absolute;top:10px;right:10px;font-style:normal;font-size:16px;font-weight:700;color:#10141c;background:var(--s3,#8ab4ff);padding:3px 8px;line-height:1.3;white-space:nowrap}
+.cz .cz-vbadge small.zhs{color:#10141c!important;margin-left:4px}
+.cz .cz-vmach .cz-vbig{white-space:normal}
+.cz .cz-vmach .cz-vbig small.zhs{display:block;font-size:16px;font-weight:500;color:var(--mut);margin:0}
+.cz .cz-vmach .cz-vprice{align-self:start}
+.cz .cz-vleg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:10px 0 0;font-size:16px;color:var(--iv)}
+.cz .cz-vleg .cz-nw>.cz-dot{margin:0 6px 0 0;cursor:default}
+.cz .cz-vleg small.zhs{margin-left:4px}
+.cz .cz-vfine li small.zhs{display:block;white-space:normal;margin:2px 0 0}
+@media(max-width:700px){.cz .cz-vmach.pick{padding-top:48px}.cz .cz-vmach.pick header{padding-right:0}}
+/* the badge sits in a top strip every card has, so nothing is covered and rows stay level */.cz .cz-vmach,.cz .cz-vmach.pick{padding-top:46px}.cz .cz-vmach.pick header{padding-right:0}
+/* David 2026-12-08 「非常擁擠！！」: 5 blocks per card (name, image, servers, users, Total), English + Chinese on one line, room around each */
+.cz .cz-vmach,.cz .cz-vmach.pick{grid-row:span 5;row-gap:20px;padding:60px 24px 24px}
+.cz .cz-vsols4{row-gap:20px;column-gap:16px}
+.cz .cz-vbadge{top:16px;right:16px}
+.cz .cz-vmach .cz-vbig{font-size:22px;line-height:1.35}
+.cz .cz-vmach .cz-vbig small.zhs{display:inline;margin-left:8px;font-size:16px;white-space:nowrap}
+.cz .cz-vtot{margin:0;font-size:16px;color:var(--mut);line-height:1.4}
+.cz .cz-vtl{display:block;margin-bottom:4px}
+.cz .cz-vtl small.zhs{margin-left:6px}
+.cz .cz-vtot>b{font-size:22px;color:var(--gold,#c8b875);white-space:nowrap}
+.cz .cz-vtot>small{font-size:16px;color:var(--mut);white-space:nowrap}
+.cz .cz-vtot .cz-cite{font-size:16px;margin-left:4px}
