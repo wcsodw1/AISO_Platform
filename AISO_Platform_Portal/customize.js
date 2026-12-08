@@ -1221,7 +1221,7 @@
       vsrcItem("Usage shares and " + VIS_AT_ONCE + "% at once", "使用比例與同時 " + VIS_AT_ONCE + "%", 'Assumption, to be confirmed by the customer<small class="zhs">假設，待客戶確認</small>')), true) +
       '<p class="cz-vsum cz-v1line"><span class="cz-nw">People<small class="zhs">人數</small> <b>' + phase.people.toLocaleString("en-US") + "</b>" + vdot("k", "Customer input", "客戶提供") + '</span><span class="cz-nw">Department shares<small class="zhs">部門比例</small>' +
         vcite([1, 2]) + "</span></p>" +
-      '<p class="cz-fine cz-v1fine">Shares are an industry reference; edit one, the total stays 100%.<small class="zhs">比例為產業參考，可調整，總和自動 100%。</small> <a href="' + ws.source + '">BLS OEWS</a> · <a href="benchmark-hub.html#tokens">By department</a></p>' +
+      '<p class="cz-fine cz-v1fine">Shares are an industry reference; edit one, the total stays 100%.<small class="zhs">比例為產業參考，可調整，總和自動 100%。</small> <a href="benchmark-hub.html#tokens">By department</a></p>' +
       /* David 2026-12-08 「這三小」: say what the button does; BLS only in the hover note */
       '<div class="cz-vmixbar"><button type="button" class="cz-casebtn cz-vreset" id="czVmixReset">Reset shares<small class="zhs">還原預設比例</small></button>' +
       '<p>Back to the default department mix' + vdot("e", "The default shares currently come from the U.S. BLS reference [1]; the Ministry of Labor data [2] has not been recalculated yet.", "預設比例目前來自美國 BLS 參考，勞動部資料尚未重算。") + '<small class="zhs">回到頁面預設的部門比例</small></p></div>' +
