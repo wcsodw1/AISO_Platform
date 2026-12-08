@@ -98,7 +98,8 @@
    "done": null,
    "days": 14,
    "start": "2026-11-23",
-   "end": "2026-12-10"
+   "end": "2026-12-10",
+   "zh": "大模型部署驗測"
   },
   {
    "category": "推論引擎與加速",
@@ -147,7 +148,8 @@
     "kind": "idle",
     "zh": "下一步：回答品質＋調參後再比 vLLM；一張 GPU",
     "as_of": "2026-12-08 14:07"
-   }
+   },
+   "zh": "快取重用推論"
   },
   {
    "category": "推論引擎與加速",
@@ -196,14 +198,15 @@
     "kind": "idle",
     "zh": "下一步：tuning（草稿長度、同時請求上限）；一張 GPU，不用下載",
     "as_of": "2026-12-08 14:07"
-   }
+   },
+   "zh": "草稿模型加速"
   },
   {
    "category": "推論引擎與加速",
    "category_en": "Inference engines & acceleration",
    "task": "gufo",
    "href": "benchmark-result.html#gufo",
-   "zh": "AISO1-Windows 測試",
+   "zh": "引擎速度對照",
    "owner": "David",
    "status": "progress",
    "desc": "AISO1-Windows 上 gufo 對 llama.cpp（flash attention 開）：每秒輸出多 29%–128%；草稿模型不能判定",
@@ -288,7 +291,8 @@
     "part",
     "part",
     "part"
-   ]
+   ],
+   "zh": "地端推論引擎"
   },
   {
    "category": "推論引擎與加速",
@@ -335,7 +339,8 @@
     "part",
     "part",
     "part"
-   ]
+   ],
+   "zh": "跨平台推論引擎"
   },
   {
    "category": "推論引擎與加速",
@@ -381,7 +386,8 @@
     "wait",
     "wait",
     "wait"
-   ]
+   ],
+   "zh": "桌機跑大型量化模型"
   },
   {
    "category": "記憶體與 MoE 優化",
@@ -421,7 +427,8 @@
     "kind": "idle",
     "zh": "等下載同意：OPT-6.7B 13.3 GB（只有 FP16，沒有 Q4 版）",
     "as_of": "2026-12-08 13:48"
-   }
+   },
+   "zh": "磁碟輔助跑大模型"
   },
   {
    "category": "記憶體與 MoE 優化",
@@ -461,7 +468,8 @@
     "kind": "idle",
     "zh": "等下載同意：Qwen3.6-35B-A3B 71.9 GB（原始權重，沒有 Q4 版）",
     "as_of": "2026-12-08 13:48"
-   }
+   },
+   "zh": "MoE 專家卸載"
   },
   {
    "category": "記憶體與 MoE 優化",
@@ -501,7 +509,8 @@
     "kind": "idle",
     "zh": "等下載同意：NVSHMEM 182 MB＋MathDx 23 MB（不需模型，要 GPU 2、3 兩張）",
     "as_of": "2026-12-08 13:48"
-   }
+   },
+   "zh": "專家運算通訊融合"
   },
   {
    "category": "記憶體與 MoE 優化",
@@ -516,7 +525,8 @@
    "days": 10,
    "start": "2026-11-13",
    "end": "2026-11-26",
-   "source_note": "David sheet 12/07: Done 100%; completion date not on the sheet (未查證)"
+   "source_note": "David sheet 12/07: Done 100%; completion date not on the sheet (未查證)",
+   "zh": "SSD 載入專家"
   },
   {
    "category": "記憶體與 MoE 優化",
@@ -561,7 +571,8 @@
     "reply": "回在 TPI-RD",
     "as_of": "2026-12-08 13:48"
    },
-   "href": "colibri-report.html"
+   "href": "colibri-report.html",
+   "zh": "超顯存跑大模型"
   },
   {
    "category": "部署與服務管理",
@@ -611,7 +622,8 @@
     "zh": "單卡冒煙通過（Llama 8B）；完整測試等下載同意：Gemma 4 26B A4B 原始權重約 51.6 GB（vLLM 需要，沒有 Q4_K_M 版）",
     "reply": "回在 TPI-RD",
     "as_of": "2026-12-08 14:22"
-   }
+   },
+   "zh": "分散式推論調度"
   },
   {
    "category": "部署與服務管理",
@@ -637,13 +649,14 @@
     "kind": "idle",
     "zh": "下一步：第二階段補證據・調優（多人、品質）；基本測試只做了分流冒煙",
     "as_of": "2026-12-08 14:22"
-   }
+   },
+   "zh": "統一模型 API"
   },
   {
    "category": "部署與服務管理",
    "category_en": "Deployment & serving",
    "task": "Ray Serve",
-   "zh": "服務層：隨使用人數自動增減 GPU",
+   "zh": "自動增減 GPU",
    "priority": "P0",
    "owner": "David",
    "status": "progress",
@@ -675,7 +688,8 @@
    "done": null,
    "days": 4,
    "start": "2026-11-17",
-   "end": "2026-11-20"
+   "end": "2026-11-20",
+   "zh": "Agent環境管理"
   },
   {
    "category": "Agent 與開發工具",
@@ -689,7 +703,8 @@
    "done": null,
    "days": 2,
    "start": "2026-11-23",
-   "end": "2026-11-24"
+   "end": "2026-11-24",
+   "zh": "Agent技能管理"
   },
   {
    "category": "Agent 與開發工具",
@@ -703,7 +718,8 @@
    "done": null,
    "days": 3,
    "start": "2026-11-30",
-   "end": "2026-12-02"
+   "end": "2026-12-02",
+   "zh": "程式碼知識圖譜"
   },
   {
    "category": "Agent 與開發工具",
@@ -717,7 +733,8 @@
    "done": null,
    "days": 3,
    "start": "2026-12-07",
-   "end": "2026-12-09"
+   "end": "2026-12-09",
+   "zh": "Agent操作桌面"
   },
   {
    "category": "Agent 與開發工具",
@@ -731,7 +748,8 @@
    "done": null,
    "days": 4,
    "start": "2026-12-14",
-   "end": "2026-12-17"
+   "end": "2026-12-17",
+   "zh": "Harness架構"
   },
   {
    "category": "Agent 與開發工具",
@@ -745,7 +763,8 @@
    "done": null,
    "days": 3,
    "start": "2026-12-21",
-   "end": "2026-12-23"
+   "end": "2026-12-23",
+   "zh": "省Token成本"
   },
   {
    "category": "OCR 與文件應用",
@@ -759,7 +778,8 @@
    "done": null,
    "days": 3,
    "start": "2026-12-14",
-   "end": "2026-12-16"
+   "end": "2026-12-16",
+   "zh": "CPU輕量OCR"
   },
   {
    "category": "OCR 與文件應用",
@@ -773,7 +793,8 @@
    "done": null,
    "days": 6,
    "start": "2026-11-13",
-   "end": "2026-11-20"
+   "end": "2026-11-20",
+   "zh": "合約文件分析"
   },
   {
    "category": "語音辨識",
@@ -787,7 +808,8 @@
    "done": null,
    "days": 5,
    "start": "2026-11-16",
-   "end": "2026-11-20"
+   "end": "2026-11-20",
+   "zh": "離線語音轉錄"
   },
   {
    "category": "視覺定位",
@@ -801,7 +823,8 @@
    "done": null,
    "days": 6,
    "start": "2026-11-19",
-   "end": "2026-11-26"
+   "end": "2026-11-26",
+   "zh": "文字定位物件"
   },
   {
    "category": "AMD 平台",
@@ -849,7 +872,8 @@
     "done",
     "done",
     "wait"
-   ]
+   ],
+   "zh": "AMD AI 平台"
   },
   {
    "category": "內部專案開發",
@@ -863,7 +887,8 @@
    "done": null,
    "days": 3,
    "start": "2026-11-12",
-   "end": "2026-11-16"
+   "end": "2026-11-16",
+   "zh": "算力需求問卷工具"
   },
   {
    "category": "內部專案開發",
@@ -877,10 +902,11 @@
    "done": null,
    "days": 10,
    "start": "2026-11-13",
-   "end": "2026-11-26"
+   "end": "2026-11-26",
+   "zh": "QA 自動化"
   }
  ],
  "results": [],
  "weeks_from": "2026-11-09",
- "status_as_of": "2026-12-08 14:22"
+ "status_as_of": "2026-12-08 15:50"
 }
