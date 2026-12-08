@@ -1221,11 +1221,14 @@
       '<p class="cz-vsum cz-v1line"><span class="cz-nw">People<small class="zhs">人數</small> <b>' + phase.people.toLocaleString("en-US") + "</b>" + vdot("k", "Customer input", "客戶提供") + '</span><span class="cz-nw">Department shares<small class="zhs">部門比例</small>' +
         vcite([1, 2]) + "</span></p>" +
       '<p class="cz-fine cz-v1fine">Shares are an industry reference; edit one, the total stays 100%.<small class="zhs">比例為產業參考，可調整，總和自動 100%。</small> <a href="' + ws.source + '">BLS OEWS</a> · <a href="benchmark-hub.html#tokens">By department</a></p>' +
+      /* David 2026-12-08 「這三小」: say what the button does; BLS only in the hover note */
+      '<div class="cz-vmixbar"><button type="button" class="cz-casebtn cz-vreset" id="czVmixReset">Reset shares<small class="zhs">還原預設比例</small></button>' +
+      '<p>Back to the default department mix' + vdot("e", "The default shares currently come from the U.S. BLS reference [1]; the Ministry of Labor data [2] has not been recalculated yet.", "預設比例目前來自美國 BLS 參考，勞動部資料尚未重算。") + '<small class="zhs">回到頁面預設的部門比例</small></p></div>' +
       '<div class="wq-cap cz-vcap" tabindex="0">' + tbl(['Department<small class="zhs">部門</small>', 'Share<small class="zhs">比例</small>', 'Use case<small class="zhs">使用情境</small>' + vcite([3, 4, 5]), 'Input<small class="zhs">輸入</small>'], deptRows) +
         (deptRows.length > 5 ? '<p class="wq-more">5 of ' + deptRows.length + ' · More<small class="zhs">更多</small></p>' : "") + "</div>" +
       '<p class="cz-vsum">' + res.groups.map(function (g) { return "<b>" + g.input + "K</b> " + f1(g.count, 2) + "%"; }).join(" · ") + ' · weighted ≈ ' + f1(avg, 2) + 'K<small class="zhs">加權平均只作摘要；記憶體依各輸入長度分別計算</small>' +
         vcite([6, 7, 8, 9]) + vasm("The split over 4K / 8K / 64K is ours: 4K is a conservative cap that also holds system prompts and documents; R&D coding uses a 64K-class input because the sources range from about 20K to 72K.", "4K／8K／64K 的佔比是我們的設定：4K 是含系統提示與文件的保守上限；研發 Coding 用 64K 級，因為來源從約 2 萬到 7.2 萬都有。") + '</p>' +
-      '<button type="button" class="cz-casebtn" id="czVmixReset">Reset to BLS<small class="zhs">還原 BLS 比例</small></button></section>';
+      '</section>';
     /* step 2: calculation, Total Memory Budget first */
     /* David 2026-12-07 「一樣的跟加總的」「同一塊可以呈現得更好理解 加總的也是」: one block per model (name once, subtotal in the block
        title), the total as one line of subtotals joined by + ; the 4K / 8K / 64K rows stay small inside each block */
