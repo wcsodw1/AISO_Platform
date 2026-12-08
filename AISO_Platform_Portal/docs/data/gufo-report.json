@@ -1,0 +1,758 @@
+{
+ "updated": "2026-12-09",
+ "headline": {
+  "en": "Reads long text twice as fast · Same model file",
+  "zh": "長文讀得快很多・同一個模型檔",
+  "items": [
+   [
+    "The problem: on the small AMD mini PC, llama.cpp makes you wait a long time before the first word when the document is long.",
+    "問題：在 AMD 迷你電腦上，文件一長，llama.cpp 要等很久才出第一個字。"
+   ],
+   [
+    "The idea: gufo is another engine for AMD graphics. It runs the very same model file.",
+    "做法：gufo 是另一個給 AMD 顯示晶片的引擎，跑的是同一個模型檔。"
+   ],
+   [
+    "Conclusion: worth using for long documents. 30% to 98% more words per second and the first word 2 to 3 times sooner; answers are as good (91 of 100 right against 93).",
+    "結論：長文件值得用。每秒多輸出 30% 到 98%、首字快 2 到 3 倍；回答品質相當（100 題答對 91，llama.cpp 93）。"
+   ],
+   [
+    "Tuning: turning on its draft helper adds 22% on short questions only; on long documents it guessed nothing right.",
+    "調校：開啟草稿小幫手只在短問題多 22%；長文件一個字都沒猜中。"
+   ]
+  ]
+ },
+ "arch": {
+  "without": {
+   "title": [
+    "Without gufo",
+    "不用 gufo"
+   ],
+   "box": [
+    "llama.cpp",
+    "GGUF model file",
+    "Vulkan graphics"
+   ],
+   "cap": [
+    "The usual engine reads the long document <b>slowly</b>.",
+    "平常的引擎讀長文比較慢"
+   ]
+  },
+  "with": {
+   "title": [
+    "With gufo",
+    "使用 gufo"
+   ],
+   "box": [
+    "gufo",
+    "same GGUF file",
+    "its own GPU code"
+   ],
+   "cap": [
+    "Same file, another engine that <b>reads faster</b>.",
+    "同一個檔，換讀得快的引擎"
+   ]
+  }
+ },
+ "statuses": {
+  "done": [
+   "Done",
+   "完成"
+  ]
+ },
+ "parts": [
+  {
+   "n": 1,
+   "en": "Can we use it?",
+   "zh": "可以用嗎",
+   "status": "done",
+   "mean_en": "Start gufo on the mini PC with the model we already use.",
+   "mean_zh": "在迷你電腦上用我們現有的模型啟動 gufo。",
+   "tone": "good",
+   "big": "Yes",
+   "big_en": "runs on Windows with the same model file",
+   "big_zh": "Windows 上能跑，用同一個模型檔",
+   "label_en": "Note",
+   "label_zh": "注意",
+   "sum_en": "One mini PC with AMD graphics, Gemma 4 26B Q4_K_M, gufo 0.40.0.",
+   "sum_zh": "一台 AMD 顯示晶片的迷你電腦、Gemma 4 26B Q4_K_M、gufo 0.40.0。",
+   "tables": []
+  },
+  {
+   "n": 2,
+   "en": "Is it faster?",
+   "zh": "有比較快嗎",
+   "status": "done",
+   "mean_en": "One user reads a real document of 4K to 16K and gets a long answer.",
+   "mean_zh": "一個人讀 4K 到 16K 的真實文件、拿一段長回答。",
+   "tone": "good",
+   "big": "+30~98%",
+   "big_en": "more words per second than llama.cpp",
+   "big_zh": "每秒輸出比 llama.cpp 多",
+   "label_en": "The benefit",
+   "label_zh": "效益",
+   "sum_en": "The gain grows with the document: most of it is reading the prompt faster.",
+   "sum_zh": "文件越長差越多：主要是讀提示變快。",
+   "tables": [
+    {
+     "cap": [
+      "One user, real documents: words per second",
+      "單人讀真實文件：每秒輸出（含讀提示時間）"
+     ],
+     "head": [
+      [
+       "Input",
+       "輸入"
+      ],
+      [
+       "llama.cpp",
+       "llama.cpp"
+      ],
+      [
+       "gufo",
+       "gufo"
+      ],
+      [
+       "Change",
+       "差異"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "4K",
+        "4K"
+       ],
+       [
+        "42.4",
+        "42.4"
+       ],
+       [
+        "55.1",
+        "55.1"
+       ],
+       [
+        "+30%",
+        "+30%"
+       ]
+      ],
+      [
+       [
+        "8K",
+        "8K"
+       ],
+       [
+        "29.0",
+        "29.0"
+       ],
+       [
+        "44.4",
+        "44.4"
+       ],
+       [
+        "+53%",
+        "+53%"
+       ]
+      ],
+      [
+       [
+        "16K",
+        "16K"
+       ],
+       [
+        "16.4",
+        "16.4"
+       ],
+       [
+        "32.5",
+        "32.5"
+       ],
+       [
+        "+98%",
+        "+98%"
+       ]
+      ]
+     ]
+    },
+    {
+     "cap": [
+      "First word wait (seconds)",
+      "首字等待（秒）"
+     ],
+     "head": [
+      [
+       "Input",
+       "輸入"
+      ],
+      [
+       "llama.cpp",
+       "llama.cpp"
+      ],
+      [
+       "gufo",
+       "gufo"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "4K",
+        "4K"
+       ],
+       [
+        "3.31",
+        "3.31"
+       ],
+       [
+        "1.57",
+        "1.57"
+       ]
+      ],
+      [
+       [
+        "8K",
+        "8K"
+       ],
+       [
+        "8.17",
+        "8.17"
+       ],
+       [
+        "3.6",
+        "3.6"
+       ]
+      ],
+      [
+       [
+        "16K",
+        "16K"
+       ],
+       [
+        "21.27",
+        "21.27"
+       ],
+       [
+        "7.45",
+        "7.45"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "en": "Same answers? Draft helps?",
+   "zh": "回答一樣好嗎、草稿有用嗎",
+   "status": "done",
+   "mean_en": "100 questions on all three setups, and the draft helper on and off.",
+   "mean_zh": "三種設定各答 100 題，草稿開與不開。",
+   "tone": "good",
+   "big": "91/100",
+   "big_en": "questions right (llama.cpp 93)",
+   "big_zh": "題答對（llama.cpp 93）",
+   "label_en": "Limits",
+   "label_zh": "限制",
+   "sum_en": "The draft was not actually on in the 12/05 test; this time it was, and it only helps short questions.",
+   "sum_zh": "12/05 那次其實沒有開到草稿；這次開了，只對短問題有用。",
+   "tables": [
+    {
+     "cap": [
+      "gufo's guess-ahead helper (draft)",
+      "gufo 的猜字小幫手（草稿）"
+     ],
+     "head": [
+      [
+       "Case",
+       "情境"
+      ],
+      [
+       "Off",
+       "不開"
+      ],
+      [
+       "On",
+       "開啟"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "Short questions (words/s)",
+        "短問題（每秒輸出）"
+       ],
+       [
+        "69.5",
+        "69.5"
+       ],
+       [
+        "84.5",
+        "84.5"
+       ]
+      ],
+      [
+       [
+        "Long documents (words/s)",
+        "長文件（每秒輸出）"
+       ],
+       [
+        "32.5 (16K)",
+        "32.5 (16K)"
+       ],
+       [
+        "32.0 (16K)",
+        "32.0 (16K)"
+       ]
+      ]
+     ]
+    },
+    {
+     "cap": [
+      "Answer quality, 100 questions",
+      "回答品質：100 題答對數"
+     ],
+     "head": [
+      [
+       "Test",
+       "題型"
+      ],
+      [
+       "llama.cpp",
+       "llama.cpp"
+      ],
+      [
+       "gufo",
+       "gufo"
+      ],
+      [
+       "+ draft",
+       "開草稿"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "HumanEval+ (50)",
+        "寫函式"
+       ],
+       [
+        "49",
+        "49"
+       ],
+       [
+        "47",
+        "47"
+       ],
+       [
+        "47",
+        "47"
+       ]
+      ],
+      [
+       [
+        "MBPP+ (30)",
+        "寫程式"
+       ],
+       [
+        "24",
+        "24"
+       ],
+       [
+        "24",
+        "24"
+       ],
+       [
+        "24",
+        "24"
+       ]
+      ],
+      [
+       [
+        "Bug fix (12)",
+        "修 bug"
+       ],
+       [
+        "12",
+        "12"
+       ],
+       [
+        "12",
+        "12"
+       ],
+       [
+        "12",
+        "12"
+       ]
+      ],
+      [
+       [
+        "Long document (8)",
+        "長文件"
+       ],
+       [
+        "8",
+        "8"
+       ],
+       [
+        "8",
+        "8"
+       ],
+       [
+        "8",
+        "8"
+       ]
+      ],
+      [
+       [
+        "Total (100)",
+        "合計"
+       ],
+       [
+        "93",
+        "93"
+       ],
+       [
+        "91",
+        "91"
+       ],
+       [
+        "91",
+        "91"
+       ]
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "result": {
+  "en": "Result",
+  "zh": "結果",
+  "say_en": "gufo was faster at every input length, on the same model file.",
+  "say_zh": "同一個模型檔，三種長度 gufo 都比較快。",
+  "more": [
+   {
+    "cap": [
+     "First word wait (seconds)",
+     "首字等待（秒）"
+    ],
+    "head": [
+     [
+      "Input",
+      "輸入"
+     ],
+     [
+      "llama.cpp",
+      "llama.cpp"
+     ],
+     [
+      "gufo",
+      "gufo"
+     ]
+    ],
+    "rows": [
+     [
+      [
+       "4K",
+       "4K"
+      ],
+      [
+       "3.31",
+       "3.31"
+      ],
+      [
+       "1.57",
+       "1.57"
+      ]
+     ],
+     [
+      [
+       "8K",
+       "8K"
+      ],
+      [
+       "8.17",
+       "8.17"
+      ],
+      [
+       "3.6",
+       "3.6"
+      ]
+     ],
+     [
+      [
+       "16K",
+       "16K"
+      ],
+      [
+       "21.27",
+       "21.27"
+      ],
+      [
+       "7.45",
+       "7.45"
+      ]
+     ]
+    ]
+   },
+   {
+    "cap": [
+     "gufo's guess-ahead helper (draft)",
+     "gufo 的猜字小幫手（草稿）"
+    ],
+    "head": [
+     [
+      "Case",
+      "情境"
+     ],
+     [
+      "Off",
+      "不開"
+     ],
+     [
+      "On",
+      "開啟"
+     ]
+    ],
+    "rows": [
+     [
+      [
+       "Short questions (words/s)",
+       "短問題（每秒輸出）"
+      ],
+      [
+       "69.5",
+       "69.5"
+      ],
+      [
+       "84.5",
+       "84.5"
+      ]
+     ],
+     [
+      [
+       "Long documents (words/s)",
+       "長文件（每秒輸出）"
+      ],
+      [
+       "32.5 (16K)",
+       "32.5 (16K)"
+      ],
+      [
+       "32.0 (16K)",
+       "32.0 (16K)"
+      ]
+     ]
+    ]
+   },
+   {
+    "cap": [
+     "Answer quality, 100 questions",
+     "回答品質：100 題答對數"
+    ],
+    "head": [
+     [
+      "Test",
+      "題型"
+     ],
+     [
+      "llama.cpp",
+      "llama.cpp"
+     ],
+     [
+      "gufo",
+      "gufo"
+     ],
+     [
+      "+ draft",
+      "開草稿"
+     ]
+    ],
+    "rows": [
+     [
+      [
+       "HumanEval+ (50)",
+       "寫函式"
+      ],
+      [
+       "49",
+       "49"
+      ],
+      [
+       "47",
+       "47"
+      ],
+      [
+       "47",
+       "47"
+      ]
+     ],
+     [
+      [
+       "MBPP+ (30)",
+       "寫程式"
+      ],
+      [
+       "24",
+       "24"
+      ],
+      [
+       "24",
+       "24"
+      ],
+      [
+       "24",
+       "24"
+      ]
+     ],
+     [
+      [
+       "Bug fix (12)",
+       "修 bug"
+      ],
+      [
+       "12",
+       "12"
+      ],
+      [
+       "12",
+       "12"
+      ],
+      [
+       "12",
+       "12"
+      ]
+     ],
+     [
+      [
+       "Long document (8)",
+       "長文件"
+      ],
+      [
+       "8",
+       "8"
+      ],
+      [
+       "8",
+       "8"
+      ],
+      [
+       "8",
+       "8"
+      ]
+     ],
+     [
+      [
+       "Total (100)",
+       "合計"
+      ],
+      [
+       "93",
+       "93"
+      ],
+      [
+       "91",
+       "91"
+      ],
+      [
+       "91",
+       "91"
+      ]
+     ]
+    ]
+   }
+  ],
+  "table": {
+   "cap": [
+    "One user, real documents: words per second",
+    "單人讀真實文件：每秒輸出（含讀提示時間）"
+   ],
+   "head": [
+    [
+     "Input",
+     "輸入"
+    ],
+    [
+     "llama.cpp",
+     "llama.cpp"
+    ],
+    [
+     "gufo",
+     "gufo"
+    ],
+    [
+     "Change",
+     "差異"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "4K",
+      "4K"
+     ],
+     [
+      "42.4",
+      "42.4"
+     ],
+     [
+      "55.1",
+      "55.1"
+     ],
+     [
+      "+30%",
+      "+30%"
+     ]
+    ],
+    [
+     [
+      "8K",
+      "8K"
+     ],
+     [
+      "29.0",
+      "29.0"
+     ],
+     [
+      "44.4",
+      "44.4"
+     ],
+     [
+      "+53%",
+      "+53%"
+     ]
+    ],
+    [
+     [
+      "16K",
+      "16K"
+     ],
+     [
+      "16.4",
+      "16.4"
+     ],
+     [
+      "32.5",
+      "32.5"
+     ],
+     [
+      "+98%",
+      "+98%"
+     ]
+    ]
+   ]
+  }
+ },
+ "links": [
+  [
+   "benchmark-result.html#gufo",
+   "Full test details on Benchmark",
+   "Benchmark 完整技術細節"
+  ]
+ ],
+ "notes": [
+  "速度：單人、每種長度 3 次平均、輸出 512 tokens；llama.cpp 開 flash attention",
+  "品質：單人逐題、溫度 0、關閉思考，題目以寫程式為主",
+  "只測單人；多人同時的數字在 Benchmark gufo 分頁（舊的重複句子輸入）"
+ ]
+}
