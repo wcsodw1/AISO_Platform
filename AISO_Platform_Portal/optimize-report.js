@@ -75,6 +75,17 @@
     var base2048 = G.mtp_b2048, mtp = G.mtp;
     var H = P.headline, o = { best: Math.round(best) };
     $("opHead").innerHTML = '<p class="lr-big">' + bi(H.en, H.zh) + '</p><ol class="rs-hl">' + H.items.map(function (i) { return "<li>" + bi(fill(i[0], o), fill(i[1], o)) + "</li>"; }).join("") + "</ol>";
+    var W = P.qwen;
+    if (W && $("opQwen")) {
+      var wc = function (v) { return v == null ? "—" : '<b style="color:' + (v >= 5 ? "#6fdc9a" : v < 0 ? "#e0a283" : "#d8c779") + '">' + (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "%</b>"; };
+      $("opQwen").className = "report-section op-qw";
+      $("opQwen").innerHTML = '<h2>' + bi(W.en, W.zh) + "</h2><p class=\"lr-big\">" + bi(W.head_en, W.head_zh) + "</p><ul>" + W.points.map(function (p) { return "<li>" + bi(p[0], p[1]) + "</li>"; }).join("") + "</ul>" +
+        '<p class="lm-fn">' + bi(W.table_en, W.table_zh) + "</p><table><thead><tr><th>" + bi("Setting", "設定") + "</th>" + W.models.map(function (m) { return "<th>" + esc(m) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        W.rows.map(function (r) { return "<tr><td>" + bi(r[0], r[1]) + "</td>" + r.slice(2).map(function (v) { return "<td>" + wc(v) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>" +
+        '<p class="lm-fn">' + bi(W.std_en, W.std_zh) + "</p><table><thead><tr><th>" + bi("Model", "模型") + "</th><th>1·4K</th><th>1·16K</th><th>5·4K</th><th>5·16K</th></tr></thead><tbody>" +
+        W.std.map(function (r) { return "<tr><td>" + esc(r[0]) + "</td>" + r.slice(1).map(function (v) { return "<td>" + v.toFixed(1) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>" +
+        '<p class="lm-fn">' + bi(W.note_en, W.note_zh) + '</p><a class="lm-rep" href="stress-test-pro6000-q4km.html#ot">' + bi("Full test on Benchmark: Qwen Standard and Optimize", "到 Benchmark 看完整測試：Qwen 標準與優化") + ' <span aria-hidden="true">→</span></a>';
+    }
     $("opUpd").innerHTML = "Updated " + esc(P.updated) + '<small class="zhs">更新日期</small>' + reportFoot(P.notes, []);
     var gk = function (k) { return k === "qat" || k === "mtp_q4km" ? gain(k) : G[k]; };
     var tuneKeys = tuneDone.map(function (x) { return x[0]; });
