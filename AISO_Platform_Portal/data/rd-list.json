@@ -387,7 +387,8 @@
     "wait",
     "wait"
    ],
-   "zh": "桌機跑大型量化模型"
+   "zh": "桌機跑大型量化模型",
+   "href": "kyojin-report.html"
   },
   {
    "category": "記憶體與 MoE 優化",

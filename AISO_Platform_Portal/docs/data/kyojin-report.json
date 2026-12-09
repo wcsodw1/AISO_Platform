@@ -1,0 +1,124 @@
+{
+ "updated": "2026-12-09",
+ "headline": {
+  "en": "Large model on a desktop · Not tested yet",
+  "zh": "桌機跑大型模型・尚未測試",
+  "items": [
+   [
+    "The problem: a large quantised model needs more memory than a normal desktop graphics card has.",
+    "問題：大型量化模型需要的顯存，比一般桌機顯示卡還多。"
+   ],
+   [
+    "The idea: Kyojin is built on ExLlamaV3 and aims to run such a model on a desktop.",
+    "做法：Kyojin 基於 ExLlamaV3，目標是讓桌機也能跑大型量化模型。"
+   ],
+   [
+    "Status: only the feasibility check is done. No speed or quality number yet.",
+    "狀態：只完成可行性檢查，還沒有任何速度或品質數字。"
+   ],
+   [
+    "Next: the test model is waiting for a download. Once it is on the machine we run the basic test.",
+    "下一步：測試模型等待下載，下載完就做基本測試。"
+   ]
+  ]
+ },
+ "arch": {
+  "without": {
+   "title": [
+    "Without Kyojin",
+    "不用 Kyojin"
+   ],
+   "box": [
+    "llama.cpp",
+    "GGUF model file",
+    "same machine"
+   ],
+   "cap": [
+    "Our usual engine, the <b>baseline</b> to compare with.",
+    "我們平常用的引擎，當<b>對照基準</b>。"
+   ]
+  },
+  "with": {
+   "title": [
+    "With Kyojin",
+    "使用 Kyojin"
+   ],
+   "box": [
+    "Kyojin",
+    "EXL3 model file",
+    "ExLlamaV3 core"
+   ],
+   "cap": [
+    "Another engine and another file format, <b>not tested yet</b>.",
+    "另一個引擎與模型格式，<b>還沒測</b>。"
+   ]
+  }
+ },
+ "statuses": {
+  "done": [
+   "Done",
+   "完成"
+  ],
+  "wait": [
+   "Not started",
+   "未開始"
+  ]
+ },
+ "parts": [
+  {
+   "n": 1,
+   "en": "Can we use it?",
+   "zh": "可以用嗎",
+   "status": "done",
+   "mean_en": "Check the source, the machine, the download and the licence.",
+   "mean_zh": "檢查來源、機器、下載與授權。",
+   "tone": "good",
+   "big": "Possible",
+   "big_en": "MIT licence, but needs compiling and PyTorch",
+   "big_zh": "MIT 授權，但需要編譯與 PyTorch",
+   "label_en": "Note",
+   "label_zh": "注意",
+   "sum_en": "Source: Yamz-Labs/kyojin v1.9.3, built on ExLlamaV3. Its main target is a 128 GB Strix Halo machine (Linux, ROCm 7); our AISO1 cannot be reached right now. The NVIDIA path was only tested on an RTX 3090. Smallest model: Flint-40B EXL3, 17.9 GB (Apache 2.0).",
+   "sum_zh": "來源：Yamz-Labs/kyojin v1.9.3，基於 ExLlamaV3。主要目標是 128 GB 的 Strix Halo（Linux、ROCm 7）；我們的 AISO1 目前連不上。NVIDIA 路徑只在 RTX 3090 測過。最小模型：Flint-40B EXL3，17.9 GB（Apache 2.0）。",
+   "tables": []
+  },
+  {
+   "n": 2,
+   "en": "Does it start on one machine?",
+   "zh": "單機啟動得了嗎",
+   "status": "wait",
+   "mean_en": "Start Kyojin with the model we prefer: Gemma 4 26B.",
+   "mean_zh": "用我們偏好的 Gemma 4 26B 啟動 Kyojin。",
+   "tone": "",
+   "big": "—",
+   "big_en": "not tested yet",
+   "big_zh": "尚未測試",
+   "label_en": "Plan",
+   "label_zh": "計畫",
+   "sum_en": "Candidate: turboderp Gemma-4-26B-A4B EXL3 4.10bpw, 16.9 GB (Apache 2.0). ExLlamaV3 supports Gemma 4, but Kyojin itself was only tested on other models. Needs a download.",
+   "sum_zh": "候選：turboderp Gemma-4-26B-A4B EXL3 4.10bpw，16.9 GB（Apache 2.0）。上游 ExLlamaV3 支援 Gemma 4，Kyojin 本身只測過別的模型，未驗證。需要下載。",
+   "tables": []
+  },
+  {
+   "n": 3,
+   "en": "Is it better than llama.cpp?",
+   "zh": "和 llama.cpp 比如何",
+   "status": "wait",
+   "mean_en": "Same model, same questions, compare speed and answer quality.",
+   "mean_zh": "同一個模型、同樣的題目，比速度與回答品質。",
+   "tone": "",
+   "big": "—",
+   "big_en": "not tested yet",
+   "big_zh": "尚未測試",
+   "label_en": "Plan",
+   "label_zh": "計畫",
+   "sum_en": "Baseline: unsloth gemma-4-26B-A4B UD-Q4_K_M, 16.9 GB, the same file as our other tests.",
+   "sum_zh": "對照基準：unsloth gemma-4-26B-A4B UD-Q4_K_M，16.9 GB，和我們其他測試同一個檔。",
+   "tables": []
+  }
+ ],
+ "links": [],
+ "notes": [
+  "資料來源：研究清單（rd-list.json）的可行性檢查，2026-12-08；尚無實測數字"
+ ]
+}
