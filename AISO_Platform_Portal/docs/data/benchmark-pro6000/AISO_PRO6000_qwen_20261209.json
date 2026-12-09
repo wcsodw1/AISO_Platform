@@ -1,0 +1,253 @@
+{
+ "gpu": "PRO6000 GPU 2 (Standard) / GPU 3 (Optimize)",
+ "build": "llama.cpp b11561",
+ "weights": "Q4_K_M (unsloth UD-Q4_K_M)",
+ "kv": "f16",
+ "output_tokens": 128,
+ "inputs": "fixed 4K / 8K / 16K (same files as the other PRO6000 rows)",
+ "updated": "2026-12-09",
+ "note_en": "Stage 1 only: NP1 and NP5, 4K / 8K / 16K, 128 output tokens, 1 run. TPS (Agg.) = output tokens divided by the whole run time, prefill included. TTFT and TPOT are the mean over the NP requests.",
+ "note_zh": "只做第一階段：NP1、NP5，輸入 4K / 8K / 16K，輸出 128 字，各跑 1 次。TPS（Agg.）＝輸出字數 ÷ 整段時間（含讀入文件）。TTFT、TPOT 是 NP 個請求的平均。",
+ "models": [
+  {
+   "key": "qwen36",
+   "name": "Qwen3.6 35B",
+   "std": [
+    {
+     "np": 1,
+     "input": 4096,
+     "ttft_s": 0.72,
+     "tpot_ms": 5.4,
+     "aggregate_tps": 90.94
+    },
+    {
+     "np": 1,
+     "input": 8192,
+     "ttft_s": 1.01,
+     "tpot_ms": 5.4,
+     "aggregate_tps": 75.36
+    },
+    {
+     "np": 1,
+     "input": 16384,
+     "ttft_s": 1.95,
+     "tpot_ms": 5.8,
+     "aggregate_tps": 47.61
+    },
+    {
+     "np": 5,
+     "input": 4096,
+     "ttft_s": 2.34,
+     "tpot_ms": 21.4,
+     "aggregate_tps": 124.45
+    },
+    {
+     "np": 5,
+     "input": 8192,
+     "ttft_s": 3.88,
+     "tpot_ms": 29.5,
+     "aggregate_tps": 82.34
+    },
+    {
+     "np": 5,
+     "input": 16384,
+     "ttft_s": 7.79,
+     "tpot_ms": 51.9,
+     "aggregate_tps": 43.58
+    }
+   ],
+   "opt": [
+    {
+     "key": "combo",
+     "en": "Combine",
+     "zh": "組合最佳調參",
+     "label_en": "Batch 4096 / ubatch 2048 (this GGUF has no MTP layers)",
+     "label_zh": "批次 4096 / ubatch 2048（這個 GGUF 沒有 MTP 層）",
+     "mean_pct": 22.6,
+     "rows": [
+      {
+       "np": 1,
+       "input": 4096,
+       "ttft_s": 0.57,
+       "tpot_ms": 5.9,
+       "aggregate_tps": 96.58,
+       "tps_pct": 6.2,
+       "ttft_pct": -20.8,
+       "tpot_pct": 9.3
+      },
+      {
+       "np": 1,
+       "input": 8192,
+       "ttft_s": 0.74,
+       "tpot_ms": 5.8,
+       "aggregate_tps": 86.63,
+       "tps_pct": 15.0,
+       "ttft_pct": -26.7,
+       "tpot_pct": 7.4
+      },
+      {
+       "np": 1,
+       "input": 16384,
+       "ttft_s": 1.42,
+       "tpot_ms": 6.0,
+       "aggregate_tps": 58.75,
+       "tps_pct": 23.4,
+       "ttft_pct": -27.2,
+       "tpot_pct": 3.4
+      },
+      {
+       "np": 5,
+       "input": 4096,
+       "ttft_s": 1.9,
+       "tpot_ms": 17.0,
+       "aggregate_tps": 156.09,
+       "tps_pct": 25.4,
+       "ttft_pct": -18.8,
+       "tpot_pct": -20.6
+      },
+      {
+       "np": 5,
+       "input": 8192,
+       "ttft_s": 3.11,
+       "tpot_ms": 22.0,
+       "aggregate_tps": 107.59,
+       "tps_pct": 30.7,
+       "ttft_pct": -19.8,
+       "tpot_pct": -25.4
+      },
+      {
+       "np": 5,
+       "input": 16384,
+       "ttft_s": 5.95,
+       "tpot_ms": 38.3,
+       "aggregate_tps": 58.69,
+       "tps_pct": 34.7,
+       "ttft_pct": -23.6,
+       "tpot_pct": -26.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "qwen38",
+   "name": "Qwen3.8 27B",
+   "std": [
+    {
+     "np": 1,
+     "input": 4096,
+     "ttft_s": 1.22,
+     "tpot_ms": 15.5,
+     "aggregate_tps": 40.25
+    },
+    {
+     "np": 1,
+     "input": 8192,
+     "ttft_s": 2.14,
+     "tpot_ms": 15.5,
+     "aggregate_tps": 31.14
+    },
+    {
+     "np": 1,
+     "input": 16384,
+     "ttft_s": 4.11,
+     "tpot_ms": 15.8,
+     "aggregate_tps": 20.94
+    },
+    {
+     "np": 5,
+     "input": 4096,
+     "ttft_s": 4.52,
+     "tpot_ms": 45.3,
+     "aggregate_tps": 61.27
+    },
+    {
+     "np": 5,
+     "input": 8192,
+     "ttft_s": 8.33,
+     "tpot_ms": 66.2,
+     "aggregate_tps": 37.5
+    },
+    {
+     "np": 5,
+     "input": 16384,
+     "ttft_s": 19.21,
+     "tpot_ms": 130.2,
+     "aggregate_tps": 17.56
+    }
+   ],
+   "opt": [
+    {
+     "key": "combo",
+     "en": "Combine",
+     "zh": "組合最佳調參",
+     "label_en": "Batch 4096 / ubatch 2048 + MTP + confidence 0.3",
+     "label_zh": "批次 4096 / ubatch 2048 + MTP + 把握度 0.3",
+     "mean_pct": 2.1,
+     "rows": [
+      {
+       "np": 1,
+       "input": 4096,
+       "ttft_s": 1.88,
+       "tpot_ms": 10.5,
+       "aggregate_tps": 39.76,
+       "tps_pct": -1.2,
+       "ttft_pct": 54.1,
+       "tpot_pct": -32.3
+      },
+      {
+       "np": 1,
+       "input": 8192,
+       "ttft_s": 2.71,
+       "tpot_ms": 10.5,
+       "aggregate_tps": 31.68,
+       "tps_pct": 1.7,
+       "ttft_pct": 26.6,
+       "tpot_pct": -32.3
+      },
+      {
+       "np": 1,
+       "input": 16384,
+       "ttft_s": 4.65,
+       "tpot_ms": 10.5,
+       "aggregate_tps": 21.38,
+       "tps_pct": 2.1,
+       "ttft_pct": 13.1,
+       "tpot_pct": -33.5
+      },
+      {
+       "np": 5,
+       "input": 4096,
+       "ttft_s": 6.23,
+       "tpot_ms": 31.2,
+       "aggregate_tps": 61.97,
+       "tps_pct": 1.1,
+       "ttft_pct": 37.8,
+       "tpot_pct": -31.1
+      },
+      {
+       "np": 5,
+       "input": 8192,
+       "ttft_s": 10.05,
+       "tpot_ms": 48.2,
+       "aggregate_tps": 39.2,
+       "tps_pct": 4.5,
+       "ttft_pct": 20.6,
+       "tpot_pct": -27.2
+      },
+      {
+       "np": 5,
+       "input": 16384,
+       "ttft_s": 20.5,
+       "tpot_ms": 111.4,
+       "aggregate_tps": 18.32,
+       "tps_pct": 4.3,
+       "ttft_pct": 6.7,
+       "tpot_pct": -14.4
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
