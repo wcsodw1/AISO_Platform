@@ -1013,12 +1013,7 @@
         '<figure class="cz-vmimg"><img src="' + m.img + '" alt="' + m.en + '" loading="lazy"' + (m.imgScale ? ' style="transform:scale(' + m.imgScale + ')"' : "") + "></figure>" +
         '<p class="cz-vbig">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + (r.svHi > 1 ? " servers" : " server") + '<small class="zhs">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + " 台</small></p>" +
         '<p class="cz-vbig">' + (r.memCap ? "≤ " + fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " users / server" + vdot("e", r.memCap ? "Memory capacity cap, not a servable count: no speed test, weights and engine overhead not deducted. " + r.howEn : "Conservative to tight: NP " + PLAN.cLo + " to " + PLAN.cHi + " per GPU. " + r.howEn, "保守到緊繃：每卡 NP " + PLAN.cLo + "～" + PLAN.cHi + "。" + r.howZh) + '<small class="zhs">' + (r.memCap ? "每台記憶體上限 ≤ " + fmt(r.perHi) + " 人（未實測）" : "每台約 " + fmt(r.perLo) + "–" + fmt(r.perHi) + " 人") + "</small></p>" +
-        /* David 2026-12-08 「非常擁擠！！」: one price on the face (Total); the per-server reference price and its sources sit behind the ○ */
-        (function () { var p = VPRICE[m.id], t = vPriceTotal(r);
-          if (!p) return '<p class="cz-vtot"><span class="cz-vtl">Total<small class="zhs">總價參考</small></span><b>—</b> <small class="zhs">No public price · 查無公開售價</small></p>';
-          var unitEn = "Reference per server: " + vUsdK(p.usd) + " ≈ " + vNtd(p.usd) + ". " + t.en;
-          var unitZh = "單台參考價：" + vUsdK(p.usd) + "，約 " + vNtd(p.usd) + "。" + t.zh;
-          return '<p class="cz-vtot"><span class="cz-vtl">Total<small class="zhs">總價參考</small>' + vcite(p.refs) + "</span><b>" + vNtd(t.usd) + "</b>" + vdot("e", unitEn, unitZh) + ' <small class="cz-vusd">' + vUsdK(t.usd) + "</small></p>"; })() +
+        /* David 2026-12-09 「拿掉」: no price on the cards */
         "</article>";
     }).join("");
     return '<div class="cz-vsols cz-vsols4">' + cards + "</div>" +
@@ -1031,8 +1026,7 @@
       /* David 2026-12-08: one-line legend for the dots */
       '<p class="cz-vleg"><span class="cz-nw"><span class="cz-dot k" aria-hidden="true"></span>Platform data<small class="zhs">依本平台數據</small></span>' +
       '<span class="cz-nw"><span class="cz-dot e" aria-hidden="true"></span>Assumption or estimate<small class="zhs">假設或估算</small></span>' +
-      vdot("k", "● green: a known value or this platform's own data. ○ orange: an assumption or an estimate. Hover or tap any dot for its details.", "● 綠點：已知值或本平台數據；○ 橘圈：假設或估算。滑過或點任一圓點看說明。") + "</p>" +
-      '<p class="cz-vpnote">Reference list prices found online on ' + VPRICE_DAY + '; actual prices vary with the market. US$1 = NT$' + VPRICE_FX + ' (Bank of Taiwan spot sell)' + vcite([18]) + '.<small class="zhs">以下為目前可查之公開售價供參考，實際價格依市場變化調整。匯率 1 美元 = ' + VPRICE_FX + ' 台幣（臺灣銀行即期賣出，' + VPRICE_DAY + '）。</small></p>';
+      vdot("k", "● green: a known value or this platform's own data. ○ orange: an assumption or an estimate. Hover or tap any dot for its details.", "● 綠點：已知值或本平台數據；○ 橘圈：假設或估算。滑過或點任一圓點看說明。") + "</p>";
   }
   /* David 2026-12-08 「點擊後下面應該是不同的計算同一個邏輯」: the Summary shows only the selected phase (same layout, other numbers) */
   function visSumHw(rs, phase) {
@@ -1290,8 +1284,7 @@
           ["NP " + PLAN.cHi + " per GPU: from the single-GPU ladder test, an estimate.", "每卡 NP " + PLAN.cHi + "：依單卡階梯實測，為估算。"],
           ["Routing was measured on 2 PRO6000 GPUs and on AISO1 + PRO6000, not on this cluster.", "分流實測範圍：PRO6000 兩張卡與 AISO1＋PRO6000，非本機群。"]] },
       s3: { other: [["Images: the source of each picture is in the card's ● details", "圖片：來源在各卡 ● 詳細裡", ""]],
-        asm: [["Prices: public list prices checked " + VPRICE_DAY + "; H200 has no public price.", "價格：" + VPRICE_DAY + " 查公開售價；H200 查無公開售價。"],
-          ["Benchmark: per-GPU limits for the 3 models not tested yet.", "效能驗證：3 個模型的每卡上限待測。"]] } };
+        asm: [["Benchmark: per-GPU limits for the 3 models not tested yet.", "效能驗證：3 個模型的每卡上限待測。"]] } };
     el.innerHTML = '<div class="cz-vb cz-vis-phase-content">' + visRefs(visSummary(rows, phase), "S") + visRefs(s1, "1", VX.s1) + visRefs(s2, "2", VX.s2) + visRefs(s3, "3", VX.s3) + "</div>";
   }
   function renderWorkforce(data, toNP) {
