@@ -889,9 +889,7 @@
     return '<sup class="cz-cite">' + ns.map(function (n) { var r = VREFS[n - 1];
       return '<a class="cz-cn" href="#czRef' + n + '" data-ref="' + n + '" aria-label="Reference ' + n + ": " + r.tip[0] + '">[' + n + "]<i>" + r.tip[0] + '<small class="zhs">' + r.tip[1] + "</small></i></a>"; }).join("") + "</sup>";
   }
-  function vasm(en, zh) {
-    return '<span class="cz-asm" tabindex="0" role="button" aria-label="Assumption, no reference: ' + en + '">Assumption<small class="zhs">假設（無文獻）</small><i>' + en + '<small class="zhs">' + zh + "</small></i></span>";
-  }
+  function vasm() { return ""; }      // David 2026-12-09: the 'Assumption 假設（無文獻）' badge is removed everywhere
   /* David (2026-12-08): "位置通常都在那個大題的最下面" - each section ends with the references it cites; numbers stay page-wide */
   function visRefs(html, key, ex) {
     var used = {}; html.replace(/data-ref="(\d+)"/g, function (m, n) { used[n] = 1; return m; });
