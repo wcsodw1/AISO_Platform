@@ -818,3 +818,5 @@ body .site-header{background:#0b0c0f!important}
 .cz .cz-vrefh small.zhs{margin-left:6px}
 .cz .cz-vrefo li small.zhs,.cz .cz-vrefa li small.zhs{display:block;white-space:normal;margin-top:2px}
 .cz .cz-vrefa li{border-left-color:#e0a040}
+/* David 2026-12-09: the Chinese line under a card number wraps inside its card (it ran into the next card) */
+.cz .cz-vmach .cz-vbig small.zhs,.cz .cz-vbig small.zhs{display:block;margin:4px 0 0;white-space:normal;overflow-wrap:anywhere}

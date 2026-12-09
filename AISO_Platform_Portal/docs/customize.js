@@ -1006,7 +1006,7 @@
         "</header>" + "" +
         '<figure class="cz-vmimg"><img src="' + m.img + '" alt="' + m.en + '" loading="lazy"' + (m.imgScale ? ' style="transform:scale(' + m.imgScale + ')"' : "") + "></figure>" +
         '<p class="cz-vbig">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + (r.svHi > 1 ? " servers" : " server") + '<small class="zhs">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + " 台</small></p>" +
-        '<p class="cz-vbig">' + fmt(r.perLo) + "–" + fmt(r.perHi) + " users / server" + vdot("e", "Conservative to tight: NP " + PLAN.cLo + " to " + PLAN.cHi + " per GPU. " + r.howEn, "保守到緊繃：每卡 NP " + PLAN.cLo + "～" + PLAN.cHi + "。" + r.howZh) + '<small class="zhs">每台約 ' + fmt(r.perLo) + "–" + fmt(r.perHi) + " 人（保守～緊繃）</small></p>" +
+        '<p class="cz-vbig">' + fmt(r.perLo) + "–" + fmt(r.perHi) + " users / server" + vdot("e", "Conservative to tight: NP " + PLAN.cLo + " to " + PLAN.cHi + " per GPU. " + r.howEn, "保守到緊繃：每卡 NP " + PLAN.cLo + "～" + PLAN.cHi + "。" + r.howZh) + '<small class="zhs">每台約 ' + fmt(r.perLo) + "–" + fmt(r.perHi) + " 人</small></p>" +
         /* David 2026-12-08 「非常擁擠！！」: one price on the face (Total); the per-server reference price and its sources sit behind the ○ */
         (function () { var p = VPRICE[m.id], t = vPriceTotal(r);
           if (!p) return '<p class="cz-vtot"><span class="cz-vtl">Total<small class="zhs">總價參考</small></span><b>—</b> <small class="zhs">No public price · 查無公開售價</small></p>';
@@ -1019,9 +1019,9 @@
       /* David 2026-12-07 「一樣 精簡」: three short lines; the rest behind the ○ */
       '<ul class="cz-vfine">' +
       '<li>Estimated with Q4 MoE models (Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B).<small class="zhs">以 Q4 MoE 模型（Gemma 4 26B、Qwen3.6-35B、Qwen3.8-27B）估算。</small></li>' +
-      '<li>H100 / H200 / B300 are sized by memory only; real counts may be higher once speed is tested.' + vdot("e", "Not listed: NVIDIA B200 180 GB HBM3e; Vera Rubin to be added.", "未列：NVIDIA B200 單卡 180 GB HBM3e；Vera Rubin 待補。") + '<small class="zhs">H100／H200／B300 只看記憶體，實測速度後台數可能更多。</small></li>' +
-      '<li>From 4,000 people, only H200 and above are shown; small machines would mean too many servers.<small class="zhs">4,000 人起只列 H200 以上，小機器台數會過多。</small></li>' +
-      '<li>Range = conservative (NP ' + PLAN.cLo + ' per GPU) to tight (NP ' + PLAN.cHi + ' per GPU); servers needed = people ÷ users per server.<small class="zhs">範圍＝保守（每卡 NP ' + PLAN.cLo + '）到緊繃（每卡 NP ' + PLAN.cHi + '）；台數＝人數 ÷ 每台人數。</small></li></ul>' +
+      '<li>H100 / H200 / B300: memory only, not tested.' + vdot("e", "Not listed: NVIDIA B200 180 GB HBM3e; Vera Rubin to be added.", "未列：NVIDIA B200 單卡 180 GB HBM3e；Vera Rubin 待補。") + '<small class="zhs">H100／H200／B300 只看記憶體，未實測。</small></li>' +
+      '<li>From 4,000 people: H200 and above only.<small class="zhs">4,000 人起只列 H200 以上。</small></li>' +
+      '<li>Range = conservative (NP ' + PLAN.cLo + ' per GPU) to tight (NP ' + PLAN.cHi + ' per GPU).<small class="zhs">範圍＝保守（每卡 NP ' + PLAN.cLo + '）到緊繃（每卡 NP ' + PLAN.cHi + '）。</small></li></ul>' +
       /* David 2026-12-08: one-line legend for the dots */
       '<p class="cz-vleg"><span class="cz-nw"><span class="cz-dot k" aria-hidden="true"></span>Platform data<small class="zhs">依本平台數據</small></span>' +
       '<span class="cz-nw"><span class="cz-dot e" aria-hidden="true"></span>Assumption or estimate<small class="zhs">假設或估算</small></span>' +
