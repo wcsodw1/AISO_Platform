@@ -493,6 +493,10 @@
        "7.45"
       ]
      ]
+    ],
+    "say": [
+     "gufo starts answering sooner: 16K waits 7.5 s instead of 21 s. Lower is better.",
+     "gufo 更快開始回答：16K 等 7.5 秒，llama.cpp 要 21 秒。數字越小越好。"
     ]
    },
    {
@@ -543,6 +547,10 @@
        "32.0 (16K)"
       ]
      ]
+    ],
+    "say": [
+     "The draft helper speeds up short questions (+22%) and does nothing for long documents.",
+     "草稿小幫手讓短問題快 22%，長文件沒有幫助。"
     ]
    },
    {
@@ -659,6 +667,10 @@
        "91"
       ]
      ]
+    ],
+    "say": [
+     "Answers are almost the same: 91 right with gufo, 93 with llama.cpp.",
+     "回答品質幾乎一樣：gufo 答對 91，llama.cpp 答對 93。"
     ]
    }
   ],
@@ -740,6 +752,10 @@
       "+98%"
      ]
     ]
+   ],
+   "say": [
+    "The longer the document, the bigger gufo's lead: +30% at 4K, +98% at 16K.",
+    "文件越長 gufo 領先越多：4K 快 30%，16K 快近一倍。"
    ]
   }
  },

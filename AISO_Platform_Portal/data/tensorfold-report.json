@@ -471,6 +471,10 @@
       "+90%"
      ]
     ]
+   ],
+   "say": [
+    "TensorFold is 9–90% faster; more users, bigger lead.",
+    "TensorFold 快 9–90%，人越多領先越多。"
    ]
   },
   "more": [
@@ -588,6 +592,10 @@
        "+30%"
       ]
      ]
+    ],
+    "say": [
+     "Switching on the MTP helper adds another 30–78%.",
+     "開啟 MTP 小幫手後再快 30–78%。"
     ]
    },
    {
@@ -704,6 +712,10 @@
        "+125%"
       ]
      ]
+    ],
+    "say": [
+     "On real documents it is 19–125% faster.",
+     "真實文件上快 19–125%。"
     ]
    },
    {
@@ -796,6 +808,10 @@
        "91"
       ]
      ]
+    ],
+    "say": [
+     "Slightly lower: 88 right against 91 for llama.cpp.",
+     "品質略低：答對 88，llama.cpp 答對 91。"
     ]
    }
   ]

@@ -779,6 +779,10 @@
       "218.5 / 44.9 s"
      ]
     ]
+   ],
+   "say": [
+    "Vulkan is faster than ROCm in every case, by 4–35%; the first-word wait is about the same.",
+    "每個情境 Vulkan 都比 ROCm 快 4–35%，首字等待差不多。"
    ]
   }
  },

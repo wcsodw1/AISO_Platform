@@ -45,6 +45,12 @@
     $("opHead").innerHTML = '<p class="lr-big">' + bi(H.en, H.zh) + '</p><ol class="rs-hl">' + H.items.map(function (i) { return "<li>" + bi(i[0], i[1]) + "</li>"; }).join("") + "</ol>";
     $("opUpd").innerHTML = "Updated " + esc(P.updated) + '<small class="zhs">更新日期</small>';
     var table = function (t) { return '<p class="lm-fn">' + bi(t.cap[0], t.cap[1]) + "</p><table><thead><tr>" + t.head.map(function (c) { return "<th>" + (c[0] === c[1] ? esc(c[0]) : bi(c[0], c[1])) + "</th>"; }).join("") + "</tr></thead><tbody>" + t.rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + (c[0] === c[1] ? esc(c[0]) : bi(c[0], c[1])) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>"; };
+    /* Result tables (David 2026-12-09 "呈現清楚一點"): numbered blocks, headline comparison first, improvement % coloured like the ladder: >=20 green, 10-20 yellow, <10 orange (negative too) */
+    var pctCls = function (t) { var m = /^[+\u2212-]?\s*(\d+(?:\.\d+)?)\s*%$/.exec(t.trim()); if (!m) return ""; var v = parseFloat(m[1]) * (/^[\u2212-]/.test(t.trim()) ? -1 : 1); return v >= 20 ? "rs-g" : v >= 10 ? "rs-y" : "rs-o"; };
+    var resTable = function (t, i) {
+      var ci = t.head.length - 1, isPct = /^差異|Change/.test(t.head[ci][0] + t.head[ci][1]);
+      return '<section class="rs-blk"><h3 class="rs-th"><i>' + (i + 1) + "</i>" + bi(t.cap[0], t.cap[1]) + "</h3>" + (t.say ? '<p class="rs-say">' + bi(t.say[0], t.say[1]) + "</p>" : "") + "<table><thead><tr>" + t.head.map(function (c) { return "<th>" + (c[0] === c[1] ? esc(c[0]) : bi(c[0], c[1])) + "</th>"; }).join("") + "</tr></thead><tbody>" + t.rows.map(function (r) { return "<tr>" + r.map(function (c, k) { var cls = isPct && k === ci ? ' class="rs-pc ' + pctCls(c[0]) + '"' : ""; return "<td" + cls + ">" + (c[0] === c[1] ? esc(c[0]) : bi(c[0], c[1])) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></section>"; };
+    var rcss = document.createElement("style"); rcss.textContent = ".rs-blk{margin:22px 0}.rs-th{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-size:20px;color:#8f9bff}.rs-th i{flex:0 0 auto;width:32px;height:32px;display:grid;place-items:center;background:#d4bb6a;color:#14171c;font-style:normal;font-weight:800}.rs-say{margin:0 0 8px;font-size:16px;color:#98a0ad}.rs-pc{font-weight:800}.rs-g{color:#4fd1b0}.rs-y{color:#e8c95a}.rs-o{color:#e8924a}"; document.head.appendChild(rcss);
     var link = function (l) { return '<a class="lm-rep" href="' + esc(l[0]) + '"' + (/^https?:/.test(l[0]) ? ' target="_blank" rel="noopener"' : "") + ">" + bi(l[1], l[2]) + ' <span aria-hidden="true">→</span></a>'; };
     P.parts.forEach(function (s) {
       var t = P.statuses[s.status] || [s.status, ""], big = s.big;
@@ -58,7 +64,7 @@
       $("lrTab" + s.n + "n").innerHTML = bi(t[0], t[1]);
     });
     var R = P.result;
-    $("opLinks").innerHTML = (R ? '<h2 class="e4-h">' + bi(R.en, R.zh) + '</h2><p class="e4-s">' + bi(R.say_en, R.say_zh) + '</p><div class="rs-proof rs-mx e4-prev">' + (R.more || []).concat([R.table]).map(table).join("") + '</div>' : "") + reportFoot(P.notes, P.links);
+    $("opLinks").innerHTML = (R ? '<h2 class="e4-h">' + bi(R.en, R.zh) + '</h2><p class="e4-s">' + bi(R.say_en, R.say_zh) + '</p><div class="rs-proof rs-mx e4-prev">' + [R.table].concat(R.more || []).map(resTable).join("") + '</div>' : "") + reportFoot(P.notes, P.links);
     Array.prototype.forEach.call(document.querySelectorAll(".rs-tg"), function (b) { b.onclick = function () { var d = b.nextElementSibling; d.hidden = !d.hidden; }; });
     wrapEn();
   }).catch(function () { $("opPh1").innerHTML = '<p class="lr-resnote">The page data is not available.<small class="zhs">頁面資料暫時無法顯示</small></p>'; });
