@@ -836,3 +836,14 @@ html[data-lang="zh"] .cz p:has(> .cz-dot) > .cz-dot { order: 2; align-self: cent
 .cz .cz-vmach .cz-tip>i .cz-tb{display:table;width:100%;table-layout:auto}
 .cz .cz-vmach .cz-tip>i .cz-tb th,.cz .cz-vmach .cz-tip>i .cz-tb td{white-space:nowrap;padding:4px 8px}
 .cz .cz-vmach .cz-tip>i .cz-tb th small.zhs{display:inline;margin-left:4px}
+
+/* David 2026-12-09 「整理的一致些」: Calculation, Routing and References read the same way: one bold lead sentence, then a folded box; same gaps, no extra heading or dashed rule */
+.cz .cz-vroute{margin:18px 0 0;padding:0;border:0}
+.cz .cz-vbridge,.cz .cz-vroute>.cz-rlead{margin:18px 0 8px;font-size:18px;font-weight:700;color:var(--iv)}
+.cz .cz-vis-method{margin:8px 0 18px}
+/* the estimate circle stays on the text line, never wraps under it */
+html[data-lang="zh"] .cz p:has(> .cz-dot){flex-wrap:nowrap}
+html[data-lang="zh"] .cz p:has(> .cz-dot) > small.zhs{min-width:0}
+html[data-lang="zh"] .cz p:has(> .cz-dot) > .cz-dot{flex:none;margin-left:8px}
+html[data-lang="zh"] .cz li:has(> .cz-dot) > small.zhs{display:inline}
+html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
