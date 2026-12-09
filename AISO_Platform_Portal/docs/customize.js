@@ -1089,7 +1089,7 @@
         '<figure class="cz-vmimg"><img src="' + m.img + '" alt="' + m.en + '" loading="lazy"' + (m.imgScale ? ' style="transform:scale(' + m.imgScale + ')"' : "") + "></figure>" +
         '<p class="cz-vbig">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + (r.svHi > 1 ? " servers" : " server") + (r.svNormal ? " · normal use " + r.svNormal : "") + '<small class="zhs">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + " 台" + (r.svNormal ? " · 一般使用 " + r.svNormal + " 台" : "") + "</small></p>" +
         (r.cardsEn ? '<p class="cz-fine">' + r.cardsEn + "</p>" : "") +
-        '<p class="cz-vbig">' + (r.memCap ? "≤ " + fmt(r.perHi) : r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " users / server" + vdot("e", r.memCap ? "Memory capacity cap, not a servable count: no speed test, weights and engine overhead not deducted. " + r.howEn : r.basis === "trial" ? "Scenario estimate: " + r.assumpEn + " Not measured on AISO (Q4, llama.cpp, mixed input); to be tested at 20 tok/s. " + r.howEn : "Conservative to tight: NP " + PLAN.cLo + " to " + PLAN.cHi + " per GPU. " + r.howEn, r.memCap ? "記憶體容量上限，不是可服務人數：未做速度測試，權重與引擎開銷未扣除。" + r.howZh : r.basis === "trial" ? "情境估算：" + r.assumpZh + "未在 AISO（Q4、llama.cpp、混合輸入）實測；待以 20 tok/s 驗證。" + r.howZh : "保守到緊繃：每卡 NP " + PLAN.cLo + "～" + PLAN.cHi + "。" + r.howZh) + '<small class="zhs">' + (r.memCap ? "每台記憶體上限 ≤ " + fmt(r.perHi) + " 人（未實測）" : "每台約 " + (r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " 人" + (r.basis === "trial" ? "（試算）" : "")) + "</small></p>" +
+        '<p class="cz-vbig">' + (r.memCap ? "≤ " + fmt(r.perHi) : r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " users / server" + vdot("e", r.memCap ? "Memory capacity cap, not a servable count: no speed test, weights and engine overhead not deducted. " + r.howEn : r.basis === "trial" ? "Scenario estimate: " + r.assumpEn + " Not measured on AISO (Q4, llama.cpp, mixed input); to be tested at 20 tok/s. " + r.howEn : "Conservative to tight: NP " + PLAN.cLo + " to " + PLAN.cHi + " per GPU. " + r.howEn, r.memCap ? "記憶體容量上限，不是可服務人數：未做速度測試，權重與引擎開銷未扣除。" + r.howZh : r.basis === "trial" ? "情境估算：" + r.assumpZh + "未在 AISO（Q4、llama.cpp、混合輸入）實測；待以 20 tok/s 驗證。" + r.howZh : "保守到緊繃：每卡 NP " + PLAN.cLo + "～" + PLAN.cHi + "。" + r.howZh) + '<small class="zhs">' + (r.memCap ? "每台記憶體上限 ≤ " + fmt(r.perHi) + " 人（未實測）" : "每台約 " + (r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " 人") + "</small></p>" +
         /* David 2026-12-09 「拿掉」: no price on the cards */
         "</article>";
     }).join("");
@@ -1109,7 +1109,7 @@
   function visSumHw(rs, phase) {
     var fmt = function (x) { return x.toLocaleString("en-US"); }, SHORT = { pro: "PRO6000", h100: "H100", h200: "H200", b300: "B300" };
     var all = rs.map(function (r) { return visMachineRows(r, phase.people); });
-    var cell = function (r) { return r && !r.skip ? '<span class="cz-vlc' + (r.pick ? " pick" : "") + '" title="' + r.howEn + " / " + r.howZh + '">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + "台 · 每台 " + (r.memCap ? "≤ " + fmt(r.perHi) + " 人（記憶體上限）" : (r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " 人" + (r.basis === "trial" ? "（試算）" : "")) + "" + "</span>" : "—"; };
+    var cell = function (r) { return r && !r.skip ? '<span class="cz-vlc' + (r.pick ? " pick" : "") + '" title="' + r.howEn + " / " + r.howZh + '">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + "台 · 每台 " + (r.memCap ? "≤ " + fmt(r.perHi) + " 人（記憶體上限）" : (r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " 人") + "" + "</span>" : "—"; };
     var rows = VIS_MACHINES.map(function (m, i) {
       if (all.every(function (list) { return !list[i] || list[i].skip; })) return "";
       var r0 = all[0][i] || {};
@@ -1210,9 +1210,9 @@
         two("Total Memory Budget", "總記憶體預算", function (r) { return f1(r.budget, 0) + " GB"; }, EM("", "")) + "</table>" +
         '<p class="cz-fine">' + VIS_NORMAL + "% and " + VIS_AT_ONCE + '% are planning values. ' + VIS_AT_ONCE + '% appears in the NVIDIA guide; ' + VIS_NORMAL + '% sits between its 10% and 16% cases; no source calls it "normal use".<small class="zhs">' + VIS_NORMAL + "% 與 " + VIS_AT_ONCE + '% 是規劃參考值。' + VIS_AT_ONCE + '% 見於 NVIDIA 指南；' + VIS_NORMAL + '% 介於其 10% 與 16% 情境之間；沒有來源把它稱為「一般使用」。</small></p>' +
         '<ul class="cz-vfine">' +
-        '<li><a href="https://docs.nvidia.com/reference-architectures/enterprise-rag-retrieval-scaling-and-sizing-guide/rag-sizing-guidelines" target="_blank" rel="noopener">NVIDIA RAG Sizing Guidelines</a>: base example 10% of users at peak; scenarios 5–30%, incl. "Peak 30% CR = 3000" for 10,000 users (RAG Chat)<small class="zhs">NVIDIA RAG 規劃指南：基準範例尖峰 10%；情境 5～30%，含 1 萬人「Peak 30% CR = 3000」（RAG Chat）</small></li>' +
-        '<li><a href="https://support.ptc.com/help/codebeamer_ai/en/codebeamer/install_guide/ig_chd_infra_sizing_guide.html" target="_blank" rel="noopener">PTC Codebeamer sizing guide</a>: peak-to-average ratio, typical 2–3× (a sizing input; 15% → 30% is 2×)<small class="zhs">PTC Codebeamer 規劃指南：尖峰與平均比，典型 2～3 倍（規劃輸入項；15%→30% 正好 2 倍）</small></li>' +
-        '<li><a href="https://lenovopress.lenovo.com/lp2130-lenovo-llm-sizing-guide" target="_blank" rel="noopener">Lenovo LLM sizing guide</a>: size for peak, not average<small class="zhs">Lenovo LLM 規劃指南：以尖峰而非平均規劃</small></li></ul>');
+        '<li><a href="https://docs.nvidia.com/reference-architectures/enterprise-rag-retrieval-scaling-and-sizing-guide/rag-sizing-guidelines" target="_blank" rel="noopener">NVIDIA RAG Sizing Guidelines</a><small class="zhs">NVIDIA RAG 規劃指南：基準範例尖峰 10%，情境含 30%</small></li>' +
+        '<li><a href="https://support.ptc.com/help/codebeamer_ai/en/codebeamer/install_guide/ig_chd_infra_sizing_guide.html" target="_blank" rel="noopener">PTC Codebeamer sizing guide</a><small class="zhs">PTC Codebeamer 規劃指南：尖峰與平均比典型 2～3 倍</small></li>' +
+        '<li><a href="https://lenovopress.lenovo.com/lp2130-lenovo-llm-sizing-guide" target="_blank" rel="noopener">Lenovo LLM sizing guide</a><small class="zhs">Lenovo LLM 規劃指南：以尖峰而非平均規劃</small></li></ul>');
     var p3 = part(3, "Hardware to buy", "需購買的硬體",
       "", "",
       visSumHw(rs, phase));
@@ -1397,7 +1397,7 @@
         var count = phase.totals[1], level = count && levelOf(count.gpus, count.machines);
         return '<button type="button" class="cz-phr' + (phase === selected ? ' on' : '') + '" data-ph="' + phase.number + '">' +
           '<span>Phase ' + phase.number + ' · NP ' + phase.np + '</span><span>' +
-          (level ? level.en + ' × ' + level.n + ' 台（試算）' : '單卡配置不可用') + '</span></button>';
+          (level ? level.en + ' × ' + level.n + ' 台' : '單卡配置不可用') + '</span></button>';
       }).join("") +
       (results.length ? '<p class="cz-warn">NP ' + PLAN.cHi + ' per GPU, estimate<small class="zhs">以每卡 NP ' + PLAN.cHi + ' 估算（單卡階梯實測）</small></p><a class="cz-dl" href="#machines">See GPU and machine counts<small class="zhs">看 GPU 與台數</small> ↓</a>' : MSG);
   }
