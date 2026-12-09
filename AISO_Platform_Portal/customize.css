@@ -847,3 +847,10 @@ html[data-lang="zh"] .cz p:has(> .cz-dot) > small.zhs{min-width:0}
 html[data-lang="zh"] .cz p:has(> .cz-dot) > .cz-dot{flex:none;margin-left:8px}
 html[data-lang="zh"] .cz li:has(> .cz-dot) > small.zhs{display:inline}
 html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
+
+.cz .cz-tball{width:100%;margin:14px 0 6px}
+.cz .cz-tball td:first-child{white-space:normal}
+/* David 2026-12-09 「每個精簡成一行」: source notes = link + short zh on one line */
+.cz .cz-vsumm .cz-vfine li{display:flex;flex-wrap:wrap;column-gap:10px;align-items:baseline;white-space:normal}
+.cz .cz-vsumm .cz-vfine li small.zhs{display:inline;margin:0}
+.cz .cz-vsumm .cz-vfine li{flex-wrap:nowrap;font-size:15px}.cz .cz-vsumm .cz-vfine li a{white-space:nowrap}.cz .cz-vsumm .cz-vfine li small.zhs{white-space:nowrap;color:var(--s2)}

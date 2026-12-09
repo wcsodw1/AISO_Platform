@@ -1057,6 +1057,7 @@
       var L = ladderRow(r, res, people); if (!L) return;
       var keep = VIS_AT_ONCE; VIS_AT_ONCE = VIS_NORMAL; var LN = ladderRow(r, res, people); VIS_AT_ONCE = keep; r.svNormal = LN ? LN.servers : null;
       r.memCap = false; r.basis = r.m.id === "pro" ? "speed" : "trial"; r.servers = r.svLo = r.svHi = L.servers; r.perLo = r.perHi = Math.max(50, Math.round(L.users / 50) * 50); r.npSrv = Math.round(r.perHi * VIS_AT_ONCE / 100);   /* David 2026-12-09: whole number ending in 0, steps of 50 (206 -> 200, 144 -> 150) */ r.level = visLevel(L.servers);
+      r.Lparts = L.parts; r.Lcards = L.cards;
       r.cardsEn = L.parts.map(function (p) { return p.name + " " + p.cards + " × NP " + p.np; }).join(" · ");
       /* hover table: which model on which GPUs, measured speed, NP per GPU, and the arithmetic */
       r.splitHtml = '<table class="cz-tb"><thead><tr><th>Model<small class="zhs">模型</small></th><th>Requests<small class="zhs">請求</small></th><th>At once / GPU<small class="zhs">每卡同時請求</small></th><th>GPUs<small class="zhs">張</small></th><th>Measured<small class="zhs">實測</small></th></tr></thead><tbody>' +
@@ -1094,12 +1095,22 @@
         "</header>" + "" +
         '<figure class="cz-vmimg"><img src="' + m.img + '" alt="' + m.en + '" loading="lazy"' + (m.imgScale ? ' style="transform:scale(' + m.imgScale + ')"' : "") + "></figure>" +
         '<p class="cz-vbig">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + (r.svHi > 1 ? " servers" : " server") + (r.svNormal ? " · normal use " + r.svNormal : "") + '<small class="zhs">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + " 台" + (r.svNormal ? " · 一般使用 " + r.svNormal + " 台" : "") + "</small></p>" +
-        (r.splitHtml ? '<div class="cz-fine"><span class="cz-tip" tabindex="0">Per-GPU models<small class="zhs">每卡跑的模型</small><i>' + r.splitHtml + "</i></span></div>" : "") +
         '<p class="cz-vbig">' + (r.memCap ? "≤ " + fmt(r.perHi) : r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " users / server" + (r.npSrv ? " · " + r.npSrv + " at once" : "") + vdot("e", r.memCap ? "Memory capacity cap, not a servable count: no speed test, weights and engine overhead not deducted. " + r.howEn : r.basis === "trial" ? "Scenario estimate: " + r.assumpEn + " Not measured on AISO (Q4, llama.cpp, mixed input); to be tested at 20 tok/s. " + r.howEn : "Conservative to tight: NP " + PLAN.cLo + " to " + PLAN.cHi + " per GPU. " + r.howEn, r.memCap ? "記憶體容量上限，不是可服務人數：未做速度測試，權重與引擎開銷未扣除。" + r.howZh : r.basis === "trial" ? "情境估算：" + r.assumpZh + "未在 AISO（Q4、llama.cpp、混合輸入）實測；待以 20 tok/s 驗證。" + r.howZh : "保守到緊繃：每卡 NP " + PLAN.cLo + "～" + PLAN.cHi + "。" + r.howZh) + '<small class="zhs">' + (r.memCap ? "每台記憶體上限 ≤ " + fmt(r.perHi) + " 人（未實測）" : "每台 " + (r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " 人") + (r.npSrv ? "・同時 " + r.npSrv + " 請求" : "") + "</small></p>" +
         /* David 2026-12-09 「拿掉」: no price on the cards */
         "</article>";
     }).join("");
-    return '<div class="cz-vsols cz-vsols4">' + cards + "</div>" +
+    var tb = "";
+    var lr = rows.filter(function (r) { return r.Lparts; });
+    if (lr.length) {
+      var names = lr[0].Lparts.map(function (p) { return p.name; });
+      tb = '<table class="cz-tb cz-tball"><thead><tr><th>GPUs × at once per GPU<small class="zhs">卡數 × 每卡同時請求</small></th>' + lr.map(function (r) { return '<th style="color:' + VMC[r.m.id] + '">' + SHORT[r.m.id] + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        names.map(function (n, i) { return "<tr><td><b>" + n + "</b></td>" + lr.map(function (r) { var p = r.Lparts[i]; return "<td>" + p.cards + " × " + p.np + "</td>"; }).join("") + "</tr>"; }).join("") +
+        "<tr><td>Total GPUs<small class=\"zhs\">GPU 總數</small></td>" + lr.map(function (r) { return "<td>" + r.Lcards + "</td>"; }).join("") + "</tr>" +
+        "<tr><td>Servers (peak · normal)<small class=\"zhs\">台數（巔峰・一般）</small></td>" + lr.map(function (r) { return "<td>" + r.servers + (r.svNormal ? " · " + r.svNormal : "") + "</td>"; }).join("") + "</tr>" +
+        "<tr><td>Speed basis<small class=\"zhs\">速度依據</small></td>" + lr.map(function (r) { return "<td>" + (r.m.id === "pro" ? "measured" : "× " + (r.m.id === "h100" ? "1.23" : r.m.id === "h200" ? "1.51" : "1.78") + " est.") + "</td>"; }).join("") + "</tr></tbody></table>" +
+        '<p class="cz-fine">GPUs per model = ⌈requests ÷ at once per GPU⌉; at once per GPU = most requests one GPU holds at ≥ ' + TPS + ' tok/s each (PRO6000 test, weighted by the input mix); servers = GPUs ÷ ' + GPU_PER + ', rounded up. H100 / H200 / B300 = PRO6000 value × assumed speed ratio, not measured.<small class="zhs">每模型卡數＝⌈請求 ÷ 每卡同時請求⌉；每卡同時請求＝一張卡在每請求仍 ≥ ' + TPS + ' tok/s 下可承接的請求數（PRO6000 實測，依輸入比例加權）；台數＝GPU ÷ ' + GPU_PER + '，進位。H100／H200／B300＝PRO6000 數值 × 假設速度比，未實測。</small></p>';
+    }
+    return '<div class="cz-vsols cz-vsols4">' + cards + "</div>" + tb +
       /* David 2026-12-07 「一樣 精簡」: three short lines; the rest behind the ○ */
       '<ul class="cz-vfine">' +
       '<li>This estimate is based on the use case of the current three models: Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B (Q4).<small class="zhs">此估算基於目前三個模型（Gemma 4 26B、Qwen3.6-35B、Qwen3.8-27B，Q4）的使用情境。</small></li>' +
@@ -1201,7 +1212,7 @@
     var mix = '<table class="cz-vmini"><thead><tr><th>Input length<small class="zhs">輸入長度</small></th>' + rs[0].groups.map(function (g) { return "<th>" + g.input + "K</th>"; }).join("") + '</tr></thead><tbody><tr><th>Share of requests<small class="zhs">請求佔比</small></th>' + rs[0].groups.map(function (g) { return "<td>" + f1(g.count, 1) + "%</td>"; }).join("") + "</tr></tbody></table>";
     var pair = function (en, zh, f, dot) { return "<tr><th>" + en + '<small class="zhs">' + zh + "</small></th>" + rs.map(function (r) { return "<td>" + f(r) + dot + "</td>"; }).join("") + "</tr>"; };
     var rsN = [phase].map(function (ph) { var keep = VIS_AT_ONCE; VIS_AT_ONCE = VIS_NORMAL; try { return visCalc(rows, ph); } finally { VIS_AT_ONCE = keep; } });
-    var head = '<tr><th>' + phase.people.toLocaleString("en-US") + ' people<small class="zhs">' + phase.people.toLocaleString("en-US") + ' 人</small></th><th>Normal use ' + VIS_NORMAL + '%<small class="zhs">一般使用 ' + VIS_NORMAL + '%</small></th><th>Peak use ' + VIS_AT_ONCE + '%<small class="zhs">巔峰使用 ' + VIS_AT_ONCE + '%（機器以此規劃）</small></th></tr>';
+    var head = '<tr><th>' + phase.people.toLocaleString("en-US") + ' people<small class="zhs">' + phase.people.toLocaleString("en-US") + ' 人</small></th><th>Normal use ' + VIS_NORMAL + '%<small class="zhs">一般使用 ' + VIS_NORMAL + '%</small></th><th>Peak use ' + VIS_AT_ONCE + '%<small class="zhs">巔峰使用 ' + VIS_AT_ONCE + '%</small></th></tr>';
     var two = function (en, zh, f, dot) { return "<tr><th>" + en + '<small class="zhs">' + zh + "</small></th><td>" + f(rsN[0]) + "</td><td>" + f(rs[0]) + dot + "</td></tr>"; };
     var part = function (n, en, zh, sayEn, sayZh, body) { return '<div class="cz-vpart" role="link" tabindex="0" data-go="plan-s' + n + '" aria-label="' + en + ' – go to section ' + n + '"><p class="cz-vpn"><i>' + n + "</i><span>" + en + '<small class="zhs">' + zh + "</small></span></p>" + (sayEn ? '<p class="cz-vsay">' + sayEn + '<small class="zhs">' + sayZh + "</small></p>" : "") + body + "</div>"; };
     var p1 = part(1, "Use case and shares", "使用情境與佔比",
@@ -1214,9 +1225,9 @@
         two("Concurrent requests", "同時請求", function (r) { return r.np.toLocaleString("en-US"); }, EM("", "")) +
         two("Total Memory Budget", "總記憶體預算", function (r) { return f1(r.budget, 0) + " GB"; }, EM("", "")) + "</table>" +
         '<ul class="cz-vfine">' +
-        '<li><a href="https://docs.nvidia.com/reference-architectures/enterprise-rag-retrieval-scaling-and-sizing-guide/rag-sizing-guidelines" target="_blank" rel="noopener">NVIDIA RAG Sizing Guidelines</a><small class="zhs">基準尖峰 10%，情境含 30%</small></li>' +
-        '<li><a href="https://support.ptc.com/help/codebeamer_ai/en/codebeamer/install_guide/ig_chd_infra_sizing_guide.html" target="_blank" rel="noopener">PTC Codebeamer sizing guide</a><small class="zhs">尖峰約為平均 2～3 倍</small></li>' +
-        '<li><a href="https://lenovopress.lenovo.com/lp2130-lenovo-llm-sizing-guide" target="_blank" rel="noopener">Lenovo LLM sizing guide</a><small class="zhs">以尖峰而非平均規劃</small></li></ul>');
+        '<li><a href="https://docs.nvidia.com/reference-architectures/enterprise-rag-retrieval-scaling-and-sizing-guide/rag-sizing-guidelines" target="_blank" rel="noopener">NVIDIA RAG Sizing Guidelines</a><small class="zhs">尖峰 10%・含 30% 情境</small></li>' +
+        '<li><a href="https://support.ptc.com/help/codebeamer_ai/en/codebeamer/install_guide/ig_chd_infra_sizing_guide.html" target="_blank" rel="noopener">PTC Codebeamer sizing guide</a><small class="zhs">尖峰約平均 2～3 倍</small></li>' +
+        '<li><a href="https://lenovopress.lenovo.com/lp2130-lenovo-llm-sizing-guide" target="_blank" rel="noopener">Lenovo LLM sizing guide</a><small class="zhs">以尖峰規劃</small></li></ul>');
     var p3 = part(3, "Hardware to buy", "需購買的硬體",
       "", "",
       visSumHw(rs, phase));
