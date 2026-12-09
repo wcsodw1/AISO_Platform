@@ -1055,7 +1055,7 @@
     if (LADDER) rows.forEach(function (r) {
       var L = ladderRow(r, res, people); if (!L) return;
       var keep = VIS_AT_ONCE; VIS_AT_ONCE = VIS_NORMAL; var LN = ladderRow(r, res, people); VIS_AT_ONCE = keep; r.svNormal = LN ? LN.servers : null;
-      r.memCap = false; r.basis = r.m.id === "pro" ? "speed" : "trial"; r.servers = r.svLo = r.svHi = L.servers; r.perLo = r.perHi = L.users; r.level = visLevel(L.servers);
+      r.memCap = false; r.basis = r.m.id === "pro" ? "speed" : "trial"; r.servers = r.svLo = r.svHi = L.servers; r.perLo = r.perHi = Math.max(50, Math.round(L.users / 50) * 50);   /* David 2026-12-09: whole number ending in 0, steps of 50 (206 -> 200, 144 -> 150) */ r.level = visLevel(L.servers);
       r.cardsEn = L.parts.map(function (p) { return p.name + " " + p.cards + " × NP " + p.np; }).join(" · ");
       r.npLo = Math.min.apply(null, L.nps); r.npBase = r.npLo; r.npHi = Math.max.apply(null, L.nps);
       r.assumpEn = r.m.id === "pro" ? "" : "NP per GPU = measured PRO6000 NP × " + L.ratio.toFixed(2) + " (assumed speed ratio, not measured on this machine).";
