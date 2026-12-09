@@ -1054,6 +1054,7 @@
     /* measured-ladder override (per model, per card) */
     if (LADDER) rows.forEach(function (r) {
       var L = ladderRow(r, res, people); if (!L) return;
+      var keep = VIS_AT_ONCE; VIS_AT_ONCE = VIS_NORMAL; var LN = ladderRow(r, res, people); VIS_AT_ONCE = keep; r.svNormal = LN ? LN.servers : null;
       r.memCap = false; r.basis = r.m.id === "pro" ? "speed" : "trial"; r.servers = r.svLo = r.svHi = L.servers; r.perLo = r.perHi = L.users; r.level = visLevel(L.servers);
       r.cardsEn = L.parts.map(function (p) { return p.name + " " + p.cards + " × NP " + p.np; }).join(" · ");
       r.npLo = Math.min.apply(null, L.nps); r.npBase = r.npLo; r.npHi = Math.max.apply(null, L.nps);
@@ -1086,19 +1087,13 @@
       return '<article class="cz-vsol cz-vmach' + (r.pick ? " pick" : "") + '"><header><b>' + SHORT[m.id] + vcite([{ pro: 11, h100: 12, h200: 13, b300: 13 }[m.id]]) + more + "</b>" +
         "</header>" + "" +
         '<figure class="cz-vmimg"><img src="' + m.img + '" alt="' + m.en + '" loading="lazy"' + (m.imgScale ? ' style="transform:scale(' + m.imgScale + ')"' : "") + "></figure>" +
-        '<p class="cz-vbig">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + (r.svHi > 1 ? " servers" : " server") + '<small class="zhs">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + " 台</small></p>" +
+        '<p class="cz-vbig">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + (r.svHi > 1 ? " servers" : " server") + (r.svNormal ? " · normal use " + r.svNormal : "") + '<small class="zhs">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + " 台" + (r.svNormal ? " · 一般使用 " + r.svNormal + " 台" : "") + "</small></p>" +
         (r.cardsEn ? '<p class="cz-fine">' + r.cardsEn + "</p>" : "") +
         '<p class="cz-vbig">' + (r.memCap ? "≤ " + fmt(r.perHi) : r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " users / server" + vdot("e", r.memCap ? "Memory capacity cap, not a servable count: no speed test, weights and engine overhead not deducted. " + r.howEn : r.basis === "trial" ? "Scenario estimate: " + r.assumpEn + " Not measured on AISO (Q4, llama.cpp, mixed input); to be tested at 20 tok/s. " + r.howEn : "Conservative to tight: NP " + PLAN.cLo + " to " + PLAN.cHi + " per GPU. " + r.howEn, r.memCap ? "記憶體容量上限，不是可服務人數：未做速度測試，權重與引擎開銷未扣除。" + r.howZh : r.basis === "trial" ? "情境估算：" + r.assumpZh + "未在 AISO（Q4、llama.cpp、混合輸入）實測；待以 20 tok/s 驗證。" + r.howZh : "保守到緊繃：每卡 NP " + PLAN.cLo + "～" + PLAN.cHi + "。" + r.howZh) + '<small class="zhs">' + (r.memCap ? "每台記憶體上限 ≤ " + fmt(r.perHi) + " 人（未實測）" : "每台約 " + (r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " 人" + (r.basis === "trial" ? "（試算）" : "")) + "</small></p>" +
         /* David 2026-12-09 「拿掉」: no price on the cards */
         "</article>";
     }).join("");
-    /* David 2026-12-09 (ChatGPT research, sources not yet checked by us): two load scenarios, normal and peak, as requests per second */
-    var rpsAvg = people * 0.7 * 7.5 / (8 * 3600), rpsPeak = rpsAvg * 3.99, f2 = function (x) { return x.toFixed(2); };
-    var scen = '<p class="cz-vbridge">Normal ≈ ' + f2(rpsAvg) + ' req/s · Peak ≈ ' + f2(rpsPeak) + ' req/s (' + fmt(people) + ' people)' +
-      vdot("e", "Normal = people × 70% daily active × 7.5 requests per person per day ÷ 8 hours = " + fmt(Math.round(people * 0.7 * 7.5)) + " per day. Peak = normal × 3.99 (busiest 5 minutes ÷ day average, p95). 7.5 per day comes from one company's published usage (about 700 daily users, 110,000 questions a month); 3.99 from a public chat-log study (BurstGPT). Both were reported by a ChatGPT search and are NOT yet checked by us; all three numbers are adjustable. Count each model call the gateway receives (an agent action can call several times). Whether a machine holds this rate at 20 tok/s per request must be measured.",
-        "一般＝人數 × 70% 日活 × 每人每日 7.5 筆 ÷ 8 小時（每日 " + fmt(Math.round(people * 0.7 * 7.5)) + " 筆）；尖峰＝一般 × 3.99（最忙 5 分鐘 ÷ 日平均，p95）。7.5 筆來自某公司公布的使用量（約 700 位日活、月 11 萬筆），3.99 來自公開對話紀錄研究（BurstGPT）；兩者皆為 ChatGPT 搜尋結果，我們尚未核對來源，三個數字都可調整。以 Gateway 實際收到的模型呼叫數計（Agent 一次操作可能多次呼叫）。各機型能否在每請求 20 tok/s 撐住此速率須實測。") +
-      '<small class="zhs">一般約 ' + f2(rpsAvg) + '、尖峰約 ' + f2(rpsPeak) + ' 筆／秒</small></p>';
-    return scen + '<div class="cz-vsols cz-vsols4">' + cards + "</div>" +
+    return '<div class="cz-vsols cz-vsols4">' + cards + "</div>" +
       /* David 2026-12-07 「一樣 精簡」: three short lines; the rest behind the ○ */
       '<ul class="cz-vfine">' +
       '<li>This estimate is based on the use case of the current three models: Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B (Q4).<small class="zhs">此估算基於目前三個模型（Gemma 4 26B、Qwen3.6-35B、Qwen3.8-27B，Q4）的使用情境。</small></li>' +
