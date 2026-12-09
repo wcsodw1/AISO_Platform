@@ -865,3 +865,10 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-tag.w{background:#e0a63a;color:#1a1204}
 .cz .cz-vnotes li small.zhs{display:inline;margin:0}
 .cz .cz-vnotes li{display:block}.cz .cz-vnotes li .cz-tag{display:inline-block;margin-right:10px}.cz .cz-vnotes li .cz-dot{display:inline-block;margin:0 0 0 6px;vertical-align:middle}html[data-lang="zh"] .cz .cz-vnotes li:has(> .cz-dot){display:block}
+
+/* David 2026-12-09 「呈現方式很爛」: peak server count is the headline, normal use is a quiet second line */
+.cz .cz-vsv b{font-size:30px;line-height:1;margin-right:4px}
+.cz .cz-vsv small.zhs{display:inline;margin-left:2px}
+.cz .cz-vnorm{margin:2px 0 8px;font-size:15px;color:var(--mut)}
+.cz .cz-vnorm b{color:var(--iv)}
+.cz .cz-vnorm small.zhs{display:inline;margin:0}
