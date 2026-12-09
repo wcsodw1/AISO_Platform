@@ -880,3 +880,10 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-tball + p.cz-fine{margin:10px 0 14px}
 .cz .cz-vsols4 .cz-vbig{overflow-wrap:normal;word-break:keep-all}
 .cz .cz-vmach,.cz .cz-vmach.pick{grid-row:span 6}
+.cz .cz-vkpi3{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.cz .cz-vmsel{margin:14px 0 4px}.cz .cz-vmsl{margin:0 0 8px;font-weight:700;color:var(--iv)}.cz .cz-vmsl small.zhs{margin-left:8px}
+.cz .cz-vmchips{display:flex;flex-wrap:wrap;gap:10px}
+.cz .cz-vmchips button{font:inherit;font-size:18px;font-weight:700;padding:8px 18px;border:1px solid var(--ln);background:rgba(255,255,255,.03);color:var(--mut);cursor:pointer;border-radius:4px}
+.cz .cz-vmchips button[aria-pressed="true"]{background:rgba(255,255,255,.07)}
+.cz .cz-vmchips button:hover{background:rgba(255,255,255,.1)}
