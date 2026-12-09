@@ -797,7 +797,7 @@
      Everything is computed from the step before: department mix -> requests per input length -> per model / per input memory -> GPUs -> machines.
      Department shares = BLS industry occupation estimate (not the customer's real headcount), adjustable, normalised to 100%.
      Speed per GPU (NP 30 expected, NP 20 conservative) is NOT measured: shown as an estimate. Prices are not given: "to be provided". */
-  var VIS_AT_ONCE = 70, VMIX = "aiso.visMix";
+  var VIS_AT_ONCE = 30, VIS_NORMAL = 15, VMIX = "aiso.visMix";   /* David 2026-12-09: two scenarios, normal use 15% and peak use 30% at once; machines are sized for the peak one */
   /* NP per GPU for the other machines: [conservative, baseline, tight]. ASSUMPTIONS, not measured on AISO (Q4, llama.cpp, 4K/8K/64K mix at 20 tok/s):
      H100 baseline 16 = PRO6000 NP 13 x 1.23 (quote assumption); H200 about 1.23x H100 and B300 about 1.45x H100 (public same-model short-input tests). David 2026-12-09. */
   var VIS_GPU_NP = {
@@ -1199,18 +1199,25 @@
     var EM = function () { return ""; };
     var mix = rs[0].groups.map(function (g) { return "<b>" + g.input + "K</b> " + f1(g.count, 2) + "%"; }).join(" · ");
     var pair = function (en, zh, f, dot) { return "<tr><th>" + en + '<small class="zhs">' + zh + "</small></th>" + rs.map(function (r) { return "<td>" + f(r) + dot + "</td>"; }).join("") + "</tr>"; };
-    var head = '<tr><th></th><th>Phase ' + phase.n + '<small class="zhs">' + phase.people.toLocaleString("en-US") + " 人</small></th></tr>";
+    var rsN = [phase].map(function (ph) { var keep = VIS_AT_ONCE; VIS_AT_ONCE = VIS_NORMAL; try { return visCalc(rows, ph); } finally { VIS_AT_ONCE = keep; } });
+    var head = '<tr><th>Phase ' + phase.n + " · " + phase.people.toLocaleString("en-US") + '<small class="zhs">人</small></th><th>Normal use ' + VIS_NORMAL + '%<small class="zhs">一般使用</small></th><th>Peak use ' + VIS_AT_ONCE + '%<small class="zhs">巔峰使用</small></th></tr>';
+    var two = function (en, zh, f, dot) { return "<tr><th>" + en + '<small class="zhs">' + zh + "</small></th><td>" + f(rsN[0]) + "</td><td>" + f(rs[0]) + dot + "</td></tr>"; };
     var part = function (n, en, zh, sayEn, sayZh, body) { return '<div class="cz-vpart" role="link" tabindex="0" data-go="plan-s' + n + '" aria-label="' + en + ' – go to section ' + n + '"><p class="cz-vpn"><i>' + n + "</i><span>" + en + '<small class="zhs">' + zh + "</small></span></p>" + (sayEn ? '<p class="cz-vsay">' + sayEn + '<small class="zhs">' + sayZh + "</small></p>" : "") + body + "</div>"; };
     var p1 = part(1, "Use case and shares", "使用情境與佔比",
       "Each department sends questions of a typical length; together they make this mix.",
       "各部門的提問長度不同，合起來就是下面的比例。",
       '<p class="cz-vsmix">' + mix + EM("Industry reference (BLS, U.S.); sources in 1 Use Case", "產業參考（美國 BLS）；來源見 1 使用情境") + "</p>");
     var p2 = part(2, "Total need (Methodology)", "總使用量（Methodology）",
-      "With " + VIS_AT_ONCE + "% of people asking at once, this is how many requests and how much GPU memory they need.",
-      "同時有 " + VIS_AT_ONCE + "% 的人在問時，需要處理的請求數與 GPU 記憶體。",
+      "Two cases: " + VIS_NORMAL + "% of people asking at once in normal use, " + VIS_AT_ONCE + "% at peak. Machines are sized for the peak.",
+      "兩種情況：一般使用同時 " + VIS_NORMAL + "% 的人在問，巔峰使用同時 " + VIS_AT_ONCE + "%。機器以巔峰規劃。",
       '<table class="cz-vmini">' + head +
-        pair("Concurrent requests", "同時請求", function (r) { return r.np.toLocaleString("en-US"); }, EM("From the " + VIS_AT_ONCE + "% at-once assumption", "由同時 " + VIS_AT_ONCE + "% 假設推算")) +
-        pair("Total Memory Budget", "總記憶體預算", function (r) { return f1(r.budget, 0) + " GB"; }, EM("Weights + KV + runtime, from the assumed mix", "依假設的部門比例推算")) + "</table>");
+        two("Concurrent requests", "同時請求", function (r) { return r.np.toLocaleString("en-US"); }, EM("", "")) +
+        two("Total Memory Budget", "總記憶體預算", function (r) { return f1(r.budget, 0) + " GB"; }, EM("", "")) + "</table>" +
+        '<p class="cz-fine">' + VIS_NORMAL + "% and " + VIS_AT_ONCE + '% are our assumptions, no source states them. Reference points:<small class="zhs">' + VIS_NORMAL + "% 與 " + VIS_AT_ONCE + '% 是我們的假設，沒有來源直接給這兩個數。參考點：</small></p>' +
+        '<ul class="cz-vfine">' +
+        '<li><a href="https://docs.nvidia.com/reference-architectures/enterprise-rag-retrieval-scaling-and-sizing-guide/rag-sizing-guidelines" target="_blank" rel="noopener">NVIDIA RAG Sizing Guidelines</a>: peak 10%, large tier 20% of users at once<small class="zhs">NVIDIA RAG 規劃指南：尖峰 10%，大型 20% 的人同時用</small></li>' +
+        '<li><a href="https://support.ptc.com/help/codebeamer_ai/en/codebeamer/install_guide/ig_chd_infra_sizing_guide.html" target="_blank" rel="noopener">PTC Codebeamer sizing guide</a>: peak = 2–3× average<small class="zhs">PTC Codebeamer 規劃指南：尖峰＝平均 2–3 倍</small></li>' +
+        '<li><a href="https://lenovopress.lenovo.com/lp2130-lenovo-llm-sizing-guide" target="_blank" rel="noopener">Lenovo LLM sizing guide</a>: size for peak, not average<small class="zhs">Lenovo LLM 規劃指南：以尖峰而非平均規劃</small></li></ul>');
     var p3 = part(3, "Hardware to buy", "需購買的硬體",
       "", "",
       visSumHw(rs, phase));
