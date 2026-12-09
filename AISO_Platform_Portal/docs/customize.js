@@ -890,8 +890,6 @@
       'References<small class="zhs">參考文獻（' + list.length + '）</small></span></summary><ol class="cz-vrefl">' + list.map(li).join("") + "</ol>" +
       (ex && ex.other && ex.other.length ? '<p class="cz-sub cz-vrefh">Other sources<small class="zhs">其他來源</small></p><ul class="cz-vrefl cz-vrefo">' +
         ex.other.map(function (o) { return "<li>" + (o[2] ? '<a href="' + o[2] + '">' + o[0] + "</a>" : o[0]) + '<small class="zhs">' + o[1] + "</small></li>"; }).join("") + "</ul>" : "") +
-      (ex && ex.asm && ex.asm.length ? '<p class="cz-sub cz-vrefh">Assumptions<small class="zhs">假設（無文獻）</small></p><ul class="cz-vrefl cz-vrefa">' +
-        ex.asm.map(function (o) { return "<li>" + o[0] + '<small class="zhs">' + o[1] + "</small></li>"; }).join("") + "</ul>" : "") +
       '<p class="cz-vrefn">Some details (year, page title) were not found on the source page and are omitted.<small class="zhs">部分來源頁面未標示年份或頁面標題，故省略。</small></p></details>';
     var i = html.lastIndexOf("</section>");
     return html.slice(0, i) + box + html.slice(i);
