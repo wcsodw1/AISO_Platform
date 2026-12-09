@@ -1146,9 +1146,7 @@
     return '<div class="cz-vsols cz-vsols4">' + cards + "</div>" + tb +
       /* David 2026-12-07 「一樣 精簡」: three short lines; the rest behind the ○ */
       '<ul class="cz-vfine cz-vnotes">' +
-      '<li><b class="cz-tag n">Note<small class="zhs">提醒</small></b>NVIDIA Vera Rubin: 1 server for these loads (planning judgement; no published spec or test to size it from yet).<small class="zhs">NVIDIA Vera Rubin：這些規模以 1 台規劃（規劃判斷；目前沒有公開規格或測試可供試算）。</small></li>' +
       '<li><b class="cz-tag n">Note<small class="zhs">提醒</small></b>This estimate is based on the three models chosen in VIS (Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B, Q4). Changing the large model needs the weights and server counts re-adjusted.<small class="zhs">此估算基於 VIS 選擇之三個模型（Gemma 4 26B、Qwen3.6-35B、Qwen3.8-27B，Q4）的使用情境。若更換大模型，將需另行調整比重及台數。</small></li>' +
-      '<li><b class="cz-tag w">Warning<small class="zhs">警告</small></b>H100 / H200 / B300: servers and users per server are estimates; NP per GPU (13–20 / 16–24 / 20–30) is an assumption, to be measured at 20 tok/s.' + vdot("e", "Not listed: NVIDIA B200 180 GB HBM3e; Vera Rubin to be added.", "未列：NVIDIA B200 單卡 180 GB HBM3e；Vera Rubin 待補。") + '<small class="zhs">H100／H200／B300：台數與每台人數為預估；每卡 NP（13～20／16～24／20～30）為假設，待以 20 tok/s 實測。</small></li>' +
       '<li><b class="cz-tag n">Note<small class="zhs">提醒</small></b>Range = normal use (' + VIS_NORMAL + '% at once) to peak use (' + VIS_AT_ONCE + '% at once); servers are sized for peak.<small class="zhs">範圍＝一般使用（同時 ' + VIS_NORMAL + '%）到巔峰使用（同時 ' + VIS_AT_ONCE + '%）；台數以巔峰規劃。</small></li></ul>' +
       /* David 2026-12-08: one-line legend for the dots */
       '<p class="cz-vleg"><span class="cz-nw"><span class="cz-dot k" aria-hidden="true"></span>Platform data<small class="zhs">依本平台數據</small></span>' +
