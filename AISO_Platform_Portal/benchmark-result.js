@@ -71,12 +71,19 @@
     return `<section class="br-aiv"><p class="br-k">${bi("Without / Cold / Warm", "無／冷／熱快取")}</p><div class="br-aivs">${AIV.map(([v, d, h]) => `<a class="br-aivc" href="${h}"><b>${v}</b><small>${esc(d)}</small><span>${bi("Open result", "開啟結果")} →</span></a>`).join("")}</div></section>`;
   }
   const EMB = `<div class="br-emb"><p class="br-k">${bi("PRO6000 · Performance optimisation", "PRO6000 · 效能優化")} <a class="br-el" href="stress-test-pro6000-q4km.html#ot">${bi("Open full page", "開啟完整頁")} →</a></p><iframe class="br-ef" src="stress-test-pro6000-q4km.html?embed=1#ot" title="PRO6000 Optimize" loading="lazy" scrolling="no"></iframe></div>`;
+  /* David 2026-12-09 「之後都會加進來」: finished research reports of the acceleration category join the list. Conclusion sentence = rd-list.json now.zh (kept in sync by the R&D head). */
+  const REPS = ["sglang-report.html", "maya-report.html", "tensorfold-report.html", "lmcache-report.html"];
+  const DIFF = { e: 1 }, DIFFH = { "sglang-report.html": 1 };
+  let REPL = [];
+  function repRows() {
+    return REPL.map(it => `<a class="br-or br-rep" href="${esc(it.href)}"><span class="br-on">${esc(it.task)}<small>${esc(it.zh || "")}</small>${DIFFH[it.href] ? `<em class="br-df">${bi("Different conditions", "條件不同")}</em>` : ""}</span><span class="br-cl">${esc(((it.now || {}).zh || "").replace(/^四階段完成：/, ""))}</span><span class="br-ov">${bi("Open report", "開啟報告")} →</span></a>`).join("");
+  }
   function render() {
     const grp = mode === "m" ? "s" : "o";
     const top = `<div class="br-groups" role="tablist" aria-label="Class">${GRP.map(([k, n, en, zh]) => `<button type="button" role="tab" class="br-grp${k === grp ? " on" : ""}" aria-selected="${k === grp}" data-grp="${k}"><i>${n}</i><b>${en}</b><small>${zh}</small></button>`).join("")}</div>`;
     /* David 2026-12-08: same category together, one row per category, categories as in the research sheet (歸屬). */
-    const OPTM = Object.fromEntries(OPT.map(o => [o[0], o])), btn = k => { const [, en, zh] = OPTM[k]; return `<button type="button" role="tab" class="br-mode br-or${k === mode ? " on" : ""}" aria-selected="${k === mode}" data-mode="${k}"><span class="br-on">${en}<small>${zh}</small></span><span class="br-ov">${bi("Open", "開啟")} →</span></button>`; };
-    const subs = grp === "o" ? `<div class="br-cats" role="tablist" aria-label="Optimize">${CATS.map(([zh, en, ks]) => `<div class="br-cat"><p class="br-cn"><b>${zh}</b><small>${en}</small></p>${ks.length ? `<div class="br-modes">${ks.map(btn).join("")}</div>` : `<p class="br-none">${bi("No result yet", "尚無結果")}</p>`}${zh === "推論引擎與加速" ? EMB : ""}</div>`).join("")}</div>` : "";
+    const OPTM = Object.fromEntries(OPT.map(o => [o[0], o])), btn = k => { const [, en, zh] = OPTM[k]; return `<button type="button" role="tab" class="br-mode br-or${k === mode ? " on" : ""}" aria-selected="${k === mode}" data-mode="${k}"><span class="br-on">${en}<small>${zh}</small>${DIFF[k] ? `<em class="br-df">${bi("Different conditions", "條件不同")}</em>` : ""}</span><span class="br-ov">${bi("Open", "開啟")} →</span></button>`; };
+    const subs = grp === "o" ? `<div class="br-cats" role="tablist" aria-label="Optimize">${CATS.map(([zh, en, ks]) => `<div class="br-cat"><p class="br-cn"><b>${zh}</b><small>${en}</small></p>${ks.length ? `<div class="br-modes">${ks.map(btn).join("")}${zh === "推論引擎與加速" ? repRows() : ""}</div>` : `<p class="br-none">${bi("No result yet", "尚無結果")}</p>`}${zh === "推論引擎與加速" ? EMB : ""}</div>`).join("")}</div>` : "";
     document.getElementById("brRoot").innerHTML = top + subs + (mode === "k" || mode === "g" || mode === "d" || mode === "e" ? "" : mode === "a" ? aidaptiv() : mode === "t" ? levels() : standard());
     document.getElementById("brModels").hidden = mode !== "k";
     document.getElementById("brGufo").hidden = mode !== "g";
@@ -86,6 +93,7 @@
   document.getElementById("brRoot").addEventListener("click", e => { const gb = e.target.closest(".br-grp"); if (gb) { mode = gb.dataset.grp === "s" ? "m" : lastOpt; history.replaceState(null, "", mode === "m" ? "#" + cur : mode === "t" ? "#tier" : mode === "k" ? "#models" : mode === "g" ? "#gufo" : mode === "e" ? "#eagle4" : mode === "d" ? "#dynamo" : "#aidaptiv"); render(); return; } const t = e.target.closest(".br-mode"); if (t) { mode = t.dataset.mode; lastOpt = mode; history.replaceState(null, "", mode === "a" ? "#aidaptiv" : mode === "t" ? "#tier" : mode === "k" ? "#models" : mode === "g" ? "#gufo" : mode === "e" ? "#eagle4" : mode === "d" ? "#dynamo" : "#" + cur); render(); return; } const b = e.target.closest(".br-m"); if (b) { cur = b.dataset.id; history.replaceState(null, "", "#" + cur); render(); } });
   window.addEventListener("message", e => { if (e.data && e.data.aisoEmbedH) { const f = document.querySelector(".br-ef"); if (f) f.style.height = Math.min(4000, e.data.aisoEmbedH + 8) + "px"; } });
   render();
+  fetch("data/rd-list.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.items) { REPL = REPS.map(h => j.items.find(i => i.href === h)).filter(Boolean); render(); } }).catch(() => {});
   fetch("data/test-status.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.machines) { TS = j.machines; render(); } }).catch(() => {});
   window.addEventListener("hashchange", () => location.reload());
 })();
