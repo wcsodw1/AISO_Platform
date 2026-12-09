@@ -175,7 +175,7 @@
   window.InputTokenSizing = api;
   const workforceHost = document.getElementById("czWorkforceSizing");
   if (!workforceHost) return;
-  fetch("data/input-token-public.json?v=workforce-1")
+  fetch("data/input-token-public.json?v=workforce-2")
     .then(response => {
       if (!response.ok) throw new Error("Could not load sizing data");
       return response.json();

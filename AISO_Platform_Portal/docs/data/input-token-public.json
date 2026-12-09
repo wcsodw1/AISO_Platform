@@ -934,5 +934,24 @@
     ]
    }
   ]
+ },
+ "workforceSizingTW": {
+  "total": 644452,
+  "source": "https://data.gov.tw/dataset/41685",
+  "industry": "電子零組件製造業 (26)",
+  "year": 2025,
+  "otherInput": 8,
+  "occupations": {
+   "R&D": 85697,
+   "IT / Operations": 15180,
+   "Legal": 274,
+   "Finance": 7255,
+   "HR": 3184,
+   "Sales": 12251,
+   "Marketing": 2465,
+   "Customer service": 502,
+   "Manufacturing / Quality": 431937,
+   "Management / Admin": 84051
+  }
  }
 }

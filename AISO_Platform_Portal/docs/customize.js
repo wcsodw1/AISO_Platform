@@ -795,7 +795,7 @@
 
   /* ---------- VIS block (spec 2026-12-07, David confirmed): Use Case -> Calculation (Total Memory Budget) -> Recommended Solutions.
      Everything is computed from the step before: department mix -> requests per input length -> per model / per input memory -> GPUs -> machines.
-     Department shares = BLS industry occupation estimate (not the customer's real headcount), adjustable, normalised to 100%.
+     Department shares = Taiwan Ministry of Labor 2025 electronic component manufacturing occupation counts (David 2026-12-09) (not the customer's real headcount), adjustable, normalised to 100%.
      Speed per GPU (NP 30 expected, NP 20 conservative) is NOT measured: shown as an estimate. Prices are not given: "to be provided". */
   var VIS_AT_ONCE = 30, VIS_NORMAL = 15, VMIX = "aiso.visMix";   /* David 2026-12-09: two scenarios, normal use 15% and peak use 30% at once; machines are sized for the peak one */
   /* NP per GPU for the other machines: [conservative, baseline, tight]. ASSUMPTIONS, not measured on AISO (Q4, llama.cpp, 4K/8K/64K mix at 20 tok/s):
@@ -814,7 +814,7 @@
     return r && r.totals;
   }
   function visDepts(data) {
-    var ws = data.workforceSizing, cat = {}; (data.categories || []).forEach(function (c) { cat[c.id] = c; });
+    var ws = data.workforceSizingTW || data.workforceSizing, cat = {}; (data.categories || []).forEach(function (c) { cat[c.id] = c; });
     var rows = (data.departments || []).map(function (d) { var c = cat[d.cat] || {}; return { key: d.en, en: d.en, zh: d.zh, use: [c.en || d.cat, c.zh || ""], input: parseFloat(c.rec) || ws.otherInput, base: ws.occupations[d.en] || 0 }; });
     var known = rows.reduce(function (a, r) { return a + r.base; }, 0);
     rows.push({ key: "Other", en: "Other occupations", zh: "其餘未對應職類", use: ["Not mapped, 8K assumed", "未對應，暫用 8K"], input: ws.otherInput, base: Math.max(0, ws.total - known) });
@@ -848,9 +848,9 @@
      (titles, authors and years as shown on each page; what a page does not show is omitted, with one note under each list). Numbers without a source get an
      Assumption tag instead, so it is clear at a glance what is backed and what is assumed. */
   var VREFS = [
-    { n: 1, tip: ["BLS: occupation shares in U.S. semiconductor and electronic component manufacturing (the current department shares)", "美國 BLS 產業職類比例（目前部門比例的來源）"],
+    { n: 1, tip: ["U.S. BLS occupation shares (kept as a reference only; the department shares now come from the Taiwan Ministry of Labor data [2])", "美國 BLS 產業職類比例（僅作參考；部門比例已改用勞動部資料 [2]）"],
       ref: 'U.S. Bureau of Labor Statistics. Occupational Employment and Wage Statistics (OEWS), May 2023, NAICS 334400.', url: "https://www.bls.gov/oes/2023/may/naics4_334400.htm" },
-    { n: 2, tip: ["Taiwan Ministry of Labor: employees by occupation in manufacturing (shares not yet recalculated from it)", "勞動部 製造業按職類別受僱人數（本頁比例尚未用它重算）"],
+    { n: 2, tip: ["Taiwan Ministry of Labor: employees by occupation, electronic component manufacturing, July 2025 (the current department shares)", "勞動部 電子零組件製造業按職類別受僱人數，2025 年 7 月（目前部門比例的來源）"],
       ref: '勞動部 Ministry of Labor. 受僱員工人數、每人薪資-製造業(按職類別分). Government open data, listed 2016-12-26, updated yearly.', url: "https://data.gov.tw/dataset/41685" },
     { n: 3, tip: ["Workforce Development Agency survey of 80 semiconductor companies: AI use cases (not a usage rate)", "勞動力發展署 80 家半導體企業調查：AI 使用情境（非使用率）"],
       ref: '勞動部勞動力發展署 Workforce Development Agency. 2024 桃竹苗地區半導體製造業 AI 人才運用及產業趨勢調查. 2024.', url: "https://thmr.wda.gov.tw/News_Content.aspx?n=111AB770893608B1&s=C9EEBFB369654E43&sms=C45AA39E4D3F872F" },
@@ -1094,8 +1094,8 @@
       return '<article class="cz-vsol cz-vmach' + (r.pick ? " pick" : "") + '"><header><b style="color:' + VMC[m.id] + '">' + SHORT[m.id] + vcite([{ pro: 11, h100: 12, h200: 13, b300: 13 }[m.id]]) + more + "</b>" +
         "</header>" + "" +
         '<figure class="cz-vmimg"><img src="' + m.img + '" alt="' + m.en + '" loading="lazy"' + (m.imgScale ? ' style="transform:scale(' + m.imgScale + ')"' : "") + "></figure>" +
-        '<p class="cz-vbig cz-vsv"><b>' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + '</b> ' + (r.svHi > 1 ? "servers" : "server") + '<small class="zhs">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + " 台</small></p>" +
-        (r.svNormal ? '<p class="cz-vnorm">Normal use <b>' + r.svNormal + '</b><small class="zhs">一般使用 ' + r.svNormal + " 台</small></p>" : "") +
+        '<p class="cz-vbig cz-vsv"><b>' + (r.svNormal && r.svNormal < r.svHi ? r.svNormal + "–" + r.svHi : r.svHi) + '</b> ' + (r.svHi > 1 ? "servers" : "server") + '<small class="zhs">' + (r.svNormal && r.svNormal < r.svHi ? r.svNormal + "–" + r.svHi : r.svHi) + " 台</small></p>" +
+        '<p class="cz-vnorm">' + (r.svNormal && r.svNormal < r.svHi ? "Normal use " + r.svNormal + " → peak " + r.svHi : "Same for normal and peak use") + '<small class="zhs">' + (r.svNormal && r.svNormal < r.svHi ? "一般使用 " + r.svNormal + " 台 → 巔峰 " + r.svHi + " 台" : "一般與巔峰使用相同") + "</small></p>" +
         '<p class="cz-vbig">' + (r.memCap ? "≤ " + fmt(r.perHi) : r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " users / server" + (r.npSrv ? " · " + r.npSrv + " at once" : "") + vdot("e", r.memCap ? "Memory capacity cap, not a servable count: no speed test, weights and engine overhead not deducted. " + r.howEn : r.basis === "trial" ? "Scenario estimate: " + r.assumpEn + " Not measured on AISO (Q4, llama.cpp, mixed input); to be tested at 20 tok/s. " + r.howEn : "Conservative to tight: NP " + PLAN.cLo + " to " + PLAN.cHi + " per GPU. " + r.howEn, r.memCap ? "記憶體容量上限，不是可服務人數：未做速度測試，權重與引擎開銷未扣除。" + r.howZh : r.basis === "trial" ? "情境估算：" + r.assumpZh + "未在 AISO（Q4、llama.cpp、混合輸入）實測；待以 20 tok/s 驗證。" + r.howZh : "保守到緊繃：每卡 NP " + PLAN.cLo + "～" + PLAN.cHi + "。" + r.howZh) + '<small class="zhs">' + (r.memCap ? "每台記憶體上限 ≤ " + fmt(r.perHi) + " 人（未實測）" : "每台 " + (r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " 人") + (r.npSrv ? "・同時 " + r.npSrv + " 請求" : "") + "</small></p>" +
         /* David 2026-12-09 「拿掉」: no price on the cards */
         "</article>";
@@ -1104,17 +1104,17 @@
     var lr = rows.filter(function (r) { return r.Lparts; });
     if (lr.length) {
       var names = lr[0].Lparts.map(function (p) { return p.name; });
-      tb = '<table class="cz-tb cz-tball"><thead><tr><th>GPUs × at once per GPU<small class="zhs">卡數 × 每卡同時請求</small></th>' + lr.map(function (r) { return '<th style="color:' + VMC[r.m.id] + '">' + SHORT[r.m.id] + "</th>"; }).join("") + "</tr></thead><tbody>" +
-        names.map(function (n, i) { return "<tr><td><b>" + n + "</b></td>" + lr.map(function (r) { var p = r.Lparts[i]; return "<td>" + p.cards + " × " + p.np + "</td>"; }).join("") + "</tr>"; }).join("") +
-        "<tr><td>Total GPUs<small class=\"zhs\">GPU 總數</small></td>" + lr.map(function (r) { return "<td>" + r.Lcards + "</td>"; }).join("") + "</tr>" +
-        "<tr><td>Servers (peak · normal)<small class=\"zhs\">台數（巔峰・一般）</small></td>" + lr.map(function (r) { return "<td>" + r.servers + (r.svNormal ? " · " + r.svNormal : "") + "</td>"; }).join("") + "</tr>" +
-        "<tr><td>Speed basis<small class=\"zhs\">速度依據</small></td>" + lr.map(function (r) { return "<td>" + (r.m.id === "pro" ? "measured" : "× " + (r.m.id === "h100" ? "1.23" : r.m.id === "h200" ? "1.51" : "1.78") + " est.") + "</td>"; }).join("") + "</tr></tbody></table>" +
+      tb = '<table class="cz-tb cz-tball"><thead><tr><th>Cards per model · requests held per card<small class="zhs">各模型所需卡數・每張卡同時承接請求數</small></th>' + lr.map(function (r) { return '<th style="color:' + VMC[r.m.id] + '">' + SHORT[r.m.id] + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        names.map(function (n, i) { return "<tr><td><b>" + n + "</b></td>" + lr.map(function (r) { var p = r.Lparts[i]; return "<td>" + p.cards + " GPUs · " + p.np + " each<small class=\"zhs\">" + p.cards + " 張・每張 " + p.np + " 請求</small></td>"; }).join("") + "</tr>"; }).join("") +
+        "<tr><td><b>Total GPUs</b><small class=\"zhs\">GPU 總數</small></td>" + lr.map(function (r) { return "<td>" + r.Lcards + " GPUs<small class=\"zhs\">" + r.Lcards + " 張</small></td>"; }).join("") + "</tr>" +
+        "<tr><td><b>Servers</b><small class=\"zhs\">需要台數</small></td>" + lr.map(function (r) { return "<td>Peak " + r.servers + (r.svNormal ? " · normal " + r.svNormal : "") + "<small class=\"zhs\">巔峰 " + r.servers + " 台" + (r.svNormal ? "・一般 " + r.svNormal + " 台" : "") + "</small></td>"; }).join("") + "</tr>" +
+        "<tr><td><b>Speed basis</b><small class=\"zhs\">速度依據</small></td>" + lr.map(function (r) { return "<td>" + (r.m.id === "pro" ? "Measured<small class=\"zhs\">實測</small>" : (r.m.id === "h100" ? "1.23" : r.m.id === "h200" ? "1.51" : "1.78") + "× PRO6000 (est.)<small class=\"zhs\">為 PRO6000 的 " + (r.m.id === "h100" ? "1.23" : r.m.id === "h200" ? "1.51" : "1.78") + " 倍（預估）</small>") + "</td>"; }).join("") + "</tr></tbody></table>" +
         '<p class="cz-fine">GPUs per model = ⌈requests ÷ at once per GPU⌉; at once per GPU = most requests one GPU holds at ≥ ' + TPS + ' tok/s each (PRO6000 test, weighted by the input mix); servers = GPUs ÷ ' + GPU_PER + ', rounded up. H100 / H200 / B300 = PRO6000 value × assumed speed ratio, not measured.<small class="zhs">每模型卡數＝⌈請求 ÷ 每卡同時請求⌉；每卡同時請求＝一張卡在每請求仍 ≥ ' + TPS + ' tok/s 下可承接的請求數（PRO6000 實測，依輸入比例加權）；台數＝GPU ÷ ' + GPU_PER + '，進位。H100／H200／B300＝PRO6000 數值 × 假設速度比，未實測。</small></p>';
     }
     return '<div class="cz-vsols cz-vsols4">' + cards + "</div>" + tb +
       /* David 2026-12-07 「一樣 精簡」: three short lines; the rest behind the ○ */
       '<ul class="cz-vfine cz-vnotes">' +
-      '<li><b class="cz-tag n">Note<small class="zhs">提醒</small></b>This estimate is based on the use case of the current three models: Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B (Q4).<small class="zhs">此估算基於目前三個模型（Gemma 4 26B、Qwen3.6-35B、Qwen3.8-27B，Q4）的使用情境。</small></li>' +
+      '<li><b class="cz-tag n">Note<small class="zhs">提醒</small></b>This estimate is based on the three models chosen in VIS (Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B, Q4). Changing the large model needs the weights and server counts re-adjusted.<small class="zhs">此估算基於 VIS 選擇之三個模型（Gemma 4 26B、Qwen3.6-35B、Qwen3.8-27B，Q4）的使用情境。若更換大模型，將需另行調整比重及台數。</small></li>' +
       '<li><b class="cz-tag w">Warning<small class="zhs">警告</small></b>H100 / H200 / B300: servers and users per server are estimates; NP per GPU (13–20 / 16–24 / 20–30) is an assumption, to be measured at 20 tok/s.' + vdot("e", "Not listed: NVIDIA B200 180 GB HBM3e; Vera Rubin to be added.", "未列：NVIDIA B200 單卡 180 GB HBM3e；Vera Rubin 待補。") + '<small class="zhs">H100／H200／B300：台數與每台人數為預估；每卡 NP（13～20／16～24／20～30）為假設，待以 20 tok/s 實測。</small></li>' +
       '<li><b class="cz-tag n">Note<small class="zhs">提醒</small></b>Range = normal use (' + VIS_NORMAL + '% at once) to peak use (' + VIS_AT_ONCE + '% at once); servers are sized for peak.<small class="zhs">範圍＝一般使用（同時 ' + VIS_NORMAL + '%）到巔峰使用（同時 ' + VIS_AT_ONCE + '%）；台數以巔峰規劃。</small></li></ul>' +
       /* David 2026-12-08: one-line legend for the dots */
@@ -1218,7 +1218,7 @@
     var p1 = part(1, "Use case and shares", "使用情境與佔比",
       "Request input-length distribution, weighted by department mix.",
       "依部門組成加權的請求輸入長度分布。",
-      mix + '<p class="cz-fine">Department mix: BLS industry occupation estimate (U.S.); see 1 Use Case.<small class="zhs">部門組成：美國 BLS 產業職類估計；見 1 使用情境。</small></p>');
+      mix + '<p class="cz-fine">Department mix: Taiwan Ministry of Labor, electronic component manufacturing, 2025 [2]; see 1 Use Case.<small class="zhs">部門組成：勞動部 2025 年電子零組件製造業職類人數 [2]；見 1 使用情境。</small></p>');
     var p2 = part(2, "Total need (Methodology)", "總使用量（Methodology）",
       "", "",
       '<table class="cz-vmini">' + head +
@@ -1325,7 +1325,7 @@
       '<p class="cz-fine cz-v1fine">Shares are an industry reference; edit one, the total stays 100%.<small class="zhs">比例為產業參考，可調整，總和自動 100%。</small> <a href="benchmark-hub.html#tokens">By department</a></p>' +
       /* David 2026-12-08 「這三小」: say what the button does; BLS only in the hover note */
       '<div class="cz-vmixbar"><button type="button" class="cz-casebtn cz-vreset" id="czVmixReset">Reset shares<small class="zhs">還原預設比例</small></button>' +
-      '<p>Back to the default department mix' + vdot("e", "The default shares currently come from the U.S. BLS reference [1]; the Ministry of Labor data [2] has not been recalculated yet.", "預設比例目前來自美國 BLS 參考，勞動部資料尚未重算。") + '<small class="zhs">回到頁面預設的部門比例</small></p></div>' +
+      '<p>Back to the default department mix' + vdot("e", "The default shares come from the Taiwan Ministry of Labor data [2] (electronic component manufacturing, July 2025).", "預設比例來自勞動部資料 [2]（電子零組件製造業，2025 年 7 月）。") + '<small class="zhs">回到頁面預設的部門比例</small></p></div>' +
       '<div class="wq-cap cz-vcap" tabindex="0">' + tbl(['Department<small class="zhs">部門</small>', 'Share<small class="zhs">比例</small>', 'Use case<small class="zhs">使用情境</small>' + vcite([3, 4, 5]), 'Input<small class="zhs">輸入</small>'], deptRows) +
         (deptRows.length > 5 ? '<p class="wq-more">5 of ' + deptRows.length + ' · More<small class="zhs">更多</small></p>' : "") + "</div>" +
       '<p class="cz-vsum">' + res.groups.map(function (g) { return "<b>" + g.input + "K</b> " + f1(g.count, 2) + "%"; }).join(" · ") + ' · weighted ≈ ' + f1(avg, 2) + 'K<small class="zhs">加權平均只作摘要；記憶體依各輸入長度分別計算</small>' +
@@ -1374,7 +1374,7 @@
        links already numbered are not repeated, links not cited go under Other sources, items without literature under Assumptions */
     var VX = {
       s1: { other: [["Ministry of Labor survey notes", "勞動部調查說明", "https://www.mol.gov.tw/1607/1632/1633/90814/post"]],
-        asm: [["Department shares still come from the U.S. reference [1]; the Ministry of Labor data [2] has not been recalculated yet. Its finest level is electronic component manufacturing (26), not semiconductor manufacturing (261) alone; the department mapping is ours.", "部門比例目前仍來自美國參考 [1]，勞動部資料 [2] 尚未重算；其最細行業為電子零組件製造業（26），非單獨半導體製造業（261）；部門對應為本頁建議映射。"],
+        asm: [["Department shares are recalculated from the Ministry of Labor data [2], 2025 (July-end employees, electronic component manufacturing, industry code 26). Its finest level is not semiconductor manufacturing (261) alone; the mapping from occupations to departments is ours. The U.S. BLS data [1] is kept as a reference only.", "部門比例已用勞動部 2025 年資料 [2] 重算（7 月底受僱員工人數，電子零組件製造業，行業代碼 26）；其最細行業並非單獨的半導體製造業（261）；職類對應部門為本頁建議映射。美國 BLS [1] 僅作參考。"],
           ["The WDA survey [3] helps design the use cases only; it is not an AI usage rate or an at-once ratio.", "勞動力發展署調查 [3] 只輔助設計使用情境，不是員工 AI 使用率或同時使用比例。"],
           ["Usage shares and " + VIS_AT_ONCE + "% at once: assumption, to be confirmed by the customer.", "使用比例與同時 " + VIS_AT_ONCE + "%：假設，待客戶確認。"],
           ["Taiwan company data: to be added.", "台灣公司資料：待補。"],
