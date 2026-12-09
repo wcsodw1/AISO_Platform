@@ -976,6 +976,44 @@
   function vPriceTotal(r) { var p = VPRICE[r.m.id]; if (!p) return null; var t = p.usd.map(function (x) { return x * r.servers; });
     var f = r.servers + " × " + vUsdK(p.usd) + " = " + vUsdK(t) + " × " + VPRICE_FX + " ≈ " + vNtd(t);
     return { usd: t, en: f + " (servers × reference price, an estimate)", zh: "台數 × 單台參考價，估算" }; }
+  /* David 2026-12-09 「每卡用哪個 model、測試出來的速度」: servers come from the MEASURED single-GPU ladder (PRO6000, llama.cpp Q4_K_M, 12/08),
+     per model: NP one GPU holds at >= 20 tok/s per request at the input length -> GPUs per model = its requests / that NP -> servers = GPUs / 8.
+     Other machines: the same measured NP x an assumed speed ratio vs PRO6000 (estimate, not measured). */
+  var LADDER = null, LKEY = { "gemma4-26b": "gemma26", "qwen36-35b": "qwen36", "qwen38-27b": "qwen38" };
+  var LRATIO = { pro: 1, h100: 1.23, h200: 1.23 * 1.23, b300: 1.23 * 1.45 };
+  try { fetch("data/benchmark-pro6000/customize-ladder-20261208.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) { LADDER = j; render(); } }).catch(function () {}); } catch (e) {}
+  function ladderNP(modelId, inputK) {
+    var key = LKEY[modelId]; if (!LADDER || !key) return null;
+    var all = ((LADDER.kv_types || [])[0] || {}).rows || [], ins = {};
+    all.forEach(function (r) { if (r.model === key && r.status === "PASS" && r.normalized_tps) ins[r.input] = 1; });
+    var lens = Object.keys(ins).map(Number).sort(function (a, b) { return a - b; }); if (!lens.length) return null;
+    var want = inputK * 1024, use = lens.filter(function (l) { return l >= want; })[0] || lens[lens.length - 1];   /* next longer tested input (the safe side); beyond the longest tested, the longest */
+    var pts = all.filter(function (r) { return r.model === key && r.input === use && r.status === "PASS" && r.normalized_tps; }).sort(function (a, b) { return a.np - b.np; });
+    if (pts[0].normalized_tps < 20) return { np: Math.max(1, Math.floor(pts[0].aggregate_tps / 20)), input: use, tps: pts[0].normalized_tps, at: pts[0].np, low: true };
+    for (var i = 0; i < pts.length; i++) {
+      var next = pts[i + 1];
+      if (!next || next.normalized_tps < 20) {
+        var np = next ? pts[i].np + (pts[i].normalized_tps - 20) / (pts[i].normalized_tps - next.normalized_tps) * (next.np - pts[i].np) : pts[i].np;
+        return { np: Math.max(1, Math.floor(np)), input: use, tps: pts[i].normalized_tps, at: pts[i].np };
+      }
+    }
+    return null;
+  }
+  function ladderRow(r, res, people) {
+    var np = Math.ceil(people * VIS_AT_ONCE / 100), n = res.models.length, ratio = LRATIO[r.m.id] || 1, parts = [], cards = 0, cardsF = 0, nps = [];
+    for (var i = 0; i < res.models.length; i++) {
+      var mod = res.models[i], share = np / n, f = 0, ok = true, info = null;
+      res.groups.forEach(function (g) {
+        var L = ladderNP(mod.id, g.input); if (!L) { ok = false; return; }
+        if (!info || g.count > info.cnt) info = Object.assign({ cnt: g.count }, L); var per = Math.max(1, Math.floor(L.np * ratio)); f += share * (g.count / 100) / per;
+      });
+      if (!ok) return null;
+      var c = Math.max(1, Math.ceil(f - 1e-9)); cards += c; cardsF += f; nps.push(Math.max(1, Math.floor(info.np * ratio)));
+      parts.push({ name: mod.name, cards: c, np: nps[i], tps: info.tps, at: info.at, input: info.input, low: info.low });
+    }
+    var servers = Math.max(1, Math.ceil(cards / GPU_PER));
+    return { servers: servers, cards: cards, users: Math.floor(people * GPU_PER / Math.max(cardsF, 1e-9)), parts: parts, nps: nps, ratio: ratio };
+  }
   /* ONE calculation for section 3 and Summary card 3 */
   function visMachineRows(res, people) {
     var need = res.totals[1]; if (!need) return [];
@@ -1013,6 +1051,18 @@
       r.svLo = r.exSvLo || Math.max(1, Math.ceil(people / hi)); r.svHi = r.exSvHi || Math.max(r.svLo, Math.ceil(people / lo));
       /* David 2026-12-09 「更新評估」 + RD check: H100/H200/B300 are memory-only (not tested), so they get ONE memory cap per server, never a speed range, and are not comparable with PRO6000's speed-based range */
       if (r.basis === "memory") { r.memCap = true; r.perHi = Math.floor(hi / 50) * 50; r.perLo = r.perHi; r.svLo = r.svHi = r.servers; } });
+    /* measured-ladder override (per model, per card) */
+    if (LADDER) rows.forEach(function (r) {
+      var L = ladderRow(r, res, people); if (!L) return;
+      r.memCap = false; r.basis = r.m.id === "pro" ? "speed" : "trial"; r.servers = r.svLo = r.svHi = L.servers; r.perLo = r.perHi = L.users; r.level = visLevel(L.servers);
+      r.cardsEn = L.parts.map(function (p) { return p.name + " " + p.cards + " × NP " + p.np; }).join(" · ");
+      r.npLo = Math.min.apply(null, L.nps); r.npBase = r.npLo; r.npHi = Math.max.apply(null, L.nps);
+      r.assumpEn = r.m.id === "pro" ? "" : "NP per GPU = measured PRO6000 NP × " + L.ratio.toFixed(2) + " (assumed speed ratio, not measured on this machine).";
+      r.assumpZh = r.m.id === "pro" ? "" : "每卡 NP＝PRO6000 實測 NP × " + L.ratio.toFixed(2) + "（速度比為假設，此機型未實測）。";
+      var detail = L.parts.map(function (p) { return p.name + ": " + p.cards + " GPUs × NP " + p.np + " (" + (p.low ? "below 20 tok/s already at NP " + p.at + ": " + p.tps.toFixed(1) + " tok/s, so total ÷ 20" : p.tps.toFixed(1) + " tok/s per request at NP " + p.at) + ", " + (p.input / 1024) + "K, PRO6000 measured)"; }).join("; ");
+      r.howEn = detail + " → " + L.cards + " GPUs ÷ " + GPU_PER + " = " + L.servers + " servers";
+      r.howZh = L.parts.map(function (p) { return p.name + "：" + p.cards + " 張 × 每卡 NP " + p.np + "（" + (p.low ? "NP " + p.at + " 已低於 20 tok/s（" + p.tps.toFixed(1) + "），改以總吞吐 ÷ 20" : "NP " + p.at + " 時每請求 " + p.tps.toFixed(1) + " tok/s") + "，" + (p.input / 1024) + "K，PRO6000 實測）"; }).join("；") + " → " + L.cards + " 張 ÷ " + GPU_PER + " = " + L.servers + " 台";
+    });
     return rows;
   }
   function visStep3M(res, people) {
@@ -1037,7 +1087,8 @@
         "</header>" + "" +
         '<figure class="cz-vmimg"><img src="' + m.img + '" alt="' + m.en + '" loading="lazy"' + (m.imgScale ? ' style="transform:scale(' + m.imgScale + ')"' : "") + "></figure>" +
         '<p class="cz-vbig">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + (r.svHi > 1 ? " servers" : " server") + '<small class="zhs">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + " 台</small></p>" +
-        '<p class="cz-vbig">' + (r.memCap ? "≤ " + fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " users / server" + vdot("e", r.memCap ? "Memory capacity cap, not a servable count: no speed test, weights and engine overhead not deducted. " + r.howEn : r.basis === "trial" ? "Scenario estimate: " + r.assumpEn + " Not measured on AISO (Q4, llama.cpp, mixed input); to be tested at 20 tok/s. " + r.howEn : "Conservative to tight: NP " + PLAN.cLo + " to " + PLAN.cHi + " per GPU. " + r.howEn, r.memCap ? "記憶體容量上限，不是可服務人數：未做速度測試，權重與引擎開銷未扣除。" + r.howZh : r.basis === "trial" ? "情境估算：" + r.assumpZh + "未在 AISO（Q4、llama.cpp、混合輸入）實測；待以 20 tok/s 驗證。" + r.howZh : "保守到緊繃：每卡 NP " + PLAN.cLo + "～" + PLAN.cHi + "。" + r.howZh) + '<small class="zhs">' + (r.memCap ? "每台記憶體上限 ≤ " + fmt(r.perHi) + " 人（未實測）" : "每台約 " + fmt(r.perLo) + "–" + fmt(r.perHi) + " 人" + (r.basis === "trial" ? "（試算）" : "")) + "</small></p>" +
+        (r.cardsEn ? '<p class="cz-fine">' + r.cardsEn + "</p>" : "") +
+        '<p class="cz-vbig">' + (r.memCap ? "≤ " + fmt(r.perHi) : r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " users / server" + vdot("e", r.memCap ? "Memory capacity cap, not a servable count: no speed test, weights and engine overhead not deducted. " + r.howEn : r.basis === "trial" ? "Scenario estimate: " + r.assumpEn + " Not measured on AISO (Q4, llama.cpp, mixed input); to be tested at 20 tok/s. " + r.howEn : "Conservative to tight: NP " + PLAN.cLo + " to " + PLAN.cHi + " per GPU. " + r.howEn, r.memCap ? "記憶體容量上限，不是可服務人數：未做速度測試，權重與引擎開銷未扣除。" + r.howZh : r.basis === "trial" ? "情境估算：" + r.assumpZh + "未在 AISO（Q4、llama.cpp、混合輸入）實測；待以 20 tok/s 驗證。" + r.howZh : "保守到緊繃：每卡 NP " + PLAN.cLo + "～" + PLAN.cHi + "。" + r.howZh) + '<small class="zhs">' + (r.memCap ? "每台記憶體上限 ≤ " + fmt(r.perHi) + " 人（未實測）" : "每台約 " + (r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " 人" + (r.basis === "trial" ? "（試算）" : "")) + "</small></p>" +
         /* David 2026-12-09 「拿掉」: no price on the cards */
         "</article>";
     }).join("");
@@ -1063,7 +1114,7 @@
   function visSumHw(rs, phase) {
     var fmt = function (x) { return x.toLocaleString("en-US"); }, SHORT = { pro: "PRO6000", h100: "H100", h200: "H200", b300: "B300" };
     var all = rs.map(function (r) { return visMachineRows(r, phase.people); });
-    var cell = function (r) { return r && !r.skip ? '<span class="cz-vlc' + (r.pick ? " pick" : "") + '" title="' + r.howEn + " / " + r.howZh + '">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + "台 · 每台 " + (r.memCap ? "≤ " + fmt(r.perHi) + " 人（記憶體上限）" : fmt(r.perLo) + "–" + fmt(r.perHi) + " 人" + (r.basis === "trial" ? "（試算）" : "")) + "" + "</span>" : "—"; };
+    var cell = function (r) { return r && !r.skip ? '<span class="cz-vlc' + (r.pick ? " pick" : "") + '" title="' + r.howEn + " / " + r.howZh + '">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + "台 · 每台 " + (r.memCap ? "≤ " + fmt(r.perHi) + " 人（記憶體上限）" : (r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " 人" + (r.basis === "trial" ? "（試算）" : "")) + "" + "</span>" : "—"; };
     var rows = VIS_MACHINES.map(function (m, i) {
       if (all.every(function (list) { return !list[i] || list[i].skip; })) return "";
       var r0 = all[0][i] || {};
