@@ -239,3 +239,12 @@ body[data-rw-step="aid"] .mw{align-items:start}
 body[data-rw-step="aid"] .mw-stage{position:sticky;top:96px}
 @media(max-width:900px){body[data-rw-step="aid"] .mw-stage{position:static}}
 .rw-aidlog{margin:0;padding:12px 14px;max-height:320px;overflow:auto;white-space:pre;font-size:16px;line-height:1.5;background:rgba(0,0,0,.28);border-radius:10px;color:var(--ivory,#f4efe4)}
+
+/* aiDAPTIV zone folded by default (David 2026-12-09) */
+.rw-aidd{margin-top:34px}
+.rw-aidd>summary{list-style:none;cursor:pointer;margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.rw-aidd>summary::-webkit-details-marker{display:none}
+.rw-aidd>summary::before{content:"\25B8";color:var(--gold,#c8b875);font-size:18px}
+.rw-aidd[open]>summary::before{content:"\25BE"}
+.rw-aidd .rw-aidn{font-size:16px;font-weight:500;color:var(--muted,#9aa0a8);margin-left:auto}
+.rw-aidd[open] .rw-aidn{display:none}

@@ -125,18 +125,20 @@
       if (sig !== AID.sig) { AID.sig = sig; AID.d = d; render(); } aidFeed();
     }).catch(() => {});
   }
+  document.addEventListener("toggle", e => { if (e.target && e.target.classList && e.target.classList.contains("rw-aidd")) AID.open = e.target.open; }, true);
   function aidHtml() {
     if (machineId() !== "pro6000" || S()[st.step][0] !== "run") return "";
     if (!AID.on) { AID.on = true; aidLoad(); setInterval(aidLoad, 5000); }
     const p = (AID.d && AID.d.progress) || null, w = p ? p.without : { done: 0, total: 27 }, a = p ? p.with : { done: 0, total: 27 };
     const row = (n, en, zh, note, cls) => `<li><button type="button" class="rw-kind ${cls}${AID.sel === n ? " sel" : ""}" data-act="aid" data-aid="${n}"><span class="rw-kn">${n}</span><b>${en}<small class="zhs">${zh}</small></b><em>${note}</em></button></li>`;
     const st3 = x => x.done >= x.total && x.total ? "PASS" : x.done ? `${x.done}/${x.total}` : bi("Queued", "排隊中");
-    return `<p class="rw-aidh">aiDAPTIV 3.05<small class="zhs">GPT-OSS-20B · ${bi("own zone", "獨立測試區")}</small></p><ol class="rw-kinds rw-aid">`
+    const sumLine = bi("Not used day to day · click to open", "平常不用 · 點開查看");      // David 2026-12-09: 「這邊收起來平常沒在用的」: the aiDAPTIV zone is folded until someone opens it
+    return `<details class="rw-aidd"${AID.open || AID.sel ? " open" : ""}><summary class="rw-aidh">aiDAPTIV 3.05<small class="zhs">GPT-OSS-20B · ${bi("own zone", "獨立測試區")}</small><span class="rw-aidn">${sumLine}</span></summary><ol class="rw-kinds rw-aid">`
       + row("A1", "Preflight", "預檢", p ? "PASS" : "—", p ? "ok" : "")
       + row("A2", "Smoke Test", "冒煙測試", w.done ? "PASS" : "—", w.done ? "ok" : "")
       + row("A3", "Standard", "標準測試", st3(w), w.done >= w.total && w.total ? "ok" : w.done ? "run" : "")
       + row("A4", "aiDAPTIV", "啟用 aiDAPTIV", st3(a), a.done >= a.total && a.total ? "ok" : a.done ? "run" : "")
-      + `</ol>`;
+      + `</ol></details>`;
   }
   // the ONE Run log (bottom of the page) follows the selected zone: llama.cpp lines normally, the aiDAPTIV 3.05 run while an aiDAPTIV step (A1-A4) is selected
   const AIDLOG = { shown: false, lines: "" };
@@ -457,13 +459,9 @@
     window.__rwBusy = !!s.busy;
     const ts = document.getElementById("termState"); if (ts) ts.textContent = AIDLOG.shown ? (AID.d && AID.d.live ? "running" : "done") : s.busy ? "running" : (EXEC.watch ? "done" : "idle");
     if (s.busy && !EXEC.watch) EXEC.watch = true;
-    if (!EXEC.watch) {      // page opened after a run: show the last run once, in the Terminal
+    if (!EXEC.watch) {      // page opened after a run: nothing is replayed, the Run log waits for the next run
       const pr = progressOf(s), ids = Object.keys(pr);
-      if (!EXEC.lastShown && typeof tlog === "function" && s.log && s.log !== "none" && ids.length) {
-        EXEC.lastShown = true;
-        tlog((s.kind === "standard" ? "Last standard test 上一次標準測試 · " : "Last smoke test 上一次冒煙測試 · ") + ids.filter(k => pr[k].state === "pass").length + "/" + ids.length + " PASS");
-        tidyAll(s.tail).forEach(k => tlog(k, /FAIL|Traceback|Error/.test(k) ? "err" : undefined));
-      }
+      /* David 2026-12-09: the Run log is real time only. An old run (for example 12/02's gemma31) is never replayed when the page opens; the last results stay in the result views. */
       return;
     }
     const slot = $("rwTermSlot"), lg = $("termPanel") || TERMEL.termPanel; if (slot && lg && lg.parentNode !== slot) { slot.appendChild(lg); lg.hidden = false; }      // self-heal: the Run log must sit in its slot while the run goes
