@@ -1116,7 +1116,7 @@
       '<ul class="cz-vfine cz-vnotes">' +
       '<li><b class="cz-tag n">Note<small class="zhs">提醒</small></b>This estimate is based on the use case of the current three models: Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B (Q4).<small class="zhs">此估算基於目前三個模型（Gemma 4 26B、Qwen3.6-35B、Qwen3.8-27B，Q4）的使用情境。</small></li>' +
       '<li><b class="cz-tag w">Warning<small class="zhs">警告</small></b>H100 / H200 / B300: servers and users per server are estimates; NP per GPU (13–20 / 16–24 / 20–30) is an assumption, to be measured at 20 tok/s.' + vdot("e", "Not listed: NVIDIA B200 180 GB HBM3e; Vera Rubin to be added.", "未列：NVIDIA B200 單卡 180 GB HBM3e；Vera Rubin 待補。") + '<small class="zhs">H100／H200／B300：台數與每台人數為預估；每卡 NP（13～20／16～24／20～30）為假設，待以 20 tok/s 實測。</small></li>' +
-      '<li><b class="cz-tag n">Note<small class="zhs">提醒</small></b>Range = conservative (NP ' + PLAN.cLo + ' per GPU) to tight (NP ' + PLAN.cHi + ' per GPU).<small class="zhs">範圍＝保守（每卡 NP ' + PLAN.cLo + '）到緊繃（每卡 NP ' + PLAN.cHi + '）。</small></li></ul>' +
+      '<li><b class="cz-tag n">Note<small class="zhs">提醒</small></b>Range = normal use (' + VIS_NORMAL + '% at once) to peak use (' + VIS_AT_ONCE + '% at once); servers are sized for peak.<small class="zhs">範圍＝一般使用（同時 ' + VIS_NORMAL + '%）到巔峰使用（同時 ' + VIS_AT_ONCE + '%）；台數以巔峰規劃。</small></li></ul>' +
       /* David 2026-12-08: one-line legend for the dots */
       '<p class="cz-vleg"><span class="cz-nw"><span class="cz-dot k" aria-hidden="true"></span>Platform data<small class="zhs">依本平台數據</small></span>' +
       '<span class="cz-nw"><span class="cz-dot e" aria-hidden="true"></span>Assumption or estimate<small class="zhs">假設或估算</small></span>' +
