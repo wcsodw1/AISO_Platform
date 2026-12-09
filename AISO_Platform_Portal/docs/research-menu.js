@@ -55,7 +55,10 @@
   function item(x){return '<a role="menuitem" class="st-'+x.st+'" style="--st:'+STATE[x.st][1]+'" href="'+esc(x.href||"research.html")+'">'+esc(x.task)+'<small>'+esc(label(x))+'</small></a>'}
   function grp(en,zh,list){list=list.slice().sort(function(a,b){return ORDER[a.st]-ORDER[b.st]});return '<div class="nd-g" tabindex="0" role="menuitem" aria-haspopup="true"><span class="nd-gt">'+en+'<small>'+zh+'</small></span><span class="nd-n">'+list.length+'</span><span class="nd-arrow" aria-hidden="true"></span><div class="nd-fly" role="menu">'+(list.length?list.map(item).join(""):'<p class="nd-none">None right now · 目前沒有</p>')+'</div></div>'}
   var named=CATS.filter(function(c){return c[2]}).map(function(c){return c[2]});
+  /* David 2026-12-09 「推論還是不能按」: the category title itself is a link (desktop); hover still opens the list, a click on the title opens the Research page at that category */
+  var CATID=["inference","memory","deployment","others"];
   dd.innerHTML=all+CATS.map(function(c){return grp(c[0],c[1],rows.filter(function(x){return c[2]?x.cat===c[2]:named.indexOf(x.cat)<0}))}).join("");
+  dd.querySelectorAll(".nd-g").forEach(function(g,i){g.style.cursor="pointer";g.addEventListener("click",function(e){if(matchMedia("(max-width:700px)").matches||e.target.closest(".nd-fly"))return;location.href="research.html#cat-"+CATID[i]})});
   /* open to the right; flip to the left when there is no room */
   dd.querySelectorAll(".nd-g").forEach(function(g){var f=g.querySelector(".nd-fly"),chk=function(){g.classList.remove("flip");f.style.top=f.style.maxHeight="";if(matchMedia("(max-width:700px)").matches)return;var r=g.getBoundingClientRect();if(r.right+f.offsetWidth>innerWidth-8)g.classList.add("flip");
    /* keep the whole list on screen: slide it up, and scroll inside when it is longer than the window */
