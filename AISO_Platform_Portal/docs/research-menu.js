@@ -53,12 +53,16 @@
   var ORDER={run:0,pend:1,stage:2,queue:3,done:4,todo:5};
   function label(x){if(x.st!=="stage")return STATE[x.st][0];var i=x.stages.findIndex(function(s){return s!=="done"});if(i<0)i=3;return "Stage "+(i+1)+"/4 "+STG[i]}
   function item(x){return '<a role="menuitem" class="st-'+x.st+'" style="--st:'+STATE[x.st][1]+'" href="'+esc(x.href||"research.html")+'">'+esc(x.task)+'<small>'+esc(label(x))+'</small></a>'}
-  function grp(en,zh,list){list=list.slice().sort(function(a,b){return ORDER[a.st]-ORDER[b.st]});return '<div class="nd-g" tabindex="0" role="menuitem" aria-haspopup="true"><span class="nd-gt">'+en+'<small>'+zh+'</small></span><span class="nd-n">'+list.length+'</span><span class="nd-arrow" aria-hidden="true"></span><div class="nd-fly" role="menu">'+(list.length?list.map(item).join(""):'<p class="nd-none">None right now · 目前沒有</p>')+'</div></div>'}
+  function grp(en,zh,list,href){list=list.slice().sort(function(a,b){return ORDER[a.st]-ORDER[b.st]});return '<div class="nd-g" data-href="'+href+'" tabindex="0" role="menuitem" aria-haspopup="true"><span class="nd-gt">'+en+'<small>'+zh+'</small></span><span class="nd-n">'+list.length+'</span><span class="nd-arrow" aria-hidden="true"></span><div class="nd-fly" role="menu">'+(list.length?list.map(item).join(""):'<p class="nd-none">None right now · 目前沒有</p>')+'</div></div>'}
   var named=CATS.filter(function(c){return c[2]}).map(function(c){return c[2]});
   /* David 2026-12-09 「推論還是不能按」: the category title itself is a link (desktop); hover still opens the list, a click on the title opens the Research page at that category */
   var CATID=["inference","memory","deployment","others"];
-  dd.innerHTML=all+CATS.map(function(c){return grp(c[0],c[1],rows.filter(function(x){return c[2]?x.cat===c[2]:named.indexOf(x.cat)<0}))}).join("");
-  dd.querySelectorAll(".nd-g").forEach(function(g,i){g.style.cursor="pointer";g.addEventListener("click",function(e){if(matchMedia("(max-width:700px)").matches||e.target.closest(".nd-fly"))return;location.href=i?"research-"+CATID[i]+".html":"research.html#cat-inference"})});
+  /* David 2026-12-09 「先改兩類 1.Status 2.Category」: the menu has two kinds of grouping, by status and by category */
+  var SH=function(en,zh){return '<p class="nd-sec" style="margin:10px 14px 2px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#c8b875">'+en+' <small style="text-transform:none;letter-spacing:0;color:#98a0ad">'+zh+'</small></p>'};
+  var SLAB={run:["In progress","進行中"],pend:["Pending","待你決定"],stage:["Next stage","待下一階段"],queue:["To start","待啟動"],done:["Done","完成"],todo:["Not started","未開始"]};
+  var stGroups=["run","pend","stage","queue","done","todo"].map(function(k){var l=rows.filter(function(x){return x.st===k});return l.length?grp(SLAB[k][0],SLAB[k][1],l,"research.html#zone-"+k):""}).join("");
+  dd.innerHTML=all+SH("Status","狀態")+stGroups+SH("Category","類別")+CATS.map(function(c,i){return grp(c[0],c[1],rows.filter(function(x){return c[2]?x.cat===c[2]:named.indexOf(x.cat)<0}),i?"research-"+CATID[i]+".html":"research.html#cat-inference")}).join("");
+  dd.querySelectorAll(".nd-g").forEach(function(g,i){g.style.cursor="pointer";g.addEventListener("click",function(e){if(matchMedia("(max-width:700px)").matches||e.target.closest(".nd-fly"))return;location.href=g.dataset.href})});
   /* open to the right; flip to the left when there is no room */
   dd.querySelectorAll(".nd-g").forEach(function(g){var f=g.querySelector(".nd-fly"),chk=function(){g.classList.remove("flip");f.style.top=f.style.maxHeight="";if(matchMedia("(max-width:700px)").matches)return;var r=g.getBoundingClientRect();if(r.right+f.offsetWidth>innerWidth-8)g.classList.add("flip");
    /* keep the whole list on screen: slide it up, and scroll inside when it is longer than the window */

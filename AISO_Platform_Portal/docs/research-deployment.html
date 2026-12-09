@@ -142,12 +142,12 @@
     return x.href?'<a class="gl-r" href="'+esc(x.href)+'">'+body+'</a>':'<div class="gl-r">'+body+'</div>'}).join("")+'</div></section>';
   mine=mine.filter(function(x){return goal.indexOf(x)<0});
   document.getElementById("rdAll").innerHTML=(d.status_as_of?'<p class="rd-legend">Status as of '+esc(d.status_as_of)+'<small class="zhs">狀態更新時間・由人工更新，不是自動即時</small></p>':'')+goalHtml+ZONES.map(function(z){var list=mine.filter(function(x){return zoneOf(x)===z[0]});
-   return '<section class="rd-zone z-'+z[0]+'"><h2 class="rd-zh">'+z[1]+'<small class="zhs">'+z[2]+'</small><span class="rd-n">'+list.length+'</span></h2>'+(list.length?list.map(function(x){return zrow(x,z)}).join(""):'<p class="rd-none">None<small class="zhs">目前沒有</small></p>')+'</section>'}).join("")
+   return '<section class="rd-zone z-'+z[0]+'" id="zone-'+z[0]+'"><h2 class="rd-zh">'+z[1]+'<small class="zhs">'+z[2]+'</small><span class="rd-n">'+list.length+'</span></h2>'+(list.length?list.map(function(x){return zrow(x,z)}).join(""):'<p class="rd-none">None<small class="zhs">目前沒有</small></p>')+'</section>'}).join("")
  }).catch(function(){document.getElementById("rdAll").innerHTML='<div class="sp-model soon"><span class="sp-name">Could not load the list</span></div>'});
 })();
 </script>
 <script src="debug-notes.js?v=3"></script>
-<script src="research-menu.js?v=13" defer></script>
+<script src="research-menu.js?v=14" defer></script>
 <script src="ui-min-type.js?v=2" defer></script>
 <script src="update-check.js?v=2" defer></script>
 </body>
