@@ -1195,7 +1195,7 @@
     var mix = rs[0].groups.map(function (g) { return "<b>" + g.input + "K</b> " + f1(g.count, 2) + "%"; }).join(" · ");
     var pair = function (en, zh, f, dot) { return "<tr><th>" + en + '<small class="zhs">' + zh + "</small></th>" + rs.map(function (r) { return "<td>" + f(r) + dot + "</td>"; }).join("") + "</tr>"; };
     var rsN = [phase].map(function (ph) { var keep = VIS_AT_ONCE; VIS_AT_ONCE = VIS_NORMAL; try { return visCalc(rows, ph); } finally { VIS_AT_ONCE = keep; } });
-    var head = '<tr><th>Phase ' + phase.n + " · " + phase.people.toLocaleString("en-US") + '<small class="zhs">人</small></th><th>Normal use ' + VIS_NORMAL + '%<small class="zhs">一般使用</small></th><th>Peak use ' + VIS_AT_ONCE + '%<small class="zhs">巔峰使用</small></th></tr>';
+    var head = '<tr><th>Phase ' + phase.n + " · " + phase.people.toLocaleString("en-US") + '<small class="zhs">人</small></th><th>Normal use ' + VIS_NORMAL + '%<small class="zhs">一般使用 ' + VIS_NORMAL + '%</small></th><th>Peak use ' + VIS_AT_ONCE + '%<small class="zhs">巔峰使用 ' + VIS_AT_ONCE + '%</small></th></tr>';
     var two = function (en, zh, f, dot) { return "<tr><th>" + en + '<small class="zhs">' + zh + "</small></th><td>" + f(rsN[0]) + "</td><td>" + f(rs[0]) + dot + "</td></tr>"; };
     var part = function (n, en, zh, sayEn, sayZh, body) { return '<div class="cz-vpart" role="link" tabindex="0" data-go="plan-s' + n + '" aria-label="' + en + ' – go to section ' + n + '"><p class="cz-vpn"><i>' + n + "</i><span>" + en + '<small class="zhs">' + zh + "</small></span></p>" + (sayEn ? '<p class="cz-vsay">' + sayEn + '<small class="zhs">' + sayZh + "</small></p>" : "") + body + "</div>"; };
     var p1 = part(1, "Use case and shares", "使用情境與佔比",
@@ -1203,12 +1203,10 @@
       "各部門的提問長度不同，合起來就是下面的比例。",
       '<p class="cz-vsmix">' + mix + EM("Industry reference (BLS, U.S.); sources in 1 Use Case", "產業參考（美國 BLS）；來源見 1 使用情境") + "</p>");
     var p2 = part(2, "Total need (Methodology)", "總使用量（Methodology）",
-      "Two cases: " + VIS_NORMAL + "% of people asking at once in normal use, " + VIS_AT_ONCE + "% at peak. Machines are sized for the peak.",
-      "兩種情況：一般使用同時 " + VIS_NORMAL + "% 的人在問，巔峰使用同時 " + VIS_AT_ONCE + "%。機器以巔峰規劃。",
+      '<ul class="cz-vfine"><li>Normal use ' + VIS_NORMAL + '%: people asking at once<small class="zhs">一般使用 ' + VIS_NORMAL + '%：同時在問的人</small></li><li>Peak use ' + VIS_AT_ONCE + '%: people asking at once; machines are sized for this<small class="zhs">巔峰使用 ' + VIS_AT_ONCE + '%：同時在問的人；機器以此規劃</small></li></ul>', "",
       '<table class="cz-vmini">' + head +
         two("Concurrent requests", "同時請求", function (r) { return r.np.toLocaleString("en-US"); }, EM("", "")) +
         two("Total Memory Budget", "總記憶體預算", function (r) { return f1(r.budget, 0) + " GB"; }, EM("", "")) + "</table>" +
-        '<p class="cz-fine">' + VIS_NORMAL + "% and " + VIS_AT_ONCE + '% are planning values. ' + VIS_AT_ONCE + '% appears in the NVIDIA guide; ' + VIS_NORMAL + '% sits between its 10% and 16% cases; no source calls it "normal use".<small class="zhs">' + VIS_NORMAL + "% 與 " + VIS_AT_ONCE + '% 是規劃參考值。' + VIS_AT_ONCE + '% 見於 NVIDIA 指南；' + VIS_NORMAL + '% 介於其 10% 與 16% 情境之間；沒有來源把它稱為「一般使用」。</small></p>' +
         '<ul class="cz-vfine">' +
         '<li><a href="https://docs.nvidia.com/reference-architectures/enterprise-rag-retrieval-scaling-and-sizing-guide/rag-sizing-guidelines" target="_blank" rel="noopener">NVIDIA RAG Sizing Guidelines</a><small class="zhs">NVIDIA RAG 規劃指南：基準範例尖峰 10%，情境含 30%</small></li>' +
         '<li><a href="https://support.ptc.com/help/codebeamer_ai/en/codebeamer/install_guide/ig_chd_infra_sizing_guide.html" target="_blank" rel="noopener">PTC Codebeamer sizing guide</a><small class="zhs">PTC Codebeamer 規劃指南：尖峰與平均比典型 2～3 倍</small></li>' +
