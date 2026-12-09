@@ -979,6 +979,7 @@
   /* David 2026-12-09 「每卡用哪個 model、測試出來的速度」: servers come from the MEASURED single-GPU ladder (PRO6000, llama.cpp Q4_K_M, 12/08),
      per model: NP one GPU holds at >= 20 tok/s per request at the input length -> GPUs per model = its requests / that NP -> servers = GPUs / 8.
      Other machines: the same measured NP x an assumed speed ratio vs PRO6000 (estimate, not measured). */
+  var VMC = { pro: "#d9cb8f", h100: "#4fd1b0", h200: "#8ab4ff", b300: "#e59ac0" };   /* David 2026-12-09: one colour per machine */
   var LADDER = null, LKEY = { "gemma4-26b": "gemma26", "qwen36-35b": "qwen36", "qwen38-27b": "qwen38" };
   var LRATIO = { pro: 1, h100: 1.23, h200: 1.23 * 1.23, b300: 1.23 * 1.45 };
   try { fetch("data/benchmark-pro6000/customize-ladder-20261208.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) { LADDER = j; render(); } }).catch(function () {}); } catch (e) {}
@@ -1058,10 +1059,10 @@
       r.memCap = false; r.basis = r.m.id === "pro" ? "speed" : "trial"; r.servers = r.svLo = r.svHi = L.servers; r.perLo = r.perHi = Math.max(50, Math.round(L.users / 50) * 50); r.npSrv = Math.round(r.perHi * VIS_AT_ONCE / 100);   /* David 2026-12-09: whole number ending in 0, steps of 50 (206 -> 200, 144 -> 150) */ r.level = visLevel(L.servers);
       r.cardsEn = L.parts.map(function (p) { return p.name + " " + p.cards + " × NP " + p.np; }).join(" · ");
       /* hover table: which model on which GPUs, measured speed, NP per GPU, and the arithmetic */
-      r.splitHtml = '<table class="cz-tb"><thead><tr><th>Model<small class="zhs">模型</small></th><th>Requests<small class="zhs">請求</small></th><th>NP / GPU<small class="zhs">每卡</small></th><th>GPUs<small class="zhs">張</small></th><th>Measured<small class="zhs">實測</small></th></tr></thead><tbody>' +
+      r.splitHtml = '<table class="cz-tb"><thead><tr><th>Model<small class="zhs">模型</small></th><th>Requests<small class="zhs">請求</small></th><th>At once / GPU<small class="zhs">每卡同時請求</small></th><th>GPUs<small class="zhs">張</small></th><th>Measured<small class="zhs">實測</small></th></tr></thead><tbody>' +
         L.parts.map(function (p) { return "<tr><td>" + p.name + "</td><td>" + Math.round(p.req) + "</td><td>" + p.np + "</td><td>" + p.cards + "</td><td>" + (p.low ? "<" : "") + p.tps.toFixed(1) + " tok/s @ NP " + p.at + "</td></tr>"; }).join("") +
         '<tr><td>Total<small class="zhs">合計</small></td><td>' + L.parts.reduce(function (a, p) { return a + Math.round(p.req); }, 0) + "</td><td></td><td>" + L.cards + "</td><td></td></tr></tbody></table>" +
-        "<small>GPUs = ⌈requests ÷ NP per GPU⌉ per model; servers = " + L.cards + " ÷ " + GPU_PER + " → " + L.servers + ". NP per GPU = the most requests one GPU holds at ≥ " + TPS + " tok/s each (PRO6000 test, " + (L.parts[0].input / 1024) + "K and longer inputs weighted by the mix)." + (r.m.id === "pro" ? "" : " " + r.assumpEn) + '<span class="zhs">卡數＝各模型 ⌈請求 ÷ 每卡 NP⌉；台數＝' + L.cards + " ÷ " + GPU_PER + " → " + L.servers + "。每卡 NP＝一張卡同時承接、每請求仍 ≥ " + TPS + " tok/s 的請求數（PRO6000 實測，依輸入比例加權）。" + (r.m.id === "pro" ? "" : r.assumpZh) + "</span></small>";
+        "<small>GPUs = ⌈requests ÷ NP per GPU⌉ per model; servers = " + L.cards + " ÷ " + GPU_PER + " → " + L.servers + ". NP per GPU = the most requests one GPU holds at ≥ " + TPS + " tok/s each (PRO6000 test, " + (L.parts[0].input / 1024) + "K and longer inputs weighted by the mix)." + (r.m.id === "pro" ? "" : " " + r.assumpEn) + '<span class="zhs">卡數＝各模型 ⌈請求 ÷ 每卡 NP⌉；台數＝' + L.cards + " ÷ " + GPU_PER + " → " + L.servers + "。每卡同時請求數＝一張卡同時承接、每請求仍 ≥ " + TPS + " tok/s 的請求數（PRO6000 實測，依輸入比例加權）。" + (r.m.id === "pro" ? "" : r.assumpZh) + "</span></small>";
       r.npLo = Math.min.apply(null, L.nps); r.npBase = r.npLo; r.npHi = Math.max.apply(null, L.nps);
       r.assumpEn = r.m.id === "pro" ? "" : "NP per GPU = measured PRO6000 NP × " + L.ratio.toFixed(2) + " (assumed speed ratio, not measured on this machine).";
       r.assumpZh = r.m.id === "pro" ? "" : "每卡 NP＝PRO6000 實測 NP × " + L.ratio.toFixed(2) + "（速度比為假設，此機型未實測）。";
@@ -1089,12 +1090,12 @@
         "Pro: " + m.pro2[0] + '<small class="zhs">優點：' + m.pro2[1] + "</small>" +
         "Con: " + m.con2[0] + '<small class="zhs">缺點：' + m.con2[1] + "</small>" +
         "Image: " + (m.imgLink ? '<a href="' + m.imgLink + '">' + m.imgSrc + "</a>" : m.imgSrc) + '<small class="zhs">圖片來源：' + m.imgSrcZh + "</small></i></span>";
-      return '<article class="cz-vsol cz-vmach' + (r.pick ? " pick" : "") + '"><header><b>' + SHORT[m.id] + vcite([{ pro: 11, h100: 12, h200: 13, b300: 13 }[m.id]]) + more + "</b>" +
+      return '<article class="cz-vsol cz-vmach' + (r.pick ? " pick" : "") + '"><header><b style="color:' + VMC[m.id] + '">' + SHORT[m.id] + vcite([{ pro: 11, h100: 12, h200: 13, b300: 13 }[m.id]]) + more + "</b>" +
         "</header>" + "" +
         '<figure class="cz-vmimg"><img src="' + m.img + '" alt="' + m.en + '" loading="lazy"' + (m.imgScale ? ' style="transform:scale(' + m.imgScale + ')"' : "") + "></figure>" +
         '<p class="cz-vbig">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + (r.svHi > 1 ? " servers" : " server") + (r.svNormal ? " · normal use " + r.svNormal : "") + '<small class="zhs">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + " 台" + (r.svNormal ? " · 一般使用 " + r.svNormal + " 台" : "") + "</small></p>" +
         (r.splitHtml ? '<div class="cz-fine"><span class="cz-tip" tabindex="0">Per-GPU models<small class="zhs">每卡跑的模型</small><i>' + r.splitHtml + "</i></span></div>" : "") +
-        '<p class="cz-vbig">' + (r.memCap ? "≤ " + fmt(r.perHi) : r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " users / server" + (r.npSrv ? " · NP " + r.npSrv : "") + vdot("e", r.memCap ? "Memory capacity cap, not a servable count: no speed test, weights and engine overhead not deducted. " + r.howEn : r.basis === "trial" ? "Scenario estimate: " + r.assumpEn + " Not measured on AISO (Q4, llama.cpp, mixed input); to be tested at 20 tok/s. " + r.howEn : "Conservative to tight: NP " + PLAN.cLo + " to " + PLAN.cHi + " per GPU. " + r.howEn, r.memCap ? "記憶體容量上限，不是可服務人數：未做速度測試，權重與引擎開銷未扣除。" + r.howZh : r.basis === "trial" ? "情境估算：" + r.assumpZh + "未在 AISO（Q4、llama.cpp、混合輸入）實測；待以 20 tok/s 驗證。" + r.howZh : "保守到緊繃：每卡 NP " + PLAN.cLo + "～" + PLAN.cHi + "。" + r.howZh) + '<small class="zhs">' + (r.memCap ? "每台記憶體上限 ≤ " + fmt(r.perHi) + " 人（未實測）" : "每台約 " + (r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " 人") + (r.npSrv ? " · 同時 NP " + r.npSrv : "") + "</small></p>" +
+        '<p class="cz-vbig">' + (r.memCap ? "≤ " + fmt(r.perHi) : r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " users / server" + (r.npSrv ? " · " + r.npSrv + " at once" : "") + vdot("e", r.memCap ? "Memory capacity cap, not a servable count: no speed test, weights and engine overhead not deducted. " + r.howEn : r.basis === "trial" ? "Scenario estimate: " + r.assumpEn + " Not measured on AISO (Q4, llama.cpp, mixed input); to be tested at 20 tok/s. " + r.howEn : "Conservative to tight: NP " + PLAN.cLo + " to " + PLAN.cHi + " per GPU. " + r.howEn, r.memCap ? "記憶體容量上限，不是可服務人數：未做速度測試，權重與引擎開銷未扣除。" + r.howZh : r.basis === "trial" ? "情境估算：" + r.assumpZh + "未在 AISO（Q4、llama.cpp、混合輸入）實測；待以 20 tok/s 驗證。" + r.howZh : "保守到緊繃：每卡 NP " + PLAN.cLo + "～" + PLAN.cHi + "。" + r.howZh) + '<small class="zhs">' + (r.memCap ? "每台記憶體上限 ≤ " + fmt(r.perHi) + " 人（未實測）" : "每台約 " + (r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " 人") + (r.npSrv ? " · 同時 " + r.npSrv + " 請求" : "") + "</small></p>" +
         /* David 2026-12-09 「拿掉」: no price on the cards */
         "</article>";
     }).join("");
@@ -1114,15 +1115,15 @@
   function visSumHw(rs, phase) {
     var fmt = function (x) { return x.toLocaleString("en-US"); }, SHORT = { pro: "PRO6000", h100: "H100", h200: "H200", b300: "B300" };
     var all = rs.map(function (r) { return visMachineRows(r, phase.people); });
-    var cell = function (r) { return r && !r.skip ? '<span class="cz-vlc' + (r.pick ? " pick" : "") + '" title="' + r.howEn + " / " + r.howZh + '">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + "台 · 每台 " + (r.memCap ? "≤ " + fmt(r.perHi) + " 人（記憶體上限）" : (r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " 人") + (r.npSrv ? " · NP " + r.npSrv : "") + "</span>" : "—"; };
+    var cell = function (r) { return r && !r.skip ? '<span class="cz-vlc' + (r.pick ? " pick" : "") + '" title="' + r.howEn + " / " + r.howZh + '">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + "台 · 每台 " + (r.memCap ? "≤ " + fmt(r.perHi) + " 人（記憶體上限）" : (r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " 人") + (r.npSrv ? " · 同時 " + r.npSrv + " 請求" : "") + "</span>" : "—"; };
     var rows = VIS_MACHINES.map(function (m, i) {
       if (all.every(function (list) { return !list[i] || list[i].skip; })) return "";
       var r0 = all[0][i] || {};
       var tipEn = m.en + ": " + m.spec + ". " + (r0.basis === "speed" ? "Sized by the speed target, NP " + PLAN.cHi + " per GPU." : r0.basis === "trial" ? "Scenario estimate, assumed NP " + r0.npLo + "–" + r0.npHi + " per GPU, to be measured." : "Sized by memory only, not tested.") + " " + (r0.howEn || "—") + ". + " + m.pros[0] + ". − " + m.cons[0] + ".";
       var tipZh = m.zh + "：" + m.specZh + "。" + (r0.basis === "speed" ? "依速度要求，每卡 NP " + PLAN.cHi + "。" : r0.basis === "trial" ? "情境估算，假設每卡 NP " + r0.npLo + "～" + r0.npHi + "，待實測。" : "僅記憶體估算，未實測。") + (r0.howZh || "—") + "。＋" + m.pros[1] + "；－" + m.cons[1] + "。";
-      return '<span class="cz-vln">' + SHORT[m.id] + vdot("e", tipEn, tipZh) + "</span>" + all.map(function (list) { return cell(list[i]); }).join("");
+      return '<span class="cz-vln" style="color:' + VMC[m.id] + '">' + SHORT[m.id] + vdot("e", tipEn, tipZh) + "</span>" + all.map(function (list) { return cell(list[i]); }).join("");
     }).join("");
-    return '<div class="cz-vlist cz-vlist1"><span></span><span class="cz-vlh">Phase ' + phase.n + '<small class="zhs">' + phase.people.toLocaleString("en-US") + " 人</small></span>" + rows + "</div>" +
+    return '<div class="cz-vlist cz-vlist1"><span class="cz-vlh">' + phase.people.toLocaleString("en-US") + ' people<small class="zhs">' + phase.people.toLocaleString("en-US") + ' 人</small></span><span class="cz-vlh">Servers · users per server · requests at once<small class="zhs">台數・每台人數・同時請求</small></span>' + rows + "</div>" +
       '<p class="cz-vupnote">Hover or tap ○ for details · full cards in 3' + vdot("e", "PRO6000 by the speed target (NP " + PLAN.cHi + " per GPU); H100 / H200 / B300 by memory only, not tested. Q4 MoE models: Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B. Workstation (max " + VIS_WS_MAX_GPUS + " GPUs) is too small, not listed.", "PRO6000 依速度（每卡 NP " + PLAN.cHi + "）；H100／H200／B300 僅記憶體估算、未實測。以 Q4 MoE 模型（Gemma 4 26B、Qwen3.6-35B、Qwen3.8-27B）估算。工作站最多 " + VIS_WS_MAX_GPUS + " 張，容納不下，不列。") + '<small class="zhs">滑過或點 ○ 看細節 · 完整卡片見 3</small></p>';
   }
   function visUpgrade(res, people) {
@@ -1197,18 +1198,18 @@
     var rs = [phase].map(function (ph) { var r = visCalc(rows, ph); r.pick = visPickFor(r); return r; });
     var ws = window.InputTokenSizing && window.InputTokenSizing.data ? window.InputTokenSizing.data.workforceSizing : {};
     var EM = function () { return ""; };
-    var mix = rs[0].groups.map(function (g) { return "<b>" + g.input + "K</b> " + f1(g.count, 2) + "%"; }).join(" · ");
+    var mix = '<table class="cz-vmini"><thead><tr><th>Input length<small class="zhs">輸入長度</small></th>' + rs[0].groups.map(function (g) { return "<th>" + g.input + "K</th>"; }).join("") + '</tr></thead><tbody><tr><th>Share of requests<small class="zhs">請求佔比</small></th>' + rs[0].groups.map(function (g) { return "<td>" + f1(g.count, 1) + "%</td>"; }).join("") + "</tr></tbody></table>";
     var pair = function (en, zh, f, dot) { return "<tr><th>" + en + '<small class="zhs">' + zh + "</small></th>" + rs.map(function (r) { return "<td>" + f(r) + dot + "</td>"; }).join("") + "</tr>"; };
     var rsN = [phase].map(function (ph) { var keep = VIS_AT_ONCE; VIS_AT_ONCE = VIS_NORMAL; try { return visCalc(rows, ph); } finally { VIS_AT_ONCE = keep; } });
-    var head = '<tr><th>Phase ' + phase.n + " · " + phase.people.toLocaleString("en-US") + '<small class="zhs">人</small></th><th>Normal use ' + VIS_NORMAL + '%<small class="zhs">一般使用 ' + VIS_NORMAL + '%</small></th><th>Peak use ' + VIS_AT_ONCE + '%<small class="zhs">巔峰使用 ' + VIS_AT_ONCE + '%</small></th></tr>';
+    var head = '<tr><th>' + phase.people.toLocaleString("en-US") + ' people<small class="zhs">' + phase.people.toLocaleString("en-US") + ' 人</small></th><th>Normal use ' + VIS_NORMAL + '%<small class="zhs">一般使用 ' + VIS_NORMAL + '%</small></th><th>Peak use ' + VIS_AT_ONCE + '%<small class="zhs">巔峰使用 ' + VIS_AT_ONCE + '%（機器以此規劃）</small></th></tr>';
     var two = function (en, zh, f, dot) { return "<tr><th>" + en + '<small class="zhs">' + zh + "</small></th><td>" + f(rsN[0]) + "</td><td>" + f(rs[0]) + dot + "</td></tr>"; };
     var part = function (n, en, zh, sayEn, sayZh, body) { return '<div class="cz-vpart" role="link" tabindex="0" data-go="plan-s' + n + '" aria-label="' + en + ' – go to section ' + n + '"><p class="cz-vpn"><i>' + n + "</i><span>" + en + '<small class="zhs">' + zh + "</small></span></p>" + (sayEn ? '<p class="cz-vsay">' + sayEn + '<small class="zhs">' + sayZh + "</small></p>" : "") + body + "</div>"; };
     var p1 = part(1, "Use case and shares", "使用情境與佔比",
-      "Each department sends questions of a typical length; together they make this mix.",
-      "各部門的提問長度不同，合起來就是下面的比例。",
-      '<p class="cz-vsmix">' + mix + EM("Industry reference (BLS, U.S.); sources in 1 Use Case", "產業參考（美國 BLS）；來源見 1 使用情境") + "</p>");
+      "Request input-length distribution, weighted by department mix.",
+      "依部門組成加權的請求輸入長度分布。",
+      mix + '<p class="cz-fine">Department mix: BLS industry occupation estimate (U.S.); see 1 Use Case.<small class="zhs">部門組成：美國 BLS 產業職類估計；見 1 使用情境。</small></p>');
     var p2 = part(2, "Total need (Methodology)", "總使用量（Methodology）",
-      '<ul class="cz-vfine"><li>Normal use ' + VIS_NORMAL + '%: people asking at once<small class="zhs">一般使用 ' + VIS_NORMAL + '%：同時在問的人</small></li><li>Peak use ' + VIS_AT_ONCE + '%: people asking at once; machines are sized for this<small class="zhs">巔峰使用 ' + VIS_AT_ONCE + '%：同時在問的人；機器以此規劃</small></li></ul>', "",
+      "", "",
       '<table class="cz-vmini">' + head +
         two("Concurrent requests", "同時請求", function (r) { return r.np.toLocaleString("en-US"); }, EM("", "")) +
         two("Total Memory Budget", "總記憶體預算", function (r) { return f1(r.budget, 0) + " GB"; }, EM("", "")) + "</table>" +
