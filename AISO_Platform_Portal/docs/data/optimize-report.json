@@ -1,33 +1,226 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "headline": {
   "en": "Stack the right methods · Faster answers",
   "zh": "疊對方法・回答更快",
   "items": [
-   ["The problem: the big model writes one word per step, so answers come out slowly.", "問題：大模型一步只寫一個字，回答出得慢。"],
-   ["The idea: keep the same GPU and model family, and stack three changes: a better 4-bit model file (QAT), a helper that guesses the next words (MTP), and bigger input chunks (batch).", "做法：同一張 GPU、同一個模型系列，疊三個改動：更好的 4-bit 模型檔（QAT）、猜下一批字的小幫手（MTP）、更大的輸入批次（batch）。"],
-   ["Conclusion: worth using. The best setting gives {best}% more words per second than the plain model, faster in all 8 cases (31% to 159%), with the first word 21% sooner on average. Answer quality holds: 26B 91 → 90, 31B 92 → 93 out of 100.", "結論：值得用。最好的設定比原本的模型每秒多輸出 {best}% 的字，8 個情境全部變快（31% 到 159%），首字平均快 21%。回答品質沒有下降：100 題裡 26B 91 → 90、31B 92 → 93。"]
+   [
+    "The problem: the big model writes one word per step, so answers come out slowly.",
+    "問題：大模型一步只寫一個字，回答出得慢。"
+   ],
+   [
+    "The idea: keep the same GPU and model family, and stack three changes: a better 4-bit model file (QAT), a helper that guesses the next words (MTP), and bigger input chunks (batch).",
+    "做法：同一張 GPU、同一個模型系列，疊三個改動：更好的 4-bit 模型檔（QAT）、猜下一批字的小幫手（MTP）、更大的輸入批次（batch）。"
+   ],
+   [
+    "Conclusion: worth using. The best setting gives {best}% more words per second than the plain model, faster in all 8 cases (31% to 159%), with the first word 21% sooner on average. Answer quality holds: 26B 91 → 90, 31B 92 → 93 out of 100.",
+    "結論：值得用。最好的設定比原本的模型每秒多輸出 {best}% 的字，8 個情境全部變快（31% 到 159%），首字平均快 21%。回答品質沒有下降：100 題裡 26B 91 → 90、31B 92 → 93。"
+   ]
   ]
  },
- "statuses": {"done": ["Done", "完成"], "partial": ["Running", "進行中"]},
+ "statuses": {
+  "done": [
+   "Done",
+   "完成"
+  ],
+  "partial": [
+   "Running",
+   "進行中"
+  ]
+ },
  "parts": [
-  {"n": 1, "en": "One method at a time", "zh": "一次只改一個", "status": "done",
-   "mean_en": "Try each idea alone against the plain model, same GPU, same real chat inputs.", "mean_zh": "每個點子單獨試，對照原本的模型：同一張 GPU、同樣的真實對話輸入。",
-   "tone": "good", "big_en": "words per second, best single method ({name})", "big_zh": "每秒輸出的字，最好的單一方法（{name}）",
-   "label_en": "The price", "label_zh": "代價", "sum_en": "{bad} of {n} single methods are slower than the plain model; the worst ({worst}) is {worstpct}% slower.", "sum_zh": "{n} 個單一方法裡有 {bad} 個比原本的模型更慢；最差的（{worst}）慢了 {worstpct}%。",
-   "data_en": "Gain in words per second against plain Q4_K_M, average of 8 cases per method", "data_zh": "每秒輸出的字相對原本 Q4_K_M 的增減，每個方法 8 個情境平均"},
-  {"n": 2, "en": "Stack on QAT + MTP", "zh": "疊在 QAT + MTP 上", "status": "done",
-   "mean_en": "QAT + MTP was the best base, so every new test keeps it and adds one more change.", "mean_zh": "QAT + MTP 是最好的底，之後每個測試都保留它，再多加一個改動。",
-   "tone": "good", "big_en": "words per second, QAT + MTP + Batch 2048", "big_zh": "每秒輸出的字，QAT + MTP + Batch 2048",
-   "label_en": "The benefit", "label_zh": "效益", "sum_en": "QAT + MTP alone is {mtp}%; the bigger batch adds {delta} more points. DFlash cannot be added on top: this build has one helper slot.", "sum_zh": "只用 QAT + MTP 是 {mtp}%；加大批次再多 {delta} 個百分點。DFlash 不能再疊上去：這個版本只有一個小幫手的位置。",
-   "data_en": "Words per second against plain Q4_K_M", "data_zh": "每秒輸出的字相對原本 Q4_K_M"},
-  {"n": 3, "en": "Fine-tune the best", "zh": "微調最好的組合", "status": "done",
-   "mean_en": "Change one setting at a time on the best stack: batch size, how many words the helper guesses, how sure it must be.", "mean_zh": "在最好的組合上一次只調一個設定：批次大小、小幫手一次猜幾個字、要多有把握才猜。",
-   "tone": "good", "big_en": "words per second, best setting so far ({name})", "big_zh": "每秒輸出的字，目前最好的設定（{name}）",
-   "label_en": "The benefit", "label_zh": "效益", "sum_en": "Use batch 4096 with helper sure-ness 0.3. All fine-tuning adds only {delta} points over QAT + MTP + Batch 2048: the settings are near their limit.", "sum_zh": "採用批次 4096、小幫手把握度 0.3。全部微調只比 QAT + MTP + Batch 2048 多 {delta} 個百分點：設定已接近極限。",
-   "data_en": "Words per second against plain Q4_K_M", "data_zh": "每秒輸出的字相對原本 Q4_K_M"}
+  {
+   "n": 1,
+   "en": "One method at a time",
+   "zh": "一次只改一個",
+   "status": "done",
+   "mean_en": "Try each idea alone against the plain model, same GPU, same real chat inputs.",
+   "mean_zh": "每個點子單獨試，對照原本的模型：同一張 GPU、同樣的真實對話輸入。",
+   "tone": "good",
+   "big_en": "words per second, best single method ({name})",
+   "big_zh": "每秒輸出的字，最好的單一方法（{name}）",
+   "label_en": "The price",
+   "label_zh": "代價",
+   "sum_en": "{bad} of {n} single methods are slower than the plain model; the worst ({worst}) is {worstpct}% slower.",
+   "sum_zh": "{n} 個單一方法裡有 {bad} 個比原本的模型更慢；最差的（{worst}）慢了 {worstpct}%。",
+   "data_en": "Gain in words per second against plain Q4_K_M, average of 8 cases per method",
+   "data_zh": "每秒輸出的字相對原本 Q4_K_M 的增減，每個方法 8 個情境平均"
+  },
+  {
+   "n": 2,
+   "en": "Stack on QAT + MTP",
+   "zh": "疊在 QAT + MTP 上",
+   "status": "done",
+   "mean_en": "QAT + MTP was the best base, so every new test keeps it and adds one more change.",
+   "mean_zh": "QAT + MTP 是最好的底，之後每個測試都保留它，再多加一個改動。",
+   "tone": "good",
+   "big_en": "words per second, QAT + MTP + Batch 2048",
+   "big_zh": "每秒輸出的字，QAT + MTP + Batch 2048",
+   "label_en": "The benefit",
+   "label_zh": "效益",
+   "sum_en": "QAT + MTP alone is {mtp}%; the bigger batch adds {delta} more points. DFlash cannot be added on top: this build has one helper slot.",
+   "sum_zh": "只用 QAT + MTP 是 {mtp}%；加大批次再多 {delta} 個百分點。DFlash 不能再疊上去：這個版本只有一個小幫手的位置。",
+   "data_en": "Words per second against plain Q4_K_M",
+   "data_zh": "每秒輸出的字相對原本 Q4_K_M"
+  },
+  {
+   "n": 3,
+   "en": "Fine-tune the best",
+   "zh": "微調最好的組合",
+   "status": "done",
+   "mean_en": "Change one setting at a time on the best stack: batch size, how many words the helper guesses, how sure it must be.",
+   "mean_zh": "在最好的組合上一次只調一個設定：批次大小、小幫手一次猜幾個字、要多有把握才猜。",
+   "tone": "good",
+   "big_en": "words per second, best setting so far ({name})",
+   "big_zh": "每秒輸出的字，目前最好的設定（{name}）",
+   "label_en": "The benefit",
+   "label_zh": "效益",
+   "sum_en": "Use batch 4096 with helper sure-ness 0.3. All fine-tuning adds only {delta} points over QAT + MTP + Batch 2048: the settings are near their limit.",
+   "sum_zh": "採用批次 4096、小幫手把握度 0.3。全部微調只比 QAT + MTP + Batch 2048 多 {delta} 個百分點：設定已接近極限。",
+   "data_en": "Words per second against plain Q4_K_M",
+   "data_zh": "每秒輸出的字相對原本 Q4_K_M"
+  }
  ],
- "notes": ["Gemma 4 26B 與 31B、1 與 5 人、4K 與 16K 輸入、輸出 1,024 字、3 次取中位數", "品質：100 題以寫程式為主（HumanEval+ 50、MBPP+ 30、修 bug 12、長文件 8），每組跑 1 次、溫度 0、關閉思考；沒有測中文對話"],
- "quality": {"en": "Answer quality: same 100 questions, plain → best setting", "zh": "回答品質：同樣 100 題，原本 → 最好設定",
-  "rows": [["HumanEval+ (50)", "寫函式", "48 → 47", "48 → 48"], ["MBPP+ (30)", "寫程式", "23 → 23", "25 → 25"], ["Bug fix (12)", "修 bug", "12 → 12", "11 → 12"], ["Long document (8)", "長文件問答", "8 → 8", "8 → 8"], ["Total (100)", "合計", "91 → 90", "92 → 93"]]}
+ "notes": [
+  "Gemma 4 26B 與 31B、1 與 5 人、4K 與 16K 輸入、輸出 1,024 字、3 次取中位數",
+  "品質：100 題以寫程式為主（HumanEval+ 50、MBPP+ 30、修 bug 12、長文件 8），每組跑 1 次、溫度 0、關閉思考；沒有測中文對話"
+ ],
+ "quality": {
+  "en": "Answer quality: same 100 questions, plain → best setting",
+  "zh": "回答品質：同樣 100 題，原本 → 最好設定",
+  "rows": [
+   [
+    "HumanEval+ (50)",
+    "寫函式",
+    "48 → 47",
+    "48 → 48"
+   ],
+   [
+    "MBPP+ (30)",
+    "寫程式",
+    "23 → 23",
+    "25 → 25"
+   ],
+   [
+    "Bug fix (12)",
+    "修 bug",
+    "12 → 12",
+    "11 → 12"
+   ],
+   [
+    "Long document (8)",
+    "長文件問答",
+    "8 → 8",
+    "8 → 8"
+   ],
+   [
+    "Total (100)",
+    "合計",
+    "91 → 90",
+    "92 → 93"
+   ]
+  ]
+ },
+ "qwen": {
+  "en": "Same recipe on Qwen: does it still help?",
+  "zh": "同樣的做法換成 Qwen：還有效嗎？",
+  "head_en": "Conclusion: only a few settings are worth using, and they differ by model.",
+  "head_zh": "結論：只有少數設定值得用，而且每個模型不一樣。",
+  "points": [
+   [
+    "Qwen3.6 35B: batch 4096 gives +22.6% words per second (up to +35% with 5 users at 16K). Its file has no MTP layers, so there is no helper model.",
+    "Qwen3.6 35B：批次 4096 每秒多 22.6%（5 人、16K 最多 +35%）。這個檔沒有 MTP 層，所以沒有猜字小幫手。"
+   ],
+   [
+    "Qwen3.8 27B: nothing helps much. MTP + batch 4096 makes each word 32% sooner (15.5 → 10.5 ms) but the first word comes later, so the total is only +2.1%.",
+    "Qwen3.8 27B：幾乎都沒有明顯幫助。MTP + 批次 4096 讓每個字快 32%（15.5 → 10.5 毫秒），但首字變慢，總速度只多 2.1%。"
+   ],
+   [
+    "Qwen4 35B-A3B: batch 2048 is the only gain (+9.6%); turning CUDA graphs off is 8.0% slower. KV and N-gram change nothing.",
+    "Qwen4 35B-A3B：只有批次 2048 有幫助（+9.6%）；關閉 CUDA graphs 慢 8.0%。KV 和 N-gram 沒有差別。"
+   ],
+   [
+    "Do not use KV q4_0 or N-gram on Qwen3.6 / 3.8: both are slower.",
+    "Qwen3.6 / 3.8 不要用 KV q4_0 和 N-gram：都比原本慢。"
+   ]
+  ],
+  "table_en": "Mean change in words per second against plain Q4_K_M (NP1 / NP5 × 4K / 8K / 16K, 6 cases)",
+  "table_zh": "每秒輸出的字相對原本 Q4_K_M 的平均增減（NP1 / NP5 × 4K / 8K / 16K，6 個情境）",
+  "models": [
+   "Qwen3.6 35B",
+   "Qwen3.8 27B",
+   "Qwen4 35B-A3B"
+  ],
+  "rows": [
+   [
+    "Combine: batch 4096 (+ MTP on 3.8)",
+    "組合：批次 4096（3.8 另加 MTP）",
+    22.6,
+    2.1,
+    null
+   ],
+   [
+    "Batch 2048",
+    "批次 2048",
+    0.5,
+    2.2,
+    9.6
+   ],
+   [
+    "KV cache q8_0",
+    "KV 快取 q8_0",
+    1.7,
+    -2.9,
+    -0.5
+   ],
+   [
+    "KV cache q4_0",
+    "KV 快取 q4_0",
+    -7.5,
+    -4.3,
+    -0.1
+   ],
+   [
+    "N-gram guess",
+    "N-gram 猜字",
+    -5.8,
+    -0.2,
+    -0.1
+   ],
+   [
+    "CUDA graphs off",
+    "關閉 CUDA graphs",
+    -3.1,
+    1.7,
+    -8.0
+   ]
+  ],
+  "std_en": "Plain Q4_K_M: words per second (NP1 4K · NP1 16K · NP5 4K · NP5 16K)",
+  "std_zh": "原本 Q4_K_M：每秒輸出的字（NP1 4K · NP1 16K · NP5 4K · NP5 16K）",
+  "std": [
+   [
+    "Qwen3.6 35B",
+    90.94,
+    47.61,
+    124.45,
+    43.58
+   ],
+   [
+    "Qwen3.8 27B",
+    40.25,
+    20.94,
+    61.27,
+    17.56
+   ],
+   [
+    "Qwen4 35B-A3B",
+    63.32,
+    44.38,
+    110.05,
+    47.68
+   ]
+  ],
+  "note_en": "llama.cpp on PRO6000, Q4_K_M, KV f16, output 128 words, 1 run. Qwen4 ran on a newer llama.cpp build. Answer quality not measured yet.",
+  "note_zh": "PRO6000 上用 llama.cpp、Q4_K_M、KV f16、輸出 128 字、各跑 1 次。Qwen4 用較新的 llama.cpp 版本。回答品質還沒測。"
+ }
 }
