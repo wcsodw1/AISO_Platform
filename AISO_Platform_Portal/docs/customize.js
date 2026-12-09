@@ -1208,9 +1208,9 @@
         two("Concurrent requests", "同時請求", function (r) { return r.np.toLocaleString("en-US"); }, EM("", "")) +
         two("Total Memory Budget", "總記憶體預算", function (r) { return f1(r.budget, 0) + " GB"; }, EM("", "")) + "</table>" +
         '<ul class="cz-vfine">' +
-        '<li><a href="https://docs.nvidia.com/reference-architectures/enterprise-rag-retrieval-scaling-and-sizing-guide/rag-sizing-guidelines" target="_blank" rel="noopener">NVIDIA RAG Sizing Guidelines</a><small class="zhs">NVIDIA RAG 規劃指南：基準範例尖峰 10%，情境含 30%</small></li>' +
-        '<li><a href="https://support.ptc.com/help/codebeamer_ai/en/codebeamer/install_guide/ig_chd_infra_sizing_guide.html" target="_blank" rel="noopener">PTC Codebeamer sizing guide</a><small class="zhs">PTC Codebeamer 規劃指南：尖峰與平均比典型 2～3 倍</small></li>' +
-        '<li><a href="https://lenovopress.lenovo.com/lp2130-lenovo-llm-sizing-guide" target="_blank" rel="noopener">Lenovo LLM sizing guide</a><small class="zhs">Lenovo LLM 規劃指南：以尖峰而非平均規劃</small></li></ul>');
+        '<li><a href="https://docs.nvidia.com/reference-architectures/enterprise-rag-retrieval-scaling-and-sizing-guide/rag-sizing-guidelines" target="_blank" rel="noopener">NVIDIA RAG Sizing Guidelines</a><small class="zhs">基準尖峰 10%，情境含 30%</small></li>' +
+        '<li><a href="https://support.ptc.com/help/codebeamer_ai/en/codebeamer/install_guide/ig_chd_infra_sizing_guide.html" target="_blank" rel="noopener">PTC Codebeamer sizing guide</a><small class="zhs">尖峰約為平均 2～3 倍</small></li>' +
+        '<li><a href="https://lenovopress.lenovo.com/lp2130-lenovo-llm-sizing-guide" target="_blank" rel="noopener">Lenovo LLM sizing guide</a><small class="zhs">以尖峰而非平均規劃</small></li></ul>');
     var p3 = part(3, "Hardware to buy", "需購買的硬體",
       "", "",
       visSumHw(rs, phase));
