@@ -1055,7 +1055,7 @@
     if (LADDER) rows.forEach(function (r) {
       var L = ladderRow(r, res, people); if (!L) return;
       var keep = VIS_AT_ONCE; VIS_AT_ONCE = VIS_NORMAL; var LN = ladderRow(r, res, people); VIS_AT_ONCE = keep; r.svNormal = LN ? LN.servers : null;
-      r.memCap = false; r.basis = r.m.id === "pro" ? "speed" : "trial"; r.servers = r.svLo = r.svHi = L.servers; r.perLo = r.perHi = Math.max(50, Math.round(L.users / 50) * 50);   /* David 2026-12-09: whole number ending in 0, steps of 50 (206 -> 200, 144 -> 150) */ r.level = visLevel(L.servers);
+      r.memCap = false; r.basis = r.m.id === "pro" ? "speed" : "trial"; r.servers = r.svLo = r.svHi = L.servers; r.perLo = r.perHi = Math.max(50, Math.round(L.users / 50) * 50); r.npSrv = Math.round(r.perHi * VIS_AT_ONCE / 100);   /* David 2026-12-09: whole number ending in 0, steps of 50 (206 -> 200, 144 -> 150) */ r.level = visLevel(L.servers);
       r.cardsEn = L.parts.map(function (p) { return p.name + " " + p.cards + " × NP " + p.np; }).join(" · ");
       r.npLo = Math.min.apply(null, L.nps); r.npBase = r.npLo; r.npHi = Math.max.apply(null, L.nps);
       r.assumpEn = r.m.id === "pro" ? "" : "NP per GPU = measured PRO6000 NP × " + L.ratio.toFixed(2) + " (assumed speed ratio, not measured on this machine).";
@@ -1089,7 +1089,7 @@
         '<figure class="cz-vmimg"><img src="' + m.img + '" alt="' + m.en + '" loading="lazy"' + (m.imgScale ? ' style="transform:scale(' + m.imgScale + ')"' : "") + "></figure>" +
         '<p class="cz-vbig">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + (r.svHi > 1 ? " servers" : " server") + (r.svNormal ? " · normal use " + r.svNormal : "") + '<small class="zhs">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + " 台" + (r.svNormal ? " · 一般使用 " + r.svNormal + " 台" : "") + "</small></p>" +
         (r.cardsEn ? '<p class="cz-fine">' + r.cardsEn + "</p>" : "") +
-        '<p class="cz-vbig">' + (r.memCap ? "≤ " + fmt(r.perHi) : r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " users / server" + vdot("e", r.memCap ? "Memory capacity cap, not a servable count: no speed test, weights and engine overhead not deducted. " + r.howEn : r.basis === "trial" ? "Scenario estimate: " + r.assumpEn + " Not measured on AISO (Q4, llama.cpp, mixed input); to be tested at 20 tok/s. " + r.howEn : "Conservative to tight: NP " + PLAN.cLo + " to " + PLAN.cHi + " per GPU. " + r.howEn, r.memCap ? "記憶體容量上限，不是可服務人數：未做速度測試，權重與引擎開銷未扣除。" + r.howZh : r.basis === "trial" ? "情境估算：" + r.assumpZh + "未在 AISO（Q4、llama.cpp、混合輸入）實測；待以 20 tok/s 驗證。" + r.howZh : "保守到緊繃：每卡 NP " + PLAN.cLo + "～" + PLAN.cHi + "。" + r.howZh) + '<small class="zhs">' + (r.memCap ? "每台記憶體上限 ≤ " + fmt(r.perHi) + " 人（未實測）" : "每台約 " + (r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " 人") + "</small></p>" +
+        '<p class="cz-vbig">' + (r.memCap ? "≤ " + fmt(r.perHi) : r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " users / server" + (r.npSrv ? " · NP " + r.npSrv : "") + vdot("e", r.memCap ? "Memory capacity cap, not a servable count: no speed test, weights and engine overhead not deducted. " + r.howEn : r.basis === "trial" ? "Scenario estimate: " + r.assumpEn + " Not measured on AISO (Q4, llama.cpp, mixed input); to be tested at 20 tok/s. " + r.howEn : "Conservative to tight: NP " + PLAN.cLo + " to " + PLAN.cHi + " per GPU. " + r.howEn, r.memCap ? "記憶體容量上限，不是可服務人數：未做速度測試，權重與引擎開銷未扣除。" + r.howZh : r.basis === "trial" ? "情境估算：" + r.assumpZh + "未在 AISO（Q4、llama.cpp、混合輸入）實測；待以 20 tok/s 驗證。" + r.howZh : "保守到緊繃：每卡 NP " + PLAN.cLo + "～" + PLAN.cHi + "。" + r.howZh) + '<small class="zhs">' + (r.memCap ? "每台記憶體上限 ≤ " + fmt(r.perHi) + " 人（未實測）" : "每台約 " + (r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " 人") + (r.npSrv ? " · 同時 NP " + r.npSrv : "") + "</small></p>" +
         /* David 2026-12-09 「拿掉」: no price on the cards */
         "</article>";
     }).join("");
@@ -1109,7 +1109,7 @@
   function visSumHw(rs, phase) {
     var fmt = function (x) { return x.toLocaleString("en-US"); }, SHORT = { pro: "PRO6000", h100: "H100", h200: "H200", b300: "B300" };
     var all = rs.map(function (r) { return visMachineRows(r, phase.people); });
-    var cell = function (r) { return r && !r.skip ? '<span class="cz-vlc' + (r.pick ? " pick" : "") + '" title="' + r.howEn + " / " + r.howZh + '">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + "台 · 每台 " + (r.memCap ? "≤ " + fmt(r.perHi) + " 人（記憶體上限）" : (r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " 人") + "" + "</span>" : "—"; };
+    var cell = function (r) { return r && !r.skip ? '<span class="cz-vlc' + (r.pick ? " pick" : "") + '" title="' + r.howEn + " / " + r.howZh + '">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + "台 · 每台 " + (r.memCap ? "≤ " + fmt(r.perHi) + " 人（記憶體上限）" : (r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " 人") + (r.npSrv ? " · NP " + r.npSrv : "") + "</span>" : "—"; };
     var rows = VIS_MACHINES.map(function (m, i) {
       if (all.every(function (list) { return !list[i] || list[i].skip; })) return "";
       var r0 = all[0][i] || {};
