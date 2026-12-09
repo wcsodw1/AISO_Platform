@@ -872,3 +872,11 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-vnorm{margin:2px 0 8px;font-size:15px;color:var(--mut)}
 .cz .cz-vnorm b{color:var(--iv)}
 .cz .cz-vnorm small.zhs{display:inline;margin:0}
+
+/* David 2026-12-09 「太亂七八糟」: bilingual notes read as English line + Chinese line, tag text always readable */
+.cz .cz-vnotes li small.zhs{display:block;margin:3px 0 0}
+.cz .cz-vnotes li .cz-tag small.zhs{display:inline;margin:0 0 0 4px;color:inherit!important}
+.cz .cz-tball + p.cz-fine small.zhs{display:block;margin:3px 0 0}
+.cz .cz-tball + p.cz-fine{margin:10px 0 14px}
+.cz .cz-vsols4 .cz-vbig{overflow-wrap:normal;word-break:keep-all}
+.cz .cz-vmach,.cz .cz-vmach.pick{grid-row:span 6}
