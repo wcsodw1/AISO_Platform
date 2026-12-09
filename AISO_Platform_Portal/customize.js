@@ -890,8 +890,6 @@
       'References<small class="zhs">參考文獻（' + list.length + '）</small></span></summary><ol class="cz-vrefl">' + list.map(li).join("") + "</ol>" +
       (ex && ex.other && ex.other.length ? '<p class="cz-sub cz-vrefh">Other sources<small class="zhs">其他來源</small></p><ul class="cz-vrefl cz-vrefo">' +
         ex.other.map(function (o) { return "<li>" + (o[2] ? '<a href="' + o[2] + '">' + o[0] + "</a>" : o[0]) + '<small class="zhs">' + o[1] + "</small></li>"; }).join("") + "</ul>" : "") +
-      (ex && ex.asm && ex.asm.length ? '<p class="cz-sub cz-vrefh">Assumptions<small class="zhs">假設（無文獻）</small></p><ul class="cz-vrefl cz-vrefa">' +
-        ex.asm.map(function (o) { return "<li>" + o[0] + '<small class="zhs">' + o[1] + "</small></li>"; }).join("") + "</ul>" : "") +
       '<p class="cz-vrefn">Some details (year, page title) were not found on the source page and are omitted.<small class="zhs">部分來源頁面未標示年份或頁面標題，故省略。</small></p></details>';
     var i = html.lastIndexOf("</section>");
     return html.slice(0, i) + box + html.slice(i);
@@ -979,11 +977,15 @@
     });
     /* recommendation rule, chosen by David 2026-12-07 (option a, fewest servers): PRO6000 while it needs <= VIS_UP_FROM servers; above that, the option with the fewest servers */
     var pro = rows[0], pick = pro.servers <= VIS_UP_FROM ? pro : rows.slice(1).reduce(function (a, b) { return b.servers < a.servers ? b : a; });
-    rows.forEach(function (r) { r.pick = r === pick; r.level = visLevel(r.servers); });
+    rows.forEach(function (r) { r.pick = false; r.skip = people >= 4000 && (r.m.id === "pro" || r.m.id === "h100"); r.level = visLevel(r.servers);
+      /* David 2026-12-09: no "Recommended"; show a range, conservative (NP cLo per GPU) to tight (NP cHi per GPU), per server and servers needed */
+      var hi = r.users / r.servers, lo = hi * PLAN.cLo / PLAN.cHi;
+      r.perHi = Math.round(hi); r.perLo = Math.round(lo);
+      r.svLo = Math.max(1, Math.ceil(people / hi)); r.svHi = Math.max(r.svLo, Math.ceil(people / lo)); });
     return rows;
   }
   function visStep3M(res, people) {
-    var fmt = function (x) { return x.toLocaleString("en-US"); }, rows = visMachineRows(res, people);
+    var fmt = function (x) { return x.toLocaleString("en-US"); }, rows = visMachineRows(res, people).filter(function (r) { return !r.skip; });
     if (!rows.length) return '<p class="cz-warn">A model does not fit one GPU at this input; a multi-GPU copy is needed.<small class="zhs">某模型在此輸入長度放不下單卡，需跨卡配置。</small></p>';
     /* David 2026-12-07 「太隆長」: each card keeps only what decides - name, servers · GPUs, users, one pro, one con, Recommended.
        Spec + source, basis, level and image source sit behind the ○ (hover / tap). Price and benchmark status are the same for
@@ -1001,10 +1003,10 @@
         "Con: " + m.con2[0] + '<small class="zhs">缺點：' + m.con2[1] + "</small>" +
         "Image: " + (m.imgLink ? '<a href="' + m.imgLink + '">' + m.imgSrc + "</a>" : m.imgSrc) + '<small class="zhs">圖片來源：' + m.imgSrcZh + "</small></i></span>";
       return '<article class="cz-vsol cz-vmach' + (r.pick ? " pick" : "") + '"><header><b>' + SHORT[m.id] + vcite([{ pro: 11, h100: 12, h200: 13, b300: 13 }[m.id]]) + more + "</b>" +
-        "</header>" + (r.pick ? '<em class="cz-vbadge">Recommended<small class="zhs">推薦</small></em>' : "") +
+        "</header>" + "" +
         '<figure class="cz-vmimg"><img src="' + m.img + '" alt="' + m.en + '" loading="lazy"' + (m.imgScale ? ' style="transform:scale(' + m.imgScale + ')"' : "") + "></figure>" +
-        '<p class="cz-vbig">' + r.servers + (r.servers > 1 ? " servers" : " server") + " · " + r.gpus + ' GPUs<small class="zhs">' + r.servers + " 台 · " + r.gpus + " 張</small></p>" +
-        '<p class="cz-vbig">≈ ' + fmt(r.users) + " users" + vdot("e", r.howEn, r.howZh) + '<small class="zhs">約 ' + fmt(r.users) + " 人</small></p>" +
+        '<p class="cz-vbig">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + (r.svHi > 1 ? " servers" : " server") + '<small class="zhs">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + " 台</small></p>" +
+        '<p class="cz-vbig">' + fmt(r.perLo) + "–" + fmt(r.perHi) + " users / server" + vdot("e", "Conservative to tight: NP " + PLAN.cLo + " to " + PLAN.cHi + " per GPU. " + r.howEn, "保守到緊繃：每卡 NP " + PLAN.cLo + "～" + PLAN.cHi + "。" + r.howZh) + '<small class="zhs">每台約 ' + fmt(r.perLo) + "–" + fmt(r.perHi) + " 人（保守～緊繃）</small></p>" +
         /* David 2026-12-08 「非常擁擠！！」: one price on the face (Total); the per-server reference price and its sources sit behind the ○ */
         (function () { var p = VPRICE[m.id], t = vPriceTotal(r);
           if (!p) return '<p class="cz-vtot"><span class="cz-vtl">Total<small class="zhs">總價參考</small></span><b>—</b> <small class="zhs">No public price · 查無公開售價</small></p>';
@@ -1018,7 +1020,8 @@
       '<ul class="cz-vfine">' +
       '<li>Estimated with Q4 MoE models (Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B); a larger or better model needs a new calculation.<small class="zhs">以 Q4 MoE 模型（Gemma 4 26B、Qwen3.6-35B、Qwen3.8-27B）估算；換更大或更好的模型要重算。</small></li>' +
       '<li>H100 / H200 / B300 are sized by memory only; real counts may be higher once speed is tested.' + vdot("e", "Not listed: NVIDIA B200 180 GB HBM3e; Vera Rubin to be added.", "未列：NVIDIA B200 單卡 180 GB HBM3e；Vera Rubin 待補。") + '<small class="zhs">H100／H200／B300 只看記憶體，實測速度後台數可能更多。</small></li>' +
-      '<li>Recommended: PRO6000 while it needs ' + VIS_UP_FROM + ' servers or fewer, otherwise the option with the fewest servers.<small class="zhs">推薦：PRO6000 在 ' + VIS_UP_FROM + ' 台以內優先，超過則選台數最少者。</small></li></ul>' +
+      '<li>From 4,000 people, only H200 and above are shown; small machines would mean too many servers.<small class="zhs">4,000 人起只列 H200 以上，小機器台數會過多。</small></li>' +
+      '<li>Range = conservative (NP ' + PLAN.cLo + ' per GPU) to tight (NP ' + PLAN.cHi + ' per GPU); servers needed = people ÷ users per server.<small class="zhs">範圍＝保守（每卡 NP ' + PLAN.cLo + '）到緊繃（每卡 NP ' + PLAN.cHi + '）；台數＝人數 ÷ 每台人數。</small></li></ul>' +
       /* David 2026-12-08: one-line legend for the dots */
       '<p class="cz-vleg"><span class="cz-nw"><span class="cz-dot k" aria-hidden="true"></span>Platform data<small class="zhs">依本平台數據</small></span>' +
       '<span class="cz-nw"><span class="cz-dot e" aria-hidden="true"></span>Assumption or estimate<small class="zhs">假設或估算</small></span>' +
@@ -1029,8 +1032,9 @@
   function visSumHw(rs, phase) {
     var fmt = function (x) { return x.toLocaleString("en-US"); }, SHORT = { pro: "PRO6000", h100: "H100", h200: "H200", b300: "B300" };
     var all = rs.map(function (r) { return visMachineRows(r, phase.people); });
-    var cell = function (r) { return r ? '<span class="cz-vlc' + (r.pick ? " pick" : "") + '" title="' + r.howEn + " / " + r.howZh + '">' + r.servers + "台·" + r.gpus + "張·≈" + fmt(r.users) + (r.pick ? ' <b>推薦</b>' : "") + (function () { var t = vPriceTotal(r); return '<em class="cz-vlp">' + (t ? vNtd(t.usd) + vdot("e", t.en, t.zh) : "查無公開售價") + "</em>"; })() + "</span>" : "—"; };
+    var cell = function (r) { return r && !r.skip ? '<span class="cz-vlc' + (r.pick ? " pick" : "") + '" title="' + r.howEn + " / " + r.howZh + '">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + "台 · 每台 " + fmt(r.perLo) + "–" + fmt(r.perHi) + " 人" + (function () { var t = vPriceTotal(r); return '<em class="cz-vlp">' + (t ? vNtd(t.usd) + vdot("e", t.en, t.zh) : "查無公開售價") + "</em>"; })() + "</span>" : "—"; };
     var rows = VIS_MACHINES.map(function (m, i) {
+      if (all.every(function (list) { return !list[i] || list[i].skip; })) return "";
       var r0 = all[0][i] || {};
       var tipEn = m.en + ": " + m.spec + ". " + (r0.basis === "speed" ? "Sized by the speed target, NP " + PLAN.cHi + " per GPU." : "Sized by memory only, not tested.") + " " + (r0.howEn || "—") + ". + " + m.pros[0] + ". − " + m.cons[0] + ".";
       var tipZh = m.zh + "：" + m.specZh + "。" + (r0.basis === "speed" ? "依速度要求，每卡 NP " + PLAN.cHi + "。" : "僅記憶體估算，未實測。") + (r0.howZh || "—") + "。＋" + m.pros[1] + "；－" + m.cons[1] + "。";
