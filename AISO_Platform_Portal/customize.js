@@ -985,7 +985,9 @@
       var rLo = Math.max(0, Math.floor(lo / 50) * 50), rHi = Math.ceil(hi / 50) * 50;
       if (rHi - rLo > 200) { var mid = Math.round((lo + hi) / 2 / 50) * 50; rLo = Math.max(0, mid - 100); rHi = mid + 100; }
       r.perHi = rHi; r.perLo = rLo;
-      r.svLo = Math.max(1, Math.ceil(people / hi)); r.svHi = Math.max(r.svLo, Math.ceil(people / lo)); });
+      r.svLo = Math.max(1, Math.ceil(people / hi)); r.svHi = Math.max(r.svLo, Math.ceil(people / lo));
+      /* David 2026-12-09 「更新評估」 + RD check: H100/H200/B300 are memory-only (not tested), so they get ONE memory cap per server, never a speed range, and are not comparable with PRO6000's speed-based range */
+      if (r.basis === "memory") { r.memCap = true; r.perHi = Math.floor(hi / 50) * 50; r.perLo = r.perHi; r.svLo = r.svHi = r.servers; } });
     return rows;
   }
   function visStep3M(res, people) {
@@ -1010,7 +1012,7 @@
         "</header>" + "" +
         '<figure class="cz-vmimg"><img src="' + m.img + '" alt="' + m.en + '" loading="lazy"' + (m.imgScale ? ' style="transform:scale(' + m.imgScale + ')"' : "") + "></figure>" +
         '<p class="cz-vbig">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + (r.svHi > 1 ? " servers" : " server") + '<small class="zhs">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + " 台</small></p>" +
-        '<p class="cz-vbig">' + fmt(r.perLo) + "–" + fmt(r.perHi) + " users / server" + vdot("e", "Conservative to tight: NP " + PLAN.cLo + " to " + PLAN.cHi + " per GPU. " + r.howEn, "保守到緊繃：每卡 NP " + PLAN.cLo + "～" + PLAN.cHi + "。" + r.howZh) + '<small class="zhs">每台約 ' + fmt(r.perLo) + "–" + fmt(r.perHi) + " 人</small></p>" +
+        '<p class="cz-vbig">' + (r.memCap ? "≤ " + fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " users / server" + vdot("e", r.memCap ? "Memory capacity cap, not a servable count: no speed test, weights and engine overhead not deducted. " + r.howEn : "Conservative to tight: NP " + PLAN.cLo + " to " + PLAN.cHi + " per GPU. " + r.howEn, "保守到緊繃：每卡 NP " + PLAN.cLo + "～" + PLAN.cHi + "。" + r.howZh) + '<small class="zhs">' + (r.memCap ? "每台記憶體上限 ≤ " + fmt(r.perHi) + " 人（未實測）" : "每台約 " + fmt(r.perLo) + "–" + fmt(r.perHi) + " 人") + "</small></p>" +
         /* David 2026-12-08 「非常擁擠！！」: one price on the face (Total); the per-server reference price and its sources sit behind the ○ */
         (function () { var p = VPRICE[m.id], t = vPriceTotal(r);
           if (!p) return '<p class="cz-vtot"><span class="cz-vtl">Total<small class="zhs">總價參考</small></span><b>—</b> <small class="zhs">No public price · 查無公開售價</small></p>';
@@ -1036,7 +1038,7 @@
   function visSumHw(rs, phase) {
     var fmt = function (x) { return x.toLocaleString("en-US"); }, SHORT = { pro: "PRO6000", h100: "H100", h200: "H200", b300: "B300" };
     var all = rs.map(function (r) { return visMachineRows(r, phase.people); });
-    var cell = function (r) { return r && !r.skip ? '<span class="cz-vlc' + (r.pick ? " pick" : "") + '" title="' + r.howEn + " / " + r.howZh + '">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + "台 · 每台 " + fmt(r.perLo) + "–" + fmt(r.perHi) + " 人" + "" + "</span>" : "—"; };
+    var cell = function (r) { return r && !r.skip ? '<span class="cz-vlc' + (r.pick ? " pick" : "") + '" title="' + r.howEn + " / " + r.howZh + '">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + "台 · 每台 " + (r.memCap ? "≤ " + fmt(r.perHi) + " 人（記憶體上限）" : fmt(r.perLo) + "–" + fmt(r.perHi) + " 人") + "" + "</span>" : "—"; };
     var rows = VIS_MACHINES.map(function (m, i) {
       if (all.every(function (list) { return !list[i] || list[i].skip; })) return "";
       var r0 = all[0][i] || {};
