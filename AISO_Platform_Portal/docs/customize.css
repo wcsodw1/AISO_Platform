@@ -826,3 +826,13 @@ body .site-header{background:#0b0c0f!important}
 html[data-lang="zh"] .cz p:has(> .cz-dot) { display: flex; flex-wrap: wrap; align-items: baseline; }
 html[data-lang="zh"] .cz p:has(> .cz-dot) > small.zhs { display: inline; order: 1; }
 html[data-lang="zh"] .cz p:has(> .cz-dot) > .cz-dot { order: 2; align-self: center; }
+
+/* per-GPU split hover on the machine cards: a table, wider than the default tip */
+.cz .cz-vmach .cz-tip>i{width:min(560px,86vw)}
+.cz .cz-vmach .cz-tip>i .cz-tb{margin:0;width:100%}
+.cz .cz-vmach .cz-tip>i small .zhs{display:block;margin-top:4px}
+.cz .cz-vmach .cz-fine:has(.cz-tip){position:relative;z-index:60}
+.cz .cz-vmach .cz-tip>i{z-index:70;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.cz .cz-vmach .cz-tip>i .cz-tb{display:table;width:100%;table-layout:auto}
+.cz .cz-vmach .cz-tip>i .cz-tb th,.cz .cz-vmach .cz-tip>i .cz-tb td{white-space:nowrap;padding:4px 8px}
+.cz .cz-vmach .cz-tip>i .cz-tb th small.zhs{display:inline;margin-left:4px}

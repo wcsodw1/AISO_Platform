@@ -1009,7 +1009,7 @@
       });
       if (!ok) return null;
       var c = Math.max(1, Math.ceil(f - 1e-9)); cards += c; cardsF += f; nps.push(Math.max(1, Math.floor(info.np * ratio)));
-      parts.push({ name: mod.name, cards: c, np: nps[i], tps: info.tps, at: info.at, input: info.input, low: info.low });
+      parts.push({ name: short(nameOf(mod)), req: share, cards: c, np: nps[i], tps: info.tps, at: info.at, input: info.input, low: info.low });
     }
     var servers = Math.max(1, Math.ceil(cards / GPU_PER));
     return { servers: servers, cards: cards, users: Math.floor(people * GPU_PER / Math.max(cardsF, 1e-9)), parts: parts, nps: nps, ratio: ratio };
@@ -1057,6 +1057,11 @@
       var keep = VIS_AT_ONCE; VIS_AT_ONCE = VIS_NORMAL; var LN = ladderRow(r, res, people); VIS_AT_ONCE = keep; r.svNormal = LN ? LN.servers : null;
       r.memCap = false; r.basis = r.m.id === "pro" ? "speed" : "trial"; r.servers = r.svLo = r.svHi = L.servers; r.perLo = r.perHi = Math.max(50, Math.round(L.users / 50) * 50); r.npSrv = Math.round(r.perHi * VIS_AT_ONCE / 100);   /* David 2026-12-09: whole number ending in 0, steps of 50 (206 -> 200, 144 -> 150) */ r.level = visLevel(L.servers);
       r.cardsEn = L.parts.map(function (p) { return p.name + " " + p.cards + " × NP " + p.np; }).join(" · ");
+      /* hover table: which model on which GPUs, measured speed, NP per GPU, and the arithmetic */
+      r.splitHtml = '<table class="cz-tb"><thead><tr><th>Model<small class="zhs">模型</small></th><th>Requests<small class="zhs">請求</small></th><th>NP / GPU<small class="zhs">每卡</small></th><th>GPUs<small class="zhs">張</small></th><th>Measured<small class="zhs">實測</small></th></tr></thead><tbody>' +
+        L.parts.map(function (p) { return "<tr><td>" + p.name + "</td><td>" + Math.round(p.req) + "</td><td>" + p.np + "</td><td>" + p.cards + "</td><td>" + (p.low ? "<" : "") + p.tps.toFixed(1) + " tok/s @ NP " + p.at + "</td></tr>"; }).join("") +
+        '<tr><td>Total<small class="zhs">合計</small></td><td>' + L.parts.reduce(function (a, p) { return a + Math.round(p.req); }, 0) + "</td><td></td><td>" + L.cards + "</td><td></td></tr></tbody></table>" +
+        "<small>GPUs = ⌈requests ÷ NP per GPU⌉ per model; servers = " + L.cards + " ÷ " + GPU_PER + " → " + L.servers + ". NP per GPU = the most requests one GPU holds at ≥ " + TPS + " tok/s each (PRO6000 test, " + (L.parts[0].input / 1024) + "K and longer inputs weighted by the mix)." + (r.m.id === "pro" ? "" : " " + r.assumpEn) + '<span class="zhs">卡數＝各模型 ⌈請求 ÷ 每卡 NP⌉；台數＝' + L.cards + " ÷ " + GPU_PER + " → " + L.servers + "。每卡 NP＝一張卡同時承接、每請求仍 ≥ " + TPS + " tok/s 的請求數（PRO6000 實測，依輸入比例加權）。" + (r.m.id === "pro" ? "" : r.assumpZh) + "</span></small>";
       r.npLo = Math.min.apply(null, L.nps); r.npBase = r.npLo; r.npHi = Math.max.apply(null, L.nps);
       r.assumpEn = r.m.id === "pro" ? "" : "NP per GPU = measured PRO6000 NP × " + L.ratio.toFixed(2) + " (assumed speed ratio, not measured on this machine).";
       r.assumpZh = r.m.id === "pro" ? "" : "每卡 NP＝PRO6000 實測 NP × " + L.ratio.toFixed(2) + "（速度比為假設，此機型未實測）。";
@@ -1088,7 +1093,7 @@
         "</header>" + "" +
         '<figure class="cz-vmimg"><img src="' + m.img + '" alt="' + m.en + '" loading="lazy"' + (m.imgScale ? ' style="transform:scale(' + m.imgScale + ')"' : "") + "></figure>" +
         '<p class="cz-vbig">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + (r.svHi > 1 ? " servers" : " server") + (r.svNormal ? " · normal use " + r.svNormal : "") + '<small class="zhs">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + " 台" + (r.svNormal ? " · 一般使用 " + r.svNormal + " 台" : "") + "</small></p>" +
-        (r.cardsEn ? '<p class="cz-fine">' + r.cardsEn + "</p>" : "") +
+        (r.splitHtml ? '<div class="cz-fine"><span class="cz-tip" tabindex="0">Per-GPU models<small class="zhs">每卡跑的模型</small><i>' + r.splitHtml + "</i></span></div>" : "") +
         '<p class="cz-vbig">' + (r.memCap ? "≤ " + fmt(r.perHi) : r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " users / server" + (r.npSrv ? " · NP " + r.npSrv : "") + vdot("e", r.memCap ? "Memory capacity cap, not a servable count: no speed test, weights and engine overhead not deducted. " + r.howEn : r.basis === "trial" ? "Scenario estimate: " + r.assumpEn + " Not measured on AISO (Q4, llama.cpp, mixed input); to be tested at 20 tok/s. " + r.howEn : "Conservative to tight: NP " + PLAN.cLo + " to " + PLAN.cHi + " per GPU. " + r.howEn, r.memCap ? "記憶體容量上限，不是可服務人數：未做速度測試，權重與引擎開銷未扣除。" + r.howZh : r.basis === "trial" ? "情境估算：" + r.assumpZh + "未在 AISO（Q4、llama.cpp、混合輸入）實測；待以 20 tok/s 驗證。" + r.howZh : "保守到緊繃：每卡 NP " + PLAN.cLo + "～" + PLAN.cHi + "。" + r.howZh) + '<small class="zhs">' + (r.memCap ? "每台記憶體上限 ≤ " + fmt(r.perHi) + " 人（未實測）" : "每台約 " + (r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " 人") + (r.npSrv ? " · 同時 NP " + r.npSrv : "") + "</small></p>" +
         /* David 2026-12-09 「拿掉」: no price on the cards */
         "</article>";
@@ -1103,7 +1108,7 @@
       /* David 2026-12-08: one-line legend for the dots */
       '<p class="cz-vleg"><span class="cz-nw"><span class="cz-dot k" aria-hidden="true"></span>Platform data<small class="zhs">依本平台數據</small></span>' +
       '<span class="cz-nw"><span class="cz-dot e" aria-hidden="true"></span>Assumption or estimate<small class="zhs">假設或估算</small></span>' +
-      vdot("k", "● green: a known value or this platform's own data. ○ orange: an assumption or an estimate. Hover or tap any dot for its details.", "● 綠點：已知值或本平台數據；○ 橘圈：假設或估算。滑過或點任一圓點看說明。") + "</p>";
+      "</p>";
   }
   /* David 2026-12-08 「點擊後下面應該是不同的計算同一個邏輯」: the Summary shows only the selected phase (same layout, other numbers) */
   function visSumHw(rs, phase) {
