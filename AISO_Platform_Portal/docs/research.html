@@ -116,7 +116,10 @@
   var ZONES=[["run","In progress","進行中"],["pend","Pending","待你決定"],["stage","Next stage","待下一階段"],["queue","To start","待啟動"],["done","Done","完成"]];
   var resOwner=function(x){var q=doneOf(x);return q?q.owner:""};
   function zoneOf(x){if(x.st==="done")return "done";var k=x.now&&x.now.kind;return k==="run"?"run":(k==="decide"||k==="stuck")?"pend":(x.stages&&x.stages[0]==="done")?"stage":"queue"}
-  var mine=rows.filter(function(x){return x.st==="done"?(x.owner==="David"||resOwner(x)==="David"):x.owner==="David"});
+  /* David 2026-12-09 「各做一頁」: a category page (window.RD_CAT) lists every item of that category, any owner; the main page keeps David's items only */
+  var ONLY=window.RD_CAT,CK={memory:"記憶體與 MoE 優化",deployment:"部署與服務管理"};
+  var mine=ONLY?rows.filter(function(x){return ONLY==="others"?named.indexOf(x.cat)<0:x.cat===CK[ONLY]}):rows.filter(function(x){return x.st==="done"?(x.owner==="David"||resOwner(x)==="David"):x.owner==="David"});
+  if(ONLY==="others")mine.forEach(function(x){if(x.cat&&x.zh.indexOf(x.cat)<0)x.zh=(x.zh?x.zh+" · ":"")+x.cat});
   function zrow(x,z){var n=x.now||{},label=ZONES.filter(function(a){return a[0]===z[0]})[0],
    at=z[0]==="stage"?stageAt(x):0,tag='<em class="rd-st z-'+z[0]+'">'+(at?"Stage "+at+"/4":label[1])+'<small class="zhs">'+(at?STG[at-1][1]:label[2])+'</small></em>'+pg(x),pr=x.pr?'<em class="rd-pr '+esc(x.pr.toLowerCase())+'">'+esc(x.pr)+'</em>':'<em class="rd-pr p1" style="visibility:hidden">P1</em>',
    note=z[0]==="done"?(x.doneAt?'<span class="rd-now done"><span>'+esc(x.doneAt)+'</span></span>':''):'<span class="rd-now '+z[0]+'"><b>'+esc(n.zh||(x.st==="wait"?"尚未開始":""))+'</b><span>'+(n.reply?esc(n.reply)+"・":"")+(n.as_of?"更新 "+esc(String(n.as_of).slice(5)):"")+'</span></span>',
@@ -127,7 +130,7 @@
   mine.sort(function(a,b){return String(b.doneAt).localeCompare(String(a.doneAt))});
   /* David 2026-12-08: this table is the goal - every inference engine ticked in all four stages. Those items live here only, not again in the zones below. */
   var ORDER=["Optimize","EAGLE-4","SGLang","LMCache","Project Maya","TensorFold","gufo","Kyojin"];
-  var goal=mine.filter(function(x){return x.cat==="推論引擎與加速"&&x.stages}).sort(function(a,b){return (ORDER.indexOf(a.task)+1||99)-(ORDER.indexOf(b.task)+1||99)});
+  var goal=ONLY?[]:mine.filter(function(x){return x.cat==="推論引擎與加速"&&x.stages}).sort(function(a,b){return (ORDER.indexOf(a.task)+1||99)-(ORDER.indexOf(b.task)+1||99)});
   /* David 2026-12-09: two kinds of information - research progress (the four stages) and type = the sheet's Category (歸屬) column, as is */
   var MK={done:["✓","Done 完成"],part:["△","Half 做一半"],wait:["✕","Not yet 沒做"]};
   var finished=goal.filter(function(x){return x.stages.every(function(k){return k==="done"})}).length;
@@ -143,7 +146,7 @@
 })();
 </script>
 <script src="debug-notes.js?v=3"></script>
-<script src="research-menu.js?v=12" defer></script>
+<script src="research-menu.js?v=13" defer></script>
 <script src="ui-min-type.js?v=2" defer></script>
 <script src="update-check.js?v=2" defer></script>
 </body>
