@@ -854,3 +854,14 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-vsumm .cz-vfine li{display:flex;flex-wrap:wrap;column-gap:10px;align-items:baseline;white-space:normal}
 .cz .cz-vsumm .cz-vfine li small.zhs{display:inline;margin:0}
 .cz .cz-vsumm .cz-vfine li{flex-wrap:nowrap;font-size:15px}.cz .cz-vsumm .cz-vfine li a{white-space:nowrap}.cz .cz-vsumm .cz-vfine li small.zhs{white-space:nowrap;color:var(--s2)}
+
+/* David 2026-12-09: notes must read as reminders / warnings */
+.cz .cz-vnotes{list-style:none;padding:0;margin:14px 0 0}
+.cz .cz-vnotes li{display:flex;flex-wrap:wrap;column-gap:10px;align-items:baseline;margin:6px 0;padding:8px 12px;border-left:3px solid #8ab4ff;background:rgba(138,180,255,.07);color:var(--iv)}
+.cz .cz-vnotes li:has(.cz-tag.w){border-left-color:#e0a63a;background:rgba(224,166,58,.10)}
+.cz .cz-tag{font-size:13px;font-weight:800;letter-spacing:.04em;padding:1px 8px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.cz .cz-tag small.zhs{display:inline;margin:0 0 0 4px;font-size:inherit;color:inherit}
+.cz .cz-tag.n{background:#8ab4ff;color:#0b1020}
+.cz .cz-tag.w{background:#e0a63a;color:#1a1204}
+.cz .cz-vnotes li small.zhs{display:inline;margin:0}
+.cz .cz-vnotes li{display:block}.cz .cz-vnotes li .cz-tag{display:inline-block;margin-right:10px}.cz .cz-vnotes li .cz-dot{display:inline-block;margin:0 0 0 6px;vertical-align:middle}html[data-lang="zh"] .cz .cz-vnotes li:has(> .cz-dot){display:block}
