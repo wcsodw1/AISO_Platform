@@ -6,8 +6,8 @@
  "output_tokens": 128,
  "inputs": "fixed 4K / 8K / 16K (same files as the other PRO6000 rows)",
  "updated": "2026-12-09",
- "note_en": "Stage 1 only: NP1 and NP5, 4K / 8K / 16K, 128 output tokens, 1 run. TPS (Agg.) = output tokens divided by the whole run time, prefill included. TTFT and TPOT are the mean over the NP requests.",
- "note_zh": "只做第一階段：NP1、NP5，輸入 4K / 8K / 16K，輸出 128 字，各跑 1 次。TPS（Agg.）＝輸出字數 ÷ 整段時間（含讀入文件）。TTFT、TPOT 是 NP 個請求的平均。",
+ "note_en": "Stage 1 only: NP1 and NP5, 4K / 8K / 16K, 128 output tokens, 1 run. TPS (Agg.) = output tokens divided by the whole run time, prefill included. TTFT and TPOT are the mean over the NP requests. Qwen4 35B-A3B runs on llama.cpp b12887 with the Qwen4 support patch (PR 33626), because b11561 cannot load it; its rows are compared only with its own Standard (no Combine: the MTP layer is not grafted).",
+ "note_zh": "只做第一階段：NP1、NP5，輸入 4K / 8K / 16K，輸出 128 字，各跑 1 次。TPS（Agg.）＝輸出字數 ÷ 整段時間（含讀入文件）。TTFT、TPOT 是 NP 個請求的平均。 Qwen4 35B-A3B 用 llama.cpp b12887 加 Qwen4 支援補丁（PR 33626），因為 b11561 載不了；它的各列只和自己的 Standard 比（沒有 Combine：MTP 層尚未接上）。",
  "models": [
   {
    "key": "qwen36",
@@ -944,6 +944,406 @@
        "tps_pct": 2.2,
        "ttft_pct": -1.5,
        "tpot_pct": -2.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "qwen4",
+   "name": "Qwen4 35B-A3B",
+   "std": [
+    {
+     "np": 1,
+     "input": 4096,
+     "ttft_s": 1.05,
+     "tpot_ms": 7.6,
+     "aggregate_tps": 63.32
+    },
+    {
+     "np": 1,
+     "input": 8192,
+     "ttft_s": 1.13,
+     "tpot_ms": 7.4,
+     "aggregate_tps": 61.73
+    },
+    {
+     "np": 1,
+     "input": 16384,
+     "ttft_s": 1.94,
+     "tpot_ms": 7.4,
+     "aggregate_tps": 44.38
+    },
+    {
+     "np": 5,
+     "input": 4096,
+     "ttft_s": 2.73,
+     "tpot_ms": 23.4,
+     "aggregate_tps": 110.05
+    },
+    {
+     "np": 5,
+     "input": 8192,
+     "ttft_s": 3.93,
+     "tpot_ms": 31.8,
+     "aggregate_tps": 78.59
+    },
+    {
+     "np": 5,
+     "input": 16384,
+     "ttft_s": 7.1,
+     "tpot_ms": 47.2,
+     "aggregate_tps": 47.68
+    }
+   ],
+   "opt": [
+    {
+     "key": "ngram_simple",
+     "en": "N-gram",
+     "zh": "N-gram 猜詞",
+     "label_en": "n-gram speculative decoding (ngram-simple, no extra file)",
+     "label_zh": "n-gram 推測解碼（ngram-simple，不需額外檔案）",
+     "mean_pct": -0.1,
+     "rows": [
+      {
+       "np": 1,
+       "input": 4096,
+       "ttft_s": 0.97,
+       "tpot_ms": 7.8,
+       "aggregate_tps": 65.16,
+       "tps_pct": 2.9,
+       "ttft_pct": -7.6,
+       "tpot_pct": 2.6
+      },
+      {
+       "np": 1,
+       "input": 8192,
+       "ttft_s": 1.12,
+       "tpot_ms": 7.6,
+       "aggregate_tps": 61.28,
+       "tps_pct": -0.7,
+       "ttft_pct": -0.9,
+       "tpot_pct": 2.7
+      },
+      {
+       "np": 1,
+       "input": 16384,
+       "ttft_s": 1.95,
+       "tpot_ms": 7.6,
+       "aggregate_tps": 43.91,
+       "tps_pct": -1.1,
+       "ttft_pct": 0.5,
+       "tpot_pct": 2.7
+      },
+      {
+       "np": 5,
+       "input": 4096,
+       "ttft_s": 2.73,
+       "tpot_ms": 23.8,
+       "aggregate_tps": 109.15,
+       "tps_pct": -0.8,
+       "ttft_pct": 0.0,
+       "tpot_pct": 1.7
+      },
+      {
+       "np": 5,
+       "input": 8192,
+       "ttft_s": 3.94,
+       "tpot_ms": 32.0,
+       "aggregate_tps": 78.16,
+       "tps_pct": -0.5,
+       "ttft_pct": 0.3,
+       "tpot_pct": 0.6
+      },
+      {
+       "np": 5,
+       "input": 16384,
+       "ttft_s": 7.09,
+       "tpot_ms": 47.4,
+       "aggregate_tps": 47.49,
+       "tps_pct": -0.4,
+       "ttft_pct": -0.1,
+       "tpot_pct": 0.4
+      }
+     ]
+    },
+    {
+     "key": "kv_q8",
+     "en": "KV cache q8_0",
+     "zh": "KV cache q8_0",
+     "label_en": "KV cache q8_0 (K and V)",
+     "label_zh": "KV cache q8_0（K 與 V）",
+     "mean_pct": -0.5,
+     "rows": [
+      {
+       "np": 1,
+       "input": 4096,
+       "ttft_s": 1.04,
+       "tpot_ms": 7.4,
+       "aggregate_tps": 64.61,
+       "tps_pct": 2.0,
+       "ttft_pct": -1.0,
+       "tpot_pct": -2.6
+      },
+      {
+       "np": 1,
+       "input": 8192,
+       "ttft_s": 1.13,
+       "tpot_ms": 7.3,
+       "aggregate_tps": 62.37,
+       "tps_pct": 1.0,
+       "ttft_pct": 0.0,
+       "tpot_pct": -1.4
+      },
+      {
+       "np": 1,
+       "input": 16384,
+       "ttft_s": 1.94,
+       "tpot_ms": 7.4,
+       "aggregate_tps": 44.28,
+       "tps_pct": -0.2,
+       "ttft_pct": 0.0,
+       "tpot_pct": 0.0
+      },
+      {
+       "np": 5,
+       "input": 4096,
+       "ttft_s": 2.76,
+       "tpot_ms": 23.4,
+       "aggregate_tps": 109.61,
+       "tps_pct": -0.4,
+       "ttft_pct": 1.1,
+       "tpot_pct": 0.0
+      },
+      {
+       "np": 5,
+       "input": 8192,
+       "ttft_s": 3.97,
+       "tpot_ms": 32.5,
+       "aggregate_tps": 77.27,
+       "tps_pct": -1.7,
+       "ttft_pct": 1.0,
+       "tpot_pct": 2.2
+      },
+      {
+       "np": 5,
+       "input": 16384,
+       "ttft_s": 7.16,
+       "tpot_ms": 50.7,
+       "aggregate_tps": 45.78,
+       "tps_pct": -4.0,
+       "ttft_pct": 0.8,
+       "tpot_pct": 7.4
+      }
+     ]
+    },
+    {
+     "key": "kv_q4",
+     "en": "KV cache q4_0",
+     "zh": "KV cache q4_0",
+     "label_en": "KV cache q4_0 (K and V)",
+     "label_zh": "KV cache q4_0（K 與 V）",
+     "mean_pct": -0.1,
+     "rows": [
+      {
+       "np": 1,
+       "input": 4096,
+       "ttft_s": 0.97,
+       "tpot_ms": 7.5,
+       "aggregate_tps": 66.53,
+       "tps_pct": 5.1,
+       "ttft_pct": -7.6,
+       "tpot_pct": -1.3
+      },
+      {
+       "np": 1,
+       "input": 8192,
+       "ttft_s": 1.08,
+       "tpot_ms": 7.4,
+       "aggregate_tps": 63.29,
+       "tps_pct": 2.5,
+       "ttft_pct": -4.4,
+       "tpot_pct": 0.0
+      },
+      {
+       "np": 1,
+       "input": 16384,
+       "ttft_s": 2.0,
+       "tpot_ms": 7.4,
+       "aggregate_tps": 43.52,
+       "tps_pct": -1.9,
+       "ttft_pct": 3.1,
+       "tpot_pct": 0.0
+      },
+      {
+       "np": 5,
+       "input": 4096,
+       "ttft_s": 2.85,
+       "tpot_ms": 23.5,
+       "aggregate_tps": 107.71,
+       "tps_pct": -2.1,
+       "ttft_pct": 4.4,
+       "tpot_pct": 0.4
+      },
+      {
+       "np": 5,
+       "input": 8192,
+       "ttft_s": 3.88,
+       "tpot_ms": 32.4,
+       "aggregate_tps": 78.28,
+       "tps_pct": -0.4,
+       "ttft_pct": -1.3,
+       "tpot_pct": 1.9
+      },
+      {
+       "np": 5,
+       "input": 16384,
+       "ttft_s": 7.11,
+       "tpot_ms": 50.8,
+       "aggregate_tps": 45.92,
+       "tps_pct": -3.7,
+       "ttft_pct": 0.1,
+       "tpot_pct": 7.6
+      }
+     ]
+    },
+    {
+     "key": "batch2048",
+     "en": "Engine settings",
+     "zh": "引擎設定",
+     "label_en": "Batch 2048 / ubatch 512",
+     "label_zh": "批次 2048 / ubatch 512",
+     "mean_pct": 9.6,
+     "rows": [
+      {
+       "np": 1,
+       "input": 4096,
+       "ttft_s": 0.92,
+       "tpot_ms": 7.3,
+       "aggregate_tps": 69.5,
+       "tps_pct": 9.8,
+       "ttft_pct": -12.4,
+       "tpot_pct": -3.9
+      },
+      {
+       "np": 1,
+       "input": 8192,
+       "ttft_s": 1.12,
+       "tpot_ms": 6.9,
+       "aggregate_tps": 63.95,
+       "tps_pct": 3.6,
+       "ttft_pct": -0.9,
+       "tpot_pct": -6.8
+      },
+      {
+       "np": 1,
+       "input": 16384,
+       "ttft_s": 1.96,
+       "tpot_ms": 6.9,
+       "aggregate_tps": 45.24,
+       "tps_pct": 1.9,
+       "ttft_pct": 1.0,
+       "tpot_pct": -6.8
+      },
+      {
+       "np": 5,
+       "input": 4096,
+       "ttft_s": 2.57,
+       "tpot_ms": 19.1,
+       "aggregate_tps": 126.42,
+       "tps_pct": 14.9,
+       "ttft_pct": -5.9,
+       "tpot_pct": -18.4
+      },
+      {
+       "np": 5,
+       "input": 8192,
+       "ttft_s": 3.78,
+       "tpot_ms": 25.7,
+       "aggregate_tps": 89.84,
+       "tps_pct": 14.3,
+       "ttft_pct": -3.8,
+       "tpot_pct": -19.2
+      },
+      {
+       "np": 5,
+       "input": 16384,
+       "ttft_s": 6.44,
+       "tpot_ms": 41.5,
+       "aggregate_tps": 53.93,
+       "tps_pct": 13.1,
+       "ttft_pct": -9.3,
+       "tpot_pct": -12.1
+      }
+     ]
+    },
+    {
+     "key": "nograph",
+     "en": "Engine settings",
+     "zh": "引擎設定",
+     "label_en": "CUDA graphs off",
+     "label_zh": "關閉 CUDA graphs",
+     "mean_pct": -8.0,
+     "rows": [
+      {
+       "np": 1,
+       "input": 4096,
+       "ttft_s": 0.92,
+       "tpot_ms": 14.0,
+       "aggregate_tps": 47.43,
+       "tps_pct": -25.1,
+       "ttft_pct": -12.4,
+       "tpot_pct": 84.2
+      },
+      {
+       "np": 1,
+       "input": 8192,
+       "ttft_s": 1.03,
+       "tpot_ms": 14.1,
+       "aggregate_tps": 45.32,
+       "tps_pct": -26.6,
+       "ttft_pct": -8.8,
+       "tpot_pct": 90.5
+      },
+      {
+       "np": 1,
+       "input": 16384,
+       "ttft_s": 1.87,
+       "tpot_ms": 14.3,
+       "aggregate_tps": 34.68,
+       "tps_pct": -21.9,
+       "ttft_pct": -3.6,
+       "tpot_pct": 93.2
+      },
+      {
+       "np": 5,
+       "input": 4096,
+       "ttft_s": 2.68,
+       "tpot_ms": 21.4,
+       "aggregate_tps": 116.81,
+       "tps_pct": 6.1,
+       "ttft_pct": -1.8,
+       "tpot_pct": -8.5
+      },
+      {
+       "np": 5,
+       "input": 8192,
+       "ttft_s": 3.65,
+       "tpot_ms": 28.7,
+       "aggregate_tps": 86.13,
+       "tps_pct": 9.6,
+       "ttft_pct": -7.1,
+       "tpot_pct": -9.7
+      },
+      {
+       "np": 5,
+       "input": 16384,
+       "ttft_s": 6.45,
+       "tpot_ms": 43.1,
+       "aggregate_tps": 52.39,
+       "tps_pct": 9.9,
+       "ttft_pct": -9.2,
+       "tpot_pct": -8.7
       }
      ]
     }
