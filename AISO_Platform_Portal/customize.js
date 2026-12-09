@@ -1274,12 +1274,14 @@
     var evOne = '<p class="cz-rlead">Tested with LiteLLM: two GPUs did up to 1.85× the work of one, and restarting a backend failed 0 of 728 requests. ' +
       detail("Details", "32 users: 1.79× the work, longest wait 13.5 s → 7.5 s<br>A team at its limit was blocked; the other team never noticed<br>Measured on 2 PRO6000 GPUs and AISO1 + PRO6000, not on this cluster, so it is an estimate<small>32 人時 1.79 倍，最久等待 13.5 → 7.5 秒；超限團隊被擋、他隊無感；非本機群實測，屬預估。</small>") +
       ' · <a href="litellm-report.html">Source</a>' + est("Not measured on this cluster", "非本機群實測，屬預估") + '<small class="zhs">LiteLLM 實測：兩張卡最多 1.85 倍處理量，重啟一個後端 728 個請求 0 失敗。</small></p>';
+    var routeOpen = Boolean(document.querySelector("#czVisRoute[open]"));
     return '<div class="cz-route cz-vroute" id="plan-routing"><p class="cz-sub">Routing<small class="zhs">分流</small></p>' +
       '<p class="cz-rlead">At peak, LiteLLM spreads ' + need.toLocaleString("en-US") + " requests over " + gpus + " GPUs in " + servers + " servers" + (spare ? " (+1 spare recommended)" : "") + "; a busy or failed GPU is skipped." + est("Not tested on this cluster", "尚未在此機群實測") + '<small class="zhs">尖峰時 LiteLLM 把 ' + need.toLocaleString("en-US") + " 個請求分到 " + servers + " 台、" + gpus + " 張卡" + (spare ? "（建議另加 1 台備援）" : "") + "；忙或故障的卡自動略過。</small></p>" +
+      '<details class="cz-vis-method" id="czVisRoute"' + (routeOpen ? " open" : "") + '><summary class="cz-vcalc"><i class="cz-vcarr" aria-hidden="true">▶</i><span class="cz-vct"><span class="cz-vshow">View Routing<small class="zhs">看分流細節</small></span><span class="cz-vhide">Hide<small class="zhs">收起</small></span><em class="cz-vswap"><span class="en">Per-GPU load · failover · evidence</span><span class="zh" lang="zh-Hant">每卡負載・故障轉移・依據</span></em></span></summary>' +
       svg + '<p class="cz-sub">Peak load per GPU<small class="zhs">尖峰時每卡負載</small></p>' +
       tbl(['Pool<small class="zhs">模型池</small>', 'Requests<small class="zhs">請求</small>', 'GPUs<small class="zhs">張</small>', 'Per GPU<small class="zhs">每卡</small>', 'Of capacity<small class="zhs">佔容量</small>'], peakRows) +
       '<p class="cz-sub">When something fails<small class="zhs">故障時自動轉移</small></p>' + failOne +
-      '<p class="cz-sub">Evidence<small class="zhs">依據</small></p>' + evOne + "</div>";
+      '<p class="cz-sub">Evidence<small class="zhs">依據</small></p>' + evOne + "</details></div>";
   }
   function drawPlanTables() {
     var el = $("#czPlanT"); if (!el) return;
