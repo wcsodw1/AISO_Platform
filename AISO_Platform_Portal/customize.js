@@ -1022,7 +1022,7 @@
     return '<div class="cz-vsols cz-vsols4">' + cards + "</div>" +
       /* David 2026-12-07 「一樣 精簡」: three short lines; the rest behind the ○ */
       '<ul class="cz-vfine">' +
-      '<li>Estimated with Q4 MoE models (Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B).<small class="zhs">以 Q4 MoE 模型（Gemma 4 26B、Qwen3.6-35B、Qwen3.8-27B）估算。</small></li>' +
+      '<li>This estimate is based on the use case of the current three models: Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B (Q4).<small class="zhs">此估算基於目前三個模型（Gemma 4 26B、Qwen3.6-35B、Qwen3.8-27B，Q4）的使用情境。</small></li>' +
       '<li>H100 / H200 / B300: memory only, not tested.' + vdot("e", "Not listed: NVIDIA B200 180 GB HBM3e; Vera Rubin to be added.", "未列：NVIDIA B200 單卡 180 GB HBM3e；Vera Rubin 待補。") + '<small class="zhs">H100／H200／B300 只看記憶體，未實測。</small></li>' +
       '<li>From 4,000 people: H200 and above only.<small class="zhs">4,000 人起只列 H200 以上。</small></li>' +
       '<li>Range = conservative (NP ' + PLAN.cLo + ' per GPU) to tight (NP ' + PLAN.cHi + ' per GPU).<small class="zhs">範圍＝保守（每卡 NP ' + PLAN.cLo + '）到緊繃（每卡 NP ' + PLAN.cHi + '）。</small></li></ul>' +
@@ -1058,8 +1058,8 @@
         g + " GPUs · " + sv + (sv === 1 ? " server" : " servers") + vdot("e", "Memory only, not tested", "僅記憶體估算，尚無實測") + "</td><td>≈ " + fmt(users) + vdot("e", sv + " × 8 × " + u.vram + " GB ÷ " + fmt(Math.round(budget)) + " GB × " + fmt(people) + " people", sv + " × 8 × " + u.vram + " GB ÷ " + fmt(Math.round(budget)) + " GB × " + fmt(people) + " 人") + "</td></tr>";
     }).join("");
     return '<div class="cz-vup"><p class="cz-sub">Consider upgrading<small class="zhs">可考慮升級</small></p>' +
-      '<p>' + need.machines + " PRO6000 servers is more than " + VIS_UP_FROM + ", so a larger GPU is worth comparing. Estimated with Q4 MoE models (Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B)." +
-      '<small class="zhs">PRO6000 超過 ' + VIS_UP_FROM + " 台，可比較更大的 GPU。以 Q4 的 MoE 模型（Gemma 4 26B、Qwen3.6-35B、Qwen3.8-27B）估算。</small></p>" +
+      '<p>' + need.machines + " PRO6000 servers is more than " + VIS_UP_FROM + ", so a larger GPU is worth comparing. This estimate is based on the use case of the current three models: Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B (Q4)." +
+      '<small class="zhs">PRO6000 超過 ' + VIS_UP_FROM + " 台，可比較更大的 GPU。此估算基於目前三個模型（Gemma 4 26B、Qwen3.6-35B、Qwen3.8-27B，Q4）的使用情境。</small></p>" +
       '<div class="cz-tw"><table class="cz-t"><thead><tr><th>Model<small class="zhs">機型</small></th><th>Memory per GPU<small class="zhs">單卡記憶體</small></th><th>Interconnect<small class="zhs">互連</small></th><th>Memory only<small class="zhs">僅記憶體估算</small></th><th>Users (estimate)<small class="zhs">預估承載人數</small></th></tr></thead><tbody>' + rows + "</tbody></table></div>" +
       '<p class="cz-fine">Memory only: GPUs = Total Memory Budget ' + fmt(Math.round(budget)) + " GB ÷ memory per GPU; users = server memory ÷ budget × " + fmt(people) + ". Speed is not counted: by memory alone PRO6000 would also need only " + proMem + " GPUs, the " + need.gpus + " come from the speed target. " +
       "Pros: room for larger or better models, more bandwidth and NVLink. Cons: higher price, not tested on this platform." +
