@@ -63,7 +63,7 @@
   }
   /* David 2026-12-08: two classes - A Standard (per machine, PRO6000 stays clickable) and B Optimize (every comparison, aiDAPTIV included) */
   const OPT = [["t", "Tool Comparison", "工具比較"], ["k", "Model comparison", "模型比較・能力與效率"], ["g", "gufo vs llama.cpp", "推論引擎比較・AISO1-Windows"], ["d", "Dynamo routing", "雙卡路由・PRO6000"], ["e", "EAGLE-4", "草稿加速・PRO6000"], ["a", "aiDAPTIV", "Without / Cold / Warm・PRO6000"]];
-  const CATS = [["模型驗測", "Model validation", ["k"]], ["推論引擎與加速", "Inference engines & acceleration", ["e", "g"]], ["記憶體與 MoE 優化", "Memory & MoE optimisation", []], ["部署與服務管理", "Deployment & serving", ["d"]], ["其他", "Others", ["t"]]];
+  const CATS = [["模型驗測", "Model validation", ["k"]], ["推論引擎與加速", "Inference engines & acceleration", ["e", "g", "a"]], ["記憶體與 MoE 優化", "Memory & MoE optimisation", []], ["部署與服務管理", "Deployment & serving", ["d"]], ["其他", "Others", ["t"]]];
   const GRP = [["s", "A", "Standard", "標準測試・依機台看結果"], ["o", "B", "Optimize", "優化測試・所有有變化的比較"]];
   let lastOpt = mode !== "m" ? mode : "t";
   const AIV = [["3.03", "Llama-3.3-70B · GPT-OSS-120B · vLLM", "stress-test-pro6000.html"], ["3.05", "GPT-OSS-20B · Gemma4-26B · vLLM", "stress-test-pro6000-305.html"]];
@@ -75,15 +75,17 @@
   const REPS = ["sglang-report.html", "maya-report.html", "tensorfold-report.html", "lmcache-report.html"];
   const DIFF = { e: 1 }, DIFFH = { "sglang-report.html": 1 };
   let REPL = [];
+  /* David 2026-12-09: the PRO6000 optimisation block is ONE clickable line like the others; the six classes live on its own page. */
+  const TUNE = `<a class="br-or br-rep" href="stress-test-pro6000-q4km.html#ot"><span class="br-on">PRO6000 Tuning<small>參數調校・llama.cpp Q4_K_M</small></span><span class="br-cl">${bi("Weights · draft · N-gram · KV · engine", "權重・草稿・N-gram・KV・引擎")}</span><span class="br-ov">${bi("Open", "開啟")} →</span></a>`;
   function repRows() {
-    return REPL.map(it => `<a class="br-or br-rep" href="${esc(it.href)}"><span class="br-on">${esc(it.task)}<small>${esc(it.zh || "")}</small>${DIFFH[it.href] ? `<em class="br-df">${bi("Different conditions", "條件不同")}</em>` : ""}</span><span class="br-cl">${esc(((it.now || {}).zh || "").replace(/^四階段完成：/, ""))}</span><span class="br-ov">${bi("Open report", "開啟報告")} →</span></a>`).join("");
+    return TUNE + REPL.map(it => `<a class="br-or br-rep" href="${esc(it.href)}"><span class="br-on">${esc(it.task)}<small>${esc(it.zh || "")}</small>${DIFFH[it.href] ? `<em class="br-df">${bi("Different conditions", "條件不同")}</em>` : ""}</span><span class="br-cl">${esc(((it.now || {}).zh || "").replace(/^四階段完成：/, ""))}</span><span class="br-ov">${bi("Open report", "開啟報告")} →</span></a>`).join("");
   }
   function render() {
     const grp = mode === "m" ? "s" : "o";
     const top = `<div class="br-groups" role="tablist" aria-label="Class">${GRP.map(([k, n, en, zh]) => `<button type="button" role="tab" class="br-grp${k === grp ? " on" : ""}" aria-selected="${k === grp}" data-grp="${k}"><i>${n}</i><b>${en}</b><small>${zh}</small></button>`).join("")}</div>`;
     /* David 2026-12-08: same category together, one row per category, categories as in the research sheet (歸屬). */
     const OPTM = Object.fromEntries(OPT.map(o => [o[0], o])), btn = k => { const [, en, zh] = OPTM[k]; return `<button type="button" role="tab" class="br-mode br-or${k === mode ? " on" : ""}" aria-selected="${k === mode}" data-mode="${k}"><span class="br-on">${en}<small>${zh}</small>${DIFF[k] ? `<em class="br-df">${bi("Different conditions", "條件不同")}</em>` : ""}</span><span class="br-ov">${bi("Open", "開啟")} →</span></button>`; };
-    const subs = grp === "o" ? `<div class="br-cats" role="tablist" aria-label="Optimize">${CATS.map(([zh, en, ks]) => `<div class="br-cat"><p class="br-cn"><b>${zh}</b><small>${en}</small></p>${ks.length ? `<div class="br-modes">${ks.map(btn).join("")}${zh === "推論引擎與加速" ? repRows() : ""}</div>` : `<p class="br-none">${bi("No result yet", "尚無結果")}</p>`}${zh === "推論引擎與加速" ? EMB : ""}</div>`).join("")}</div>` : "";
+    const subs = grp === "o" ? `<div class="br-cats" role="tablist" aria-label="Optimize">${CATS.map(([zh, en, ks]) => `<div class="br-cat"><p class="br-cn"><b>${zh}</b><small>${en}</small></p>${ks.length ? `<div class="br-modes">${ks.map(btn).join("")}${zh === "推論引擎與加速" ? repRows() : ""}</div>` : `<p class="br-none">${bi("No result yet", "尚無結果")}</p>`}</div>`).join("")}</div>` : "";
     document.getElementById("brRoot").innerHTML = top + subs + (mode === "k" || mode === "g" || mode === "d" || mode === "e" ? "" : mode === "a" ? aidaptiv() : mode === "t" ? levels() : standard());
     document.getElementById("brModels").hidden = mode !== "k";
     document.getElementById("brGufo").hidden = mode !== "g";
