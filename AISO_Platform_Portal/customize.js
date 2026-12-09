@@ -1208,10 +1208,10 @@
       '<table class="cz-vmini">' + head +
         two("Concurrent requests", "同時請求", function (r) { return r.np.toLocaleString("en-US"); }, EM("", "")) +
         two("Total Memory Budget", "總記憶體預算", function (r) { return f1(r.budget, 0) + " GB"; }, EM("", "")) + "</table>" +
-        '<p class="cz-fine">' + VIS_NORMAL + "% and " + VIS_AT_ONCE + '% are our assumptions, no source states them. Reference points:<small class="zhs">' + VIS_NORMAL + "% 與 " + VIS_AT_ONCE + '% 是我們的假設，沒有來源直接給這兩個數。參考點：</small></p>' +
+        '<p class="cz-fine">' + VIS_NORMAL + "% and " + VIS_AT_ONCE + '% are planning values. ' + VIS_AT_ONCE + '% appears in the NVIDIA guide; ' + VIS_NORMAL + '% sits between its 10% and 16% cases; no source calls it "normal use".<small class="zhs">' + VIS_NORMAL + "% 與 " + VIS_AT_ONCE + '% 是規劃參考值。' + VIS_AT_ONCE + '% 見於 NVIDIA 指南；' + VIS_NORMAL + '% 介於其 10% 與 16% 情境之間；沒有來源把它稱為「一般使用」。</small></p>' +
         '<ul class="cz-vfine">' +
-        '<li><a href="https://docs.nvidia.com/reference-architectures/enterprise-rag-retrieval-scaling-and-sizing-guide/rag-sizing-guidelines" target="_blank" rel="noopener">NVIDIA RAG Sizing Guidelines</a>: peak 10%, large tier 20% of users at once<small class="zhs">NVIDIA RAG 規劃指南：尖峰 10%，大型 20% 的人同時用</small></li>' +
-        '<li><a href="https://support.ptc.com/help/codebeamer_ai/en/codebeamer/install_guide/ig_chd_infra_sizing_guide.html" target="_blank" rel="noopener">PTC Codebeamer sizing guide</a>: peak = 2–3× average<small class="zhs">PTC Codebeamer 規劃指南：尖峰＝平均 2–3 倍</small></li>' +
+        '<li><a href="https://docs.nvidia.com/reference-architectures/enterprise-rag-retrieval-scaling-and-sizing-guide/rag-sizing-guidelines" target="_blank" rel="noopener">NVIDIA RAG Sizing Guidelines</a>: base example 10% of users at peak; scenarios 5–30%, incl. "Peak 30% CR = 3000" for 10,000 users (RAG Chat)<small class="zhs">NVIDIA RAG 規劃指南：基準範例尖峰 10%；情境 5～30%，含 1 萬人「Peak 30% CR = 3000」（RAG Chat）</small></li>' +
+        '<li><a href="https://support.ptc.com/help/codebeamer_ai/en/codebeamer/install_guide/ig_chd_infra_sizing_guide.html" target="_blank" rel="noopener">PTC Codebeamer sizing guide</a>: peak-to-average ratio, typical 2–3× (a sizing input; 15% → 30% is 2×)<small class="zhs">PTC Codebeamer 規劃指南：尖峰與平均比，典型 2～3 倍（規劃輸入項；15%→30% 正好 2 倍）</small></li>' +
         '<li><a href="https://lenovopress.lenovo.com/lp2130-lenovo-llm-sizing-guide" target="_blank" rel="noopener">Lenovo LLM sizing guide</a>: size for peak, not average<small class="zhs">Lenovo LLM 規劃指南：以尖峰而非平均規劃</small></li></ul>');
     var p3 = part(3, "Hardware to buy", "需購買的硬體",
       "", "",
