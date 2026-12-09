@@ -798,6 +798,7 @@
      Department shares = BLS industry occupation estimate (not the customer's real headcount), adjustable, normalised to 100%.
      Speed per GPU (NP 30 expected, NP 20 conservative) is NOT measured: shown as an estimate. Prices are not given: "to be provided". */
   var VIS_AT_ONCE = 70, VMIX = "aiso.visMix";
+  var H100_NP = 30;      /* scenario trial: NP per H100 GPU, from a public single-H100 test (Qwen3.8-27B FP8, vLLM, NP 32, short input); NOT measured on AISO (Q4, llama.cpp, mixed input) */
   function visDepts(data) {
     var ws = data.workforceSizing, cat = {}; (data.categories || []).forEach(function (c) { cat[c.id] = c; });
     var rows = (data.departments || []).map(function (d) { var c = cat[d.cat] || {}; return { key: d.en, en: d.en, zh: d.zh, use: [c.en || d.cat, c.zh || ""], input: parseFloat(c.rec) || ws.otherInput, base: ws.occupations[d.en] || 0 }; });
@@ -970,6 +971,13 @@
         return { m: m, basis: "speed", servers: sv, gpus: g, users: Math.floor(g * PLAN.cHi / (VIS_AT_ONCE / 100)),
           howEn: g + " GPUs × NP " + PLAN.cHi + " ÷ " + VIS_AT_ONCE + "% (speed target, an estimate)", howZh: g + " 張 × 每卡 NP " + PLAN.cHi + " ÷ " + VIS_AT_ONCE + "%（速度要求，預估）" };
       }
+      if (m.id === "h100") {
+        var npH = Math.ceil(people * VIS_AT_ONCE / 100), gmH = Math.ceil(res.budget / m.vram),
+            svH = Math.max(1, Math.ceil(npH / (GPU_PER * H100_NP)), Math.ceil(gmH / GPU_PER)), gH = svH * GPU_PER;
+        return { m: m, basis: "trial", need: gmH, servers: svH, gpus: gH, users: Math.floor(gH * H100_NP / (VIS_AT_ONCE / 100)),
+          howEn: GPU_PER + " GPUs × NP " + H100_NP + " = " + GPU_PER * H100_NP + " requests per server ÷ " + VIS_AT_ONCE + "% at once (scenario trial, not measured)",
+          howZh: GPU_PER + " 張 × 每卡 NP " + H100_NP + " = 每台 " + GPU_PER * H100_NP + " 路 ÷ 同時 " + VIS_AT_ONCE + "%（情境試算，待實測）" };
+      }
       var gm = Math.ceil(res.budget / m.vram), s2 = Math.ceil(gm / GPU_PER), g2 = s2 * GPU_PER;
       return { m: m, basis: "memory", need: gm, servers: s2, gpus: g2, users: Math.floor(g2 * m.vram / res.budget * people),
         howEn: s2 + " × 8 × " + m.vram + " GB ÷ " + Math.round(res.budget).toLocaleString("en-US") + " GB × " + people.toLocaleString("en-US") + " people (memory only, not tested)",
@@ -1002,8 +1010,8 @@
         '<b>' + m.en + '</b><small class="zhs">' + m.zh + "</small>" +
         "Spec: " + m.spec + ' · <a href="' + m.specLink + '">source</a><small class="zhs">規格：' + m.specZh + "</small>" +
         "Level: " + r.level[0] + '<small class="zhs">等級：' + r.level[1] + "</small>" +
-        "Basis: " + (r.basis === "speed" ? "speed target, NP " + PLAN.cHi + " per GPU (estimate)" : "memory only, needs " + r.need + " GPUs (not tested)") +
-        '<small class="zhs">估算依據：' + (r.basis === "speed" ? "速度要求，每卡 NP " + PLAN.cHi + "（預估）" : "僅記憶體，需 " + r.need + " 張（未實測）") + "</small>" +
+        "Basis: " + (r.basis === "speed" ? "speed target, NP " + PLAN.cHi + " per GPU (estimate)" : r.basis === "trial" ? "scenario trial, NP " + H100_NP + " per GPU, to be measured" : "memory only, needs " + r.need + " GPUs (not tested)") +
+        '<small class="zhs">估算依據：' + (r.basis === "speed" ? "速度要求，每卡 NP " + PLAN.cHi + "（預估）" : r.basis === "trial" ? "情境試算，每卡 NP " + H100_NP + "（待實測）" : "僅記憶體，需 " + r.need + " 張（未實測）") + "</small>" +
         "Users: " + r.howEn + '<small class="zhs">人數算法：' + r.howZh + "</small>" +
         "Pro: " + m.pro2[0] + '<small class="zhs">優點：' + m.pro2[1] + "</small>" +
         "Con: " + m.con2[0] + '<small class="zhs">缺點：' + m.con2[1] + "</small>" +
@@ -1012,7 +1020,7 @@
         "</header>" + "" +
         '<figure class="cz-vmimg"><img src="' + m.img + '" alt="' + m.en + '" loading="lazy"' + (m.imgScale ? ' style="transform:scale(' + m.imgScale + ')"' : "") + "></figure>" +
         '<p class="cz-vbig">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + (r.svHi > 1 ? " servers" : " server") + '<small class="zhs">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + " 台</small></p>" +
-        '<p class="cz-vbig">' + (r.memCap ? "≤ " + fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " users / server" + vdot("e", r.memCap ? "Memory capacity cap, not a servable count: no speed test, weights and engine overhead not deducted. " + r.howEn : "Conservative to tight: NP " + PLAN.cLo + " to " + PLAN.cHi + " per GPU. " + r.howEn, "保守到緊繃：每卡 NP " + PLAN.cLo + "～" + PLAN.cHi + "。" + r.howZh) + '<small class="zhs">' + (r.memCap ? "每台記憶體上限 ≤ " + fmt(r.perHi) + " 人（未實測）" : "每台約 " + fmt(r.perLo) + "–" + fmt(r.perHi) + " 人") + "</small></p>" +
+        '<p class="cz-vbig">' + (r.memCap ? "≤ " + fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " users / server" + vdot("e", r.memCap ? "Memory capacity cap, not a servable count: no speed test, weights and engine overhead not deducted. " + r.howEn : r.basis === "trial" ? "Scenario trial, conservative to tight = 77% to 100% of NP " + H100_NP + " per GPU. NP " + H100_NP + " comes from a public single-H100 test (Qwen3.8-27B FP8, vLLM, NP 32, short input), not from AISO (Q4, llama.cpp, mixed input); to be measured. " + r.howEn : "Conservative to tight: NP " + PLAN.cLo + " to " + PLAN.cHi + " per GPU. " + r.howEn, r.memCap ? "記憶體容量上限，不是可服務人數：未做速度測試，權重與引擎開銷未扣除。" + r.howZh : r.basis === "trial" ? "情境試算，保守到緊繃＝每卡 NP " + H100_NP + " 的 77%～100%。NP " + H100_NP + " 取自公開的單張 H100 測試（Qwen3.8-27B FP8、vLLM、NP 32、短輸入），不是 AISO 的 Q4／llama.cpp／混合輸入；待實測。" + r.howZh : "保守到緊繃：每卡 NP " + PLAN.cLo + "～" + PLAN.cHi + "。" + r.howZh) + '<small class="zhs">' + (r.memCap ? "每台記憶體上限 ≤ " + fmt(r.perHi) + " 人（未實測）" : "每台約 " + fmt(r.perLo) + "–" + fmt(r.perHi) + " 人" + (r.basis === "trial" ? "（試算）" : "")) + "</small></p>" +
         /* David 2026-12-09 「拿掉」: no price on the cards */
         "</article>";
     }).join("");
@@ -1020,7 +1028,7 @@
       /* David 2026-12-07 「一樣 精簡」: three short lines; the rest behind the ○ */
       '<ul class="cz-vfine">' +
       '<li>This estimate is based on the use case of the current three models: Gemma 4 26B, Qwen3.6-35B, Qwen3.8-27B (Q4).<small class="zhs">此估算基於目前三個模型（Gemma 4 26B、Qwen3.6-35B、Qwen3.8-27B，Q4）的使用情境。</small></li>' +
-      '<li>H100 / H200 / B300: memory only, not tested.' + vdot("e", "Not listed: NVIDIA B200 180 GB HBM3e; Vera Rubin to be added.", "未列：NVIDIA B200 單卡 180 GB HBM3e；Vera Rubin 待補。") + '<small class="zhs">H100／H200／B300 只看記憶體，未實測。</small></li>' +
+      '<li>H100: scenario trial, NP 30 per GPU, to be measured. H200 / B300: memory only, not tested.' + vdot("e", "Not listed: NVIDIA B200 180 GB HBM3e; Vera Rubin to be added.", "未列：NVIDIA B200 單卡 180 GB HBM3e；Vera Rubin 待補。") + '<small class="zhs">H100：情境試算，每卡 NP 30，待實測。H200／B300：只看記憶體，未實測。</small></li>' +
       '<li>From 4,000 people: H200 and above only.<small class="zhs">4,000 人起只列 H200 以上。</small></li>' +
       '<li>Range = conservative (NP ' + PLAN.cLo + ' per GPU) to tight (NP ' + PLAN.cHi + ' per GPU).<small class="zhs">範圍＝保守（每卡 NP ' + PLAN.cLo + '）到緊繃（每卡 NP ' + PLAN.cHi + '）。</small></li></ul>' +
       /* David 2026-12-08: one-line legend for the dots */
@@ -1032,12 +1040,12 @@
   function visSumHw(rs, phase) {
     var fmt = function (x) { return x.toLocaleString("en-US"); }, SHORT = { pro: "PRO6000", h100: "H100", h200: "H200", b300: "B300" };
     var all = rs.map(function (r) { return visMachineRows(r, phase.people); });
-    var cell = function (r) { return r && !r.skip ? '<span class="cz-vlc' + (r.pick ? " pick" : "") + '" title="' + r.howEn + " / " + r.howZh + '">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + "台 · 每台 " + (r.memCap ? "≤ " + fmt(r.perHi) + " 人（記憶體上限）" : fmt(r.perLo) + "–" + fmt(r.perHi) + " 人") + "" + "</span>" : "—"; };
+    var cell = function (r) { return r && !r.skip ? '<span class="cz-vlc' + (r.pick ? " pick" : "") + '" title="' + r.howEn + " / " + r.howZh + '">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + "台 · 每台 " + (r.memCap ? "≤ " + fmt(r.perHi) + " 人（記憶體上限）" : fmt(r.perLo) + "–" + fmt(r.perHi) + " 人" + (r.basis === "trial" ? "（試算）" : "")) + "" + "</span>" : "—"; };
     var rows = VIS_MACHINES.map(function (m, i) {
       if (all.every(function (list) { return !list[i] || list[i].skip; })) return "";
       var r0 = all[0][i] || {};
-      var tipEn = m.en + ": " + m.spec + ". " + (r0.basis === "speed" ? "Sized by the speed target, NP " + PLAN.cHi + " per GPU." : "Sized by memory only, not tested.") + " " + (r0.howEn || "—") + ". + " + m.pros[0] + ". − " + m.cons[0] + ".";
-      var tipZh = m.zh + "：" + m.specZh + "。" + (r0.basis === "speed" ? "依速度要求，每卡 NP " + PLAN.cHi + "。" : "僅記憶體估算，未實測。") + (r0.howZh || "—") + "。＋" + m.pros[1] + "；－" + m.cons[1] + "。";
+      var tipEn = m.en + ": " + m.spec + ". " + (r0.basis === "speed" ? "Sized by the speed target, NP " + PLAN.cHi + " per GPU." : r0.basis === "trial" ? "Scenario trial, NP " + H100_NP + " per GPU, to be measured." : "Sized by memory only, not tested.") + " " + (r0.howEn || "—") + ". + " + m.pros[0] + ". − " + m.cons[0] + ".";
+      var tipZh = m.zh + "：" + m.specZh + "。" + (r0.basis === "speed" ? "依速度要求，每卡 NP " + PLAN.cHi + "。" : r0.basis === "trial" ? "情境試算，每卡 NP " + H100_NP + "，待實測。" : "僅記憶體估算，未實測。") + (r0.howZh || "—") + "。＋" + m.pros[1] + "；－" + m.cons[1] + "。";
       return '<span class="cz-vln">' + SHORT[m.id] + vdot("e", tipEn, tipZh) + "</span>" + all.map(function (list) { return cell(list[i]); }).join("");
     }).join("");
     return '<div class="cz-vlist cz-vlist1"><span></span><span class="cz-vlh">Phase ' + phase.n + '<small class="zhs">' + phase.people.toLocaleString("en-US") + " 人</small></span>" + rows + "</div>" +
@@ -1252,8 +1260,8 @@
     var gp = res.totals[1], gpLow = res.totals[2];
     var s2 = '<section class="cz-vis-step" id="plan-s2">' + vhead(vh(2, "Calculation", "計算"), "", true) +
       '<p class="cz-vsum">People<small class="zhs">人數</small> <b>' + phase.people.toLocaleString("en-US") + "</b>" + vdot("k", "Customer input", "客戶提供") + " × " + VIS_AT_ONCE + '% at once<small class="zhs">同時使用</small>' + vdot("e", "Assumption", "假設") +
-        vasm(VIS_AT_ONCE + "% at once is a design stress case; no paper supports it. Public sizing uses a lower peak (10% of users, 6%-30% variants) [10]; agents and reasoning keep requests on the GPU longer, so real use can be higher. Little's law: requests at once ≈ people × questions per minute × seconds per answer ÷ 60; at 20 tokens/s a 1,024-token answer takes about 51 s.",
-          "同時 " + VIS_AT_ONCE + "% 是設計壓力情境，沒有論文支持。公開規劃用較低尖峰（使用者 10%，另有 6%～30% 情境）[10]；Agent／推理佔用 GPU 更久，實際可能更高。Little's law：同時請求 ≈ 人數 × 每分鐘提問數 × 每個回答佔用秒數 ÷ 60；每秒 20 tokens、1,024 tokens 的回答約 51 秒。") + vcite([10]) + "</p>" +
+        vasm("At once = people who have a question waiting or being answered at the same peak moment; each one holds its KV cache memory. " + VIS_AT_ONCE + "% at once is a design stress case; no paper supports it. Public sizing uses a lower peak (10% of users, 6%-30% variants) [10]; agents and reasoning keep requests on the GPU longer, so real use can be higher. Little's law: requests at once ≈ people × questions per minute × seconds per answer ÷ 60; at 20 tokens/s a 1,024-token answer takes about 51 s.",
+          "「同時」＝尖峰時刻有問題在等待或回答中的人數比例，每一筆都佔用 KV cache 記憶體。同時 " + VIS_AT_ONCE + "% 是設計壓力情境，沒有論文支持。公開規劃用較低尖峰（使用者 10%，另有 6%～30% 情境）[10]；Agent／推理佔用 GPU 更久，實際可能更高。Little's law：同時請求 ≈ 人數 × 每分鐘提問數 × 每個回答佔用秒數 ÷ 60；每秒 20 tokens、1,024 tokens 的回答約 51 秒。") + vcite([10]) + "</p>" +
       '<div class="cz-vkpi cz-vkpi3"><p><span>Concurrent Requests<small class="zhs">同時請求數</small></span><b>' + np.toLocaleString("en-US") + vdot("e", "From the " + VIS_AT_ONCE + "% at-once assumption", "由同時 " + VIS_AT_ONCE + "% 假設推算") + '</b><em>' + phase.people.toLocaleString("en-US") + " × " + VIS_AT_ONCE + '%</em></p>' +
       '<p><span>Memory Budget<small class="zhs">記憶體需求</small></span><b>' + f1(res.budget, 0) + ' GB' + vdot("e", "Weights + KV + runtime, from the assumed mix", "依假設的部門比例推算") + '</b><em>Total Memory Budget · ' + res.models.length + ' models · ' + qLabel() + '</em></p>' +
       /* David 2026-12-07: show machines first; GPUs stay as the small line (servers = GPUs ÷ 8, rounded up) */
