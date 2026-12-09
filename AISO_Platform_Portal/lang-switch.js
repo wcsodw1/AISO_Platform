@@ -20,14 +20,14 @@
   }
   var css = document.createElement("style");
   css.textContent = 'html[data-lang="en"] .zhs,html[data-lang="en"] .zh{display:none!important}html[data-lang="zh"] .lg-en{display:none!important}html[data-lang="zh"] small.zhs,html[data-lang="zh"] .zh{display:inline;font-size:inherit!important;color:inherit!important;margin:0!important}' +
-    '.lang-sw{position:fixed;top:86px;right:14px;z-index:60;display:flex;border:1px solid rgba(244,239,228,.4);background:#14171c}.lang-sw button{padding:6px 14px;border:0;background:transparent;color:#f4efe4;font:inherit;font-size:16px;font-weight:700;cursor:pointer}.lang-sw button+button{border-left:1px solid rgba(244,239,228,.4)}.lang-sw button.on{background:#d4bb6a;color:#14171c}';
+    '.lang-sw{position:fixed;top:86px;right:14px;z-index:60;display:flex;border:1px solid rgba(244,239,228,.4);background:#14171c}.lang-sw button{padding:6px 14px;border:0;background:transparent;color:#f4efe4;font:inherit;font-size:16px;font-weight:700;cursor:pointer}.lang-sw button+button{border-left:1px solid rgba(244,239,228,.4)}.lang-sw button.on{background:#d4bb6a;color:#14171c}.cz-ctabs{position:relative}.lang-sw.in{position:absolute;top:50%;right:14px;transform:translateY(-50%);z-index:5}@media(max-width:760px){.lang-sw.in{position:static;transform:none;margin:8px 14px;align-self:flex-start;width:max-content}}';
   document.head.appendChild(css);
   function init() {
     root.setAttribute("data-lang", cur);
     box = document.createElement("div"); box.className = "lang-sw"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Language 語言");
     box.innerHTML = '<button type="button" data-l="en">EN</button><button type="button" data-l="zh">中文</button>';
     box.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; set(b.dataset.l === cur ? "both" : b.dataset.l); });
-    document.body.appendChild(box); paint(); wrap(document);
+    var host = document.getElementById("czCust"); if (host) { box.classList.add("in"); host.appendChild(box); } else document.body.appendChild(box); paint(); wrap(document);
     var t = 0; new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { wrap(document); }, 150); }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
