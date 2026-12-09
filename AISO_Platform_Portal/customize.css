@@ -887,3 +887,7 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-vmchips button{font:inherit;font-size:18px;font-weight:700;padding:8px 18px;border:1px solid var(--ln);background:rgba(255,255,255,.03);color:var(--mut);cursor:pointer;border-radius:4px}
 .cz .cz-vmchips button[aria-pressed="true"]{background:rgba(255,255,255,.07)}
 .cz .cz-vmchips button:hover{background:rgba(255,255,255,.1)}
+
+.cz .cz-vmsv{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:12px 0 0}
+.cz .cz-vmsv p{border:1px solid var(--ln);padding:14px 16px}
+.cz .cz-vmsv em{display:block;font-style:normal;margin-top:6px;font-size:16px;color:var(--mut)}

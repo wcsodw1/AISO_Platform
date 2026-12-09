@@ -1082,6 +1082,17 @@
     var sel = vmSelected();
     return '<div class="cz-vmsel"><p class="cz-vmsl">Machines to compare<small class="zhs">要比較的機器</small></p><div class="cz-vmchips">' + VM_IDS.map(function (id) { var on = sel.indexOf(id) >= 0; return '<button type="button" data-vm="' + id + '" aria-pressed="' + on + '" style="' + (on ? "border-color:" + VMC[id] + ";color:" + VMC[id] : "") + '">' + (on ? "✓ " : "") + VM_SHORT[id] + "</button>"; }).join("") + '</div><p class="cz-fine">Pick one or more; section 3 and the summary show only these.<small class="zhs">可複選；第 3 節與摘要只顯示選到的機器。</small></p></div>';
   }
+  /* David 2026-12-09: keep the original Servers design (big number, GPUs ÷ 8 line, hardware line) but for each machine the customer picked */
+  function vmServers(res, people) {
+    var chosen = vmSelected(), rows = visMachineRows(res, people, true).filter(function (r) { return chosen.indexOf(r.m.id) >= 0 && !r.skip; });
+    if (!rows.length) return "";
+    return '<div class="cz-vkpi cz-vkpi3 cz-vmsv">' + rows.map(function (r) {
+      var peak = r.svHi, norm = r.svNormal && r.svNormal < peak ? r.svNormal : 0;
+      return '<p style="border-color:' + VMC[r.m.id] + '"><span style="color:' + VMC[r.m.id] + '">' + VM_SHORT[r.m.id] + ' · Servers<small class="zhs">機台數量</small></span><b>' + peak + ' <small class="cz-unit">台</small>' + vdot(r.basis === "speed" ? "e" : "e", r.howEn, r.howZh) + '</b>' +
+        '<em>' + (r.gpus || peak * GPU_PER) + " GPUs ÷ " + GPU_PER + " per server, rounded up" + (norm ? "; normal use " + norm : "") + '<small class="zhs">' + (r.gpus || peak * GPU_PER) + " 張 GPU ÷ " + GPU_PER + " 張／台，進位" + (norm ? "；一般使用 " + norm + " 台" : "") + '</small></em>' +
+        '<em>' + r.m.en + ': ' + r.m.spec + '<small class="zhs">' + r.m.zh + '：' + r.m.specZh + '</small></em></p>';
+    }).join("") + "</div>";
+  }
   /* at once per server, same idea as the people rule: a span wider than 20 shows its midpoint (to 10) +-10 */
   function npRange(r) {
     var lo = r.npSrv, hi = r.npCap > r.npSrv ? r.npCap : r.npSrv;
@@ -1380,7 +1391,7 @@
       '<div class="cz-vkpi cz-vkpi3"><p><span>Concurrent Requests<small class="zhs">同時請求數</small></span><b>' + np.toLocaleString("en-US") + vdot("e", "From the " + VIS_AT_ONCE + "% at-once assumption", "由同時 " + VIS_AT_ONCE + "% 假設推算") + '</b><em>' + phase.people.toLocaleString("en-US") + " × " + VIS_AT_ONCE + '%</em></p>' +
       '<p><span>Memory Budget<small class="zhs">記憶體需求</small></span><b>' + f1(res.budget, 0) + ' GB' + vdot("e", "Weights + KV + runtime, from the assumed mix", "依假設的部門比例推算") + '</b><em>Total Memory Budget · ' + res.models.length + ' models · ' + qLabel() + '</em></p>' +
       /* David 2026-12-09: machines are not decided yet, so section 2 stops at the memory and request need and offers the machines as a choice */
-      '</div>' + vmPicker() +
+      '</div>' + vmPicker() + vmServers(res, phase.people) +
       '<details class="cz-vis-method" id="czVisMethod"' + (open ? " open" : "") + '><summary class="cz-vcalc"><i class="cz-vcarr" aria-hidden="true">▶</i><span class="cz-vct"><span class="cz-vshow">View Calculation<small class="zhs">科學化計算方法</small></span><span class="cz-vhide">Hide<small class="zhs">收起</small></span><em class="cz-vswap"><span class="en">Arithmetic · Memory budget</span><span class="zh" lang="zh-Hant">算術推導・記憶體預算</span></em></span><b class="cz-vcres">Total ' + f1(res.budget, 0) + ' GB<small class="zhs">Phase ' + phase.n + '</small></b></summary>' +
       memTotal + '<div class="cz-mbgrid">' + memBlocks.map(function (b) { return b.html; }).join("") + "</div>" +
       '<p class="cz-mbnote">Memory = (Model Weights + KV Cache + Runtime Overhead ' + RUNTIME + ' GB) × (1 + Capacity Headroom ' + HEAD + '%), per model; KV Cache = Σ over 4K / 8K / 64K of requests × KV per request. Requests are split over the input lengths by the department mix, then evenly over the 3 models.<small class="zhs">每個模型：（權重 + KV + 執行開銷 ' + RUNTIME + ' GB）×（1 + 預留容量 ' + HEAD + '%）；KV 依 4K／8K／64K 各自的請求數 × 每請求 KV 加總，不用單一平均長度。請求先依部門比例分到各輸入長度，再平均分給 3 個模型。</small></p>' +
