@@ -980,7 +980,11 @@
     rows.forEach(function (r) { r.pick = false; r.skip = people >= 4000 && (r.m.id === "pro" || r.m.id === "h100"); r.level = visLevel(r.servers);
       /* David 2026-12-09: no "Recommended"; show a range, conservative (NP cLo per GPU) to tight (NP cHi per GPU), per server and servers needed */
       var hi = r.users / r.servers, lo = hi * PLAN.cLo / PLAN.cHi;
-      r.perHi = Math.round(hi); r.perLo = Math.round(lo);
+      /* David 2026-12-09 「數字請用區間整數 ex: 100-150，range 正負值最多 100 人可取平均」: shown range in steps of 50; wider than ±100 -> midpoint ±100.
+         Servers needed (svLo / svHi below) still use the exact numbers. */
+      var rLo = Math.max(0, Math.floor(lo / 50) * 50), rHi = Math.ceil(hi / 50) * 50;
+      if (rHi - rLo > 200) { var mid = Math.round((lo + hi) / 2 / 50) * 50; rLo = Math.max(0, mid - 100); rHi = mid + 100; }
+      r.perHi = rHi; r.perLo = rLo;
       r.svLo = Math.max(1, Math.ceil(people / hi)); r.svHi = Math.max(r.svLo, Math.ceil(people / lo)); });
     return rows;
   }
