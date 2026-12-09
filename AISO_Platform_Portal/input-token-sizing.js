@@ -59,8 +59,8 @@
         <p>${bi("Reference case: 70% concurrent usage, even traffic across Gemma 4 26B, Qwen3.6-35B and Qwen3.8-27B. RTX PRO 6000 96 GB (86.4 GB usable), eight GPUs per machine, one model per GPU. No standby machines included.",
                  "固定試算案例：70% 同時使用，三個模型平均分流。RTX PRO 6000 每卡 96 GB（可用 86.4 GB），每台八卡、一卡一模型，未含備援。")}</p>
         ${table("Reference GPU and machine sizing", [bi("Capacity condition", "配置條件"), bi("500 users / NP 350", "第一階段"), bi("4,000 users / NP 2,800", "第二階段")], formatted)}
-        <p>${bi("Memory budget uses Q4_K_M weights, FP16 KV at 4K, 8K and 64K, 5 GB runtime per replica and 15% headroom. The 20 and 30 NP rows assume each request sustains ≥20 tok/s with mixed input lengths. This still needs testing, especially at 64K.",
-                 "記憶體用 Q4_K_M 權重，分別加總 4K、8K、64K 的 FP16 KV，每個模型副本另加 5 GB 執行開銷與 15% 餘裕。NP 20／30 兩列假設混跑仍達每請求 ≥20 tok/s，尤其 64K 待實測。")}</p>
+        <p>${bi("Memory budget uses Q4_K_M weights, FP16 KV at 4K, 8K and 64K, 5 GB runtime per replica and 15% headroom. The NP 13 and NP 10 rows come from the single-GPU ladder test (llama.cpp Q4_K_M): about 13 users per GPU keep ≥20 tok/s at 4K, fewer at 16K. 64K is not measured. An estimate.",
+                 "記憶體用 Q4_K_M 權重，分別加總 4K、8K、64K 的 FP16 KV，每個模型副本另加 5 GB 執行開銷與 15% 餘裕。NP 13／10 兩列依單卡階梯實測：4K 時每卡約 13 人可維持每請求 ≥20 tok/s，16K 更少；64K 未測。為估算。")}</p>
       </section>`;
   }
 
@@ -122,7 +122,7 @@
         const weights = core.weightsOf(model, settings.quant).gb;
         const base = weights + runtimeGB;
         const room = gpuGB / headroom - base;
-        const layouts = room > 0 ? [Infinity, 30, 20].map(speed => replicas(groups, room, speed)) : [null, null, null];
+        const layouts = room > 0 ? [Infinity, 13, 10].map(speed => replicas(groups, room, speed)) : [null, null, null];
         return {
           name: model.name, groups, layouts,
           memory: (base + groups.reduce((sum, group) => sum + group.count * group.perRequest, 0)) * headroom,
@@ -140,7 +140,7 @@
 
   function liveMemory(phase) {
     return phase ? table("Memory budget by model",
-      [bi("Model", "模型"), bi("Requests by input", "各輸入檔位 NP"), bi("Weights + KV + runtime", "單一模型副本總預算"), bi("Peak GPU budget at NP 30", "NP 30 配置每卡最高預算")],
+      [bi("Model", "模型"), bi("Requests by input", "各輸入檔位 NP"), bi("Weights + KV + runtime", "單一模型副本總預算"), bi("Peak GPU budget at NP 13", "NP 13 配置每卡最高預算")],
       phase.rows.map(row => [
         esc(row.name), row.groups.map(group => group.input + "K × " + group.count).join(" · "),
         row.memory.toFixed(1) + " GB", row.peakGB === null ? "—" : row.peakGB.toFixed(1) + " GB"
@@ -151,8 +151,8 @@
     if (!phases.length) return "";
     const labels = [
       bi("Memory fit only", "只看記憶體"),
-      bi("If each GPU sustains NP 30", "每卡 NP 30 達速時"),
-      bi("If each GPU sustains NP 20", "每卡 NP 20 達速時")
+      bi("If each GPU sustains NP 13", "每卡 NP 13 達速時"),
+      bi("If each GPU sustains NP 10", "每卡 NP 10 達速時")
     ];
     return `
       <section class="its-section">
@@ -165,8 +165,8 @@
             const level = levelOf(result.gpus, result.machines);
             return `${result.gpus} GPU / ${level.zh} × ${level.n} 台`;
           })]))}
-        <p>${bi("One model per GPU. Mixed-length speed at NP 20 or 30 is an assumption; 64K speed still needs testing. Counts exclude spare machines.",
-                 "一卡一模型。混合輸入在 NP 20／30 達速是假設，64K 尚待實測。台數未含備援。")}</p>
+        <p>${bi("One model per GPU. NP 13 and 10 come from the single-GPU ladder test (an estimate); 64K speed is not measured. Counts exclude spare machines.",
+                 "一卡一模型。NP 13／10 依單卡階梯實測估算，64K 未測。台數未含備援。")}</p>
       </section>`;
   }
 

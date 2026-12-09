@@ -549,7 +549,7 @@
   /* ---------- 4. Real case plan (David confirmed, 2026-12-07) - everything an estimate 預估 ----------
      Total NP = people x at-once share (default 70%, assumed); expected requests one GPU holds c = 30 (to test) and 22 (Phase 1 need: 350 / 16);
      machines = total NP / (8 x c), rounded up. Level names AI Workstation / AI Server / AI Cluster; thresholds and prices wait for David. */
-  var PLAN = { ratio: 70, ratios: [70, 50, 30, 10], cHi: 30, cLo: 22 };
+  var PLAN = { ratio: 70, ratios: [70, 50, 30, 10], cHi: 13, cLo: 10 };
   var PR = "aiso.planRatio"; try { var pr0 = Number(localStorage.getItem(PR)); if (PLAN.ratios.indexOf(pr0) >= 0) PLAN.ratio = pr0; } catch (e) {}
   function tbl(head, rows) { return '<div class="cz-tw"><table class="cz-tb"><thead><tr>' + head.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" + rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>"; }
   /* ---------- 4. customer block (David 2026-12-07): Customize stays a general calculator; this block is ONE customer's plan.
@@ -1090,8 +1090,8 @@
         row("Benchmark", "驗證狀態", 'Not tested yet<small class="zhs">待測</small>') + "</tbody></table></article>");
     }).join("");
     return '<div class="cz-vsols">' + cards + '</div><p class="cz-fine">Recommended users = GPUs × NP ' + PLAN.cHi + ' per GPU ÷ ' + VIS_AT_ONCE + '% at once. NP ' + PLAN.cHi +
-      ' per GPU is an expectation, not a measurement (NP 20 per GPU would need ' + (low ? low.gpus + " GPUs / " + low.machines + " servers" : "cross-GPU copies") + '; memory alone needs ' + (floor ? floor.gpus : "—") + ' GPUs). Spare machines not included.' +
-      '<small class="zhs">建議使用人數 = GPU 數 × 每卡 NP ' + PLAN.cHi + ' ÷ 同時 ' + VIS_AT_ONCE + '%。每卡 NP ' + PLAN.cHi + ' 是預估值，不是實測（若每卡只撐 20：' + (low ? low.gpus + " 張／" + low.machines + " 台" : "需跨卡") + '；只看記憶體：' + (floor ? floor.gpus : "—") + ' 張）。未含備援。</small></p>';
+      ' per GPU is an estimate from the single-GPU ladder test (NP ' + PLAN.cLo + ' per GPU would need ' + (low ? low.gpus + " GPUs / " + low.machines + " servers" : "cross-GPU copies") + '; memory alone needs ' + (floor ? floor.gpus : "—") + ' GPUs). Spare machines not included.' +
+      '<small class="zhs">建議使用人數 = GPU 數 × 每卡 NP ' + PLAN.cHi + ' ÷ 同時 ' + VIS_AT_ONCE + '%。每卡 NP ' + PLAN.cHi + ' 是依單卡階梯實測的估算（若每卡只撐 ' + PLAN.cLo + '：' + (low ? low.gpus + " 張／" + low.machines + " 台" : "需跨卡") + '；只看記憶體：' + (floor ? floor.gpus : "—") + ' 張）。未含備援。</small></p>';
   }
   /* one-page meeting summary: Phase 1 / Phase 2 side by side, every number tagged Known or Estimate (0 measured so far) */
   function visPickFor(res) {
@@ -1253,7 +1253,7 @@
       '<div class="cz-vkpi cz-vkpi3"><p><span>Concurrent Requests<small class="zhs">同時請求數</small></span><b>' + np.toLocaleString("en-US") + vdot("e", "From the " + VIS_AT_ONCE + "% at-once assumption", "由同時 " + VIS_AT_ONCE + "% 假設推算") + '</b><em>' + phase.people.toLocaleString("en-US") + " × " + VIS_AT_ONCE + '%</em></p>' +
       '<p><span>Memory Budget<small class="zhs">記憶體需求</small></span><b>' + f1(res.budget, 0) + ' GB' + vdot("e", "Weights + KV + runtime, from the assumed mix", "依假設的部門比例推算") + '</b><em>Total Memory Budget · ' + res.models.length + ' models · ' + qLabel() + '</em></p>' +
       /* David 2026-12-07: show machines first; GPUs stay as the small line (servers = GPUs ÷ 8, rounded up) */
-      '<p><span>Servers<small class="zhs">機台數量</small>' + vasm("NP " + PLAN.cHi + " per GPU is assumed, not measured for these 3 models; no paper gives it.", "每卡 NP " + PLAN.cHi + " 是假設，這 3 個模型未實測，沒有文獻。") + '</span><b>' + (gp ? gp.machines + ' <small class="cz-unit">台</small>' : "—") + vdot("e", "NP " + PLAN.cHi + " per GPU, an estimate" + (gpLow ? "; NP 20 would need " + gpLow.machines + " servers" : ""), "以每卡 NP " + PLAN.cHi + " 估算" + (gpLow ? "；若每卡 NP 20 需 " + gpLow.machines + " 台" : "")) + '</b>' +
+      '<p><span>Servers<small class="zhs">機台數量</small>' + vasm("NP " + PLAN.cHi + " per GPU comes from our single-GPU ladder test (llama.cpp Q4_K_M, 20 tok/s per user): Gemma about 10-13, Qwen3.6 about 19 at 4K, lower at 16K. An estimate.", "每卡 NP " + PLAN.cHi + " 依我們的單卡階梯實測（llama.cpp Q4_K_M、每人 20 tok/s）：Gemma 約 10–13、Qwen3.6 4K 約 19，16K 更低。為估算。") + '</span><b>' + (gp ? gp.machines + ' <small class="cz-unit">台</small>' : "—") + vdot("e", "NP " + PLAN.cHi + " per GPU, an estimate" + (gpLow ? "; NP " + PLAN.cLo + " would need " + gpLow.machines + " servers" : ""), "以每卡 NP " + PLAN.cHi + " 估算" + (gpLow ? "；若每卡 NP " + PLAN.cLo + " 需 " + gpLow.machines + " 台" : "")) + '</b>' +
         (gp ? '<em>' + gp.gpus + " GPUs ÷ " + GPU_PER + " per server, rounded up" + '<small class="zhs">' + gp.gpus + " 張 GPU ÷ " + GPU_PER + " 張／台，進位</small></em>" : "") + '</p></div>' +
       '<div class="cz-vhw"><p class="cz-vhwl">Recommended Hardware<small class="zhs">建議設備</small></p><p class="cz-vhwn">RTX PRO 6000 · ' + PRO.vram + ' GB / GPU · ' + GPU_PER + ' GPUs / server' + (gp ? " · " + gp.gpus + " GPUs" : "") + '<small class="zhs">每台 ' + GPU_PER + ' 張' + (gp ? "，共 " + gp.gpus + " 張" : "") + '</small></p>' +
       '<p class="cz-vhwg">Required GPUs and servers are calculated from the memory need and the inference speed.<small class="zhs">依據記憶體需求與推論效能，自動計算所需 GPU 數量及 Server 台數。</small></p></div>' +
@@ -1277,7 +1277,7 @@
       s2: { other: [["LiteLLM research (routing and backup, as the page states it)", "LiteLLM 研究（分流與備援，頁面自述）", "litellm-report.html"]],
         asm: [["Concurrent requests = people × " + VIS_AT_ONCE + "% at once.", "同時請求 = 人數 × 同時 " + VIS_AT_ONCE + "%。"],
           ["Memory budget: our formula (weights + KV cache + runtime, 15% headroom once), shown in View Calculation.", "記憶體預算：本頁公式（權重＋KV＋執行開銷，15% 餘裕只算一次），見 View Calculation。"],
-          ["NP " + PLAN.cHi + " per GPU: not measured.", "每卡 NP " + PLAN.cHi + "：未實測。"],
+          ["NP " + PLAN.cHi + " per GPU: from the single-GPU ladder test, an estimate.", "每卡 NP " + PLAN.cHi + "：依單卡階梯實測，為估算。"],
           ["Routing was measured on 2 PRO6000 GPUs and on AISO1 + PRO6000, not on this cluster.", "分流實測範圍：PRO6000 兩張卡與 AISO1＋PRO6000，非本機群。"]] },
       s3: { other: [["Images: the source of each picture is in the card's ● details", "圖片：來源在各卡 ● 詳細裡", ""]],
         asm: [["Prices: public list prices checked " + VPRICE_DAY + "; H200 has no public price.", "價格：" + VPRICE_DAY + " 查公開售價；H200 查無公開售價。"],
@@ -1310,7 +1310,7 @@
           '<span>Phase ' + phase.number + ' · NP ' + phase.np + '</span><span>' +
           (level ? level.en + ' × ' + level.n + ' 台（試算）' : '單卡配置不可用') + '</span></button>';
       }).join("") +
-      (results.length ? '<p class="cz-warn">NP 30 speed pending<small class="zhs">以每卡 NP 30 試算，速度待測</small></p><a class="cz-dl" href="#machines">See GPU and machine counts<small class="zhs">看 GPU 與台數</small> ↓</a>' : MSG);
+      (results.length ? '<p class="cz-warn">NP ' + PLAN.cHi + ' per GPU, estimate<small class="zhs">以每卡 NP ' + PLAN.cHi + ' 估算（單卡階梯實測）</small></p><a class="cz-dl" href="#machines">See GPU and machine counts<small class="zhs">看 GPU 與台數</small> ↓</a>' : MSG);
   }
   function render() {
     var n = np();
