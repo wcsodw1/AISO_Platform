@@ -103,6 +103,7 @@
   function calculate(core, mix, phases, models, settings) {
     const {gpuGB, perMachine, runtimeGB, headroomPct, modelShares} = settings;
     const headroom = 1 + headroomPct / 100;
+    const speeds = settings.speeds || [Infinity, 13, 10];      // NP per GPU tiers; Customize passes its own for H100 / H200 / B300
     return phases.filter(phase => phase.np > 0).map(phase => {
       const requests = core.splitConcurrency(phase.np, mix.map(group => group.count));
       const byModel = models.map(() => []);
@@ -122,14 +123,14 @@
         const weights = core.weightsOf(model, settings.quant).gb;
         const base = weights + runtimeGB;
         const room = gpuGB / headroom - base;
-        const layouts = room > 0 ? [Infinity, 13, 10].map(speed => replicas(groups, room, speed)) : [null, null, null];
+        const layouts = room > 0 ? speeds.map(speed => replicas(groups, room, speed)) : speeds.map(() => null);
         return {
           name: model.name, groups, layouts,
           memory: (base + groups.reduce((sum, group) => sum + group.count * group.perRequest, 0)) * headroom,
           peakGB: layouts[1] ? (base + layouts[1].peakKV) * headroom : null
         };
       });
-      const totals = [0, 1, 2].map(index => {
+      const totals = speeds.map((_, index) => {
         if (rows.some(row => !row.layouts[index])) return null;
         const gpus = rows.reduce((sum, row) => sum + row.layouts[index].count, 0);
         return {gpus, machines: Math.ceil(gpus / perMachine)};
