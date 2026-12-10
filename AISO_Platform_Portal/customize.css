@@ -891,3 +891,7 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-vmsv{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:12px 0 0}
 .cz .cz-vmsv p{border:1px solid var(--ln);padding:14px 16px}
 .cz .cz-vmsv em{display:block;font-style:normal;margin-top:6px;font-size:16px;color:var(--mut)}
+
+/* David 2026-12-10: section 2 and section 3 machine cards share one column grid so they line up */
+.cz .cz-vkpi.cz-vmsv,.cz .cz-vsols.cz-vsols4{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));column-gap:12px;margin-left:0;margin-right:0}
+.cz .cz-vmimg.cz-noimg{flex-direction:column;color:var(--mut);font-size:16px}
