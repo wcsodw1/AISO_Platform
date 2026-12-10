@@ -97,7 +97,7 @@
    ],
    [
     "Reusing text cut the first-word wait by 63–69%, but it is not better than vLLM, which we already use.",
-    "重用讓首字等待少 63–69%，但沒有比我們已在用的 vLLM 好。"
+    "重用使首字等待縮短 63–69%，惟未優於現用之 vLLM。"
    ]
   ],
   "a": [
@@ -144,7 +144,7 @@
     ],
     [
      "First-word wait 63–69% shorter with SGLang (vLLM: 50–64%)",
-     "SGLang 首字等待少 63–69%（vLLM：50–64%）"
+     "SGLang 首字等待縮短 63–69%（vLLM：50–64%）"
     ],
     [
      "stress-test-pro6000-q4km.html#ot-engines-sglang",
