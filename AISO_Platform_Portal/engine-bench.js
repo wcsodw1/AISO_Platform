@@ -29,7 +29,8 @@
   }
   const gain = (rs, i, j) => { const p = rs.map(r => (r[i] / r[j] - 1) * 100); return `${sg(Math.min(...p))} ～ ${sg(Math.max(...p))}`; };
   /* Answer quality: correct answers on the 100-question set of each research report (engine first, baseline second). */
-  const Q = { maya: ["93 vs 88 of 100 (better)", "100 題 93 對 88（較好）"], tensorfold: ["88 vs 91 of 100 (slightly lower)", "100 題 88 對 91（略低）"], gufo: ["91 vs 93 of 100", "100 題 91 對 93"], eagle4: ["93 vs 91 of 100", "100 題 93 對 91"], sglang: ["93 vs 94 of 100", "100 題 93 對 94"], lmcache: ["5 of 5 correct, both sides", "兩邊 5 題全對"] };
+  const Q = { maya: ["93 vs 88 of 100 (better)", "100 題 93 對 88（較好）"], tensorfold: ["88 vs 91 of 100 (slightly lower)", "100 題 88 對 91（略低）"], gufo: ["91 vs 93 of 100", "100 題 91 對 93"], eagle4: ["93 vs 91 of 100", "100 題 93 對 91"], sglang: ["93 vs 94 of 100", "100 題 93 對 94"], lmcache: ["5 of 5 correct, both sides", "兩邊 5 題全對"],
+    optimize: ["Gemma 4 only, best Combine (QAT Q4_0 + MTP + batch 4096) vs Q4_K_M, 100 questions: 26B 91 → 90, 31B 92 → 93 (b11561); 26B rerun 92 → 90 (b12887). The Qwen settings below: not tested", "只量了 Gemma 4 最佳組合（QAT Q4_0 + MTP + 批次 4096）對 Q4_K_M，100 題：26B 91 → 90、31B 92 → 93（b11561）；26B 重測 92 → 90（b12887）。下表的 Qwen 各設定：未測"] };
   function memory() {
     const N = D.np5 && D.np5.engines.find(x => x.id === cur);
     if (!N) return ["Not recorded", "未記錄"];
