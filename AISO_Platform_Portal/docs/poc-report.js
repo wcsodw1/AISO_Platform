@@ -32,17 +32,28 @@
     if (A.machine) {
       var M = A.machine, num = function (v) { return v.toLocaleString("en-US"); };
       side = function (X, cls, col, fill) {
-        var svg = '<svg class="lr-svg" viewBox="0 0 430 300" role="img" aria-label="' + esc(X.title[0]) + '">' + rect(3, 3, 424, 294, "rgba(255,255,255,.03)", "#a89c88") + txt(215, 30, "One PRO6000 server · " + M.cards + " GPUs · " + M.cards * X.slots + " slots", 17, 800, "#f3efe5");
-        for (var g = 0; g < M.cards; g++) {
-          var x = 14 + (g % 2) * 206, y = 44 + Math.floor(g / 2) * 62, w = (180 - (X.slots - 1) * 3) / X.slots;
-          svg += rect(x, y, 196, 54, fill, col) + txt(x + 98, y + 19, "GPU " + (g + 1) + " · " + X.slots + " slots", 14, 700, "#f3efe5");
-          for (var k = 0; k < X.slots; k++) svg += '<rect x="' + (x + 8 + k * (w + 3)) + '" y="' + (y + 28) + '" width="' + w + '" height="18" rx="3" fill="' + col + '"/>';
-        }
-        var need = M.rates.map(function (p) { var req = M.people * p / 100, cards = Math.ceil(req / X.slots); return { p: p, req: req, cards: cards, servers: Math.ceil(cards / M.cards) }; });
+        var need = M.rates.map(function (p) { var req = M.people * p / 100, cards = Math.max(Math.ceil(req / X.slots), X.longPerCard ? Math.ceil(req * M.longShare / 100 / X.longPerCard) : 0); return { p: p, req: req, cards: cards, servers: Math.ceil(cards / M.cards) }; });
+        /* David 2026-12-10 "幾台機器你根本亂畫": draw exactly as many servers as the line says; filled cards are the ones needed, outlined cards are idle */
+        var W = 430, sw = 80, gap = 6, H = 0, body = "";
+        need.forEach(function (n, i) {
+          var top = H, x0 = (W - (n.servers * sw + (n.servers - 1) * gap)) / 2, left = n.cards;
+          body += '<text x="' + W / 2 + '" y="' + (top + 18) + '" text-anchor="middle" fill="' + col + '" font-size="17" font-weight="800">' + esc((i ? "Peak " : "Normal ") + n.p + "%: " + n.servers + " servers · " + n.cards + " cards") + "</text>";
+          for (var v = 0; v < n.servers; v++) {
+            var x = x0 + v * (sw + gap), y = top + 28;
+            body += rect(x, y, sw, 8 * 12 + 24, "rgba(255,255,255,.03)", "#a89c88") + txt(x + sw / 2, y + 16, "Server " + (v + 1), 12, 700, "#f3efe5");
+            for (var g = 0; g < M.cards; g++, left--) {
+              var w = (sw - 12 - (X.slots - 1) * 2) / X.slots, cy = y + 22 + g * 12;
+              for (var k = 0; k < X.slots; k++) body += '<rect x="' + (x + 6 + k * (w + 2)) + '" y="' + cy + '" width="' + w + '" height="9" rx="1.5" fill="' + (left > 0 ? col : "none") + '" stroke="' + (left > 0 ? col : "#6b665c") + '"/>';
+            }
+          }
+          H = top + 28 + 8 * 12 + 24 + 14;
+        });
+        var svg = '<svg class="lr-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(X.title[0]) + '">' + body;
         var rows = need.map(function (n, i) {
           return '<p class="lr-pt" style="margin:8px 0;font-size:19px;font-weight:700;color:' + col + '">' + bi((i ? "Peak " : "Normal ") + n.p + "%: " + n.servers + " servers (" + num(n.cards) + " cards, " + num(n.req) + " at once)", (i ? "巔峰 " : "一般 ") + n.p + "%：" + n.servers + " 台（" + num(n.cards) + " 張卡，同時 " + num(n.req) + " 筆）") + "</p>";
         }).join("");
-        return '<div class="lr-side ' + cls + '"><h3>' + bi(X.title[0], X.title[1]) + "</h3>" + svg + "</svg>" + '<p class="lr-pt"><b>' + bi(num(M.people) + " people need", num(M.people) + " 人需要") + "</b></p>" + rows + '<p class="lr-pt">' + X.cap[0] + '<small class="zhs">' + esc(X.cap[1]) + "</small></p></div>";
+        var key = '<p class="lr-pt" style="color:#98a0ad">' + bi("One row = one GPU, " + X.slots + " slots. Filled: needed. Outline: idle.", "一列＝一張 GPU，" + X.slots + " 個 slot。實心：需要；空框：閒置。") + "</p>";
+        return '<div class="lr-side ' + cls + '"><h3>' + bi(X.title[0], X.title[1]) + "</h3>" + svg + "</svg>" + key + '<p class="lr-pt"><b>' + bi(num(M.people) + " people need", num(M.people) + " 人需要") + "</b></p>" + rows + '<p class="lr-pt">' + X.cap[0] + '<small class="zhs">' + esc(X.cap[1]) + "</small></p></div>";
       };
     }
     $("opArch").innerHTML = '<div class="lr-vs">' + side(A.without, "lr-no", "#d98a66", "rgba(217,138,102,.14)") + side(A["with"], "lr-yes", "#5fd0c4", "rgba(95,208,196,.14)") + "</div>" + (A.note ? '<p class="lr-pt" style="color:#98a0ad">' + bi(A.note[0], A.note[1]) + "</p>" : "");

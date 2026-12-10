@@ -53,19 +53,21 @@
     "Each request takes only what it needs.",
     "各請求依實際需求取用。"
    ],
-   "slots": 8
+   "slots": 8,
+   "longPerCard": 1
   },
   "machine": {
-   "people": 5000,
+   "people": 500,
    "cards": 8,
    "rates": [
     15,
     30
-   ]
+   ],
+   "longShare": 13.3
   },
   "note": [
-   "Estimate for 5,000 people: people × share asking at once (15% normal, 30% peak) ÷ slots per card, 8 cards per server. Per-card figures: Gemma 4 and Qwen3.6, speed only (20+ tok/s). Multi-card is not measured, the first-word target is not met, spares are not counted.",
-   "5,000 人試算：人數 × 同時提問比例（一般 15%、巔峰 30%）÷ 每卡 slot 數，每台 8 卡。單卡值為 Gemma 4、Qwen3.6，僅看速度（每筆 20 tok/s 以上）。未做多卡實測，首字門檻未通過，未計備援。"
+   "Estimate for 500 people: 15% ask at once normally (75), 30% at peak (150); 8 cards per server. A shared-pool card takes 8 requests, one of them 64K (13.3% of requests are 64K, so those set the card count at peak). Gemma 4 and Qwen3.6, speed only (20+ tok/s). Multi-card is not measured, the first-word target is not met, spares are not counted.",
+   "500 人試算：同時提問一般 15%（75 筆）、巔峰 30%（150 筆），每台 8 卡。共用池每卡 8 筆、其中 64K 1 筆（64K 占 13.3%，巔峰卡數由它決定）。Gemma 4、Qwen3.6，僅看速度（每筆 20 tok/s 以上）。未做多卡實測，首字門檻未通過，未計備援。"
   ]
  },
  "statuses": {
