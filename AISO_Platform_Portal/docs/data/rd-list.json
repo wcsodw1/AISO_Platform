@@ -352,6 +352,60 @@
   {
    "category": "推論引擎與加速",
    "category_en": "Inference engines & acceleration",
+   "task": "Slot Benchmark",
+   "priority": "P1",
+   "owner": "David",
+   "status": "progress",
+   "desc": "單張 GPU 以 256K 共用 KV 池可同時服務幾人",
+   "zh": "單卡同時人數測試",
+   "added": "2026-12-10",
+   "done": null,
+   "days": 2,
+   "start": "2026-12-10",
+   "end": "2026-12-11",
+   "parts": [
+    {
+     "en": "How many users fit on one card?",
+     "zh": "單卡可容納幾人",
+     "state": "done",
+     "why": "Gemma 4 26B、Qwen3.6 35B：8 人每人 20 tok/s 以上；Qwen3.8 27B：4 人",
+     "why_en": "Gemma 4 26B, Qwen3.6 35B: 8 users at 20+ tok/s each; Qwen3.8 27B: 4 users",
+     "session": "TPI-Benchmark"
+    },
+    {
+     "en": "What happens above the limit?",
+     "zh": "超出容量時的准入規則",
+     "state": "progress",
+     "why": "准入政策與 vLLM 測試進行中",
+     "why_en": "Admission rule and vLLM runs in progress",
+     "session": "TPI-Benchmark"
+    },
+    {
+     "en": "Report and advice",
+     "zh": "報告與建議",
+     "state": "progress",
+     "why": "初步建議已寫，待准入結果",
+     "why_en": "First advice written; waiting for the admission results",
+     "session": "TPI-RD"
+    }
+   ],
+   "now": {
+    "kind": "idle",
+    "zh": "准入政策與 vLLM 測試進行中",
+    "en": "Admission and vLLM runs in progress",
+    "as_of": "2026-12-10"
+   },
+   "stages": [
+    "done",
+    "progress",
+    "wait",
+    "wait"
+   ],
+   "href": "slot-report.html"
+  },
+  {
+   "category": "推論引擎與加速",
+   "category_en": "Inference engines & acceleration",
    "task": "Basalt",
    "priority": "P1",
    "owner": "David",
