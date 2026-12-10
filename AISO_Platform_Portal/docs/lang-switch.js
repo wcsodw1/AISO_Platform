@@ -10,16 +10,32 @@
   function paint() { if (!box) return; [].forEach.call(box.querySelectorAll("button"), function (b) { var on = b.dataset.l === cur; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); }); }
   /* wrap the English that sits in front of each Chinese small, so Chinese-only mode can hide it (text nodes and plain <b>/<span> only; dots, cites and tips stay) */
   function wrap(scope) {
-    [].forEach.call((scope || document).querySelectorAll("small.zhs"), function (z) {
+    [].forEach.call((scope || document).querySelectorAll("small.zhs, main.st h2 > span.zh"), function (z) {
       var p = z.parentNode; if (!p || z.dataset.lg) return; z.dataset.lg = "1";
       var n = z.previousSibling, grp = [];
-      while (n && !(n.nodeType === 1 && n.classList.contains("zhs"))) { var prev = n.previousSibling; if (n.nodeType === 3 ? n.textContent.trim() : (n.nodeType === 1 && /^(B|STRONG|SPAN|EM|I)$/.test(n.tagName) && (!n.className || n.className === "en"))) grp.unshift(n); n = prev; }
+      while (n && !(n.nodeType === 1 && (n.classList.contains("zhs") || n.classList.contains("zh")))) { var prev = n.previousSibling; if (n.nodeType === 3 ? n.textContent.trim() : (n.nodeType === 1 && /^(B|STRONG|SPAN|EM|I)$/.test(n.tagName) && (!n.className || n.className === "en"))) grp.unshift(n); n = prev; }
       if (!grp.length) return;
       var s = document.createElement("span"); s.className = "lg-en"; p.insertBefore(s, grp[0]); grp.forEach(function (g) { s.appendChild(g); });
     });
   }
+  /* Benchmark pages (main.st) also write Chinese inside plain text and plain small: hide that part in English mode (David 2026-12-10: 中英文對照) */
+  var CJK = /[一-鿿]/;
+  function span(cls, text) { var s = document.createElement("span"); s.className = cls; s.textContent = text; return s; }
+  function bench() {
+    var main = document.querySelector("main.st"); if (!main) return;
+    var w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = w.nextNode())) if (CJK.test(n.nodeValue) && !n.parentElement.closest(".zhs,.zh,.lg-en,pre,code,textarea,option,style,script")) nodes.push(n);
+    nodes.forEach(function (n) {
+      var t = n.nodeValue, back = t.match(/^\s*返回\s+(.+?)\s*$/), m = t.match(/^([^一-鿿「（]*[A-Za-z]{2}[^一-鿿「（]*?[\s·.:：]+)([一-鿿「（][\s\S]*)$/);
+      if (back) { n.replaceWith(span("lg-en", "Back to " + back[1]), span("zhs", t.trim())); return; }
+      if (m) { n.replaceWith(document.createTextNode(m[1]), span("zhs", m[2])); return; }
+      var p = n.parentElement;
+      if (p.tagName === "SMALL" && !p.className && p.firstChild === n && p.childNodes.length === 1) { p.className = "zhs"; return; }
+      if (n.previousSibling) n.replaceWith(span("zhs", t));
+    });
+  }
   var css = document.createElement("style");
-  css.textContent = 'html[data-lang="zh"] main.lr small.zhs,html[data-lang="both"] main.lr small.zhs{display:inline!important}html[data-lang="zh"] main.lr .zh-i,html[data-lang="both"] main.lr .zh-i{display:inline!important}' + 'html[data-lang="en"] .zhs,html[data-lang="en"] .zh{display:none!important}html[data-lang="zh"] .lg-en{display:none!important}html[data-lang="zh"] small.zhs,html[data-lang="zh"] .zh{display:inline;font-size:inherit!important;color:inherit!important;margin:0!important}' +
+  css.textContent = 'html[data-lang="zh"] main.lr small.zhs,html[data-lang="both"] main.lr small.zhs{display:inline!important}html[data-lang="zh"] main.lr .zh-i,html[data-lang="both"] main.lr .zh-i{display:inline!important}' + 'html[data-lang="en"] .zhs,html[data-lang="en"] .zh{display:none!important}html[data-lang="en"] body main .zhs,html[data-lang="en"] body main .zh{display:none!important}html[data-lang="zh"] .lg-en{display:none!important}html[data-lang="zh"] main.st span.zhs{margin:0!important}html[data-lang="zh"] small.zhs,html[data-lang="zh"] .zh{display:inline;font-size:inherit!important;color:inherit!important;margin:0!important}' +
     '.lang-sw{position:fixed;top:86px;right:14px;z-index:60;display:flex;border:1px solid rgba(244,239,228,.4);background:#14171c}.lang-sw button{padding:6px 14px;border:0;background:transparent;color:#f4efe4;font:inherit;font-size:16px;font-weight:700;cursor:pointer}.lang-sw button+button{border-left:1px solid rgba(244,239,228,.4)}.lang-sw button.on{background:#d4bb6a;color:#14171c}.lang-sw.top{position:static;width:max-content;margin:10px 0 10px auto;grid-column:1/-1}.cz-ctabs{position:relative}.lang-sw.in{position:absolute;top:50%;right:14px;transform:translateY(-50%);z-index:5}@media(max-width:760px){.lang-sw.in{position:static;transform:none;margin:8px 14px;align-self:flex-start;width:max-content}}';
   document.head.appendChild(css);
   function init() {
@@ -27,8 +43,8 @@
     box = document.createElement("div"); box.className = "lang-sw"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Language 語言");
     box.innerHTML = '<button type="button" data-l="en">EN</button><button type="button" data-l="zh">中文</button>';
     box.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; set(b.dataset.l); });
-    var host = document.getElementById("czCust"); if (host) { box.classList.add("in"); host.appendChild(box); } else { var mn = document.querySelector("main"); if (mn) { box.classList.add("top"); mn.insertBefore(box, mn.firstChild); } else document.body.appendChild(box); } paint(); wrap(document);
-    var t = 0; new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { wrap(document); }, 150); }).observe(document.body, { childList: true, subtree: true });
+    var host = document.getElementById("czCust"); if (host) { box.classList.add("in"); host.appendChild(box); } else { var mn = document.querySelector("main"); if (mn) { box.classList.add("top"); mn.insertBefore(box, mn.firstChild); } else document.body.appendChild(box); } paint(); bench(); wrap(document);
+    var t = 0; new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { bench(); wrap(document); }, 150); }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

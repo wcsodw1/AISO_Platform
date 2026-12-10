@@ -963,7 +963,8 @@
       pros: ["141 GB per GPU: more room for long inputs and larger models", "單卡 141 GB，長輸入與較大模型空間較多"], cons: ["No public price found; not tested here", "查無公開售價；本平台未實測"] },
     /* David 2026-12-10: 4,000 people starts at B200 */
     { id: "b200", pro2: ["Same bandwidth class as B300", "頻寬與 B300 同級"], con2: ["Less memory than B300", "單卡記憶體少於 B300"], en: "NVIDIA B200 (8-GPU)", zh: "NVIDIA B200 八卡", vram: 180, spec: "180 GB HBM3e per GPU · about 8 TB/s (system total 64 TB/s ÷ 8)", specZh: "單卡 180 GB HBM3e · 約 8 TB/s（整機 64 TB/s ÷ 8）",
-      specLink: "https://www.nvidia.com/en-us/data-center/dgx-b200/", imgSrc: "", imgSrcZh: "",
+      specLink: "https://www.nvidia.com/en-us/data-center/dgx-b200/", img: "assets/products/dgx-b200-cutout.png",
+      imgSrc: "NVIDIA DGX B200 product page", imgSrcZh: "NVIDIA 官方產品頁", imgLink: "https://www.nvidia.com/en-us/data-center/dgx-b200/",
       pros: ["Bandwidth class of B300", "頻寬與 B300 同級"], cons: ["Not tested here", "本平台未實測"] },
     { id: "b300", pro2: ["Most memory and bandwidth", "記憶體與頻寬最大"], con2: ["Highest price class", "價格最高等級"], en: "NVIDIA B300 (8-GPU HGX)", zh: "NVIDIA B300 八卡", vram: 288, spec: "288 GB HBM3e per GPU · up to 8 TB/s · 5th-gen NVLink 1,800 GB/s", specZh: "單卡 288 GB HBM3e · 最高 8 TB/s · 第五代 NVLink 1,800 GB/s",
       specLink: NV_RA, img: "assets/products/dgx-b300-cutout.png", imgScale: 1.28,
