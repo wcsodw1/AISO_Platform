@@ -2,7 +2,7 @@
  "updated": "2026-12-09",
  "headline": {
   "en": "Performance: first word 72% sooner, 64% more words per second (GPT-OSS-20B)",
-  "zh": "效能提升：首字快 72%、每秒輸出增加 64%（GPT-OSS-20B）",
+  "zh": "效能提升：首字提早 72%、每秒輸出增加 64%（GPT-OSS-20B）",
   "items": [
    [
     "Proved: when the same prompt comes again, the saved KV cache is loaded instead of computed again.",

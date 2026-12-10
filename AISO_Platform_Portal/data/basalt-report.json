@@ -2,7 +2,7 @@
  "updated": "2026-12-10",
  "headline": {
   "en": "Performance: about 2.1x faster for one user (settings not matched)",
-  "zh": "效能：單人約快 2.1 倍（條件未對齊）",
+  "zh": "效能：單人速度約提升 2.1 倍（條件未對齊）",
   "items": [
    [
     "The problem: our usual engine, llama.cpp, is built for many kinds of GPU, not one in particular.",
@@ -213,7 +213,7 @@
   ],
   "res": [
    "About 2.1x faster for one user, with different weights and speculative decoding on only one side.",
-   "單人約快 2.1 倍；惟權重不同，且僅單側啟用推測解碼。"
+   "單人速度約提升 2.1 倍；惟權重不同，且僅單側啟用推測解碼。"
   ],
   "rec": [
    "Do not adopt yet: wait for the standard test and the quality questions.",
