@@ -96,6 +96,9 @@
   document.getElementById("brRoot").addEventListener("click", e => { const ch = e.target.closest(".br-ch"); if (ch) { const k = ch.dataset.cat; if (OPENC.has(k)) OPENC.delete(k); else OPENC.add(k); render(); return; } const gb = e.target.closest(".br-grp"); if (gb) { mode = gb.dataset.grp === "s" ? "m" : lastOpt; history.replaceState(null, "", mode === "m" ? "#" + cur : mode === "t" ? "#tier" : mode === "k" ? "#models" : mode === "g" ? "#gufo" : mode === "e" ? "#eagle4" : mode === "d" ? "#dynamo" : "#aidaptiv"); render(); return; } const t = e.target.closest(".br-mode"); if (t) { mode = t.dataset.mode; lastOpt = mode; history.replaceState(null, "", mode === "a" ? "#aidaptiv" : mode === "t" ? "#tier" : mode === "k" ? "#models" : mode === "g" ? "#gufo" : mode === "e" ? "#eagle4" : mode === "d" ? "#dynamo" : "#" + cur); render(); return; } const b = e.target.closest(".br-m"); if (b) { cur = b.dataset.id; history.replaceState(null, "", "#" + cur); render(); } });
   window.addEventListener("message", e => { if (e.data && e.data.aisoEmbedH) { const f = document.querySelector(".br-ef"); if (f) f.style.height = Math.min(4000, e.data.aisoEmbedH + 8) + "px"; } });
   render();
+  /* a link to one result (#eagle4, #dynamo, #gufo) lands on that result, not on the overview list above it */
+  const deep = { e: "brEagle", d: "brDynamo", g: "brGufo" }[mode];
+  if (deep) setTimeout(() => { const el = document.getElementById(deep); if (el) el.scrollIntoView(); }, 700);
   fetch("data/rd-list.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.items) { REPL = REPS.map(h => j.items.find(i => i.href === h)).filter(Boolean); render(); } }).catch(() => {});
   fetch("data/test-status.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.machines) { TS = j.machines; render(); } }).catch(() => {});
   window.addEventListener("hashchange", () => location.reload());
