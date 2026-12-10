@@ -5,7 +5,7 @@
   let D = null, A = null, onReady = null;
   const bi = (en, zh) => `${en}<small class="zhs">${zh}</small>`;
   const pct = v => Math.round(v * 100) + "%";
-  const bar = (v, max) => `<span style="display:flex;align-items:center;gap:10px;min-width:90px"><span style="flex:1;position:relative;height:14px;background:rgba(255,255,255,.08)"><span style="position:absolute;inset:0 auto 0 0;width:${Math.min(100, v / max * 100)}%;background:${v >= 15 ? "var(--gold,#d8c779)" : "#e07a6a"}"></span><span style="position:absolute;top:-3px;bottom:-3px;left:${15 / max * 100}%;border-left:2px solid #fff"></span></span><b>${v}</b></span>`;
+  const bar = (v, max) => `<span style="display:flex;align-items:center;gap:10px;min-width:90px"><span style="flex:1;position:relative;height:14px;background:rgba(255,255,255,.08)"><span style="position:absolute;inset:0 auto 0 0;width:${Math.min(100, v / max * 100)}%;background:${v >= 20 ? "#1f9d5b" : v >= 10 ? "#c97a12" : "#c43d33"}"></span><span style="position:absolute;top:-3px;bottom:-3px;left:${15 / max * 100}%;border-left:2px solid #fff"></span></span><b>${v}</b></span>`;
   function model(m) {
     const shared = m.rows.filter(r => r.users > 1), max = Math.max(...shared.map(r => r.tok_s_median));
     const best = shared.filter(r => r.share_ge15 === 1).reduce((a, r) => Math.max(a, r.users), 0);
