@@ -17,8 +17,8 @@
     "測試組合：程式撰寫 64K、長文件 8K、寫作 4K。"
    ],
    [
-    "Next: test the admission rule when more requests arrive than the card can hold.",
-    "下一步：測試請求超出容量時之准入規則。"
+    "Next: measure the split-by-4 layout for comparison.",
+    "下一步：實測平均除以 4 作為對照。"
    ]
   ]
  },
@@ -359,18 +359,209 @@
    "n": 2,
    "en": "What happens above the limit?",
    "zh": "超出容量時",
-   "status": "progress",
-   "mean_en": "So far requests never exceeded the slots, so queue time and rejections were not exercised. The admission test and the vLLM run are still going.",
-   "mean_zh": "目前請求數未超過 slot 數，排隊時間與拒絕情形尚未量測；准入政策與 vLLM 測試進行中。",
-   "tone": "",
-   "big": "—",
-   "big_en": "not measured yet",
-   "big_zh": "尚未量測",
-   "label_en": "Running",
-   "label_zh": "測試中",
-   "sum_en": "So far requests never exceeded the slots, so queue time and rejections were not exercised. The admission test and the vLLM run are still going.",
-   "sum_zh": "目前請求數未超過 slot 數，排隊時間與拒絕情形尚未量測；准入政策與 vLLM 測試進行中。",
-   "tables": []
+   "status": "done",
+   "mean_en": "32 requests at once, one run each. Capping at 8 keeps every request at 15 tok/s or more (Gemma 4, Qwen3.6); capping at 16 drops that to 9% and 19%. The price is queueing: median first word 90–131 s at a cap of 8. A coding-limit-2 case failed 16 of 32 because the shared pool filled up; admitting only to 90% of the pool passed 32 of 32 (Qwen3.8).",
+   "mean_zh": "32 個請求同時湧入，各 1 次。上限 8 時全部請求達 15 tok/s 以上（Gemma 4、Qwen3.6）；上限 16 時降為 9% 與 19%。代價為排隊：上限 8 之首字中位為 90–131 秒。寫程式限 2 之組合僅成功 16／32，原因為共用池排滿；放行至 90% 後重跑 32／32 成功（Qwen3.8）。",
+   "tone": "good",
+   "big": "8",
+   "big_en": "cap per card when requests queue",
+   "big_zh": "排隊時每卡上限",
+   "label_en": "Measured",
+   "label_zh": "實測",
+   "sum_en": "32 requests at once, one run each. Capping at 8 keeps every request at 15 tok/s or more (Gemma 4, Qwen3.6); capping at 16 drops that to 9% and 19%. The price is queueing: median first word 90–131 s at a cap of 8. A coding-limit-2 case failed 16 of 32 because the shared pool filled up; admitting only to 90% of the pool passed 32 of 32 (Qwen3.8).",
+   "sum_zh": "32 個請求同時湧入，各 1 次。上限 8 時全部請求達 15 tok/s 以上（Gemma 4、Qwen3.6）；上限 16 時降為 9% 與 19%。代價為排隊：上限 8 之首字中位為 90–131 秒。寫程式限 2 之組合僅成功 16／32，原因為共用池排滿；放行至 90% 後重跑 32／32 成功（Qwen3.8）。",
+   "tables": [
+    {
+     "cap": [
+      "Admission cap, 32 requests at once (llama.cpp Q4_K_M)",
+      "准入上限：32 個請求同時湧入（llama.cpp Q4_K_M）"
+     ],
+     "head": [
+      [
+       "Model",
+       "模型"
+      ],
+      [
+       "Cap",
+       "上限"
+      ],
+      [
+       "tok/s per user",
+       "每人 tok/s"
+      ],
+      [
+       "Share ≥15",
+       "達 15 比例"
+      ],
+      [
+       "First word, long doc / code (s)",
+       "首字 長文件／寫程式（秒）"
+      ],
+      [
+       "Whole batch (s)",
+       "整批秒數"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "Gemma 4 26B",
+        "Gemma 4 26B"
+       ],
+       [
+        "8",
+        "8"
+       ],
+       [
+        "25.8",
+        "25.8"
+       ],
+       [
+        "100%",
+        "100%"
+       ],
+       [
+        "106 / 131",
+        "106 / 131"
+       ],
+       [
+        "221",
+        "221"
+       ]
+      ],
+      [
+       [
+        "Gemma 4 26B",
+        "Gemma 4 26B"
+       ],
+       [
+        "16",
+        "16"
+       ],
+       [
+        "10.8",
+        "10.8"
+       ],
+       [
+        "9%",
+        "9%"
+       ],
+       [
+        "104 / 136",
+        "104 / 136"
+       ],
+       [
+        "246",
+        "246"
+       ]
+      ],
+      [
+       [
+        "Qwen3.6 35B",
+        "Qwen3.6 35B"
+       ],
+       [
+        "8",
+        "8"
+       ],
+       [
+        "32.0",
+        "32.0"
+       ],
+       [
+        "100%",
+        "100%"
+       ],
+       [
+        "90 / 110",
+        "90 / 110"
+       ],
+       [
+        "182",
+        "182"
+       ]
+      ],
+      [
+       [
+        "Qwen3.6 35B",
+        "Qwen3.6 35B"
+       ],
+       [
+        "16",
+        "16"
+       ],
+       [
+        "12.7",
+        "12.7"
+       ],
+       [
+        "19%",
+        "19%"
+       ],
+       [
+        "89 / 119",
+        "89 / 119"
+       ],
+       [
+        "211",
+        "211"
+       ]
+      ],
+      [
+       [
+        "Qwen3.8 27B",
+        "Qwen3.8 27B"
+       ],
+       [
+        "8",
+        "8"
+       ],
+       [
+        "11.9",
+        "11.9"
+       ],
+       [
+        "28%",
+        "28%"
+       ],
+       [
+        "231 / 295",
+        "231 / 295"
+       ],
+       [
+        "479",
+        "479"
+       ]
+      ],
+      [
+       [
+        "Qwen3.8 27B",
+        "Qwen3.8 27B"
+       ],
+       [
+        "16",
+        "16"
+       ],
+       [
+        "4.8",
+        "4.8"
+       ],
+       [
+        "3%",
+        "3%"
+       ],
+       [
+        "227 / 320",
+        "227 / 320"
+       ],
+       [
+        "563",
+        "563"
+       ]
+      ]
+     ]
+    }
+   ]
   },
   {
    "n": 3,
@@ -601,18 +792,105 @@
       ]
      ]
     ]
+   },
+   {
+    "cap": [
+     "Admission cap with 32 requests: words per second per user",
+     "准入上限（32 個請求）：每人每秒輸出"
+    ],
+    "say": [
+     "A cap of 8 is far faster per user than 16.",
+     "上限 8 之每人速度明顯高於 16。"
+    ],
+    "head": [
+     [
+      "Case",
+      "情境"
+     ],
+     [
+      "Result",
+      "結果"
+     ]
+    ],
+    "rows": [
+     [
+      [
+       "Gemma 4 26B · cap 8",
+       "Gemma 4 26B・上限 8"
+      ],
+      [
+       "25.8",
+       "25.8"
+      ]
+     ],
+     [
+      [
+       "Gemma 4 26B · cap 16",
+       "Gemma 4 26B・上限 16"
+      ],
+      [
+       "10.8",
+       "10.8"
+      ]
+     ],
+     [
+      [
+       "Qwen3.6 35B · cap 8",
+       "Qwen3.6 35B・上限 8"
+      ],
+      [
+       "32.0",
+       "32.0"
+      ]
+     ],
+     [
+      [
+       "Qwen3.6 35B · cap 16",
+       "Qwen3.6 35B・上限 16"
+      ],
+      [
+       "12.7",
+       "12.7"
+      ]
+     ],
+     [
+      [
+       "Qwen3.8 27B · cap 8",
+       "Qwen3.8 27B・上限 8"
+      ],
+      [
+       "11.9",
+       "11.9"
+      ]
+     ],
+     [
+      [
+       "Qwen3.8 27B · cap 16",
+       "Qwen3.8 27B・上限 16"
+      ],
+      [
+       "4.8",
+       "4.8"
+      ]
+     ]
+    ]
    }
   ]
  },
  "links": [
   [
    "data/benchmark-pro6000/AISO_PRO6000_slot_20261210.json",
-   "Download .JSON",
-   "下載原始數據"
+   "Download .JSON (users)",
+   "下載原始數據（人數）"
+  ],
+  [
+   "data/benchmark-pro6000/AISO_PRO6000_slot_admission_20261210.json",
+   "Download .JSON (admission)",
+   "下載原始數據（准入）"
   ]
  ],
  "notes": [
-  "資料來源：測試部 2026-12-10 單卡 slot 實測；准入政策與 vLLM 尚在測試"
+  "資料來源：測試部 2026-12-10 單卡 slot 與准入實測；vLLM 結果權重不同（BF16），僅列於 Benchmark 頁"
  ],
  "verdict": {
   "a": [
@@ -632,8 +910,8 @@
    "採用動態調整並設上限：Gemma 4、Qwen3.6 每卡 8 人；Qwen3.8 為 4 人（以 15 tok/s 計）。"
   ],
   "next": [
-   "Test team finishes the admission rule and vLLM runs.",
-   "由測試部完成准入政策與 vLLM 測試。"
+   "Test equal split by 4 for a measured comparison.",
+   "補測平均除以 4，以取得實測對照。"
   ],
   "rows": [
    [
@@ -678,16 +956,16 @@
      "准入政策"
     ],
     [
-     "More requests than slots",
-     "請求數超過 slot 數"
+     "32 requests at once · cap 8 vs 16",
+     "32 個請求湧入 · 上限 8 對 16"
     ],
     [
-     "Not measured yet",
-     "尚未量測"
+     "Cap 8: 100% at 15+ tok/s; cap 16: 9–19% (Gemma 4, Qwen3.6)",
+     "上限 8：100% 達 15；上限 16：9–19%（Gemma 4、Qwen3.6）"
     ],
     [
-     "",
-     0
+     "stress-test-pro6000-q4km.html#ot-slot_admission",
+     1
     ]
    ]
   ]
