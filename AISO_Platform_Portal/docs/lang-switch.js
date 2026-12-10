@@ -15,6 +15,12 @@
       var n = z.previousSibling, grp = [];
       while (n && !(n.nodeType === 1 && (n.classList.contains("zhs") || n.classList.contains("zh")))) { var prev = n.previousSibling; if (n.nodeType === 3 ? n.textContent.trim() : (n.nodeType === 1 && /^(B|STRONG|SPAN|EM|I)$/.test(n.tagName) && (!n.className || n.className === "en"))) grp.unshift(n); n = prev; }
       if (!grp.length) return;
+      /* David 2026-12-10 "為什麼model name不顯示出來": a Chinese line that is not a translation (no Chinese in it, or it drops a machine / model name or a percentage) must not hide the line in front of it */
+      var en = grp.map(function (g) { return g.textContent; }).join(" "), zh = z.textContent;
+      if (!zh.trim()) return;
+      if (!CJK.test(zh)) { if (en.trim() !== zh.trim()) z.classList.remove("zhs", "zh"); if (en.trim() !== zh.trim()) return; }
+      grp = grp.filter(function (g) { return !/^\s*[+\u2212-]?[\d.,]+\s*[%×x]?\s*$/.test(g.textContent); });
+      if (!grp.length || (en.match(/PRO6000|GB10|AISO1|B60|B70|AMD|Intel|NVIDIA|Gemma|Qwen|Inkling|GPT-OSS|llama\.cpp|\d+(?:\.\d+)?%/g) || []).some(function (k) { return zh.indexOf(k) < 0 && !/^[+\u2212-]?[\d.]+%$/.test(k); })) return;
       var s = document.createElement("span"); s.className = "lg-en"; p.insertBefore(s, grp[0]); grp.forEach(function (g) { s.appendChild(g); });
     });
   }
