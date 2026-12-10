@@ -17,8 +17,8 @@
     "達標條件：每筆 20 tok/s 以上；首字（P95）短請求 3 秒、64K 15 秒。"
    ],
    [
-    "Next: two-card routing with the gateway and a real model.",
-    "下一步：以分流程式接真實模型，測兩卡分流。"
+    "Gateway on one card with a real model: 7/7 checks passed. Next: two-card routing.",
+    "分流程式單卡接真實模型：7 項檢查全數通過。下一步：兩卡分流。"
    ]
   ]
  },
@@ -1013,8 +1013,8 @@
    "尚未定案：採動態調整；Gemma 4、Qwen3.6 混合卡每卡 8 人，Qwen3.8 分短請求卡（5 人）與長請求卡。首字門檻不可承諾。"
   ],
   "next": [
-   "Two-card routing with the gateway (R&D and Test team).",
-   "以分流程式測兩卡分流（研發部、測試部）。"
+   "Gateway passed 7/7 on one card; two-card routing next (R&D and Test team).",
+   "分流程式單卡 7／7 通過；接著測兩卡分流（研發部、測試部）。"
   ],
   "rows": [
    [
