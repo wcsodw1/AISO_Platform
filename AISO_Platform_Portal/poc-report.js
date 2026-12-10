@@ -22,7 +22,7 @@
   function drawArch(A) {
     var rect = function (x, y, w, h, fill, stroke) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"/>'; };
     var txt = function (x, y, t, s, w, c) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" fill="' + c + '" font-size="' + s + '" font-weight="' + w + '">' + esc(t) + "</text>"; };
-    if (!$("archcss")) { var ac = document.createElement("style"); ac.id = "archcss"; ac.textContent = "#opArch small.zhs{white-space:normal}"; document.head.appendChild(ac); }
+    if (!$("archcss")) { var ac = document.createElement("style"); ac.id = "archcss"; ac.textContent = "#opArch small.zhs{white-space:normal}#opArch .lr-long{width:100%;table-layout:fixed;border-collapse:collapse}#opArch .lr-long th,#opArch .lr-long td{font-size:16px;text-align:left;vertical-align:top;padding:10px 8px;border:1px solid rgba(255,255,255,.16);white-space:normal;overflow-wrap:anywhere;letter-spacing:0}#opArch .lr-long th{color:var(--gold,#d8c779)}"; document.head.appendChild(ac); }
     var side = function (X, cls, col, fill) {
       var svg = '<svg class="lr-svg" viewBox="0 0 430 250" role="img" aria-label="' + esc(X.title[0]) + '">' + rect(4, 85, 82, 80, "rgba(255,255,255,.06)", "#a89c88") + txt(45, 121, "Users", 17, 700, "#f3efe5") + txt(45, 145, "ask", 16, 500, "#cfc7b4") +
         '<path d="M86 125L150 125" stroke="#a89c88" stroke-width="2.5"/>' + rect(150, 60, 270, 130, fill, col) + txt(285, 98, X.box[0], 20, 700, "#f3efe5") + txt(285, 128, X.box[1], 16, 800, col) + txt(285, 156, X.box[2], 16, 500, "#cfc7b4") + "</svg>";
@@ -37,12 +37,15 @@
         var W = 430, sw = 80, gap = 6, H = 0, body = "";
         need.forEach(function (n, i) {
           var top = H, x0 = (W - (n.servers * sw + (n.servers - 1) * gap)) / 2, left = n.cards;
+          var held = []; (X.reserve || []).forEach(function (r) { for (var q = 0; q < r.cards; q++) held.push(r); });
           body += '<text x="' + W / 2 + '" y="' + (top + 18) + '" text-anchor="middle" fill="' + col + '" font-size="17" font-weight="800">' + esc((i ? "Peak " : "Normal ") + n.p + "%: " + n.servers + " servers · " + n.cards + " cards") + "</text>";
           for (var v = 0; v < n.servers; v++) {
             var x = x0 + v * (sw + gap), y = top + 28;
             body += rect(x, y, sw, 8 * 12 + 24, "rgba(255,255,255,.03)", "#a89c88") + txt(x + sw / 2, y + 16, "Server " + (v + 1), 12, 700, "#f3efe5");
             for (var g = 0; g < M.cards; g++, left--) {
               var w = (sw - 12 - (X.slots - 1) * 2) / X.slots, cy = y + 22 + g * 12;
+              /* idle cards held for very long requests: one request fills the whole card */
+              if (left <= 0 && held.length) { var h = held.shift(); body += '<rect x="' + (x + 6) + '" y="' + cy + '" width="' + (sw - 12) + '" height="9" rx="1.5" fill="' + h.color + '"/><text x="' + (x + sw / 2) + '" y="' + (cy + 8) + '" text-anchor="middle" fill="#14161a" font-size="8.5" font-weight="800">' + h.label + "</text>"; continue; }
               for (var k = 0; k < X.slots; k++) body += '<rect x="' + (x + 6 + k * (w + 2)) + '" y="' + cy + '" width="' + w + '" height="9" rx="1.5" fill="' + (left > 0 ? col : "none") + '" stroke="' + (left > 0 ? col : "#6b665c") + '"/>';
             }
           }
@@ -52,11 +55,11 @@
         var rows = need.map(function (n, i) {
           return '<p class="lr-pt" style="margin:8px 0;font-size:19px;font-weight:700;color:' + col + '">' + bi((i ? "Peak " : "Normal ") + n.p + "%: " + n.servers + " servers (" + num(n.cards) + " cards, " + num(n.req) + " at once)", (i ? "巔峰 " : "一般 ") + n.p + "%：" + n.servers + " 台（" + num(n.cards) + " 張卡，同時 " + num(n.req) + " 筆）") + "</p>";
         }).join("");
-        var key = '<p class="lr-pt" style="color:#98a0ad">' + bi("One row = one GPU, " + X.slots + " slots. Filled: needed. Outline: idle.", "一列＝一張 GPU，" + X.slots + " 個 slot。實心：需要；空框：閒置。") + "</p>";
+        var key = '<p class="lr-pt" style="color:#98a0ad">' + bi("One row = one GPU, " + X.slots + " slots. Filled: needed. Outline: idle.", "一列＝一張 GPU，" + X.slots + " 個 slot。實心：需要；空框：閒置。") + (X.reserve ? " " + X.reserve.map(function (r) { return '<b style="color:' + r.color + '">■ ' + bi(r.label + " reserved: " + r.cards, r.label + " 預留 " + r.cards + " 張") + "</b>"; }).join(" ") : "") + "</p>";
         return '<div class="lr-side ' + cls + '"><h3>' + bi(X.title[0], X.title[1]) + "</h3>" + svg + "</svg>" + key + '<p class="lr-pt"><b>' + bi(num(M.people) + " people need", num(M.people) + " 人需要") + "</b></p>" + rows + '<p class="lr-pt">' + X.cap[0] + '<small class="zhs">' + esc(X.cap[1]) + "</small></p></div>";
       };
     }
-    $("opArch").innerHTML = '<div class="lr-vs">' + side(A.without, "lr-no", "#d98a66", "rgba(217,138,102,.14)") + side(A["with"], "lr-yes", "#5fd0c4", "rgba(95,208,196,.14)") + "</div>" + (A.note ? '<p class="lr-pt" style="color:#98a0ad">' + bi(A.note[0], A.note[1]) + "</p>" : "");
+    $("opArch").innerHTML = '<div class="lr-vs">' + side(A.without, "lr-no", "#d98a66", "rgba(217,138,102,.14)") + side(A["with"], "lr-yes", "#5fd0c4", "rgba(95,208,196,.14)") + "</div>" + (A.note ? '<p class="lr-pt" style="color:#98a0ad">' + bi(A.note[0], A.note[1]) + "</p>" : "") + (A.long ? '<h3 style="margin:22px 0 4px">' + bi(A.long.title[0], A.long.title[1]) + '</h3><table class="lr-long"><thead><tr>' + A.long.head.map(function (c) { return "<th>" + bi(c[0], c[1]) + "</th>"; }).join("") + "</tr></thead><tbody>" + A.long.rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + bi(c[0], c[1]) + "</td>"; }).join("") + "</tr>"; }).join("") + '</tbody></table><p class="lr-pt" style="color:#98a0ad">' + bi(A.long.foot[0], A.long.foot[1]) + "</p>" : "");
   }
   var tabs = [["1", $("lrTab1"), $("opPh1")], ["2", $("lrTab2"), $("opPh2")], ["3", $("lrTab3"), $("opPh3")]];
   function show(k) {
