@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-09",
  "headline": {
-  "en": "Stack the right methods · Faster answers",
-  "zh": "適當疊加方法・回應速度提升",
+  "en": "Performance: 79% more words per second on the same GPU (Gemma 4)",
+  "zh": "效能提升：同一張 GPU 每秒輸出增加 79%（Gemma 4）",
   "items": [
    [
     "The problem: the big model writes one word per step, so answers come out slowly.",

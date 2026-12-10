@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-08",
  "headline": {
-  "en": "Reuse and batch · Faster for many users",
-  "zh": "重用＋批次・高併發顯著加速",
+  "en": "Performance: first word 63–69% sooner with reuse, no better than vLLM",
+  "zh": "效能：重用使首字等待縮短 63–69%，未優於 vLLM",
   "items": [
    [
     "The problem: many users send requests that start with the same long text, and the server reads it again and again.",

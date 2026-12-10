@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-10",
  "headline": {
-  "en": "Adjust each user's share dynamically, do not split by 4",
-  "zh": "動態調整各使用者配額，不平均除以 4",
+  "en": "Benefit: one GPU serves 8 users, each at 20+ tok/s (Gemma 4, Qwen3.6)",
+  "zh": "效益：單卡供 8 人同時使用，每人 20 tok/s 以上（Gemma 4、Qwen3.6）",
   "items": [
    [
     "The problem: users need very different amounts of context, so cutting the memory into equal slots wastes it.",

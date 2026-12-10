@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-08",
  "headline": {
-  "en": "Faster answers · A little more memory",
-  "zh": "回應較快・顯存用量略增",
+  "en": "Performance: 10–28% more words per second on real documents",
+  "zh": "效能提升：真實文件每秒輸出增加 10～28%",
   "items": [
    [
     "The problem: llama.cpp is our usual engine. Can an engine built for one model run the same file faster?",

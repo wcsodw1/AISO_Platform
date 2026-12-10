@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-09",
  "headline": {
-  "en": "Large model on a desktop · Not tested yet",
-  "zh": "桌機執行大型模型・尚未測試",
+  "en": "Performance: not measured yet",
+  "zh": "效能：尚未量測",
   "items": [
    [
     "The problem: a large quantised model needs more memory than a normal desktop graphics card has.",
