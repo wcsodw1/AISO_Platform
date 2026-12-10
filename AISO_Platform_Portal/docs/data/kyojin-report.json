@@ -141,6 +141,22 @@
   "next": [
    "Needs David's approval to download, then a basic test (Test team).",
    "等 David 同意下載，再做基本測試（測試部）。"
+  ],
+  "rows": [
+   [
+    [
+     "Speed and quality",
+     "速度與品質"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "No data",
+     "沒有數據"
+    ]
+   ]
   ]
  }
 }

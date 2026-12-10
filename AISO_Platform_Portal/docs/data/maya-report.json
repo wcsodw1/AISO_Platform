@@ -808,9 +808,9 @@
  },
  "links": [
   [
-   "stress-test-pro6000-q4km.html#ot-engines_maya",
+   "stress-test-pro6000-q4km.html#ot-engines-maya",
    "Full test details on Benchmark",
-   "Benchmark 完整技術細節"
+   "到 Benchmark 看完整測試"
   ],
   [
    "data/AISO_PRO6000_maya_speed.json",
@@ -849,6 +849,36 @@
   "next": [
    "Check which of our standard models have a Maya engine (R&D).",
    "確認我們的通用模型哪些有 Maya 引擎（研發部）。"
+  ],
+  "rows": [
+   [
+    [
+     "Speed",
+     "速度"
+    ],
+    [
+     "Inkling 2 Mini, same GGUF · 1 and 5 users · 4K / 8K / 16K · 3 runs each, 30/30 successful · 12/06",
+     "Inkling 2 Mini 同一 GGUF · 1、5 人 · 4K／8K／16K · 各 3 次，30/30 成功 · 12/06"
+    ],
+    [
+     "Real documents +10% to +28% words per second",
+     "真實文件每秒 +10% 到 +28%"
+    ]
+   ],
+   [
+    [
+     "Answer quality",
+     "回答品質"
+    ],
+    [
+     "100 questions, mostly code, 1 run",
+     "100 題（以寫程式為主）跑 1 次"
+    ],
+    [
+     "93 vs 88 right",
+     "答對 93 對 88"
+    ]
+   ]
   ]
  }
 }
