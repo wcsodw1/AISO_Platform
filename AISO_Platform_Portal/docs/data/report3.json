@@ -96,8 +96,8 @@
     "很多人送來開頭相同的長文，伺服器一讀再讀。"
    ],
    [
-    "Reusing text cut the first-word wait by 50–69%, but it is not better than vLLM, which we already use.",
-    "重用讓首字等待少 50–69%，但沒有比我們已在用的 vLLM 好。"
+    "Reusing text cut the first-word wait by 63–69%, but it is not better than vLLM, which we already use.",
+    "重用讓首字等待少 63–69%，但沒有比我們已在用的 vLLM 好。"
    ]
   ],
   "a": [
@@ -143,12 +143,12 @@
      "Gemma 4 26B BF16 · 1 張卡 · 64 個請求分 8 組 · 暖機 1 次後量 3 輪 · 12/06"
     ],
     [
-     "First-word wait 50–69% shorter",
-     "首字等待少 50–69%"
+     "First-word wait 63–69% shorter with SGLang (vLLM: 50–64%)",
+     "SGLang 首字等待少 63–69%（vLLM：50–64%）"
     ],
     [
      "stress-test-pro6000-q4km.html#ot-engines-sglang",
-     0
+     1
     ]
    ],
    [
@@ -234,7 +234,7 @@
     ],
     [
      "stress-test-pro6000-q4km.html#ot-engines-lmcache",
-     0
+     1
     ]
    ]
   ]
