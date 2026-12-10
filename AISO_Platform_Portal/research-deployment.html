@@ -73,9 +73,9 @@
 
   <main class="v2 st">
     <section class="v2-hero">
-      <a class="pg-back" href="research.html"><span aria-hidden="true">←</span> 返回 Research</a><p class="eyebrow">SOTA R&amp;D</p>
+      <a class="pg-back" href="research.html"><span aria-hidden="true">←</span> Research<small class="zhs">返回</small></a><p class="eyebrow">SOTA R&amp;D</p>
       <h1>DEPLOYMENT & SERVING<small class="zhs">部署與服務管理</small></h1>
-      <p class="v2-sub">Deployment and serving<span class="zh-i">部署與服務管理的研究項目</span></p>
+      <p class="v2-sub">Deployment and serving<small class="zhs">部署與服務管理的研究項目</small></p>
     </section>
     <section class="bh-panel" id="tabSota">
       <div class="sp-col bh-sota-col todo"><div class="spm" id="rdAll" aria-live="polite"></div></div>
@@ -104,13 +104,15 @@
    if(p.length!==3)return '<span class="rd-pg" aria-hidden="true"></span>';
    var v=function(q){return q.state==="done"?100:q.state==="run"?(+q.pct||0):0},pct=Math.round(p.reduce(function(a,q){return a+v(q)},0)/3);
    return '<span class="rd-pg"><span class="bar" aria-hidden="true">'+p.map(function(q){return '<i class="'+esc(q.state)+'"><b style="width:'+v(q)+'%"></b></i>'}).join("")+'</span>'+pct+'%</span>'}
+  var TN={"AMD ROCm / AI 軟體": "AMD ROCm / AI software", "fMoE（候選版本）": "fMoE (candidate build)", "FlashMoE（候選版本）": "FlashMoE (candidate build)", "B300 大模型驗測（整體任務）": "B300 large-model validation (overall task)", "推論算力需求問券＋計算工具": "Inference capacity questionnaire and calculator", "OrientAI QA 自動化": "OrientAI QA automation"};
+  var bi=function(en,zh){return en?esc(en)+'<small class="zhs">'+esc(zh)+'</small>':esc(zh||"")};
   var PS={done:["Done","完成"],run:["Partly done","做到一半"],wait:["Not started","未開始"]};
-  function popOf(x){if(x.stages){return '<span class="rd-pop">'+x.stages.map(function(s,i){var t=s==="done"?["Done","完成"]:s==="part"?["Partly done","做到一半"]:["Not started","未開始"];return '<span class="pt '+(s==="part"?"run":esc(s))+'"><b>'+(i+1)+' · '+STG[i][0]+'<small class="zhs">'+STG[i][1]+'</small></b><em>'+t[0]+' '+t[1]+'</em></span>'}).join("")+'</span>'}var p=x.parts||[];if(!p.length)return "";
-   return '<span class="rd-pop">'+p.map(function(q,i){var s=PS[q.state]||PS.wait;return '<span class="pt '+esc(q.state)+'"><b>Part '+(i+1)+' · '+esc(q.en)+'<small class="zhs">'+esc(q.zh)+'</small></b><em>'+s[0]+' '+s[1]+(q.state==="run"&&q.pct!=null?" "+esc(q.pct)+"%":"")+'</em>'+(q.why&&q.state!=="done"?'<span>'+esc(q.why)+'</span>':'')+'</span>'}).join("")+'</span>'}
+  function popOf(x){if(x.stages){return '<span class="rd-pop">'+x.stages.map(function(s,i){var t=s==="done"?["Done","完成"]:s==="part"?["Partly done","做到一半"]:["Not started","未開始"];return '<span class="pt '+(s==="part"?"run":esc(s))+'"><b>'+(i+1)+' · '+STG[i][0]+'<small class="zhs">'+STG[i][1]+'</small></b><em>'+t[0]+'<small class="zhs">'+t[1]+'</small></em></span>'}).join("")+'</span>'}var p=x.parts||[];if(!p.length)return "";
+   return '<span class="rd-pop">'+p.map(function(q,i){var s=PS[q.state]||PS.wait;return '<span class="pt '+esc(q.state)+'"><b>Part '+(i+1)+' · '+esc(q.en)+'<small class="zhs">'+esc(q.zh)+'</small></b><em>'+s[0]+'<small class="zhs">'+s[1]+'</small>'+(q.state==="run"&&q.pct!=null?" "+esc(q.pct)+"%":"")+'</em>'+(q.why&&q.state!=="done"?'<span>'+bi(q.why_en,q.why)+'</span>':'')+'</span>'}).join("")+'</span>'}
   var NW={stuck:["Stuck","卡住"],decide:["Your call","待你決定"],wrap:["Wrapping up","待收尾"],idle:["Not running","沒在跑"]};
-  function nowOf(x){var n=x.now;if(!n||x.st!=="prog")return "";var k=NW[n.kind]||NW.idle;return '<span class="rd-now '+esc(n.kind)+'"><b>'+k[0]+'<small class="zhs">'+k[1]+'</small></b><span>'+esc(n.zh)+'</span></span>'}
+  function nowOf(x){var n=x.now;if(!n||x.st!=="prog")return "";var k=NW[n.kind]||NW.idle;return '<span class="rd-now '+esc(n.kind)+'"><b>'+k[0]+'<small class="zhs">'+k[1]+'</small></b><span>'+bi(n.en,n.zh)+'</span></span>'}
   function row(x){var s=ST[x.st],tag='<em class="rd-st '+s[2]+'">'+s[0]+'<small class="zhs">'+s[1]+'</small></em>'+pg(x),pr=x.pr?'<em class="rd-pr '+esc(x.pr.toLowerCase())+'">'+esc(x.pr)+'</em>':'<em class="rd-pr p1" style="visibility:hidden">P1</em>',
-   body='<span class="sp-name">'+esc(x.task)+(x.zh?'<small class="zhs">'+esc(x.zh)+'</small>':'')+'</span><span class="rd-mid">'+pr+tag+'</span><span class="rd-end">'+nowOf(x)+'<span class="rd-who">'+(x.owner?esc(x.owner):"—")+'</span></span>'+popOf(x),
+   body='<span class="sp-name">'+bi(TN[x.task],x.task)+(x.zh?'<small class="zhs">'+esc(x.zh)+'</small>':'')+'</span><span class="rd-mid">'+pr+tag+'</span><span class="rd-end">'+nowOf(x)+'<span class="rd-who">'+(x.owner?esc(x.owner):"—")+'</span></span>'+popOf(x),
    tip=(!(x.parts||[]).length&&x.desc)?' title="'+esc(x.desc)+'"':'';
    return x.href?'<a class="sp-model has rd rd-sch '+s[2]+'" href="'+esc(x.href)+'"'+tip+'>'+body+'</a>':'<div class="sp-model soon rd rd-sch '+s[2]+'" tabindex="0"'+tip+'>'+body+'</div>'}
   /* David 2026-12-06: split by real state - running / waiting for David / not started yet / done. Updated by sessions (as_of), not live. */
@@ -123,8 +125,8 @@
   if(ONLY==="others")mine.forEach(function(x){if(x.cat&&x.zh.indexOf(x.cat)<0)x.zh=(x.zh?x.zh+" · ":"")+x.cat});
   function zrow(x,z){var n=x.now||{},label=ZONES.filter(function(a){return a[0]===z[0]})[0],
    at=z[0]==="stage"?stageAt(x):0,tag='<em class="rd-st z-'+z[0]+'">'+(at?"Stage "+at+"/4":label[1])+'<small class="zhs">'+(at?STG[at-1][1]:label[2])+'</small></em>'+pg(x),pr=x.pr?'<em class="rd-pr '+esc(x.pr.toLowerCase())+'">'+esc(x.pr)+'</em>':'<em class="rd-pr p1" style="visibility:hidden">P1</em>',
-   note=z[0]==="done"?(x.doneAt?'<span class="rd-now done"><span>'+esc(x.doneAt)+'</span></span>':''):'<span class="rd-now '+z[0]+'"><b>'+esc(n.zh||(x.st==="wait"?"尚未開始":""))+'</b><span>'+(n.reply?esc(n.reply)+"・":"")+(n.as_of?"更新 "+esc(String(n.as_of).slice(5)):"")+'</span></span>',
-   body='<span class="sp-name">'+esc(x.task)+(x.zh?'<small class="zhs">'+esc(x.zh)+'</small>':'')+'</span><span class="rd-mid">'+pr+tag+'</span><span class="rd-end">'+note+'<span class="rd-who">'+(x.owner?esc(x.owner):"—")+'</span></span>'+popOf(x),
+   note=z[0]==="done"?(x.doneAt?'<span class="rd-now done"><span>'+esc(x.doneAt)+'</span></span>':''):'<span class="rd-now '+z[0]+'"><b>'+(n.zh?bi(n.en,n.zh):x.st==="wait"?bi("Not started","尚未開始"):"")+'</b><span>'+(n.reply?bi(n.reply.replace(/^回在/,"Reply in"),n.reply)+"・":"")+(n.as_of?"Updated "+esc(String(n.as_of).slice(5)):"")+'</span></span>',
+   body='<span class="sp-name">'+bi(TN[x.task],x.task)+(x.zh?'<small class="zhs">'+esc(x.zh)+'</small>':'')+'</span><span class="rd-mid">'+pr+tag+'</span><span class="rd-end">'+note+'<span class="rd-who">'+(x.owner?esc(x.owner):"—")+'</span></span>'+popOf(x),
    tip=(!(x.parts||[]).length&&x.desc)?' title="'+esc(x.desc)+'"':'',cls="sp-model rd rd-sch rd-z-"+z[0];
    return x.href?'<a class="'+cls+' has" href="'+esc(x.href)+'"'+tip+'>'+body+'</a>':'<div class="'+cls+'" tabindex="0"'+tip+'>'+body+'</div>'}
   mine.forEach(function(x){var it=(d.items||[]).filter(function(i){return i.task===x.task})[0],q=doneOf(x);x.doneAt=(it&&it.done)||(q&&q.done)||""});
@@ -147,6 +149,7 @@
 })();
 </script>
 <script src="debug-notes.js?v=3"></script>
+<script src="lang-switch.js?v=6" defer></script>
 <script src="research-menu.js?v=15" defer></script>
 <script src="ui-min-type.js?v=2" defer></script>
 <script src="update-check.js?v=2" defer></script>
