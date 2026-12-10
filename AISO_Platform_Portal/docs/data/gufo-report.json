@@ -770,5 +770,27 @@
   "速度：單人、每種長度 3 次平均、輸出 512 tokens；llama.cpp 開 flash attention",
   "品質：單人逐題、溫度 0、關閉思考，題目以寫程式為主",
   "只測單人；多人同時的數字在 Benchmark gufo 分頁（舊的重複句子輸入）"
- ]
+ ],
+ "verdict": {
+  "a": [
+   "gufo vs llama.cpp: does long text start and finish sooner?",
+   "gufo 對 llama.cpp：長文件會更快嗎？"
+  ],
+  "b": [
+   "Same model file · AMD mini PC (AISO1) · 1 user · 4K / 8K / 16K input · control: llama.cpp",
+   "同一個模型檔 · AMD 迷你電腦（AISO1）· 1 人 · 4K / 8K / 16K · 對照組 llama.cpp"
+  ],
+  "res": [
+   "30% to 98% more words per second, first word 2 to 3 times sooner, answers as good.",
+   "每秒多 30% 到 98%、首字快 2 到 3 倍，品質相當。"
+  ],
+  "rec": [
+   "Adopt for long documents on this mini PC.",
+   "長文件、在這台迷你電腦上：採用。"
+  ],
+  "next": [
+   "Test 5 users at once, not measured yet (Test team).",
+   "補測 5 人同時，目前未測（測試部）。"
+  ]
+ }
 }
