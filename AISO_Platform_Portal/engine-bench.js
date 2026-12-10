@@ -2,7 +2,7 @@
    Every number is read from the data files of the research reports; nothing is typed in here.
    Anchors for the report pages: stress-test-pro6000-q4km.html#ot-engines-<id>. */
 (() => {
-  const F = { eng: "AISO_PRO6000_engines", np5: "benchmark-pro6000/AISO_PRO6000_np5_engines_20261209", gufo: "AISO_AISO1WIN_gufo_matrix", eg: "AISO_PRO6000_eagle4_vs_plain", eg3: "AISO_PRO6000_eagle4_part3", sg: "AISO_PRO6000_sglang_vs_vllm", lm: "lmcache-blend-gemma4", gr: "gufo-report", dg: "AISO_PRO6000_draft_grid_qwen", opt: "benchmark-pro6000/AISO_PRO6000_qwen_20261209" };
+  const F = { eng: "AISO_PRO6000_engines", np5: "benchmark-pro6000/AISO_PRO6000_np5_engines_20261209", gufo: "AISO_AISO1WIN_gufo_matrix", eg: "AISO_PRO6000_eagle4_vs_plain", eg3: "AISO_PRO6000_eagle4_part3", sg: "AISO_PRO6000_sglang_vs_vllm", lm: "lmcache-blend-gemma4", gr: "gufo-report", mr: "maya-report", tr: "tensorfold-report", rocm: "AISO1Win_rocm_speed", gpt: "benchmark-v2/AISO_BenchmarkV2_Verified_Reuse", dg: "AISO_PRO6000_draft_grid_qwen", opt: "benchmark-pro6000/AISO_PRO6000_qwen_20261209" };
   const D = {};
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const bi = (en, zh) => `${esc(en)}<small class="zhs">${esc(zh)}</small>`;
@@ -23,14 +23,20 @@
     const per = (c, k) => cell(c[k].tok_s, c[k].ttft_s, c[k].decode_per_user ? 1000 / c[k].decode_per_user : undefined);
     const np5 = (k, i) => { const rs = N.runs[k].filter(r => r.ok && r.input === i), r = N.rows.find(x => x.input === i)[k];
       return cell(r.tok_s, r.ttft_s, mean(rs.flatMap(x => x.requests.map(q => (q.end - q.start - q.ttft_s) / (q.out - 1) * 1000)))); };
-    return [{ name: "", subs: [4096, 8192, 16384].map(i => {
+    return [{ name: "Word-list input 詞表輸入", subs: [4096, 8192, 16384].map(i => {
       const data = { base: {}, eng: {} };
       E.cases.filter(c => Math.abs(c.a.input_tokens - i) < i / 10).forEach(c => { data.eng[`NP${c.np}`] = per(c, "a"); data.base[`NP${c.np}`] = per(c, "b"); });
       if (N.rows.some(r => r.input === i)) { data.eng.NP5 = np5("a", i); data.base.NP5 = np5("b", i); }
       return sub(`${kn(i)} input`, `${kn(i)} in · 256 out`, [["base", E.b], ["eng", E.a]], ["NP1", "NP2", "NP4", "NP5"], data);
-    }) }];
+    }) }, realPage(id === "maya" ? "mr" : "tr", E)];
   }
   const sel = {};
+  /* Real-document speeds recorded in the research report (words per second only). */
+  function realPage(key, E) {
+    const t = D[key].result.more.find(x => /Real documents/.test(x.cap[0])), d = { base: {}, eng: {} }, label = r => r[0][0].replace(/(\d+) users? · /, "NP$1 · ");
+    t.rows.forEach(r => { d.eng[label(r)] = cell(+r[1][0]); d.base[label(r)] = cell(+r[2][0]); });
+    return { name: "Real documents 真實文件", subs: [sub("", "real documents · 256 out · 12/06", [["base", E.b], ["eng", E.a]], t.rows.map(label), d)] };
+  }
   function chartsOf(pages) {
     const st = sel[cur] || (sel[cur] = [0, 0]), p = pages[st[0]] || pages[0], u = p.subs[st[1]] || p.subs[0];
     const row = (list, lvl, on) => list.length > 1 ? `<div class="st-tabs cmp-tabs">${list.map((x, n) => `<button type="button" class="has${x === on ? " on" : ""}" data-ebs="${lvl}:${n}">${esc(x.name)}</button>`).join("")}</div>` : "";
@@ -82,13 +88,23 @@
       res: () => { const all = [];
         const one = (name, k, c, ns) => { const d = { base: {}, eng: {} }; ns.forEach(n => { const f = e => { const rs = D.sg.runs.filter(r => r.kind === k && r.cache === c && r.concurrency === n && r.engine === e); return cell(med(rs.map(r => r.agg_out_tok_s)), med(rs.map(r => r.ttft_mean_s))); }; d.base[`${n} at once`] = f("vllm"); d.eng[`${n} at once`] = f("sglang"); all.push([d.eng[`${n} at once`].aggregate_tps, d.base[`${n} at once`].aggregate_tps]); });
           return sub(name, name, [["base", "vLLM 0.29.0"], ["eng", "SGLang"]], ns.map(n => `${n} at once`), d); };
+        const cacheData = {}, cacheSeries = [["base", "SGLang · cache off"], ["on", "SGLang · cache on"], ["voff", "vLLM · cache off"], ["von", "vLLM · cache on"]];
+        [["base", "sglang", "off"], ["on", "sglang", "on"], ["voff", "vllm", "off"], ["von", "vllm", "on"]].forEach(([k, e, c]) => { cacheData[k] = {}; [8, 32].forEach(n => { const rs = D.sg.runs.filter(r => r.kind === "shared" && r.cache === c && r.concurrency === n && r.engine === e); cacheData[k][`${n} at once`] = cell(med(rs.map(r => r.agg_out_tok_s)), med(rs.map(r => r.ttft_mean_s))); }); });
+        const sooner = n => Math.round((1 - cacheData.on[`${n} at once`].ttft_s / cacheData.base[`${n} at once`].ttft_s) * 100);
+        const reuse = sub("", "shared ~3K of text · 64 out", cacheSeries, ["8 at once", "32 at once"], cacheData);
         const subs = [one("Shared document · cache off", "shared", "off", [8, 32]), one("Shared document · cache on", "shared", "on", [8, 32]), one("All different", "unique", "off", [1, 8, 32, 64])], g = gain(all);
-        return { say: [`About equal to vLLM: ${g}`, `和 vLLM 差不多：${g}`], pages: [{ name: "", subs }] }; } },
+        return { say: [`About equal to vLLM: ${g}. Reusing the shared start: first word ${sooner(32)}–${sooner(8)}% sooner`, `和 vLLM 差不多：${g}。重用共用開頭：首字快 ${sooner(32)}–${sooner(8)}%`], pages: [{ name: "SGLang vs vLLM", subs }, { name: "Reuse on vs off 重用開／關", subs: [reuse] }] }; } },
     lmcache: { name: "LMCache", what: ["Reusing already read documents (CacheBlend)", "重用讀過的文件（CacheBlend）"], grade: ["Different test shape: cache reuse, same engine on/off", "測法不同：同引擎開／關快取"],
-      how: [["PRO6000, one card", "Gemma 4 26B BF16", "about 7.9K input · 4 documents · 1 at once", "5 trials · temperature 0", "vLLM 0.31.0 + LMCache 0.5.6", "12/06"]],
+      how: [["PRO6000, one card", "GPT-OSS-20B", "NP 1/2/5 · 3,950 / 7,950 / 15,950", "200 output · 3 repeat reads averaged", "vLLM + LMCache / aiDAPTIV", "10/29: 96 of 96 batches"], ["PRO6000, one card", "Gemma 4 26B BF16", "about 7.9K input · 4 documents · 1 at once", "5 trials · temperature 0", "vLLM 0.31.0 + LMCache 0.5.6", "12/06"]],
       res: () => { const n = { orig: "First read", reorder: "Reordered", reorder_again: "Read again" }, d = { base: {}, eng: {} }; D.lm.summary.forEach(r => { d.base[n[r.step]] = cell(undefined, r.plain.ttft_median_s); d.eng[n[r.step]] = cell(undefined, r.blend.ttft_median_s); });
         const last = D.lm.summary[D.lm.summary.length - 1], x = (last.plain.ttft_median_s / last.blend.ttft_median_s).toFixed(1);
-        return { say: [`Third read: first word ${x}× sooner, ${last.blend.reused_pct}% reused`, `第三次讀：首字快 ${x} 倍、重用 ${last.blend.reused_pct}%`], pages: [{ name: "", subs: [sub("", "about 7.9K in · 1 at once", [["base", "Without"], ["eng", "LMCache blend"]], D.lm.summary.map(r => n[r.step]), d)] }] }; } },
+        const G = D.gpt.reuse_summary, avg = (metric, k) => mean(G.filter(r => r.metric === metric).map(r => r[k]));
+        const pages = [3950, 7950, 15950].map(i => { const g = { base: {}, eng: {}, ai: {} };
+          [["base", "baseline"], ["eng", "lmcache"], ["ai", "aidaptiv"]].forEach(([k, mode]) => [1, 2, 5].forEach(c => { const rs = D.gpt.batches.filter(b => b.mode === mode && b.input_tokens === i && b.concurrency === c && b.phase !== "Cold"); if (rs.length) g[k][`NP${c}`] = cell(mean(rs.map(r => r.output_tps)), mean(rs.map(r => r.ttft_ms)) / 1000, mean(rs.map(r => r.tpot_ms))); }));
+          return sub(`${kn(i)} input`, `GPT-OSS-20B · ${kn(i)} in · 200 out · repeat reads`, [["base", "No cache"], ["eng", "LMCache"], ["ai", "aiDAPTIV"]], ["NP1", "NP2", "NP5"], g); });
+        const gm = G.find(r => /ttft/i.test(r.metric)), gt = G.find(r => /tps/i.test(r.metric));
+        const a1 = gm ? Math.round(avg(gm.metric, "lmcache_gain_pct")) : 0, a2 = gt ? Math.round(avg(gt.metric, "lmcache_gain_pct")) : 0;
+        return { say: [`GPT-OSS-20B, same text again: first word ${a1}% sooner, ${a2}% more words per second (runtimes differ, not all from the cache)`, `GPT-OSS-20B 重讀：首字快 ${a1}%、每秒多 ${a2}%（執行環境不同，不全是快取的功勞）`], pages: [{ name: "GPT-OSS-20B · 10/29", subs: pages }, { name: "Gemma 4 CacheBlend · 12/06", subs: [sub("", "about 7.9K in · 1 at once", [["base", "Without"], ["eng", "LMCache blend"]], D.lm.summary.map(r => n[r.step]), d)] }] }; } },
     optimize: { name: "Optimize", what: ["Settings inside llama.cpp (n-gram, KV, batch, CUDA graphs)", "llama.cpp 內的設定（n-gram、KV、batch、CUDA graphs）"], grade: ["Each model against its own plain run · output 128, the Standard page uses 1024", "各模型對自己的對照組・輸出 128，Standard 頁是 1024"],
       how: [["PRO6000, one card", "Qwen3.6 35B / Qwen3.8 27B / Qwen4 35B, Q4_K_M", "NP 1/5 · 4K/8K/16K", "128 output · Standard and Optimize", "llama.cpp b11561 (Qwen4: b12887 + patch)", "12/09"]],
       res: () => { const O = D.opt.models, keys = O[0].opt.filter(o => O.every(m => m.opt.some(x => x.key === o.key)));
@@ -97,9 +113,14 @@
           m.std.filter(r => r.input === i).forEach(r => { d.base[`NP${r.np}`] = r; }); opts.forEach(o => { d[o.key] = {}; o.rows.filter(r => r.input === i).forEach(r => { d[o.key][`NP${r.np}`] = r; }); });
           return sub(`${kn(i)} input`, `${m.name} · ${kn(i)} in · 128 out`, [["base", "Standard"]].concat(opts.map(o => [o.key, o.label_en || o.en])), ["NP1", "NP5"], d); }) }));
         return { say: ["Average change in words per second against Standard, per setting", "每個設定相對 Standard 的平均每秒輸出變化"], top: `<div class="table-wrap"><table class="v2-table en-tab"><thead><tr><th>${bi("Setting", "設定")}</th>${O.map(m => `<th>${esc(m.name)}</th>`).join("")}</tr></thead><tbody>${tr}</tbody></table></div>`, pages }; } },
+    rocm: { name: "ROCm", what: ["ROCm against Vulkan on the AMD mini PC", "AMD 迷你電腦上 ROCm 對 Vulkan"], grade: ["Same model files and settings · not the PRO6000; NP 5 not tested", "同模型檔同設定・非 PRO6000；NP 5 未測"],
+      how: [["AISO1-Windows (AMD)", "Gemma 4 26B / Inkling, Q4_K_M", "NP 1/2 · 4K/8K/16K", "1024 output · 3 runs · flash attention on", "llama.cpp b12887", "12/06: 36 runs"]],
+      res: () => { const R = D.rocm.cases, p = R.map(c => (c.rocm.tps_aggregate / c.vulkan.tps_aggregate - 1) * 100), lo = Math.round(-Math.max(...p)), hi = Math.round(-Math.min(...p));
+        const pages = [["gemma26", "Gemma 4 26B"], ["inkling", "Inkling"]].map(([m, nm]) => ({ name: nm, subs: [4096, 8192, 16384].map(i => { const d = { base: {}, eng: {} }; R.filter(c => c.model === m && c.input_tokens === i).forEach(c => { const f = x => cell(+x.tps_aggregate, x.ttft_ms / 1000, 1000 / x.decode_tps); d.base[`NP${c.np}`] = f(c.vulkan); d.eng[`NP${c.np}`] = f(c.rocm); }); return sub(`${kn(i)} input`, `${nm} · ${kn(i)} in · 1024 out`, [["base", "Vulkan"], ["eng", "ROCm"]], ["NP1", "NP2"], d); }) }));
+        return { say: [`ROCm writes ${lo}% to ${hi}% fewer words per second than Vulkan`, `ROCm 每秒比 Vulkan 少寫 ${lo}% 到 ${hi}%`], pages }; } },
     kyojin: { name: "Kyojin", what: ["Kyojin engine", "Kyojin 引擎"], grade: ["Not tested", "未測"], how: [["—", "—", "—", "waiting for approval to download", "—", "—"]], res: () => ({ say: ["Not tested yet", "還沒測"], html: "" }) }
   };
-  const NEED = { maya: ["eng", "np5"], tensorfold: ["eng", "np5"], gufo: ["gufo", "gr"], eagle4: ["eg", "eg3", "dg"], sglang: ["sg"], lmcache: ["lm"], optimize: ["opt"], kyojin: [] };
+  const NEED = { maya: ["eng", "np5", "mr"], tensorfold: ["eng", "np5", "tr"], gufo: ["gufo", "gr"], eagle4: ["eg", "eg3", "dg"], sglang: ["sg"], lmcache: ["lm", "gpt"], rocm: ["rocm"], optimize: ["opt"], kyojin: [] };
   const HEAD = [["Machine", "機器"], ["Model, quantization", "模型、量化"], ["NP × input", "NP × 輸入"], ["Output, runs, mode", "輸出、次數、模式"], ["Engine version", "引擎版本"], ["Date, runs passed", "日期、成功次數"]];
   let cur = (location.hash.match(/^#ot-engines[-_](\w+)$/) || [])[1];
   if (!B[cur]) cur = "maya";
