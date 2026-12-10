@@ -19,7 +19,7 @@
       if (step) step.remove();
       if (arch) p[0].appendChild(arch);
       p[0].insertAdjacentHTML("beforeend", '<ol class="rs-hl p3-three">' + row("What it is", "這是什麼", d.intro[0]) + row("The problem", "解決什麼", d.intro[1]) + row("The benefit", "效益", d.intro[2]) + "</ol>");
-      p[1].insertAdjacentHTML("beforeend", '<ol class="rs-hl p3-three">' + row("What we test", "測什麼", d.a) + row("How", "怎麼測", d.b) + "</ol>" +
+      p[1].insertAdjacentHTML("beforeend", '<table class="p3-t"><thead><tr><th>' + bi(["a. What", "a. 測什麼"]) + "</th><th>" + bi(["b. How", "b. 怎麼測"]) + "</th><th>" + bi(["c. Result", "c. 結果"]) + "</th></tr></thead><tbody>" + d.rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + bi(c) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>" +
         d.links.map(function (l) { return '<a class="lm-rep" href="' + esc(l[0]) + '">' + bi([l[1], l[2]]) + ' <span aria-hidden="true">→</span></a> '; }).join(""));
       steps.forEach(function (s) { p[1].appendChild(s); });
       p[2].insertAdjacentHTML("beforeend", '<ol class="rs-hl p3-three">' + row("Result", "結果", d.res) + row("R&D suggestion", "研發部建議", d.rec) + row("Next", "下一步", d.next) + "</ol>");
@@ -31,5 +31,5 @@
       });
     }, 100);
   });
-  var css = document.createElement("style"); css.textContent = ".p3-three{font-size:18px}.p3-three li{margin:12px 0}.p3-three li>b{color:var(--gold,#d8c779);margin-right:6px}"; document.head.appendChild(css);
+  var css = document.createElement("style"); css.textContent = ".p3-t{width:100%;table-layout:fixed;border-collapse:collapse;margin:8px 0 16px}.p3-t th,.p3-t td{font-size:16px;padding:10px 8px;border:1px solid rgba(255,255,255,.16);vertical-align:top;text-align:left;white-space:normal;overflow-wrap:anywhere;letter-spacing:0}.p3-t th{color:var(--gold,#d8c779)}.p3-t th:nth-child(1){width:22%}.p3-t th:nth-child(3){width:30%}" + ".p3-three{font-size:18px}.p3-three li{margin:12px 0}.p3-three li>b{color:var(--gold,#d8c779);margin-right:6px}"; document.head.appendChild(css);
 })();

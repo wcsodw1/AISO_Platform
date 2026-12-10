@@ -36,7 +36,7 @@
   ],
   "links": [
    [
-    "benchmark-result.html#eagle4",
+    "stress-test-pro6000-q4km.html#ot-engines-eagle4",
     "Full test details on Benchmark",
     "到 Benchmark 看完整測試"
    ],
@@ -44,6 +44,36 @@
     "data/AISO_PRO6000_eagle4_vs_plain.json",
     "Data",
     "數據"
+   ]
+  ],
+  "rows": [
+   [
+    [
+     "Speed",
+     "速度"
+    ],
+    [
+     "Qwen3.8 27B BF16 · 1 card · 1 / 8 / 32 users · 8 prompts, 3 waves, 256 output words · 12/06",
+     "Qwen3.8 27B BF16 · 1 張卡 · 1／8／32 人 · 8 題、3 輪、輸出 256 · 12/06"
+    ],
+    [
+     "1 user 3.1× faster; 32 users 43% slower",
+     "單人快 3.1 倍；32 人慢 43%"
+    ]
+   ],
+   [
+    [
+     "Answer quality",
+     "回答品質"
+    ],
+    [
+     "100 questions",
+     "100 題"
+    ],
+    [
+     "Unchanged",
+     "沒有變"
+    ]
    ]
   ]
  },
@@ -84,9 +114,44 @@
   ],
   "links": [
    [
+    "stress-test-pro6000-q4km.html#ot-engines-sglang",
+    "Full test details on Benchmark",
+    "到 Benchmark 看完整測試"
+   ],
+   [
     "data/AISO_PRO6000_sglang_vs_vllm.json",
     "SGLang vs vLLM data",
     "SGLang 對 vLLM 數據"
+   ]
+  ],
+  "rows": [
+   [
+    [
+     "Reuse of shared text",
+     "重用共用開頭"
+    ],
+    [
+     "Gemma 4 26B BF16 · 1 card · 64 requests in 8 groups · 3 measured waves after 1 warm-up · 12/06",
+     "Gemma 4 26B BF16 · 1 張卡 · 64 個請求分 8 組 · 暖機 1 次後量 3 輪 · 12/06"
+    ],
+    [
+     "First-word wait 50–69% shorter",
+     "首字等待少 50–69%"
+    ]
+   ],
+   [
+    [
+     "Against vLLM, answer quality",
+     "對 vLLM 與品質"
+    ],
+    [
+     "Same model and card; tuned 12/08; 100 questions",
+     "同模型同卡；12/08 調校；100 題"
+    ],
+    [
+     "First word later; 93 vs 94 right",
+     "首字較晚；答對 93 對 94"
+    ]
    ]
   ]
  },
@@ -127,9 +192,30 @@
   ],
   "links": [
    [
+    "stress-test-pro6000-q4km.html#ot-engines-lmcache",
+    "Full test details on Benchmark",
+    "到 Benchmark 看完整測試"
+   ],
+   [
     "data/lmcache-summary.json",
     "Data",
     "數據"
+   ]
+  ],
+  "rows": [
+   [
+    [
+     "Saved prompt comes back",
+     "存下的提示讀回"
+    ],
+    [
+     "GPT-OSS-20B and Gemma 4 26B · 1 / 5 / 10 users · about 2.5K / 5K input · 3 runs each · 12/06",
+     "GPT-OSS-20B 與 Gemma 4 26B · 1／5／10 人 · 約 2.5K／5K · 各 3 次 · 12/06"
+    ],
+    [
+     "First word 72% sooner, +64% words per second (GPT-OSS-20B)",
+     "首字快 72%、每秒 +64%（GPT-OSS-20B）"
+    ]
    ]
   ]
  },
@@ -173,6 +259,36 @@
     "stress-test-pro6000-q4km.html#ot",
     "Full test on Benchmark: Optimize",
     "到 Benchmark 看完整測試：Optimize"
+   ]
+  ],
+  "rows": [
+   [
+    [
+     "Gemma 4 settings",
+     "Gemma 4 設定"
+    ],
+    [
+     "llama.cpp Q4_K_M · 1 and 5 users · 4K / 16K (8 cases)",
+     "llama.cpp Q4_K_M · 1、5 人 · 4K／16K（8 個情境）"
+    ],
+    [
+     "Much faster, quality about the same",
+     "快很多、品質相當"
+    ]
+   ],
+   [
+    [
+     "Qwen settings",
+     "Qwen 設定"
+    ],
+    [
+     "Q4_K_M · 1 and 5 users · 4K / 8K / 16K · 1 run · 12/09 · quality not measured",
+     "Q4_K_M · 1、5 人 · 4K／8K／16K · 各 1 次 · 12/09 · 品質未測"
+    ],
+    [
+     "Qwen3.6 +22.6%, Qwen3.8 +2%, Qwen4 +9.6%",
+     "Qwen3.6 +22.6%、Qwen3.8 +2%、Qwen4 +9.6%"
+    ]
    ]
   ]
  }

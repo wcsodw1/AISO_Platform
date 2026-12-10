@@ -821,6 +821,22 @@
   "next": [
    "Decide whether to try a complete ROCm installation (R&D).",
    "決定要不要試完整版 ROCm（研發部）。"
+  ],
+  "rows": [
+   [
+    [
+     "Speed",
+     "速度"
+    ],
+    [
+     "Same engine and files · 2 models · 1 and 2 users · 3 input lengths · 36 runs · 12/06",
+     "同引擎同檔 · 2 個模型 · 1、2 人 · 3 種長度 · 共 36 次 · 12/06"
+    ],
+    [
+     "ROCm 4% to 70% fewer words per second",
+     "ROCm 每秒少 4% 到 70%"
+    ]
+   ]
   ]
  }
 }

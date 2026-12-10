@@ -761,9 +761,9 @@
  },
  "links": [
   [
-   "benchmark-result.html#gufo",
+   "stress-test-pro6000-q4km.html#ot-engines-gufo",
    "Full test details on Benchmark",
-   "Benchmark 完整技術細節"
+   "到 Benchmark 看完整測試"
   ]
  ],
  "notes": [
@@ -791,6 +791,36 @@
   "next": [
    "Test 5 users at once, not measured yet (Test team).",
    "補測 5 人同時，目前未測（測試部）。"
+  ],
+  "rows": [
+   [
+    [
+     "Speed",
+     "速度"
+    ],
+    [
+     "Same model file · AMD mini PC · 1 user · 4K / 8K / 16K · average of 3 runs, 512 output words",
+     "同一模型檔 · AMD 迷你電腦 · 1 人 · 4K／8K／16K · 3 次平均、輸出 512"
+    ],
+    [
+     "+30% to +98%, first word 2 to 3 times sooner",
+     "+30% 到 +98%、首字快 2 到 3 倍"
+    ]
+   ],
+   [
+    [
+     "Answer quality",
+     "回答品質"
+    ],
+    [
+     "100 questions, 1 run",
+     "100 題跑 1 次"
+    ],
+    [
+     "91 vs 93 right",
+     "答對 91 對 93"
+    ]
+   ]
   ]
  }
 }

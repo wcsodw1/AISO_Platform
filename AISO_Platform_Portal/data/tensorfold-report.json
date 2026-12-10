@@ -818,9 +818,9 @@
  },
  "links": [
   [
-   "stress-test-pro6000-q4km.html#ot-engines_tensorfold",
+   "stress-test-pro6000-q4km.html#ot-engines-tensorfold",
    "Full test details on Benchmark",
-   "Benchmark 完整技術細節"
+   "到 Benchmark 看完整測試"
   ],
   [
    "data/AISO_PRO6000_tensorfold_speed.json",
@@ -858,6 +858,36 @@
   "next": [
    "Repeat the 100 questions to see if the gap is real (Test team).",
    "重跑 100 題確認差距是否穩定（測試部）。"
+  ],
+  "rows": [
+   [
+    [
+     "Speed",
+     "速度"
+    ],
+    [
+     "Qwen3.6 35B (MLX 4-bit vs GGUF Q4_K_M) · 1 and 5 users · 4K / 8K / 16K · 3 runs each, 30/30 successful · 12/06",
+     "Qwen3.6 35B（MLX 4-bit 對 GGUF Q4_K_M）· 1、5 人 · 4K／8K／16K · 各 3 次，30/30 成功 · 12/06"
+    ],
+    [
+     "Real documents +19% to +125%",
+     "真實文件 +19% 到 +125%"
+    ]
+   ],
+   [
+    [
+     "Answer quality",
+     "回答品質"
+    ],
+    [
+     "100 questions, 1 run",
+     "100 題跑 1 次"
+    ],
+    [
+     "88 vs 91 right",
+     "答對 88 對 91"
+    ]
+   ]
   ]
  }
 }
