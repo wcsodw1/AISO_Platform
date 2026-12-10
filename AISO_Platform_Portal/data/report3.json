@@ -1,0 +1,179 @@
+{
+ "eagle4": {
+  "intro": [
+   [
+    "EAGLE-4: a small draft model guesses the next words and the big model checks them.",
+    "EAGLE-4：小的草稿模型先猜字，大模型再驗證。"
+   ],
+   [
+    "The big model writes one word per step, so one user waits a long time.",
+    "大模型一步只寫一個字，單人要等很久。"
+   ],
+   [
+    "One user is 3.1× faster with the same answer quality; with 32 users it is 43% slower.",
+    "單人快 3.1 倍、品質沒變；32 人時反而慢 43%。"
+   ]
+  ],
+  "a": [
+   "EAGLE-4 on vs off: speed and answer quality",
+   "開啟與不開 EAGLE-4：速度與回答品質"
+  ],
+  "b": [
+   "1 RTX PRO 6000 · SGLang BF16 · 1 to 32 users · control: the same model without the draft model",
+   "1 張 RTX PRO 6000 · SGLang BF16 · 1 到 32 人 · 對照組：同一模型不開草稿模型"
+  ],
+  "res": [
+   "One user 3.1× faster, 32 users 43% slower, answer quality unchanged.",
+   "單人快 3.1 倍、32 人慢 43%、品質沒變。"
+  ],
+  "rec": [
+   "Adopt with conditions: only where few people use it at once.",
+   "有條件採用：只用在同時使用人數少的場合。"
+  ],
+  "next": [
+   "Find the number of users where it stops helping, with 8K input (Test team).",
+   "補 8K，找出幾人以上就沒有幫助（測試部）。"
+  ],
+  "links": [
+   [
+    "benchmark-result.html#eagle4",
+    "Full test details on Benchmark",
+    "到 Benchmark 看完整測試"
+   ],
+   [
+    "data/AISO_PRO6000_eagle4_vs_plain.json",
+    "Data",
+    "數據"
+   ]
+  ]
+ },
+ "sglang": {
+  "intro": [
+   [
+    "SGLang: another serving engine that reuses shared text and serves many users at once.",
+    "SGLang：另一個推論引擎，重用共用文字、同時服務很多人。"
+   ],
+   [
+    "Many users send requests that start with the same long text, and the server reads it again and again.",
+    "很多人送來開頭相同的長文，伺服器一讀再讀。"
+   ],
+   [
+    "Reusing text cut the first-word wait by 50–69%, but it is not better than vLLM, which we already use.",
+    "重用讓首字等待少 50–69%，但沒有比我們已在用的 vLLM 好。"
+   ]
+  ],
+  "a": [
+   "SGLang vs vLLM: first word, total output, answer quality",
+   "SGLang 對 vLLM：首字、總輸出、回答品質"
+  ],
+  "b": [
+   "1 RTX PRO 6000 · BF16 · 1 to 64 users · control: vLLM",
+   "1 張 RTX PRO 6000 · BF16 · 1 到 64 人 · 對照組 vLLM"
+  ],
+  "res": [
+   "First word still later than vLLM; total output about the same; 93 vs 94 of 100 right.",
+   "首字仍比 vLLM 晚；總輸出相近；100 題 93 對 94。"
+  ],
+  "rec": [
+   "Do not adopt for now: keep vLLM.",
+   "暫不採用：維持 vLLM。"
+  ],
+  "next": [
+   "Look again when a new SGLang release changes first-word time (R&D).",
+   "SGLang 新版改善首字時間時再評估（研發部）。"
+  ],
+  "links": [
+   [
+    "data/AISO_PRO6000_sglang_vs_vllm.json",
+    "SGLang vs vLLM data",
+    "SGLang 對 vLLM 數據"
+   ]
+  ]
+ },
+ "lmcache": {
+  "intro": [
+   [
+    "LMCache: keeps the computed prompt (KV cache) and loads it again instead of recomputing.",
+    "LMCache：把算過的提示（KV 快取）存起來，下次直接讀回。"
+   ],
+   [
+    "The same documents are read again and again, and the card forgets them when it is full.",
+    "同樣的文件一讀再讀，顯卡記憶體滿了就忘掉。"
+   ],
+   [
+    "On GPT-OSS-20B the first word arrives 72% sooner and 64% more words per second.",
+    "GPT-OSS-20B 上首字快 72%、每秒多輸出 64%。"
+   ]
+  ],
+  "a": [
+   "Does a saved cache load back faster than computing again?",
+   "存下的快取讀回來，會比重算快嗎？"
+  ],
+  "b": [
+   "1 RTX PRO 6000 · GPT-OSS-20B and Gemma 4 26B · same prompt sent again · control: without LMCache (and vLLM's own reuse)",
+   "1 張 RTX PRO 6000 · GPT-OSS-20B 與 Gemma 4 26B · 同一提示再送 · 對照組：不用 LMCache（以及 vLLM 自己的重用）"
+  ],
+  "res": [
+   "Much faster when documents come back after the card dropped them. A changed document order reuses nothing yet.",
+   "文件被顯卡丟掉後再回來時快很多；文件換順序目前重用不到。"
+  ],
+  "rec": [
+   "Adopt with conditions: when the same documents return after leaving card memory.",
+   "有條件採用：同一批文件被顯卡丟掉後又回來的場景。"
+  ],
+  "next": [
+   "Confirm with a customer-like document set how often documents return (R&D).",
+   "用接近客戶的文件組確認重複出現的頻率（研發部）。"
+  ],
+  "links": [
+   [
+    "data/lmcache-summary.json",
+    "Data",
+    "數據"
+   ]
+  ]
+ },
+ "optimize": {
+  "intro": [
+   [
+    "Optimize: the same card and engine, with settings stacked to write more words per second.",
+    "Optimize：同一張卡、同一引擎，疊加設定讓每秒輸出更多字。"
+   ],
+   [
+    "The big model writes one word per step, so answers come out slowly.",
+    "大模型一步寫一個字，回答出得慢。"
+   ],
+   [
+    "On Gemma 4 the best setting (QAT + MTP + bigger batch) is much faster; on Qwen the gain depends on the model.",
+    "Gemma 4 上最佳組合（QAT＋MTP＋大批次）快很多；Qwen 的幅度依模型而定。"
+   ]
+  ],
+  "a": [
+   "Which settings really make llama.cpp faster?",
+   "哪些設定真的讓 llama.cpp 變快？"
+  ],
+  "b": [
+   "1 RTX PRO 6000 · llama.cpp · Q4_K_M · 1 and 5 users · 4K / 8K / 16K input · control: the plain setting",
+   "1 張 RTX PRO 6000 · llama.cpp · Q4_K_M · 1 與 5 人 · 4K / 8K / 16K · 對照組：原本設定"
+  ],
+  "res": [
+   "Gemma 4 gains a lot with the same quality; Qwen3.6 +22.6% (batch 4096), Qwen3.8 about +2%, Qwen4 +9.6% (batch 2048).",
+   "Gemma 4 提升大且品質相當；Qwen3.6 +22.6%（批次 4096）、Qwen3.8 約 +2%、Qwen4 +9.6%（批次 2048）。"
+  ],
+  "rec": [
+   "Adopt per model: use each model's own best setting, never one setting for all.",
+   "逐模型採用：每個模型用自己的最佳設定，不共用一套。"
+  ],
+  "next": [
+   "Measure answer quality for the Qwen settings (Test team).",
+   "補測 Qwen 設定的回答品質（測試部）。"
+  ],
+  "links": [
+   [
+    "stress-test-pro6000-q4km.html#ot",
+    "Full test on Benchmark: Optimize",
+    "到 Benchmark 看完整測試：Optimize"
+   ]
+  ]
+ }
+}
