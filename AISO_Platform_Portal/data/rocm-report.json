@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-06",
  "headline": {
-  "en": "Slower answers · Same machine and model",
-  "zh": "回應較慢・相同硬體與模型",
+  "en": "Performance: 4–70% fewer words per second than Vulkan",
+  "zh": "效能下降：每秒輸出較 Vulkan 少 4～70%",
   "items": [
    [
     "The problem: on our AMD mini PC we run models through Vulkan. AMD also offers ROCm, its own software for AI.",

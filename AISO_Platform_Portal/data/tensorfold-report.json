@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-08",
  "headline": {
-  "en": "Faster answers · Different model file",
-  "zh": "回應較快・模型檔格式不同",
+  "en": "Performance: 19–125% more words per second on real documents",
+  "zh": "效能提升：真實文件每秒輸出增加 19～125%",
   "items": [
    [
     "The problem: llama.cpp is our usual engine. Can another engine write answers faster on the same card?",

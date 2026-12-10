@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-08",
  "headline": {
-  "en": "Faster when few use it · Slower when crowded",
-  "zh": "低併發顯著加速・高併發反而減速",
+  "en": "Performance: 3.1x faster for one user, 43% slower with 32 users",
+  "zh": "效能：單人快 3.1 倍，32 人時慢 43%",
   "items": [
    [
     "One card: one user 3.1× faster, 32 users 43% slower; answer quality unchanged.",
@@ -88,11 +88,58 @@
    "big": "93/100"
   }
  ],
- "tune": {"en": "Tuning: use a shorter draft (8 steps, 12 words)", "zh": "調校結果：草稿改短（8 步、12 字）",
-  "sum_en": "5 users with 16K input: 145 → 187 words per second (+29%), now ahead of MTP (172). The other three cases are 2–3% slower, still ahead of MTP. Quality: 94 of 100 right (before 93).", "sum_zh": "5 人、16K 輸入：每秒輸出由 145 提升至 187（+29%），高於 MTP（172）。其餘三種情境低 2–3%，仍優於 MTP。回答品質 100 題答對 94（調校前 93）。",
-  "head": [["Case", "情境"], ["Before", "調前"], ["Tuned", "調後"], ["MTP", "MTP"]],
-  "rows": [["1 · 4K", "86.8", "84.3", "63.8"], ["5 · 4K", "290", "284", "249"], ["1 · 16K", "76.6", "75.3", "57.0"], ["5 · 16K", "145", "187", "172"]],
-  "foot_en": "Words per second; case = users · input length. Longer draft (16 steps, 24 words) did not start: no GPU memory left. Limiting requests to 2 or 4 made 5 users slower: keep 8.", "foot_zh": "數值為每秒輸出；情境＝人數・輸入長度。草稿加長（16 步、24 字）無法啟動（GPU 記憶體不足）。同時請求上限設為 2 或 4 時，5 人情境反而變慢，故維持 8。32 人情境未以新設定重測。"},
+ "tune": {
+  "en": "Tuning: use a shorter draft (8 steps, 12 words)",
+  "zh": "調校結果：草稿改短（8 步、12 字）",
+  "sum_en": "5 users with 16K input: 145 → 187 words per second (+29%), now ahead of MTP (172). The other three cases are 2–3% slower, still ahead of MTP. Quality: 94 of 100 right (before 93).",
+  "sum_zh": "5 人、16K 輸入：每秒輸出由 145 提升至 187（+29%），高於 MTP（172）。其餘三種情境低 2–3%，仍優於 MTP。回答品質 100 題答對 94（調校前 93）。",
+  "head": [
+   [
+    "Case",
+    "情境"
+   ],
+   [
+    "Before",
+    "調前"
+   ],
+   [
+    "Tuned",
+    "調後"
+   ],
+   [
+    "MTP",
+    "MTP"
+   ]
+  ],
+  "rows": [
+   [
+    "1 · 4K",
+    "86.8",
+    "84.3",
+    "63.8"
+   ],
+   [
+    "5 · 4K",
+    "290",
+    "284",
+    "249"
+   ],
+   [
+    "1 · 16K",
+    "76.6",
+    "75.3",
+    "57.0"
+   ],
+   [
+    "5 · 16K",
+    "145",
+    "187",
+    "172"
+   ]
+  ],
+  "foot_en": "Words per second; case = users · input length. Longer draft (16 steps, 24 words) did not start: no GPU memory left. Limiting requests to 2 or 4 made 5 users slower: keep 8.",
+  "foot_zh": "數值為每秒輸出；情境＝人數・輸入長度。草稿加長（16 步、24 字）無法啟動（GPU 記憶體不足）。同時請求上限設為 2 或 4 時，5 人情境反而變慢，故維持 8。32 人情境未以新設定重測。"
+ },
  "links": [
   [
    "benchmark-result.html#eagle4",

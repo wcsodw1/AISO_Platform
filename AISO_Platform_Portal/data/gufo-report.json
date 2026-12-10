@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-09",
  "headline": {
-  "en": "Reads long text twice as fast · Same model file",
-  "zh": "長文件讀取速度大幅提升・相同模型檔",
+  "en": "Performance: 30–98% more words per second on long documents",
+  "zh": "效能提升：長文件每秒輸出增加 30～98%",
   "items": [
    [
     "The problem: on the small AMD mini PC, llama.cpp makes you wait a long time before the first word when the document is long.",

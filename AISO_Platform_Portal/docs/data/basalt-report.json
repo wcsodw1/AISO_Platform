@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-10",
  "headline": {
-  "en": "Fast in a first test · Not the same baseline yet",
-  "zh": "初步測試速度較快・尚非同一基準",
+  "en": "Performance: about 2.1x faster for one user (settings not matched)",
+  "zh": "效能：單人約快 2.1 倍（條件未對齊）",
   "items": [
    [
     "The problem: our usual engine, llama.cpp, is built for many kinds of GPU, not one in particular.",
