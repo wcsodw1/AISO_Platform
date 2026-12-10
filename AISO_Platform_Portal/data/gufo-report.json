@@ -805,6 +805,10 @@
     [
      "1 user, this report: +30% to +98%, first word 2 to 3 times sooner. The Benchmark matrix is another run with the old repeated-sentence input: 1 user +29% to +87%, 2 users up to +128%.",
      "單人（本報告）：+30% 到 +98%、首字快 2 到 3 倍。Benchmark 矩陣是另一輪量測（舊的重複句子輸入）：單人 +29% 到 +87%、2 人最高 +128%。"
+    ],
+    [
+     "stress-test-pro6000-q4km.html#ot-engines-gufo",
+     1
     ]
    ],
    [
@@ -819,6 +823,10 @@
     [
      "91 vs 93 right",
      "答對 91 對 93"
+    ],
+    [
+     "stress-test-pro6000-q4km.html#ot-engines-gufo",
+     1
     ]
    ]
   ]

@@ -835,6 +835,10 @@
     [
      "ROCm 4% to 70% fewer words per second",
      "ROCm 每秒少 4% 到 70%"
+    ],
+    [
+     "",
+     0
     ]
    ]
   ]
