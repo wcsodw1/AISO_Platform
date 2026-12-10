@@ -947,14 +947,20 @@
    "task": "LocateAnything",
    "priority": "P1",
    "owner": "Julia/Viola",
-   "status": "todo",
+   "status": "progress",
    "desc": "根據文字指令，在圖片或螢幕中定位物件、文字及介面元素",
    "added": "2026-11-13",
    "done": null,
    "days": 6,
    "start": "2026-11-19",
    "end": "2026-11-26",
-   "zh": "文字定位物件"
+   "zh": "文字定位物件",
+   "now": {
+    "kind": "idle",
+    "zh": "評估進行中：偵測準確度與速度實測",
+    "en": "Evaluation running: detection accuracy and speed",
+    "as_of": "2026-12-10"
+   }
   },
   {
    "category": "AMD 平台",
