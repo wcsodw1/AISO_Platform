@@ -375,30 +375,30 @@
     {
      "en": "What happens above the limit?",
      "zh": "超出容量時的准入規則",
-     "state": "progress",
-     "why": "准入政策與 vLLM 測試進行中",
-     "why_en": "Admission rule and vLLM runs in progress",
+     "state": "done",
+     "why": "上限 8 時 Gemma 4、Qwen3.6 全部達 15 tok/s；上限 16 僅 9–19%",
+     "why_en": "Cap 8: all requests at 15+ tok/s (Gemma 4, Qwen3.6); cap 16: 9–19%",
      "session": "TPI-Benchmark"
     },
     {
      "en": "Report and advice",
      "zh": "報告與建議",
      "state": "progress",
-     "why": "初步建議已寫，待准入結果",
-     "why_en": "First advice written; waiting for the admission results",
+     "why": "建議已寫；待補平均除以 4 對照",
+     "why_en": "Advice written; split-by-4 comparison still to measure",
      "session": "TPI-RD"
     }
    ],
    "now": {
     "kind": "idle",
-    "zh": "准入政策與 vLLM 測試進行中",
-    "en": "Admission and vLLM runs in progress",
+    "zh": "下一步：補測平均除以 4",
+    "en": "Next: measure split-by-4",
     "as_of": "2026-12-10"
    },
    "stages": [
     "done",
+    "done",
     "progress",
-    "wait",
     "wait"
    ],
    "href": "slot-report.html"
