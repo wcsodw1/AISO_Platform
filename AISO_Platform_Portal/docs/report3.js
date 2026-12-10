@@ -23,7 +23,7 @@
         d.links.map(function (l) { return '<a class="lm-rep" href="' + esc(l[0]) + '">' + bi([l[1], l[2]]) + ' <span aria-hidden="true">→</span></a> '; }).join(""));
       steps.forEach(function (s) { p[1].appendChild(s); });
       p[2].insertAdjacentHTML("beforeend", '<ol class="rs-hl p3-three">' + row("Result", "結果", d.res) + row("R&D suggestion", "研發部建議", d.rec) + row("Next", "下一步", d.next) + "</ol>");
-      [["Introduction", "介紹", "What is it and why?", "這是什麼、有什麼好處"], ["Test data", "測試資料", "What we measured", "我們測到什麼"], ["Conclusion", "結論", "Do we use it?", "要不要用"]].forEach(function (t, i) {
+      [["Introduction", "介紹", "Overview & benefits", "技術概述與效益"], ["Test data", "測試資料", "Measured results", "實測結果"], ["Conclusion", "結論", "Adoption assessment", "導入評估"]].forEach(function (t, i) {
         var b = $("lrTab" + (i + 1)); if (!b) return;
         var em = b.querySelector("em"), de = b.querySelector(".lr-pdesc");
         if (em) em.innerHTML = bi([t[0], t[1]]);
