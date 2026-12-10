@@ -30,10 +30,7 @@
   "qwen36": {
    "repo": "unsloth/Qwen3.6-35B-A3B-GGUF UD-Q4_K_M"
   },
-  "qwen38": {
-   "repo": null,
-   "note": "no GGUF on host; candidate unsloth/Qwen3.8-27B-GGUF UD-Q4_K_M 16,564,259,744 B, apache-2.0; not downloaded, awaiting David"
-  }
+  "qwen38": {"repo": "unsloth/Qwen3.8-27B-GGUF UD-Q4_K_M", "note": "16,564,259,744 B, sha256 1bce504dfecd84153666928a41d8a66706f0158d3a317bc5196b72819d7dc529 matched; downloaded 2026-12-08 and used for the qwen38 rows"}
  },
  "kv_types": [
   {
