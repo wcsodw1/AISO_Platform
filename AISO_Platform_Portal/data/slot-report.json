@@ -25,8 +25,8 @@
  "arch": {
   "without": {
    "title": [
-    "✗ Split by 4: not recommended",
-    "✗ 平均除以 4：不建議"
+    "✗ Fixed 4 slots per card",
+    "✗ 每卡固定 4 slot：不建議"
    ],
    "box": [
     "4 slots × 64K",
@@ -34,14 +34,15 @@
     "one GPU"
    ],
    "cap": [
-    "Only 4 users, and a short request still holds 64K.",
-    "僅能 4 人，短請求仍占用整個 64K。"
-   ]
+    "A short request still holds 64K.",
+    "短請求仍占用整個 64K。"
+   ],
+   "slots": 4
   },
   "with": {
    "title": [
-    "✓ Dynamic allocation: recommended",
-    "✓ 動態調整：建議"
+    "✓ Shared pool, 8 slots per card",
+    "✓ 共用 KV 池，每卡 8 slot：建議"
    ],
    "box": [
     "256K shared",
@@ -49,10 +50,23 @@
     "one GPU"
    ],
    "cap": [
-    "8 mixed users at 20+ tok/s each (Gemma 4, Qwen3.6); first word still slow.",
-    "混合 8 人每人 20 tok/s 以上（Gemma 4、Qwen3.6）；首字仍慢。"
+    "Each request takes only what it needs.",
+    "各請求依實際需求取用。"
+   ],
+   "slots": 8
+  },
+  "machine": {
+   "people": 5000,
+   "cards": 8,
+   "rates": [
+    15,
+    30
    ]
-  }
+  },
+  "note": [
+   "Estimate for 5,000 people: people × share asking at once (15% normal, 30% peak) ÷ slots per card, 8 cards per server. Per-card figures: Gemma 4 and Qwen3.6, speed only (20+ tok/s). Multi-card is not measured, the first-word target is not met, spares are not counted.",
+   "5,000 人試算：人數 × 同時提問比例（一般 15%、巔峰 30%）÷ 每卡 slot 數，每台 8 卡。單卡值為 Gemma 4、Qwen3.6，僅看速度（每筆 20 tok/s 以上）。未做多卡實測，首字門檻未通過，未計備援。"
+  ]
  },
  "statuses": {
   "done": [

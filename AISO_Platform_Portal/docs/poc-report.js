@@ -22,12 +22,30 @@
   function drawArch(A) {
     var rect = function (x, y, w, h, fill, stroke) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"/>'; };
     var txt = function (x, y, t, s, w, c) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" fill="' + c + '" font-size="' + s + '" font-weight="' + w + '">' + esc(t) + "</text>"; };
+    if (!$("archcss")) { var ac = document.createElement("style"); ac.id = "archcss"; ac.textContent = "#opArch small.zhs{white-space:normal}"; document.head.appendChild(ac); }
     var side = function (X, cls, col, fill) {
       var svg = '<svg class="lr-svg" viewBox="0 0 430 250" role="img" aria-label="' + esc(X.title[0]) + '">' + rect(4, 85, 82, 80, "rgba(255,255,255,.06)", "#a89c88") + txt(45, 121, "Users", 17, 700, "#f3efe5") + txt(45, 145, "ask", 16, 500, "#cfc7b4") +
         '<path d="M86 125L150 125" stroke="#a89c88" stroke-width="2.5"/>' + rect(150, 60, 270, 130, fill, col) + txt(285, 98, X.box[0], 20, 700, "#f3efe5") + txt(285, 128, X.box[1], 16, 800, col) + txt(285, 156, X.box[2], 16, 500, "#cfc7b4") + "</svg>";
       return '<div class="lr-side ' + cls + '"><h3>' + bi(X.title[0], X.title[1]) + "</h3>" + svg + '<p class="lr-pt">' + X.cap[0] + '<small class="zhs">' + esc(X.cap[1]) + "</small></p></div>";
     };
-    $("opArch").innerHTML = '<div class="lr-vs">' + side(A.without, "lr-no", "#d98a66", "rgba(217,138,102,.14)") + side(A["with"], "lr-yes", "#5fd0c4", "rgba(95,208,196,.14)") + "</div>";
+    /* David 2026-12-10 "至少要用 pro6000 機器的所有 slot，先用 5000 人抓": draw the whole server (every card, every slot) and the server count for that many people */
+    if (A.machine) {
+      var M = A.machine, num = function (v) { return v.toLocaleString("en-US"); };
+      side = function (X, cls, col, fill) {
+        var svg = '<svg class="lr-svg" viewBox="0 0 430 300" role="img" aria-label="' + esc(X.title[0]) + '">' + rect(3, 3, 424, 294, "rgba(255,255,255,.03)", "#a89c88") + txt(215, 30, "One PRO6000 server · " + M.cards + " GPUs · " + M.cards * X.slots + " slots", 17, 800, "#f3efe5");
+        for (var g = 0; g < M.cards; g++) {
+          var x = 14 + (g % 2) * 206, y = 44 + Math.floor(g / 2) * 62, w = (180 - (X.slots - 1) * 3) / X.slots;
+          svg += rect(x, y, 196, 54, fill, col) + txt(x + 98, y + 19, "GPU " + (g + 1) + " · " + X.slots + " slots", 14, 700, "#f3efe5");
+          for (var k = 0; k < X.slots; k++) svg += '<rect x="' + (x + 8 + k * (w + 3)) + '" y="' + (y + 28) + '" width="' + w + '" height="18" rx="3" fill="' + col + '"/>';
+        }
+        var need = M.rates.map(function (p) { var req = M.people * p / 100, cards = Math.ceil(req / X.slots); return { p: p, req: req, cards: cards, servers: Math.ceil(cards / M.cards) }; });
+        var rows = need.map(function (n, i) {
+          return '<p class="lr-pt" style="margin:8px 0;font-size:19px;font-weight:700;color:' + col + '">' + bi((i ? "Peak " : "Normal ") + n.p + "%: " + n.servers + " servers (" + num(n.cards) + " cards, " + num(n.req) + " at once)", (i ? "巔峰 " : "一般 ") + n.p + "%：" + n.servers + " 台（" + num(n.cards) + " 張卡，同時 " + num(n.req) + " 筆）") + "</p>";
+        }).join("");
+        return '<div class="lr-side ' + cls + '"><h3>' + bi(X.title[0], X.title[1]) + "</h3>" + svg + "</svg>" + '<p class="lr-pt"><b>' + bi(num(M.people) + " people need", num(M.people) + " 人需要") + "</b></p>" + rows + '<p class="lr-pt">' + X.cap[0] + '<small class="zhs">' + esc(X.cap[1]) + "</small></p></div>";
+      };
+    }
+    $("opArch").innerHTML = '<div class="lr-vs">' + side(A.without, "lr-no", "#d98a66", "rgba(217,138,102,.14)") + side(A["with"], "lr-yes", "#5fd0c4", "rgba(95,208,196,.14)") + "</div>" + (A.note ? '<p class="lr-pt" style="color:#98a0ad">' + bi(A.note[0], A.note[1]) + "</p>" : "");
   }
   var tabs = [["1", $("lrTab1"), $("opPh1")], ["2", $("lrTab2"), $("opPh2")], ["3", $("lrTab3"), $("opPh3")]];
   function show(k) {
