@@ -132,9 +132,12 @@
       + `<h3>${bi("b. How it is tested", "b. 怎麼測")}</h3><div class="table-wrap"><table class="v2-table en-tab eb-how"><thead><tr>${HEAD.map(h => `<th>${bi(h[0], h[1])}</th>`).join("")}</tr></thead><tbody>${x.how.map(h => `<tr>${h.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
       + `<h3>${bi("c. Result", "c. 結果")}</h3><p class="kv-big">${esc(r.say[0])}<small>${esc(r.say[1])}</small></p>${extra()}${r.top || ""}${r.pages ? chartsOf(r.pages) : ""}`;
   }
-  const inner = () => `<div class="st-tabs cmp-tabs">${Object.entries(B).map(([k, v]) => `<button type="button" class="has${k === cur ? " on" : ""}" data-eb="${k}">${esc(v.name)}</button>`).join("")}</div>${body()}`;
+  const inner = () => body();   /* the method buttons are a row at the top of the page now (David 2026-12-10) */
   const draw = () => { const el = document.getElementById("engineBench"); if (el) el.innerHTML = inner(); };
   window.engineBench = () => `<div id="engineBench">${inner()}</div>`;
+  window.engineBench.methods = () => ["optimize", "eagle4", "sglang", "lmcache", "maya", "tensorfold", "gufo", "rocm", "kyojin"].filter(k => B[k]).map(k => [k, B[k].name]);
+  window.engineBench.current = () => cur;
+  window.engineBench.pick = k => { if (B[k]) cur = k; };
   document.addEventListener("click", e => {
     const t = e.target.closest("[data-ebs]");
     if (t) { const [l, n] = t.dataset.ebs.split(":").map(Number), st = sel[cur] || (sel[cur] = [0, 0]); st[l] = n; if (!l) st[1] = 0; draw(); return; }
