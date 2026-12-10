@@ -35,7 +35,7 @@
    ],
    "cap": [
     "Our usual engine, the <b>baseline</b> to compare with.",
-    "本平台常用引擎，作為<b>對照基準</b>。"
+    "本平台常用引擎，作為對照基準。"
    ]
   },
   "with": {
@@ -50,7 +50,7 @@
    ],
    "cap": [
     "Another engine and another file format, <b>not tested yet</b>.",
-    "另一引擎與模型格式，<b>尚未測試</b>。"
+    "另一引擎與模型格式，尚未測試。"
    ]
   }
  },

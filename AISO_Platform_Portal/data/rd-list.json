@@ -352,6 +352,58 @@
   {
    "category": "推論引擎與加速",
    "category_en": "Inference engines & acceleration",
+   "task": "Basalt",
+   "priority": "P1",
+   "owner": "David",
+   "status": "progress",
+   "desc": "NVIDIA Blackwell 專用推論引擎",
+   "zh": "Blackwell 專用推論引擎",
+   "added": "2026-12-10",
+   "done": null,
+   "days": 4,
+   "start": "2026-12-10",
+   "end": "2026-12-24",
+   "parts": [
+    {
+     "en": "Can we use it?",
+     "zh": "可行性：授權、GPU、驅動、模型檔",
+     "state": "done",
+     "why": "MIT 授權；PRO6000（Blackwell）與驅動 580.159.04 符合需求；模型檔為專用 .basalt 格式",
+     "why_en": "MIT licence; PRO6000 (Blackwell) and driver 580.159.04 meet the requirement; models use its own .basalt format",
+     "session": "TPI-RD"
+    },
+    {
+     "en": "Does it start on one GPU?",
+     "zh": "單卡啟動得了嗎",
+     "state": "wait",
+     "why": "需下載引擎、CUDA 13 與模型包，待 David 同意",
+     "why_en": "Needs the engine, CUDA 13 and a model pack; waiting for David's approval"
+    },
+    {
+     "en": "Is it better than llama.cpp?",
+     "zh": "和 llama.cpp 比如何",
+     "state": "wait",
+     "why": "對照 llama.cpp Q4_K_M；權重格式不同",
+     "why_en": "Against llama.cpp Q4_K_M; the weight format differs"
+    }
+   ],
+   "now": {
+    "kind": "idle",
+    "zh": "下一步：列下載清單，待 David 同意",
+    "en": "Next: list the download for David to approve",
+    "as_of": "2026-12-10"
+   },
+   "stages": [
+    "wait",
+    "wait",
+    "wait",
+    "wait"
+   ],
+   "href": "basalt-report.html"
+  },
+  {
+   "category": "推論引擎與加速",
+   "category_en": "Inference engines & acceleration",
    "task": "Kyojin",
    "priority": "P1",
    "owner": "David",

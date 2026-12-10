@@ -1,0 +1,172 @@
+{
+ "updated": "2026-12-10",
+ "headline": {
+  "en": "Engine made for Blackwell · Not tested yet",
+  "zh": "Blackwell 專用引擎・尚未測試",
+  "items": [
+   [
+    "The problem: our usual engine, llama.cpp, is built for many kinds of GPU, not one in particular.",
+    "問題：本平台常用之 llama.cpp 為通用引擎，並非針對單一世代 GPU 設計。"
+   ],
+   [
+    "The idea: Basalt is written only for NVIDIA Blackwell GPUs, and moves the experts that do not fit to system memory.",
+    "做法：Basalt 專為 NVIDIA Blackwell GPU 開發，顯存容納不下之專家層改置於系統記憶體。"
+   ],
+   [
+    "Status: only the feasibility check is done. No speed or quality number yet.",
+    "狀態：僅完成可行性檢查，尚無速度或品質數據。"
+   ],
+   [
+    "Next: list the download, then run the basic test after David approves.",
+    "下一步：列出下載清單，經 David 同意後執行基本測試。"
+   ]
+  ]
+ },
+ "arch": {
+  "without": {
+   "title": [
+    "Without Basalt",
+    "不用 Basalt"
+   ],
+   "box": [
+    "llama.cpp",
+    "GGUF model file",
+    "PRO6000"
+   ],
+   "cap": [
+    "Our usual engine, the <b>baseline</b> to compare with.",
+    "本平台常用引擎，作為對照基準。"
+   ]
+  },
+  "with": {
+   "title": [
+    "With Basalt",
+    "使用 Basalt"
+   ],
+   "box": [
+    "Basalt",
+    "its own .basalt file",
+    "made for Blackwell"
+   ],
+   "cap": [
+    "Another engine and another file format, <b>not tested yet</b>.",
+    "另一引擎與模型格式，尚未測試。"
+   ]
+  }
+ },
+ "statuses": {
+  "done": [
+   "Done",
+   "完成"
+  ],
+  "wait": [
+   "Not started",
+   "未開始"
+  ]
+ },
+ "parts": [
+  {
+   "n": 1,
+   "en": "Can we use it?",
+   "zh": "可以用嗎",
+   "status": "done",
+   "mean_en": "Check the licence, the GPU, the driver and the model files.",
+   "mean_zh": "檢查授權、GPU、驅動與模型檔。",
+   "tone": "good",
+   "big": "Yes",
+   "big_en": "MIT licence; PRO6000 and its driver meet the requirement",
+   "big_zh": "MIT 授權；PRO6000 與其驅動符合需求",
+   "label_en": "Note",
+   "label_zh": "注意",
+   "sum_en": "Source: github.com/jesdga95/basalt, a fork of Strata. It needs a Blackwell GPU, driver 580.95.05 or newer and CUDA 13; our host has driver 580.159.04. Model files are .basalt packs on personal accounts, so check the file hashes first.",
+   "sum_zh": "來源：github.com/jesdga95/basalt（Strata 之分支）。需 Blackwell GPU、驅動 580.95.05 以上與 CUDA 13；本平台主機驅動為 580.159.04。模型檔為個人帳號提供之 .basalt 格式，使用前應核對檔案雜湊。",
+   "tables": []
+  },
+  {
+   "n": 2,
+   "en": "Does it start on one GPU?",
+   "zh": "單卡啟動可行性",
+   "status": "wait",
+   "mean_en": "Start Basalt on one free PRO6000 card with one of our standard models.",
+   "mean_zh": "於單張閒置 PRO6000 以通用模型啟動 Basalt。",
+   "tone": "",
+   "big": "—",
+   "big_en": "not tested yet",
+   "big_zh": "尚未測試",
+   "label_en": "Plan",
+   "label_zh": "計畫",
+   "sum_en": "The project lists Qwen3.6 35B, Qwen3.8 27B, Qwen4 35B, Gemma 4 26B and Inkling 2 Mini. Needs a download and David's approval; the size is not checked yet.",
+   "sum_zh": "專案列出支援 Qwen3.6 35B、Qwen3.8 27B、Qwen4 35B、Gemma 4 26B 與 Inkling 2 Mini。需下載並經 David 同意；下載大小尚未查明。",
+   "tables": []
+  },
+  {
+   "n": 3,
+   "en": "Is it better than llama.cpp?",
+   "zh": "與 llama.cpp 比較",
+   "status": "wait",
+   "mean_en": "Same model and questions, compare speed and answer quality.",
+   "mean_zh": "以相同模型與題目比較速度與回答品質。",
+   "tone": "",
+   "big": "—",
+   "big_en": "not tested yet",
+   "big_zh": "尚未測試",
+   "label_en": "Plan",
+   "label_zh": "計畫",
+   "sum_en": "Compare with llama.cpp Q4_K_M. Basalt cannot read that file, so the weights differ and the result must be marked as not the same baseline.",
+   "sum_zh": "以 llama.cpp Q4_K_M 為對照。Basalt 無法讀取該檔，兩者權重不同，結果須標示為非同一基準。",
+   "tables": []
+  }
+ ],
+ "links": [
+  [
+   "https://github.com/jesdga95/basalt",
+   "Basalt project page",
+   "Basalt 專案頁"
+  ]
+ ],
+ "notes": [
+  "資料來源：專案頁面與文件（2026-12-10 查閱）及主機驅動版本；尚無實測數字"
+ ],
+ "verdict": {
+  "a": [
+   "Basalt vs llama.cpp on one Blackwell card",
+   "單張 Blackwell GPU 上 Basalt 對 llama.cpp"
+  ],
+  "b": [
+   "Not tested yet.",
+   "尚未實測。"
+  ],
+  "res": [
+   "No speed or quality number yet.",
+   "目前尚無速度或品質數據。"
+  ],
+  "rec": [
+   "Do not adopt for now: not tested.",
+   "暫不採用：尚未測試。"
+  ],
+  "next": [
+   "List the download for David to approve, then a basic test (Test team).",
+   "列出下載清單供 David 同意，再執行基本測試（測試部）。"
+  ],
+  "rows": [
+   [
+    [
+     "Speed and quality",
+     "速度與品質"
+    ],
+    [
+     "PRO6000, one card · .basalt pack vs GGUF Q4_K_M · not run",
+     "PRO6000 單卡 · .basalt 模型包對 GGUF Q4_K_M · 未執行"
+    ],
+    [
+     "No data",
+     "無數據"
+    ],
+    [
+     "",
+     1
+    ]
+   ]
+  ]
+ }
+}
