@@ -9,8 +9,8 @@
     "問題：很多人送來的請求開頭是同一段長文，伺服器一讀再讀。"
    ],
    [
-    "What we saw: reusing that text cut the first-word wait by 50–69%; with 64 users at once SGLang produced 12.5x the words of a single user.",
-    "我們看到的：重用那段文字讓首字等待少 50–69%；64 人同時時，SGLang 合計輸出是單人的 12.5 倍。"
+    "What we saw: reusing that text cut the first-word wait by 50–69% (both engines together; SGLang alone 63–69%); with 64 users at once SGLang produced 12.5x the words of a single user.",
+    "我們看到的：重用那段文字讓首字等待少 50–69%（兩引擎合併；SGLang 單獨 63–69%）；64 人同時時，SGLang 合計輸出是單人的 12.5 倍。"
    ],
    [
     "Conclusion: no reason to switch. After tuning, SGLang still gave the first word later than vLLM; total output is about the same and answers are as good (93 against 94 of 100).",
