@@ -17,8 +17,8 @@
     "狀態：僅完成可行性檢查，尚無速度或品質數據。"
    ],
    [
-    "Next: list the download, then run the basic test after David approves.",
-    "下一步：列出下載清單，經 David 同意後執行基本測試。"
+    "Next: the download is approved; the Test team downloads and runs the basic test.",
+    "下一步：下載已核准，由測試部下載並執行基本測試。"
    ]
   ]
  },
@@ -95,8 +95,8 @@
    "big_zh": "尚未測試",
    "label_en": "Plan",
    "label_zh": "計畫",
-   "sum_en": "The project lists Qwen3.6 35B, Qwen3.8 27B, Qwen4 35B, Gemma 4 26B and Inkling 2 Mini. Needs a download and David's approval; the size is not checked yet.",
-   "sum_zh": "專案列出支援 Qwen3.6 35B、Qwen3.8 27B、Qwen4 35B、Gemma 4 26B 與 Inkling 2 Mini。需下載並經 David 同意；下載大小尚未查明。",
+   "sum_en": "The project lists Qwen3.6 35B, Qwen3.8 27B, Qwen4 35B, Gemma 4 26B and Inkling 2 Mini. First model: Gemma 4 26B, download about 18.6 GB, approved.",
+   "sum_zh": "專案列出支援 Qwen3.6 35B、Qwen3.8 27B、Qwen4 35B、Gemma 4 26B 與 Inkling 2 Mini。首輪以 Gemma 4 26B 進行，下載約 18.6 GB，已核准。",
    "tables": []
   },
   {
@@ -145,8 +145,8 @@
    "暫不採用：尚未測試。"
   ],
   "next": [
-   "List the download for David to approve, then a basic test (Test team).",
-   "列出下載清單供 David 同意，再執行基本測試（測試部）。"
+   "Download approved; the Test team runs the basic test.",
+   "下載已核准，由測試部執行基本測試。"
   ],
   "rows": [
    [
