@@ -38,8 +38,8 @@
    "tone": "good",
    "label_en": "The price",
    "label_zh": "代價",
-   "sum_en": "Not llama.cpp: a different engine and model precision (BF16), so these numbers cannot be compared with our baseline. Answer quality was not tested.",
-   "sum_zh": "非 llama.cpp：引擎與模型精度（BF16）不同，不可與基準比較。未評估回答品質。",
+   "sum_en": "Not llama.cpp: a different engine and model precision (BF16), so these numbers cannot be compared with our baseline. Answer quality was tested separately with 100 questions: SGLang 93, vLLM 94.",
+   "sum_zh": "非 llama.cpp：引擎與模型精度（BF16）不同，不可與基準比較。回答品質另以 100 題評估：SGLang 93、vLLM 94。",
    "data": [
     [
      "Gemma 4 26B BF16, one RTX PRO6000, 12/06",
