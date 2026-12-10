@@ -42,7 +42,8 @@
   get(document.querySelector("main.lr").getAttribute("data-src")).then(function (P) {
     var H = P.headline;
     drawArch(P.arch);
-    $("opHead").innerHTML = '<p class="lr-big">' + bi(H.en, H.zh) + '</p><ol class="rs-hl">' + H.items.map(function (i) { return "<li>" + bi(i[0], i[1]) + "</li>"; }).join("") + "</ol>";
+    /* David 2026-12-10: Part 1 introduce (picture + three lines), Part 2 test data (linked to Benchmark), Part 3 conclude. The top box keeps only the two-term headline. */
+    $("opHead").innerHTML = '<p class="lr-big">' + bi(H.en, H.zh) + "</p>";
     $("opUpd").innerHTML = "Updated " + esc(P.updated) + '<small class="zhs">更新日期</small>';
     var table = function (t) { return '<p class="lm-fn">' + bi(t.cap[0], t.cap[1]) + "</p><table><thead><tr>" + t.head.map(function (c) { return "<th>" + (c[0] === c[1] ? esc(c[0]) : bi(c[0], c[1])) + "</th>"; }).join("") + "</tr></thead><tbody>" + t.rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + (c[0] === c[1] ? esc(c[0]) : bi(c[0], c[1])) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>"; };
     /* Result tables (David 2026-12-09 "呈現清楚一點"): numbered blocks, headline comparison first, improvement % coloured like the ladder: >=20 green, 10-20 yellow, <10 orange (negative too) */
@@ -64,19 +65,22 @@
       return '<section class="rs-blk"><h3 class="rs-th"><i>' + (i + 1) + "</i>" + bi(t.cap[0], t.cap[1]) + "</h3>" + (t.say ? '<p class="rs-say">' + bi(t.say[0], t.say[1]) + "</p>" : "") + '<p class="rs-lgs">' + legend + "</p>" + rows + "</section>"; };
     var rcss = document.createElement("style"); rcss.textContent = ".rs-blk{margin:26px 0}.rs-th{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-size:20px;color:#8f9bff}.rs-th i{flex:0 0 auto;width:32px;height:32px;display:grid;place-items:center;background:#d4bb6a;color:#14171c;font-style:normal;font-weight:800}.rs-say{margin:0 0 10px;font-size:16px;color:#98a0ad}.rs-lgs{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 10px;font-size:16px}.rs-lg{display:inline-flex;align-items:center;gap:8px}.rs-sw{width:16px;height:16px;display:inline-block}.rs-sw.n,.rs-bar i.n{background:#4fd1b0}.rs-sw.b,.rs-bar i.b{background:#6b7280}.rs-row{display:grid;grid-template-columns:minmax(120px,200px) 1fr 84px;gap:14px;align-items:center;padding:8px 0;border-top:1px solid rgba(244,239,228,.12)}.rs-lab{font-size:16px}.rs-bars{display:grid;gap:5px;min-width:0}.rs-bar{position:relative;display:block;height:24px;background:rgba(244,239,228,.05)}.rs-bar i{position:absolute;left:0;top:0;bottom:0;display:block}.rs-bar em{position:relative;z-index:1;display:block;padding:0 8px;line-height:24px;font-style:normal;font-size:16px;font-weight:700;color:#f4efe4}.rs-pc{text-align:right;font-size:18px;font-weight:800}.rs-g{color:#4fd1b0}.rs-y{color:#e8c95a}.rs-o{color:#e8924a}@media(max-width:600px){.rs-row{grid-template-columns:1fr 70px}.rs-lab{grid-column:1/-1}}"; document.head.appendChild(rcss);
     var link = function (l) { return '<a class="lm-rep" href="' + esc(l[0]) + '"' + (/^https?:/.test(l[0]) ? ' target="_blank" rel="noopener"' : "") + ">" + bi(l[1], l[2]) + ' <span aria-hidden="true">→</span></a>'; };
-    P.parts.forEach(function (s) {
-      var t = P.statuses[s.status] || [s.status, ""], big = s.big;
-      var mx = '<div class="rs-proof rs-mx">' + (s.tables || []).map(table).join("") + (s.plan ? table(s.plan) : "") + "</div>";
-      $("opPh" + s.n).innerHTML = '<section class="rs-step s' + s.n + '"><h2><i>' + s.n + "</i><span>" + bi(s.en, s.zh) + "</span></h2>" +
-        '<p class="rs-m"><b>Meaning<small class="zhs">意義</small></b>' + bi(s.mean_en, s.mean_zh) + "</p>" +
-        '<p class="rs-big' + (s.tone ? " t-" + s.tone : "") + '">' + esc(big) + "<span>" + bi(s.big_en, s.big_zh) + "</span></p>" +
-        '<p class="rs-sum"><b>' + bi(s.label_en, s.label_zh) + "</b>" + bi(s.sum_en, s.sum_zh) + "</p>" +
-        '<em class="p2-st ' + esc(s.status) + '">' + bi(t[0], t[1]) + "</em>" +
-        '<button type="button" class="rs-tg">Data<small class="zhs">數據</small></button><div class="rs-data" hidden>' + mx + "</div></section>";
-      $("lrTab" + s.n + "n").innerHTML = bi(t[0], t[1]);
-    });
-    var R = P.result;
-    $("opLinks").innerHTML = (R ? '<h2 class="e4-h">' + bi(R.en, R.zh) + '</h2><p class="e4-s">' + bi(R.say_en, R.say_zh) + '</p><div class="rs-proof rs-mx e4-prev">' + [R.table].concat(R.more || []).map(resTable).join("") + '</div>' : "") + reportFoot(P.notes, P.links);
+    var it = H.items, strip = function (t) { return String(t).replace(/^(The problem|The idea|Conclusion|Status|What we saw|Tuning|Next|問題|做法|結論|現況|看到的|調校|下一步)\s*[:：]\s*/, ""); };
+    var line = function (en, zh, i) { return i ? "<li><b>" + bi(en, zh) + "</b> " + bi(strip(i[0]), strip(i[1])) + "</li>" : ""; };
+    var R = P.result, bench = (P.links || []).filter(function (l) { return !/^(data\/|https?:)/.test(l[0]); }), rest = (P.links || []).filter(function (l) { return /^(data\/|https?:)/.test(l[0]); });
+    var V = P.verdict || {}, row = function (en, zh, v) { return v ? "<li><b>" + bi(en, zh) + "</b> " + bi(v[0], v[1]) + "</li>" : ""; };
+    $("opIntro").innerHTML = '<ol class="rs-hl p3-three">' + line("The problem", "問題", it[0]) + line("The idea", "做法", it[1]) + line("The benefit", "效益", (function () { var m = P.parts[P.parts.length - 1]; return m && /\d/.test(m.big) ? [H.en + " — " + m.big + " " + m.big_en, H.zh + " — " + m.big + " " + m.big_zh] : [H.en, H.zh]; })()) + "</ol>";
+    var raw = P.parts.map(function (s) { return (s.tables || []).map(table).join("") + (s.plan ? table(s.plan) : ""); }).join("");
+    $("opData").innerHTML = '<ol class="rs-hl p3-three">' + row("What we test", "測什麼", V.a) + row("How", "怎麼測", V.b) + "</ol>" + bench.map(link).join("") +
+      (R ? '<h2 class="e4-h">' + bi(R.en, R.zh) + '</h2><p class="e4-s">' + bi(R.say_en, R.say_zh) + '</p><div class="rs-proof rs-mx e4-prev">' + [R.table].concat(R.more || []).map(resTable).join("") + "</div>" : '<p class="lr-big">' + bi("Not tested yet: no data.", "還沒測，沒有數據。") + "</p>") +
+      (raw ? '<button type="button" class="rs-tg">All numbers<small class="zhs">全部數字</small></button><div class="rs-data" hidden><div class="rs-proof rs-mx">' + raw + "</div></div>" : "") +
+      rest.map(link).join("");
+    $("opConcl").innerHTML = '<ol class="rs-hl p3-three">' + row("Result", "結果", V.res) + row("R&D suggestion", "研發部建議", V.rec) + row("Next", "下一步", V.next) + "</ol>" +
+      P.parts.map(function (s) { return '<section class="rs-step s' + s.n + '"><h2><i>' + s.n + "</i><span>" + bi(s.en, s.zh) + "</span></h2>" +
+        '<p class="rs-big' + (s.tone ? " t-" + s.tone : "") + '">' + esc(s.big) + "<span>" + bi(s.big_en, s.big_zh) + "</span></p>" +
+        '<p class="rs-sum"><b>' + bi(s.label_en, s.label_zh) + "</b>" + bi(s.sum_en, s.sum_zh) + "</p></section>"; }).join("") +
+      "";
+    $("opLinks").innerHTML = reportFoot(P.notes, []);
     Array.prototype.forEach.call(document.querySelectorAll(".rs-tg"), function (b) { b.onclick = function () { var d = b.nextElementSibling; d.hidden = !d.hidden; }; });
     wrapEn();
   }).catch(function () { $("opPh1").innerHTML = '<p class="lr-resnote">The page data is not available.<small class="zhs">頁面資料暫時無法顯示</small></p>'; });

@@ -828,5 +828,27 @@
   "品質：兩邊同一模型檔、思考強度都設 minimal，題目以寫程式為主、每組跑一次",
   "16K 的真實文件在 Inkling 的分詞下約 16K tokens；Maya 引擎只支援特定模型",
   "調校：設定為 IK2_BATCH_PREFILL=1；調校前後的品質在關閉思考下比較（92 對 92）"
- ]
+ ],
+ "verdict": {
+  "a": [
+   "Project Maya vs llama.cpp: is it faster on the same model file?",
+   "Project Maya 對 llama.cpp：同一個模型檔會比較快嗎？"
+  ],
+  "b": [
+   "Inkling 2 Mini, same GGUF file · 1 RTX PRO 6000 · 1 and 5 users · 4K / 8K / 16K input · control: llama.cpp",
+   "Inkling 2 Mini 同一個 GGUF 檔 · 1 張 RTX PRO 6000 · 1 人與 5 人 · 4K / 8K / 16K · 對照組 llama.cpp"
+  ],
+  "res": [
+   "Faster with no loss in quality; costs about 1.8 GiB more video memory.",
+   "更快、品質沒下降；代價是顯存多約 1.8 GiB。"
+  ],
+  "rec": [
+   "Adopt with conditions: only for the models Maya has an engine for.",
+   "有條件採用：只限 Maya 有專用引擎的模型。"
+  ],
+  "next": [
+   "Check which of our standard models have a Maya engine (R&D).",
+   "確認我們的通用模型哪些有 Maya 引擎（研發部）。"
+  ]
+ }
 }
