@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-10",
  "headline": {
-  "en": "One GPU shared by several users",
-  "zh": "單張 GPU 供多人同時使用",
+  "en": "Adjust each user's share dynamically, do not split by 4",
+  "zh": "動態調整各使用者配額，不平均除以 4",
   "items": [
    [
     "The problem: users need very different amounts of context, so cutting the memory into equal slots wastes it.",
@@ -40,17 +40,17 @@
   },
   "with": {
    "title": [
-    "✓ Shared pool: recommended",
-    "✓ 共用 KV 池：建議"
+    "✓ Dynamic allocation: recommended",
+    "✓ 動態調整：建議"
    ],
    "box": [
     "256K shared",
-    "taken as needed",
+    "adjusted per task",
     "one GPU"
    ],
    "cap": [
-    "Tested with 8 users at 20 tok/s or more each.",
-    "實測 8 人，每人皆達 20 tok/s 以上。"
+    "Each task takes what it needs: coding 64K, documents 8K, writing 4K.",
+    "依任務動態配置：程式 64K、長文件 8K、寫作 4K。"
    ]
   }
  },
@@ -628,8 +628,8 @@
    "8 人每人 20 tok/s 以上（Gemma 4、Qwen3.6）；首字 P95 約 23–25 秒。"
   ],
   "rec": [
-   "Use with a limit: cap 8 users per card for Gemma 4 or Qwen3.6, 4 for Qwen3.8 (at 15 tok/s).",
-   "有條件採用：Gemma 4、Qwen3.6 每卡上限 8 人；Qwen3.8 上限 4 人（以 15 tok/s 計）。"
+   "Use dynamic allocation, with a limit: 8 users per card for Gemma 4 or Qwen3.6, 4 for Qwen3.8 (at 15 tok/s).",
+   "採用動態調整並設上限：Gemma 4、Qwen3.6 每卡 8 人；Qwen3.8 為 4 人（以 15 tok/s 計）。"
   ],
   "next": [
    "Test team finishes the admission rule and vLLM runs.",
