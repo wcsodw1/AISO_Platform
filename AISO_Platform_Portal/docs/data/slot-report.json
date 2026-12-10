@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-10",
  "headline": {
-  "en": "Benefit: one GPU serves 8 users, each at 20+ tok/s (Gemma 4, Qwen3.6)",
-  "zh": "效益：單卡供 8 人同時使用，每人 20 tok/s 以上（Gemma 4、Qwen3.6）",
+  "en": "Benefit: 8 mixed users per GPU at 20+ tok/s (Gemma 4, Qwen3.6); first-word target not met",
+  "zh": "效益：單卡混合 8 人，每人 20 tok/s 以上（Gemma 4、Qwen3.6）；首字門檻未過",
   "items": [
    [
     "The problem: users need very different amounts of context, so cutting the memory into equal slots wastes it.",
@@ -13,12 +13,12 @@
     "做法：單卡設置 256K 共用 KV 池，各請求依任務實際需求取用。"
    ],
    [
-    "Mix tested: coding 64K, long documents 8K, writing 4K.",
-    "測試組合：程式撰寫 64K、長文件 8K、寫作 4K。"
+    "Targets: 20 tok/s for every request; first word (P95) 3 s for short, 15 s for 64K.",
+    "達標條件：每筆 20 tok/s 以上；首字（P95）短請求 3 秒、64K 15 秒。"
    ],
    [
-    "Next: measure the split-by-4 layout for comparison.",
-    "下一步：實測平均除以 4 作為對照。"
+    "Next: two-card routing with the gateway and a real model.",
+    "下一步：以分流程式接真實模型，測兩卡分流。"
    ]
   ]
  },
@@ -49,8 +49,8 @@
     "one GPU"
    ],
    "cap": [
-    "Each task takes what it needs: coding 64K, documents 8K, writing 4K.",
-    "依任務動態配置：程式 64K、長文件 8K、寫作 4K。"
+    "8 mixed users at 20+ tok/s each (Gemma 4, Qwen3.6); first word still slow.",
+    "混合 8 人每人 20 tok/s 以上（Gemma 4、Qwen3.6）；首字仍慢。"
    ]
   }
  },
@@ -74,21 +74,169 @@
    "en": "How many users fit on one card?",
    "zh": "單卡可容納幾人",
    "status": "done",
-   "mean_en": "One PRO6000, llama.cpp b11561, Q4_K_M, KV f16, ctx-size 262144 shared (kv-unified), output 1024, 3 waves per case.",
-   "mean_zh": "單張 PRO6000，llama.cpp b11561，Q4_K_M、KV f16，ctx-size 262144 共用（kv-unified），輸出 1024，每組 3 波。",
+   "mean_en": "One PRO6000, llama.cpp b11561, Q4_K_M, KV f16, shared pool, 3 waves. Reservation: 5K, 9K or 68K per request. Speed is that of the slowest request; the first-word target was missed by every short-request case.",
+   "mean_zh": "單張 PRO6000，llama.cpp b11561，Q4_K_M、KV f16，共用池，各 3 波。預留：每筆 5K、9K 或 68K。速度取最慢的一筆；所有短請求組合的首字門檻均未通過。",
    "tone": "good",
-   "big": "100%",
-   "big_en": "of requests get at least 20 tok/s with 8 users on one card (Gemma 4 26B, Qwen3.6 35B)",
-   "big_zh": "的請求在單卡 8 人同時時達 20 tok/s（Gemma 4 26B、Qwen3.6 35B）",
+   "big": "8",
+   "big_en": "mixed users per card at 20+ tok/s (Gemma 4, Qwen3.6)",
+   "big_zh": "混合人數／卡，每人 20 tok/s 以上（Gemma 4、Qwen3.6）",
    "label_en": "Measured",
    "label_zh": "實測",
-   "sum_en": "One PRO6000, llama.cpp b11561, Q4_K_M, KV f16, ctx-size 262144 shared (kv-unified), output 1024, 3 waves per case.",
-   "sum_zh": "單張 PRO6000，llama.cpp b11561，Q4_K_M、KV f16，ctx-size 262144 共用（kv-unified），輸出 1024，每組 3 波。",
+   "sum_en": "One PRO6000, llama.cpp b11561, Q4_K_M, KV f16, shared pool, 3 waves. Reservation: 5K, 9K or 68K per request. Speed is that of the slowest request; the first-word target was missed by every short-request case.",
+   "sum_zh": "單張 PRO6000，llama.cpp b11561，Q4_K_M、KV f16，共用池，各 3 波。預留：每筆 5K、9K 或 68K。速度取最慢的一筆；所有短請求組合的首字門檻均未通過。",
    "tables": [
     {
      "cap": [
-      "All measured cases, 2026-12-10, 3 waves each",
-      "全部實測組合，2026-12-10，每組 3 波"
+      "Suggested setting per model (speed only; slowest request, tok/s)",
+      "各模型建議設定（只看速度；最慢一筆，tok/s）"
+     ],
+     "head": [
+      [
+       "Card type",
+       "卡型"
+      ],
+      [
+       "Gemma 4 26B",
+       "Gemma 4 26B"
+      ],
+      [
+       "Qwen3.6 35B",
+       "Qwen3.6 35B"
+      ],
+      [
+       "Qwen3.8 27B",
+       "Qwen3.8 27B"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "Mixed card",
+        "混合卡"
+       ],
+       [
+        "8 users · 25",
+        "8 人 · 25"
+       ],
+       [
+        "8 users · 25",
+        "8 人 · 25"
+       ],
+       [
+        "Fails: 10 (4 users: 17)",
+        "不達標：10（4 人：17）"
+       ]
+      ],
+      [
+       [
+        "Short-request card",
+        "短請求卡"
+       ],
+       [
+        "10 users · 29",
+        "10 人 · 29"
+       ],
+       [
+        "10 users · 27 (14: 19.9)",
+        "10 人 · 27（14 人：19.9）"
+       ],
+       [
+        "5 users · 25",
+        "5 人 · 25"
+       ]
+      ],
+      [
+       [
+        "Long-request card (64K)",
+        "長請求卡（64K）"
+       ],
+       [
+        "2 at once · 84",
+        "2 筆 · 84"
+       ],
+       [
+        "2 at once · 79",
+        "2 筆 · 79"
+       ],
+       [
+        "2 at once · 32",
+        "2 筆 · 32"
+       ]
+      ],
+      [
+       [
+        "First word, 64K, 1 / 2 at once (s)",
+        "64K 首字 1／2 筆（秒）"
+       ],
+       [
+        "14 / 29",
+        "14 / 29"
+       ],
+       [
+        "13 / 26",
+        "13 / 26"
+       ],
+       [
+        "41 / 76",
+        "41 / 76"
+       ]
+      ]
+     ]
+    },
+    {
+     "cap": [
+      "Card count estimate: 500 people, one model, speed only (not a final sizing)",
+      "卡數試算：500 人、單一模型、只看速度（非定案）"
+     ],
+     "head": [
+      [
+       "Model",
+       "模型"
+      ],
+      [
+       "Normal 15%",
+       "一般 15%"
+      ],
+      [
+       "Peak 30%",
+       "巔峰 30%"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "Gemma 4 / Qwen3.6",
+        "Gemma 4 / Qwen3.6"
+       ],
+       [
+        "10 cards · 2 servers",
+        "10 張 · 2 台"
+       ],
+       [
+        "20 cards · 3 servers",
+        "20 張 · 3 台"
+       ]
+      ],
+      [
+       [
+        "Qwen3.8",
+        "Qwen3.8"
+       ],
+       [
+        "18 cards · 3 servers",
+        "18 張 · 3 台"
+       ],
+       [
+        "36 cards · 5 servers",
+        "36 張 · 5 台"
+       ]
+      ]
+     ]
+    },
+    {
+     "cap": [
+      "Earlier run (old input mix, 15 tok/s mark), 2026-12-10 morning",
+      "前一輪（舊輸入比例、15 tok/s 標準），2026-12-10 上午"
      ],
      "head": [
       [
@@ -584,16 +732,16 @@
  "result": {
   "en": "Result",
   "zh": "結果",
-  "say_en": "Gemma 4 26B and Qwen3.6 35B serve 8 users on one card; Qwen3.8 27B only 4.",
-  "say_zh": "Gemma 4 26B 與 Qwen3.6 35B 單卡可供 8 人；Qwen3.8 27B 僅 4 人。",
+  "say_en": "Gemma 4 and Qwen3.6 hold 8 mixed users on one card; Qwen3.8 needs separate short and long cards.",
+  "say_zh": "Gemma 4、Qwen3.6 單卡可混合 8 人；Qwen3.8 須長短請求分卡。",
   "table": {
    "cap": [
-    "Words per second for each user (median, tokens/s)",
-    "每人每秒輸出（中位數，tokens/s）"
+    "Words per second of the slowest request, mixed card with 8 requests",
+    "混合卡 8 筆：最慢一筆的每秒輸出（tokens/s）"
    ],
    "say": [
-    "At 4 and 8 users Gemma 4 and Qwen3.6 stay well above 20.",
-    "4 人與 8 人時 Gemma 4、Qwen3.6 均明顯高於 20。"
+    "The target is 20.",
+    "門檻為 20。"
    ],
    "head": [
     [
@@ -608,62 +756,32 @@
    "rows": [
     [
      [
-      "Gemma 4 26B · 4 users",
-      "Gemma 4 26B・4 人"
+      "Gemma 4 26B",
+      "Gemma 4 26B"
      ],
      [
-      "45",
-      "45"
+      "24.9",
+      "24.9"
      ]
     ],
     [
      [
-      "Gemma 4 26B · 8 users",
-      "Gemma 4 26B・8 人"
+      "Qwen3.6 35B",
+      "Qwen3.6 35B"
      ],
      [
-      "29",
-      "29"
+      "24.7",
+      "24.7"
      ]
     ],
     [
      [
-      "Qwen3.6 35B · 4 users",
-      "Qwen3.6 35B・4 人"
+      "Qwen3.8 27B",
+      "Qwen3.8 27B"
      ],
      [
-      "48",
-      "48"
-     ]
-    ],
-    [
-     [
-      "Qwen3.6 35B · 8 users",
-      "Qwen3.6 35B・8 人"
-     ],
-     [
-      "31",
-      "31"
-     ]
-    ],
-    [
-     [
-      "Qwen3.8 27B · 4 users",
-      "Qwen3.8 27B・4 人"
-     ],
-     [
-      "20",
-      "20"
-     ]
-    ],
-    [
-     [
-      "Qwen3.8 27B · 8 users",
-      "Qwen3.8 27B・8 人"
-     ],
-     [
-      "13",
-      "13"
+      "9.6",
+      "9.6"
      ]
     ]
    ]
@@ -671,12 +789,12 @@
   "more": [
    {
     "cap": [
-     "16 users: words per second for each user (median)",
-     "16 人：每人每秒輸出（中位數）"
+     "Wait for the first word, 8K requests in the mixed card (P95, seconds; lower is better)",
+     "混合卡 8K 請求首字等待（P95，秒；越低越好）"
     ],
     "say": [
-     "Both fall below 15; Qwen3.8 was not tested.",
-     "兩者皆低於 15；Qwen3.8 未測。"
+     "The target is 3 s; none passes.",
+     "門檻 3 秒；三者皆未通過。"
     ],
     "head": [
      [
@@ -691,34 +809,44 @@
     "rows": [
      [
       [
-       "Gemma 4 26B · 16 users",
-       "Gemma 4 26B・16 人"
+       "Gemma 4 26B",
+       "Gemma 4 26B"
       ],
       [
-       "12",
-       "12"
+       "27.8",
+       "27.8"
       ]
      ],
      [
       [
-       "Qwen3.6 35B · 16 users",
-       "Qwen3.6 35B・16 人"
+       "Qwen3.6 35B",
+       "Qwen3.6 35B"
       ],
       [
-       "12",
-       "12"
+       "26.7",
+       "26.7"
+      ]
+     ],
+     [
+      [
+       "Qwen3.8 27B",
+       "Qwen3.8 27B"
+      ],
+      [
+       "78.0",
+       "78.0"
       ]
      ]
     ]
    },
    {
     "cap": [
-     "Wait for the first word, slowest 5% (P95, seconds; lower is better)",
-     "首字等待最慢 5%（P95，秒；越低越好）"
+     "Short-request card: slowest request (tokens/s)",
+     "短請求卡：最慢一筆（tokens/s）"
     ],
     "say": [
-     "Long inputs make the wait long even when speed is fine.",
-     "即使速度足夠，長輸入仍使首字等待偏長。"
+     "Qwen3.8 holds 5 users, the others 10.",
+     "Qwen3.8 為 5 人，其餘 10 人。"
     ],
     "head": [
      [
@@ -733,62 +861,32 @@
     "rows": [
      [
       [
-       "Gemma 4 26B · 4 users",
-       "Gemma 4 26B・4 人"
+       "Gemma 4 26B · 10 users",
+       "Gemma 4 26B・10 人"
       ],
       [
-       "13.9",
-       "13.9"
+       "28.7",
+       "28.7"
       ]
      ],
      [
       [
-       "Gemma 4 26B · 8 users",
-       "Gemma 4 26B・8 人"
+       "Qwen3.6 35B · 10 users",
+       "Qwen3.6 35B・10 人"
       ],
       [
-       "23.2",
-       "23.2"
+       "27.2",
+       "27.2"
       ]
      ],
      [
       [
-       "Qwen3.6 35B · 4 users",
-       "Qwen3.6 35B・4 人"
+       "Qwen3.8 27B · 5 users",
+       "Qwen3.8 27B・5 人"
       ],
       [
-       "14.8",
-       "14.8"
-      ]
-     ],
-     [
-      [
-       "Qwen3.6 35B · 8 users",
-       "Qwen3.6 35B・8 人"
-      ],
-      [
-       "25.3",
-       "25.3"
-      ]
-     ],
-     [
-      [
-       "Qwen3.8 27B · 4 users",
-       "Qwen3.8 27B・4 人"
-      ],
-      [
-       "36.9",
-       "36.9"
-      ]
-     ],
-     [
-      [
-       "Qwen3.8 27B · 8 users",
-       "Qwen3.8 27B・8 人"
-      ],
-      [
-       "72.0",
-       "72.0"
+       "24.6",
+       "24.6"
       ]
      ]
     ]
@@ -879,6 +977,11 @@
  },
  "links": [
   [
+   "data/benchmark-pro6000/AISO_PRO6000_slot_v2_20261210.json",
+   "Download .JSON (v2)",
+   "下載原始數據（v2）"
+  ],
+  [
    "data/benchmark-pro6000/AISO_PRO6000_slot_20261210.json",
    "Download .JSON (users)",
    "下載原始數據（人數）"
@@ -890,45 +993,45 @@
   ]
  ],
  "notes": [
-  "資料來源：測試部 2026-12-10 單卡 slot 與准入實測；vLLM 結果權重不同（BF16），僅列於 Benchmark 頁"
+  "資料來源：測試部 2026-12-10 單卡 slot v2 第 1 步（#ot-slot_v2）與准入實測；兩卡分流未測，卡數為試算"
  ],
  "verdict": {
   "a": [
-   "Shared 256K pool on one card",
-   "單卡 256K 共用 KV 池"
+   "Shared pool on one card, by model",
+   "單卡共用池：各模型"
   ],
   "b": [
-   "PRO6000, 4／8／16 users, three models",
-   "PRO6000，4／8／16 人，三個模型"
+   "PRO6000 · reserve 5K／9K／68K · 3 waves",
+   "PRO6000 · 預留 5K／9K／68K · 3 波"
   ],
   "res": [
-   "8 users at 20 tok/s or more (Gemma 4, Qwen3.6); first word can take 23–25 s (P95).",
-   "8 人每人 20 tok/s 以上（Gemma 4、Qwen3.6）；首字 P95 約 23–25 秒。"
+   "8 mixed users at 20+ tok/s (Gemma 4, Qwen3.6); Qwen3.8 fails mixed. First word 27–78 s, target 3 s.",
+   "混合 8 人達 20 tok/s（Gemma 4、Qwen3.6）；Qwen3.8 混合不達標。首字 27–78 秒，門檻 3 秒。"
   ],
   "rec": [
-   "Use dynamic allocation, with a limit: 8 users per card for Gemma 4 or Qwen3.6, 4 for Qwen3.8 (at 15 tok/s).",
-   "採用動態調整並設上限：Gemma 4、Qwen3.6 每卡 8 人；Qwen3.8 為 4 人（以 15 tok/s 計）。"
+   "Not final: use dynamic allocation; Gemma 4 and Qwen3.6 mixed 8 per card, Qwen3.8 split into short (5) and long cards. Do not promise the first-word target.",
+   "尚未定案：採動態調整；Gemma 4、Qwen3.6 混合卡每卡 8 人，Qwen3.8 分短請求卡（5 人）與長請求卡。首字門檻不可承諾。"
   ],
   "next": [
-   "Test equal split by 4 for a measured comparison.",
-   "補測平均除以 4，以取得實測對照。"
+   "Two-card routing with the gateway (R&D and Test team).",
+   "以分流程式測兩卡分流（研發部、測試部）。"
   ],
   "rows": [
    [
     [
-     "Speed per user",
-     "每人速度"
+     "Mixed card, 8 requests",
+     "混合卡 8 筆"
     ],
     [
-     "4／8／16 users · mixed 64K／8K／4K · 3 waves",
-     "4／8／16 人 · 64K／8K／4K 混合 · 3 波"
+     "1×64K, 6×8K, 1×4K · slowest request",
+     "1×64K、6×8K、1×4K · 最慢一筆"
     ],
     [
-     "8 users: 29–31 tok/s; 16 users: 12",
-     "8 人 29–31 tok/s；16 人 12"
+     "Gemma 4 25, Qwen3.6 25, Qwen3.8 10 tok/s",
+     "Gemma 4 25、Qwen3.6 25、Qwen3.8 10 tok/s"
     ],
     [
-     "stress-test-pro6000-q4km.html#ot-slot",
+     "stress-test-pro6000-q4km.html#ot-slot_v2",
      1
     ]
    ],
@@ -938,15 +1041,15 @@
      "首字等待"
     ],
     [
-     "Same runs, P95",
-     "同批測試，P95"
+     "Same runs, 8K, P95",
+     "同批測試，8K，P95"
     ],
     [
-     "8 users: 23–25 s (Qwen3.8: 72 s)",
-     "8 人 23–25 秒（Qwen3.8：72 秒）"
+     "27–78 s; target 3 s: not met",
+     "27–78 秒；門檻 3 秒：未通過"
     ],
     [
-     "stress-test-pro6000-q4km.html#ot-slot",
+     "stress-test-pro6000-q4km.html#ot-slot_v2",
      1
     ]
    ],

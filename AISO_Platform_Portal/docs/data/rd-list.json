@@ -368,8 +368,8 @@
      "en": "How many users fit on one card?",
      "zh": "單卡可容納幾人",
      "state": "done",
-     "why": "Gemma 4 26B、Qwen3.6 35B：8 人每人 20 tok/s 以上；Qwen3.8 27B：4 人",
-     "why_en": "Gemma 4 26B, Qwen3.6 35B: 8 users at 20+ tok/s each; Qwen3.8 27B: 4 users",
+     "why": "混合卡 8 人達 20 tok/s（Gemma 4、Qwen3.6）；Qwen3.8 須長短分卡；首字門檻未過",
+     "why_en": "Mixed card: 8 users at 20+ tok/s (Gemma 4, Qwen3.6); Qwen3.8 needs split cards; first-word target not met",
      "session": "TPI-Benchmark"
     },
     {
@@ -384,15 +384,15 @@
      "en": "Report and advice",
      "zh": "報告與建議",
      "state": "progress",
-     "why": "建議已寫；待補平均除以 4 對照",
-     "why_en": "Advice written; split-by-4 comparison still to measure",
+     "why": "第 1 步結果已寫入；待兩卡分流",
+     "why_en": "Step 1 results written; two-card routing next",
      "session": "TPI-RD"
     }
    ],
    "now": {
     "kind": "idle",
-    "zh": "下一步：補測平均除以 4",
-    "en": "Next: measure split-by-4",
+    "zh": "下一步：兩卡分流（分流程式接真模型）",
+    "en": "Next: two-card routing",
     "as_of": "2026-12-10"
    },
    "stages": [
