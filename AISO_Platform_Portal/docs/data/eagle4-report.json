@@ -2,22 +2,22 @@
  "updated": "2026-12-08",
  "headline": {
   "en": "Faster when few use it · Slower when crowded",
-  "zh": "人少時快很多・人一多反而慢",
+  "zh": "低併發顯著加速・高併發反而減速",
   "items": [
    [
     "One card: one user 3.1× faster, 32 users 43% slower; answer quality unchanged.",
-    "一張卡：單人快 3.1 倍、32 人慢 43%；回答品質沒變。"
+    "單卡：單人速度提升 3.1 倍，32 人時下降 43%；回答品質維持不變。"
    ]
   ]
  },
  "arch": {
   "without_cap": [
    "One word per step.",
-   "一步寫一個字。"
+   "每步生成一個詞。"
   ],
   "with_cap": [
    "Guess several, check once.",
-   "一次猜多個、一步驗證。"
+   "一次預測多個詞，單步完成驗證。"
   ]
  },
  "statuses": {
@@ -42,10 +42,10 @@
   {
    "n": 1,
    "en": "Can it run?",
-   "zh": "備得齊、跑得起來嗎",
+   "zh": "可行性驗證",
    "status": "done",
    "mean_en": "Start the draft and the main model together on one PRO6000 card.",
-   "mean_zh": "在一張 PRO6000 上把草稿和主模型一起跑起來。",
+   "mean_zh": "於單一 PRO6000 上同時執行草稿模型與主模型。",
    "tone": "",
    "big": "8",
    "big_en": "requests at once, the most that fit",
@@ -53,28 +53,28 @@
    "label_en": "The price",
    "label_zh": "代價",
    "sum_en": "It runs, but only 8 requests at once fit on one card.",
-   "sum_zh": "跑得起來，但一張卡同時只放得下 8 個請求。"
+   "sum_zh": "可執行，惟單卡同時僅能容納 8 個請求。"
   },
   {
    "n": 2,
    "en": "Is it faster?",
-   "zh": "單人有沒有比較快",
+   "zh": "單人效能",
    "status": "done",
    "mean_en": "One user, same card, same software, with and without the draft.",
-   "mean_zh": "單一使用者、同一張卡、同一套軟體，開與不開草稿。",
+   "mean_zh": "單一使用者、同一 GPU、同一軟體，比較啟用與未啟用草稿模型。",
    "tone": "good",
    "big_en": "one user, words per second",
    "big_zh": "單人每秒輸出",
    "label_en": "The price",
    "label_zh": "代價",
    "sum_en": "One user is much faster.",
-   "sum_zh": "單人快很多。",
+   "sum_zh": "單人速度顯著提升。",
    "big": "3.15×"
   },
   {
    "n": 3,
    "en": "Same answers? Long inputs?",
-   "zh": "回答一樣好嗎、長輸入呢",
+   "zh": "回答品質與長輸入",
    "status": "done",
    "mean_en": "100 questions, and inputs up to 16K for 1 and 2 users.",
    "mean_zh": "100 題，以及 1、2 人輸入到 16K。",
@@ -84,15 +84,15 @@
    "label_en": "The price",
    "label_zh": "代價",
    "sum_en": "Answers as good; long input 2.6–3.4× faster.",
-   "sum_zh": "回答一樣好；長輸入快 2.6–3.4 倍。",
+   "sum_zh": "回答品質相當；長輸入速度提升 2.6–3.4 倍。",
    "big": "93/100"
   }
  ],
  "tune": {"en": "Tuning: use a shorter draft (8 steps, 12 words)", "zh": "調校結果：草稿改短（8 步、12 字）",
-  "sum_en": "5 users with 16K input: 145 → 187 words per second (+29%), now ahead of MTP (172). The other three cases are 2–3% slower, still ahead of MTP. Quality: 94 of 100 right (before 93).", "sum_zh": "5 人、16K 輸入：每秒輸出 145 → 187（+29%），超過 MTP（172）。另外三種情境慢 2–3%，仍贏 MTP。回答品質 100 題答對 94（調前 93）。",
+  "sum_en": "5 users with 16K input: 145 → 187 words per second (+29%), now ahead of MTP (172). The other three cases are 2–3% slower, still ahead of MTP. Quality: 94 of 100 right (before 93).", "sum_zh": "5 人、16K 輸入：每秒輸出由 145 提升至 187（+29%），高於 MTP（172）。其餘三種情境低 2–3%，仍優於 MTP。回答品質 100 題答對 94（調校前 93）。",
   "head": [["Case", "情境"], ["Before", "調前"], ["Tuned", "調後"], ["MTP", "MTP"]],
   "rows": [["1 · 4K", "86.8", "84.3", "63.8"], ["5 · 4K", "290", "284", "249"], ["1 · 16K", "76.6", "75.3", "57.0"], ["5 · 16K", "145", "187", "172"]],
-  "foot_en": "Words per second; case = users · input length. Longer draft (16 steps, 24 words) did not start: no GPU memory left. Limiting requests to 2 or 4 made 5 users slower: keep 8.", "foot_zh": "數字是每秒輸出；情境＝人數・輸入長度。草稿加長（16 步、24 字）起不來：顯示卡記憶體不夠。同時請求限到 2 或 4，5 人反而變慢：維持 8。32 人的情況沒有用新設定重測。"},
+  "foot_en": "Words per second; case = users · input length. Longer draft (16 steps, 24 words) did not start: no GPU memory left. Limiting requests to 2 or 4 made 5 users slower: keep 8.", "foot_zh": "數值為每秒輸出；情境＝人數・輸入長度。草稿加長（16 步、24 字）無法啟動（GPU 記憶體不足）。同時請求上限設為 2 或 4 時，5 人情境反而變慢，故維持 8。32 人情境未以新設定重測。"},
  "links": [
   [
    "benchmark-result.html#eagle4",

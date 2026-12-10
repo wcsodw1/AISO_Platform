@@ -2,11 +2,11 @@
  "updated": "2026-12-09",
  "headline": {
   "en": "Reuse, not recompute · Faster first answer",
-  "zh": "重用而不重算・更快出第一個字",
+  "zh": "重用快取、免重新計算・首字延遲降低",
   "items": [
    [
     "Proved: when the same prompt comes again, the saved KV cache is loaded instead of computed again.",
-    "已證實：同一段提示再來時，直接讀回存好的 KV 快取，不用重算。"
+    "已驗證：相同提示再次輸入時，直接讀回已儲存的 KV 快取，無需重新計算。"
    ],
    [
     "Value: on GPT-OSS-20B the first word arrives 72% sooner and 64% more words per second.",
@@ -14,11 +14,11 @@
    ],
    [
     "Different document order (CacheBlend): tried on Gemma 4 26B and closed — a repeat is 2.8x faster, a new order reuses nothing yet.",
-    "文件換順序（CacheBlend）：用 Gemma 4 26B 試完收尾——原樣重送快 2.8 倍，換順序目前還是重用不到。"
+    "文件順序變更（CacheBlend）：以 Gemma 4 26B 試驗後結案——原序重送快 2.8 倍，順序變更目前仍無法重用。"
    ],
    [
     "Conclusion: worth using when documents come back after the graphics card has dropped them. Against vLLM's own reuse the first word came 3 to 4 times sooner; answers were as good.",
-    "結論：文件被顯示卡丟掉後又再送來時值得用。比 vLLM 內建的重用，首字快 3 到 4 倍；回答品質相當。"
+    "結論：適用於文件自 GPU 快取移出後再次送出的情境。首字較 vLLM 內建重用快 3 至 4 倍；回答品質相當。"
    ]
   ]
  },
@@ -40,10 +40,10 @@
   {
    "n": 1,
    "en": "Does the cache work?",
-   "zh": "快取有沒有用",
+   "zh": "快取效益驗證",
    "status": "done",
    "mean_en": "Prove on a small model that a repeated prompt is loaded, not recomputed.",
-   "mean_zh": "先用小模型證明：重複的提示是讀回來，不是重算。",
+   "mean_zh": "先以小型模型驗證：重複提示係由快取讀回，而非重新計算。",
    "big": "-29%",
    "big_en": "first-word wait, CPU cache, 10 users",
    "big_zh": "CPU 快取、10 人同時，第一個字等待時間",
@@ -51,7 +51,7 @@
    "label_en": "The price",
    "label_zh": "代價",
    "sum_en": "SSD cache was slower than no cache here (+101% wait at 10 users) on this small model.",
-   "sum_zh": "這個小模型上，SSD 快取反而比不用慢（10 人時等待 +101%）。",
+   "sum_zh": "此小型模型上，SSD 快取反而較不使用快取慢（10 人時等待時間 +101%）。",
    "data": [
     [
      "Qwen3-0.6B, RTX PRO6000 GPU 4, 10/28",
@@ -86,7 +86,7 @@
    "label_en": "The benefit",
    "label_zh": "效益",
    "sum_en": "Also +64% words per second and -26% time per word. Runtimes differ, so not all of it is the cache.",
-   "sum_zh": "每秒多輸出 64%、每個字快 26%。兩者執行環境不同，不能全算在快取上。",
+   "sum_zh": "每秒輸出增加 64%、單詞生成快 26%。兩者執行環境不同，效益不可全歸因於快取。",
    "matrix": {
     "cols_en": [
      "",
@@ -148,18 +148,18 @@
   {
    "n": 3,
    "en": "Does a different order work?",
-   "zh": "文件順序不同也能用嗎",
+   "zh": "文件順序變更之相容性",
    "status": "done",
    "mean_en": "RAG sends the same documents in a new order; CacheBlend aims to reuse them anyway.",
-   "mean_zh": "RAG 常把同樣的文件換順序送來；CacheBlend 目標是這樣也能重用。",
+   "mean_zh": "RAG 常以不同順序重送相同文件；CacheBlend 的目標是於此情境仍可重用快取。",
    "big": "No",
    "big_en": "a new order reuses nothing yet",
-   "big_zh": "文件換順序，目前重用不到",
+   "big_zh": "文件順序變更時目前無法重用",
    "tone": "bad",
    "label_en": "Conclusion",
    "label_zh": "結論",
    "sum_en": "On Gemma 4 26B CacheBlend mode runs and answers are right. Sending the same prompt again is 2.8x faster to the first word, but the first time the documents come in a new order nothing is reused. Closed until the vLLM connector supports it.",
-   "sum_zh": "Gemma 4 26B 開 CacheBlend 模式能跑、答案正確。同一份提示再送一次，第一個字快 2.8 倍；但文件第一次換順序送來，完全沒重用。先收尾，等 vLLM 端接上再測。",
+   "sum_zh": "Gemma 4 26B 啟用 CacheBlend 可執行且答案正確。相同提示重送時首字快 2.8 倍；文件順序變更後首次送出則無重用。暫停，待 vLLM 端支援後再測。",
    "data": [
     [
      "Gemma 4 26B BF16, vLLM 0.31.0 + LMCache 0.5.6 server in blend mode, one RTX PRO6000, 12/06",
@@ -171,11 +171,11 @@
     ],
     [
      "Likely cause (read from the installed code, not confirmed by the authors): this vLLM connector never calls the blend lookup, so only an exact repeated beginning is reused",
-     "可能原因（讀安裝的程式推得，未向作者確認）：這版 vLLM 的連接器沒有呼叫 blend 的查找介面，所以只重用開頭完全相同的部分"
+     "可能原因（依安裝程式推斷，未向作者確認）：此版 vLLM 連接器未呼叫 blend 查找介面，故僅重用開頭完全相同的部分"
     ],
     [
      "Earlier legacy mode on Qwen3-0.6B did hit on a new order after patches, but was not faster (0.18 s with cache vs 0.13 s recompute)",
-     "先前舊版模式在 Qwen3-0.6B 修補後換順序有命中，但沒變快（用快取 0.18 秒、重算 0.13 秒）"
+     "舊版模式於 Qwen3-0.6B 修補後，順序變更時可命中快取，但速度未提升（使用快取 0.18 秒、重新計算 0.13 秒）"
     ],
     [
      "Not comparable with the llama.cpp baseline; single run",
@@ -275,7 +275,7 @@
   ],
   "notes": [
    "每份文件約 8K tokens；顯示卡的快取約放得下 105K tokens，LMCache 另用主記憶體 80 GB",
-   "64 份（約 51 萬 tokens）超過這 80 GB：依序重送時全部已被擠掉，沒有任何好處——記憶體配額要大於會回頭的文件量",
+   "64 份（約 51 萬 tokens）超出 80 GB 配額：依序重送時已全數被移出快取，無任何效益——記憶體配額需大於重複存取的文件量",
    "同一張 PRO6000、vLLM 0.31.0、LMCache 0.5.6；每份文件裡藏一個代碼，三種做法都全部答對",
    "回答品質 100 題：不重用 93、94（兩輪），加 LMCache 92（第二輪）"
   ]

@@ -2,19 +2,19 @@
  "updated": "2026-12-08",
  "headline": {
   "en": "Reuse and batch · Faster for many users",
-  "zh": "重用＋批次・多人時快很多",
+  "zh": "重用＋批次・高併發顯著加速",
   "items": [
    [
     "The problem: many users send requests that start with the same long text, and the server reads it again and again.",
-    "問題：很多人送來的請求開頭是同一段長文，伺服器一讀再讀。"
+    "問題：大量請求開頭為同一段長文，伺服器重複讀取。"
    ],
    [
     "What we saw: reusing that text cut the first-word wait by 50–69% (both engines together; SGLang alone 63–69%); with 64 users at once SGLang produced 12.5x the words of a single user.",
-    "我們看到的：重用那段文字讓首字等待少 50–69%（兩引擎合併；SGLang 單獨 63–69%）；64 人同時時，SGLang 合計輸出是單人的 12.5 倍。"
+    "實測結果：重用共用文字使首字等待縮短 50–69%（兩引擎合併；SGLang 單獨 63–69%）；64 人併發時，SGLang 合計輸出為單人的 12.5 倍。"
    ],
    [
     "Conclusion: no reason to switch. After tuning, SGLang still gave the first word later than vLLM; total output is about the same and answers are as good (93 against 94 of 100).",
-    "結論：目前不必換。SGLang 調校後首字仍比 vLLM 晚；合計輸出相近、回答品質相當（100 題答對 93，vLLM 94）。"
+    "結論：目前不建議更換。SGLang 調校後首字仍慢於 vLLM；合計輸出相近、回答品質相當（100 題答對 93，vLLM 94）。"
    ]
   ]
  },
@@ -31,15 +31,15 @@
    "zh": "跑得起來嗎",
    "status": "done",
    "mean_en": "Start SGLang with our model on one card.",
-   "mean_zh": "在一張卡上用我們的模型啟動 SGLang。",
+   "mean_zh": "於單一 GPU 以本平台模型啟動 SGLang。",
    "big": "Yes",
    "big_en": "runs Gemma 4 26B on one card",
-   "big_zh": "一張卡跑得起 Gemma 4 26B",
+   "big_zh": "單卡可執行 Gemma 4 26B",
    "tone": "good",
    "label_en": "The price",
    "label_zh": "代價",
    "sum_en": "Not llama.cpp: a different engine and model precision (BF16), so these numbers cannot be compared with our baseline. Answer quality was not tested.",
-   "sum_zh": "不是 llama.cpp：引擎和模型精度（BF16）不同，不能和基準比。沒有評回答品質。",
+   "sum_zh": "非 llama.cpp：引擎與模型精度（BF16）不同，不可與基準比較。未評估回答品質。",
    "data": [
     [
      "Gemma 4 26B BF16, one RTX PRO6000, 12/06",
@@ -47,14 +47,14 @@
     ],
     [
      "SGLang: a development build made for Qwen3.8, default settings; vLLM 0.29.0",
-     "SGLang：為 Qwen3.8 做的開發版、預設設定；vLLM 0.29.0"
+     "SGLang：Qwen3.8 專用開發版、預設設定；vLLM 0.29.0"
     ]
    ]
   },
   {
    "n": 2,
    "en": "Does reusing text help?",
-   "zh": "重用文字有幫助嗎",
+   "zh": "快取重用效益",
    "status": "done",
    "mean_en": "Same requests with reuse switched on and off, on both engines.",
    "mean_zh": "同一批請求，兩個引擎各開、關重用。",
@@ -65,7 +65,7 @@
    "label_en": "The benefit",
    "label_zh": "效益",
    "sum_en": "Both engines gain: 50–69% less wait and more total output. With no shared text, switching reuse off changed little.",
-   "sum_zh": "兩個引擎都受益：等待少 50–69%、合計輸出更多。沒有共用文字時，開關重用幾乎沒差。",
+   "sum_zh": "兩引擎皆受益：等待時間縮短 50–69%、合計輸出增加。無共用文字時，啟用重用與否幾乎無差異。",
    "matrix": {
     "plain": true,
     "cols_en": [
@@ -111,10 +111,10 @@
   {
    "n": 3,
    "en": "Is SGLang faster than vLLM?",
-   "zh": "SGLang 比 vLLM 快嗎",
+   "zh": "SGLang 與 vLLM 比較",
    "status": "done",
    "mean_en": "No shared text, more and more users: how well does each engine batch them?",
-   "mean_zh": "沒有共用文字、人數越來越多：兩個引擎批次處理得如何？",
+   "mean_zh": "無共用文字且併發數增加時，兩引擎的批次處理能力比較。",
    "big": "No",
    "big_en": "similar total output, longer first-word wait",
    "big_zh": "合計輸出相近，首字等待較久",
@@ -122,7 +122,7 @@
    "label_en": "The price",
    "label_zh": "代價",
    "sum_en": "Total output was within 6% of vLLM; the first word came 15–46% later with no shared text. With shared text and 32 users SGLang produced 4% more. Tuning: only the scheduling order (longest shared text first) helped, a little: 32 users with shared text 937 tok/s and 759 ms against vLLM 901 and 692.",
-   "sum_zh": "合計輸出和 vLLM 差 6% 以內；沒有共用文字時首字晚 15–46%。有共用文字、32 人時 SGLang 多輸出 4%。調校：只有改調度順序（共用開頭長的先做）小幅改善：32 人共用開頭 937 tok/s、首字 759 ms，vLLM 是 901、692。",
+   "sum_zh": "合計輸出與 vLLM 差距在 6% 以內；無共用文字時首字延遲高 15–46%。有共用文字、32 人時 SGLang 輸出多 4%。調校：僅調整排程順序（共用開頭較長者優先）略有改善：32 人共用開頭 937 tok/s、首字 759 ms，vLLM 為 901 tok/s、692 ms。",
    "matrix": {
     "plain": true,
     "cols_en": [
@@ -181,7 +181,7 @@
     ],
     [
      "Tuned on 12/08 (first word, 32 users, shared text): default 809 ms, order lpm 759 ms, bigger prefill chunk 1115 ms, mixed chunk 1051 ms",
-     "12/08 調校（32 人共用開頭的首字）：預設 809 ms、lpm 759 ms、加大預讀區塊 1115 ms、混合區塊 1051 ms"
+     "12/08 調校（32 人共用開頭之首字）：預設 809 ms、lpm 759 ms、加大預讀區塊 1115 ms、混合區塊 1051 ms"
     ],
     [
      "Quality, same 100 questions: vLLM 94, SGLang 93 (HumanEval+ 49/49, MBPP+ 25/24, bug fix 12/12, long document 8/8)",

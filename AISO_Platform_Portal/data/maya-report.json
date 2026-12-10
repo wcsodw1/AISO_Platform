@@ -2,23 +2,23 @@
  "updated": "2026-12-08",
  "headline": {
   "en": "Faster answers · A little more memory",
-  "zh": "回答比較快・顯存多用一點",
+  "zh": "回應較快・顯存用量略增",
   "items": [
    [
     "The problem: llama.cpp is our usual engine. Can an engine built for one model run the same file faster?",
-    "問題：llama.cpp 是我們平常用的引擎。為單一模型特製的引擎，跑同一個檔能不能更快？"
+    "問題：llama.cpp 為本平台常用引擎。針對單一模型最佳化的引擎，執行相同檔案能否更快？"
    ],
    [
     "The idea: Project Maya has its own engine for each model it supports.",
-    "做法：Project Maya 為每個支援的模型寫專用引擎。"
+    "做法：Project Maya 針對各支援模型開發專用引擎。"
    ],
    [
     "Conclusion: faster on the same model file with no loss in quality. On real documents 10% to 28% more words per second; 93 of 100 questions right against 88. About 1.8 GiB more video memory.",
-    "結論：同一個模型檔更快、品質沒有下降。真實文件每秒多輸出 10% 到 28%；100 題答對 93，llama.cpp 88。顯存多用約 1.8 GiB。"
+    "結論：相同模型檔速度提升且品質未下降。真實文件每秒輸出增加 10% 至 28%；100 題答對 93，llama.cpp 88。顯存增加約 1.8 GiB。"
    ],
    [
     "Tuning: reading the prompt in batches adds 2% to 10% and the first word comes about 10% to 14% sooner, with the same 92 questions right.",
-    "調校：開啟整批讀入提示，再快 2% 到 10%、首字快約 10% 到 14%，品質同樣答對 92 題。"
+    "調校：啟用整批讀入提示，速度再增 2% 至 10%、首字快約 10% 至 14%，品質同為答對 92 題。"
    ]
   ]
  },
@@ -35,7 +35,7 @@
    ],
    "cap": [
     "One general engine runs <b>many kinds of model</b>.",
-    "一個通用引擎跑很多種模型"
+    "通用引擎支援多種模型"
    ]
   },
   "with": {
@@ -50,7 +50,7 @@
    ],
    "cap": [
     "An engine <b>made for this model</b> reads the same file.",
-    "為這個模型特製的引擎讀同一個檔"
+    "為此模型最佳化的引擎讀取相同檔案"
    ]
   }
  },
@@ -130,7 +130,7 @@
   {
    "n": 2,
    "en": "Does it start on one GPU?",
-   "zh": "單張卡啟動得了嗎",
+   "zh": "單卡啟動可行性",
    "status": "done",
    "mean_en": "Build it, start it on one card without network, and ask a question.",
    "mean_zh": "編譯後在一張卡、不連網路下啟動並問一題。",
@@ -141,7 +141,7 @@
    "label_en": "Note",
    "label_zh": "注意",
    "sum_en": "Our older llama.cpp could not read this model, so we built a newer one from source to compare.",
-   "sum_zh": "原有的 llama.cpp 讀不了這個模型，所以另外從原始碼編譯新版來比。",
+   "sum_zh": "原版 llama.cpp 無法讀取此模型，故另自原始碼編譯新版進行比較。",
    "tables": [
     {
      "cap": [
@@ -186,10 +186,10 @@
   {
    "n": 3,
    "en": "Is it better than llama.cpp?",
-   "zh": "和 llama.cpp 比如何",
+   "zh": "與 llama.cpp 比較",
    "status": "done",
    "mean_en": "Same model file and prompts; longer input and up to 4 users.",
-   "mean_zh": "同模型檔同提示；加長輸入、最多 4 人。",
+   "mean_zh": "相同模型檔與提示；增加輸入長度，最多 4 人。",
    "tone": "good",
    "big": "+10~28%",
    "big_en": "more words per second on real documents",
@@ -197,7 +197,7 @@
    "label_en": "Limits",
    "label_zh": "限制",
    "sum_en": "The earlier +25% to +53% came from a number-listing prompt; real documents gain less. Tested up to 4 users.",
-   "sum_zh": "之前的 +25% 到 +53% 是寫數字的提示；真實文件的差距較小。最多測到 4 人。",
+   "sum_zh": "先前 +25% 至 +53% 係以數字生成提示量得；真實文件差距較小。最多測至 4 人。",
    "tables": [
     {
      "cap": [
@@ -346,7 +346,7 @@
   "en": "Result",
   "zh": "結果",
   "say_en": "Maya was faster in every case, and its answers were no worse.",
-  "say_zh": "每個情境 Maya 都比較快，回答品質沒有比較差。",
+  "say_zh": "各情境 Maya 皆較快，回答品質未下降。",
   "table": {
    "cap": [
     "Number-listing prompt (12/06): words per second",
@@ -464,7 +464,7 @@
    ],
    "say": [
     "Maya is 25–53% faster than llama.cpp on the same prompt.",
-    "同樣的提示，Maya 比 llama.cpp 快 25–53%。"
+    "相同提示下，Maya 較 llama.cpp 快 25–53%。"
    ]
   },
   "more": [
@@ -585,7 +585,7 @@
     ],
     "say": [
      "On real documents Maya is 10–28% faster.",
-     "真實文件上，Maya 快 10–28%。"
+     "真實文件情境 Maya 快 10–28%。"
     ]
    },
    {
@@ -681,7 +681,7 @@
     ],
     "say": [
      "Maya answered 93 of 100 correctly, llama.cpp 88: no worse.",
-     "100 題 Maya 答對 93、llama.cpp 88，沒有比較差。"
+     "100 題 Maya 答對 93 題、llama.cpp 88 題，品質未下降。"
     ]
    },
    {
@@ -801,7 +801,7 @@
     ],
     "say": [
      "Turning on batch prompt reading adds 2–10% on Maya.",
-     "開啟整批讀入，Maya 再快 2–10%。"
+     "啟用整批讀入後，Maya 再快 2–10%。"
     ]
    }
   ]
@@ -832,7 +832,7 @@
  "verdict": {
   "a": [
    "Project Maya vs llama.cpp: is it faster on the same model file?",
-   "Project Maya 對 llama.cpp：同一個模型檔會比較快嗎？"
+   "Project Maya 與 llama.cpp 比較：相同模型檔是否較快？"
   ],
   "b": [
    "Inkling 2 Mini, same GGUF file · 1 RTX PRO 6000 · 1 and 5 users · 4K / 8K / 16K input · control: llama.cpp",
@@ -840,15 +840,15 @@
   ],
   "res": [
    "Faster with no loss in quality; costs about 1.8 GiB more video memory.",
-   "更快、品質沒下降；代價是顯存多約 1.8 GiB。"
+   "速度提升且品質未下降；代價為顯存增加約 1.8 GiB。"
   ],
   "rec": [
    "Adopt with conditions: only for the models Maya has an engine for.",
-   "有條件採用：只限 Maya 有專用引擎的模型。"
+   "有條件採用：限 Maya 具專用引擎之模型。"
   ],
   "next": [
    "Check which of our standard models have a Maya engine (R&D).",
-   "確認我們的通用模型哪些有 Maya 引擎（研發部）。"
+   "確認通用模型中具 Maya 引擎者（研發部）。"
   ],
   "rows": [
    [

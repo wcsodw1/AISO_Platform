@@ -2,19 +2,19 @@
  "updated": "2026-12-06",
  "headline": {
   "en": "Slower answers · Same machine and model",
-  "zh": "回答比較慢・同機同模型",
+  "zh": "回應較慢・相同硬體與模型",
   "items": [
    [
     "The problem: on our AMD mini PC we run models through Vulkan. AMD also offers ROCm, its own software for AI.",
-    "問題：我們的 AMD 迷你電腦用 Vulkan 跑模型。AMD 另外有自己的 AI 軟體 ROCm。"
+    "問題：本平台 AMD 迷你電腦以 Vulkan 執行模型；AMD 另提供自有 AI 軟體 ROCm。"
    ],
    [
     "The idea: keep the same engine, model and settings, and change only that layer.",
-    "做法：引擎、模型、參數都不變，只換這一層。"
+    "做法：引擎、模型與參數不變，僅更換運算層。"
    ],
    [
     "What we saw: ROCm wrote 4% to 70% fewer words per second than Vulkan in all twelve cases. Would a complete ROCm installation change this?",
-    "我們看到的：十二個情境 ROCm 每秒輸出都比 Vulkan 少 4% 到 70%。裝一套完整的 ROCm 結果會不一樣嗎？"
+    "實測結果：十二個情境中 ROCm 每秒輸出皆較 Vulkan 低 4% 至 70%。完整安裝版 ROCm 之結果尚未驗證。"
    ]
   ]
  },
@@ -46,7 +46,7 @@
    ],
    "cap": [
     "The same engine goes through <b>ROCm</b> instead.",
-    "同一個引擎改走 ROCm"
+    "同一引擎改用 ROCm"
    ]
   }
  },
@@ -63,7 +63,7 @@
    "zh": "可以用嗎",
    "status": "done",
    "mean_en": "Find an official ready-made program that runs on Windows with our chip.",
-   "mean_zh": "找能在 Windows、我們晶片上跑的官方現成程式。",
+   "mean_zh": "尋找可於 Windows 與本晶片執行的官方預建程式。",
    "tone": "good",
    "big": "Yes",
    "big_en": "an official llama.cpp ROCm package exists",
@@ -116,18 +116,18 @@
   {
    "n": 2,
    "en": "Does it start on this machine?",
-   "zh": "這台啟動得了嗎",
+   "zh": "單機啟動可行性",
    "status": "done",
    "mean_en": "Start one model and ask a question.",
-   "mean_zh": "啟動一個模型並問一題。",
+   "mean_zh": "啟動模型並以單一問題驗證。",
    "tone": "bad",
    "big": "Yes, with help",
    "big_en": "one library file was missing",
-   "big_zh": "可以，但缺一個函式庫檔",
+   "big_zh": "可行，惟缺少一個函式庫檔案",
    "label_en": "Note",
    "label_zh": "注意",
    "sum_en": "The package missed one library. We borrowed it from another program already on the machine, so the library versions are mixed.",
-   "sum_zh": "套件缺一個函式庫，借用機器上另一套程式裡的檔案，所以函式庫版本是混用的。",
+   "sum_zh": "套件缺少一個函式庫，借用機器上其他軟體內的檔案，故函式庫版本混用。",
    "tables": [
     {
      "cap": [
@@ -172,7 +172,7 @@
   {
    "n": 3,
    "en": "Is it better than Vulkan?",
-   "zh": "和 Vulkan 比如何",
+   "zh": "與 Vulkan 比較",
    "status": "done",
    "mean_en": "Two models, 1 and 2 users, three input lengths, 36 runs.",
    "mean_zh": "兩個模型、1 與 2 人、三種輸入長度，共 36 次。",
@@ -183,7 +183,7 @@
    "label_en": "Limits",
    "label_zh": "限制",
    "sum_en": "The mixed library versions may affect the result. The two runs were made at different hours on the same day. Answer quality was not compared.",
-   "sum_zh": "函式庫版本混用可能影響結果；兩組是同一天不同時段跑的；回答品質未比較。",
+   "sum_zh": "函式庫版本混用可能影響結果；兩組於同日不同時段執行；未比較回答品質。",
    "tables": [
     {
      "cap": [
@@ -486,7 +486,7 @@
   "en": "Result",
   "zh": "結果",
   "say_en": "Vulkan was faster in every case; we keep it for this machine.",
-  "say_zh": "每個情境都是 Vulkan 比較快；這台維持用 Vulkan。",
+  "say_zh": "各情境皆以 Vulkan 較快；本機維持使用 Vulkan。",
   "table": {
    "cap": [
     "Words per second (tokens/s), same machine, same model files and settings, average of 3 runs",
@@ -782,7 +782,7 @@
    ],
    "say": [
     "Vulkan is faster than ROCm in every case, by 4–35%; the first-word wait is about the same.",
-    "每個情境 Vulkan 都比 ROCm 快 4–35%，首字等待差不多。"
+    "各情境 Vulkan 皆較 ROCm 快 4–35%，首字等待相近。"
    ]
   }
  },
@@ -812,7 +812,7 @@
   ],
   "res": [
    "ROCm wrote 4% to 70% fewer words per second in all 12 cases.",
-   "12 個情境 ROCm 每秒都少寫 4% 到 70%。"
+   "12 個情境中，ROCm 每秒輸出皆低 4% 至 70%。"
   ],
   "rec": [
    "Do not adopt for now: keep Vulkan.",
@@ -820,7 +820,7 @@
   ],
   "next": [
    "Decide whether to try a complete ROCm installation (R&D).",
-   "決定要不要試完整版 ROCm（研發部）。"
+   "評估是否測試完整版 ROCm（研發部）。"
   ],
   "rows": [
    [

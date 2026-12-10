@@ -2,30 +2,30 @@
  "updated": "2026-12-06",
  "headline": {
   "en": "Less video memory · Slower answers",
-  "zh": "顯存用得少・回答變慢",
+  "zh": "顯存用量降低・回應時間增加",
   "items": [
    [
     "The problem: a model normally has to sit in the graphics card's memory; if it is bigger than the card, it does not run well.",
-    "問題：模型通常要整個放在顯示卡記憶體裡；比顯卡大就很難跑。"
+    "問題：模型通常需完整載入 GPU 記憶體；超出顯存容量即難以執行。"
    ],
    [
     "The idea: Colibri keeps only the most used parts of the model on the card and holds the rest in main memory.",
-    "做法：Colibri 只把最常用的部分放在顯示卡，其他放在主記憶體。"
+    "做法：Colibri 僅將最常用的部分置於 GPU，其餘置於主記憶體。"
    ],
    [
     "What we saw: with long input and up to 4 users, Colibri wrote more words per second than llama.cpp in all cases: 26% to 38% more with the model on the card, 136% to 462% more with memory limited. What happens with a model that truly does not fit? So far the model was 22.1 GB on a 102.6 GB card.",
-    "我們看到的：長輸入與最多 4 人時，Colibri 每秒輸出在所有情境都比 llama.cpp 多：模型放顯卡時多 26% 到 38%，限制顯存時多 136% 到 462%。換一個真的放不下的模型呢？目前測的模型 22.1 GB，顯卡 102.6 GB。"
+    "實測結果：長輸入與最多 4 人情境下，Colibri 的每秒輸出在所有情境皆高於 llama.cpp：模型置於 GPU 時高 26% 至 38%，限制顯存時高 136% 至 462%。目前測試模型為 22.1 GB，GPU 為 102.6 GB；超出顯存容量的模型尚未驗證。"
    ]
   ]
  },
  "arch": {
   "without_cap": [
    "The whole model must <b>fit on the card</b>.",
-   "整個模型要放得進顯示卡"
+   "整個模型需可完整載入 GPU 記憶體"
   ],
   "with_cap": [
    "The card keeps the <b>busy parts</b>; the rest waits in main memory.",
-   "顯示卡只放常用部分，其他放主記憶體"
+   "GPU 僅存放常用部分，其餘置於主記憶體"
   ]
  },
  "statuses": {
@@ -45,15 +45,15 @@
    "zh": "跑得起來嗎",
    "status": "done",
    "mean_en": "Check which models Colibri accepts before testing.",
-   "mean_zh": "測試前先確認 Colibri 支援哪些模型。",
+   "mean_zh": "測試前先確認 Colibri 支援的模型清單。",
    "tone": "bad",
    "big": "No Gemma",
    "big_en": "our usual model family is not supported",
-   "big_zh": "我們常用的 Gemma 系列不支援",
+   "big_zh": "本平台常用的 Gemma 系列未獲支援",
    "label_en": "The price",
    "label_zh": "代價",
    "sum_en": "We used Qwen3.6-35B-A3B instead, so these numbers cannot be compared with our Gemma baseline.",
-   "sum_zh": "改用 Qwen3.6-35B-A3B，所以數字不能和我們的 Gemma 基準比。",
+   "sum_zh": "改用 Qwen3.6-35B-A3B，因此數據不可與 Gemma 基準直接比較。",
    "tables": [
     {
      "cap": [
@@ -108,10 +108,10 @@
   {
    "n": 2,
    "en": "Does it start on one GPU?",
-   "zh": "單張卡啟動得了嗎",
+   "zh": "單卡啟動可行性",
    "status": "done",
    "mean_en": "Start it on one card and ask a question with a known answer.",
-   "mean_zh": "在一張卡上啟動，問一題有標準答案的問題。",
+   "mean_zh": "於單一 GPU 啟動，並以具標準答案的問題驗證。",
    "tone": "good",
    "big": "Yes",
    "big_en": "it started and answered correctly",
@@ -119,7 +119,7 @@
    "label_en": "The price",
    "label_zh": "代價",
    "sum_en": "The first try failed on a missing system library; we added it from an existing image.",
-   "sum_zh": "第一次因缺少一個系統函式庫失敗，從現有映像補上後成功。",
+   "sum_zh": "首次啟動因缺少系統函式庫而失敗，自現有映像補齊後成功。",
    "tables": [
     {
      "cap": [
@@ -174,10 +174,10 @@
   {
    "n": 3,
    "en": "What speed does it cost?",
-   "zh": "速度要付多少代價",
+   "zh": "效能代價",
    "status": "partial",
    "mean_en": "Same model and questions, with less and less video memory allowed.",
-   "mean_zh": "同模型、同問題，逐步限制可用顯存。",
+   "mean_zh": "同一模型與相同問題，逐步限制可用顯存。",
    "tone": "bad",
    "calc": {
     "budget": 8
@@ -207,7 +207,7 @@
      [
       [
        "Compare with llama.cpp on the same model",
-       "同一模型和 llama.cpp 比"
+       "同一模型與 llama.cpp 比較"
       ],
       [
        "Done",
@@ -221,7 +221,7 @@
       ],
       [
        "Not done: choosing a model (card 102.6 GB; Q4_K_M file 244.1 GB)",
-       "未做：選模型中（顯卡 102.6 GB；Q4_K_M 檔案 244.1 GB）"
+       "尚未執行：模型選定中（GPU 102.6 GB；Q4_K_M 檔案 244.1 GB）"
       ]
      ],
      [
@@ -240,7 +240,7 @@
     {
      "cap": [
       "Same model, card and questions",
-      "同模型、同卡、同問題"
+      "同一模型、同一 GPU、相同問題"
      ],
      "head": [
       [
@@ -616,7 +616,7 @@
     {
      "cap": [
       "Models against the card (102.6 GB), smallest first. None is downloaded yet except the tested one.",
-      "模型對顯卡容量（102.6 GB），由小到大。除已測的以外都還沒下載"
+      "各模型相對 GPU 容量（102.6 GB）由小至大排列；除已測試者外，其餘尚未下載"
      ],
      "head": [
       [
@@ -633,7 +633,7 @@
       ],
       [
        "Can Colibri read it",
-       "Colibri 讀得了嗎"
+       "Colibri 支援性評估"
       ],
       [
        "Licence",
@@ -656,7 +656,7 @@
        ],
        [
         "Yes: we ran it",
-        "可以：已跑過"
+        "可行：已完成執行"
        ],
        [
         "Apache 2.0",
@@ -700,7 +700,7 @@
        ],
        [
         "Yes: same type as the one we ran",
-        "可以：和已跑過的同類型"
+        "可行：與已執行模型同類型"
        ],
        [
         "Apache 2.0",
@@ -744,7 +744,7 @@
        ],
        [
         "Yes: same type as the one we ran",
-        "可以：和已跑過的同類型"
+        "可行：與已執行模型同類型"
        ],
        [
         "Apache 2.0",
@@ -766,7 +766,7 @@
        ],
        [
         "Yes: same type as the one we ran",
-        "可以：和已跑過的同類型"
+        "可行：與已執行模型同類型"
        ],
        [
         "Apache 2.0",
@@ -810,7 +810,7 @@
        ],
        [
         "Yes: same type as the one we ran",
-        "可以：和已跑過的同類型"
+        "可行：與已執行模型同類型"
        ],
        [
         "Apache 2.0",
@@ -826,7 +826,7 @@
   "en": "What we measured on one card",
   "zh": "單卡實測結果",
   "say_en": "Each cut in video memory made answers slower.",
-  "say_zh": "顯存限得越低，回答越慢。"
+  "say_zh": "顯存上限越低，回應速度越慢。"
  },
  "links": [
   [
@@ -842,6 +842,6 @@
  ],
  "notes": [
   "12/06 一張 PRO6000；Qwen3.6-35B（約 22 GB，放得下，顯存上限是刻意設的）",
-  "llama.cpp 同日、同檔案、同卡；長輸入與多人 60 次全過；回答品質未比"
+  "llama.cpp 於同日以同一檔案、同一 GPU 測試；長輸入與多人情境 60 次全數通過；未比較回答品質"
  ]
 }

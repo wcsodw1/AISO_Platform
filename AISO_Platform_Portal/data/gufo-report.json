@@ -2,23 +2,23 @@
  "updated": "2026-12-09",
  "headline": {
   "en": "Reads long text twice as fast · Same model file",
-  "zh": "長文讀得快很多・同一個模型檔",
+  "zh": "長文件讀取速度大幅提升・相同模型檔",
   "items": [
    [
     "The problem: on the small AMD mini PC, llama.cpp makes you wait a long time before the first word when the document is long.",
-    "問題：在 AMD 迷你電腦上，文件一長，llama.cpp 要等很久才出第一個字。"
+    "問題：於 AMD 迷你電腦上，文件越長，llama.cpp 的首字等待時間越長。"
    ],
    [
     "The idea: gufo is another engine for AMD graphics. It runs the very same model file.",
-    "做法：gufo 是另一個給 AMD 顯示晶片的引擎，跑的是同一個模型檔。"
+    "做法：gufo 為另一款支援 AMD GPU 的推論引擎，使用相同模型檔。"
    ],
    [
     "Conclusion: worth using for long documents. 30% to 98% more words per second and the first word 2 to 3 times sooner; answers are as good (91 of 100 right against 93).",
-    "結論：長文件值得用。每秒多輸出 30% 到 98%、首字快 2 到 3 倍；回答品質相當（100 題答對 91，llama.cpp 93）。"
+    "結論：建議用於長文件情境。每秒輸出增加 30% 至 98%、首字延遲縮短 2 至 3 倍；回答品質相當（100 題答對 91，llama.cpp 93）。"
    ],
    [
     "Tuning: turning on its draft helper adds 22% on short questions only; on long documents it guessed nothing right.",
-    "調校：開啟草稿小幫手只在短問題多 22%；長文件一個字都沒猜中。"
+    "調校：啟用草稿模型僅使短問題速度提升 22%；長文件命中率為零。"
    ]
   ]
  },
@@ -35,7 +35,7 @@
    ],
    "cap": [
     "The usual engine reads the long document <b>slowly</b>.",
-    "平常的引擎讀長文比較慢"
+    "原引擎讀取長文件速度較慢"
    ]
   },
   "with": {
@@ -50,7 +50,7 @@
    ],
    "cap": [
     "Same file, another engine that <b>reads faster</b>.",
-    "同一個檔，換讀得快的引擎"
+    "同一模型檔，改用讀取速度較快的引擎"
    ]
   }
  },
@@ -67,7 +67,7 @@
    "zh": "可以用嗎",
    "status": "done",
    "mean_en": "Start gufo on the mini PC with the model we already use.",
-   "mean_zh": "在迷你電腦上用我們現有的模型啟動 gufo。",
+   "mean_zh": "於迷你電腦上以現有模型啟動 gufo。",
    "tone": "good",
    "big": "Yes",
    "big_en": "runs on Windows with the same model file",
@@ -75,7 +75,7 @@
    "label_en": "Note",
    "label_zh": "注意",
    "sum_en": "One mini PC with AMD graphics, Gemma 4 26B Q4_K_M, gufo 0.40.0.",
-   "sum_zh": "一台 AMD 顯示晶片的迷你電腦、Gemma 4 26B Q4_K_M、gufo 0.40.0。",
+   "sum_zh": "一台搭載 AMD GPU 的迷你電腦、Gemma 4 26B Q4_K_M、gufo 0.40.0。",
    "tables": []
   },
   {
@@ -84,7 +84,7 @@
    "zh": "有比較快嗎",
    "status": "done",
    "mean_en": "One user reads a real document of 4K to 16K and gets a long answer.",
-   "mean_zh": "一個人讀 4K 到 16K 的真實文件、拿一段長回答。",
+   "mean_zh": "單一使用者讀取 4K 至 16K 真實文件並生成長回答。",
    "tone": "good",
    "big": "+30~98%",
    "big_en": "more words per second than llama.cpp",
@@ -92,7 +92,7 @@
    "label_en": "The benefit",
    "label_zh": "效益",
    "sum_en": "The gain grows with the document: most of it is reading the prompt faster.",
-   "sum_zh": "文件越長差越多：主要是讀提示變快。",
+   "sum_zh": "文件越長差距越大，主因為提示讀取速度提升。",
    "tables": [
     {
      "cap": [
@@ -243,10 +243,10 @@
   {
    "n": 3,
    "en": "Same answers? Draft helps?",
-   "zh": "回答一樣好嗎、草稿有用嗎",
+   "zh": "回答品質與草稿模型效益",
    "status": "done",
    "mean_en": "100 questions on all three setups, and the draft helper on and off.",
-   "mean_zh": "三種設定各答 100 題，草稿開與不開。",
+   "mean_zh": "三種設定各回答 100 題，比較草稿模型啟用與否。",
    "tone": "good",
    "big": "91/100",
    "big_en": "questions right (llama.cpp 93)",
@@ -254,12 +254,12 @@
    "label_en": "Limits",
    "label_zh": "限制",
    "sum_en": "The draft was not actually on in the 12/05 test; this time it was, and it only helps short questions.",
-   "sum_zh": "12/05 那次其實沒有開到草稿；這次開了，只對短問題有用。",
+   "sum_zh": "12/05 測試時草稿功能實際未啟用；本次啟用後，僅對短問題有效益。",
    "tables": [
     {
      "cap": [
       "gufo's guess-ahead helper (draft)",
-      "gufo 的猜字小幫手（草稿）"
+      "gufo 的預測解碼模組（草稿）"
      ],
      "head": [
       [
@@ -429,7 +429,7 @@
   "en": "Result",
   "zh": "結果",
   "say_en": "gufo was faster at every input length, on the same model file.",
-  "say_zh": "同一個模型檔，三種長度 gufo 都比較快。",
+  "say_zh": "相同模型檔下，gufo 在三種輸入長度皆較快。",
   "more": [
    {
     "cap": [
@@ -496,13 +496,13 @@
     ],
     "say": [
      "gufo starts answering sooner: 16K waits 7.5 s instead of 21 s. Lower is better.",
-     "gufo 更快開始回答：16K 等 7.5 秒，llama.cpp 要 21 秒。數字越小越好。"
+     "gufo 首字回應較快：16K 輸入等待 7.5 秒，llama.cpp 為 21 秒（數值越低越佳）。"
     ]
    },
    {
     "cap": [
      "gufo's guess-ahead helper (draft)",
-     "gufo 的猜字小幫手（草稿）"
+     "gufo 的預測解碼模組（草稿）"
     ],
     "head": [
      [
@@ -550,7 +550,7 @@
     ],
     "say": [
      "The draft helper speeds up short questions (+22%) and does nothing for long documents.",
-     "草稿小幫手讓短問題快 22%，長文件沒有幫助。"
+     "草稿模型使短問題速度提升 22%，對長文件無效益。"
     ]
    },
    {
@@ -670,7 +670,7 @@
     ],
     "say": [
      "Answers are almost the same: 91 right with gufo, 93 with llama.cpp.",
-     "回答品質幾乎一樣：gufo 答對 91，llama.cpp 答對 93。"
+     "回答品質相當：gufo 答對 91 題，llama.cpp 答對 93 題。"
     ]
    }
   ],
@@ -755,7 +755,7 @@
    ],
    "say": [
     "The longer the document, the bigger gufo's lead: +30% at 4K, +98% at 16K.",
-    "文件越長 gufo 領先越多：4K 快 30%，16K 快近一倍。"
+    "文件越長，gufo 優勢越明顯：4K 快 30%，16K 快近一倍。"
    ]
   }
  },
@@ -782,15 +782,15 @@
   ],
   "res": [
    "30% to 98% more words per second, first word 2 to 3 times sooner, answers as good.",
-   "每秒多 30% 到 98%、首字快 2 到 3 倍，品質相當。"
+   "每秒輸出增加 30% 至 98%、首字延遲縮短 2 至 3 倍，品質相當。"
   ],
   "rec": [
    "Adopt for long documents on this mini PC.",
-   "長文件、在這台迷你電腦上：採用。"
+   "長文件、於此迷你電腦：建議採用。"
   ],
   "next": [
    "Test 5 users at once, not measured yet (Test team).",
-   "補測 5 人同時，目前未測（測試部）。"
+   "5 人併發情境尚未測試（測試部）。"
   ],
   "rows": [
    [

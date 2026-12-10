@@ -2,23 +2,23 @@
  "updated": "2026-12-08",
  "headline": {
   "en": "Faster answers · Different model file",
-  "zh": "回答比較快・模型檔格式不同",
+  "zh": "回應較快・模型檔格式不同",
   "items": [
    [
     "The problem: llama.cpp is our usual engine. Can another engine write answers faster on the same card?",
-    "問題：llama.cpp 是我們平常用的引擎。換一個引擎，同一張卡能不能答得更快？"
+    "問題：llama.cpp 為本平台常用引擎。更換引擎能否於同一 GPU 上提升回應速度？"
    ],
    [
     "The idea: TensorFold runs the model with its own graphics-card code, shipped as one ready program.",
-    "做法：TensorFold 用自己寫的顯示卡程式執行模型，下載一個現成程式就能跑。"
+    "做法：TensorFold 以自有 GPU 程式執行模型，下載預建程式即可運行。"
    ],
    [
     "Conclusion: much faster, slightly fewer right answers. On real documents 19% to 125% more words per second; 88 of 100 questions right against 91. The model files differ.",
-    "結論：快很多、答對略少。真實文件每秒多輸出 19% 到 125%；100 題答對 88，llama.cpp 91。兩邊模型檔格式不同。"
+    "結論：速度顯著提升、正確率略低。真實文件每秒輸出增加 19% 至 125%；100 題答對 88，llama.cpp 91。兩者模型檔格式不同。"
    ],
    [
     "Tuning: turning on the helper model that ships with the file (MTP) adds 30% to 78%, with the same 88 questions right and 0.8 GiB more memory.",
-    "調校：開啟模型檔附的猜字小幫手（MTP），再快 30% 到 78%，品質同樣答對 88 題，顯存多 0.8 GiB。"
+    "調校：啟用模型檔附帶的預測解碼模組（MTP），速度再增 30% 至 78%，品質同為答對 88 題，顯存增加 0.8 GiB。"
    ]
   ]
  },
@@ -50,7 +50,7 @@
    ],
    "cap": [
     "A different engine with <b>its own graphics-card code</b>.",
-    "另一個引擎，用自己的顯示卡程式"
+    "另一引擎，使用自有 GPU 程式"
    ]
   }
  },
@@ -75,7 +75,7 @@
    "label_en": "Note",
    "label_zh": "注意",
    "sum_en": "Many copies with the same name exist online; we used ashhart/TensorFold and checked the file fingerprint.",
-   "sum_zh": "網路上同名複本很多；我們用 ashhart/TensorFold，並核對檔案雜湊。",
+   "sum_zh": "網路上存在多個同名複本；本次採用 ashhart/TensorFold 並核對檔案雜湊。",
    "tables": [
     {
      "cap": [
@@ -140,7 +140,7 @@
   {
    "n": 2,
    "en": "Does it start on one GPU?",
-   "zh": "單張卡啟動得了嗎",
+   "zh": "單卡啟動可行性",
    "status": "done",
    "mean_en": "Start it on one card, without network, and ask a question.",
    "mean_zh": "在一張卡、不連網路下啟動並問一題。",
@@ -196,10 +196,10 @@
   {
    "n": 3,
    "en": "Is it better than llama.cpp?",
-   "zh": "和 llama.cpp 比如何",
+   "zh": "與 llama.cpp 比較",
    "status": "done",
    "mean_en": "Same card and prompts; longer input and up to 4 users.",
-   "mean_zh": "同卡同提示；加長輸入、最多 4 人。",
+   "mean_zh": "相同 GPU 與提示；增加輸入長度，最多 4 人。",
    "tone": "good",
    "big": "+19~125%",
    "big_en": "more words per second on real documents",
@@ -207,7 +207,7 @@
    "label_en": "Limits",
    "label_zh": "限制",
    "sum_en": "The model files differ (MLX 4-bit against GGUF Q4_K_M), so the 3-question gap cannot be blamed on the engine alone.",
-   "sum_zh": "模型檔格式不同（MLX 4-bit 對 GGUF Q4_K_M），少 3 題不能全算在引擎上。",
+   "sum_zh": "模型檔格式不同（MLX 4-bit 對 GGUF Q4_K_M），少答對 3 題不可全歸因於引擎。",
    "tables": [
     {
      "cap": [
@@ -356,7 +356,7 @@
   "en": "Result",
   "zh": "結果",
   "say_en": "TensorFold was faster in every case; it got 3 fewer questions right out of 100.",
-  "say_zh": "每個情境 TensorFold 都比較快；100 題少答對 3 題。",
+  "say_zh": "各情境 TensorFold 皆較快；100 題少答對 3 題。",
   "table": {
    "cap": [
     "Random-word prompt (12/06): words per second",
@@ -474,7 +474,7 @@
    ],
    "say": [
     "TensorFold is 9–90% faster; more users, bigger lead.",
-    "TensorFold 快 9–90%，人越多領先越多。"
+    "TensorFold 快 9–90%，併發數越高優勢越明顯。"
    ]
   },
   "more": [
@@ -595,7 +595,7 @@
     ],
     "say": [
      "Switching on the MTP helper adds another 30–78%.",
-     "開啟 MTP 小幫手後再快 30–78%。"
+     "啟用 MTP 模組後速度再增 30–78%。"
     ]
    },
    {
@@ -715,7 +715,7 @@
     ],
     "say": [
      "On real documents it is 19–125% faster.",
-     "真實文件上快 19–125%。"
+     "真實文件情境快 19–125%。"
     ]
    },
    {
@@ -811,7 +811,7 @@
     ],
     "say": [
      "Slightly lower: 88 right against 91 for llama.cpp.",
-     "品質略低：答對 88，llama.cpp 答對 91。"
+     "品質略低：答對 88 題，llama.cpp 91 題。"
     ]
    }
   ]
@@ -836,7 +836,7 @@
  "notes": [
   "速度：30／30 次成功，每個請求輸出 256 tokens；推測解碼與提示快取兩邊都關",
   "品質：兩邊都關閉思考，題目以寫程式為主、每組跑一次",
-  "調校：llama.cpp 那邊沒有開對應的小幫手，調後數字不能直接拿來比兩個引擎；只開內建的複製式草稿沒有變快"
+  "調校：llama.cpp 端未啟用對應輔助模組，調校後數值不可直接比較兩引擎；僅啟用內建複製式草稿無加速效果"
  ],
  "verdict": {
   "a": [
@@ -849,15 +849,15 @@
   ],
   "res": [
    "Much faster; 3 fewer right answers out of 100.",
-   "快很多；100 題少對 3 題。"
+   "速度顯著提升；100 題少答對 3 題。"
   ],
   "rec": [
    "Adopt with conditions: when speed matters more than a few answers. The model file differs.",
-   "有條件採用：速度比少數幾題重要時。注意模型檔不同。"
+   "有條件採用：速度優先於少量題目差異時。需注意模型檔格式不同。"
   ],
   "next": [
    "Repeat the 100 questions to see if the gap is real (Test team).",
-   "重跑 100 題確認差距是否穩定（測試部）。"
+   "重跑 100 題以確認差距穩定性（測試部）。"
   ],
   "rows": [
    [

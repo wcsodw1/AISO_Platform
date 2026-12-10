@@ -2,19 +2,19 @@
  "updated": "2026-12-06",
  "headline": {
   "en": "Send it to the right card · Shorter first wait",
-  "zh": "送對顯卡・首字更快",
+  "zh": "導向正確 GPU・首字延遲降低",
   "items": [
    [
     "The problem: with two GPUs, requests are usually handed out in turns, so a card may reread a long text the other card has already read.",
-    "問題：兩張卡通常輪流接請求，一張卡可能把另一張讀過的長文件再讀一次。"
+    "問題：雙卡一般採輪流分派，另一張 GPU 已讀取的長文件可能被重複讀取。"
    ],
    [
     "The idea: NVIDIA Dynamo checks which card already holds that text in memory, and sends the request there.",
-    "做法：NVIDIA Dynamo 先看哪張卡的記憶體裡已經有這段文字，就把請求送過去。"
+    "做法：NVIDIA Dynamo 先查詢各 GPU 記憶體中是否已有該段文字，再將請求導向該 GPU。"
    ],
    [
     "What we saw: one request at a time, cache-aware routing made the first word 32% sooner than taking turns. Under heavier load a second card cut the wait 16–31%, but cache-aware added only a little.",
-    "我們看到的：一次一個請求時，看快取比輪流讓首字早 32%。加重負載下第二張卡讓等待短 16–31%，但看快取比輪流只多一點。"
+    "實測結果：逐一請求時，快取感知路由的首字較輪流分派快 32%。高負載下，第二張 GPU 使等待縮短 16–31%，但快取感知路由僅略優於輪流分派。"
    ]
   ]
  },
@@ -45,7 +45,7 @@
    "zh": "跑得起來嗎",
    "status": "done",
    "mean_en": "Start Dynamo on one of our cards and see that a long text can be reused.",
-   "mean_zh": "先在我們的一張卡上啟動 Dynamo，確認讀過的長文件能重用。",
+   "mean_zh": "先於單一 GPU 啟動 Dynamo，確認已讀取的長文件可重複利用。",
    "tone": "good",
    "big": "−83%",
    "big_en": "first wait when the same long text comes again, one card (record of 12/04)",
@@ -53,7 +53,7 @@
    "label_en": "The price",
    "label_zh": "代價",
    "sum_en": "Dynamo runs on SGLang, TensorRT-LLM or vLLM, not on our llama.cpp. We tested vLLM only, with a different model file (BF16).",
-   "sum_zh": "Dynamo 可用 SGLang、TensorRT-LLM 或 vLLM，不支援我們用的 llama.cpp。我們只測了 vLLM，模型檔也不同（BF16）。",
+   "sum_zh": "Dynamo 支援 SGLang、TensorRT-LLM 與 vLLM，不支援本平台使用的 llama.cpp。本次僅測試 vLLM，且模型格式不同（BF16）。",
    "tables": [
     {
      "cap": [
@@ -108,7 +108,7 @@
        ],
        [
         "One card reusing its own memory; routing is tested in Part 2",
-        "單卡重用自己的記憶；路由在 Part 2 測"
+        "單卡重用自身快取；路由效益於 Part 2 驗證"
        ]
       ],
       [
@@ -128,10 +128,10 @@
   {
    "n": 2,
    "en": "Does routing help?",
-   "zh": "路由有沒有幫助",
+   "zh": "路由效益",
    "status": "done",
    "mean_en": "Two cards, the same requests, two rules: take turns, or go where the text already is.",
-   "mean_zh": "兩張卡、同一批請求、兩種規則：輪流接，或送到已經有那段文字的卡。",
+   "mean_zh": "雙卡、同一批請求、兩種路由規則：輪流分派，或分派至已保有該段文字的 GPU。",
    "tone": "good",
    "calc": {
     "conc": 1
@@ -141,7 +141,7 @@
    "label_en": "The price",
    "label_zh": "代價",
    "sum_en": "No gain with four requests at once. With one at a time, in two of three rounds every request went to a single card, leaving the other idle.",
-   "sum_zh": "四個請求同時時沒有好處。一次一個時，三輪裡有兩輪全部送到同一張卡，另一張閒著。",
+   "sum_zh": "四個請求並行時無效益。逐一請求時，三輪中有兩輪全部分派至同一張 GPU，另一張閒置。",
    "tables": [
     {
      "cap": [
@@ -216,10 +216,10 @@
   {
    "n": 3,
    "en": "Worth it for us?",
-   "zh": "對我們值得嗎",
+   "zh": "導入價值評估",
    "status": "done",
    "mean_en": "A heavier load on vLLM (one card and two cards), then SGLang on one card with the same requests as vLLM on one card.",
-   "mean_zh": "vLLM 加重負載（一張卡與兩張卡），再讓 SGLang 單卡跑和 vLLM 單卡相同的請求。",
+   "mean_zh": "vLLM 提高負載（單卡與雙卡），並令 SGLang 單卡承接與 vLLM 單卡相同的請求。",
    "tone": "good",
    "big": "−31%",
    "big_en": "first wait at 16 users: two cards (cache-aware) vs one card",
@@ -227,7 +227,7 @@
    "label_en": "The price",
    "label_zh": "代價",
    "sum_en": "The second card costs twice the hardware for 22% more total output at 16 users. Cache-aware was only 2–8% sooner than taking turns. SGLang (a development build, default settings) did not beat vLLM here.",
-   "sum_zh": "第二張卡花兩倍硬體，16 人時合計輸出只多 22%。看快取比輪流只早 2–8%。SGLang（開發版、預設設定）在這裡沒有贏過 vLLM。",
+   "sum_zh": "第二張 GPU 使硬體成本加倍，16 人時合計輸出僅增加 22%。快取感知路由僅較輪流分派快 2–8%。SGLang（開發版、預設設定）於本情境未優於 vLLM。",
    "tables": [
     {
      "cap": [
@@ -332,7 +332,7 @@
   "en": "What we measured on two cards",
   "zh": "兩張卡實測結果",
   "say_en": "One request at a time: the average first wait fell by about a third. Four at once: no clear difference.",
-  "say_zh": "一次一個請求：平均首字等待少了約三分之一。四個同時：看不出明顯差別。"
+  "say_zh": "逐一請求時：平均首字等待縮短約三分之一。四個請求並行時：未觀察到顯著差異。"
  },
  "links": [
   [
