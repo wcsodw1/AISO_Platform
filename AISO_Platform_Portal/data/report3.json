@@ -59,6 +59,10 @@
     [
      "1 user 3.1× faster; 32 users 43% slower",
      "單人快 3.1 倍；32 人慢 43%"
+    ],
+    [
+     "stress-test-pro6000-q4km.html#ot-engines-eagle4",
+     1
     ]
    ],
    [
@@ -71,8 +75,12 @@
      "100 題"
     ],
     [
-     "Unchanged",
-     "沒有變"
+     "93 vs 91 right (100 questions)",
+     "答對 93 對 91（100 題）"
+    ],
+    [
+     "stress-test-pro6000-q4km.html#ot-engines-eagle4",
+     1
     ]
    ]
   ]
@@ -137,6 +145,10 @@
     [
      "First-word wait 50–69% shorter",
      "首字等待少 50–69%"
+    ],
+    [
+     "stress-test-pro6000-q4km.html#ot-engines-sglang",
+     0
     ]
    ],
    [
@@ -151,6 +163,10 @@
     [
      "First word later; 93 vs 94 right",
      "首字較晚；答對 93 對 94"
+    ],
+    [
+     "stress-test-pro6000-q4km.html#ot-engines-sglang",
+     1
     ]
    ]
   ]
@@ -215,6 +231,10 @@
     [
      "First word 72% sooner, +64% words per second (GPT-OSS-20B)",
      "首字快 72%、每秒 +64%（GPT-OSS-20B）"
+    ],
+    [
+     "stress-test-pro6000-q4km.html#ot-engines-lmcache",
+     0
     ]
    ]
   ]
@@ -274,6 +294,10 @@
     [
      "Much faster, quality about the same",
      "快很多、品質相當"
+    ],
+    [
+     "stress-test-pro6000-q4km.html#ot-engines-optimize",
+     1
     ]
    ],
    [
@@ -288,6 +312,10 @@
     [
      "Qwen3.6 +22.6%, Qwen3.8 +2%, Qwen4 +9.6%",
      "Qwen3.6 +22.6%、Qwen3.8 +2%、Qwen4 +9.6%"
+    ],
+    [
+     "stress-test-pro6000-q4km.html#ot-engines-optimize",
+     1
     ]
    ]
   ]
