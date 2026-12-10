@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-10",
  "headline": {
-  "en": "Engine made for Blackwell · Not tested yet",
-  "zh": "Blackwell 專用引擎・尚未測試",
+  "en": "Fast in a first test · Not the same baseline yet",
+  "zh": "初步測試速度較快・尚非同一基準",
   "items": [
    [
     "The problem: our usual engine, llama.cpp, is built for many kinds of GPU, not one in particular.",
@@ -13,12 +13,12 @@
     "做法：Basalt 專為 NVIDIA Blackwell GPU 開發，顯存容納不下之專家層改置於系統記憶體。"
    ],
    [
-    "Status: only the feasibility check is done. No speed or quality number yet.",
-    "狀態：僅完成可行性檢查，尚無速度或品質數據。"
+    "Status: basic test only, one user, short prompts.",
+    "狀態：僅完成基本測試（單人、短提示）。"
    ],
    [
-    "Next: the download is approved; the Test team downloads and runs the basic test.",
-    "下一步：下載已核准，由測試部下載並執行基本測試。"
+    "Next: standard test with matched settings and 100 quality questions.",
+    "下一步：於一致條件下執行標準測試與 100 題品質測試。"
    ]
   ]
  },
@@ -49,8 +49,8 @@
     "made for Blackwell"
    ],
    "cap": [
-    "Another engine and another file format, <b>not tested yet</b>.",
-    "另一引擎與模型格式，尚未測試。"
+    "Another engine and another file format, basic test done.",
+    "另一引擎與模型格式，已完成基本測試。"
    ]
   }
  },
@@ -86,18 +86,93 @@
    "n": 2,
    "en": "Does it start on one GPU?",
    "zh": "單卡啟動可行性",
-   "status": "wait",
-   "mean_en": "Start Basalt on one free PRO6000 card with one of our standard models.",
-   "mean_zh": "於單張閒置 PRO6000 以通用模型啟動 Basalt。",
-   "tone": "",
-   "big": "—",
-   "big_en": "not tested yet",
-   "big_zh": "尚未測試",
-   "label_en": "Plan",
-   "label_zh": "計畫",
-   "sum_en": "The project lists Qwen3.6 35B, Qwen3.8 27B, Qwen4 35B, Gemma 4 26B and Inkling 2 Mini. First model: Gemma 4 26B, download about 18.6 GB, approved.",
-   "sum_zh": "專案列出支援 Qwen3.6 35B、Qwen3.8 27B、Qwen4 35B、Gemma 4 26B 與 Inkling 2 Mini。首輪以 Gemma 4 26B 進行，下載約 18.6 GB，已核准。",
-   "tables": []
+   "status": "done",
+   "mean_en": "Started and answered correctly on one card.",
+   "mean_zh": "單卡可啟動且回答正確。",
+   "tone": "good",
+   "big": "+115%",
+   "big_en": "words per second than llama.cpp for one user in a short-prompt test (settings not matched)",
+   "big_zh": "每秒輸出比 llama.cpp 多（單人短提示；條件未對齊）",
+   "label_en": "Measured",
+   "label_zh": "實測",
+   "sum_en": "PRO6000 GPU 3, no network. Basalt v0.7.2 + Gemma-4-26B-A4B NVFP4-F8, file hash checked; ready in 3.0 s; 5 of 5 simple questions right. llama.cpp b11561 + Q4_K_M: 5 of 5. Basalt's log shows speculative decoding on (spec=7); llama.cpp had none.",
+   "sum_zh": "PRO6000 GPU 3，容器未連外。Basalt v0.7.2＋Gemma-4-26B-A4B NVFP4-F8，檔案雜湊相符；3.0 秒就緒；5 題簡單問答全對。llama.cpp b11561＋Q4_K_M 亦 5／5。Basalt 紀錄顯示已啟用推測解碼（spec=7），llama.cpp 端未啟用。",
+   "tables": [
+    {
+     "cap": [
+      "Three runs, 1024 tokens each, one user",
+      "3 次，每次生成 1024 tokens，單人"
+     ],
+     "head": [
+      [
+       "Engine",
+       "引擎"
+      ],
+      [
+       "Run 1",
+       "第 1 次"
+      ],
+      [
+       "Run 2",
+       "第 2 次"
+      ],
+      [
+       "Run 3",
+       "第 3 次"
+      ],
+      [
+       "GPU memory",
+       "顯存"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "Basalt",
+        "Basalt"
+       ],
+       [
+        "378.4",
+        "378.4"
+       ],
+       [
+        "393.4",
+        "393.4"
+       ],
+       [
+        "396.4",
+        "396.4"
+       ],
+       [
+        "16.4 GB",
+        "16.4 GB"
+       ]
+      ],
+      [
+       [
+        "llama.cpp",
+        "llama.cpp"
+       ],
+       [
+        "182.0",
+        "182.0"
+       ],
+       [
+        "180.2",
+        "180.2"
+       ],
+       [
+        "181.0",
+        "181.0"
+       ],
+       [
+        "17.3 GB",
+        "17.3 GB"
+       ]
+      ]
+     ]
+    }
+   ]
   },
   {
    "n": 3,
@@ -125,7 +200,7 @@
   ]
  ],
  "notes": [
-  "資料來源：專案頁面與文件（2026-12-10 查閱）及主機驅動版本；尚無實測數字"
+  "資料來源：測試部 2026-12-10 PRO6000 基本測試；非 Standard 條件，首字時間不採用"
  ],
  "verdict": {
   "a": [
@@ -133,40 +208,121 @@
    "單張 Blackwell GPU 上 Basalt 對 llama.cpp"
   ],
   "b": [
-   "Not tested yet.",
-   "尚未實測。"
+   "One user, short prompt, 3 runs · .basalt pack vs GGUF Q4_K_M",
+   "單人短提示 3 次 · .basalt 模型包對 GGUF Q4_K_M"
   ],
   "res": [
-   "No speed or quality number yet.",
-   "目前尚無速度或品質數據。"
+   "About 2.1x faster for one user, with different weights and speculative decoding on only one side.",
+   "單人約快 2.1 倍；惟權重不同，且僅單側啟用推測解碼。"
   ],
   "rec": [
-   "Do not adopt for now: not tested.",
-   "暫不採用：尚未測試。"
+   "Do not adopt yet: wait for the standard test and the quality questions.",
+   "暫不採用：待標準測試與品質測試結果。"
   ],
   "next": [
-   "Download approved; the Test team runs the basic test.",
-   "下載已核准，由測試部執行基本測試。"
+   "Test team: 4K／8K／16K, 1 and 5 users, matched settings, 100 questions.",
+   "測試部：4K／8K／16K、1 與 5 人、條件對齊、100 題品質。"
   ],
   "rows": [
    [
     [
-     "Speed and quality",
-     "速度與品質"
+     "Speed (basic test)",
+     "速度（基本測試）"
     ],
     [
-     "PRO6000, one card · .basalt pack vs GGUF Q4_K_M · not run",
-     "PRO6000 單卡 · .basalt 模型包對 GGUF Q4_K_M · 未執行"
+     "One user, short prompt, 3 runs · .basalt pack vs GGUF Q4_K_M",
+     "單人短提示 3 次 · .basalt 模型包對 GGUF Q4_K_M"
     ],
     [
-     "No data",
-     "無數據"
+     "389 vs 181 tok/s",
+     "389 對 181 tok/s"
     ],
     [
      "",
-     1
+     0
+    ]
+   ],
+   [
+    [
+     "Answers (basic check)",
+     "回答（基本檢查）"
+    ],
+    [
+     "5 simple questions each",
+     "雙方各 5 題簡單問答"
+    ],
+    [
+     "5/5 vs 5/5",
+     "5/5 對 5/5"
+    ],
+    [
+     "",
+     0
+    ]
+   ],
+   [
+    [
+     "Standard test and quality",
+     "標準測試與品質"
+    ],
+    [
+     "4K／8K／16K, 100 questions",
+     "4K／8K／16K、100 題"
+    ],
+    [
+     "Not measured yet",
+     "尚未量測"
+    ],
+    [
+     "",
+     0
     ]
    ]
   ]
+ },
+ "result": {
+  "en": "Result",
+  "zh": "結果",
+  "say_en": "About 2.1 times faster here, but the two sides were not set up the same way.",
+  "say_zh": "本次約快 2.1 倍，惟雙方條件並未一致。",
+  "table": {
+   "cap": [
+    "Words per second, one user, short prompt, mean of 3 (not the same baseline)",
+    "每秒輸出：單人短提示，3 次平均（非同一基準）"
+   ],
+   "head": [
+    [
+     "Engine",
+     "引擎"
+    ],
+    [
+     "tokens/s",
+     "tokens/s"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "Basalt",
+      "Basalt"
+     ],
+     [
+      "389",
+      "389"
+     ]
+    ],
+    [
+     [
+      "llama.cpp",
+      "llama.cpp"
+     ],
+     [
+      "181",
+      "181"
+     ]
+    ]
+   ]
+  },
+  "more": []
  }
 }

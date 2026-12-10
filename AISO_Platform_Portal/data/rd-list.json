@@ -429,26 +429,26 @@
     {
      "en": "Does it start on one GPU?",
      "zh": "單卡啟動得了嗎",
-     "state": "wait",
-     "why": "下載已核准（引擎、模型包、Python 套件約 18.6 GB），待測試部起測",
-     "why_en": "Download approved (engine, model pack, Python packages, about 18.6 GB); waiting for the test"
+     "state": "done",
+     "why": "基本測試通過：單人 389 對 181 tok/s（非同一基準），5 題全對",
+     "why_en": "Basic test passed: 389 vs 181 tok/s for one user (not the same baseline), 5 of 5 right"
     },
     {
      "en": "Is it better than llama.cpp?",
      "zh": "和 llama.cpp 比如何",
      "state": "wait",
-     "why": "對照 llama.cpp Q4_K_M；權重格式不同",
-     "why_en": "Against llama.cpp Q4_K_M; the weight format differs"
+     "why": "待標準測試與 100 題品質",
+     "why_en": "Waiting for the standard test and 100 quality questions"
     }
    ],
    "now": {
     "kind": "idle",
-    "zh": "下一步：下載已核准，待測試部基本測試",
-    "en": "Next: download approved; basic test by the Test team",
+    "zh": "基本測試完成；下一步標準測試",
+    "en": "Basic test done; standard test next",
     "as_of": "2026-12-10"
    },
    "stages": [
-    "wait",
+    "done",
     "wait",
     "wait",
     "wait"
