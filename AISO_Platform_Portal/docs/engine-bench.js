@@ -2,7 +2,7 @@
    Every number is read from the data files of the research reports; nothing is typed in here.
    Anchors for the report pages: stress-test-pro6000-q4km.html#ot-engines-<id>. */
 (() => {
-  const F = { eng: "AISO_PRO6000_engines", np5: "benchmark-pro6000/AISO_PRO6000_np5_engines_20261209", gufo: "AISO_AISO1WIN_gufo_matrix", eg: "AISO_PRO6000_eagle4_vs_plain", eg3: "AISO_PRO6000_eagle4_part3", sg: "AISO_PRO6000_sglang_vs_vllm", lm: "lmcache-blend-gemma4", opt: "benchmark-pro6000/AISO_PRO6000_qwen_20261209" };
+  const F = { eng: "AISO_PRO6000_engines", np5: "benchmark-pro6000/AISO_PRO6000_np5_engines_20261209", gufo: "AISO_AISO1WIN_gufo_matrix", eg: "AISO_PRO6000_eagle4_vs_plain", eg3: "AISO_PRO6000_eagle4_part3", sg: "AISO_PRO6000_sglang_vs_vllm", lm: "lmcache-blend-gemma4", gr: "gufo-report", opt: "benchmark-pro6000/AISO_PRO6000_qwen_20261209" };
   const D = {};
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const bi = (en, zh) => `${esc(en)}<small class="zhs">${esc(zh)}</small>`;
@@ -45,9 +45,9 @@
       how: [["PRO6000, one card", "Qwen3.6-35B-A3B: MLX 4-bit / GGUF Q4_K_M", "NP 1/2/4 (4K), NP 1 (8K, 16K), NP 5 (4K/8K/16K)", "256 output · 3 runs · Standard (no tuning)", "TensorFold 1.3.10 / llama.cpp b11561", "12/06: 30 of 30 · 12/09 NP5: 18 of 18"]],
       res: () => { const N = D.np5.engines.find(x => x.id === "tensorfold").rows; return { say: [`NP5: words per second ${gain(N.map(r => [r.a.tok_s, r.b.tok_s]), 0, 1)}`, `NP5：每秒輸出 ${gain(N.map(r => [r.a.tok_s, r.b.tok_s]), 0, 1)}`], html: sameBase("tensorfold") }; } },
     gufo: { name: "gufo", what: ["gufo engine against llama.cpp on a mini PC", "迷你電腦上 gufo 對 llama.cpp"], grade: ["Same model file; other machine, no NP5", "同一模型檔；不同機器，沒有 NP5"],
-      how: [["AISO1-Windows (AMD)", "Gemma 4 26B Q4_K_M (Q4)", "NP 1/2 · 4K/8K/16K", "1024 output · 3 runs · flash attention on", "gufo / llama.cpp b12887 Vulkan", "12/05–12/06"]],
-      res: () => { const rs = D.gufo.cases.map(c => [`NP${c.users} · ${kn(c.input_tokens)}`, c.gufo_no_draft, c.llamacpp_flash_on]), t = rs.map(r => [r[0], r[1].output_tok_s, r[2].output_tok_s]);
-        return { say: [`Words per second ${gain(t, 1, 2)}`, `每秒輸出 ${gain(t, 1, 2)}`], html: chart("Words per second", "每秒輸出", "gufo (no draft)", "llama.cpp", t, "tokens/s") + chart("Time to the first word", "等到第一個字的時間", "gufo (no draft)", "llama.cpp", rs.map(r => [r[0], r[1].first_word_ms / 1000, r[2].first_word_ms / 1000]), "s", true) }; } },
+      how: [["AISO1-Windows (AMD) · official", "Gemma 4 26B Q4_K_M (Q4)", "NP 1 · 4K/8K/16K · real documents", "512 output · 3 runs · flash attention on", "gufo / llama.cpp b12887 Vulkan", "page published 12/09"], ["AISO1-Windows (AMD) · older input", "Gemma 4 26B Q4_K_M (Q4)", "NP 1/2 · 4K/8K/16K · repeated sentence", "1024 output · 3 runs · flash attention on", "gufo / llama.cpp b12887 Vulkan", "12/05–12/06"]],
+      res: () => { const off = D.gr.parts[1].tables[0].rows.map(r => [`NP1 · ${r[0][0]}`, +r[2][0], +r[1][0]]), rs = D.gufo.cases.map(c => [`NP${c.users} · ${kn(c.input_tokens)}`, c.gufo_no_draft, c.llamacpp_flash_on]), t = rs.map(r => [r[0], r[1].output_tok_s, r[2].output_tok_s]);
+        return { say: [`Official (1 user, real documents): ${gain(off, 1, 2)}`, `正式值（1 人、真實文件）：${gain(off, 1, 2)}`], html: chart("Official: real documents", "正式值：真實文件", "gufo", "llama.cpp", off, "tokens/s") + `<p class="kv-fine">${bi("Below: an older run with a repeated sentence as input, kept for 2 users. Not the official value.", "以下是舊輸入（重複同一句）的另一輪，保留 2 人同時的數字，不作正式值。")}</p>` + chart("Older input: words per second", "舊輸入：每秒輸出", "gufo (no draft)", "llama.cpp", t, "tokens/s") + chart("Older input: time to the first word", "舊輸入：等到第一個字的時間", "gufo (no draft)", "llama.cpp", rs.map(r => [r[0], r[1].first_word_ms / 1000, r[2].first_word_ms / 1000]), "s", true) }; } },
     eagle4: { name: "EAGLE-4", what: ["Draft model EAGLE-4 against no draft, inside SGLang", "SGLang 裡有 EAGLE-4 草稿模型對沒有"], grade: ["Not the llama.cpp baseline (BF16, SGLang)", "非 llama.cpp 基準（BF16、SGLang）"],
       how: [["PRO6000, one card", "Qwen3.8-27B BF16", "NP 1/2 · 4K/8K/16K", "1024 output · 3 runs", "SGLang + EAGLE-4", "12/06"], ["PRO6000, one card", "Qwen3.8-27B BF16", "1 / 8 / 32 at once, short prompts", "256 output · 3 waves", "SGLang + EAGLE-4", "12/06"]],
       res: () => { const t = D.eg3.long_input.map(r => [`NP${r.users} · ${kn(r.input)}`, r.eagle4_tok_s, r.plain_tok_s]), r = D.eg.results, w = [1, 8, 32].map(n => [`${n} at once`, r.find(x => x.arm === "eagle4" && x.concurrency === n).total_tok_s, r.find(x => x.arm === "plain" && x.concurrency === n).total_tok_s]), q = D.eg3.quality;
@@ -68,7 +68,7 @@
         return { say: ["Average change in words per second against Standard, per setting", "每個設定相對 Standard 的平均每秒輸出變化"], html: `<div class="table-wrap"><table class="v2-table en-tab"><thead><tr><th>${bi("Setting", "設定")}</th>${O.map(m => `<th>${esc(m.name)}</th>`).join("")}</tr></thead><tbody>${tr}</tbody></table></div><p class="kv-fine"><a href="#ot" data-eb="full" style="color:var(--gold,#d8c779)">${bi("Every NP × input row is in the Optimize tables", "每個 NP × 輸入的數字在 Optimize 各表")}</a></p>` }; } },
     kyojin: { name: "Kyojin", what: ["Kyojin engine", "Kyojin 引擎"], grade: ["Not tested", "未測"], how: [["—", "—", "—", "waiting for approval to download", "—", "—"]], res: () => ({ say: ["Not tested yet", "還沒測"], html: "" }) }
   };
-  const NEED = { maya: ["eng", "np5"], tensorfold: ["eng", "np5"], gufo: ["gufo"], eagle4: ["eg", "eg3"], sglang: ["sg"], lmcache: ["lm"], optimize: ["opt"], kyojin: [] };
+  const NEED = { maya: ["eng", "np5"], tensorfold: ["eng", "np5"], gufo: ["gufo", "gr"], eagle4: ["eg", "eg3"], sglang: ["sg"], lmcache: ["lm"], optimize: ["opt"], kyojin: [] };
   const HEAD = [["Machine", "機器"], ["Model, quantization", "模型、量化"], ["NP × input", "NP × 輸入"], ["Output, runs, mode", "輸出、次數、模式"], ["Engine version", "引擎版本"], ["Date, runs passed", "日期、成功次數"]];
   let cur = (location.hash.match(/^#ot-engines[-_](\w+)$/) || [])[1];
   if (!B[cur]) cur = "maya";
