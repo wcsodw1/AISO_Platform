@@ -837,5 +837,27 @@
   "速度：30／30 次成功，每個請求輸出 256 tokens；推測解碼與提示快取兩邊都關",
   "品質：兩邊都關閉思考，題目以寫程式為主、每組跑一次",
   "調校：llama.cpp 那邊沒有開對應的小幫手，調後數字不能直接拿來比兩個引擎；只開內建的複製式草稿沒有變快"
- ]
+ ],
+ "verdict": {
+  "a": [
+   "TensorFold vs llama.cpp: does it answer faster on the same card?",
+   "TensorFold 對 llama.cpp：同一張卡會答得更快嗎？"
+  ],
+  "b": [
+   "Qwen3.6 35B · 1 RTX PRO 6000 · 1 and 5 users · 4K / 8K / 16K input · control: llama.cpp Q4_K_M. Model files differ (TensorFold: MLX 4-bit).",
+   "Qwen3.6 35B · 1 張 RTX PRO 6000 · 1 人與 5 人 · 4K / 8K / 16K · 對照組 llama.cpp Q4_K_M。兩邊模型檔不同（TensorFold 用 MLX 4-bit）。"
+  ],
+  "res": [
+   "Much faster; 3 fewer right answers out of 100.",
+   "快很多；100 題少對 3 題。"
+  ],
+  "rec": [
+   "Adopt with conditions: when speed matters more than a few answers. The model file differs.",
+   "有條件採用：速度比少數幾題重要時。注意模型檔不同。"
+  ],
+  "next": [
+   "Repeat the 100 questions to see if the gap is real (Test team).",
+   "重跑 100 題確認差距是否穩定（測試部）。"
+  ]
+ }
 }

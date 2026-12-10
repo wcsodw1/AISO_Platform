@@ -800,5 +800,27 @@
  ],
  "notes": [
   "36／36 次成功；兩邊同一版 llama.cpp，每個請求輸出 1024 tokens"
- ]
+ ],
+ "verdict": {
+  "a": [
+   "ROCm vs Vulkan on our AMD mini PC",
+   "AMD 迷你電腦上 ROCm 對 Vulkan"
+  ],
+  "b": [
+   "Same engine, model files and settings · 12 cases, 3 runs each · control: Vulkan",
+   "同引擎、同模型檔、同設定 · 12 個情境各 3 次 · 對照組 Vulkan"
+  ],
+  "res": [
+   "ROCm wrote 4% to 70% fewer words per second in all 12 cases.",
+   "12 個情境 ROCm 每秒都少寫 4% 到 70%。"
+  ],
+  "rec": [
+   "Do not adopt for now: keep Vulkan.",
+   "暫不採用：維持 Vulkan。"
+  ],
+  "next": [
+   "Decide whether to try a complete ROCm installation (R&D).",
+   "決定要不要試完整版 ROCm（研發部）。"
+  ]
+ }
 }

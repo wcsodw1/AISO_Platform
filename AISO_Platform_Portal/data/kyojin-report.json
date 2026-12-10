@@ -120,5 +120,27 @@
  "links": [],
  "notes": [
   "資料來源：研究清單（rd-list.json）的可行性檢查，2026-12-08；尚無實測數字"
- ]
+ ],
+ "verdict": {
+  "a": [
+   "Kyojin: can a large model fit on one desktop card?",
+   "Kyojin：大模型能放進一張桌機顯卡嗎？"
+  ],
+  "b": [
+   "Not tested yet. Feasibility check only.",
+   "還沒測，只做了可行性確認。"
+  ],
+  "res": [
+   "No speed or quality number yet.",
+   "目前沒有速度或品質數字。"
+  ],
+  "rec": [
+   "Do not adopt for now: not tested.",
+   "暫不採用：尚未測試。"
+  ],
+  "next": [
+   "Needs David's approval to download, then a basic test (Test team).",
+   "等 David 同意下載，再做基本測試（測試部）。"
+  ]
+ }
 }
