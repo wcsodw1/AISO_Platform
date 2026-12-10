@@ -3,20 +3,20 @@
   "intro": [
    [
     "EAGLE-4: a small draft model guesses the next words and the big model checks them.",
-    "EAGLE-4：小的草稿模型先猜字，大模型再驗證。"
+    "EAGLE-4：小型草稿模型先行預測，大模型再行驗證。"
    ],
    [
     "The big model writes one word per step, so one user waits a long time.",
-    "大模型一步只寫一個字，單人要等很久。"
+    "大模型每步僅生成一個詞，單人使用時等待時間長。"
    ],
    [
     "One user is 3.1× faster with the same answer quality; with 32 users it is 43% slower.",
-    "單人快 3.1 倍、品質沒變；32 人時反而慢 43%。"
+    "單人速度提升 3.1 倍、品質維持不變；32 人時下降 43%。"
    ]
   ],
   "a": [
    "EAGLE-4 on vs off: speed and answer quality",
-   "開啟與不開 EAGLE-4：速度與回答品質"
+   "啟用與未啟用 EAGLE-4 之速度與回答品質"
   ],
   "b": [
    "1 RTX PRO 6000 · SGLang BF16 · 1 to 32 users · control: the same model without the draft model",
@@ -24,15 +24,15 @@
   ],
   "res": [
    "One user 3.1× faster, 32 users 43% slower, answer quality unchanged.",
-   "單人快 3.1 倍、32 人慢 43%、品質沒變。"
+   "單人速度提升 3.1 倍、32 人時下降 43%，品質維持不變。"
   ],
   "rec": [
    "Adopt with conditions: only where few people use it at once.",
-   "有條件採用：只用在同時使用人數少的場合。"
+   "有條件採用：限低併發情境。"
   ],
   "next": [
    "Find the number of users where it stops helping, with 8K input (Test team).",
-   "補 8K，找出幾人以上就沒有幫助（測試部）。"
+   "補測 8K，界定效益消失之併發人數（測試部）。"
   ],
   "links": [
    [
@@ -58,7 +58,7 @@
     ],
     [
      "1 user 3.1× faster; 32 users 43% slower",
-     "單人快 3.1 倍；32 人慢 43%"
+     "單人速度提升 3.1 倍；32 人時下降 43%"
     ],
     [
      "stress-test-pro6000-q4km.html#ot-engines-eagle4",
@@ -89,11 +89,11 @@
   "intro": [
    [
     "SGLang: another serving engine that reuses shared text and serves many users at once.",
-    "SGLang：另一個推論引擎，重用共用文字、同時服務很多人。"
+    "SGLang：另一推論引擎，重用共用文字並支援多人併發。"
    ],
    [
     "Many users send requests that start with the same long text, and the server reads it again and again.",
-    "很多人送來開頭相同的長文，伺服器一讀再讀。"
+    "大量請求開頭為相同長文，伺服器重複讀取。"
    ],
    [
     "Reusing text cut the first-word wait by 63–69%, but it is not better than vLLM, which we already use.",
@@ -110,7 +110,7 @@
   ],
   "res": [
    "First word still later than vLLM; total output about the same; 93 vs 94 of 100 right.",
-   "首字仍比 vLLM 晚；總輸出相近；100 題 93 對 94。"
+   "首字延遲仍高於 vLLM；總輸出相近；100 題答對 93，vLLM 94。"
   ],
   "rec": [
    "Do not adopt for now: keep vLLM.",
@@ -175,20 +175,20 @@
   "intro": [
    [
     "LMCache: keeps the computed prompt (KV cache) and loads it again instead of recomputing.",
-    "LMCache：把算過的提示（KV 快取）存起來，下次直接讀回。"
+    "LMCache：保存已計算之提示（KV 快取），下次直接讀回。"
    ],
    [
     "The same documents are read again and again, and the card forgets them when it is full.",
-    "同樣的文件一讀再讀，顯卡記憶體滿了就忘掉。"
+    "相同文件重複讀取；GPU 記憶體滿載時快取即被移除。"
    ],
    [
     "On GPT-OSS-20B the first word arrives 72% sooner and 64% more words per second.",
-    "GPT-OSS-20B 上首字快 72%、每秒多輸出 64%。"
+    "GPT-OSS-20B：首字快 72%、每秒輸出增加 64%。"
    ]
   ],
   "a": [
    "Does a saved cache load back faster than computing again?",
-   "存下的快取讀回來，會比重算快嗎？"
+   "讀回已保存之快取是否快於重新計算？"
   ],
   "b": [
    "1 RTX PRO 6000 · GPT-OSS-20B and Gemma 4 26B · same prompt sent again · control: without LMCache (and vLLM's own reuse)",
@@ -196,11 +196,11 @@
   ],
   "res": [
    "Much faster when documents come back after the card dropped them. A changed document order reuses nothing yet.",
-   "文件被顯卡丟掉後再回來時快很多；文件換順序目前重用不到。"
+   "文件自 GPU 快取移出後再次送入時顯著加速；文件順序變更目前無法重用。"
   ],
   "rec": [
    "Adopt with conditions: when the same documents return after leaving card memory.",
-   "有條件採用：同一批文件被顯卡丟掉後又回來的場景。"
+   "有條件採用：限同批文件自 GPU 快取移出後再次送入之情境。"
   ],
   "next": [
    "Confirm with a customer-like document set how often documents return (R&D).",
@@ -243,11 +243,11 @@
   "intro": [
    [
     "Optimize: the same card and engine, with settings stacked to write more words per second.",
-    "Optimize：同一張卡、同一引擎，疊加設定讓每秒輸出更多字。"
+    "Optimize：同一 GPU 與引擎下，疊加設定以提升輸出吞吐量。"
    ],
    [
     "The big model writes one word per step, so answers come out slowly.",
-    "大模型一步寫一個字，回答出得慢。"
+    "大模型每步僅生成一個詞，回應速度慢。"
    ],
    [
     "On Gemma 4 the best setting (QAT + MTP + bigger batch) writes {best}% more words per second; on Qwen the gain depends on the model.",
@@ -256,7 +256,7 @@
   ],
   "a": [
    "Which settings really make llama.cpp faster?",
-   "哪些設定真的讓 llama.cpp 變快？"
+   "哪些設定能實際提升 llama.cpp 速度？"
   ],
   "b": [
    "1 RTX PRO 6000 · llama.cpp · Q4_K_M · 1 and 5 users · 4K / 8K / 16K input · control: the plain setting",
@@ -293,7 +293,7 @@
     ],
     [
      "Much faster, quality about the same",
-     "快很多、品質相當"
+     "顯著加速、品質相當"
     ],
     [
      "stress-test-pro6000-q4km.html#ot-engines-optimize",

@@ -28,7 +28,7 @@
   {
    "n": 1,
    "en": "Can it run?",
-   "zh": "跑得起來嗎",
+   "zh": "可行性驗證",
    "status": "done",
    "mean_en": "Start SGLang with our model on one card.",
    "mean_zh": "於單一 GPU 以本平台模型啟動 SGLang。",

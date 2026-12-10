@@ -1,4 +1,4 @@
-/* David 2026-12-10: no three-tab switcher. Part 1 to Part 3 are stacked and folded; each header shows a one-line summary.
+/* David 2026-12-10: no three-tab switcher. Part 1 to Part 3 are stacked; Part 1 is open, the others folded with a one-line summary.
    Hover (short delay) opens a part; a click or tap opens or closes it. #part2 in the address opens that part. */
 (function () {
   var bar = document.querySelector(".lr-ptabs"); if (!bar) return;
@@ -21,10 +21,12 @@
     head.addEventListener("click", function () { clearTimeout(timer); toggle(it, !body.classList.contains("pa-open")); });
     head.addEventListener("mouseenter", function () { timer = setTimeout(function () { toggle(it, true); }, 350); });
     head.addEventListener("mouseleave", function () { clearTimeout(timer); });
-    toggle(it, false); items.push(it);
+    toggle(it, i === 0); items.push(it);   /* David 2026-12-10: Part 1 is open by default */
   });
   if (!items.length) return;
   bar.classList.add("pa-hide");
+  /* keep Part 1, 2, 3 in order even when the page's own markup lists a later part first (LiteLLM) */
+  items.reduce(function (prev, it) { if (prev && (prev.body.compareDocumentPosition(it.head) & Node.DOCUMENT_POSITION_PRECEDING)) { prev.body.after(it.head, it.body); } return it; }, null);
   /* the summary line is taken from the part's own content, so no second copy of any number is kept */
   function pick(it) {
     var b = it.body, rows = b.querySelectorAll(".p3-three > li");

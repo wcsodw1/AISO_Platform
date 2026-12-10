@@ -42,7 +42,7 @@
   {
    "n": 1,
    "en": "Can it run?",
-   "zh": "跑得起來嗎",
+   "zh": "可行性驗證",
    "status": "done",
    "mean_en": "Start Dynamo on one of our cards and see that a long text can be reused.",
    "mean_zh": "先於單一 GPU 啟動 Dynamo，確認已讀取的長文件可重複利用。",

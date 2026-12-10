@@ -42,7 +42,7 @@
   {
    "n": 1,
    "en": "Can it run?",
-   "zh": "跑得起來嗎",
+   "zh": "可行性驗證",
    "status": "done",
    "mean_en": "Check which models Colibri accepts before testing.",
    "mean_zh": "測試前先確認 Colibri 支援的模型清單。",

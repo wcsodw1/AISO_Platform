@@ -120,7 +120,7 @@
    "parts": [
     {
      "en": "Can it run?",
-     "zh": "跑得起來嗎",
+     "zh": "可行性驗證",
      "state": "done",
      "why": "一張 PRO6000 跑得起 Gemma 4 26B BF16（開發版映像）",
      "session": "TPI-Benchmark"
@@ -162,7 +162,7 @@
    "owner": "David",
    "status": "done",
    "href": "eagle4-report.html",
-   "desc": "草稿模型加速：單人快 3 倍；草稿改短後 5 人 16K 再 +29%，100 題品質沒下降（94 比不用草稿 91）；32 人時反而慢",
+   "desc": "草稿模型加速：單人快 3 倍；草稿改短後 5 人 16K 再 +29%，100 題品質沒下降（94 比不用草稿 91）；32 人時效能下降",
    "added": "2026-11-13",
    "done": "2026-12-08",
    "days": 6,
@@ -337,7 +337,7 @@
    ],
    "now": {
     "kind": "idle",
-    "zh": "四階段完成：建議開啟 MTP 小幫手",
+    "zh": "四階段完成：建議啟用 MTP 模組",
     "as_of": "2026-12-08 22:36",
     "en": "All four stages done: enabling the MTP module is recommended"
    },
@@ -725,7 +725,7 @@
     },
     {
      "en": "Does cache and routing help?",
-     "zh": "快取與路由有沒有幫助",
+     "zh": "快取與路由效益",
      "state": "done",
      "why": "12/05 兩張卡測完（Gemma 4 26B BF16、vLLM）：一次一個請求時，看快取分派讓首字平均快 32%（116→78 ms）；四個同時看不出差異。不可與 llama.cpp 基準比",
      "session": "TPI-Benchmark"
