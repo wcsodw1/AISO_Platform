@@ -1,0 +1,525 @@
+{
+ "date": "2026-12-10",
+ "machine": "1 x RTX PRO 6000",
+ "engine": "llama.cpp b11561",
+ "settings": "Q4_K_M, KV f16, kv-unified, batch 1024, ubatch 512, 3 waves (1a: 1)",
+ "reserve_tokens": {
+  "4k": 5120,
+  "8k": 9216,
+  "64k": 69632
+ },
+ "targets": {
+  "tok_s_per_request": 20,
+  "first_word_p95_s": {
+   "4k": 3,
+   "8k": 3,
+   "64k": 15
+  }
+ },
+ "models": [
+  {
+   "key": "gemma26",
+   "name": "Gemma 4 26B",
+   "gguf": "google_gemma-4-26B-A4B-it-Q4_K_M.gguf",
+   "sha256": "a07f72221e8e3f77455ab0d7f7652d01a9f63c262b954aa6932a53275a0e895a",
+   "rows": [
+    {
+     "step": "1a",
+     "slots": 8,
+     "pool": 163840,
+     "mix": {
+      "64k": 1
+     },
+     "reserved": 69632,
+     "waves": 1,
+     "ok": 1,
+     "requests": 1,
+     "gpu_mib": 22157,
+     "kinds": {
+      "64k": {
+       "tok_s_min": 131.91,
+       "tok_s_med": 131.91,
+       "ttft_p95": 8.29
+      }
+     },
+     "speed_pass": true,
+     "ttft_pass": true
+    },
+    {
+     "step": "1b-np8",
+     "slots": 8,
+     "pool": 163840,
+     "mix": {
+      "8k": 6,
+      "4k": 1,
+      "64k": 1
+     },
+     "reserved": 130048,
+     "waves": 3,
+     "ok": 24,
+     "requests": 24,
+     "gpu_mib": 22161,
+     "kinds": {
+      "8k": {
+       "tok_s_min": 24.92,
+       "tok_s_med": 29.5,
+       "ttft_p95": 27.75
+      },
+      "4k": {
+       "tok_s_min": 25.92,
+       "tok_s_med": 26.64,
+       "ttft_p95": 10.71
+      },
+      "64k": {
+       "tok_s_min": 88.93,
+       "tok_s_med": 89.32,
+       "ttft_p95": 25.96
+      }
+     },
+     "speed_pass": true,
+     "ttft_pass": false
+    },
+    {
+     "step": "1c-short-np10",
+     "slots": 10,
+     "pool": 131072,
+     "mix": {
+      "8k": 9,
+      "4k": 1
+     },
+     "reserved": 88064,
+     "waves": 3,
+     "ok": 30,
+     "requests": 30,
+     "gpu_mib": 21897,
+     "kinds": {
+      "8k": {
+       "tok_s_min": 29.15,
+       "tok_s_med": 34.69,
+       "ttft_p95": 15.41
+      },
+      "4k": {
+       "tok_s_min": 28.67,
+       "tok_s_med": 28.84,
+       "ttft_p95": 11.34
+      }
+     },
+     "speed_pass": true,
+     "ttft_pass": false
+    },
+    {
+     "step": "1d-long-x1",
+     "slots": 2,
+     "pool": 163840,
+     "mix": {
+      "64k": 1
+     },
+     "reserved": 69632,
+     "waves": 3,
+     "ok": 3,
+     "requests": 3,
+     "gpu_mib": 20955,
+     "kinds": {
+      "64k": {
+       "tok_s_min": 130.46,
+       "tok_s_med": 131.02,
+       "ttft_p95": 14.27
+      }
+     },
+     "speed_pass": true,
+     "ttft_pass": true
+    },
+    {
+     "step": "1d-long-x2",
+     "slots": 2,
+     "pool": 163840,
+     "mix": {
+      "64k": 2
+     },
+     "reserved": 139264,
+     "waves": 3,
+     "ok": 6,
+     "requests": 6,
+     "gpu_mib": 20955,
+     "kinds": {
+      "64k": {
+       "tok_s_min": 84.49,
+       "tok_s_med": 112.72,
+       "ttft_p95": 28.74
+      }
+     },
+     "speed_pass": true,
+     "ttft_pass": false
+    }
+   ]
+  },
+  {
+   "key": "qwen36",
+   "name": "Qwen3.6 35B",
+   "gguf": "Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+   "sha256": "ac0e2c1189e055faa36eff361580e79c5bd6f8e76bffb4ce547f167d53e31a61",
+   "rows": [
+    {
+     "step": "1a",
+     "slots": 8,
+     "pool": 163840,
+     "mix": {
+      "64k": 1
+     },
+     "reserved": 69632,
+     "waves": 1,
+     "ok": 1,
+     "requests": 1,
+     "gpu_mib": 25269,
+     "kinds": {
+      "64k": {
+       "tok_s_min": 159.26,
+       "tok_s_med": 159.26,
+       "ttft_p95": 9.06
+      }
+     },
+     "speed_pass": true,
+     "ttft_pass": true
+    },
+    {
+     "step": "1b-np8",
+     "slots": 8,
+     "pool": 163840,
+     "mix": {
+      "8k": 6,
+      "4k": 1,
+      "64k": 1
+     },
+     "reserved": 130048,
+     "waves": 3,
+     "ok": 24,
+     "requests": 24,
+     "gpu_mib": 25277,
+     "kinds": {
+      "8k": {
+       "tok_s_min": 25.77,
+       "tok_s_med": 29.86,
+       "ttft_p95": 26.71
+      },
+      "4k": {
+       "tok_s_min": 24.68,
+       "tok_s_med": 24.77,
+       "ttft_p95": 9.79
+      },
+      "64k": {
+       "tok_s_min": 99.78,
+       "tok_s_med": 100.0,
+       "ttft_p95": 25.13
+      }
+     },
+     "speed_pass": true,
+     "ttft_pass": false
+    },
+    {
+     "step": "1c-short-np14",
+     "slots": 14,
+     "pool": 163840,
+     "mix": {
+      "8k": 13,
+      "4k": 1
+     },
+     "reserved": 124928,
+     "waves": 3,
+     "ok": 42,
+     "requests": 42,
+     "gpu_mib": 25665,
+     "kinds": {
+      "8k": {
+       "tok_s_min": 20.56,
+       "tok_s_med": 26.08,
+       "ttft_p95": 26.46
+      },
+      "4k": {
+       "tok_s_min": 19.92,
+       "tok_s_med": 19.94,
+       "ttft_p95": 18.77
+      }
+     },
+     "speed_pass": false,
+     "ttft_pass": false
+    },
+    {
+     "step": "1c-short-np10",
+     "slots": 10,
+     "pool": 163840,
+     "mix": {
+      "8k": 9,
+      "4k": 1
+     },
+     "reserved": 88064,
+     "waves": 3,
+     "ok": 30,
+     "requests": 30,
+     "gpu_mib": 25411,
+     "kinds": {
+      "8k": {
+       "tok_s_min": 28.26,
+       "tok_s_med": 34.04,
+       "ttft_p95": 15.94
+      },
+      "4k": {
+       "tok_s_min": 27.16,
+       "tok_s_med": 27.3,
+       "ttft_p95": 10.52
+      }
+     },
+     "speed_pass": true,
+     "ttft_pass": false
+    },
+    {
+     "step": "1d-long-x1",
+     "slots": 2,
+     "pool": 163840,
+     "mix": {
+      "64k": 1
+     },
+     "reserved": 69632,
+     "waves": 3,
+     "ok": 3,
+     "requests": 3,
+     "gpu_mib": 24897,
+     "kinds": {
+      "64k": {
+       "tok_s_min": 127.52,
+       "tok_s_med": 128.18,
+       "ttft_p95": 12.73
+      }
+     },
+     "speed_pass": true,
+     "ttft_pass": true
+    },
+    {
+     "step": "1d-long-x2",
+     "slots": 2,
+     "pool": 163840,
+     "mix": {
+      "64k": 2
+     },
+     "reserved": 139264,
+     "waves": 3,
+     "ok": 6,
+     "requests": 6,
+     "gpu_mib": 24897,
+     "kinds": {
+      "64k": {
+       "tok_s_min": 78.71,
+       "tok_s_med": 102.96,
+       "ttft_p95": 26.01
+      }
+     },
+     "speed_pass": true,
+     "ttft_pass": false
+    }
+   ]
+  },
+  {
+   "key": "qwen38",
+   "name": "Qwen3.8 27B",
+   "gguf": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+   "sha256": "1bce504dfecd84153666928a41d8a66706f0158d3a317bc5196b72819d7dc529",
+   "rows": [
+    {
+     "step": "1a",
+     "slots": 8,
+     "pool": 163840,
+     "mix": {
+      "64k": 1
+     },
+     "reserved": 69632,
+     "waves": 1,
+     "ok": 1,
+     "requests": 1,
+     "gpu_mib": 27185,
+     "kinds": {
+      "64k": {
+       "tok_s_min": 54.7,
+       "tok_s_med": 54.7,
+       "ttft_p95": 20.49
+      }
+     },
+     "speed_pass": true,
+     "ttft_pass": false
+    },
+    {
+     "step": "1b-np8",
+     "slots": 8,
+     "pool": 163840,
+     "mix": {
+      "8k": 6,
+      "4k": 1,
+      "64k": 1
+     },
+     "reserved": 130048,
+     "waves": 3,
+     "ok": 24,
+     "requests": 24,
+     "gpu_mib": 27195,
+     "kinds": {
+      "8k": {
+       "tok_s_min": 10.09,
+       "tok_s_med": 11.98,
+       "ttft_p95": 78.03
+      },
+      "4k": {
+       "tok_s_min": 9.59,
+       "tok_s_med": 9.62,
+       "ttft_p95": 21.36
+      },
+      "64k": {
+       "tok_s_min": 39.04,
+       "tok_s_med": 39.13,
+       "ttft_p95": 73.6
+      }
+     },
+     "speed_pass": false,
+     "ttft_pass": false
+    },
+    {
+     "step": "1b-np6",
+     "slots": 6,
+     "pool": 163840,
+     "mix": {
+      "8k": 4,
+      "4k": 1,
+      "64k": 1
+     },
+     "reserved": 111616,
+     "waves": 3,
+     "ok": 18,
+     "requests": 18,
+     "gpu_mib": 26899,
+     "kinds": {
+      "8k": {
+       "tok_s_min": 13.64,
+       "tok_s_med": 15.7,
+       "ttft_p95": 23.35
+      },
+      "4k": {
+       "tok_s_min": 12.82,
+       "tok_s_med": 12.85,
+       "ttft_p95": 7.08
+      },
+      "64k": {
+       "tok_s_min": 43.88,
+       "tok_s_med": 43.9,
+       "ttft_p95": 52.94
+      }
+     },
+     "speed_pass": false,
+     "ttft_pass": false
+    },
+    {
+     "step": "1b-np4",
+     "slots": 4,
+     "pool": 163840,
+     "mix": {
+      "8k": 2,
+      "4k": 1,
+      "64k": 1
+     },
+     "reserved": 93184,
+     "waves": 3,
+     "ok": 12,
+     "requests": 12,
+     "gpu_mib": 26597,
+     "kinds": {
+      "8k": {
+       "tok_s_min": 18.02,
+       "tok_s_med": 18.93,
+       "ttft_p95": 12.33
+      },
+      "4k": {
+       "tok_s_min": 16.64,
+       "tok_s_med": 16.66,
+       "ttft_p95": 6.87
+      },
+      "64k": {
+       "tok_s_min": 47.27,
+       "tok_s_med": 47.61,
+       "ttft_p95": 39.05
+      }
+     },
+     "speed_pass": false,
+     "ttft_pass": false
+    },
+    {
+     "step": "1c-short-np5",
+     "slots": 5,
+     "pool": 65536,
+     "mix": {
+      "8k": 4,
+      "4k": 1
+     },
+     "reserved": 41984,
+     "waves": 3,
+     "ok": 15,
+     "requests": 15,
+     "gpu_mib": 20509,
+     "kinds": {
+      "8k": {
+       "tok_s_min": 26.42,
+       "tok_s_med": 30.39,
+       "ttft_p95": 13.78
+      },
+      "4k": {
+       "tok_s_min": 24.59,
+       "tok_s_med": 24.63,
+       "ttft_p95": 9.66
+      }
+     },
+     "speed_pass": true,
+     "ttft_pass": false
+    },
+    {
+     "step": "1d-long-x1",
+     "slots": 2,
+     "pool": 163840,
+     "mix": {
+      "64k": 1
+     },
+     "reserved": 69632,
+     "waves": 3,
+     "ok": 3,
+     "requests": 3,
+     "gpu_mib": 26295,
+     "kinds": {
+      "64k": {
+       "tok_s_min": 47.17,
+       "tok_s_med": 47.57,
+       "ttft_p95": 40.85
+      }
+     },
+     "speed_pass": true,
+     "ttft_pass": false
+    },
+    {
+     "step": "1d-long-x2",
+     "slots": 2,
+     "pool": 163840,
+     "mix": {
+      "64k": 2
+     },
+     "reserved": 139264,
+     "waves": 3,
+     "ok": 6,
+     "requests": 6,
+     "gpu_mib": 26297,
+     "kinds": {
+      "64k": {
+       "tok_s_min": 31.7,
+       "tok_s_med": 42.58,
+       "ttft_p95": 75.95
+      }
+     },
+     "speed_pass": true,
+     "ttft_pass": false
+    }
+   ]
+  }
+ ]
+}
