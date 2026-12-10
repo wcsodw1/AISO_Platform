@@ -803,6 +803,7 @@
   var VIS_GPU_NP = {
     h100: { np: [13, 16, 20], en: "H100 baseline NP 16 = PRO6000 NP 13 × 1.23 (quote assumption).", zh: "H100 基準 NP 16＝PRO6000 NP 13 × 1.23（報價假設）。" },
     h200: { np: [16, 20, 24], en: "H200 about 1.23× H100 (public same-model short-input test).", zh: "H200 約為 H100 的 1.23 倍（公開同模型短輸入測試）。" },
+    b200: { np: [20, 24, 30], en: "B200 taken as B300 (same bandwidth class).", zh: "B200 比照 B300（頻寬同級）。" },
     b300: { np: [20, 24, 30], en: "B300 about 1.45× H100 (B200 used as the reference).", zh: "B300 約為 H100 的 1.45 倍（以 B200 為參考）。" }
   };
   /* GPUs and servers for ONE machine type: every model on its own GPUs (copies = its requests ÷ NP per GPU, memory checked), cards pooled over servers */
@@ -960,6 +961,10 @@
       specLink: NV_RA, img: "assets/products/dgx-h200-system-cutout.png",
       imgSrc: "START CDC DGX H200 product gallery", imgSrcZh: "START CDC 產品圖", imgLink: "https://startcdc.com/produkt/dgx-h200",
       pros: ["141 GB per GPU: more room for long inputs and larger models", "單卡 141 GB，長輸入與較大模型空間較多"], cons: ["No public price found; not tested here", "查無公開售價；本平台未實測"] },
+    /* David 2026-12-10: 4,000 people starts at B200 */
+    { id: "b200", pro2: ["Same bandwidth class as B300", "頻寬與 B300 同級"], con2: ["Less memory than B300", "單卡記憶體少於 B300"], en: "NVIDIA B200 (8-GPU)", zh: "NVIDIA B200 八卡", vram: 180, spec: "180 GB HBM3e per GPU · about 8 TB/s (system total 64 TB/s ÷ 8)", specZh: "單卡 180 GB HBM3e · 約 8 TB/s（整機 64 TB/s ÷ 8）",
+      specLink: "https://www.nvidia.com/en-us/data-center/dgx-b200/", imgSrc: "", imgSrcZh: "",
+      pros: ["Bandwidth class of B300", "頻寬與 B300 同級"], cons: ["Not tested here", "本平台未實測"] },
     { id: "b300", pro2: ["Most memory and bandwidth", "記憶體與頻寬最大"], con2: ["Highest price class", "價格最高等級"], en: "NVIDIA B300 (8-GPU HGX)", zh: "NVIDIA B300 八卡", vram: 288, spec: "288 GB HBM3e per GPU · up to 8 TB/s · 5th-gen NVLink 1,800 GB/s", specZh: "單卡 288 GB HBM3e · 最高 8 TB/s · 第五代 NVLink 1,800 GB/s",
       specLink: NV_RA, img: "assets/products/dgx-b300-cutout.png", imgScale: 1.28,
       imgSrc: "NVIDIA DGX B300 product page", imgSrcZh: "NVIDIA 官方產品頁", imgLink: "https://www.nvidia.com/en-us/data-center/dgx-b300/",
@@ -977,10 +982,12 @@
   /* David 2026-12-09 「每卡用哪個 model、測試出來的速度」: servers come from the MEASURED single-GPU ladder (PRO6000, llama.cpp Q4_K_M, 12/08),
      per model: NP one GPU holds at >= 20 tok/s per request at the input length -> GPUs per model = its requests / that NP -> servers = GPUs / 8.
      Other machines: the same measured NP x an assumed speed ratio vs PRO6000 (estimate, not measured). */
-  var VMC = { pro: "#d9cb8f", h100: "#4fd1b0", h200: "#8ab4ff", b300: "#e59ac0" };   /* David 2026-12-09: one colour per machine */
+  var VMC = { pro: "#d9cb8f", h100: "#4fd1b0", h200: "#8ab4ff", b300: "#e59ac0", b200: "#f2a65a" };   /* David 2026-12-09: one colour per machine */
   var LADDER = null, LKEY = { "gemma4-26b": "gemma26", "qwen36-35b": "qwen36", "qwen38-27b": "qwen38" };
   /* David 2026-12-10: PRO6000 = 1.00x, every other GPU compared to it directly, per model. Trial values from public comparisons and extrapolation, NOT measured (B300 Qwen3.8 uses B200 as reference). */
-  var LRATIO = { h100: { "gemma4-26b": 1.40, "qwen36-35b": 1.19, "qwen38-27b": 1.74 }, h200: { "gemma4-26b": 1.57, "qwen36-35b": 1.26, "qwen38-27b": 2.14 }, b300: { "gemma4-26b": 1.77, "qwen36-35b": 1.33, "qwen38-27b": 2.53 } };
+  var LRATIO = { h100: { "gemma4-26b": 1.40, "qwen36-35b": 1.19, "qwen38-27b": 1.74 }, h200: { "gemma4-26b": 1.57, "qwen36-35b": 1.26, "qwen38-27b": 2.14 }, b300: { "gemma4-26b": 1.77, "qwen36-35b": 1.33, "qwen38-27b": 2.53 },
+    /* B200 = same per-GPU bandwidth class as B300 (about 8 TB/s), so the same ratios; Qwen3.8's reference was B200 to begin with. Extrapolation, not measured. */
+    b200: { "gemma4-26b": 1.77, "qwen36-35b": 1.33, "qwen38-27b": 2.53 } };
   try { fetch("data/benchmark-pro6000/customize-ladder-20261208.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) { LADDER = j; render(); } }).catch(function () {}); } catch (e) {}
   function ladderNP(modelId, inputK) {
     var key = LKEY[modelId]; if (!LADDER || !key) return null;
@@ -1039,8 +1046,8 @@
         howZh: s2 + " × 8 × " + m.vram + " GB ÷ " + Math.round(res.budget).toLocaleString("en-US") + " GB × " + people.toLocaleString("en-US") + " 人（僅記憶體，未實測）" };
     });
     /* recommendation rule, chosen by David 2026-12-07 (option a, fewest servers): PRO6000 while it needs <= VIS_UP_FROM servers; above that, the option with the fewest servers */
-    var pro = rows[0], pick = pro.servers <= VIS_UP_FROM ? pro : rows.slice(1).reduce(function (a, b) { return b.servers < a.servers ? b : a; });
-    rows.forEach(function (r) { r.pick = false; r.skip = people >= 4000 && (r.m.id === "pro" || r.m.id === "h100"); r.level = visLevel(r.servers);
+    var offered = rows.filter(function (r) { return vmIds(people).indexOf(r.m.id) >= 0; }), pro = offered[0], pick = pro.servers <= VIS_UP_FROM ? pro : offered.reduce(function (a, b) { return b.servers < a.servers ? b : a; });
+    rows.forEach(function (r) { r.pick = false; r.skip = vmIds(people).indexOf(r.m.id) < 0; r.level = visLevel(r.servers);
       /* David 2026-12-09: no "Recommended"; show a range, conservative (NP cLo per GPU) to tight (NP cHi per GPU), per server and servers needed */
       var hi = r.exHi || r.users / r.servers, lo = r.exLo || hi * PLAN.cLo / PLAN.cHi;
       /* David 2026-12-09 「數字請用區間整數 ex: 100-150，range 正負值最多 100 人可取平均」: shown range in steps of 50; wider than ±100 -> midpoint ±100.
@@ -1056,7 +1063,7 @@
       var L = ladderRow(r, res, people); if (!L) return;
       var keep = VIS_AT_ONCE; VIS_AT_ONCE = VIS_NORMAL; var LN = ladderRow(r, res, people); VIS_AT_ONCE = keep; r.svNormal = LN ? LN.servers : null;
       r.memCap = false; r.basis = r.m.id === "pro" ? "speed" : "trial"; r.servers = r.svLo = r.svHi = L.servers; r.perLo = r.perHi = Math.max(50, Math.round(L.users / 50) * 50); r.npSrv = Math.round(r.perHi * VIS_AT_ONCE / 100);   /* David 2026-12-09: whole number ending in 0, steps of 50 (206 -> 200, 144 -> 150) */ r.level = visLevel(L.servers);
-      r.Lparts = L.parts; r.Lcards = L.cards;
+      r.Lparts = L.parts; r.Lcards = L.cards; r.gpus = L.cards;
       /* David 2026-12-09 「60-80」: at-once per server = design load (users × 30%) up to what one server holds = 8 GPUs × the Gemma 4 26B NP per card (speed still fine) */
       var gp0 = L.parts.filter(function (p) { return /Gemma/.test(p.name); })[0] || L.parts[0]; r.npCap = GPU_PER * gp0.np;
       r.cardsEn = L.parts.map(function (p) { return p.name + " " + p.cards + " × NP " + p.np; }).join(" · ");
@@ -1072,20 +1079,23 @@
       r.howEn = detail + " → " + L.cards + " GPUs ÷ " + GPU_PER + " = " + L.servers + " servers";
       r.howZh = L.parts.map(function (p) { return p.name + "：" + p.cards + " 張 × 每卡 NP " + p.np + "（" + (p.low ? "NP " + p.at + " 已低於 20 tok/s（" + p.tps.toFixed(1) + "），改以總吞吐 ÷ 20" : "NP " + p.at + " 時每請求 " + p.tps.toFixed(1) + " tok/s") + "，" + (p.input / 1024) + "K，PRO6000 實測）"; }).join("；") + " → " + L.cards + " 張 ÷ " + GPU_PER + " = " + L.servers + " 台";
     });
-    var chosen = vmSelected(), kept = rows.filter(function (r) { return chosen.indexOf(r.m.id) >= 0; });
+    var chosen = vmSelected(people), kept = rows.filter(function (r) { return chosen.indexOf(r.m.id) >= 0; });
     return keepAll || !kept.length ? rows : kept;
   }
   /* David 2026-12-09 「最多正負1」: shown server range is at most +-1; a wider normal-to-peak span shows its midpoint +-1 (true values stay on the line below) */
   /* David 2026-12-09 「這邊應該是選擇題 有以下的機器」: the machines are a choice, not one fixed recommendation; section 2 lets the customer pick which to compare */
-  var VMSEL = "aiso.visMachines", VM_IDS = ["pro", "h100", "h200", "b300"], VM_SHORT = { pro: "PRO6000", h100: "H100", h200: "H200", b300: "B300" };
-  function vmSelected() { var s = (read(VMSEL) || "").split(",").filter(function (x) { return VM_IDS.indexOf(x) >= 0; }); return s.length ? s : VM_IDS.slice(); }
-  function vmPicker() {
-    var sel = vmSelected();
-    return '<div class="cz-vmsel"><p class="cz-vmsl">Machines to compare<small class="zhs">要比較的機器</small></p><div class="cz-vmchips">' + VM_IDS.map(function (id) { var on = sel.indexOf(id) >= 0; return '<button type="button" data-vm="' + id + '" aria-pressed="' + on + '" style="' + (on ? "border-color:" + VMC[id] + ";color:" + VMC[id] : "") + '">' + (on ? "✓ " : "") + VM_SHORT[id] + "</button>"; }).join("") + '</div><p class="cz-fine">Pick one or more; section 3 and the summary show only these.<small class="zhs">可複選；第 3 節與摘要只顯示選到的機器。</small></p></div>';
+  var VMSEL = "aiso.visMachines", VM_IDS = ["pro", "h100", "h200", "b300"], VM_BIG = ["b200", "b300"], VM_SHORT = { pro: "PRO6000", h100: "H100", h200: "H200", b200: "B200", b300: "B300" };
+  /* David 2026-12-10 「4000人要用大機器至少b200起跳」: the offered machines depend on the number of people; each group keeps its own selection */
+  function vmIds(people) { return people >= 4000 ? VM_BIG : VM_IDS; }
+  function vmKey(people) { return people >= 4000 ? VMSEL + "Big" : VMSEL; }
+  function vmSelected(people) { var ids = vmIds(people), s = (read(vmKey(people)) || "").split(",").filter(function (x) { return ids.indexOf(x) >= 0; }); return s.length ? s : ids.slice(); }
+  function vmPicker(people) {
+    var sel = vmSelected(people);
+    return '<div class="cz-vmsel"><p class="cz-vmsl">Machines to compare<small class="zhs">要比較的機器</small></p><div class="cz-vmchips">' + vmIds(people).map(function (id) { var on = sel.indexOf(id) >= 0; return '<button type="button" data-people="' + people + '" data-vm="' + id + '" aria-pressed="' + on + '" style="' + (on ? "border-color:" + VMC[id] + ";color:" + VMC[id] : "") + '">' + (on ? "✓ " : "") + VM_SHORT[id] + "</button>"; }).join("") + '</div><p class="cz-fine">Pick one or more; section 3 and the summary show only these.<small class="zhs">可複選；第 3 節與摘要只顯示選到的機器。</small></p></div>';
   }
   /* David 2026-12-09: keep the original Servers design (big number, GPUs ÷ 8 line, hardware line) but for each machine the customer picked */
   function vmServers(res, people) {
-    var chosen = vmSelected(), rows = visMachineRows(res, people, true).filter(function (r) { return chosen.indexOf(r.m.id) >= 0 && !r.skip; });
+    var chosen = vmSelected(people), rows = visMachineRows(res, people, true).filter(function (r) { return chosen.indexOf(r.m.id) >= 0 && !r.skip; });
     if (!rows.length) return "";
     return '<div class="cz-vkpi cz-vkpi3 cz-vmsv">' + rows.map(function (r) {
       var peak = r.svHi, norm = r.svNormal && r.svNormal < peak ? r.svNormal : 0;
@@ -1112,7 +1122,7 @@
     /* David 2026-12-07 「太隆長」: each card keeps only what decides - name, servers · GPUs, users, one pro, one con, Recommended.
        Spec + source, basis, level and image source sit behind the ○ (hover / tap). Price and benchmark status are the same for
        all four, so they are said once next to the section 3 title. */
-    var SHORT = { pro: "PRO6000", h100: "H100", h200: "H200", b300: "B300" };
+    var SHORT = { pro: "PRO6000", h100: "H100", h200: "H200", b200: "B200", b300: "B300" };
     var cards = rows.map(function (r) {
       var m = r.m, more = '<span class="cz-dot k cz-vmd" tabindex="0" role="button" aria-label="Details 詳細：' + m.en + '"><i>' +
         '<b>' + m.en + '</b><small class="zhs">' + m.zh + "</small>" +
@@ -1123,8 +1133,8 @@
         "Users: " + r.howEn + '<small class="zhs">人數算法：' + r.howZh + "</small>" +
         "Pro: " + m.pro2[0] + '<small class="zhs">優點：' + m.pro2[1] + "</small>" +
         "Con: " + m.con2[0] + '<small class="zhs">缺點：' + m.con2[1] + "</small>" +
-        "Image: " + (m.imgLink ? '<a href="' + m.imgLink + '">' + m.imgSrc + "</a>" : m.imgSrc) + '<small class="zhs">圖片來源：' + m.imgSrcZh + "</small></i></span>";
-      return '<article class="cz-vsol cz-vmach' + (r.pick ? " pick" : "") + '"><header><b style="color:' + VMC[m.id] + '">' + SHORT[m.id] + vcite([{ pro: 11, h100: 12, h200: 13, b300: 13 }[m.id]]) + more + "</b>" +
+        (m.imgSrc ? "Image: " + (m.imgLink ? '<a href="' + m.imgLink + '">' + m.imgSrc + "</a>" : m.imgSrc) + '<small class="zhs">圖片來源：' + m.imgSrcZh + "</small>" : "") + "</i></span>";
+      return '<article class="cz-vsol cz-vmach' + (r.pick ? " pick" : "") + '"><header><b style="color:' + VMC[m.id] + '">' + SHORT[m.id] + vcite([{ pro: 11, h100: 12, h200: 13, b200: 13, b300: 13 }[m.id]]) + more + "</b>" +
         "</header>" + "" +
         '<figure class="cz-vmimg"><img src="' + m.img + '" alt="' + m.en + '" loading="lazy"' + (m.imgScale ? ' style="transform:scale(' + m.imgScale + ')"' : "") + "></figure>" +
         '<p class="cz-vbig cz-vsv"><b>' + svRange(r) + '</b> ' + (r.svHi > 1 ? "servers" : "server") + '<small class="zhs">' + svRange(r) + " 台</small></p>" +
@@ -1143,7 +1153,7 @@
         "<tr><td><b>Total GPUs</b><small class=\"zhs\">GPU 總數</small></td>" + lr.map(function (r) { return "<td>" + r.Lcards + " GPUs<small class=\"zhs\">" + r.Lcards + " 張</small></td>"; }).join("") + "</tr>" +
         "<tr><td><b>Servers</b><small class=\"zhs\">需要台數</small></td>" + lr.map(function (r) { return "<td>Peak " + r.servers + (r.svNormal ? " · normal " + r.svNormal : "") + "<small class=\"zhs\">巔峰 " + r.servers + " 台" + (r.svNormal ? "・一般 " + r.svNormal + " 台" : "") + "</small></td>"; }).join("") + "</tr>" +
         "</tbody></table>" +
-        '<p class="cz-fine">GPUs per model = ⌈requests ÷ at once per GPU⌉; at once per GPU = most requests one GPU holds at ≥ ' + TPS + ' tok/s each (PRO6000 test, weighted by the input mix); servers = GPUs ÷ ' + GPU_PER + ', rounded up. PRO6000: measured single-GPU slot benchmark (llama.cpp, Q4_K_M, 2026-12-08), interpolated at ' + TPS + ' tok/s; 64K input uses the 16K result (longest tested). H100 / H200 / B300: trial estimate, not measured (PRO6000 value × per-model ratio).<small class="zhs">每模型卡數＝⌈請求 ÷ 每卡同時請求⌉；每卡同時請求＝一張卡在每請求仍 ≥ ' + TPS + ' tok/s 下可承接的請求數（PRO6000 實測，依輸入比例加權）；台數＝GPU ÷ ' + GPU_PER + '，進位。PRO6000：單卡 slot 實測（llama.cpp、Q4_K_M、2026-12-08），於 ' + TPS + ' tok/s 處內插；64K 輸入沿用 16K 結果（最長測試長度）。H100／H200／B300：試算、未實測（PRO6000 數值 × 各模型倍率）。</small></p>';
+        '<p class="cz-fine">GPUs per model = ⌈requests ÷ at once per GPU⌉; at once per GPU = most requests one GPU holds at ≥ ' + TPS + ' tok/s each (PRO6000 test, weighted by the input mix); servers = GPUs ÷ ' + GPU_PER + ', rounded up. PRO6000: measured single-GPU slot benchmark (llama.cpp, Q4_K_M, 2026-12-08), interpolated at ' + TPS + ' tok/s; 64K input uses the 16K result (longest tested). ' + (people >= 4000 ? "B200 / B300: trial estimate, not measured; PRO6000 = 1.00× is only the baseline of the ratio. B200 takes the B300 ratios (same bandwidth class, about 8 TB/s per GPU)." : "H100 / H200 / B300: trial estimate, not measured (PRO6000 value × per-model ratio).") + '<small class="zhs">每模型卡數＝⌈請求 ÷ 每卡同時請求⌉；每卡同時請求＝一張卡在每請求仍 ≥ ' + TPS + ' tok/s 下可承接的請求數（PRO6000 實測，依輸入比例加權）；台數＝GPU ÷ ' + GPU_PER + '，進位。PRO6000：單卡 slot 實測（llama.cpp、Q4_K_M、2026-12-08），於 ' + TPS + ' tok/s 處內插；64K 輸入沿用 16K 結果（最長測試長度）。' + (people >= 4000 ? "B200／B300：試算、未實測；PRO6000＝1.00× 僅作倍率基準。B200 沿用 B300 倍率（單卡頻寬同級，約 8 TB/s）。" : "H100／H200／B300：試算、未實測（PRO6000 數值 × 各模型倍率）。") + '</small></p>';
     }
     return '<div class="cz-vsols cz-vsols4">' + cards + "</div>" + tb +
       /* David 2026-12-07 「一樣 精簡」: three short lines; the rest behind the ○ */
@@ -1157,8 +1167,8 @@
   }
   /* David 2026-12-08 「點擊後下面應該是不同的計算同一個邏輯」: the Summary shows only the selected phase (same layout, other numbers) */
   function visSumHw(rs, phase) {
-    var fmt = function (x) { return x.toLocaleString("en-US"); }, SHORT = { pro: "PRO6000", h100: "H100", h200: "H200", b300: "B300" };
-    var all = rs.map(function (r) { return visMachineRows(r, phase.people, true); }), chosen = vmSelected();
+    var fmt = function (x) { return x.toLocaleString("en-US"); }, SHORT = { pro: "PRO6000", h100: "H100", h200: "H200", b200: "B200", b300: "B300" };
+    var all = rs.map(function (r) { return visMachineRows(r, phase.people, true); }), chosen = vmSelected(phase.people);
     var cell = function (r) { return r && !r.skip ? '<span class="cz-vlc' + (r.pick ? " pick" : "") + '" title="' + r.howEn + " / " + r.howZh + '">' + (r.svLo === r.svHi ? r.svLo : r.svLo + "–" + r.svHi) + "台 · 每台 " + (r.memCap ? "≤ " + fmt(r.perHi) + " 人（記憶體上限）" : (r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " 人") + (r.npSrv ? " · 同時 " + npRange(r) + " 請求" : "") + "</span>" : "—"; };
     var rows = VIS_MACHINES.map(function (m, i) {
       if (chosen.indexOf(m.id) < 0 || all.every(function (list) { return !list[i] || list[i].skip; })) return "";
@@ -1391,7 +1401,7 @@
       '<div class="cz-vkpi cz-vkpi3"><p><span>Concurrent Requests<small class="zhs">同時請求數</small></span><b>' + np.toLocaleString("en-US") + vdot("e", "From the " + VIS_AT_ONCE + "% at-once assumption", "由同時 " + VIS_AT_ONCE + "% 假設推算") + '</b><em>' + phase.people.toLocaleString("en-US") + " × " + VIS_AT_ONCE + '%</em></p>' +
       '<p><span>Memory Budget<small class="zhs">記憶體需求</small></span><b>' + f1(res.budget, 0) + ' GB' + vdot("e", "Weights + KV + runtime, from the assumed mix", "依假設的部門比例推算") + '</b><em>Total Memory Budget · ' + res.models.length + ' models · ' + qLabel() + '</em></p>' +
       /* David 2026-12-09: machines are not decided yet, so section 2 stops at the memory and request need and offers the machines as a choice */
-      '</div>' + vmPicker() + vmServers(res, phase.people) +
+      '</div>' + vmPicker(phase.people) + vmServers(res, phase.people) +
       '<details class="cz-vis-method" id="czVisMethod"' + (open ? " open" : "") + '><summary class="cz-vcalc"><i class="cz-vcarr" aria-hidden="true">▶</i><span class="cz-vct"><span class="cz-vshow">View Calculation<small class="zhs">科學化計算方法</small></span><span class="cz-vhide">Hide<small class="zhs">收起</small></span><em class="cz-vswap"><span class="en">Arithmetic · Memory budget</span><span class="zh" lang="zh-Hant">算術推導・記憶體預算</span></em></span><b class="cz-vcres">Total ' + f1(res.budget, 0) + ' GB<small class="zhs">Phase ' + phase.n + '</small></b></summary>' +
       memTotal + '<div class="cz-mbgrid">' + memBlocks.map(function (b) { return b.html; }).join("") + "</div>" +
       '<p class="cz-mbnote">Memory = (Model Weights + KV Cache + Runtime Overhead ' + RUNTIME + ' GB) × (1 + Capacity Headroom ' + HEAD + '%), per model; KV Cache = Σ over 4K / 8K / 64K of requests × KV per request. Requests are split over the input lengths by the department mix, then evenly over the 3 models.<small class="zhs">每個模型：（權重 + KV + 執行開銷 ' + RUNTIME + ' GB）×（1 + 預留容量 ' + HEAD + '%）；KV 依 4K／8K／64K 各自的請求數 × 每請求 KV 加總，不用單一平均長度。請求先依部門比例分到各輸入長度，再平均分給 3 個模型。</small></p>' +
@@ -1467,8 +1477,8 @@
   $("#czDash").addEventListener("click", function (e) { var b = e.target.closest("[data-ph]"); if (!b || e.target.closest(".cz-tip")) return; PHASE = Number(b.dataset.ph) === 2 ? 2 : 1; render(); });
   $("#czPlanT").addEventListener("click", function (e) {
     var b = e.target.closest("[data-vm]"); if (!b) return;
-    var s = vmSelected(), id = b.dataset.vm, k = s.indexOf(id); if (k >= 0) { if (s.length > 1) s.splice(k, 1); } else s.push(id);
-    write(VMSEL, VM_IDS.filter(function (x) { return s.indexOf(x) >= 0; }).join(",")); render();
+    var n = Number(b.dataset.people), s = vmSelected(n), id = b.dataset.vm, k = s.indexOf(id); if (k >= 0) { if (s.length > 1) s.splice(k, 1); } else s.push(id);
+    write(vmKey(n), vmIds(n).filter(function (x) { return s.indexOf(x) >= 0; }).join(",")); render();
   });
   /* Summary cards jump to their section (David 2026-12-07); no hash change, so the phase router is not touched */
   function goPart(e) { var c = e.target.closest(".cz-vpart[data-go]"); if (!c || e.target.closest(".cz-dot")) return false; var t = document.getElementById(c.dataset.go); if (t) t.scrollIntoView({ block: "start" }); return true; }
