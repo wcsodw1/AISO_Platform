@@ -28,6 +28,15 @@
       + chart("Time to the first word", "等到第一個字的時間", E.a, E.b, rs.map(r => [lab(r), r.ttft[0], r.ttft[1]]), "s", true);
   }
   const gain = (rs, i, j) => { const p = rs.map(r => (r[i] / r[j] - 1) * 100); return `${sg(Math.min(...p))} ～ ${sg(Math.max(...p))}`; };
+  /* Answer quality: correct answers on the 100-question set of each research report (engine first, baseline second). */
+  const Q = { maya: ["93 vs 88 of 100 (better)", "100 題 93 對 88（較好）"], tensorfold: ["88 vs 91 of 100 (slightly lower)", "100 題 88 對 91（略低）"], gufo: ["91 vs 93 of 100", "100 題 91 對 93"], eagle4: ["93 vs 91 of 100", "100 題 93 對 91"], sglang: ["93 vs 94 of 100", "100 題 93 對 94"], lmcache: ["5 of 5 correct, both sides", "兩邊 5 題全對"] };
+  function memory() {
+    const N = D.np5 && D.np5.engines.find(x => x.id === cur);
+    if (!N) return ["Not recorded", "未記錄"];
+    const max = k => (Math.max(...N.rows.map(r => r[k].gpu_mib)) / 1024).toFixed(1);
+    return [`NP5: ${max("a")} GB vs ${max("b")} GB`, `NP5 顯存：${max("a")} GB 對 ${max("b")} GB`];
+  }
+  const extra = () => `<div class="table-wrap"><table class="v2-table en-tab"><tbody><tr><td>${bi("Answer quality", "回答品質")}</td><td>${bi(...(Q[cur] || ["Not tested", "未測"]))}</td></tr><tr><td>${bi("Cost: GPU memory", "代價：顯存")}</td><td>${bi(...memory())}</td></tr></tbody></table></div>`;
   const B = {
     maya: { name: "Maya", what: ["Maya engine against llama.cpp", "Maya 引擎對 llama.cpp"], grade: ["Same baseline: same model file", "同基準：同一個模型檔"],
       how: [["PRO6000, one card", "Inkling 2 Mini UD-Q4_K_XL (Q4)", "NP 1/2/4 (4K), NP 1 (8K, 16K), NP 5 (4K/8K/16K)", "256 output · 3 runs · Standard (no tuning)", "Maya v1.2.0 / llama.cpp b12887", "12/06: 30 of 30 · 12/09 NP5: 18 of 18"]],
@@ -61,7 +70,7 @@
   };
   const NEED = { maya: ["eng", "np5"], tensorfold: ["eng", "np5"], gufo: ["gufo"], eagle4: ["eg", "eg3"], sglang: ["sg"], lmcache: ["lm"], optimize: ["opt"], kyojin: [] };
   const HEAD = [["Machine", "機器"], ["Model, quantization", "模型、量化"], ["NP × input", "NP × 輸入"], ["Output, runs, mode", "輸出、次數、模式"], ["Engine version", "引擎版本"], ["Date, runs passed", "日期、成功次數"]];
-  let cur = (location.hash.match(/^#ot-engines-(\w+)$/) || [])[1];
+  let cur = (location.hash.match(/^#ot-engines[-_](\w+)$/) || [])[1];
   if (!B[cur]) cur = "maya";
   function body() {
     const x = B[cur];
@@ -69,7 +78,7 @@
     const r = x.res();
     return `<h3>${bi("a. What is tested", "a. 測什麼")}</h3><p class="kv-big">${esc(x.what[0])}<small>${esc(x.what[1])}</small></p><p class="kv-fine"><span class="kv-pill">${bi(x.grade[0], x.grade[1])}</span></p>`
       + `<h3>${bi("b. How it is tested", "b. 怎麼測")}</h3><div class="table-wrap"><table class="v2-table en-tab eb-how"><thead><tr>${HEAD.map(h => `<th>${bi(h[0], h[1])}</th>`).join("")}</tr></thead><tbody>${x.how.map(h => `<tr>${h.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
-      + `<h3>${bi("c. Result", "c. 結果")}</h3><p class="kv-big">${esc(r.say[0])}<small>${esc(r.say[1])}</small></p>${r.html}`;
+      + `<h3>${bi("c. Result", "c. 結果")}</h3><p class="kv-big">${esc(r.say[0])}<small>${esc(r.say[1])}</small></p>${extra()}${r.html}`;
   }
   const inner = () => `<div class="st-tabs cmp-tabs">${Object.entries(B).map(([k, v]) => `<button type="button" class="has${k === cur ? " on" : ""}" data-eb="${k}">${esc(v.name)}</button>`).join("")}</div>${body()}`;
   const draw = () => { const el = document.getElementById("engineBench"); if (el) el.innerHTML = inner(); };
