@@ -250,8 +250,8 @@
     "大模型一步寫一個字，回答出得慢。"
    ],
    [
-    "On Gemma 4 the best setting (QAT + MTP + bigger batch) is much faster; on Qwen the gain depends on the model.",
-    "Gemma 4 上最佳組合（QAT＋MTP＋大批次）快很多；Qwen 的幅度依模型而定。"
+    "On Gemma 4 the best setting (QAT + MTP + bigger batch) writes {best}% more words per second; on Qwen the gain depends on the model.",
+    "Gemma 4 最佳組合（QAT＋MTP＋大批次）每秒輸出增加 {best}%；Qwen 的幅度依模型而定。"
    ]
   ],
   "a": [

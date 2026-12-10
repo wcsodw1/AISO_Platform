@@ -15,13 +15,17 @@
       clearInterval(wait);
       var steps = p.map(function (x) { var f = document.createElement("div"); while (x.firstChild) f.appendChild(x.firstChild); return f; });
       var head = $(pre + "Head") || $("lmHead"), arch = $(pre + "Arch"), step = document.querySelector("main.lr > p.lr-stp");
+      var best = ((head && head.textContent.match(/(\d+)% (?:more words|更多)|每秒[^0-9%]{0,12}(\d+)%/)) || []).filter(Boolean)[1] || "";
       if (head) Array.prototype.forEach.call(head.querySelectorAll("ol"), function (o) { o.remove(); });
       if (step) step.remove();
       if (arch) p[0].appendChild(arch);
-      p[0].insertAdjacentHTML("beforeend", '<ol class="rs-hl p3-three">' + row("What it is", "這是什麼", d.intro[0]) + row("The problem", "解決什麼", d.intro[1]) + row("The benefit", "效益", d.intro[2]) + "</ol>");
+      p[0].insertAdjacentHTML("beforeend", '<ol class="rs-hl p3-three">' + row("What it is", "這是什麼", d.intro[0]) + row("The problem", "解決什麼", d.intro[1]) + row("The benefit", "效益", d.intro[2].map(function (t) { return t.replace("{best}", best); })) + "</ol>");
       p[1].insertAdjacentHTML("beforeend", '<table class="p3-t"><thead><tr><th>' + bi(["a. What", "a. 測什麼"]) + "</th><th>" + bi(["b. How", "b. 怎麼測"]) + "</th><th>" + bi(["c. Result", "c. 結果"]) + "</th></tr></thead><tbody>" + d.rows.map(function (r) { var L = r[3] || ["", 0], go = L[0] ? '<a class="p3-go" href="' + L[0] + '">Benchmark \u2192</a>' : "", miss = L[1] ? "" : '<span class="p3-miss">' + bi(["These numbers are not on Benchmark yet", "這組數字尚未在 Benchmark"]) + "</span>"; return "<tr>" + r.slice(0, 3).map(function (c, i) { return "<td>" + bi(c) + (i === 0 ? go + miss : "") + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>" +
         d.links.map(function (l) { return '<a class="lm-rep" href="' + esc(l[0]) + '">' + bi([l[1], l[2]]) + ' <span aria-hidden="true">→</span></a> '; }).join(""));
-      steps.forEach(function (s) { p[1].appendChild(s); });
+      var more = document.createElement("details"); more.className = "p3-more";
+      more.innerHTML = "<summary>" + bi(["More charts, numbers and test notes", "更多圖表、數字與測試紀錄"]) + "</summary>";
+      var box = document.createElement("div"); steps.forEach(function (s) { box.appendChild(s); }); more.appendChild(box); p[1].appendChild(more);
+      var qw = $("opQwen"); if (qw) box.appendChild(qw);
       p[2].insertAdjacentHTML("beforeend", '<ol class="rs-hl p3-three">' + row("Result", "結果", d.res) + row("R&D suggestion", "研發部建議", d.rec) + row("Next", "下一步", d.next) + "</ol>");
       [["Introduction", "介紹", "Overview & benefits", "技術概述與效益"], ["Test data", "測試資料", "Measured results", "實測結果"], ["Conclusion", "結論", "Adoption assessment", "導入評估"]].forEach(function (t, i) {
         var b = $("lrTab" + (i + 1)); if (!b) return;
@@ -31,5 +35,5 @@
       });
     }, 100);
   });
-  var css = document.createElement("style"); css.textContent = ".p3-t{width:100%;table-layout:fixed;border-collapse:collapse;margin:8px 0 16px}.p3-t th,.p3-t td{font-size:16px;padding:10px 8px;border:1px solid rgba(255,255,255,.16);vertical-align:top;text-align:left;white-space:normal;overflow-wrap:anywhere;letter-spacing:0}.p3-t th{color:var(--gold,#d8c779)}.p3-t th:nth-child(1){width:22%}.p3-t th:nth-child(3){width:30%}.p3-go,.p3-miss{display:block;margin-top:8px;font-size:16px}.p3-go{color:var(--gold,#d8c779);font-weight:700}.p3-miss{color:#e0a283}" + ".p3-three{font-size:18px}.p3-three li{margin:12px 0}.p3-three li>b{color:var(--gold,#d8c779);margin-right:6px}"; document.head.appendChild(css);
+  var css = document.createElement("style"); css.textContent = ".p3-more{margin:18px 0;border:1px solid rgba(255,255,255,.16)}.p3-more>summary{cursor:pointer;padding:12px 14px;font-size:17px;font-weight:700;color:var(--gold,#d8c779)}.p3-more[open]>summary{border-bottom:1px solid rgba(255,255,255,.16)}.p3-more>div{padding:6px 10px;overflow-wrap:anywhere}" + ".p3-t{width:100%;table-layout:fixed;border-collapse:collapse;margin:8px 0 16px}.p3-t th,.p3-t td{font-size:16px;padding:10px 8px;border:1px solid rgba(255,255,255,.16);vertical-align:top;text-align:left;white-space:normal;overflow-wrap:anywhere;letter-spacing:0}.p3-t th{color:var(--gold,#d8c779)}.p3-t th:nth-child(1){width:22%}.p3-t th:nth-child(3){width:30%}.p3-go,.p3-miss{display:block;margin-top:8px;font-size:16px}.p3-go{color:var(--gold,#d8c779);font-weight:700}.p3-miss{color:#e0a283}" + ".p3-three{font-size:18px}.p3-three li{margin:12px 0}.p3-three li>b{color:var(--gold,#d8c779);margin-right:6px}"; document.head.appendChild(css);
 })();
