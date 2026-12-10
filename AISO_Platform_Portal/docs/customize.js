@@ -979,7 +979,8 @@
      Other machines: the same measured NP x an assumed speed ratio vs PRO6000 (estimate, not measured). */
   var VMC = { pro: "#d9cb8f", h100: "#4fd1b0", h200: "#8ab4ff", b300: "#e59ac0" };   /* David 2026-12-09: one colour per machine */
   var LADDER = null, LKEY = { "gemma4-26b": "gemma26", "qwen36-35b": "qwen36", "qwen38-27b": "qwen38" };
-  var LRATIO = { pro: 1, h100: 1.23, h200: 1.23 * 1.23, b300: 1.23 * 1.45 };
+  /* David 2026-12-10: PRO6000 = 1.00x, every other GPU compared to it directly, per model. Trial values from public comparisons and extrapolation, NOT measured (B300 Qwen3.8 uses B200 as reference). */
+  var LRATIO = { h100: { "gemma4-26b": 1.40, "qwen36-35b": 1.19, "qwen38-27b": 1.74 }, h200: { "gemma4-26b": 1.57, "qwen36-35b": 1.26, "qwen38-27b": 2.14 }, b300: { "gemma4-26b": 1.77, "qwen36-35b": 1.33, "qwen38-27b": 2.53 } };
   try { fetch("data/benchmark-pro6000/customize-ladder-20261208.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) { LADDER = j; render(); } }).catch(function () {}); } catch (e) {}
   function ladderNP(modelId, inputK) {
     var key = LKEY[modelId]; if (!LADDER || !key) return null;
@@ -999,19 +1000,19 @@
     return null;
   }
   function ladderRow(r, res, people) {
-    var np = Math.ceil(people * VIS_AT_ONCE / 100), n = res.models.length, ratio = LRATIO[r.m.id] || 1, parts = [], cards = 0, cardsF = 0, nps = [];
+    var np = Math.ceil(people * VIS_AT_ONCE / 100), n = res.models.length, rm = LRATIO[r.m.id] || {}, used = [], parts = [], cards = 0, cardsF = 0, nps = [];
     for (var i = 0; i < res.models.length; i++) {
       var mod = res.models[i], share = np / n, f = 0, ok = true, info = null;
       res.groups.forEach(function (g) {
         var L = ladderNP(mod.id, g.input); if (!L) { ok = false; return; }
-        if (!info || g.count > info.cnt) info = Object.assign({ cnt: g.count }, L); var per = Math.max(1, Math.floor(L.np * ratio)); f += share * (g.count / 100) / per;
+        if (!info || g.count > info.cnt) info = Object.assign({ cnt: g.count }, L); var per = Math.max(1, Math.floor(L.np * (rm[mod.id] || 1))); f += share * (g.count / 100) / per;
       });
       if (!ok) return null;
-      var c = Math.max(1, Math.ceil(f - 1e-9)); cards += c; cardsF += f; nps.push(Math.max(1, Math.floor(info.np * ratio)));
+      var c = Math.max(1, Math.ceil(f - 1e-9)); cards += c; cardsF += f; nps.push(Math.max(1, Math.floor(info.np * (rm[mod.id] || 1)))); used.push(short(nameOf(mod)) + " " + (rm[mod.id] || 1).toFixed(2) + "×");
       parts.push({ name: short(nameOf(mod)), req: share, cards: c, np: nps[i], tps: info.tps, at: info.at, input: info.input, low: info.low });
     }
     var servers = Math.max(1, Math.ceil(cards / GPU_PER));
-    return { servers: servers, cards: cards, users: Math.floor(people * GPU_PER / Math.max(cardsF, 1e-9)), parts: parts, nps: nps, ratio: ratio };
+    return { servers: servers, cards: cards, users: Math.floor(people * GPU_PER / Math.max(cardsF, 1e-9)), parts: parts, nps: nps, ratios: used.join(", ") };
   }
   /* ONE calculation for section 3 and Summary card 3 */
   function visMachineRows(res, people, keepAll) {
@@ -1065,8 +1066,8 @@
         '<tr><td>Total<small class="zhs">合計</small></td><td>' + L.parts.reduce(function (a, p) { return a + Math.round(p.req); }, 0) + "</td><td></td><td>" + L.cards + "</td><td></td></tr></tbody></table>" +
         "<small>GPUs = ⌈requests ÷ NP per GPU⌉ per model; servers = " + L.cards + " ÷ " + GPU_PER + " → " + L.servers + ". NP per GPU = the most requests one GPU holds at ≥ " + TPS + " tok/s each (PRO6000 test, " + (L.parts[0].input / 1024) + "K and longer inputs weighted by the mix)." + (r.m.id === "pro" ? "" : " " + r.assumpEn) + '<span class="zhs">卡數＝各模型 ⌈請求 ÷ 每卡 NP⌉；台數＝' + L.cards + " ÷ " + GPU_PER + " → " + L.servers + "。每卡同時請求數＝一張卡同時承接、每請求仍 ≥ " + TPS + " tok/s 的請求數（PRO6000 實測，依輸入比例加權）。" + (r.m.id === "pro" ? "" : r.assumpZh) + "</span></small>";
       r.npLo = Math.min.apply(null, L.nps); r.npBase = r.npLo; r.npHi = Math.max.apply(null, L.nps);
-      r.assumpEn = r.m.id === "pro" ? "" : "NP per GPU = measured PRO6000 NP × " + L.ratio.toFixed(2) + " (assumed speed ratio, not measured on this machine).";
-      r.assumpZh = r.m.id === "pro" ? "" : "每卡 NP＝PRO6000 實測 NP × " + L.ratio.toFixed(2) + "（速度比為假設，此機型未實測）。";
+      r.assumpEn = r.m.id === "pro" ? "" : "Trial estimate, not measured: NP per GPU = measured PRO6000 NP × " + L.ratios + " (public comparisons and extrapolation).";
+      r.assumpZh = r.m.id === "pro" ? "" : "試算、未實測：每卡 NP＝PRO6000 實測 NP × " + L.ratios + "（公開對照與外推）。";
       var detail = L.parts.map(function (p) { return p.name + ": " + p.cards + " GPUs × NP " + p.np + " (" + (p.low ? "below 20 tok/s already at NP " + p.at + ": " + p.tps.toFixed(1) + " tok/s, so total ÷ 20" : p.tps.toFixed(1) + " tok/s per request at NP " + p.at) + ", " + (p.input / 1024) + "K, PRO6000 measured)"; }).join("; ");
       r.howEn = detail + " → " + L.cards + " GPUs ÷ " + GPU_PER + " = " + L.servers + " servers";
       r.howZh = L.parts.map(function (p) { return p.name + "：" + p.cards + " 張 × 每卡 NP " + p.np + "（" + (p.low ? "NP " + p.at + " 已低於 20 tok/s（" + p.tps.toFixed(1) + "），改以總吞吐 ÷ 20" : "NP " + p.at + " 時每請求 " + p.tps.toFixed(1) + " tok/s") + "，" + (p.input / 1024) + "K，PRO6000 實測）"; }).join("；") + " → " + L.cards + " 張 ÷ " + GPU_PER + " = " + L.servers + " 台";
@@ -1090,6 +1091,7 @@
       var peak = r.svHi, norm = r.svNormal && r.svNormal < peak ? r.svNormal : 0;
       return '<p style="border-color:' + VMC[r.m.id] + '"><span style="color:' + VMC[r.m.id] + '">' + VM_SHORT[r.m.id] + ' · Servers<small class="zhs">機台數量</small></span><b>' + peak + ' <small class="cz-unit">台</small>' + vdot(r.basis === "speed" ? "e" : "e", r.howEn, r.howZh) + '</b>' +
         '<em>' + (r.gpus || peak * GPU_PER) + " GPUs ÷ " + GPU_PER + " per server, rounded up" + (norm ? "; normal use " + norm : "") + '<small class="zhs">' + (r.gpus || peak * GPU_PER) + " 張 GPU ÷ " + GPU_PER + " 張／台，進位" + (norm ? "；一般使用 " + norm + " 台" : "") + '</small></em>' +
+        (r.m.id === "pro" ? '<em>Measured slot benchmark<small class="zhs">slot 實測</small></em>' : '<em>Trial estimate, not measured<small class="zhs">試算、未實測</small></em>') +
         '<em>' + r.m.en + ': ' + r.m.spec + '<small class="zhs">' + r.m.zh + '：' + r.m.specZh + '</small></em></p>';
     }).join("") + "</div>";
   }
@@ -1141,7 +1143,7 @@
         "<tr><td><b>Total GPUs</b><small class=\"zhs\">GPU 總數</small></td>" + lr.map(function (r) { return "<td>" + r.Lcards + " GPUs<small class=\"zhs\">" + r.Lcards + " 張</small></td>"; }).join("") + "</tr>" +
         "<tr><td><b>Servers</b><small class=\"zhs\">需要台數</small></td>" + lr.map(function (r) { return "<td>Peak " + r.servers + (r.svNormal ? " · normal " + r.svNormal : "") + "<small class=\"zhs\">巔峰 " + r.servers + " 台" + (r.svNormal ? "・一般 " + r.svNormal + " 台" : "") + "</small></td>"; }).join("") + "</tr>" +
         "</tbody></table>" +
-        '<p class="cz-fine">GPUs per model = ⌈requests ÷ at once per GPU⌉; at once per GPU = most requests one GPU holds at ≥ ' + TPS + ' tok/s each (PRO6000 test, weighted by the input mix); servers = GPUs ÷ ' + GPU_PER + ', rounded up. H100 / H200 / B300 = PRO6000 value × assumed speed ratio, not measured.<small class="zhs">每模型卡數＝⌈請求 ÷ 每卡同時請求⌉；每卡同時請求＝一張卡在每請求仍 ≥ ' + TPS + ' tok/s 下可承接的請求數（PRO6000 實測，依輸入比例加權）；台數＝GPU ÷ ' + GPU_PER + '，進位。H100／H200／B300＝PRO6000 數值 × 假設速度比，未實測。</small></p>';
+        '<p class="cz-fine">GPUs per model = ⌈requests ÷ at once per GPU⌉; at once per GPU = most requests one GPU holds at ≥ ' + TPS + ' tok/s each (PRO6000 test, weighted by the input mix); servers = GPUs ÷ ' + GPU_PER + ', rounded up. PRO6000: measured single-GPU slot benchmark (llama.cpp, Q4_K_M, 2026-12-08), interpolated at ' + TPS + ' tok/s; 64K input uses the 16K result (longest tested). H100 / H200 / B300: trial estimate, not measured (PRO6000 value × per-model ratio).<small class="zhs">每模型卡數＝⌈請求 ÷ 每卡同時請求⌉；每卡同時請求＝一張卡在每請求仍 ≥ ' + TPS + ' tok/s 下可承接的請求數（PRO6000 實測，依輸入比例加權）；台數＝GPU ÷ ' + GPU_PER + '，進位。PRO6000：單卡 slot 實測（llama.cpp、Q4_K_M、2026-12-08），於 ' + TPS + ' tok/s 處內插；64K 輸入沿用 16K 結果（最長測試長度）。H100／H200／B300：試算、未實測（PRO6000 數值 × 各模型倍率）。</small></p>';
     }
     return '<div class="cz-vsols cz-vsols4">' + cards + "</div>" + tb +
       /* David 2026-12-07 「一樣 精簡」: three short lines; the rest behind the ○ */
