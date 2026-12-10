@@ -25,8 +25,8 @@
  "arch": {
   "without": {
    "title": [
-    "Equal slots",
-    "平均切分"
+    "✗ Split by 4: not recommended",
+    "✗ 平均除以 4：不建議"
    ],
    "box": [
     "4 slots × 64K",
@@ -34,14 +34,14 @@
     "one GPU"
    ],
    "cap": [
-    "A short request still holds a whole 64K slot.",
-    "短請求仍占用整個 64K 區塊。"
+    "Only 4 users, and a short request still holds 64K.",
+    "僅能 4 人，短請求仍占用整個 64K。"
    ]
   },
   "with": {
    "title": [
-    "Shared pool",
-    "共用 KV 池"
+    "✓ Shared pool: recommended",
+    "✓ 共用 KV 池：建議"
    ],
    "box": [
     "256K shared",
@@ -49,8 +49,8 @@
     "one GPU"
    ],
    "cap": [
-    "Short requests leave room, so more users fit.",
-    "短請求保留空間，可容納更多使用者。"
+    "Tested with 8 users at 20 tok/s or more each.",
+    "實測 8 人，每人皆達 20 tok/s 以上。"
    ]
   }
  },
