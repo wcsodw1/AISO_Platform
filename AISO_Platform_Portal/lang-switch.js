@@ -1,11 +1,10 @@
 "use strict";
-/* Language switch (David 2026-12-09): top-right EN / 中文. Every English line is followed by a small.zhs Chinese line; the switch shows one language only.
-   Click the active button again to see both. The choice is remembered. Works on pages that load this file. */
+/* Language switch (David 2026-12-09): top-right EN / 中文. Every English line is followed by a small.zhs Chinese line; the switch shows one language only,
+   English by default (David 2026-12-10). The choice is remembered. Works on pages that load this file. */
 (function () {
   var REP = !!document.querySelector("main.lr"), KEY = REP ? "aiso.lang.rep" : "aiso.lang", root = document.documentElement;
-  /* research report pages (main.lr) ship English-only; there the switch adds Chinese (中文 or both) */
-  var cur = REP ? "en" : "both"; try { cur = localStorage.getItem(KEY) || cur; } catch (e) { }
-  if (["en", "zh", "both"].indexOf(cur) < 0) cur = "both";
+  var cur = "en"; try { cur = localStorage.getItem(KEY) || cur; } catch (e) { }
+  if (cur !== "zh") cur = "en";
   function set(v) { cur = v; root.setAttribute("data-lang", v); try { localStorage.setItem(KEY, v); } catch (e) { } paint(); }
   var box;
   function paint() { if (!box) return; [].forEach.call(box.querySelectorAll("button"), function (b) { var on = b.dataset.l === cur; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); }); }
@@ -27,7 +26,7 @@
     root.setAttribute("data-lang", cur);
     box = document.createElement("div"); box.className = "lang-sw"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Language 語言");
     box.innerHTML = '<button type="button" data-l="en">EN</button><button type="button" data-l="zh">中文</button>';
-    box.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; set(b.dataset.l === cur ? "both" : b.dataset.l); });
+    box.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; set(b.dataset.l); });
     var host = document.getElementById("czCust"); if (host) { box.classList.add("in"); host.appendChild(box); } else { var mn = document.querySelector("main"); if (mn) { box.classList.add("top"); mn.insertBefore(box, mn.firstChild); } else document.body.appendChild(box); } paint(); wrap(document);
     var t = 0; new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { wrap(document); }, 150); }).observe(document.body, { childList: true, subtree: true });
   }

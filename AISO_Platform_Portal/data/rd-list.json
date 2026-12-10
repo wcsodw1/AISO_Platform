@@ -41,7 +41,8 @@
    "now": {
     "kind": "idle",
     "zh": "四階段完成：記憶體配額要大於會回頭的文件量",
-    "as_of": "2026-12-09 00:47"
+    "as_of": "2026-12-09 00:47",
+    "en": "All four stages done: the memory quota must exceed the volume of documents that return"
    }
   },
   {
@@ -83,7 +84,8 @@
    "now": {
     "kind": "idle",
     "zh": "四階段完成：建議採用這組設定",
-    "as_of": "2026-12-08 19:15"
+    "as_of": "2026-12-08 19:15",
+    "en": "All four stages done: this configuration is recommended"
    }
   },
   {
@@ -147,7 +149,8 @@
    "now": {
     "kind": "idle",
     "zh": "四階段完成：目前不必從 vLLM 換過來",
-    "as_of": "2026-12-08 23:46"
+    "as_of": "2026-12-08 23:46",
+    "en": "All four stages done: no need to migrate from vLLM at present"
    },
    "zh": "快取重用推論"
   },
@@ -197,7 +200,8 @@
    "now": {
     "kind": "idle",
     "zh": "四階段完成：人少時建議用，草稿設 8 步、12 字",
-    "as_of": "2026-12-08 20:29"
+    "as_of": "2026-12-08 20:29",
+    "en": "All four stages done: recommended at low concurrency, draft set to 8 steps / 12 tokens"
    },
    "zh": "草稿模型加速"
   },
@@ -243,7 +247,8 @@
    "now": {
     "kind": "idle",
     "zh": "四階段完成：長文件建議用 gufo",
-    "as_of": "2026-12-09 00:43"
+    "as_of": "2026-12-09 00:43",
+    "en": "All four stages done: gufo is recommended for long documents"
    }
   },
   {
@@ -284,7 +289,8 @@
    "now": {
     "kind": "idle",
     "zh": "四階段完成：建議開啟整批讀入",
-    "as_of": "2026-12-08 22:36"
+    "as_of": "2026-12-08 22:36",
+    "en": "All four stages done: enabling whole-batch prompt processing is recommended"
    },
    "stages": [
     "done",
@@ -332,7 +338,8 @@
    "now": {
     "kind": "idle",
     "zh": "四階段完成：建議開啟 MTP 小幫手",
-    "as_of": "2026-12-08 22:36"
+    "as_of": "2026-12-08 22:36",
+    "en": "All four stages done: enabling the MTP module is recommended"
    },
    "stages": [
     "done",
@@ -367,19 +374,22 @@
      "en": "Does it start on one machine?",
      "zh": "單機啟動得了嗎",
      "state": "wait",
-     "why": "選型偏好 Gemma 4 26B：候選 turboderp Gemma-4-26B-A4B EXL3 4.10bpw 16.9 GB（Apache 2.0，上游 ExLlamaV3 支援 Gemma 4，Kyojin 本身只測過別的模型，未驗）；需下載，等 David 同意"
+     "why": "選型偏好 Gemma 4 26B：候選 turboderp Gemma-4-26B-A4B EXL3 4.10bpw 16.9 GB（Apache 2.0，上游 ExLlamaV3 支援 Gemma 4，Kyojin 本身只測過別的模型，未驗）；需下載，等 David 同意",
+     "why_en": "Preferred model Gemma 4 26B: candidate turboderp Gemma-4-26B-A4B EXL3 4.10bpw, 16.9 GB (Apache 2.0; upstream ExLlamaV3 supports Gemma 4, Kyojin itself tested only other models, unverified); needs download and David's approval"
     },
     {
      "en": "Is it better than llama.cpp?",
      "zh": "和 llama.cpp 比如何",
      "state": "wait",
-     "why": "對照用 unsloth gemma-4-26B-A4B UD-Q4_K_M 16.9 GB（和基準同檔）"
+     "why": "對照用 unsloth gemma-4-26B-A4B UD-Q4_K_M 16.9 GB（和基準同檔）",
+     "why_en": "Baseline: unsloth gemma-4-26B-A4B UD-Q4_K_M, 16.9 GB (same file as the benchmark)"
     }
    ],
    "now": {
     "kind": "idle",
     "zh": "下一步：模型下載中，下載完做基本測試",
-    "as_of": "2026-12-08 18:14"
+    "as_of": "2026-12-08 18:14",
+    "en": "Next: model downloading; basic test to follow"
    },
    "stages": [
     "wait",
@@ -415,19 +425,22 @@
      "en": "Does it start on one machine?",
      "zh": "單機啟動得了嗎",
      "state": "wait",
-     "why": "只支援 OPT 系列，沒有 Gemma 或 Qwen；若做用 opt-6.7b 13.3 GB（OPT 自有授權），等 David 同意"
+     "why": "只支援 OPT 系列，沒有 Gemma 或 Qwen；若做用 opt-6.7b 13.3 GB（OPT 自有授權），等 David 同意",
+     "why_en": "Supports the OPT family only, no Gemma or Qwen; if run, opt-6.7b, 13.3 GB (OPT licence); awaiting David's approval"
     },
     {
      "en": "Is it better than llama.cpp?",
      "zh": "和 llama.cpp 比如何",
      "state": "wait",
-     "why": "只適合大批次離線場景"
+     "why": "只適合大批次離線場景",
+     "why_en": "Suited only to large-batch offline workloads"
     }
    ],
    "now": {
     "kind": "idle",
     "zh": "模型下載中；下一步基本測試",
-    "as_of": "2026-12-08 18:14"
+    "as_of": "2026-12-08 18:14",
+    "en": "Model downloading; basic test next"
    },
    "zh": "磁碟輔助跑大模型"
   },
@@ -456,19 +469,22 @@
      "en": "Does it start on one machine?",
      "zh": "單機啟動得了嗎",
      "state": "wait",
-     "why": "示範只支援 Qwen、沒有 Gemma；候選 Qwen3.6-35B-A3B 71.9 GB（Apache 2.0，程式相容未驗），不行就用示範的 Qwen3.5-35B-A3B 71.9 GB；等 David 同意"
+     "why": "示範只支援 Qwen、沒有 Gemma；候選 Qwen3.6-35B-A3B 71.9 GB（Apache 2.0，程式相容未驗），不行就用示範的 Qwen3.5-35B-A3B 71.9 GB；等 David 同意",
+     "why_en": "The demo supports Qwen only, not Gemma; candidate Qwen3.6-35B-A3B, 71.9 GB (Apache 2.0, code compatibility unverified), otherwise the demo's Qwen3.5-35B-A3B, 71.9 GB; awaiting David's approval"
     },
     {
      "en": "Is it better than llama.cpp?",
      "zh": "和 llama.cpp 比如何",
      "state": "wait",
-     "why": "框架建在 HuggingFace 上，和 llama.cpp 條件不同"
+     "why": "框架建在 HuggingFace 上，和 llama.cpp 條件不同",
+     "why_en": "The framework is built on HuggingFace; conditions differ from llama.cpp"
     }
    ],
    "now": {
     "kind": "idle",
     "zh": "模型下載中；下一步基本測試",
-    "as_of": "2026-12-08 18:14"
+    "as_of": "2026-12-08 18:14",
+    "en": "Model downloading; basic test next"
    },
    "zh": "MoE 專家卸載"
   },
@@ -497,19 +513,22 @@
      "en": "Does it start on one machine?",
      "zh": "單機啟動得了嗎",
      "state": "wait",
-     "why": "不需模型；只下載 NVSHMEM（182 MB）與 MathDx（23 MB，NVIDIA Math Libraries 授權），並需 GPU 2 與 3 兩張；等 David 同意"
+     "why": "不需模型；只下載 NVSHMEM（182 MB）與 MathDx（23 MB，NVIDIA Math Libraries 授權），並需 GPU 2 與 3 兩張；等 David 同意",
+     "why_en": "No model needed; downloads only NVSHMEM (182 MB) and MathDx (23 MB, NVIDIA Math Libraries licence) and requires GPUs 2 and 3; awaiting David's approval"
     },
     {
      "en": "Is it better than llama.cpp?",
      "zh": "和 llama.cpp 比如何",
      "state": "wait",
-     "why": "只能比元件速度，不是整套服務"
+     "why": "只能比元件速度，不是整套服務",
+     "why_en": "Only component speed can be compared, not a full serving stack"
     }
    ],
    "now": {
     "kind": "idle",
     "zh": "函式庫已下載；下一步基本測試（要兩張卡）",
-    "as_of": "2026-12-08 18:14"
+    "as_of": "2026-12-08 18:14",
+    "en": "Libraries downloaded; basic test next (needs two GPUs)"
    },
    "zh": "專家運算通訊融合"
   },
@@ -563,13 +582,15 @@
      "state": "run",
      "session": "TPI-RD",
      "pct": 90,
-     "why": "12/06 GPU 3 長輸入＋多人（4K/8K/16K、1/2/4 人、各 3 次）：每秒輸出 Colibri 全部高於 llama.cpp，模型放顯卡時多 26%–38%，限顯存時多 136%–462%；長輸入是隨機詞彙，可能對 Colibri 有利。放不下顯卡的大模型、回答品質未測。下一步：換放不下顯卡（102.6 GB）的模型做 Colibri 與 llama.cpp 對照，下載一律 Q4_K_M，用 unsloth Qwen3.5-397B UD-Q4_K_M（244.1 GB，和已跑過的模型同類型）"
+     "why": "12/06 GPU 3 長輸入＋多人（4K/8K/16K、1/2/4 人、各 3 次）：每秒輸出 Colibri 全部高於 llama.cpp，模型放顯卡時多 26%–38%，限顯存時多 136%–462%；長輸入是隨機詞彙，可能對 Colibri 有利。放不下顯卡的大模型、回答品質未測。下一步：換放不下顯卡（102.6 GB）的模型做 Colibri 與 llama.cpp 對照，下載一律 Q4_K_M，用 unsloth Qwen3.5-397B UD-Q4_K_M（244.1 GB，和已跑過的模型同類型）",
+     "why_en": "12/06, GPU 3, long input and multi-user (4K/8K/16K; 1/2/4 users; 3 runs each): Colibri's output per second exceeded llama.cpp in every case, by 26%–38% with the model on the GPU and 136%–462% with VRAM capped; long inputs were random words, which may favour Colibri. Models larger than the GPU and answer quality not tested. Next: compare on a model that does not fit the GPU (102.6 GB) using unsloth Qwen3.5-397B UD-Q4_K_M (244.1 GB, same family as the model already run); downloads are Q4_K_M only"
     }
    ],
    "now": {
     "kind": "idle",
     "zh": "超顯卡模型下載中（244 GB）；下一步和 llama.cpp 對照",
-    "as_of": "2026-12-08 18:14"
+    "as_of": "2026-12-08 18:14",
+    "en": "Downloading a model larger than GPU memory (244 GB); comparison with llama.cpp next"
    },
    "href": "colibri-report.html",
    "zh": "超顯存跑大模型"
@@ -621,7 +642,8 @@
     "kind": "decide",
     "zh": "單卡冒煙通過（Llama 8B）；完整測試等下載同意：Gemma 4 26B A4B 原始權重約 51.6 GB（vLLM 需要，沒有 Q4_K_M 版）",
     "reply": "回在 TPI-RD",
-    "as_of": "2026-12-08 14:22"
+    "as_of": "2026-12-08 14:22",
+    "en": "Single-GPU smoke test passed (Llama 8B); full test awaits download approval: original Gemma 4 26B A4B weights, about 51.6 GB (required by vLLM; no Q4_K_M build)"
    },
    "zh": "分散式推論調度"
   },
@@ -648,7 +670,8 @@
    "now": {
     "kind": "idle",
     "zh": "下一步：第二階段補證據・調優（多人、品質）；基本測試只做了分流冒煙",
-    "as_of": "2026-12-08 14:22"
+    "as_of": "2026-12-08 14:22",
+    "en": "Next: stage-two evidence and tuning (multi-user, quality); the basic test covered only routing smoke tests"
    },
    "zh": "統一模型 API"
   },
@@ -673,7 +696,8 @@
    "now": {
     "kind": "idle",
     "zh": "下一步：額外延遲・擴展、GPU 監控、真實情境驗證三項還沒測",
-    "as_of": "2026-12-08 14:22"
+    "as_of": "2026-12-08 14:22",
+    "en": "Next: extra latency and scaling, GPU monitoring and real-scenario validation are not yet tested"
    }
   },
   {
@@ -865,7 +889,8 @@
    "now": {
     "kind": "idle",
     "zh": "完整對照完成：比 Vulkan 慢 4–70%；tuning 尚無紀錄（未查證）",
-    "as_of": "2026-12-08 14:22"
+    "as_of": "2026-12-08 14:22",
+    "en": "Full comparison done: 4–70% slower than Vulkan; no tuning record yet (unverified)"
    },
    "stages": [
     "done",
