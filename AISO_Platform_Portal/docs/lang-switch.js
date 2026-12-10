@@ -18,7 +18,7 @@
       /* David 2026-12-10 "為什麼model name不顯示出來": a Chinese line that is not a translation (no Chinese in it, or it drops a machine / model name or a percentage) must not hide the line in front of it */
       var en = grp.map(function (g) { return g.textContent; }).join(" "), zh = z.textContent;
       if (!zh.trim()) return;
-      if (!CJK.test(zh)) { if (en.trim() !== zh.trim()) z.classList.remove("zhs", "zh"); if (en.trim() !== zh.trim()) return; }
+      if (!/[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/.test(zh)) {   /* "Gemma 4 25、Qwen3.6 25" is Chinese too: it has 、 */ if (en.trim() !== zh.trim()) z.classList.remove("zhs", "zh"); if (en.trim() !== zh.trim()) return; }
       grp = grp.filter(function (g) { return !/^\s*[+\u2212-]?[\d.,]+\s*[%×x]?\s*$/.test(g.textContent); });
       if (!grp.length || (en.match(/PRO6000|GB10|AISO1|B60|B70|AMD|Intel|NVIDIA|Gemma|Qwen|Inkling|GPT-OSS|llama\.cpp|\d+(?:\.\d+)?%/g) || []).some(function (k) { return zh.indexOf(k) < 0 && !/^[+\u2212-]?[\d.]+%$/.test(k); })) return;
       var s = document.createElement("span"); s.className = "lg-en"; p.insertBefore(s, grp[0]); grp.forEach(function (g) { s.appendChild(g); });
