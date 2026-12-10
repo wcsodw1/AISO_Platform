@@ -1,0 +1,689 @@
+{
+ "updated": "2026-12-10",
+ "headline": {
+  "en": "One GPU shared by several users",
+  "zh": "單張 GPU 供多人同時使用",
+  "items": [
+   [
+    "The problem: users need very different amounts of context, so cutting the memory into equal slots wastes it.",
+    "問題：各使用者所需上下文長度差異大，平均切分記憶體將造成浪費。"
+   ],
+   [
+    "The idea: one card holds a shared 256K pool, and each request takes only what its task needs.",
+    "做法：單卡設置 256K 共用 KV 池，各請求依任務實際需求取用。"
+   ],
+   [
+    "Mix tested: coding 64K, long documents 8K, writing 4K.",
+    "測試組合：程式撰寫 64K、長文件 8K、寫作 4K。"
+   ],
+   [
+    "Next: test the admission rule when more requests arrive than the card can hold.",
+    "下一步：測試請求超出容量時之准入規則。"
+   ]
+  ]
+ },
+ "arch": {
+  "without": {
+   "title": [
+    "Equal slots",
+    "平均切分"
+   ],
+   "box": [
+    "4 slots × 64K",
+    "fixed for everyone",
+    "one GPU"
+   ],
+   "cap": [
+    "A short request still holds a whole 64K slot.",
+    "短請求仍占用整個 64K 區塊。"
+   ]
+  },
+  "with": {
+   "title": [
+    "Shared pool",
+    "共用 KV 池"
+   ],
+   "box": [
+    "256K shared",
+    "taken as needed",
+    "one GPU"
+   ],
+   "cap": [
+    "Short requests leave room, so more users fit.",
+    "短請求保留空間，可容納更多使用者。"
+   ]
+  }
+ },
+ "statuses": {
+  "done": [
+   "Done",
+   "完成"
+  ],
+  "wait": [
+   "Not started",
+   "未開始"
+  ],
+  "progress": [
+   "Running",
+   "測試中"
+  ]
+ },
+ "parts": [
+  {
+   "n": 1,
+   "en": "How many users fit on one card?",
+   "zh": "單卡可容納幾人",
+   "status": "done",
+   "mean_en": "One PRO6000, llama.cpp b11561, Q4_K_M, KV f16, ctx-size 262144 shared (kv-unified), output 1024, 3 waves per case.",
+   "mean_zh": "單張 PRO6000，llama.cpp b11561，Q4_K_M、KV f16，ctx-size 262144 共用（kv-unified），輸出 1024，每組 3 波。",
+   "tone": "good",
+   "big": "100%",
+   "big_en": "of requests get at least 20 tok/s with 8 users on one card (Gemma 4 26B, Qwen3.6 35B)",
+   "big_zh": "的請求在單卡 8 人同時時達 20 tok/s（Gemma 4 26B、Qwen3.6 35B）",
+   "label_en": "Measured",
+   "label_zh": "實測",
+   "sum_en": "One PRO6000, llama.cpp b11561, Q4_K_M, KV f16, ctx-size 262144 shared (kv-unified), output 1024, 3 waves per case.",
+   "sum_zh": "單張 PRO6000，llama.cpp b11561，Q4_K_M、KV f16，ctx-size 262144 共用（kv-unified），輸出 1024，每組 3 波。",
+   "tables": [
+    {
+     "cap": [
+      "All measured cases, 2026-12-10, 3 waves each",
+      "全部實測組合，2026-12-10，每組 3 波"
+     ],
+     "head": [
+      [
+       "Model",
+       "Model"
+      ],
+      [
+       "Users",
+       "Users"
+      ],
+      [
+       "Median / lowest tok/s",
+       "中位／最低 tok/s"
+      ],
+      [
+       "Share ≥15 / ≥20",
+       "達 15／達 20 比例"
+      ],
+      [
+       "First word median / P95 (s)",
+       "首字中位／P95（秒）"
+      ],
+      [
+       "Successful",
+       "成功"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "Gemma 4 26B",
+        "Gemma 4 26B"
+       ],
+       [
+        "4",
+        "4"
+       ],
+       [
+        "45 / 41",
+        "45 / 41"
+       ],
+       [
+        "100% / 100%",
+        "100% / 100%"
+       ],
+       [
+        "3.7 / 13.9",
+        "3.7 / 13.9"
+       ],
+       [
+        "12/12",
+        "12/12"
+       ]
+      ],
+      [
+       [
+        "Gemma 4 26B",
+        "Gemma 4 26B"
+       ],
+       [
+        "8",
+        "8"
+       ],
+       [
+        "29 / 25.5",
+        "29 / 25.5"
+       ],
+       [
+        "100% / 100%",
+        "100% / 100%"
+       ],
+       [
+        "6.0 / 23.2",
+        "6.0 / 23.2"
+       ],
+       [
+        "24/24",
+        "24/24"
+       ]
+      ],
+      [
+       [
+        "Gemma 4 26B",
+        "Gemma 4 26B"
+       ],
+       [
+        "16",
+        "16"
+       ],
+       [
+        "12 / 7.8",
+        "12 / 7.8"
+       ],
+       [
+        "19% / 6%",
+        "19% / 6%"
+       ],
+       [
+        "21.6 / 68.7",
+        "21.6 / 68.7"
+       ],
+       [
+        "48/48",
+        "48/48"
+       ]
+      ],
+      [
+       [
+        "Qwen3.6 35B",
+        "Qwen3.6 35B"
+       ],
+       [
+        "4",
+        "4"
+       ],
+       [
+        "48 / 42",
+        "48 / 42"
+       ],
+       [
+        "100% / 100%",
+        "100% / 100%"
+       ],
+       [
+        "4.2 / 14.8",
+        "4.2 / 14.8"
+       ],
+       [
+        "12/12",
+        "12/12"
+       ]
+      ],
+      [
+       [
+        "Qwen3.6 35B",
+        "Qwen3.6 35B"
+       ],
+       [
+        "8",
+        "8"
+       ],
+       [
+        "31 / 24",
+        "31 / 24"
+       ],
+       [
+        "100% / 100%",
+        "100% / 100%"
+       ],
+       [
+        "6.9 / 25.3",
+        "6.9 / 25.3"
+       ],
+       [
+        "24/24",
+        "24/24"
+       ]
+      ],
+      [
+       [
+        "Qwen3.6 35B",
+        "Qwen3.6 35B"
+       ],
+       [
+        "16",
+        "16"
+       ],
+       [
+        "12 / 8.9",
+        "12 / 8.9"
+       ],
+       [
+        "29% / 8%",
+        "29% / 8%"
+       ],
+       [
+        "22.8 / 69.7",
+        "22.8 / 69.7"
+       ],
+       [
+        "48/48",
+        "48/48"
+       ]
+      ],
+      [
+       [
+        "Qwen3.8 27B",
+        "Qwen3.8 27B"
+       ],
+       [
+        "4",
+        "4"
+       ],
+       [
+        "20 / 17",
+        "20 / 17"
+       ],
+       [
+        "100% / 42%",
+        "100% / 42%"
+       ],
+       [
+        "11.4 / 36.9",
+        "11.4 / 36.9"
+       ],
+       [
+        "12/12",
+        "12/12"
+       ]
+      ],
+      [
+       [
+        "Qwen3.8 27B",
+        "Qwen3.8 27B"
+       ],
+       [
+        "8",
+        "8"
+       ],
+       [
+        "13 / 8.4",
+        "13 / 8.4"
+       ],
+       [
+        "21% / 12%",
+        "21% / 12%"
+       ],
+       [
+        "18.4 / 72.0",
+        "18.4 / 72.0"
+       ],
+       [
+        "24/24",
+        "24/24"
+       ]
+      ],
+      [
+       [
+        "Qwen3.8 27B",
+        "Qwen3.8 27B"
+       ],
+       [
+        "16",
+        "16"
+       ],
+       [
+        "未測",
+        "未測"
+       ],
+       [
+        "未測",
+        "未測"
+       ],
+       [
+        "未測",
+        "未測"
+       ],
+       [
+        "未測",
+        "未測"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "en": "What happens above the limit?",
+   "zh": "超出容量時",
+   "status": "progress",
+   "mean_en": "So far requests never exceeded the slots, so queue time and rejections were not exercised. The admission test and the vLLM run are still going.",
+   "mean_zh": "目前請求數未超過 slot 數，排隊時間與拒絕情形尚未量測；准入政策與 vLLM 測試進行中。",
+   "tone": "",
+   "big": "—",
+   "big_en": "not measured yet",
+   "big_zh": "尚未量測",
+   "label_en": "Running",
+   "label_zh": "測試中",
+   "sum_en": "So far requests never exceeded the slots, so queue time and rejections were not exercised. The admission test and the vLLM run are still going.",
+   "sum_zh": "目前請求數未超過 slot 數，排隊時間與拒絕情形尚未量測；准入政策與 vLLM 測試進行中。",
+   "tables": []
+  },
+  {
+   "n": 3,
+   "en": "What to watch",
+   "zh": "注意事項",
+   "status": "done",
+   "mean_en": "In the 8-user Qwen3.8 case another program entered the same card during wave 3. Routing across several machines cannot be tested on one card.",
+   "mean_zh": "Qwen3.8 之 8 人組第 3 波時同卡有其他程式進入。多機路由無法於單卡測試。",
+   "tone": "",
+   "big": "—",
+   "big_en": "limits of these numbers",
+   "big_zh": "本批數據之限制",
+   "label_en": "Note",
+   "label_zh": "注意",
+   "sum_en": "In the 8-user Qwen3.8 case another program entered the same card during wave 3. Routing across several machines cannot be tested on one card.",
+   "sum_zh": "Qwen3.8 之 8 人組第 3 波時同卡有其他程式進入。多機路由無法於單卡測試。",
+   "tables": []
+  }
+ ],
+ "result": {
+  "en": "Result",
+  "zh": "結果",
+  "say_en": "Gemma 4 26B and Qwen3.6 35B serve 8 users on one card; Qwen3.8 27B only 4.",
+  "say_zh": "Gemma 4 26B 與 Qwen3.6 35B 單卡可供 8 人；Qwen3.8 27B 僅 4 人。",
+  "table": {
+   "cap": [
+    "Words per second for each user (median, tokens/s)",
+    "每人每秒輸出（中位數，tokens/s）"
+   ],
+   "say": [
+    "At 4 and 8 users Gemma 4 and Qwen3.6 stay well above 20.",
+    "4 人與 8 人時 Gemma 4、Qwen3.6 均明顯高於 20。"
+   ],
+   "head": [
+    [
+     "Case",
+     "情境"
+    ],
+    [
+     "Result",
+     "結果"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "Gemma 4 26B · 4 users",
+      "Gemma 4 26B・4 人"
+     ],
+     [
+      "45",
+      "45"
+     ]
+    ],
+    [
+     [
+      "Gemma 4 26B · 8 users",
+      "Gemma 4 26B・8 人"
+     ],
+     [
+      "29",
+      "29"
+     ]
+    ],
+    [
+     [
+      "Qwen3.6 35B · 4 users",
+      "Qwen3.6 35B・4 人"
+     ],
+     [
+      "48",
+      "48"
+     ]
+    ],
+    [
+     [
+      "Qwen3.6 35B · 8 users",
+      "Qwen3.6 35B・8 人"
+     ],
+     [
+      "31",
+      "31"
+     ]
+    ],
+    [
+     [
+      "Qwen3.8 27B · 4 users",
+      "Qwen3.8 27B・4 人"
+     ],
+     [
+      "20",
+      "20"
+     ]
+    ],
+    [
+     [
+      "Qwen3.8 27B · 8 users",
+      "Qwen3.8 27B・8 人"
+     ],
+     [
+      "13",
+      "13"
+     ]
+    ]
+   ]
+  },
+  "more": [
+   {
+    "cap": [
+     "16 users: words per second for each user (median)",
+     "16 人：每人每秒輸出（中位數）"
+    ],
+    "say": [
+     "Both fall below 15; Qwen3.8 was not tested.",
+     "兩者皆低於 15；Qwen3.8 未測。"
+    ],
+    "head": [
+     [
+      "Case",
+      "情境"
+     ],
+     [
+      "Result",
+      "結果"
+     ]
+    ],
+    "rows": [
+     [
+      [
+       "Gemma 4 26B · 16 users",
+       "Gemma 4 26B・16 人"
+      ],
+      [
+       "12",
+       "12"
+      ]
+     ],
+     [
+      [
+       "Qwen3.6 35B · 16 users",
+       "Qwen3.6 35B・16 人"
+      ],
+      [
+       "12",
+       "12"
+      ]
+     ]
+    ]
+   },
+   {
+    "cap": [
+     "Wait for the first word, slowest 5% (P95, seconds; lower is better)",
+     "首字等待最慢 5%（P95，秒；越低越好）"
+    ],
+    "say": [
+     "Long inputs make the wait long even when speed is fine.",
+     "即使速度足夠，長輸入仍使首字等待偏長。"
+    ],
+    "head": [
+     [
+      "Case",
+      "情境"
+     ],
+     [
+      "Result",
+      "結果"
+     ]
+    ],
+    "rows": [
+     [
+      [
+       "Gemma 4 26B · 4 users",
+       "Gemma 4 26B・4 人"
+      ],
+      [
+       "13.9",
+       "13.9"
+      ]
+     ],
+     [
+      [
+       "Gemma 4 26B · 8 users",
+       "Gemma 4 26B・8 人"
+      ],
+      [
+       "23.2",
+       "23.2"
+      ]
+     ],
+     [
+      [
+       "Qwen3.6 35B · 4 users",
+       "Qwen3.6 35B・4 人"
+      ],
+      [
+       "14.8",
+       "14.8"
+      ]
+     ],
+     [
+      [
+       "Qwen3.6 35B · 8 users",
+       "Qwen3.6 35B・8 人"
+      ],
+      [
+       "25.3",
+       "25.3"
+      ]
+     ],
+     [
+      [
+       "Qwen3.8 27B · 4 users",
+       "Qwen3.8 27B・4 人"
+      ],
+      [
+       "36.9",
+       "36.9"
+      ]
+     ],
+     [
+      [
+       "Qwen3.8 27B · 8 users",
+       "Qwen3.8 27B・8 人"
+      ],
+      [
+       "72.0",
+       "72.0"
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "links": [],
+ "notes": [
+  "資料來源：測試部 2026-12-10 單卡 slot 實測；准入政策與 vLLM 尚在測試"
+ ],
+ "verdict": {
+  "a": [
+   "Shared 256K pool on one card",
+   "單卡 256K 共用 KV 池"
+  ],
+  "b": [
+   "PRO6000, 4／8／16 users, three models",
+   "PRO6000，4／8／16 人，三個模型"
+  ],
+  "res": [
+   "8 users at 20 tok/s or more (Gemma 4, Qwen3.6); first word can take 23–25 s (P95).",
+   "8 人每人 20 tok/s 以上（Gemma 4、Qwen3.6）；首字 P95 約 23–25 秒。"
+  ],
+  "rec": [
+   "Use with a limit: cap 8 users per card for Gemma 4 or Qwen3.6, 4 for Qwen3.8 (at 15 tok/s).",
+   "有條件採用：Gemma 4、Qwen3.6 每卡上限 8 人；Qwen3.8 上限 4 人（以 15 tok/s 計）。"
+  ],
+  "next": [
+   "Test team finishes the admission rule and vLLM runs.",
+   "由測試部完成准入政策與 vLLM 測試。"
+  ],
+  "rows": [
+   [
+    [
+     "Speed per user",
+     "每人速度"
+    ],
+    [
+     "4／8／16 users · mixed 64K／8K／4K · 3 waves",
+     "4／8／16 人 · 64K／8K／4K 混合 · 3 波"
+    ],
+    [
+     "8 users: 29–31 tok/s; 16 users: 12",
+     "8 人 29–31 tok/s；16 人 12"
+    ],
+    [
+     "",
+     0
+    ]
+   ],
+   [
+    [
+     "First word",
+     "首字等待"
+    ],
+    [
+     "Same runs, P95",
+     "同批測試，P95"
+    ],
+    [
+     "8 users: 23–25 s (Qwen3.8: 72 s)",
+     "8 人 23–25 秒（Qwen3.8：72 秒）"
+    ],
+    [
+     "",
+     0
+    ]
+   ],
+   [
+    [
+     "Admission rule",
+     "准入政策"
+    ],
+    [
+     "More requests than slots",
+     "請求數超過 slot 數"
+    ],
+    [
+     "Not measured yet",
+     "尚未量測"
+    ],
+    [
+     "",
+     0
+    ]
+   ]
+  ]
+ }
+}
