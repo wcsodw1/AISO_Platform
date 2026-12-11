@@ -31,7 +31,7 @@
   function pick(it) {
     var b = it.body, rows = b.querySelectorAll(".p3-three > li");
     if (rows.length) return it.n === 1 ? rows[rows.length - 1] : rows[Math.min(1, rows.length - 1)];
-    return b.querySelector(".sa-lead") || b.querySelector(".p3-t tbody tr td:last-child") || b.querySelector(".rs-big") || b.querySelector(".rs-m") || b.querySelector("p");
+    return b.querySelector(".sa-lead") || b.querySelector(".st-say") || b.querySelector(".p3-t tbody tr td:last-child") || b.querySelector(".rs-big") || b.querySelector(".rs-m") || b.querySelector("p");
   }
   function paint() {
     items.forEach(function (it) {

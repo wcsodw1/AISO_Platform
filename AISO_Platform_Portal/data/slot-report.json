@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-11",
  "headline": {
-  "en": "Benefit: when short and long requests come mixed, the gateway sends each one to a card with room; when every card is full they queue, and a very long document borrows one card.",
-  "zh": "效益：長短請求混在一起時，分流程式自動把每筆送到有空位的卡；全部卡都滿就排隊，超長文件借一張卡單獨處理。",
+  "en": "Benefit: requests are routed automatically; full cards queue, very long documents borrow a card.",
+  "zh": "效益：長短請求自動分流，全滿就排隊，超長文件借卡。",
   "items": [
    [
     "1. The card has a free place and enough memory → it starts right away. (measured on one card)",
@@ -2126,7 +2126,136 @@
     }
    ],
    "sum_en": "One PRO6000 (GPU 2), llama.cpp b11561, Q4_K_M, KV f16, 8 slots, 256K shared pool, R&D gateway in front; Gemma 4 26B first, then Qwen3.6 35B. Updated as each scenario finishes.",
-   "sum_zh": "單張 PRO6000（GPU 2），llama.cpp b11561，Q4_K_M、KV f16，8 slot，256K 共用池，前接研發部分流程式；先 Gemma 4 26B，再 Qwen3.6 35B。每完成一個情境即更新。"
+   "sum_zh": "單張 PRO6000（GPU 2），llama.cpp b11561，Q4_K_M、KV f16，8 slot，256K 共用池，前接研發部分流程式；先 Gemma 4 26B，再 Qwen3.6 35B。每完成一個情境即更新。",
+   "story": [
+    {
+     "tag": [
+      "General (mixed)",
+      "一般（混合）"
+     ],
+     "say": [
+      "Keep one long request per card: normal requests stay fast.",
+      "每張卡只放 1 筆長請求，一般請求才快。"
+     ],
+     "unit": [
+      "tok/s",
+      "tok/s"
+     ],
+     "cap": [
+      "Speed of normal (8K) requests, by long requests on the same card (6 users)",
+      "同一張卡放幾筆長請求，一般（8K）請求的速度（6 人）"
+     ],
+     "bars": [
+      {
+       "label": [
+        "1 long",
+        "1 筆長請求"
+       ],
+       "v": 27,
+       "tone": "good"
+      },
+      {
+       "label": [
+        "2 long",
+        "2 筆長請求"
+       ],
+       "v": 22,
+       "tone": "good"
+      },
+      {
+       "label": [
+        "3 long",
+        "3 筆長請求"
+       ],
+       "v": 14,
+       "tone": "bad"
+      }
+     ],
+     "line": {
+      "v": 20,
+      "label": [
+       "target 20",
+       "目標 20"
+      ]
+     }
+    },
+    {
+     "tag": [
+      "Heavy traffic",
+      "大流量"
+     ],
+     "say": [
+      "Twice the users: all finish, but the first reply takes 99 s instead of 9 s.",
+      "人數加倍：全部做得完，但開始回答前要等 99 秒（原本 9 秒）。"
+     ],
+     "unit": [
+      "s",
+      "秒"
+     ],
+     "cap": [
+      "Wait before the reply starts, 8K requests",
+      "開始回答前的等待（8K 請求）"
+     ],
+     "bars": [
+      {
+       "label": [
+        "6 users · 54/54 done",
+        "6 人・54/54 成功"
+       ],
+       "v": 9,
+       "tone": "good"
+      },
+      {
+       "label": [
+        "12 users · 62/62 done",
+        "12 人・62/62 成功"
+       ],
+       "v": 99,
+       "tone": "bad"
+      }
+     ]
+    },
+    {
+     "tag": [
+      "Heavy traffic · very long",
+      "大流量・超長文件"
+     ],
+     "say": [
+      "Never squeeze a very long document into a busy card: borrow one and empty it first.",
+      "超長文件不能硬塞進忙碌的卡：要先借一張、清空再做。"
+     ],
+     "unit": [
+      "s",
+      "秒"
+     ],
+     "cap": [
+      "Wait before the reply starts, 128K document",
+      "開始回答前的等待（128K 文件）"
+     ],
+     "bars": [
+      {
+       "label": [
+        "On an empty card",
+        "空卡單獨做"
+       ],
+       "v": 57,
+       "tone": "good"
+      },
+      {
+       "label": [
+        "Squeezed into a busy card",
+        "插進忙碌的卡"
+       ],
+       "v": 432,
+       "tone": "bad"
+      }
+     ]
+    }
+   ],
+   "story_note": [
+    "Single-card tests, 12/11, Gemma 4 26B. Speed and wait targets are not met yet under either load; borrowing a card is coded, not tested. Also: a 40-minute multi-turn run finished 902/902. Qwen3.6 not tested yet.",
+    "12/11 單卡實測，Gemma 4 26B。兩種負載都還沒達到速度與等待目標；借卡切換程式有、未實測。另：多輪對話連跑 40 分鐘 902/902 成功。Qwen3.6 尚未測。"
+   ]
   }
  ],
  "result": {
