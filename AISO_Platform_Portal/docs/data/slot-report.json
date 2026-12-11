@@ -2146,8 +2146,8 @@
         "Inkling 2 Mini・情境 1–5（llama.cpp b12887，比 Gemma 4／Qwen3.6 用的 b11561 新；情境 3 用修正版分流程式）"
        ],
        [
-        "—",
-        "—"
+        "Scenario 1 (one very long request, alone): 128K 3/3 OK, wait 214–216 s, 34.6 tok/s (Gemma 4: 57 s, 38 tok/s; Qwen3.6: 22 s, 130 tok/s). 256K running.",
+        "情境 1（超長單筆、單獨）：128K 3/3 成功，等待 214–216 秒、34.6 tok/s（Gemma 4：57 秒、38 tok/s；Qwen3.6：22 秒、130 tok/s）。256K 測試中。"
        ],
        [
         "Running (started 15:47)",
