@@ -829,6 +829,148 @@
     "500 people, Gemma 4 26B (Qwen3.6 is the same; Qwen3.8 splits into cards: short 5, 64K 2). Server counts are estimates and the first-word target is not met. Tap a row to open it.",
     "500 人、Gemma 4 26B（Qwen3.6 相同；Qwen3.8 改分卡：短 5、64K 2）。台數為試算，首字目標未達。點列可看該情境。"
    ]
+  },
+  "system": {
+   "title": [
+    "The whole system: who adjusts what",
+    "整體架構：誰在做動態調整"
+   ],
+   "users": [
+    "500 users",
+    "500 位使用者"
+   ],
+   "gw": [
+    "AISO Gateway · across cards",
+    "AISO Gateway · 管「跨卡」"
+   ],
+   "gwsub": [
+    "Model · length · slot · KV · which GPU",
+    "模型 · 長度 · slot · KV · 分到哪張 GPU"
+   ],
+   "gwstate": [
+    "Working today: queue by length, change a card's limit by hand. Planned, not written: pick a card, pause it, wait until empty, route across cards.",
+    "現在有：依長度排隊、手動調單卡收件上限。規劃（尚未寫成自動）：自動挑卡、暫停、等清空、多卡分流。"
+   ],
+   "servers": [
+    "Normal 15%: {n} servers · peak 30%: {p} servers (general mix)",
+    "一般 15%：{n} 台 · 巔峰 30%：{p} 台（一般混合）"
+   ],
+   "peakonly": [
+    "added at peak",
+    "巔峰才需要"
+   ],
+   "engine": [
+    "Inference engine scheduler · inside each card",
+    "推論引擎排程 · 管「卡內」"
+   ],
+   "enginesub": [
+    "llama.cpp / vLLM / SGLang: real KV allocation · batching · prefill · decode",
+    "llama.cpp／vLLM／SGLang：實際 KV 分配 · 批次 · prefill · decode"
+   ],
+   "enginestate": [
+    "The slot count is fixed when the engine starts; what changes while running is how many requests the Gateway lets in. All tests on this page used llama.cpp.",
+    "slot 數在引擎啟動時就固定；執行中動態改的是 Gateway 的收件上限。本頁實測皆用 llama.cpp。"
+   ]
+  },
+  "borrow": {
+   "title": [
+    "A 128K request: borrow one card, then give it back (8 → 1 → 8)",
+    "收到 128K：借一張卡獨占，做完歸還（8 → 1 → 8）"
+   ],
+   "tag": [
+    "Planned, not tested",
+    "規劃，未實測"
+   ],
+   "states": [
+    {
+     "t": [
+      "Normal · 64 slots",
+      "正常運作 · 64 slot"
+     ],
+     "long": -1,
+     "x": [
+      "8 cards, up to 8 requests each.",
+      "8 張卡，每卡最多 8 筆。"
+     ]
+    },
+    {
+     "t": [
+      "128K in · 56 + 1",
+      "超長獨占 · 56＋1"
+     ],
+     "long": 2,
+     "x": [
+      "The 128K request runs alone on GPU 2; the other 7 cards keep taking requests.",
+      "128K 只在 GPU 2 單獨執行；其他 7 張照常收件。"
+     ]
+    },
+    {
+     "t": [
+      "Done · back to 64",
+      "完成 · 恢復 64"
+     ],
+     "long": -1,
+     "x": [
+      "GPU 2's limit goes back to 8.",
+      "GPU 2 收件上限調回 8。"
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "Gateway picks GPU 2, stops giving it normal requests and waits for the running ones to finish.",
+     "Gateway 選 GPU 2，暫停給它一般請求，等在跑的做完。"
+    ],
+    [
+     "After the 128K request ends, the Gateway checks the KV is free and restores the limit.",
+     "128K 做完後，Gateway 確認 KV 已釋放，恢復收件上限。"
+    ]
+   ],
+   "key": [
+    [
+     "#5fb3a1",
+     [
+      "Normal request",
+      "一般請求"
+     ]
+    ],
+    [
+     "#4a7fc4",
+     [
+      "Very long request",
+      "超長請求"
+     ]
+    ],
+    [
+     "#7d818a",
+     [
+      "Paused",
+      "暫停分配"
+     ]
+    ]
+   ],
+   "notes": [
+    [
+     "Not tested: the 8 → 1 → 8 switch, routing across several cards, and first-word time on the other cards meanwhile.",
+     "未實測：8→1→8 切換、多卡分流、長請求期間其他卡的首字。"
+    ],
+    [
+     "Measured on one card: a 128K inserted into a busy card gave first word median 432 s and slowed short requests to as low as 3.7 tok/s. That is why the card is emptied first.",
+     "單卡實測：忙碌的卡直接插入 128K，首字中位 432 秒，短請求最慢掉到 3.7 tok/s。所以要先清空。"
+    ],
+    [
+     "8 slots is the setting's upper limit, not measured capacity: on 12/11, with 6 users some requests already fell under 20 tok/s; with 12 the longest wait was 284 s.",
+     "每卡 8 slot 是設定上限，不是實測容量：12/11 單卡 6 人就有請求低於 20 tok/s，12 人時最久等 284 秒。"
+    ],
+    [
+     "128K uses only half of the 256K pool. Keeping the card to itself is our policy, not an engine limit.",
+     "128K 只用到 256K 池的一半；「獨占」是我們的政策，不是引擎限制。"
+    ]
+   ],
+   "other": [
+    "The other option: keep dedicated cards idle for long requests",
+    "另一種做法：常備專用卡等長請求"
+   ]
   }
  },
  "statuses": {
