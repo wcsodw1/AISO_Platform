@@ -147,7 +147,7 @@
         Array.prototype.forEach.call(pane(3).querySelectorAll("[data-cv]"), function (x) { x.hidden = x.getAttribute("data-cv") !== b.getAttribute("data-cvb"); });
       }; });
     }
-    /* David 2026-12-11 「每個cell(slot)請幫我塞進相對應的使用情境(部門)」: same department mix as Customize VIS; one square = one request at peak */
+    /* David 2026-12-11 「每個cell(slot)請幫我塞進相對應的使用情境(部門)」: same department mix as Customize; one square = one request at peak */
     var Dp = A.depts;
     if (Dp && Y && pane("ov")) fetch("data/input-token-public.json").then(function (r) { return r.json(); }).then(function (D) {
       var ws = D.workforceSizingTW, cat = {}; D.categories.forEach(function (c) { cat[c.id] = c; });

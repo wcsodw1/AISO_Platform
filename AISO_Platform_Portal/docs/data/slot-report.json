@@ -519,8 +519,8 @@
      "一般混合"
     ],
     "head": [
-     "4K 2.77% · 8K 83.93% · 64K 13.30% (VIS default)",
-     "4K 2.77%、8K 83.93%、64K 13.30%（VIS 預設）"
+     "4K 2.77% · 8K 83.93% · 64K 13.30% (default case)",
+     "4K 2.77%、8K 83.93%、64K 13.30%（預設情境）"
     ],
     "tag": [
      "Measured on one card (12/10); server count is an estimate",
@@ -961,8 +961,8 @@
      "go": 0,
      "side": 1,
      "name": [
-      "General mix (VIS default)",
-      "一般混合（VIS 預設）"
+      "General mix (default case)",
+      "一般混合（預設情境）"
      ],
      "use": [
       "Shared pool, 8 per card, at most one 64K",
@@ -1402,8 +1402,8 @@
     ]
    },
    "note": [
-    "Each square is one request at peak (150 of 500 people), labelled with its department. Split by the same department mix as Customize VIS (Taiwan Ministry of Labor, electronic components, 2025). Illustration only: the Gateway routes by length, a card is not reserved for a department.",
-    "每一格是巔峰時的一筆請求（500 人中 150 筆），標上部門。部門比例與 Customize VIS 同一組（勞動部 2025 年電子零組件製造業）。僅為示意：分流依請求長度，卡不固定給某部門。"
+    "Each square is one request at peak (150 of 500 people), labelled with its department. Split by the same department mix as Customize (Taiwan Ministry of Labor, electronic components, 2025). Illustration only: the Gateway routes by length, a card is not reserved for a department.",
+    "每一格是巔峰時的一筆請求（500 人中 150 筆），標上部門。部門比例與 Customize 同一組部門比例（勞動部 2025 年電子零組件製造業）。僅為示意：分流依請求長度，卡不固定給某部門。"
    ],
    "legend": [
     "Solid frame: the 10 cards used normally · dashed: 10 more at peak · empty: 4 spare. Gold: R&D coding (64K), one per card.",
