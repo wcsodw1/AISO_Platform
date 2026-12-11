@@ -2152,8 +2152,8 @@
       "一般（混合）"
      ],
      "say": [
-      "One long request per card keeps it fast.",
-      "每張卡只放 1 筆長請求，才會快。"
+      "Suggested: one long request per card.",
+      "建議每張卡只放 1 筆長請求。"
      ],
      "unit": [
       "tok/s",
@@ -2203,8 +2203,8 @@
       "大流量"
      ],
      "say": [
-      "Twice the users: wait goes from 9 s to 99 s.",
-      "人數加倍：等待從 9 秒變 99 秒。"
+      "Add cards for more users: otherwise 99 s wait (was 9 s).",
+      "人多建議加卡：不加要等 99 秒（原 9 秒）。"
      ],
      "unit": [
       "s",
@@ -2239,8 +2239,8 @@
       "大流量・超長文件"
      ],
      "say": [
-      "Give a very long document its own card.",
-      "超長文件要借空卡做，別硬塞。"
+      "Suggested: give a very long document an empty card.",
+      "建議超長文件借一張空卡做。"
      ],
      "unit": [
       "s",
@@ -2280,7 +2280,7 @@
   "en": "Result",
   "zh": "結果",
   "say_en": "Gemma 4 and Qwen3.6 hold 8 mixed users on one card; Qwen3.8 needs separate short and long cards.",
-  "say_zh": "Gemma 4、Qwen3.6 單卡可混合 8 人；Qwen3.8 須長短請求分卡。",
+  "say_zh": "Gemma 4、Qwen3.6 單卡可混合 8 人；Qwen3.8 建議長短分卡。",
   "table": {
    "cap": [
     "Words per second of the slowest request, mixed card with 8 requests",
