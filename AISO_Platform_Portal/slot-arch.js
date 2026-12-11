@@ -263,9 +263,9 @@ window.SlotArch = function (A, host, done) {
       '<p class="sa-bt" style="margin:22px 0 4px"><span>' + bi("When a card is taken out", "停用條件") + "</span></p>" +
       term(["One failed call", "單次呼叫失敗"], ["No new work for 30 s, then it returns by itself.", "暫停派工 30 秒後自動恢復。"], ["c"]) +
       term(["The unanswered request", "未回應的請求"], ["Sent to another card (retry has to be switched on).", "改派其他卡（需開啟重試）。"], ["c"]) +
-      term(["3 failures in 10 minutes", "10 分鐘內失敗 3 次"], ["The card is taken out and the administrator is notified.", "停用該卡並通知系統管理員。"], ["p"]) +
-      term(["Back in service", "恢復派工"], ["Only after the administrator confirms the repair.", "管理員確認修復後手動恢復。"], ["p"]) +
-      '<div class="sa-alert"><p class="sa-alh"><span>' + bi("Notification (mock-up, planned)", "通知畫面示意（規劃）") + '</span></p><p class="sa-alt"><span>' + bi("⚠ Server 1 · GPU 5 taken out", "⚠ Server 1 · GPU 5 已停用") + "</span></p><p><span>" + bi("3 failures in 10 minutes. New requests go to the other 7 cards (56 slots).", "10 分鐘內失敗 3 次。新請求改派其餘 7 張卡（56 Slots）。") + "</span></p><p><span>" + bi("To: system administrator", "通知對象：系統管理員") + '</span></p><p class="sa-alb"><i><span>' + bi("View log", "查看紀錄") + "</span></i><i><span>" + bi("Resume", "恢復派工") + "</span></i></p></div>" +
+      term(["3 failures in 10 minutes", "10 分鐘內失敗 3 次"], ["The card is taken out and the administrator is notified (off by default).", "停用該卡並通知系統管理員（預設關閉）。"], ["c"]) +
+      term(["Back in service", "恢復派工"], ["Only after the administrator confirms the repair.", "管理員確認修復後手動恢復。"], ["c"]) +
+      '<div class="sa-alert"><p class="sa-alh"><span>' + bi("Notification (screen is a mock-up)", "通知示意（畫面為規劃）") + '</span></p><p class="sa-alt"><span>' + bi("⚠ Server 1 · GPU 5 taken out", "⚠ Server 1 · GPU 5 已停用") + "</span></p><p><span>" + bi("3 failures in 10 minutes. New requests go to the other 7 cards (56 slots).", "10 分鐘內失敗 3 次。新請求改派其餘 7 張卡（56 Slots）。") + "</span></p><p><span>" + bi("To: system administrator", "通知對象：系統管理員") + '</span></p><p class="sa-alb"><i><span>' + bi("View log", "查看紀錄") + "</span></i><i><span>" + bi("Resume", "恢復派工") + "</span></i></p></div>" +
       '<p class="sa-p"><span>' + bi("A user cancels: the slot is free in 0.11 s.", "請求中斷：0.11 秒釋放 Slot。") + "</span></p>" + badge(["m"]) +
       '<p class="sa-p"><span>' + bi("Queued too long: the request is told to retry (429).", "排隊逾時：回傳 429，請使用者稍後重試。") + "</span></p>" + badge(["m"]);
 
