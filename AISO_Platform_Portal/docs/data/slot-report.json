@@ -1141,6 +1141,144 @@
    "sum_en": "In the 8-user Qwen3.8 case another program entered the same card during wave 3. Routing across several machines cannot be tested on one card.",
    "sum_zh": "Qwen3.8 之 8 人組第 3 波時同卡有其他程式進入。多機路由無法於單卡測試。",
    "tables": []
+  },
+  {
+   "n": 4,
+   "en": "Real-use scenarios",
+   "zh": "實際使用情境",
+   "status": "progress",
+   "mean_en": "One PRO6000 (GPU 2), llama.cpp b11561, Q4_K_M, KV f16, 8 slots, 256K shared pool, R&D gateway in front; Gemma 4 26B first, then Qwen3.6 35B. Updated as each scenario finishes.",
+   "mean_zh": "單張 PRO6000（GPU 2），llama.cpp b11561，Q4_K_M、KV f16，8 slot，256K 共用池，前接研發部分流程式；先 Gemma 4 26B，再 Qwen3.6 35B。每完成一個情境即更新。",
+   "tone": "",
+   "big": "1/7",
+   "big_en": "scenarios done",
+   "big_zh": "情境完成數",
+   "label_en": "Running",
+   "label_zh": "測試中",
+   "tables": [
+    {
+     "cap": [
+      "Scenarios, 2026-12-11 (live)",
+      "情境測試，2026-12-11（即時）"
+     ],
+     "head": [
+      [
+       "Scenario",
+       "情境"
+      ],
+      [
+       "Result",
+       "結果"
+      ],
+      [
+       "Status",
+       "狀態"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "Gemma 4 · 1 very long request: 128K input (130,820 tokens)",
+        "Gemma 4・1 超長單筆：128K 輸入（130,820 token）"
+       ],
+       [
+        "Fits; first word 55 s, 38 tok/s, about 74 GB",
+        "放得下；首字 55 秒、38 tok/s、顯存約 74 GB"
+       ],
+       [
+        "Done (1st of 3 runs)",
+        "完成（3 次中第 1 次）"
+       ]
+      ],
+      [
+       [
+        "Gemma 4 · 1 very long request: 252K input",
+        "Gemma 4・1 超長單筆：252K 輸入"
+       ],
+       [
+        "—",
+        "—"
+       ],
+       [
+        "Running",
+        "測試中"
+       ]
+      ],
+      [
+       [
+        "Gemma 4 · 2 random arrivals (about 6 normal, 12 peak)",
+        "Gemma 4・2 持續隨機進出（一般約 6、巔峰約 12 人）"
+       ],
+       [
+        "—",
+        "—"
+       ],
+       [
+        "Not started",
+        "未開始"
+       ]
+      ],
+      [
+       [
+        "Gemma 4 · 3 long request in a busy mix",
+        "Gemma 4・3 忙碌中插入長請求"
+       ],
+       [
+        "—",
+        "—"
+       ],
+       [
+        "Not started",
+        "未開始"
+       ]
+      ],
+      [
+       [
+        "Gemma 4 · 4 full pool and cancelled requests",
+        "Gemma 4・4 滿載與中斷"
+       ],
+       [
+        "—",
+        "—"
+       ],
+       [
+        "Not started",
+        "未開始"
+       ]
+      ],
+      [
+       [
+        "Gemma 4 · 5 multi-turn, 40 min",
+        "Gemma 4・5 多輪與 40 分鐘"
+       ],
+       [
+        "—",
+        "—"
+       ],
+       [
+        "Not started",
+        "未開始"
+       ]
+      ],
+      [
+       [
+        "Qwen3.6 · scenarios 1–5",
+        "Qwen3.6・情境 1–5"
+       ],
+       [
+        "—",
+        "—"
+       ],
+       [
+        "Not started",
+        "未開始"
+       ]
+      ]
+     ]
+    }
+   ],
+   "sum_en": "One PRO6000 (GPU 2), llama.cpp b11561, Q4_K_M, KV f16, 8 slots, 256K shared pool, R&D gateway in front; Gemma 4 26B first, then Qwen3.6 35B. Updated as each scenario finishes.",
+   "sum_zh": "單張 PRO6000（GPU 2），llama.cpp b11561，Q4_K_M、KV f16，8 slot，256K 共用池，前接研發部分流程式；先 Gemma 4 26B，再 Qwen3.6 35B。每完成一個情境即更新。"
   }
  ],
  "result": {
@@ -1495,8 +1633,8 @@
      "超長請求・持續隨機進出（一般約 6、巔峰約 12 人，假設值）・忙碌中插長請求・滿載與中斷・多輪與 40 分鐘"
     ],
     [
-     "Not started",
-     "尚未開始"
+     "1 of 7 scenario steps done; running",
+     "1／7 項完成，測試中"
     ],
     [
      "",
