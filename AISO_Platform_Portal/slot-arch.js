@@ -25,24 +25,24 @@ window.SlotArch = function (A, host, done) {
     "#opArch .sa-p{margin:12px 0;font-size:17px;line-height:1.7;color:#e4dfd2}#opArch .sa-note{margin:12px 0;font-size:14px;line-height:1.6;color:#9a9485}",
     "#opArch .sa-flow{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:0;margin:0 0 36px}#opArch .sa-flow li{counter-increment:s;position:relative;margin:0;font-size:16px;line-height:1.6}#opArch .sa-flow li::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;margin-bottom:12px;border-radius:50%!important;background:#d8c779;color:#17150f;font-weight:800;font-size:21px}#opArch .sa-flow li:not(:last-child)::after{content:'\\2192';position:absolute;top:8px;right:-22px;color:#8d8676;font-size:22px}#opArch .sa-flow p{margin:0 0 8px}",
     "#opArch .sa-st{display:inline-block;font-style:normal;font-size:13px;white-space:nowrap;color:#9a9485}#opArch .sa-st small.zhs{display:inline;color:inherit}#opArch .sa-st::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:#6b665c}#opArch .st-m::before{background:#5f9b76}#opArch .st-c::before{background:#b9884f}#opArch .st-p::before{background:transparent;box-shadow:0 0 0 1px #b9a46a inset}",
-    "#opArch .sa-srv{margin:0 0 26px}#opArch .sa-srv>.sa-t0{display:block;font-size:14px;color:#9a9485;margin:0 0 10px}#opArch .sa-srv>div{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}",
-    "#opArch .sa-gpu{background:rgba(255,255,255,.035);border-radius:14px;padding:12px;transition:background .15s}#opArch .sa-gpu:hover{background:rgba(255,255,255,.065)}#opArch .sa-gpu>b{display:block;font-size:13px;color:#9a9485;margin-bottom:8px}#opArch .sa-gpu>span{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#opArch .sa-gpu>small{display:block;margin-top:8px;font-size:13px;color:#d8c779}#opArch .sa-gpu>small small.zhs{display:inline;color:inherit}",
-    "#opArch .sa-gpu.added{opacity:.55}#opArch .sa-gpu.added:hover{opacity:1}#opArch .sa-gpu.spare{opacity:.35}#opArch .sa-gpu.borrowed{box-shadow:0 0 0 1px #6f8fb5 inset}#opArch .sa-gpu.down{box-shadow:0 0 0 1px #8a5249 inset}",
-    "#opArch .sa-s{display:block;min-height:26px;line-height:26px;border-radius:7px;background:rgba(255,255,255,.05);font-size:12px;text-align:center;white-space:nowrap;overflow:hidden;color:#e4dfd2;text-decoration:none;transition:filter .12s,transform .12s}#opArch .sa-s small.zhs{display:inline;font-size:inherit;color:inherit}#opArch a.sa-s:hover,#opArch a.sa-s:focus-visible,#opArch a.sa-s.hi{filter:brightness(1.6);transform:translateY(-1px)}",
-    "#opArch .k-writing{background:#4a3d5c}#opArch .k-info{background:#2f4f55}#opArch .k-longdoc{background:#2c4059}#opArch .k-ops{background:#2c473b}#opArch .k-coding{background:#5a4a2a}",
-    "#opArch .sa-s.off{background:#2a2b2d;color:#77756f}#opArch .sa-s.wide{grid-column:span 2}#opArch .sa-s.new{background:#d8c779;color:#17150f;font-weight:800}",
-    "#opArch .sa-legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 14px;font-size:14px;color:#cfc7b4}#opArch .sa-legend span{display:inline-flex;align-items:center;gap:7px}#opArch .sa-legend i{width:13px;height:13px;border-radius:4px}#opArch .sa-legend small.zhs{display:inline;color:inherit}",
-    "#opArch .sa-queue{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 18px;border-radius:14px;background:rgba(216,199,121,.07);font-size:15px}#opArch .sa-queue p{margin:0 12px 0 0}#opArch .sa-queue .sa-s{padding:0 12px}",
+    "#opArch .sa-pic{margin:34px 0 14px;font-size:24px;line-height:1.35;color:#f3efe5}#opArch .sa-pic small.zhs{display:inline;font-size:inherit;color:inherit}",
+    "#opArch .sa-srv{margin:0 0 22px;border:1px solid rgba(255,255,255,.2);padding:16px 18px 18px}#opArch .sa-sh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 14px;font-size:22px;font-weight:800;color:#f3efe5}#opArch .sa-sh small.zhs{display:inline;font-size:inherit;color:inherit}#opArch .sa-sh em{font-style:normal;font-size:19px;color:#cfc7b4;white-space:nowrap}#opArch .sa-srv>div:last-child{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}",
+    "#opArch .sa-gpu{background:rgba(160,190,225,.07);border:1px solid transparent;padding:14px 12px 12px;text-align:center;transition:background .15s}#opArch .sa-gpu:hover{background:rgba(160,190,225,.12)}#opArch .sa-gpu>b{display:block;font-size:17px;color:#f3efe5}#opArch .sa-gpu>.sa-model{display:block;margin:2px 0 10px;font-size:14px;font-weight:700;color:#7fae8f}#opArch .sa-gpu>span.sa-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}#opArch .sa-gpu>small{display:block;margin-top:8px;font-size:14px;line-height:1.5;color:#a9a394}#opArch .sa-gpu>small small.zhs{display:inline;color:inherit}#opArch .sa-gpu>small.sa-foot{margin-top:2px;color:#d8c779}",
+    "#opArch .sa-gpu.added{border:1px dashed rgba(255,255,255,.28)}#opArch .sa-gpu.spare{background:rgba(255,255,255,.025)}#opArch .sa-gpu.spare>b,#opArch .sa-gpu.spare>small{color:#6f6b62}#opArch .sa-gpu.borrowed{border-color:#6f8fb5}#opArch .sa-gpu.down{border-color:#8a5249;background:rgba(140,80,70,.12)}",
+    "#opArch .sa-s{display:block;height:30px;background:rgba(255,255,255,.07);font:800 13px/30px sans-serif;text-align:center;white-space:nowrap;overflow:hidden;color:#e4dfd2;text-decoration:none}#opArch .sa-s small.zhs{display:inline;font-size:inherit;color:inherit}#opArch a.sa-s:hover,#opArch a.sa-s:focus-visible,#opArch a.sa-s.hi{filter:brightness(1.7)}",
+    "#opArch .k-std{background:#3d6a50}#opArch .k-long{background:#3f5f8a}#opArch .sa-s.off{background:rgba(255,255,255,.04)}#opArch .sa-s.wide{grid-column:span 8}#opArch .sa-s.new{background:#d8c779;color:#17150f}#opArch .sa-empty{display:block;height:30px;line-height:30px;font-size:14px;color:#6f6b62}#opArch .sa-empty small.zhs{display:inline;color:inherit}",
+    "#opArch .sa-legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 8px;font-size:15px;color:#cfc7b4}#opArch .sa-legend span{display:inline-flex;align-items:center;gap:8px}#opArch .sa-legend i{width:15px;height:15px}#opArch .sa-legend small.zhs{display:inline;color:inherit}",
+    "#opArch .sa-queue{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 18px;border-radius:14px;background:rgba(216,199,121,.07);font-size:15px}#opArch .sa-queue p{margin:0 12px 0 0}#opArch .sa-queue .sa-s{width:30px}",
     "#opArch .sa-nums{display:flex;flex-wrap:wrap;gap:18px 56px;margin:30px 0 6px}#opArch .sa-nums div{font-size:15px;color:#9a9485}#opArch .sa-nums .sa-big{display:block;font-size:38px;font-weight:800;line-height:1.3;color:#d8c779}#opArch .sa-nums small.zhs{display:inline;color:inherit}#opArch .sa-nums .sa-big *{font-size:inherit;color:inherit}",
     "#opArch .sa-more{margin:28px 0 0}#opArch .sa-more>summary{cursor:pointer;font-weight:700;color:#cfc7b4;padding:10px 0}#opArch .sa-more[open]>summary{color:#d8c779}",
-    "#opArch .sa-pair{display:grid;grid-template-columns:1fr 1fr;gap:28px}#opArch .sa-pair .sa-srv>div{grid-template-columns:repeat(2,1fr)}",
+    "#opArch .sa-pair{display:grid;grid-template-columns:1fr 1fr;gap:28px}#opArch .sa-pair .sa-srv>div:last-child{grid-template-columns:repeat(2,1fr)}",
     "#opArch .sa-layers{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:0 0 30px}#opArch .sa-layers>div{position:relative;font-size:15px;line-height:1.6;color:#cfc7b4}#opArch .sa-layers .sa-h{display:block;font-weight:700;font-size:17px;color:#f3efe5;margin-bottom:6px}#opArch .sa-layers>div:not(:last-child)::after{content:'\\2192';position:absolute;top:0;right:-22px;color:#8d8676;font-size:22px}",
     "#opArch .sa-ol{counter-reset:o;list-style:none;padding:0;margin:0 0 24px}#opArch .sa-ol li{counter-increment:o;position:relative;padding:0 0 0 38px;margin:12px 0;line-height:1.7}#opArch .sa-ol li::before{content:counter(o);position:absolute;left:0;top:2px;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:rgba(216,199,121,.18);color:#d8c779;font-size:13px;font-weight:800}",
     "#opArch .sa-t .sa-h{font-weight:700}#opArch .sa-scroll{overflow-x:auto}#opArch .sa-t{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6}#opArch .sa-t th{text-align:left;color:#9a9485;font-weight:600}#opArch .sa-t th,#opArch .sa-t td{padding:10px 12px 10px 0;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}#opArch .sa-t small.zhs{white-space:normal}",
     "#opArch .sa-cv{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#opArch .sa-cv button{cursor:pointer;font:700 15px inherit;padding:7px 14px;border:0;border-radius:999px;background:rgba(255,255,255,.05);color:#cfc7b4}#opArch .sa-cv button[aria-selected=true]{background:rgba(216,199,121,.22);color:#d8c779}",
     "#opArch .sa-kv{display:flex;gap:2px;height:22px;border-radius:6px;overflow:hidden;background:rgba(255,255,255,.06);margin:4px 0}#opArch .sa-kv span{display:block;font:700 12px/22px sans-serif;text-align:center;color:#ece7da;overflow:hidden}#opArch .sa-kvn{margin:14px 0 4px;font-size:14px;color:#9a9485}#opArch .sa-slots{display:flex;gap:5px}#opArch .sa-slots span{flex:1;height:12px;border-radius:4px;background:rgba(255,255,255,.07)}",
     "@media (max-width:760px){#opArch .sa-flow,#opArch .sa-layers,#opArch .sa-pair{grid-template-columns:1fr}#opArch .sa-flow{gap:20px}#opArch .sa-flow li{padding-left:60px;min-height:46px}#opArch .sa-flow li::before{position:absolute;left:0;top:0}#opArch .sa-flow li::after,#opArch .sa-layers>div::after{display:none}#opArch .sa-lead{font-size:21px}}",
-    "@media (max-width:620px){#opArch .sa-srv>div{grid-template-columns:repeat(2,1fr)}#opArch .sa-gpu>span{grid-template-columns:repeat(2,minmax(0,1fr))}}"
+    "@media (max-width:620px){#opArch .sa-srv{padding:12px 10px}#opArch .sa-srv>div:last-child{grid-template-columns:repeat(2,1fr);gap:8px}#opArch .sa-gpu{padding:10px 6px}#opArch .sa-gpu>span.sa-row{gap:2px}#opArch .sa-sh{font-size:18px}#opArch .sa-pic{font-size:19px}}"
   ].join("");
   document.head.appendChild(css);
 
@@ -75,34 +75,40 @@ window.SlotArch = function (A, host, done) {
       return held;
     };
 
+    /* one cell = one request: blue for a long one, green for a normal one; department and use case on hover, click opens them in Customize */
     var slot = function (s) {
       if (!s) return '<i class="sa-s"></i>';
       if (!s.d) return '<i class="sa-s ' + s.c + '">' + (s.t ? tx(s.t) : "") + "</i>";
-      var d = s.d, k = cat[d.kind], hint = d.en + " · " + (k ? k.en : "no category") + "｜" + d.zh + " · " + (k ? k.zh : "未分類");
-      return '<a class="sa-s k-' + d.kind + '" data-d="' + slug(d.en) + '" title="' + esc(hint) + '" href="customize.html#' + (d.en === "Other" ? "plan-s1" : "plan-dept-" + slug(d.en)) + '">' + tx(short(d)) + "</a>";
+      var d = s.d, k = cat[d.kind], len = d.len === "64K" ? "64K" : "8K";
+      var hint = d.zh + "｜" + (k ? k.zh : "未分類") + "｜" + len + "\n" + d.en + " · " + (k ? k.en : "no category") + " · " + len;
+      return '<a class="sa-s ' + (len === "64K" ? "k-long" : "k-std") + '" data-d="' + slug(d.en) + '" title="' + esc(hint) + '" aria-label="' + esc(hint) + '" href="customize.html#' + "plan-dept-" + slug(d.en) + '"></a>';
     };
+    var usable = function (g) { return g.kind === "spare" || g.kind === "down" ? 0 : g.kind === "borrowed" ? 1 : 8; };
     var gpu = function (g) {
-      var slots = g.slots || [], wide = slots.filter(function (s) { return /wide/.test(s.c || ""); }).length, h = "";
-      for (var q = 0; q < 8 - wide; q++) h += slot(slots[q]);
-      return '<div class="sa-gpu ' + (g.kind || "") + '"><b>' + g.name + "</b><span>" + h + "</span>" + (g.foot ? "<small>" + tx(g.foot) + "</small>" : "") + "</div>";
+      var head = '<div class="sa-gpu ' + (g.kind || "") + '"><b>' + g.name.replace(/^G(?=\d)/, "GPU ") + "</b>";
+      if (g.kind === "spare") return head + '<span class="sa-model">&nbsp;</span><i class="sa-empty">' + bi("Spare", "備用") + "</i><small>" + bi("Not assigned", "未配置") + "</small></div>";
+      var slots = g.slots || [], wide = slots.some(function (s) { return /wide/.test(s.c || ""); }), h = "";
+      for (var q = 0; q < (wide ? 1 : 8); q++) h += slot(slots[q]);
+      var foot = g.foot ? tx(g.foot) : g.kind === "added" ? bi("added at peak", "巔峰加開") : "";
+      return head + '<span class="sa-model">Gemma 4</span><span class="sa-row">' + h + "</span><small>" + usable(g) + " Slots</small>" + (foot ? '<small class="sa-foot">' + foot + "</small>" : "") + "</div>";
     };
-    var server = function (title, cards) { return '<div class="sa-srv"><span class="sa-t0">' + tx(title) + "</span><div>" + cards.map(gpu).join("") + "</div></div>"; };
+    var server = function (title, cards) { return '<div class="sa-srv"><div class="sa-sh"><span>' + tx(title) + "</span><em>" + cards.reduce(function (a, g) { return a + usable(g); }, 0) + " Slots</em></div><div>" + cards.map(gpu).join("") + "</div></div>"; };
+    var pictureTitle = function (x) { return '<h4 class="sa-pic">' + tx(x) + "</h4>"; };
     /* the first `normal` cards run all day, the rest are added at peak, the others stay spare */
     var fleet = function (held, normal) {
       var ns = Math.ceil(held.length / NC), out = "";
       for (var v = 0; v < ns; v++) {
         var cards = []; for (var c = 0; c < NC; c++) { var k = v * NC + c; cards.push(k < held.length ? { name: "G" + c, slots: held[k], kind: k < normal ? "" : "added" } : { name: "G" + c, kind: "spare" }); }
-        var t = "Server " + (v + 1) + " · " + NC + " × PRO 6000";
-        out += server([t, t], cards);
+        out += server(["Server " + (v + 1), "Server " + (v + 1)], cards);
       }
       return out;
     };
     var legend = function () {
-      var used = {}; depts.forEach(function (d) { if (d.kind) (used[d.kind] = used[d.kind] || []).push(short(d)); });
-      var n = Object.keys(used).length, none = KIND.filter(function (k) { return !used[k]; });
-      return '<div class="sa-legend">' + KIND.filter(function (k) { return used[k]; }).map(function (k) { return '<span><i class="k-' + k + '"></i><span>' + bi(cat[k].en, cat[k].zh) + "</span></span>"; }).join("") + "</div>" +
-        '<p class="sa-note">' + bi(n + " of the " + KIND.length + " use-case categories appear here" + (none.length ? " (no department is filed under " + none.map(function (k) { return cat[k].en; }).join(", ") + ")" : "") + ". Click a square to open its use cases in Customize. A card is not reserved for a department.",
-          "本圖含 " + n + " 種使用情境（共 " + KIND.length + " 種" + (none.length ? "；沒有部門歸在「" + none.map(function (k) { return cat[k].zh; }).join("、") + "」" : "") + "）。點格子可到 Customize 看該部門的使用情境。示意，卡不固定給部門。") + "</p>";
+      var used = {}; depts.forEach(function (d) { if (d.kind) used[d.kind] = 1; });
+      var shown = KIND.filter(function (k) { return used[k]; }), none = KIND.filter(function (k) { return !used[k]; });
+      return '<div class="sa-legend"><span><i class="k-long"></i><span>' + bi("Long request (64K)", "長請求（64K）") + '</span></span><span><i class="k-std"></i><span>' + bi("Normal request (8K or less)", "一般請求（8K 以內）") + "</span></span></div>" +
+        '<p class="sa-note">' + bi("One cell is one request. Point at it to see the department and use case, click to open them in Customize. " + shown.length + " of " + KIND.length + " use cases appear: " + shown.map(function (k) { return cat[k].en; }).join(", ") + (none.length ? " (no department is filed under " + none.map(function (k) { return cat[k].en; }).join(", ") + ")" : "") + ". A card is not reserved for a department.",
+          "一格是 1 筆請求；滑過看部門與使用情境，點了到 Customize。本圖含 " + shown.length + " 種使用情境（共 " + KIND.length + " 種）：" + shown.map(function (k) { return cat[k].zh; }).join("、") + (none.length ? "；沒有部門歸在「" + none.map(function (k) { return cat[k].zh; }).join("、") + "」" : "") + "。示意，卡不固定給部門。") + "</p>";
     };
 
     var cards = function (per, pct) { var req = M.people * pct / 100; return Math.max(Math.ceil(req / per.slots), per.longPerCard ? Math.ceil(req * M.longShare / 100 / per.longPerCard) : 0); };
@@ -116,16 +122,16 @@ window.SlotArch = function (A, host, done) {
     var O = A.offload4, pic = one.map(function (g) { return { name: g.name, slots: g.slots.slice() }; });
     var mark = function (c, n) { pic[c].foot = O.tags[n]; };
     var enter = function (c, label) { pic[c].slots = pic[c].slots.slice(0, 7).concat([{ c: "new", t: [label, label] }]); };
-    var borrowed = function (label) { var s = [{ c: "wide k-longdoc", t: label }]; for (var q = 2; q < 8; q++) s.push({ c: "off", t: null }); return s; };
+    var borrowed = function (label) { var s = [{ c: "wide k-long", t: label }]; for (var q = 2; q < 8; q++) s.push({ c: "off", t: null }); return s; };
     enter(0, "①"); mark(0, 0); mark(1, 1); enter(3, "②"); mark(3, 2);
-    pic[2] = { name: "G2", slots: borrowed(["④ 128K", "④ 128K"]), kind: "borrowed", foot: O.tags[3] };
+    pic[2] = { name: "G2", slots: borrowed(["④ 128K", "④ 128K 超長"]), kind: "borrowed", foot: O.tags[3] };
     var queue = function (label, list) { return '<div class="sa-queue"><p>' + tx(label) + "</p>" + list.map(slot).join("") + "</div>"; };
-    var waiting = [0, 1, 2].map(function () { return { c: "off", t: ["waiting", "等待"] }; });
+    var waiting = [0, 1, 2].map(function () { return { c: "off", t: null }; });
     var deptRows = alloc(peak).filter(function (g) { return g.n; }).sort(function (a, b) { return b.n - a.n; }).map(function (g) {
       return [tx([g.d.en, g.d.zh]), "<b>" + g.n + "</b>", g.d.len, g.d.uses.map(function (u) { return "<span>" + bi(u.en, u.zh) + "</span>"; }).join("<br>")];
     });
     var fixed = T[0].sides[0], fN = cards(fixed, rate[0]), fP = cards(fixed, rate[1]);
-    var overview = lead(O.title) + steps(O.steps) + legend() + server(O.server, pic) + queue(O.queue, waiting) + nums +
+    var overview = lead(O.title) + steps(O.steps) + pictureTitle(["Mixed requests | one server, 8 GPUs", "長短混合｜一台 8 卡的分流"]) + legend() + server(["Server 1", "Server 1"], pic) + queue(O.queue, waiting) + nums +
       more(O.more, '<p class="sa-note">' + tx(A.depts.note) + "</p>" + table(A.depts.head, deptRows) +
         para(["For comparison, a fixed 4 slots per card (not recommended): " + fN + " cards normally, " + fP + " at peak.", "對照：每卡固定 4 slot（不建議），一般 " + fN + " 卡、巔峰 " + fP + " 卡。"]) + para(A.note, "sa-note"));
 
@@ -142,7 +148,7 @@ window.SlotArch = function (A, host, done) {
     var kv = function (pane) { var G = A.flow.groups.filter(function (g) { return g.pane === pane; })[0]; return G ? '<h4 class="sa-p">' + tx(G.title) + "</h4>" + para(G.lead, "sa-note") + kvKey + G.steps.map(step).join("") : ""; };
     var F0 = A.farms["0"];
     var general = lead(["8 requests per card, at most one 64K: " + M.people + " people need " + sN + " servers, " + sP + " at peak.", "每張卡 8 筆、64K 最多 1 筆：" + M.people + " 人一般 " + sN + " 台、巔峰 " + sP + " 台。"]) +
-      legend() + fleet(held, gN) + '<p class="sa-note">' + bi("Faded cards are added at peak.", "淡色的卡是巔峰才加開。") + "</p>" + badge([F0.st]) + para(F0.note) +
+      pictureTitle(["Peak | " + peak + " requests at once", "巔峰時段｜" + peak + " 筆同時請求"]) + legend() + fleet(held, gN) + '<p class="sa-note">' + bi("Dashed cards are added at peak; normally " + Math.round(M.people * rate[0] / 100) + " requests.", "虛線的卡是巔峰才加開；一般時段 " + Math.round(M.people * rate[0] / 100) + " 筆。") + "</p>" + badge([F0.st]) + para(F0.note) +
       more(["Details: why one 64K per card, and how memory is shared", "細節：為什麼每卡 64K 只放 1 筆、記憶體怎麼共用"], para(T[0].note) + kv(0));
 
     /* ---- heavy traffic: routing, one very long request, peak ---- */
@@ -150,28 +156,28 @@ window.SlotArch = function (A, host, done) {
     var layers = '<div class="sa-layers">' + R.layers.map(function (L) { return '<div><span class="sa-h">' + tx(L.b) + "</span><span>" + tx(L.x) + "</span><br>" + badge(L.st) + '<p class="sa-note">' + tx(L.n) + "</p></div>"; }).join("") + "</div>";
     var two = deal(alloc(64), NC), s1 = two.map(function (s, c) { return c === 5 ? { name: "G5", kind: "down", foot: ["failed · cooling 30 s", "故障冷卻 30 秒"] } : { name: "G" + c, slots: s }; });
     var s2 = deal(alloc(8), 1)[0], s2c = []; for (var c = 0; c < NC; c++) s2c.push({ name: "G" + c, slots: c ? [] : s2 });
-    var routing = layers + '<div class="sa-pair">' + server(["Server 1 · full", "第 1 台 · 全滿"], s1) + server(["Server 2 · takes new requests", "第 2 台 · 接新請求"], s2c) + "</div>" +
+    var routing = layers + pictureTitle(["Server 1 is full | new requests go to server 2", "第 1 台滿了｜新請求送第 2 台"]) + '<div class="sa-pair">' + server(["Server 1 · full", "Server 1 · 全滿"], s1) + server(["Server 2", "Server 2"], s2c) + "</div>" +
       "<p class=\"sa-p\">" + badge(["c"]) + " " + bi("G5 fails → its requests move to the other cards of server 1.", "G5 故障 → 它的請求改送第 1 台其他卡。") + "<br>" + badge(["p"]) + " " + bi("Server 1 full → new requests go to server 2.", "第 1 台滿 → 新請求送第 2 台。") + "</p>" +
       more(["All " + R.table.length + " situations", "全部 " + R.table.length + " 種情況"], table([["Situation", "情境"], ["What happens", "處理"], ["Status", "狀態"]], R.table.map(function (r) { return ['<span class="sa-h">' + tx(r.s) + "</span>", tx(r.h), badge(r.st)]; })) + para(R.note, "sa-note"));
     var away = one.map(function (g) { return { name: g.name, slots: g.slots }; });
     away[2] = { name: "G2", slots: borrowed(["Long 128K", "超長 128K"]), kind: "borrowed", foot: ["borrowed", "借用中"] };
     var V = A.cardviews;
     var view = function (v, i) {
-      var sl = v.long ? [{ c: "wide k-longdoc", t: [v.long + "K", v.long + "K"] }] : [], busy = v.short + (v.long ? 1 : 0), kvbar = v.long ? '<span class="k-longdoc" style="width:' + (v.long / 2.56) + '%">' + v.long + "K</span>" : "";
-      for (var q = sl.length; q < 8; q++) sl.push(q < busy ? { c: "k-ops", t: ["8K", "8K"] } : v.free[0] === "Free" ? { c: "", t: null } : { c: "off", t: v.free });
-      for (var w = 0; w < v.short; w++) kvbar += '<span class="k-ops" style="width:' + (9 / 2.56) + '%"></span>';
-      return '<div data-cv="' + i + '"' + (i ? " hidden" : "") + ">" + badge(v.st) + '<div class="sa-srv"><div>' + gpu({ name: "1 × PRO 6000", slots: sl }) + '</div></div><p class="sa-kvn">KV 256K</p><div class="sa-kv">' + kvbar + '</div><p class="sa-note">' + tx(V.mark) + "</p>" + para(v.x) + "</div>";
+      var sl = v.long ? [{ c: "wide k-long", t: [v.long + "K", v.long + "K"] }] : [], busy = v.short + (v.long ? 1 : 0), kvbar = v.long ? '<span class="k-long" style="width:' + (v.long / 2.56) + '%">' + v.long + "K</span>" : "";
+      for (var q = sl.length; q < 8; q++) sl.push(q < busy ? { c: "k-std", t: null } : v.free[0] === "Free" ? { c: "", t: null } : { c: "off", t: v.free });
+      for (var w = 0; w < v.short; w++) kvbar += '<span class="k-std" style="width:' + (9 / 2.56) + '%"></span>';
+      return '<div data-cv="' + i + '"' + (i ? " hidden" : "") + ">" + badge(v.st) + '<div class="sa-srv"><div>' + gpu({ name: "G0", slots: sl }) + '</div></div><p class="sa-kvn">KV 256K</p><div class="sa-kv">' + kvbar + '</div><p class="sa-note">' + tx(V.mark) + "</p>" + para(v.x) + "</div>";
     };
     var solo = function (c, t) { var s = [{ c: "wide " + c, t: t }]; for (var q = 2; q < 8; q++) s.push({ c: "off", t: null }); return { slots: s, kind: "borrowed", foot: ["reserved", "常備"] }; };
-    var kept = one.concat([solo("k-writing", ["128K", "128K"]), solo("k-longdoc", ["256K", "256K"])]).map(function (g, i) { g = { name: g.name || "G" + (i % NC), slots: g.slots, kind: g.kind, foot: g.foot }; return g; });
-    var long = steps(B.list.map(function (t) { return { t: t }; })) + server(["One server while a card is borrowed", "借卡期間的一台"], away) + badge(["c"]) + para(A.farms.borrow.note) +
+    var kept = one.concat([solo("k-long", ["128K", "128K"]), solo("k-long", ["256K", "256K"])]).map(function (g, i) { g = { name: g.name || "G" + (i % NC), slots: g.slots, kind: g.kind, foot: g.foot }; return g; });
+    var long = steps(B.list.map(function (t) { return { t: t }; })) + pictureTitle(["A very long document | one card is borrowed", "突然超長｜借 1 張卡"]) + server(["Server 1", "Server 1"], away) + badge(["c"]) + para(A.farms.borrow.note) +
       more(["Details: cost and gain, single-card results, dedicated cards", "細節：代價與好處、單卡實測、常備專用卡"],
         B.lines.concat(B.notes).map(function (x) { return para(x); }).join("") + table(A.long.head, A.long.rows.map(function (r) { return r.map(tx); })) + para(A.long.foot, "sa-note") +
         '<h4 class="sa-p">' + tx(V.title) + '</h4><div class="sa-cv">' + V.views.map(function (v, i) { return '<button type="button" data-cvb="' + i + '" aria-selected="' + !i + '">' + tx(v.tab) + "</button>"; }).join("") + "</div>" + V.views.map(view).join("") +
-        '<h4 class="sa-p">' + tx(B.other) + "</h4>" + server(["One server plus two dedicated cards", "一台再加 2 張專用卡"], kept.slice(0, NC)) + server(["Dedicated cards", "專用卡"], kept.slice(NC).map(function (g, i) { g.name = "G" + i; return g; })) + badge(["p"]) + para(A.farms.alt.note) + kv(3));
+        '<h4 class="sa-p">' + tx(B.other) + "</h4>" + server(["Server 1", "Server 1"], kept.slice(0, NC)) + server(["Dedicated cards", "專用卡"], kept.slice(NC).map(function (g, i) { g.name = "G" + i; return g; })) + badge(["p"]) + para(A.farms.alt.note) + kv(3));
     var full = deal(alloc(gP * 8), gP), line = [];
     alloc(9).filter(function (g) { return g.n; }).sort(function (a, b) { return b.n - a.n; }).forEach(function (g) { for (var i = 0; i < g.n; i++) line.push({ d: g.d }); });
-    var peakPart = fleet(full, gN) + queue(["Waiting in the Gateway (9, the most seen on one card)", "Gateway 排隊（9 筆，單卡實測最多）"], line) + badge(["m"]) + para(A.farms["4"].note) + P.points.map(function (x) { return para(x); }).join("") +
+    var peakPart = pictureTitle(["Over the limit | " + gP * 8 + " running, 9 waiting", "超過上限｜" + gP * 8 + " 筆處理中、9 筆排隊"]) + legend() + fleet(full, gN) + queue(["Waiting in the Gateway (9, the most seen on one card)", "Gateway 排隊（9 筆，單卡實測最多）"], line) + badge(["m"]) + para(A.farms["4"].note) + P.points.map(function (x) { return para(x); }).join("") +
       more(["Details: memory and slots while queueing", "細節：排隊時記憶體與 slot 怎麼變"], kv(4));
     var heavy = lead(["More traffic or a very long request: move to another card, queue when all are full, borrow one card for very long documents.", "請求變多或突然變長：先換卡，全滿就排隊，超長文件借一張卡。"]) +
       part(1, ["How requests are routed", "如何分流"]) + routing + part(2, X.tab) + long + part(3, ["Peak use", "巔峰使用"]) + peakPart;
