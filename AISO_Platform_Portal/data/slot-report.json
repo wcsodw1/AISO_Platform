@@ -79,7 +79,7 @@
   },
   "note": [
    "Estimate for 500 people: 15% ask at once normally (75), 30% at peak (150); 8 cards per server. A shared-pool card takes 8 requests, one of them 64K (13.3% of requests are 64K, so those set the card count at peak). Gemma 4 and Qwen3.6, speed only (20+ tok/s). Multi-card is not measured, the first-word target is not met, spares are not counted.",
-   "500 人試算：同時提問一般 15%（75 筆）、巔峰 30%（150 筆），每台 8 卡。共用池每卡 8 筆、其中 64K 1 筆（64K 占 13.3%，巔峰卡數由它決定）。Gemma 4、Qwen3.6，僅看速度（每筆 20 tok/s 以上）。未做多卡實測，開始回答前的等待門檻未通過，未計備援。"
+   "500 人試算：同時提問一般 15%（75 筆）、巔峰 30%（150 筆），每台 8 卡。共用池每卡 8 筆、其中 64K 1 筆（64K 占 13.3%，巔峰卡數由它決定）。Gemma 4、Qwen3.6，僅看速度（每筆 20 tok/s 以上）。未做多卡實測，開始回答前的等待目標未達，未計備援。"
   ],
   "long": {
    "title": [
@@ -690,7 +690,7 @@
      ],
      [
       "With 12 at once on one card: 62 of 62 succeeded, up to 9 waited, first word P50 99 s, longest wait 284 s.",
-      "單卡同時 12 人：62／62 成功，最多 9 筆排隊，開始回答前的等待 P50 99 秒，最久等 284 秒。"
+      "單卡同時 12 人：62／62 成功，最多 9 筆排隊，開始回答前的等待中位 99 秒，最久等 284 秒。"
      ],
      [
       "Conclusion: when demand exceeds this, add cards.",
@@ -931,174 +931,6 @@
     ]
    }
   ],
-  "overview": {
-   "tab": [
-    "Overview",
-    "總覽"
-   ],
-   "head": [
-    [
-     "Situation",
-     "情境"
-    ],
-    [
-     "How each card is used",
-     "每張卡怎麼用"
-    ],
-    [
-     "Normal 15%",
-     "一般 15%"
-    ],
-    [
-     "Peak 30%",
-     "巔峰 30%"
-    ],
-    [
-     "Based on",
-     "依據"
-    ]
-   ],
-   "rows": [
-    {
-     "go": 0,
-     "side": 1,
-     "name": [
-      "General mix (default case)",
-      "一般混合（預設情境）"
-     ],
-     "use": [
-      "Shared pool, 8 per card, at most one 64K",
-      "共用池，每卡 8 筆、64K 最多 1 筆"
-     ],
-     "basis": [
-      "Measured 12/10",
-      "12/10 實測"
-     ]
-    },
-    {
-     "go": 3,
-     "name": [
-      "A very long request arrives",
-      "突然來超長請求"
-     ],
-     "use": [
-      "Only when one arrives: pick a card, empty it, let the document have it alone, then give it back (8 → 1 → 8)",
-      "來了才挑一張卡清空、讓它獨占，做完歸還（8→1→8）"
-     ],
-     "basis": [
-      "Fits one card, measured (first word 57 s at 128K, 198 s at 256K); the hand-over is coded, not tested",
-      "單卡實測放得下（128K 開始回答前等 57 秒、256K 198 秒）；借卡切換程式有、未實測"
-     ],
-     "cells": [
-      [
-       "No extra card (1 fewer for normal requests while borrowed)",
-       "不加卡（借用時少 1 張收一般請求）"
-      ],
-      [
-       "No extra card (1 fewer for normal requests while borrowed)",
-       "不加卡（借用時少 1 張收一般請求）"
-      ]
-     ]
-    },
-    {
-     "go": 4,
-     "name": [
-      "Over capacity",
-      "巔峰超載"
-     ],
-     "use": [
-      "Do not raise the number per card; queue or add cards",
-      "不提高每卡筆數，排隊或加卡"
-     ],
-     "basis": [
-      "Measured 12/11 (12 on one card, longest wait 284 s)",
-      "12/11 實測（單卡 12 人，最久等 284 秒）"
-     ]
-    },
-    {
-     "go": 5,
-     "name": [
-      "Offload to other cards and machines",
-      "分流與卸載（換卡、換機器）"
-     ],
-     "use": [
-      "LiteLLM → AISO Gateway → llama.cpp, 12 situations",
-      "LiteLLM → AISO Gateway → llama.cpp，共 12 種情境"
-     ],
-     "basis": [
-      "Partly measured; machine level is planned",
-      "部分實測；跨機器為規劃"
-     ]
-    },
-    {
-     "go": 0,
-     "side": 0,
-     "muted": true,
-     "name": [
-      "For comparison: fixed 4 slots per card",
-      "對照：每卡固定 4 slot"
-     ],
-     "use": [
-      "4 per card, each holds 64K",
-      "每卡 4 筆，每筆占 64K"
-     ],
-     "basis": [
-      "Not recommended",
-      "不建議"
-     ]
-    }
-   ],
-   "foot": [
-    "500 people, Gemma 4 26B (Qwen3.6 is the same; Qwen3.8 splits into cards: short 5, 64K 2). Server counts are estimates and the first-word target is not met. Tap a row to open it.",
-    "500 人、Gemma 4 26B（Qwen3.6 相同；Qwen3.8 改分卡：短 5、64K 2）。台數為試算，人多時，開始回答前要等比較久（目標未達）。點列可看該情境。"
-   ]
-  },
-  "system": {
-   "title": [
-    "The whole system: who adjusts what",
-    "整體架構：誰在做動態調整"
-   ],
-   "users": [
-    "500 users",
-    "500 位使用者"
-   ],
-   "gw": [
-    "AISO Gateway · across cards",
-    "AISO Gateway · 管「跨卡」"
-   ],
-   "gwsub": [
-    "Model · length · slot · KV · which GPU",
-    "模型 · 長度 · slot · KV · 分到哪張 GPU"
-   ],
-   "gwstate": [
-    "Measured on one card: queue by length, change the card's limit by hand. Coded, not run on the host (switches off by default): auto hand-over for very long requests (pick a card, stop, wait until empty), routing across several cards, 75% cap, resend when a card fails, same card for a conversation.",
-    "單卡已實測：依長度排隊、手動調收件上限。程式有、未上主機（開關預設關閉）：超長自動獨占（挑卡、停收、等清空）、多卡分流、75% 上限、卡掛掉改送、同對話回同卡。"
-   ],
-   "servers": [
-    "Normal 15%: {n} servers · peak 30%: {p} servers (general mix)",
-    "一般 15%：{n} 台 · 巔峰 30%：{p} 台（一般混合）"
-   ],
-   "peakonly": [
-    "added at peak",
-    "巔峰才需要"
-   ],
-   "engine": [
-    "Inference engine scheduler · inside each card",
-    "推論引擎排程 · 管「卡內」"
-   ],
-   "enginesub": [
-    "llama.cpp / vLLM / SGLang: real KV allocation · batching · prefill · decode",
-    "llama.cpp／vLLM／SGLang：實際 KV 分配 · 批次 · prefill · decode"
-   ],
-   "enginestate": [
-    "The slot count is fixed when the engine starts; what changes while running is how many requests the Gateway lets in. All tests on this page used llama.cpp.",
-    "slot 數在引擎啟動時就固定；執行中動態改的是 Gateway 的收件上限。本頁實測皆用 llama.cpp。"
-   ],
-   "lite": [
-    "LiteLLM · across machines (planned, not tested with the Gateway)",
-    "LiteLLM · 管「跨機器」（規劃，與 Gateway 串接未測）"
-   ]
-  },
   "borrow": {
    "title": [
     "When a very long document (128K / 256K) arrives: borrow one card, give it back after",
@@ -1479,8 +1311,8 @@
     "③ 全部卡都滿：請求在 Gateway 排隊"
    ],
    "more": [
-    "Details: whole system, departments, situations, allocation and steps",
-    "細節：整體架構、部門示意、情境總表、分配與步驟圖"
+    "Details: departments, fixed-4-slot comparison, how it is estimated",
+    "細節：部門示意、固定 4 slot 對照、估算方式"
    ]
   }
  },
