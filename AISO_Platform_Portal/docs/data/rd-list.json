@@ -384,16 +384,16 @@
      "en": "Report and advice",
      "zh": "報告與建議",
      "state": "progress",
-     "why": "第 1 步結果已寫入；待兩卡分流",
-     "why_en": "Step 1 results written; two-card routing next",
+     "why": "第 1 步與分流程式單卡 7/7 已寫入；5 種實際情境測試尚未開始",
+     "why_en": "Step 1 and the one-card gateway check (7/7) are written; the 5 real-use scenarios have not started",
      "session": "TPI-RD"
     }
    ],
    "now": {
     "kind": "idle",
-    "zh": "下一步：兩卡分流（分流程式接真模型）",
-    "en": "Next: two-card routing",
-    "as_of": "2026-12-10"
+    "zh": "下一步：5 種實際情境測試（待同意起跑）",
+    "en": "Next: 5 real-use scenarios (waiting for approval)",
+    "as_of": "2026-12-11"
    },
    "stages": [
     "done",
@@ -443,9 +443,9 @@
    ],
    "now": {
     "kind": "idle",
-    "zh": "基本測試完成；下一步標準測試",
-    "en": "Basic test done; standard test next",
-    "as_of": "2026-12-10"
+    "zh": "基本測試完成；標準測試待確認起跑",
+    "en": "Basic test done; standard test waiting for confirmation",
+    "as_of": "2026-12-11"
    },
    "stages": [
     "done",
@@ -493,9 +493,9 @@
    ],
    "now": {
     "kind": "idle",
-    "zh": "下一步：模型下載中，下載完做基本測試",
-    "as_of": "2026-12-08 18:14",
-    "en": "Next: model downloading; basic test to follow"
+    "zh": "下一步：模型下載待同意，之後做基本測試",
+    "en": "Next: model download waiting for approval, then the basic test",
+    "as_of": "2026-12-11"
    },
    "stages": [
     "wait",
