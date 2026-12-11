@@ -169,8 +169,8 @@
     "超長請求進來時，KV 與 slot 怎麼自動調配"
    ],
    "lead": [
-    "Each request gets one slot and reserves KV for input plus output before it is sent: 5K, 9K, 68K, 132K or 256K. It starts only when both are free. The engine's slot count and pool size stay fixed; the gateway does the allocating.",
-    "每筆請求送出前先占 1 個 slot，並依輸入＋輸出預扣 KV：5K、9K、68K、132K 或 256K。兩者都夠才放行。推論引擎的 slot 數與池大小固定不變，由分流程式負責調配。"
+    "Each request gets one slot and reserves KV for input plus output before it is sent: 5K, 9K, 68K, 132K or 256K. It starts only when both are free. The engine's slot count and pool size stay fixed; the gateway does the allocating. This picture uses dedicated cards; the single-card scenario test instead lets one 256K-pool replica take every length.",
+    "每筆請求送出前先占 1 個 slot，並依輸入＋輸出預扣 KV：5K、9K、68K、132K 或 256K。兩者都夠才放行。推論引擎的 slot 數與池大小固定不變，由分流程式負責調配。圖上是專用卡配法；單卡情境測試則是用一個 256K 池的副本收全部長度。"
    ],
    "key": [
     [
@@ -405,8 +405,8 @@
      "cards": [
       {
        "name": [
-        "Dedicated 128K card · queue: 1",
-        "128K 專用卡 · 排隊 1 筆"
+        "Dedicated 128K card · 1 more waiting in the gateway queue",
+        "128K 專用卡 · 另有 1 筆在分流程式佇列中"
        ],
        "pool": 132,
        "slots": 1,
@@ -419,8 +419,8 @@
       }
      ],
      "x": [
-      "The second long request waits in line; short requests are unaffected. A wait that times out or a full queue returns an error (429).",
-      "第二筆長請求排隊，短請求不受影響；等太久或佇列已滿則回錯誤（429）。"
+      "The gateway keeps one queue for all cards. The second long request waits in it; short requests are unaffected. A wait that times out or a full queue returns an error (429).",
+      "分流程式只有一條共用佇列；第二筆長請求在佇列中等待，短請求不受影響；等太久或佇列已滿則回錯誤（429）。"
      ]
     },
     {
