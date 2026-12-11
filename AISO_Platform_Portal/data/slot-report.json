@@ -2,7 +2,7 @@
  "updated": "2026-12-11",
  "headline": {
   "en": "Benefit: requests are routed automatically; full cards queue, very long documents borrow a card.",
-  "zh": "效益：長短請求自動分流，全滿就排隊，超長文件借卡。",
+  "zh": "效益：長短請求自動分流，滿載時佇列排隊，超長輸入專卡處理。",
   "items": [
    [
     "1. The card has a free place and enough memory → it starts right away. (measured on one card)",
