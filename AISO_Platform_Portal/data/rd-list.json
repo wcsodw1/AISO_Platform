@@ -480,8 +480,8 @@
      "en": "Does it start on one machine?",
      "zh": "單機啟動得了嗎",
      "state": "wait",
-     "why": "選型偏好 Gemma 4 26B：候選 turboderp Gemma-4-26B-A4B EXL3 4.10bpw 16.9 GB（Apache 2.0，上游 ExLlamaV3 支援 Gemma 4，Kyojin 本身只測過別的模型，未驗）；需下載，等 David 同意",
-     "why_en": "Preferred model Gemma 4 26B: candidate turboderp Gemma-4-26B-A4B EXL3 4.10bpw, 16.9 GB (Apache 2.0; upstream ExLlamaV3 supports Gemma 4, Kyojin itself tested only other models, unverified); needs download and David's approval"
+     "why": "模型已下載（12/11）：turboderp Gemma-4-26B-A4B EXL3 4.10bpw，16.98 GB，Apache 2.0，檔案大小與來源一致；Kyojin 本身只測過別的模型，能否載入 Gemma 4 待基本測試",
+     "why_en": "Model downloaded (12/11): turboderp Gemma-4-26B-A4B EXL3 4.10bpw, 16.98 GB, Apache 2.0, sizes match the source; whether Kyojin loads Gemma 4 is checked in the basic test"
     },
     {
      "en": "Is it better than llama.cpp?",
@@ -493,8 +493,8 @@
    ],
    "now": {
     "kind": "idle",
-    "zh": "下一步：模型下載待同意，之後做基本測試",
-    "en": "Next: model download waiting for approval, then the basic test",
+    "zh": "模型已下載；下一步：安裝 Kyojin 並做基本測試（起跑需 David 同意）",
+    "en": "Model downloaded; next: install Kyojin and run the basic test (starting needs David's approval)",
     "as_of": "2026-12-11"
    },
    "stages": [
