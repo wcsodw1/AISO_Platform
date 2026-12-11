@@ -2552,16 +2552,16 @@
    "PRO6000 · 每筆依長度保留記憶體 5K／9K／68K · 3 輪"
   ],
   "res": [
-   "8 mixed users at 20+ tokens per second each (Gemma 4, Qwen3.6); Qwen3.8 is too slow mixed. The answer starts after 27–78 s; goal 3 s.",
-   "混合 8 人每人每秒 20 個 token 以上（Gemma 4、Qwen3.6）；Qwen3.8 混合太慢。開始回答前要等 27–78 秒，目標 3 秒。"
+   "8-card PRO 6000 servers: 2 in normal hours, a third in heavy traffic. Gemma 4 26B or Qwen3.6 35B, 8 slots per card, at most 1 long request.",
+   "PRO 6000 8 卡伺服器：一般時段 2 台，大流量啟用第 3 台；模型 Gemma 4 26B 或 Qwen3.6 35B，每卡 8 Slot、長請求至多 1 筆。"
   ],
   "rec": [
-   "Not final: share memory and allocate by length; Gemma 4 and Qwen3.6 take 8 users per card, Qwen3.8 splits short and long cards. Do not promise how fast the answer starts yet.",
-   "尚未定案：記憶體共用、依長度分配；Gemma 4、Qwen3.6 每卡 8 人，Qwen3.8 長短分卡。開始回答前的等待時間目前不能保證。"
+   "Keeps 20+ tok/s per request (25 measured, fixed batch of 8 on one card); very large input is handled on a dedicated card.",
+   "每請求維持 TPS 20 以上（單卡固定 8 筆實測 25）；超長輸入以專卡處理，不拖慢一般請求。"
   ],
   "next": [
-   "Run the 5 real-use scenarios on one card, then fix the setting (Test team, then R&D).",
-   "單卡跑完 5 種實際情境，再定配置（測試部執行、研發部定案）。"
+   "First reply is 27–78 s against a 3 s target; multi-card and multi-server operation is not tested yet.",
+   "首次回應 27～78 秒，未達 3 秒目標；多卡與多台運作尚未實測。"
   ],
   "rows": [
    [

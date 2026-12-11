@@ -181,7 +181,7 @@ window.SlotArch = function (A, host, done) {
       '<p class="sa-tips"><span>' + bi("Normal " + sN + " servers (" + gN + " cards), peak " + sP + " (" + gP + " cards)", "一般 " + sN + " 台（" + gN + " 卡）、巔峰 " + sP + " 台（" + gP + " 卡）") + "</span></p>" +
       fact(["Allocation", "分配邏輯"], ["Large input takes a dedicated card; other cards hold 8 slots each, at most 1 long request.", "超長輸入專卡處理；其餘每卡 8 Slot，長請求至多 1 筆。"]) +
       fact(["Heavy traffic", "大流量對策"], ["Start Server 3 and keep 20+ tok/s.", "啟用第 3 台（Server 3），維持 TPS 20 以上。"]) +
-      fact(["Measured, one card", "單卡實測"], ["Large input alone 38 tok/s; 8 mixed 25; 12 users at random: median 18, slowest 7.", "超長輸入專卡 38 tok/s；混合 8 筆 25；12 人隨機併發中位 18、最慢 7。"]) +
+      fact(["Measured, one card (Gemma 4)", "單卡實測（Gemma 4）"], ["Large input alone 38 tok/s; 8 mixed 25; 12 users at random: median 18, slowest 7.", "超長輸入專卡 38 tok/s；混合 8 筆 25；12 人隨機併發中位 18、最慢 7。"]) +
       '<p class="sa-note">' + bi("Speed: 20+ smooth, 15+ good, 10+ acceptable. Server counts are estimates from one card; whole servers are not tested yet.", "速度分級：20 以上流暢、15 以上良好、10 以上可接受。台數由單卡實測試算，整機與多卡未實測。") + "</p></div>";
     var overview = suggest + sketch +
       more(O.more, para(["Offload sends a request that has not started to another service; one already running is not moved. The scheduler decides, not the inference engine. Server counts are estimates from single-card tests; sending to another server is planned.", "Offload 是把還沒開始推論的請求轉給另一個推論服務，不搬走執行中的。決定送哪張卡的是分流程式，不是推論引擎。台數由單卡實測試算；跨伺服器分流為規劃。"]) + '<p class="sa-note">' + tx(A.depts.note) + "</p>" + table(A.depts.head, deptRows) +
@@ -247,7 +247,7 @@ window.SlotArch = function (A, host, done) {
         legend() + fleet(full, gN) + para(A.farms["4"].note) + P.points.map(function (x) { return para(x); }).join("") + kv(4));
 
     var big = term(["Dedicated card", "專卡處理"], ["One card stops taking new requests, empties, runs only the large input, then returns.", "指定 1 張卡暫停接收新請求，清空後僅處理超長輸入，完成後恢復。"], ["c"]) +
-      term(["Measured, empty card", "單卡實測（空卡）"], ["128K: 38 tok/s, first reply 57 s. 256K: 22 tok/s, 198 s.", "128K：38 tok/s，首次回應 57 秒；256K：22 tok/s，198 秒。"], ["m"]) +
+      term(["Measured, empty card (Gemma 4)", "單卡實測（Gemma 4、空卡）"], ["128K: 38 tok/s, first reply 57 s. 256K: 22 tok/s, 198 s.", "128K：38 tok/s，首次回應 57 秒；256K：22 tok/s，198 秒。"], ["m"]) +
       term(["Without a dedicated card", "未專卡處理"], ["Inserted into a busy card: 128K waited 432 s, 256K 452 s; with 256K, 6 of 68 short requests were refused after 600 s in the queue.", "插入忙碌中的卡：128K 首次回應 432 秒、256K 452 秒；256K 期間 68 筆短請求有 6 筆排隊逾 600 秒被拒。"], ["m"]) +
       pictureTitle(["Large input: one dedicated card", "超長輸入：1 張卡專用"]) + server(["Server 1", "Server 1"], away) +
       more(["Details", "細節"],

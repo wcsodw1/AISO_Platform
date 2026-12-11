@@ -112,14 +112,14 @@
     /* David 12/11 「這邊也是一樣概念」: on the Slot page keep the sentence and the chart; the wordy table and downloads go into the fold */
     var slim = !!(P.arch && P.arch.tabs), facts = '<table class="p3-t"><thead><tr><th>' + bi("a. What", "a. 測什麼") + "</th><th>" + bi("b. How", "b. 怎麼測") + "</th><th>" + bi("c. Result", "c. 結果") + "</th></tr></thead><tbody>" + (V.rows || []).map(function (r) { var L = r[3] || ["", 0], go = L[0] ? '<a class="p3-go" href="' + L[0] + '">Benchmark \u2192</a>' : "", miss = L[1] ? "" : '<span class="p3-miss">' + bi("These numbers are not on Benchmark yet", "這組數字尚未在 Benchmark") + "</span>"; return "<tr>" + r.slice(0, 3).map(function (c, i) { return "<td>" + bi(c[0], c[1]) + (i === 0 ? go + miss : "") + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>" + bench.map(link).join("");
     $("opData").innerHTML = live + (slim ? "" : facts) +
-      (R ? '<p class="e4-s">' + bi(R.say_en, R.say_zh) + '</p><div class="rs-proof rs-mx e4-prev">' + resTable(all[0], 0) + "</div>" : '<p class="lr-big">' + bi("Not tested yet: no data.", "尚未測試，無數據。") + "</p>") +
-      (R || raw ? '<details class="p3-more"><summary>' + (slim ? bi("All figures", "完整數據") : bi("More charts, numbers and test notes", "更多圖表、數字與測試紀錄")) + "</summary><div>" + (slim ? facts : "") +
+      (slim ? "" : (R ? '<p class="e4-s">' + bi(R.say_en, R.say_zh) + '</p><div class="rs-proof rs-mx e4-prev">' + resTable(all[0], 0) + "</div>" : '<p class="lr-big">' + bi("Not tested yet: no data.", "尚未測試，無數據。") + "</p>")) +
+      (R || raw ? '<details class="p3-more"><summary>' + (slim ? bi("All figures", "完整數據") : bi("More charts, numbers and test notes", "更多圖表、數字與測試紀錄")) + "</summary><div>" + (slim ? facts + (R ? '<p class="e4-s">' + bi(R.say_en, R.say_zh) + '</p><div class="rs-proof rs-mx e4-prev">' + resTable(all[0], 0) + "</div>" : '<p class="lr-big">' + bi("Not tested yet: no data.", "尚未測試，無數據。") + "</p>") : "") +
         (R ? '<div class="rs-proof rs-mx e4-prev">' + all.slice(1).map(function (t, i) { return resTable(t, i + 1); }).join("") + "</div>" : "") +
         restParts.map(function (s) { return '<section class="rs-step s' + s.n + '"><h2><i>' + s.n + "</i><span>" + bi(s.en, s.zh) + "</span></h2>" +
           '<p class="rs-sum"><b>' + bi(s.label_en, s.label_zh) + "</b>" + bi(s.sum_en, s.sum_zh) + "</p></section>"; }).join("") +
         (raw ? '<div class="rs-proof rs-mx">' + raw + "</div>" : "") + "</div></details>" : "") +
       rest.map(link).join("");
-    $("opConcl").innerHTML = '<ol class="rs-hl p3-three">' + row("Result", "結果", V.res) + row("R&D suggestion", "研發部建議", V.rec) + row("Next", "下一步", V.next) + "</ol>";
+    $("opConcl").innerHTML = '<ol class="rs-hl p3-three">' + (P.arch && P.arch.tabs ? row("Setup", "建議配置", V.res) + row("Benefit", "效益", V.rec) + row("Open items", "導入前待確認", V.next) : row("Result", "結果", V.res) + row("R&D suggestion", "研發部建議", V.rec) + row("Next", "下一步", V.next)) + "</ol>";
     $("opLinks").innerHTML = reportFoot(P.notes, []);
     Array.prototype.forEach.call(document.querySelectorAll(".rs-tg"), function (b) { b.onclick = function () { var d = b.nextElementSibling; d.hidden = !d.hidden; }; });
     wrapEn();
