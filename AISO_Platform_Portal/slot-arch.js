@@ -11,7 +11,7 @@ window.SlotArch = function (A, host, done) {
   var more = function (title, body) { return '<details class="sa-more"><summary>' + tx(title) + "</summary>" + body + "</details>"; };
   var lead = function (x) { return '<h3 class="sa-lead">' + tx(x) + "</h3>"; };
   var part = function (n, x) { return '<h4 class="sa-part"><b>' + n + "</b><span>" + tx(x) + "</span></h4>"; };
-  var steps = function (list) { return '<ol class="sa-flow">' + list.map(function (s) { return "<li><p>" + tx(s.t) + "</p>" + (s.st ? badge(s.st) : "") + "</li>"; }).join("") + "</ol>"; };
+  var steps = function (list, from) { return '<ol class="sa-flow' + (from === undefined ? "" : ' two" style="counter-reset:s ' + from) + '">' + list.map(function (s) { return "<li><p>" + tx(s.t) + "</p>" + (s.st ? badge(s.st) : "") + "</li>"; }).join("") + "</ol>"; };
   var table = function (head, rows) { return '<div class="sa-scroll"><table class="sa-t"><thead><tr>' + head.map(function (c) { return "<th>" + tx(c) + "</th>"; }).join("") + "</tr></thead><tbody>" + rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>"; };
   var slug = function (s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
   var KIND = ["writing", "info", "longdoc", "ops", "coding"];
@@ -46,8 +46,8 @@ window.SlotArch = function (A, host, done) {
     "@media (max-width:760px){#opArch .sa-flow,#opArch .sa-layers,#opArch .sa-pair{grid-template-columns:1fr}#opArch .sa-flow{gap:20px}#opArch .sa-flow li{padding-left:60px;min-height:46px}#opArch .sa-flow li::before{position:absolute;left:0;top:0}#opArch .sa-flow li::after,#opArch .sa-layers>div::after{display:none}#opArch .sa-lead{font-size:21px}}",
     "@media (max-width:620px){#opArch .sa-srv{padding:12px 10px}#opArch .sa-srv>div:last-child{grid-template-columns:repeat(2,1fr);gap:8px}#opArch .sa-gpu{padding:10px 6px}#opArch .sa-gpu>span.sa-row{gap:2px}#opArch .sa-sh{font-size:18px}#opArch .sa-pic{font-size:19px}}",
     "#opArch .sa-arch{margin:0 0 44px}#opArch .sa-arch small.zhs{display:inline;font-size:inherit;color:inherit}#opArch .sa-box,#opArch .sa-node{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border:1px solid rgba(255,255,255,.2);padding:18px 14px}#opArch .sa-box.lite{background:rgba(63,95,138,.28);border-color:#4b6f9d}#opArch .sa-bt{font-size:22px;font-weight:800;color:#f3efe5}#opArch .sa-bs{font-size:16px;color:#b9b3a4;line-height:1.6}#opArch .sa-bg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}#opArch .sa-down{text-align:center;font-size:22px;color:#8d8676;margin:8px 0}",
-    "#opArch .sa-fork{position:relative;height:44px}#opArch .sa-fork::before{content:'';position:absolute;left:50%;top:0;height:100%;border-left:2px solid #6f695c}#opArch .sa-fork i{position:absolute;top:50%;bottom:0;left:16.6%;right:16.6%;border:2px solid #6f695c;border-bottom:0}#opArch .sa-nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 14px}#opArch .sa-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;margin:6px 0}#opArch .sa-tiles i,#opArch .sa-legend i.d-ok,#opArch .sa-legend i.d-long,#opArch .sa-legend i.d-next{font-style:normal;background:#2c473b;color:#a8d3bd}#opArch .sa-tiles i{line-height:34px;font-size:15px}#opArch .sa-tiles i.long,#opArch .sa-legend i.d-long{background:#3f5f8a;color:#dbe8fa}#opArch .sa-tiles i.next,#opArch .sa-legend i.d-next{background:#6a5a2c;color:#f0e2ae}",
-    "@media (max-width:760px){#opArch .sa-nodes{grid-template-columns:1fr}#opArch .sa-fork{height:22px}#opArch .sa-fork i{display:none}#opArch .sa-bt{font-size:18px}}"
+    "#opArch .sa-fork.one{height:22px}#opArch .sa-sit{margin:26px 0 0;border-top:2px solid rgba(216,199,121,.35);padding-top:18px}#opArch .sa-sithead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:0 0 14px}#opArch .sa-count{font-size:30px;font-weight:800;color:#d8c779}#opArch .sa-sithead button{margin-left:auto;cursor:pointer;font:700 15px inherit;background:none;border:0;color:#d8c779;text-decoration:underline;text-underline-offset:3px}#opArch .sa-flow.two{grid-template-columns:1fr 1fr;margin:18px 0 8px}#opArch .sa-tiles i.idle,#opArch .sa-legend i.d-idle{background:rgba(255,255,255,.05);color:#6f6b62}#opArch .sa-fork{position:relative;height:44px}#opArch .sa-fork::before{content:'';position:absolute;left:50%;top:0;height:100%;border-left:2px solid #6f695c}#opArch .sa-fork i{position:absolute;top:50%;bottom:0;left:16.6%;right:16.6%;border:2px solid #6f695c;border-bottom:0}#opArch .sa-nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 14px}#opArch .sa-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;margin:6px 0}#opArch .sa-tiles i,#opArch .sa-legend i.d-ok,#opArch .sa-legend i.d-long,#opArch .sa-legend i.d-next{font-style:normal;background:#2c473b;color:#a8d3bd}#opArch .sa-tiles i{line-height:34px;font-size:15px}#opArch .sa-tiles i.long,#opArch .sa-legend i.d-long{background:#3f5f8a;color:#dbe8fa}#opArch .sa-tiles i.next,#opArch .sa-legend i.d-next{background:#6a5a2c;color:#f0e2ae}",
+    "@media (max-width:760px){#opArch .sa-nodes{grid-template-columns:1fr!important}#opArch .sa-flow.two{grid-template-columns:1fr}#opArch .sa-fork{height:22px}#opArch .sa-fork i{display:none}#opArch .sa-bt{font-size:18px}}"
   ].join("");
   document.head.appendChild(css);
 
@@ -128,29 +128,39 @@ window.SlotArch = function (A, host, done) {
     var box = function (cls, title, sub, tags) { return '<div class="sa-box ' + cls + '"><span class="sa-bt">' + tx(title) + '</span><span class="sa-bs">' + tx(sub) + "</span>" + (tags ? '<span class="sa-bg">' + tags + "</span>" : "") + "</div>"; };
     var down = '<p class="sa-down" aria-hidden="true">↓</p>';
     var tag = function (k, x) { return '<i class="sa-st st-' + k + '">' + tx(x) + "</i>"; };
-    var node = function (n, hot, role) {
-      var tiles = ""; for (var c = 0; c < NC; c++) tiles += '<i class="' + (hot[c] || "") + '">G' + c + "</i>";
+    var node = function (n, used, hot, role) {
+      var tiles = ""; for (var c = 0; c < NC; c++) tiles += '<i class="' + (c < used ? hot[c] || "" : "idle") + '">G' + c + "</i>";
       return '<div class="sa-node"><span class="sa-bt">Server ' + n + '</span><span class="sa-tiles">' + tiles + '</span><span class="sa-bs">' + tx(role) + '</span><span class="sa-bs">' + NC + " × PRO 6000</span></div>";
+    };
+    var sit = function (tab, name, pct, cardsUsed, hot, from, to, start) {
+      var ns = Math.ceil(cardsUsed / NC), req = Math.round(M.people * pct / 100), nodes = "";
+      for (var v = 0; v < ns; v++) {
+        var used = Math.min(NC, cardsUsed - v * NC);
+        var role = used === NC ? (hot[v] && hot[v][2] === "long" ? ["G2 runs one very long request", "G2 超長獨占"] : ["All 8 cards working", "8 張卡都在處理"]) : [used + " cards working, " + (NC - used) + " spare", used + " 張卡處理、" + (NC - used) + " 張備用"];
+        nodes += node(v + 1, used, hot[v] || {}, role);
+      }
+      return '<section class="sa-sit"><div class="sa-sithead"><span class="sa-bt">' + tx(name) + '</span><span class="sa-bs">' + bi(req + " requests at once (" + pct + "%)", req + " 筆同時請求（" + pct + "%）") + '</span><span class="sa-count">' + bi(ns + " servers · " + cardsUsed + " cards", ns + " 台 · " + cardsUsed + " 卡") + '</span><button type="button" data-goto="' + tab + '">' + bi("Details →", "看細節 →") + "</button></div>" +
+        '<div class="sa-nodes" style="grid-template-columns:repeat(' + ns + ',1fr)">' + nodes + "</div>" + steps(O.steps.slice(from, to), start) + "</section>";
     };
     var sketch = '<div class="sa-arch">' +
       box("", [M.people + " Users", M.people + " Users"], ["Normal short requests + very long agent requests", "一般短請求＋Agent 超長請求"]) + down +
       box("lite", ["LiteLLM | one API entrance", "LiteLLM｜統一 API 入口"], ["Model names, API keys, routing to back-end services", "模型辨識、API 管理、後端服務路由"], tag("p", ["Planned: not tested with the scheduler", "規劃：與分流程式串接未測"])) + down +
       box("", ["AISO Scheduler (Gateway) | decides which card", "AISO Scheduler（Gateway）｜動態資源調配"], ["Looks at: request length, free slot, KV budget", "目前依：Context 長度、可用 Slot、KV 預算"],
         tag("m", ["One card: measured", "單卡：實測"]) + " " + tag("c", ["Several cards: coded, not tested", "多卡：程式有、未實測"]) + " " + tag("p", ["GPU load, first-reply wait: planned", "GPU 負載、TTFT：規劃"])) +
-      '<div class="sa-fork" aria-hidden="true"><i></i></div><div class="sa-nodes">' +
-      node(1, { 2: "long", 3: "next" }, ["G2 runs one very long request", "G2 超長獨占"]) +
-      node(2, { 0: "next" }, ["Takes the overflow", "接手溢出請求"]) +
-      node(3, {}, ["Added at peak", "巔峰加開"]) + "</div>" +
-      '<div class="sa-legend"><span><i class="d-long"></i><span>' + bi("Very long request", "超長請求") + '</span></span><span><i class="d-next"></i><span>' + bi("Takes new requests", "接手新請求") + '</span></span><span><i class="d-ok"></i><span>' + bi("Running normally", "正常運作") + "</span></span></div>" +
+      '<div class="sa-fork one" aria-hidden="true"></div>' +
+      '<div class="sa-legend"><span><i class="d-long"></i><span>' + bi("Very long request", "超長請求") + '</span></span><span><i class="d-next"></i><span>' + bi("Takes new requests", "接手新請求") + '</span></span><span><i class="d-ok"></i><span>' + bi("Running normally", "正常運作") + '</span></span><span><i class="d-idle"></i><span>' + bi("Spare", "備用") + "</span></span></div>" +
+      /* David 2026-12-11 「基本上總覽就是描述兩個情境 一般跟大流量」: one block each, with its servers and its steps */
+      sit(1, ["Normal use", "一般"], rate[0], gN, [{}, {}], 0, 2, 0) +
+      sit(2, ["Heavy traffic", "大流量"], rate[1], gP, [{ 2: "long", 3: "next" }, { 0: "next" }, {}], 2, 4, 2) +
       '<p class="sa-p">' + bi("Offload means sending a request that has not started yet to another service that can run it. A request already running on G2 is not moved.", "Offload 是把「還沒開始推論」的請求轉給另一個相容的推論服務，不是把已經在 G2 執行中的請求搬走。") + "</p>" +
-      '<p class="sa-note">' + bi("The scheduler decides, not the inference engine: an engine only looks after its own card. Illustration; sending to another server is planned.", "決定送哪張卡的是分流程式，不是推論引擎（引擎只管自己那張卡）。示意圖；跨伺服器分流為規劃。") + "</p></div>";
+      '<p class="sa-note">' + bi("The scheduler decides, not the inference engine: an engine only looks after its own card. Server counts are estimates from single-card tests; sending to another server is planned.", "決定送哪張卡的是分流程式，不是推論引擎（引擎只管自己那張卡）。台數由單卡實測試算；跨伺服器分流為規劃。") + "</p></div>";
     var borrowed = function (label) { var s = [{ c: "wide k-long", t: label }]; for (var q = 2; q < 8; q++) s.push({ c: "off", t: null }); return s; };
     var queue = function (label, list) { return '<div class="sa-queue"><p>' + tx(label) + "</p>" + list.map(slot).join("") + "</div>"; };
     var deptRows = alloc(peak).filter(function (g) { return g.n; }).sort(function (a, b) { return b.n - a.n; }).map(function (g) {
       return [tx([g.d.en, g.d.zh]), "<b>" + g.n + "</b>", g.d.len, g.d.uses.map(function (u) { return "<span>" + bi(u.en, u.zh) + "</span>"; }).join("<br>")];
     });
     var fixed = T[0].sides[0], fN = cards(fixed, rate[0]), fP = cards(fixed, rate[1]);
-    var overview = lead(O.title) + sketch + steps(O.steps) + nums +
+    var overview = lead(["Two situations: normal use and heavy traffic", "兩個情境：一般與大流量"]) + sketch +
       more(O.more, '<p class="sa-note">' + tx(A.depts.note) + "</p>" + table(A.depts.head, deptRows) +
         para(["For comparison, a fixed 4 slots per card (not recommended): " + fN + " cards normally, " + fP + " at peak.", "對照：每卡固定 4 slot（不建議），一般 " + fN + " 卡、巔峰 " + fP + " 卡。"]) + para(A.note, "sa-note"));
 
@@ -186,9 +196,9 @@ window.SlotArch = function (A, host, done) {
     var layers = '<div class="sa-layers">' + R.layers.map(function (L) { return '<div><span class="sa-h">' + tx(L.b) + "</span><span>" + tx(L.x) + "</span><br>" + badge(L.st) + '<p class="sa-note">' + tx(L.n) + "</p></div>"; }).join("") + "</div>";
     var two = deal(alloc(64), NC), s1 = two.map(function (s, c) { return c === 5 ? { name: "G5", kind: "down", foot: ["Example: this card fails. No requests for 30 s; they go to the other cards.", "舉例：這張卡壞了。30 秒內不派給它，請求改送其他卡。"] } : { name: "G" + c, slots: s }; });
     var s2 = deal(alloc(8), 1)[0], s2c = []; for (var c = 0; c < NC; c++) s2c.push({ name: "G" + c, slots: c ? [] : s2 });
-    var routing = layers + pictureTitle(["Server 1 is full | new requests go to server 2", "第 1 台滿了｜新請求送第 2 台"]) + '<div class="sa-pair">' + server(["Server 1 · full", "Server 1 · 全滿"], s1) + server(["Server 2", "Server 2"], s2c) + "</div>" +
+    var routing = pictureTitle(["Server 1 is full | new requests go to server 2", "第 1 台滿了｜新請求送第 2 台"]) + '<div class="sa-pair">' + server(["Server 1 · full", "Server 1 · 全滿"], s1) + server(["Server 2", "Server 2"], s2c) + "</div>" +
       "<p class=\"sa-p\">" + badge(["c"]) + " " + bi("G5 fails → its requests move to the other cards of server 1.", "G5 故障 → 它的請求改送第 1 台其他卡。") + "<br>" + badge(["p"]) + " " + bi("Server 1 full → new requests go to server 2.", "第 1 台滿 → 新請求送第 2 台。") + "</p>" +
-      more(["All " + R.table.length + " situations", "全部 " + R.table.length + " 種情況"], table([["Situation", "情境"], ["What happens", "處理"], ["Status", "狀態"]], R.table.map(function (r) { return ['<span class="sa-h">' + tx(r.s) + "</span>", tx(r.h), badge(r.st)]; })) + para(R.note, "sa-note"));
+      more(["Who does what, and all " + R.table.length + " situations", "分工與全部 " + R.table.length + " 種情況"], layers + table([["Situation", "情境"], ["What happens", "處理"], ["Status", "狀態"]], R.table.map(function (r) { return ['<span class="sa-h">' + tx(r.s) + "</span>", tx(r.h), badge(r.st)]; })) + para(R.note, "sa-note"));
     var away = one.map(function (g) { return { name: g.name, slots: g.slots }; });
     away[2] = { name: "G2", slots: borrowed(["Long 128K", "超長 128K"]), kind: "borrowed", foot: ["borrowed", "借用中"] };
     var V = A.cardviews;
@@ -223,6 +233,7 @@ window.SlotArch = function (A, host, done) {
       }; });
     };
     pick("data-sa", "data-pane"); pick("data-cvb", "data-cv");
+    all("[data-goto]").forEach(function (b) { b.onclick = function () { var t = host.querySelector('[data-sa="' + b.getAttribute("data-goto") + '"]'); t.click(); t.scrollIntoView({ block: "start" }); }; });
     /* hovering a square lights up the same department in that picture */
     var light = function (e, on) { var a = e.target.closest("a[data-d]"); if (a) all('[data-pane]:not([hidden]) a[data-d="' + a.getAttribute("data-d") + '"]').forEach(function (x) { x.classList.toggle("hi", on); }); };
     host.addEventListener("mouseover", function (e) { light(e, true); });
