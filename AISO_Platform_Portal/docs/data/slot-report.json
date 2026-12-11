@@ -125,8 +125,8 @@
       "1 張專用卡，一次 1 筆"
      ],
      [
-      "Candidate, not measured",
-      "候選，未實測"
+      "Single card measured: first word 57 s, 38 tok/s",
+      "單卡已實測：首字 57 秒、38 tok/s"
      ]
     ],
     [
@@ -135,12 +135,12 @@
       "256K（4K 輸出時，輸入上限約 252K）"
      ],
      [
-      "1 dedicated card, 1 request; 2 cards split by layer if it does not fit",
-      "1 張專用卡，一次 1 筆；放不下改 2 張分層"
+      "1 dedicated card, 1 request at a time",
+      "1 張專用卡，一次 1 筆"
      ],
      [
-      "Candidate, not measured",
-      "候選，未實測"
+      "Single card measured: first word 198 s, 21.9 tok/s",
+      "單卡已實測：首字 198 秒、21.9 tok/s"
      ]
     ],
     [
@@ -159,8 +159,8 @@
     ]
    ],
    "foot": [
-    "The gateway already has the 128K and 256K sizes (not yet run on the host). Without a dedicated card configured, anything over 68K is rejected. At peak the three reserved cards leave 1 of the 24 cards spare.",
-    "分流程式已有 128K、256K 級距（尚未上主機）。未設定專用卡時，超過 68K 一律拒絕。巔峰時預留 3 張後，24 張卡只剩 1 張備用。"
+    "Single-card runs of 12/11. Routing to dedicated cards has not run on the host. Without a dedicated card configured, anything over 68K is rejected. At peak the two reserved cards leave 2 of the 24 cards spare.",
+    "12/11 單卡實測。專用卡分流尚未上主機。未設定專用卡時，超過 68K 一律拒絕。巔峰時預留 2 張後，24 張卡剩 2 張備用。"
    ]
   },
   "flow": {
@@ -327,8 +327,8 @@
       "3. 再來一筆 256K"
      ],
      "tag": [
-      "Not run on host",
-      "未上主機"
+      "Single card measured",
+      "單卡已實測"
      ],
      "cards": [
       {
@@ -347,8 +347,8 @@
       }
      ],
      "x": [
-      "It takes the whole pool of its own card. If one card cannot hold it, the same replica is split over two cards.",
-      "獨占一張卡的整個池；單卡放不下時，改由兩張卡分層合跑同一個副本。"
+      "It takes the whole pool of its own card. One card is enough in the 12/11 run.",
+      "獨占一張卡的整個池；12/11 實測單卡就放得下。"
      ]
     },
     {
@@ -466,7 +466,192 @@
      ]
     }
    ]
-  }
+  },
+  "tabs": [
+   {
+    "tab": [
+     "General mix",
+     "一般混合"
+    ],
+    "head": [
+     "4K 2.77% · 8K 83.93% · 64K 13.30% (VIS default)",
+     "4K 2.77%、8K 83.93%、64K 13.30%（VIS 預設）"
+    ],
+    "tag": [
+     "Measured on one card (12/10); server count is an estimate",
+     "單卡實測（12/10）；台數為試算"
+    ],
+    "sides": [
+     {
+      "style": "no",
+      "title": [
+       "✗ Fixed 4 slots per card",
+       "✗ 每卡固定 4 slot：不建議"
+      ],
+      "slots": 4,
+      "cap": [
+       "A short request still holds 64K.",
+       "短請求仍占用整個 64K。"
+      ]
+     },
+     {
+      "style": "yes",
+      "title": [
+       "✓ Shared pool, 8 per card, at most one 64K",
+       "✓ 共用 KV 池，每卡 8 筆、64K 最多 1 筆"
+      ],
+      "slots": 8,
+      "cap": [
+       "Each request takes only what it needs.",
+       "各請求依實際需求取用。"
+      ],
+      "longPerCard": 1
+     }
+    ],
+    "note": [
+     "At most one 64K per card is part of the setting: on 12/11, 1 / 2 / 3 long requests on one card gave short requests 27 / 22 / 14 tok/s. Gemma 4 26B; Qwen3.6 is the same; Qwen3.8 splits into cards (short 5, 64K 2).",
+     "「每卡 64K 最多 1 筆」是配置的一部分：12/11 實測同卡 1／2／3 筆長請求時，短請求為 27／22／14 tok/s。Gemma 4 26B；Qwen3.6 相同；Qwen3.8 改分卡（短 5、64K 2）。"
+    ]
+   },
+   {
+    "tab": [
+     "Mostly short",
+     "短請求為主"
+    ],
+    "head": [
+     "Chat and support, 4K / 8K",
+     "聊天、客服，4K／8K"
+    ],
+    "tag": [
+     "Measured on one card (12/10); server count is an estimate",
+     "單卡實測（12/10）；台數為試算"
+    ],
+    "sides": [
+     {
+      "style": "yes",
+      "title": [
+       "Short-request cards, 10 per card",
+       "短請求卡，每卡 10 筆"
+      ],
+      "slots": 10,
+      "cap": [
+       "10 requests: slowest 29 tok/s.",
+       "10 筆時最慢 29 tok/s。"
+      ]
+     }
+    ],
+    "note": [
+     "Gemma 4 26B. Qwen3.8 holds 5 short requests per card.",
+     "Gemma 4 26B。Qwen3.8 短請求每卡 5 筆。"
+    ]
+   },
+   {
+    "tab": [
+     "Long documents",
+     "長文件為主"
+    ],
+    "head": [
+     "64K requests",
+     "64K 請求"
+    ],
+    "tag": [
+     "Measured on one card (12/10); server count is an estimate",
+     "單卡實測（12/10）；台數為試算"
+    ],
+    "sides": [
+     {
+      "style": "yes",
+      "title": [
+       "Long-request cards, 2 per card",
+       "長請求卡，每卡 2 筆"
+      ],
+      "slots": 2,
+      "cap": [
+       "2 requests: 84 tok/s; first word 14 s with one, 29 s with two.",
+       "2 筆時 84 tok/s；首字 1 筆 14 秒、2 筆 29 秒。"
+      ]
+     }
+    ],
+    "note": [
+     "Gemma 4 26B. Qwen3.8 also holds 2 at 64K.",
+     "Gemma 4 26B。Qwen3.8 的 64K 同樣每卡 2 筆。"
+    ]
+   },
+   {
+    "tab": [
+     "Very long arrives",
+     "突然超長請求"
+    ],
+    "head": [
+     "A 128K or 256K request on top of the general mix",
+     "一般混合之上，突然來 128K／256K"
+    ],
+    "tag": [
+     "Single card measured (12/11); routing to dedicated cards not run on the host",
+     "單卡已實測（12/11）；專用卡分流未上主機"
+    ],
+    "sides": [
+     {
+      "style": "yes",
+      "title": [
+       "Add one 128K card and one 256K card, 1 request each",
+       "另加 128K、256K 專用卡各 1 張，一次 1 筆"
+      ],
+      "slots": 8,
+      "cap": [
+       "Busy cards: the long request waits in the queue.",
+       "專用卡忙時，長請求排隊。"
+      ],
+      "longPerCard": 1,
+      "reserve": [
+       {
+        "label": "128K",
+        "cards": 1,
+        "color": "#c79be0"
+       },
+       {
+        "label": "256K",
+        "cards": 1,
+        "color": "#79b8d8"
+       }
+      ]
+     }
+    ],
+    "note": [
+     "128K on one card: first word 57 s, 38 tok/s. 256K fits one card: first word 198 s, 21.9 tok/s, and it fills the whole pool.",
+     "128K 單卡：首字 57 秒、38 tok/s。256K 單卡放得下：首字 198 秒、21.9 tok/s，占滿整個池。"
+    ]
+   },
+   {
+    "tab": [
+     "Over capacity",
+     "巔峰超載"
+    ],
+    "head": [
+     "More requests than the cards can take",
+     "超過卡能處理的量"
+    ],
+    "tag": [
+     "Measured on one card (12/11)",
+     "單卡實測（12/11）"
+    ],
+    "sides": [],
+    "points": [
+     [
+      "Do not raise the number per card. The gateway queues the extra requests or sends them to another card.",
+      "不提高每卡上限；多出的請求由分流程式排隊，或分到別張卡。"
+     ],
+     [
+      "With 12 at once on one card: 62 of 62 succeeded, up to 9 waited, first word P50 99 s, longest wait 284 s.",
+      "單卡同時 12 人：62／62 成功，最多 9 筆排隊，首字 P50 99 秒，最久等 284 秒。"
+     ],
+     [
+      "Conclusion: when demand exceeds this, add cards.",
+      "結論：超過時加卡。"
+     ]
+    ]
+   }
+  ]
  },
  "statuses": {
   "done": [
