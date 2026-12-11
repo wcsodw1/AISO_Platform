@@ -837,8 +837,8 @@
        "128K／256K 請求"
       ],
       "h": [
-       "Only to a card configured for it.",
-       "只送有設定的專用卡。"
+       "Only to a configured card. Auto hand-over (pick a card, stop new requests, wait until empty, run alone) is coded; switch off by default.",
+       "只送有設定的專用卡。自動獨占（挑卡、停收、等清空、獨占跑）程式已寫，開關預設關閉。"
       ],
       "st": [
        "c"
@@ -876,12 +876,11 @@
        "某張卡掛掉"
       ],
       "h": [
-       "The Gateway answers 502 and does not retry; retry and cooldown rely on LiteLLM.",
-       "Gateway 回 502、不重試；重試與冷卻靠 LiteLLM。"
+       "The Gateway resends to another card (30 s cooldown, one retry). Switch off by default.",
+       "Gateway 自動改送別張卡（冷卻 30 秒、重試 1 次）。開關預設關閉。"
       ],
       "st": [
-       "c",
-       "p"
+       "c"
       ]
      },
      {
@@ -903,8 +902,8 @@
        "多輪對話"
       ],
       "h": [
-       "The Gateway does not keep a user on one card; the next turn may land elsewhere and miss the cached context. To be fixed.",
-       "Gateway 不會固定同一張卡，下一輪可能換卡、前文快取用不到。待改。"
+       "The same conversation goes back to the same card first (within 10 minutes). Switch off by default.",
+       "同一對話優先回到同一張卡（10 分鐘內）。開關預設關閉。"
       ],
       "st": [
        "c"
@@ -1094,8 +1093,8 @@
     "模型 · 長度 · slot · KV · 分到哪張 GPU"
    ],
    "gwstate": [
-    "Working today: queue by length, change a card's limit by hand. Planned, not written: pick a card, pause it, wait until empty, route across cards.",
-    "現在有：依長度排隊、手動調單卡收件上限。規劃（尚未寫成自動）：自動挑卡、暫停、等清空、多卡分流。"
+    "Measured on one card: queue by length, change the card's limit by hand. Coded, not run on the host (switches off by default): auto hand-over for very long requests, 75% cap, resend when a card fails, same card for a conversation.",
+    "單卡已實測：依長度排隊、手動調收件上限。程式有、未上主機（開關預設關閉）：超長自動獨占、75% 上限、卡掛掉改送、同對話回同卡。"
    ],
    "servers": [
     "Normal 15%: {n} servers · peak 30%: {p} servers (general mix)",
@@ -1128,8 +1127,8 @@
     "收到 128K：借一張卡獨占，做完歸還（8 → 1 → 8）"
    ],
    "tag": [
-    "Planned, not tested",
-    "規劃，未實測"
+    "Coded, not tested",
+    "程式有，未實測"
    ],
    "states": [
     {
@@ -1201,8 +1200,8 @@
    ],
    "notes": [
     [
-     "Not tested: the 8 → 1 → 8 switch, routing across several cards, and first-word time on the other cards meanwhile.",
-     "未實測：8→1→8 切換、多卡分流、長請求期間其他卡的首字。"
+     "Not tested on the host: the 8 → 1 → 8 hand-over, routing across several cards, and first-word time on the other cards meanwhile. Checked only against a fake backend; switch off by default.",
+     "未上主機實測：8→1→8 自動獨占、多卡分流、長請求期間其他卡的首字。只用假後端驗過，開關預設關閉。"
     ],
     [
      "Measured on one card: a 128K inserted into a busy card gave first word median 432 s and slowed short requests to as low as 3.7 tok/s. That is why the card is emptied first.",
@@ -1242,8 +1241,8 @@
     "單張卡的四種情況（8 slot、256K 共用池）"
    ],
    "mark": [
-    "192K (75%): suggested cap, not implemented",
-    "192K（75%）：建議上限，未實作"
+    "192K (75%) cap: coded, not tested; off by default",
+    "192K（75%）上限：程式有，未實測；預設關閉"
    ],
    "views": [
     {
@@ -1280,8 +1279,8 @@
       "未分配"
      ],
      "x": [
-      "Today the Gateway reserves up to 262,144, so one 128K plus 7 short fit (the 8-slot limit); with a 75% cap it would be 6. Measured: a 128K pushed into a busy card gave first word median 432 s and short requests down to 3.7 tok/s.",
-      "現在 Gateway 可預扣到 262,144，所以是 128K＋7 筆（受 8 slot 限制）；若加 75% 上限會是 6 筆。實測：忙碌的卡插入 128K，首字中位 432 秒，短請求最慢 3.7 tok/s。"
+      "With the cap off (default) the Gateway reserves up to 262,144: one 128K plus 7 short (the 8-slot limit). With the 75% cap on, 128K plus 6; a request on its own may still use the whole pool. Measured: a 128K pushed into a busy card gave first word median 432 s and short requests down to 3.7 tok/s.",
+      "上限關閉（預設）時 Gateway 可預扣到 262,144：128K＋7 筆（受 8 slot 限制）。開啟 75% 上限時是 128K＋6，單獨一筆仍可用整池。實測：忙碌的卡插入 128K，首字中位 432 秒，短請求最慢 3.7 tok/s。"
      ]
     },
     {
@@ -1290,7 +1289,7 @@
       "128K 獨占"
      ],
      "st": [
-      "p"
+      "c"
      ],
      "long": 132,
      "short": 0,
@@ -1299,8 +1298,8 @@
       "暫停分配"
      ],
      "x": [
-      "The Gateway would stop other requests on this card although KV is left. Not automatic yet.",
-      "Gateway 停收這張卡的其他請求，即使還有 KV。尚未自動化。"
+      "The Gateway stops other requests on this card although KV is left. Coded, not run on the host; off by default.",
+      "Gateway 停收這張卡的其他請求，即使還有 KV。程式已寫、未上主機，預設關閉。"
      ]
     },
     {
