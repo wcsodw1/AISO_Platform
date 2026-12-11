@@ -1,24 +1,24 @@
 {
  "updated": "2026-12-11",
  "headline": {
-  "en": "Benefit: 8 mixed users per GPU at 20+ tok/s (Gemma 4, Qwen3.6); first-word target not met",
-  "zh": "效益：單卡混合 8 人，每人 20 tok/s 以上（Gemma 4、Qwen3.6）；首字門檻未過",
+  "en": "Benefit: one shared card serves short and long requests together, queues automatically when full, and no request failed in the tests; 128K and 256K documents fit on one card. With many users, people wait longer before the answer starts.",
+  "zh": "效益：一張卡讓長短請求共用，滿了自動排隊，實測沒有一筆失敗；128K、256K 長文件單卡也放得下。人多時，開始回答前要等比較久。",
   "items": [
    [
-    "The problem: users need very different amounts of context, so cutting the memory into equal slots wastes it.",
-    "問題：各使用者所需上下文長度差異大，平均切分記憶體將造成浪費。"
+    "The problem: some users send short questions, others long documents; splitting the card's memory equally wastes it.",
+    "問題：有人問短問題、有人丟長文件；把顯示卡記憶體平均分給每個人，會浪費。"
    ],
    [
-    "The idea: one card holds a shared 256K pool, and each request takes only what its task needs.",
-    "做法：單卡設置 256K 共用 KV 池，各請求依任務實際需求取用。"
+    "Our design: the card's memory is shared and each request takes what its length needs; a gateway picks the card and queues requests when cards are full; a very long document borrows one card and gives it back.",
+    "我們的設計：一張卡的記憶體大家共用，每筆依長度取用；分流程式決定送哪張卡、滿了就排隊；超長文件來了借一張卡，用完歸還。"
    ],
    [
-    "Targets: 20 tok/s for every request; first word (P95) 3 s for short, 15 s for 64K.",
-    "達標條件：每筆 20 tok/s 以上；首字（P95）短請求 3 秒、64K 15 秒。"
+    "Goal: at least 20 tokens per second for every user; the answer starts within 3 s for short questions and 15 s for long documents.",
+    "目標：每人每秒至少 20 個 token；開始回答前的等待，短問題 3 秒內、長文件 15 秒內。"
    ],
    [
-    "Next: real-use test in 5 scenarios (not started). The gateway now routes 128K/256K requests (not run on the host).",
-    "下一步：5 種實際情境測試（尚未開始）。分流程式已可分流 128K／256K（尚未上主機）。"
+    "Result: mixed use, very long documents, full cards and cancelled requests all worked as designed. Not yet met: with many users the answer starts late. Next: test card borrowing and routing on several cards.",
+    "結果：混合使用、超長文件、卡滿與中途取消都照設計運作。尚未達成：人多時開始回答前等太久。下一步：在多張卡上實測借卡與分流。"
    ]
   ]
  },
@@ -2510,20 +2510,20 @@
  ],
  "verdict": {
   "a": [
-   "Shared pool on one card, by model",
-   "單卡共用池：各模型"
+   "One card, memory shared, by model",
+   "單卡記憶體共用：各模型"
   ],
   "b": [
-   "PRO6000 · reserve 5K／9K／68K · 3 waves",
-   "PRO6000 · 預留 5K／9K／68K · 3 波"
+   "PRO6000 · memory held per request by length: 5K / 9K / 68K · 3 rounds",
+   "PRO6000 · 每筆依長度保留記憶體 5K／9K／68K · 3 輪"
   ],
   "res": [
-   "8 mixed users at 20+ tok/s (Gemma 4, Qwen3.6); Qwen3.8 fails mixed. First word 27–78 s, target 3 s.",
-   "混合 8 人達 20 tok/s（Gemma 4、Qwen3.6）；Qwen3.8 混合不達標。首字 27–78 秒，門檻 3 秒。"
+   "8 mixed users at 20+ tokens per second each (Gemma 4, Qwen3.6); Qwen3.8 is too slow mixed. The answer starts after 27–78 s; goal 3 s.",
+   "混合 8 人每人每秒 20 個 token 以上（Gemma 4、Qwen3.6）；Qwen3.8 混合太慢。開始回答前要等 27–78 秒，目標 3 秒。"
   ],
   "rec": [
-   "Not final: use dynamic allocation; Gemma 4 and Qwen3.6 mixed 8 per card, Qwen3.8 split into short (5) and long cards. Do not promise the first-word target.",
-   "尚未定案：採動態調整；Gemma 4、Qwen3.6 混合卡每卡 8 人，Qwen3.8 分短請求卡（5 人）與長請求卡。首字門檻不可承諾。"
+   "Not final: share memory and allocate by length; Gemma 4 and Qwen3.6 take 8 users per card, Qwen3.8 splits short and long cards. Do not promise how fast the answer starts yet.",
+   "尚未定案：記憶體共用、依長度分配；Gemma 4、Qwen3.6 每卡 8 人，Qwen3.8 長短分卡。開始回答前的等待時間目前不能保證。"
   ],
   "next": [
    "Run the 5 real-use scenarios on one card, then fix the setting (Test team, then R&D).",
@@ -2550,16 +2550,16 @@
    ],
    [
     [
-     "First word",
-     "首字等待"
+     "Wait before the answer starts",
+     "開始回答前的等待"
     ],
     [
-     "Same runs, 8K, P95",
-     "同批測試，8K，P95"
+     "Same runs, 8K, 95% of requests",
+     "同批測試，8K，95% 的請求"
     ],
     [
-     "27–78 s; target 3 s: not met",
-     "27–78 秒；門檻 3 秒：未通過"
+     "27–78 s; goal 3 s: not met",
+     "27–78 秒；目標 3 秒：未達"
     ],
     [
      "stress-test-pro6000-q4km.html#ot-slot_v2",
@@ -2568,8 +2568,8 @@
    ],
    [
     [
-     "Admission rule",
-     "准入政策"
+     "Limit per card",
+     "每卡同時上限"
     ],
     [
      "32 requests at once · cap 8 vs 16",
