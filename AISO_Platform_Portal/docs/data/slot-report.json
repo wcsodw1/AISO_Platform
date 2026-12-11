@@ -79,7 +79,7 @@
   },
   "note": [
    "Estimate for 500 people: 15% ask at once normally (75), 30% at peak (150); 8 cards per server. A shared-pool card takes 8 requests, one of them 64K (13.3% of requests are 64K, so those set the card count at peak). Gemma 4 and Qwen3.6, speed only (20+ tok/s). Multi-card is not measured, the first-word target is not met, spares are not counted.",
-   "500 人試算：同時提問一般 15%（75 筆）、巔峰 30%（150 筆），每台 8 卡。共用池每卡 8 筆、其中 64K 1 筆（64K 占 13.3%，巔峰卡數由它決定）。Gemma 4、Qwen3.6，僅看速度（每筆 20 tok/s 以上）。未做多卡實測，首字門檻未通過，未計備援。"
+   "500 人試算：同時提問一般 15%（75 筆）、巔峰 30%（150 筆），每台 8 卡。共用池每卡 8 筆、其中 64K 1 筆（64K 占 13.3%，巔峰卡數由它決定）。Gemma 4、Qwen3.6，僅看速度（每筆 20 tok/s 以上）。未做多卡實測，開始回答前的等待門檻未通過，未計備援。"
   ],
   "long": {
    "title": [
@@ -126,7 +126,7 @@
      ],
      [
       "Single card measured: first word 57 s, 38 tok/s",
-      "單卡已實測：首字 57 秒、38 tok/s"
+      "單卡已實測：開始回答前等 57 秒、38 tok/s"
      ]
     ],
     [
@@ -140,7 +140,7 @@
      ],
      [
       "Single card measured: first word 198 s, 21.9 tok/s",
-      "單卡已實測：首字 198 秒、21.9 tok/s"
+      "單卡已實測：開始回答前等 198 秒、21.9 tok/s"
      ]
     ],
     [
@@ -588,7 +588,8 @@
     "note": [
      "Gemma 4 26B. Qwen3.8 holds 5 short requests per card.",
      "Gemma 4 26B。Qwen3.8 短請求每卡 5 筆。"
-    ]
+    ],
+    "off": true
    },
    {
     "tab": [
@@ -613,14 +614,15 @@
       "slots": 2,
       "cap": [
        "2 requests: 84 tok/s; first word 14 s with one, 29 s with two.",
-       "2 筆時 84 tok/s；首字 1 筆 14 秒、2 筆 29 秒。"
+       "2 筆時 84 tok/s；開始回答前等 1 筆 14 秒、2 筆 29 秒。"
       ]
      }
     ],
     "note": [
      "Gemma 4 26B. Qwen3.8 also holds 2 at 64K.",
      "Gemma 4 26B。Qwen3.8 的 64K 同樣每卡 2 筆。"
-    ]
+    ],
+    "off": true
    },
    {
     "tab": [
@@ -664,7 +666,7 @@
     ],
     "note": [
      "128K on one card: first word 57 s, 38 tok/s. 256K fits one card: first word 198 s, 21.9 tok/s, and it fills the whole pool.",
-     "128K 單卡：首字 57 秒、38 tok/s。256K 單卡放得下：首字 198 秒、21.9 tok/s，占滿整個池。"
+     "128K 單卡：開始回答前等 57 秒、38 tok/s。256K 單卡放得下：開始回答前等 198 秒、21.9 tok/s，占滿整個池。"
     ]
    },
    {
@@ -688,7 +690,7 @@
      ],
      [
       "With 12 at once on one card: 62 of 62 succeeded, up to 9 waited, first word P50 99 s, longest wait 284 s.",
-      "單卡同時 12 人：62／62 成功，最多 9 筆排隊，首字 P50 99 秒，最久等 284 秒。"
+      "單卡同時 12 人：62／62 成功，最多 9 筆排隊，開始回答前的等待 P50 99 秒，最久等 284 秒。"
      ],
      [
       "Conclusion: when demand exceeds this, add cards.",
@@ -974,38 +976,6 @@
      ]
     },
     {
-     "go": 1,
-     "side": 0,
-     "name": [
-      "Mostly short",
-      "短請求為主"
-     ],
-     "use": [
-      "10 per card",
-      "每卡 10 筆"
-     ],
-     "basis": [
-      "Measured 12/10",
-      "12/10 實測"
-     ]
-    },
-    {
-     "go": 2,
-     "side": 0,
-     "name": [
-      "Long documents (64K)",
-      "長文件為主（64K）"
-     ],
-     "use": [
-      "2 per card",
-      "每卡 2 筆"
-     ],
-     "basis": [
-      "Measured 12/10",
-      "12/10 實測"
-     ]
-    },
-    {
      "go": 3,
      "name": [
       "A very long request arrives",
@@ -1017,7 +987,7 @@
      ],
      "basis": [
       "Fits one card, measured (first word 57 s at 128K, 198 s at 256K); the hand-over is coded, not tested",
-      "單卡實測放得下（128K 首字 57 秒、256K 198 秒）；借卡切換程式有、未實測"
+      "單卡實測放得下（128K 開始回答前等 57 秒、256K 198 秒）；借卡切換程式有、未實測"
      ],
      "cells": [
       [
@@ -1080,7 +1050,7 @@
    ],
    "foot": [
     "500 people, Gemma 4 26B (Qwen3.6 is the same; Qwen3.8 splits into cards: short 5, 64K 2). Server counts are estimates and the first-word target is not met. Tap a row to open it.",
-    "500 人、Gemma 4 26B（Qwen3.6 相同；Qwen3.8 改分卡：短 5、64K 2）。台數為試算，首字目標未達。點列可看該情境。"
+    "500 人、Gemma 4 26B（Qwen3.6 相同；Qwen3.8 改分卡：短 5、64K 2）。台數為試算，人多時，開始回答前要等比較久（目標未達）。點列可看該情境。"
    ]
   },
   "system": {
@@ -1166,11 +1136,11 @@
    "notes": [
     [
      "Not tested on the host: the 8 → 1 → 8 hand-over, routing across several cards, and first-word time on the other cards meanwhile. Checked only against a fake backend; switch off by default.",
-     "未上主機實測：8→1→8 自動獨占、多卡分流、長請求期間其他卡的首字。只用假後端驗過，開關預設關閉。"
+     "未上主機實測：8→1→8 自動獨占、多卡分流、長請求期間其他卡的開始回答前的等待。只用假後端驗過，開關預設關閉。"
     ],
     [
      "Measured on one card: a 128K inserted into a busy card gave first word median 432 s and slowed short requests to as low as 3.7 tok/s. That is why the card is emptied first.",
-     "單卡實測：忙碌的卡直接插入 128K，首字中位 432 秒，短請求最慢掉到 3.7 tok/s。所以要先清空。"
+     "單卡實測：忙碌的卡直接插入 128K，開始回答前的等待中位 432 秒，短請求最慢掉到 3.7 tok/s。所以要先清空。"
     ],
     [
      "8 slots is the setting's upper limit, not measured capacity: on 12/11, with 6 users some requests already fell under 20 tok/s; with 12 the longest wait was 284 s.",
@@ -1277,7 +1247,7 @@
      ],
      "x": [
       "With the cap off (default) the Gateway reserves up to 262,144: one 128K plus 7 short (the 8-slot limit). With the 75% cap on, 128K plus 6; a request on its own may still use the whole pool. Measured: a 128K pushed into a busy card gave first word median 432 s and short requests down to 3.7 tok/s.",
-      "上限關閉（預設）時 Gateway 可預扣到 262,144：128K＋7 筆（受 8 slot 限制）。開啟 75% 上限時是 128K＋6，單獨一筆仍可用整池。實測：忙碌的卡插入 128K，首字中位 432 秒，短請求最慢 3.7 tok/s。"
+      "上限關閉（預設）時 Gateway 可預扣到 262,144：128K＋7 筆（受 8 slot 限制）。開啟 75% 上限時是 128K＋6，單獨一筆仍可用整池。實測：忙碌的卡插入 128K，開始回答前的等待中位 432 秒，短請求最慢 3.7 tok/s。"
      ]
     },
     {
@@ -1315,7 +1285,7 @@
      ],
      "x": [
       "One request fills the pool. Single card measured: first word 198 s, 21.9 tok/s. Output and template count inside the 256K.",
-      "一筆占滿整池。單卡實測：首字 198 秒、21.9 tok/s。輸出與模板也算在 256K 內。"
+      "一筆占滿整池。單卡實測：開始回答前等 198 秒、21.9 tok/s。輸出與模板也算在 256K 內。"
      ]
     }
    ]
@@ -1407,28 +1377,6 @@
      "單卡實測（12/10），KV 預扣 127K／160K；台數為試算。Qwen3.6 相同；Qwen3.8 改分卡（短請求卡 5 slot、64K 卡 2 slot）。"
     ]
    },
-   "1": {
-    "title": [
-     "Each card: 10 short requests",
-     "每張卡 10 筆短請求"
-    ],
-    "st": "m",
-    "note": [
-     "One card measured (12/10): 10 slots, 131,072 pool, KV reserved 86K / 128K; slowest 29 tok/s. Departments that send 64K are left out.",
-     "單卡實測（12/10）：10 slot、池 131,072，KV 預扣 86K／128K，最慢 29 tok/s。送 64K 的部門不列。"
-    ]
-   },
-   "2": {
-    "title": [
-     "Each card: 2 long documents (64K)",
-     "每張卡 2 筆長文件（64K）"
-    ],
-    "st": "m",
-    "note": [
-     "One card measured (12/10), KV reserved 136K / 160K. Only departments with a use that reaches 64K (R&D, Manufacturing / Quality, IT; Legal is under one request).",
-     "單卡實測（12/10），KV 預扣 136K／160K。只列有使用情境上限達 64K 的部門（研發、製造／品保、IT；法務不足 1 筆）。"
-    ]
-   },
    "borrow": {
     "st": "c",
     "note": [
@@ -1460,6 +1408,80 @@
      "兩台機器：請求往哪裡走"
     ]
    }
+  },
+  "offload4": {
+   "title": [
+    "Mixed requests: how they move to another slot or card",
+    "長短混在一起時，請求怎麼換到別的 slot 或卡"
+   ],
+   "steps": [
+    {
+     "t": [
+      "The card has a free place and enough memory → it starts right away.",
+      "卡上有空位、記憶體也夠 → 直接處理。"
+     ],
+     "st": [
+      "m"
+     ]
+    },
+    {
+     "t": [
+      "This card is full → it goes to the next card.",
+      "這張卡滿了 → 換下一張卡。"
+     ],
+     "st": [
+      "c"
+     ]
+    },
+    {
+     "t": [
+      "Every card is full → it waits in line and starts when a place frees up.",
+      "全部卡都滿 → 排隊，有空位依序放行。"
+     ],
+     "st": [
+      "m"
+     ]
+    },
+    {
+     "t": [
+      "A very long document (128K / 256K) → one card is borrowed: it stops taking new requests, finishes what it has, runs the document alone, then goes back. (main plan)",
+      "超長文件（128K／256K）→ 借一張卡：停收新請求、等手上的做完、單獨處理、做完歸還。（主方案）"
+     ],
+     "st": [
+      "c"
+     ]
+    }
+   ],
+   "tags": [
+    [
+     "① free slot: starts",
+     "① 有空位：直接進"
+    ],
+    [
+     "② full",
+     "② 滿了"
+    ],
+    [
+     "② lands here",
+     "② 換到這張"
+    ],
+    [
+     "④ borrowed",
+     "④ 借用中"
+    ]
+   ],
+   "server": [
+    "One 8-GPU server",
+    "一台 8 卡"
+   ],
+   "queue": [
+    "③ Every card full: requests wait in the Gateway",
+    "③ 全部卡都滿：請求在 Gateway 排隊"
+   ],
+   "more": [
+    "Details: whole system, departments, situations, allocation and steps",
+    "細節：整體架構、部門示意、情境總表、分配與步驟圖"
+   ]
   }
  },
  "statuses": {
