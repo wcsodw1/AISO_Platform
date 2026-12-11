@@ -173,10 +173,10 @@ window.SlotArch = function (A, host, done) {
     /* most people one 8-card server carries at a given share of concurrent users, by the same rule as the server counts */
     var perServer = function (pct) { var n = 0, need = function (people) { var req = people * pct / 100; return Math.max(Math.ceil(req / mix.slots), mix.longPerCard ? Math.ceil(req * M.longShare / 100 / mix.longPerCard) : 0); }; while (need(n + 1) <= NC - 1) n++; return Math.floor(n / 10) * 10; };
     /* single-card measurements (Gemma 4 26B); the whole 8-card server has not been run */
-    var line = function (who, what, speed) { return '<p class="sa-tipl"><b><span>' + tx(who) + "</span></b><span>" + tx(what) + '</span><em class="' + (speed >= 20 ? "v20" : speed >= 15 ? "v15" : speed >= 10 ? "v10" : "v0") + '"><span>' + speed + " tok/s</span></em></p>"; };
+    var line = function (who, what, speed, hint) { return '<p class="sa-tipl"><b><span>' + tx(who) + "</span></b><span>" + tx(what) + '</span><em class="' + (speed >= 20 ? "v20" : speed >= 15 ? "v15" : speed >= 10 ? "v10" : "v0") + '"' + (hint ? ' tabindex="0" title="' + esc(hint) + '"' : "") + "><span>" + speed + " tok/s" + (hint ? " ⓘ" : "") + "</span></em></p>"; };
     var suggest = '<div class="sa-tip"><p class="sa-tipt">' + bi("Suggested for one 8-card server", "建議：一台 8 卡") + "</p>" +
       line(["1 card", "1 張卡"], ["Very long request (128K), on its own", "超長請求（128K）單獨跑"], 38) +
-      line(["7 cards", "7 張卡"], ["8 slots each, at most 1 long (64K)", "其餘放 slot：每卡 8 筆、長的最多 1 筆"], 25) +
+      line(["7 cards", "7 張卡"], ["8 slots each, at most 1 long (64K)", "其餘放 slot：每卡 8 筆、長的最多 1 筆"], 25, "固定同時 8 筆的測試；人隨機進出時中位 20、最慢 8\nFixed set of 8; with random arrivals the median was 20, the slowest 8") +
       '<p class="sa-bands"><span class="v20"><span>' + bi("20+ smooth", "20 以上順跑") + '</span></span><span class="v15"><span>' + bi("15+ good", "15 以上好") + '</span></span><span class="v10"><span>' + bi("10+ acceptable", "10 以上可接受") + "</span></span></p>" +
       '<p class="sa-note">' + bi("About " + perServer(rate[0]) + " people normally, " + perServer(rate[1]) + " at peak (estimate). Speeds are single-card tests with a fixed set; with requests coming and going the slowest fell to 7–8.", "一般約 " + perServer(rate[0]) + " 人、巔峰約 " + perServer(rate[1]) + " 人（試算）。速度為單卡固定批次實測；持續進出時最慢掉到 7～8。") + "</p></div>";
     var overview = suggest + sketch +
