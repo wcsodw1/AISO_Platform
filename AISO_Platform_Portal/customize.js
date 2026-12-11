@@ -984,7 +984,9 @@
      per model: NP one GPU holds at >= 20 tok/s per request at the input length -> GPUs per model = its requests / that NP -> servers = GPUs / 8.
      Other machines: the same measured NP x an assumed speed ratio vs PRO6000 (estimate, not measured). */
   var VMC = { pro: "#d9cb8f", h100: "#4fd1b0", h200: "#8ab4ff", b300: "#e59ac0", b200: "#f2a65a" };   /* David 2026-12-09: one colour per machine */
-  /* David 2026-12-11: VIS uses the Slot benchmark of 12/10 (R&D numbers): one PRO6000, llama.cpp b11561, Q4_K_M, KV f16, 160K shared pool,
+  var LADDER = null, LKEY = { "gemma4-26b": "gemma26", "qwen36-35b": "qwen36", "qwen38-27b": "qwen38" };
+  /* David 2026-12-11 「是要補充進去讓整個 scenario 更符合實際，不是要換掉」: the per-input-length ladder (12/08) stays the base;
+     the Slot benchmark is ADDED on top of it when the lengths are mixed, and each model takes the stricter of the two. Slot values (R&D numbers): one PRO6000, llama.cpp b11561, Q4_K_M, KV f16, 160K shared pool,
      mixed 4K 2.77% / 8K 83.93% / 64K 13.30%, slowest request >= 20 tok/s. A shared card holds 8 requests, one of them 64K.
      Qwen3.8 fails on a shared card, so it runs split: short-request cards 5, 64K cards 2. First-word target not met. */
   var SLOT = { "gemma4-26b": { mix: 8, long: 1, tps: 25 }, "qwen36-35b": { mix: 8, long: 1, tps: 25 }, "qwen38-27b": { split: true, short: 5, long: 2 } };
@@ -993,24 +995,60 @@
     /* B200 = same per-GPU bandwidth class as B300 (about 8 TB/s), so the same ratios; Qwen3.8's reference was B200 to begin with. Extrapolation, not measured. */
     b200: { "gemma4-26b": 1.77, "qwen36-35b": 1.33, "qwen38-27b": 2.53 } };
   try { fetch("data/benchmark-pro6000/customize-ladder-20261208.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) { LADDER = j; render(); } }).catch(function () {}); } catch (e) {}
+  try { fetch("data/benchmark-pro6000/customize-ladder-20261208.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) { LADDER = j; render(); } }).catch(function () {}); } catch (e) {}
+  function ladderNP(modelId, inputK) {
+    var key = LKEY[modelId]; if (!LADDER || !key) return null;
+    var all = ((LADDER.kv_types || [])[0] || {}).rows || [], ins = {};
+    all.forEach(function (r) { if (r.model === key && r.status === "PASS" && r.normalized_tps) ins[r.input] = 1; });
+    var lens = Object.keys(ins).map(Number).sort(function (a, b) { return a - b; }); if (!lens.length) return null;
+    var want = inputK * 1024, use = lens.filter(function (l) { return l >= want; })[0] || lens[lens.length - 1];   /* next longer tested input (the safe side); beyond the longest tested, the longest */
+    var pts = all.filter(function (r) { return r.model === key && r.input === use && r.status === "PASS" && r.normalized_tps; }).sort(function (a, b) { return a.np - b.np; });
+    if (pts[0].normalized_tps < 20) return { np: Math.max(1, Math.floor(pts[0].aggregate_tps / 20)), input: use, tps: pts[0].normalized_tps, at: pts[0].np, low: true };
+    for (var i = 0; i < pts.length; i++) {
+      var next = pts[i + 1];
+      if (!next || next.normalized_tps < 20) {
+        var np = next ? pts[i].np + (pts[i].normalized_tps - 20) / (pts[i].normalized_tps - next.normalized_tps) * (next.np - pts[i].np) : pts[i].np;
+        return { np: Math.max(1, Math.floor(np)), input: use, tps: pts[i].normalized_tps, at: pts[i].np };
+      }
+    }
+    return null;
+  }
   function ladderRow(r, res, people) {
     var np = Math.ceil(people * VIS_AT_ONCE / 100), n = res.models.length, rm = LRATIO[r.m.id] || {}, used = [], parts = [], cards = 0, cardsF = 0;
     var longShare = res.groups.reduce(function (a, g) { return a + (g.input > 8 ? g.count : 0); }, 0) / 100;
+    var mixed = res.groups.filter(function (g) { return g.count > 0; }).length > 1;
     for (var i = 0; i < n; i++) {
-      var mod = res.models[i], s = SLOT[mod.id], q = rm[mod.id] || 1, share = np / n, nl = share * longShare, c, f, p;
-      if (!s) return null;
-      if (s.split) {
-        var a = (share - nl) / (s.short * q), b = nl / (s.long * q), ca = Math.ceil(a - 1e-9), cb = Math.ceil(b - 1e-9);
-        c = ca + cb; f = a + b; p = { np: Math.floor(s.short * q), npLong: Math.floor(s.long * q), shortCards: ca, longCards: cb };
-      } else {
-        f = Math.max(share / s.mix, nl / s.long) / q; c = Math.ceil(f - 1e-9); p = { np: Math.floor(s.mix * q) };
+      var mod = res.models[i], s = SLOT[mod.id], q = rm[mod.id] || 1, share = np / n, nl = share * longShare;
+      /* base: each input length by its own tested ladder */
+      var fl = 0, info = null, ok = true;
+      res.groups.forEach(function (g) {
+        var L = ladderNP(mod.id, g.input); if (!L) { ok = false; return; }
+        if (!info || g.count > info.cnt) info = Object.assign({ cnt: g.count }, L);
+        fl += share * (g.count / 100) / Math.max(1, Math.floor(L.np * q));
+      });
+      if (!ok) return null;
+      var cl = Math.max(1, Math.ceil(fl - 1e-9));
+      var p = { np: Math.max(1, Math.floor(info.np * q)), why: "ladder" }, c = cl, f = fl;
+      /* added on top: what the mixed-traffic Slot benchmark showed */
+      if (s && mixed) {
+        var cs, fs, alt;
+        if (s.split) {
+          var a = (share - nl) / (s.short * q), b = nl / (s.long * q), ca = Math.ceil(a - 1e-9), cb = Math.ceil(b - 1e-9);
+          cs = ca + cb; fs = a + b; alt = { np: Math.floor(s.short * q), npLong: Math.floor(s.long * q), shortCards: ca, longCards: cb, why: "split" };
+        } else {
+          var bySlot = share / s.mix, byLong = nl / s.long;
+          fs = Math.max(bySlot, byLong) / q; cs = Math.ceil(fs - 1e-9); alt = { np: Math.floor(s.mix * q), why: byLong > bySlot ? "long" : "mix" };
+        }
+        if (cs > cl) { c = cs; f = fs; p = alt; }
       }
-      c = Math.max(1, c); cards += c; cardsF += f; used.push(short(nameOf(mod)) + " " + q.toFixed(2) + "×");
-      p.name = short(nameOf(mod)); p.req = share; p.cards = c; p.holds = share / f; parts.push(p);
+      p.name = short(nameOf(mod)); p.req = share; p.cards = c; p.ladderCards = cl; p.holds = share / f; parts.push(p);
+      cards += c; cardsF += f; used.push(p.name + " " + q.toFixed(2) + "×");
     }
     var servers = Math.max(1, Math.ceil(cards / GPU_PER));
     return { servers: servers, cards: cards, users: Math.floor(people * GPU_PER / Math.max(cardsF, 1e-9)), parts: parts, ratios: used.join(", ") };
   }
+  /* which rule set the card count, shown with the result */
+  var WHY = { ladder: ["per-length benchmark", "各長度實測"], mix: ["Slot: 8 per shared card", "Slot：混合卡 8 筆"], long: ["Slot: one 64K per shared card", "Slot：混合卡只放 1 筆 64K"], split: ["Slot: shared card fails, short and 64K cards split", "Slot：混合卡不達標，長短分卡"] };
   function slotAt(p) { return p.npLong === undefined ? p.np + " per GPU" : p.shortCards + " GPUs × " + p.np + " short + " + p.longCards + " GPUs × " + p.npLong + " at 64K"; }
   function slotAtZh(p) { return p.npLong === undefined ? "每卡 " + p.np + " 筆" : "短請求 " + p.shortCards + " 張 × " + p.np + " 筆＋64K " + p.longCards + " 張 × " + p.npLong + " 筆"; }
   /* ONE calculation for section 3 and Summary card 3 */
@@ -1050,18 +1088,18 @@
       r.svLo = r.exSvLo || Math.max(1, Math.ceil(people / hi)); r.svHi = r.exSvHi || Math.max(r.svLo, Math.ceil(people / lo));
       /* David 2026-12-09 「更新評估」 + RD check: H100/H200/B300 are memory-only (not tested), so they get ONE memory cap per server, never a speed range, and are not comparable with PRO6000's speed-based range */
       if (r.basis === "memory") { r.memCap = true; r.perHi = Math.floor(hi / 50) * 50; r.perLo = r.perHi; r.svLo = r.svHi = r.servers; } });
-    /* Slot benchmark override (per model, per card) */
-    rows.forEach(function (r) {
+    /* measured override (per model, per card): ladder, tightened by the Slot benchmark */
+    if (LADDER) rows.forEach(function (r) {
       var L = ladderRow(r, res, people); if (!L) return;
       var keep = VIS_AT_ONCE; VIS_AT_ONCE = VIS_NORMAL; var LN = ladderRow(r, res, people); VIS_AT_ONCE = keep; r.svNormal = LN ? LN.servers : null;
       r.memCap = false; r.basis = r.m.id === "pro" ? "speed" : "trial"; r.servers = r.svLo = r.svHi = L.servers; r.perLo = r.perHi = Math.max(50, Math.round(L.users / 50) * 50); r.npSrv = Math.round(r.perHi * VIS_AT_ONCE / 100);   /* David 2026-12-09: whole number ending in 0, steps of 50 (206 -> 200, 144 -> 150) */ r.level = visLevel(L.servers);
       r.Lparts = L.parts; r.Lcards = L.cards; r.gpus = L.cards;
       /* David 2026-12-09 「60-80」: at-once per server = design load (users × 30%) up to what one server of shared cards holds */
       r.npCap = GPU_PER * L.parts[0].np;
-      r.splitHtml = '<table class="cz-tb"><thead><tr><th>Model<small class="zhs">模型</small></th><th>Requests<small class="zhs">請求</small></th><th>At once / GPU<small class="zhs">每卡同時請求</small></th><th>GPUs<small class="zhs">張</small></th></tr></thead><tbody>' +
-        L.parts.map(function (p) { return "<tr><td>" + p.name + "</td><td>" + Math.round(p.req) + "</td><td>" + (p.npLong === undefined ? p.np : p.np + " / " + p.npLong + " (64K)") + "</td><td>" + p.cards + "</td></tr>"; }).join("") +
-        '<tr><td>Total<small class="zhs">合計</small></td><td>' + Math.round(L.parts.reduce(function (a, p) { return a + p.req; }, 0)) + "</td><td></td><td>" + L.cards + "</td></tr></tbody></table>" +
-        "<small>Servers = " + L.cards + " ÷ " + GPU_PER + " → " + L.servers + ". Slot benchmark, PRO6000 single card, 2026-12-10." + (r.m.id === "pro" ? "" : " " + r.assumpEn) + '<span class="zhs">台數＝' + L.cards + " ÷ " + GPU_PER + " → " + L.servers + "。Slot 實測，PRO6000 單卡，2026-12-10。</span></small>";
+      r.splitHtml = '<table class="cz-tb"><thead><tr><th>Model<small class="zhs">模型</small></th><th>Requests<small class="zhs">請求</small></th><th>At once / GPU<small class="zhs">每卡同時請求</small></th><th>GPUs<small class="zhs">張</small></th><th>Set by<small class="zhs">由何決定</small></th></tr></thead><tbody>' +
+        L.parts.map(function (p) { return "<tr><td>" + p.name + "</td><td>" + Math.round(p.req) + "</td><td>" + (p.npLong === undefined ? p.np : p.np + " / " + p.npLong + " (64K)") + "</td><td>" + p.cards + "</td><td>" + WHY[p.why][0] + '<small class="zhs">' + WHY[p.why][1] + "</small></td></tr>"; }).join("") +
+        '<tr><td>Total<small class="zhs">合計</small></td><td>' + Math.round(L.parts.reduce(function (a, p) { return a + p.req; }, 0)) + "</td><td></td><td>" + L.cards + "</td><td></td></tr></tbody></table>" +
+        "<small>Servers = " + L.cards + " ÷ " + GPU_PER + " → " + L.servers + ". Per-length benchmark (12/08), tightened by the Slot benchmark (12/10)." + (r.m.id === "pro" ? "" : " " + r.assumpEn) + '<span class="zhs">台數＝' + L.cards + " ÷ " + GPU_PER + " → " + L.servers + "。各長度實測（12/08），再以 Slot 實測（12/10）收緊。</span></small>";
       r.npLo = r.npBase = Math.min.apply(null, L.parts.map(function (p) { return p.np; })); r.npHi = Math.max.apply(null, L.parts.map(function (p) { return p.np; }));
       r.assumpEn = r.m.id === "pro" ? "" : "Trial estimate, not measured: at once per GPU = measured PRO6000 value × " + L.ratios + " (public comparisons and extrapolation).";
       r.assumpZh = r.m.id === "pro" ? "" : "試算、未實測：每卡同時請求＝PRO6000 實測值 × " + L.ratios + "（公開對照與外推）。";
@@ -1090,7 +1128,7 @@
       var peak = r.svHi, norm = r.svNormal && r.svNormal < peak ? r.svNormal : 0;
       return '<p style="border-color:' + VMC[r.m.id] + '"><span style="color:' + VMC[r.m.id] + '">' + VM_SHORT[r.m.id] + ' · Servers<small class="zhs">機台數量</small></span><b>' + peak + ' <small class="cz-unit">台</small>' + vdot(r.basis === "speed" ? "e" : "e", r.howEn, r.howZh) + '</b>' +
         '<em>' + (r.gpus || peak * GPU_PER) + " GPUs ÷ " + GPU_PER + " per server, rounded up" + (norm ? "; normal use " + norm : "") + '<small class="zhs">' + (r.gpus || peak * GPU_PER) + " 張 GPU ÷ " + GPU_PER + " 張／台，進位" + (norm ? "；一般使用 " + norm + " 台" : "") + '</small></em>' +
-        (r.m.id === "pro" ? '<em>Slot benchmark 12/10 · scenario test in progress<small class="zhs">Slot 實測 12/10，情境測試進行中；首字未過</small></em>' : '<em>Trial estimate, not measured<small class="zhs">試算、未實測</small></em>') +
+        (r.m.id === "pro" ? '<em>Benchmark 12/08 + Slot 12/10 · first word not met<small class="zhs">12/08 實測＋12/10 Slot 實測；首字未過</small></em>' : '<em>Trial estimate, not measured<small class="zhs">試算、未實測</small></em>') +
         '<em>' + r.m.en + ': ' + r.m.spec + '<small class="zhs">' + r.m.zh + '：' + r.m.specZh + '</small></em></p>';
     }).join("") + "</div>";
   }
@@ -1112,8 +1150,8 @@
         '<b>' + m.en + '</b><small class="zhs">' + m.zh + "</small>" +
         "Spec: " + m.spec + ' · <a href="' + m.specLink + '">source</a><small class="zhs">規格：' + m.specZh + "</small>" +
         "Level: " + r.level[0] + '<small class="zhs">等級：' + r.level[1] + "</small>" +
-        "Basis: " + (r.basis === "speed" ? "Slot benchmark 12/10, single card" : r.basis === "trial" ? "trial: Slot benchmark × speed ratio, not measured" : "memory only, needs " + r.need + " GPUs (not tested)") +
-        '<small class="zhs">估算依據：' + (r.basis === "speed" ? "12/10 Slot 單卡實測" : r.basis === "trial" ? "試算：Slot 實測 × 速度倍率，未實測" : "僅記憶體，需 " + r.need + " 張（未實測）") + "</small>" +
+        "Basis: " + (r.basis === "speed" ? "benchmark 12/08, tightened by Slot 12/10" : r.basis === "trial" ? "trial: Slot benchmark × speed ratio, not measured" : "memory only, needs " + r.need + " GPUs (not tested)") +
+        '<small class="zhs">估算依據：' + (r.basis === "speed" ? "12/08 實測，以 12/10 Slot 收緊" : r.basis === "trial" ? "試算：Slot 實測 × 速度倍率，未實測" : "僅記憶體，需 " + r.need + " 張（未實測）") + "</small>" +
         "Users: " + r.howEn + '<small class="zhs">人數算法：' + r.howZh + "</small>" +
         "Pro: " + m.pro2[0] + '<small class="zhs">優點：' + m.pro2[1] + "</small>" +
         "Con: " + m.con2[0] + '<small class="zhs">缺點：' + m.con2[1] + "</small>" +
@@ -1123,7 +1161,7 @@
         (m.img ? '<figure class="cz-vmimg"><img src="' + m.img + '" alt="' + m.en + '" loading="lazy"' + (m.imgScale ? ' style="transform:scale(' + m.imgScale + ')"' : "") + "></figure>" : '<figure class="cz-vmimg cz-noimg">No product image<small class="zhs">無產品圖</small></figure>') +
         '<p class="cz-vbig cz-vsv"><b>' + r.svHi + '</b> ' + (r.svHi > 1 ? "servers" : "server") + '<small class="zhs">' + r.svHi + " 台</small></p>" +
         '<p class="cz-vnorm">' + (r.svNormal && r.svNormal < r.svHi ? "Normal use " + r.svNormal + " → peak " + r.svHi : "Same for normal and peak use") + '<small class="zhs">' + (r.svNormal && r.svNormal < r.svHi ? "一般使用 " + r.svNormal + " 台 → 巔峰 " + r.svHi + " 台" : "一般與巔峰使用相同") + "</small></p>" +
-        '<p class="cz-vbig">' + (r.memCap ? "≤ " + fmt(r.perHi) : r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " users / server" + vdot("e", r.memCap ? "Memory capacity cap, not a servable count: no speed test, weights and engine overhead not deducted. " + r.howEn : r.basis === "trial" ? "Scenario estimate: " + r.assumpEn + " Not measured on AISO (Q4, llama.cpp, mixed input); to be tested at 20 tok/s. " + r.howEn : "Slot benchmark 12/10. " + r.howEn, r.memCap ? "記憶體容量上限，不是可服務人數：未做速度測試，權重與引擎開銷未扣除。" + r.howZh : r.basis === "trial" ? "情境估算：" + r.assumpZh + "未在 AISO（Q4、llama.cpp、混合輸入）實測；待以 20 tok/s 驗證。" + r.howZh : "12/10 Slot 實測。" + r.howZh) + '<small class="zhs">' + (r.memCap ? "每台記憶體上限 ≤ " + fmt(r.perHi) + " 人（未實測）" : "每台 " + (r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " 人") + "</small></p>" +
+        '<p class="cz-vbig">' + (r.memCap ? "≤ " + fmt(r.perHi) : r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " users / server" + vdot("e", r.memCap ? "Memory capacity cap, not a servable count: no speed test, weights and engine overhead not deducted. " + r.howEn : r.basis === "trial" ? "Scenario estimate: " + r.assumpEn + " Not measured on AISO (Q4, llama.cpp, mixed input); to be tested at 20 tok/s. " + r.howEn : "Benchmark 12/08 and Slot 12/10. " + r.howEn, r.memCap ? "記憶體容量上限，不是可服務人數：未做速度測試，權重與引擎開銷未扣除。" + r.howZh : r.basis === "trial" ? "情境估算：" + r.assumpZh + "未在 AISO（Q4、llama.cpp、混合輸入）實測；待以 20 tok/s 驗證。" + r.howZh : "12/08 與 12/10 Slot 實測。" + r.howZh) + '<small class="zhs">' + (r.memCap ? "每台記憶體上限 ≤ " + fmt(r.perHi) + " 人（未實測）" : "每台 " + (r.perLo === r.perHi ? fmt(r.perHi) : fmt(r.perLo) + "–" + fmt(r.perHi)) + " 人") + "</small></p>" +
         (r.npSrv ? '<p class="cz-vnorm">Requests at once <b>' + npRange(r) + '</b> per server<small class="zhs">每台同時 ' + npRange(r) + " 請求</small></p>" : "") +
         /* David 2026-12-09 「拿掉」: no price on the cards */
         "</article>";
@@ -1137,7 +1175,7 @@
         "<tr><td><b>Total GPUs</b><small class=\"zhs\">GPU 總數</small></td>" + lr.map(function (r) { return "<td>" + r.Lcards + " GPUs<small class=\"zhs\">" + r.Lcards + " 張</small></td>"; }).join("") + "</tr>" +
         "<tr><td><b>Servers</b><small class=\"zhs\">需要台數</small></td>" + lr.map(function (r) { return "<td>Peak " + r.servers + (r.svNormal ? " · normal " + r.svNormal : "") + "<small class=\"zhs\">巔峰 " + r.servers + " 台" + (r.svNormal ? "・一般 " + r.svNormal + " 台" : "") + "</small></td>"; }).join("") + "</tr>" +
         "</tbody></table>" +
-        '<p class="cz-fine">Per card: Slot benchmark of 2026-12-10 (one PRO6000, llama.cpp, Q4_K_M, 160K shared pool, mixed 4K / 8K / 64K, slowest request ≥ ' + TPS + ' tok/s). A shared card holds one 64K request, so 64K requests can set the count. Qwen3.8 does not reach the target on shared cards and uses separate short and 64K cards. <b>First-word wait target (3 s) not met</b>; real-use scenario test in progress. ' + (people >= 4000 ? "B200 / B300: trial estimate, not measured (PRO6000 value × per-model ratio)." : "H100 / H200 / B300: trial estimate, not measured (PRO6000 value × per-model ratio).") + '<small class="zhs">每卡人數：2026-12-10 Slot 實測（PRO6000 單卡、llama.cpp、Q4_K_M、共用池 160K、4K／8K／64K 混流、最慢一筆 ≥ ' + TPS + ' tok/s）。混合卡只放 1 筆 64K，故卡數可能由 64K 決定。Qwen3.8 混合卡不達標，改用短請求卡與 64K 卡。首字等待門檻（3 秒）未通過；實際情境測試進行中。其他機型為試算、未實測。</small></p>';
+        '<p class="cz-fine">GPUs per model: the per-length benchmark (PRO6000, 12/08, ≥ ' + TPS + ' tok/s), then, for mixed lengths, the Slot benchmark of 12/10 (a shared card holds 8 requests, one of them 64K; Qwen3.8 splits into short and 64K cards). The stricter count is used. Set by (' + SHORT[lr[0].m.id] + '): ' + lr[0].Lparts.map(function (p) { return p.name + " = " + WHY[p.why][0]; }).join("; ") + '. <b>First-word wait: 8K P95 was 27–78 s in the Slot test, target 3 s not met.</b> Very long requests need their own cards, not counted above: 128K one card (single run: first word 55 s, 38 tok/s), 256K under test. ' + (people >= 4000 ? "B200 / B300: trial estimate, not measured (PRO6000 value × per-model ratio)." : "H100 / H200 / B300: trial estimate, not measured (PRO6000 value × per-model ratio).") + '<small class="zhs">各模型卡數：先用各輸入長度實測（PRO6000，12/08，≥ ' + TPS + ' tok/s），混合長度時再加上 12/10 Slot 實測（混合卡 8 筆、其中 64K 1 筆；Qwen3.8 長短分卡），取較嚴者。決定卡數的限制（' + SHORT[lr[0].m.id] + '）：' + lr[0].Lparts.map(function (p) { return p.name + "＝" + WHY[p.why][1]; }).join("；") + '。首字等待：Slot 實測 8K P95 27–78 秒，未達 3 秒。超長請求另需專用卡、未計入上列：128K 1 張（單次實測首字 55 秒、38 tok/s），256K 測試中。</small></p>';
     }
     return '<div class="cz-vsols cz-vsols4">' + cards + "</div>" + tb +
       /* David 2026-12-07 「一樣 精簡」: three short lines; the rest behind the ○ */
