@@ -2128,16 +2128,16 @@
       ],
       [
        [
-        "Qwen3.6 · scenarios 1–5",
-        "Qwen3.6・情境 1–5"
+        "Qwen3.6 · scenarios 1–5 (same settings)",
+        "Qwen3.6・情境 1–5（同條件）"
        ],
        [
-        "—",
-        "—"
+        "Scenario 1 (one very long request, alone): 6/6 OK. 128K: wait 22.4 s, 130 tok/s; 256K: wait 53.0 s, slowest 101 tok/s; memory 27,285 MiB. Gemma 4 same test: 128K 57 s / 38 tok/s, 256K 198 s / 22 tok/s, 73,921 MiB. Scenarios 2–5 running.",
+        "情境 1（超長單筆、單獨）：6/6 成功。128K 等待 22.4 秒、130 tok/s；256K 等待 53.0 秒、最慢 101 tok/s；顯存 27,285 MiB。同條件 Gemma 4：128K 57 秒／38 tok/s、256K 198 秒／22 tok/s、73,921 MiB。情境 2–5 測試中。"
        ],
        [
-        "Running",
-        "測試中"
+        "Running (1 of 5 done)",
+        "測試中（1／5 完成）"
        ]
       ]
      ]
