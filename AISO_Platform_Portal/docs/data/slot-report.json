@@ -2389,11 +2389,11 @@
   [
    "data/benchmark-pro6000/AISO_PRO6000_slot_admission_20261210.json",
    "Download .JSON (admission)",
-   "下載原始數據（准入）"
+   "下載原始數據（每卡同時上限）"
   ]
  ],
  "notes": [
-  "資料來源：測試部 2026-12-10 單卡 slot v2 第 1 步（#ot-slot_v2）與准入實測；兩卡分流未測，卡數為試算"
+  "資料來源：測試部 2026-12-10 單卡 slot v2 第 1 步（#ot-slot_v2）與每卡同時上限實測；兩卡分流未測，卡數為試算"
  ],
  "verdict": {
   "a": [
