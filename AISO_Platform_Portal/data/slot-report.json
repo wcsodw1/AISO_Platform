@@ -1150,7 +1150,7 @@
    "mean_en": "One PRO6000 (GPU 2), llama.cpp b11561, Q4_K_M, KV f16, 8 slots, 256K shared pool, R&D gateway in front; Gemma 4 26B first, then Qwen3.6 35B. Updated as each scenario finishes.",
    "mean_zh": "單張 PRO6000（GPU 2），llama.cpp b11561，Q4_K_M、KV f16，8 slot，256K 共用池，前接研發部分流程式；先 Gemma 4 26B，再 Qwen3.6 35B。每完成一個情境即更新。",
    "tone": "",
-   "big": "1/7",
+   "big": "2/7",
    "big_en": "scenarios done",
    "big_zh": "情境完成數",
    "label_en": "Running",
@@ -1178,30 +1178,30 @@
      "rows": [
       [
        [
-        "Gemma 4 · 1 very long request: 128K input (130,820 tokens)",
-        "Gemma 4・1 超長單筆：128K 輸入（130,820 token）"
+        "Gemma 4 · 1 very long request: 128K input (130,820 tokens), 3 runs",
+        "Gemma 4・1 超長單筆：128K 輸入（130,820 token），3 次"
        ],
        [
-        "Fits; first word 55 s, 38 tok/s, about 74 GB",
-        "放得下；首字 55 秒、38 tok/s、顯存約 74 GB"
+        "3/3 OK; first word 57 s (P95 57), slowest 38.0 tok/s; peak VRAM 72 GiB",
+        "3/3 成功；首字 57 秒（P95 57）、最慢 38.0 tok/s；顯存峰值 72 GiB"
        ],
        [
-        "Done (1st of 3 runs)",
-        "完成（3 次中第 1 次）"
+        "Done",
+        "完成"
        ]
       ],
       [
        [
-        "Gemma 4 · 1 very long request: 252K input",
-        "Gemma 4・1 超長單筆：252K 輸入"
+        "Gemma 4 · 1 very long request: 256K input (257,620 tokens), 3 runs",
+        "Gemma 4・1 超長單筆：256K 輸入（257,620 token），3 次"
        ],
        [
-        "—",
-        "—"
+        "3/3 OK on one card; first word 198 s (P95 198), slowest 21.9 tok/s; takes the whole 256K pool",
+        "單卡 3/3 成功；首字 198 秒（P95 198）、最慢 21.9 tok/s；占滿整個 256K 池"
        ],
        [
-        "Running",
-        "測試中"
+        "Done",
+        "完成"
        ]
       ],
       [
@@ -1214,8 +1214,8 @@
         "—"
        ],
        [
-        "Not started",
-        "未開始"
+        "Running",
+        "測試中"
        ]
       ],
       [
@@ -1633,8 +1633,8 @@
      "超長請求・持續隨機進出（一般約 6、巔峰約 12 人，假設值）・忙碌中插長請求・滿載與中斷・多輪與 40 分鐘"
     ],
     [
-     "1 of 7 scenario steps done; running",
-     "1／7 項完成，測試中"
+     "2 of 7 scenario steps done; running",
+     "2／7 項完成，測試中"
     ],
     [
      "",
