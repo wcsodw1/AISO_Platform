@@ -484,16 +484,14 @@
     {
      "pane": 3,
      "title": [
-      "How KV and slots are allocated when long requests arrive",
-      "超長請求進來時，KV 與 slot 怎麼自動調配"
+      "When the dedicated card is already busy",
+      "專用卡忙碌時"
      ],
      "lead": [
       "Each request gets one slot and reserves KV for input plus output before it is sent: 5K, 9K, 68K, 132K or 256K. It starts only when both are free. The engine's slot count and pool size stay fixed; the gateway does the allocating. This picture uses dedicated cards; the single-card scenario test instead lets one 256K-pool replica take every length.",
       "每筆請求送出前先占 1 個 slot，並依輸入＋輸出預扣 KV：5K、9K、68K、132K 或 256K。兩者都夠才放行。推論引擎的 slot 數與池大小固定不變，由分流程式負責調配。圖上是專用卡配法；單卡情境測試則是用一個 256K 池的副本收全部長度。"
      ],
      "steps": [
-      1,
-      2,
       4
      ]
     },
@@ -697,6 +695,239 @@
       "結論：超過時加卡。"
      ]
     ]
+   },
+   {
+    "tab": [
+     "Offload",
+     "分流與卸載"
+    ],
+    "head": [
+     "Where a request goes when a slot, a card or a machine cannot take it",
+     "slot、卡、機器收不下時，請求往哪裡走"
+    ],
+    "tag": [
+     "Each row says whether it was measured, only coded, or planned",
+     "每列標明實測、程式有但未測、或規劃"
+    ],
+    "sides": [],
+    "layers": [
+     {
+      "b": [
+       "LiteLLM · across machines",
+       "LiteLLM · 管「跨機器」"
+      ],
+      "x": [
+       "Account, model name, which machine, retry or send elsewhere. It cannot see the KV inside a card.",
+       "帳號、模型名稱、選哪台機器、重試／改送。看不到卡內的 KV。"
+      ],
+      "st": [
+       "p"
+      ],
+      "n": [
+       "Not tested together with the Gateway",
+       "與 Gateway 串接尚未測試"
+      ]
+     },
+     {
+      "b": [
+       "AISO Gateway · across cards",
+       "AISO Gateway · 管「跨卡」"
+      ],
+      "x": [
+       "Which card, admission by slot and KV, queueing.",
+       "選哪張卡、依 slot 與 KV 收件、排隊。"
+      ],
+      "st": [
+       "m",
+       "c"
+      ],
+      "n": [
+       "One card measured; several cards coded, not tested",
+       "單卡已實測；多卡程式有、未測"
+      ]
+     },
+     {
+      "b": [
+       "llama.cpp · inside a card",
+       "llama.cpp · 管「卡內」"
+      ],
+      "x": [
+       "Slots and KV inside the card.",
+       "卡內的 slot 與 KV。"
+      ],
+      "st": [
+       "m"
+      ],
+      "n": [
+       "Measured",
+       "已實測"
+      ]
+     }
+    ],
+    "table": [
+     {
+      "s": [
+       "A slot and KV are free",
+       "有 slot、有 KV"
+      ],
+      "h": [
+       "The request starts at once.",
+       "直接進。"
+      ],
+      "st": [
+       "m"
+      ]
+     },
+     {
+      "s": [
+       "This card is full",
+       "本卡滿"
+      ],
+      "h": [
+       "Go to the next card.",
+       "換下一張卡。"
+      ],
+      "st": [
+       "c"
+      ]
+     },
+     {
+      "s": [
+       "Every card is full",
+       "全部卡都滿"
+      ],
+      "h": [
+       "Queue in the Gateway.",
+       "Gateway 排隊。"
+      ],
+      "st": [
+       "m"
+      ]
+     },
+     {
+      "s": [
+       "Waited too long in the queue",
+       "排隊逾時"
+      ],
+      "h": [
+       "The Gateway answers 429; LiteLLM then sends it to another machine.",
+       "Gateway 回 429；再由 LiteLLM 改送別台。"
+      ],
+      "st": [
+       "m",
+       "p"
+      ]
+     },
+     {
+      "s": [
+       "Many 64K requests on one card",
+       "同卡 64K 過多"
+      ],
+      "h": [
+       "Limit per card (long_limit). Suggested 1: on 12/11 more 64K meant slower short requests.",
+       "限制每卡筆數（long_limit）。建議 1：12/11 實測 64K 越多，短請求越慢。"
+      ],
+      "st": [
+       "c"
+      ]
+     },
+     {
+      "s": [
+       "A 128K / 256K request",
+       "128K／256K 請求"
+      ],
+      "h": [
+       "Only to a card configured for it.",
+       "只送有設定的專用卡。"
+      ],
+      "st": [
+       "c"
+      ]
+     },
+     {
+      "s": [
+       "Over the largest size",
+       "超過最大級距"
+      ],
+      "h": [
+       "Rejected with 413.",
+       "回 413。"
+      ],
+      "st": [
+       "m"
+      ]
+     },
+     {
+      "s": [
+       "The user cancels",
+       "使用者中斷"
+      ],
+      "h": [
+       "Slot and KV released in 0.11 s.",
+       "0.11 秒釋放。"
+      ],
+      "st": [
+       "m"
+      ]
+     },
+     {
+      "s": [
+       "One card fails",
+       "某張卡掛掉"
+      ],
+      "h": [
+       "The Gateway answers 502 and does not retry; retry and cooldown rely on LiteLLM.",
+       "Gateway 回 502、不重試；重試與冷卻靠 LiteLLM。"
+      ],
+      "st": [
+       "c",
+       "p"
+      ]
+     },
+     {
+      "s": [
+       "A whole machine fails",
+       "整台掛掉"
+      ],
+      "h": [
+       "LiteLLM sends to another machine.",
+       "LiteLLM 改送別台。"
+      ],
+      "st": [
+       "p"
+      ]
+     },
+     {
+      "s": [
+       "Multi-turn conversation",
+       "多輪對話"
+      ],
+      "h": [
+       "The Gateway does not keep a user on one card; the next turn may land elsewhere and miss the cached context. To be fixed.",
+       "Gateway 不會固定同一張卡，下一輪可能換卡、前文快取用不到。待改。"
+      ],
+      "st": [
+       "c"
+      ]
+     },
+     {
+      "s": [
+       "A different model",
+       "不同模型"
+      ],
+      "h": [
+       "LiteLLM routes it; one Gateway serves one model.",
+       "由 LiteLLM 分；一個 Gateway 只服務一個模型。"
+      ],
+      "st": [
+       "c"
+      ]
+     }
+    ],
+    "note": [
+     "Design note: once a long request has waited over 10 seconds, every card that could take it stops taking new requests. With several cards, only dedicated cards should accept 128K / 256K, or one 128K request stops them all.",
+     "設計注意：長請求等超過 10 秒後，所有可能收它的卡都會暫停收新請求。多卡部署只能讓專用卡收 128K／256K，否則一筆 128K 會讓全部卡停收。"
+    ]
    }
   ],
   "overview": {
@@ -808,6 +1039,21 @@
      ]
     },
     {
+     "go": 5,
+     "name": [
+      "Offload to other cards and machines",
+      "分流與卸載（換卡、換機器）"
+     ],
+     "use": [
+      "LiteLLM → AISO Gateway → llama.cpp, 12 situations",
+      "LiteLLM → AISO Gateway → llama.cpp，共 12 種情境"
+     ],
+     "basis": [
+      "Partly measured; machine level is planned",
+      "部分實測；跨機器為規劃"
+     ]
+    },
+    {
      "go": 0,
      "side": 0,
      "muted": true,
@@ -870,6 +1116,10 @@
    "enginestate": [
     "The slot count is fixed when the engine starts; what changes while running is how many requests the Gateway lets in. All tests on this page used llama.cpp.",
     "slot 數在引擎啟動時就固定；執行中動態改的是 Gateway 的收件上限。本頁實測皆用 llama.cpp。"
+   ],
+   "lite": [
+    "LiteLLM · across machines (planned, not tested with the Gateway)",
+    "LiteLLM · 管「跨機器」（規劃，與 Gateway 串接未測）"
    ]
   },
   "borrow": {
@@ -970,6 +1220,108 @@
    "other": [
     "The other option: keep dedicated cards idle for long requests",
     "另一種做法：常備專用卡等長請求"
+   ]
+  },
+  "status": {
+   "m": [
+    "Measured",
+    "實測"
+   ],
+   "c": [
+    "Coded, not tested",
+    "程式有，未測"
+   ],
+   "p": [
+    "Planned",
+    "規劃"
+   ]
+  },
+  "cardviews": {
+   "title": [
+    "One card, four situations (8 slots, 256K shared pool)",
+    "單張卡的四種情況（8 slot、256K 共用池）"
+   ],
+   "mark": [
+    "192K (75%): suggested cap, not implemented",
+    "192K（75%）：建議上限，未實作"
+   ],
+   "views": [
+    {
+     "tab": [
+      "Normal",
+      "一般"
+     ],
+     "st": [
+      "m"
+     ],
+     "long": 0,
+     "short": 8,
+     "free": [
+      "Free",
+      "未分配"
+     ],
+     "x": [
+      "Eight short requests share the pool; no slot has a fixed 32K.",
+      "8 個短請求共用池，不是每個 slot 固定分 32K。"
+     ]
+    },
+    {
+     "tab": [
+      "128K mixed",
+      "128K 混合"
+     ],
+     "st": [
+      "p"
+     ],
+     "long": 132,
+     "short": 7,
+     "free": [
+      "Free",
+      "未分配"
+     ],
+     "x": [
+      "Today the Gateway reserves up to 262,144, so one 128K plus 7 short fit (the 8-slot limit); with a 75% cap it would be 6. Measured: a 128K pushed into a busy card gave first word median 432 s and short requests down to 3.7 tok/s.",
+      "現在 Gateway 可預扣到 262,144，所以是 128K＋7 筆（受 8 slot 限制）；若加 75% 上限會是 6 筆。實測：忙碌的卡插入 128K，首字中位 432 秒，短請求最慢 3.7 tok/s。"
+     ]
+    },
+    {
+     "tab": [
+      "128K alone",
+      "128K 獨占"
+     ],
+     "st": [
+      "p"
+     ],
+     "long": 132,
+     "short": 0,
+     "free": [
+      "Paused",
+      "暫停分配"
+     ],
+     "x": [
+      "The Gateway would stop other requests on this card although KV is left. Not automatic yet.",
+      "Gateway 停收這張卡的其他請求，即使還有 KV。尚未自動化。"
+     ]
+    },
+    {
+     "tab": [
+      "256K edge",
+      "256K 邊界"
+     ],
+     "st": [
+      "m"
+     ],
+     "long": 256,
+     "short": 0,
+     "free": [
+      "No room",
+      "無容量"
+     ],
+     "x": [
+      "One request fills the pool. Single card measured: first word 198 s, 21.9 tok/s. Output and template count inside the 256K.",
+      "一筆占滿整池。單卡實測：首字 198 秒、21.9 tok/s。輸出與模板也算在 256K 內。"
+     ]
+    }
    ]
   }
  },
