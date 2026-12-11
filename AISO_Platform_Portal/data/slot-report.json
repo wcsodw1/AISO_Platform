@@ -135,8 +135,8 @@
       "256K（4K 輸出時，輸入上限約 252K）"
      ],
      [
-      "2 cards split by layer, 1 request at a time",
-      "2 張卡分層合跑，一次 1 筆"
+      "1 dedicated card, 1 request; 2 cards split by layer if it does not fit",
+      "1 張專用卡，一次 1 筆；放不下改 2 張分層"
      ],
      [
       "Candidate, not measured",
@@ -159,8 +159,312 @@
     ]
    ],
    "foot": [
-    "Today the gateway rejects anything over 68K (tested). In the design, a long request waits when its cards are busy and running requests are not interrupted. At peak the three reserved cards leave 1 of the 24 cards spare.",
-    "目前分流程式超過 68K 一律拒絕（已測試）。設計上，專用卡忙碌時長請求排隊，不中斷進行中的請求。巔峰時預留 3 張後，24 張卡只剩 1 張備用。"
+    "The gateway already has the 128K and 256K sizes (not yet run on the host). Without a dedicated card configured, anything over 68K is rejected. At peak the three reserved cards leave 1 of the 24 cards spare.",
+    "分流程式已有 128K、256K 級距（尚未上主機）。未設定專用卡時，超過 68K 一律拒絕。巔峰時預留 3 張後，24 張卡只剩 1 張備用。"
+   ]
+  },
+  "flow": {
+   "title": [
+    "How KV and slots are allocated when long requests arrive",
+    "超長請求進來時，KV 與 slot 怎麼自動調配"
+   ],
+   "lead": [
+    "Each request gets one slot and reserves KV for input plus output before it is sent: 5K, 9K, 68K, 132K or 256K. It starts only when both are free. The engine's slot count and pool size stay fixed; the gateway does the allocating.",
+    "每筆請求送出前先占 1 個 slot，並依輸入＋輸出預扣 KV：5K、9K、68K、132K 或 256K。兩者都夠才放行。推論引擎的 slot 數與池大小固定不變，由分流程式負責調配。"
+   ],
+   "key": [
+    [
+     "#d8c779",
+     "64K (68K)"
+    ],
+    [
+     "#5fd0c4",
+     "4K / 8K"
+    ],
+    [
+     "#c79be0",
+     "128K (132K)"
+    ],
+    [
+     "#79b8d8",
+     "256K"
+    ]
+   ],
+   "steps": [
+    {
+     "t": [
+      "1. Normal mix",
+      "1. 平時混流"
+     ],
+     "tag": [
+      "Design setting",
+      "設計值"
+     ],
+     "cards": [
+      {
+       "name": [
+        "Shared card · 160K pool · 8 slots",
+        "混合卡 · KV 池 160K · 8 slot"
+       ],
+       "pool": 160,
+       "slots": 8,
+       "use": [
+        [
+         68,
+         "#d8c779"
+        ],
+        [
+         9,
+         "#5fd0c4"
+        ],
+        [
+         9,
+         "#5fd0c4"
+        ],
+        [
+         9,
+         "#5fd0c4"
+        ],
+        [
+         9,
+         "#5fd0c4"
+        ],
+        [
+         9,
+         "#5fd0c4"
+        ],
+        [
+         9,
+         "#5fd0c4"
+        ],
+        [
+         5,
+         "#5fd0c4"
+        ]
+       ]
+      }
+     ],
+     "x": [
+      "8 slots busy, 127K reserved, 33K free.",
+      "8 個 slot 在用，預扣 127K，剩 33K。"
+     ]
+    },
+    {
+     "t": [
+      "2. A 128K request arrives",
+      "2. 突然來一筆 128K"
+     ],
+     "tag": [
+      "Not run on host",
+      "未上主機"
+     ],
+     "cards": [
+      {
+       "name": [
+        "Shared card · 160K pool · 8 slots",
+        "混合卡 · KV 池 160K · 8 slot"
+       ],
+       "pool": 160,
+       "slots": 8,
+       "use": [
+        [
+         68,
+         "#d8c779"
+        ],
+        [
+         9,
+         "#5fd0c4"
+        ],
+        [
+         9,
+         "#5fd0c4"
+        ],
+        [
+         9,
+         "#5fd0c4"
+        ],
+        [
+         9,
+         "#5fd0c4"
+        ],
+        [
+         9,
+         "#5fd0c4"
+        ],
+        [
+         9,
+         "#5fd0c4"
+        ],
+        [
+         5,
+         "#5fd0c4"
+        ]
+       ]
+      },
+      {
+       "name": [
+        "Dedicated 128K card · 132K pool · 1 slot",
+        "128K 專用卡 · KV 池 132K · 1 slot"
+       ],
+       "pool": 132,
+       "slots": 1,
+       "use": [
+        [
+         132,
+         "#c79be0"
+        ]
+       ]
+      }
+     ],
+     "x": [
+      "It needs 132K; the shared card does not take this size. It goes to the 128K card, and the short requests keep running.",
+      "需要 132K，混合卡不收這個級距；轉到 128K 專用卡，短請求照常執行。"
+     ]
+    },
+    {
+     "t": [
+      "3. A 256K request arrives",
+      "3. 再來一筆 256K"
+     ],
+     "tag": [
+      "Not run on host",
+      "未上主機"
+     ],
+     "cards": [
+      {
+       "name": [
+        "Dedicated 256K card · 256K pool · 1 slot",
+        "256K 專用卡 · KV 池 256K · 1 slot"
+       ],
+       "pool": 256,
+       "slots": 1,
+       "use": [
+        [
+         256,
+         "#79b8d8"
+        ]
+       ]
+      }
+     ],
+     "x": [
+      "It takes the whole pool of its own card. If one card cannot hold it, the same replica is split over two cards.",
+      "獨占一張卡的整個池；單卡放不下時，改由兩張卡分層合跑同一個副本。"
+     ]
+    },
+    {
+     "t": [
+      "4. Slots free but KV full",
+      "4. slot 有空但 KV 不夠"
+     ],
+     "tag": [
+      "Queueing tested",
+      "排隊已實測"
+     ],
+     "cards": [
+      {
+       "name": [
+        "Shared card · 160K pool · 8 slots",
+        "混合卡 · KV 池 160K · 8 slot"
+       ],
+       "pool": 160,
+       "slots": 8,
+       "use": [
+        [
+         68,
+         "#d8c779"
+        ],
+        [
+         68,
+         "#d8c779"
+        ],
+        [
+         9,
+         "#5fd0c4"
+        ],
+        [
+         9,
+         "#5fd0c4"
+        ]
+       ]
+      }
+     ],
+     "x": [
+      "154K reserved, only 4 slots busy. The next 9K request waits although 4 slots are empty.",
+      "已預扣 154K，只用 4 個 slot；雖然還有 4 個空 slot，下一筆 9K 仍要排隊。"
+     ]
+    },
+    {
+     "t": [
+      "5. Another long request while the card is busy",
+      "5. 專用卡忙碌又來長請求"
+     ],
+     "tag": [
+      "Not run on host",
+      "未上主機"
+     ],
+     "cards": [
+      {
+       "name": [
+        "Dedicated 128K card · queue: 1",
+        "128K 專用卡 · 排隊 1 筆"
+       ],
+       "pool": 132,
+       "slots": 1,
+       "use": [
+        [
+         132,
+         "#c79be0"
+        ]
+       ]
+      }
+     ],
+     "x": [
+      "The second long request waits in line; short requests are unaffected. A wait that times out or a full queue returns an error (429).",
+      "第二筆長請求排隊，短請求不受影響；等太久或佇列已滿則回錯誤（429）。"
+     ]
+    },
+    {
+     "t": [
+      "6. A request finishes",
+      "6. 請求完成"
+     ],
+     "tag": [
+      "Release tested",
+      "釋放已實測"
+     ],
+     "cards": [
+      {
+       "name": [
+        "Shared card · 160K pool · 8 slots",
+        "混合卡 · KV 池 160K · 8 slot"
+       ],
+       "pool": 160,
+       "slots": 8,
+       "use": [
+        [
+         68,
+         "#d8c779"
+        ],
+        [
+         9,
+         "#5fd0c4"
+        ],
+        [
+         9,
+         "#5fd0c4"
+        ],
+        [
+         9,
+         "#5fd0c4"
+        ]
+       ]
+      }
+     ],
+     "x": [
+      "Its slot and reservation are returned at once, and the next waiting request that fits starts.",
+      "slot 與預扣立即歸還，排隊中放得下的下一筆隨即開始。"
+     ]
+    }
    ]
   }
  },
