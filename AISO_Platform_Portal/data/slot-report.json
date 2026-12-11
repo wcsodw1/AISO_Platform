@@ -2152,8 +2152,8 @@
       "一般（混合）"
      ],
      "say": [
-      "Suggested: one long request per card.",
-      "建議：每卡長請求至多 1 筆。"
+      "Normal hours: Servers 1 and 2 run, one long request per card, keeping 20+ tok/s.",
+      "一般時段啟用 2 台，每卡長請求限 1 筆，維持 TPS 20 以上。"
      ],
      "unit": [
       "tok/s",
@@ -2203,16 +2203,16 @@
       "大流量"
      ],
      "say": [
-      "Add cards for more users: otherwise 99 s wait (was 9 s).",
-      "建議擴充 GPU：併發加倍時，首次回應由 9 秒增至 99 秒。"
+      "Heavy traffic: start PRO 6000 Server 3, at most 8 requests per card, keeping 20+ tok/s.",
+      "大流量時啟用 PRO 6000 Server 3，單卡併發限 8 筆，維持 TPS 20 以上。"
      ],
      "unit": [
       "s",
       "秒"
      ],
      "cap": [
-      "Wait before the reply starts",
-      "開始回答前的等待"
+      "First reply without scaling out",
+      "未擴充時的首次回應"
      ],
      "bars": [
       {
@@ -2239,16 +2239,16 @@
       "大流量・超長文件"
      ],
      "say": [
-      "Suggested: give a very long document an empty card.",
-      "建議：超長文件以專卡處理。"
+      "Large input: switch one card to dedicated handling, so it does not wait behind others.",
+      "超長輸入時啟用專卡處理，避免排隊等待。"
      ],
      "unit": [
       "s",
       "秒"
      ],
      "cap": [
-      "Wait for a 128K document",
-      "128K 文件的等待"
+      "First reply, 128K document",
+      "128K 首次回應"
      ],
      "bars": [
       {

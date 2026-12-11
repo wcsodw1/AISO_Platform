@@ -151,7 +151,7 @@ window.SlotArch = function (A, host, done) {
         var role = used === NC ? (hot[v] && hot[v][2] === "long" ? ["G2 runs one very long request", "G2 超長獨占"] : hot[v] && hot[v][0] === "next" ? ["Takes the overflow", "接手溢出請求"] : ["All 8 cards working", "8 張卡都在處理"]) : [used + " cards working, " + (NC - used) + " spare", used + " 張卡處理、" + (NC - used) + " 張備用"];
         nodes += node(v + 1, used, hot[v] || {}, role, held);
       }
-      return '<section class="sa-sit" data-ovp="' + (tab - 1) + '"' + (tab > 1 ? " hidden" : "") + '><div class="sa-sithead"><span class="sa-bt">' + tx(name) + '</span><span class="sa-bs">' + bi(req + " requests at once (" + pct + "%)", req + " 筆同時請求（" + pct + "%）") + '</span><span class="sa-count">' + bi(ns + " servers · " + cardsUsed + " cards", ns + " 台 · " + cardsUsed + " 卡") + '</span><button type="button" data-goto="' + tab + '">' + bi("Details →", "看細節 →") + "</button></div>" + '<p class="sa-p"><span>' + tx(tab === 1 ? ["Requests are assigned by length to free slots; a full card hands over to another.", "依請求長度分配至可用 Slot；單卡滿載即分配至其他卡。"] : ["Requests queue when all is full; large input takes a dedicated card.", "全部滿載時佇列排隊；超長輸入由專卡處理。"]) + "</span></p>" +
+      return '<section class="sa-sit" data-ovp="' + (tab - 1) + '"' + (tab > 1 ? " hidden" : "") + '><div class="sa-sithead"><span class="sa-bt">' + tx(name) + '</span><span class="sa-bs">' + bi(req + " requests at once (" + pct + "%)", req + " 筆同時請求（" + pct + "%）") + '</span><span class="sa-count">' + bi(ns + " servers · " + cardsUsed + " cards", ns + " 台 · " + cardsUsed + " 卡") + '</span><button type="button" data-goto="' + tab + '">' + bi("Details →", "看細節 →") + "</button></div>" + '<p class="sa-p"><span>' + tx(tab === 1 ? ["Servers 1 and 2 run; requests are assigned by length, keeping 20+ tok/s.", "啟用 Server 1、2；依請求長度分配至可用 Slot，維持 TPS 20 以上。"] : ["Server 3 is started to keep 20+ tok/s; large input takes a dedicated card, overflow queues.", "啟用 Server 3 以維持 TPS 20 以上；超長輸入專卡處理，超出部分佇列排隊。"]) + "</span></p>" +
         (tab === 2 ? '<p class="sa-case">' + bi("A 128K / 256K request suddenly arrives", "突然收到 128K／256K 請求") + "</p>" : "") +
         '<div class="sa-nodes" style="grid-template-columns:repeat(' + ns + ',1fr)">' + nodes + "</div>" + "</section>";
     };
@@ -180,6 +180,7 @@ window.SlotArch = function (A, host, done) {
       '<p class="sa-tipn"><span>' + bi(sN + " to " + sP + " PRO 6000 servers (8 cards each)", sN + "～" + sP + " 台 PRO 6000 伺服器（每台 8 卡）") + "</span></p>" +
       '<p class="sa-tips"><span>' + bi("Normal " + sN + " servers (" + gN + " cards), peak " + sP + " (" + gP + " cards)", "一般 " + sN + " 台（" + gN + " 卡）、巔峰 " + sP + " 台（" + gP + " 卡）") + "</span></p>" +
       fact(["Allocation", "分配邏輯"], ["Large input takes a dedicated card; other cards hold 8 slots each, at most 1 long request.", "超長輸入專卡處理；其餘每卡 8 Slot，長請求至多 1 筆。"]) +
+      fact(["Heavy traffic", "大流量對策"], ["Start Server 3 and keep 20+ tok/s.", "啟用第 3 台（Server 3），維持 TPS 20 以上。"]) +
       fact(["Measured, one card", "單卡實測"], ["Large input alone 38 tok/s; 8 mixed 25; 12 users at random: median 18, slowest 7.", "超長輸入專卡 38 tok/s；混合 8 筆 25；12 人隨機併發中位 18、最慢 7。"]) +
       '<p class="sa-note">' + bi("Speed: 20+ smooth, 15+ good, 10+ acceptable. Server counts are estimates from one card; whole servers are not tested yet.", "速度分級：20 以上流暢、15 以上良好、10 以上可接受。台數由單卡實測試算，整機與多卡未實測。") + "</p></div>";
     var overview = suggest + sketch +
@@ -238,7 +239,7 @@ window.SlotArch = function (A, host, done) {
 
     var many = term(["Dynamic allocation", "動態分配"], ["The Gateway assigns each request to an available GPU by length, slot and KV budget.", "Gateway 依請求長度、可用 Slot 與 KV 預算，分配至可用 GPU。"], ["c"]) +
       term(["Queueing", "佇列排隊"], ["When every slot is taken, requests wait and are served in order.", "全部滿載時依序排隊處理。"], ["m"]) +
-      term(["Scale out", "擴充容量"], ["Beyond the limit, add GPUs or servers.", "超出上限時增加 GPU 或伺服器。"], ["p"]) +
+      term(["Start Server 3", "啟用 Server 3"], ["In heavy traffic a third PRO 6000 server is started to keep 20+ tok/s.", "大流量時啟用第 3 台 PRO 6000，維持 TPS 20 以上。"], ["p"]) +
       term(["Measured, one card, 12 users", "單卡實測（12 人併發）"], ["62 of 62 completed; median 18 tok/s, slowest 7; first reply 99 s (target not met).", "62/62 完成；速度中位 18、最慢 7 tok/s；首次回應 99 秒，未達目標。"]) +
       pictureTitle(["Server 1 full: new requests go to server 2", "第 1 台滿載：新請求分配至第 2 台"]) + '<div class="sa-pair">' + server(["Server 1 · full", "Server 1 · 滿載"], s1) + server(["Server 2", "Server 2"], s2c) + "</div>" +
       queue(["Gateway queue (9, the most seen on one card)", "Gateway 佇列（單卡實測最多 9 筆）"], line) +
