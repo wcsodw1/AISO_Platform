@@ -2166,7 +2166,7 @@
    "mean_en": "One PRO6000 (GPU 2), llama.cpp b11561, Q4_K_M, KV f16, 8 slots, 256K shared pool, R&D gateway in front; Gemma 4 26B first, then Qwen3.6 35B. Updated as each scenario finishes.",
    "mean_zh": "單張 PRO6000（GPU 2），llama.cpp b11561，Q4_K_M、KV f16，8 slot，256K 共用池，前接研發部分流程式；先 Gemma 4 26B，再 Qwen3.6 35B。每完成一個情境即更新。",
    "tone": "",
-   "big": "4/7",
+   "big": "5/7",
    "big_en": "scenarios done",
    "big_zh": "情境完成數",
    "label_en": "Running",
@@ -2264,16 +2264,16 @@
       ],
       [
        [
-        "Gemma 4 · 5 multi-turn, 40 min",
-        "Gemma 4・5 多輪與 40 分鐘"
+        "Gemma 4 · 5 multi-turn, 8 users, 40 min, one card",
+        "Gemma 4・5 多輪對話：8 人、40 分鐘、單卡"
        ],
        [
-        "—",
-        "—"
+        "902/902 OK. Wait before the answer starts: turn 1 median 0.96 s (longest 17.3); turns 2–6 median about 0.4 s (longest 3.1), about 96% of the earlier conversation reused. Speed median 126, slowest 17.6 tok/s; no queue; memory steady at 73,929 MiB. Light load (users mostly idle): shows long-run stability and that reuse works, not capacity; one card only.",
+        "902/902 成功。開始回答前等待：第 1 輪中位 0.96 秒（最長 17.3）；第 2–6 輪中位約 0.4 秒（最長 3.1），前面對話約 96% 直接重用。速度中位 126、最慢 17.6 tok/s；沒有排隊；顯存穩定 73,929 MiB。負載很輕（使用者多在閒置），只證明長時間穩定、重用有效，不能推容量；且只測單卡。"
        ],
        [
-        "Running",
-        "測試中"
+        "Done",
+        "完成"
        ]
       ],
       [
@@ -2286,8 +2286,8 @@
         "—"
        ],
        [
-        "Not started",
-        "未開始"
+        "Next: Gemma 256K mixed rerun, then Qwen3.6",
+        "下一步：先補跑 Gemma 256K 混流，再測 Qwen3.6"
        ]
       ]
      ]
@@ -2649,8 +2649,8 @@
      "超長請求・持續隨機進出（一般約 6、巔峰約 12 人，假設值）・忙碌中插長請求・滿載與中斷・多輪與 40 分鐘"
     ],
     [
-     "4 of 7 scenario steps done; running",
-     "4／7 項完成，測試中"
+     "5 of 7 scenario steps done; running",
+     "5／7 項完成，測試中"
     ],
     [
      "",
