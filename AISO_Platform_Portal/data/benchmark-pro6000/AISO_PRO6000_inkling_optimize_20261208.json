@@ -189,6 +189,10 @@
     {
      "label": "N-gram mod",
      "pct": -4.5
+    },
+    {
+     "label": "N-gram cache",
+     "pct": -46.7
     }
    ],
    "pct": -2.8
@@ -223,6 +227,10 @@
      "pct": 1.7
     },
     {
+     "label": "CUDA graphs off",
+     "pct": -7.9
+    },
+    {
      "label": "Flash attention off",
      "pct": -49.0
     }
@@ -231,7 +239,7 @@
   }
  ],
  "batch_full_mean_pct": 5.1,
- "note": "Mean change in total TPS over 4 screened cells (NP1 / NP5 x 4K / 16K) against the Inkling Q4_K_M Standard baseline, same engine b12887, real chat input.",
+ "note": "Mean change in total TPS over 4 screened cells (NP1 / NP5 x 4K / 16K) against the Inkling Q4_K_M Standard baseline, same engine b12887, real chat input. N-gram cache and CUDA graphs off were measured 2026-12-11 on GPU 3 while another test ran on GPU 2.",
  "q4_rows": [
   {
    "np": 1,
