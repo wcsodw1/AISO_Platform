@@ -84,6 +84,13 @@
         '<button type="button" class="rs-tg">Data<small class="zhs">數據</small></button><div class="rs-data" hidden>' + mx + "</div></section>";
       $("lrTab" + s.n + "n").innerHTML = bi(t[0], t[1]);
     });
+    /* conclusion (RD, 2026-12-11): recommended setup / benefit / to confirm before use, at the end of Part 3 */
+    var V = P.verdict;
+    if (V && V.res) {
+      var vr = function (en, zh, v) { return v ? '<p class="rs-m"><b>' + bi(en, zh) + "</b>" + bi(v[0], v[1]) + "</p>" : ""; };
+      $("opPh3").insertAdjacentHTML("beforeend", '<section class="rs-step s3 rs-verdict"><h2><span>' + bi("Conclusion", "結論") + "</span></h2>" +
+        vr("Recommendation", "建議", V.res) + vr("Benefit", "效益", V.rec) + vr("To confirm before use", "導入前待確認", V.next) + "</section>");
+    }
     var all = measured();
     $("opLinks").innerHTML = (all ? '<h2 class="e4-h">' + bi(P.result.en, P.result.zh) + '</h2><p class="e4-s">' + bi(P.result.say_en, P.result.say_zh) + '</p><div class="rs-proof rs-mx e4-prev">' + all + '</div>' : "") + reportFoot(P.notes, P.links);
     Array.prototype.forEach.call(document.querySelectorAll(".rs-tg"), function (b) { b.onclick = function () { var d = b.nextElementSibling; d.hidden = !d.hidden; }; });
