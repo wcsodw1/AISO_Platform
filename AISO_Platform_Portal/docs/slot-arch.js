@@ -205,8 +205,9 @@ window.SlotArch = function (A, host, done) {
       return '<p class="sa-by"><span>' + bi("Use cases: ", "使用情境：") + "</span>" + items.join("<span> · </span>") +
         ' <a class="sa-go" href="customize.html#plan-s1"><span>' + bi("→ Table", "→ 使用情境表") + "</span></a></p>";
     };
-    var general = lead([M.people + " people: " + sN + " servers, " + sP + " at peak.", M.people + " 人：一般 " + sN + " 台、巔峰 " + sP + " 台。"]) + basis() +
-      pictureTitle(["Peak | " + peak + " requests at once", "巔峰時段｜" + peak + " 筆同時請求"]) + legend() + fleet(held, gN) + '<p class="sa-note">' + bi("Dashed = added at peak", "虛線＝巔峰才開") + "</p>" + badge([F0.st]) + para(["Qwen3.8 needs separate cards for long requests.", "Qwen3.8 建議長短分卡。"]) +
+    var calm = Math.round(M.people * rate[0] / 100);
+    var general = lead(["Normal hours: " + calm + " requests at once, " + sN + " servers (" + gN + " cards)", "一般時段：" + calm + " 筆併發，" + sN + " 台（" + gN + " 卡）"]) + basis() +
+      pictureTitle(["Normal hours | " + calm + " requests at once", "一般時段｜" + calm + " 筆同時請求"]) + legend() + fleet(deal(alloc(calm), gN), gN) + badge([F0.st]) + para(["Qwen3.8 needs separate cards for long requests.", "Qwen3.8 建議長短分卡。"]) +
       more(["Details", "細節"], para(F0.note) + para(T[0].note) + kv(0));
 
     /* ---- heavy traffic: routing, one very long request, peak ---- */
@@ -241,7 +242,7 @@ window.SlotArch = function (A, host, done) {
 
     var big = term(["Dedicated card", "專卡處理"], ["One card stops taking new requests, empties, runs only the large input, then returns.", "指定 1 張卡暫停接收新請求，清空後僅處理超長輸入，完成後恢復。"], ["c"]) +
       term(["Measured, empty card", "單卡實測（空卡）"], ["128K: 38 tok/s, first reply 57 s. 256K: 22 tok/s, 198 s.", "128K：38 tok/s，首次回應 57 秒；256K：22 tok/s，198 秒。"], ["m"]) +
-      term(["Without a dedicated card", "未專卡處理"], ["Inserted into busy traffic, 128K waited 432 s.", "128K 插入忙碌中的卡，首次回應 432 秒。"], ["m"]) +
+      term(["Without a dedicated card", "未專卡處理"], ["Inserted into a busy card: 128K waited 432 s, 256K 452 s; with 256K, 6 of 68 short requests were refused after 600 s in the queue.", "插入忙碌中的卡：128K 首次回應 432 秒、256K 452 秒；256K 期間 68 筆短請求有 6 筆排隊逾 600 秒被拒。"], ["m"]) +
       pictureTitle(["Large input: one dedicated card", "超長輸入：1 張卡專用"]) + server(["Server 1", "Server 1"], away) +
       more(["Details", "細節"],
         B.list.concat([A.farms.borrow.note], B.lines, B.notes).map(function (x) { return para(x); }).join("") + table(A.long.head, A.long.rows.map(function (r) { return r.map(tx); })) + para(A.long.foot, "sa-note") +
