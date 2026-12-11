@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-11",
  "headline": {
   "en": "Send it to the right card · Shorter first wait",
   "zh": "導向正確 GPU・首字延遲降低",
@@ -349,5 +349,83 @@
  "notes": [
   "12/05 兩張 PRO6000；vLLM、Gemma 4 26B BF16、48 個請求、3 輪",
   "不可和 llama.cpp Q4_K_M 基準比"
- ]
+ ],
+ "verdict": {
+  "a": [
+   "Two cards: send to the card that already read the text, vs take turns",
+   "雙卡：送到已讀過該段文字的卡 vs 輪流分派"
+  ],
+  "b": [
+   "PRO6000 GPU 2, 3 · vLLM, Gemma 4 26B BF16 · 48 requests × 3 rounds",
+   "PRO6000 GPU 2、3 · vLLM、Gemma 4 26B BF16 · 48 個請求 × 3 輪"
+  ],
+  "res": [
+   "Adopt with conditions: use Dynamo to spread requests over cards only if we serve with vLLM and many users send the same long opening text (shared documents, long system prompts). Our llama.cpp setup does not need it.",
+   "有條件採用：只有改用 vLLM、且很多人重複送同一段長前文（共用文件、長系統提示）時，才用 Dynamo 分派到各卡；現行 llama.cpp 方案不需要。"
+  ],
+  "rec": [
+   "One request at a time: first word 32% sooner (116 → 78 ms). 16 at once: a second card cuts the first-word wait about 30% (436 → 299 ms) and gives 11–22% more output; sending to the right card adds only about 4% over taking turns (311 → 299 ms).",
+   "逐一請求時首字快 32%（116 → 78 ms）。同時 16 個：加第二張卡首字短約 30%（436 → 299 ms）、輸出多 11–22%；「送到對的卡」只比輪流再快約 4%（311 → 299 ms）。"
+  ],
+  "next": [
+   "Works only with vLLM / SGLang at original precision (BF16), so it cannot be compared with our llama.cpp Q4 baseline. Cache reporting must be switched on (off by default). Longer texts, more users and several servers are not tested. SGLang on one card was slower than vLLM (599 vs 436 ms at 16).",
+   "只能搭 vLLM／SGLang、原始精度（BF16），不能和 llama.cpp Q4 基準直接比；要開啟快取回報（預設關閉）；更長前文、更多人、多台機器未測；SGLang 單卡比 vLLM 慢（16 個時 599 vs 436 ms）。"
+  ],
+  "rows": [
+   [
+    [
+     "One request at a time",
+     "逐一請求"
+    ],
+    [
+     "2 cards, cache-aware vs take turns, first word",
+     "雙卡，看快取 vs 輪流，首字"
+    ],
+    [
+     "116 → 78 ms (−32%)",
+     "116 → 78 ms（−32%）"
+    ],
+    [
+     "benchmark-result.html#dynamo",
+     1
+    ]
+   ],
+   [
+    [
+     "16 at once",
+     "同時 16 個"
+    ],
+    [
+     "1 card vs 2 cards, first word",
+     "一張卡 vs 兩張卡，首字"
+    ],
+    [
+     "436 → 311 (turns) / 299 ms (cache-aware)",
+     "436 → 311（輪流）／299 ms（看快取）"
+    ],
+    [
+     "benchmark-result.html#dynamo",
+     1
+    ]
+   ],
+   [
+    [
+     "SGLang",
+     "SGLang"
+    ],
+    [
+     "1 card, same requests as vLLM, 16 at once",
+     "一張卡、與 vLLM 同批請求、同時 16 個"
+    ],
+    [
+     "599 ms vs vLLM 436 ms: not better",
+     "599 ms vs vLLM 436 ms：沒有比較好"
+    ],
+    [
+     "benchmark-result.html#dynamo",
+     1
+    ]
+   ]
+  ]
+ }
 }
