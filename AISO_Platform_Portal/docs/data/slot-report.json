@@ -2560,8 +2560,8 @@
    "每請求維持 TPS 20 以上（單卡固定 8 筆實測 25）；超長輸入以專卡處理，不拖慢一般請求。"
   ],
   "next": [
-   "First reply is 27–78 s against a 3 s target; multi-card and multi-server operation is not tested yet.",
-   "首次回應 27～78 秒，未達 3 秒目標；多卡與多台運作尚未實測。"
+   "First reply is 27–78 s against a 3 s target; multi-card and multi-server operation is not tested yet. Qwen3.6: 8 of 148 failed together when a long request joined a busy card; cause being checked.",
+   "首次回應 27～78 秒，未達 3 秒目標；多卡與多台運作尚未實測。Qwen3.6 忙碌中插入長請求有 8/148 筆同時失敗，查證中。"
   ],
   "rows": [
    [
