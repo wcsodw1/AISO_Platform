@@ -40,7 +40,7 @@
      Choosing a customer shows only that customer's block; choosing a general step brings the general view back. */
   var visPhaseNumber = 1;
   function phaseFromHash(hash) {
-    if (hash === "#plan" || hash === "#plan-phase-1") return 1;
+    if (hash === "#plan" || hash === "#plan-phase-1" || /^#plan-(s1|dept-[a-z0-9-]+)$/.test(hash)) return 1;      /* Slot report links straight to the Use Case table / one department row (David 2026-12-11) */
     if (hash === "#plan-phase-2") return 2;
     return 0;
   }
@@ -89,10 +89,21 @@
   var OLD = { needs: "start", select: "use", inputs: "use", users: "use", scenario: "use", fit: "memory", speed: "machines", prove: "machines" };
   var h0 = (location.hash || "").slice(1); h0 = OLD[h0] || h0;
   var initialPhase = phaseFromHash(location.hash);
-  if (initialPhase) { setTimeout(function () { custOn("plan", initialPhase); }, 0); h0 = ""; }
+  /* #plan-s1 / #plan-dept-<slug>: after the plan is drawn, bring that table or row into view and mark the row */
+  function planJump() {
+    var id = (location.hash || "").slice(1); if (!/^plan-(s1|dept-)/.test(id)) return;
+    var go = function () {
+      var el = document.getElementById(id); if (!el) return false;
+      Array.prototype.forEach.call(document.querySelectorAll("tr.cz-hit"), function (x) { x.classList.toggle("cz-hit", false); });
+      var tr = el.closest("tr"); if (tr) tr.classList.add("cz-hit");
+      (tr || el).scrollIntoView({ block: tr ? "center" : "start" }); return true;
+    };
+    if (!go()) setTimeout(go, 400);
+  }
+  if (initialPhase) { setTimeout(function () { custOn("plan", initialPhase); planJump(); setTimeout(planJump, 800); }, 0); h0 = ""; }
   window.addEventListener("hashchange", function () {
     var phase = phaseFromHash(location.hash);
-    if (phase) { custOn("plan", phase); return; }
+    if (phase) { custOn("plan", phase); planJump(); return; }
     if (!document.querySelector("main.cz-custmode")) return;
     custOff();
     var step = document.getElementById(location.hash.slice(1));
@@ -1355,7 +1366,7 @@
     var avg = res.groups.reduce(function (a, g) { return a + g.count * g.input / 100; }, 0);
     /* step 1: use case */
     var deptRows = rows.map(function (r) {
-      return [r.en + '<small class="zhs">' + r.zh + "</small>", '<input class="cz-vmix" type="number" min="0" max="100" step="0.01" data-k="' + r.key.replace(/"/g, "&quot;") + '" value="' + f1(r.share, 2) + '" aria-label="' + r.en + ' share"> %',
+      return ['<span class="cz-anchor" id="plan-dept-' + String(r.key).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + '"></span>' + r.en + '<small class="zhs">' + r.zh + "</small>", '<input class="cz-vmix" type="number" min="0" max="100" step="0.01" data-k="' + r.key.replace(/"/g, "&quot;") + '" value="' + f1(r.share, 2) + '" aria-label="' + r.en + ' share"> %',
         r.use[0] + '<small class="zhs">' + r.use[1] + "</small>", r.input + "K"];
     });
     var s1 = '<section class="cz-vis-step" id="plan-s1">' + vhead(vh(1, "Use Case", "使用情境"), "", true) +
