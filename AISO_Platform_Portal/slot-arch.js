@@ -164,6 +164,7 @@ window.SlotArch = function (A, host, done) {
       /* David 2026-12-11 「基本上總覽就是描述兩個情境 一般跟大流量」: one block each, with its servers and its steps */
       sit(1, ["Normal use", "一般"], rate[0], gN, [{}, {}], 0, 2, 0, deal(alloc(Math.round(M.people * rate[0] / 100)), gN)) +
       sit(2, ["Heavy traffic", "大流量"], rate[1], gP, [{ 2: "long", 3: "next" }, { 0: "next" }, {}], 2, 4, 2, held) +
+      '<section class="sa-sit"><div class="sa-sithead"><span class="sa-bt">' + bi("Faults", "異常狀況") + '</span><button type="button" data-goto="3">' + bi("Details →", "看細節 →") + '</button></div><p class="sa-p"><span>' + bi("A card fails: the Gateway moves requests to other GPUs or slots.", "卡壞了：Gateway 自動改派到其他 GPU 或 slot。") + "</span></p>" + badge(["c"]) + "</section>" +
       '<p class="sa-p">' + bi("Only requests not yet started are moved.", "只轉送還沒開始的請求。") + "</p></div>";
     var borrowed = function (label) { var s = [{ c: "wide k-long", t: label }]; for (var q = 2; q < 8; q++) s.push({ c: "off", t: null }); return s; };
     var queue = function (label, list) { return '<div class="sa-queue"><p>' + tx(label) + "</p>" + list.map(slot).join("") + "</div>"; };
@@ -212,10 +213,11 @@ window.SlotArch = function (A, host, done) {
     /* ---- heavy traffic: routing, one very long request, peak ---- */
     var R = T[5], B = A.borrow, X = T[3], P = T[4];
     var layers = '<div class="sa-layers">' + R.layers.map(function (L) { return '<div><span class="sa-h">' + tx(L.b) + "</span><span>" + tx(L.x) + "</span><br>" + badge(L.st) + '<p class="sa-note">' + tx(L.n) + "</p></div>"; }).join("") + "</div>";
-    var two = deal(alloc(64), NC), s1 = two.map(function (s, c) { return c === 5 ? { name: "G5", kind: "down", foot: ["Example: card fails → others take over", "舉例：壞卡 → 改送他卡"] } : { name: "G" + c, slots: s }; });
+    var two = deal(alloc(64), NC), s1 = two.map(function (s, c) { return { name: "G" + c, slots: s }; });
+    var broken = two.map(function (s, c) { return c === 5 ? { name: "G5", kind: "down", foot: ["Failed", "故障"] } : { name: "G" + c, slots: s }; });
     var s2 = deal(alloc(8), 1)[0], s2c = []; for (var c = 0; c < NC; c++) s2c.push({ name: "G" + c, slots: c ? [] : s2 });
     var routing = pictureTitle(["Server 1 is full | new requests go to server 2", "第 1 台滿了｜新請求送第 2 台"]) + '<div class="sa-pair">' + server(["Server 1 · full", "Server 1 · 全滿"], s1) + server(["Server 2", "Server 2"], s2c) + "</div>" +
-      "<p class=\"sa-p\">" + badge(["c"]) + " " + bi("Card fails → next card", "卡壞 → 換卡") + "<br>" + badge(["p"]) + " " + bi("Server full → next server", "台滿 → 換台") + "</p>" +
+      '<p class="sa-p"><span>' + bi("In heavy traffic the Gateway sends requests to other GPUs or slots automatically.", "大流量時，Gateway 自動把請求分配到其他 GPU 或 slot。") + "</span></p>" + '<p class="sa-note">' + bi("Written, not yet tested across several cards; across servers is planned.", "多卡分配程式有、未實測；跨伺服器為規劃。") + "</p>" +
       more(["Who does what, and all " + R.table.length + " situations", "分工與全部 " + R.table.length + " 種情況"], layers + table([["Situation", "情境"], ["What happens", "處理"], ["Status", "狀態"]], R.table.map(function (r) { return ['<span class="sa-h">' + tx(r.s) + "</span>", tx(r.h), badge(r.st)]; })) + para(R.note, "sa-note"));
     var away = one.map(function (g) { return { name: g.name, slots: g.slots }; });
     away[2] = { name: "G2", slots: borrowed(["Long 128K", "超長 128K"]), kind: "borrowed", foot: ["borrowed", "借用中"] };
@@ -240,7 +242,13 @@ window.SlotArch = function (A, host, done) {
     var heavy = lead(["Next card → queue → borrow a card", "先換卡 → 全滿排隊 → 超長借卡"]) +
       part(1, ["How requests are routed", "如何分流"]) + routing + part(2, X.tab) + long + part(3, ["Peak use", "巔峰使用"]) + peakPart;
 
-    var tabs = [[["Overview", "總覽"], overview], [["General (mixed)", "一般（混合）"], general], [["Heavy traffic", "大流量"], heavy]];
+    var fault = lead(["A card fails: the Gateway moves requests to other GPUs or slots", "卡壞了：Gateway 自動改派到其他 GPU 或 slot"]) +
+      server(["Server 1", "Server 1"], broken) +
+      '<p class="sa-p"><span>' + bi("The failed card gets nothing for 30 s; its requests go elsewhere.", "壞卡 30 秒內不派工，請求改送其他卡。") + "</span></p>" + badge(["c"]) +
+      '<p class="sa-p"><span>' + bi("A user cancels: the slot is free in 0.11 s.", "使用者中斷：0.11 秒釋放 slot。") + "</span></p>" + badge(["m"]) +
+      '<p class="sa-p"><span>' + bi("Queued too long: the request is told to retry (429).", "排隊太久：回覆稍後再試（429）。") + "</span></p>" + badge(["m"]);
+
+    var tabs = [[["Overview", "總覽"], overview], [["General (mixed)", "一般（混合）"], general], [["Heavy traffic", "大流量"], heavy], [["Faults", "異常狀況"], fault]];
     host.innerHTML = '<div class="sa-tabs" role="tablist">' + tabs.map(function (t, i) { return '<button type="button" role="tab" data-sa="' + i + '" aria-selected="' + !i + '">' + tx(t[0]) + "</button>"; }).join("") + "</div>" +
       tabs.map(function (t, i) { return '<div data-pane="' + i + '"' + (i ? " hidden" : "") + ">" + t[1] + "</div>"; }).join("");
     var all = function (q) { return Array.prototype.slice.call(host.querySelectorAll(q)); };
