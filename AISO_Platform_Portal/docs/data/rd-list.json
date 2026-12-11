@@ -739,17 +739,16 @@
     }
    ],
    "stages": [
-    "part",
-    "wait",
-    "wait",
+    "done",
+    "done",
+    "done",
     "wait"
    ],
    "now": {
-    "kind": "decide",
-    "zh": "單卡冒煙通過（Llama 8B）；完整測試等下載同意：Gemma 4 26B A4B 原始權重約 51.6 GB（vLLM 需要，沒有 Q4_K_M 版）",
-    "reply": "回在 TPI-RD",
-    "as_of": "2026-12-08 14:22",
-    "en": "Single-GPU smoke test passed (Llama 8B); full test awaits download approval: original Gemma 4 26B A4B weights, about 51.6 GB (required by vLLM; no Q4_K_M build)"
+    "kind": "idle",
+    "zh": "結論已寫：有條件採用（改用 vLLM 且長前文重複時）；第 4 階段報告＋調校未開始",
+    "en": "Conclusion written: adopt with conditions (vLLM, repeated long opening text); stage 4 (report and tuning) not started",
+    "as_of": "2026-12-11"
    },
    "zh": "分散式推論調度"
   },
