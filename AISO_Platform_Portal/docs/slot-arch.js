@@ -22,6 +22,7 @@ window.SlotArch = function (A, host, done) {
     "#opArch .sa-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}#opArch .sa-tabs button{cursor:pointer;font:700 17px inherit;padding:10px 22px;border:0;border-radius:999px;background:rgba(255,255,255,.05);color:#cfc7b4}#opArch .sa-tabs button[aria-selected=true]{background:#d8c779;color:#17150f}#opArch .sa-tabs small.zhs{display:inline;color:inherit}",
     "#opArch .sa-lead{font-size:26px;line-height:1.45;margin:0 0 26px;max-width:34em;color:#f3efe5}#opArch .sa-lead small.zhs{font-size:inherit;color:inherit}",
     "#opArch .sa-by{margin:-14px 0 28px;font-size:19px;line-height:1.9;color:#cfc7b4;max-width:46em}#opArch .sa-by small.zhs{display:inline;font-size:inherit;color:inherit}#opArch .sa-by a{color:inherit;text-decoration:underline;text-underline-offset:3px}#opArch .sa-by a.sa-go{color:#d8c779;font-weight:700;white-space:nowrap}#opArch .sa-by .c-long{color:#8fb4e0;font-weight:700}#opArch .sa-by .c-std{color:#8cc3a2;font-weight:700}",
+    "#opArch .sa-who{margin:-10px 0 30px;max-width:46em}#opArch .sa-who .sa-h{font-weight:700;color:#f3efe5}#opArch .sa-who .sa-st{margin-right:14px}",
     "#opArch .sa-part{display:flex;align-items:center;gap:14px;font-size:21px;margin:56px 0 18px}#opArch .sa-part b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%!important;background:rgba(216,199,121,.18);color:#d8c779;flex:none}",
     "#opArch .sa-p{margin:12px 0;font-size:17px;line-height:1.7;color:#e4dfd2}#opArch .sa-note{margin:12px 0;font-size:14px;line-height:1.6;color:#9a9485}",
     "#opArch .sa-flow{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:0;margin:0 0 36px}#opArch .sa-flow li{counter-increment:s;position:relative;margin:0;font-size:16px;line-height:1.6}#opArch .sa-flow li::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;margin-bottom:12px;border-radius:50%!important;background:#d8c779;color:#17150f;font-weight:800;font-size:21px}#opArch .sa-flow li:not(:last-child)::after{content:'\\2192';position:absolute;top:8px;right:-22px;color:#8d8676;font-size:22px}#opArch .sa-flow p{margin:0 0 8px}",
@@ -91,7 +92,7 @@ window.SlotArch = function (A, host, done) {
       var slots = g.slots || [], wide = slots.some(function (s) { return /wide/.test(s.c || ""); }), h = "";
       for (var q = 0; q < (wide ? 1 : 8); q++) h += slot(slots[q]);
       var foot = g.foot ? tx(g.foot) : g.kind === "added" ? bi("added at peak", "巔峰加開") : "";
-      return head + '<span class="sa-model">Gemma 4</span><span class="sa-row">' + h + "</span><small>" + usable(g) + " Slots</small>" + (foot ? '<small class="sa-foot">' + foot + "</small>" : "") + "</div>";
+      return head + '<span class="sa-model">Gemma 4</span><span class="sa-row">' + h + "</span><small>" + usable(g) + (usable(g) === 1 ? " Slot" : " Slots") + "</small>" + (foot ? '<small class="sa-foot">' + foot + "</small>" : "") + "</div>";
     };
     var server = function (title, cards) { return '<div class="sa-srv"><div class="sa-sh"><span>' + tx(title) + "</span><em>" + cards.reduce(function (a, g) { return a + usable(g); }, 0) + " Slots</em></div><div>" + cards.map(gpu).join("") + "</div></div>"; };
     var pictureTitle = function (x) { return '<h4 class="sa-pic">' + tx(x) + "</h4>"; };
@@ -132,7 +133,9 @@ window.SlotArch = function (A, host, done) {
       return [tx([g.d.en, g.d.zh]), "<b>" + g.n + "</b>", g.d.len, g.d.uses.map(function (u) { return "<span>" + bi(u.en, u.zh) + "</span>"; }).join("<br>")];
     });
     var fixed = T[0].sides[0], fN = cards(fixed, rate[0]), fP = cards(fixed, rate[1]);
-    var overview = lead(O.title) + steps(O.steps) + pictureTitle(["Mixed requests | one server, 8 GPUs", "長短混合｜一台 8 卡的分流"]) + legend() + server(["Server 1", "Server 1"], pic) + queue(O.queue, waiting) + nums +
+    /* David 2026-12-11 asked whether the engine notices a full card and pushes requests elsewhere: it does not, the gateway does */
+    var who = '<p class="sa-p sa-who"><span class="sa-h">' + bi("Who decides which card? The gateway in front.", "誰決定送哪張卡？前面的分流程式（Gateway）。") + "</span> <span>" + bi("It keeps count of the places and memory left on each card; the inference engine only looks after its own card and never passes a request to another one.", "它記著每張卡還剩幾個位子、多少記憶體；推論引擎只管自己那張卡，不會把請求轉給別張。") + '</span><br><i class="sa-st st-m">' + bi("Counting on one card: measured", "單卡記帳：實測") + '</i> <i class="sa-st st-c">' + bi("Moving between cards: coded, not tested", "多卡換卡：程式有、未實測") + "</i></p>";
+    var overview = lead(O.title) + who + steps(O.steps) + pictureTitle(["Mixed requests | one server, 8 GPUs", "長短混合｜一台 8 卡的分流"]) + legend() + server(["Server 1", "Server 1"], pic) + queue(O.queue, waiting) + nums +
       more(O.more, '<p class="sa-note">' + tx(A.depts.note) + "</p>" + table(A.depts.head, deptRows) +
         para(["For comparison, a fixed 4 slots per card (not recommended): " + fN + " cards normally, " + fP + " at peak.", "對照：每卡固定 4 slot（不建議），一般 " + fN + " 卡、巔峰 " + fP + " 卡。"]) + para(A.note, "sa-note"));
 
