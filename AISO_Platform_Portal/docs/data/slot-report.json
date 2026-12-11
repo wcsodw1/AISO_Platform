@@ -468,6 +468,20 @@
    ],
    "groups": [
     {
+     "pane": 0,
+     "title": [
+      "KV and slots in the normal mix",
+      "平時的 KV 與 slot"
+     ],
+     "lead": [
+      "A request starts only when a slot and enough KV are both free.",
+      "slot 與 KV 兩者都夠，請求才放行。"
+     ],
+     "steps": [
+      0
+     ]
+    },
+    {
      "pane": 3,
      "title": [
       "How KV and slots are allocated when long requests arrive",
@@ -478,7 +492,6 @@
       "每筆請求送出前先占 1 個 slot，並依輸入＋輸出預扣 KV：5K、9K、68K、132K 或 256K。兩者都夠才放行。推論引擎的 slot 數與池大小固定不變，由分流程式負責調配。圖上是專用卡配法；單卡情境測試則是用一個 256K 池的副本收全部長度。"
      ],
      "steps": [
-      0,
       1,
       2,
       4
