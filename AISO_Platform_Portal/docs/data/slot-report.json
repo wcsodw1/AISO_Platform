@@ -2132,12 +2132,12 @@
         "Qwen3.6・情境 1–5（同條件）"
        ],
        [
-        "Scenario 1 (one very long request, alone): 6/6 OK. 128K: wait 22.4 s, 130 tok/s; 256K: wait 53.0 s, slowest 101 tok/s; memory 27,285 MiB. Gemma 4 same test: 128K 57 s / 38 tok/s, 256K 198 s / 22 tok/s, 73,921 MiB. Scenarios 2–5 running.",
-        "情境 1（超長單筆、單獨）：6/6 成功。128K 等待 22.4 秒、130 tok/s；256K 等待 53.0 秒、最慢 101 tok/s；顯存 27,285 MiB。同條件 Gemma 4：128K 57 秒／38 tok/s、256K 198 秒／22 tok/s、73,921 MiB。情境 2–5 測試中。"
+        "Scenario 1 (one very long request, alone): 6/6 OK. 128K: wait 22.4 s, 130 tok/s; 256K: wait 53.0 s, slowest 101 tok/s; memory 27,285 MiB. Gemma 4 same test: 128K 57 s / 38 tok/s, 256K 198 s / 22 tok/s, 73,921 MiB. Scenario 2 (random arrivals, one card): normal 6 users 92/92 OK; wait median 5.1 s (8K 4.7, 64K 20.3; 95% within 31.9); speed median 36, slowest 18.1 tok/s; queue up to 3, longest 37 s. Peak 12 users 104/104 OK; wait median 42.5 s (8K 38.6, 64K 58.8; 95% within 103); speed median 26, slowest 12.3 tok/s; queue up to 9, longest 123 s. Gemma 4 same test: normal median 9.6 s, 20 tok/s; peak 99 s, 18 tok/s. Scenarios 3–5 running.",
+        "情境 1（超長單筆、單獨）：6/6 成功。128K 等待 22.4 秒、130 tok/s；256K 等待 53.0 秒、最慢 101 tok/s；顯存 27,285 MiB。同條件 Gemma 4：128K 57 秒／38 tok/s、256K 198 秒／22 tok/s、73,921 MiB。情境 2（隨機進出、單卡）：一般 6 人 92/92 成功；等待中位 5.1 秒（8K 4.7、64K 20.3；95% 的請求在 31.9 秒內）；速度中位 36、最慢 18.1 tok/s；排隊最多 3、最久 37 秒。巔峰 12 人 104/104 成功；等待中位 42.5 秒（8K 38.6、64K 58.8；95% 在 103 秒內）；速度中位 26、最慢 12.3 tok/s；排隊最多 9、最久 123 秒。同條件 Gemma 4：一般中位 9.6 秒、20 tok/s；巔峰 99 秒、18 tok/s。情境 3–5 測試中。"
        ],
        [
-        "Running (1 of 5 done)",
-        "測試中（1／5 完成）"
+        "Running (2 of 5 done)",
+        "測試中（2／5 完成）"
        ]
       ]
      ]
