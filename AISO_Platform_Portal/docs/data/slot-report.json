@@ -1536,16 +1536,16 @@
       ],
       [
        [
-        "Gemma 4 · 3 long request in a busy mix",
-        "Gemma 4・3 忙碌中插入長請求"
+        "Gemma 4 · 3 long request in a busy mix (12 users in the background)",
+        "Gemma 4・3 忙碌中插入長請求（背景 12 人）"
        ],
        [
-        "—",
-        "—"
+        "128K, 3 runs: first word 98 / 521 / 432 s, total 311 / 908 / 568 s (alone: 57 s / 163 s). 256K: run again (the background load had already stopped). Effect on short requests: being summarised",
+        "128K 3 次：首字 98／521／432 秒，總時間 311／908／568 秒（單獨跑：57 秒／163 秒）。256K：重跑（當時背景負載已停）。短請求受影響程度：整理中"
        ],
        [
-        "Running",
-        "測試中"
+        "Running (128K done)",
+        "測試中（128K 已完成）"
        ]
       ],
       [
