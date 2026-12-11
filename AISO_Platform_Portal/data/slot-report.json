@@ -1,24 +1,24 @@
 {
  "updated": "2026-12-11",
  "headline": {
-  "en": "Benefit: one shared card serves short and long requests together, queues automatically when full, and no request failed in the tests; 128K and 256K documents fit on one card. With many users, people wait longer before the answer starts.",
-  "zh": "效益：一張卡讓長短請求共用，滿了自動排隊，實測沒有一筆失敗；128K、256K 長文件單卡也放得下。人多時，開始回答前要等比較久。",
+  "en": "Benefit: when short and long requests come mixed, the gateway sends each one to a card with room; when every card is full they queue, and a very long document borrows one card.",
+  "zh": "效益：長短請求混在一起時，分流程式自動把每筆送到有空位的卡；全部卡都滿就排隊，超長文件借一張卡單獨處理。",
   "items": [
    [
-    "The problem: some users send short questions, others long documents; splitting the card's memory equally wastes it.",
-    "問題：有人問短問題、有人丟長文件；把顯示卡記憶體平均分給每個人，會浪費。"
+    "1. The card has a free place and enough memory → it starts right away. (measured on one card)",
+    "1. 卡上有空位、記憶體也夠 → 直接處理。（單卡實測）"
    ],
    [
-    "Our design: the card's memory is shared and each request takes what its length needs; a gateway picks the card and queues requests when cards are full; a very long document borrows one card and gives it back.",
-    "我們的設計：一張卡的記憶體大家共用，每筆依長度取用；分流程式決定送哪張卡、滿了就排隊；超長文件來了借一張卡，用完歸還。"
+    "2. This card is full → it goes to the next card. (coded, not tested on several cards)",
+    "2. 這張卡滿了 → 換下一張卡。（程式有，多卡未測）"
    ],
    [
-    "Goal: at least 20 tokens per second for every user; the answer starts within 3 s for short questions and 15 s for long documents.",
-    "目標：每人每秒至少 20 個 token；開始回答前的等待，短問題 3 秒內、長文件 15 秒內。"
+    "3. Every card is full → it waits in line and starts when a place frees up. (measured on one card)",
+    "3. 全部卡都滿 → 排隊，有空位就依序開始。（單卡實測）"
    ],
    [
-    "Result: mixed use, very long documents, full cards and cancelled requests all worked as designed. Not yet met: with many users the answer starts late. Next: test card borrowing and routing on several cards.",
-    "結果：混合使用、超長文件、卡滿與中途取消都照設計運作。尚未達成：人多時開始回答前等太久。下一步：在多張卡上實測借卡與分流。"
+    "4. A very long document (128K / 256K) → one card is borrowed: it stops taking new requests, finishes what it has, runs the document alone, then goes back. (main plan; coded, not tested)",
+    "4. 超長文件（128K／256K）→ 借一張卡：停收新請求、做完手上的、單獨處理，做完歸還。（主方案；程式有，未實測）"
    ]
   ]
  },
