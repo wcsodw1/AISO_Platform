@@ -1483,7 +1483,7 @@
    "zh": "單卡可容納幾人",
    "status": "done",
    "mean_en": "One PRO6000, llama.cpp b11561, Q4_K_M, KV f16, shared pool, 3 waves. Reservation: 5K, 9K or 68K per request. Speed is that of the slowest request; the first-word target was missed by every short-request case.",
-   "mean_zh": "單張 PRO6000，llama.cpp b11561，Q4_K_M、KV f16，共用池，各 3 波。預留：每筆 5K、9K 或 68K。速度取最慢的一筆；所有短請求組合的首字門檻均未通過。",
+   "mean_zh": "單張 PRO6000，llama.cpp b11561，Q4_K_M、KV f16，共用池，各 3 波。預留：每筆 5K、9K 或 68K。速度取最慢的一筆；所有短請求組合的開始回答前等待目標均未通過。",
    "tone": "good",
    "big": "8",
    "big_en": "mixed users per card at 20+ tok/s (Gemma 4, Qwen3.6)",
@@ -1491,7 +1491,7 @@
    "label_en": "Measured",
    "label_zh": "實測",
    "sum_en": "One PRO6000, llama.cpp b11561, Q4_K_M, KV f16, shared pool, 3 waves. Reservation: 5K, 9K or 68K per request. Speed is that of the slowest request; the first-word target was missed by every short-request case.",
-   "sum_zh": "單張 PRO6000，llama.cpp b11561，Q4_K_M、KV f16，共用池，各 3 波。預留：每筆 5K、9K 或 68K。速度取最慢的一筆；所有短請求組合的首字門檻均未通過。",
+   "sum_zh": "單張 PRO6000，llama.cpp b11561，Q4_K_M、KV f16，共用池，各 3 波。預留：每筆 5K、9K 或 68K。速度取最慢的一筆；所有短請求組合的開始回答前等待目標均未通過。",
    "tables": [
     {
      "cap": [
@@ -1574,7 +1574,7 @@
       [
        [
         "First word, 64K, 1 / 2 at once (s)",
-        "64K 首字 1／2 筆（秒）"
+        "64K 開始回答前等待 1／2 筆（秒）"
        ],
        [
         "14 / 29",
@@ -1665,7 +1665,7 @@
       ],
       [
        "First word median / P95 (s)",
-       "首字中位／P95（秒）"
+       "開始回答前等待（中位）／95% 的請求（秒）"
       ],
       [
        "Successful",
@@ -1917,7 +1917,7 @@
    "zh": "超出容量時",
    "status": "done",
    "mean_en": "32 requests at once, one run each. Capping at 8 keeps every request at 15 tok/s or more (Gemma 4, Qwen3.6); capping at 16 drops that to 9% and 19%. The price is queueing: median first word 90–131 s at a cap of 8. A coding-limit-2 case failed 16 of 32 because the shared pool filled up; admitting only to 90% of the pool passed 32 of 32 (Qwen3.8).",
-   "mean_zh": "32 個請求同時湧入，各 1 次。上限 8 時全部請求達 15 tok/s 以上（Gemma 4、Qwen3.6）；上限 16 時降為 9% 與 19%。代價為排隊：上限 8 之首字中位為 90–131 秒。寫程式限 2 之組合僅成功 16／32，原因為共用池排滿；放行至 90% 後重跑 32／32 成功（Qwen3.8）。",
+   "mean_zh": "32 個請求同時湧入，各 1 次。上限 8 時全部請求達 15 tok/s 以上（Gemma 4、Qwen3.6）；上限 16 時降為 9% 與 19%。代價為排隊：上限 8 之開始回答前等待（中位）為 90–131 秒。寫程式限 2 之組合僅成功 16／32，原因為共用池排滿；放行至 90% 後重跑 32／32 成功（Qwen3.8）。",
    "tone": "good",
    "big": "8",
    "big_en": "cap per card when requests queue",
@@ -1925,12 +1925,12 @@
    "label_en": "Measured",
    "label_zh": "實測",
    "sum_en": "32 requests at once, one run each. Capping at 8 keeps every request at 15 tok/s or more (Gemma 4, Qwen3.6); capping at 16 drops that to 9% and 19%. The price is queueing: median first word 90–131 s at a cap of 8. A coding-limit-2 case failed 16 of 32 because the shared pool filled up; admitting only to 90% of the pool passed 32 of 32 (Qwen3.8).",
-   "sum_zh": "32 個請求同時湧入，各 1 次。上限 8 時全部請求達 15 tok/s 以上（Gemma 4、Qwen3.6）；上限 16 時降為 9% 與 19%。代價為排隊：上限 8 之首字中位為 90–131 秒。寫程式限 2 之組合僅成功 16／32，原因為共用池排滿；放行至 90% 後重跑 32／32 成功（Qwen3.8）。",
+   "sum_zh": "32 個請求同時湧入，各 1 次。上限 8 時全部請求達 15 tok/s 以上（Gemma 4、Qwen3.6）；上限 16 時降為 9% 與 19%。代價為排隊：上限 8 之開始回答前等待（中位）為 90–131 秒。寫程式限 2 之組合僅成功 16／32，原因為共用池排滿；放行至 90% 後重跑 32／32 成功（Qwen3.8）。",
    "tables": [
     {
      "cap": [
       "Admission cap, 32 requests at once (llama.cpp Q4_K_M)",
-      "准入上限：32 個請求同時湧入（llama.cpp Q4_K_M）"
+      "每卡同時上限上限：32 個請求同時湧入（llama.cpp Q4_K_M）"
      ],
      "head": [
       [
@@ -1951,7 +1951,7 @@
       ],
       [
        "First word, long doc / code (s)",
-       "首字 長文件／寫程式（秒）"
+       "開始回答前等待 長文件／寫程式（秒）"
       ],
       [
        "Whole batch (s)",
@@ -2177,7 +2177,7 @@
        ],
        [
         "3/3 OK; first word 57 s (P95 57), slowest 38.0 tok/s; peak VRAM 72 GiB",
-        "3/3 成功；首字 57 秒（P95 57）、最慢 38.0 tok/s；顯存峰值 72 GiB"
+        "3/3 成功；開始回答前等待 57 秒（95% 的請求在 57 內）、最慢 38.0 tok/s；顯存峰值 72 GiB"
        ],
        [
         "Done",
@@ -2191,7 +2191,7 @@
        ],
        [
         "3/3 OK on one card; first word 198 s (P95 198), slowest 21.9 tok/s; takes the whole 256K pool",
-        "單卡 3/3 成功；首字 198 秒（P95 198）、最慢 21.9 tok/s；占滿整個 256K 池"
+        "單卡 3/3 成功；開始回答前等待 198 秒（95% 的請求在 198 內）、最慢 21.9 tok/s；占滿整個 256K 池"
        ],
        [
         "Done",
@@ -2205,7 +2205,7 @@
        ],
        [
         "Normal: 54/54 OK; 8K first word 9.1 s (P95 64), median 20.2 tok/s, slowest 8.0; 64K first word 46 s, slowest 13.8. Peak: 62/62 OK; 8K first word 99 s (P95 230), median 17.9, slowest 6.7; 64K first word 134 s; queue up to 9, longest wait 284 s. Targets not met. The more 64K requests run together, the slower the 8K ones (1: 27 tok/s, 2: 22, 3: 14, normal-load median).",
-        "一般：54/54 成功；8K 首字 9.1 秒（P95 64）、中位 20.2 tok/s、最慢 8.0；64K 首字 46 秒、最慢 13.8。巔峰：62/62 成功；8K 首字 99 秒（P95 230）、中位 17.9、最慢 6.7；64K 首字 134 秒；排隊最多 9、最久 284 秒。均未達標。同時跑的 64K 越多，8K 越慢（一般負載中位：1 筆 27、2 筆 22、3 筆 14 tok/s）。"
+        "一般：54/54 成功；8K 開始回答前等待 9.1 秒（95% 的請求在 64 內）、中位 20.2 tok/s、最慢 8.0；64K 開始回答前等待 46 秒、最慢 13.8。巔峰：62/62 成功；8K 開始回答前等待 99 秒（95% 的請求在 230 內）、中位 17.9、最慢 6.7；64K 開始回答前等待 134 秒；排隊最多 9、最久 284 秒。均未達標。同時跑的 64K 越多，8K 越慢（一般負載中位：1 筆 27、2 筆 22、3 筆 14 tok/s）。"
        ],
        [
         "Done",
@@ -2219,7 +2219,7 @@
        ],
        [
         "128K: 3/3 OK; first word median 432 s (longest 521; alone 57), queued median 335 s. Short requests: before it, first word median 51 s, slowest 6.2 tok/s; while it ran, 319 s (longest 557), slowest 3.7 tok/s; after, 242 s. 57/57 OK, queue up to 11. 256K: run again (the background load had already stopped).",
-        "128K：3/3 成功；首字中位 432 秒（最長 521；單獨跑 57），排隊中位 335 秒。短請求：插入前首字中位 51 秒、最慢 6.2 tok/s；128K 進行中 319 秒（最長 557）、最慢 3.7 tok/s；之後 242 秒。57/57 成功、排隊最多 11。256K：重跑（當時背景負載已停）。"
+        "128K：3/3 成功；開始回答前等待（中位） 432 秒（最長 521；單獨跑 57），排隊中位 335 秒。短請求：插入前開始回答前等待（中位） 51 秒、最慢 6.2 tok/s；128K 進行中 319 秒（最長 557）、最慢 3.7 tok/s；之後 242 秒。57/57 成功、排隊最多 11。256K：重跑（當時背景負載已停）。"
        ],
        [
         "Running (128K done)",
@@ -2287,7 +2287,7 @@
    ],
    "say": [
     "The target is 20.",
-    "門檻為 20。"
+    "目標為 20。"
    ],
    "head": [
     [
@@ -2336,11 +2336,11 @@
    {
     "cap": [
      "Wait for the first word, 8K requests in the mixed card (P95, seconds; lower is better)",
-     "混合卡 8K 請求首字等待（P95，秒；越低越好）"
+     "混合卡 8K 請求開始回答前的等待（95% 的請求在 ，秒；越低越好 內）"
     ],
     "say": [
      "The target is 3 s; none passes.",
-     "門檻 3 秒；三者皆未通過。"
+     "目標 3 秒；三者皆未通過。"
     ],
     "head": [
      [
@@ -2440,7 +2440,7 @@
    {
     "cap": [
      "Admission cap with 32 requests: words per second per user",
-     "准入上限（32 個請求）：每人每秒輸出"
+     "每卡同時上限上限（32 個請求）：每人每秒輸出"
     ],
     "say": [
      "A cap of 8 is far faster per user than 16.",
