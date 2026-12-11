@@ -83,7 +83,8 @@
     }).join("") + '</tbody></table><p class="lr-pt" style="color:#98a0ad">' + bi(O.foot[0], O.foot[1]) + "</p></div>" : "";
     var main = A.tabs ? '<div class="lr-sit" role="tablist">' + (O ? '<button type="button" role="tab" data-sit="ov" aria-selected="true">' + bi(O.tab[0], O.tab[1]) + "</button>" : "") + A.tabs.map(function (T, i) { return '<button type="button" role="tab" data-sit="' + i + '" aria-selected="' + (!i && !O) + '">' + bi(T.tab[0], T.tab[1]) + "</button>"; }).join("") + "</div>" + over + panes
       : '<div class="lr-vs">' + side(A.without, "lr-no", "#d98a66", "rgba(217,138,102,.14)") + side(A["with"], "lr-yes", "#5fd0c4", "rgba(95,208,196,.14)") + "</div>";
-    $("opArch").innerHTML = main + (A.machine ? '<p class="lr-pt" style="color:#98a0ad">' + bi("500 people: 75 ask at once normally, 150 at peak. One row is one GPU; filled means needed, outline means idle.", "500 人：一般同時 75 筆、巔峰 150 筆。一列＝一張 GPU；實心為需要，空框為閒置。") + "</p>" : "") + (A.note && !A.tabs ? '<details class="lr-how"><summary>' + bi("How this is estimated", "估算方式與限制") + '</summary><p class="lr-pt" style="color:#98a0ad">' + bi(A.note[0], A.note[1]) + "</p></details>" : "") + (A.long ? '<h3 style="margin:22px 0 4px">' + bi(A.long.title[0], A.long.title[1]) + '</h3><table class="lr-long"><thead><tr>' + A.long.head.map(function (c) { return "<th>" + bi(c[0], c[1]) + "</th>"; }).join("") + "</tr></thead><tbody>" + A.long.rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + bi(c[0], c[1]) + "</td>"; }).join("") + "</tr>"; }).join("") + '</tbody></table><p class="lr-pt" style="color:#98a0ad">' + bi(A.long.foot[0], A.long.foot[1]) + "</p>" : "");
+    var legend = (A.machine ? '<p class="lr-pt" style="color:#98a0ad">' + bi("500 people: 75 ask at once normally, 150 at peak. One row is one GPU; filled means needed, outline means idle.", "500 人：一般同時 75 筆、巔峰 150 筆。一列＝一張 GPU；實心為需要，空框為閒置。") + "</p>" : "");
+    $("opArch").innerHTML = main + (A.tabs ? "" : legend) + (A.note && !A.tabs ? '<details class="lr-how"><summary>' + bi("How this is estimated", "估算方式與限制") + '</summary><p class="lr-pt" style="color:#98a0ad">' + bi(A.note[0], A.note[1]) + "</p></details>" : "") + (A.long ? '<div class="lr-longbox"><h3 style="margin:22px 0 4px">' + bi(A.long.title[0], A.long.title[1]) + '</h3><table class="lr-long"><thead><tr>' + A.long.head.map(function (c) { return "<th>" + bi(c[0], c[1]) + "</th>"; }).join("") + "</tr></thead><tbody>" + A.long.rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + bi(c[0], c[1]) + "</td>"; }).join("") + "</tr>"; }).join("") + '</tbody></table><p class="lr-pt" style="color:#98a0ad">' + bi(A.long.foot[0], A.long.foot[1]) + "</p></div>" : "");
     /* David 2026-12-11 "完整呈現超長請求時期該如何自動調配 kv 跟 slot": one picture per event, KV pool bar drawn to scale plus the slots */
     Array.prototype.forEach.call($("opArch").querySelectorAll("[data-sit]"), function (b) { b.onclick = function () {
       var k = b.getAttribute("data-sit");
@@ -93,14 +94,22 @@
     Array.prototype.forEach.call($("opArch").querySelectorAll("tr[data-go]"), function (tr) {
       tr.onclick = tr.onkeydown = function (e) { if (e.type === "keydown" && e.key !== "Enter") return; var b = $("opArch").querySelector('[data-sit="' + tr.getAttribute("data-go") + '"]'); b.click(); b.focus(); };
     });
-    var F = A.flow; if (F) $("opArch").insertAdjacentHTML("beforeend", '<h3 style="margin:26px 0 4px">' + bi(F.title[0], F.title[1]) + '</h3><p class="lr-pt">' + bi(F.lead[0], F.lead[1]) + '</p><p class="lr-pt">' + F.key.map(function (k) { return '<b style="color:' + k[0] + ';margin-right:14px">■ ' + k[1] + "</b>"; }).join("") + "</p>" + F.steps.map(function (st) {
-      return '<div class="kvstep"><p class="kvh"><b>' + bi(st.t[0], st.t[1]) + "</b><i>" + bi(st.tag[0], st.tag[1]) + "</i></p>" + st.cards.map(function (c) {
+    var F = A.flow; /* David 2026-12-11 (screenshot of the six steps hanging under every tab): the long-request table and the steps live in the tab they belong to */
+    var pane = function (i) { return $("opArch").querySelector('[data-pane="' + i + '"]'); };
+    var box = $("opArch").querySelector(".lr-longbox");
+    /* David: 「應該要是 總覽有全部」 the overview carries the whole table and all the steps; each tab only its own part. The legend belongs to the server pictures. */
+    (A.tabs || []).forEach(function (T, i) { if (T.sides.length && pane(i)) pane(i).insertAdjacentHTML("beforeend", legend); });
+    if (box && pane("ov")) pane("ov").appendChild(box.cloneNode(true));
+    if (box && pane(3)) pane(3).appendChild(box);
+    var every = F && { title: F.title, lead: F.lead, steps: F.steps.map(function (x, i) { return i; }) };
+    if (F) (F.groups ? [{ pane: "ov", title: F.title, lead: F.lead, steps: every.steps }].concat(F.groups) : [every]).forEach(function (G) { (pane(G.pane) || $("opArch")).insertAdjacentHTML("beforeend", '<h3 style="margin:26px 0 4px">' + bi(G.title[0], G.title[1]) + '</h3><p class="lr-pt">' + bi(G.lead[0], G.lead[1]) + '</p><p class="lr-pt">' + F.key.map(function (k) { return '<b style="color:' + k[0] + ';margin-right:14px">■ ' + k[1] + "</b>"; }).join("") + "</p>" + G.steps.map(function (k) { return F.steps[k]; }).map(function (st, n) {
+      return '<div class="kvstep"><p class="kvh"><b>' + bi((n + 1) + ". " + st.t[0], (n + 1) + ". " + st.t[1]) + "</b><i>" + bi(st.tag[0], st.tag[1]) + "</i></p>" + st.cards.map(function (c) {
         var used = c.use.reduce(function (n, u) { return n + u[0]; }, 0);
         var kv = c.use.map(function (u) { return '<span style="width:' + (u[0] / c.pool * 100) + "%;background:" + u[1] + '">' + (u[0] / c.pool >= .06 ? u[0] + "K" : "") + "</span>"; }).join("");
         var sl = ""; for (var q = 0; q < c.slots; q++) sl += '<span style="' + (c.use[q] ? "background:" + c.use[q][1] + ";border-color:" + c.use[q][1] : "") + '"></span>';
         return '<p class="kvn">' + bi(c.name[0], c.name[1]) + '</p><div class="kvrow"><em>KV ' + used + " / " + c.pool + 'K</em><div class="kvbar">' + kv + '</div></div><div class="kvrow"><em>Slot ' + c.use.length + " / " + c.slots + '</em><div class="kvslots">' + sl + "</div></div>";
       }).join("") + '<p class="lr-pt">' + bi(st.x[0], st.x[1]) + "</p></div>";
-    }).join(""));
+    }).join("")); });
   }
   var tabs = [["1", $("lrTab1"), $("opPh1")], ["2", $("lrTab2"), $("opPh2")], ["3", $("lrTab3"), $("opPh3")]];
   function show(k) {

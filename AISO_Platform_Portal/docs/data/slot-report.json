@@ -193,8 +193,8 @@
    "steps": [
     {
      "t": [
-      "1. Normal mix",
-      "1. 平時混流"
+      "Normal mix",
+      "平時混流"
      ],
      "tag": [
       "Design setting",
@@ -251,8 +251,8 @@
     },
     {
      "t": [
-      "2. A 128K request arrives",
-      "2. 突然來一筆 128K"
+      "A 128K request arrives",
+      "突然來一筆 128K"
      ],
      "tag": [
       "Not run on host",
@@ -323,8 +323,8 @@
     },
     {
      "t": [
-      "3. A 256K request arrives",
-      "3. 再來一筆 256K"
+      "A 256K request arrives",
+      "再來一筆 256K"
      ],
      "tag": [
       "Single card measured",
@@ -353,8 +353,8 @@
     },
     {
      "t": [
-      "4. Slots free but KV full",
-      "4. slot 有空但 KV 不夠"
+      "Slots free but KV full",
+      "slot 有空但 KV 不夠"
      ],
      "tag": [
       "Queueing tested",
@@ -395,8 +395,8 @@
     },
     {
      "t": [
-      "5. Another long request while the card is busy",
-      "5. 專用卡忙碌又來長請求"
+      "Another long request while the card is busy",
+      "專用卡忙碌又來長請求"
      ],
      "tag": [
       "Not run on host",
@@ -425,8 +425,8 @@
     },
     {
      "t": [
-      "6. A request finishes",
-      "6. 請求完成"
+      "A request finishes",
+      "請求完成"
      ],
      "tag": [
       "Release tested",
@@ -463,6 +463,40 @@
      "x": [
       "Its slot and reservation are returned at once, and the next waiting request that fits starts.",
       "slot 與預扣立即歸還，排隊中放得下的下一筆隨即開始。"
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "pane": 3,
+     "title": [
+      "How KV and slots are allocated when long requests arrive",
+      "超長請求進來時，KV 與 slot 怎麼自動調配"
+     ],
+     "lead": [
+      "Each request gets one slot and reserves KV for input plus output before it is sent: 5K, 9K, 68K, 132K or 256K. It starts only when both are free. The engine's slot count and pool size stay fixed; the gateway does the allocating. This picture uses dedicated cards; the single-card scenario test instead lets one 256K-pool replica take every length.",
+      "每筆請求送出前先占 1 個 slot，並依輸入＋輸出預扣 KV：5K、9K、68K、132K 或 256K。兩者都夠才放行。推論引擎的 slot 數與池大小固定不變，由分流程式負責調配。圖上是專用卡配法；單卡情境測試則是用一個 256K 池的副本收全部長度。"
+     ],
+     "steps": [
+      0,
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "pane": 4,
+     "title": [
+      "What happens to KV and slots when requests queue",
+      "排隊時 KV 與 slot 怎麼變"
+     ],
+     "lead": [
+      "A request starts only when a slot and enough KV are both free.",
+      "slot 與 KV 兩者都夠，請求才放行。"
+     ],
+     "steps": [
+      3,
+      5
      ]
     }
    ]
