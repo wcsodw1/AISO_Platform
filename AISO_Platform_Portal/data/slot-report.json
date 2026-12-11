@@ -924,8 +924,8 @@
      }
     ],
     "note": [
-     "Design note: once a long request has waited over 10 seconds, every card that could take it stops taking new requests. With several cards, only dedicated cards should accept 128K / 256K, or one 128K request stops them all.",
-     "設計注意：長請求等超過 10 秒後，所有可能收它的卡都會暫停收新請求。多卡部署只能讓專用卡收 128K／256K，否則一筆 128K 會讓全部卡停收。"
+     "Design note: once a long request has waited over 10 seconds, every card that could take it stops taking new requests. With several cards, only dedicated cards should accept 128K / 256K, or one 128K request stops them all. A card set to \"run alone\" is the exception: when a long request arrives only that card stops, with no 10-second wait and without stopping the others.",
+     "設計注意：長請求等超過 10 秒後，所有可能收它的卡都會暫停收新請求。多卡部署只能讓專用卡收 128K／256K，否則一筆 128K 會讓全部卡停收。設了「獨占」的卡例外：長請求一來只停那一張，不用等 10 秒，也不會讓全部卡停收。"
     ]
    }
   ],
@@ -1093,8 +1093,8 @@
     "模型 · 長度 · slot · KV · 分到哪張 GPU"
    ],
    "gwstate": [
-    "Measured on one card: queue by length, change the card's limit by hand. Coded, not run on the host (switches off by default): auto hand-over for very long requests, 75% cap, resend when a card fails, same card for a conversation.",
-    "單卡已實測：依長度排隊、手動調收件上限。程式有、未上主機（開關預設關閉）：超長自動獨占、75% 上限、卡掛掉改送、同對話回同卡。"
+    "Measured on one card: queue by length, change the card's limit by hand. Coded, not run on the host (switches off by default): auto hand-over for very long requests (pick a card, stop, wait until empty), routing across several cards, 75% cap, resend when a card fails, same card for a conversation.",
+    "單卡已實測：依長度排隊、手動調收件上限。程式有、未上主機（開關預設關閉）：超長自動獨占（挑卡、停收、等清空）、多卡分流、75% 上限、卡掛掉改送、同對話回同卡。"
    ],
    "servers": [
     "Normal 15%: {n} servers · peak 30%: {p} servers (general mix)",
@@ -1270,7 +1270,7 @@
       "128K 混合"
      ],
      "st": [
-      "p"
+      "m"
      ],
      "long": 132,
      "short": 7,
