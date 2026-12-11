@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "headline": {
   "en": "Benefit: 8 mixed users per GPU at 20+ tok/s (Gemma 4, Qwen3.6); first-word target not met",
   "zh": "效益：單卡混合 8 人，每人 20 tok/s 以上（Gemma 4、Qwen3.6）；首字門檻未過",
@@ -17,8 +17,8 @@
     "達標條件：每筆 20 tok/s 以上；首字（P95）短請求 3 秒、64K 15 秒。"
    ],
    [
-    "Gateway on one card with a real model: 7/7 checks passed. Next: two-card routing.",
-    "分流程式單卡接真實模型：7 項檢查全數通過。下一步：兩卡分流。"
+    "Next: real-use test in 5 scenarios (not started). The gateway now routes 128K/256K requests (not run on the host).",
+    "下一步：5 種實際情境測試（尚未開始）。分流程式已可分流 128K／256K（尚未上主機）。"
    ]
   ]
  },
@@ -1427,8 +1427,8 @@
    "尚未定案：採動態調整；Gemma 4、Qwen3.6 混合卡每卡 8 人，Qwen3.8 分短請求卡（5 人）與長請求卡。首字門檻不可承諾。"
   ],
   "next": [
-   "Gateway passed 7/7 on one card; two-card routing next (R&D and Test team).",
-   "分流程式單卡 7／7 通過；接著測兩卡分流（研發部、測試部）。"
+   "Run the 5 real-use scenarios on one card, then fix the setting (Test team, then R&D).",
+   "單卡跑完 5 種實際情境，再定配置（測試部執行、研發部定案）。"
   ],
   "rows": [
    [
@@ -1482,6 +1482,24 @@
     ],
     [
      "stress-test-pro6000-q4km.html#ot-slot_admission",
+     1
+    ]
+   ],
+   [
+    [
+     "Real-use scenarios",
+     "實際使用情境"
+    ],
+    [
+     "Very long requests · random arrivals (about 6 normal, 12 peak, assumed) · long request in a busy mix · full and cancelled · multi-turn, 40 min",
+     "超長請求・持續隨機進出（一般約 6、巔峰約 12 人，假設值）・忙碌中插長請求・滿載與中斷・多輪與 40 分鐘"
+    ],
+    [
+     "Not started",
+     "尚未開始"
+    ],
+    [
+     "",
      1
     ]
    ]
