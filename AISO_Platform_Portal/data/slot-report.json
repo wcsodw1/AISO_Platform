@@ -121,8 +121,8 @@
       "128K 輸入＋4K 輸出＝132K"
      ],
      [
-      "1 dedicated card, 1 request at a time",
-      "1 張專用卡，一次 1 筆"
+      "Borrow one card, 1 request alone",
+      "借一張卡，獨占 1 筆"
      ],
      [
       "Single card measured: first word 57 s, 38 tok/s",
@@ -135,8 +135,8 @@
       "256K（4K 輸出時，輸入上限約 252K）"
      ],
      [
-      "1 dedicated card, 1 request at a time",
-      "1 張專用卡，一次 1 筆"
+      "Borrow one card, 1 request alone",
+      "借一張卡，獨占 1 筆"
      ],
      [
       "Single card measured: first word 198 s, 21.9 tok/s",
@@ -159,8 +159,8 @@
     ]
    ],
    "foot": [
-    "Single-card runs of 12/11. Routing to dedicated cards has not run on the host. Without a dedicated card configured, anything over 68K is rejected. At peak the two reserved cards leave 2 of the 24 cards spare.",
-    "12/11 單卡實測。專用卡分流尚未上主機。未設定專用卡時，超過 68K 一律拒絕。巔峰時預留 2 張後，24 張卡剩 2 張備用。"
+    "Single-card runs of 12/11. The borrow-a-card hand-over has not run on the host. With neither it nor a dedicated card configured, anything over 68K is rejected.",
+    "12/11 單卡實測。借卡切換尚未上主機。未設定借卡或專用卡時，超過 68K 一律拒絕。"
    ]
   },
   "flow": {
@@ -169,8 +169,8 @@
     "超長請求進來時，KV 與 slot 怎麼自動調配"
    ],
    "lead": [
-    "Each request gets one slot and reserves KV for input plus output before it is sent: 5K, 9K, 68K, 132K or 256K. It starts only when both are free. The engine's slot count and pool size stay fixed; the gateway does the allocating. This picture uses dedicated cards; the single-card scenario test instead lets one 256K-pool replica take every length.",
-    "每筆請求送出前先占 1 個 slot，並依輸入＋輸出預扣 KV：5K、9K、68K、132K 或 256K。兩者都夠才放行。推論引擎的 slot 數與池大小固定不變，由分流程式負責調配。圖上是專用卡配法；單卡情境測試則是用一個 256K 池的副本收全部長度。"
+    "Each request gets one slot and reserves KV for input plus output before it is sent: 5K, 9K, 68K, 132K or 256K. It starts only when both are free. The engine's slot count and pool size stay fixed; the gateway does the allocating. This picture uses borrowed cards; the single-card scenario test instead lets one 256K-pool replica take every length.",
+    "每筆請求送出前先占 1 個 slot，並依輸入＋輸出預扣 KV：5K、9K、68K、132K 或 256K。兩者都夠才放行。推論引擎的 slot 數與池大小固定不變，由分流程式負責調配。圖上是借卡配法；單卡情境測試則是用一個 256K 池的副本收全部長度。"
    ],
    "key": [
     [
@@ -304,7 +304,7 @@
       {
        "name": [
         "Dedicated 128K card · 132K pool · 1 slot",
-        "128K 專用卡 · KV 池 132K · 1 slot"
+        "128K 借來的卡 · KV 池 132K · 1 slot"
        ],
        "pool": 132,
        "slots": 1,
@@ -317,8 +317,8 @@
       }
      ],
      "x": [
-      "It needs 132K; the shared card does not take this size. It goes to the 128K card, and the short requests keep running.",
-      "需要 132K，混合卡不收這個級距；轉到 128K 專用卡，短請求照常執行。"
+      "It needs 132K, more than a mixed card takes: one card is borrowed for it and the short requests keep running on the others.",
+      "需要 132K，混合卡不收這個級距；借一張卡給它，短請求在其他卡照常執行。"
      ]
     },
     {
@@ -334,7 +334,7 @@
       {
        "name": [
         "Dedicated 256K card · 256K pool · 1 slot",
-        "256K 專用卡 · KV 池 256K · 1 slot"
+        "256K 借來的卡 · KV 池 256K · 1 slot"
        ],
        "pool": 256,
        "slots": 1,
@@ -395,8 +395,8 @@
     },
     {
      "t": [
-      "Another long request while the card is busy",
-      "專用卡忙碌又來長請求"
+      "Another long request while the borrowed card is busy",
+      "借出的卡忙碌時又來長請求"
      ],
      "tag": [
       "Not run on host",
@@ -406,7 +406,7 @@
       {
        "name": [
         "Dedicated 128K card · 1 more waiting in the gateway queue",
-        "128K 專用卡 · 另有 1 筆在分流程式佇列中"
+        "128K 借來的卡 · 另有 1 筆在分流程式佇列中"
        ],
        "pool": 132,
        "slots": 1,
@@ -484,8 +484,8 @@
     {
      "pane": 3,
      "title": [
-      "When the dedicated card is already busy",
-      "專用卡忙碌時"
+      "When the borrowed card is already busy",
+      "借出的卡忙碌時"
      ],
      "lead": [
       "Each request gets one slot and reserves KV for input plus output before it is sent: 5K, 9K, 68K, 132K or 256K. It starts only when both are free. The engine's slot count and pool size stay fixed; the gateway does the allocating. This picture uses dedicated cards; the single-card scenario test instead lets one 256K-pool replica take every length.",
@@ -632,8 +632,8 @@
      "一般混合之上，突然來 128K／256K"
     ],
     "tag": [
-     "Single card measured (12/11); routing to dedicated cards not run on the host",
-     "單卡已實測（12/11）；專用卡分流未上主機"
+     "Main plan: borrow a card. One card measured (12/11); the hand-over has not run on the host",
+     "主方案：動態借卡。單卡已實測（12/11）；借卡切換未上主機"
     ],
     "sides": [
      {
@@ -1007,19 +1007,27 @@
     },
     {
      "go": 3,
-     "side": 0,
-     "extra": true,
      "name": [
       "A very long request arrives",
       "突然來超長請求"
      ],
      "use": [
-      "On top of the above: one 128K card and one 256K card, 1 request each",
-      "在上述配置外加 128K、256K 各 1 張，各一次 1 筆"
+      "Only when one arrives: pick a card, empty it, let the document have it alone, then give it back (8 → 1 → 8)",
+      "來了才挑一張卡清空、讓它獨占，做完歸還（8→1→8）"
      ],
      "basis": [
-      "Measured 12/11 (first word 57 / 198 s)",
-      "12/11 實測（首字 57／198 秒）"
+      "Fits one card, measured (first word 57 s at 128K, 198 s at 256K); the hand-over is coded, not tested",
+      "單卡實測放得下（128K 首字 57 秒、256K 198 秒）；借卡切換程式有、未實測"
+     ],
+     "cells": [
+      [
+       "No extra card (1 fewer for normal requests while borrowed)",
+       "不加卡（借用時少 1 張收一般請求）"
+      ],
+      [
+       "No extra card (1 fewer for normal requests while borrowed)",
+       "不加卡（借用時少 1 張收一般請求）"
+      ]
      ]
     },
     {
@@ -1123,8 +1131,8 @@
   },
   "borrow": {
    "title": [
-    "A 128K request: borrow one card, then give it back (8 → 1 → 8)",
-    "收到 128K：借一張卡獨占，做完歸還（8 → 1 → 8）"
+    "When a very long document (128K / 256K) arrives: borrow one card, give it back after",
+    "收到超長文件（128K／256K）時：借一張卡，用完歸還"
    ],
    "tag": [
     "Coded, not tested",
@@ -1165,16 +1173,7 @@
      ]
     }
    ],
-   "steps": [
-    [
-     "Gateway picks GPU 2, stops giving it normal requests and waits for the running ones to finish.",
-     "Gateway 選 GPU 2，暫停給它一般請求，等在跑的做完。"
-    ],
-    [
-     "After the 128K request ends, the Gateway checks the KV is free and restores the limit.",
-     "128K 做完後，Gateway 確認 KV 已釋放，恢復收件上限。"
-    ]
-   ],
+   "steps": [],
    "key": [
     [
      "#5fb3a1",
@@ -1217,8 +1216,40 @@
     ]
    ],
    "other": [
-    "The other option: keep dedicated cards idle for long requests",
-    "另一種做法：常備專用卡等長請求"
+    "Alternative: if 128K is very common, keep dedicated cards",
+    "替代方案：128K 很常出現時，常備專用卡"
+   ],
+   "list": [
+    [
+     "Normally: all 8 cards serve normal requests, up to 8 each.",
+     "平常：8 張卡都在處理一般請求，每張最多同時 8 筆。"
+    ],
+    [
+     "A very long document arrives: the Gateway picks the card with the fewest requests in hand (say GPU 2). That card takes no new normal requests; those already running finish. New normal requests go to the other 7 cards.",
+     "有人送來超長文件：分流程式挑一張「手上請求最少」的卡（例：GPU 2），這張卡先不接新的一般請求；已經在處理的照常做完。新的一般請求改送其他 7 張卡。"
+    ],
+    [
+     "Once the card is empty: it processes only this document, shared with nobody, so they do not slow each other down.",
+     "這張卡空了以後：只處理這份超長文件，不和其他請求共用（避免互相拖慢）。"
+    ],
+    [
+     "The document is done: the card takes normal requests again and all 8 share the load.",
+     "文件處理完：這張卡恢復接一般請求，回到 8 張卡一起分擔。"
+    ]
+   ],
+   "lines": [
+    [
+     "Cost: while borrowed there is one card fewer for normal requests, so queues on the others grow when busy; the long document itself waits until the card is empty.",
+     "代價：借用期間少 1 張卡處理一般請求，人多時其他卡的排隊會變長；超長文件本身要先等這張卡清空才開始。"
+    ],
+    [
+     "Gain: no 2 cards kept idle for the few very long documents.",
+     "好處：不用為少數超長文件常備 2 張閒置的卡。"
+    ],
+    [
+     "Status: 128K and 256K each measured to fit on one card; the borrow, empty and return program is written but not yet tested on several cards.",
+     "狀態：單卡上 128K、256K 都已實測放得下；「借卡、清空、歸還」的程式已寫好，還沒在多張卡上實測。"
+    ]
    ]
   },
   "status": {
@@ -1321,6 +1352,80 @@
       "一筆占滿整池。單卡實測：首字 198 秒、21.9 tok/s。輸出與模板也算在 256K 內。"
      ]
     }
+   ]
+  },
+  "depts": {
+   "short": {
+    "R&D": [
+     "R&D",
+     "研發"
+    ],
+    "IT / Operations": [
+     "IT",
+     "IT"
+    ],
+    "Legal": [
+     "Legal",
+     "法務"
+    ],
+    "Finance": [
+     "Fin",
+     "財務"
+    ],
+    "HR": [
+     "HR",
+     "人資"
+    ],
+    "Sales": [
+     "Sales",
+     "業務"
+    ],
+    "Marketing": [
+     "Mkt",
+     "行銷"
+    ],
+    "Customer service": [
+     "CS",
+     "客服"
+    ],
+    "Manufacturing / Quality": [
+     "Mfg",
+     "製造"
+    ],
+    "Management / Admin": [
+     "Mgmt",
+     "主管"
+    ],
+    "Other": [
+     "Other",
+     "其他"
+    ]
+   },
+   "note": [
+    "Each square is one request at peak (150 of 500 people), labelled with its department. Split by the same department mix as Customize VIS (Taiwan Ministry of Labor, electronic components, 2025). Illustration only: the Gateway routes by length, a card is not reserved for a department.",
+    "每一格是巔峰時的一筆請求（500 人中 150 筆），標上部門。部門比例與 Customize VIS 同一組（勞動部 2025 年電子零組件製造業）。僅為示意：分流依請求長度，卡不固定給某部門。"
+   ],
+   "legend": [
+    "Solid frame: the 10 cards used normally · dashed: 10 more at peak · empty: 4 spare. Gold: R&D coding (64K), one per card.",
+    "實線框：一般就會用到的 10 張 · 虛線框：巔峰才加的 10 張 · 空白：備用 4 張。金色：研發寫程式（64K），每卡 1 筆。"
+   ],
+   "head": [
+    [
+     "Department",
+     "部門"
+    ],
+    [
+     "What they use it for",
+     "使用情境"
+    ],
+    [
+     "Length",
+     "長度"
+    ],
+    [
+     "Requests at peak",
+     "巔峰筆數"
+    ]
    ]
   }
  },
