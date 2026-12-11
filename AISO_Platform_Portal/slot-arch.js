@@ -180,10 +180,10 @@ window.SlotArch = function (A, host, done) {
       '<p class="sa-tipn"><span>' + bi(sN + " to " + sP + " PRO 6000 servers (8 cards each)", sN + "～" + sP + " 台 PRO 6000 伺服器（每台 8 卡）") + "</span></p>" +
       '<p class="sa-tips"><span>' + bi("Normal " + sN + " servers (" + gN + " cards), peak " + sP + " (" + gP + " cards)", "一般 " + sN + " 台（" + gN + " 卡）、巔峰 " + sP + " 台（" + gP + " 卡）") + "</span></p>" +
       fact(["Allocation", "分配邏輯"], ["Large input takes a dedicated card; other cards hold 8 slots each, at most 1 long request.", "超長輸入專卡處理；其餘每卡 8 Slot，長請求至多 1 筆。"]) +
-      fact(["Model", "建議模型"], ["Gemma 4 26B", "Gemma 4 26B"]) +
+      fact(["Model", "建議模型"], ["Gemma 4 26B (Qwen3.6 measured faster; see the full figures)", "Gemma 4 26B（本次實測 Qwen3.6 較快，見完整數據）"]) +
       fact(["Heavy traffic", "大流量對策"], ["Start Server 3 and keep 20+ tok/s.", "啟用第 3 台（Server 3），維持 TPS 20 以上。"]) +
       fact(["Measured, one card (Gemma 4)", "單卡實測（Gemma 4）"], ["Large input alone 38 tok/s; 8 mixed 25; 12 users at random: median 18, slowest 7.", "超長輸入專卡 38 tok/s；混合 8 筆 25；12 人隨機併發中位 18、最慢 7。"]) +
-      '<p class="sa-note">' + bi("Speed: 20+ smooth, 15+ good, 10+ acceptable. Server counts are estimates from one card; whole servers are not tested yet.", "速度分級：20 以上流暢、15 以上良好、10 以上可接受。台數由單卡實測試算，整機與多卡未實測。") + "</p></div>";
+      '<p class="sa-note">' + bi("Speed: 20+ smooth, 15+ good, 10+ acceptable. Server counts are estimates from one card; whole servers are not tested yet. Eight per card meets the speed target only, not the first-reply wait.", "速度分級：20 以上流暢、15 以上良好、10 以上可接受。台數由單卡實測試算，整機與多卡未實測。每卡 8 筆僅速度達標，開始回答前等待未達標。") + "</p></div>";
     var overview = suggest + sketch +
       more(O.more, para(["Offload sends a request that has not started to another service; one already running is not moved. The scheduler decides, not the inference engine. Server counts are estimates from single-card tests; sending to another server is planned.", "Offload 是把還沒開始推論的請求轉給另一個推論服務，不搬走執行中的。決定送哪張卡的是分流程式，不是推論引擎。台數由單卡實測試算；跨伺服器分流為規劃。"]) + '<p class="sa-note">' + tx(A.depts.note) + "</p>" + table(A.depts.head, deptRows) +
         para(["For comparison, a fixed 4 slots per card (not recommended): " + fN + " cards normally, " + fP + " at peak.", "對照：每卡固定 4 slot（不建議），一般 " + fN + " 卡、巔峰 " + fP + " 卡。"]) + para(A.note, "sa-note"));
