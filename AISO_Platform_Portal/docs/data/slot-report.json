@@ -1267,8 +1267,8 @@
    "steps": [
     {
      "t": [
-      "Free place → starts",
-      "有空位 → 直接做"
+      "Slot available: process directly",
+      "空位可用：直接處理"
      ],
      "st": [
       "m"
@@ -1276,8 +1276,8 @@
     },
     {
      "t": [
-      "Card full → next card",
-      "卡滿 → 換下一張"
+      "Card full: assign to another card",
+      "單卡滿載：分配至其他卡"
      ],
      "st": [
       "c"
@@ -1285,8 +1285,8 @@
     },
     {
      "t": [
-      "All full → queue",
-      "全滿 → 排隊"
+      "All full: queue",
+      "全部滿載：佇列排隊"
      ],
      "st": [
       "m"
@@ -1294,8 +1294,8 @@
     },
     {
      "t": [
-      "Very long → borrow a card",
-      "超長文件 → 借一張卡"
+      "Large input: dedicated card",
+      "超長輸入：專卡處理"
      ],
      "st": [
       "c"
@@ -2153,7 +2153,7 @@
      ],
      "say": [
       "Suggested: one long request per card.",
-      "建議每張卡只放 1 筆長請求。"
+      "建議：每卡長請求至多 1 筆。"
      ],
      "unit": [
       "tok/s",
@@ -2204,7 +2204,7 @@
      ],
      "say": [
       "Add cards for more users: otherwise 99 s wait (was 9 s).",
-      "人多建議加卡：不加要等 99 秒（原 9 秒）。"
+      "建議擴充 GPU：併發加倍時，首次回應由 9 秒增至 99 秒。"
      ],
      "unit": [
       "s",
@@ -2240,7 +2240,7 @@
      ],
      "say": [
       "Suggested: give a very long document an empty card.",
-      "建議超長文件借一張空卡做。"
+      "建議：超長文件以專卡處理。"
      ],
      "unit": [
       "s",
