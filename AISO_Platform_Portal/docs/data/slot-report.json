@@ -2552,8 +2552,8 @@
    "PRO6000 · 每筆依長度保留記憶體 5K／9K／68K · 3 輪"
   ],
   "res": [
-   "8-card PRO 6000 servers: 2 in normal hours, a third in heavy traffic. Gemma 4 26B or Qwen3.6 35B, 8 slots per card, at most 1 long request.",
-   "PRO 6000 8 卡伺服器：一般時段 2 台，大流量啟用第 3 台；模型 Gemma 4 26B 或 Qwen3.6 35B，每卡 8 Slot、長請求至多 1 筆。"
+   "8-card PRO 6000 servers: 2 in normal hours, a third in heavy traffic. Gemma 4 26B or Qwen3.6 35B, 8 slots per card, at most 1 long request. Qwen3.8 (dense) needs fewer slots: 5 on short cards, 2 on long cards, 3 to 5 servers.",
+   "PRO 6000 8 卡伺服器：一般時段 2 台，大流量啟用第 3 台；模型 Gemma 4 26B 或 Qwen3.6 35B，每卡 8 Slot、長請求至多 1 筆。Qwen3.8（Dense）須減少 Slot：短請求卡 5、長請求卡 2，需 3～5 台。"
   ],
   "rec": [
    "Keeps 20+ tok/s per request (25 measured, fixed batch of 8 on one card); very large input is handled on a dedicated card.",

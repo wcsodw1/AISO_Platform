@@ -23,8 +23,8 @@ window.SlotArch = function (A, host, done) {
     "#opArch .sa-lead{font-size:26px;line-height:1.45;margin:0 0 26px;max-width:34em;color:#f3efe5}#opArch .sa-lead small.zhs{font-size:inherit;color:inherit}",
     "#opArch .sa-by{margin:-14px 0 28px;font-size:19px;line-height:1.9;color:#cfc7b4;max-width:46em}#opArch .sa-by small.zhs{display:inline;font-size:inherit;color:inherit}#opArch .sa-by a{color:inherit;text-decoration:underline;text-underline-offset:3px}#opArch .sa-by a.sa-go{color:#d8c779;font-weight:700;white-space:nowrap}#opArch .sa-by .c-long{color:#8fb4e0;font-weight:700}#opArch .sa-by .c-std{color:#8cc3a2;font-weight:700}",
     "#opArch .sa-who{margin:-10px 0 30px;max-width:46em}#opArch .sa-who .sa-h{font-weight:700;color:#f3efe5}#opArch .sa-who .sa-st{margin-right:14px}",
-    "#opArch .sa-part{display:flex;align-items:center;gap:14px;font-size:21px;margin:56px 0 18px}#opArch .sa-part b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%!important;background:rgba(216,199,121,.18);color:#d8c779;flex:none}",
-    "#opArch .sa-p{margin:12px 0;font-size:17px;line-height:1.7;color:#e4dfd2}#opArch .sa-note{margin:12px 0;font-size:14px;line-height:1.6;color:#9a9485}",
+    "#opArch .sa-part{display:flex;align-items:center;gap:14px;font-size:21px;margin:56px 0 18px}#opArch .sa-part b{display:grid;place-items:center;width:38px;height:38px;border-radius:8px!important;background:rgba(216,199,121,.18);color:#d8c779;flex:none}",
+    "#opArch .sa-p{margin:12px 0;font-size:17px;line-height:1.7;color:#e4dfd2}#opArch .sa-alert{max-width:460px;margin:18px 0 22px;padding:14px 18px;border:1px solid #b0564a;border-radius:12px!important;background:rgba(176,86,74,.12)}#opArch .sa-alert p{margin:6px 0;font-size:14px;line-height:1.6}#opArch .sa-alert .sa-alh{color:#9d978a;font-size:12px}#opArch .sa-alert .sa-alt{font-size:18px;font-weight:800;color:#f3c4bc}#opArch .sa-alb{display:flex;gap:10px}#opArch .sa-alb i{font-style:normal;border:1px solid rgba(243,196,188,.45);border-radius:8px!important;padding:4px 14px}#opArch .sa-note{margin:12px 0;font-size:14px;line-height:1.6;color:#9a9485}",
     "#opArch .sa-flow{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:0;margin:0 0 36px}#opArch .sa-flow li{counter-increment:s;position:relative;margin:0;font-size:16px;line-height:1.6;padding:14px 18px 10px;border:1px solid rgba(216,199,121,.4);border-radius:12px!important}#opArch .sa-flow li::before{content:counter(s);display:block;margin-bottom:4px;color:#d8c779;font-weight:800;font-size:20px}#opArch .sa-flow li:not(:last-child)::after{content:'\\2192';position:absolute;top:50%;margin-top:-17px;right:-24px;color:#8d8676;font-size:22px}#opArch .sa-flow p{margin:0 0 8px}",
     "#opArch .sa-st{display:inline-block;font-style:normal;font-size:13px;white-space:nowrap;color:#9a9485}#opArch .sa-st small.zhs{display:inline;color:inherit}#opArch .sa-st::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:#6b665c}#opArch .st-m::before{background:#5f9b76}#opArch .st-c::before{background:#b9884f}#opArch .st-p::before{background:transparent;box-shadow:0 0 0 1px #b9a46a inset}",
     "#opArch .sa-pic{margin:34px 0 14px;font-size:24px;line-height:1.35;color:#f3efe5}#opArch .sa-pic small.zhs{display:inline;font-size:inherit;color:inherit}",
@@ -167,7 +167,7 @@ window.SlotArch = function (A, host, done) {
       toggle("data-ov", [["Normal use", "一般"], ["Heavy traffic", "大流量"], ["Faults", "異常狀況"]]) +
       sit(1, ["Normal use", "一般"], rate[0], gN, [{}, {}], 0, 2, 0, deal(alloc(Math.round(M.people * rate[0] / 100)), gN)) +
       sit(2, ["Heavy traffic", "大流量"], rate[1], gP, [{ 2: "long", 3: "next" }, { 0: "next" }, {}], 2, 4, 2, held) +
-      '<section class="sa-sit" data-ovp="2" hidden><div class="sa-sithead"><span class="sa-bt">' + bi("Faults", "異常狀況") + '</span><span class="sa-count">' + bi("Card failure", "單卡故障") + '</span><button type="button" data-goto="3">' + bi("Details →", "看細節 →") + '</button></div><p class="sa-p"><span>' + bi("The Gateway moves requests to other GPUs or slots.", "Gateway 自動改派至其他 GPU 或 Slot。") + '</span></p><div class="sa-nodes" style="grid-template-columns:1fr">' + node(1, NC, { 5: "fail" }, ["G5 failed, the other 7 take over", "G5 故障，其餘 7 張承接"], deal(alloc(56), NC)) + "</div></section></div>";
+      '<section class="sa-sit" data-ovp="2" hidden><div class="sa-sithead"><span class="sa-bt">' + bi("Faults", "異常狀況") + '</span><span class="sa-count">' + bi("Card failure", "單卡故障") + '</span><button type="button" data-goto="3">' + bi("Details →", "看細節 →") + '</button></div><p class="sa-p"><span>' + bi("The Gateway (LiteLLM) moves requests to other GPUs or slots.", "Gateway（LiteLLM）自動改派至其他 GPU 或 Slot。") + '</span></p><div class="sa-nodes" style="grid-template-columns:1fr">' + node(1, NC, { 5: "fail" }, ["G5 failed, the other 7 take over", "G5 故障，其餘 7 張承接"], deal(alloc(56), NC)) + "</div></section></div>";
     var borrowed = function (label) { var s = [{ c: "wide k-long", t: label }]; for (var q = 2; q < 8; q++) s.push({ c: "off", t: null }); return s; };
     var queue = function (label, list) { return '<div class="sa-queue"><p>' + tx(label) + "</p>" + list.map(slot).join("") + "</div>"; };
     var deptRows = alloc(peak).filter(function (g) { return g.n; }).sort(function (a, b) { return b.n - a.n; }).map(function (g) {
@@ -213,7 +213,7 @@ window.SlotArch = function (A, host, done) {
     var why = '<ul class="sa-why"><li><span>' + bi("Normal: " + calm + " requests, " + longs(calm) + " of them long; 8 slots and at most 1 long per card (KV about 116K of the 256K pool) → " + gN + " cards, " + sN + " servers.", "一般：" + calm + " 筆併發（長請求 " + longs(calm) + " 筆）；每卡 8 Slot、長請求至多 1 筆，KV 約用 116K／256K → " + gN + " 卡，" + sN + " 台。") + "</span></li><li><span>" +
       bi("Peak: " + peak + " requests, " + longs(peak) + " of them long; the long ones set the count → " + gP + " cards, " + sP + " servers.", "巔峰：" + peak + " 筆併發（長請求 " + longs(peak) + " 筆）；每卡限 1 筆長請求決定卡數 → " + gP + " 卡，" + sP + " 台。") + "</span></li></ul>";
     var general = lead([M.people + " people: " + sN + " servers normally, " + sP + " at peak", M.people + " 人：一般 " + sN + " 台、巔峰 " + sP + " 台"]) + why + basis() +
-      toggle("data-gv", [["Normal hours", "一般時段"], ["Peak", "巔峰時段"]]) + '<div data-gvp="0">' + pictureTitle(["Normal hours | " + calm + " requests at once", "一般時段｜" + calm + " 筆同時請求"]) + legend() + fleet(deal(alloc(calm), gN), gN) + '</div><div data-gvp="1" hidden>' + pictureTitle(["Peak | " + peak + " requests at once (dashed = added)", "巔峰時段｜" + peak + " 筆同時請求（虛線＝加開）"]) + fleet(held, gN) + "</div>" + badge([F0.st]) + para(["Qwen3.8 needs separate cards for long requests.", "Qwen3.8 建議長短分卡。"]) +
+      toggle("data-gv", [["Normal hours", "一般時段"], ["Peak", "巔峰時段"]]) + '<div data-gvp="0">' + pictureTitle(["Normal hours | " + calm + " requests at once", "一般時段｜" + calm + " 筆同時請求"]) + legend() + fleet(deal(alloc(calm), gN), gN) + '</div><div data-gvp="1" hidden>' + pictureTitle(["Peak | " + peak + " requests at once (dashed = added)", "巔峰時段｜" + peak + " 筆同時請求（虛線＝加開）"]) + fleet(held, gN) + "</div>" + badge([F0.st]) + para(["Qwen3.8 (dense, slower): split cards, 5 slots for short requests, 2 for long.", "Qwen3.8（Dense，單卡較慢）：長短分卡，短請求卡 5 Slot、長請求卡 2 Slot。"]) +
       more(["Details", "細節"], para(F0.note) + para(T[0].note) + kv(0));
 
     /* ---- heavy traffic: routing, one very long request, peak ---- */
@@ -237,12 +237,12 @@ window.SlotArch = function (A, host, done) {
     var full = deal(alloc(gP * 8), gP), line = [];
     alloc(9).filter(function (g) { return g.n; }).sort(function (a, b) { return b.n - a.n; }).forEach(function (g) { for (var i = 0; i < g.n; i++) line.push({ d: g.d }); });
 
-    var many = term(["Dynamic allocation", "動態分配"], ["The Gateway assigns each request to an available GPU by length, slot and KV budget.", "Gateway 依請求長度、可用 Slot 與 KV 預算，分配至可用 GPU。"], ["c"]) +
+    var many = term(["Dynamic allocation", "動態分配"], ["The Gateway (LiteLLM) assigns each request to an available GPU by length, slot and KV budget (LiteLLM integration planned).", "Gateway（LiteLLM）依請求長度、可用 Slot 與 KV 預算，分配至可用 GPU。（LiteLLM 串接規劃中）"], ["c"]) +
       term(["Queueing", "佇列排隊"], ["When every slot is taken, requests wait and are served in order.", "全部滿載時依序排隊處理。"], ["m"]) +
       term(["Start Server 3", "啟用 Server 3"], ["In heavy traffic a third PRO 6000 server is started to keep 20+ tok/s.", "大流量時啟用第 3 台 PRO 6000，維持 TPS 20 以上。"], ["p"]) +
       term(["Measured, one card, 12 users", "單卡實測（12 人併發）"], ["62 of 62 completed; median 18 tok/s, slowest 7; first reply 99 s (target not met).", "62/62 完成；速度中位 18、最慢 7 tok/s；首次回應 99 秒，未達目標。"]) +
       pictureTitle(["Server 1 full: new requests go to server 2", "第 1 台滿載：新請求分配至第 2 台"]) + '<div class="sa-pair">' + server(["Server 1 · full", "Server 1 · 滿載"], s1) + server(["Server 2", "Server 2"], s2c) + "</div>" +
-      queue(["Gateway queue (9, the most seen on one card)", "Gateway 佇列（單卡實測最多 9 筆）"], line) +
+      queue(["Gateway (LiteLLM) queue (9, the most seen on one card)", "Gateway（LiteLLM）佇列（單卡實測最多 9 筆）"], line) +
       more(["Details", "細節"], layers + table([["Situation", "情境"], ["What happens", "處理"], ["Status", "狀態"]], R.table.map(function (r) { return ['<span class="sa-h">' + tx(r.s) + "</span>", tx(r.h), badge(r.st)]; })) + para(R.note, "sa-note") +
         legend() + fleet(full, gN) + para(A.farms["4"].note) + P.points.map(function (x) { return para(x); }).join("") + kv(4));
 
@@ -258,9 +258,14 @@ window.SlotArch = function (A, host, done) {
     var heavy = lead(["Heavy traffic: many users and large input", "大流量：多人併發與超長輸入"]) +
       part(1, ["Many users", "多人併發"]) + many + part(2, ["Large input (128K / 256K)", "超長輸入（128K／256K）"]) + big;
 
-    var fault = lead(["A card fails: the Gateway moves requests to other GPUs or slots", "單卡故障：Gateway 自動改派至其他 GPU 或 Slot"]) +
+    var fault = lead(["A card fails: the Gateway (LiteLLM) moves requests to other GPUs or slots", "單卡故障：Gateway（LiteLLM）自動改派至其他 GPU 或 Slot"]) +
       server(["Server 1", "Server 1"], broken) +
-      '<p class="sa-p"><span>' + bi("The failed card gets nothing for 30 s; its requests go elsewhere.", "故障隔離：30 秒內暫停派工，請求改派其他卡。") + "</span></p>" + badge(["c"]) +
+      '<p class="sa-bt" style="margin:22px 0 4px"><span>' + bi("When a card is taken out", "停用條件") + "</span></p>" +
+      term(["One failed call", "單次呼叫失敗"], ["No new work for 30 s, then it returns by itself.", "暫停派工 30 秒後自動恢復。"], ["c"]) +
+      term(["The unanswered request", "未回應的請求"], ["Sent to another card (retry has to be switched on).", "改派其他卡（需開啟重試）。"], ["c"]) +
+      term(["3 failures in 10 minutes", "10 分鐘內失敗 3 次"], ["The card is taken out and the administrator is notified.", "停用該卡並通知系統管理員。"], ["p"]) +
+      term(["Back in service", "恢復派工"], ["Only after the administrator confirms the repair.", "管理員確認修復後手動恢復。"], ["p"]) +
+      '<div class="sa-alert"><p class="sa-alh"><span>' + bi("Notification (mock-up, planned)", "通知畫面示意（規劃）") + '</span></p><p class="sa-alt"><span>' + bi("⚠ Server 1 · GPU 5 taken out", "⚠ Server 1 · GPU 5 已停用") + "</span></p><p><span>" + bi("3 failures in 10 minutes. New requests go to the other 7 cards (56 slots).", "10 分鐘內失敗 3 次。新請求改派其餘 7 張卡（56 Slots）。") + "</span></p><p><span>" + bi("To: system administrator", "通知對象：系統管理員") + '</span></p><p class="sa-alb"><i><span>' + bi("View log", "查看紀錄") + "</span></i><i><span>" + bi("Resume", "恢復派工") + "</span></i></p></div>" +
       '<p class="sa-p"><span>' + bi("A user cancels: the slot is free in 0.11 s.", "請求中斷：0.11 秒釋放 Slot。") + "</span></p>" + badge(["m"]) +
       '<p class="sa-p"><span>' + bi("Queued too long: the request is told to retry (429).", "排隊逾時：回傳 429，請使用者稍後重試。") + "</span></p>" + badge(["m"]);
 
