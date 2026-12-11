@@ -21,6 +21,7 @@ window.SlotArch = function (A, host, done) {
     "#opArch small.zhs{white-space:normal}",
     "#opArch .sa-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}#opArch .sa-tabs button{cursor:pointer;font:700 17px inherit;padding:10px 22px;border:0;border-radius:999px;background:rgba(255,255,255,.05);color:#cfc7b4}#opArch .sa-tabs button[aria-selected=true]{background:#d8c779;color:#17150f}#opArch .sa-tabs small.zhs{display:inline;color:inherit}",
     "#opArch .sa-lead{font-size:26px;line-height:1.45;margin:0 0 26px;max-width:34em;color:#f3efe5}#opArch .sa-lead small.zhs{font-size:inherit;color:inherit}",
+    "#opArch .sa-by{margin:-14px 0 28px;font-size:19px;line-height:1.9;color:#cfc7b4;max-width:46em}#opArch .sa-by small.zhs{display:inline;font-size:inherit;color:inherit}#opArch .sa-by a{color:inherit;text-decoration:underline;text-underline-offset:3px}#opArch .sa-by a.sa-go{color:#d8c779;font-weight:700;white-space:nowrap}#opArch .sa-by .c-long{color:#8fb4e0;font-weight:700}#opArch .sa-by .c-std{color:#8cc3a2;font-weight:700}",
     "#opArch .sa-part{display:flex;align-items:center;gap:14px;font-size:21px;margin:56px 0 18px}#opArch .sa-part b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%!important;background:rgba(216,199,121,.18);color:#d8c779;flex:none}",
     "#opArch .sa-p{margin:12px 0;font-size:17px;line-height:1.7;color:#e4dfd2}#opArch .sa-note{margin:12px 0;font-size:14px;line-height:1.6;color:#9a9485}",
     "#opArch .sa-flow{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:0;margin:0 0 36px}#opArch .sa-flow li{counter-increment:s;position:relative;margin:0;font-size:16px;line-height:1.6}#opArch .sa-flow li::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;margin-bottom:12px;border-radius:50%!important;background:#d8c779;color:#17150f;font-weight:800;font-size:21px}#opArch .sa-flow li:not(:last-child)::after{content:'\\2192';position:absolute;top:8px;right:-22px;color:#8d8676;font-size:22px}#opArch .sa-flow p{margin:0 0 8px}",
@@ -147,14 +148,25 @@ window.SlotArch = function (A, host, done) {
     var kvKey = '<div class="sa-legend">' + A.flow.key.map(function (k) { return '<span><i style="background:' + k[0] + '"></i><span>' + esc(k[1]) + "</span></span>"; }).join("") + "</div>";
     var kv = function (pane) { var G = A.flow.groups.filter(function (g) { return g.pane === pane; })[0]; return G ? '<h4 class="sa-p">' + tx(G.title) + "</h4>" + para(G.lead, "sa-note") + kvKey + G.steps.map(step).join("") : ""; };
     var F0 = A.farms["0"];
-    var general = lead(["8 requests per card, at most one 64K: " + M.people + " people need " + sN + " servers, " + sP + " at peak.", "每張卡 8 筆、64K 最多 1 筆：" + M.people + " 人一般 " + sN + " 台、巔峰 " + sP + " 台。"]) +
+    /* David 2026-12-11 「使用情境」: say which use cases the server count comes from, with their request length, and link each to Customize */
+    var basis = function () {
+      var by = {}; depts.forEach(function (d) { if (d.kind) (by[d.kind] = by[d.kind] || []).push(d); });
+      var kinds = ["longdoc", "coding", "ops", "writing", "info"].filter(function (k) { return by[k]; });
+      var items = kinds.map(function (k) {
+        var names = by[k].slice().sort(function (a, b) { return b.base - a.base; }).map(function (d) { return '<a href="customize.html#plan-dept-' + slug(d.en) + '"><span>' + tx(short(d)) + "</span></a>"; }).join("<span> · </span>");
+        return '<span><span class="' + (cat[k].rec === "64K" ? "c-long" : "c-std") + '">' + bi(cat[k].en.replace(" (agent)", " agent"), cat[k].zh.replace("（Agent）", " Agent").replace(/（.*）/, "")) + "</span><span>" + bi(" (", "（") + "</span>" + names + "<span>" + bi(") " + cat[k].rec, "）" + cat[k].rec) + "</span></span>";
+      });
+      return '<p class="sa-by"><span>' + bi("Based on " + kinds.length + " use cases: ", "依 " + kinds.length + " 類使用情境：") + "</span>" + items.join("<span>" + bi("; ", "、") + "</span>") +
+        ' <a class="sa-go" href="customize.html#plan-s1"><span>' + bi("→ Use-case table", "→ 使用情境表") + "</span></a></p>";
+    };
+    var general = lead(["8 requests per card, at most one 64K: " + M.people + " people need " + sN + " servers, " + sP + " at peak.", "每張卡 8 筆、64K 最多 1 筆：" + M.people + " 人一般 " + sN + " 台、巔峰 " + sP + " 台。"]) + basis() +
       pictureTitle(["Peak | " + peak + " requests at once", "巔峰時段｜" + peak + " 筆同時請求"]) + legend() + fleet(held, gN) + '<p class="sa-note">' + bi("Dashed cards are added at peak; normally " + Math.round(M.people * rate[0] / 100) + " requests.", "虛線的卡是巔峰才加開；一般時段 " + Math.round(M.people * rate[0] / 100) + " 筆。") + "</p>" + badge([F0.st]) + para(F0.note) +
       more(["Details: why one 64K per card, and how memory is shared", "細節：為什麼每卡 64K 只放 1 筆、記憶體怎麼共用"], para(T[0].note) + kv(0));
 
     /* ---- heavy traffic: routing, one very long request, peak ---- */
     var R = T[5], B = A.borrow, X = T[3], P = T[4];
     var layers = '<div class="sa-layers">' + R.layers.map(function (L) { return '<div><span class="sa-h">' + tx(L.b) + "</span><span>" + tx(L.x) + "</span><br>" + badge(L.st) + '<p class="sa-note">' + tx(L.n) + "</p></div>"; }).join("") + "</div>";
-    var two = deal(alloc(64), NC), s1 = two.map(function (s, c) { return c === 5 ? { name: "G5", kind: "down", foot: ["failed · cooling 30 s", "故障冷卻 30 秒"] } : { name: "G" + c, slots: s }; });
+    var two = deal(alloc(64), NC), s1 = two.map(function (s, c) { return c === 5 ? { name: "G5", kind: "down", foot: ["Example: this card fails. No requests for 30 s; they go to the other cards.", "舉例：這張卡壞了。30 秒內不派給它，請求改送其他卡。"] } : { name: "G" + c, slots: s }; });
     var s2 = deal(alloc(8), 1)[0], s2c = []; for (var c = 0; c < NC; c++) s2c.push({ name: "G" + c, slots: c ? [] : s2 });
     var routing = layers + pictureTitle(["Server 1 is full | new requests go to server 2", "第 1 台滿了｜新請求送第 2 台"]) + '<div class="sa-pair">' + server(["Server 1 · full", "Server 1 · 全滿"], s1) + server(["Server 2", "Server 2"], s2c) + "</div>" +
       "<p class=\"sa-p\">" + badge(["c"]) + " " + bi("G5 fails → its requests move to the other cards of server 1.", "G5 故障 → 它的請求改送第 1 台其他卡。") + "<br>" + badge(["p"]) + " " + bi("Server 1 full → new requests go to server 2.", "第 1 台滿 → 新請求送第 2 台。") + "</p>" +
