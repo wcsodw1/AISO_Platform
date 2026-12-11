@@ -2146,8 +2146,8 @@
         "Inkling 2 Mini・基本測試＋情境 1–5（llama.cpp b12887，比 Gemma 4／Qwen3.6 用的 b11561 新；情境 3 用修正版分流程式）"
        ],
        [
-        "Basic test: 6 at once per card stay at 20+ tok/s (Gemma 4 / Qwen3.6: 8 on a mixed card, 10 on a short-request card); one 64K request 80 tok/s, 31.5 s wait. Scenario 1 (one very long request, alone): 6/6 OK. 128K: wait 216 s, 34.5 tok/s; 256K: 782 s (about 13 min), slowest 20.8 tok/s; 67 GB, no errors (Gemma 4: 57 / 198 s; Qwen3.6: 22 / 53 s; different engine build). Scenario 2 running.",
-        "基本測試：每卡同時 6 筆可維持 20 tok/s 以上（Gemma 4／Qwen3.6：混合卡 8 筆、短請求卡 10 筆）；64K 單筆 80 tok/s、等待 31.5 秒。情境 1（超長單筆、單獨）：6/6 成功。128K 等待 216 秒、34.5 tok/s；256K 782 秒（約 13 分鐘）、最慢 20.8 tok/s；67 GB、無錯誤（Gemma 4：57／198 秒；Qwen3.6：22／53 秒；引擎版本不同）。情境 2 測試中。"
+        "Basic test: 6 at once per card stay at 20+ tok/s (Gemma 4 / Qwen3.6: 8 on a mixed card, 10 on a short-request card); one 64K request 80 tok/s, 31.5 s wait. Scenario 1 (one very long request, alone): 6/6 OK. 128K: wait 216 s, 34.5 tok/s; 256K: 782 s (about 13 min), slowest 20.8 tok/s; 67 GB, no errors (Gemma 4: 57 / 198 s; Qwen3.6: 22 / 53 s; different engine build). Scenario 2, normal (6 people, 15 min): 18/18 OK but only 18 done; median wait 97 s (95% of requests within 312 s), median 5.4 tok/s, slowest 3.6 (Gemma 4: 54 done, 10 s, 20 tok/s; Qwen3.6: 92, 5 s, 36 tok/s). Peak (12 people) running.",
+        "基本測試：每卡同時 6 筆可維持 20 tok/s 以上（Gemma 4／Qwen3.6：混合卡 8 筆、短請求卡 10 筆）；64K 單筆 80 tok/s、等待 31.5 秒。情境 1（超長單筆、單獨）：6/6 成功。128K 等待 216 秒、34.5 tok/s；256K 782 秒（約 13 分鐘）、最慢 20.8 tok/s；67 GB、無錯誤（Gemma 4：57／198 秒；Qwen3.6：22／53 秒；引擎版本不同）。情境 2 一般（6 人、15 分鐘）：18/18 成功但只完成 18 筆；等待中位 97 秒（95% 的請求在 312 秒內）、速度中位 5.4 tok/s、最慢 3.6（Gemma 4：54 筆、10 秒、20 tok/s；Qwen3.6：92 筆、5 秒、36 tok/s）。巔峰（12 人）測試中。"
        ],
        [
         "Running (started 15:47)",
