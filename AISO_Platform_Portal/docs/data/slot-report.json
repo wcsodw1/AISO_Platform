@@ -1150,7 +1150,7 @@
    "mean_en": "One PRO6000 (GPU 2), llama.cpp b11561, Q4_K_M, KV f16, 8 slots, 256K shared pool, R&D gateway in front; Gemma 4 26B first, then Qwen3.6 35B. Updated as each scenario finishes.",
    "mean_zh": "單張 PRO6000（GPU 2），llama.cpp b11561，Q4_K_M、KV f16，8 slot，256K 共用池，前接研發部分流程式；先 Gemma 4 26B，再 Qwen3.6 35B。每完成一個情境即更新。",
    "tone": "",
-   "big": "2/7",
+   "big": "3/7",
    "big_en": "scenarios done",
    "big_zh": "情境完成數",
    "label_en": "Running",
@@ -1210,12 +1210,12 @@
         "Gemma 4・2 持續隨機進出，各 15 分鐘：一般（同時 6 人）／巔峰（12 人）"
        ],
        [
-        "Normal: 54/54 OK. 8K first word 9.1 s (P95 64), median 20.2 tok/s, slowest 8.0; 64K first word 46 s (P95 96), slowest 13.8. Queue at most 1. Targets (20 tok/s, 3 s / 15 s) not met. Peak: running",
-        "一般：54/54 成功。8K 首字 9.1 秒（P95 64）、中位 20.2 tok/s、最慢 8.0；64K 首字 46 秒（P95 96）、最慢 13.8。排隊最多 1。未達 20 tok/s 與首字 3／15 秒目標。巔峰：測試中"
+        "Normal: 54/54 OK; 8K first word 9.1 s (P95 64), median 20.2 tok/s, slowest 8.0; 64K first word 46 s, slowest 13.8. Peak: 62/62 OK; 8K first word 99 s (P95 230), median 17.9, slowest 6.7; 64K first word 134 s; queue up to 9, longest wait 284 s. Targets not met. The more 64K requests run together, the slower the 8K ones (1: 27 tok/s, 2: 22, 3: 14, normal-load median).",
+        "一般：54/54 成功；8K 首字 9.1 秒（P95 64）、中位 20.2 tok/s、最慢 8.0；64K 首字 46 秒、最慢 13.8。巔峰：62/62 成功；8K 首字 99 秒（P95 230）、中位 17.9、最慢 6.7；64K 首字 134 秒；排隊最多 9、最久 284 秒。均未達標。同時跑的 64K 越多，8K 越慢（一般負載中位：1 筆 27、2 筆 22、3 筆 14 tok/s）。"
        ],
        [
-        "Running (normal done)",
-        "測試中（一般已完成）"
+        "Done",
+        "完成"
        ]
       ],
       [
@@ -1228,8 +1228,8 @@
         "—"
        ],
        [
-        "Not started",
-        "未開始"
+        "Running",
+        "測試中"
        ]
       ],
       [
@@ -1633,8 +1633,8 @@
      "超長請求・持續隨機進出（一般約 6、巔峰約 12 人，假設值）・忙碌中插長請求・滿載與中斷・多輪與 40 分鐘"
     ],
     [
-     "2 of 7 scenario steps done; running",
-     "2／7 項完成，測試中"
+     "3 of 7 scenario steps done; running",
+     "3／7 項完成，測試中"
     ],
     [
      "",
