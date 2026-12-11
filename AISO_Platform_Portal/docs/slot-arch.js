@@ -44,7 +44,10 @@ window.SlotArch = function (A, host, done) {
     "#opArch .sa-cv{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#opArch .sa-cv button{cursor:pointer;font:700 15px inherit;padding:7px 14px;border:0;border-radius:999px;background:rgba(255,255,255,.05);color:#cfc7b4}#opArch .sa-cv button[aria-selected=true]{background:rgba(216,199,121,.22);color:#d8c779}",
     "#opArch .sa-kv{display:flex;gap:2px;height:22px;border-radius:6px;overflow:hidden;background:rgba(255,255,255,.06);margin:4px 0}#opArch .sa-kv span{display:block;font:700 12px/22px sans-serif;text-align:center;color:#ece7da;overflow:hidden}#opArch .sa-kvn{margin:14px 0 4px;font-size:14px;color:#9a9485}#opArch .sa-slots{display:flex;gap:5px}#opArch .sa-slots span{flex:1;height:12px;border-radius:4px;background:rgba(255,255,255,.07)}",
     "@media (max-width:760px){#opArch .sa-flow,#opArch .sa-layers,#opArch .sa-pair{grid-template-columns:1fr}#opArch .sa-flow{gap:20px}#opArch .sa-flow li{padding-left:60px;min-height:46px}#opArch .sa-flow li::before{position:absolute;left:0;top:0}#opArch .sa-flow li::after,#opArch .sa-layers>div::after{display:none}#opArch .sa-lead{font-size:21px}}",
-    "@media (max-width:620px){#opArch .sa-srv{padding:12px 10px}#opArch .sa-srv>div:last-child{grid-template-columns:repeat(2,1fr);gap:8px}#opArch .sa-gpu{padding:10px 6px}#opArch .sa-gpu>span.sa-row{gap:2px}#opArch .sa-sh{font-size:18px}#opArch .sa-pic{font-size:19px}}"
+    "@media (max-width:620px){#opArch .sa-srv{padding:12px 10px}#opArch .sa-srv>div:last-child{grid-template-columns:repeat(2,1fr);gap:8px}#opArch .sa-gpu{padding:10px 6px}#opArch .sa-gpu>span.sa-row{gap:2px}#opArch .sa-sh{font-size:18px}#opArch .sa-pic{font-size:19px}}",
+    "#opArch .sa-arch{margin:0 0 44px}#opArch .sa-arch small.zhs{display:inline;font-size:inherit;color:inherit}#opArch .sa-box,#opArch .sa-node{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border:1px solid rgba(255,255,255,.2);padding:18px 14px}#opArch .sa-box.lite{background:rgba(63,95,138,.28);border-color:#4b6f9d}#opArch .sa-bt{font-size:22px;font-weight:800;color:#f3efe5}#opArch .sa-bs{font-size:16px;color:#b9b3a4;line-height:1.6}#opArch .sa-bg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}#opArch .sa-down{text-align:center;font-size:22px;color:#8d8676;margin:8px 0}",
+    "#opArch .sa-fork{position:relative;height:44px}#opArch .sa-fork::before{content:'';position:absolute;left:50%;top:0;height:100%;border-left:2px solid #6f695c}#opArch .sa-fork i{position:absolute;top:50%;bottom:0;left:16.6%;right:16.6%;border:2px solid #6f695c;border-bottom:0}#opArch .sa-nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 14px}#opArch .sa-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;margin:6px 0}#opArch .sa-tiles i,#opArch .sa-legend i.d-ok,#opArch .sa-legend i.d-long,#opArch .sa-legend i.d-next{font-style:normal;background:#2c473b;color:#a8d3bd}#opArch .sa-tiles i{line-height:34px;font-size:15px}#opArch .sa-tiles i.long,#opArch .sa-legend i.d-long{background:#3f5f8a;color:#dbe8fa}#opArch .sa-tiles i.next,#opArch .sa-legend i.d-next{background:#6a5a2c;color:#f0e2ae}",
+    "@media (max-width:760px){#opArch .sa-nodes{grid-template-columns:1fr}#opArch .sa-fork{height:22px}#opArch .sa-fork i{display:none}#opArch .sa-bt{font-size:18px}}"
   ].join("");
   document.head.appendChild(css);
 
@@ -120,22 +123,34 @@ window.SlotArch = function (A, host, done) {
     var nums = '<div class="sa-nums"><div>' + bi("Normal: " + rate[0] + "% ask at once", "一般：" + rate[0] + "% 同時提問") + '<span class="sa-big">' + bi(sN + " servers", sN + " 台") + "</span>" + bi(gN + " cards", gN + " 卡") + "</div><div>" + bi("Peak: " + rate[1] + "%", "巔峰：" + rate[1] + "%") + '<span class="sa-big">' + bi(sP + " servers", sP + " 台") + "</span>" + bi(gP + " cards", gP + " 卡") + "</div></div>" +
       '<p class="sa-note">' + bi(M.people + " people. Server counts are estimates from single-card tests.", M.people + " 人。台數由單卡實測試算，多卡未實測。") + "</p>";
 
-    /* ---- overview: the four steps and one 8-GPU picture ---- */
-    var O = A.offload4, pic = one.map(function (g) { return { name: g.name, slots: g.slots.slice() }; });
-    var mark = function (c, n) { pic[c].foot = O.tags[n]; };
-    var enter = function (c, label) { pic[c].slots = pic[c].slots.slice(0, 7).concat([{ c: "new", t: [label, label] }]); };
+    /* ---- overview: David's own sketch (12/11): users → LiteLLM → scheduler → three servers; then the four steps ---- */
+    var O = A.offload4;
+    var box = function (cls, title, sub, tags) { return '<div class="sa-box ' + cls + '"><span class="sa-bt">' + tx(title) + '</span><span class="sa-bs">' + tx(sub) + "</span>" + (tags ? '<span class="sa-bg">' + tags + "</span>" : "") + "</div>"; };
+    var down = '<p class="sa-down" aria-hidden="true">↓</p>';
+    var tag = function (k, x) { return '<i class="sa-st st-' + k + '">' + tx(x) + "</i>"; };
+    var node = function (n, hot, role) {
+      var tiles = ""; for (var c = 0; c < NC; c++) tiles += '<i class="' + (hot[c] || "") + '">G' + c + "</i>";
+      return '<div class="sa-node"><span class="sa-bt">Server ' + n + '</span><span class="sa-tiles">' + tiles + '</span><span class="sa-bs">' + tx(role) + '</span><span class="sa-bs">' + NC + " × PRO 6000</span></div>";
+    };
+    var sketch = '<div class="sa-arch">' +
+      box("", [M.people + " Users", M.people + " Users"], ["Normal short requests + very long agent requests", "一般短請求＋Agent 超長請求"]) + down +
+      box("lite", ["LiteLLM | one API entrance", "LiteLLM｜統一 API 入口"], ["Model names, API keys, routing to back-end services", "模型辨識、API 管理、後端服務路由"], tag("p", ["Planned: not tested with the scheduler", "規劃：與分流程式串接未測"])) + down +
+      box("", ["AISO Scheduler (Gateway) | decides which card", "AISO Scheduler（Gateway）｜動態資源調配"], ["Looks at: request length, free slot, KV budget", "目前依：Context 長度、可用 Slot、KV 預算"],
+        tag("m", ["One card: measured", "單卡：實測"]) + " " + tag("c", ["Several cards: coded, not tested", "多卡：程式有、未實測"]) + " " + tag("p", ["GPU load, first-reply wait: planned", "GPU 負載、TTFT：規劃"])) +
+      '<div class="sa-fork" aria-hidden="true"><i></i></div><div class="sa-nodes">' +
+      node(1, { 2: "long", 3: "next" }, ["G2 runs one very long request", "G2 超長獨占"]) +
+      node(2, { 0: "next" }, ["Takes the overflow", "接手溢出請求"]) +
+      node(3, {}, ["Added at peak", "巔峰加開"]) + "</div>" +
+      '<div class="sa-legend"><span><i class="d-long"></i><span>' + bi("Very long request", "超長請求") + '</span></span><span><i class="d-next"></i><span>' + bi("Takes new requests", "接手新請求") + '</span></span><span><i class="d-ok"></i><span>' + bi("Running normally", "正常運作") + "</span></span></div>" +
+      '<p class="sa-p">' + bi("Offload means sending a request that has not started yet to another service that can run it. A request already running on G2 is not moved.", "Offload 是把「還沒開始推論」的請求轉給另一個相容的推論服務，不是把已經在 G2 執行中的請求搬走。") + "</p>" +
+      '<p class="sa-note">' + bi("The scheduler decides, not the inference engine: an engine only looks after its own card. Illustration; sending to another server is planned.", "決定送哪張卡的是分流程式，不是推論引擎（引擎只管自己那張卡）。示意圖；跨伺服器分流為規劃。") + "</p></div>";
     var borrowed = function (label) { var s = [{ c: "wide k-long", t: label }]; for (var q = 2; q < 8; q++) s.push({ c: "off", t: null }); return s; };
-    enter(0, "①"); mark(0, 0); mark(1, 1); enter(3, "②"); mark(3, 2);
-    pic[2] = { name: "G2", slots: borrowed(["④ 128K", "④ 128K 超長"]), kind: "borrowed", foot: O.tags[3] };
     var queue = function (label, list) { return '<div class="sa-queue"><p>' + tx(label) + "</p>" + list.map(slot).join("") + "</div>"; };
-    var waiting = [0, 1, 2].map(function () { return { c: "off", t: null }; });
     var deptRows = alloc(peak).filter(function (g) { return g.n; }).sort(function (a, b) { return b.n - a.n; }).map(function (g) {
       return [tx([g.d.en, g.d.zh]), "<b>" + g.n + "</b>", g.d.len, g.d.uses.map(function (u) { return "<span>" + bi(u.en, u.zh) + "</span>"; }).join("<br>")];
     });
     var fixed = T[0].sides[0], fN = cards(fixed, rate[0]), fP = cards(fixed, rate[1]);
-    /* David 2026-12-11 asked whether the engine notices a full card and pushes requests elsewhere: it does not, the gateway does */
-    var who = '<p class="sa-p sa-who"><span class="sa-h">' + bi("Who decides which card? The gateway in front.", "誰決定送哪張卡？前面的分流程式（Gateway）。") + "</span> <span>" + bi("It keeps count of the places and memory left on each card; the inference engine only looks after its own card and never passes a request to another one.", "它記著每張卡還剩幾個位子、多少記憶體；推論引擎只管自己那張卡，不會把請求轉給別張。") + '</span><br><i class="sa-st st-m">' + bi("Counting on one card: measured", "單卡記帳：實測") + '</i> <i class="sa-st st-c">' + bi("Moving between cards: coded, not tested", "多卡換卡：程式有、未實測") + "</i></p>";
-    var overview = lead(O.title) + who + steps(O.steps) + pictureTitle(["Mixed requests | one server, 8 GPUs", "長短混合｜一台 8 卡的分流"]) + legend() + server(["Server 1", "Server 1"], pic) + queue(O.queue, waiting) + nums +
+    var overview = lead(O.title) + sketch + steps(O.steps) + nums +
       more(O.more, '<p class="sa-note">' + tx(A.depts.note) + "</p>" + table(A.depts.head, deptRows) +
         para(["For comparison, a fixed 4 slots per card (not recommended): " + fN + " cards normally, " + fP + " at peak.", "對照：每卡固定 4 slot（不建議），一般 " + fN + " 卡、巔峰 " + fP + " 卡。"]) + para(A.note, "sa-note"));
 
