@@ -111,9 +111,8 @@ window.SlotArch = function (A, host, done) {
     var legend = function () {
       var used = {}; depts.forEach(function (d) { if (d.kind) used[d.kind] = 1; });
       var shown = KIND.filter(function (k) { return used[k]; }), none = KIND.filter(function (k) { return !used[k]; });
-      return '<div class="sa-legend"><span><i class="k-long"></i><span>' + bi("Long request (64K)", "長請求（64K）") + '</span></span><span><i class="k-std"></i><span>' + bi("Normal request (8K or less)", "一般請求（8K 以內）") + "</span></span></div>" +
-        '<p class="sa-note">' + bi("One cell is one request. Point at it to see the department and use case, click to open them in Customize. " + shown.length + " of " + KIND.length + " use cases appear: " + shown.map(function (k) { return cat[k].en; }).join(", ") + (none.length ? " (no department is filed under " + none.map(function (k) { return cat[k].en; }).join(", ") + ")" : "") + ". A card is not reserved for a department.",
-          "一格是 1 筆請求；滑過看部門與使用情境，點了到 Customize。本圖含 " + shown.length + " 種使用情境（共 " + KIND.length + " 種）：" + shown.map(function (k) { return cat[k].zh; }).join("、") + (none.length ? "；沒有部門歸在「" + none.map(function (k) { return cat[k].zh; }).join("、") + "」" : "") + "。示意，卡不固定給部門。") + "</p>";
+      return '<div class="sa-legend"><span><i class="k-long"></i><span>' + bi("Long", "長請求") + '</span></span><span><i class="k-std"></i><span>' + bi("Normal", "一般") + "</span></span></div>" +
+        '<p class="sa-note">' + bi("Point at a cell for the department; click for its use cases.", "滑過看部門，點格子看使用情境。（示意）") + "</p>";
     };
 
     var cards = function (per, pct) { var req = M.people * pct / 100; return Math.max(Math.ceil(req / per.slots), per.longPerCard ? Math.ceil(req * M.longShare / 100 / per.longPerCard) : 0); };
@@ -143,17 +142,16 @@ window.SlotArch = function (A, host, done) {
         '<div class="sa-nodes" style="grid-template-columns:repeat(' + ns + ',1fr)">' + nodes + "</div>" + steps(O.steps.slice(from, to), start) + "</section>";
     };
     var sketch = '<div class="sa-arch">' +
-      box("", [M.people + " Users", M.people + " Users"], ["Normal short requests + very long agent requests", "一般短請求＋Agent 超長請求"]) + down +
-      box("lite", ["LiteLLM | one API entrance", "LiteLLM｜統一 API 入口"], ["Model names, API keys, routing to back-end services", "模型辨識、API 管理、後端服務路由"], tag("p", ["Planned: not tested with the scheduler", "規劃：與分流程式串接未測"])) + down +
-      box("", ["AISO Scheduler (Gateway) | decides which card", "AISO Scheduler（Gateway）｜動態資源調配"], ["Looks at: request length, free slot, KV budget", "目前依：Context 長度、可用 Slot、KV 預算"],
-        tag("m", ["One card: measured", "單卡：實測"]) + " " + tag("c", ["Several cards: coded, not tested", "多卡：程式有、未實測"]) + " " + tag("p", ["GPU load, first-reply wait: planned", "GPU 負載、TTFT：規劃"])) +
+      box("", [M.people + " Users", M.people + " Users"], ["Short + very long requests", "短請求＋超長請求"]) + down +
+      box("lite", ["LiteLLM | one API entrance", "LiteLLM｜統一 API 入口"], ["Models, keys, routing", "模型、金鑰、路由"], tag("p", ["Planned", "規劃"])) + down +
+      box("", ["AISO Scheduler", "AISO Scheduler｜分流"], ["Length · slot · KV", "長度 · Slot · KV"],
+        tag("m", ["One card measured", "單卡實測"]) + " " + tag("c", ["Multi-card untested", "多卡未測"]) + " " + tag("p", ["GPU load, TTFT planned", "GPU 負載、TTFT 規劃"])) +
       '<div class="sa-fork one" aria-hidden="true"></div>' +
       '<div class="sa-legend"><span><i class="d-long"></i><span>' + bi("Very long request", "超長請求") + '</span></span><span><i class="d-next"></i><span>' + bi("Takes new requests", "接手新請求") + '</span></span><span><i class="d-ok"></i><span>' + bi("Running normally", "正常運作") + '</span></span><span><i class="d-idle"></i><span>' + bi("Spare", "備用") + "</span></span></div>" +
       /* David 2026-12-11 「基本上總覽就是描述兩個情境 一般跟大流量」: one block each, with its servers and its steps */
       sit(1, ["Normal use", "一般"], rate[0], gN, [{}, {}], 0, 2, 0) +
       sit(2, ["Heavy traffic", "大流量"], rate[1], gP, [{ 2: "long", 3: "next" }, { 0: "next" }, {}], 2, 4, 2) +
-      '<p class="sa-p">' + bi("Offload means sending a request that has not started yet to another service that can run it. A request already running on G2 is not moved.", "Offload 是把「還沒開始推論」的請求轉給另一個相容的推論服務，不是把已經在 G2 執行中的請求搬走。") + "</p>" +
-      '<p class="sa-note">' + bi("The scheduler decides, not the inference engine: an engine only looks after its own card. Server counts are estimates from single-card tests; sending to another server is planned.", "決定送哪張卡的是分流程式，不是推論引擎（引擎只管自己那張卡）。台數由單卡實測試算；跨伺服器分流為規劃。") + "</p></div>";
+      '<p class="sa-p">' + bi("Only requests not yet started are moved.", "只轉送還沒開始的請求。") + "</p></div>";
     var borrowed = function (label) { var s = [{ c: "wide k-long", t: label }]; for (var q = 2; q < 8; q++) s.push({ c: "off", t: null }); return s; };
     var queue = function (label, list) { return '<div class="sa-queue"><p>' + tx(label) + "</p>" + list.map(slot).join("") + "</div>"; };
     var deptRows = alloc(peak).filter(function (g) { return g.n; }).sort(function (a, b) { return b.n - a.n; }).map(function (g) {
@@ -161,7 +159,7 @@ window.SlotArch = function (A, host, done) {
     });
     var fixed = T[0].sides[0], fN = cards(fixed, rate[0]), fP = cards(fixed, rate[1]);
     var overview = lead(["Two situations: normal use and heavy traffic", "兩個情境：一般與大流量"]) + sketch +
-      more(O.more, '<p class="sa-note">' + tx(A.depts.note) + "</p>" + table(A.depts.head, deptRows) +
+      more(O.more, para(["Offload sends a request that has not started to another service; one already running is not moved. The scheduler decides, not the inference engine. Server counts are estimates from single-card tests; sending to another server is planned.", "Offload 是把還沒開始推論的請求轉給另一個推論服務，不搬走執行中的。決定送哪張卡的是分流程式，不是推論引擎。台數由單卡實測試算；跨伺服器分流為規劃。"]) + '<p class="sa-note">' + tx(A.depts.note) + "</p>" + table(A.depts.head, deptRows) +
         para(["For comparison, a fixed 4 slots per card (not recommended): " + fN + " cards normally, " + fP + " at peak.", "對照：每卡固定 4 slot（不建議），一般 " + fN + " 卡、巔峰 " + fP + " 卡。"]) + para(A.note, "sa-note"));
 
     /* ---- general mix ---- */
@@ -180,24 +178,22 @@ window.SlotArch = function (A, host, done) {
     var basis = function () {
       var by = {}; depts.forEach(function (d) { if (d.kind) (by[d.kind] = by[d.kind] || []).push(d); });
       var kinds = ["longdoc", "coding", "ops", "writing", "info"].filter(function (k) { return by[k]; });
-      var items = kinds.map(function (k) {
-        var names = by[k].slice().sort(function (a, b) { return b.base - a.base; }).map(function (d) { return '<a href="customize.html#plan-dept-' + slug(d.en) + '"><span>' + tx(short(d)) + "</span></a>"; }).join("<span> · </span>");
-        return '<span><span class="' + (cat[k].rec === "64K" ? "c-long" : "c-std") + '">' + bi(cat[k].en.replace(" (agent)", " agent"), cat[k].zh.replace("（Agent）", " Agent").replace(/（.*）/, "")) + "</span><span>" + bi(" (", "（") + "</span>" + names + "<span>" + bi(") " + cat[k].rec, "）" + cat[k].rec) + "</span></span>";
-      });
-      return '<p class="sa-by"><span>' + bi("Based on " + kinds.length + " use cases: ", "依 " + kinds.length + " 類使用情境：") + "</span>" + items.join("<span>" + bi("; ", "、") + "</span>") +
-        ' <a class="sa-go" href="customize.html#plan-s1"><span>' + bi("→ Use-case table", "→ 使用情境表") + "</span></a></p>";
+      var word = { longdoc: ["Long documents", "長文件"], coding: ["Coding", "寫程式"], ops: ["Operations", "業務營運"], writing: ["Writing", "寫作"], info: ["Lookup", "查詢"] };
+      var items = kinds.map(function (k) { return '<a class="' + (cat[k].rec === "64K" ? "c-long" : "c-std") + '" href="customize.html#plan-dept-' + slug(by[k][0].en) + '"><span>' + tx(word[k]) + "</span></a>"; });
+      return '<p class="sa-by"><span>' + bi("Use cases: ", "使用情境：") + "</span>" + items.join("<span> · </span>") +
+        ' <a class="sa-go" href="customize.html#plan-s1"><span>' + bi("→ Table", "→ 使用情境表") + "</span></a></p>";
     };
-    var general = lead(["8 requests per card, at most one 64K: " + M.people + " people need " + sN + " servers, " + sP + " at peak.", "每張卡 8 筆、64K 最多 1 筆：" + M.people + " 人一般 " + sN + " 台、巔峰 " + sP + " 台。"]) + basis() +
-      pictureTitle(["Peak | " + peak + " requests at once", "巔峰時段｜" + peak + " 筆同時請求"]) + legend() + fleet(held, gN) + '<p class="sa-note">' + bi("Dashed cards are added at peak; normally " + Math.round(M.people * rate[0] / 100) + " requests.", "虛線的卡是巔峰才加開；一般時段 " + Math.round(M.people * rate[0] / 100) + " 筆。") + "</p>" + badge([F0.st]) + para(F0.note) +
-      more(["Details: why one 64K per card, and how memory is shared", "細節：為什麼每卡 64K 只放 1 筆、記憶體怎麼共用"], para(T[0].note) + kv(0));
+    var general = lead([M.people + " people: " + sN + " servers, " + sP + " at peak.", M.people + " 人：一般 " + sN + " 台、巔峰 " + sP + " 台。"]) + basis() +
+      pictureTitle(["Peak | " + peak + " requests at once", "巔峰時段｜" + peak + " 筆同時請求"]) + legend() + fleet(held, gN) + '<p class="sa-note">' + bi("Dashed = added at peak", "虛線＝巔峰才開") + "</p>" + badge([F0.st]) + para(["Qwen3.8 needs separate cards for long requests.", "Qwen3.8 要長短分卡。"]) +
+      more(["Details", "細節"], para(F0.note) + para(T[0].note) + kv(0));
 
     /* ---- heavy traffic: routing, one very long request, peak ---- */
     var R = T[5], B = A.borrow, X = T[3], P = T[4];
     var layers = '<div class="sa-layers">' + R.layers.map(function (L) { return '<div><span class="sa-h">' + tx(L.b) + "</span><span>" + tx(L.x) + "</span><br>" + badge(L.st) + '<p class="sa-note">' + tx(L.n) + "</p></div>"; }).join("") + "</div>";
-    var two = deal(alloc(64), NC), s1 = two.map(function (s, c) { return c === 5 ? { name: "G5", kind: "down", foot: ["Example: this card fails. No requests for 30 s; they go to the other cards.", "舉例：這張卡壞了。30 秒內不派給它，請求改送其他卡。"] } : { name: "G" + c, slots: s }; });
+    var two = deal(alloc(64), NC), s1 = two.map(function (s, c) { return c === 5 ? { name: "G5", kind: "down", foot: ["Example: card fails → others take over", "舉例：壞卡 → 改送他卡"] } : { name: "G" + c, slots: s }; });
     var s2 = deal(alloc(8), 1)[0], s2c = []; for (var c = 0; c < NC; c++) s2c.push({ name: "G" + c, slots: c ? [] : s2 });
     var routing = pictureTitle(["Server 1 is full | new requests go to server 2", "第 1 台滿了｜新請求送第 2 台"]) + '<div class="sa-pair">' + server(["Server 1 · full", "Server 1 · 全滿"], s1) + server(["Server 2", "Server 2"], s2c) + "</div>" +
-      "<p class=\"sa-p\">" + badge(["c"]) + " " + bi("G5 fails → its requests move to the other cards of server 1.", "G5 故障 → 它的請求改送第 1 台其他卡。") + "<br>" + badge(["p"]) + " " + bi("Server 1 full → new requests go to server 2.", "第 1 台滿 → 新請求送第 2 台。") + "</p>" +
+      "<p class=\"sa-p\">" + badge(["c"]) + " " + bi("Card fails → next card", "卡壞 → 換卡") + "<br>" + badge(["p"]) + " " + bi("Server full → next server", "台滿 → 換台") + "</p>" +
       more(["Who does what, and all " + R.table.length + " situations", "分工與全部 " + R.table.length + " 種情況"], layers + table([["Situation", "情境"], ["What happens", "處理"], ["Status", "狀態"]], R.table.map(function (r) { return ['<span class="sa-h">' + tx(r.s) + "</span>", tx(r.h), badge(r.st)]; })) + para(R.note, "sa-note"));
     var away = one.map(function (g) { return { name: g.name, slots: g.slots }; });
     away[2] = { name: "G2", slots: borrowed(["Long 128K", "超長 128K"]), kind: "borrowed", foot: ["borrowed", "借用中"] };
@@ -210,16 +206,16 @@ window.SlotArch = function (A, host, done) {
     };
     var solo = function (c, t) { var s = [{ c: "wide " + c, t: t }]; for (var q = 2; q < 8; q++) s.push({ c: "off", t: null }); return { slots: s, kind: "borrowed", foot: ["reserved", "常備"] }; };
     var kept = one.concat([solo("k-long", ["128K", "128K"]), solo("k-long", ["256K", "256K"])]).map(function (g, i) { g = { name: g.name || "G" + (i % NC), slots: g.slots, kind: g.kind, foot: g.foot }; return g; });
-    var long = steps(B.list.map(function (t) { return { t: t }; })) + pictureTitle(["A very long document | one card is borrowed", "突然超長｜借 1 張卡"]) + server(["Server 1", "Server 1"], away) + badge(["c"]) + para(A.farms.borrow.note) +
-      more(["Details: cost and gain, single-card results, dedicated cards", "細節：代價與好處、單卡實測、常備專用卡"],
-        B.lines.concat(B.notes).map(function (x) { return para(x); }).join("") + table(A.long.head, A.long.rows.map(function (r) { return r.map(tx); })) + para(A.long.foot, "sa-note") +
+    var long = steps(B.listShort.map(function (t) { return { t: t }; })) + pictureTitle(["A very long document | one card is borrowed", "突然超長｜借 1 張卡"]) + server(["Server 1", "Server 1"], away) + badge(["c"]) +
+      more(["Details", "細節"],
+        B.list.concat([A.farms.borrow.note], B.lines, B.notes).map(function (x) { return para(x); }).join("") + table(A.long.head, A.long.rows.map(function (r) { return r.map(tx); })) + para(A.long.foot, "sa-note") +
         '<h4 class="sa-p">' + tx(V.title) + '</h4><div class="sa-cv">' + V.views.map(function (v, i) { return '<button type="button" data-cvb="' + i + '" aria-selected="' + !i + '">' + tx(v.tab) + "</button>"; }).join("") + "</div>" + V.views.map(view).join("") +
         '<h4 class="sa-p">' + tx(B.other) + "</h4>" + server(["Server 1", "Server 1"], kept.slice(0, NC)) + server(["Dedicated cards", "專用卡"], kept.slice(NC).map(function (g, i) { g.name = "G" + i; return g; })) + badge(["p"]) + para(A.farms.alt.note) + kv(3));
     var full = deal(alloc(gP * 8), gP), line = [];
     alloc(9).filter(function (g) { return g.n; }).sort(function (a, b) { return b.n - a.n; }).forEach(function (g) { for (var i = 0; i < g.n; i++) line.push({ d: g.d }); });
-    var peakPart = pictureTitle(["Over the limit | " + gP * 8 + " running, 9 waiting", "超過上限｜" + gP * 8 + " 筆處理中、9 筆排隊"]) + legend() + fleet(full, gN) + queue(["Waiting in the Gateway (9, the most seen on one card)", "Gateway 排隊（9 筆，單卡實測最多）"], line) + badge(["m"]) + para(A.farms["4"].note) + P.points.map(function (x) { return para(x); }).join("") +
-      more(["Details: memory and slots while queueing", "細節：排隊時記憶體與 slot 怎麼變"], kv(4));
-    var heavy = lead(["More traffic or a very long request: move to another card, queue when all are full, borrow one card for very long documents.", "請求變多或突然變長：先換卡，全滿就排隊，超長文件借一張卡。"]) +
+    var peakPart = pictureTitle(["Over the limit | " + gP * 8 + " running, 9 waiting", "超過上限｜" + gP * 8 + " 筆處理中、9 筆排隊"]) + legend() + fleet(full, gN) + queue(["Waiting in the Gateway (9, the most seen on one card)", "Gateway 排隊（9 筆，單卡實測最多）"], line) + badge(["m"]) + para(["Over the limit: add cards.", "超過就加卡。"]) +
+      more(["Details", "細節"], para(A.farms["4"].note) + P.points.map(function (x) { return para(x); }).join("") + kv(4));
+    var heavy = lead(["Next card → queue → borrow a card", "先換卡 → 全滿排隊 → 超長借卡"]) +
       part(1, ["How requests are routed", "如何分流"]) + routing + part(2, X.tab) + long + part(3, ["Peak use", "巔峰使用"]) + peakPart;
 
     var tabs = [[["Overview", "總覽"], overview], [["General (mixed)", "一般（混合）"], general], [["Heavy traffic", "大流量"], heavy]];

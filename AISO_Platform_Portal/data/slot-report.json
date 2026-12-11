@@ -1018,6 +1018,24 @@
      "Status: 128K and 256K each measured to fit on one card; the borrow, empty and return program is written but not yet tested on several cards.",
      "狀態：單卡上 128K、256K 都已實測放得下；「借卡、清空、歸還」的程式已寫好，還沒在多張卡上實測。"
     ]
+   ],
+   "listShort": [
+    [
+     "All 8 cards work",
+     "平常 8 張一起做"
+    ],
+    [
+     "Pick 1 card, stop new work",
+     "挑 1 張停收"
+    ],
+    [
+     "Empty it, run only the document",
+     "清空後只做超長"
+    ],
+    [
+     "Done: back to work",
+     "做完歸隊"
+    ]
    ]
   },
   "status": {
@@ -1249,8 +1267,8 @@
    "steps": [
     {
      "t": [
-      "The card has a free place and enough memory → it starts right away.",
-      "卡上有空位、記憶體也夠 → 直接處理。"
+      "Free place → starts",
+      "有空位 → 直接做"
      ],
      "st": [
       "m"
@@ -1258,8 +1276,8 @@
     },
     {
      "t": [
-      "This card is full → it goes to the next card.",
-      "這張卡滿了 → 換下一張卡。"
+      "Card full → next card",
+      "卡滿 → 換下一張"
      ],
      "st": [
       "c"
@@ -1267,8 +1285,8 @@
     },
     {
      "t": [
-      "Every card is full → it waits in line and starts when a place frees up.",
-      "全部卡都滿 → 排隊，有空位依序放行。"
+      "All full → queue",
+      "全滿 → 排隊"
      ],
      "st": [
       "m"
@@ -1276,8 +1294,8 @@
     },
     {
      "t": [
-      "A very long document (128K / 256K) → one card is borrowed: it stops taking new requests, finishes what it has, runs the document alone, then goes back. (main plan)",
-      "超長文件（128K／256K）→ 借一張卡：停收新請求、等手上的做完、單獨處理、做完歸還。（主方案）"
+      "Very long → borrow a card",
+      "超長文件 → 借一張卡"
      ],
      "st": [
       "c"
@@ -1311,8 +1329,8 @@
     "③ 全部卡都滿：請求在 Gateway 排隊"
    ],
    "more": [
-    "Details: departments, fixed-4-slot comparison, how it is estimated",
-    "細節：部門示意、固定 4 slot 對照、估算方式"
+    "Details",
+    "細節"
    ]
   }
  },
@@ -2134,16 +2152,16 @@
       "一般（混合）"
      ],
      "say": [
-      "Keep one long request per card: normal requests stay fast.",
-      "每張卡只放 1 筆長請求，一般請求才快。"
+      "One long request per card keeps it fast.",
+      "每張卡只放 1 筆長請求，才會快。"
      ],
      "unit": [
       "tok/s",
       "tok/s"
      ],
      "cap": [
-      "Speed of normal (8K) requests, by long requests on the same card (6 users)",
-      "同一張卡放幾筆長請求，一般（8K）請求的速度（6 人）"
+      "Speed of normal requests (6 users)",
+      "一般請求速度（6 人）"
      ],
      "bars": [
       {
@@ -2185,30 +2203,30 @@
       "大流量"
      ],
      "say": [
-      "Twice the users: all finish, but the first reply takes 99 s instead of 9 s.",
-      "人數加倍：全部做得完，但開始回答前要等 99 秒（原本 9 秒）。"
+      "Twice the users: wait goes from 9 s to 99 s.",
+      "人數加倍：等待從 9 秒變 99 秒。"
      ],
      "unit": [
       "s",
       "秒"
      ],
      "cap": [
-      "Wait before the reply starts, 8K requests",
-      "開始回答前的等待（8K 請求）"
+      "Wait before the reply starts",
+      "開始回答前的等待"
      ],
      "bars": [
       {
        "label": [
-        "6 users · 54/54 done",
-        "6 人・54/54 成功"
+        "6 users",
+        "6 人"
        ],
        "v": 9,
        "tone": "good"
       },
       {
        "label": [
-        "12 users · 62/62 done",
-        "12 人・62/62 成功"
+        "12 users",
+        "12 人"
        ],
        "v": 99,
        "tone": "bad"
@@ -2221,30 +2239,30 @@
       "大流量・超長文件"
      ],
      "say": [
-      "Never squeeze a very long document into a busy card: borrow one and empty it first.",
-      "超長文件不能硬塞進忙碌的卡：要先借一張、清空再做。"
+      "Give a very long document its own card.",
+      "超長文件要借空卡做，別硬塞。"
      ],
      "unit": [
       "s",
       "秒"
      ],
      "cap": [
-      "Wait before the reply starts, 128K document",
-      "開始回答前的等待（128K 文件）"
+      "Wait for a 128K document",
+      "128K 文件的等待"
      ],
      "bars": [
       {
        "label": [
-        "On an empty card",
-        "空卡單獨做"
+        "Empty card",
+        "空卡"
        ],
        "v": 57,
        "tone": "good"
       },
       {
        "label": [
-        "Squeezed into a busy card",
-        "插進忙碌的卡"
+        "Busy card",
+        "忙碌的卡"
        ],
        "v": 432,
        "tone": "bad"
