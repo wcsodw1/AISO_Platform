@@ -59,12 +59,12 @@
     {
      "label": "128K",
      "cards": 1,
-     "color": "#c79be0"
+     "color": "#5f4d78"
     },
     {
      "label": "256K",
      "cards": 2,
-     "color": "#79b8d8"
+     "color": "#3d5c7d"
     }
    ]
   },
@@ -174,19 +174,19 @@
    ],
    "key": [
     [
-     "#d8c779",
+     "#8a7a45",
      "64K (68K)"
     ],
     [
-     "#5fd0c4",
+     "#4a7a72",
      "4K / 8K"
     ],
     [
-     "#c79be0",
+     "#5f4d78",
      "128K (132K)"
     ],
     [
-     "#79b8d8",
+     "#3d5c7d",
      "256K"
     ]
    ],
@@ -211,35 +211,35 @@
        "use": [
         [
          68,
-         "#d8c779"
+         "#8a7a45"
         ],
         [
          9,
-         "#5fd0c4"
+         "#4a7a72"
         ],
         [
          9,
-         "#5fd0c4"
+         "#4a7a72"
         ],
         [
          9,
-         "#5fd0c4"
+         "#4a7a72"
         ],
         [
          9,
-         "#5fd0c4"
+         "#4a7a72"
         ],
         [
          9,
-         "#5fd0c4"
+         "#4a7a72"
         ],
         [
          9,
-         "#5fd0c4"
+         "#4a7a72"
         ],
         [
          5,
-         "#5fd0c4"
+         "#4a7a72"
         ]
        ]
       }
@@ -269,35 +269,35 @@
        "use": [
         [
          68,
-         "#d8c779"
+         "#8a7a45"
         ],
         [
          9,
-         "#5fd0c4"
+         "#4a7a72"
         ],
         [
          9,
-         "#5fd0c4"
+         "#4a7a72"
         ],
         [
          9,
-         "#5fd0c4"
+         "#4a7a72"
         ],
         [
          9,
-         "#5fd0c4"
+         "#4a7a72"
         ],
         [
          9,
-         "#5fd0c4"
+         "#4a7a72"
         ],
         [
          9,
-         "#5fd0c4"
+         "#4a7a72"
         ],
         [
          5,
-         "#5fd0c4"
+         "#4a7a72"
         ]
        ]
       },
@@ -311,7 +311,7 @@
        "use": [
         [
          132,
-         "#c79be0"
+         "#5f4d78"
         ]
        ]
       }
@@ -341,7 +341,7 @@
        "use": [
         [
          256,
-         "#79b8d8"
+         "#3d5c7d"
         ]
        ]
       }
@@ -371,19 +371,19 @@
        "use": [
         [
          68,
-         "#d8c779"
+         "#8a7a45"
         ],
         [
          68,
-         "#d8c779"
+         "#8a7a45"
         ],
         [
          9,
-         "#5fd0c4"
+         "#4a7a72"
         ],
         [
          9,
-         "#5fd0c4"
+         "#4a7a72"
         ]
        ]
       }
@@ -413,7 +413,7 @@
        "use": [
         [
          132,
-         "#c79be0"
+         "#5f4d78"
         ]
        ]
       }
@@ -443,19 +443,19 @@
        "use": [
         [
          68,
-         "#d8c779"
+         "#8a7a45"
         ],
         [
          9,
-         "#5fd0c4"
+         "#4a7a72"
         ],
         [
          9,
-         "#5fd0c4"
+         "#4a7a72"
         ],
         [
          9,
-         "#5fd0c4"
+         "#4a7a72"
         ]
        ]
       }
@@ -652,12 +652,12 @@
        {
         "label": "128K",
         "cards": 1,
-        "color": "#c79be0"
+        "color": "#5f4d78"
        },
        {
         "label": "256K",
         "cards": 1,
-        "color": "#79b8d8"
+        "color": "#3d5c7d"
        }
       ]
      }
@@ -1138,59 +1138,25 @@
     "Coded, not tested",
     "程式有，未實測"
    ],
-   "states": [
-    {
-     "t": [
-      "Normal · 64 slots",
-      "正常運作 · 64 slot"
-     ],
-     "long": -1,
-     "x": [
-      "8 cards, up to 8 requests each.",
-      "8 張卡，每卡最多 8 筆。"
-     ]
-    },
-    {
-     "t": [
-      "128K in · 56 + 1",
-      "超長獨占 · 56＋1"
-     ],
-     "long": 2,
-     "x": [
-      "The 128K request runs alone on GPU 2; the other 7 cards keep taking requests.",
-      "128K 只在 GPU 2 單獨執行；其他 7 張照常收件。"
-     ]
-    },
-    {
-     "t": [
-      "Done · back to 64",
-      "完成 · 恢復 64"
-     ],
-     "long": -1,
-     "x": [
-      "GPU 2's limit goes back to 8.",
-      "GPU 2 收件上限調回 8。"
-     ]
-    }
-   ],
+   "states": [],
    "steps": [],
    "key": [
     [
-     "#5fb3a1",
+     "#3f6b60",
      [
       "Normal request",
       "一般請求"
      ]
     ],
     [
-     "#4a7fc4",
+     "#3d5c7d",
      [
       "Very long request",
       "超長請求"
      ]
     ],
     [
-     "#7d818a",
+     "#4b4e55",
      [
       "Paused",
       "暫停分配"
@@ -1427,6 +1393,73 @@
      "巔峰筆數"
     ]
    ]
+  },
+  "farms": {
+   "ov": {},
+   "0": {
+    "title": [
+     "Each card: 8 requests, at most one 64K",
+     "每張卡 8 筆、64K 最多 1 筆"
+    ],
+    "st": "m",
+    "note": [
+     "One card measured (12/10), KV reserved 127K / 160K; server count is an estimate. Qwen3.6 is the same; Qwen3.8 splits into cards (short 5 slots, 64K 2 slots).",
+     "單卡實測（12/10），KV 預扣 127K／160K；台數為試算。Qwen3.6 相同；Qwen3.8 改分卡（短請求卡 5 slot、64K 卡 2 slot）。"
+    ]
+   },
+   "1": {
+    "title": [
+     "Each card: 10 short requests",
+     "每張卡 10 筆短請求"
+    ],
+    "st": "m",
+    "note": [
+     "One card measured (12/10): 10 slots, 131,072 pool, KV reserved 86K / 128K; slowest 29 tok/s. Departments that send 64K are left out.",
+     "單卡實測（12/10）：10 slot、池 131,072，KV 預扣 86K／128K，最慢 29 tok/s。送 64K 的部門不列。"
+    ]
+   },
+   "2": {
+    "title": [
+     "Each card: 2 long documents (64K)",
+     "每張卡 2 筆長文件（64K）"
+    ],
+    "st": "m",
+    "note": [
+     "One card measured (12/10), KV reserved 136K / 160K. Only departments with a use that reaches 64K (R&D, Manufacturing / Quality, IT; Legal is under one request).",
+     "單卡實測（12/10），KV 預扣 136K／160K。只列有使用情境上限達 64K 的部門（研發、製造／品保、IT；法務不足 1 筆）。"
+    ]
+   },
+   "borrow": {
+    "st": "c",
+    "note": [
+     "G2 is borrowed: one 128K (or 256K) request, the other slots paused. Coded, not run on the host.",
+     "G2 借出：只放 1 筆 128K（或 256K），其餘 slot 暫停。程式已寫，未上主機。"
+    ]
+   },
+   "alt": {
+    "st": "p",
+    "note": [
+     "The general mix plus one card kept for 128K and one for 256K. Single cards measured; routing to them not run.",
+     "一般混合之外，常備 128K、256K 各 1 張。單卡已實測；分流到專用卡未上主機。"
+    ]
+   },
+   "4": {
+    "title": [
+     "Every card full: the rest wait in the Gateway",
+     "全部卡都滿：其餘在 Gateway 排隊"
+    ],
+    "st": "m",
+    "note": [
+     "Queueing measured on one card; several cards not tested.",
+     "排隊已實測（單卡）；多卡未測。"
+    ]
+   },
+   "5": {
+    "title": [
+     "Two machines: where a request goes",
+     "兩台機器：請求往哪裡走"
+    ]
+   }
   }
  },
  "statuses": {
