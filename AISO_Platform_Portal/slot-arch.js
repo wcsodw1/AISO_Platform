@@ -46,7 +46,7 @@ window.SlotArch = function (A, host, done) {
     "@media (max-width:760px){#opArch .sa-flow,#opArch .sa-layers,#opArch .sa-pair{grid-template-columns:1fr}#opArch .sa-flow{gap:20px}#opArch .sa-flow li{padding-left:60px;min-height:46px}#opArch .sa-flow li::before{position:absolute;left:0;top:0}#opArch .sa-flow li::after,#opArch .sa-layers>div::after{display:none}#opArch .sa-lead{font-size:21px}}",
     "@media (max-width:620px){#opArch .sa-srv{padding:12px 10px}#opArch .sa-srv>div:last-child{grid-template-columns:repeat(2,1fr);gap:8px}#opArch .sa-gpu{padding:10px 6px}#opArch .sa-gpu>span.sa-row{gap:2px}#opArch .sa-sh{font-size:18px}#opArch .sa-pic{font-size:19px}}",
     "#opArch .sa-arch{margin:0 0 44px}#opArch .sa-arch small.zhs{display:inline;font-size:inherit;color:inherit}#opArch .sa-box,#opArch .sa-node{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border:1px solid rgba(255,255,255,.2);padding:18px 14px}#opArch .sa-box.lite{background:rgba(63,95,138,.28);border-color:#4b6f9d}#opArch .sa-bt{font-size:22px;font-weight:800;color:#f3efe5}#opArch .sa-bs{font-size:16px;color:#b9b3a4;line-height:1.6}#opArch .sa-bg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}#opArch .sa-down{text-align:center;font-size:22px;color:#8d8676;margin:8px 0}",
-    "#opArch .sa-fork.one{height:22px}#opArch .sa-sit{margin:26px 0 0;border-top:2px solid rgba(216,199,121,.35);padding-top:18px}#opArch .sa-sithead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:0 0 14px}#opArch .sa-count{font-size:30px;font-weight:800;color:#d8c779}#opArch .sa-sithead button{margin-left:auto;cursor:pointer;font:700 15px inherit;background:none;border:0;color:#d8c779;text-decoration:underline;text-underline-offset:3px}#opArch .sa-flow.two{grid-template-columns:1fr 1fr;margin:18px 0 8px}#opArch .sa-tiles i.idle,#opArch .sa-legend i.d-idle{background:rgba(255,255,255,.05);color:#6f6b62}#opArch .sa-fork{position:relative;height:44px}#opArch .sa-fork::before{content:'';position:absolute;left:50%;top:0;height:100%;border-left:2px solid #6f695c}#opArch .sa-fork i{position:absolute;top:50%;bottom:0;left:16.6%;right:16.6%;border:2px solid #6f695c;border-bottom:0}#opArch .sa-nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 14px}#opArch .sa-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;margin:6px 0}#opArch .sa-tiles i,#opArch .sa-legend i.d-ok,#opArch .sa-legend i.d-long,#opArch .sa-legend i.d-next{font-style:normal;background:#2c473b;color:#a8d3bd}#opArch .sa-tiles i{line-height:34px;font-size:15px}#opArch .sa-tiles i.long,#opArch .sa-legend i.d-long{background:#3f5f8a;color:#dbe8fa}#opArch .sa-tiles i.next,#opArch .sa-legend i.d-next{background:#6a5a2c;color:#f0e2ae}",
+    "#opArch .sa-tiles i{position:relative;cursor:pointer}#opArch .sa-tiles i:hover,#opArch .sa-tiles i:focus{outline:2px solid #d8c779}#opArch .sa-pop{display:none;position:absolute;top:100%;right:0;z-index:30;width:210px;padding:10px 12px;background:#14130f;border:1px solid #d8c779;color:#e9e4d6;text-align:left;line-height:1.5;font-size:13px}#opArch .sa-tiles i:nth-child(4n+1) .sa-pop,#opArch .sa-tiles i:nth-child(4n+2) .sa-pop{left:0;right:auto}#opArch .sa-tiles i:hover .sa-pop,#opArch .sa-tiles i:focus .sa-pop,#opArch .sa-tiles i.open .sa-pop{display:block}#opArch .sa-pop>span{display:block}#opArch .sa-pop .sa-pt{font-weight:700;margin-bottom:6px}#opArch .sa-pop .sa-pc{display:flex;gap:3px;margin-bottom:6px}#opArch .sa-pop b{flex:1;height:18px;background:rgba(255,255,255,.1)}#opArch .sa-pop b.k-long{background:#3f5f8a}#opArch .sa-pop b.k-std{background:#3d6b53}#opArch .sa-fork.one{height:22px}#opArch .sa-sit{margin:26px 0 0;border-top:2px solid rgba(216,199,121,.35);padding-top:18px}#opArch .sa-sithead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:0 0 14px}#opArch .sa-count{font-size:30px;font-weight:800;color:#d8c779}#opArch .sa-sithead button{margin-left:auto;cursor:pointer;font:700 15px inherit;background:none;border:0;color:#d8c779;text-decoration:underline;text-underline-offset:3px}#opArch .sa-flow.two{grid-template-columns:1fr 1fr;margin:18px 0 8px}#opArch .sa-tiles i.idle,#opArch .sa-legend i.d-idle{background:rgba(255,255,255,.05);color:#6f6b62}#opArch .sa-fork{position:relative;height:44px}#opArch .sa-fork::before{content:'';position:absolute;left:50%;top:0;height:100%;border-left:2px solid #6f695c}#opArch .sa-fork i{position:absolute;top:50%;bottom:0;left:16.6%;right:16.6%;border:2px solid #6f695c;border-bottom:0}#opArch .sa-nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 14px}#opArch .sa-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;margin:6px 0}#opArch .sa-tiles i,#opArch .sa-legend i.d-ok,#opArch .sa-legend i.d-long,#opArch .sa-legend i.d-next{font-style:normal;background:#2c473b;color:#a8d3bd}#opArch .sa-tiles i{line-height:34px;font-size:15px}#opArch .sa-tiles i.long,#opArch .sa-legend i.d-long{background:#3f5f8a;color:#dbe8fa}#opArch .sa-tiles i.next,#opArch .sa-legend i.d-next{background:#6a5a2c;color:#f0e2ae}",
     "@media (max-width:760px){#opArch .sa-nodes{grid-template-columns:1fr!important}#opArch .sa-flow.two{grid-template-columns:1fr}#opArch .sa-fork{height:22px}#opArch .sa-fork i{display:none}#opArch .sa-bt{font-size:18px}}"
   ].join("");
   document.head.appendChild(css);
@@ -127,16 +127,28 @@ window.SlotArch = function (A, host, done) {
     var box = function (cls, title, sub, tags) { return '<div class="sa-box ' + cls + '"><span class="sa-bt">' + tx(title) + '</span><span class="sa-bs">' + tx(sub) + "</span>" + (tags ? '<span class="sa-bg">' + tags + "</span>" : "") + "</div>"; };
     var down = '<p class="sa-down" aria-hidden="true">↓</p>';
     var tag = function (k, x) { return '<i class="sa-st st-' + k + '">' + tx(x) + "</i>"; };
-    var node = function (n, used, hot, role) {
-      var tiles = ""; for (var c = 0; c < NC; c++) tiles += '<i class="' + (c < used ? hot[c] || "" : "idle") + '">G' + c + "</i>";
+    var pop = function (n, c, cls, list) {
+      var long = cls === "long", cells = "", count = {}, order = [], rows = "";
+      if (long) { cells = '<b class="k-long wide"></b>'; rows = "<span>" + bi("1 very long document (128K)", "超長文件 1 筆（128K）") + "</span>"; }
+      else {
+        for (var q = 0; q < 8; q++) cells += '<b class="' + (list[q] ? (list[q].d.len === "64K" ? "k-long" : "k-std") : "") + '"></b>';
+        list.forEach(function (x) { var k = x.d.en; if (!count[k]) { count[k] = { d: x.d, n: 0 }; order.push(k); } count[k].n++; });
+        order.forEach(function (k) { var o = count[k], len = o.d.len === "64K" ? "64K" : "8K"; rows += "<span>" + bi(o.d.en + " " + len + " × " + o.n, o.d.zh + " " + len + " × " + o.n) + "</span>"; });
+        if (!order.length) rows = "<span>" + bi("Spare: nothing assigned", "備用：未分配") + "</span>";
+      }
+      var total = long ? "1 Slot" : list.length + " / 8 Slots";
+      return '<span class="sa-pop"><span class="sa-pt">Server ' + n + " · G" + c + " · " + total + '</span><span class="sa-pc">' + cells + "</span>" + rows + "</span>";
+    };
+    var node = function (n, used, hot, role, held) {
+      var tiles = ""; for (var c = 0; c < NC; c++) { var cls = c < used ? hot[c] || "" : "idle"; tiles += '<i class="' + cls + '" tabindex="0"><span>G' + c + "</span>" + pop(n, c, cls, c < used ? held[(n - 1) * NC + c] || [] : []) + "</i>"; }
       return '<div class="sa-node"><span class="sa-bt">Server ' + n + '</span><span class="sa-tiles">' + tiles + '</span><span class="sa-bs">' + tx(role) + '</span><span class="sa-bs">' + NC + " × PRO 6000</span></div>";
     };
-    var sit = function (tab, name, pct, cardsUsed, hot, from, to, start) {
+    var sit = function (tab, name, pct, cardsUsed, hot, from, to, start, held) {
       var ns = Math.ceil(cardsUsed / NC), req = Math.round(M.people * pct / 100), nodes = "";
       for (var v = 0; v < ns; v++) {
         var used = Math.min(NC, cardsUsed - v * NC);
         var role = used === NC ? (hot[v] && hot[v][2] === "long" ? ["G2 runs one very long request", "G2 超長獨占"] : ["All 8 cards working", "8 張卡都在處理"]) : [used + " cards working, " + (NC - used) + " spare", used + " 張卡處理、" + (NC - used) + " 張備用"];
-        nodes += node(v + 1, used, hot[v] || {}, role);
+        nodes += node(v + 1, used, hot[v] || {}, role, held);
       }
       return '<section class="sa-sit"><div class="sa-sithead"><span class="sa-bt">' + tx(name) + '</span><span class="sa-bs">' + bi(req + " requests at once (" + pct + "%)", req + " 筆同時請求（" + pct + "%）") + '</span><span class="sa-count">' + bi(ns + " servers · " + cardsUsed + " cards", ns + " 台 · " + cardsUsed + " 卡") + '</span><button type="button" data-goto="' + tab + '">' + bi("Details →", "看細節 →") + "</button></div>" +
         '<div class="sa-nodes" style="grid-template-columns:repeat(' + ns + ',1fr)">' + nodes + "</div>" + steps(O.steps.slice(from, to), start) + "</section>";
@@ -147,10 +159,10 @@ window.SlotArch = function (A, host, done) {
       box("", ["AISO Scheduler", "AISO Scheduler｜分流"], ["Length · slot · KV", "長度 · Slot · KV"],
         tag("m", ["One card measured", "單卡實測"]) + " " + tag("c", ["Multi-card untested", "多卡未測"]) + " " + tag("p", ["GPU load, TTFT planned", "GPU 負載、TTFT 規劃"])) +
       '<div class="sa-fork one" aria-hidden="true"></div>' +
-      '<div class="sa-legend"><span><i class="d-long"></i><span>' + bi("Very long request", "超長請求") + '</span></span><span><i class="d-next"></i><span>' + bi("Takes new requests", "接手新請求") + '</span></span><span><i class="d-ok"></i><span>' + bi("Running normally", "正常運作") + '</span></span><span><i class="d-idle"></i><span>' + bi("Spare", "備用") + "</span></span></div>" +
+      '<div class="sa-legend"><span><i class="d-long"></i><span>' + bi("Very long request", "超長請求") + '</span></span><span><i class="d-next"></i><span>' + bi("Takes new requests", "接手新請求") + '</span></span><span><i class="d-ok"></i><span>' + bi("Running normally", "正常運作") + '</span></span><span><i class="d-idle"></i><span>' + bi("Spare", "備用") + '</span></span></div><p class="sa-note">' + bi("Point at a card to see its slots.", "滑過卡片看 slot 分配。（示意）") + "</p>" +
       /* David 2026-12-11 「基本上總覽就是描述兩個情境 一般跟大流量」: one block each, with its servers and its steps */
-      sit(1, ["Normal use", "一般"], rate[0], gN, [{}, {}], 0, 2, 0) +
-      sit(2, ["Heavy traffic", "大流量"], rate[1], gP, [{ 2: "long", 3: "next" }, { 0: "next" }, {}], 2, 4, 2) +
+      sit(1, ["Normal use", "一般"], rate[0], gN, [{}, {}], 0, 2, 0, deal(alloc(Math.round(M.people * rate[0] / 100)), gN)) +
+      sit(2, ["Heavy traffic", "大流量"], rate[1], gP, [{ 2: "long", 3: "next" }, { 0: "next" }, {}], 2, 4, 2, held) +
       '<p class="sa-p">' + bi("Only requests not yet started are moved.", "只轉送還沒開始的請求。") + "</p></div>";
     var borrowed = function (label) { var s = [{ c: "wide k-long", t: label }]; for (var q = 2; q < 8; q++) s.push({ c: "off", t: null }); return s; };
     var queue = function (label, list) { return '<div class="sa-queue"><p>' + tx(label) + "</p>" + list.map(slot).join("") + "</div>"; };
@@ -230,6 +242,8 @@ window.SlotArch = function (A, host, done) {
     };
     pick("data-sa", "data-pane"); pick("data-cvb", "data-cv");
     all("[data-goto]").forEach(function (b) { b.onclick = function () { var t = host.querySelector('[data-sa="' + b.getAttribute("data-goto") + '"]'); t.click(); t.scrollIntoView({ block: "start" }); }; });
+    /* tap or click keeps a card open (touch screens have no hover) */
+    all(".sa-tiles i").forEach(function (t) { t.onclick = function () { var on = !t.classList.contains("open"); all(".sa-tiles i.open").forEach(function (x) { x.classList.remove("open"); }); t.classList.toggle("open", on); }; });
     /* hovering a square lights up the same department in that picture */
     var light = function (e, on) { var a = e.target.closest("a[data-d]"); if (a) all('[data-pane]:not([hidden]) a[data-d="' + a.getAttribute("data-d") + '"]').forEach(function (x) { x.classList.toggle("hi", on); }); };
     host.addEventListener("mouseover", function (e) { light(e, true); });
