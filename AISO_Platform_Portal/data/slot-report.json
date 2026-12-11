@@ -1206,16 +1206,16 @@
       ],
       [
        [
-        "Gemma 4 · 2 random arrivals (about 6 normal, 12 peak)",
-        "Gemma 4・2 持續隨機進出（一般約 6、巔峰約 12 人）"
+        "Gemma 4 · 2 random arrivals, 15 min each: normal (6 at once) / peak (12)",
+        "Gemma 4・2 持續隨機進出，各 15 分鐘：一般（同時 6 人）／巔峰（12 人）"
        ],
        [
-        "—",
-        "—"
+        "Normal: 54/54 OK. 8K first word 9.1 s (P95 64), median 20.2 tok/s, slowest 8.0; 64K first word 46 s (P95 96), slowest 13.8. Queue at most 1. Targets (20 tok/s, 3 s / 15 s) not met. Peak: running",
+        "一般：54/54 成功。8K 首字 9.1 秒（P95 64）、中位 20.2 tok/s、最慢 8.0；64K 首字 46 秒（P95 96）、最慢 13.8。排隊最多 1。未達 20 tok/s 與首字 3／15 秒目標。巔峰：測試中"
        ],
        [
-        "Running",
-        "測試中"
+        "Running (normal done)",
+        "測試中（一般已完成）"
        ]
       ],
       [
