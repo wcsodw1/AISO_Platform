@@ -604,7 +604,8 @@
    "llama": 80,
    "maya": 91,
    "magnitude": 90,
-   "basalt": 89
+   "basalt": 89,
+   "tensorfold": 88
   },
   "gemma26": {
    "llama": 90,
