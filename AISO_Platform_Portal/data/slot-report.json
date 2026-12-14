@@ -2285,8 +2285,8 @@
     }
    ],
    "story_note": [
-    "Single-card tests, 12/11, Gemma 4 26B. Speed and wait targets are not met yet under either load; borrowing a card is coded, not tested. Also: a 40-minute multi-turn run finished 902/902. 256K squeezed into a busy card: 6 of 68 short requests were turned away after 10 min in the queue, so borrow a card. Qwen3.6 done; Inkling 2 Mini done (newer engine build, far slower). Qwen3.6, long request into a busy card: 8 of 148 failed at once (engine memory full while the gateway's count was below the limit); cause being checked.",
-    "12/11 單卡實測，Gemma 4 26B。兩種負載都還沒達到速度與等待目標；借卡切換程式有、未實測。另：多輪對話連跑 40 分鐘 902/902 成功。256K 硬塞進忙碌的卡：68 筆短請求有 6 筆排隊 10 分鐘被拒，所以要借卡。Qwen3.6 已完成；Inkling 2 Mini 已完成（引擎版本較新，速度遠慢於另兩個模型）。Qwen3.6 忙碌中插入長請求：148 筆有 8 筆同時失敗（引擎記憶體已滿，分流帳面卻未超過），原因查證中。"
+    "Single-card tests, 12/11, Gemma 4 26B. Speed and wait targets are not met yet under either load; borrowing a card is coded, not tested. Also: a 40-minute multi-turn run finished 902/902. 256K squeezed into a busy card: 6 of 68 short requests were turned away after 10 min in the queue, so borrow a card. Qwen3.6 done; Inkling 2 Mini done (newer engine build); model comparison in the full data. Qwen3.6, long request into a busy card: 8 of 148 failed at once (engine memory full while the gateway's count was below the limit); cause: finished requests still held memory; fix coded, not tested yet.",
+    "12/11 單卡實測，Gemma 4 26B。兩種負載都還沒達到速度與等待目標；借卡切換程式有、未實測。另：多輪對話連跑 40 分鐘 902/902 成功。256K 硬塞進忙碌的卡：68 筆短請求有 6 筆排隊 10 分鐘被拒，所以要借卡。Qwen3.6 已完成；Inkling 2 Mini 已完成（引擎版本較新）；模型比較見完整數據。Qwen3.6 忙碌中插入長請求：148 筆有 8 筆同時失敗（引擎記憶體已滿，分流帳面卻未超過），原因：做完的請求仍佔記憶體；修正程式有、未實測。"
    ]
   }
  ],
