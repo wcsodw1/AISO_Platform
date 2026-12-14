@@ -1397,8 +1397,8 @@
       "速度大幅提升，答案通順"
      ],
      [
-      "Score correctness on the official test cases (test set download awaiting approval).",
-      "以官方測試案例評正確率（測試集下載待核准）。"
+      "Correctness scoring on the official test cases is running.",
+      "正確率評分進行中（官方測試案例）。"
      ]
     ]
    ],
@@ -1461,8 +1461,8 @@
    [
     "Future work",
     "後續工作",
-    "Score correctness on the official test cases (test set download awaiting approval).",
-    "以官方測試案例評正確率（測試集下載待核准）。"
+    "Correctness scoring on the official test cases is running.",
+    "正確率評分進行中（官方測試案例）。"
    ]
   ],
   "cases": {

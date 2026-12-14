@@ -95,8 +95,8 @@
    "有條件導入。"
   ],
   "next": [
-   "Score correctness on the official test cases (test set download awaiting approval).",
-   "以官方測試案例評正確率（測試集下載待核准）。"
+   "Correctness scoring on the official test cases is running.",
+   "正確率評分進行中（官方測試案例）。"
   ],
   "rows": []
  },
