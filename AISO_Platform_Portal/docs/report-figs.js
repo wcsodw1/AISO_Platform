@@ -21,6 +21,7 @@
   fetch("data/report-figs.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (all) {
     var list = all[key] || [];
     var draw = function () {
+      if (document.querySelector("#rsExample .p3-fig")) return;   /* the template moved them to the top block */
       var at = document.querySelectorAll(target);
       var put = function (t, html) { if (!t || (t.nextElementSibling && t.nextElementSibling.classList.contains("p3-fig"))) return; t.insertAdjacentHTML("afterend", html); };
       /* one anchor for several charts: draw them all there */

@@ -86,24 +86,6 @@
         (s.n === 1 ? '<button type="button" class="rs-tg">Data<small class="zhs">數據</small></button><div class="rs-data" hidden>' + mx + "</div>" : '<div id="dy' + (s.n === 2 ? "Route" : "Heavy") + '"></div>') + "</section>";
       $("lrTab" + s.n + "n").innerHTML = bi(t[0], t[1]);
     });
-    /* conclusion (RD, 2026-12-11): recommended setup / benefit / to confirm before use, at the end of Part 3 */
-    var C = P.concl;
-    if (C) {
-      /* David 2026-12-14: one word and one sentence each, no repeated numbers; test conditions show on hover / tap */
-      $("opConcl").innerHTML = '<div class="dy-c">' + C.items.map(function (r) {
-        return '<div class="dy-i" tabindex="0"><b class="dy-k">' + bi(r[0], r[1]) + "</b><p>" + bi(r[2], r[3]) + '</p><ul class="dy-pop">' + r[4].map(function (x) { return "<li>" + bi(x[0], x[1]) + "</li>"; }).join("") + "</ul></div>";
-      }).join("") + "</div>";
-    }
-    var fig = function (cls, num, en, zh, sub) { return '<div class="dy-f ' + cls + '"><b>' + num + "</b><span>" + bi(en, zh) + "</span>" + (sub ? "<em>" + sub + "</em>" : "") + "</div>"; };
-    /* David 2026-12-14 「這邊是不是也有重疊的」「導入價值要結合整個架構solution」: the benefit appears once, right under the architecture (measured example, plus the cost) */
-    get("data/research-examples.json").then(function (D) {
-      var x = D && D.dynamo; if (!x) return;
-      var side = function (v, hot) { return '<div class="dy-side' + (hot ? " hot" : "") + '"><span>' + bi(v[0][0], v[0][1]) + "</span>" + v[1].map(function (t, i) { return (i ? "<em>" : "<b>") + (t[1] ? bi(t[0], t[1]) : esc(t[0])) + (i ? "</em>" : "</b>"); }).join("") + "</div>"; };
-      /* David 2026-12-14 「哪個數據是效益重點可以用大小或顏色區分」: the first figure is the key one (large, orange-gold), the next is smaller; the before / after values are detail */
-      var chip = function (c, i) { return '<div class="dy-chip ' + (i ? "sub" : "key") + '"><b>' + esc(c.v) + "</b><span>" + bi(c.en, c.zh) + "</span></div>"; };
-      $("opValue").innerHTML = '<div class="dy-ab"><div class="dy-chips">' + x.chips.map(chip).join("") + '</div><div class="dy-cmp">' + side(x.a) + '<i aria-hidden="true">→</i>' + side(x.b, true) + "</div></div>" + '<p class="dy-story"><span>' + bi(x.story[0], x.story[1]) + "</span></p>";
-      wrapEn();
-    }).catch(function () {});
     $("opLinks").innerHTML = reportFoot(P.notes, P.links);
     Array.prototype.forEach.call(document.querySelectorAll(".rs-tg"), function (b) { b.onclick = function () { var d = b.nextElementSibling; d.hidden = !d.hidden; }; });
     wrapEn();
