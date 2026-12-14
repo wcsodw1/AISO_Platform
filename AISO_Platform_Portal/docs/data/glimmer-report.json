@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-14",
  "headline": {
-  "en": "Muse Glimmer 30B: slower than Gemma 4 26B of similar size; do not adopt yet",
-  "zh": "Muse Glimmer 30B：速度低於同規模 Gemma 4 26B，暫不導入",
+  "en": "Muse Glimmer 30B: quality and speed side by side; do not adopt yet",
+  "zh": "Muse Glimmer 30B：品質與速度並列呈現，暫不導入",
   "items": [
    [
     "Ability is level with Gemma 4 26B but it is 23% to 53% slower, so there is no reason to switch.",
@@ -81,8 +81,8 @@
  ],
  "verdict": {
   "a": [
-   "Muse Glimmer 30B: slower than Gemma 4 26B of similar size; do not adopt yet",
-   "Muse Glimmer 30B：速度低於同規模 Gemma 4 26B，暫不導入"
+   "Muse Glimmer 30B: quality and speed side by side; do not adopt yet",
+   "Muse Glimmer 30B：品質與速度並列呈現，暫不導入"
   ],
   "b": [
    "Gemma 4 26B, Inkling 2 Mini and Muse Glimmer 30B, llama.cpp, one PRO 6000; 1 and 5 requests; 4K / 8K / 16K input.",

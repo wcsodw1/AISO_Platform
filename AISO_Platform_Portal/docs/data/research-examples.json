@@ -2497,8 +2497,8 @@
  },
  "glimmer": {
   "title": [
-   "Muse Glimmer 30B: slower than Gemma 4 26B of similar size; do not adopt yet",
-   "Muse Glimmer 30B：速度低於同規模 Gemma 4 26B，暫不導入"
+   "Muse Glimmer 30B: quality and speed side by side; do not adopt yet",
+   "Muse Glimmer 30B：品質與速度並列呈現，暫不導入"
   ],
   "chips": [
    {
@@ -2689,6 +2689,10 @@
   "list_con": [
    "Do not adopt yet",
    "暫不導入"
+  ],
+  "list_gain": [
+   "89 of 100 correct (Gemma 4 26B 90)",
+   "答對 89／100（Gemma 4 26B 90）"
   ]
  }
 }
