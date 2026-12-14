@@ -605,7 +605,8 @@
    "maya": 91,
    "magnitude": 90,
    "basalt": 89,
-   "tensorfold": 88
+   "tensorfold": 88,
+   "vllm": 87
   },
   "gemma26": {
    "llama": 90,
@@ -617,11 +618,37 @@
   }
  },
  "score_note": {
-  "inkling": {
-   "vllm": [
-    "Re-run pending: settings",
-    "待重測（設定問題）"
-   ]
-  }
+  "inkling": {}
+ },
+ "vllm_inkling_answers": {
+  "date": "2026-12-15",
+  "max_tokens": 2048,
+  "scored": {
+   "set": "reasoning_effort=none",
+   "stop": 93,
+   "length": 7,
+   "blank": 7,
+   "correct": 87,
+   "of": 100,
+   "humaneval": "42/50",
+   "mbpp": "25/30",
+   "bugfix": "12/12",
+   "longdoc": "8/8"
+  },
+  "not_scored": [
+   {
+    "set": "reasoning parser on, thinking left on",
+    "stop": 85,
+    "length": 15,
+    "blank": 15,
+    "note": "15 of 100 were still thinking at the length limit (HumanEval 12, MBPP 3)"
+   },
+   {
+    "set": "first run, thinking text mixed into the answer",
+    "stop": 81,
+    "length": 19,
+    "blank": 0
+   }
+  ]
  }
 }
