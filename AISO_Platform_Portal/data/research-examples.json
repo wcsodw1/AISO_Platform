@@ -1,0 +1,692 @@
+{
+ "dynamo": {
+  "story": [
+   "16 people ask about the same long document (about 16K tokens) on two cards.",
+   "16 人同時問同一份長文件（約 1.6 萬 token），用兩張卡。"
+  ],
+  "a": [
+   [
+    "Take turns",
+    "輪流分派"
+   ],
+   [
+    [
+     "206 tok/s",
+     ""
+    ],
+    [
+     "first word 1.69 s",
+     "首字 1.69 秒"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "Look at memory",
+    "看快取分派"
+   ],
+   [
+    [
+     "273 tok/s",
+     ""
+    ],
+    [
+     "first word 1.47 s",
+     "首字 1.47 秒"
+    ]
+   ]
+  ],
+  "chips": [
+   {
+    "v": "+33%",
+    "en": "total output",
+    "zh": "總輸出",
+    "good": true
+   },
+   {
+    "v": "−13%",
+    "en": "first-word wait",
+    "zh": "首字等待",
+    "good": true
+   }
+  ],
+  "note": [
+   "Gemma 4 26B on vLLM, two RTX PRO 6000, 3 runs, 12/14.",
+   "兩張卡、3 次中位數。"
+  ]
+ },
+ "lmcache": {
+  "story": [
+   "10 people send the same long text again (about 5,000 tokens).",
+   "10 人同時重送同一份長文（約 5 千 token）。"
+  ],
+  "a": [
+   [
+    "No cache",
+    "沒有快取"
+   ],
+   [
+    [
+     "first word 220 ms",
+     "首字 220 毫秒"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "LMCache (CPU memory)",
+    "LMCache（用主記憶體）"
+   ],
+   [
+    [
+     "first word 156 ms",
+     "首字 156 毫秒"
+    ]
+   ]
+  ],
+  "chips": [
+   {
+    "v": "−29%",
+    "en": "first-word wait",
+    "zh": "首字等待",
+    "good": true
+   },
+   {
+    "v": "+64%",
+    "en": "words per second, GPT-OSS-20B",
+    "zh": "每秒輸出（GPT-OSS-20B）",
+    "good": true
+   }
+  ],
+  "note": [
+   "First figure: Qwen3-0.6B, 10/28. +64%: GPT-OSS-20B average of 8 cases, 10/29; runtimes differ.",
+   "兩組數字來自不同模型；+64% 兩邊執行環境不同。"
+  ]
+ },
+ "optimize": {
+  "story": [
+   "One person pastes a short report (4K tokens) and asks for a 1,000-token answer.",
+   "一個人貼一份短報告（4 千 token），要一份 1 千 token 的回答。"
+  ],
+  "a": [
+   [
+    "Before",
+    "原本"
+   ],
+   [
+    [
+     "132 tok/s",
+     ""
+    ],
+    [
+     "written in about 7.5 s",
+     "約 7.5 秒寫完"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "Best setting",
+    "最佳設定"
+   ],
+   [
+    [
+     "222 tok/s",
+     ""
+    ],
+    [
+     "written in about 4.5 s",
+     "約 4.5 秒寫完"
+    ]
+   ]
+  ],
+  "chips": [
+   {
+    "v": "+68%",
+    "en": "output speed",
+    "zh": "輸出速度",
+    "good": true
+   },
+   {
+    "v": "91→90",
+    "en": "answers right of 100",
+    "zh": "100 題答對",
+    "good": false
+   }
+  ],
+  "note": [
+   "Gemma 4 26B, one RTX PRO 6000. Seconds are 1,000 divided by the speed.",
+   "秒數＝1,000 ÷ 速度（換算，不含首字等待）。"
+  ]
+ },
+ "sglang": {
+  "story": [
+   "8 people ask about documents that start the same way.",
+   "8 人同時問開頭相同的文件。"
+  ],
+  "a": [
+   [
+    "Reuse off",
+    "不重用"
+   ],
+   [
+    [
+     "first word 714 ms",
+     "首字 714 毫秒"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "Reuse on",
+    "開啟重用"
+   ],
+   [
+    [
+     "first word 224 ms",
+     "首字 224 毫秒"
+    ]
+   ]
+  ],
+  "chips": [
+   {
+    "v": "−69%",
+    "en": "first-word wait",
+    "zh": "首字等待",
+    "good": true
+   },
+   {
+    "v": "+11%",
+    "en": "slower than vLLM with reuse (224 vs 202 ms)",
+    "zh": "比 vLLM 重用慢",
+    "good": false
+   }
+  ],
+  "note": [
+   "SGLang, Gemma 4 26B BF16, one card, 12/06.",
+   "結論：重用有效，但不需要換引擎。"
+  ]
+ },
+ "eagle4": {
+  "story": [
+   "Per 100 words the card writes today.",
+   "以原本每秒 100 字來看。"
+  ],
+  "a": [
+   [
+    "No draft",
+    "不用草稿"
+   ],
+   [
+    [
+     "1 person: 100",
+     "1 人：100"
+    ],
+    [
+     "32 people: 100",
+     "32 人：100"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "With EAGLE-4 draft",
+    "用 EAGLE-4 草稿"
+   ],
+   [
+    [
+     "1 person: 310",
+     "1 人：310"
+    ],
+    [
+     "32 people: 57",
+     "32 人：57"
+    ]
+   ]
+  ],
+  "chips": [
+   {
+    "v": "3.1×",
+    "en": "one person",
+    "zh": "單人",
+    "good": true
+   },
+   {
+    "v": "−43%",
+    "en": "32 people at once",
+    "zh": "32 人同時",
+    "good": false
+   }
+  ],
+  "note": [
+   "Converted from the measured ratios; one card. Use it for few users.",
+   "由實測比例換算；適合人少的情境。"
+  ]
+ },
+ "gufo": {
+  "story": [
+   "Someone uploads a 16K-token document and waits for the first word.",
+   "上傳一份 1.6 萬 token 的文件，等第一個字。"
+  ],
+  "a": [
+   [
+    "llama.cpp",
+    ""
+   ],
+   [
+    [
+     "21.3 s",
+     "21.3 秒"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "gufo",
+    ""
+   ],
+   [
+    [
+     "7.5 s",
+     "7.5 秒"
+    ]
+   ]
+  ],
+  "chips": [
+   {
+    "v": "−65%",
+    "en": "first-word wait",
+    "zh": "首字等待",
+    "good": true
+   },
+   {
+    "v": "93→91",
+    "en": "answers right of 100",
+    "zh": "100 題答對",
+    "good": false
+   }
+  ],
+  "note": [
+   "Same model file, one person.",
+   "相同模型檔、單人。"
+  ]
+ },
+ "maya": {
+  "story": [
+   "One person asks about a real 4K-token document.",
+   "一個人問一份 4 千 token 的真實文件。"
+  ],
+  "a": [
+   [
+    "llama.cpp",
+    ""
+   ],
+   [
+    [
+     "70.7 tok/s",
+     ""
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "Project Maya",
+    ""
+   ],
+   [
+    [
+     "90.8 tok/s",
+     ""
+    ]
+   ]
+  ],
+  "chips": [
+   {
+    "v": "+28%",
+    "en": "output speed",
+    "zh": "輸出速度",
+    "good": true
+   },
+   {
+    "v": "88→93",
+    "en": "answers right of 100",
+    "zh": "100 題答對",
+    "good": true
+   },
+   {
+    "v": "+1.8 GiB",
+    "en": "video memory",
+    "zh": "顯存",
+    "good": false
+   }
+  ],
+  "note": [
+   "Same model file, one card.",
+   "相同模型檔。"
+  ]
+ },
+ "tensorfold": {
+  "story": [
+   "4 people send 4K-token requests at the same time.",
+   "4 人同時送出 4 千 token 的請求。"
+  ],
+  "a": [
+   [
+    "llama.cpp",
+    ""
+   ],
+   [
+    [
+     "235 tok/s",
+     ""
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "TensorFold",
+    ""
+   ],
+   [
+    [
+     "447 tok/s",
+     ""
+    ]
+   ]
+  ],
+  "chips": [
+   {
+    "v": "+90%",
+    "en": "total output",
+    "zh": "總輸出",
+    "good": true
+   },
+   {
+    "v": "91→88",
+    "en": "answers right of 100",
+    "zh": "100 題答對",
+    "good": false
+   }
+  ],
+  "note": [
+   "Random-word prompt, 12/06; model file formats differ.",
+   "隨機詞提示；兩者模型檔格式不同。"
+  ]
+ },
+ "slot": {
+  "story": [
+   "One person asks a second question in the same conversation.",
+   "同一段對話裡問第二個問題。"
+  ],
+  "a": [
+   [
+    "First question",
+    "第 1 問"
+   ],
+   [
+    [
+     "wait 1.0 s",
+     "等待 1.0 秒"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "Follow-up",
+    "追問"
+   ],
+   [
+    [
+     "wait 0.4 s",
+     "等待 0.4 秒"
+    ],
+    [
+     "96% reused",
+     "96% 直接重用"
+    ]
+   ]
+  ],
+  "chips": [
+   {
+    "v": "−60%",
+    "en": "first-word wait",
+    "zh": "首字等待",
+    "good": true
+   }
+  ],
+  "note": [
+   "Gemma 4 26B, one card, 12/11. When many people queue behind a very long document, waits grow to minutes.",
+   "超長文件插入時，其他人要等數分鐘。"
+  ]
+ },
+ "basalt": {
+  "story": [
+   "One person asks a short question.",
+   "一個人問短問題。"
+  ],
+  "a": [
+   [
+    "llama.cpp",
+    ""
+   ],
+   [
+    [
+     "181 tok/s",
+     ""
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "Basalt",
+    ""
+   ],
+   [
+    [
+     "389 tok/s",
+     ""
+    ]
+   ]
+  ],
+  "chips": [
+   {
+    "v": "2.1×",
+    "en": "output speed (settings not matched)",
+    "zh": "輸出速度（條件未對齊）",
+    "good": true
+   }
+  ],
+  "note": [
+   "Basic test only; a matched test is running next.",
+   "僅基本測試，條件一致的測試排在後面。"
+  ]
+ },
+ "colibri": {
+  "story": [
+   "Long input, up to 4 people, model fully on the card.",
+   "長輸入、最多 4 人、模型放在卡上。"
+  ],
+  "a": [
+   [
+    "llama.cpp",
+    ""
+   ],
+   [
+    [
+     "100",
+     "100"
+    ],
+    [
+     "per 100 words today",
+     "原本每秒 100 字"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "Colibri",
+    ""
+   ],
+   [
+    [
+     "126–138",
+     ""
+    ]
+   ]
+  ],
+  "chips": [
+   {
+    "v": "+26–38%",
+    "en": "output speed",
+    "zh": "輸出速度",
+    "good": true
+   }
+  ],
+  "note": [
+   "Converted from measured ratios; 22.1 GB model on a 102.6 GB card.",
+   "由實測比例換算。"
+  ]
+ },
+ "rocm": {
+  "story": [
+   "One person, 4K-token input on the AMD machine.",
+   "AMD 機器上，一個人、4 千 token 輸入。"
+  ],
+  "a": [
+   [
+    "Vulkan (in use)",
+    "Vulkan（現用）"
+   ],
+   [
+    [
+     "40.4 tok/s",
+     ""
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "ROCm",
+    ""
+   ],
+   [
+    [
+     "34.5 tok/s",
+     ""
+    ]
+   ]
+  ],
+  "chips": [
+   {
+    "v": "−15%",
+    "en": "output speed if we switch",
+    "zh": "換用的話速度",
+    "good": false
+   }
+  ],
+  "note": [
+   "Same machine and files, 3 runs. Benefit: stay on Vulkan.",
+   "效益：維持 Vulkan，避免變慢。"
+  ]
+ },
+ "litellm": {
+  "story": [
+   "8 people are using it and one of the two machines is switched off.",
+   "8 人使用中，兩台機器關掉一台。"
+  ],
+  "a": [
+   [
+    "One machine",
+    "只有一台"
+   ],
+   [
+    [
+     "service stops",
+     "服務中斷"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "LiteLLM, two machines",
+    "LiteLLM 兩台"
+   ],
+   [
+    [
+     "845 requests, 4 failed",
+     "845 個請求只失敗 4 個"
+    ]
+   ]
+  ],
+  "chips": [
+   {
+    "v": "99.5%",
+    "en": "requests answered",
+    "zh": "請求完成",
+    "good": true
+   },
+   {
+    "v": "+8%",
+    "en": "slower with 8 people (2.06→2.23 s)",
+    "zh": "8 人時整筆變慢",
+    "good": false
+   }
+  ],
+  "note": [
+   "Real hardware 12/14. The single-machine case is what happens by design, not a measured run.",
+   "「只有一台」是推論，不是實測。"
+  ]
+ },
+ "rayserve": {
+  "story": [
+   "32 people send 4K-token requests to one card at once.",
+   "32 人同時對一張卡送 4 千 token 的請求。"
+  ],
+  "a": [
+   [
+    "One at a time",
+    "一次一人"
+   ],
+   [
+    [
+     "118 tok/s",
+     ""
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "32 together",
+    "32 人一起"
+   ],
+   [
+    [
+     "694 tok/s",
+     ""
+    ],
+    [
+     "first word 2.8 s",
+     "首字 2.8 秒"
+    ]
+   ]
+  ],
+  "chips": [
+   {
+    "v": "+488%",
+    "en": "total output",
+    "zh": "總輸出",
+    "good": true
+   },
+   {
+    "v": "160/160",
+    "en": "requests succeeded",
+    "zh": "請求成功",
+    "good": true
+   }
+  ],
+  "note": [
+   "Ray Serve 2.60 with vLLM, Gemma 4 26B, one card, 12/14.",
+   "一張卡、5 次。"
+  ]
+ }
+}
