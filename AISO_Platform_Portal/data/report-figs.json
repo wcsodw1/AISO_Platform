@@ -1,0 +1,235 @@
+{
+ "colibri": [
+  {
+   "t": [
+    "Speed",
+    "速度"
+   ],
+   "unit": "tok/s",
+   "digits": 0,
+   "series": [
+    [
+     "Colibri",
+     "Colibri"
+    ]
+   ],
+   "groups": [
+    {
+     "l": [
+      "No limit",
+      "不限"
+     ],
+     "v": [
+      215.0
+     ]
+    },
+    {
+     "l": [
+      "16 GB limit",
+      "限 16 GB"
+     ],
+     "v": [
+      142.0
+     ],
+     "d": "−34%",
+     "good": false
+    },
+    {
+     "l": [
+      "8 GB limit",
+      "限 8 GB"
+     ],
+     "v": [
+      99.0
+     ],
+     "d": "−54%",
+     "good": false
+    }
+   ],
+   "note": [
+    "Higher is better · PRO6000 · measured",
+    "越高越好 · PRO6000 實測"
+   ]
+  },
+  {
+   "t": [
+    "Video memory used",
+    "使用顯存"
+   ],
+   "unit": "GiB",
+   "digits": 1,
+   "series": [
+    [
+     "Colibri",
+     "Colibri"
+    ]
+   ],
+   "groups": [
+    {
+     "l": [
+      "No limit",
+      "不限"
+     ],
+     "v": [
+      21.3
+     ]
+    },
+    {
+     "l": [
+      "16 GB limit",
+      "限 16 GB"
+     ],
+     "v": [
+      16.6
+     ],
+     "d": "−22%",
+     "good": true
+    },
+    {
+     "l": [
+      "8 GB limit",
+      "限 8 GB"
+     ],
+     "v": [
+      8.6
+     ],
+     "d": "−59%",
+     "good": true
+    }
+   ],
+   "note": [
+    "Lower is better",
+    "越低越好"
+   ]
+  }
+ ],
+ "rayserve": [
+  {
+   "t": [
+    "Speed: 16 users, three setups",
+    "速度：16 人，三種做法"
+   ],
+   "unit": "tok/s",
+   "digits": 0,
+   "series": [
+    [
+     "1 GPU",
+     "1 張 GPU"
+    ],
+    [
+     "2 GPUs by hand",
+     "2 張人工分配"
+    ],
+    [
+     "2 GPUs Ray Serve",
+     "2 張 Ray Serve"
+    ]
+   ],
+   "groups": [
+    {
+     "l": [
+      "1K input",
+      "輸入 1K"
+     ],
+     "v": [
+      1184.0,
+      1321.0,
+      1348.0
+     ],
+     "d": "+14%",
+     "good": true
+    },
+    {
+     "l": [
+      "4K input",
+      "輸入 4K"
+     ],
+     "v": [
+      730.0,
+      982.0,
+      1062.0
+     ],
+     "d": "+45%",
+     "good": true
+    },
+    {
+     "l": [
+      "8K input",
+      "輸入 8K"
+     ],
+     "v": [
+      432.0,
+      721.0,
+      722.0
+     ],
+     "d": "+67%",
+     "good": true
+    }
+   ],
+   "note": [
+    "Higher is better · 2 runs each",
+    "越高越好 · 各 2 次"
+   ]
+  },
+  {
+   "t": [
+    "GPU hours: fixed 2 cards vs auto-scaling",
+    "GPU 小時：固定 2 張 vs 自動增減"
+   ],
+   "unit": "h",
+   "digits": 0,
+   "series": [
+    [
+     "Fixed 2 cards",
+     "固定 2 張"
+    ],
+    [
+     "Auto-scaling",
+     "自動增減"
+    ]
+   ],
+   "groups": [
+    {
+     "l": [
+      "1 weekday",
+      "平日"
+     ],
+     "v": [
+      48.0,
+      30.0
+     ],
+     "d": "−38%",
+     "good": true
+    },
+    {
+     "l": [
+      "1 week",
+      "一週"
+     ],
+     "v": [
+      336.0,
+      198.0
+     ],
+     "d": "−41%",
+     "good": true
+    },
+    {
+     "l": [
+      "1 month",
+      "一個月"
+     ],
+     "v": [
+      1440.0,
+      849.0
+     ],
+     "d": "−41%",
+     "good": true
+    }
+   ],
+   "note": [
+    "Lower is better · scenario from a 10-minute sample",
+    "越低越好 · 由 10 分鐘樣本推算"
+   ]
+  }
+ ]
+}
