@@ -85,11 +85,10 @@
       $("lrTab" + s.n + "n").innerHTML = bi(t[0], t[1]);
     });
     /* conclusion (RD, 2026-12-11): recommended setup / benefit / to confirm before use, at the end of Part 3 */
-    var V = P.verdict;
-    if (V && V.res) {
-      var list = function (v, cls) { return '<ul class="dy-l ' + cls + '">' + String(v).split(cls === "zhs" ? /[；。]/ : /(?:;|\.)\s+/).map(function (x) { return x.trim().replace(/[.。；;]$/, ""); }).filter(Boolean).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"; };
-      var col = function (en, zh, v) { return v ? '<div><h3>' + bi(en, zh) + "</h3>" + list(v[0], "lg-en") + list(v[1], "zhs") + "</div>" : ""; };
-      $("opConcl").innerHTML = '<h2>' + bi("Conclusion", "結論") + '</h2><div class="dy-c">' + col("Recommendation", "建議", V.res) + col("To confirm before use", "導入前待確認", V.next) + "</div>";
+    var C = P.concl;
+    if (C) {
+      var col = function (en, zh, rows) { return "<div><h3>" + bi(en, zh) + '</h3><ul class="dy-l">' + rows.map(function (r) { return '<li><b class="dy-k">' + bi(r[0], r[1]) + "</b>" + bi(r[2], r[3]) + "</li>"; }).join("") + "</ul></div>"; };
+      $("opConcl").innerHTML = "<h2>" + bi("Conclusion", "結論") + '</h2><div class="dy-c">' + col("Recommendation", "建議", C.res) + col("Before use", "導入前", C.chk) + "</div>";
     }
     var fig = function (cls, num, en, zh, sub) { return '<div class="dy-f ' + cls + '"><b>' + num + "</b><span>" + bi(en, zh) + "</span>" + (sub ? "<em>" + sub + "</em>" : "") + "</div>"; };
     get("data/AISO_PRO6000_dynamo_heavy.json").then(function (h) {
