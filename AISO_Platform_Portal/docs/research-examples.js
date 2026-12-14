@@ -54,6 +54,7 @@ main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
 .rt-figs{gap:18px 40px}.rt-fig>span{display:block;margin-top:6px;color:#b9b2a3}.rt-fig.key>span{margin-top:8px}
 .rt-cmp{gap:16px}.rt-side{padding:14px 20px}.rt-side>b{font-size:24px;margin:4px 0}.rt-track{margin-top:10px}
 .rt-arch{margin-top:36px}.rt-out{margin-top:36px}.rt-charts{margin-top:36px}.rt-charts .rt-cases+.rt-cases{margin-top:28px}.rt-c{gap:14px;margin-top:36px}.rt-i{padding:16px 18px}.rt-i>p{margin-top:8px}
+.rt-serve{margin-top:20px}.rt-serve h3{margin:0 0 6px;font-size:21.33px}.rt-serve table{width:100%;max-width:44em;border-collapse:collapse}.rt-serve th,.rt-serve td{padding:8px 6px;text-align:left;font-size:16px;border-bottom:1px solid rgba(243,239,229,.14)}.rt-serve thead th{color:var(--gold,#d6b26b)}.rt-serve tbody th{font-weight:600}.rt-serve td b{font-size:32px;color:#f2b441}.rt-serve td span{color:#98a0ad;white-space:nowrap}.rt-serve p{margin:8px 0 0;font-size:16px;line-height:1.7;color:#b9b2a3;max-width:52em}.rt-serve a{display:inline-block;margin-top:8px;color:var(--gold,#d6b26b);font-size:16px}@media(max-width:600px){.rt-serve td b{font-size:24px}.rt-serve td span{display:block}}
 .rt-why{margin-top:36px;padding-top:24px;border-top:1px solid rgba(243,239,229,.14)}.rt-why h3{margin:0 0 12px;font-size:21.33px}.rt-why ul{margin:0;padding-left:20px;font-size:16px;line-height:1.8;max-width:62em}.rt-why details{margin-top:12px;font-size:16px}.rt-why summary{cursor:pointer;color:#a3a9b5}.rt-why a{color:inherit;overflow-wrap:anywhere}
 .rt-detail{padding:26px 36px;margin:0 0 24px}.rt-detail h3{margin-bottom:16px}.rt-detail dl{gap:14px 24px}.rt-detail dd{line-height:1.8;max-width:52em}
 @media(max-width:600px){.rt-sol{padding:20px 16px 24px}.rt-sol>h2{font-size:23px}.rt-top{margin-top:22px;padding-top:20px}.rt-detail{padding:18px 16px}.rt-detail dl{grid-template-columns:minmax(0,1fr);gap:4px}.rt-detail dd{margin-bottom:10px}.rt-cond>p{right:auto;left:0}}
@@ -65,9 +66,14 @@ main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
     const side = (v, hot) => `<div class="rt-side${hot ? " hot" : ""}"><span>${two(v[0])}</span>${v[1].map((t, i) => (i ? `<em>${two(t)}</em>` : `<b>${two(t)}</b>`)).join("")}</div>`;
     const fig = (c, i) => `<div class="rt-fig${i ? "" : " key"}${c.good ? "" : " bad"}"><b>${esc(c.v)}</b><span>${bi(c.en, c.zh)}</span></div>`;
     const box = p => `<div class="rt-i" tabindex="0"><b>${bi(p[0], p[1])}</b><p>${bi(p[2], p[3])}</p><ul class="rt-pop">${p[4].map(d => `<li>${two(d)}</li>`).join("")}</ul></div>`;
+    /* how many people one card serves, first under the title (R&D 2026-12-15, NP sweep 12/14) */
+    const cellv = v => `<td><b>${v[0] === "待測" ? bi("Retest", "待測") : esc(v[0])}</b>${v[1] ? ` <span>(${esc(v[1])})</span>` : ""}</td>`;
+    const serve = S => `<div class="rt-serve"><h3>${bi("Users one card serves", "一張卡能服務幾人")}</h3><table><thead><tr><th>${bi("Input", "輸入")}</th><th>4K</th><th>8K</th><th>16K</th></tr></thead><tbody>${S.rows.map(r => `<tr><th>${two(r.m)}</th>${r.v.map(cellv).join("")}</tr>`).join("")}</tbody></table>` +
+      [S.bar, S.note, S.common, S.guess].filter(Boolean).map(t => `<p>${two(t)}</p>`).join("") + `<a href="benchmark-result.html#engines">${bi("Every cell →", "全部數據 →")}</a></div>`;
     const sol = document.createElement("section");
     sol.id = "rsExample"; sol.className = "rt-sol";
     sol.innerHTML = (x.title ? `<h2>${two(x.title)}</h2>` : "") +
+      (x.serve ? serve(x.serve) : "") +
       (x.story ? `<div class="rt-lead"><p class="rt-story">${two(x.story)}</p>${x.note ? `<span class="rt-cond" tabindex="0">${bi("Test conditions", "測試條件")} ⓘ<p>${two(x.note)}</p></span>` : ""}</div>` : "") +
       (x.chips ? `<div class="rt-top"><div class="rt-figs">${x.chips.map(fig).join("")}</div>${x.a ? `<div class="rt-cmp">${side(x.a)}<i aria-hidden="true">→</i>${side(x.b, true)}</div>` : ""}</div>` : "") +
       '<div class="rt-arch"></div><div class="rt-charts"></div>' + (x.points ? `<div class="rt-c">${x.points.map(box).join("")}</div>` : "") +

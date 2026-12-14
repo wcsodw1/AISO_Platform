@@ -578,8 +578,8 @@
    "SGLang、Gemma 4 26B BF16、單一 GPU（12/06）。結論：前綴重用有效，惟無須更換推論引擎。"
   ],
   "title": [
-   "Reuse works; no need to switch engines",
-   "前綴重用有效，無須更換引擎"
+   "SGLang: one card serves 5 users at 4K (vLLM 20); reuse works, no need to switch engines",
+   "SGLang：一張卡 4K 服務 5 人（vLLM 20 人）；前綴重用有效，無須更換引擎"
   ],
   "points": [
    [
@@ -676,6 +676,42 @@
      "arxiv.org/2312.07104",
      "https://arxiv.org/abs/2312.07104"
     ]
+   ]
+  },
+  "serve": {
+   "bar": [
+    "Counts if: slowest user ≥20 tok/s, first word p95 ≤3 s, no failures, all sent at once (worst case). Brackets: speed only (≥20 tok/s per user).",
+    "門檻：每人最慢 ≥20 tok/s、首字 p95 ≤3 秒、0 失敗，同時送出（最壞情況）。括號＝只看每人 20 tok/s 的人數。"
+   ],
+   "rows": [
+    {
+     "m": [
+      "Gemma 4 26B",
+      "Gemma 4 26B"
+     ],
+     "v": [
+      [
+       "5",
+       "≥30"
+      ],
+      [
+       "5",
+       "20"
+      ],
+      [
+       "<5",
+       "5"
+      ]
+     ]
+    }
+   ],
+   "note": [
+    "vLLM, same bar, Gemma 4: 20 / 5 / <5 (speed only ≥30 / ≥30 / 20). Both BF16.",
+    "vLLM 同條件（Gemma 4）：20／5／<5（只看速度 ≥30／≥30／20）。兩者皆 BF16。"
+   ],
+   "common": [
+    "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14.",
+    "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14。"
    ]
   }
  },
@@ -1011,8 +1047,8 @@
  },
  "maya": {
   "title": [
-   "Same model file: the gain is largest on long input and many requests",
-   "同一模型檔，長輸入與高併發效益顯著"
+   "Project Maya: one card serves fewer than 5 users at 4K; speed holds, first-word wait is the limit",
+   "Project Maya：一張卡 4K 服務不到 5 人；速度足夠，瓶頸在首字等待"
   ],
   "chips": [
    {
@@ -1246,6 +1282,46 @@
      "https://github.com/mw00/project-maya"
     ]
    ]
+  },
+  "serve": {
+   "bar": [
+    "Counts if: slowest user ≥20 tok/s, first word p95 ≤3 s, no failures, all sent at once (worst case). Brackets: speed only (≥20 tok/s per user).",
+    "門檻：每人最慢 ≥20 tok/s、首字 p95 ≤3 秒、0 失敗，同時送出（最壞情況）。括號＝只看每人 20 tok/s 的人數。"
+   ],
+   "rows": [
+    {
+     "m": [
+      "Inkling 2 Mini",
+      "Inkling 2 Mini"
+     ],
+     "v": [
+      [
+       "<5",
+       "≥30"
+      ],
+      [
+       "<5",
+       "≥30"
+      ],
+      [
+       "<5",
+       "20"
+      ]
+     ]
+    }
+   ],
+   "note": [
+    "Same Q4_K_M model file as llama.cpp.",
+    "與 llama.cpp 使用同一 Q4_K_M 模型檔。"
+   ],
+   "common": [
+    "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14.",
+    "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14。"
+   ],
+   "guess": [
+    "Likely cause (not verified): only a limited number of requests run at once, the rest queue, so the first word comes late.",
+    "推測（未驗證）：同時處理的人數有上限，其餘排隊，因此首字等待長。"
+   ]
   }
  },
  "tensorfold": {
@@ -1274,8 +1350,8 @@
    "PRO 6000（GPU 3）、Inkling 2 Mini、TensorFold 1.3.10 使用 ModelOpt NVFP4，關閉草稿與提示快取；基準為同卡 llama.cpp Q4_K_M；輸出 1,024、3 次取中位數（12/14）。精度不同。先前 12/06 測試（Qwen3.6 35B，MLX 4-bit）保留於下方完整數據。"
   ],
   "title": [
-   "TensorFold: sooner first word, more total output only with long input and many users; do not adopt yet",
-   "TensorFold：首字較快，總輸出僅於多人長文情境勝出，暫不導入"
+   "TensorFold: users served per card not yet tested; sooner first word, do not adopt yet",
+   "TensorFold：一張卡能服務幾人待補測；首字較快，暫不導入"
   ],
   "points": [
    [
@@ -1477,7 +1553,43 @@
      ]
     ]
    }
-  ]
+  ],
+  "serve": {
+   "bar": [
+    "Counts if: slowest user ≥20 tok/s, first word p95 ≤3 s, no failures, all sent at once (worst case). Brackets: speed only (≥20 tok/s per user).",
+    "門檻：每人最慢 ≥20 tok/s、首字 p95 ≤3 秒、0 失敗，同時送出（最壞情況）。括號＝只看每人 20 tok/s 的人數。"
+   ],
+   "rows": [
+    {
+     "m": [
+      "Inkling 2 Mini",
+      "Inkling 2 Mini"
+     ],
+     "v": [
+      [
+       "待測",
+       ""
+      ],
+      [
+       "待測",
+       ""
+      ],
+      [
+       "待測",
+       ""
+      ]
+     ]
+    }
+   ],
+   "note": [
+    "The 12/14 run did not start because it was set to 30 places (a setting, not the engine); 10 and 20 users will be retested.",
+    "12/14 因設定為 30 個位置而未啟動（屬設定問題，非引擎無法執行），10、20 人待補測。"
+   ],
+   "common": [
+    "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14.",
+    "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14。"
+   ]
+  }
  },
  "slot": {
   "story": [
@@ -1614,8 +1726,8 @@
  },
  "basalt": {
   "title": [
-   "Basalt: total output up 102% to 466%, at a different compute precision; adopt with conditions",
-   "Basalt：總輸出提升 1～5 倍，惟精度不同，有條件導入"
+   "Basalt: one card at 4K goes from fewer than 5 users to 10; precision differs, adopt with conditions",
+   "Basalt：一張卡 4K 由不到 5 人增至 10 人；精度不同，有條件導入"
   ],
   "chips": [
    {
@@ -1885,6 +1997,66 @@
      "nvidia.com/rtx-pro-6000",
      "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/"
     ]
+   ]
+  },
+  "serve": {
+   "bar": [
+    "Counts if: slowest user ≥20 tok/s, first word p95 ≤3 s, no failures, all sent at once (worst case). Brackets: speed only (≥20 tok/s per user).",
+    "門檻：每人最慢 ≥20 tok/s、首字 p95 ≤3 秒、0 失敗，同時送出（最壞情況）。括號＝只看每人 20 tok/s 的人數。"
+   ],
+   "rows": [
+    {
+     "m": [
+      "Gemma 4 26B",
+      "Gemma 4 26B"
+     ],
+     "v": [
+      [
+       "10",
+       "≥30"
+      ],
+      [
+       "5",
+       "≥30"
+      ],
+      [
+       "<5",
+       "≥30"
+      ]
+     ]
+    },
+    {
+     "m": [
+      "Inkling 2 Mini",
+      "Inkling 2 Mini"
+     ],
+     "v": [
+      [
+       "10",
+       "≥30"
+      ],
+      [
+       "5",
+       "≥30"
+      ],
+      [
+       "<5",
+       "≥30"
+      ]
+     ]
+    }
+   ],
+   "note": [
+    "llama.cpp, same bar, Gemma 4: <5 / <5 / <5 (speed only 10 / 10 / 5). Basalt runs NVFP4 + KV fp8, llama.cpp Q4_K_M: precision differs.",
+    "llama.cpp 同條件（Gemma 4）：<5／<5／<5（只看速度 10／10／5）。Basalt 為 NVFP4＋KV fp8、llama.cpp 為 Q4_K_M，精度不同。"
+   ],
+   "common": [
+    "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14.",
+    "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14。"
+   ],
+   "guess": [
+    "Likely cause (not verified): with many long inputs at once, reading the input queues up; generation is fast but that stage is not shared.",
+    "推測（未驗證）：多人同時送長輸入時，讀入輸入互相排隊；生成速度高，但讀入階段沒有分攤。"
    ]
   }
  },
@@ -2663,8 +2835,8 @@
  },
  "magnitude": {
   "title": [
-   "Magnitude: total output up 11% to 95%, answers as correct as the baseline; adopt with conditions",
-   "Magnitude：總輸出提升 11%～95%，正確率與基準相當，有條件導入"
+   "Magnitude: one card serves 5 users at 4K with Gemma 4 (llama.cpp fewer than 5); adopt with conditions",
+   "Magnitude：Gemma 4 一張卡 4K 服務 5 人（llama.cpp 不到 5 人）；有條件導入"
   ],
   "chips": [
    {
@@ -2937,6 +3109,62 @@
     ]
    ],
    "src": []
+  },
+  "serve": {
+   "bar": [
+    "Counts if: slowest user ≥20 tok/s, first word p95 ≤3 s, no failures, all sent at once (worst case). Brackets: speed only (≥20 tok/s per user).",
+    "門檻：每人最慢 ≥20 tok/s、首字 p95 ≤3 秒、0 失敗，同時送出（最壞情況）。括號＝只看每人 20 tok/s 的人數。"
+   ],
+   "rows": [
+    {
+     "m": [
+      "Gemma 4 26B",
+      "Gemma 4 26B"
+     ],
+     "v": [
+      [
+       "5",
+       "20"
+      ],
+      [
+       "<5",
+       "10"
+      ],
+      [
+       "<5",
+       "10"
+      ]
+     ]
+    },
+    {
+     "m": [
+      "Inkling 2 Mini",
+      "Inkling 2 Mini"
+     ],
+     "v": [
+      [
+       "<10",
+       "10"
+      ],
+      [
+       "<10",
+       "10"
+      ],
+      [
+       "<10",
+       "10"
+      ]
+     ]
+    }
+   ],
+   "note": [
+    "Inkling at 20 users: only about 1–2 tok/s each. Magnitude runs NVFP4, llama.cpp Q4_K_M: precision differs.",
+    "Inkling 20 人時每人僅約 1～2 tok/s。Magnitude 為 NVFP4、llama.cpp 為 Q4_K_M，精度不同。"
+   ],
+   "common": [
+    "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14.",
+    "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14。"
+   ]
   }
  },
  "glimmer": {
