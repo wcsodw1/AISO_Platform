@@ -110,3 +110,12 @@ main.lr.rs-p2off #lrTab2,main.lr.rs-p2off #rsPh2{display:none!important}
 .rs-next .rs-mean{margin-bottom:12px}
 @media (max-width:1100px){.rs-mon{grid-template-columns:minmax(0,1fr)}}
 .lr .lr-ptab.p3c.on{color:var(--ivory);border-bottom-color:var(--s3,#7aa7ff);background:rgba(122,167,255,.10)}.lr .lr-ptab.p3c em{color:var(--green)}
+
+/* David 12/14: benefit / cost as signed numbers, gain green, cost red */
+.lr-vs .rs-pm{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.lr-vs .rs-pm li{font-size:17px;line-height:1.45;color:#e9e2d2}
+.lr-vs .rs-pm li b{font-weight:800}
+.lr-vs .rs-pm li > b:first-child{display:inline-block;min-width:70px;margin-right:8px}
+.lr-vs .rs-pm li.pos b{color:#7fd39a}
+.lr-vs .rs-pm li.neg b{color:#ef8f78}
+.lr-vs .rs-pm small.zhs{display:block;font-size:16px;color:#cfc7b4;margin-left:78px}
