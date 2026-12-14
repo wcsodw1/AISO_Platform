@@ -52,7 +52,7 @@
   done.forEach(function(r){if(!(d.items||[]).some(function(x){return r.task.toLowerCase().indexOf(x.task.toLowerCase())===0}))rows.push({task:r.task,href:r.href,cat:CATOF(r),st:"done"})});
   var ORDER={run:0,pend:1,stage:2,queue:3,done:4,todo:5};
   function label(x){if(x.st!=="stage")return STATE[x.st][0];var i=x.stages.findIndex(function(s){return s!=="done"});if(i<0)i=3;return "Stage "+(i+1)+"/4 "+STG[i]}
-  function item(x){return '<a role="menuitem" class="st-'+x.st+'" style="--st:'+STATE[x.st][1]+'" href="'+esc(x.href||"research.html")+'">'+esc(x.task)+'<small>'+esc(label(x))+'</small></a>'}
+  function item(x){return '<a role="menuitem" class="st-'+x.st+'" style="--st:'+STATE[x.st][1]+'" href="'+esc(x.href||"research.html")+'">'+esc(x.task==="Optimize"?"加速組合 Acceleration combo":x.task)+'<small>'+esc(label(x))+'</small></a>'}
   function grp(en,zh,list,href){list=list.slice().sort(function(a,b){return ORDER[a.st]-ORDER[b.st]});return '<div class="nd-g" data-href="'+href+'" tabindex="0" role="menuitem" aria-haspopup="true"><span class="nd-gt">'+en+'<small>'+zh+'</small></span><span class="nd-n">'+list.length+'</span><span class="nd-arrow" aria-hidden="true"></span><div class="nd-fly" role="menu">'+(list.length?list.map(item).join(""):'<p class="nd-none">None right now · 目前沒有</p>')+'</div></div>'}
   var named=CATS.filter(function(c){return c[2]}).map(function(c){return c[2]});
   /* David 2026-12-09 「推論還是不能按」: the category title itself is a link (desktop); hover still opens the list, a click on the title opens the Research page at that category */
@@ -102,7 +102,7 @@
  var here=(location.pathname.split("/").pop()||"").replace(/^_t_/,"");
  if(!/\.html$/.test(here))return;
  var EN={"推論引擎與加速":"Inference acceleration","記憶體與 MoE 優化":"Memory & MoE","部署與服務管理":"Deployment & serving","AMD 平台":"AMD"};
- var SHORT={"Slot Benchmark":["Slot","單卡多人"],"Project Maya":["Maya"],"NVIDIA Dynamo":["Dynamo"],"AMD ROCm / AI 軟體":["ROCm"]};
+ var SHORT={"Optimize":["Acceleration combo","加速組合"],"Slot Benchmark":["Slot","單卡多人"],"Project Maya":["Maya"],"NVIDIA Dynamo":["Dynamo"],"AMD ROCm / AI 軟體":["ROCm"]};
  var SAME={"AMD 平台":"推論引擎與加速"};   /* ROCm sits with the engines, as on the Optimize page's method row */
  var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
  fetch("data/rd-list.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
