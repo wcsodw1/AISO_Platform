@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-14",
  "headline": {
   "en": "Send it to the right card · Shorter first wait",
   "zh": "導向正確 GPU・首字延遲降低",
@@ -368,8 +368,8 @@
    "逐一請求時首字快 32%（116 → 78 ms）。同時 16 個：加第二張卡首字短約 30%（436 → 299 ms）、輸出多 11–22%；「送到對的卡」只比輪流再快約 4%（311 → 299 ms）。"
   ],
   "next": [
-   "Works only with vLLM / SGLang at original precision (BF16), so it cannot be compared with our llama.cpp Q4 baseline. Cache reporting must be switched on (off by default). Longer texts, more users and several servers are not tested. SGLang on one card was slower than vLLM (599 vs 436 ms at 16).",
-   "只能搭 vLLM／SGLang、原始精度（BF16），不能和 llama.cpp Q4 基準直接比；要開啟快取回報（預設關閉）；更長前文、更多人、多台機器未測；SGLang 單卡比 vLLM 慢（16 個時 599 vs 436 ms）。"
+   "Works only with vLLM / SGLang at original precision (BF16), so it cannot be compared with our llama.cpp Q4 baseline. Cache reporting must be switched on (off by default). Longer texts, more users and several servers are not tested. SGLang on one card was slower than vLLM (599 vs 436 ms at 16). Cache reporting was already on in the 12/05–12/06 tests. Tuning queued (GPU 2+3): routing weights (cache weight 2.0, load weight 0.2) and longer opening text (16K / 32K), 1–64 at once. Inkling 2 Mini cannot run here: vLLM 0.29.0 does not support its model type.",
+   "只能搭 vLLM／SGLang、原始精度（BF16），不能和 llama.cpp Q4 基準直接比；要開啟快取回報（預設關閉）；更長前文、更多人、多台機器未測；SGLang 單卡比 vLLM 慢（16 個時 599 vs 436 ms）。12/05–12/06 的測試已開啟快取回報。調校已排（GPU 2＋3）：路由權重（快取加權 2.0、負載權重 0.2）與更長前文（16K／32K），1～64 人。Inkling 2 Mini 無法測：vLLM 0.29.0 不支援它的模型類型。"
   ],
   "rows": [
    [
