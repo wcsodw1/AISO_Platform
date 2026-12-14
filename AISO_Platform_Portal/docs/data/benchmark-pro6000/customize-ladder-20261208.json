@@ -1019,7 +1019,7 @@
      "batch": 1024,
      "ubatch": 512,
      "load_s": 6.9,
-     "note": "Unfinished: 2 of 3 runs, stopped at the 2 h limit. Total 9.8-16.3 tokens/s, first reply 1090-2450 s."
+     "note": "Unfinished: over 2 h, 2/3 runs 未測完：超過 2 小時，完成 2/3 輪"
     }
    ]
   }
