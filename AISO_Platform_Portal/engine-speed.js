@@ -36,7 +36,7 @@
   }
   function other() {
     const li = a => a.map(x => `<li><b>${esc(x.name)}</b>${x.model ? esc(x.model) + " · " : ""}${bi(esc(x.en), esc(x.zh))} · <a href="${esc(x.report)}">${bi("Report", "報告")}</a></li>`).join("");
-    $("esOther").innerHTML = `<div class="es-card"><h2>${bi("Testing today", "今日測試中")}</h2><ul class="es-l">${li(D.pending)}</ul></div>` +
+    $("esOther").innerHTML = (D.pending.length ? `<div class="es-card"><h2>${bi("Testing today", "今日測試中")}</h2><ul class="es-l">${li(D.pending)}</ul></div>` : "") +
       `<div class="es-card"><h2>${bi("Not yet under the same conditions", "尚未以相同條件測試")}</h2><ul class="es-l">${li(D.not_same)}</ul></div>`;
   }
   function pick() {

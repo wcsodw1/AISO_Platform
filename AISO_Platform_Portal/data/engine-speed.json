@@ -10,6 +10,79 @@
    "file": "GGUF Q4_K_M",
    "engines": [
     {
+     "key": "basalt",
+     "name": "Basalt",
+     "same_precision": false,
+     "base": [
+      {
+       "cell": "1x4096",
+       "tok_s": 84.5,
+       "ttft_s": 1.42
+      },
+      {
+       "cell": "1x8192",
+       "tok_s": 71.8,
+       "ttft_s": 3.12
+      },
+      {
+       "cell": "1x16384",
+       "tok_s": 52.3,
+       "ttft_s": 7.73
+      },
+      {
+       "cell": "5x4096",
+       "tok_s": 189.9,
+       "ttft_s": 5.6
+      },
+      {
+       "cell": "5x8192",
+       "tok_s": 139.9,
+       "ttft_s": 10.57
+      },
+      {
+       "cell": "5x16384",
+       "tok_s": 77.2,
+       "ttft_s": 26.32
+      }
+     ],
+     "run": [
+      {
+       "cell": "1x4096",
+       "tok_s": 316.5,
+       "ttft_s": 0.2
+      },
+      {
+       "cell": "1x8192",
+       "tok_s": 293.4,
+       "ttft_s": 0.39
+      },
+      {
+       "cell": "1x16384",
+       "tok_s": 273.5,
+       "ttft_s": 0.76
+      },
+      {
+       "cell": "5x4096",
+       "tok_s": 597.0,
+       "ttft_s": 0.69
+      },
+      {
+       "cell": "5x8192",
+       "tok_s": 542.2,
+       "ttft_s": 1.27
+      },
+      {
+       "cell": "5x16384",
+       "tok_s": 436.8,
+       "ttft_s": 2.5
+      }
+     ],
+     "report": "basalt-report.html",
+     "result": "benchmark-result.html#basalt",
+     "note_en": "NVFP4 weights + KV fp8 vs Q4_K_M + f16: precision differs. 92 of 92 code answers are valid Python (llama.cpp 75, 17 cut off); no repetition; similarity to llama.cpp answers 0.65; correctness not scored yet",
+     "note_zh": "NVFP4 權重＋KV fp8 對 Q4_K_M＋f16：精度不同。程式題 92 題均為有效 Python（llama.cpp 75 題，17 題截斷）；無重複；與 llama.cpp 答案相似度 0.65；正確率尚未評分"
+    },
+    {
      "key": "maya",
      "name": "Maya",
      "same_precision": true,
@@ -163,6 +236,79 @@
    "file": "GGUF Q4_K_M",
    "engines": [
     {
+     "key": "basalt",
+     "name": "Basalt",
+     "same_precision": false,
+     "base": [
+      {
+       "cell": "1x4096",
+       "tok_s": 137.8,
+       "ttft_s": 0.66
+      },
+      {
+       "cell": "1x8192",
+       "tok_s": 102.1,
+       "ttft_s": 2.47
+      },
+      {
+       "cell": "1x16384",
+       "tok_s": 85.1,
+       "ttft_s": 3.89
+      },
+      {
+       "cell": "5x4096",
+       "tok_s": 305.9,
+       "ttft_s": 2.35
+      },
+      {
+       "cell": "5x8192",
+       "tok_s": 224.3,
+       "ttft_s": 5.36
+      },
+      {
+       "cell": "5x16384",
+       "tok_s": 168.2,
+       "ttft_s": 9.32
+      }
+     ],
+     "run": [
+      {
+       "cell": "1x4096",
+       "tok_s": 322.2,
+       "ttft_s": 0.17
+      },
+      {
+       "cell": "1x8192",
+       "tok_s": 311.7,
+       "ttft_s": 0.33
+      },
+      {
+       "cell": "1x16384",
+       "tok_s": 248.4,
+       "ttft_s": 0.72
+      },
+      {
+       "cell": "5x4096",
+       "tok_s": 616.7,
+       "ttft_s": 0.57
+      },
+      {
+       "cell": "5x8192",
+       "tok_s": 520.5,
+       "ttft_s": 1.13
+      },
+      {
+       "cell": "5x16384",
+       "tok_s": 395.5,
+       "ttft_s": 2.48
+      }
+     ],
+     "report": "basalt-report.html",
+     "result": "benchmark-result.html#basalt",
+     "note_en": "NVFP4 weights + KV fp8 vs Q4_K_M + f16: precision differs. 92 of 92 code answers are valid Python (llama.cpp 91); no repetition; similarity to llama.cpp answers 0.73; correctness not scored yet",
+     "note_zh": "NVFP4 權重＋KV fp8 對 Q4_K_M＋f16：精度不同。程式題 92 題均為有效 Python（llama.cpp 91 題）；無重複；與 llama.cpp 答案相似度 0.73；正確率尚未評分"
+    },
+    {
      "key": "kyojin",
      "name": "Kyojin",
      "same_precision": false,
@@ -312,15 +458,7 @@
    ]
   }
  ],
- "pending": [
-  {
-   "name": "Basalt",
-   "model": "Inkling 2 Mini, Gemma 4 26B",
-   "en": "Running today about 16:05–17:05",
-   "zh": "今日約 16:05–17:05 測試",
-   "report": "basalt-report.html"
-  }
- ],
+ "pending": [],
  "not_same": [
   {
    "name": "SGLang",

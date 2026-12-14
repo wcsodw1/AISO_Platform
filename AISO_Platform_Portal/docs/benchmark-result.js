@@ -11,7 +11,7 @@
   const all = V.flatMap(v => v.models.map(m => ({ ...m, vendor: v.name })));
   const first = (all.find(m => m.id === (location.hash || "").slice(1)) || all.find(m => m.result) || all[0]).id;
   let TS = {};
-  let cur = first, mode = location.hash === "#tier" ? "t" : location.hash === "#models" ? "k" : /^#gufo(Smoke)?$/.test(location.hash) ? "g" : /^#dynamo$/.test(location.hash) ? "d" : /^#eagle4$/.test(location.hash) ? "e" : /^#aidaptiv$/.test(location.hash) ? "a" : /^#inkling-opt$/.test(location.hash) ? "i" : /^#maya-inkling$/.test(location.hash) ? "y" : /^#magnitude$/.test(location.hash) ? "z" : /^#glimmer$/.test(location.hash) ? "q" : /^#kyojin$/.test(location.hash) ? "j" : "m";
+  let cur = first, mode = location.hash === "#tier" ? "t" : location.hash === "#models" ? "k" : /^#gufo(Smoke)?$/.test(location.hash) ? "g" : /^#dynamo$/.test(location.hash) ? "d" : /^#eagle4$/.test(location.hash) ? "e" : /^#aidaptiv$/.test(location.hash) ? "a" : /^#inkling-opt$/.test(location.hash) ? "i" : /^#maya-inkling$/.test(location.hash) ? "y" : /^#magnitude$/.test(location.hash) ? "z" : /^#glimmer$/.test(location.hash) ? "q" : /^#kyojin$/.test(location.hash) ? "j" : location.hash === "#optimize" ? "l" : "m";
   const img = (m, cls) => PHOTO[m.id] ? `<img class="${cls}" src="${A}${PHOTO[m.id]}" alt="${esc(m.n)}" loading="lazy">` : `<span class="${cls} br-noimg" aria-hidden="true"></span>`;
   const STW = { wait: ["Waiting", "待測"], run: ["Running", "測試中"], done: ["Done", "完成"] };
   function status(id, full) {
@@ -65,7 +65,7 @@
   const OPT = [["t", "Tool Comparison", "工具比較"], ["k", "Model comparison", "模型比較・能力與效率"], ["g", "gufo vs llama.cpp", "推論引擎比較・AISO1-Windows"], ["d", "Dynamo routing", "雙卡路由・PRO6000"], ["e", "EAGLE-4", "草稿加速・PRO6000"], ["a", "aiDAPTIV", "Without / Cold / Warm・PRO6000"], ["i", "Speed-up set · Inkling", "加速組合・PRO6000"], ["y", "Project Maya · Inkling", "推論引擎比較・PRO6000"], ["z", "Magnitude", "推論引擎比較・PRO6000"], ["q", "Muse Glimmer 30B", "新模型驗測・PRO6000"], ["j", "Kyojin", "推論引擎比較・PRO6000"]];
   const CATS = [["模型驗測", "Model validation", ["k"]], ["推論引擎與加速", "Inference acceleration", ["y", "z", "j", "q", "i", "e", "g", "a"]], ["記憶體與 MoE 優化", "Memory & MoE optimisation", []], ["部署與服務管理", "Deployment & serving", ["d"]], ["其他", "Others", ["t"]]];
   const GRP = [["s", "A", "Standard", "標準測試・依機台看結果"], ["o", "B", "Optimize", "優化測試・所有有變化的比較"]];
-  let lastOpt = mode !== "m" ? mode : "t";
+  let lastOpt = "l";   /* David 2026-12-14: B opens the shared list */
   const AIV = [["3.03", "Llama-3.3-70B · GPT-OSS-120B · vLLM", "stress-test-pro6000.html"], ["3.05", "GPT-OSS-20B · Gemma4-26B · vLLM", "stress-test-pro6000-305.html"]];
   function aidaptiv() {
     return `<section class="br-aiv"><p class="br-k">${bi("Without / Cold / Warm", "無／冷／熱快取")}</p><div class="br-aivs">${AIV.map(([v, d, h]) => `<a class="br-aivc" href="${h}"><b>${v}</b><small>${esc(d)}</small><span>${bi("Open result", "開啟結果")} →</span></a>`).join("")}</div></section>`;
@@ -86,8 +86,9 @@
     const top = `<div class="br-groups" role="tablist" aria-label="Class">${GRP.map(([k, n, en, zh]) => `<button type="button" role="tab" class="br-grp${k === grp ? " on" : ""}" aria-selected="${k === grp}" data-grp="${k}"><i>${n}</i><b>${en}</b><small>${zh}</small></button>`).join("")}</div>`;
     /* David 2026-12-08: same category together, one row per category, categories as in the research sheet (歸屬). */
     const OPTM = Object.fromEntries(OPT.map(o => [o[0], o])), btn = k => { const [, en, zh] = OPTM[k]; return `<button type="button" role="tab" class="br-mode br-or${k === mode ? " on" : ""}" aria-selected="${k === mode}" data-mode="${k}"><span class="br-on">${en}<small>${zh}</small>${DIFF[k] ? `<em class="br-df">${bi("Different conditions", "條件不同")}</em>` : ""}</span><span class="br-ov">${bi("Open", "開啟")} →</span></button>`; };
-    const subs = grp === "o" ? `<div class="br-cats" role="tablist" aria-label="Optimize">${CATS.map(([zh, en, ks]) => `<div class="br-cat${OPENC.has(zh) ? " open" : ""}"><button type="button" class="br-ch" data-cat="${zh}" aria-expanded="${OPENC.has(zh)}"><span class="br-cn"><b>${zh === "推論引擎與加速" ? "推論加速" : zh}</b><small>${en}</small></span><span class="br-cc">${ks.length + (zh === "推論引擎與加速" ? 1 + REPL.length : 0)}</span><span class="br-cx" aria-hidden="true">▾</span></button><div class="br-cb">${ks.length ? `<div class="br-modes">${ks.map(btn).join("")}${zh === "推論引擎與加速" ? repRows() : ""}</div>` : `<p class="br-none">${bi("No result yet", "尚無結果")}</p>`}</div></div>`).join("")}</div>` : "";
-    document.getElementById("brRoot").innerHTML = top + subs + (mode === "k" || mode === "g" || mode === "d" || mode === "e" || mode === "i" || mode === "y" || mode === "z" || mode === "q" || mode === "j" ? "" : mode === "a" ? aidaptiv() : mode === "t" ? levels() : standard());
+    const subs = grp !== "o" ? "" : mode === "l" ? '<div class="br-list"></div>' : `<a class="br-back" href="#optimize">← ${bi("Back to the list", "回清單")}</a>`;
+    document.getElementById("brRoot").innerHTML = top + subs + (mode === "l" || mode === "k" || mode === "g" || mode === "d" || mode === "e" || mode === "i" || mode === "y" || mode === "z" || mode === "q" || mode === "j" ? "" : mode === "a" ? aidaptiv() : mode === "t" ? levels() : standard());
+    if (mode === "l" && window.aisoList) window.aisoList(document.querySelector("#brRoot .br-list"));
     document.getElementById("brModels").hidden = mode !== "k";
     document.getElementById("brGufo").hidden = mode !== "g";
     document.getElementById("brDynamo").hidden = mode !== "d";
@@ -98,7 +99,7 @@
     document.getElementById("brGlim").hidden = mode !== "q";
     document.getElementById("brKyo").hidden = mode !== "j";
   }
-  document.getElementById("brRoot").addEventListener("click", e => { const ch = e.target.closest(".br-ch"); if (ch) { const k = ch.dataset.cat; if (OPENC.has(k)) OPENC.delete(k); else OPENC.add(k); render(); return; } const gb = e.target.closest(".br-grp"); if (gb) { mode = gb.dataset.grp === "s" ? "m" : lastOpt; history.replaceState(null, "", mode === "m" ? "#" + cur : mode === "t" ? "#tier" : mode === "k" ? "#models" : mode === "g" ? "#gufo" : mode === "e" ? "#eagle4" : mode === "d" ? "#dynamo" : "#aidaptiv"); render(); return; } const t = e.target.closest(".br-mode"); if (t) { mode = t.dataset.mode; lastOpt = mode; history.replaceState(null, "", mode === "a" ? "#aidaptiv" : mode === "t" ? "#tier" : mode === "k" ? "#models" : mode === "g" ? "#gufo" : mode === "e" ? "#eagle4" : mode === "d" ? "#dynamo" : "#" + cur); render(); return; } const b = e.target.closest(".br-m"); if (b) { cur = b.dataset.id; history.replaceState(null, "", "#" + cur); render(); } });
+  document.getElementById("brRoot").addEventListener("click", e => { const ch = e.target.closest(".br-ch"); if (ch) { const k = ch.dataset.cat; if (OPENC.has(k)) OPENC.delete(k); else OPENC.add(k); render(); return; } const gb = e.target.closest(".br-grp"); if (gb) { mode = gb.dataset.grp === "s" ? "m" : "l"; history.replaceState(null, "", mode === "m" ? "#" + cur : mode === "l" ? "#optimize" : mode === "t" ? "#tier" : mode === "k" ? "#models" : mode === "g" ? "#gufo" : mode === "e" ? "#eagle4" : mode === "d" ? "#dynamo" : "#aidaptiv"); render(); return; } const t = e.target.closest(".br-mode"); if (t) { mode = t.dataset.mode; lastOpt = mode; history.replaceState(null, "", mode === "a" ? "#aidaptiv" : mode === "t" ? "#tier" : mode === "k" ? "#models" : mode === "g" ? "#gufo" : mode === "e" ? "#eagle4" : mode === "d" ? "#dynamo" : "#" + cur); render(); return; } const b = e.target.closest(".br-m"); if (b) { cur = b.dataset.id; history.replaceState(null, "", "#" + cur); render(); } });
   window.addEventListener("message", e => { if (e.data && e.data.aisoEmbedH) { const f = document.querySelector(".br-ef"); if (f) f.style.height = Math.min(4000, e.data.aisoEmbedH + 8) + "px"; } });
   render();
   /* a link to one result (#eagle4, #dynamo, #gufo) lands on that result, not on the overview list above it */
@@ -106,5 +107,10 @@
   if (deep) setTimeout(() => { const el = document.getElementById(deep); if (el) el.scrollIntoView(); }, 700);
   fetch("data/rd-list.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.items) { REPL = REPS.map(h => j.items.find(i => i.href === h)).filter(Boolean); render(); } }).catch(() => {});
   fetch("data/test-status.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.machines) { TS = j.machines; render(); } }).catch(() => {});
+  /* a test in progress shows one line under the title; the finished results stay in the lists below */
+  fetch("data/live-tests.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => {
+    const run = ((j && j.gpus) || []).flatMap(g => g.items.filter(i => i.status === "run").map(i => i.name_en)), hero = document.querySelector("main .v2-hero");
+    if (run.length && hero) hero.insertAdjacentHTML("afterend", `<a class="br-live" href="live-tests.html"><span><b>● ${bi("Testing now", "測試中")}</b>PRO 6000 ｜ ${run.map(esc).join("、")}</span><span>${bi("See progress →", "看進度 →")}</span></a>`);
+  }).catch(() => {});
   window.addEventListener("hashchange", () => location.reload());
 })();
