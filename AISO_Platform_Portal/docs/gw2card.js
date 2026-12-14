@@ -19,7 +19,7 @@
   }
   fetch(URL_, { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(D => {
     if (!D) return;
-    host.innerHTML = `<section class="report-section st-std" aria-label="Two-card tests">
+    host.innerHTML = `<style>#brGw .v2-table{min-width:0;width:100%}#brGw .v2-table th,#brGw .v2-table td{white-space:normal;overflow-wrap:anywhere}</style><section class="report-section st-std" aria-label="Two-card tests">
       <header><h2>Two cards<span class="zh">兩卡實測 12/14</span></h2></header>
       <p style="color:#f3efe5;font-size:28px;margin:8px 0">A second card added 21–42% total output, not double<small class="zhs">加第二張卡：總輸出只多 21～42%，不是兩倍</small></p>
       ${p("First word within 3 s (4K input, llama.cpp): one card did not meet it even with 4 people; two cards met it with 4, not with 8. Head count is not final: the slowest person's speed was not recorded.", "首字 3 秒內（4K、llama.cpp）：單卡 4 人即未達；兩卡 4 人達到、8 人未達。每人最慢速度未記錄，可服務人數待補。")}
