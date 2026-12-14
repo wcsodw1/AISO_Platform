@@ -188,17 +188,30 @@
     var vis = function (on, off, f) { f = f || 0.4; return '<animate attributeName="opacity" dur="' + T + 's" repeatCount="indefinite" keyTimes="' + kt([0, on - f, on, off, off + f, T]) + '" values="0;0;1;1;0;0"/>'; };
     var dot = function (p, begin, on, off, c) { return '<circle r="4.5" fill="' + c + '"' + (on == null ? "" : ' opacity="0"') + '><animateMotion dur="1.5s" begin="' + begin + 's" repeatCount="indefinite" path="' + p + '"/>' + (on == null ? "" : vis(on, off, 0.05)) + "</circle>"; };
     var PA = "M238 165 L352 165 L404 149", PB = "M238 165 L352 165 L404 215";
-    var lab = function (on, off, en, zh) { return '<g opacity="0">' + vis(on, off) + txt(280, 296, en, { s: 15, w: 700, c: "#f3efe5" }) + txt(280, 318, zh, { s: 15, w: 600, c: "#cfc7b4" }) + "</g>"; };
+    var visIn = function (on, off) { var f = 0.3; return '<animate attributeName="opacity" dur="' + T + 's" repeatCount="indefinite" keyTimes="' + kt([0, on, on + f, off - f, off, T]) + '" values="0;0;1;1;0;0"/>'; };
+    var lab = function (on, off, en, zh) { return '<g opacity="0">' + visIn(on, off) + txt(280, 296, en, { s: 15, w: 700, c: "#f3efe5" }) + txt(280, 318, zh, { s: 15, w: 600, c: "#cfc7b4" }) + "</g>"; };
     var anim = '<g class="rs-anim">' +
       dot(PA, 0, null, null, "#9fc0ff") + dot(PA, 0.75, 3, 9, "#9fc0ff") + dot(PA, 0.37, 3, 9, "#9fc0ff") + dot(PA, 1.12, 3, 9, "#9fc0ff") +
       dot(PB, 0, 5, 9, "#5fd0c4") + dot(PB, 0.5, 5, 9, "#5fd0c4") + dot(PB, 1, 5, 9, "#5fd0c4") +
       '<g opacity="0"><animate attributeName="opacity" dur="' + T + 's" repeatCount="indefinite" keyTimes="' + kt([0, 3, 5, 9, 10, T]) + '" values="0;0;1;1;0;0"/>' +
         rect(404, 188, 136, 54, "#1d2b28", "#5fd0c4", 2) + txt(472, 212, "GPU 7", { s: 17 }) + txt(472, 232, "model copy 2", { s: 15, w: 600, c: "#bff0ea" }) + "</g>" +
-      lab(0.4, 3, "Few users: 1 copy", "人少：只開 1 份") +
+      lab(0, 3, "Few users: 1 copy", "人少：只開 1 份") +
       lab(3, 5, "Busy: start copy 2 (about 106 s)", "人多：自動加開第 2 份（實測約 106 秒）") +
       lab(5, 9, "2 copies share the work", "2 份一起處理") +
-      lab(9, 11.6, "Quiet again: remove copy 2 (76 s)", "人少：自動收掉第 2 份（實測 76 秒）") +
+      lab(9, 12, "Quiet again: remove copy 2 (76 s)", "人少：自動收掉第 2 份（實測 76 秒）") +
       "</g>" + '<style>@media (prefers-reduced-motion: reduce){.rs-anim{display:none}}</style>';
+    /* David 12/14: the Without side moves too - both copies stay on all the time; when few users come, GPU 7 sits idle but still holds the card. */
+    var dotN = function (p, begin, on, off) { return '<circle r="4.5" fill="#e0a07f"' + (on == null ? "" : ' opacity="0"') + '><animateMotion dur="1.5s" begin="' + begin + 's" repeatCount="indefinite" path="' + p + '"/>' + (on == null ? "" : vis(on, off, 0.05)) + "</circle>"; };
+    var QA = "M238 165 L404 149", QB = "M238 165 L404 215";
+    var animNo = '<g class="rs-anim">' +
+      dotN(QA, 0) + dotN(QA, 0.75, 3, 9) + dotN(QB, 0.37, 3, 9) + dotN(QB, 1.12, 3, 9) +
+      '<g opacity="0">' + vis(0.4, 3) + rect(404, 188, 136, 54, "#2a1f1a", "#d98a66", 2) + txt(472, 212, "GPU 7", { s: 17 }) + txt(472, 232, "idle, still on", { s: 15, w: 600, c: "#f0c2a8" }) + "</g>" +
+      '<g opacity="0">' + vis(9, 11.6) + rect(404, 188, 136, 54, "#2a1f1a", "#d98a66", 2) + txt(472, 212, "GPU 7", { s: 17 }) + txt(472, 232, "idle, still on", { s: 15, w: 600, c: "#f0c2a8" }) + "</g>" +
+      lab(0, 3, "Few users: GPU 7 idle but still held", "人少：GPU 7 閒著，卻一直佔著") +
+      lab(3, 9, "Busy: 2 fixed copies; a 3rd needs a person", "人多：固定 2 份，要再加得靠人工") +
+      lab(9, 12, "Quiet again: both copies keep running", "人少：2 份照樣一直開著") +
+      "</g>";
+    svgNo = svgNo + animNo;
     var svgYes = apps() + gate() + line(238, 165, 256, 165, "#d6b26b") +
       rect(256, 125, 96, 80, "rgba(122,167,255,.14)", "#7aa7ff", 2) + txt(304, 160, "Ray Serve", { c: "#9fc0ff", s: 16, w: 800 }) + txt(304, 182, "auto 1 to 2", { c: "#9fc0ff", s: 14, w: 500 }) +
       line(352, 165, 392, 149, "#7aa7ff") + line(352, 165, 392, 215, "#7aa7ff", true) + machine("added when busy") +
@@ -206,9 +219,9 @@
     var svg = function (inner, label) { return '<svg class="lr-svg" viewBox="0 0 560 330" role="img" aria-label="' + label + '">' + inner + "</svg>"; };
     $("rsArch").innerHTML = '<div class="lr-vs">' +
       '<div class="lr-side lr-no"><h3>Without<small class="zhs">沒有 Ray Serve</small></h3>' + svg(svgNo, "Each GPU runs one fixed copy of the model") +
-      '<p class="lr-pt">Each GPU runs one <b>fixed</b> copy of the model and stays on all the time; adding or removing a copy has to be <b>done by hand</b>.<small class="zhs">每張 GPU 固定跑一份模型、一直開著；要增減得靠人工處理</small></p></div>' +
+      '<p class="lr-pt">Each GPU runs one <b>fixed</b> copy of the model and stays on all the time; adding or removing a copy has to be <b>done by hand</b>.<small class="zhs">每張 GPU 固定跑一份模型、一直開著；要增減得靠人工處理</small></p><ul class="rs-pm"><li class="neg"><b>+19%</b> GPU time<small class="zhs">GPU 使用時間（1,248 對 1,047 GPU 秒，10 分鐘實測）</small></li><li class="neg"><b>Manual</b> add / remove<small class="zhs">加開或收掉都要人工處理</small></li></ul></div>' +
       '<div class="lr-side lr-yes"><h3>With<small class="zhs">有 Ray Serve</small></h3>' + svg(svgYes, "Ray Serve adds or removes the second copy by itself") +
-      '<p class="lr-pt">Ray Serve adds a second copy when <b>many</b> people are using the service, and removes it when only <b>a few</b> are.<small class="zhs">人多時自動加開第 2 份，人少時自動收掉，把 GPU 還給其他工作</small></p></div></div>';
+      '<p class="lr-pt">Ray Serve adds a second copy when <b>many</b> people are using the service, and removes it when only <b>a few</b> are.<small class="zhs">人多時自動加開第 2 份，人少時自動收掉，把 GPU 還給其他工作</small></p><ul class="rs-pm"><li class="pos"><b>−16%</b> GPU time<small class="zhs">GPU 使用時間（10 分鐘實測，閒置越久省越多）</small></li><li class="pos"><b>+42%</b> output with 2 copies<small class="zhs">2 份時每秒輸出（1.42 倍）</small></li><li class="pos"><b>0</b> failed of 8,385<small class="zhs">切換期間失敗筆數</small></li><li class="neg"><b>+106 s</b> to add copy 2, <b>76 s</b> to remove<small class="zhs">加開第 2 份要等的時間；收掉要 76 秒</small></li><li class="neg"><b>−1.3%</b> output, <b>+34 ms</b> first token<small class="zhs">多一層 Ray Serve 的代價（輸出、首字）</small></li></ul></div></div>';
   })();
   wrapEn();
   var tabs = [["1", $("lrTab1"), $("rsPh1")], ["2", $("lrTab2"), $("rsPh2")], ["3", $("lrTab3"), $("rsPh3")]];
