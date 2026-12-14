@@ -1001,8 +1001,8 @@
    [
     "Earlier test",
     "舊測試備註",
-    "SGLang, 12/06: −43% with 32 users. The draft side then ran at most 8 requests at once (no draft: 85), with 256-word answers and a longer draft, so it cannot be compared with the 12/15 run.",
-    "SGLang、12/06：32 人時 −43%。當時草稿組最多同時 8 個請求（未用草稿 85 個）、輸出 256 token、草稿較長（12 步／16 token），不能與 12/15 結果直接比較。"
+    "Old test, 12/06 (SGLang, 12 steps / 16 words): −43% with 32 users. The draft side then ran at most 8 at once, no draft 85, so the gap comes mainly from queueing; the two sides were not on equal terms.",
+    "12/06 舊測試（SGLang，12 步／16 字）：32 人時 −43%。當時草稿組同時最多 8 人、未用草稿 85 人，差距主要來自排隊，兩組條件不對等。"
    ],
    [
     "Future work",

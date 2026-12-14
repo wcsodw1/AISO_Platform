@@ -151,7 +151,7 @@ main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
           C.rows.map(r => { const d = Math.round((r[3] / r[2] - 1) * 100); return `<div class="rt-cr"><span>${two([r[0], r[1]])}</span><div>${bar(r[2])}${bar(r[3])}</div><b class="${(C.lower ? d > 0 : d < 0) ? "r" : ""}">${d > 0 ? "+" : d < 0 ? "−" : ""}${Math.abs(d)}%</b></div>`; }).join("") + "</div>";
       }).join("");
     }
-    const CHART = { eagle4: "#opPh2 .p3-figs", optimize: "#opPh2 .p3-figs", sglang: "#lmPh2 .p3-figs", lmcache: "#lmPh2 .p3-figs", colibri: "#opPh2 figure.p3-fig", rayserve: "#rsPh1 figure.p3-fig",
+    const CHART = { eagle4: "#none", optimize: "#opPh2 .p3-figs", sglang: "#lmPh2 .p3-figs", lmcache: "#lmPh2 .p3-figs", colibri: "#opPh2 figure.p3-fig", rayserve: "#rsPh1 figure.p3-fig",
       litellm: "#lrMain .lr-charts" }[key] || "#opPh2 .e4-prev > *:first-child";
     let more = null;
     /* the head block and the architecture are drawn by the page's own script, so wait for them */
