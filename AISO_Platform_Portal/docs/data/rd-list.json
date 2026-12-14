@@ -745,9 +745,9 @@
     "wait"
    ],
    "now": {
-    "kind": "idle",
-    "zh": "數據圖已補；調校已排（路由權重、16K／32K 前文），GPU 2、3 都空出就跑；Inkling 不支援 vLLM，不測",
-    "en": "Charts added; tuning queued (routing weights, 16K/32K opening text), starts when GPU 2 and 3 are both free; Inkling not supported on vLLM",
+    "kind": "run",
+    "zh": "調校進行中（12/14 12:56 起，GPU 2＋3，最多 3 小時）：路由權重、16K／32K 前文",
+    "en": "Tuning running (from 12/14 12:56, GPU 2+3, up to 3 h): routing weights, 16K/32K opening text",
     "as_of": "2026-12-14"
    },
    "zh": "分散式推論調度"
