@@ -23,7 +23,7 @@
   const sec = (en, zh, how, howZh, body) => `<h3 style="margin-top:28px">${bi(en, zh)}</h3><p class="kv-fine">${bi(how, howZh)}</p>${body}`;
   const r0 = v => Math.round(v).toLocaleString();
   function html(R, H, O, width, part, T) {
-    const chart = (rows, concs, keys, metrics) => window.BV.blocks(metrics.map(k => ({ k, def: M[k], width, context: "requests at once 同時請求數", rowHead: "At once",
+    const chart = (rows, concs, keys, metrics) => window.BV.blocks(metrics.map(k => ({ k, def: M[k], width, context: "requests at once 同時請求數", rowHead: "At once", xName: ["Requests at once (NP)", "同時請求數 NP（幾個人同時問）"],
       groups: concs.map(c => ({ label: String(c), sub: "", c })), series: series(keys),
       get: (key, g) => rows.find(x => x.path === key && x.conc === g.c) || null, baseline: null, message: "", noWarn: true, noSummary: true })));
     const kR = ["round-robin", "kv"], kH = ["single", "round-robin", "kv", "sglang"];
@@ -48,6 +48,13 @@
       if (!two || !three) return setTimeout(fill, 150);
       const w = Math.max(320, (two.closest("main") || document.body).clientWidth - 110);
       two.innerHTML = html(...a, w, 2); three.innerHTML = html(...a, w, 3, T);
+      /* one language at a time in the legend too */
+      [two, three].forEach(box => box.querySelectorAll(".v2-legend2 [data-lg]").forEach(el => {
+        const n = Object.values(NAME).find(v => el.textContent.trim() === v[0]); if (!n) return;
+        const t = [...el.childNodes].find(c => c.nodeType === 3 && c.textContent.trim()) || [...el.querySelectorAll("*")].find(c => c.children.length === 0 && c.textContent.trim() === n[0]);
+        if (!t) return;
+        const w2 = document.createElement("span"); w2.innerHTML = '<span class="lg-en">' + n[0] + '</span><span class="zhs">' + n[1] + "</span>"; t.replaceWith(w2);
+      }));
     };
     fill();
   }).catch(() => {});

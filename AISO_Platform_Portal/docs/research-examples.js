@@ -21,6 +21,9 @@
 .rt-charts{margin-top:14px}.rt-charts:empty{display:none}.rt-charts .p3-figs,.rt-charts .e4-prev{margin:0}
 .rt-more{margin:0 0 18px;border:1px solid rgba(243,239,229,.18);border-radius:8px!important;text-align:left}.rt-more>summary{padding:12px 16px;cursor:pointer;font-size:18px;font-weight:700}.rt-more>div{padding:0 12px 12px}
 main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
+.rt-detail{margin:0 0 14px;padding:14px 18px;border:1px solid rgba(243,239,229,.18);border-radius:8px!important;text-align:left}.rt-detail h3{margin:0 0 8px;font-size:21.33px}
+.rt-detail dl{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr);gap:6px 14px;margin:0}.rt-detail dt{color:var(--gold,#d6b26b);font-weight:700;font-size:16px}.rt-detail dd{margin:0;font-size:17px;line-height:1.55;min-width:0;overflow-wrap:anywhere}
+.rt-detail a{display:inline-block;margin-top:8px;color:var(--gold,#d6b26b);font-size:16px}
 .rt-story{margin:8px 0 0;font-size:16px;color:#b9b2a3}.rt-arch{margin-top:14px}.rt-arch:empty{display:none}.rt-arch>.lr-box{border:0;padding:0;margin:0}
 .rt-c{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:14px}
 .rt-i{border:1px solid rgba(243,239,229,.18);border-radius:8px!important;padding:10px 14px;cursor:help;min-width:0}.rt-i>b{display:block;font-size:16px;color:var(--gold,#d6b26b)}.rt-i>b::after{content:" ⓘ";color:#98a0ad;font-weight:400}
@@ -41,6 +44,13 @@ main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
       (x.chips ? `<div class="rt-top"><div class="rt-figs">${x.chips.map(fig).join("")}</div>${x.a ? `<div class="rt-cmp">${side(x.a)}<i aria-hidden="true">→</i>${side(x.b, true)}</div>` : ""}</div>` : "") +
       (x.story ? `<p class="rt-story">${two(x.story)}${x.note ? " " + two(x.note) : ""}</p>` : "") +
       '<div class="rt-arch"></div><div class="rt-charts"></div>' + (x.points ? `<div class="rt-c">${x.points.map(box).join("")}</div>` : "");
+    let detail = null;
+    if (x.detail) {
+      detail = document.createElement("section");
+      detail.className = "rt-detail";
+      detail.innerHTML = "<h3>" + bi("Details that matter", "重要細節") + "</h3><dl>" + x.detail.map(r => `<dt>${bi(r[0], r[1])}</dt><dd>${bi(r[2], r[3])}</dd>`).join("") + "</dl>" +
+        (key === "optimize" ? '<a href="benchmark-result.html">' + bi("Benchmark Result →", "到 Benchmark Result →") + "</a>" : "");
+    }
     /* before → after as a race to the finish: the faster side arrives first. Time values: less is faster; speeds: more is faster. */
     const num = v => { const t = String(v[1][0][0]).replace(/,/g, ""), f = t.match(/\d+(\.\d+)?/g); return f ? +f[f.length - 1] : 0; };
     const sides = sol.querySelectorAll(".rt-side");
@@ -65,6 +75,7 @@ main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
         const at = head || main.querySelector(".lr-ptabs");
         if (!at) return;
         at.parentNode.insertBefore(sol, at); placed = true;
+        if (detail) sol.after(detail);
         if (head && x.title) head.style.display = "none";
       }
       const slot = sol.querySelector(".rt-arch");
@@ -93,7 +104,7 @@ main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
           if (!more) {
             more = document.createElement("details"); more.className = "rt-more";
             more.innerHTML = "<summary>" + bi("Full data and test notes", "完整數據與測試紀錄") + "</summary><div></div>";
-            sol.after(more);
+            (detail || sol).after(more);
           }
           bodies.forEach(el => more.lastElementChild.appendChild(el));
         }

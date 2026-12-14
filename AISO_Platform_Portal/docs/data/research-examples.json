@@ -139,6 +139,26 @@
      ]
     ]
    ]
+  ],
+  "detail": [
+   [
+    "How it was measured",
+    "怎麼測的",
+    "Gemma 4 26B BF16 on vLLM, 2 PRO 6000 cards, 3K / 16K / 32K opening text, 1–64 users, median of 3 runs.",
+    "Gemma 4 26B BF16、vLLM、2 張 PRO 6000；前文 3K／16K／32K、1～64 人、3 次中位數。"
+   ],
+   [
+    "Keep in mind",
+    "要注意",
+    "Dynamo does not run llama.cpp, our usual engine, and cache reporting is off until switched on.",
+    "Dynamo 不支援本平台常用的 llama.cpp；快取回報預設關閉，要自己開。"
+   ],
+   [
+    "Next",
+    "下一步",
+    "More than one machine is not tested.",
+    "多台機器尚未測試。"
+   ]
   ]
  },
  "lmcache": {
@@ -240,6 +260,26 @@
       "+64% 兩邊執行環境不同"
      ]
     ]
+   ]
+  ],
+  "detail": [
+   [
+    "How it was measured",
+    "怎麼測的",
+    "The same documents sent again after they left the GPU cache, compared with no extra cache.",
+    "同一批文件移出 GPU 快取後再送一次，與沒有額外快取對照。"
+   ],
+   [
+    "Keep in mind",
+    "要注意",
+    "Only helps when documents come back; the two figures use different models.",
+    "只有文件會再回來才有效；兩個數字用的是不同模型。"
+   ],
+   [
+    "Next",
+    "下一步",
+    "Adopt only for that usage pattern.",
+    "只在這種使用型態採用。"
    ]
   ]
  },
@@ -350,6 +390,46 @@
       "100 題：91→90、92→93"
      ]
     ]
+   ],
+   [
+    "Inkling: no",
+    "Inkling 不適用",
+    "No draft feature; larger batch barely helps",
+    "沒有先猜字功能，調大批次幾乎沒加速",
+    [
+     [
+      "1 user: total output 0 to −1%, first word −4 to −10%",
+      "單人：總輸出 0～−1%、首字 −4～−10%"
+     ],
+     [
+      "5 users: total output +2 to +8%, first word +11 to +26% (slower)",
+      "5 人：總輸出 +2～+8%、首字 +11～+26%（變慢）"
+     ],
+     [
+      "PRO 6000 one card, Q4_K_M, batch 4096 / ubatch 2048, median of 3, 12/12 ok, 12/14",
+      "PRO 6000 單卡、Q4_K_M、batch 4096／ubatch 2048、3 次中位數、12／12 成功、12/14"
+     ]
+    ]
+   ]
+  ],
+  "detail": [
+   [
+    "How it was measured",
+    "怎麼測的",
+    "Gemma 4 26B and 31B on one card, 1 and 5 users, 4K and 16K input, 1,024 output, median of 3.",
+    "Gemma 4 26B 與 31B、單卡、1 與 5 人、4K 與 16K 輸入、輸出 1,024、3 次中位數。"
+   ],
+   [
+    "Keep in mind",
+    "要注意",
+    "Settings are per model; Inkling gains almost nothing.",
+    "設定要逐模型調；Inkling 幾乎沒有加速。"
+   ],
+   [
+    "Next",
+    "下一步",
+    "Keep Inkling on the standard setting.",
+    "Inkling 維持標準設定。"
    ]
   ]
  },
@@ -452,6 +532,26 @@
       "首字 224 毫秒，vLLM 202 毫秒"
      ]
     ]
+   ]
+  ],
+  "detail": [
+   [
+    "How it was measured",
+    "怎麼測的",
+    "Gemma 4 26B BF16 on one card, reuse on and off, SGLang against vLLM, 12/06.",
+    "Gemma 4 26B BF16、單卡，重用開關對照、SGLang 對 vLLM，12/06。"
+   ],
+   [
+    "Keep in mind",
+    "要注意",
+    "The large gain comes from reuse itself, not from changing engines.",
+    "大幅改善來自重用本身，不是換引擎。"
+   ],
+   [
+    "Next",
+    "下一步",
+    "Stay on vLLM.",
+    "維持 vLLM。"
    ]
   ]
  },
@@ -567,6 +667,26 @@
      ]
     ]
    ]
+  ],
+  "detail": [
+   [
+    "How it was measured",
+    "怎麼測的",
+    "Qwen3.8 27B BF16 on one card, with and without the draft model, 1 / 8 / 32 users, 12/06.",
+    "Qwen3.8 27B BF16、單卡，有無草稿模型對照，1／8／32 人，12/06。"
+   ],
+   [
+    "Keep in mind",
+    "要注意",
+    "The gain turns into a loss as users grow; the turning point is not measured yet.",
+    "人數增加後效益會變成損失；轉折點人數尚未量到。"
+   ],
+   [
+    "Next",
+    "下一步",
+    "Test 8K input to find that turning point.",
+    "補測 8K，找出轉折點。"
+   ]
   ]
  },
  "gufo": {
@@ -672,6 +792,26 @@
       "在 AMD 迷你電腦上測，不是 PRO 6000"
      ]
     ]
+   ]
+  ],
+  "detail": [
+   [
+    "How it was measured",
+    "怎麼測的",
+    "The same model file as llama.cpp, one user, 4K / 8K / 16K, AMD mini PC, mean of 3 runs.",
+    "與 llama.cpp 同一模型檔、單人、4K／8K／16K、AMD 迷你電腦、3 次平均。"
+   ],
+   [
+    "Keep in mind",
+    "要注意",
+    "Not measured on the PRO 6000.",
+    "沒有在 PRO 6000 上測。"
+   ],
+   [
+    "Next",
+    "下一步",
+    "Test 5 users at once.",
+    "補測 5 人併發。"
    ]
   ]
  },
@@ -785,6 +925,26 @@
      ]
     ]
    ]
+  ],
+  "detail": [
+   [
+    "How it was measured",
+    "怎麼測的",
+    "The same GGUF file as llama.cpp, one PRO 6000, 1 and 5 users, 4K / 8K / 16K, 3 runs.",
+    "與 llama.cpp 同一 GGUF 檔、單張 PRO 6000、1 與 5 人、4K／8K／16K、各 3 次。"
+   ],
+   [
+    "Keep in mind",
+    "要注意",
+    "Only models with a dedicated Maya engine benefit.",
+    "只有具 Maya 專用引擎的模型受益。"
+   ],
+   [
+    "Next",
+    "下一步",
+    "Find which common models have one.",
+    "確認通用模型中哪些有。"
+   ]
   ]
  },
  "tensorfold": {
@@ -890,6 +1050,26 @@
       "100 題答對 88 對 91，待重跑"
      ]
     ]
+   ]
+  ],
+  "detail": [
+   [
+    "How it was measured",
+    "怎麼測的",
+    "Qwen3.6 35B on one PRO 6000, 1 and 5 users, 4K / 8K / 16K, 3 runs each.",
+    "Qwen3.6 35B、單張 PRO 6000、1 與 5 人、4K／8K／16K、各 3 次。"
+   ],
+   [
+    "Keep in mind",
+    "要注意",
+    "The two engines use different file formats, so part of the gap may come from that.",
+    "兩邊模型檔格式不同，差距可能部分來自格式。"
+   ],
+   [
+    "Next",
+    "下一步",
+    "Rerun the 100 questions.",
+    "重跑 100 題。"
    ]
   ]
  },
@@ -999,6 +1179,26 @@
      ]
     ]
    ]
+  ],
+  "detail": [
+   [
+    "How it was measured",
+    "怎麼測的",
+    "One PRO 6000 card, mixed short and long requests; server counts are calculated from it.",
+    "單張 PRO 6000 混合長短請求；伺服器台數由單卡實測試算。"
+   ],
+   [
+    "Keep in mind",
+    "要注意",
+    "Whole servers and several cards are not measured.",
+    "整機與多卡未實測。"
+   ],
+   [
+    "Next",
+    "下一步",
+    "Measure multi-card before buying.",
+    "採購前先量多卡。"
+   ]
   ]
  },
  "basalt": {
@@ -1094,6 +1294,26 @@
       "僅單側啟用推測解碼"
      ]
     ]
+   ]
+  ],
+  "detail": [
+   [
+    "How it was measured",
+    "怎麼測的",
+    "Basic test: one short prompt, one user, mean of 3.",
+    "基本測試：單人短提示、3 次平均。"
+   ],
+   [
+    "Keep in mind",
+    "要注意",
+    "Not like for like yet: weights and decoding settings differ.",
+    "條件尚未對齊：權重與解碼設定不同。"
+   ],
+   [
+    "Next",
+    "下一步",
+    "Standard test with 4K / 8K / 16K and 100 questions.",
+    "做 4K／8K／16K 與 100 題的標準測試。"
    ]
   ]
  },
@@ -1195,6 +1415,26 @@
      ]
     ]
    ]
+  ],
+  "detail": [
+   [
+    "How it was measured",
+    "怎麼測的",
+    "Qwen3.6-35B-A3B on one card, video memory limited step by step, same questions.",
+    "Qwen3.6-35B-A3B、單卡，逐步限制顯存、相同問題。"
+   ],
+   [
+    "Keep in mind",
+    "要注意",
+    "Not comparable with the Gemma baseline.",
+    "不可與 Gemma 基準直接比較。"
+   ],
+   [
+    "Next",
+    "下一步",
+    "Test a model larger than the card and check answers.",
+    "測超出顯存的模型並查回答品質。"
+   ]
   ]
  },
  "rocm": {
@@ -1290,6 +1530,26 @@
       "下一步：評估是否測試"
      ]
     ]
+   ]
+  ],
+  "detail": [
+   [
+    "How it was measured",
+    "怎麼測的",
+    "The same engine, files and settings, ROCm against Vulkan, 12 cases, 3 runs each, 12/06.",
+    "同引擎、同檔、同設定，ROCm 對 Vulkan，12 個情境各 3 次，12/06。"
+   ],
+   [
+    "Keep in mind",
+    "要注意",
+    "Only the AMD mini PC and this ROCm build were tested.",
+    "只測了 AMD 迷你電腦與這個 ROCm 版本。"
+   ],
+   [
+    "Next",
+    "下一步",
+    "Decide whether to test the full ROCm build.",
+    "評估是否測試完整版 ROCm。"
    ]
   ]
  },
@@ -1392,6 +1652,26 @@
       "應用自行分流可得相近速度"
      ]
     ]
+   ]
+  ],
+  "detail": [
+   [
+    "How it was measured",
+    "怎麼測的",
+    "Real requests through the gateway to two machines, one switched off partway.",
+    "真實請求經閘道送到兩台機器，途中關掉一台。"
+   ],
+   [
+    "Keep in mind",
+    "要注意",
+    "The two machines run different precision, so speed multiples show load sharing only.",
+    "兩台精度不同，速度倍數只代表分流效果。"
+   ],
+   [
+    "Next",
+    "下一步",
+    "Add a third machine.",
+    "再加一台機器。"
    ]
   ]
  },
@@ -1505,6 +1785,26 @@
      ]
     ]
    ]
+  ],
+  "detail": [
+   [
+    "How it was measured",
+    "怎麼測的",
+    "Gemma 4 26B on the PRO 6000, one short load cycle with copies added and removed.",
+    "Gemma 4 26B、PRO 6000，一次短的負載週期，自動加開與收掉。"
+   ],
+   [
+    "Keep in mind",
+    "要注意",
+    "One short sample; real daily savings depend on idle time.",
+    "單一短樣本；每天實際省多少看閒置時間。"
+   ],
+   [
+    "Next",
+    "下一步",
+    "Find the limit under longer, real load.",
+    "用更長的真實負載找上限。"
+   ]
   ]
  },
  "kyojin": {
@@ -1560,6 +1860,26 @@
       "沒有可比較的量測"
      ]
     ]
+   ]
+  ],
+  "detail": [
+   [
+    "How it was measured",
+    "怎麼測的",
+    "Feasibility check only; nothing has been run.",
+    "僅做可行性確認，尚未執行。"
+   ],
+   [
+    "Keep in mind",
+    "要注意",
+    "No speed or quality figure exists yet.",
+    "目前沒有任何速度或品質數字。"
+   ],
+   [
+    "Next",
+    "下一步",
+    "Basic test after the model is downloaded.",
+    "模型下載後做基本測試。"
    ]
   ]
  }

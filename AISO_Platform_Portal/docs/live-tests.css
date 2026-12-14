@@ -40,3 +40,5 @@ main.lt .lt-delta b.g{color:#6fdc9a}main.lt .lt-delta b.r{color:#ef8f78}
 main.lt .lt-grid table{table-layout:fixed}
 main.lt .lt-grid td,main.lt .lt-grid th{white-space:normal;word-break:break-word}
 main.lt .lt-grid td.now{background:rgba(242,180,65,.18);animation:ltPulse 1.6s ease-in-out infinite}
+/* phone: the list under each track names every block, so the blocks carry colour only; every second hour on the axis */
+@media (max-width:600px){main.lt .lt-blk{color:transparent!important;padding:0}main.lt .lt-axis span:first-child{transform:none}main.lt .lt-axis span:last-child{transform:translateX(-100%)}main.lt .lt-axis span.odd{display:none}}

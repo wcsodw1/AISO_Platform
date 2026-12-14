@@ -47,6 +47,7 @@ window.BV=(function(){
 
  /* line chart: same data and axis as the bars; one line per series across the input lengths */
  const gwOf=o=>{const n=o.groups.length,L=68,R=30,W=Math.min(780,Math.max(o.width||0,n*150+L+R));return (W-L-R)/n};
+ (()=>{const c=document.createElement("style");c.textContent='.bv-xzh{display:none}html[data-lang="zh"] .bv-xzh{display:inline}html[data-lang="zh"] .bv-xen{display:none}';document.head.appendChild(c)})();
  const SHAPES=["circle","square","triangle","diamond"];
  const mark=(shape,cx,cy,r,fill,tip="",a="")=>shape==="square"?`<rect ${a} x="${cx-r}" y="${cy-r}" width="${2*r}" height="${2*r}" rx="1.5" fill="${fill}" stroke="#0b0f17" stroke-width="2">${tip}</rect>`:shape==="triangle"?`<polygon ${a} points="${cx},${cy-r-1.5} ${cx+r+1.5},${cy+r} ${cx-r-1.5},${cy+r}" fill="${fill}" stroke="#0b0f17" stroke-width="2" stroke-linejoin="round">${tip}</polygon>`:shape==="diamond"?`<polygon ${a} points="${cx},${cy-r-2} ${cx+r+2},${cy} ${cx},${cy+r+2} ${cx-r-2},${cy}" fill="${fill}" stroke="#0b0f17" stroke-width="2" stroke-linejoin="round">${tip}</polygon>`:`<circle ${a} cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="#0b0f17" stroke-width="2">${tip}</circle>`;
  function lineSvg(o){
@@ -72,7 +73,7 @@ window.BV=(function(){
    else if(side){let last=-1e9;pts.slice().sort((a,b)=>a.py-b.py).forEach(p=>{p.ly=Math.max(p.py+5,last+19);last=p.ly})}
    else{
    pts.forEach(p=>{const close=pts.some(o=>o!==p&&o.py<p.py&&p.py-o.py<26);p.ly=close?p.py+24:p.py-12});
-   let last=-1e9;pts.slice().sort((a,b)=>a.ly-b.ly||a.py-b.py).forEach(p=>{p.ly=Math.max(p.ly,last+20);last=p.ly});}
+   let last=-1e9;pts.slice().sort((a,b)=>a.ly-b.ly||a.py-b.py).forEach(p=>{p.ly=Math.max(p.ly,last+20);last=p.ly});const over=last-(y(0)-6);if(over>0)pts.forEach(p=>{p.ly-=over});}
    pts.forEach(p=>{const red=k==="ttft_s"&&p.r.ttft_over_180s;
     const cx=x(q)+off(p.j),tip=`<title>${esc(p.se.label)} · ${esc(g.label)}: ${fmt(k,p.v)} ${esc(def.unit)}</title>`;
     const at=`data-s="${p.j}" class="bv-pt"`;
@@ -82,6 +83,7 @@ window.BV=(function(){
    if(o.skip)series.forEach((se,j)=>{if(!get(se.key,g)&&o.skip(se.key,g))s+=`<text class="bl dn" x="${x(q)+off(j)}" y="${y(0)-8}" text-anchor="middle" style="font-size:20px">✕<title>${esc(se.label)} · ${esc(g.label)}: SKIP</title></text>`});
   });
   groups.forEach((g,q)=>{s+=`<text x="${x(q)}" y="${H-46}" text-anchor="middle" class="xl">${esc(g.label)}</text><text x="${x(q)}" y="${H-20}" text-anchor="middle" class="xl2">${esc(g.sub||"")}</text>`});
+  if(o.xName)s+=`<text x="${(L+W-R)/2}" y="${H-14}" text-anchor="middle" class="bv-ax bv-xen">${esc(o.xName[0])}</text><text x="${(L+W-R)/2}" y="${H-14}" text-anchor="middle" class="bv-ax bv-xzh">${esc(o.xName[1])}</text>`;
   return `<div class="v2-chartwrap bv-fit${series.length>=2||o.many?" bv-many":""}"><svg class="bv-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;width:100%;max-width:${W}px;height:auto;margin:0 auto" role="img" aria-label="${esc(def.short)} line chart">${s}</svg></div>`;
  }
  /* hover or click a line / point: that series is picked out, enlarged, its values drawn right at its points and the others dimmed; click again (or the empty chart) to release (David 2026-11-19) */

@@ -17,10 +17,10 @@
       const l = pos(a), w = Math.max(1.5, pos(b) - l);
       return `<div class="lt-blk ${it.status}" style="left:${l}%;width:${w}%" title="${esc(it.name_en)} · ${a}–${b}">${esc(it.name_en.replace(/ \(.*\)$/, ""))}</div>`;
     }).join("");
-    const ticks = []; for (let h = Math.ceil(t0 / 60); h * 60 <= t1; h++) ticks.push(`<span style="left:${(h * 60 - t0) / W * 100}%">${h}:00</span>`);
+    const ticks = []; for (let h = Math.ceil(t0 / 60); h * 60 <= t1; h++) ticks.push(`<span class="${h % 2 ? "odd" : ""}" style="left:${(h * 60 - t0) / W * 100}%">${h}:00</span>`);
     const nowM = min(now), mark = nowM >= t0 && nowM <= t1 ? `<div class="lt-now" style="left:${(nowM - t0) / W * 100}%"></div>` : "";
     const list = g.items.map(it => {
-      const link = it.status === "done" && RESULT[it.key] ? ` · <a href="${RESULT[it.key]}">Result</a>` : "";
+      const link = it.status === "done" && RESULT[it.key] ? ` · <a href="${RESULT[it.key]}">${bi("Result", "看結果")}</a>` : "";
       const n = (it.cells || []).length ? ` · ${it.cells.length} cells` : "";
       return `<div class="lt-li ${it.status}">${bi(esc(it.name_en), esc(it.name_zh))} <em>${bi(`${ST[it.status][0]} · ${it.start || it.plan[0]}–${it.end || it.plan[1]}${n}`, ST[it.status][1])}</em>${link}</div>`;
     }).join("");
@@ -57,7 +57,7 @@
     const run = D.gpus.filter(g => g.items.some(i => i.status === "run")).length, done = items.filter(i => i.status === "done").length;
     const nowStr = new Date().toTimeString().slice(0, 5), today = new Date().toISOString().slice(0, 10);
     const stale = D.date !== today || min(nowStr) - min(D.updated) > 30;
-    $("ltHead").innerHTML = `<b>${bi(`${run} ${run === 1 ? "card" : "cards"} running`, `${run} 張卡在跑`)}</b><span>${bi(`${items.length} items today · ${done} done`, `今天 ${items.length} 項・完成 ${done}`)}</span><span class="${stale ? "lt-stale" : ""}">${bi(`${esc(D.machine)} · data updated ${esc(D.date)} ${esc(D.updated)}${stale ? " · not live" : ""}`, stale ? "非即時" : "資料更新時間")}</span>`;
+    $("ltHead").innerHTML = `<b>${bi(`${run} ${run === 1 ? "card" : "cards"} running`, `${run} 張卡在跑`)}</b><span>${bi(`${items.length} items today · ${done} done`, `今天 ${items.length} 項・完成 ${done}`)}</span><span class="${stale ? "lt-stale" : ""}">${bi(`${esc(D.machine)} · data updated ${esc(D.date)} ${esc(D.updated)}${stale ? " · not live" : ""}`, `${esc(D.machine)}・資料更新 ${esc(D.date)} ${esc(D.updated)}${stale ? "・非即時" : ""}`)}</span>`;
     const starts = D.gpus.flatMap(g => g.items.map(i => min(i.start || i.plan[0]))), ends = D.gpus.flatMap(g => g.items.map(i => min(i.end || i.plan[1])));
     const t0 = Math.floor(Math.min(...starts) / 60) * 60, t1 = Math.ceil(Math.max(...ends) / 60) * 60;
     $("ltLanes").innerHTML = D.gpus.map(g => lane(g, t0, t1, D.updated)).join("");
