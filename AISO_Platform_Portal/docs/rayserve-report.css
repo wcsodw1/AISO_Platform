@@ -119,3 +119,16 @@ main.lr.rs-p2off #lrTab2,main.lr.rs-p2off #rsPh2{display:none!important}
 .lr-vs .rs-pm li.pos b{color:#7fd39a}
 .lr-vs .rs-pm li.neg b{color:#ef8f78}
 .lr-vs .rs-pm small.zhs{display:block;font-size:16px;color:#cfc7b4;margin-left:78px}
+
+/* David 2026-12-14: spacing and colour of the Without / With figures; columns may shrink so the right one is not cut off */
+@media(min-width:901px){main.lr .lr-vs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+main.lr .lr-side{min-width:0}
+main.lr .lr-side :is(small,p,li){white-space:normal!important;overflow-wrap:anywhere}
+main.lr .lr-vs .rs-pm{gap:0;margin-top:14px}
+main.lr .lr-vs .rs-pm li{padding:10px 0;border-top:1px solid rgba(243,239,229,.12)}
+main.lr .lr-vs .rs-pm li.cost{border-top:1px dashed rgba(239,143,120,.7);margin-top:8px}
+main.lr .lr-vs .rs-pm li b:first-child{min-width:96px;margin-right:10px;font-size:21px}
+main.lr .lr-vs .rs-pm li small.zhs{margin-left:0}
+/* one caption language at a time under the animation */
+html[data-lang="zh"] main.lr .lab-en,html:not([data-lang="zh"]):not([data-lang="both"]) main.lr .lab-zh{display:none}
+html:not([data-lang="zh"]):not([data-lang="both"]) main.lr .lab-en{transform:translateY(18px)}
