@@ -1,0 +1,442 @@
+{
+ "date": "2026-12-14",
+ "machine": "PRO6000, one card",
+ "rows": [
+  {
+   "model": "inkling",
+   "engine": "llama",
+   "cells": {
+    "1x4K": {
+     "total": 84.5,
+     "decode": 95.8,
+     "ttft": 1.42,
+     "runs": 3
+    },
+    "1x8K": {
+     "total": 71.8,
+     "decode": 91.5,
+     "ttft": 3.12,
+     "runs": 3
+    },
+    "1x16K": {
+     "total": 52.3,
+     "decode": 86.2,
+     "ttft": 7.73,
+     "runs": 3
+    },
+    "5x4K": {
+     "total": 189.9,
+     "decode": 47.6,
+     "ttft": 5.6,
+     "runs": 3
+    },
+    "5x8K": {
+     "total": 139.9,
+     "decode": 39.0,
+     "ttft": 10.57,
+     "runs": 3
+    },
+    "5x16K": {
+     "total": 77.2,
+     "decode": 25.5,
+     "ttft": 26.32,
+     "runs": 3
+    }
+   },
+   "card": "GPU 3"
+  },
+  {
+   "model": "inkling",
+   "engine": "maya",
+   "cells": {
+    "1x4K": {
+     "total": 123.8,
+     "decode": 139.7,
+     "ttft": 0.88,
+     "runs": 3
+    },
+    "1x8K": {
+     "total": 112.7,
+     "decode": 138.7,
+     "ttft": 1.62,
+     "runs": 3
+    },
+    "1x16K": {
+     "total": 94.8,
+     "decode": 134.4,
+     "ttft": 3.19,
+     "runs": 3
+    },
+    "5x4K": {
+     "total": 222.7,
+     "decode": 51.5,
+     "ttft": 2.95,
+     "runs": 3
+    },
+    "5x8K": {
+     "total": 186.1,
+     "decode": 46.6,
+     "ttft": 5.49,
+     "runs": 3
+    },
+    "5x16K": {
+     "total": 140.4,
+     "decode": 39.1,
+     "ttft": 10.36,
+     "runs": 3
+    }
+   },
+   "card": "GPU 2"
+  },
+  {
+   "model": "inkling",
+   "engine": "magnitude",
+   "cells": {
+    "1x4K": {
+     "total": 94.5,
+     "decode": 98.7,
+     "ttft": 0.44,
+     "runs": 3
+    },
+    "1x8K": {
+     "total": 86.4,
+     "decode": 93.0,
+     "ttft": 0.77,
+     "runs": 3
+    },
+    "1x16K": {
+     "total": 71.1,
+     "decode": 79.9,
+     "ttft": 1.59,
+     "runs": 3
+    },
+    "5x4K": {
+     "total": 210.4,
+     "decode": 47.6,
+     "ttft": 2.72,
+     "runs": 3
+    },
+    "5x8K": {
+     "total": 175.4,
+     "decode": 42.7,
+     "ttft": 5.3,
+     "runs": 3
+    },
+    "5x16K": {
+     "total": 129.8,
+     "decode": 35.2,
+     "ttft": 9.73,
+     "runs": 3
+    }
+   },
+   "card": "GPU 3"
+  },
+  {
+   "model": "inkling",
+   "engine": "basalt",
+   "cells": {
+    "1x4K": {
+     "total": 316.5,
+     "decode": 341.6,
+     "ttft": 0.2,
+     "runs": 3
+    },
+    "1x8K": {
+     "total": 293.4,
+     "decode": 329.2,
+     "ttft": 0.39,
+     "runs": 3
+    },
+    "1x16K": {
+     "total": 273.5,
+     "decode": 348.3,
+     "ttft": 0.76,
+     "runs": 3
+    },
+    "5x4K": {
+     "total": 597.0,
+     "decode": 129.3,
+     "ttft": 0.69,
+     "runs": 3
+    },
+    "5x8K": {
+     "total": 542.2,
+     "decode": 125.8,
+     "ttft": 1.27,
+     "runs": 3
+    },
+    "5x16K": {
+     "total": 436.8,
+     "decode": 111.1,
+     "ttft": 2.5,
+     "runs": 3
+    }
+   },
+   "card": "GPU 3"
+  },
+  {
+   "model": "gemma26",
+   "engine": "llama",
+   "cells": {
+    "1x4K": {
+     "total": 137.8,
+     "decode": 151.8,
+     "ttft": 0.66,
+     "runs": 3
+    },
+    "1x8K": {
+     "total": 102.1,
+     "decode": 135.8,
+     "ttft": 2.47,
+     "runs": 3
+    },
+    "1x16K": {
+     "total": 85.1,
+     "decode": 126.1,
+     "ttft": 3.89,
+     "runs": 3
+    },
+    "5x4K": {
+     "total": 305.9,
+     "decode": 70.9,
+     "ttft": 2.35,
+     "runs": 3
+    },
+    "5x8K": {
+     "total": 224.3,
+     "decode": 60.3,
+     "ttft": 5.36,
+     "runs": 3
+    },
+    "5x16K": {
+     "total": 168.2,
+     "decode": 48.5,
+     "ttft": 9.32,
+     "runs": 3
+    }
+   },
+   "card": "GPU 3"
+  },
+  {
+   "model": "gemma26",
+   "engine": "magnitude",
+   "cells": {
+    "1x4K": {
+     "total": 213.6,
+     "decode": 227.3,
+     "ttft": 0.3,
+     "runs": 3
+    },
+    "1x8K": {
+     "total": 195.0,
+     "decode": 218.5,
+     "ttft": 0.61,
+     "runs": 3
+    },
+    "1x16K": {
+     "total": 165.5,
+     "decode": 208.1,
+     "ttft": 1.28,
+     "runs": 3
+    },
+    "5x4K": {
+     "total": 422.5,
+     "decode": 103.3,
+     "ttft": 2.13,
+     "runs": 3
+    },
+    "5x8K": {
+     "total": 322.6,
+     "decode": 94.5,
+     "ttft": 5.07,
+     "runs": 3
+    },
+    "5x16K": {
+     "total": 210.7,
+     "decode": 82.1,
+     "ttft": 11.8,
+     "runs": 3
+    }
+   },
+   "card": "GPU 3"
+  },
+  {
+   "model": "gemma26",
+   "engine": "basalt",
+   "cells": {
+    "1x4K": {
+     "total": 322.2,
+     "decode": 338.0,
+     "ttft": 0.17,
+     "runs": 3
+    },
+    "1x8K": {
+     "total": 311.7,
+     "decode": 344.4,
+     "ttft": 0.33,
+     "runs": 3
+    },
+    "1x16K": {
+     "total": 248.4,
+     "decode": 302.8,
+     "ttft": 0.72,
+     "runs": 3
+    },
+    "5x4K": {
+     "total": 616.7,
+     "decode": 132.6,
+     "ttft": 0.57,
+     "runs": 3
+    },
+    "5x8K": {
+     "total": 520.5,
+     "decode": 118.0,
+     "ttft": 1.13,
+     "runs": 3
+    },
+    "5x16K": {
+     "total": 395.5,
+     "decode": 98.1,
+     "ttft": 2.48,
+     "runs": 3
+    }
+   },
+   "card": "GPU 3"
+  },
+  {
+   "model": "gemma26",
+   "engine": "kyojin",
+   "cells": {
+    "1x4K": {
+     "total": 136.0,
+     "decode": 146.9,
+     "ttft": 0.55,
+     "runs": 3
+    },
+    "1x8K": {
+     "total": 129.5,
+     "decode": 144.9,
+     "ttft": 0.85,
+     "runs": 3
+    },
+    "1x16K": {
+     "total": 118.5,
+     "decode": 141.9,
+     "ttft": 1.42,
+     "runs": 3
+    },
+    "5x4K": {
+     "total": 393.5,
+     "decode": 98.7,
+     "ttft": 2.66,
+     "runs": 3
+    },
+    "5x8K": {
+     "total": 313.2,
+     "decode": 79.9,
+     "ttft": 3.54,
+     "runs": 3
+    },
+    "5x16K": {
+     "total": 235.3,
+     "decode": 66.3,
+     "ttft": 6.4,
+     "runs": 3
+    }
+   },
+   "card": "GPU 2"
+  }
+ ],
+ "baseline_gpu2": {
+  "inkling": {
+   "1x4K": {
+    "total": 81.6,
+    "decode": 92.7,
+    "ttft": 1.46,
+    "runs": 3
+   },
+   "1x8K": {
+    "total": 68.4,
+    "decode": 87.6,
+    "ttft": 3.25,
+    "runs": 3
+   },
+   "1x16K": {
+    "total": 50.3,
+    "decode": 83.4,
+    "ttft": 8.09,
+    "runs": 3
+   },
+   "5x4K": {
+    "total": 170.5,
+    "decode": 43.0,
+    "ttft": 6.1,
+    "runs": 3
+   },
+   "5x8K": {
+    "total": 127.5,
+    "decode": 35.5,
+    "ttft": 11.22,
+    "runs": 3
+   },
+   "5x16K": {
+    "total": 70.7,
+    "decode": 23.3,
+    "ttft": 28.28,
+    "runs": 3
+   }
+  },
+  "gemma26": {
+   "1x4K": {
+    "total": 140.2,
+    "decode": 152.9,
+    "ttft": 0.64,
+    "runs": 3
+   },
+   "1x8K": {
+    "total": 101.1,
+    "decode": 134.2,
+    "ttft": 2.48,
+    "runs": 3
+   },
+   "1x16K": {
+    "total": 85.9,
+    "decode": 126.1,
+    "ttft": 3.79,
+    "runs": 3
+   },
+   "5x4K": {
+    "total": 290.9,
+    "decode": 68.6,
+    "ttft": 2.58,
+    "runs": 3
+   },
+   "5x8K": {
+    "total": 242.8,
+    "decode": 61.6,
+    "ttft": 4.58,
+    "runs": 3
+   },
+   "5x16K": {
+    "total": 172.7,
+    "decode": 49.2,
+    "ttft": 8.8,
+    "runs": 3
+   }
+  }
+ },
+ "score": {
+  "inkling": {
+   "llama": 80,
+   "maya": null,
+   "magnitude": 90,
+   "basalt": 89
+  },
+  "gemma26": {
+   "llama": 90,
+   "magnitude": 91,
+   "basalt": 93,
+   "kyojin": null
+  }
+ }
+}
