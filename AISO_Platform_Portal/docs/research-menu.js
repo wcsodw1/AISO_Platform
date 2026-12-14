@@ -103,18 +103,21 @@
  if(!/\.html$/.test(here))return;
  var EN={"推論引擎與加速":"Inference acceleration","記憶體與 MoE 優化":"Memory & MoE","部署與服務管理":"Deployment & serving","AMD 平台":"AMD"};
  var SHORT={"Optimize":["Acceleration combo","加速組合"],"Slot Benchmark":["Slot","單卡多人"],"Project Maya":["Maya"],"NVIDIA Dynamo":["Dynamo"],"AMD ROCm / AI 軟體":["ROCm"]};
- var SAME={"AMD 平台":"推論引擎與加速"};   /* ROCm sits with the engines, as on the Optimize page's method row */
+ var SAME={"AMD 平台":"推論引擎與加速"};
+ var MOVE={"slot-report.html":"部署與服務管理"};   /* David 2026-12-14 「推論跟deploy」: two lines; one GPU serving many people is a deployment topic */
+ var PAIR=["推論引擎與加速","部署與服務管理"],NAME={"推論引擎與加速":["Inference","推論"],"部署與服務管理":["Deploy","部署"]};   /* ROCm sits with the engines, as on the Optimize page's method row */
  var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
  fetch("data/rd-list.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
   var rows=[],seen={};
-  (d.items||[]).concat(d.results||[]).forEach(function(x){if(!x.href||!x.category)return;var h=x.href.split(/[?#]/)[0];if(seen[h])return;seen[h]=1;rows.push({h:h,href:x.href,t:x.task,c:SAME[x.category]||x.category})});
+  (d.items||[]).concat(d.results||[]).forEach(function(x){if(!x.href||!x.category)return;var h=x.href.split(/[?#]/)[0];if(seen[h])return;seen[h]=1;rows.push({h:h,href:x.href,t:x.task,c:MOVE[h]||SAME[x.category]||x.category})});
   var me=rows.filter(function(x){return x.h===here})[0];if(!me)return;
   var css=document.createElement("style");
-  css.textContent=".rs-sib{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 18px}.rs-sib>span{color:#98a0ad;font-size:15px;margin-right:4px}.rs-sib a{padding:7px 14px;border:1px solid rgba(243,239,229,.22);border-radius:8px!important;color:#f3efe5;text-decoration:none;font-size:15px;font-weight:700;line-height:1.4}.rs-sib a:hover{border-color:#d8c779}.rs-sib a[aria-current]{background:#f3efe5;border-color:#f3efe5;color:#14171c}.rs-sib a small.zhs{margin:0;font-size:inherit;color:inherit}.rs-sib a.rs-all{border-style:dashed;font-weight:400}";
+  css.textContent=".rs-sib{display:block;margin:14px 0 18px}.rs-g{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.rs-l{color:#98a0ad;font-size:15px;min-width:44px}.rs-sib a{padding:7px 14px;border:1px solid rgba(243,239,229,.22);border-radius:8px!important;color:#f3efe5;text-decoration:none;font-size:15px;font-weight:700;line-height:1.4}.rs-sib a:hover{border-color:#d8c779}.rs-sib a[aria-current]{background:#f3efe5;border-color:#f3efe5;color:#14171c}.rs-sib a small.zhs{margin:0;font-size:inherit;color:inherit}.rs-sib a.rs-all{border-style:dashed;font-weight:400}";
   document.head.appendChild(css);
   var bar=document.createElement("nav");bar.className="rs-sib";bar.setAttribute("aria-label","Related research");
   var btn=function(x){var s=SHORT[x.t]||[x.t];return '<a href="'+esc(x.href)+'"'+(x.h===here?' aria-current="page"':"")+">"+(s[1]?"<span>"+esc(s[0])+'</span><small class="zhs">'+esc(s[1])+"</small>":esc(s[0]))+"</a>"};
-  bar.innerHTML="<span><span>"+esc(EN[me.c]||me.c)+'</span><small class="zhs">'+esc(me.c==="推論引擎與加速"?"推論加速":me.c)+"</small></span>"+rows.filter(function(x){return x.c===me.c}).map(btn).join("")+'<a class="rs-all" href="research.html"><span>All research</span><small class="zhs">全部研究</small></a>';
+  var cats=PAIR.indexOf(me.c)>-1?PAIR:[me.c];
+  bar.innerHTML=cats.map(function(c,i){var n=NAME[c]||[EN[c]||c,c];return '<div class="rs-g"><span class="rs-l"><span>'+esc(n[0])+'</span><small class="zhs">'+esc(n[1])+"</small></span>"+rows.filter(function(x){return x.c===c}).map(btn).join("")+(i===cats.length-1?'<a class="rs-all" href="research.html"><span>All research</span><small class="zhs">全部研究</small></a>':"")+"</div>"}).join("");
   var hero=main.querySelector(".v2-hero");
   if(hero)hero.after(bar);else{var first=main.querySelector("section");if(first)first.before(bar);else main.prepend(bar)}
  }).catch(function(){});
