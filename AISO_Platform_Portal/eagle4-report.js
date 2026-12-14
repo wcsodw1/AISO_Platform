@@ -74,10 +74,13 @@
         "</section>";
       $("lrTab" + s.n + "n").innerHTML = bi(t[0], t[1]);
     });
+    var K = P.k8;
+    var k8 = K ? '<section class="e4-tune"><h2>' + bi(K.en, K.zh) + "</h2><p>" + bi(K.sum_en, K.sum_zh) + "</p><p>" + bi(K.people_en, K.people_zh) + "</p><table><thead><tr>" + K.head.map(function (c) { return "<th>" + (c[0] === c[1] ? esc(c[0]) : bi(c[0], c[1])) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      K.rows.map(function (r) { return "<tr><td>" + bi(r[0][0], r[0][1]) + "</td>" + r.slice(1).map(function (c) { return "<td>" + esc(c) + "</td>"; }).join("") + "</tr>"; }).join("") + '</tbody></table><p class="lm-fn">' + bi(K.foot_en, K.foot_zh) + "</p></section>" : "";
     var U = P.tune;
     var tune = U ? '<section class="e4-tune"><h2>' + bi(U.en, U.zh) + "</h2><p>" + bi(U.sum_en, U.sum_zh) + "</p><table><thead><tr>" + U.head.map(function (c) { return "<th>" + (c[0] === c[1] ? esc(c[0]) : bi(c[0], c[1])) + "</th>"; }).join("") + "</tr></thead><tbody>" +
       U.rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + esc(c) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>" + reportFoot([U.foot_zh], []) + "</section>" : "";
-    $("opLinks").innerHTML = tune + P.links.map(function (l) { return '<a class="lm-rep" href="' + esc(l[0]) + '">' + bi(l[1], l[2]) + ' <span aria-hidden="true">→</span></a>'; }).join(" ") +
+    $("opLinks").innerHTML = k8 + tune + P.links.map(function (l) { return '<a class="lm-rep" href="' + esc(l[0]) + '">' + bi(l[1], l[2]) + ' <span aria-hidden="true">→</span></a>'; }).join(" ") +
       '<p class="lm-fn" lang="en">' + esc(P.attribution_short) + '</p><details class="e4-lic"><summary>License<small class="zhs">授權全文</small></summary><p class="lm-fn" lang="en">' + esc(P.attribution) + "</p></details>";
     Array.prototype.forEach.call(document.querySelectorAll(".rs-tg"), function (b) { b.onclick = function () { var d = b.nextElementSibling; d.hidden = !d.hidden; }; });
     wrapEn();
