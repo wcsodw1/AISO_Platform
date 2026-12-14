@@ -169,6 +169,16 @@
         <p style="font-size:16px;color:#bdb7a9">Same card (PRO6000 GPU 2), same day, llama.cpp, 1024 output tokens, median of 3 runs, 12/14.<small class="zhs">同一張卡（PRO6000 GPU 2）、同一天、llama.cpp、輸出 1024 字、3 次中位數，12/14。</small> <a href="data/AISO_PRO6000_glimmer_20261214.json" download style="color:#d4bb6a">Download .JSON</a></p>
       </section>
     </div>
+    <div id="brKyo" hidden>
+      <section class="report-section st-std" id="kyoCmp" aria-label="Kyojin against llama.cpp on Gemma 4 26B">
+        <header><h2>Kyojin<span class="zh">Kyojin 對照・條件不同</span></h2></header>
+        <p style="color:#f3efe5;font-size:28px;margin:8px 0">Clearly faster; adopt only after quality is judged<small class="zhs">速度明顯較好，品質未評估，列為有條件導入</small></p>
+        <p style="font-size:22px">Gemma 4 26B　<b style="color:#6fdc9a">+28～+38%</b> total output in 5 of 6 cases<small class="zhs">總輸出（6 格中 5 格）</small>　<b style="color:#e0a283">−3%</b> total output, 1 person 4K<small class="zhs">1 人 4K 總輸出</small></p>
+        <p style="font-size:18px;color:#e0a283">Not the same model file: Kyojin runs an EXL3 4.10 bpw file, the baseline runs Q4_K_M. Quality not tested.<small class="zhs">模型檔不同：Kyojin 使用 EXL3 4.10 bpw 檔，基準為 Q4_K_M；本輪未評估品質。</small></p>
+        <div class="table-wrap"><table class="v2-table"><thead><tr><th>People × input<small class="zhs">人數 × 輸入</small></th><th>Output tok/s<small class="zhs">總輸出</small></th><th>Change<small class="zhs">差異</small></th><th>First word (s)<small class="zhs">首字（秒）</small></th><th>Change<small class="zhs">差異</small></th></tr></thead><tbody><tr><td>1 × 4K</td><td>140.2 → 136.0</td><td><b style="color:#e0a283">−3%</b></td><td>0.64 → 0.55</td><td><b style="color:#6fdc9a">−14%</b></td></tr><tr><td>1 × 8K</td><td>101.1 → 129.5</td><td><b style="color:#6fdc9a">+28%</b></td><td>2.48 → 0.85</td><td><b style="color:#6fdc9a">−66%</b></td></tr><tr><td>1 × 16K</td><td>85.9 → 118.5</td><td><b style="color:#6fdc9a">+38%</b></td><td>3.79 → 1.42</td><td><b style="color:#6fdc9a">−63%</b></td></tr><tr><td>5 × 4K</td><td>290.9 → 393.5</td><td><b style="color:#6fdc9a">+35%</b></td><td>2.58 → 2.66</td><td><b style="color:#e0a283">+3%</b></td></tr><tr><td>5 × 8K</td><td>242.8 → 313.2</td><td><b style="color:#6fdc9a">+29%</b></td><td>4.58 → 3.54</td><td><b style="color:#6fdc9a">−23%</b></td></tr><tr><td>5 × 16K</td><td>172.7 → 235.3</td><td><b style="color:#6fdc9a">+36%</b></td><td>8.8 → 6.4</td><td><b style="color:#6fdc9a">−27%</b></td></tr></tbody></table></div>
+        <p style="font-size:16px;color:#bdb7a9">llama.cpp → Kyojin. PRO6000 GPU 2, same day, same prompts, 1024 output tokens, median of 3 runs. Kyojin is called from Python rather than over HTTP; the first word is timed from submission. Peak memory 20.2 GiB.<small class="zhs">llama.cpp → Kyojin。PRO6000 GPU 2、同一天、同一批 prompt、輸出 1024 字、3 次中位數。Kyojin 以 Python 直接呼叫而非 HTTP 伺服器，首字時間自送出起算。顯存峰值 20.2 GiB。</small> <a href="data/AISO_PRO6000_kyojin_20261214.json" download style="color:#d4bb6a">Download .JSON</a></p>
+      </section>
+    </div>
     <div id="brModels" hidden>
       <h3 class="mc-h">Gemma 4 26B A4B vs Inkling 2 Mini<small>AISO1-Windows · llama.cpp · Q4_K_M · 輸出 1024 新基準為 flash attention on；下方輸出 256 舊結果為 off、未重跑</small></h3>
       <section class="report-section st-std" id="purposeBox" aria-label="Purpose">
@@ -190,7 +200,7 @@
     </div>
   </main>
   <script src="machine-picker.js?v=21"></script>
-  <script src="benchmark-result.js?v=33"></script>
+  <script src="benchmark-result.js?v=34"></script>
   <script src="bench-viz.js?v=67"></script>
   <script src="dynamo-bench.js?v=2" defer></script>
   <script src="stress-test-aiso1win-cap.js?v=19"></script>
