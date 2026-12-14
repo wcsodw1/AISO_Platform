@@ -53,7 +53,7 @@ main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
 .rt-top{gap:28px 56px;margin:32px 0 0;padding:28px 0 0;border-top:1px solid rgba(243,239,229,.1)}
 .rt-figs{gap:18px 40px}.rt-fig>span{display:block;margin-top:6px;color:#b9b2a3}.rt-fig.key>span{margin-top:8px}
 .rt-cmp{gap:16px}.rt-side{padding:14px 20px}.rt-side>b{font-size:24px;margin:4px 0}.rt-track{margin-top:10px}
-.rt-arch{margin-top:36px}.rt-out{margin-top:36px}.rt-charts{margin-top:36px}.rt-c{gap:14px;margin-top:36px}.rt-i{padding:16px 18px}.rt-i>p{margin-top:8px}
+.rt-arch{margin-top:36px}.rt-out{margin-top:36px}.rt-charts{margin-top:36px}.rt-charts .rt-cases+.rt-cases{margin-top:28px}.rt-c{gap:14px;margin-top:36px}.rt-i{padding:16px 18px}.rt-i>p{margin-top:8px}
 .rt-why{margin-top:36px;padding-top:24px;border-top:1px solid rgba(243,239,229,.14)}.rt-why h3{margin:0 0 12px;font-size:21.33px}.rt-why ul{margin:0;padding-left:20px;font-size:16px;line-height:1.8;max-width:62em}.rt-why details{margin-top:12px;font-size:16px}.rt-why summary{cursor:pointer;color:#a3a9b5}.rt-why a{color:inherit;overflow-wrap:anywhere}
 .rt-detail{padding:26px 36px;margin:0 0 24px}.rt-detail h3{margin-bottom:16px}.rt-detail dl{gap:14px 24px}.rt-detail dd{line-height:1.8;max-width:52em}
 @media(max-width:600px){.rt-sol{padding:20px 16px 24px}.rt-sol>h2{font-size:23px}.rt-top{margin-top:22px;padding-top:20px}.rt-detail{padding:18px 16px}.rt-detail dl{grid-template-columns:minmax(0,1fr);gap:4px}.rt-detail dd{margin-bottom:10px}.rt-cond>p{right:auto;left:0}}
@@ -137,10 +137,13 @@ main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
     }
     /* a page whose newest figures are not in its own report blocks draws them here (rows: label, control, candidate) */
     if (x.cases) {
-      const C = x.cases, max = Math.max(...C.rows.flatMap(r => [r[2], r[3]]));
-      const bar = v => `<div><i style="width:${(v / max * 80).toFixed(1)}%"></i><span>${v}</span></div>`;
-      sol.querySelector(".rt-charts").innerHTML = `<div class="rt-cases"><h3>${two(C.head)}<em>${esc(C.a)} / <span style="color:#f2b441">${esc(C.b)}</span></em></h3>` +
-        C.rows.map(r => { const d = Math.round((r[3] / r[2] - 1) * 100); return `<div class="rt-cr"><span>${two([r[0], r[1]])}</span><div>${bar(r[2])}${bar(r[3])}</div><b class="${d < 0 ? "r" : ""}">${d > 0 ? "+" : d < 0 ? "−" : ""}${Math.abs(d)}%</b></div>`; }).join("") + "</div>";
+      /* one chart or several; C.lower = smaller is better (seconds) */
+      sol.querySelector(".rt-charts").innerHTML = [].concat(x.cases).map(C => {
+        const max = Math.max(...C.rows.flatMap(r => [r[2], r[3]]));
+        const bar = v => `<div><i style="width:${(v / max * 80).toFixed(1)}%"></i><span>${v}</span></div>`;
+        return `<div class="rt-cases"><h3>${two(C.head)}<em>${esc(C.a)} / <span style="color:#f2b441">${esc(C.b)}</span></em></h3>` +
+          C.rows.map(r => { const d = Math.round((r[3] / r[2] - 1) * 100); return `<div class="rt-cr"><span>${two([r[0], r[1]])}</span><div>${bar(r[2])}${bar(r[3])}</div><b class="${(C.lower ? d > 0 : d < 0) ? "r" : ""}">${d > 0 ? "+" : d < 0 ? "−" : ""}${Math.abs(d)}%</b></div>`; }).join("") + "</div>";
+      }).join("");
     }
     const CHART = { eagle4: "#opPh2 .p3-figs", optimize: "#opPh2 .p3-figs", sglang: "#lmPh2 .p3-figs", lmcache: "#lmPh2 .p3-figs", colibri: "#opPh2 figure.p3-fig", rayserve: "#rsPh1 figure.p3-fig",
       litellm: "#lrMain .lr-charts" }[key] || "#opPh2 .e4-prev > *:first-child";
