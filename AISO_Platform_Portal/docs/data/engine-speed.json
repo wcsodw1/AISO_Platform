@@ -163,6 +163,79 @@
    "file": "GGUF Q4_K_M",
    "engines": [
     {
+     "key": "kyojin",
+     "name": "Kyojin",
+     "same_precision": true,
+     "base": [
+      {
+       "cell": "1x4096",
+       "tok_s": 140.2,
+       "ttft_s": 0.64
+      },
+      {
+       "cell": "1x8192",
+       "tok_s": 101.1,
+       "ttft_s": 2.48
+      },
+      {
+       "cell": "1x16384",
+       "tok_s": 85.9,
+       "ttft_s": 3.79
+      },
+      {
+       "cell": "5x4096",
+       "tok_s": 290.9,
+       "ttft_s": 2.58
+      },
+      {
+       "cell": "5x8192",
+       "tok_s": 242.8,
+       "ttft_s": 4.58
+      },
+      {
+       "cell": "5x16384",
+       "tok_s": 172.7,
+       "ttft_s": 8.8
+      }
+     ],
+     "run": [
+      {
+       "cell": "1x4096",
+       "tok_s": 136.0,
+       "ttft_s": 0.55
+      },
+      {
+       "cell": "1x8192",
+       "tok_s": 129.5,
+       "ttft_s": 0.85
+      },
+      {
+       "cell": "1x16384",
+       "tok_s": 118.5,
+       "ttft_s": 1.42
+      },
+      {
+       "cell": "5x4096",
+       "tok_s": 393.5,
+       "ttft_s": 2.66
+      },
+      {
+       "cell": "5x8192",
+       "tok_s": 313.2,
+       "ttft_s": 3.54
+      },
+      {
+       "cell": "5x16384",
+       "tok_s": 235.3,
+       "ttft_s": 6.4
+      }
+     ],
+     "report": "kyojin-report.html",
+     "result": "live-tests.html#kyojin",
+     "note_en": "EXL3 4.1 bit (17.0 GB, same size as Q4_K_M); 20.2 GiB VRAM with cache for 5 x 18K; quality not assessed yet",
+     "note_zh": "EXL3 4.1 bit（17.0 GB，與 Q4_K_M 同大小）；含 5 × 18K 快取顯存 20.2 GiB；品質尚未評估"
+    },
+    {
      "key": "magnitude",
      "name": "Magnitude",
      "same_precision": false,
@@ -240,17 +313,10 @@
  ],
  "pending": [
   {
-   "name": "Kyojin",
-   "model": "Gemma 4 26B",
-   "en": "Running today about 17:25–18:15 (EXL3 4.1 bit, same size as Q4_K_M)",
-   "zh": "今日約 17:25–18:15 測試（EXL3 4.1 bit，與 Q4_K_M 同大小）",
-   "report": "kyojin-report.html"
-  },
-  {
    "name": "Basalt",
    "model": "Inkling 2 Mini, Gemma 4 26B",
-   "en": "Queued today after Kyojin",
-   "zh": "今日排在 Kyojin 之後",
+   "en": "Running today about 16:05–17:05",
+   "zh": "今日約 16:05–17:05 測試",
    "report": "basalt-report.html"
   }
  ],
