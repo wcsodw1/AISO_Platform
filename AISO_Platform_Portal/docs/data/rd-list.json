@@ -1054,15 +1054,15 @@
    "done": null,
    "parts": null,
    "stages": [
-    "part",
-    "wait",
+    "done",
+    "done",
     "wait",
     "wait"
    ],
    "now": {
-    "kind": "run",
-    "zh": "測試中（12/14 15:22 起，PRO6000 GPU 2，預計 17:20 完成）",
-    "en": "Testing (from 12/14 15:22, PRO6000 GPU 2, done about 17:20)",
+    "kind": "wrap",
+    "zh": "速度測試完成（12/14）：總輸出較同規模 Gemma 4 26B 低 23%～53%，暫不導入；100 題中 13 題無輸出，品質評分待辦",
+    "en": "Speed test done (12/14): total output 23% to 53% below Gemma 4 26B of the same size; not adopted for now; 13 of 100 answers empty, quality scoring pending",
     "as_of": "2026-12-14"
    },
    "href": "glimmer-report.html"
