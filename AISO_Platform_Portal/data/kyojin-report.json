@@ -127,8 +127,8 @@
    "Kyojin：大型模型能否載入單張桌機 GPU？"
   ],
   "b": [
-   "Not tested yet. Feasibility check only.",
-   "尚未實測，僅完成可行性確認。"
+   "Built on PRO 6000; the first smoke tests stopped at loading (missing container packages, now fixed).",
+   "已在 PRO 6000 編譯完成；前幾次試跑停在載入（容器缺套件，已補齊）。"
   ],
   "res": [
    "No speed or quality number yet.",
@@ -139,8 +139,8 @@
    "暫不採用：尚未測試。"
   ],
   "next": [
-   "Needs David's approval to download, then a basic test (Test team).",
-   "待 David 同意下載後執行基本測試（測試部）。"
+   "Smoke test again on one PRO 6000 card tonight; if it passes, 4K / 8K / 16K with 1 and 5 users (R&D, then Test team).",
+   "今晚在單張 PRO 6000 再試跑；通過後測 4K／8K／16K、1 與 5 人（研發部試跑，測試部接手）。"
   ],
   "rows": [
    [
