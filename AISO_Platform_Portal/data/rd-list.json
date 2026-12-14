@@ -443,8 +443,8 @@
    ],
    "now": {
     "kind": "wait",
-    "zh": "標準測試排定今日約 18:10（PRO6000 GPU 3）",
-    "en": "Standard test scheduled today about 18:10 (PRO6000 GPU 3)",
+    "zh": "標準測試排定今日約 17:05（PRO6000 GPU 3）",
+    "en": "Standard test scheduled today about 17:05 (PRO6000 GPU 3)",
     "as_of": "2026-12-14"
    },
    "stages": [
@@ -1132,15 +1132,15 @@
    "done": null,
    "parts": null,
    "stages": [
-    "part",
-    "wait",
+    "done",
+    "done",
     "wait",
     "wait"
    ],
    "now": {
-    "kind": "run",
-    "zh": "測試中（12/14 14:56 重新執行，PRO6000 GPU 3，預計 16:30 完成）",
-    "en": "Testing (rerun from 12/14 14:56, PRO6000 GPU 3, done about 16:30)",
+    "kind": "wait",
+    "zh": "速度測試完成（12/14）：同檔速度較快，惟專家層以 NVFP4 運算，精度與基準不同；品質評估列入待辦",
+    "en": "Speed test done (12/14): faster on the same file, but expert weights run as NVFP4, so precision differs from the baseline; quality check pending",
     "as_of": "2026-12-14"
    },
    "href": "magnitude-report.html"
