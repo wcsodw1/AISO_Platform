@@ -308,9 +308,9 @@
        "history": [
         {
          "at": "2026-11-24",
-         "status": "setup",
-         "en": "Runner written, never run.",
-         "zh": "runner 已寫好，尚未執行。"
+         "status": "done",
+         "en": "Same test as the next entry; done (-1.3%).",
+         "zh": "與下一筆是同一項測試，已完成（-1.3%）。"
         },
         {
          "at": "2026-11-25",
