@@ -21,7 +21,7 @@
       detail: [["Usable GPU memory 可用顯存", "97,499 MiB", "reported by Vulkan"], ["Tested with 測試條件", "1 unit · llama.cpp e937b17 · batch 1024", "context 18432 per slot"], ["Frameworks 框架", "llama.cpp", "vLLM: 2026-10-15, historical"]] },
     { id: "PRO6000", vendor: "NVIDIA", unit: "8 GPUs", name: "RTX PRO 6000", title: "RTX PRO 6000", sub: "NVIDIA Blackwell Server Edition", zh: "伺服器", photo: "assets/products/pro6000-server-chassis-cutout.png", measured: false,
       vram: ["96 GB per GPU", "TPI server: 8 GPUs"], dram: ["—", "not on the platform yet"], ssd: ["—", "not on the platform yet"], backend: ["CUDA", "Blackwell"],
-      detail: [["Server models 伺服器型號", "HPE 2-GPU · TPI 8-GPU", "both use RTX PRO 6000"], ["Tested with 測試條件", "vLLM (aiDAPTIV image), without / cold / warm", "not the same protocol as B60 / B70 / AISO1"], ["Frameworks 框架", "vLLM", "llama.cpp: smoke test only"]] },
+      detail: [["Server models 伺服器型號", "TPI 8-GPU", "RTX PRO 6000 · HPE 2-GPU retired 已停用"], ["Tested with 測試條件", "vLLM (aiDAPTIV image), without / cold / warm", "not the same protocol as B60 / B70 / AISO1"], ["Frameworks 框架", "vLLM", "llama.cpp: smoke test only"]] },
   ];
   const state = { machine: "All", arch: "All", moreOpen: false, spd: false, scn: "s8", people: 0, use: "typ", len: 1, ha: false, set: "Nemotron", data: null, open: {}, why: { machine: "B70", type: "MoE", key: null }, ev: "matrix", mxInput: "8192" };
   const LABEL = { "4096": "4K", "8192": "8K", "16384": "16K" };

@@ -275,20 +275,26 @@
      "crit_en": "Work grows with 1, 2, 3 machines",
      "crit_zh": "1、2、3 台時工作量跟著成長",
      "status": "blocked",
-     "needs_en": "Needs a third backend (HPE GPU, not arrived).",
-     "needs_zh": "需要第三個後端（HPE GPU 尚未到）。",
+     "needs_en": "Needs a third backend machine; none assigned (the HPE machine is retired).",
+     "needs_zh": "需要第三個後端機器，目前未指派（HPE 主機已停用）。",
      "history": [
       {
        "at": "2026-11-24",
        "status": "blocked",
        "en": "Waiting for HPE GPU.",
        "zh": "等待 HPE GPU。"
+      },
+      {
+       "at": "2026-12-14",
+       "status": "blocked",
+       "en": "HPE machine retired; no replacement assigned.",
+       "zh": "HPE 主機停用，尚未指派替代機器。"
       }
      ],
      "why_en": "Does a new machine just work?",
      "why_zh": "加一台機器，直接就能用嗎？",
-     "note_en": "Needs a third machine. Waiting for the HPE GPU.",
-     "note_zh": "需要第三台機器，在等 HPE GPU。"
+     "note_en": "Needs a third machine. The HPE machine is retired; no replacement assigned yet.",
+     "note_zh": "需要第三台機器；HPE 主機已停用，尚未指派替代機器。"
     }
    ],
    "mean_en": "Two machines behind LiteLLM do up to 1.8x the work of one.",
