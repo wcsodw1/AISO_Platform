@@ -1,7 +1,7 @@
 {
  "dynamo": {
   "story": [
-   "16 people ask about the same long document (about 16K tokens) on two cards.",
+   "16 people ask about the same long document (about 16K tokens); two cards.",
    "16 個併發請求查詢同一份長文件（約 1.6 萬 token），使用兩張 GPU。"
   ],
   "a": [
@@ -126,7 +126,7 @@
       "加第二張卡硬體成本加倍"
      ],
      [
-      "Cache report is off by default; turn it on",
+      "Cache reporting is off by default; turn it on",
       "快取回報預設關閉，需開啟"
      ],
      [
@@ -221,7 +221,7 @@
    [
     "Use when",
     "採用",
-    "Documents come back after leaving the GPU cache",
+    "Documents are requested again after leaving the GPU cache",
     "文件移出 GPU 快取後再次請求",
     [
      [
@@ -249,7 +249,7 @@
     "快取儲存至 CPU 或 SSD",
     [
      [
-      "Without it the cache stays in GPU memory only",
+      "Without it, the cache stays in GPU memory only",
       "未設定時，快取僅存於 GPU 記憶體"
      ]
     ]
@@ -384,7 +384,7 @@
     "MTP、QAT、加大批次",
     [
      [
-      "Tested on 31B, 1 and 5 users, 4K and 16K input, median of 3",
+      "Tested on Gemma 4 31B with 1 and 5 users, 4K and 16K input; median of 3 runs",
       "31B，併發數 1 與 5，輸入 4K 與 16K，取 3 次中位數"
      ]
     ]
@@ -404,7 +404,7 @@
    [
     "Inkling: no",
     "Inkling 不適用",
-    "No draft feature; larger batch barely helps",
+    "No draft model; a larger batch barely helps",
     "不支援推測解碼，增大批次量之效益有限",
     [
      [
@@ -416,7 +416,7 @@
       "5 併發：總輸出 +2～+8%、首字 −11～−26%（退步）"
      ],
      [
-      "PRO 6000 one card, Q4_K_M, batch 4096 / ubatch 2048, median of 3, 12/12 ok, 12/14",
+      "One PRO 6000 card, Q4_K_M, batch 4096 / ubatch 2048, median of 3, 12 of 12 passed, 12/14",
       "PRO 6000 單卡、Q4_K_M、batch 4096／ubatch 2048、3 次中位數、12／12 成功（12/14）"
      ]
     ]
@@ -491,7 +491,7 @@
    {
     "v": "+11%",
     "en": "slower than vLLM with reuse (224 vs 202 ms)",
-    "zh": "比 vLLM 重用慢",
+    "zh": "較啟用重用之 vLLM 慢",
     "good": false
    }
   ],
@@ -631,7 +631,7 @@
    }
   ],
   "note": [
-   "Converted from the measured ratios; one card. Use it for few users.",
+   "Converted from the measured ratios; one card. Best with only a few users.",
    "依實測比例換算；適用於低併發情境。"
   ],
   "title": [
@@ -658,7 +658,7 @@
     "單一請求速度大幅提升",
     [
      [
-      "1 person: 3.1× speed; answer quality unchanged",
+      "1 person: 3.1× faster; answer quality unchanged",
       "1 併發達 3.1 倍；回答品質不變"
      ]
     ]
@@ -988,7 +988,7 @@
    [
     "Limitations",
     "研究限制",
-    "Maya ran without ignore_eos: 1,008 output tokens on average against 1,024 for llama.cpp (minimum 800); 8 of 54 requests ended early. Only models with a Maya engine. Real-document and 100-question results in the full data are from the earlier Q4_K_XL file.",
+    "Maya was run without ignore_eos: 1,008 output tokens on average against 1,024 for llama.cpp (minimum 800); 8 of 54 requests ended early. It works only for models that have a Maya engine. Real-document and 100-question results in the full data are from the earlier Q4_K_XL file.",
     "Maya 未啟用 ignore_eos，平均輸出 1,008 tokens，llama.cpp 為 1,024（最少 800）；54 個請求中 8 個提早結束。限具 Maya 專用引擎之模型。完整數據中之真實文件與 100 題結果為前次 Q4_K_XL 檔。"
    ],
    [
@@ -1173,8 +1173,8 @@
       "MLX 4-bit 對 GGUF Q4_K_M"
      ],
      [
-      "100 questions: 88 vs 91; to be rerun",
-      "100 題答對 88 對 91，待重測"
+      "88 of 100 correct (llama.cpp 91); to be rerun",
+      "100 題答對 88（llama.cpp 91），待重測"
      ]
     ]
    ]
@@ -1649,7 +1649,7 @@
     "超出顯存容量之模型尚未驗證",
     [
      [
-      "Tested model 22.1 GB on a 102.6 GB card",
+      "Tested with a 22.1 GB model on a 102.6 GB card",
       "測試模型 22.1 GB，GPU 102.6 GB"
      ]
     ]
@@ -1681,7 +1681,7 @@
    [
     "Limits",
     "限制",
-    "Lower memory, slower; quality untested",
+    "Less memory means slower output; quality not tested",
     "速度隨顯存減少而下降；品質未驗證",
     [
      [
@@ -2057,7 +2057,7 @@
    [
     "Setting",
     "設定",
-    "Let the replica count change itself",
+    "Let the number of replicas adjust itself",
     "自動調整副本數",
     [
      [
