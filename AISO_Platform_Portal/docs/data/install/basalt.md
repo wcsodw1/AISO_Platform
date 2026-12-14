@@ -7,12 +7,11 @@
 - 模型為專用 `.basalt` 格式：Inkling 2 Mini NVFP4-MX8；Gemma 4 26B NVFP4-F8
 
 ## 安裝步驟
-```bash
-curl -sfL -o basalt.tar.gz https://github.com/jesdga95/basalt/releases/download/v0.7.2/basalt-v0.7.2-linux-x64.tar.gz
-echo "2fea0afddfc95f6860628905c8001d6bb1e65e4514ff6e923c8cc241346aa04d  basalt.tar.gz" | sha256sum -c -
-curl -sfL -o Gemma-4-26B-A4B-it-NVFP4-F8.basalt https://huggingface.co/jesdga/Gemma-4-Basalt/resolve/main/Gemma-4-26B-A4B-it-NVFP4-F8.basalt
-```
-Dockerfile：
+兩個版本分開記，指令只寫有紀錄的部分。
+
+**A. v0.7.3（Inkling 2 Mini，常駐服務）**
+- 下載 v0.7.3 壓縮檔與 Inkling 模型檔：無紀錄（機器上有 `basalt-v0.7.3-linux-x64.tar.gz` 與 `models/Inkling-2-Mini-NVFP4-MX8.basalt`，下載指令沒有留下）。
+- 解壓後用下面的 Dockerfile 建映像（`basalt-inkling:0.7.3`）：
 ```dockerfile
 FROM nvidia/cuda:13.0.0-runtime-ubuntu24.04
 RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-pip ca-certificates
@@ -22,7 +21,16 @@ RUN pip3 install --break-system-packages --no-cache-dir -r requirements.txt && c
 ENTRYPOINT ["python3", "-m", "serve.server"]
 ```
 
-## 啟動指令
+**B. v0.7.2（12/10 Gemma 4 26B 基本測試）**
+```bash
+curl -sfL -o basalt.tar.gz https://github.com/jesdga95/basalt/releases/download/v0.7.2/basalt-v0.7.2-linux-x64.tar.gz
+echo "2fea0afddfc95f6860628905c8001d6bb1e65e4514ff6e923c8cc241346aa04d  basalt.tar.gz" | sha256sum -c -
+curl -sfL -o Gemma-4-26B-A4B-it-NVFP4-F8.basalt https://huggingface.co/jesdga/Gemma-4-Basalt/resolve/main/Gemma-4-26B-A4B-it-NVFP4-F8.basalt
+echo "47b5c5a4fcabee663544a4a6b1f7551bfe780b4925b02b6f1cd0ff5ae8e2db9d  Gemma-4-26B-A4B-it-NVFP4-F8.basalt" | sha256sum -c -
+```
+v0.7.2 解壓後怎麼啟動：無紀錄（測試腳本直接呼叫，沒有獨立的啟動指令）。
+
+## 啟動指令（A. v0.7.3）
 `basalt_config.json`：
 ```json
 {"version": 2, "models": [{"model": "models/Inkling-2-Mini-NVFP4-MX8.basalt", "alias": "inkling-2-mini-basalt", "gpu": 0, "kv": "fp8", "max-context": 262144, "fit-max-tokens": true}],
