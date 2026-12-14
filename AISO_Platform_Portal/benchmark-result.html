@@ -94,6 +94,7 @@
           <li>Same prefix 8 times: each card missed twice before hitting; cause not verified<small class="zhs">每張卡前 2 次沒命中，原因未驗證</small></li>
           <li>Random-word input, 64 output tokens; output quality not tested<small class="zhs">隨機詞輸入；未評品質</small></li>
         </ul></div></div>
+        <div id="dynTune"></div>
         <header><h2>Dynamo two-card routing<span class="zh">雙卡路由</span></h2></header>
         <p class="dy-q">Two cards: which one should take the next request?<small class="zhs">兩張卡，下一個請求該給哪一張？</small></p>
         <h3>How we tested<small class="zhs">怎麼測</small></h3><ol class="dy-steps"><li><i>1</i><b>Two cards<small class="zhs">兩張卡</small></b><p>PRO6000 GPU 2 and 3, each running Gemma 4 26B.<small class="zhs">PRO6000 的 GPU 2、3，各跑一個 Gemma 4 26B。</small></p></li><li><i>2</i><b>48 requests<small class="zhs">48 個請求</small></b><p>8 groups of 6. A group shares the same long opening (about 3K tokens of random words), then each asks its own short question.<small class="zhs">分 8 組、每組 6 個：同組開頭是同一段長文（約 3K token 的隨機詞），後面各問不同短問題。</small></p></li><li><i>3</i><b>Two ways to hand them out<small class="zhs">兩種分派方式</small></b><p>Take turns, or cache-aware: send it to the card that already read that text. Sent 1 at a time, then 4 at a time; 3 rounds.<small class="zhs">「輪流」或「看快取」（送給已讀過那段文字的卡）。一次 1 個、再一次 4 個，各 3 輪。</small></p></li></ol>
@@ -151,6 +152,7 @@
   <script src="machine-picker.js?v=21"></script>
   <script src="benchmark-result.js?v=29"></script>
   <script src="bench-viz.js?v=64"></script>
+  <script src="dynamo-bench.js?v=1" defer></script>
   <script src="stress-test-aiso1win-cap.js?v=19"></script>
   <script src="eagle-charts.js?v=1" defer></script>
   <script src="model-hover.js?v=2"></script>
