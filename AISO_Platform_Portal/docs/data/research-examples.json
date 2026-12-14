@@ -2296,8 +2296,8 @@
    [
     "Two cards (12/14)",
     "兩卡實測（12/14）",
-    "Two cards, llama.cpp Q4, 4K: users with a first word within 3 s (p95) go from fewer than 4 to 4 (fewer than 8); total output +21% to +42% for twice the hardware. LiteLLM routing and simple turn-taking differ by at most 7% in total output. 4 LiteLLM workers were slower (8 users, median first word 4.6 → 6.3 s), so 1 is kept. Slowest speed per user: pending.",
-    "兩卡 llama.cpp Q4、4K：首字 3 秒內（p95）由單卡不到 4 人增至 4 人（不到 8 人）；總輸出 +21%～+42%，硬體成本加倍。LiteLLM 分派與單純輪流之總輸出差距在 7% 以內。開 4 個 workers 反而較慢（8 人首字中位 4.6→6.3 秒），維持 1 個。每人最慢速度待補。"
+    "Two cards, llama.cpp Q4, 4K: users with a first word within 3 s (p95) go from fewer than 4 to 4 (fewer than 8); total output +21% to +42% for twice the hardware. LiteLLM routing and simple turn-taking differ by at most 7% in total output. At 4 users the first word p95 is 2.2 s with LiteLLM and 3.5 s with turn-taking (over 3 s). LiteLLM with 4 workers against no gateway: 1 user, median first word 2.14 → 2.14 s (1 of 18 failed); 8 users 4.6 → 6.3 s. Slowest speed per user: pending.",
+    "兩卡 llama.cpp Q4、4K：首字 3 秒內（p95）由單卡不到 4 人增至 4 人（不到 8 人）；總輸出 +21%～+42%，硬體成本加倍。LiteLLM 分派與單純輪流之總輸出差距在 7% 以內。4 人時首字 p95：LiteLLM 2.2 秒、輪流分派 3.5 秒（未達 3 秒）。LiteLLM 4 workers 對不經分流：1 人首字中位 2.14→2.14 秒（1/18 失敗）；8 人 4.6→6.3 秒。每人最慢速度待補。"
    ],
    [
     "Method",

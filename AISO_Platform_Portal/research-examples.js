@@ -78,7 +78,7 @@ main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
       detail = document.createElement("section");
       detail.className = "rt-detail";
       detail.innerHTML = "<h3>" + bi("Study notes", "研究說明") + "</h3><dl>" + x.detail.map(r => `<dt>${bi(r[0], r[1])}</dt><dd>${bi(r[2], r[3])}</dd>`).join("") + "</dl>" +
-        (key === "optimize" || key === "glimmer" || key === "kyojin" || key === "basalt" ? '<a href="benchmark-result.html' + (key === "optimize" ? "" : "#" + key) + '">' + bi("Benchmark Result →", "到 Benchmark Result →") + "</a>" : "") +
+        (key === "optimize" || key === "glimmer" || key === "kyojin" || key === "basalt" || key === "litellm" || key === "rayserve" ? '<a href="benchmark-result.html' + (key === "optimize" ? "" : "#" + (key === "litellm" || key === "rayserve" ? "gateway2" : key)) + '">' + bi("Benchmark Result →", "到 Benchmark Result →") + "</a>" : "") +
         /* the engines in the testing department's side-by-side table */
         (["maya", "magnitude", "basalt", "kyojin"].indexOf(key) > -1 ? '<a href="benchmark-result.html#engines">' + bi("All engines side by side →", "推論引擎總表 →") + "</a>" : "");
     }
