@@ -1048,16 +1048,21 @@
    "zh": "小型多模態模型能力測試",
    "desc": "meta-models/Muse-Glimmer-30B（Hugging Face，Apache 2.0，看圖＋文字）；有 GGUF 版（含 unsloth）。列入能力測試",
    "priority": null,
-   "owner": null,
+   "owner": "David",
    "status": "todo",
    "added": "2026-12-14",
    "done": null,
    "parts": null,
-   "stages": null,
+   "stages": [
+    "wait",
+    "wait",
+    "wait",
+    "wait"
+   ],
    "now": {
     "kind": "idle",
-    "zh": "待辦：只列入清單，未下載、未起跑",
-    "en": "To do: listed only, nothing downloaded or run",
+    "zh": "測試已規劃（優先）；下載與起跑等 David 同意",
+    "en": "Tests planned (priority); download and start wait for David's approval",
     "as_of": "2026-12-14"
    },
    "href": null
@@ -1069,16 +1074,21 @@
    "zh": "超大型多模態模型能力測試",
    "desc": "meta-models/Muse-Spark-Open-816B-A42B（Hugging Face，看圖＋文字，MoE 816B／每次用 42B；授權為自有條款，待確認）。列入能力測試；需多卡或多機，機器需求待確認",
    "priority": null,
-   "owner": null,
+   "owner": "David",
    "status": "todo",
    "added": "2026-12-14",
    "done": null,
    "parts": null,
-   "stages": null,
+   "stages": [
+    "wait",
+    "wait",
+    "wait",
+    "wait"
+   ],
    "now": {
     "kind": "idle",
-    "zh": "待辦：只列入清單，未下載、未起跑",
-    "en": "To do: listed only, nothing downloaded or run",
+    "zh": "測試已規劃（優先）；下載與起跑等 David 同意",
+    "en": "Tests planned (priority); download and start wait for David's approval",
     "as_of": "2026-12-14"
    },
    "href": null
@@ -1090,16 +1100,21 @@
    "zh": "KV 快取放到 NVMe SSD",
    "desc": "MiniMax-AI/MFlashKV（GitHub，MIT）：把 KV 快取放到 NVMe SSD 的讀寫引擎，用來跑超長上下文。列入驗測",
    "priority": null,
-   "owner": null,
+   "owner": "David",
    "status": "todo",
    "added": "2026-12-14",
    "done": null,
    "parts": null,
-   "stages": null,
+   "stages": [
+    "wait",
+    "wait",
+    "wait",
+    "wait"
+   ],
    "now": {
     "kind": "idle",
-    "zh": "待辦：只列入清單，未下載、未起跑",
-    "en": "To do: listed only, nothing downloaded or run",
+    "zh": "測試已規劃（優先）；下載與起跑等 David 同意",
+    "en": "Tests planned (priority); download and start wait for David's approval",
     "as_of": "2026-12-14"
    },
    "href": null
@@ -1111,16 +1126,21 @@
    "zh": "GPU＋記憶體＋SSD 分層推論引擎",
    "desc": "magnitudedev/magnitude（GitHub，Apache 2.0）：把模型分散到 GPU、記憶體與 SSD，在一般電腦上跑；支援 NVIDIA、AMD、Intel、Apple。「給 AI Agent 工作流」的定位待確認。列入驗測",
    "priority": null,
-   "owner": null,
+   "owner": "David",
    "status": "todo",
    "added": "2026-12-14",
    "done": null,
    "parts": null,
-   "stages": null,
+   "stages": [
+    "wait",
+    "wait",
+    "wait",
+    "wait"
+   ],
    "now": {
     "kind": "idle",
-    "zh": "待辦：只列入清單，未下載、未起跑",
-    "en": "To do: listed only, nothing downloaded or run",
+    "zh": "測試已規劃（優先）；下載與起跑等 David 同意",
+    "en": "Tests planned (priority); download and start wait for David's approval",
     "as_of": "2026-12-14"
    },
    "href": null
@@ -1132,16 +1152,21 @@
    "zh": "本地 AI 啟動器",
    "desc": "本地 AI 模型啟動器（桌面程式）；官方來源與授權待確認（網路上只找到第三方修補與下載工具）。列入驗測",
    "priority": null,
-   "owner": null,
+   "owner": "David",
    "status": "todo",
    "added": "2026-12-14",
    "done": null,
    "parts": null,
-   "stages": null,
+   "stages": [
+    "wait",
+    "wait",
+    "wait",
+    "wait"
+   ],
    "now": {
     "kind": "idle",
-    "zh": "待辦：只列入清單，未下載、未起跑",
-    "en": "To do: listed only, nothing downloaded or run",
+    "zh": "暫不能排：官方來源查不到，待提供官方連結",
+    "en": "Cannot plan yet: no official source found",
     "as_of": "2026-12-14"
    },
    "href": null
