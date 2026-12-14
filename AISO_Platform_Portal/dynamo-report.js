@@ -58,7 +58,7 @@
     var change = function (c) { var a = stat("round-robin", c), b = stat("kv", c); return a && b ? (b.first / a.first - 1) * 100 : null; };
     var H = P.headline;
     drawArch(P.arch);
-    $("opHead").innerHTML = '<p class="lr-big">' + bi(H.en, H.zh) + '</p><div class="dy-figs" id="dyFigs"></div>';
+    $("opHead").innerHTML = '<p class="lr-big">' + bi(H.en, H.zh) + '</p><div class="dy-figs" id="dyFigs"></div><div id="opConcl"></div>';
     $("opUpd").innerHTML = "Updated " + esc(P.updated) + '<small class="zhs">更新日期</small>';
     var table = function (t) { return '<p class="lm-fn">' + bi(t.cap[0], t.cap[1]) + "</p><table><thead><tr>" + t.head.map(function (c) { return "<th>" + bi(c[0], c[1]) + "</th>"; }).join("") + "</tr></thead><tbody>" + t.rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + (c[0] === c[1] ? esc(c[0]) : bi(c[0], c[1])) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>"; };
     var measured = function () {
@@ -87,8 +87,8 @@
     /* conclusion (RD, 2026-12-11): recommended setup / benefit / to confirm before use, at the end of Part 3 */
     var C = P.concl;
     if (C) {
-      var col = function (en, zh, rows) { return "<div><h3>" + bi(en, zh) + '</h3><ul class="dy-l">' + rows.map(function (r) { return '<li><b class="dy-k">' + bi(r[0], r[1]) + "</b>" + bi(r[2], r[3]) + "</li>"; }).join("") + "</ul></div>"; };
-      $("opConcl").innerHTML = "<h2>" + bi("Conclusion", "結論") + '</h2><div class="dy-c">' + col("Recommendation", "建議", C.res) + col("Before use", "導入前", C.chk) + "</div>";
+      var col = function (en, zh, rows) { return '<div><p class="dy-h">' + bi(en, zh) + '</p><ul class="dy-l">' + rows.map(function (r) { return '<li><b class="dy-k">' + bi(r[0], r[1]) + "</b>" + bi(r[2], r[3]) + "</li>"; }).join("") + "</ul></div>"; };
+      $("opConcl").innerHTML = '<div class="dy-c">' + col("Conclusion", "結論", C.res) + col("Before use", "導入前", C.chk) + "</div>";
     }
     var fig = function (cls, num, en, zh, sub) { return '<div class="dy-f ' + cls + '"><b>' + num + "</b><span>" + bi(en, zh) + "</span>" + (sub ? "<em>" + sub + "</em>" : "") + "</div>"; };
     get("data/AISO_PRO6000_dynamo_heavy.json").then(function (h) {
