@@ -51,7 +51,7 @@
   var SINGLE = ["kv_q8", "kv_q4", "qat", "mtp_q4km", "dflash_g", "eagle3", "ngram_simple", "ngram_map_k", "ngram_mod", "ngram_cache", "fa_off", "nograph", "batch2048", "w_q4", "w_q8"];
   var STACK = [["qat", "QAT (Q4_0)", "QAT（Q4_0）"], ["mtp_q4km", "MTP (Q4_K_M)", "MTP（Q4_K_M）"], ["mtp", "QAT + MTP", "QAT + MTP"], ["mtp_b2048", "QAT + MTP + Batch 2048", "QAT + MTP + Batch 2048"]];
   var TUNE = [["mtp_b2048", "Batch 2048", "批次 2048"], ["mtp_b4096", "Batch 4096", "批次 4096"], ["mtp_b8192", "Batch 8192", "批次 8192"], ["mtp_b2048_n2", "Batch 2048 · helper guesses 2", "批次 2048・猜 2 個"], ["mtp_b2048_n4", "Batch 2048 · guesses 4", "批次 2048・猜 4 個"], ["mtp_b2048_n6", "Batch 2048 · guesses 6", "批次 2048・猜 6 個"],
-    ["mtp_b4096_pmin3", "Batch 4096 · sure-ness 0.3", "批次 4096・把握度 0.3"], ["mtp_b4096_pmin2", "Batch 4096 · sure-ness 0.2", "批次 4096・把握度 0.2"], ["mtp_b4096_pmin4", "Batch 4096 · sure-ness 0.4", "批次 4096・把握度 0.4"], ["mtp_b4096_dkv8", "Batch 4096 · helper memory q8_0", "批次 4096・小幫手記憶 q8_0"]];
+    ["mtp_b4096_pmin3", "Batch 4096 · sure-ness 0.3", "批次 4096・把握度 0.3"], ["mtp_b4096_pmin2", "Batch 4096 · sure-ness 0.2", "批次 4096・把握度 0.2"], ["mtp_b4096_pmin4", "Batch 4096 · sure-ness 0.4", "批次 4096・把握度 0.4"], ["mtp_b4096_dkv8", "Batch 4096 · helper memory q8_0", "批次 4096・輔助模型記憶體 q8_0"]];
   Promise.all([fetch("data/optimize-report.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }),
     fetch("data/benchmark-pro6000/AISO_PRO6000_llamacpp_Q4KM_20261123.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); })]).then(function (rs) {
     var P = rs[0], D = rs[1], T = {};
@@ -101,12 +101,12 @@
     P.parts.forEach(function (s, idx) {
       var u = sums[idx], t = P.statuses[s.status] || [s.status, ""], c = Object.assign({}, u.o, u.s);
       var td = function (v) { return "<td>" + v + "</td>"; };
-      var t1 = '<table><thead><tr><th>' + bi("Method", "方法") + "</th><th>" + bi("Words per second", "每秒輸出 tok/s") + "</th><th>" + bi("vs plain", "對原本") + "</th><th>" + bi("First word (s)", "首字延遲 s") + "</th><th>" + bi("Per word (ms)", "每字 ms") + "</th></tr></thead><tbody>" +
-        (B0 ? '<tr class="rs-base"><td>' + bi("Plain Q4_K_M", "原本 Q4_K_M") + "</td>" + td(fx(B0.tps, 1)) + td("—") + td(fx(B0.ttft, 2)) + td(fx(B0.tpot, 1)) + "</tr>" : "") +
+      var t1 = '<table><thead><tr><th>' + bi("Method", "方法") + "</th><th>" + bi("Words per second", "每秒輸出 tok/s") + "</th><th>" + bi("vs plain", "相較原始設定") + "</th><th>" + bi("First word (s)", "首字延遲 s") + "</th><th>" + bi("Per word (ms)", "每字 ms") + "</th></tr></thead><tbody>" +
+        (B0 ? '<tr class="rs-base"><td>' + bi("Plain Q4_K_M", "原始 Q4_K_M") + "</td>" + td(fx(B0.tps, 1)) + td("—") + td(fx(B0.ttft, 2)) + td(fx(B0.tpot, 1)) + "</tr>" : "") +
         u.rows.map(function (r) { var st = stat(r[0]); return "<tr><td>" + bi(r[1], r[2]) + "</td>" + td(st ? fx(st.tps, 1) : "—") + '<td class="rs-gain">' + esc(pc(gk(r[0]))) + "</td>" + td(st ? fx(st.ttft, 2) : "—") + td(st ? fx(st.tpot, 1) : "—") + "</tr>"; }).join("") + "</tbody></table>";
       var hs = stat(u.head), hl = (u.rows.filter(function (r) { return r[0] === u.head; })[0] || [u.head, lab(u.head), lab(u.head)]);
       var cell = function (r) { return r ? fx(r.aggregate_tps, 1) + '<span style="display:block;font-size:16px;color:#98a0ad">' + fx(r.ttft_s, 2) + " s · " + fx(r.tpot_ms, 1) + " ms</span>" : "—"; };
-      var t2 = hs && B0 ? '<p class="lm-fn">' + bi("Every case: plain vs " + hl[1] + " (words per second; first word · per word)", "每個情境：原本 vs " + hl[2] + "（每秒輸出；首字・每字）") + '</p><table><thead><tr><th>' + bi("Case", "情境") + "</th><th>" + bi("Plain", "原始設定") + "</th><th>" + esc(hl[1]) + "</th></tr></thead><tbody>" +
+      var t2 = hs && B0 ? '<p class="lm-fn">' + bi("Every case: plain vs " + hl[1] + " (words per second; first word · per word)", "每個情境：原始設定 vs " + hl[2] + "（每秒輸出；首字・每字）") + '</p><table><thead><tr><th>' + bi("Case", "情境") + "</th><th>" + bi("Plain", "原始設定") + "</th><th>" + esc(hl[1]) + "</th></tr></thead><tbody>" +
         CASES.map(function (c) { var a = row("c_baseline", c[0], c[1], c[2]), b = row("c_" + u.head, c[0], c[1], c[2]); return "<tr><td>" + esc(MN[c[0]] + " · " + c[1] + (c[1] === 1 ? " user" : " users") + " · " + Math.round(c[2] / 1024) + "K") + "</td>" + td(cell(a)) + td(cell(b) + (a && b ? ' <b class="rs-gain">' + esc(pc((b.aggregate_tps / a.aggregate_tps - 1) * 100)) + "</b>" : "")) + "</tr>"; }).join("") + "</tbody></table>" : "";
       var mx = '<div class="rs-proof rs-mx"><p class="lm-fn">' + bi(s.data_en + " (average of 8 cases)", s.data_zh + "（8 個情境平均）") + "</p>" + t1 + t2 + "</div>";
       var Q = P.quality, qt = s.n === 3 && Q ? '<div class="rs-mx op-q"><p class="lm-fn">' + bi(Q.en, Q.zh) + "</p><table><thead><tr><th>" + bi("Test", "題型") + "</th><th>26B</th><th>31B</th></tr></thead><tbody>" +
@@ -116,7 +116,7 @@
         '<p class="rs-big t-' + s.tone + '">' + esc(u.big) + "<span>" + bi(fill(s.big_en, c), fill(s.big_zh, c)) + "</span></p>" +
         '<p class="rs-sum"><b>' + bi(s.label_en, s.label_zh) + "</b>" + bi(fill(s.sum_en, c), fill(s.sum_zh, c)) + "</p>" +
         qt + '<em class="p2-st ' + esc(s.status) + '">' + bi(t[0], t[1]) + "</em>" +
-        '<div class="lm-fold"><a class="lm-rep" href="stress-test-pro6000-q4km.html#' + (s.n === 1 ? "sum" : "ot-combo") + '">' + bi(s.n === 1 ? "Full test on Benchmark: every method vs plain" : "Full test on Benchmark: the stacked combinations", s.n === 1 ? "到 Benchmark 看完整測試：每個方法對照原本" : "到 Benchmark 看完整測試：疊加組合") + ' <span aria-hidden="true">→</span></a></div>' +
+        '<div class="lm-fold"><a class="lm-rep" href="stress-test-pro6000-q4km.html#' + (s.n === 1 ? "sum" : "ot-combo") + '">' + bi(s.n === 1 ? "Full test on Benchmark: every method vs plain" : "Full test on Benchmark: the stacked combinations", s.n === 1 ? "到 Benchmark 看完整測試：每個方法對照原始設定" : "到 Benchmark 看完整測試：疊加組合") + ' <span aria-hidden="true">→</span></a></div>' +
         '<button type="button" class="rs-tg">Data<small class="zhs">數據</small></button><div class="rs-data" hidden>' + mx + "</div></section>";
       $("lrTab" + s.n + "n").innerHTML = bi(t[0], t[1]);
     });

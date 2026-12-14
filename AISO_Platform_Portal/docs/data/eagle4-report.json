@@ -77,10 +77,10 @@
    "zh": "回答品質與長輸入",
    "status": "done",
    "mean_en": "100 questions, and inputs up to 16K for 1 and 2 users.",
-   "mean_zh": "100 題，以及 1、2 人輸入到 16K。",
+   "mean_zh": "100 題，以及 1、2 人且輸入最長 16K 的測試。",
    "tone": "good",
    "big_en": "questions right (no draft 91)",
-   "big_zh": "題答對（不用草稿 91）",
+   "big_zh": "題答對（未啟用草稿 91）",
    "label_en": "The price",
    "label_zh": "代價",
    "sum_en": "Answers as good; long input 2.6–3.4× faster.",
@@ -90,7 +90,7 @@
  ],
  "tune": {
   "en": "Tuning: use a shorter draft (8 steps, 12 words)",
-  "zh": "調校結果：草稿改短（8 步、12 字）",
+  "zh": "調校結果：縮短草稿長度（8 步、12 字）",
   "sum_en": "5 users with 16K input: 145 → 187 words per second (+29%), now ahead of MTP (172). The other three cases are 2–3% slower, still ahead of MTP. Quality: 94 of 100 right (before 93).",
   "sum_zh": "5 人、16K 輸入：每秒輸出由 145 提升至 187（+29%），高於 MTP（172）。其餘三種情境低 2–3%，仍優於 MTP。回答品質 100 題答對 94（調校前 93）。",
   "head": [
@@ -100,11 +100,11 @@
    ],
    [
     "Before",
-    "調前"
+    "調校前"
    ],
    [
     "Tuned",
-    "調後"
+    "調校後"
    ],
    [
     "MTP",
@@ -144,7 +144,7 @@
   [
    "stress-test-pro6000-q4km.html#ot-engines-eagle4",
    "Full test on Benchmark",
-   "到 Benchmark 看完整數據"
+   "前往 Benchmark 查看完整數據"
   ]
  ],
  "attribution": "This project includes or is derived from Eagle 4 technology developed by Eagle AI Corp. It is not an official Eagle AI Corp project unless expressly stated otherwise. Eagle 4 is provided under the Eagle 4 Source-Available License, which is not an OSI-approved open-source license and incorporates the Eagle Trademark Policy. The applicable LICENSE file, NOTICE file, source-file notices, and modification notices accompany this distribution. Downloading, cloning, forking, copying, accessing, modifying, using, hosting, distributing, or otherwise exercising any licensed right constitutes acceptance of that license and policy.",

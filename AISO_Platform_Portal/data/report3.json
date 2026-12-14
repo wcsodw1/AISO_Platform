@@ -236,7 +236,7 @@
     ],
     [
      "Gemma 4 26B BF16 · 1 card · 64 requests in 8 groups · 3 measured waves after 1 warm-up · 12/06",
-     "Gemma 4 26B BF16 · 1 張卡 · 64 個請求分 8 組 · 暖機 1 次後量 3 輪 · 12/06"
+     "Gemma 4 26B BF16 · 1 張卡 · 64 個請求分 8 組 · 暖機 1 次後量測 3 輪 · 12/06"
     ],
     [
      "First-word wait 63–69% shorter with SGLang (vLLM: 50–65%)",
@@ -250,7 +250,7 @@
    [
     [
      "Against vLLM, answer quality",
-     "對 vLLM 與品質"
+     "對 vLLM：回答品質"
     ],
     [
      "Same model and card; tuned 12/08; 100 questions",
@@ -468,7 +468,7 @@
   ],
   "b": [
    "1 RTX PRO 6000 · GPT-OSS-20B and Gemma 4 26B · same prompt sent again · control: without LMCache (and vLLM's own reuse)",
-   "1 張 RTX PRO 6000 · GPT-OSS-20B 與 Gemma 4 26B · 同一提示再送 · 對照組：不用 LMCache（以及 vLLM 自己的重用）"
+   "1 張 RTX PRO 6000 · GPT-OSS-20B 與 Gemma 4 26B · 同一提示再送 · 對照組：未使用 LMCache（以及 vLLM 內建之重用）"
   ],
   "res": [
    "Much faster when documents come back after the card dropped them. A changed document order reuses nothing yet.",
@@ -480,7 +480,7 @@
   ],
   "next": [
    "Confirm with a customer-like document set how often documents return (R&D).",
-   "用接近客戶的文件組確認重複出現的頻率（研發部）。"
+   "以接近客戶情境的文件組確認重複出現的頻率（研發部）。"
   ],
   "links": [
    [
@@ -498,7 +498,7 @@
    [
     [
      "Saved prompt comes back",
-     "存下的提示讀回"
+     "已保存提示之讀回"
     ],
     [
      "GPT-OSS-20B and Gemma 4 26B · 1 / 5 / 10 users · about 2.5K / 5K input · 3 runs each · 12/06",
@@ -590,7 +590,7 @@
   ],
   "rec": [
    "Adopt per model: use each model's own best setting, never one setting for all.",
-   "逐模型採用：每個模型用自己的最佳設定，不共用一套。"
+   "逐模型採用：各模型使用各自之最佳設定，不共用同一套。"
   ],
   "next": [
    "Measure answer quality for the Qwen settings (Test team).",

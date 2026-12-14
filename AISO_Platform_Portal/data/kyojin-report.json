@@ -90,7 +90,7 @@
   ],
   "next": [
    "Wait for an ExLlamaV3 fix for Blackwell, or retest with the original author's EXL3 file (on the R&D backlog, not scheduled).",
-   "等上游 ExLlamaV3 修正 Blackwell 問題，或改用原作者之 EXL3 檔再驗證（研發部待辦，未排程）。"
+   "待上游 ExLlamaV3 修正 Blackwell 問題，或改用原作者之 EXL3 檔再驗證（研發部待辦，未排程）。"
   ],
   "rows": []
  }

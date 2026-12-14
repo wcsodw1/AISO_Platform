@@ -83,12 +83,12 @@
     var M = [["ttft_ms", "First word", "首字延遲 ms", true], ["tpot_ms", "Time per word", "字間隔 ms", true], ["output_tps", "Words per second", "每秒輸出 tok/s", false]], keys = [], by = {};
     V.reuse_summary.forEach(function (r) { var k = r.input_tokens + "/" + r.concurrency; if (!by[k]) { by[k] = {}; keys.push(k); } by[k][r.metric] = r; });
     var f = function (v) { return v >= 100 ? v.toFixed(0) : v.toFixed(1); };
-    var head = '<tr><th rowspan="2">' + bi("Input · users", "輸入・人數") + "</th>" + M.map(function (m) { return '<th colspan="3">' + bi(m[1], m[2]) + "</th>"; }).join("") + "</tr><tr>" + M.map(function () { return "<th>" + bi("No cache", "沒快取") + "</th><th>aiDAPTIV</th><th>LMCache</th>"; }).join("") + "</tr>";
+    var head = '<tr><th rowspan="2">' + bi("Input · users", "輸入・人數") + "</th>" + M.map(function (m) { return '<th colspan="3">' + bi(m[1], m[2]) + "</th>"; }).join("") + "</tr><tr>" + M.map(function () { return "<th>" + bi("No cache", "無快取") + "</th><th>aiDAPTIV</th><th>LMCache</th>"; }).join("") + "</tr>";
     var rows = keys.map(function (k) {
       var p = k.split("/"), r = by[k];
       return "<tr><td>" + esc(Number(p[0]).toLocaleString("en-US")) + " · " + esc(p[1]) + "</td>" + M.map(function (m) { var x = r[m[0]]; return "<td>" + f(x.baseline) + '</td><td class="' + (x.aidaptiv_gain_pct > 0 ? "g" : "b") + '">' + f(x.aidaptiv) + '</td><td class="' + (x.lmcache_gain_pct > 0 ? "g" : "b") + '">' + f(x.lmcache) + "</td>"; }).join("") + "</tr>";
     }).join("");
-    el.innerHTML = '<table class="lm-ft"><thead>' + head + "</thead><tbody>" + rows + '</tbody></table><p class="lm-fn">' + bi("Warm (repeat) runs, mean of 3; green = better than no cache. Click the button for the full report page.", "Warm（重複）三次平均；綠色 = 比沒快取好。點按鈕進完整報告頁。") + "</p>";
+    el.innerHTML = '<table class="lm-ft"><thead>' + head + "</thead><tbody>" + rows + '</tbody></table><p class="lm-fn">' + bi("Warm (repeat) runs, mean of 3; green = better than no cache. Click the button for the full report page.", "Warm（重複）三次平均；綠色＝優於無快取。點選按鈕進入完整報告頁。") + "</p>";
     wrapEn();
   }).catch(function () { });
   wrapEn();

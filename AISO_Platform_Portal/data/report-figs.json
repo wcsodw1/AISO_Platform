@@ -54,7 +54,7 @@
   {
    "t": [
     "Video memory used",
-    "使用顯存"
+    "顯存使用量"
    ],
    "unit": "GiB",
    "digits": 1,

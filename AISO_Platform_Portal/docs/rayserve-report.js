@@ -195,10 +195,10 @@
       dot(PB, 0, 5, 9, "#5fd0c4") + dot(PB, 0.5, 5, 9, "#5fd0c4") + dot(PB, 1, 5, 9, "#5fd0c4") +
       '<g opacity="0"><animate attributeName="opacity" dur="' + T + 's" repeatCount="indefinite" keyTimes="' + kt([0, 3, 5, 9, 10, T]) + '" values="0;0;1;1;0;0"/>' +
         rect(404, 188, 136, 54, "#1d2b28", "#5fd0c4", 2) + txt(472, 212, "GPU 7", { s: 17 }) + txt(472, 232, "model copy 2", { s: 15, w: 600, c: "#bff0ea" }) + "</g>" +
-      lab(0, 3, "Few users: 1 copy", "人少：僅啟用 1 個副本") +
-      lab(3, 5, "Busy: start copy 2 (about 106 s)", "人多：自動加開第 2 份") +
-      lab(5, 9, "2 copies share the work", "2 份一起處理") +
-      lab(9, 12, "Quiet again: remove copy 2 (76 s)", "人少：自動收掉第 2 份（實測 76 秒）") +
+      lab(0, 3, "Few users: 1 copy", "低負載：僅啟用 1 個副本") +
+      lab(3, 5, "Busy: start copy 2 (about 106 s)", "高負載：自動增加第 2 副本") +
+      lab(5, 9, "2 copies share the work", "2 個副本共同處理") +
+      lab(9, 12, "Quiet again: remove copy 2 (76 s)", "低負載：自動回收第 2 副本（實測 76 秒）") +
       "</g>" + '<style>@media (prefers-reduced-motion: reduce){.rs-anim{display:none}}</style>';
     /* David 12/14: the Without side moves too - both copies stay on all the time; when few users come, GPU 7 sits idle but still holds the card. */
     var dotN = function (p, begin, on, off) { return '<circle r="4.5" fill="#e0a07f"' + (on == null ? "" : ' opacity="0"') + '><animateMotion dur="1.5s" begin="' + begin + 's" repeatCount="indefinite" path="' + p + '"/>' + (on == null ? "" : vis(on, off, 0.05)) + "</circle>"; };
@@ -207,9 +207,9 @@
       dotN(QA, 0) + dotN(QA, 0.75, 3, 9) + dotN(QB, 0.37, 3, 9) + dotN(QB, 1.12, 3, 9) +
       '<g opacity="0">' + vis(0.4, 3) + rect(404, 188, 136, 54, "#2a1f1a", "#d98a66", 2) + txt(472, 212, "GPU 7", { s: 17 }) + txt(472, 232, "idle, still on", { s: 15, w: 600, c: "#f0c2a8" }) + "</g>" +
       '<g opacity="0">' + vis(9, 11.6) + rect(404, 188, 136, 54, "#2a1f1a", "#d98a66", 2) + txt(472, 212, "GPU 7", { s: 17 }) + txt(472, 232, "idle, still on", { s: 15, w: 600, c: "#f0c2a8" }) + "</g>" +
-      lab(0, 3, "Few users: GPU 7 idle but still held", "人少：GPU 7 閒置，仍持續占用") +
-      lab(3, 9, "Busy: 2 fixed copies; a 3rd needs a person", "人多：固定 2 個副本，增加副本須人工處理") +
-      lab(9, 12, "Quiet again: both copies keep running", "人少：2 份仍持續啟用") +
+      lab(0, 3, "Few users: GPU 7 idle but still held", "低負載：GPU 7 閒置，仍持續占用") +
+      lab(3, 9, "Busy: 2 fixed copies; a 3rd needs a person", "高負載：固定 2 個副本，增加副本須人工處理") +
+      lab(9, 12, "Quiet again: both copies keep running", "低負載：2 個副本仍持續啟用") +
       "</g>";
     svgNo = svgNo + animNo;
     var svgYes = apps() + gate() + line(238, 165, 256, 165, "#d6b26b") +
@@ -221,7 +221,7 @@
       '<div class="lr-side lr-no"><h3>Without<small class="zhs">未導入 Ray Serve</small></h3>' + svg(svgNo, "Each GPU runs one fixed copy of the model") +
       '<ul class="rs-pm"><li class="neg"><b>1,248 s</b> GPU time (10 min)<small class="zhs"><b>1,248 秒</b>GPU 使用時間（10 分鐘實測）</small></li></ul></div>' +
       '<div class="lr-side lr-yes"><h3>With<small class="zhs">導入 Ray Serve</small></h3>' + svg(svgYes, "Ray Serve adds or removes the second copy by itself") +
-      '<ul class="rs-pm"><li class="pos"><b>1,047 s</b> GPU time, 16% less<small class="zhs"><b>1,047 秒</b>GPU 使用時間，減少 16%</small></li><li class="pos"><b>+42%</b> output with 2 copies<small class="zhs"><b>+42%</b>2 份時每秒輸出</small></li><li class="pos"><b>0</b> failed of 8,385<small class="zhs"><b>0 筆</b>失敗（共 8,385 筆）</small></li><li class="neg cost"><b>106 s</b> wait for copy 2<small class="zhs"><b>106 秒</b>第 2 副本啟動時間</small></li><li class="neg"><b>−1.3%</b> output, +34 ms first token<small class="zhs"><b>−1.3%</b>額外服務層之代價：首字 +34 ms</small></li></ul></div></div>';
+      '<ul class="rs-pm"><li class="pos"><b>1,047 s</b> GPU time, 16% less<small class="zhs"><b>1,047 秒</b>GPU 使用時間，減少 16%</small></li><li class="pos"><b>+42%</b> output with 2 copies<small class="zhs"><b>+42%</b>2 個副本時每秒輸出</small></li><li class="pos"><b>0</b> failed of 8,385<small class="zhs"><b>0 筆</b>失敗（共 8,385 筆）</small></li><li class="neg cost"><b>106 s</b> wait for copy 2<small class="zhs"><b>106 秒</b>第 2 副本啟動時間</small></li><li class="neg"><b>−1.3%</b> output, +34 ms first token<small class="zhs"><b>−1.3%</b>額外服務層之代價：首字 +34 ms</small></li></ul></div></div>';
   })();
   wrapEn();
   var tabs = [["1", $("lrTab1"), $("rsPh1")], ["2", $("lrTab2"), $("rsPh2")], ["3", $("lrTab3"), $("rsPh3")]];

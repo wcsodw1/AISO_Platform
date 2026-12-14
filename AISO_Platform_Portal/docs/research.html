@@ -90,7 +90,7 @@
   var DAY=864e5,W0=new Date((d.weeks_from||"2026-11-09")+"T00:00:00"),NOW=Math.floor((Date.now()-W0)/DAY/7),wk=function(v){return Math.floor((new Date(v+"T00:00:00")-W0)/DAY/7)};
   var done=d.results||[];
   var doneOf=function(x){return done.filter(function(r){return r.task.toLowerCase().indexOf(x.task.toLowerCase())===0})[0]};
-  var ST={done:["Done","完成","done",2],prog:["On process","進行中","prog",0],wait:["Wait select","待選擇","wait",1]};
+  var ST={done:["Done","完成","done",2],prog:["In progress","進行中","prog",0],wait:["Awaiting selection","待選擇","wait",1]};
   var CATS=[["Inference acceleration","推論加速","推論引擎與加速"],["Memory & MoE optimisation","記憶體與 MoE 優化","記憶體與 MoE 優化"],["Deployment & serving","部署與服務管理","部署與服務管理"],["Others","其他",null]];
   var named=CATS.filter(function(c){return c[2]}).map(function(c){return c[2]});
   var rows=(d.items||[]).map(function(x){var r=doneOf(x),st=(r||x.status==="done")?"done":(x.status==="progress"?"prog":"wait");return {task:x.task,zh:x.zh||(r&&r.zh)||"",href:(r&&r.href)||x.href,cat:x.category,pr:x.priority||"",owner:x.owner||(r&&r.owner)||"",desc:x.desc,parts:x.parts,stages:x.stages,now:x.now,st:st}});
@@ -106,10 +106,10 @@
    return '<span class="rd-pg"><span class="bar" aria-hidden="true">'+p.map(function(q){return '<i class="'+esc(q.state)+'"><b style="width:'+v(q)+'%"></b></i>'}).join("")+'</span>'+pct+'%</span>'}
   var TN={"AMD ROCm / AI 軟體": "AMD ROCm / AI software", "fMoE（候選版本）": "fMoE (candidate build)", "FlashMoE（候選版本）": "FlashMoE (candidate build)", "B300 大模型驗測（整體任務）": "B300 large-model validation (overall task)", "推論算力需求問券＋計算工具": "Inference capacity questionnaire and calculator", "OrientAI QA 自動化": "OrientAI QA automation"};
   var bi=function(en,zh){return en?esc(en)+'<small class="zhs">'+esc(zh)+'</small>':esc(zh||"")};
-  var PS={done:["Done","完成"],run:["Partly done","做到一半"],wait:["Not started","未開始"]};
-  function popOf(x){if(x.stages){return '<span class="rd-pop">'+x.stages.map(function(s,i){var t=s==="done"?["Done","完成"]:s==="part"?["Partly done","做到一半"]:["Not started","未開始"];return '<span class="pt '+(s==="part"?"run":esc(s))+'"><b>'+(i+1)+' · '+STG[i][0]+'<small class="zhs">'+STG[i][1]+'</small></b><em>'+t[0]+'<small class="zhs">'+t[1]+'</small></em></span>'}).join("")+'</span>'}var p=x.parts||[];if(!p.length)return "";
+  var PS={done:["Done","完成"],run:["Partly done","部分完成"],wait:["Not started","未開始"]};
+  function popOf(x){if(x.stages){return '<span class="rd-pop">'+x.stages.map(function(s,i){var t=s==="done"?["Done","完成"]:s==="part"?["Partly done","部分完成"]:["Not started","未開始"];return '<span class="pt '+(s==="part"?"run":esc(s))+'"><b>'+(i+1)+' · '+STG[i][0]+'<small class="zhs">'+STG[i][1]+'</small></b><em>'+t[0]+'<small class="zhs">'+t[1]+'</small></em></span>'}).join("")+'</span>'}var p=x.parts||[];if(!p.length)return "";
    return '<span class="rd-pop">'+p.map(function(q,i){var s=PS[q.state]||PS.wait;return '<span class="pt '+esc(q.state)+'"><b>Part '+(i+1)+' · '+esc(q.en)+'<small class="zhs">'+esc(q.zh)+'</small></b><em>'+s[0]+'<small class="zhs">'+s[1]+'</small>'+(q.state==="run"&&q.pct!=null?" "+esc(q.pct)+"%":"")+'</em>'+(q.why&&q.state!=="done"?'<span>'+bi(q.why_en,q.why)+'</span>':'')+'</span>'}).join("")+'</span>'}
-  var NW={stuck:["Stuck","卡住"],decide:["Your call","待你決定"],wrap:["Wrapping up","待收尾"],idle:["Not running","沒在跑"]};
+  var NW={stuck:["Stuck","受阻"],decide:["Your call","待你決定"],wrap:["Wrapping up","待收尾"],idle:["Not running","未執行"]};
   function nowOf(x){var n=x.now;if(!n||x.st!=="prog")return "";var k=NW[n.kind]||NW.idle;return '<span class="rd-now '+esc(n.kind)+'"><b>'+k[0]+'<small class="zhs">'+k[1]+'</small></b><span>'+bi(n.en,n.zh)+'</span></span>'}
   function row(x){var s=ST[x.st],tag='<em class="rd-st '+s[2]+'">'+s[0]+'<small class="zhs">'+s[1]+'</small></em>'+pg(x),pr=x.pr?'<em class="rd-pr '+esc(x.pr.toLowerCase())+'">'+esc(x.pr)+'</em>':'<em class="rd-pr p1" style="visibility:hidden">P1</em>',
    body='<span class="sp-name">'+(x.task==="Optimize"?'Acceleration combo<small class="zhs">加速組合</small>':bi(TN[x.task],x.task)+(x.zh?'<small class="zhs">'+esc(x.zh)+'</small>':''))+'</span><span class="rd-mid">'+pr+tag+'</span><span class="rd-end">'+nowOf(x)+'<span class="rd-who">'+(x.owner?esc(x.owner):"—")+'</span></span>'+popOf(x),
@@ -150,7 +150,7 @@
   var DATA2={"NVIDIA Dynamo":"benchmark-result.html#dynamo","LiteLLM":"litellm-report.html#llCharts","Ray Serve":"rayserve-report.html#rsCharts"};
   var LIVE={"Magnitude":"magnitude","Basalt":"basalt","Kyojin":"kyojin"};
   var BENCH={"Optimize":"ot","EAGLE-4":"ot-engines-eagle4","SGLang":"ot-engines-sglang","LMCache":"ot-engines-lmcache","Project Maya":"ot-engines-maya","TensorFold":"ot-engines-tensorfold","gufo":"ot-engines-gufo","Slot Benchmark":"ot-slot"};
-  var MK={done:["✓","Done 完成"],part:["△","Half 做一半"],wait:["✕","Not yet 沒做"]};
+  var MK={done:["✓","Done 完成"],part:["△","Partly done 部分完成"],wait:["✕","Not yet 未完成"]};
   var finished=goal.filter(function(x){return x.stages.every(function(k){return k==="done"})}).length;
   var IKEY={"Optimize":"optimize","EAGLE-4":"eagle4","SGLang":"sglang","LMCache":"lmcache","Project Maya":"maya","TensorFold":"tensorfold","gufo":"gufo","Kyojin":"kyojin","Basalt":"basalt","NVIDIA Dynamo":"dynamo","LiteLLM":"litellm","Ray Serve":"rayserve"};
   var glrow=function(x){var cells=x.stages.map(function(k,i){var m=MK[k]||MK.wait;return '<span class="gl-c '+esc(k)+'" data-s="'+["①","②","③","④"][i]+'" aria-label="'+STG[i][1]+' '+m[1]+'">'+m[0]+' <small>'+STG[i][0]+'<small class="zhs">'+["基本測試","完整測試","結論","報告＋調校"][i]+'</small></small></span>'}).join(""),n=x.stages.filter(function(k){return k==="done"}).length,
@@ -181,7 +181,7 @@
  }).catch(function(){document.getElementById("rdAll").innerHTML='<div class="sp-model soon"><span class="sp-name">Could not load the list</span></div>'});
 })();
 </script>
-<script src="shared-list.js?v=9"></script>
+<script src="shared-list.js?v=10"></script>
 <script src="debug-notes.js?v=3"></script>
 <script src="lang-switch.js?v=12" defer></script>
 <script src="research-menu.js?v=26" defer></script>

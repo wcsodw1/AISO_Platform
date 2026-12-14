@@ -9,8 +9,8 @@
     "已驗證：相同提示再次輸入時，直接讀回已儲存的 KV 快取，無需重新計算。"
    ],
    [
-    "Value: on GPT-OSS-20B the first word arrives 72% sooner and 64% more words per second.",
-    "價值：GPT-OSS-20B 上第一個字快 72%，每秒多輸出 64%。"
+    "Value: on GPT-OSS-20B the first word arrives 72% sooner and it produces 64% more words per second.",
+    "價值：於 GPT-OSS-20B 上，首字提早 72%，每秒輸出增加 64%。"
    ],
    [
     "Different document order (CacheBlend): tried on Gemma 4 26B and closed — a repeat is 2.8x faster, a new order reuses nothing yet.",
@@ -29,7 +29,7 @@
   ],
   "blocked": [
    "Blocked",
-   "卡關"
+   "受阻"
   ],
   "partial": [
    "Partial",
@@ -74,14 +74,14 @@
   },
   {
    "n": 2,
-   "en": "LMCache v.s aiDAPTIV",
+   "en": "LMCache vs aiDAPTIV",
    "zh": "快取效能對照",
    "status": "done",
    "mean_en": "The formal test on a real model: LMCache and aiDAPTIV against no cache.",
-   "mean_zh": "正式測試：真實模型上，LMCache 與 aiDAPTIV 對照沒有快取。",
+   "mean_zh": "正式測試：真實模型上，LMCache、aiDAPTIV 與無快取之對照。",
    "big": "-72%",
    "big_en": "first-word wait vs no cache",
-   "big_zh": "第一個字等待時間（相對沒快取）",
+   "big_zh": "第一個字等待時間（相對無快取）",
    "tone": "good",
    "label_en": "The benefit",
    "label_zh": "效益",
@@ -96,8 +96,8 @@
     ],
     "cols_zh": [
      "",
-     "aiDAPTIV 對沒快取",
-     "LMCache 對沒快取",
+     "aiDAPTIV 對無快取",
+     "LMCache 對無快取",
      "LMCache 對 aiDAPTIV"
     ],
     "rows": [
@@ -135,13 +135,13 @@
     ],
     [
      "Average of 8 scenarios, Warm (repeat) runs; green = better",
-     "8 個情境平均，Warm（重複）；綠色 = 變好"
+     "8 個情境平均，Warm（重複）；綠色＝改善"
     ]
    ],
    "report": {
     "href": "gptoss-v2.html",
-    "en": "Full report: No cache v.s aiDAPTIV v.s LMCache",
-    "zh": "完整報告：沒快取 v.s aiDAPTIV v.s LMCache 三者比較",
+    "en": "Full report: No cache vs aiDAPTIV vs LMCache",
+    "zh": "完整報告：無快取 vs aiDAPTIV vs LMCache 三者比較",
     "fold": "verified_reuse"
    }
   },
@@ -167,7 +167,7 @@
     ],
     [
      "5 trials, 4 documents each, about 7.9K input tokens, one request at a time; right answer in 15 of 15 requests, with and without the cache",
-     "5 組、每組 4 份文件、輸入約 7.9K tokens、一次一個請求；有無快取各 15 個請求答案都正確"
+     "5 組、每組 4 份文件、輸入約 7.9K tokens、一次一個請求；有無快取各 15 個請求答案皆正確"
     ],
     [
      "Likely cause (read from the installed code, not confirmed by the authors): this vLLM connector never calls the blend lookup, so only an exact repeated beginning is reused",
@@ -179,7 +179,7 @@
     ],
     [
      "Not comparable with the llama.cpp baseline; single run",
-     "不能和 llama.cpp 基準比；只跑一輪"
+     "不可與 llama.cpp 基準比較；僅執行一輪"
     ]
    ],
    "matrix": {
@@ -192,28 +192,28 @@
     ],
     "cols_zh": [
      "第一個字（中位數）",
-     "沒快取",
+     "無快取",
      "LMCache blend",
      "重用比例"
     ],
     "rows": [
      [
       "First time",
-      "第一次送",
+      "首次傳送",
       "0.37 s",
       "0.39 s",
       "0%"
      ],
      [
       "New order, first time",
-      "換順序第一次",
+      "順序變更後首次",
       "0.37 s",
       "0.37 s",
       "0%"
      ],
      [
       "That order again",
-      "換完順序再送一次",
+      "同一新順序再次傳送",
       "0.37 s",
       "0.14 s",
       "98%"

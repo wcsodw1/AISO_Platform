@@ -378,7 +378,7 @@
      ],
      "report": "kyojin-report.html",
      "result": "benchmark-result.html#kyojin",
-     "note_en": "Not usable: answers are garbled (broken code, repeated and foreign words), also one request at a time; the speed gain does not count. Different 4-bit format (EXL3 4.10 bpw vs Q4_K_M, both 17.0 GB)",
+     "note_en": "Not usable: answers are garbled (broken code, repeated and foreign words), even with one request at a time; the speed gain does not count. Different 4-bit format (EXL3 4.10 bpw vs Q4_K_M, both 17.0 GB)",
      "note_zh": "不可用：答案文字錯亂（程式碼損壞、重複與夾雜外文），單一請求亦同，速度提升不予採計。4 bit 格式不同（EXL3 4.10 bpw 對 Q4_K_M，皆 17.0 GB）",
      "quality_fail": true
     },

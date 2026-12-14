@@ -13,7 +13,7 @@
     "做法：Colibri 僅將最常用的部分置於 GPU，其餘置於主記憶體。"
    ],
    [
-    "What we saw: with long input and up to 4 users, Colibri wrote more words per second than llama.cpp in all cases: 26% to 38% more with the model on the card, 136% to 462% more with memory limited. What happens with a model that truly does not fit? So far the model was 22.1 GB on a 102.6 GB card.",
+    "What we saw: with long input and up to 4 users, Colibri wrote more words per second than llama.cpp in all cases: 26% to 38% more with the model on the card, 136% to 462% more with memory limited. What happens with a model that truly does not fit? So far the model tested was 22.1 GB on a 102.6 GB card.",
     "實測結果：長輸入與最多 4 人情境下，Colibri 的每秒輸出在所有情境皆高於 llama.cpp：模型置於 GPU 時高 26% 至 38%，限制顯存時高 136% 至 462%。目前測試模型為 22.1 GB，GPU 為 102.6 GB；超出顯存容量的模型尚未驗證。"
    ]
   ]
@@ -58,7 +58,7 @@
     {
      "cap": [
       "What was checked",
-      "確認了什麼"
+      "確認項目"
      ],
      "head": [
       [
@@ -140,7 +140,7 @@
       [
        [
         "Whole run",
-        "整趟時間"
+        "總執行時間"
        ],
        [
         "30 s",
@@ -150,7 +150,7 @@
       [
        [
         "Video memory, highest sample",
-        "取樣到的最高顯存"
+        "取樣所得最高顯存"
        ],
        [
         "21,595 MiB",
@@ -160,11 +160,11 @@
       [
        [
         "Parts on the card",
-        "放在顯卡的部分"
+        "置於 GPU 的部分"
        ],
        [
         "all 10,240 experts",
-        "10,240 個專家全部"
+        "全部 10,240 個專家"
        ]
       ]
      ]
@@ -187,11 +187,11 @@
    "label_en": "The price",
    "label_zh": "代價",
    "sum_en": "Early result. The long prompts are random words from a small list, which may favour Colibri; real documents and answer quality were not tested, and llama.cpp was not tuned beyond one memory-limit setting.",
-   "sum_zh": "初步結果。長輸入是少量詞彙隨機組成，可能對 Colibri 有利；真實文件與回答品質未測，llama.cpp 限顯存只用一種設定、未再調校。",
+   "sum_zh": "初步結果。長輸入係由少量詞彙隨機組成，可能對 Colibri 有利；真實文件與回答品質尚未測試，llama.cpp 限制顯存僅採用一種設定，未另行調校。",
    "plan": {
     "cap": [
      "Still open",
-     "還沒回答的"
+     "尚待回答的問題"
     ],
     "head": [
      [
@@ -217,7 +217,7 @@
      [
       [
        "A model that does not fit the card",
-       "顯卡放不下的模型"
+       "超出 GPU 容量的模型"
       ],
       [
        "Not done: choosing a model (card 102.6 GB; Q4_K_M file 244.1 GB)",
@@ -227,7 +227,7 @@
      [
       [
        "Long input and several users",
-       "長輸入與多人同時"
+       "長輸入與多人併發"
       ],
       [
        "Done",
@@ -249,11 +249,11 @@
       ],
       [
        "Colibri tokens/s",
-       "Colibri 每秒"
+       "Colibri 每秒輸出"
       ],
       [
        "llama.cpp tokens/s",
-       "llama.cpp 每秒"
+       "llama.cpp 每秒輸出"
       ],
       [
        "Colibri speed",
@@ -336,7 +336,7 @@
     {
      "cap": [
       "Whole model on the card (about 23 GiB used)",
-      "整個模型放顯卡（用約 23 GiB）"
+      "整個模型置於 GPU（使用約 23 GiB）"
      ],
      "head": [
       [
@@ -345,11 +345,11 @@
       ],
       [
        "Colibri tokens/s",
-       "Colibri 每秒"
+       "Colibri 每秒輸出"
       ],
       [
        "llama.cpp tokens/s",
-       "llama.cpp 每秒"
+       "llama.cpp 每秒輸出"
       ],
       [
        "Colibri speed",
@@ -476,7 +476,7 @@
     {
      "cap": [
       "Memory limited (about 10–11 GiB used)",
-      "限制顯存（用約 10–11 GiB）"
+      "限制顯存（使用約 10–11 GiB）"
      ],
      "head": [
       [
@@ -485,11 +485,11 @@
       ],
       [
        "Colibri tokens/s",
-       "Colibri 每秒"
+       "Colibri 每秒輸出"
       ],
       [
        "llama.cpp tokens/s",
-       "llama.cpp 每秒"
+       "llama.cpp 每秒輸出"
       ],
       [
        "Colibri speed",
@@ -629,7 +629,7 @@
       ],
       [
        "Against the card",
-       "和顯卡比"
+       "與 GPU 容量相比"
       ],
       [
        "Can Colibri read it",
@@ -652,7 +652,7 @@
        ],
        [
         "fits",
-        "放得下"
+        "可容納"
        ],
        [
         "Yes: we ran it",
@@ -678,7 +678,7 @@
        ],
        [
         "Listed, not tried",
-        "文件列支援，未試"
+        "文件列為支援，未測試"
        ],
        [
         "MIT",
@@ -688,7 +688,7 @@
       [
        [
         "Qwen3.5-397B UD-IQ1_M (very low precision)",
-        "Qwen3.5-397B UD-IQ1_M（精度很低）"
+        "Qwen3.5-397B UD-IQ1_M（精度極低）"
        ],
        [
         "106.8 GB",
@@ -710,7 +710,7 @@
       [
        [
         "Qwen3.8-Flash-Next UD-Q4_K_XL (a large table stays off the card)",
-        "Qwen3.8-Flash-Next UD-Q4_K_XL（有一張大表本來就不放顯卡）"
+        "Qwen3.8-Flash-Next UD-Q4_K_XL（一張大型資料表原本即不置於 GPU）"
        ],
        [
         "111.3 GB",
@@ -722,7 +722,7 @@
        ],
        [
         "Listed, not tried",
-        "文件列支援，未試"
+        "文件列為支援，未測試"
        ],
        [
         "Qwen community",
@@ -788,7 +788,7 @@
        ],
        [
         "Listed, not tried",
-        "文件列支援，未試"
+        "文件列為支援，未測試"
        ],
        [
         "MIT",
@@ -841,7 +841,7 @@
   ]
  ],
  "notes": [
-  "12/06 一張 PRO6000；Qwen3.6-35B（約 22 GB，放得下，顯存上限是刻意設的）",
+  "12/06 一張 PRO6000；Qwen3.6-35B（約 22 GB，可完整載入，顯存上限為刻意設定）",
   "llama.cpp 於同日以同一檔案、同一 GPU 測試；長輸入與多人情境 60 次全數通過；未比較回答品質"
  ]
 }

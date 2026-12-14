@@ -49,7 +49,7 @@
    "tone": "good",
    "big": "−83%",
    "big_en": "first wait when the same long text comes again, one card (record of 12/04)",
-   "big_zh": "同一段長文件再來一次時的首字等待，單卡（12/04 紀錄）",
+   "big_zh": "同一長文件再次送入時的首字等待，單卡（12/04 紀錄）",
    "label_en": "The price",
    "label_zh": "代價",
    "sum_en": "Dynamo runs on SGLang, TensorRT-LLM or vLLM, not on our llama.cpp. We tested vLLM only, with a different model file (BF16).",
@@ -104,7 +104,7 @@
       [
        [
         "What it shows",
-        "這代表什麼"
+        "意義說明"
        ],
        [
         "One card reusing its own memory; routing is tested in Part 2",
@@ -118,7 +118,7 @@
        ],
        [
         "Test record; raw files not rechecked for this page",
-        "測試紀錄；本頁沒有重新核對原始檔"
+        "測試紀錄；本頁未重新核對原始檔"
        ]
       ]
      ]
@@ -146,7 +146,7 @@
     {
      "cap": [
       "What we tested",
-      "測了什麼"
+      "測試內容"
      ],
      "head": [
       [
@@ -176,7 +176,7 @@
        ],
        [
         "48 requests, 8 groups sharing a long opening text of about 3,000 words, 64 words out",
-        "48 個請求、8 組各自共用約 3,000 詞前文、輸出 64"
+        "48 個請求、8 組各自共用約 3,000 詞前文、輸出 64 詞"
        ]
       ],
       [
@@ -186,7 +186,7 @@
        ],
        [
         "Both sides ran on Dynamo; only the routing rule changed",
-        "兩邊都用 Dynamo，只換路由規則"
+        "兩組皆使用 Dynamo，僅更換路由規則"
        ]
       ],
       [
@@ -206,7 +206,7 @@
        ],
        [
         "The workers must report their cache to Dynamo; this is off by default",
-        "要讓 vLLM 回報快取內容給 Dynamo，預設是關的"
+        "須讓 vLLM 向 Dynamo 回報快取內容，此功能預設關閉"
        ]
       ]
      ]
@@ -223,7 +223,7 @@
    "tone": "good",
    "big": "−31%",
    "big_en": "first wait at 16 users: two cards (cache-aware) vs one card",
-   "big_zh": "16 人時首字等待：兩張卡（看快取）對一張卡",
+   "big_zh": "16 人時首字等待：兩張卡（快取感知）對一張卡",
    "label_en": "The price",
    "label_zh": "代價",
    "sum_en": "The second card costs twice the hardware for 22% more total output at 16 users. Cache-aware was only 2–8% sooner than taking turns. SGLang (a development build, default settings) did not beat vLLM here.",
@@ -338,7 +338,7 @@
   [
    "benchmark-result.html#dynamo",
    "Full Dynamo test on Benchmark",
-   "到 Benchmark 看 Dynamo 完整測試"
+   "前往 Benchmark 查看 Dynamo 完整測試"
   ],
   [
    "https://github.com/ai-dynamo/dynamo",
@@ -348,13 +348,13 @@
  ],
  "notes": [
   "12/05 兩張 PRO6000；vLLM、Gemma 4 26B BF16、48 個請求、3 輪",
-  "不可和 llama.cpp Q4_K_M 基準比"
+  "不可與 llama.cpp Q4_K_M 基準比較"
  ],
- "concl": {"items": [["Use when", "採用", "Many users resend the same long text", "多人重送同一份長前文", [["Engine: vLLM, 2 cards", "引擎：vLLM、2 張卡"], ["llama.cpp Q4 (today): not needed", "現行 llama.cpp Q4：不需要"]]], ["Trend", "趨勢", "The longer the text, the bigger the gain", "前文越長，效益越大", [["First word, mean of 1–64 users: 3K −15%, 16K −18%, 32K −19%", "首字（1～64 人平均）：3K −15%、16K −18%、32K −19%"], ["Total output: +3% / +22% / +28%", "總輸出：+3%／+22%／+28%"], ["Big figures: Gemma 4 26B, vLLM, 2× RTX PRO 6000, 3 runs, 12/14", "大字數據：Gemma 4 26B、vLLM、2 張 RTX PRO 6000、3 次、12/14"], ["Single cell, 1 user 32K: first word −51%, output +55%", "單格 1 人 32K：首字 −51%、總輸出 +55%"]]], ["Setting", "設定", "Keep the default; no weight tuning", "用預設，不必調權重", [["Cache weight 2.0 and load weight 0.2: no consistent gain", "快取加權 2.0、負載權重 0.2：無一致差異"], ["Load weight 0.2 at 16K: 64 users −11%, 4 users +22% first word", "負載權重 0.2（16K 首字）：64 人 −11%、4 人 +22%"]]], ["Limits", "限制", "BF16 only; one machine tested", "僅 BF16、單機測試", [["Not comparable with llama.cpp Q4", "不能和 llama.cpp Q4 比"], ["Second card doubles the hardware", "加第二張卡硬體成本加倍"], ["Cache reporting is off by default; turn it on", "快取回報預設關閉，需開啟"], ["SGLang first word 599 ms at 16 requests (vLLM 436 ms)", "SGLang 16 個請求首字 599 ms（vLLM 436 ms）"], ["Not tested: more machines; Inkling 2 Mini (vLLM 0.29.0)", "未測：多台機器；Inkling 2 Mini（vLLM 0.29.0 不支援）"]]]]},
+ "concl": {"items": [["Use when", "採用", "Many users resend the same long text", "多位使用者重複傳送同一份長前文", [["Engine: vLLM, 2 cards", "引擎：vLLM、2 張卡"], ["llama.cpp Q4 (today): not needed", "現行 llama.cpp Q4：不需要"]]], ["Trend", "趨勢", "The longer the text, the bigger the gain", "前文越長，效益越大", [["First word, mean of 1–64 users: 3K −15%, 16K −18%, 32K −19%", "首字（1～64 人平均）：3K −15%、16K −18%、32K −19%"], ["Total output: +3% / +22% / +28%", "總輸出：+3%／+22%／+28%"], ["Big figures: Gemma 4 26B, vLLM, 2× RTX PRO 6000, 3 runs, 12/14", "大字數據：Gemma 4 26B、vLLM、2 張 RTX PRO 6000、3 次、12/14"], ["Single cell, 1 user 32K: first word −51%, output +55%", "單格 1 人 32K：首字 −51%、總輸出 +55%"]]], ["Setting", "設定", "Keep the default; no weight tuning", "採用預設值，無須調整權重", [["Cache weight 2.0 and load weight 0.2: no consistent gain", "快取加權 2.0、負載權重 0.2：無一致差異"], ["Load weight 0.2 at 16K: 64 users −11%, 4 users +22% first word", "負載權重 0.2（16K 首字）：64 人 −11%、4 人 +22%"]]], ["Limits", "限制", "BF16 only; one machine tested", "僅 BF16、單機測試", [["Not comparable with llama.cpp Q4", "不可與 llama.cpp Q4 比較"], ["Second card doubles the hardware", "加裝第二張卡，硬體成本加倍"], ["Cache reporting is off by default; turn it on", "快取回報預設關閉，需開啟"], ["SGLang first word 599 ms at 16 requests (vLLM 436 ms)", "SGLang 16 個請求首字 599 ms（vLLM 436 ms）"], ["Not tested: more machines; Inkling 2 Mini (not supported by vLLM 0.29.0)", "未測：多台機器；Inkling 2 Mini（vLLM 0.29.0 不支援）"]]]]},
   "verdict": {
   "a": [
    "Two cards: send to the card that already read the text, vs take turns",
-   "雙卡：送到已讀過該段文字的卡 vs 輪流分派"
+   "雙卡：導向已讀取該段文字的卡 vs 輪流分派"
   ],
   "b": [
    "PRO6000 GPU 2, 3 · vLLM, Gemma 4 26B BF16 · 48 requests × 3 rounds",
@@ -362,15 +362,15 @@
   ],
   "res": [
    "Adopt with conditions: use Dynamo to spread requests over cards only if we serve with vLLM and many users send the same long opening text (shared documents, long system prompts). Our llama.cpp setup does not need it.",
-   "有條件採用：只有改用 vLLM、且很多人重複送同一段長前文（共用文件、長系統提示）時，才用 Dynamo 分派到各卡；現行 llama.cpp 方案不需要。"
+   "有條件採用：只有改用 vLLM、且大量使用者重複傳送同一段長前文（共用文件、長系統提示）時，才用 Dynamo 分派到各卡；現行 llama.cpp 方案不需要。"
   ],
   "rec": [
    "One request at a time: first word 32% sooner (116 → 78 ms). 16 at once: a second card cuts the first-word wait about 30% (436 → 299 ms) and gives 11–22% more output; sending to the right card adds only about 4% over taking turns (311 → 299 ms).",
-   "逐一請求時首字快 32%（116 → 78 ms）。同時 16 個：加第二張卡首字短約 30%（436 → 299 ms）、輸出多 11–22%；「送到對的卡」只比輪流再快約 4%（311 → 299 ms）。"
+   "逐一請求時首字快 32%（116 → 78 ms）。同時 16 個：加裝第二張卡使首字等待縮短約 30%（436 → 299 ms）、輸出多 11–22%；「導向正確的卡」僅較輪流分派再快約 4%（311 → 299 ms）。"
   ],
   "next": [
    "Works only with vLLM / SGLang at original precision (BF16), so it cannot be compared with our llama.cpp Q4 baseline. Cache reporting must be switched on (off by default). Longer texts, more users and several servers are not tested. SGLang on one card was slower than vLLM (599 vs 436 ms at 16). Cache reporting was already on in the 12/05–12/06 tests. Tuning queued (GPU 2+3): routing weights (cache weight 2.0, load weight 0.2) and longer opening text (16K / 32K), 1–64 at once. Inkling 2 Mini cannot run here: vLLM 0.29.0 does not support its model type.",
-   "只能搭 vLLM／SGLang、原始精度（BF16），不能和 llama.cpp Q4 基準直接比；要開啟快取回報（預設關閉）；更長前文、更多人、多台機器未測；SGLang 單卡比 vLLM 慢（16 個時 599 vs 436 ms）。12/05–12/06 的測試已開啟快取回報。調校已排（GPU 2＋3）：路由權重（快取加權 2.0、負載權重 0.2）與更長前文（16K／32K），1～64 人。Inkling 2 Mini 無法測：vLLM 0.29.0 不支援它的模型類型。"
+   "僅能搭配 vLLM／SGLang、原始精度（BF16），不可與 llama.cpp Q4 基準直接比較；須開啟快取回報（預設關閉）；更長前文、更多人、多台機器尚未測試；SGLang 單卡比 vLLM 慢（16 個時 599 vs 436 ms）。12/05–12/06 的測試已開啟快取回報。調校已排程（GPU 2＋3）：路由權重（快取加權 2.0、負載權重 0.2）與更長前文（16K／32K），1～64 人。Inkling 2 Mini 無法測試：vLLM 0.29.0 不支援其模型類型。"
   ],
   "rows": [
    [
@@ -380,7 +380,7 @@
     ],
     [
      "2 cards, cache-aware vs take turns, first word",
-     "雙卡，看快取 vs 輪流，首字"
+     "雙卡，快取感知 vs 輪流，首字"
     ],
     [
      "116 → 78 ms (−32%)",
@@ -402,7 +402,7 @@
     ],
     [
      "436 → 311 (turns) / 299 ms (cache-aware)",
-     "436 → 311（輪流）／299 ms（看快取）"
+     "436 → 311（輪流）／299 ms（快取感知）"
     ],
     [
      "benchmark-result.html#dynamo",
@@ -420,7 +420,7 @@
     ],
     [
      "599 ms vs vLLM 436 ms: not better",
-     "599 ms vs vLLM 436 ms：沒有比較好"
+     "599 ms vs vLLM 436 ms：未較優"
     ],
     [
      "benchmark-result.html#dynamo",

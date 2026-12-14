@@ -13,22 +13,22 @@
              [["Users send the <b>same opening text</b>", "使用者送出<b>相同的開頭文字</b>", ["Users"], [0]], box("Reuse is <b>switched on</b>", "<b>啟用重用</b>", "reuse switched on"), [["Reads it once"], [0]]]],
     lmcache: [[["The <b>same prompt</b> arrives", "<b>同一段提示</b>輸入", ["Users"], [0]], box("The KV cache is kept in <b>GPU memory only</b>", "KV 快取<b>只放在 GPU 記憶體</b>", "KV cache: GPU memory only"), [["Cache thrown away"], []]],
               [["The <b>same prompt</b> arrives", "<b>同一段提示</b>輸入", ["Users"], [0]], ["The KV cache is <b>saved</b> to CPU / SSD", "KV 快取<b>存到 CPU／SSD</b>", ["LMCache", "CPU / SSD"], [1]], [["CPU / SSD"], [-1]]]],
-    eagle4: [[["Users send a request", "使用者送出請求", ["Users"], [0]], box("The big model writes <b>every word itself</b>", "大模型<b>每個詞都自己生成</b>", "One word per step"), [["One word per step"], []]],
-             [["Users send a request", "使用者送出請求", ["Users"], [0]], ["EAGLE-4 <b>guesses ahead</b>", "EAGLE-4 <b>先猜後面的詞</b>", ["EAGLE-4"], [1]], [["Big model"], [1]]]],
-    optimize: [[["Users send a request", "使用者送出請求", ["Users"], [0]], box("The big model writes <b>every word itself</b>", "大模型<b>每個字都自己寫</b>", "One word per step"), [["One word per step"], []]],
-               [["Users send a request", "使用者送出請求", ["Users"], [0]], ["The MTP helper <b>guesses the next words</b>", "MTP 小幫手<b>先猜下一批字</b>", ["MTP helper"], [1]], [["Big model"], [1]]]],
+    eagle4: [[["Users send a request", "使用者送出請求", ["Users"], [0]], box("The big model writes <b>every word itself</b>", "大模型<b>每個詞皆自行生成</b>", "One word per step"), [["One word per step"], []]],
+             [["Users send a request", "使用者送出請求", ["Users"], [0]], ["EAGLE-4 <b>guesses ahead</b>", "EAGLE-4 <b>先預測後續詞彙</b>", ["EAGLE-4"], [1]], [["Big model"], [1]]]],
+    optimize: [[["Users send a request", "使用者送出請求", ["Users"], [0]], box("The big model writes <b>every word itself</b>", "大模型<b>每個字皆自行生成</b>", "One word per step"), [["One word per step"], []]],
+               [["Users send a request", "使用者送出請求", ["Users"], [0]], ["The MTP helper <b>guesses the next words</b>", "MTP 輔助模型<b>先預測後續字詞</b>", ["MTP helper"], [1]], [["Big model"], [1]]]],
     colibri: [[["Users send a request", "使用者送出請求", ["Users"], [0]], box("The <b>whole model</b> sits on the graphics card", "<b>整個模型</b>放在顯示卡上", "Graphics card"), [["Graphics card"], []]],
               [["Users send a request", "使用者送出請求", ["Users"], [0]], ["The card keeps only the <b>busy parts</b>", "顯示卡只放<b>常用部分</b>", ["Graphics card"], [0]], [["Main memory"], [1]]]],
-    litellm: [[["Three applications send requests", "三個應用程式送出請求", ["Office AI"], []], ["Each one connects to <b>every machine</b>", "每個都要<b>分別接每台機器</b>", [], [0, 1, 2, 3, 4, 5]], [[], [0, 1, 2, 3, 4, 5]]],
-              [["Three applications send requests", "三個應用程式送出請求", ["Office AI"], [0, 1, 2]], ["All of them reach <b>one gateway</b>", "全部接到<b>同一個閘道</b>", ["LiteLLM"], [0, 1, 2]], [["LiteLLM"], [3, 4]]]],
+    litellm: [[["Three applications send requests", "三個應用程式送出請求", ["Office AI"], []], ["Each one connects to <b>every machine</b>", "每個應用程式皆須<b>分別連接各機器</b>", [], [0, 1, 2, 3, 4, 5]], [[], [0, 1, 2, 3, 4, 5]]],
+              [["Three applications send requests", "三個應用程式送出請求", ["Office AI"], [0, 1, 2]], ["All of them reach <b>one gateway</b>", "全部連接至<b>同一個閘道</b>", ["LiteLLM"], [0, 1, 2]], [["LiteLLM"], [3, 4]]]],
     basalt: [[ask, box("<b>llama.cpp</b> loads a GGUF model file", "<b>llama.cpp</b> 載入 GGUF 模型檔", "llama.cpp")], [ask, box("<b>Basalt</b> loads its own .basalt file, made for Blackwell", "<b>Basalt</b> 載入專用的 .basalt 檔（為 Blackwell 設計）", "Basalt")]],
     gufo: [[ask, box("<b>llama.cpp</b> runs a GGUF file on Vulkan", "<b>llama.cpp</b> 以 Vulkan 執行 GGUF 模型檔", "llama.cpp")], [ask, box("<b>gufo</b> runs the same file with its own GPU code", "<b>gufo</b> 以自有 GPU 程式執行相同模型檔", "gufo")]],
     kyojin: [[ask, box("<b>llama.cpp</b> loads the <b>GGUF Q4_K_M</b> file", "<b>llama.cpp</b> 載入 <b>GGUF Q4_K_M</b> 模型檔", "llama.cpp")], [ask, box("<b>Kyojin</b> loads the same model as <b>EXL3 4.1 bit</b>", "<b>Kyojin</b> 載入同一模型之 <b>EXL3 4.1 bit</b> 檔", "Kyojin (ExLlamaV3)")]],
     magnitude: [[ask, box("<b>llama.cpp</b> loads the Q4_K_M model file", "<b>llama.cpp</b> 載入 Q4_K_M 模型檔", "llama.cpp")], [ask, box("<b>Magnitude</b> loads the same file and <b>converts the expert layers to NVFP4</b>", "<b>Magnitude</b> 載入相同模型檔，並<b>將專家層轉為 NVFP4</b>", "Magnitude")]],
     glimmer: [[ask, box("<b>llama.cpp</b> loads a reference model", "<b>llama.cpp</b> 載入對照模型", "llama.cpp")], [ask, box("<b>llama.cpp</b> loads Muse Glimmer 30B", "<b>llama.cpp</b> 載入 Muse Glimmer 30B", "llama.cpp")]],
-    maya: [[ask, box("<b>llama.cpp</b>, our usual engine, loads the model", "<b>llama.cpp</b>（平常的引擎）載入模型", "llama.cpp")], [ask, box("<b>Maya</b> loads the same model file", "<b>Maya</b> 載入同一個模型檔", "Maya")]],
+    maya: [[ask, box("<b>llama.cpp</b>, our usual engine, loads the model", "<b>llama.cpp</b>（常用引擎）載入模型", "llama.cpp")], [ask, box("<b>Maya</b> loads the same model file", "<b>Maya</b> 載入同一個模型檔", "Maya")]],
     rocm: [[ask, box("<b>llama.cpp</b> runs the model", "<b>llama.cpp</b> 執行模型", "llama.cpp")], [ask, box("<b>llama.cpp</b> runs the same model", "<b>llama.cpp</b> 執行同一個模型", "llama.cpp")]],
-    tensorfold: [[ask, box("<b>llama.cpp</b> loads a GGUF model file", "<b>llama.cpp</b> 載入 GGUF 模型檔", "llama.cpp")], [ask, box("<b>TensorFold</b> loads its own model file", "<b>TensorFold</b> 載入 自有格式模型檔", "TensorFold")]]
+    tensorfold: [[ask, box("<b>llama.cpp</b> loads a GGUF model file", "<b>llama.cpp</b> 載入 GGUF 模型檔", "llama.cpp")], [ask, box("<b>TensorFold</b> loads its own model file", "<b>TensorFold</b> 載入自有格式模型檔", "TensorFold")]]
   }[page];
   var RAY = page === "rayserve";
   if (!S && !RAY) return;
@@ -44,8 +44,8 @@
   document.head.appendChild(css);
   /* Ray Serve has its own 12 s drawing: the same numbered lines, lit by the drawing's clock instead of the caption inside the picture */
   if (RAY) {
-    var R = [[[0, 3, "Few users: GPU 7 is idle but <b>still held</b>", "人少：GPU 7 閒置，仍<b>持續占用</b>"], [3, 9, "Busy: 2 <b>fixed</b> copies; a 3rd needs a person", "高負載：<b>固定</b> 2 個副本，增加副本須人工處理"], [9, 12, "Quiet again: both copies <b>keep running</b>", "低負載：2 個副本<b>仍持續啟用</b>"]],
-             [[0, 3, "Few users: <b>1 copy</b>", "低負載：<b>僅啟用 1 個副本</b>"], [3, 5, "Busy: copy 2 is <b>added by itself</b>", "高負載：<b>自動增加</b>第 2 副本"], [5, 9, "2 copies <b>share the work</b>", "2 份<b>共同處理</b>"], [9, 12, "Quiet again: copy 2 is <b>removed by itself</b> (76 s)", "低負載：<b>自動回收</b>第 2 份（實測 76 秒）"]]];
+    var R = [[[0, 3, "Few users: GPU 7 is idle but <b>still held</b>", "低負載：GPU 7 閒置，仍<b>持續占用</b>"], [3, 9, "Busy: 2 <b>fixed</b> copies; a 3rd needs a person", "高負載：<b>固定</b> 2 個副本，增加副本須人工處理"], [9, 12, "Quiet again: both copies <b>keep running</b>", "低負載：2 個副本<b>仍持續啟用</b>"]],
+             [[0, 3, "Few users: <b>1 copy</b>", "低負載：<b>僅啟用 1 個副本</b>"], [3, 5, "Busy: copy 2 is <b>added by itself</b>", "高負載：<b>自動增加</b>第 2 副本"], [5, 9, "2 copies <b>share the work</b>", "2 個副本<b>共同處理</b>"], [9, 12, "Quiet again: copy 2 is <b>removed by itself</b> (76 s)", "低負載：<b>自動回收</b>第 2 副本（實測 76 秒）"]]];
     css.textContent += "main.lr .lab-en,main.lr .lab-zh{display:none!important}";
     var rays = [], add = function () {
       [].forEach.call(document.querySelectorAll("main .lr-vs > .lr-side"), function (side) {

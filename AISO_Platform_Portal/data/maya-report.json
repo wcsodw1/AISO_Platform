@@ -64,10 +64,10 @@
   {
    "n": 1,
    "en": "Can we use it?",
-   "zh": "可以用嗎",
+   "zh": "是否可用",
    "status": "done",
    "mean_en": "Check the source, licence and which of our models it supports.",
-   "mean_zh": "確認來源、授權、支援哪些模型。",
+   "mean_zh": "確認來源、授權及支援模型。",
    "tone": "bad",
    "big": "No Qwen3.6",
    "big_en": "we used Inkling 2 Mini instead",
@@ -75,12 +75,12 @@
    "label_en": "Note",
    "label_zh": "注意",
    "sum_en": "The licence of the engine we tested is MIT. It must be built from source.",
-   "sum_zh": "測試用的引擎是 MIT 授權，需從原始碼編譯。",
+   "sum_zh": "測試所用引擎採 MIT 授權，需從原始碼編譯。",
    "tables": [
     {
      "cap": [
       "What was checked",
-      "確認了什麼"
+      "確認項目"
      ],
      "head": [
       [
@@ -133,7 +133,7 @@
    "zh": "單卡啟動可行性",
    "status": "done",
    "mean_en": "Build it, start it on one card without network, and ask a question.",
-   "mean_zh": "編譯後在一張卡、不連網路下啟動並問一題。",
+   "mean_zh": "編譯後於單一 GPU 離線啟動，並提出一個問題驗證。",
    "tone": "good",
    "big": "Yes",
    "big_en": "it started and answered correctly",
@@ -350,7 +350,7 @@
   "table": {
    "cap": [
     "Number-listing prompt (12/06): words per second",
-    "寫數字的提示（12/06）：每秒輸出"
+    "數字生成提示（12/06）：每秒輸出"
    ],
    "head": [
     [
@@ -687,7 +687,7 @@
    {
     "cap": [
      "Tuning: batch prompt reading on, words per second",
-     "調校：開啟整批讀入，每秒輸出"
+     "調校：啟用整批讀入，每秒輸出"
     ],
     "head": [
      [
@@ -696,11 +696,11 @@
      ],
      [
       "Before",
-      "調前"
+      "調校前"
      ],
      [
       "Tuned",
-      "調後"
+      "調校後"
      ],
      [
       "Change",
@@ -825,7 +825,7 @@
  ],
  "notes": [
   "速度：30／30 次成功，每個請求輸出 256 tokens，未使用提示快取",
-  "品質：兩邊同一模型檔、思考強度都設 minimal，題目以程式設計題為主、每組跑一次",
+  "品質：兩者使用同一模型檔，思考強度皆設為 minimal；題目以程式設計題為主，每組執行一次",
   "16K 的真實文件在 Inkling 的分詞下約 16K tokens；Maya 引擎只支援特定模型",
   "調校：設定為 IK2_BATCH_PREFILL=1；調校前後的品質在關閉思考下比較（92 對 92）"
  ],
@@ -862,7 +862,7 @@
     ],
     [
      "Real documents +10% to +28% words per second",
-     "真實文件每秒 +10% 到 +28%"
+     "真實文件每秒輸出 +10% 至 +28%"
     ],
     [
      "stress-test-pro6000-q4km.html#ot-engines-maya",
@@ -876,7 +876,7 @@
     ],
     [
      "100 questions, mostly code, 1 run",
-     "100 題（以程式設計題為主）跑 1 次"
+     "100 題（以程式設計題為主），執行 1 次"
     ],
     [
      "93 vs 88 right",

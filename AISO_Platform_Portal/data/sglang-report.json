@@ -57,7 +57,7 @@
    "zh": "快取重用效益",
    "status": "done",
    "mean_en": "Same requests with reuse switched on and off, on both engines.",
-   "mean_zh": "同一批請求，兩個引擎各開、關重用。",
+   "mean_zh": "同一批請求，兩引擎分別啟用與停用重用。",
    "big": "−69%",
    "big_en": "SGLang first-word wait, 8 users sharing an opening",
    "big_zh": "SGLang 首字等待，8 人共用開頭",
@@ -117,7 +117,7 @@
    "mean_zh": "無共用文字且併發數增加時，兩引擎的批次處理能力比較。",
    "big": "No",
    "big_en": "similar total output, longer first-word wait",
-   "big_zh": "合計輸出相近，首字等待較久",
+   "big_zh": "合計輸出相近，首字等待較長",
    "tone": "bad",
    "label_en": "The price",
    "label_zh": "代價",
@@ -177,7 +177,7 @@
    "data": [
     [
      "About 1K input, 256 output tokens, reuse on, 3 waves averaged",
-     "輸入約 1K、輸出 256、重用開、3 波平均"
+     "輸入約 1K、輸出 256、啟用重用、3 波平均"
     ],
     [
      "Tuned on 12/08 (first word, 32 users, shared text): default 809 ms, order lpm 759 ms, bigger prefill chunk 1115 ms, mixed chunk 1051 ms",
@@ -185,7 +185,7 @@
     ],
     [
      "Quality, same 100 questions: vLLM 94, SGLang 93 (HumanEval+ 49/49, MBPP+ 25/24, bug fix 12/12, long document 8/8)",
-     "品質同樣 100 題：vLLM 94、SGLang 93（HumanEval+ 49/49、MBPP+ 25/24、除錯 12/12、長文件 8/8）"
+     "品質（相同 100 題）：vLLM 94、SGLang 93（HumanEval+ 49/49、MBPP+ 25/24、除錯 12/12、長文件 8/8）"
     ]
    ],
    "report": {

@@ -60,23 +60,23 @@
   {
    "n": 1,
    "en": "Can we use it?",
-   "zh": "可以用嗎",
+   "zh": "是否可用",
    "status": "done",
    "mean_en": "Find an official ready-made program that runs on Windows with our chip.",
    "mean_zh": "尋找可於 Windows 與本晶片執行的官方預建程式。",
    "tone": "good",
    "big": "Yes",
    "big_en": "an official llama.cpp ROCm package exists",
-   "big_zh": "有官方的 llama.cpp ROCm 套件",
+   "big_zh": "已有官方 llama.cpp ROCm 套件",
    "label_en": "Note",
    "label_zh": "注意",
    "sum_en": "We checked the file fingerprint. Nothing was installed on the machine.",
-   "sum_zh": "核對過檔案雜湊；機器上沒有安裝任何東西。",
+   "sum_zh": "已核對檔案雜湊；機器上未安裝任何軟體。",
    "tables": [
     {
      "cap": [
       "What was checked",
-      "確認了什麼"
+      "確認項目"
      ],
      "head": [
       [
@@ -126,8 +126,8 @@
    "big_zh": "可行，惟缺少一個函式庫檔案",
    "label_en": "Note",
    "label_zh": "注意",
-   "sum_en": "The package missed one library. We borrowed it from another program already on the machine, so the library versions are mixed.",
-   "sum_zh": "套件缺少一個函式庫，借用機器上其他軟體內的檔案，故函式庫版本混用。",
+   "sum_en": "The package was missing one library. We borrowed it from another program already on the machine, so the library versions are mixed.",
+   "sum_zh": "套件缺少一個函式庫，借用機器上其他軟體所附檔案，故函式庫版本混用。",
    "tables": [
     {
      "cap": [
@@ -148,7 +148,7 @@
       [
        [
         "Device seen",
-        "看到的裝置"
+        "偵測到的裝置"
        ],
        [
         "ROCm0",
@@ -158,7 +158,7 @@
       [
        [
         "Missing file",
-        "缺的檔案"
+        "缺少的檔案"
        ],
        [
         "hipblas.dll",
@@ -799,7 +799,7 @@
   ]
  ],
  "notes": [
-  "36／36 次成功；兩邊同一版 llama.cpp，每個請求輸出 1024 tokens"
+  "36／36 次成功；兩者使用同一版本 llama.cpp，每個請求輸出 1024 tokens"
  ],
  "verdict": {
   "a": [
@@ -830,11 +830,11 @@
     ],
     [
      "Same engine and files · 2 models · 1 and 2 users · 3 input lengths · 36 runs · 12/06",
-     "同引擎同檔 · 2 個模型 · 1、2 人 · 3 種長度 · 共 36 次 · 12/06"
+     "同引擎、同模型檔 · 2 個模型 · 1、2 人 · 3 種長度 · 共 36 次 · 12/06"
     ],
     [
      "ROCm 4% to 70% fewer words per second",
-     "ROCm 每秒少 4% 到 70%"
+     "ROCm 每秒輸出減少 4% 至 70%"
     ],
     [
      "stress-test-pro6000-q4km.html#ot-engines-rocm",

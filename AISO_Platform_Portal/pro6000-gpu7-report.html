@@ -62,8 +62,8 @@
         <p>"Most likely" = from the logs and the use history; only the vendor's test can prove the exact cause.<br>「最可能」是依紀錄推論，確切原因要供應商檢測。</p>
       </div></div>
       <p class="kv-big">Cause: the GDDR7 memory on GPU 7 is failing<small>主因：GPU 7 的顯示記憶體在劣化</small></p>
-      <p class="kv-big">Not caused by the tests, the driver or the settings<small>不是測試、驅動或設定造成的</small></p>
-      <p class="kv-big">Fix: send GPU 7 for repair<small>解法：送修換卡；換好之前不再用 GPU 7 測試</small></p>
+      <p class="kv-big">Not caused by the tests, the driver or the settings<small>並非測試、驅動或設定所致</small></p>
+      <p class="kv-big">Fix: send GPU 7 for repair<small>解法：送修換卡；更換完成前不再使用 GPU 7 測試</small></p>
       <div class="rp-st">
         <div class="bad"><b>2</b><span>memory rows broken · 壞掉的記憶體列</span></div>
         <div class="bad"><b>1 bank</b><span>both in the same bank · 都在同一個 bank</span></div>
@@ -82,7 +82,7 @@
         <thead><tr><th>Time<small>時間</small></th><th>Running<small>當時在跑</small></th><th>Address<small>位址</small></th><th>Result<small>結果</small></th></tr></thead>
         <tbody>
           <tr><td><b>11/30 21:00</b></td><td>Gemma · QAT + MTP + Batch 4096 · confidence 0.4</td><td>0x7900f15e0<br><small class="zhs">FBPA 0 · sub 0</small></td><td>Test stopped; row replaced after the reboot on 12/01<br><small class="zhs">測試中斷；12/01 重開機後換列生效</small></td></tr>
-          <tr><td><b>12/02 10:32</b></td><td>llama.cpp BF16 · Gemma 31B</td><td>0x7981ea240<br><small class="zhs">FBPA 0 · sub 0</small></td><td>Test stopped; second row waits for a reboot<br><small class="zhs">測試中斷；第二列等重開機生效</small></td></tr>
+          <tr><td><b>12/02 10:32</b></td><td>llama.cpp BF16 · Gemma 31B</td><td>0x7981ea240<br><small class="zhs">FBPA 0 · sub 0</small></td><td>Test stopped; second row waits for a reboot<br><small class="zhs">測試中斷；第二列待重開機後生效</small></td></tr>
         </tbody></table></div>
       <p class="kv-fine">Until 11/30 GPU 7 had no memory error at all; all 165 errors come from these two events.<small class="zhs">11/30 之前 GPU 7 完全沒有記憶體錯誤，累計 165 筆都來自這兩次。</small></p>
     </section>
@@ -103,7 +103,7 @@
           <tr><td>Power<br><small class="zhs">供電</small></td><td>Power brake 0 s; at the 600 W cap only 1.2 s in total<br><small class="zhs">硬體供電煞車 0 秒</small></td><td><span class="rp-v yes">No sign 未見異常</span></td></tr>
           <tr><td>Software / driver<br><small class="zhs">程式 / 驅動</small></td><td>ECC errors are found by the hardware; same driver, other 7 GPUs fine<br><small class="zhs">ECC 是硬體偵測；同驅動其他卡正常</small></td><td><span class="rp-v yes">Ruled out 排除</span></td></tr>
         </tbody></table></div>
-      <p class="kv-big" style="font-size:20px">Most likely: a weak spot in one memory chip, shown by the first long full load<small>最可能：記憶體顆粒出廠就有弱點，第一次長時間滿載時顯現</small></p>
+      <p class="kv-big" style="font-size:20px">Most likely: a weak spot in one memory chip, shown by the first long full load<small>最可能：記憶體顆粒出廠即有弱點，第一次長時間滿載時顯現</small></p>
       <div class="table-wrap"><table class="v2-table v2-sc wq-tab">
         <thead><tr><th>GPU 7 use<small>使用紀錄</small></th><th>Average power<small>平均功耗</small></th><th>Max temp<small>最高溫度</small></th></tr></thead>
         <tbody>
@@ -113,8 +113,8 @@
           <tr><td>12/01 night – 12/02</td><td>full load about 11 h</td><td>74°C · <b>2nd error 第二次</b></td></tr>
         </tbody></table></div>
       <ul class="rp-list">
-        <li>Not wear-out: heavy use for only about one day before the first error.<small class="zhs">不是用久磨損：重度使用約一天就出錯。</small></li>
-        <li>Not a random hit: a random bit flip would not land in the same bank twice.<small class="zhs">不是隨機事件：不會兩次打在同一個 bank。</small></li>
+        <li>Not wear-out: heavy use for only about one day before the first error.<small class="zhs">並非長期使用磨損：重度使用約一天即出錯。</small></li>
+        <li>Not a random hit: a random bit flip would not land in the same bank twice.<small class="zhs">並非隨機事件：隨機錯誤不會兩次落在同一個 bank。</small></li>
         <li>Load and heat stayed within spec: they only made the weak spot show.<small class="zhs">負載與溫度都在規格內，只是讓弱點顯現。</small></li>
       </ul>
     </section>
@@ -122,7 +122,7 @@
     <section class="report-section kvx" style="position:relative">
       <header><h2>Memory repair<span class="zh">硬體知識：換列</span></h2></header>
       <div class="kv-notes" tabindex="0"><b>Notes<small>備註</small></b><div>
-        <p>Can we move data to another bank? No. The memory controller spreads every model over all 512 banks for speed, and software cannot choose a bank.<br>不能換 bank：資料會分散到全部 bank，程式無法指定。</p>
+        <p>Can we move data to another bank? No. The memory controller spreads every model over all 512 banks for speed, and software cannot choose a bank.<br>無法更換 bank：資料會分散到全部 bank，程式無法指定。</p>
         <p>Lower power (e.g. 450 W) only lowers the error rate in the public case; it never removed it.<br>降功耗只會降低出錯頻率，無法消除。</p>
         <p>NVIDIA does not publish how many spare rows a GDDR7 bank has.<br>NVIDIA 未公開每個 bank 的備用列數量。</p>
       </div></div>
@@ -132,7 +132,7 @@
          ├─ normal rows  一般列：存資料，就是這 96 GB
          └─ spare rows   備用列：出廠預留、不算在 96 GB，平常閒置</pre>
       <ol class="rp-steps">
-        <li><b>Detect</b> 偵測：ECC fixes a 1-bit error on the spot; a 2-bit error cannot be fixed and the running program stops.<small class="zhs">錯 1 位元當場修正；錯 2 位元修不了，程式中止。</small></li>
+        <li><b>Detect</b> 偵測：ECC fixes a 1-bit error on the spot; a 2-bit error cannot be fixed and the running program stops.<small class="zhs">1 位元錯誤可即時修正；2 位元錯誤無法修正，程式中止。</small></li>
         <li><b>Record</b> 登記：the driver writes the broken row's address into the GPU's own permanent storage.<small class="zhs">把壞列位址寫進 GPU 上斷電不會消失的儲存區。</small></li>
         <li><b>Apply</b> 生效：at the next GPU reset or reboot, every access to that row goes to a spare row in the same bank, for good.<small class="zhs">重設或重開機後，改用同一個 bank 的備用列，永久有效。</small></li>
       </ol>
@@ -143,9 +143,9 @@
           <tr><td>High · a few used 用掉一點</td><td>0</td><td>0</td></tr>
           <tr><td><b>Partial · part used 用掉一部分</b></td><td>0</td><td><b style="color:#ff6b5a">1</b></td></tr>
           <tr><td>Low · almost none 快用完</td><td>0</td><td>0</td></tr>
-          <tr><td>None · used up 用完，再壞就無法修</td><td>0</td><td>0</td></tr>
+          <tr><td>None · used up 用完，再損壞即無法修復</td><td>0</td><td>0</td></tr>
         </tbody></table></div>
-      <p class="kv-fine">GPU 7's two broken rows used spares of the same bank (Max → High → Partial). If that bank runs out, the next error there cannot be repaired.<small class="zhs">兩次都用同一個 bank 的備用列；用完之後再壞就無法自我修復。</small></p>
+      <p class="kv-fine">GPU 7's two broken rows used spares of the same bank (Max → High → Partial). If that bank runs out, the next error there cannot be repaired.<small class="zhs">兩次都用同一個 bank 的備用列；用完後若再損壞即無法自我修復。</small></p>
     </section>
 
     <section class="report-section kvx" style="position:relative">
@@ -157,7 +157,7 @@
       <ol class="rp-steps">
         <li>Collect the evidence<small class="zhs">收集證據</small><span class="rp-tag done">Done 完成</span></li>
         <li>Open a hardware case with the vendor and ask for repair<small class="zhs">向供應商申請送修</small><span class="rp-tag todo">To do 待辦</span></li>
-        <li>Reboot after hours so the second row is replaced, then run NVIDIA's memory diagnostic<small class="zhs">下班後重開機，再跑 NVIDIA 記憶體診斷</small><span class="rp-tag todo">To do 待辦</span></li>
+        <li>Reboot after hours so the second row is replaced, then run NVIDIA's memory diagnostic<small class="zhs">下班後重開機，再執行 NVIDIA 記憶體診斷</small><span class="rp-tag todo">To do 待辦</span></li>
         <li>Keep GPU 7 out of the benchmarks until it is replaced<small class="zhs">換卡前 GPU 7 不再測試</small><span class="rp-tag done">Done 完成</span></li>
       </ol>
       <p class="kv-big" style="font-size:20px">Safety added to every test<small>每次測試都加上的防護</small></p>
@@ -165,9 +165,9 @@
         <li>Before start: a GPU with memory errors or a row waiting for a reset is refused.<small class="zhs">開始前：有記憶體錯誤或待重設的卡，拒絕啟動。</small></li>
         <li>While running: ECC is checked every 15 s; a new error stops the test at once.<small class="zhs">執行中：每 15 秒檢查，一出錯立刻停止。</small></li>
         <li>Every result records the GPU's ECC state at start and end.<small class="zhs">每筆結果都記錄開始與結束時的 ECC 狀態。</small></li>
-        <li>New or repaired GPUs run the NVIDIA diagnostic before long tests.<small class="zhs">新卡或修回的卡，先做硬體診斷再長時間測試。</small></li>
+        <li>New or repaired GPUs run the NVIDIA diagnostic before long tests.<small class="zhs">新卡或修回的卡，先執行硬體診斷，再進行長時間測試。</small></li>
       </ul>
-      <p class="kv-fine">Suggestion for the admin: move the host's login screen off GPU 7, so one GPU can be reset without rebooting the whole host.<small class="zhs">建議：把主機登入畫面移出 GPU 7，以後單卡重設就不用整台重開機。</small></p>
+      <p class="kv-fine">Suggestion for the admin: move the host's login screen off GPU 7, so one GPU can be reset without rebooting the whole host.<small class="zhs">建議：將主機登入畫面移出 GPU 7，日後單卡重設即無須整台重開機。</small></p>
     </section>
 
     <section class="report-section kvx">
@@ -175,7 +175,7 @@
       <ul class="rp-list">
         <li>Results before each error are valid.<small class="zhs">兩次出錯之前的結果都有效。</small></li>
         <li>Runs hit by the errors are removed or marked failed: Laguna / Nemotron on 11/30 night, confidence 0.5, and llama.cpp BF16 Gemma 31B NP 5 · 16K (2 runs).<small class="zhs">受影響的測試已移除或標記失敗。</small></li>
-        <li>PRO6000 tests pause until GPU 7 is replaced or another GPU is free.<small class="zhs">PRO6000 測試暫停，等換卡或有空的 GPU。</small></li>
+        <li>PRO6000 tests pause until GPU 7 is replaced or another GPU is free.<small class="zhs">PRO6000 測試暫停，待換卡或有閒置的 GPU。</small></li>
       </ul>
     </section>
 

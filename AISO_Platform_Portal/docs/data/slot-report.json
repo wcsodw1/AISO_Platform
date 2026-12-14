@@ -10,7 +10,7 @@
    ],
    [
     "2. This card is full → it goes to the next card. (coded, not tested on several cards)",
-    "2. 這張卡滿了 → 換下一張卡。（程式有，多卡未測）"
+    "2. 此卡已滿 → 改派下一張卡。（已有程式，多卡未測）"
    ],
    [
     "3. Every card is full → it waits in line and starts when a place frees up. (measured on one card)",
@@ -18,7 +18,7 @@
    ],
    [
     "4. A very long document (128K / 256K) → one card is borrowed: it stops taking new requests, finishes what it has, runs the document alone, then goes back. (main plan; coded, not tested)",
-    "4. 超長文件（128K／256K）→ 借一張卡：停收新請求、做完手上的、單獨處理，做完歸還。（主方案；程式有，未實測）"
+    "4. 超長文件（128K／256K）→ 借一張卡：停收新請求、完成處理中的請求、單獨處理，完成後歸還。（主方案；已有程式，未實測）"
    ]
   ]
  },
@@ -84,7 +84,7 @@
   "long": {
    "title": [
     "When a 128K or 256K request arrives",
-    "突然來一筆 128K／256K 時怎麼分配"
+    "突然收到一筆 128K／256K 請求時如何分配"
    ],
    "head": [
     [
@@ -126,7 +126,7 @@
      ],
      [
       "Single card measured: first word 57 s, 38 tok/s",
-      "單卡已實測：開始回答前等 57 秒、38 tok/s"
+      "單卡已實測：開始回答前等待 57 秒、38 tok/s"
      ]
     ],
     [
@@ -140,7 +140,7 @@
      ],
      [
       "Single card measured: first word 198 s, 21.9 tok/s",
-      "單卡已實測：開始回答前等 198 秒、21.9 tok/s"
+      "單卡已實測：開始回答前等待 198 秒、21.9 tok/s"
      ]
     ],
     [
@@ -160,13 +160,13 @@
    ],
    "foot": [
     "Single-card runs of 12/11. The borrow-a-card hand-over has not run on the host. With neither it nor a dedicated card configured, anything over 68K is rejected.",
-    "12/11 單卡實測。借卡切換尚未上主機。未設定借卡或專用卡時，超過 68K 一律拒絕。"
+    "12/11 單卡實測。借卡切換尚未於主機執行。未設定借卡或專用卡時，超過 68K 一律拒絕。"
    ]
   },
   "flow": {
    "title": [
     "How KV and slots are allocated when long requests arrive",
-    "超長請求進來時，KV 與 slot 怎麼自動調配"
+    "超長請求進來時，KV 與 slot 如何自動調配"
    ],
    "lead": [
     "Each request gets one slot and reserves KV for input plus output before it is sent: 5K, 9K, 68K, 132K or 256K. It starts only when both are free. The engine's slot count and pool size stay fixed; the gateway does the allocating. This picture uses borrowed cards; the single-card scenario test instead lets one 256K-pool replica take every length.",
@@ -252,11 +252,11 @@
     {
      "t": [
       "A 128K request arrives",
-      "突然來一筆 128K"
+      "突然收到一筆 128K 請求"
      ],
      "tag": [
       "Not run on host",
-      "未上主機"
+      "未於主機執行"
      ],
      "cards": [
       {
@@ -324,7 +324,7 @@
     {
      "t": [
       "A 256K request arrives",
-      "再來一筆 256K"
+      "再收到一筆 256K 請求"
      ],
      "tag": [
       "Single card measured",
@@ -348,7 +348,7 @@
      ],
      "x": [
       "It takes the whole pool of its own card. One card is enough in the 12/11 run.",
-      "獨占一張卡的整個池；12/11 實測單卡就放得下。"
+      "獨占一張卡的整個池；12/11 實測單卡即可容納。"
      ]
     },
     {
@@ -396,11 +396,11 @@
     {
      "t": [
       "Another long request while the borrowed card is busy",
-      "借出的卡忙碌時又來長請求"
+      "借出的卡忙碌時又收到長請求"
      ],
      "tag": [
       "Not run on host",
-      "未上主機"
+      "未於主機執行"
      ],
      "cards": [
       {
@@ -420,7 +420,7 @@
      ],
      "x": [
       "The gateway keeps one queue for all cards. The second long request waits in it; short requests are unaffected. A wait that times out or a full queue returns an error (429).",
-      "分流程式只有一條共用佇列；第二筆長請求在佇列中等待，短請求不受影響；等太久或佇列已滿則回錯誤（429）。"
+      "分流程式只有一條共用佇列；第二筆長請求在佇列中等待，短請求不受影響；等待過久或佇列已滿則回傳錯誤（429）。"
      ]
     },
     {
@@ -462,7 +462,7 @@
      ],
      "x": [
       "Its slot and reservation are returned at once, and the next waiting request that fits starts.",
-      "slot 與預扣立即歸還，排隊中放得下的下一筆隨即開始。"
+      "slot 與預扣立即歸還，排隊中可容納的下一筆隨即開始。"
      ]
     }
    ],
@@ -499,7 +499,7 @@
      "pane": 4,
      "title": [
       "What happens to KV and slots when requests queue",
-      "排隊時 KV 與 slot 怎麼變"
+      "排隊時 KV 與 slot 如何變化"
      ],
      "lead": [
       "A request starts only when a slot and enough KV are both free.",
@@ -614,7 +614,7 @@
       "slots": 2,
       "cap": [
        "2 requests: 84 tok/s; first word 14 s with one, 29 s with two.",
-       "2 筆時 84 tok/s；開始回答前等 1 筆 14 秒、2 筆 29 秒。"
+       "2 筆時 84 tok/s；開始回答前等待：1 筆 14 秒、2 筆 29 秒。"
       ]
      }
     ],
@@ -631,11 +631,11 @@
     ],
     "head": [
      "A 128K or 256K request on top of the general mix",
-     "一般混合之上，突然來 128K／256K"
+     "一般混合之上，突然收到 128K／256K 請求"
     ],
     "tag": [
      "Main plan: borrow a card. One card measured (12/11); the hand-over has not run on the host",
-     "主方案：動態借卡。單卡已實測（12/11）；借卡切換未上主機"
+     "主方案：動態借卡。單卡已實測（12/11）；借卡切換未於主機執行"
     ],
     "sides": [
      {
@@ -666,7 +666,7 @@
     ],
     "note": [
      "128K on one card: first word 57 s, 38 tok/s. 256K fits one card: first word 198 s, 21.9 tok/s, and it fills the whole pool.",
-     "128K 單卡：開始回答前等 57 秒、38 tok/s。256K 單卡放得下：開始回答前等 198 秒、21.9 tok/s，占滿整個池。"
+     "128K 單卡：開始回答前等待 57 秒、38 tok/s。256K 單卡可容納：開始回答前等待 198 秒、21.9 tok/s，占滿整個池。"
     ]
    },
    {
@@ -690,7 +690,7 @@
      ],
      [
       "With 12 at once on one card: 62 of 62 succeeded, up to 9 waited, first word P50 99 s, longest wait 284 s.",
-      "單卡同時 12 人：62／62 成功，最多 9 筆排隊，開始回答前的等待中位 99 秒，最久等 284 秒。"
+      "單卡同時 12 人：62／62 成功，最多 9 筆排隊，開始回答前的等待中位 99 秒，最長等待 284 秒。"
      ],
      [
       "Conclusion: when demand exceeds this, add cards.",
@@ -705,11 +705,11 @@
     ],
     "head": [
      "Where a request goes when a slot, a card or a machine cannot take it",
-     "slot、卡、機器收不下時，請求往哪裡走"
+     "slot、卡、機器收不下時，請求的去向"
     ],
     "tag": [
      "Each row says whether it was measured, only coded, or planned",
-     "每列標明實測、程式有但未測、或規劃"
+     "每列標明實測、已有程式但未測、或規劃"
     ],
     "sides": [],
     "layers": [
@@ -745,7 +745,7 @@
       ],
       "n": [
        "One card measured; several cards coded, not tested",
-       "單卡已實測；多卡程式有、未測"
+       "單卡已實測；多卡已有程式、未測"
       ]
      },
      {
@@ -813,7 +813,7 @@
       ],
       "h": [
        "The Gateway answers 429; LiteLLM then sends it to another machine.",
-       "Gateway 回 429；再由 LiteLLM 改送別台。"
+       "Gateway 回傳 429；再由 LiteLLM 改送別台。"
       ],
       "st": [
        "m",
@@ -840,7 +840,7 @@
       ],
       "h": [
        "Only to a configured card. Auto hand-over (pick a card, stop new requests, wait until empty, run alone) is coded; switch off by default.",
-       "只送有設定的專用卡。自動獨占（挑卡、停收、等清空、獨占跑）程式已寫，開關預設關閉。"
+       "只送有設定的專用卡。自動獨占（挑卡、停收、等待清空、獨占執行）程式已撰寫完成，開關預設關閉。"
       ],
       "st": [
        "c"
@@ -853,7 +853,7 @@
       ],
       "h": [
        "Rejected with 413.",
-       "回 413。"
+       "回傳 413。"
       ],
       "st": [
        "m"
@@ -875,7 +875,7 @@
      {
       "s": [
        "One card fails",
-       "某張卡掛掉"
+       "單張卡故障"
       ],
       "h": [
        "The Gateway resends to another card (30 s cooldown, one retry). Switch off by default.",
@@ -888,7 +888,7 @@
      {
       "s": [
        "A whole machine fails",
-       "整台掛掉"
+       "整台故障"
       ],
       "h": [
        "LiteLLM sends to another machine.",
@@ -918,7 +918,7 @@
       ],
       "h": [
        "LiteLLM routes it; one Gateway serves one model.",
-       "由 LiteLLM 分；一個 Gateway 只服務一個模型。"
+       "由 LiteLLM 分流；一個 Gateway 只服務一個模型。"
       ],
       "st": [
        "c"
@@ -927,7 +927,7 @@
     ],
     "note": [
      "Design note: once a long request has waited over 10 seconds, every card that could take it stops taking new requests. With several cards, only dedicated cards should accept 128K / 256K, or one 128K request stops them all. A card set to \"run alone\" is the exception: when a long request arrives only that card stops, with no 10-second wait and without stopping the others.",
-     "設計注意：長請求等超過 10 秒後，所有可能收它的卡都會暫停收新請求。多卡部署只能讓專用卡收 128K／256K，否則一筆 128K 會讓全部卡停收。設了「獨占」的卡例外：長請求一來只停那一張，不用等 10 秒，也不會讓全部卡停收。"
+     "設計注意：長請求等超過 10 秒後，所有可能收它的卡都會暫停收新請求。多卡部署只能讓專用卡收 128K／256K，否則一筆 128K 會讓全部卡停收。設了「獨占」的卡例外：長請求一到即僅停該張卡，無須等待 10 秒，也不會讓全部卡停收。"
     ]
    }
   ],
@@ -938,7 +938,7 @@
    ],
    "tag": [
     "Coded, not tested",
-    "程式有，未實測"
+    "已有程式，未實測"
    ],
    "states": [],
    "steps": [],
@@ -968,15 +968,15 @@
    "notes": [
     [
      "Not tested on the host: the 8 → 1 → 8 hand-over, routing across several cards, and first-word time on the other cards meanwhile. Checked only against a fake backend; switch off by default.",
-     "未上主機實測：8→1→8 自動獨占、多卡分流、長請求期間其他卡的開始回答前的等待。只用假後端驗過，開關預設關閉。"
+     "未於主機實測：8→1→8 自動獨占、多卡分流、長請求期間其他卡開始回答前的等待。僅以模擬後端驗證，開關預設關閉。"
     ],
     [
      "Measured on one card: a 128K inserted into a busy card gave first word median 432 s and slowed short requests to as low as 3.7 tok/s. That is why the card is emptied first.",
-     "單卡實測：忙碌的卡直接插入 128K，開始回答前的等待中位 432 秒，短請求最慢掉到 3.7 tok/s。所以要先清空。"
+     "單卡實測：忙碌的卡直接插入 128K，開始回答前的等待中位 432 秒，短請求最慢降至 3.7 tok/s。因此須先清空。"
     ],
     [
      "8 slots is the setting's upper limit, not measured capacity: on 12/11, with 6 users some requests already fell under 20 tok/s; with 12 the longest wait was 284 s.",
-     "每卡 8 slot 是設定上限，不是實測容量：12/11 單卡 6 人就有請求低於 20 tok/s，12 人時最久等 284 秒。"
+     "每卡 8 slot 是設定上限，不是實測容量：12/11 單卡 6 人就有請求低於 20 tok/s，12 人時最長等待 284 秒。"
     ],
     [
      "128K uses only half of the 256K pool. Keeping the card to itself is our policy, not an engine limit.",
@@ -985,30 +985,30 @@
    ],
    "other": [
     "Alternative: if 128K is very common, keep dedicated cards",
-    "替代方案：128K 很常出現時，常備專用卡"
+    "替代方案：128K 經常出現時，常備專用卡"
    ],
    "list": [
     [
      "Normally: all 8 cards serve normal requests, up to 8 each.",
-     "平常：8 張卡都在處理一般請求，每張最多同時 8 筆。"
+     "平時：8 張卡都在處理一般請求，每張最多同時 8 筆。"
     ],
     [
      "A very long document arrives: the Gateway picks the card with the fewest requests in hand (say GPU 2). That card takes no new normal requests; those already running finish. New normal requests go to the other 7 cards.",
-     "有人送來超長文件：分流程式挑一張「手上請求最少」的卡（例：GPU 2），這張卡先不接新的一般請求；已經在處理的照常做完。新的一般請求改送其他 7 張卡。"
+     "收到超長文件時：分流程式挑選一張「手上請求最少」的卡（例：GPU 2），該卡暫不接收新的一般請求；處理中的請求照常完成。新的一般請求改送其他 7 張卡。"
     ],
     [
-     "Once the card is empty: it processes only this document, shared with nobody, so they do not slow each other down.",
-     "這張卡空了以後：只處理這份超長文件，不和其他請求共用（避免互相拖慢）。"
+     "Once the card is empty: it processes only this document, shared with nobody, so requests do not slow each other down.",
+     "該卡清空後：只處理這份超長文件，不和其他請求共用（避免互相拖慢）。"
     ],
     [
      "The document is done: the card takes normal requests again and all 8 share the load.",
-     "文件處理完：這張卡恢復接一般請求，回到 8 張卡一起分擔。"
+     "文件處理完：該卡恢復接收一般請求，回到 8 張卡一起分擔。"
     ]
    ],
    "lines": [
     [
      "Cost: while borrowed there is one card fewer for normal requests, so queues on the others grow when busy; the long document itself waits until the card is empty.",
-     "代價：借用期間少 1 張卡處理一般請求，人多時其他卡的排隊會變長；超長文件本身要先等這張卡清空才開始。"
+     "代價：借用期間少 1 張卡處理一般請求，使用者多時其他卡的排隊會變長；超長文件本身要先等這張卡清空才開始。"
     ],
     [
      "Gain: no 2 cards kept idle for the few very long documents.",
@@ -1016,7 +1016,7 @@
     ],
     [
      "Status: 128K and 256K each measured to fit on one card; the borrow, empty and return program is written but not yet tested on several cards.",
-     "狀態：單卡上 128K、256K 都已實測放得下；「借卡、清空、歸還」的程式已寫好，還沒在多張卡上實測。"
+     "狀態：單卡上 128K、256K 均已實測可容納；「借卡、清空、歸還」的程式已撰寫完成，還沒在多張卡上實測。"
     ]
    ],
    "listShort": [
@@ -1034,7 +1034,7 @@
     ],
     [
      "Done: back to work",
-     "做完歸隊"
+     "完成後歸隊"
     ]
    ]
   },
@@ -1045,7 +1045,7 @@
    ],
    "c": [
     "Coded, not tested",
-    "程式有，未測"
+    "已有程式，未測"
    ],
    "p": [
     "Planned",
@@ -1059,7 +1059,7 @@
    ],
    "mark": [
     "192K (75%) cap: coded, not tested; off by default",
-    "192K（75%）上限：程式有，未實測；預設關閉"
+    "192K（75%）上限：已有程式，未實測；預設關閉"
    ],
    "views": [
     {
@@ -1097,7 +1097,7 @@
      ],
      "x": [
       "With the cap off (default) the Gateway reserves up to 262,144: one 128K plus 7 short (the 8-slot limit). With the 75% cap on, 128K plus 6; a request on its own may still use the whole pool. Measured: a 128K pushed into a busy card gave first word median 432 s and short requests down to 3.7 tok/s.",
-      "上限關閉（預設）時 Gateway 可預扣到 262,144：128K＋7 筆（受 8 slot 限制）。開啟 75% 上限時是 128K＋6，單獨一筆仍可用整池。實測：忙碌的卡插入 128K，開始回答前的等待中位 432 秒，短請求最慢 3.7 tok/s。"
+      "上限關閉（預設）時 Gateway 可預扣到 262,144：128K＋7 筆（受 8 slot 限制）。開啟 75% 上限時為 128K＋6，單獨一筆仍可用整池。實測：忙碌的卡插入 128K，開始回答前的等待中位 432 秒，短請求最慢 3.7 tok/s。"
      ]
     },
     {
@@ -1116,7 +1116,7 @@
      ],
      "x": [
       "The Gateway stops other requests on this card although KV is left. Coded, not run on the host; off by default.",
-      "Gateway 停收這張卡的其他請求，即使還有 KV。程式已寫、未上主機，預設關閉。"
+      "Gateway 停收這張卡的其他請求，即使還有 KV。程式已撰寫完成、未於主機執行，預設關閉。"
      ]
     },
     {
@@ -1135,7 +1135,7 @@
      ],
      "x": [
       "One request fills the pool. Single card measured: first word 198 s, 21.9 tok/s. Output and template count inside the 256K.",
-      "一筆占滿整池。單卡實測：開始回答前等 198 秒、21.9 tok/s。輸出與模板也算在 256K 內。"
+      "一筆占滿整池。單卡實測：開始回答前等待 198 秒、21.9 tok/s。輸出與模板也算在 256K 內。"
      ]
     }
    ]
@@ -1189,7 +1189,7 @@
    },
    "note": [
     "Each square is one request at peak (150 of 500 people), labelled with its department. Split by the same department mix as Customize (Taiwan Ministry of Labor, electronic components, 2025). Illustration only: the Gateway routes by length, a card is not reserved for a department.",
-    "每一格是巔峰時的一筆請求（500 人中 150 筆），標上部門。部門比例與 Customize 同一組（勞動部 2025 年電子零組件製造業）。僅為示意：分流依請求長度，卡不固定給某部門。"
+    "每一格是巔峰時的一筆請求（500 人中 150 筆），標上部門。部門比例與 Customize 同一組（勞動部 2025 年電子零組件製造業）。僅為示意：分流依請求長度，卡不固定分配給特定部門。"
    ],
    "legend": [
     "Solid frame: the 10 cards used normally · dashed: 10 more at peak · empty: 4 spare. Gold: R&D coding (64K), one per card.",
@@ -1231,14 +1231,14 @@
     "st": "c",
     "note": [
      "G2 is borrowed: one 128K (or 256K) request, the other slots paused. Coded, not run on the host.",
-     "G2 借出：只放 1 筆 128K（或 256K），其餘 slot 暫停。程式已寫，未上主機。"
+     "G2 借出：只放 1 筆 128K（或 256K），其餘 slot 暫停。程式已撰寫完成，未於主機執行。"
     ]
    },
    "alt": {
     "st": "p",
     "note": [
      "The general mix plus one card kept for 128K and one for 256K. Single cards measured; routing to them not run.",
-     "一般混合之外，常備 128K、256K 各 1 張。單卡已實測；分流到專用卡未上主機。"
+     "一般混合之外，常備 128K、256K 各 1 張。單卡已實測；分流到專用卡未於主機執行。"
     ]
    },
    "4": {
@@ -1255,14 +1255,14 @@
    "5": {
     "title": [
      "Two machines: where a request goes",
-     "兩台機器：請求往哪裡走"
+     "兩台機器：請求的去向"
     ]
    }
   },
   "offload4": {
    "title": [
     "Mixed requests: how they move to another slot or card",
-    "長短混在一起時，請求怎麼換到別的 slot 或卡"
+    "長短請求混合時，請求如何轉至其他 slot 或卡"
    ],
    "steps": [
     {
@@ -1309,7 +1309,7 @@
     ],
     [
      "② full",
-     "② 滿了"
+     "② 已滿"
     ],
     [
      "② lands here",
@@ -1521,11 +1521,11 @@
      "head": [
       [
        "Model",
-       "Model"
+       "模型"
       ],
       [
        "Users",
-       "Users"
+       "人數"
       ],
       [
        "Median / lowest tok/s",
@@ -1763,19 +1763,19 @@
         "16"
        ],
        [
-        "未測",
+        "Not tested",
         "未測"
        ],
        [
-        "未測",
+        "Not tested",
         "未測"
        ],
        [
-        "未測",
+        "Not tested",
         "未測"
        ],
        [
-        "未測",
+        "Not tested",
         "未測"
        ]
       ]
@@ -1802,7 +1802,7 @@
     {
      "cap": [
       "Admission cap, 32 requests at once (llama.cpp Q4_K_M)",
-      "每卡同時上限上限：32 個請求同時湧入（llama.cpp Q4_K_M）"
+      "每卡同時上限：32 個請求同時湧入（llama.cpp Q4_K_M）"
      ],
      "head": [
       [
@@ -2049,7 +2049,7 @@
        ],
        [
         "3/3 OK; first word 57 s (P95 57), slowest 38.0 tok/s; peak VRAM 72 GiB",
-        "3/3 成功；開始回答前等待 57 秒（95% 的請求在 57 內）、最慢 38.0 tok/s；顯存峰值 72 GiB"
+        "3/3 成功；開始回答前等待 57 秒（95% 的請求在 57 秒內）、最慢 38.0 tok/s；顯存峰值 72 GiB"
        ],
        [
         "Done",
@@ -2063,7 +2063,7 @@
        ],
        [
         "3/3 OK on one card; first word 198 s (P95 198), slowest 21.9 tok/s; takes the whole 256K pool",
-        "單卡 3/3 成功；開始回答前等待 198 秒（95% 的請求在 198 內）、最慢 21.9 tok/s；占滿整個 256K 池"
+        "單卡 3/3 成功；開始回答前等待 198 秒（95% 的請求在 198 秒內）、最慢 21.9 tok/s；占滿整個 256K 池"
        ],
        [
         "Done",
@@ -2077,7 +2077,7 @@
        ],
        [
         "Normal: 54/54 OK; 8K first word 9.1 s (P95 64), median 20.2 tok/s, slowest 8.0; 64K first word 46 s, slowest 13.8. Peak: 62/62 OK; 8K first word 99 s (P95 230), median 17.9, slowest 6.7; 64K first word 134 s; queue up to 9, longest wait 284 s. Targets not met. The more 64K requests run together, the slower the 8K ones (1: 27 tok/s, 2: 22, 3: 14, normal-load median).",
-        "一般：54/54 成功；8K 開始回答前等待 9.1 秒（95% 的請求在 64 內）、中位 20.2 tok/s、最慢 8.0；64K 開始回答前等待 46 秒、最慢 13.8。巔峰：62/62 成功；8K 開始回答前等待 99 秒（95% 的請求在 230 內）、中位 17.9、最慢 6.7；64K 開始回答前等待 134 秒；排隊最多 9、最久 284 秒。均未達標。同時跑的 64K 越多，8K 越慢（一般負載中位：1 筆 27、2 筆 22、3 筆 14 tok/s）。"
+        "一般：54/54 成功；8K 開始回答前等待 9.1 秒（95% 的請求在 64 秒內）、中位 20.2 tok/s、最慢 8.0；64K 開始回答前等待 46 秒、最慢 13.8。巔峰：62/62 成功；8K 開始回答前等待 99 秒（95% 的請求在 230 秒內）、中位 17.9、最慢 6.7；64K 開始回答前等待 134 秒；排隊最多 9、最久 284 秒。均未達標。同時跑的 64K 越多，8K 越慢（一般負載中位：1 筆 27、2 筆 22、3 筆 14 tok/s）。"
        ],
        [
         "Done",
@@ -2091,7 +2091,7 @@
        ],
        [
         "128K: 3/3 OK; wait before the answer (median) 432 s (longest 521; alone 57), queued median 335 s. Short requests while it ran: 319 s (longest 557), slowest 3.7 tok/s; 57/57 OK, queue up to 11. 256K (rerun): 3/3 OK; wait 452 s (longest 489; alone 198). Short requests while it ran: 546 s (longest 690), slowest 6.5 tok/s. 62 of 68 OK: 6 were turned away after 600 s in the queue (5 × 8K, 1 × 64K); queue up to 12.",
-        "128K：3/3 成功；開始回答前等待（中位）432 秒（最長 521；單獨跑 57），排隊中位 335 秒。進行中短請求 319 秒（最長 557）、最慢 3.7 tok/s；57/57 成功、排隊最多 11。256K（補跑）：3/3 成功；等待 452 秒（最長 489；單獨跑 198）。進行中短請求 546 秒（最長 690）、最慢 6.5 tok/s。68 筆中 62 成功：6 筆排隊滿 600 秒被拒（8K 5 筆、64K 1 筆）；排隊最多 12。"
+        "128K：3/3 成功；開始回答前等待（中位）432 秒（最長 521；單獨執行 57），排隊中位 335 秒。進行中短請求等待 319 秒（最長 557）、最慢 3.7 tok/s；57/57 成功、排隊最多 11。256K（補測）：3/3 成功；等待 452 秒（最長 489；單獨執行 198）。進行中短請求等待 546 秒（最長 690）、最慢 6.5 tok/s。68 筆中 62 成功：6 筆排隊滿 600 秒被拒（8K 5 筆、64K 1 筆）；排隊最多 12。"
        ],
        [
         "Done",
@@ -2105,7 +2105,7 @@
        ],
        [
         "All as designed. Pool full with a slot free: the 4th 64K request waited (longest 284 s), 4/4 OK. 5 s queue limit: the 4th got 429 after 5.2 s, the other 3 OK. Cancel while running: released in 0.11 s; cancel while queued: removed from the queue.",
-        "全部符合設計。KV 滿但 slot 有空：第 4 筆 64K 排隊（最久 284 秒），4/4 成功。排隊上限 5 秒：第 4 筆 5.2 秒後回 429，其餘 3 筆成功。執行中中斷：0.11 秒釋放；排隊中中斷：移出佇列。"
+        "全部符合設計。KV 滿但 slot 有空：第 4 筆 64K 排隊（最久 284 秒），4/4 成功。排隊上限 5 秒：第 4 筆 5.2 秒後回傳 429，其餘 3 筆成功。執行中中斷：0.11 秒釋放；排隊中中斷：移出佇列。"
        ],
        [
         "Done",
@@ -2119,7 +2119,7 @@
        ],
        [
         "902/902 OK. Wait before the answer starts: turn 1 median 0.96 s (longest 17.3); turns 2–6 median about 0.4 s (longest 3.1), about 96% of the earlier conversation reused. Speed median 126, slowest 17.6 tok/s; no queue; memory steady at 73,929 MiB. Light load (users mostly idle): shows long-run stability and that reuse works, not capacity; one card only.",
-        "902/902 成功。開始回答前等待：第 1 輪中位 0.96 秒（最長 17.3）；第 2–6 輪中位約 0.4 秒（最長 3.1），前面對話約 96% 直接重用。速度中位 126、最慢 17.6 tok/s；沒有排隊；顯存穩定 73,929 MiB。負載很輕（使用者多在閒置），只證明長時間穩定、重用有效，不能推容量；且只測單卡。"
+        "902/902 成功。開始回答前等待：第 1 輪中位 0.96 秒（最長 17.3）；第 2–6 輪中位約 0.4 秒（最長 3.1），前面對話約 96% 直接重用。速度中位 126、最慢 17.6 tok/s；沒有排隊；顯存穩定 73,929 MiB。負載很輕（使用者多處於閒置），只證明長時間穩定、重用有效，不能據以推估容量；且只測單卡。"
        ],
        [
         "Done",
@@ -2133,7 +2133,7 @@
        ],
        [
         "Scenario 1 (one very long request, alone): 6/6 OK. 128K: wait 22.4 s, 130 tok/s; 256K: wait 53.0 s, slowest 101 tok/s; memory 27,285 MiB. Gemma 4 same test: 128K 57 s / 38 tok/s, 256K 198 s / 22 tok/s, 73,921 MiB. Scenario 2 (random arrivals, one card): normal 6 users 92/92 OK; wait median 5.1 s (8K 4.7, 64K 20.3; 95% within 31.9); speed median 36, slowest 18.1 tok/s; queue up to 3, longest 37 s. Peak 12 users 104/104 OK; wait median 42.5 s (8K 38.6, 64K 58.8; 95% within 103); speed median 26, slowest 12.3 tok/s; queue up to 9, longest 123 s. Gemma 4 same test: normal median 9.6 s, 20 tok/s; peak 99 s, 18 tok/s. Scenario 3 (long request into a busy card, 12 users): 140 of 148 OK. 8 requests (3 × 64K, 5 × 8K) failed together at one moment: the engine said its memory was full although the gateway had reserved 254,976 of 262,144 tokens; cause not confirmed yet. 128K 3/3 (wait 111 s), 256K 3/3 (253 s). Short requests: before 34 s; during 128K 100 s (longest 213); during 256K 203 s (longest 329); after 49 s. Scenario 4: full pool 4/4 (longest wait 100 s); queue limit returns 429 as designed (3/4 OK); cancel frees in 0.12 s. Scenario 5 (multi-turn): 848/848 OK; first turn median 1.9 s, later turns 0.8–1.9 s, earlier conversation reused 99–100% (light load, not a capacity figure). 12/14 rerun of scenario 3 with the fix: 150/150 OK, 0 failed; 128K 3/3 (109 s), 256K 3/3 (170 s); median 37, slowest 18.2 tok/s.",
-        "情境 1（超長單筆、單獨）：6/6 成功。128K 等待 22.4 秒、130 tok/s；256K 等待 53.0 秒、最慢 101 tok/s；顯存 27,285 MiB。同條件 Gemma 4：128K 57 秒／38 tok/s、256K 198 秒／22 tok/s、73,921 MiB。情境 2（隨機進出、單卡）：一般 6 人 92/92 成功；等待中位 5.1 秒（8K 4.7、64K 20.3；95% 的請求在 31.9 秒內）；速度中位 36、最慢 18.1 tok/s；排隊最多 3、最久 37 秒。巔峰 12 人 104/104 成功；等待中位 42.5 秒（8K 38.6、64K 58.8；95% 在 103 秒內）；速度中位 26、最慢 12.3 tok/s；排隊最多 9、最久 123 秒。同條件 Gemma 4：一般中位 9.6 秒、20 tok/s；巔峰 99 秒、18 tok/s。情境 3（忙碌中插入長請求、12 人）：148 筆中 140 成功。8 筆（64K 3 筆、8K 5 筆）同一瞬間一起失敗：引擎回「記憶體已滿」，但分流程式帳面只預扣 254,976／262,144；原因：做完的請求仍佔記憶體。12/14 修正版重跑：150/150 成功、0 失敗；128K 3/3（等待 109 秒）、256K 3/3（170 秒）；短請求等待插入前 24 秒、128K 期間 101、256K 期間 154、之後 39 秒；速度中位 37、最慢 18.2 tok/s。12/11 原始結果：128K 3/3（等待 111 秒）、256K 3/3（253 秒）。短請求等待：插入前 34 秒；128K 期間 100 秒（最長 213）；256K 期間 203 秒（最長 329）；之後 49 秒。情境 4：滿載排隊 4/4（最久等 100 秒）；逾時照設計回 429（3/4 成功）；中斷 0.12 秒釋放。情境 5（多輪）：848/848 成功；第 1 輪等待中位 1.9 秒、後續 0.8–1.9 秒，前面對話重用 99–100%（負載輕，不推容量）。"
+        "情境 1（超長單筆、單獨）：6/6 成功。128K 等待 22.4 秒、130 tok/s；256K 等待 53.0 秒、最慢 101 tok/s；顯存 27,285 MiB。同條件 Gemma 4：128K 57 秒／38 tok/s、256K 198 秒／22 tok/s、73,921 MiB。情境 2（隨機進出、單卡）：一般 6 人 92/92 成功；等待中位 5.1 秒（8K 4.7、64K 20.3；95% 的請求在 31.9 秒內）；速度中位 36、最慢 18.1 tok/s；排隊最多 3、最久 37 秒。巔峰 12 人 104/104 成功；等待中位 42.5 秒（8K 38.6、64K 58.8；95% 在 103 秒內）；速度中位 26、最慢 12.3 tok/s；排隊最多 9、最久 123 秒。同條件 Gemma 4：一般中位 9.6 秒、20 tok/s；巔峰 99 秒、18 tok/s。情境 3（忙碌中插入長請求、12 人）：148 筆中 140 成功。8 筆（64K 3 筆、8K 5 筆）同一瞬間一起失敗：引擎回報「記憶體已滿」，但分流程式帳面只預扣 254,976／262,144；原因：已完成的請求仍佔記憶體。12/14 修正版重跑：150/150 成功、0 失敗；128K 3/3（等待 109 秒）、256K 3/3（170 秒）；短請求等待插入前 24 秒、128K 期間 101、256K 期間 154、之後 39 秒；速度中位 37、最慢 18.2 tok/s。12/11 原始結果：128K 3/3（等待 111 秒）、256K 3/3（253 秒）。短請求等待：插入前 34 秒；128K 期間 100 秒（最長 213）；256K 期間 203 秒（最長 329）；之後 49 秒。情境 4：滿載排隊 4/4（最久等 100 秒）；逾時照設計回傳 429（3/4 成功）；中斷 0.12 秒釋放。情境 5（多輪）：848/848 成功；第 1 輪等待中位 1.9 秒、後續 0.8–1.9 秒，前面對話重用 99–100%（負載輕，不據以推估容量）。"
        ],
        [
         "Done",
@@ -2143,11 +2143,11 @@
       [
        [
         "Inkling 2 Mini · basic test + scenarios 1–5 (llama.cpp b12887, newer than b11561 used for Gemma 4 / Qwen3.6; scenario 3 with the gateway fix)",
-        "Inkling 2 Mini・基本測試＋情境 1–5（llama.cpp b12887，比 Gemma 4／Qwen3.6 用的 b11561 新；情境 3 用修正版分流程式）"
+        "Inkling 2 Mini・基本測試＋情境 1–5（llama.cpp b12887，比 Gemma 4／Qwen3.6 所用的 b11561 新；情境 3 使用修正版分流程式）"
        ],
        [
         "Basic test: 6 at once per card stay at 20+ tok/s (Gemma 4 / Qwen3.6: 8 on a mixed card, 10 on a short-request card); one 64K request 80 tok/s, 31.5 s wait. Scenario 1 (one very long request, alone): 6/6 OK. 128K: wait 216 s, 34.5 tok/s; 256K: 782 s (about 13 min), slowest 20.8 tok/s; 67 GB, no errors (Gemma 4: 57 / 198 s; Qwen3.6: 22 / 53 s; different engine build). Scenario 2, normal (6 people, 15 min): 18/18 OK but only 18 done; median wait 97 s (95% of requests within 312 s), median 5.4 tok/s, slowest 3.6 (Gemma 4: 54 done, 10 s, 20 tok/s; Qwen3.6: 92, 5 s, 36 tok/s). Peak (12 people): 32/32 OK, only 32 done; median wait 281 s (95% within 503 s), median 8.6 tok/s, slowest 3.5; longest queue 413 s (Gemma 4: 99 s, Qwen3.6: 42.5 s). Scenario 3 (12 people + long requests inserted, fixed gateway): 96/122 OK; 26 waited the full 600 s queue limit and were turned away; no memory overflow. 128K 2/3 (387 s, 934 s), 256K 1/3 (1,262 s). Short requests median wait 48 s before, 403 s during 128K, 523 s during 256K. Scenario 4: full pool 3/4 (the 4th waited 600 s, Inkling too slow, not a memory issue); 429 as designed; cancel frees in 0.11 s. Scenario 5 (multi-turn, 8 people, 40 min): 528/528 OK, no queue; first turn median 16.6 s, turns 2–6 1.2 / 1.3 / 1.5 / 7.2 / 12.1 s; earlier conversation reused 95–96% in turns 2–4, then 78% and 58% (drops faster than Gemma 4).",
-        "基本測試：每卡同時 6 筆可維持 20 tok/s 以上（Gemma 4／Qwen3.6：混合卡 8 筆、短請求卡 10 筆）；64K 單筆 80 tok/s、等待 31.5 秒。情境 1（超長單筆、單獨）：6/6 成功。128K 等待 216 秒、34.5 tok/s；256K 782 秒（約 13 分鐘）、最慢 20.8 tok/s；67 GB、無錯誤（Gemma 4：57／198 秒；Qwen3.6：22／53 秒；引擎版本不同）。情境 2 一般（6 人、15 分鐘）：18/18 成功但只完成 18 筆；等待中位 97 秒（95% 的請求在 312 秒內）、速度中位 5.4 tok/s、最慢 3.6（Gemma 4：54 筆、10 秒、20 tok/s；Qwen3.6：92 筆、5 秒、36 tok/s）。巔峰（12 人）：32/32 成功但只完成 32 筆；等待中位 281 秒（95% 在 503 秒內）、速度中位 8.6 tok/s、最慢 3.5；排隊最久 413 秒（Gemma 4：99 秒、Qwen3.6：42.5 秒）。情境 3（12 人＋插入長請求，修正版分流程式）：96/122 成功；26 筆排隊等滿 600 秒上限被拒；沒有記憶體超出。128K 2/3（387、934 秒）、256K 1/3（1,262 秒）。短請求等待中位：插入前 48 秒、128K 期間 403 秒、256K 期間 523 秒。情境 4：滿載排隊 3/4（第 4 筆等滿 600 秒，Inkling 太慢，非記憶體問題）；逾時照設計回 429；中斷 0.11 秒釋放。情境 5（多輪，8 人、40 分鐘）：528/528 成功、無排隊；第 1 輪等待中位 16.6 秒，第 2–6 輪 1.2／1.3／1.5／7.2／12.1 秒；前面對話重用第 2–4 輪 95–96%，之後 78%、58%（比 Gemma 4 掉得快）。"
+        "基本測試：每卡同時 6 筆可維持 20 tok/s 以上（Gemma 4／Qwen3.6：混合卡 8 筆、短請求卡 10 筆）；64K 單筆 80 tok/s、等待 31.5 秒。情境 1（超長單筆、單獨）：6/6 成功。128K 等待 216 秒、34.5 tok/s；256K 782 秒（約 13 分鐘）、最慢 20.8 tok/s；67 GB、無錯誤（Gemma 4：57／198 秒；Qwen3.6：22／53 秒；引擎版本不同）。情境 2 一般（6 人、15 分鐘）：18/18 成功但只完成 18 筆；等待中位 97 秒（95% 的請求在 312 秒內）、速度中位 5.4 tok/s、最慢 3.6（Gemma 4：54 筆、10 秒、20 tok/s；Qwen3.6：92 筆、5 秒、36 tok/s）。巔峰（12 人）：32/32 成功但只完成 32 筆；等待中位 281 秒（95% 在 503 秒內）、速度中位 8.6 tok/s、最慢 3.5；排隊最久 413 秒（Gemma 4：99 秒、Qwen3.6：42.5 秒）。情境 3（12 人＋插入長請求，修正版分流程式）：96/122 成功；26 筆排隊等滿 600 秒上限被拒；沒有記憶體超出。128K 2/3（387、934 秒）、256K 1/3（1,262 秒）。短請求等待中位：插入前 48 秒、128K 期間 403 秒、256K 期間 523 秒。情境 4：滿載排隊 3/4（第 4 筆等滿 600 秒，Inkling 太慢，非記憶體問題）；逾時照設計回傳 429；中斷 0.11 秒釋放。情境 5（多輪，8 人、40 分鐘）：528/528 成功、無排隊；第 1 輪等待中位 16.6 秒，第 2–6 輪 1.2／1.3／1.5／7.2／12.1 秒；前面對話重用第 2–4 輪 95–96%，之後 78%、58%（比 Gemma 4 下降快）。"
        ],
        [
         "Done",
@@ -2286,7 +2286,7 @@
    ],
    "story_note": [
     "Single-card tests, 12/11, Gemma 4 26B. Speed and wait targets are not met yet under either load; borrowing a card is coded, not tested. Also: a 40-minute multi-turn run finished 902/902. 256K squeezed into a busy card: 6 of 68 short requests were turned away after 10 min in the queue, so borrow a card. Qwen3.6 done; Inkling 2 Mini done (newer engine build); model comparison in the full data. Qwen3.6, long request into a busy card: 8 of 148 failed at once (engine memory full while the gateway's count was below the limit); cause: finished requests still held memory; fixed and retested 12/14: 150/150 OK.",
-    "12/11 單卡實測，Gemma 4 26B。兩種負載都還沒達到速度與等待目標；借卡切換程式有、未實測。另：多輪對話連跑 40 分鐘 902/902 成功。256K 硬塞進忙碌的卡：68 筆短請求有 6 筆排隊 10 分鐘被拒，所以要借卡。Qwen3.6 已完成；Inkling 2 Mini 已完成（引擎版本較新）；模型比較見完整數據。Qwen3.6 忙碌中插入長請求：148 筆有 8 筆同時失敗（引擎記憶體已滿，分流帳面卻未超過），原因：做完的請求仍佔記憶體；已修正，12/14 重跑 150/150 成功。"
+    "12/11 單卡實測，Gemma 4 26B。兩種負載均尚未達到速度與等待目標；借卡切換已有程式、未實測。另：多輪對話連續執行 40 分鐘 902/902 成功。256K 強行插入忙碌的卡：68 筆短請求有 6 筆排隊 10 分鐘被拒，因此需要借卡。Qwen3.6 已完成；Inkling 2 Mini 已完成（引擎版本較新）；模型比較見完整數據。Qwen3.6 忙碌中插入長請求：148 筆有 8 筆同時失敗（引擎記憶體已滿，分流帳面卻未超過），原因：已完成的請求仍佔記憶體；已修正，12/14 重跑 150/150 成功。"
    ]
   }
  ],
@@ -2351,7 +2351,7 @@
    {
     "cap": [
      "Wait for the first word, 8K requests in the mixed card (P95, seconds; lower is better)",
-     "混合卡 8K 請求開始回答前的等待（95% 的請求在 ，秒；越低越好 內）"
+     "混合卡 8K 請求開始回答前的等待（95% 的請求在此時間內，秒；越低越好）"
     ],
     "say": [
      "The target is 3 s; none passes.",
@@ -2455,7 +2455,7 @@
    {
     "cap": [
      "Admission cap with 32 requests: words per second per user",
-     "每卡同時上限上限（32 個請求）：每人每秒輸出"
+     "每卡同時上限（32 個請求）：每人每秒輸出"
     ],
     "say": [
      "A cap of 8 is far faster per user than 16.",
@@ -2575,7 +2575,7 @@
   ],
   "next": [
    "First reply is 27–78 s against a 3 s target; multi-card and multi-server operation is not tested yet. Qwen3.6: 8 of 148 failed together (finished requests still held memory); fixed, 12/14 rerun 150/150 OK.",
-   "首次回應 27～78 秒，未達 3 秒目標；多卡與多台運作尚未實測。Qwen3.6 有 8/148 筆同時失敗（做完的請求仍佔記憶體），已修正，12/14 重跑 150/150 成功。"
+   "首次回應 27～78 秒，未達 3 秒目標；多卡與多台運作尚未實測。Qwen3.6 有 8/148 筆同時失敗（已完成的請求仍佔記憶體），已修正，12/14 重跑 150/150 成功。"
   ],
   "rows": [
    [
@@ -2639,7 +2639,7 @@
     ],
     [
      "Very long requests · random arrivals (about 6 normal, 12 peak, assumed) · long request in a busy mix · full and cancelled · multi-turn, 40 min",
-     "超長請求・持續隨機進出（一般約 6、巔峰約 12 人，假設值）・忙碌中插長請求・滿載與中斷・多輪與 40 分鐘"
+     "超長請求・持續隨機進出（一般約 6、巔峰約 12 人，假設值）・忙碌中插入長請求・滿載與中斷・多輪（40 分鐘）"
     ],
     [
      "All 8 scenario steps done (Gemma 4, Qwen3.6, Inkling 2 Mini)",

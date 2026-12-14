@@ -9,7 +9,7 @@
     tested: "2026-11-17", np: 4,
     sizes: [{"key": "short", "tok": 29, "a": {"ttft_s": 2.67, "tpot_ms": 23.4, "agg_tps": 79.2, "norm_tps": 19.8}, "ab": {"ttft_s": 0.7, "tpot_ms": 15.6, "agg_tps": 127.7, "norm_tps": 31.9}}, {"key": "mid", "tok": 110, "a": {"ttft_s": 2.96, "tpot_ms": 24.8, "agg_tps": 72.8, "norm_tps": 18.2}, "ab": {"ttft_s": 0.73, "tpot_ms": 11.8, "agg_tps": 137.6, "norm_tps": 34.4}}, {"key": "long", "tok": 910, "a": {"ttft_s": 4.77, "tpot_ms": 31.2, "agg_tps": 49.1, "norm_tps": 12.2}, "ab": {"ttft_s": 1.46, "tpot_ms": 21.1, "agg_tps": 82.2, "norm_tps": 20.5}}],
     notes: [
-      [M.a + " runs Q4 and " + M.b + " runs BF16: not like-for-like. The gain shows gateway scaling, not a hardware ranking.", M.a + " 用 Q4、" + M.b + " 用 BF16，精度不同；倍數代表閘道分流效果，不是機器排名"],
+      [M.a + " runs Q4 and " + M.b + " runs BF16: not like-for-like. The gain shows gateway scaling, not a hardware ranking.", M.a + " 使用 Q4、" + M.b + " 使用 BF16，精度不同；倍數代表閘道分流效果，並非機器排名"],
       ["Both machines are shared with other users. Values vary between runs.", "兩台機器為共用資源，各次量測數值會有差異"],
       ["Without LiteLLM = " + M.a + " only (today's setup). With LiteLLM = the same requests spread over both machines. TTFT drops mostly because fewer requests wait in a queue.", "沒有 LiteLLM ＝ 僅連接 " + M.a + "（目前配置）；有 LiteLLM ＝ 相同請求分散至兩台。TTFT 縮短主要因為排隊的請求減少"],
       ["An application can also distribute requests itself and reach a similar speed; LiteLLM spares every application from implementing it.", "應用程式自行分流可得相近的速度；LiteLLM 的價值在於各應用無須自行實作"],
@@ -174,8 +174,8 @@
   var FUNCS = [
     ["Spread load", "分流", "Spreads requests across machines to cut waiting and raise total throughput.", "請求分散到多台機器，縮短等待、提高整體吞吐。", "measured"],
     ["Failover", "備援", "If one machine fails, another keeps answering.", "一台機器故障，另一台繼續回應。", ""],
-    ["Single entry", "統一入口", "Apps call one address; LiteLLM picks the machine.", "應用程式只打一個網址，由 LiteLLM 選機器。", ""],
-    ["Easy scaling", "易擴充", "Add a machine to the list; apps stay unchanged.", "新增機器只需加進清單，應用程式不用改。", ""]
+    ["Single entry", "統一入口", "Apps call one address; LiteLLM picks the machine.", "應用程式僅呼叫一個網址，由 LiteLLM 選機器。", ""],
+    ["Easy scaling", "易擴充", "Add a machine to the list; apps stay unchanged.", "新增機器只需加入清單，應用程式無須修改。", ""]
   ];
   var TAG = { measured: ["Measured", "實測"] };
   /* hovering a benefit lights it up; the first one grows downward with the line charts of the measured results (this page's own run, else the previous run) */
@@ -295,7 +295,7 @@
     if (!up.length) return [{ bad: true, en: "No machine reachable", zh: "兩台主機皆無法連線" }, { bad: true, en: "No machine available for failover", zh: "無可接手的主機" }];
     if (down.length) return [{ bad: true, en: "Only " + up.join(", ") + " available: " + down.join(", ") + " unreachable", zh: "僅 " + up.join("、") + " 可用：" + down.join("、") + " 無法連線" },
       { bad: true, en: "Failover active: " + up.join(", ") + " serves in place of " + down.join(", "), zh: "已故障切換：由 " + up.join("、") + " 接手 " + down.join("、") + " 的請求" }];
-    return [{ bad: false, en: "Both machines in use", zh: "兩台機器都在用" }, { bad: false, en: "Standing by", zh: "待命中" }];
+    return [{ bad: false, en: "Both machines in use", zh: "兩台機器皆使用中" }, { bad: false, en: "Standing by", zh: "待命中" }];
   }
   function paintFuncs() {
     var st = fnStatus();
@@ -388,7 +388,7 @@
       var stuck = g.tests.filter(function (t) { return t.status !== "done"; }).map(function (t) {
         return '<li><b>' + esc(t.id) + "</b> " + bi(t.en, t.zh) + ' <span class="rs-why">' + bi(first(t.note_en || t.needs_en || ""), first(t.note_zh || t.needs_zh || "")) + "</span></li>";
       }).join("");
-      stuck = stuck ? '<ul class="rs-stuck"><li class="rs-sh">Not done yet<small class="zhs">還沒完成，卡在</small></li>' + stuck + "</ul>" : "";
+      stuck = stuck ? '<ul class="rs-stuck"><li class="rs-sh">Not done yet<small class="zhs">尚未完成，受阻原因</small></li>' + stuck + "</ul>" : "";
       var fake = g.tests.filter(function (t) { return t.status === "sim"; }).length;
       steps += '<section class="rs-step s' + esc(g.key) + '"><h2><i>' + esc(g.key) + "</i><span>" + bi(g.en, g.zh) + '</span><b class="rs-cnt' + (nd === g.tests.length ? ' ok' : '') + '">' + (nd === g.tests.length ? 'Done<small class="zhs">完成</small>' : nd + ' / ' + g.tests.length + '<small class="zhs">項已測</small>') + '</b></h2>' + stuck +
         '<p class="rs-m"><b>Meaning<small class="zhs">意義</small></b>' + bi(g.mean_en, g.mean_zh) + "</p>" +
@@ -396,7 +396,7 @@
         '<p class="rs-sum"><b>' + bi(g.label_en, g.label_zh) + "</b>" + bi(g.sum_en, g.sum_zh) + "</p>" + pill(st) +
         '<button type="button" class="rs-tg">Data<small class="zhs">數據</small></button><div class="rs-data" hidden>' +
         '<table class="p2-tb"><tbody>' + rows + "</tbody></table>" +
-        (fake ? '<p class="p2-upd">' + fake + " of these were tried on a fake setup only" + '<small class="zhs">其中 ' + fake + " 項只用模擬測過</small></p>" : "") + "</div></section>";
+        (fake ? '<p class="p2-upd">' + fake + " of these were tried on a fake setup only" + '<small class="zhs">其中 ' + fake + " 項僅以模擬環境測試</small></p>" : "") + "</div></section>";
     });
     var n = all.length, d = all.filter(function (t) { return t.status === "done"; }).length;
     $("lrTab2n").innerHTML = d === n ? "Done" : P.groups.map(function (g) { return g.tests.filter(function (x) { return x.status === "done"; }).length + "/" + g.tests.length; }).join(" · ");   /* progress inside the Phase 2 tab */

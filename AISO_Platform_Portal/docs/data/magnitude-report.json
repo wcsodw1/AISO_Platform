@@ -9,7 +9,7 @@
     "速度提升，答對題數未下降"
    ],
    [
-    "Expert layers run in NVFP4, a different precision from the baseline; Gemma 4 26B at 5 requests, 16K has a 16% slower first word.",
+    "Expert layers run in NVFP4, a different precision from the baseline; Gemma 4 26B at 5 requests, 16K, has a 16% slower first word.",
     "專家層以 NVFP4 運算，精度與基準不同；Gemma 4 26B 在併發 5、16K 首字較慢 16%。"
    ]
   ]
@@ -59,7 +59,7 @@
    "zh": "測試",
    "status": "done",
    "mean_en": "Inkling 2 Mini and Gemma 4 26B, same Q4_K_M files, one PRO 6000, 1 / 2 / 5 requests, 4K / 8K / 16K input, 3 runs per case.",
-   "mean_zh": "Inkling 2 Mini 與 Gemma 4 26B，同一 Q4_K_M 檔，單張 PRO 6000，併發數 1／2／5，輸入 4K／8K／16K，每格 3 次。",
+   "mean_zh": "Inkling 2 Mini 與 Gemma 4 26B，同一 Q4_K_M 檔，單張 PRO 6000，併發數 1／2／5，輸入 4K／8K／16K，每組 3 次。",
    "tone": "",
    "big": "+95%",
    "big_en": "total output, Gemma 4 26B, one request, 16K",
@@ -82,7 +82,7 @@
   ],
   "b": [
    "Inkling 2 Mini and Gemma 4 26B, same Q4_K_M files, one PRO 6000, 1 / 2 / 5 requests, 4K / 8K / 16K input, 3 runs per case.",
-   "Inkling 2 Mini 與 Gemma 4 26B，同一 Q4_K_M 檔，單張 PRO 6000，併發數 1／2／5，輸入 4K／8K／16K，每格 3 次。"
+   "Inkling 2 Mini 與 Gemma 4 26B，同一 Q4_K_M 檔，單張 PRO 6000，併發數 1／2／5，輸入 4K／8K／16K，每組 3 次。"
   ],
   "res": [
    "Faster, with no fewer correct answers",
