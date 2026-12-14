@@ -10,7 +10,8 @@
   const armName = a => a.split(":").map(p => ARM[p] || ({ inkling: "Inkling 2 Mini", gemma26: "Gemma 4 26B", glimmer: "Muse Glimmer 30B" }[p] || p)).join(" · ");
   const RESULT = { dynamo: "benchmark-result.html#dynamo" };
   const kIn = n => (n >= 1024 ? Math.round(n / 1024) + "K" : n);
-  function lane(g, t0, t1, now) {
+  function lane(all, t0, t1, now) {
+    const g = { gpu: all.gpu, items: all.items.filter(i => i.status !== "done") };
     const W = t1 - t0, pos = t => Math.max(0, Math.min(100, (min(t) - t0) / W * 100));
     const blks = g.items.map(it => {
       const a = it.start || it.plan[0], b = it.end || it.plan[1];
@@ -81,29 +82,59 @@
       return (m ? `<h4>${esc(armName(m))}</h4>` : "") + `<div class="ll-charts">${html}</div>`;
     }).join("");
   }
-  let scrolled = false;
+  let scrolled = false, open = location.hash.slice(1) || null;
+  const DONE = "__done";
+  /* finished items, newest first; the same test on two cards is one row */
+  function doneItems(D) {
+    const m = new Map();
+    D.gpus.forEach(g => g.items.filter(i => i.status === "done").forEach(i => { const x = m.get(i.key); if (x) x.gpus.push(g.gpu); else m.set(i.key, { g, it: i, gpus: [g.gpu] }); }));
+    return [...m.values()].sort((a, b) => min(b.it.end || "0:00") - min(a.it.end || "0:00"));
+  }
+  function donePanel(D) {
+    const rows = doneItems(D);
+    if (!rows.length) return `<p class="lt-empty">${bi("Nothing finished yet", "尚無完成項目")}</p>`;
+    return rows.map(({ g, it, gpus }) => {
+      const n = (it.cells || []).length, on = it.key === open;
+      const say = it.note_en || it.note_zh ? `<p class="lt-say">${bi(esc(it.note_en || it.note_zh), esc(it.note_zh || it.note_en))}</p>` : "";
+      const go = (href, en, zh) => (href ? `<a class="lt-btn" href="${esc(href)}">${bi(en, zh)}</a>` : "");
+      let body = "";
+      if (on && n) {
+        const box = document.createElement("div"); box.innerHTML = card(g, it);
+        if (view === "chart") box.querySelector(".lt-grid").outerHTML = charts(it);
+        const sw = (val, en, zh) => `<button type="button" class="lt-tab${view === val ? " on" : ""}" aria-pressed="${view === val}" data-view="${val}">${bi(en, zh)}</button>`;
+        body = `<div class="lt-tabs lt-view">${sw("chart", "Charts", "圖")}${sw("table", "Table", "表")}</div>${box.innerHTML}`;
+      }
+      return `<div class="lt-done"><div class="lt-dhead"><div><h3>${bi(esc(it.name_en), esc(it.name_zh))}</h3>
+        <p>${bi(`GPU ${gpus.join(" + ")} · ${it.start || "—"}–${it.end || "—"}${n ? ` · ${n} cells` : ""}`, `GPU ${gpus.join("、")}・${it.start || "—"}–${it.end || "—"}${n ? `・${n} 格` : ""}`)}</p>${say}</div>
+        <div class="lt-btns">${go(it.result, "Benchmark Result →", "測試結果 →")}${go(it.report, "Research report →", "研究報告 →")}${n ? `<button type="button" class="lt-btn" aria-expanded="${on}" data-open="${esc(it.key)}">${on ? bi("Hide data", "收合數據") : bi("Show data", "展開數據")}</button>` : ""}</div></div>${body}</div>`;
+    }).join("");
+  }
   function show(D) {
-    const list = D.gpus.flatMap(g => g.items.filter(i => i.key !== "dynamo" && (i.status === "run" || (i.cells || []).length || i.key === location.hash.slice(1))).map(i => ({ g, it: i })));
-    list.forEach(({ it }) => { const has = (it.cells || []).some(c => c.arm === "batch4096"); if (has && it.arms) it.arms = it.arms.map(a => (a === "best" ? "batch4096" : a)); });
-    if (!list.length) { $("ltRun").innerHTML = ""; return; }
-    if (!list.some(x => x.it.key === tab)) tab = (list.find(x => x.it.status === "run" && (x.it.cells || []).length) || list[0]).it.key;
+    const list = D.gpus.flatMap(g => g.items.filter(i => i.status !== "done" && (i.status !== "wait" || (i.cells || []).length || i.key === location.hash.slice(1))).map(i => ({ g, it: i })));
+    D.gpus.flatMap(g => g.items).forEach(it => { const has = (it.cells || []).some(c => c.arm === "batch4096"); if (has && it.arms) it.arms = it.arms.map(a => (a === "best" ? "batch4096" : a)); });
+    const finished = doneItems(D);
+    if (finished.some(x => x.it.key === tab)) tab = DONE;   /* a link to a finished test lands on its row */
+    if (tab !== DONE && !list.some(x => x.it.key === tab)) tab = list.length ? (list.find(x => x.it.status === "run" && (x.it.cells || []).length) || list[0]).it.key : DONE;
     const cur = list.find(x => x.it.key === tab);
     const btn = (attr, val, on, en, zh) => `<button type="button" class="lt-tab${on ? " on" : ""}" aria-pressed="${on}" ${attr}="${val}">${en === zh ? esc(en) : bi(esc(en), esc(zh))}</button>`;
-    $("ltRun").innerHTML = `<div class="lt-tabs">${list.map(({ g, it }) => btn("data-tab", it.key, it.key === tab, `GPU ${g.gpu} · ${it.name_en}`, it.name_zh === it.name_en ? `GPU ${g.gpu} · ${it.name_en}` : it.name_zh)).join("")}</div>
+    const tabs = `<div class="lt-tabs">${list.map(({ g, it }) => btn("data-tab", it.key, it.key === tab, `GPU ${g.gpu} · ${it.name_en}`, it.name_zh === it.name_en ? `GPU ${g.gpu} · ${it.name_en}` : it.name_zh)).join("")}${btn("data-tab", DONE, tab === DONE, `Done (${finished.length})`, `完成（${finished.length}）`)}</div>`;
+    if (tab === DONE) { $("ltRun").innerHTML = tabs + donePanel(D); return; }
+    $("ltRun").innerHTML = `${tabs}
       <div class="lt-tabs lt-view">${btn("data-view", "chart", view === "chart", "Charts", "圖")}${btn("data-view", "table", view === "table", "Table", "表")}</div><div id="ltBody"></div>`;
     const box = document.createElement("div"); box.innerHTML = card(cur.g, cur.it);
     if (view === "chart") { box.querySelector(".lt-grid").outerHTML = charts(cur.it); }
     $("ltBody").innerHTML = box.innerHTML;
     document.querySelectorAll(".lt-grid[data-now]").forEach(el => { const [r, c] = (el.dataset.now || "").split(",").map(Number); const td = r && el.querySelector(`tbody tr:nth-child(${r}) td:nth-child(${c})`); if (td) { td.classList.add("now"); td.textContent = "running"; } });
   }
-  document.addEventListener("click", e => { const t = e.target.closest("[data-tab],[data-view],[data-np]"); if (!t || !last) return; if (t.dataset.tab) tab = t.dataset.tab; else if (t.dataset.np) people = Number(t.dataset.np); else view = t.dataset.view; show(last); });
+  document.addEventListener("click", e => { const t = e.target.closest("[data-tab],[data-view],[data-np],[data-open]"); if (!t || !last) return; if (t.dataset.tab) tab = t.dataset.tab; else if (t.dataset.open) open = open === t.dataset.open ? null : t.dataset.open; else if (t.dataset.np) people = Number(t.dataset.np); else view = t.dataset.view; show(last); });
   function draw(D) {
     const items = D.gpus.flatMap(g => g.items.filter(i => i.key !== "dynamo" || g.gpu === D.gpus[0].gpu));
     const run = D.gpus.filter(g => g.items.some(i => i.status === "run")).length, done = items.filter(i => i.status === "done").length;
     const nowStr = new Date().toTimeString().slice(0, 5), today = new Date().toISOString().slice(0, 10);
     const stale = D.date !== today || min(nowStr) - min(D.updated) > 30;
     $("ltHead").innerHTML = `<b>${bi(`${run} ${run === 1 ? "card" : "cards"} running`, `${run} 張 GPU 執行中`)}</b><span>${bi(`${items.length} items today · ${done} done`, `本日 ${items.length} 項・已完成 ${done}`)}</span><span class="${stale ? "lt-stale" : ""}">${bi(`${esc(D.machine)} · data updated ${esc(D.date)} ${esc(D.updated)}${stale ? " · not live" : ""}`, `${esc(D.machine)}・資料更新 ${esc(D.date)} ${esc(D.updated)}${stale ? "・非即時" : ""}`)}</span>`;
-    const starts = D.gpus.flatMap(g => g.items.map(i => min(i.start || i.plan[0]))), ends = D.gpus.flatMap(g => g.items.map(i => min(i.end || i.plan[1])));
+    const shown = D.gpus.map(g => ({ items: g.items.filter(i => i.status !== "done") })).some(g => g.items.length) ? D.gpus.map(g => ({ items: g.items.filter(i => i.status !== "done") })) : D.gpus;
+    const starts = shown.flatMap(g => g.items.map(i => min(i.start || i.plan[0]))), ends = shown.flatMap(g => g.items.map(i => min(i.end || i.plan[1])));
     const t0 = Math.floor(Math.min(...starts) / 60) * 60, t1 = Math.ceil(Math.max(...ends) / 60) * 60;
     $("ltLanes").innerHTML = D.gpus.map(g => lane(g, t0, t1, D.updated)).join("");
     last = D; show(D);
