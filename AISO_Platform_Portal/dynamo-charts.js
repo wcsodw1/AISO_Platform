@@ -22,23 +22,30 @@
   const table = (head, rows) => `<div class="table-wrap"><table class="v2-table v2-sc"><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   const sec = (en, zh, how, howZh, body) => `<h3 style="margin-top:28px">${bi(en, zh)}</h3><p class="kv-fine">${bi(how, howZh)}</p>${body}`;
   const r0 = v => Math.round(v).toLocaleString();
-  function html(R, H, O, width) {
+  function html(R, H, O, width, part) {
     const chart = (rows, concs, keys, metrics) => window.BV.blocks(metrics.map(k => ({ k, def: M[k], width, context: "requests at once 同時請求數", rowHead: "At once",
       groups: concs.map(c => ({ label: String(c), sub: "", c })), series: series(keys),
       get: (key, g) => rows.find(x => x.path === key && x.conc === g.c) || null, baseline: null, message: "", noWarn: true, noSummary: true })));
-    const tab = (rows, keys, withTok) => table([bi("At once", "同時"), bi("Setup", "做法"), bi("First word ms", "首字 ms"), ...(withTok ? [bi("Total tok/s", "總輸出")] : []), bi("Reused %", "重用比例")],
-      rows.slice().sort((a, b) => a.conc - b.conc || keys.indexOf(a.path) - keys.indexOf(b.path)).map(r => [r.conc, bi(NAME[r.path][0], NAME[r.path][1]), r0(r.ttft_ms), ...(withTok ? [r0(r.tok_s)] : []), r0(r.reuse) + "%"]));
     const kR = ["round-robin", "kv"], kH = ["single", "round-robin", "kv", "sglang"];
-    return `<div class="ll-charts"><h2>${bi("Charts and data", "測試數據與圖表")}</h2><p class="kv-fine">${bi("Recorded tests on RTX PRO 6000 (GPU 2, 3), Gemma 4 26B BF16 on vLLM 0.29.0 with ai-dynamo 1.7.1; each point is the mean of 3 runs. Not comparable with the llama.cpp Q4 baseline.", "PRO6000 GPU 2、3 實測紀錄，Gemma 4 26B BF16（vLLM 0.29.0＋ai-dynamo 1.7.1），每點為 3 次平均；不能和 llama.cpp Q4 基準直接比。")}</p>
-      ${sec("Routing on two cards", "兩張卡的分派方式", "12/05 · 48 requests, 8 groups sharing about 3,000 words of opening text, 64 words out.", "48 個請求、8 組共用約 3,000 詞前文、輸出 64。", chart(R, [1, 4], kR, ["ttft_ms", "reuse"]) + tab(R, kR, false))}
-      ${sec("Heavier load: one card, two cards, SGLang", "加壓：一張卡、兩張卡、SGLang", "12/06 · same kind of load, 48 requests per wave.", "同類負載，每波 48 個請求。", chart(H, [4, 8, 16], kH, ["ttft_ms", "tok_s"]) + tab(H, kH, true))}
-      ${sec("One card, more people", "一張卡再加人", "12/06 · vLLM one card, 96 requests per wave (not the same wave size as above).", "vLLM 一張卡，每波 96 個請求（和上面的波數不同，不可直接比）。", chart(O, [16, 32, 64], ["single"], ["ttft_ms", "tok_s"]) + tab(O, ["single"], true))}
+    if (part === 2) return `<div class="ll-charts"><p class="kv-fine">${bi("Recorded tests on RTX PRO 6000 (GPU 2, 3), Gemma 4 26B BF16 on vLLM 0.29.0 with ai-dynamo 1.7.1; each point is the mean of 3 runs. Not comparable with the llama.cpp Q4 baseline.", "PRO6000 GPU 2、3 實測紀錄，Gemma 4 26B BF16（vLLM 0.29.0＋ai-dynamo 1.7.1），每點為 3 次平均；不能和 llama.cpp Q4 基準直接比。")}</p>
+      ${sec("Routing on two cards", "兩張卡的分派方式", "12/05 · 48 requests, 8 groups sharing about 3,000 words of opening text, 64 words out.", "48 個請求、8 組共用約 3,000 詞前文、輸出 64。", chart(R, [1, 4], kR, ["ttft_ms", "reuse"]))}
+    </div>`;
+    return `<div class="ll-charts">
+      ${sec("Heavier load: one card, two cards, SGLang", "加壓：一張卡、兩張卡、SGLang", "12/06 · same kind of load, 48 requests per wave.", "同類負載，每波 48 個請求。", chart(H, [4, 8, 16], kH, ["ttft_ms", "tok_s", "reuse"]))}
+      ${sec("One card, more people", "一張卡再加人", "12/06 · vLLM one card, 96 requests per wave (not the same wave size as above).", "vLLM 一張卡，每波 96 個請求（和上面的波數不同，不可直接比）。", chart(O, [16, 32, 64], ["single"], ["ttft_ms", "tok_s"]))}
     </div>`;
   }
   const get = u => fetch(u, { cache: "no-store" }).then(r => (r.ok ? r.json() : null));
   Promise.all([get(F.r), get(F.h), get(F.o)]).then(([r, h, o]) => {
-    const box = document.getElementById("dyCharts");
-    if (!box || !r || !h || !o || !window.BV) return;
-    box.innerHTML = html(avg(r.runs), avg(h.runs), avg(o.waves), Math.max(320, (box.closest("main") || document.body).clientWidth - 80));
+    if (!r || !h || !o || !window.BV) return;
+    const a = [avg(r.runs), avg(h.runs), avg(o.waves)];
+    /* the two boxes are drawn by dynamo-report.js, inside Part 2 and Part 3 */
+    const fill = () => {
+      const two = document.getElementById("dyRoute"), three = document.getElementById("dyHeavy");
+      if (!two || !three) return setTimeout(fill, 150);
+      const w = Math.max(320, (two.closest("main") || document.body).clientWidth - 110);
+      two.innerHTML = html(...a, w, 2); three.innerHTML = html(...a, w, 3);
+    };
+    fill();
   }).catch(() => {});
 })();
