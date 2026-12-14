@@ -1,12 +1,12 @@
 {
  "updated": "2026-12-14",
  "headline": {
-  "en": "Kyojin (EXL3): total output 28–38% above llama.cpp in 5 of 6 cases",
-  "zh": "Kyojin（EXL3）：6 組中 5 組總輸出較 llama.cpp 提升 28%～38%",
+  "en": "Kyojin: answers are garbled, not usable; the speed gain does not count",
+  "zh": "Kyojin：回答文字錯亂，不可用；速度提升不予採計",
   "items": [
    [
-    "Gemma 4 26B, EXL3 4.1 bit against GGUF Q4_K_M (different files and quantisation). One PRO 6000 (GPU 2), same prompts, 1,024 output tokens, median of 3 runs, 12/14. Kyojin is called from Python, not over HTTP. Positive means better.",
-    "Gemma 4 26B，EXL3 4.1 bit 對照 GGUF Q4_K_M（檔案格式與量化方式不同）。單張 PRO 6000（GPU 2）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。Kyojin 由 Python 直接呼叫，未經 HTTP。正值代表較佳。"
+    "Broken code, repeated and foreign words, also with one request at a time.",
+    "程式碼損壞、重複與夾雜外文，單一請求亦同。"
    ]
   ]
  },
@@ -56,14 +56,14 @@
    "status": "done",
    "mean_en": "Gemma 4 26B on one PRO 6000; 1 and 5 requests; 4K / 8K / 16K input. Both model files are about 17.0 GB.",
    "mean_zh": "Gemma 4 26B，單張 PRO 6000；併發數 1／5；輸入 4K／8K／16K。兩者模型檔皆約 17.0 GB。",
-   "tone": "",
-   "big": "+28～+38%",
-   "big_en": "total output, 5 of 6 cases",
-   "big_zh": "總輸出（6 組中 5 組）",
+   "tone": "bad",
+   "big": "—",
+   "big_en": "speed not counted",
+   "big_zh": "速度不予採計",
    "label_en": "Note",
    "label_zh": "注意",
-   "sum_en": "Answer quality not tested; one trial output repeated a sentence. Needs building from source and a PyTorch container.",
-   "sum_zh": "回答品質尚未評估；試跑時有一段輸出出現重複句。需自行編譯，並使用 PyTorch 容器。",
+   "sum_en": "Broken code, repeated and foreign words, also with one request at a time.",
+   "sum_zh": "程式碼損壞、重複與夾雜外文，單一請求亦同。",
    "tables": []
   }
  ],
@@ -73,24 +73,24 @@
  ],
  "verdict": {
   "a": [
-   "Kyojin (EXL3): total output 28–38% above llama.cpp in 5 of 6 cases",
-   "Kyojin（EXL3）：6 組中 5 組總輸出較 llama.cpp 提升 28%～38%"
+   "Kyojin: answers are garbled, not usable; the speed gain does not count",
+   "Kyojin：回答文字錯亂，不可用；速度提升不予採計"
   ],
   "b": [
    "Gemma 4 26B on one PRO 6000; 1 and 5 requests; 4K / 8K / 16K input. Both model files are about 17.0 GB.",
    "Gemma 4 26B，單張 PRO 6000；併發數 1／5；輸入 4K／8K／16K。兩者模型檔皆約 17.0 GB。"
   ],
   "res": [
-   "Total output +28% to +38% in 5 of 6 cases; −3% with one request at 4K",
-   "總輸出 6 組中 5 組 +28%～+38%；併發 1、4K 為 −3%"
+   "Answers garbled; speed gain not counted",
+   "回答文字錯亂，速度提升不予採計"
   ],
   "rec": [
-   "Adopt with conditions: quality test first.",
-   "有條件導入，先做品質評估。"
+   "Do not adopt.",
+   "不導入。"
   ],
   "next": [
-   "Quality test first: 100 questions against llama.cpp answers. Below 3 bit was not tested in this run.",
-   "先做品質評估（100 題，與 llama.cpp 答案對照）再決定。3 bit 以下本輪未測，列為後續。"
+   "Find the cause before any new speed test.",
+   "查明錯亂原因後才重新測速。"
   ],
   "rows": []
  }
