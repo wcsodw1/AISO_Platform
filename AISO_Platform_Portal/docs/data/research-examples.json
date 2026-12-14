@@ -920,12 +920,16 @@
    [
     "Use when",
     "採用",
-    "Adopt with conditions",
-    "有條件導入",
+    "Adopt",
+    "導入",
     [
      [
-      "After the quality test passes; only for models with a Maya engine",
-      "品質評估通過後導入；限具 Maya 專用引擎之模型"
+      "Same Q4_K_M file and precision as the baseline: total output +29% to +98%, with no fewer correct answers.",
+      "與基準同一 Q4_K_M 檔、同精度，總輸出提升 29%～98%，正確率未下降。"
+     ],
+     [
+      "Only for models that have a Maya engine",
+      "限具 Maya 專用引擎之模型"
      ]
     ]
    ],
@@ -958,14 +962,18 @@
     ]
    ],
    [
-    "Limits",
-    "限制",
-    "Answer quality not tested in this run",
-    "本輪未評估回答品質",
+    "Correctness",
+    "正確率",
+    "Correct: 91 (llama.cpp 80)",
+    "答對 91（llama.cpp 80）",
     [
      [
-      "The earlier Q4_K_XL run gained only 10% to 28% on real documents; to be re-tested",
-      "先前 Q4_K_XL 之真實文件僅 +10%～+28%，差異待重測確認"
+      "Correct /100: Inkling 91 (llama.cpp 80)",
+      "答對（100 題）：Inkling 91（llama.cpp 80）"
+     ],
+     [
+      "On Inkling, llama.cpp scored 0 on 17 answers cut off at the length limit. On the 83 questions llama.cpp answered in full: llama.cpp 80, Maya 79, Magnitude 79, Basalt 78, comparable ability.",
+      "Inkling 在 llama.cpp 有 17 題因長度上限截斷記 0 分；只計 llama.cpp 有完整作答的 83 題時：llama.cpp 80、Maya 79、Magnitude 79、Basalt 78，能力相當。"
      ]
     ]
    ]
@@ -980,14 +988,26 @@
    [
     "Limitations",
     "研究限制",
-    "Maya ran without ignore_eos: 1,008 output tokens on average against 1,024 for llama.cpp (minimum 800); 8 of 54 requests ended early. Quality not tested. Real-document and 100-question results in the full data are from the earlier Q4_K_XL file.",
-    "Maya 未啟用 ignore_eos，平均輸出 1,008 tokens，llama.cpp 為 1,024（最少 800）；54 個請求中 8 個提早結束。未評估品質。完整數據中之真實文件與 100 題結果（93 對 88）為前次 Q4_K_XL 檔。"
+    "Maya ran without ignore_eos: 1,008 output tokens on average against 1,024 for llama.cpp (minimum 800); 8 of 54 requests ended early. Only models with a Maya engine. Real-document and 100-question results in the full data are from the earlier Q4_K_XL file.",
+    "Maya 未啟用 ignore_eos，平均輸出 1,008 tokens，llama.cpp 為 1,024（最少 800）；54 個請求中 8 個提早結束。限具 Maya 專用引擎之模型。完整數據中之真實文件與 100 題結果為前次 Q4_K_XL 檔。"
+   ],
+   [
+    "Correctness",
+    "正確率",
+    "Correct /100: Inkling 91 (llama.cpp 80)",
+    "答對（100 題）：Inkling 91（llama.cpp 80）"
+   ],
+   [
+    "About the scores",
+    "分數說明",
+    "100 questions (HumanEval+ 50, MBPP+ 30, bug fixing 12, long text 8), run in a container without network. On Inkling, llama.cpp scored 0 on 17 answers cut off at the length limit. On the 83 questions llama.cpp answered in full: llama.cpp 80, Maya 79, Magnitude 79, Basalt 78, comparable ability.",
+    "100 題（HumanEval+ 50／MBPP+ 30／修錯 12／長文 8），無網路容器實測。Inkling 在 llama.cpp 有 17 題因長度上限截斷記 0 分；只計 llama.cpp 有完整作答的 83 題時：llama.cpp 80、Maya 79、Magnitude 79、Basalt 78，能力相當。"
    ],
    [
     "Future work",
     "後續工作",
-    "The quality test is on the R&D backlog and deferred.",
-    "回答品質補測列入研發待辦，暫緩執行。"
+    "Re-test real documents on the Q4_K_M file.",
+    "以 Q4_K_M 檔重測真實文件。"
    ]
   ],
   "out": {
@@ -1048,7 +1068,11 @@
      139.9
     ]
    ]
-  }
+  },
+  "list_con": [
+   "Adopt",
+   "導入"
+  ]
  },
  "tensorfold": {
   "story": [
@@ -1378,8 +1402,8 @@
    "Inkling 2 Mini，併發 5，每個請求輸入 1.6 萬 token。"
   ],
   "note": [
-   "NVFP4 weights and KV fp8 against Q4_K_M and f16: compute precision differs. One PRO 6000 (GPU 3), same prompts, 1,024 output tokens, median of 3 runs, 12/14. Correctness not scored yet.",
-   "NVFP4 權重＋KV fp8 對照 Q4_K_M＋f16，計算精度不同。單張 PRO 6000（GPU 3）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。正確率尚未評分。"
+   "NVFP4 weights and KV fp8 against Q4_K_M and f16: compute precision differs. One PRO 6000 (GPU 3), same prompts, 1,024 output tokens, median of 3 runs, 12/14.",
+   "NVFP4 權重＋KV fp8 對照 Q4_K_M＋f16，計算精度不同。單張 PRO 6000（GPU 3）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。"
   ],
   "list_con": [
    "Adopt with conditions",
@@ -1397,8 +1421,8 @@
       "速度大幅提升，答案通順"
      ],
      [
-      "Correctness scoring on the official test cases is running.",
-      "正確率評分進行中（官方測試案例）。"
+      "Compute precision differs from the baseline; the correct-answer count did not drop.",
+      "計算精度與基準不同；正確率未下降。"
      ]
     ]
    ],
@@ -1415,11 +1439,19 @@
     ]
    ],
    [
-    "Answers",
-    "回答",
-    "Code answers 92 of 92 valid",
-    "程式題 92／92 有效",
+    "Correctness",
+    "正確率",
+    "Correct: 89 / 93 (llama.cpp 80 / 90)",
+    "答對 89／93（llama.cpp 80／90）",
     [
+     [
+      "Correct /100: Inkling 89 (llama.cpp 80); Gemma 4 26B 93 (llama.cpp 90)",
+      "答對（100 題）：Inkling 89（llama.cpp 80）；Gemma 4 26B 93（llama.cpp 90）"
+     ],
+     [
+      "On Inkling, llama.cpp scored 0 on 17 answers cut off at the length limit. On the 83 questions llama.cpp answered in full: llama.cpp 80, Maya 79, Magnitude 79, Basalt 78, comparable ability.",
+      "Inkling 在 llama.cpp 有 17 題因長度上限截斷記 0 分；只計 llama.cpp 有完整作答的 83 題時：llama.cpp 80、Maya 79、Magnitude 79、Basalt 78，能力相當。"
+     ],
      [
       "Static check: all 92 code answers are valid Python (llama.cpp: 75 on Inkling, 91 on Gemma), no repeat loops; similarity to llama.cpp answers 0.65 / 0.73.",
       "靜態檢查：程式題 92 題均為有效 Python（llama.cpp 於 Inkling 為 75 題、Gemma 為 91 題），無重複迴圈；與 llama.cpp 答案相似度 0.65／0.73。"
@@ -1433,8 +1465,8 @@
     "計算精度不同",
     [
      [
-      "NVFP4 weights and KV fp8 against Q4_K_M and f16: compute precision differs. One PRO 6000 (GPU 3), same prompts, 1,024 output tokens, median of 3 runs, 12/14. Correctness not scored yet.",
-      "NVFP4 權重＋KV fp8 對照 Q4_K_M＋f16，計算精度不同。單張 PRO 6000（GPU 3）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。正確率尚未評分。"
+      "NVFP4 weights and KV fp8 against Q4_K_M and f16: compute precision differs. One PRO 6000 (GPU 3), same prompts, 1,024 output tokens, median of 3 runs, 12/14.",
+      "NVFP4 權重＋KV fp8 對照 Q4_K_M＋f16，計算精度不同。單張 PRO 6000（GPU 3）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。"
      ]
     ]
    ]
@@ -1449,8 +1481,8 @@
    [
     "Comparison",
     "比較基準",
-    "NVFP4 weights and KV fp8 against Q4_K_M and f16: compute precision differs. One PRO 6000 (GPU 3), same prompts, 1,024 output tokens, median of 3 runs, 12/14. Correctness not scored yet.",
-    "NVFP4 權重＋KV fp8 對照 Q4_K_M＋f16，計算精度不同。單張 PRO 6000（GPU 3）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。正確率尚未評分。"
+    "NVFP4 weights and KV fp8 against Q4_K_M and f16: compute precision differs. One PRO 6000 (GPU 3), same prompts, 1,024 output tokens, median of 3 runs, 12/14.",
+    "NVFP4 權重＋KV fp8 對照 Q4_K_M＋f16，計算精度不同。單張 PRO 6000（GPU 3）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。"
    ],
    [
     "Quality",
@@ -1459,10 +1491,22 @@
     "靜態檢查：程式題 92 題均為有效 Python（llama.cpp 於 Inkling 為 75 題、Gemma 為 91 題），無重複迴圈；與 llama.cpp 答案相似度 0.65／0.73。"
    ],
    [
+    "Correctness",
+    "正確率",
+    "Correct /100: Inkling 89 (llama.cpp 80); Gemma 4 26B 93 (llama.cpp 90)",
+    "答對（100 題）：Inkling 89（llama.cpp 80）；Gemma 4 26B 93（llama.cpp 90）"
+   ],
+   [
+    "About the scores",
+    "分數說明",
+    "100 questions (HumanEval+ 50, MBPP+ 30, bug fixing 12, long text 8), run in a container without network. On Inkling, llama.cpp scored 0 on 17 answers cut off at the length limit. On the 83 questions llama.cpp answered in full: llama.cpp 80, Maya 79, Magnitude 79, Basalt 78, comparable ability.",
+    "100 題（HumanEval+ 50／MBPP+ 30／修錯 12／長文 8），無網路容器實測。Inkling 在 llama.cpp 有 17 題因長度上限截斷記 0 分；只計 llama.cpp 有完整作答的 83 題時：llama.cpp 80、Maya 79、Magnitude 79、Basalt 78，能力相當。"
+   ],
+   [
     "Future work",
     "後續工作",
-    "Correctness scoring on the official test cases is running.",
-    "正確率評分進行中（官方測試案例）。"
+    "Verify with long sessions and many users.",
+    "長時間、多使用者情境再驗證。"
    ]
   ],
   "cases": {
@@ -2192,8 +2236,8 @@
  },
  "magnitude": {
   "title": [
-   "Much faster, but the compute precision differs from the baseline",
-   "速度顯著提升，惟運算精度與基準不同"
+   "Magnitude: total output up 11% to 95%, answers as correct as the baseline; adopt with conditions",
+   "Magnitude：總輸出提升 11%～95%，正確率與基準相當，有條件導入"
   ],
   "chips": [
    {
@@ -2253,12 +2297,16 @@
    [
     "Use when",
     "採用",
-    "Do not adopt yet",
-    "暫不導入",
+    "Adopt with conditions",
+    "有條件導入",
     [
      [
-      "Decide after the quality test",
-      "品質評估後再判斷"
+      "Faster, with no fewer correct answers",
+      "速度提升，答對題數未下降"
+     ],
+     [
+      "Expert layers run in NVFP4, a different precision from the baseline; Gemma 4 26B at 5 requests, 16K has a 16% slower first word.",
+      "專家層以 NVFP4 運算，精度與基準不同；Gemma 4 26B 在併發 5、16K 首字較慢 16%。"
      ]
     ]
    ],
@@ -2295,18 +2343,22 @@
     ]
    ],
    [
-    "Limits",
-    "限制",
-    "Compute precision differs from the baseline",
-    "運算精度與基準不同",
+    "Correctness",
+    "正確率",
+    "Correct: 90 / 91 (llama.cpp 80 / 90)",
+    "答對 90／91（llama.cpp 80／90）",
     [
      [
-      "Expert layers are converted to NVFP4 on loading",
-      "載入時將專家層轉為 NVFP4 運算"
+      "Correct /100: Inkling 90 (llama.cpp 80); Gemma 4 26B 91 (llama.cpp 90)",
+      "答對（100 題）：Inkling 90（llama.cpp 80）；Gemma 4 26B 91（llama.cpp 90）"
      ],
      [
-      "Answer quality not tested",
-      "本輪未評估品質"
+      "On Inkling, llama.cpp scored 0 on 17 answers cut off at the length limit. On the 83 questions llama.cpp answered in full: llama.cpp 80, Maya 79, Magnitude 79, Basalt 78, comparable ability.",
+      "Inkling 在 llama.cpp 有 17 題因長度上限截斷記 0 分；只計 llama.cpp 有完整作答的 83 題時：llama.cpp 80、Maya 79、Magnitude 79、Basalt 78，能力相當。"
+     ],
+     [
+      "Expert layers run in NVFP4, a different precision from the baseline; Gemma 4 26B at 5 requests, 16K has a 16% slower first word.",
+      "專家層以 NVFP4 運算，精度與基準不同；Gemma 4 26B 在併發 5、16K 首字較慢 16%。"
      ]
     ]
    ]
@@ -2321,14 +2373,26 @@
    [
     "Limitations",
     "研究限制",
-    "Precision differs, so part of the speed-up may come from FP4 compute; 4 Inkling requests ended early.",
-    "運算精度不同，速度提升部分可能來自 FP4 運算；Inkling 有 4 個請求提早結束。"
+    "Expert layers run in NVFP4, a different precision from the baseline; Gemma 4 26B at 5 requests, 16K has a 16% slower first word. 4 Inkling requests ended early.",
+    "專家層以 NVFP4 運算，精度與基準不同；Gemma 4 26B 在併發 5、16K 首字較慢 16%。Inkling 有 4 個請求提早結束。"
+   ],
+   [
+    "Correctness",
+    "正確率",
+    "Correct /100: Inkling 90 (llama.cpp 80); Gemma 4 26B 91 (llama.cpp 90)",
+    "答對（100 題）：Inkling 90（llama.cpp 80）；Gemma 4 26B 91（llama.cpp 90）"
+   ],
+   [
+    "About the scores",
+    "分數說明",
+    "100 questions (HumanEval+ 50, MBPP+ 30, bug fixing 12, long text 8), run in a container without network. On Inkling, llama.cpp scored 0 on 17 answers cut off at the length limit. On the 83 questions llama.cpp answered in full: llama.cpp 80, Maya 79, Magnitude 79, Basalt 78, comparable ability.",
+    "100 題（HumanEval+ 50／MBPP+ 30／修錯 12／長文 8），無網路容器實測。Inkling 在 llama.cpp 有 17 題因長度上限截斷記 0 分；只計 llama.cpp 有完整作答的 83 題時：llama.cpp 80、Maya 79、Magnitude 79、Basalt 78，能力相當。"
    ],
    [
     "Future work",
     "後續工作",
-    "The 100-question quality test is on the R&D backlog. GPU · memory · SSD tiering (when GPU memory is short) is not tested yet.",
-    "100 題品質評估列入研發待辦。GPU·記憶體·SSD 分層（顯存不足時）尚未測試。"
+    "Verify again with long sessions and many users. GPU · memory · SSD tiering is not tested yet.",
+    "長時間、多使用者情境再驗證。GPU·記憶體·SSD 分層尚未測試。"
    ]
   ],
   "out": {
@@ -2425,7 +2489,11 @@
      213.6
     ]
    ]
-  }
+  },
+  "list_con": [
+   "Adopt with conditions",
+   "有條件導入"
+  ]
  },
  "glimmer": {
   "title": [

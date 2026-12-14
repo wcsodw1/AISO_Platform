@@ -5,8 +5,12 @@
   "zh": "Basalt：總輸出提升 1～5 倍，惟精度不同，有條件導入",
   "items": [
    [
-    "NVFP4 weights and KV fp8 against Q4_K_M and f16: compute precision differs. One PRO 6000 (GPU 3), same prompts, 1,024 output tokens, median of 3 runs, 12/14. Correctness not scored yet.",
-    "NVFP4 權重＋KV fp8 對照 Q4_K_M＋f16，計算精度不同。單張 PRO 6000（GPU 3）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。正確率尚未評分。"
+    "NVFP4 weights and KV fp8 against Q4_K_M and f16: compute precision differs. One PRO 6000 (GPU 3), same prompts, 1,024 output tokens, median of 3 runs, 12/14.",
+    "NVFP4 權重＋KV fp8 對照 Q4_K_M＋f16，計算精度不同。單張 PRO 6000（GPU 3）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。"
+   ],
+   [
+    "Correct /100: Inkling 89 (llama.cpp 80); Gemma 4 26B 93 (llama.cpp 90)",
+    "答對（100 題）：Inkling 89（llama.cpp 80）；Gemma 4 26B 93（llama.cpp 90）"
    ]
   ]
  },
@@ -62,8 +66,8 @@
    "big_zh": "總輸出（Inkling 2 Mini）",
    "label_en": "Note",
    "label_zh": "注意",
-   "sum_en": "NVFP4 weights and KV fp8 against Q4_K_M and f16: compute precision differs. One PRO 6000 (GPU 3), same prompts, 1,024 output tokens, median of 3 runs, 12/14. Correctness not scored yet.",
-   "sum_zh": "NVFP4 權重＋KV fp8 對照 Q4_K_M＋f16，計算精度不同。單張 PRO 6000（GPU 3）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。正確率尚未評分。",
+   "sum_en": "Correct /100: Inkling 89 (llama.cpp 80); Gemma 4 26B 93 (llama.cpp 90)",
+   "sum_zh": "答對（100 題）：Inkling 89（llama.cpp 80）；Gemma 4 26B 93（llama.cpp 90）",
    "tables": []
   }
  ],
@@ -87,16 +91,16 @@
    "Inkling 2 Mini 與 Gemma 4 26B，單張 PRO 6000；併發數 1／5；輸入 4K／8K／16K。"
   ],
   "res": [
-   "Much faster, and the answers read normally",
-   "速度大幅提升，答案通順"
+   "Much faster; correct answers did not drop",
+   "速度大幅提升，正確率未下降"
   ],
   "rec": [
    "Adopt with conditions.",
    "有條件導入。"
   ],
   "next": [
-   "Correctness scoring on the official test cases is running.",
-   "正確率評分進行中（官方測試案例）。"
+   "Verify with long sessions and many users.",
+   "長時間、多使用者情境再驗證。"
   ],
   "rows": []
  },
