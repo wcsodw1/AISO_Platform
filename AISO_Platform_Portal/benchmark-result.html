@@ -174,7 +174,7 @@
       <section class="report-section st-std" id="kyoCmp" aria-label="Kyojin against llama.cpp on Gemma 4 26B">
         <header><h2>Kyojin<span class="zh">Kyojin 對照・條件不同</span></h2></header>
         <p style="color:#e0a283;font-size:28px;margin:8px 0">Answers are corrupted: the speed figures do not count<small class="zhs">答案錯亂，速度不予採計</small></p>
-        <p style="font-size:18px;color:#f3efe5">100 questions: 14 or more answers repeat in loops with garbled code; the same happens one request at a time. Different model file from the baseline (EXL3 4.10 bpw).<small class="zhs">100 題中至少 14 題出現重複迴圈與亂碼程式；一次一題重跑仍然相同。模型檔亦與基準不同（EXL3 4.10 bpw）。</small></p>
+        <p style="font-size:18px;color:#f3efe5">100 questions: 46 correct (llama.cpp 90); 14 or more answers repeat in loops with garbled code; the same happens one request at a time. Different model file from the baseline (EXL3 4.10 bpw).<small class="zhs">100 題答對 46（llama.cpp 90）；至少 14 題出現重複迴圈與亂碼程式；一次一題重跑仍然相同。模型檔亦與基準不同（EXL3 4.10 bpw）。</small></p>
         <details><summary style="font-size:18px;cursor:pointer;color:#d4bb6a">Raw speed figures (not counted)<small class="zhs">原始速度數字（不採計）</small></summary>
         <div class="table-wrap"><table class="v2-table"><thead><tr><th>People × input<small class="zhs">人數 × 輸入</small></th><th>Output tok/s<small class="zhs">總輸出</small></th><th>Change<small class="zhs">差異</small></th><th>First word (s)<small class="zhs">首字（秒）</small></th><th>Change<small class="zhs">差異</small></th></tr></thead><tbody><tr><td>1 × 4K</td><td>140.2 → 136.0</td><td><b style="color:#cfc7b4">−3%</b></td><td>0.64 → 0.55</td><td><b style="color:#cfc7b4">−14%</b></td></tr><tr><td>1 × 8K</td><td>101.1 → 129.5</td><td><b style="color:#cfc7b4">+28%</b></td><td>2.48 → 0.85</td><td><b style="color:#cfc7b4">−66%</b></td></tr><tr><td>1 × 16K</td><td>85.9 → 118.5</td><td><b style="color:#cfc7b4">+38%</b></td><td>3.79 → 1.42</td><td><b style="color:#cfc7b4">−63%</b></td></tr><tr><td>5 × 4K</td><td>290.9 → 393.5</td><td><b style="color:#cfc7b4">+35%</b></td><td>2.58 → 2.66</td><td><b style="color:#cfc7b4">+3%</b></td></tr><tr><td>5 × 8K</td><td>242.8 → 313.2</td><td><b style="color:#cfc7b4">+29%</b></td><td>4.58 → 3.54</td><td><b style="color:#cfc7b4">−23%</b></td></tr><tr><td>5 × 16K</td><td>172.7 → 235.3</td><td><b style="color:#cfc7b4">+36%</b></td><td>8.8 → 6.4</td><td><b style="color:#cfc7b4">−27%</b></td></tr></tbody></table></div>
         </details>
@@ -217,7 +217,7 @@
   <script src="machine-picker.js?v=21"></script>
   <script src="shared-list.js?v=5"></script>
 <script src="benchmark-result.js?v=37"></script>
-<script src="engine-compare.js?v=3"></script>
+<script src="engine-compare.js?v=4"></script>
   <script src="bench-viz.js?v=67"></script>
   <script src="dynamo-bench.js?v=2" defer></script>
   <script src="stress-test-aiso1win-cap.js?v=19"></script>
