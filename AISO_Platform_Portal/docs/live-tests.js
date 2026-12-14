@@ -10,6 +10,26 @@
   const armName = a => a.split(":").map(p => ARM[p] || ({ inkling: "Inkling 2 Mini", gemma26: "Gemma 4 26B", glimmer: "Muse Glimmer 30B" }[p] || p)).join(" · ");
   const RESULT = { dynamo: "benchmark-result.html#dynamo", optimize: "benchmark-result.html", glimmer: "benchmark-result.html", maya: "maya-report.html", tensorfold: "tensorfold-report.html", basalt: "basalt-report.html", kyojin: "kyojin-report.html" };
   const kIn = n => (n >= 1024 ? Math.round(n / 1024) + "K" : n);
+  /* David 2026-12-14: 「有在測試時能直接跳入(機器 model 測試類型)確認」. A running item opens one view per model and engine: #key/arm, so the address can be shared. */
+  const ENGINE = { llama: "llama.cpp", tensorfold: "TensorFold", basalt: "Basalt", magnitude: "Magnitude", maya: "Maya" };
+  const armParts = a => { const [m, e] = String(a).split(":"); return [armName(m), e ? (ENGINE[e] || ARM[e] || e) : "llama.cpp"]; };
+  const picked = () => location.hash.slice(1).split("/").map(decodeURIComponent);
+  function jump(g, it) {
+    if (it.status !== "run" || !(it.arms || []).length) return "";
+    const [key, arm] = picked(), cells = it.cells || [];
+    const btns = it.arms.map(a => { const [m, e] = armParts(a), n = cells.filter(c => c.arm === a).length, on = key === it.key && arm === a;
+      return `<a class="lt-arm${on ? " on" : ""}" href="#${esc(on ? "" : it.key + "/" + a)}"><b>${esc(m)}</b><span>${esc(e)}</span><em>${bi(n ? `${n} done` : "no result yet", n ? `完成 ${n} 組` : "尚無結果")}</em></a>`; }).join("");
+    return `<div class="lt-arms">${btns}</div>` + (key === it.key && it.arms.includes(arm) ? view(g, it, arm) : "");
+  }
+  function view(g, it, arm) {
+    const [m, e] = armParts(arm), cells = it.cells || [], mine = cells.filter(c => c.arm === arm);
+    const uniq = k => [...new Set(cells.map(c => c[k]))].sort((a, b) => a - b), nps = uniq("np"), ins = uniq("input");
+    const table = !cells.length ? `<p class="lt-note">${bi("No result yet.", "尚無結果。")}</p>` :
+      `<table class="lt-grid"><thead><tr><th>${bi("Requests at once", "併發數")}</th>${ins.map(n => `<th>${bi(`${kIn(n)} input`, `輸入 ${kIn(n)}`)}</th>`).join("")}</tr></thead><tbody>` +
+      nps.map(p => `<tr><th>${p}</th>${ins.map(n => { const c = mine.find(x => x.np === p && x.input === n);
+        return c ? `<td><b>${c.tok_s} tok/s</b><small>${bi(`first word ${c.ttft_s} s`, `首字 ${c.ttft_s} 秒`)}</small></td>` : `<td class="no">${bi("not yet", "尚未完成")}</td>`; }).join("")}</tr>`).join("") + "</tbody></table>";
+    return `<div class="lt-view"><h3><span>${bi(`PRO 6000 · GPU ${g}`, `PRO 6000・第 ${g} 張卡`)}</span><i>｜</i>${esc(m)}（${esc(e)}）<i>｜</i><span>${bi("Speed test", "速度測試")}</span></h3>${table}</div>`;
+  }
   function lane(all, t0, t1, now) {
     const g = { gpu: all.gpu, items: all.items.filter(i => i.status !== "done") };
     const W = t1 - t0, pos = t => Math.max(0, Math.min(100, (min(t) - t0) / W * 100));
@@ -24,7 +44,7 @@
       const link = it.status === "done" && RESULT[it.key] ? ` · <a href="${RESULT[it.key]}">${bi("Result", "看結果")}</a>` : "";
       const n = (it.cells || []).length ? ` · ${it.cells.length} cells` : "";
       const note = it.note_en || it.note_zh ? `<p class="lt-note">${bi(esc(it.note_en || it.note_zh), esc(it.note_zh || it.note_en))}</p>` : "";
-      return `<div class="lt-li ${it.status}" title="${esc(it.note_zh || it.note_en || "")}">${bi(esc(it.name_en), esc(it.name_zh))} <em>${bi(`${ST[it.status][0]} · ${it.start || it.plan[0]}–${it.end || it.plan[1]}${n}`, ST[it.status][1] + (it.status === "run" && (it.cells || []).length ? `・已完成 ${it.cells.length} 組` : ""))}</em>${link}${note}</div>`;
+      return `<div class="lt-li ${it.status}" title="${esc(it.note_zh || it.note_en || "")}">${bi(esc(it.name_en), esc(it.name_zh))} <em>${bi(`${ST[it.status][0]} · ${it.start || it.plan[0]}–${it.end || it.plan[1]}${n}`, ST[it.status][1] + (it.status === "run" && (it.cells || []).length ? `・已完成 ${it.cells.length} 組` : ""))}</em>${link}${note}${jump(all.gpu, it)}</div>`;
     }).join("");
     return `<section class="lt-lane"><h2>${bi("GPU " + g.gpu, "第 " + g.gpu + " 張卡")}</h2><div class="lt-track">${blks}${mark}</div><div class="lt-axis">${ticks.join("")}</div><div class="lt-list">${list}</div></section>`;
   }
@@ -39,7 +59,9 @@
       `<div class="lt-done" id="${esc(it.key)}"><div class="lt-dhead"><h3>${bi(esc(it.name_en), esc(it.name_zh))}</h3><div class="lt-btns">${go(it.result || RESULT[it.key], "Benchmark Result →", "測試結果 →")}${go(it.report, "Research report →", "研究報告 →")}</div></div></div>`).join("");
     return `<section class="lt-lane"><h2>${bi("Finished today", "本日完成")}</h2>${rows}</section>`;
   }
+  let last = null;
   function draw(D) {
+    last = D;
     const items = D.gpus.flatMap(g => g.items.filter(i => i.key !== "dynamo" || g.gpu === D.gpus[0].gpu));
     const run = D.gpus.filter(g => g.items.some(i => i.status === "run")).length, done = items.filter(i => i.status === "done").length;
     const nowStr = new Date().toTimeString().slice(0, 5), today = new Date().toISOString().slice(0, 10);
@@ -54,5 +76,6 @@
     if (hit && !scrolled) { scrolled = true; setTimeout(() => hit.scrollIntoView(), 300); }
   }
   const load = () => fetch("data/live-tests.json?t=" + Date.now(), { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(D => { if (D) draw(D); }).catch(() => {});
+  addEventListener("hashchange", () => { if (last) { const y = scrollY; draw(last); scrollTo(0, y); } });
   load(); setInterval(load, 60000);
 })();
