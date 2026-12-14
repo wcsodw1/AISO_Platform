@@ -10,7 +10,7 @@
  "output_tokens": 1024,
  "runs": "3 per case, median",
  "vram_peak_gib": 20.2,
- "quality": "not tested",
+ "quality": "FAILED: answers corrupted (repetition loops, garbled code) in the 100-question run and again one request at a time; speed figures not counted",
  "cases": [
   {
    "users": 1,
