@@ -172,8 +172,8 @@
    ],
    "p": [
     [
-     "It routes requests to the card that already holds their cache; measured only 2% to 8% ahead of taking turns.",
-     "快取感知路由；實測僅較輪流分派快 2%～8%。"
+     "It sends a request to the card that already holds the cache of its opening text, so that text is not computed again; the longer it is, the more is saved: average total output over 1–64 users +3% at 3K, +22% at 16K, +28% at 32K (+33% for 16K with 16 users, the large figure above). With short opening text on 12/06 it was only 2–8% faster.",
+     "把請求送到已存有該段前文快取的卡，省去重算前文；前文越長省越多：1～64 人平均總輸出 3K +3%、16K +22%、32K +28%（16K 16 人單格 +33%，即上方大字）。12/06 短前文時僅快 2～8%。"
     ],
     [
      "Sending one at a time, two rounds put every request on one card.",
@@ -440,8 +440,8 @@
     "MTP、QAT、加大批次",
     [
      [
-      "Tested on Gemma 4 31B with 1 and 5 users, 4K and 16K input; median of 3 runs",
-      "31B，併發數 1 與 5，輸入 4K 與 16K，取 3 次中位數"
+      "Tested on Gemma 4 26B and 31B with 1 and 5 users, 4K and 16K input; median of 3 runs",
+      "Gemma 4 26B 與 31B，併發數 1 與 5，輸入 4K 與 16K，取 3 次中位數"
      ]
     ]
    ],
@@ -667,8 +667,8 @@
      "連續批次合併多人請求。"
     ],
     [
-     "Its main feature, prefix reuse, was switched off here; the gain comes from scheduling and kernels only, slightly behind vLLM in every case.",
-     "其主打功能前綴重用本次刻意關閉，加速僅來自排程與 kernel，各情境均略慢於 vLLM。"
+     "Prefix reuse: a shared opening is computed only once, so the first word waits 50–69% less; vLLM has the same feature, so changing engine gives no extra benefit (224 vs 202 ms with reuse on, slightly slower than vLLM).",
+     "前綴重用：共用開頭只算一次，首字等待少 50～69%；vLLM 也有同功能，所以換引擎沒有額外好處（啟用重用時 224 對 202 ms，略慢於 vLLM）。"
     ]
    ],
    "src": [

@@ -13,8 +13,8 @@
     "價值：於 GPT-OSS-20B 上，首字提早 72%，每秒輸出增加 64%。"
    ],
    [
-    "Different document order (CacheBlend): tried on Gemma 4 26B and closed — a repeat is 2.8x faster, a new order reuses nothing yet.",
-    "文件順序變更（CacheBlend）：以 Gemma 4 26B 試驗後結案——原序重送快 2.8 倍，順序變更目前仍無法重用。"
+    "Different document order (CacheBlend): tried on Gemma 4 26B and paused — a repeat is 2.8x faster, a new order reuses nothing yet.",
+    "文件順序變更（CacheBlend）：以 Gemma 4 26B 試驗後暫停——原序重送快 2.8 倍，順序變更目前仍無法重用。"
    ],
    [
     "Conclusion: worth using when documents come back after the graphics card has dropped them. Against vLLM's own reuse the first word came 3 to 4 times sooner; answers were as good.",
@@ -158,7 +158,7 @@
    "tone": "bad",
    "label_en": "Conclusion",
    "label_zh": "結論",
-   "sum_en": "On Gemma 4 26B CacheBlend mode runs and answers are right. Sending the same prompt again is 2.8x faster to the first word, but the first time the documents come in a new order nothing is reused. Closed until the vLLM connector supports it.",
+   "sum_en": "On Gemma 4 26B CacheBlend mode runs and answers are right. Sending the same prompt again is 2.8x faster to the first word, but the first time the documents come in a new order nothing is reused. Paused until the vLLM connector supports it.",
    "sum_zh": "Gemma 4 26B 啟用 CacheBlend 可執行且答案正確。相同提示重送時首字快 2.8 倍；文件順序變更後首次送出則無重用。暫停，待 vLLM 端支援後再測。",
    "data": [
     [

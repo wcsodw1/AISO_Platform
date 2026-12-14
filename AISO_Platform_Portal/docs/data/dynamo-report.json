@@ -350,8 +350,95 @@
   "12/05 兩張 PRO6000；vLLM、Gemma 4 26B BF16、48 個請求、3 輪",
   "不可與 llama.cpp Q4_K_M 基準比較"
  ],
- "concl": {"items": [["Use when", "採用", "Many users resend the same long text", "多位使用者重複傳送同一份長前文", [["Engine: vLLM, 2 cards", "引擎：vLLM、2 張卡"], ["llama.cpp Q4 (today): not needed", "現行 llama.cpp Q4：不需要"]]], ["Trend", "趨勢", "The longer the text, the bigger the gain", "前文越長，效益越大", [["First word, mean of 1–64 users: 3K −15%, 16K −18%, 32K −19%", "首字（1～64 人平均）：3K −15%、16K −18%、32K −19%"], ["Total output: +3% / +22% / +28%", "總輸出：+3%／+22%／+28%"], ["Big figures: Gemma 4 26B, vLLM, 2× RTX PRO 6000, 3 runs, 12/14", "大字數據：Gemma 4 26B、vLLM、2 張 RTX PRO 6000、3 次、12/14"], ["Single cell, 1 user 32K: first word −51%, output +55%", "單格 1 人 32K：首字 −51%、總輸出 +55%"]]], ["Setting", "設定", "Keep the default; no weight tuning", "採用預設值，無須調整權重", [["Cache weight 2.0 and load weight 0.2: no consistent gain", "快取加權 2.0、負載權重 0.2：無一致差異"], ["Load weight 0.2 at 16K: 64 users −11%, 4 users +22% first word", "負載權重 0.2（16K 首字）：64 人 −11%、4 人 +22%"]]], ["Limits", "限制", "BF16 only; one machine tested", "僅 BF16、單機測試", [["Not comparable with llama.cpp Q4", "不可與 llama.cpp Q4 比較"], ["Second card doubles the hardware", "加裝第二張卡，硬體成本加倍"], ["Cache reporting is off by default; turn it on", "快取回報預設關閉，需開啟"], ["SGLang first word 599 ms at 16 requests (vLLM 436 ms)", "SGLang 16 個請求首字 599 ms（vLLM 436 ms）"], ["Not tested: more machines; Inkling 2 Mini (not supported by vLLM 0.29.0)", "未測：多台機器；Inkling 2 Mini（vLLM 0.29.0 不支援）"]]]]},
-  "verdict": {
+ "concl": {
+  "items": [
+   [
+    "Use when",
+    "採用",
+    "Many users resend the same long text",
+    "多位使用者重複傳送同一份長前文",
+    [
+     [
+      "Engine: vLLM, 2 cards",
+      "引擎：vLLM、2 張卡"
+     ],
+     [
+      "llama.cpp Q4 (today): not needed",
+      "現行 llama.cpp Q4：不需要"
+     ]
+    ]
+   ],
+   [
+    "Trend",
+    "趨勢",
+    "The longer the text, the bigger the gain",
+    "前文越長，效益越大",
+    [
+     [
+      "First word, mean of 1–64 users: 3K −15%, 16K −18%, 32K −19%",
+      "首字（1～64 人平均）：3K −15%、16K −18%、32K −19%"
+     ],
+     [
+      "Total output: +3% / +22% / +28%",
+      "總輸出：+3%／+22%／+28%"
+     ],
+     [
+      "Big figures: Gemma 4 26B, vLLM, 2× RTX PRO 6000, 3 runs, 12/14",
+      "大字數據：Gemma 4 26B、vLLM、2 張 RTX PRO 6000、3 次、12/14"
+     ],
+     [
+      "Single cell, 1 user 32K: first word −51%, output +55%",
+      "單格 1 人 32K：首字 −51%、總輸出 +55%"
+     ]
+    ]
+   ],
+   [
+    "Setting",
+    "設定",
+    "Keep the default; no weight tuning",
+    "採用預設值，無須調整權重",
+    [
+     [
+      "Cache weight 2.0 and load weight 0.2: no consistent gain",
+      "快取加權 2.0、負載權重 0.2：無一致差異"
+     ],
+     [
+      "Load weight 0.2 at 16K: 64 users −11%, 4 users +22% first word",
+      "負載權重 0.2（16K 首字）：64 人 −11%、4 人 +22%"
+     ]
+    ]
+   ],
+   [
+    "Limits",
+    "限制",
+    "BF16 only; one machine tested",
+    "僅 BF16、單機測試",
+    [
+     [
+      "Not comparable with llama.cpp Q4",
+      "不可與 llama.cpp Q4 比較"
+     ],
+     [
+      "Second card doubles the hardware",
+      "加裝第二張卡，硬體成本加倍"
+     ],
+     [
+      "Cache reporting is off by default; turn it on",
+      "快取回報預設關閉，需開啟"
+     ],
+     [
+      "SGLang first word 599 ms at 16 requests (vLLM 436 ms)",
+      "SGLang 16 個請求首字 599 ms（vLLM 436 ms）"
+     ],
+     [
+      "Not tested: more machines; Inkling 2 Mini (not supported by vLLM 0.29.0)",
+      "未測：多台機器；Inkling 2 Mini（vLLM 0.29.0 不支援）"
+     ]
+    ]
+   ]
+  ]
+ },
+ "verdict": {
   "a": [
    "Two cards: send to the card that already read the text, vs take turns",
    "雙卡：導向已讀取該段文字的卡 vs 輪流分派"
@@ -369,8 +456,8 @@
    "逐一請求時首字快 32%（116 → 78 ms）。同時 16 個：加裝第二張卡使首字等待縮短約 30%（436 → 299 ms）、輸出多 11–22%；「導向正確的卡」僅較輪流分派再快約 4%（311 → 299 ms）。"
   ],
   "next": [
-   "Works only with vLLM / SGLang at original precision (BF16), so it cannot be compared with our llama.cpp Q4 baseline. Cache reporting must be switched on (off by default). Longer texts, more users and several servers are not tested. SGLang on one card was slower than vLLM (599 vs 436 ms at 16). Cache reporting was already on in the 12/05–12/06 tests. Tuning queued (GPU 2+3): routing weights (cache weight 2.0, load weight 0.2) and longer opening text (16K / 32K), 1–64 at once. Inkling 2 Mini cannot run here: vLLM 0.29.0 does not support its model type.",
-   "僅能搭配 vLLM／SGLang、原始精度（BF16），不可與 llama.cpp Q4 基準直接比較；須開啟快取回報（預設關閉）；更長前文、更多人、多台機器尚未測試；SGLang 單卡比 vLLM 慢（16 個時 599 vs 436 ms）。12/05–12/06 的測試已開啟快取回報。調校已排程（GPU 2＋3）：路由權重（快取加權 2.0、負載權重 0.2）與更長前文（16K／32K），1～64 人。Inkling 2 Mini 無法測試：vLLM 0.29.0 不支援其模型類型。"
+   "Tested on 12/14 with 16K / 32K and 1–64 users: the longer the opening text, the larger the benefit; changing the routing weights made no consistent difference, so the defaults are kept. Not tested: several servers. Cache reporting must be switched on; do not compare directly with the llama.cpp Q4 baseline.",
+   "12/14 已測 16K／32K、1～64 人：前文越長效益越大；調整路由權重無一致差異，維持預設。未測：多台機器。須開啟快取回報；不可與 llama.cpp Q4 基準直接比較。"
   ],
   "rows": [
    [

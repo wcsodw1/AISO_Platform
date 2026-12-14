@@ -137,7 +137,7 @@
     "172"
    ]
   ],
-  "foot_en": "Words per second; case = users · input length. Longer draft (16 steps, 24 words) did not start: no GPU memory left. Limiting requests to 2 or 4 made 5 users slower: keep 8.",
+  "foot_en": "Words per second; case = users · input length. Longer draft (16 steps, 24 words) did not start: no GPU memory left. Limiting requests to 2 or 4 made 5 users slower: keep 8. 32 users were not retested with the new settings.",
   "foot_zh": "數值為每秒輸出；情境＝人數・輸入長度。草稿加長（16 步、24 字）無法啟動（GPU 記憶體不足）。同時請求上限設為 2 或 4 時，5 人情境反而變慢，故維持 8。32 人情境未以新設定重測。"
  },
  "links": [

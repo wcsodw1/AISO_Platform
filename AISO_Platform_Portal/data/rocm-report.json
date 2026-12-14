@@ -781,8 +781,8 @@
     ]
    ],
    "say": [
-    "Vulkan is faster than ROCm in every case, by 4–35%; the first-word wait is about the same.",
-    "各情境 Vulkan 皆較 ROCm 快 4–35%，首字等待相近。"
+    "ROCm wrote 4–70% fewer words per second than Vulkan in every case; first-word wait is similar on Gemma, but much longer on Inkling with long input or 2 users (up to 218.5 vs 44.9 s).",
+    "各情境 ROCm 每秒輸出皆較 Vulkan 少 4%～70%；首字等待於 Gemma 相近，Inkling 長文與 2 人時 ROCm 明顯較慢（最多 218.5 對 44.9 秒）。"
    ]
   }
  },

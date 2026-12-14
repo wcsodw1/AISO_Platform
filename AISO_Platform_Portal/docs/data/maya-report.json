@@ -188,21 +188,21 @@
    "en": "Is it better than llama.cpp?",
    "zh": "與 llama.cpp 比較",
    "status": "done",
-   "mean_en": "Same model file and prompts; longer input and up to 4 users.",
-   "mean_zh": "相同模型檔與提示；增加輸入長度，最多 4 人。",
+   "mean_en": "Same model file and prompts; longer input and up to 4 users (12/06).",
+   "mean_zh": "相同模型檔與提示；增加輸入長度，最多 4 人（12/06）。",
    "tone": "good",
    "big": "+29~98%",
    "big_en": "more words per second on real documents",
    "big_zh": "真實文件每秒輸出比 llama.cpp 多",
    "label_en": "Limits",
    "label_zh": "限制",
-   "sum_en": "The earlier +25% to +53% came from a number-listing prompt; real documents gain less. Tested up to 4 users.",
-   "sum_zh": "先前 +25% 至 +53% 係以數字生成提示量得；真實文件差距較小。最多測至 4 人。",
+   "sum_en": "The earlier +25% to +53% came from a number-listing prompt; real documents gain less. Tested up to 5 users (12/14); more users are to be tested.",
+   "sum_zh": "先前 +25% 至 +53% 係以數字生成提示量得；真實文件差距較小。最多測至 5 人（12/14）；更多人待測。",
    "tables": [
     {
      "cap": [
-      "Words per second (tokens/s), same card, same model file, same prompts, 3 runs each",
-      "每秒輸出（tokens/s）：同卡、同模型檔、同提示、各 3 次"
+      "Older data (12/06): Words per second (tokens/s), same card, same model file, same prompts, 3 runs each",
+      "12/06 舊數據：每秒輸出（tokens/s）：同卡、同模型檔、同提示、各 3 次"
      ],
      "head": [
       [
@@ -349,8 +349,8 @@
   "say_zh": "各情境 Maya 皆較快，回答品質未下降。",
   "table": {
    "cap": [
-    "Number-listing prompt (12/06): words per second",
-    "數字生成提示（12/06）：每秒輸出"
+    "Older data: Number-listing prompt (12/06): words per second",
+    "12/06 舊數據：數字生成提示（12/06）：每秒輸出"
    ],
    "head": [
     [
@@ -470,8 +470,8 @@
   "more": [
    {
     "cap": [
-     "Real documents: words per second",
-     "真實文件：每秒輸出"
+     "Older data (12/06): Real documents: words per second",
+     "12/06 舊數據：真實文件：每秒輸出"
     ],
     "head": [
      [
@@ -590,8 +590,8 @@
    },
    {
     "cap": [
-     "Answer quality, 100 questions",
-     "回答品質：100 題答對數"
+     "Older data (12/06): Answer quality, 100 questions",
+     "12/06 舊數據：回答品質：100 題答對數"
     ],
     "head": [
      [
@@ -686,8 +686,8 @@
    },
    {
     "cap": [
-     "Tuning: batch prompt reading on, words per second",
-     "調校：啟用整批讀入，每秒輸出"
+     "Older data (12/06): Tuning: batch prompt reading on, words per second",
+     "12/06 舊數據：調校：啟用整批讀入，每秒輸出"
     ],
     "head": [
      [
@@ -835,8 +835,8 @@
    "Project Maya 與 llama.cpp 比較：相同模型檔是否較快？"
   ],
   "b": [
-   "Inkling 2 Mini, same GGUF file · 1 RTX PRO 6000 · 1 and 5 users · 4K / 8K / 16K input · control: llama.cpp",
-   "Inkling 2 Mini 同一個 GGUF 檔 · 1 張 RTX PRO 6000 · 1 人與 5 人 · 4K / 8K / 16K · 對照組 llama.cpp"
+   "Inkling 2 Mini, same GGUF file · 1 RTX PRO 6000 · 1 and 5 users · 4K / 8K / 16K input · 1,024 output · control: llama.cpp · 12/14",
+   "Inkling 2 Mini 同一個 GGUF 檔 · 1 張 RTX PRO 6000 · 1 人與 5 人 · 4K / 8K / 16K · 輸出 1024 · 對照組 llama.cpp · 12/14"
   ],
   "res": [
    "Same Q4_K_M file and precision as the baseline: total output +29% to +98%, with no fewer correct answers.",
@@ -857,15 +857,15 @@
      "速度"
     ],
     [
-     "Inkling 2 Mini, same GGUF · 1 and 5 users · 4K / 8K / 16K · 3 runs each, 30/30 successful · 12/06",
-     "Inkling 2 Mini 同一 GGUF · 1、5 人 · 4K／8K／16K · 各 3 次，30/30 成功 · 12/06"
+     "1 and 5 users · 4K / 8K / 16K · 3 runs each, 12/12 cases successful · 12/14",
+     "1、5 人・4K／8K／16K・各 3 次・12/12 格成功・12/14"
     ],
     [
-     "Real documents +10% to +28% words per second",
-     "真實文件每秒輸出 +10% 至 +28%"
+     "Total output +29% to +98%",
+     "總輸出 +29%～+98%"
     ],
     [
-     "stress-test-pro6000-q4km.html#ot-engines-maya",
+     "engine-speed.html",
      1
     ]
    ],
@@ -875,15 +875,15 @@
      "回答品質"
     ],
     [
-     "100 questions, mostly code, 1 run",
-     "100 題（以程式設計題為主），執行 1 次"
+     "100 questions, 12/14",
+     "100 題 · 12/14"
     ],
     [
-     "93 vs 88 right",
-     "答對 93 對 88"
+     "91 vs 80 right (llama.cpp left 17 blank at the length limit)",
+     "答對 91 對 80（llama.cpp 有 17 題在長度上限留白）"
     ],
     [
-     "stress-test-pro6000-q4km.html#ot-engines-maya",
+     "engine-speed.html",
      1
     ]
    ]
