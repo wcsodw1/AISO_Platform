@@ -18,7 +18,7 @@
       const bars = items.map(x => {
         const g = gain(x.b, x.r, k), cls = g >= 0 ? "g" : "r";
         return `<div class="es-row"><div class="nm">llama.cpp<em>${bi("same card, same day", "同卡同日對照")}</em></div><div class="es-bar"><i style="width:${x.b / max * 100}%"></i><span>${x.b} ${unit}</span></div><div class="pc n">—</div></div>` +
-          `<div class="es-row"><div class="nm">${esc(x.e.name)}<em>${x.e.same_precision ? bi("same precision", "同精度") : bi("precision differs", "精度不同")}</em></div><div class="es-bar"><i class="eng${x.e.same_precision ? "" : " diff"}" style="width:${x.r / max * 100}%"></i><span>${x.r} ${unit}</span></div><div class="pc ${cls}">${pct(g)}</div></div>`;
+          `<div class="es-row"><div class="nm">${esc(x.e.name)}<em>${x.e.quality_fail ? `<b class="r">${bi("answers broken, not usable", "答案錯亂，不可用")}</b>` : x.e.same_precision ? bi("same precision", "同精度") : bi("precision differs", "精度不同")}</em></div><div class="es-bar"><i class="eng${x.e.same_precision ? "" : " diff"}" style="width:${x.r / max * 100}%"></i><span>${x.r} ${unit}</span></div><div class="pc ${x.e.quality_fail ? "n" : cls}">${x.e.quality_fail ? "✕ " : ""}${pct(g)}</div></div>`;
       }).join("");
       rows.push(`<div class="es-card"><h2>${t}</h2>${bars}</div>`);
     }
