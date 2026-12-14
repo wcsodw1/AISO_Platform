@@ -746,9 +746,9 @@
    ],
    "now": {
     "kind": "idle",
-    "zh": "結論已寫：有條件採用（改用 vLLM 且長前文重複時）；第 4 階段報告＋調校未開始",
-    "en": "Conclusion written: adopt with conditions (vLLM, repeated long opening text); stage 4 (report and tuning) not started",
-    "as_of": "2026-12-11"
+    "zh": "數據圖已補；調校已排（路由權重、16K／32K 前文），GPU 2、3 都空出就跑；Inkling 不支援 vLLM，不測",
+    "en": "Charts added; tuning queued (routing weights, 16K/32K opening text), starts when GPU 2 and 3 are both free; Inkling not supported on vLLM",
+    "as_of": "2026-12-14"
    },
    "zh": "分散式推論調度"
   },
