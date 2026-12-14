@@ -17,8 +17,10 @@
       const rows = D.rows.filter(r => r.model === m && r.engine === e && r.input === n), ran = rows.filter(r => r.status === "ok");
       if (!ran.length) return `<span style="color:#8f8b82">${bi("Did not start; retest", "未啟動，待補測")}</span>`;
       const good = rows.filter(pass).map(r => r.np);
-      if (good.length) return `<b style="color:#6fdc9a;font-size:22px">${Math.max(...good)}</b>`;
-      return `<b style="color:#e0a283">&lt;${Math.min(...ran.map(r => r.np))}</b>`;
+      const fast = rows.filter(r => r.status === "ok" && r.failed === 0 && r.per_user_tok_s_min >= 20).map(r => r.np);
+      const spd = fast.length ? (Math.max(...fast) === 30 ? "30+" : Math.max(...fast)) : "&lt;" + Math.min(...ran.map(r => r.np));
+      const both = good.length ? `<b style="color:#6fdc9a;font-size:22px">${Math.max(...good)}</b>` : `<b style="color:#e0a283;font-size:22px">&lt;${Math.min(...ran.map(r => r.np))}</b>`;
+      return `${both}<small style="display:block;font-size:16px;color:#cfc8b8">speed only 只看速度 ${spd}</small>`;
     };
     const people = m => table([bi("Engine", "引擎"), "4K", "8K", "16K"], Object.keys(FMT[m]).map(e => [`<b>${NAME[e]}</b><br><small>${FMT[m][e]}</small>`].concat([4096, 8192, 16384].map(n => head(m, e, n)))));
     const cell = r => !r ? "—" : r.status !== "ok" ? `<span style="color:#8f8b82">${r.status}</span>` : `<b style="color:${pass(r) ? "#6fdc9a" : "#e0a283"}">${Math.floor(r.per_user_tok_s_min)} · ${r.ttft_p95_s.toFixed(1)}</b>${r.short ? " *" : ""}`;
@@ -39,13 +41,18 @@
     host.innerHTML = `<section class="report-section st-std" aria-label="People per card">
       <header><h2>People per card<span class="zh">一張卡能服務幾人</span></h2></header>
       <p style="color:#f3efe5;font-size:28px;margin:8px 0">Gemma 4 on vLLM: 20 people; llama.cpp: not even 5<small class="zhs">Gemma 4 用 vLLM 可到 20 人；llama.cpp 連 5 人都未達標</small></p>
+      <p style="font-size:20px">The wait for the first word limits head count, not writing speed.<small class="zhs">限制人數的是首字等待，不是輸出速度。</small></p>
       <p style="font-size:18px">4K input. A person counts only if everyone gets at least 20 tok/s and 95% start answering within 3 s. Tried at 5, 10, 20, 30 people, all sending at once.<small class="zhs">4K 輸入。標準：每人每秒至少 20 token、95% 的請求 3 秒內開始回答、無失敗。測 5、10、20、30 人，同時送出。</small></p>
       ${["gemma26", "inkling"].map(m => `<h3 style="margin-top:22px">${MODEL[m]}</h3>${people(m)}`).join("")}
-      <p style="font-size:16px;color:#e0a283">Engines run different precision: do not read the gap as the engine alone. One round per cell.<small class="zhs">各引擎使用的精度不同，差距不能全歸因於引擎。每格 1 輪。</small></p>
+      <p style="font-size:16px;color:#e0a283">Engines run different precision: do not read the gap as the engine alone. One round per cell. All sent at once is the hardest case; people arriving one by one was not tested.<small class="zhs">各引擎使用的精度不同，差距不能全歸因於引擎。每格 1 輪。同時送出是最嚴苛的情況；陸續到達尚未測。</small></p>
       ${accel()}
       <details><summary style="font-size:18px;cursor:pointer">Notes and every cell<small class="zhs">備註與全部數據</small></summary>
         <p style="font-size:16px">Each cell: slowest person tok/s · first word s (95%). * = some answers stopped before 1024 tokens.<small class="zhs">每格：最慢的人每秒字數 · 首字秒（95%）。* 代表部分回答未寫滿 1024。</small></p>
         <p style="font-size:16px">Inkling on vLLM, 10 people: the first cell ran right after start-up, so its first word is likely too slow; retest queued. TensorFold did not start because it was set to 30 places; 10 and 20 will be retested.<small class="zhs">Inkling × vLLM 10 人為啟動後第一格，首字可能偏高，已排複測。TensorFold 因設定為 30 個位置而未啟動，10、20 人將補測。</small></p>
+        <p style="font-size:16px">Project Maya: at most 8 requests were writing at once at 10, 20 and 30 people; the rest waited.<small class="zhs">Project Maya 在 10、20、30 人時同時最多 8 個在產生，其餘排隊。</small></p>
+        <p style="font-size:16px">SGLang, Gemma 4, 16K, 10 people: unusually slow. The server log shows its memory pool filled up and requests were restarted; retest queued.<small class="zhs">SGLang、Gemma 4、16K、10 人異常偏慢：伺服器紀錄顯示記憶池滿、請求被撤回重算；已排複測。</small></p>
+        <p style="font-size:16px">Magnitude, Inkling, 20 people: speed collapsed to 1–2 tok/s per person.<small class="zhs">Magnitude × Inkling 20 人：每人僅剩 1～2 token，已無法使用。</small></p>
+        <p style="font-size:16px">llama.cpp, Inkling, 5 people: not measured. It was added after the other sizes had used up the 45-minute limit.<small class="zhs">llama.cpp × Inkling 5 人未量到：補測排在最後，45 分鐘上限已用完。</small></p>
         ${["gemma26", "inkling"].map(full).join("")}
       </details>
       <p class="kv-fine">RTX PRO 6000, one card, 1024 output tokens, 12/14.<small class="zhs">RTX PRO 6000 單卡、輸出 1024、12/14。</small></p>
