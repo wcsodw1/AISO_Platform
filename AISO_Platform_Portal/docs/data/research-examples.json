@@ -412,8 +412,8 @@
    [
     "Use when",
     "採用",
-    "Conditional: small deployments of 1–10 users, best setting per model",
-    "有條件採用：限 1～10 人小型場景，依模型分別設定",
+    "Conditional: only 4K / 8K input with up to 10 users at once",
+    "有條件採用：限 4K／8K 輸入、同時 10 人以下",
     [
      [
       "Each model keeps its own best setting; no shared one",
@@ -605,8 +605,8 @@
     "三組在所有格子皆未同時達到兩項門檻；4K、5 人的首字 p95 即為 3.6 秒。草稿接受率約 53%／61%，確認草稿模型有作用。Gemma 4 26B、llama.cpp、PRO6000 單卡、5／10／20／30 人、1 次、12/15。"
    ],
    "guess": [
-    "Likely reason (not verified): with many users the GPU is already fully busy, so the extra draft work has no spare compute. Recommendation: conditional, small deployments of 1–10 users only; serving more people needs another method (for example splitting across two cards).",
-    "推測（未驗證）：人數多時 GPU 已滿載，草稿模型的額外運算沒有閒置算力可用，故增益消失。建議：有條件採用，限 1～10 人小型場景；要多服務人數須搭配其他方法（例如兩卡分流）。"
+    "Likely reason (not verified): with many users the GPU is already fully busy, so the extra draft work has no spare compute. Recommendation: conditional, only 4K / 8K input with up to 10 users; not for 16K; serving more people needs another method (for example splitting across two cards).",
+    "推測（未驗證）：人數多時 GPU 已滿載，草稿模型的額外運算沒有閒置算力可用，故增益消失。建議：有條件採用，限 4K／8K、同時 10 人以下，16K 不建議使用；要多服務人數須搭配其他方法（例如兩卡分流）。"
    ]
   }
  },
