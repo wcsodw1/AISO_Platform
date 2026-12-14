@@ -34,10 +34,10 @@
       line(290, 221, 310, 221, "#5fd0c4") + rect(310, 176, 90, 90, "rgba(95,208,196,.14)", "#5fd0c4", 2) + txt(355, 206, "Big model", { c: "#5fd0c4", s: 16, w: 800 }) + txt(355, 230, "checks them", { c: "#5fd0c4", s: 14, w: 500 }) + txt(355, 248, "in one step", { c: "#5fd0c4", s: 14, w: 500 });
     var svg = function (inner, label) { return '<svg class="lr-svg" viewBox="0 0 560 330" role="img" aria-label="' + label + '">' + inner + "</svg>"; };
     $("opArch").innerHTML = '<div class="lr-vs">' +
-      '<div class="lr-side lr-no"><h3>Without<small class="zhs">原本</small></h3>' + svg(svgNo, "Plain model: the big model writes one word per step") +
-      '<p class="lr-pt">The big model writes <b>one word per step</b>.<small class="zhs">大模型一步只寫一個字</small></p></div>' +
-      '<div class="lr-side lr-yes"><h3>With<small class="zhs">優化後</small></h3>' + svg(svgYes, "Optimised: a helper guesses the next words and the big model checks them in one step") +
-      '<p class="lr-pt">A small helper <b>guesses the next words</b>; the big model <b>checks them in one step</b>.<small class="zhs">小幫手先猜下一批字，大模型一步就驗證完</small></p></div></div>';
+      '<div class="lr-side lr-no"><h3>Without<small class="zhs">原始設定</small></h3>' + svg(svgNo, "Plain model: the big model writes one word per step") +
+      '<p class="lr-pt">The big model writes <b>one word per step</b>.<small class="zhs">主模型每步生成一個詞</small></p></div>' +
+      '<div class="lr-side lr-yes"><h3>With<small class="zhs">最佳化後</small></h3>' + svg(svgYes, "Optimised: a helper guesses the next words and the big model checks them in one step") +
+      '<p class="lr-pt">A small helper <b>guesses the next words</b>; the big model <b>checks them in one step</b>.<small class="zhs">草稿模型預測多個詞，主模型單步驗證</small></p></div></div>';
   })();
   var tabs = [["1", $("lrTab1"), $("opPh1")], ["2", $("lrTab2"), $("opPh2")], ["3", $("lrTab3"), $("opPh3")]];
   function show(k) {
@@ -106,7 +106,7 @@
         u.rows.map(function (r) { var st = stat(r[0]); return "<tr><td>" + bi(r[1], r[2]) + "</td>" + td(st ? fx(st.tps, 1) : "—") + '<td class="rs-gain">' + esc(pc(gk(r[0]))) + "</td>" + td(st ? fx(st.ttft, 2) : "—") + td(st ? fx(st.tpot, 1) : "—") + "</tr>"; }).join("") + "</tbody></table>";
       var hs = stat(u.head), hl = (u.rows.filter(function (r) { return r[0] === u.head; })[0] || [u.head, lab(u.head), lab(u.head)]);
       var cell = function (r) { return r ? fx(r.aggregate_tps, 1) + '<span style="display:block;font-size:16px;color:#98a0ad">' + fx(r.ttft_s, 2) + " s · " + fx(r.tpot_ms, 1) + " ms</span>" : "—"; };
-      var t2 = hs && B0 ? '<p class="lm-fn">' + bi("Every case: plain vs " + hl[1] + " (words per second; first word · per word)", "每個情境：原本 vs " + hl[2] + "（每秒輸出；首字・每字）") + '</p><table><thead><tr><th>' + bi("Case", "情境") + "</th><th>" + bi("Plain", "原本") + "</th><th>" + esc(hl[1]) + "</th></tr></thead><tbody>" +
+      var t2 = hs && B0 ? '<p class="lm-fn">' + bi("Every case: plain vs " + hl[1] + " (words per second; first word · per word)", "每個情境：原本 vs " + hl[2] + "（每秒輸出；首字・每字）") + '</p><table><thead><tr><th>' + bi("Case", "情境") + "</th><th>" + bi("Plain", "原始設定") + "</th><th>" + esc(hl[1]) + "</th></tr></thead><tbody>" +
         CASES.map(function (c) { var a = row("c_baseline", c[0], c[1], c[2]), b = row("c_" + u.head, c[0], c[1], c[2]); return "<tr><td>" + esc(MN[c[0]] + " · " + c[1] + (c[1] === 1 ? " user" : " users") + " · " + Math.round(c[2] / 1024) + "K") + "</td>" + td(cell(a)) + td(cell(b) + (a && b ? ' <b class="rs-gain">' + esc(pc((b.aggregate_tps / a.aggregate_tps - 1) * 100)) + "</b>" : "")) + "</tr>"; }).join("") + "</tbody></table>" : "";
       var mx = '<div class="rs-proof rs-mx"><p class="lm-fn">' + bi(s.data_en + " (average of 8 cases)", s.data_zh + "（8 個情境平均）") + "</p>" + t1 + t2 + "</div>";
       var Q = P.quality, qt = s.n === 3 && Q ? '<div class="rs-mx op-q"><p class="lm-fn">' + bi(Q.en, Q.zh) + "</p><table><thead><tr><th>" + bi("Test", "題型") + "</th><th>26B</th><th>31B</th></tr></thead><tbody>" +

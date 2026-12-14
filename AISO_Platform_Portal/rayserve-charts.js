@@ -14,8 +14,8 @@
       get: (key, g) => D.rows.find(x => x.input === key && x.np === g.np) || null, baseline: null, message: "", noWarn: true, noSummary: true })));
     const head = [bi("Input", "輸入"), bi("People", "人數"), bi("Success", "成功"), bi("Total tok/s (range)", "合計（範圍）"), bi("Per person", "每人"), bi("First word s (slowest)", "首字秒（最慢）")];
     const rows = D.rows.map(r => `<tr><td>${r.input}</td><td>${r.np}</td><td>${r.ok}/${r.n}</td><td><b>${r.agg_tok_s}</b> (${r.agg_min}–${r.agg_max})</td><td>${r.per_tok_s}</td><td>${r.ttft_s} (${r.ttft_max_s})</td></tr>`).join("");
-    return `<div class="rs-charts"><h2>${bi("Load curve: how many people can one card take", "負載曲線：一張卡能收幾人")}</h2>
-      <p class="kv-fine">${bi("Real hardware, one RTX PRO 6000, 2026-12-14. One Ray Serve replica with vLLM, Gemma 4 26B, 5 runs per point. No failure up to 32 people.", "真機實測，單副本，每點 5 次；到 32 人都沒有失敗。")}</p>
+    return `<div class="rs-charts"><h2>${bi("Load curve: how many people can one card take", "負載曲線：單一 GPU 可承載之併發數")}</h2>
+      <p class="kv-fine">${bi("Real hardware, one RTX PRO 6000, 2026-12-14. One Ray Serve replica with vLLM, Gemma 4 26B, 5 runs per point. No failure up to 32 people.", "實機測試，單副本，每點 5 次；至 32 併發均無失敗。")}</p>
       ${charts}<div class="table-wrap"><table class="v2-table v2-sc"><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
   }
   fetch(URL_, { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(D => {

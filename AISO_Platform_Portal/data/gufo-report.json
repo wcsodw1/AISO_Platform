@@ -26,7 +26,7 @@
   "without": {
    "title": [
     "Without gufo",
-    "不用 gufo"
+    "未採用 gufo"
    ],
    "box": [
     "llama.cpp",
@@ -41,7 +41,7 @@
   "with": {
    "title": [
     "With gufo",
-    "使用 gufo"
+    "採用 gufo"
    ],
    "box": [
     "gufo",
@@ -50,7 +50,7 @@
    ],
    "cap": [
     "Same file, another engine that <b>reads faster</b>.",
-    "同一模型檔，改用讀取速度較快的引擎"
+    "相同模型檔，改採讀取速度較快之引擎"
    ]
   }
  },
@@ -97,7 +97,7 @@
     {
      "cap": [
       "One user, real documents: words per second",
-      "單人讀真實文件：每秒輸出（含讀提示時間）"
+      "單一請求處理真實文件：每秒輸出（含提示處理時間）"
      ],
      "head": [
       [
@@ -369,7 +369,7 @@
       [
        [
         "Bug fix (12)",
-        "修 bug"
+        "除錯"
        ],
        [
         "12",
@@ -616,7 +616,7 @@
      [
       [
        "Bug fix (12)",
-       "修 bug"
+       "除錯"
       ],
       [
        "12",
@@ -677,7 +677,7 @@
   "table": {
    "cap": [
     "One user, real documents: words per second",
-    "單人讀真實文件：每秒輸出（含讀提示時間）"
+    "單一請求處理真實文件：每秒輸出（含提示處理時間）"
    ],
    "head": [
     [
@@ -755,7 +755,7 @@
    ],
    "say": [
     "The longer the document, the bigger gufo's lead: +30% at 4K, +98% at 16K.",
-    "文件越長，gufo 優勢越明顯：4K 快 30%，16K 快近一倍。"
+    "gufo 優勢隨文件長度增加：4K 快 30%，16K 快近一倍。"
    ]
   }
  },
@@ -768,7 +768,7 @@
  ],
  "notes": [
   "速度：單人、每種長度 3 次平均、輸出 512 tokens；llama.cpp 開 flash attention",
-  "品質：單人逐題、溫度 0、關閉思考，題目以寫程式為主",
+  "品質：單人逐題、溫度 0、關閉思考，題目以程式設計題為主",
   "只測單人；多人同時的數字在 Benchmark gufo 分頁（舊的重複句子輸入）"
  ],
  "verdict": {

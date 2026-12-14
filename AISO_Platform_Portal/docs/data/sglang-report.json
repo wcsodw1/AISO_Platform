@@ -185,7 +185,7 @@
     ],
     [
      "Quality, same 100 questions: vLLM 94, SGLang 93 (HumanEval+ 49/49, MBPP+ 25/24, bug fix 12/12, long document 8/8)",
-     "品質同樣 100 題：vLLM 94、SGLang 93（HumanEval+ 49/49、MBPP+ 25/24、修 bug 12/12、長文件 8/8）"
+     "品質同樣 100 題：vLLM 94、SGLang 93（HumanEval+ 49/49、MBPP+ 25/24、除錯 12/12、長文件 8/8）"
     ]
    ],
    "report": {

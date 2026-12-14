@@ -8,7 +8,7 @@
     reuse: { short: "Text reused from memory", zh: "從快取重用的比例", unit: "%", higher: true, d: 0 }
   };
   const C = { "round-robin": "#5b9bd5", kv: "#6fdc9a", single: "#d4a657", sglang: "#c08bd8", "kv-cache2": "#e0a040", "kv-load02": "#ef8f78" };
-  const NAME = { "round-robin": ["2 cards, take turns", "兩張卡輪流"], kv: ["2 cards, send to the card that has it", "兩張卡看快取"], single: ["vLLM, 1 card", "vLLM 一張卡"], sglang: ["SGLang, 1 card", "SGLang 一張卡"], "kv-cache2": ["Cache weight 2.0", "快取加權 2.0"], "kv-load02": ["Load weight 0.2", "負載權重 0.2"] };
+  const NAME = { "round-robin": ["2 cards, take turns", "雙卡輪流分派"], kv: ["2 cards, send to the card that has it", "雙卡快取感知分派"], single: ["vLLM, 1 card", "vLLM 一張卡"], sglang: ["SGLang, 1 card", "SGLang 一張卡"], "kv-cache2": ["Cache weight 2.0", "快取加權 2.0"], "kv-load02": ["Load weight 0.2", "負載權重 0.2"] };
   const series = keys => keys.map(k => ({ key: k, label: NAME[k][0], sum: NAME[k][0], color: C[k] }));
   // average the 3 repeats per (mode, concurrency)
   const avg = list => {
@@ -23,7 +23,7 @@
   const sec = (en, zh, how, howZh, body) => `<h3 style="margin-top:28px">${bi(en, zh)}</h3><p class="kv-fine">${bi(how, howZh)}</p>${body}`;
   const r0 = v => Math.round(v).toLocaleString();
   function html(R, H, O, width, part, T) {
-    const chart = (rows, concs, keys, metrics) => window.BV.blocks(metrics.map(k => ({ k, def: M[k], width, context: "requests at once 同時請求數", rowHead: "At once", xName: ["Requests at once (NP)", "同時請求數 NP（幾個人同時問）"],
+    const chart = (rows, concs, keys, metrics) => window.BV.blocks(metrics.map(k => ({ k, def: M[k], width, context: "requests at once 同時請求數", rowHead: "At once", xName: ["Requests at once (NP)", "併發請求數 NP"],
       groups: concs.map(c => ({ label: String(c), sub: "", c })), series: series(keys),
       get: (key, g) => rows.find(x => x.path === key && x.conc === g.c) || null, baseline: null, message: "", noWarn: true, noSummary: true })));
     const kR = ["round-robin", "kv"], kH = ["single", "round-robin", "kv", "sglang"];

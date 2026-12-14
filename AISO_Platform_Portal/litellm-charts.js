@@ -23,7 +23,7 @@
         D.long.map(r => [r.size.replace(" x4", " × 4"), who(r.path), `${r.ok}/${r.n}`, r.in_tok.toLocaleString(), r.total_s]));
     const fail = table([bi("Run", "次"), bi("Requests", "請求數"), bi("Failed", "失敗"), bi("Slowest before s", "故障前最慢"), bi("Slowest during s", "故障期間最慢"), bi("Stopped / restarted at s", "關掉／啟動秒"), bi("Serving again at s", "恢復接單秒")],
       D.failover.map(r => [r.rep, r.requests, `<b style="color:${r.failed ? "#e0a283" : "#6fdc9a"}">${r.failed}</b>`, r.slowest_total_s_before, r.slowest_total_s_around_kill, `${r.events[0][1]} / ${r.events[1][1]}`, r.b_serving_again_s]));
-    return `<div class="ll-charts"><h2>${bi("Charts and data", "測試數據與圖表")}</h2><p class="kv-fine">${bi("Real hardware, one RTX PRO 6000, 2026-12-14.", "真機實測：單張 RTX PRO 6000。")}</p>
+    return `<div class="ll-charts"><h2>${bi("Charts and data", "測試數據與圖表")}</h2><p class="kv-fine">${bi("Real hardware, one RTX PRO 6000, 2026-12-14.", "實機測試：單張 RTX PRO 6000。")}</p>
       ${sec("Extra delay added by LiteLLM", "LiteLLM 多出的延遲", "Gemma 4 26B on vLLM, 128 output tokens, median of 3 runs.", "3 次的中位數。", over)}
       ${sec("Very long documents", "超長文件", "Nothing cut off, nothing timed out.", "沒有截斷、沒有逾時。", long)}
       ${sec("One of two machines stops", "兩台壞一台", "8 people for 130 seconds; the failed ones were answers cut off at the moment of the stop.", "失敗的是關掉當下正在回答的請求。", fail)}

@@ -95,7 +95,7 @@
     "series": [
      [
       "No draft",
-      "不用草稿"
+      "未使用草稿模型"
      ],
      [
       "EAGLE-4",
@@ -155,7 +155,7 @@
     "series": [
      [
       "No draft",
-      "不用草稿"
+      "未使用草稿模型"
      ],
      [
       "EAGLE-4",
@@ -518,7 +518,7 @@
    {
     "t": [
      "Better than no cache",
-     "比沒有快取好多少"
+     "相較無快取之改善幅度"
     ],
     "unit": "%",
     "digits": 1,
@@ -645,18 +645,18 @@
    {
     "t": [
      "Speed: plain → best setting",
-     "速度：原本 → 最好設定"
+     "速度：原始設定 → 最佳設定"
     ],
     "unit": "tok/s",
     "digits": 1,
     "series": [
      [
       "Plain",
-      "原本"
+      "原始設定"
      ],
      [
       "Best setting",
-      "最好設定"
+      "最佳設定"
      ]
     ],
     "groups": [
@@ -724,11 +724,11 @@
     "series": [
      [
       "Plain",
-      "原本"
+      "原始設定"
      ],
      [
       "Best setting",
-      "最好設定"
+      "最佳設定"
      ]
     ],
     "groups": [
@@ -768,7 +768,7 @@
     "series": [
      [
       "Best setting",
-      "最好設定"
+      "最佳設定"
      ]
     ],
     "groups": [
@@ -802,7 +802,7 @@
     ],
     "note": [
      "Against plain Q4_K_M · average of 6 cases",
-     "相對原本 Q4_K_M · 6 個情境平均"
+     "相對原始 Q4_K_M · 6 個情境平均"
     ]
    }
   ]

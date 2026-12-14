@@ -35,7 +35,7 @@
     var cap = function (c) { return '<p class="lr-pt">' + c[0] + '<small class="zhs">' + esc(c[1]) + "</small></p>"; };
     $("opArch").innerHTML = '<div class="lr-vs">' +
       '<div class="lr-side lr-no"><h3>Without cache-aware routing<small class="zhs">輪流分派</small></h3>' + svg(svgNo, "Without cache-aware routing: the two cards take turns and one rereads the file") + cap(A.without_cap) + "</div>" +
-      '<div class="lr-side lr-yes"><h3>With cache-aware routing<small class="zhs">看快取分派</small></h3>' + svg(svgYes, "With cache-aware routing: the request goes to the card that already holds the file") + cap(A.with_cap) + "</div></div>";
+      '<div class="lr-side lr-yes"><h3>With cache-aware routing<small class="zhs">依快取位置分派</small></h3>' + svg(svgYes, "With cache-aware routing: the request goes to the card that already holds the file") + cap(A.with_cap) + "</div></div>";
   }
   var tabs = [["1", $("lrTab1"), $("opPh1")], ["2", $("lrTab2"), $("opPh2")], ["3", $("lrTab3"), $("opPh3")]];
   function show(k) {
@@ -69,7 +69,7 @@
         var g = change(c), small = Math.abs(g) < 5, n = Math.abs(Math.round(g));
         rows.push("<tr><td>" + bi(c + " at once", "同時 " + c + " 個") + "</td>" + cell(a) + cell(b) + "<td" + (small ? ">" + bi("No difference", "看不出差別") : ' class="' + (g < 0 ? "rs-gain" : "e4-bad") + '">' + bi(n + "% " + (g < 0 ? "sooner" : "later"), n + "% " + (g < 0 ? "更早" : "更晚"))) + "</td></tr>");
       });
-      return rows.length ? '<p class="lm-fn">' + bi("Average wait for the first word", "平均首字等待") + "</p><table><thead><tr><th>" + bi("Requests", "請求") + "</th><th>" + bi("Take turns", "輪流分派") + "</th><th>" + bi("Cache-aware", "看快取分派") + "</th><th>" + bi("Change", "變化") + "</th></tr></thead><tbody>" + rows.join("") + "</tbody></table>" : "";
+      return rows.length ? '<p class="lm-fn">' + bi("Average wait for the first word", "平均首字等待") + "</p><table><thead><tr><th>" + bi("Requests", "請求") + "</th><th>" + bi("Take turns", "輪流分派") + "</th><th>" + bi("Cache-aware", "依快取位置分派") + "</th><th>" + bi("Change", "變化") + "</th></tr></thead><tbody>" + rows.join("") + "</tbody></table>" : "";
     };
     var link = function (l) { return '<a class="lm-rep" href="' + esc(l[0]) + '"' + (/^https?:/.test(l[0]) ? ' target="_blank" rel="noopener"' : "") + ">" + bi(l[1], l[2]) + ' <span aria-hidden="true">→</span></a>'; };
     var SUM = [["One card: text already read can be reused", "單卡確認：讀過的文字可重用"], ["Send each request to the card that already read it", "請求送到已讀過的卡"], ["Heavier load and tuning charts", "重載與調校圖表"]];   /* folded line: words only */

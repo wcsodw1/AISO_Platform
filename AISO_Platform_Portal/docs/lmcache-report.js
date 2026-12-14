@@ -33,10 +33,10 @@
       line(400, 224, 440, 224, "#7aa7ff") + rect(440, 190, 112, 70, "rgba(95,208,196,.14)", "#5fd0c4", 2) + txt(496, 220, "CPU / SSD", { c: "#5fd0c4", s: 17, w: 800 }) + txt(496, 242, "load back", { c: "#5fd0c4", s: 15, w: 500 });
     var svg = function (inner, label) { return '<svg class="lr-svg" viewBox="0 0 560 330" role="img" aria-label="' + label + '">' + inner + "</svg>"; };
     $("lmArch").innerHTML = '<div class="lr-vs">' +
-      '<div class="lr-side lr-no"><h3>Without<small class="zhs">沒有 LMCache</small></h3>' + svg(svgNo, "Without LMCache the KV cache stays in GPU memory and is lost") +
-      '<p class="lr-pt">The KV cache lives only in <b>GPU memory</b>; when the same prompt comes again it is <b>computed again</b>.<small class="zhs">KV 快取只在 GPU 記憶體裡；同一段提示再來，就要重算一次</small></p></div>' +
-      '<div class="lr-side lr-yes"><h3>With<small class="zhs">有 LMCache</small></h3>' + svg(svgYes, "LMCache saves the KV cache to CPU or SSD and loads it back") +
-      '<p class="lr-pt">LMCache <b>saves</b> the KV cache to CPU / SSD and <b>loads it back</b> when the prompt repeats.<small class="zhs">LMCache 把 KV 快取存到 CPU / SSD，提示重複時直接讀回來</small></p></div></div>';
+      '<div class="lr-side lr-no"><h3>Without<small class="zhs">未導入 LMCache</small></h3>' + svg(svgNo, "Without LMCache the KV cache stays in GPU memory and is lost") +
+      '<p class="lr-pt">The KV cache lives only in <b>GPU memory</b>; when the same prompt comes again it is <b>computed again</b>.<small class="zhs">KV 快取僅存於 GPU 記憶體；相同提示再次請求時須重新計算</small></p></div>' +
+      '<div class="lr-side lr-yes"><h3>With<small class="zhs">導入 LMCache</small></h3>' + svg(svgYes, "LMCache saves the KV cache to CPU or SSD and loads it back") +
+      '<p class="lr-pt">LMCache <b>saves</b> the KV cache to CPU / SSD and <b>loads it back</b> when the prompt repeats.<small class="zhs">LMCache 將 KV 快取儲存至 CPU／SSD，重複提示時直接讀回</small></p></div></div>';
   })();
   var tabs = [["1", $("lrTab1"), $("lmPh1")], ["2", $("lrTab2"), $("lmPh2")], ["3", $("lrTab3"), $("lmPh3")]];
   function show(k) {

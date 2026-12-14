@@ -21,11 +21,11 @@
  "arch": {
   "without_cap": [
    "Cards take turns, so the same long text is <b>read twice</b>.",
-   "兩張卡輪流接，同一段長文件被讀兩次"
+   "兩張 GPU 輪流處理，同一長文件須讀取兩次"
   ],
   "with_cap": [
    "The request goes to the card that <b>already holds the text</b>.",
-   "請求送到記憶體裡已經有這段文字的卡"
+   "請求分派至快取已含該段文字之 GPU"
   ]
  },
  "statuses": {
@@ -245,11 +245,11 @@
       ],
       [
        "2 cards, take turns",
-       "兩張卡輪流"
+       "雙卡輪流分派"
       ],
       [
        "2 cards, cache-aware",
-       "兩張卡看快取"
+       "雙卡快取感知分派"
       ],
       [
        "SGLang, 1 card",
@@ -350,7 +350,7 @@
   "12/05 兩張 PRO6000；vLLM、Gemma 4 26B BF16、48 個請求、3 輪",
   "不可和 llama.cpp Q4_K_M 基準比"
  ],
- "concl": {"items": [["Use when", "採用", "Many users resend the same long text", "多人重送同一份長前文", [["Engine: vLLM, 2 cards", "引擎：vLLM、2 張卡"], ["llama.cpp Q4 (today): not needed", "現行 llama.cpp Q4：不需要"]]], ["Trend", "趨勢", "The longer the text, the bigger the gain", "前文越長，效益越大", [["First word, mean of 1–64 users: 3K −15%, 16K −18%, 32K −19%", "首字（1～64 人平均）：3K −15%、16K −18%、32K −19%"], ["Total output: +3% / +22% / +28%", "總輸出：+3%／+22%／+28%"], ["Big figures: Gemma 4 26B, vLLM, 2× RTX PRO 6000, 3 runs, 12/14", "大字數據：Gemma 4 26B、vLLM、2 張 RTX PRO 6000、3 次、12/14"], ["Single cell, 1 user 32K: first word −51%, output +55%", "單格 1 人 32K：首字 −51%、總輸出 +55%"]]], ["Setting", "設定", "Keep the default; no weight tuning", "用預設，不必調權重", [["Cache weight 2.0 and load weight 0.2: no consistent gain", "快取加權 2.0、負載權重 0.2：無一致差異"], ["Load weight 0.2 at 16K: 64 users −11%, 4 users +22% first word", "負載權重 0.2（16K 首字）：64 人 −11%、4 人 +22%"]]], ["Limits", "限制", "BF16 only; one machine tested", "僅 BF16，只測單機", [["Not comparable with llama.cpp Q4", "不能和 llama.cpp Q4 比"], ["Second card doubles the hardware", "加第二張卡硬體成本加倍"], ["Cache report is off by default; turn it on", "快取回報預設關閉，需開啟"], ["SGLang first word 599 ms at 16 requests (vLLM 436 ms)", "SGLang 16 個請求首字 599 ms（vLLM 436 ms）"], ["Not tested: more machines; Inkling 2 Mini (vLLM 0.29.0)", "未測：多台機器；Inkling 2 Mini（vLLM 0.29.0 不支援）"]]]]},
+ "concl": {"items": [["Use when", "採用", "Many users resend the same long text", "多人重送同一份長前文", [["Engine: vLLM, 2 cards", "引擎：vLLM、2 張卡"], ["llama.cpp Q4 (today): not needed", "現行 llama.cpp Q4：不需要"]]], ["Trend", "趨勢", "The longer the text, the bigger the gain", "前文越長，效益越大", [["First word, mean of 1–64 users: 3K −15%, 16K −18%, 32K −19%", "首字（1～64 人平均）：3K −15%、16K −18%、32K −19%"], ["Total output: +3% / +22% / +28%", "總輸出：+3%／+22%／+28%"], ["Big figures: Gemma 4 26B, vLLM, 2× RTX PRO 6000, 3 runs, 12/14", "大字數據：Gemma 4 26B、vLLM、2 張 RTX PRO 6000、3 次、12/14"], ["Single cell, 1 user 32K: first word −51%, output +55%", "單格 1 人 32K：首字 −51%、總輸出 +55%"]]], ["Setting", "設定", "Keep the default; no weight tuning", "用預設，不必調權重", [["Cache weight 2.0 and load weight 0.2: no consistent gain", "快取加權 2.0、負載權重 0.2：無一致差異"], ["Load weight 0.2 at 16K: 64 users −11%, 4 users +22% first word", "負載權重 0.2（16K 首字）：64 人 −11%、4 人 +22%"]]], ["Limits", "限制", "BF16 only; one machine tested", "僅 BF16、單機測試", [["Not comparable with llama.cpp Q4", "不能和 llama.cpp Q4 比"], ["Second card doubles the hardware", "加第二張卡硬體成本加倍"], ["Cache report is off by default; turn it on", "快取回報預設關閉，需開啟"], ["SGLang first word 599 ms at 16 requests (vLLM 436 ms)", "SGLang 16 個請求首字 599 ms（vLLM 436 ms）"], ["Not tested: more machines; Inkling 2 Mini (vLLM 0.29.0)", "未測：多台機器；Inkling 2 Mini（vLLM 0.29.0 不支援）"]]]]},
   "verdict": {
   "a": [
    "Two cards: send to the card that already read the text, vs take turns",
