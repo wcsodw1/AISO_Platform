@@ -33,8 +33,8 @@
       const one = (g, np, n) => A.rows.find(r => r.group === g && r.np === np && r.input === n);
       const v = r => r && r.status === "ok" ? `${Math.round(r.agg_tok_s)} · <b style="color:${r.ttft_p95_s <= 3 ? "#6fdc9a" : "#e0a283"}">${r.ttft_p95_s.toFixed(1)}</b>` : (r ? r.status : "—");
       const c = (np, n) => `${v(one("off", np, n))} → <b>${v(one("on", np, n))}</b>`;
-      return `<h3 style="margin-top:26px">${bi("Speed-up settings: no more people", "加速組合：沒有多服務任何人")}</h3>
-        <p style="font-size:18px">Still fewer than 5 people, with or without. Total output moved between −14% and +8%.<small class="zhs">有無加速皆少於 5 人；總輸出變化 −14%～+8%。</small></p>
+      return `<h3 style="margin-top:26px">${bi("Speed-up settings: not yet conclusive", "加速組合：設定待確認，尚無結論")}</h3>
+        <p style="font-size:18px;color:#e0a283">This run used the Q4_K_M model, not the QAT model of the speed-up report, and its draft model log was not kept. A rerun is queued.<small class="zhs">本次主模型為 Q4_K_M，非加速組合報告的 QAT 檔；草稿模型是否作用的紀錄未保存。已排重跑。</small></p>
         ${table([bi("People", "人數"), "4K", "8K", "16K"], [5, 10, 20, 30].map(np => [np].concat([4096, 8192, 16384].map(n => c(np, n)))))}
         <p style="font-size:16px;color:#cfc8b8">Without → with. Each: total output tok/s · first word s. llama.cpp, Gemma 4 26B Q4_K_M, bigger input chunks plus a draft model.<small class="zhs">不加 → 加。每格：總輸出 · 首字秒。llama.cpp、Gemma 4 26B Q4_K_M；加大輸入批次並使用草稿模型。</small></p>`;
     };
