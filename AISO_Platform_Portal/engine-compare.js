@@ -34,11 +34,11 @@
     const head = `<div class="eg-r eg-h"><div>${bi("Engine", "引擎")}</div><div>${bi("Total tok/s", "總輸出")}</div><div>${bi("Decode tok/s", "單一請求")}</div><div>${bi("First word s", "首字（秒）")}</div><div>${bi("Correct /100", "答對")}</div><div>${bi("Verdict", "結論")}</div></div>`;
     host.innerHTML = `<section class="report-section st-std" aria-label="Inference engines side by side">
       <header><h2>Inference engines<span class="zh">推論引擎比較</span></h2></header>
-      <p style="color:#f3efe5;font-size:28px;margin:8px 0">${bi("Basalt is fastest; the engines scored so far answer no worse than llama.cpp", "Basalt 最快；已評分之引擎，答對題數皆未低於 llama.cpp")}</p>
+      <p style="color:#f3efe5;font-size:28px;margin:8px 0">${bi("Basalt is fastest; answer quality of the scored engines is on a par with llama.cpp", "Basalt 最快；已評分之引擎，回答能力與 llama.cpp 相當")}</p>
       <div class="eg-sw">${sw(bi("People", "人數"), [[1, "1"], [5, "5"]], np, "np")}${sw(bi("Input", "輸入"), [["4K", "4K"], ["8K", "8K"], ["16K", "16K"]], inp, "in")}</div>
       ${["inkling", "gemma26"].map(m => `<h3 class="eg-m">${MODEL[m]}</h3>${head}${D.rows.filter(r => r.model === m).map(r => line(r, D.rows)).join("")}`).join("")}
       <p style="font-size:16px;color:#bdb7a9">${bi("Each figure reads llama.cpp → engine on the same card; + is better. PRO6000, one card, 1024 output tokens, median of 3 runs, 12/14.", "數字為同一張卡的 llama.cpp → 引擎；+ 代表較佳。PRO6000 單卡、輸出 1024 字、3 次中位數，12/14。")}</p>
-      <p style="font-size:16px;color:#e0a283">${bi("Inkling under llama.cpp left 17 of 100 answers blank at the length limit; most of its score gap comes from those. TensorFold could not load either model.", "Inkling 於 llama.cpp 有 17／100 題因長度上限空白，分數差距主要由此而來。TensorFold 無法載入這兩個模型。")} <a href="data/AISO_PRO6000_engines_20261214.json" download style="color:#d4bb6a">Download .JSON</a></p>
+      <p style="font-size:16px;color:#e0a283">${bi("Inkling score gap: llama.cpp ran out of length on 17 questions. On the other 83 all four are level (llama.cpp 80, Maya 79, Magnitude 79, Basalt 78). TensorFold could not load either model.", "Inkling 分數差距來自 llama.cpp 有 17 題超出長度上限未寫完；其餘 83 題四者相當（llama.cpp 80、Maya 79、Magnitude 79、Basalt 78），能力無實質差異。TensorFold 無法載入這兩個模型。")} <a href="data/AISO_PRO6000_engines_20261214.json" download style="color:#d4bb6a">Download .JSON</a></p>
     </section>`;
   }
   host.addEventListener("click", e => { const b = e.target.closest("[data-np],[data-in]"); if (!b) return; if (b.dataset.np) np = +b.dataset.np; else inp = b.dataset.in; render(); });
