@@ -345,6 +345,92 @@
     }
    },
    "card": "GPU 2"
+  },
+  {
+   "model": "gemma26",
+   "engine": "vllm",
+   "card": "GPU 2",
+   "cells": {
+    "1x4K": {
+     "total": 125.1,
+     "decode": 127.7,
+     "ttft": 0.2,
+     "runs": 3
+    },
+    "1x8K": {
+     "total": 115.2,
+     "decode": 120.1,
+     "ttft": 0.38,
+     "runs": 3
+    },
+    "1x16K": {
+     "total": 102.1,
+     "decode": 112.3,
+     "ttft": 0.89,
+     "runs": 3
+    },
+    "5x4K": {
+     "total": 320.9,
+     "decode": 66.2,
+     "ttft": 0.55,
+     "runs": 3
+    },
+    "5x8K": {
+     "total": 295.0,
+     "decode": 62.6,
+     "ttft": 1.06,
+     "runs": 3
+    },
+    "5x16K": {
+     "total": 250.3,
+     "decode": 56.8,
+     "ttft": 2.5,
+     "runs": 3
+    }
+   }
+  },
+  {
+   "model": "gemma26",
+   "engine": "sglang",
+   "card": "GPU 2",
+   "cells": {
+    "1x4K": {
+     "total": 117.0,
+     "decode": 120.6,
+     "ttft": 0.22,
+     "runs": 3
+    },
+    "1x8K": {
+     "total": 110.7,
+     "decode": 115.7,
+     "ttft": 0.45,
+     "runs": 3
+    },
+    "1x16K": {
+     "total": 95.3,
+     "decode": 106.2,
+     "ttft": 1.07,
+     "runs": 3
+    },
+    "5x4K": {
+     "total": 311.3,
+     "decode": 64.9,
+     "ttft": 0.64,
+     "runs": 3
+    },
+    "5x8K": {
+     "total": 281.8,
+     "decode": 60.6,
+     "ttft": 1.31,
+     "runs": 3
+    },
+    "5x16K": {
+     "total": 233.5,
+     "decode": 54.3,
+     "ttft": 3.07,
+     "runs": 3
+    }
+   }
   }
  ],
  "baseline_gpu2": {
@@ -436,7 +522,9 @@
    "llama": 90,
    "magnitude": 91,
    "basalt": 93,
-   "kyojin": 46
+   "kyojin": 46,
+   "vllm": 93,
+   "sglang": 92
   }
  }
 }
