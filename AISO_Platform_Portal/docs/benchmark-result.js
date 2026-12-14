@@ -11,7 +11,7 @@
   const all = V.flatMap(v => v.models.map(m => ({ ...m, vendor: v.name })));
   const first = (all.find(m => m.id === (location.hash || "").slice(1)) || all.find(m => m.result) || all[0]).id;
   let TS = {};
-  let cur = first, mode = location.hash === "#tier" ? "t" : location.hash === "#models" ? "k" : /^#gufo(Smoke)?$/.test(location.hash) ? "g" : /^#dynamo$/.test(location.hash) ? "d" : /^#eagle4$/.test(location.hash) ? "e" : /^#aidaptiv$/.test(location.hash) ? "a" : /^#inkling-opt$/.test(location.hash) ? "i" : /^#maya-inkling$/.test(location.hash) ? "y" : /^#magnitude$/.test(location.hash) ? "z" : /^#glimmer$/.test(location.hash) ? "q" : /^#kyojin$/.test(location.hash) ? "j" : /^#basalt$/.test(location.hash) ? "s" : /^#engines$/.test(location.hash) ? "n" : location.hash === "#optimize" ? "l" : "m";
+  let cur = first, mode = location.hash === "#tier" ? "t" : location.hash === "#models" ? "k" : /^#gufo(Smoke)?$/.test(location.hash) ? "g" : /^#dynamo$/.test(location.hash) ? "d" : /^#eagle4$/.test(location.hash) ? "e" : /^#aidaptiv$/.test(location.hash) ? "a" : /^#inkling-opt$/.test(location.hash) ? "i" : /^#maya-inkling$/.test(location.hash) ? "y" : /^#magnitude$/.test(location.hash) ? "z" : /^#glimmer$/.test(location.hash) ? "q" : /^#kyojin$/.test(location.hash) ? "j" : /^#basalt$/.test(location.hash) ? "s" : /^#engines$/.test(location.hash) ? "n" : /^#gateway2$/.test(location.hash) ? "w" : location.hash === "#optimize" ? "l" : "m";
   const img = (m, cls) => PHOTO[m.id] ? `<img class="${cls}" src="${A}${PHOTO[m.id]}" alt="${esc(m.n)}" loading="lazy">` : `<span class="${cls} br-noimg" aria-hidden="true"></span>`;
   const STW = { wait: ["Waiting", "待測"], run: ["Running", "測試中"], done: ["Done", "完成"] };
   function status(id, full) {
@@ -87,7 +87,7 @@
     /* David 2026-12-08: same category together, one row per category, categories as in the research sheet (歸屬). */
     const OPTM = Object.fromEntries(OPT.map(o => [o[0], o])), btn = k => { const [, en, zh] = OPTM[k]; return `<button type="button" role="tab" class="br-mode br-or${k === mode ? " on" : ""}" aria-selected="${k === mode}" data-mode="${k}"><span class="br-on">${en}<small>${zh}</small>${DIFF[k] ? `<em class="br-df">${bi("Different conditions", "條件不同")}</em>` : ""}</span><span class="br-ov">${bi("Open", "開啟")} →</span></button>`; };
     const subs = grp !== "o" ? "" : mode === "l" ? '<div class="br-list"></div>' : `<a class="br-back" href="#optimize">← ${bi("Back to the list", "回清單")}</a>`;
-    document.getElementById("brRoot").innerHTML = top + subs + (mode === "l" || mode === "k" || mode === "g" || mode === "d" || mode === "e" || mode === "i" || mode === "y" || mode === "z" || mode === "q" || mode === "j" || mode === "s" || mode === "n" ? "" : mode === "a" ? aidaptiv() : mode === "t" ? levels() : standard());
+    document.getElementById("brRoot").innerHTML = top + subs + (mode === "l" || mode === "k" || mode === "g" || mode === "d" || mode === "e" || mode === "i" || mode === "y" || mode === "z" || mode === "q" || mode === "j" || mode === "s" || mode === "n" || mode === "w" ? "" : mode === "a" ? aidaptiv() : mode === "t" ? levels() : standard());
     if (mode === "l" && window.aisoList) window.aisoList(document.querySelector("#brRoot .br-list"));
     document.getElementById("brModels").hidden = mode !== "k";
     document.getElementById("brGufo").hidden = mode !== "g";
@@ -100,13 +100,14 @@
     document.getElementById("brKyo").hidden = mode !== "j";
     document.getElementById("brBas").hidden = mode !== "s";
     document.getElementById("brEng").hidden = mode !== "n";
+    document.getElementById("brGw").hidden = mode !== "w";
   }
   document.getElementById("brRoot").addEventListener("click", e => { const ch = e.target.closest(".br-ch"); if (ch) { const k = ch.dataset.cat; if (OPENC.has(k)) OPENC.delete(k); else OPENC.add(k); render(); return; } const gb = e.target.closest(".br-grp"); if (gb) { mode = gb.dataset.grp === "s" ? "m" : "l"; history.replaceState(null, "", mode === "m" ? "#" + cur : mode === "l" ? "#optimize" : mode === "t" ? "#tier" : mode === "k" ? "#models" : mode === "g" ? "#gufo" : mode === "e" ? "#eagle4" : mode === "d" ? "#dynamo" : "#aidaptiv"); render(); return; } const t = e.target.closest(".br-mode"); if (t) { mode = t.dataset.mode; lastOpt = mode; history.replaceState(null, "", mode === "a" ? "#aidaptiv" : mode === "t" ? "#tier" : mode === "k" ? "#models" : mode === "g" ? "#gufo" : mode === "e" ? "#eagle4" : mode === "d" ? "#dynamo" : "#" + cur); render(); return; } const b = e.target.closest(".br-m"); if (b) { cur = b.dataset.id; history.replaceState(null, "", "#" + cur); render(); } });
   window.addEventListener("message", e => { if (e.data && e.data.aisoEmbedH) { const f = document.querySelector(".br-ef"); if (f) f.style.height = Math.min(4000, e.data.aisoEmbedH + 8) + "px"; } });
   render();
   addEventListener("hashchange", () => location.reload());   /* a row in the list links to a result on this same page */
   /* a link to one result (#eagle4, #dynamo, #gufo) lands on that result, not on the overview list above it */
-  const deep = { e: "brEagle", d: "brDynamo", g: "brGufo", i: "brInk", y: "brMaya", z: "brMag", q: "brGlim", j: "brKyo", s: "brBas", n: "brEng" }[mode];
+  const deep = { e: "brEagle", d: "brDynamo", g: "brGufo", i: "brInk", y: "brMaya", z: "brMag", q: "brGlim", j: "brKyo", s: "brBas", n: "brEng", w: "brGw" }[mode];
   if (deep) setTimeout(() => { const el = document.getElementById(deep); if (el) el.scrollIntoView(); }, 700);
   fetch("data/rd-list.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.items) { REPL = REPS.map(h => j.items.find(i => i.href === h)).filter(Boolean); render(); } }).catch(() => {});
   fetch("data/test-status.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.machines) { TS = j.machines; render(); } }).catch(() => {});
