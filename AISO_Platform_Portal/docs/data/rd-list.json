@@ -390,9 +390,9 @@
     }
    ],
    "now": {
-    "kind": "run",
-    "zh": "單卡實際情境全部完成（Gemma 4、Qwen3.6、Inkling 2 Mini）；結論已寫；修正版重跑中，兩卡未測",
-    "en": "Single-card real-use scenarios all done (Gemma 4, Qwen3.6, Inkling 2 Mini); conclusion written; rerun with the fix running, two cards not tested",
+    "kind": "idle",
+    "zh": "單卡實際情境全部完成（三模型）；記憶體殘留問題已修正，12/14 重跑 150/150 成功；兩卡未測",
+    "en": "Single-card scenarios all done (three models); leftover-memory fix retested 12/14, 150/150 OK; two cards not tested",
     "as_of": "2026-12-14"
    },
    "stages": [
