@@ -5,7 +5,7 @@
   var Q = "stress-test-pro6000-q4km.html?data=1#", B = "benchmark-result.html#";
   /* [key in research-examples.json, name en, name zh, has report, measured data page] */
   var CATS = [
-    ["Inference engines", "推論引擎", [["sglang", "SGLang", "", 1, Q + "ot-engines-sglang"], ["maya", "Project Maya", "", 1, B + "maya-inkling"], ["tensorfold", "TensorFold", "", 1, Q + "ot-engines-tensorfold"], ["gufo", "gufo", "", 1, B + "gufo"], ["kyojin", "Kyojin", "", 1, B + "kyojin"], ["basalt", "Basalt", "", 1, ""], ["magnitude", "Magnitude", "", 1, B + "magnitude"]]],
+    ["Inference engines", "推論引擎", [["sglang", "SGLang", "", 1, Q + "ot-engines-sglang"], ["maya", "Project Maya", "", 1, B + "maya-inkling"], ["tensorfold", "TensorFold", "", 1, Q + "ot-engines-tensorfold"], ["gufo", "gufo", "", 1, B + "gufo"], ["kyojin", "Kyojin", "", 1, B + "kyojin"], ["basalt", "Basalt", "", 1, B + "basalt"], ["magnitude", "Magnitude", "", 1, B + "magnitude"]]],
     ["Speed-up techniques", "加速技術", [["optimize", "Acceleration combo", "加速組合", 1, "stress-test-pro6000-q4km.html#ot"], ["eagle4", "EAGLE-4", "", 1, B + "eagle4"], ["lmcache", "LMCache", "", 1, Q + "ot-engines-lmcache"], ["rocm", "AMD ROCm", "", 1, ""], ["", "Speed-up set · Inkling", "加速組合・Inkling", 0, B + "inkling-opt"], ["", "aiDAPTIV", "", 0, B + "aidaptiv"]]],
     ["Deployment", "部署", [["dynamo", "NVIDIA Dynamo", "", 1, B + "dynamo"], ["litellm", "LiteLLM", "", 1, ""], ["rayserve", "Ray Serve", "", 1, ""]]],
     ["Memory & MoE", "記憶體與 MoE", [["colibri", "Colibri", "", 1, ""]]],
@@ -22,7 +22,7 @@
   var box;
   function row(E, it) {
     var k = it[0], x = E[k], c = x && (x.chips || [])[0];
-    var gain = c ? '<span class="al-n' + (c.good ? "" : " bad") + '">' + c.v + "</span>" + bi(c.en, c.zh) : x && x.list_gain ? '<span class="al-w">' + bi(x.list_gain[0], x.list_gain[1]) + "</span>" : x ? bi("Testing", "測試中") : "—";
+    var gain = x && x.list_gain ? '<span class="al-w">' + bi(x.list_gain[0], x.list_gain[1]) + "</span>" : c ? '<span class="al-n' + (c.good ? "" : " bad") + '">' + c.v + "</span>" + bi(c.en, c.zh) : x ? bi("Testing", "測試中") : "—";
     var con = x ? (x.list_con ? bi(x.list_con[0], x.list_con[1]) : bi(x.points[0][2], x.points[0][3])) : bi("Measured data only", "僅實測數據");
     var pick = function (href, en, zh, none, nz) { return href ? '<a href="' + href + '">' + bi(en + " →", zh + " →") + "</a>" : "<span>" + bi(none, nz) + "</span>"; };
     return '<button type="button" class="al-r" aria-expanded="false"><b>' + (it[2] ? bi(it[1], it[2]) : it[1]) + "</b><span>" + gain + "</span><span>" + con + '</span><i aria-hidden="true">▾</i></button><div class="al-pick">' +
