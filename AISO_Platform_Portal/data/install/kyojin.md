@@ -6,7 +6,7 @@
 - 模型：turboderp/gemma-4-26B-A4B-it-exl3，分支 4.10bpw（12 個檔、16.98 GB，Apache 2.0）
 
 ## 安裝步驟
-只做了模型下載（12/11，David 同意）：
+只做了模型下載（12/11）：
 ```bash
 hf download turboderp/gemma-4-26B-A4B-it-exl3 --revision 4.10bpw --local-dir <模型資料夾>/gemma-4-26B-A4B-it-exl3-4.10bpw
 ```
