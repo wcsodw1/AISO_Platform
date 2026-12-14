@@ -6,7 +6,7 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const min = t => { const [h, m] = String(t).split(":").map(Number); return h * 60 + m; };
   const ST = { done: ["Done", "完成"], run: ["Running", "跑中"], wait: ["Queued", "排隊"], fail: ["Failed", "未通過"] };
-  const ARM = { llama: "llama.cpp", standard: "Standard", best: "Best setting" };
+  const ARM = { llama: "llama.cpp", standard: "Standard", best: "Best setting", batch4096: "Batch 4096" };
   const armName = a => a.split(":").map(p => ARM[p] || ({ inkling: "Inkling 2 Mini", gemma26: "Gemma 4 26B", glimmer: "Muse Glimmer 30B" }[p] || p)).join(" · ");
   const RESULT = { dynamo: "benchmark-result.html#dynamo" };
   const kIn = n => (n >= 1024 ? Math.round(n / 1024) + "K" : n);
@@ -52,6 +52,44 @@
     if (it.status === "run") { outer: for (const a of arms) for (const [n, i] of cols) if (!cells.find(x => x.arm === a && x.np === n && x.input === i)) { const ci = arms.indexOf(a) + 2, ri = cols.findIndex(c => c[0] === n && c[1] === i) + 1; table = table.replace(new RegExp(`((?:<tr>.*?</tr>){${ri}})`, "s"), m => m); it._now = [ri, ci]; break outer; } }
     return `<div class="lt-card"><h3>${bi(esc(it.name_en), esc(it.name_zh))}</h3><p>${bi(`GPU ${g.gpu} · started ${it.start || "—"} · ${done} / ${all} cells done · tok/s, first word in s · median of 3 runs`, `開始 ${it.start || "—"}・完成 ${done}／${all} 格・tok/s 與首字秒數・3 次中位數`)}</p><div class="lt-grid" data-now="${it._now ? it._now.join(",") : ""}">${table}</div>${delta}</div>`;
   }
+  /* David 2026-12-14: charts, one tab per test, one set per model; the table stays one tap away. */
+  let tab = null, view = "chart", people = null, last = null;
+  const COL = ["#5b9bd5", "#6fdc9a", "#e0a040", "#c08bd8"];
+  const MET = { tok_s: { short: "Total output", zh: "總輸出", unit: "tok/s", higher: true, d: 0 }, ttft_s: { short: "Wait for first word", zh: "首字等待", unit: "s", higher: false, d: 2 } };
+  const model = a => (a.includes(":") ? a.split(":")[0] : "");
+  function charts(it) {
+    const cells = it.cells || [], arms = it.arms || [...new Set(cells.map(c => c.arm))];
+    if (!cells.length || !window.BV) return `<p class="lt-empty">${bi("No finished cell yet", "還沒有跑完的格子")}</p>`;
+    const width = Math.max(320, Math.min(1100, ($("ltRun").clientWidth || 800) - 40));
+    const nps = [...new Set(cells.map(c => c.np))].sort((a, b) => a - b);
+    if (!nps.includes(people)) people = nps[0];
+    const picks = `<div class="lt-tabs">${nps.map(n => `<button type="button" class="lt-tab${n === people ? " on" : ""}" aria-pressed="${n === people}" data-np="${n}">${bi(n === 1 ? "1 person" : n + " people", n + " 人")}</button>`).join("")}</div>`;
+    return picks + [...new Set(arms.map(model))].map(m => {
+      const mine = arms.filter(a => model(a) === m), c2 = cells.filter(c => mine.includes(c.arm) && c.np === people);
+      if (!c2.length) return "";
+      const ins = [...new Set(c2.map(c => c.input))].sort((a, b) => a - b);
+      const label = a => armName(m ? a.slice(m.length + 1) : a);
+      const html = window.BV.blocks(Object.entries(MET).map(([k, def]) => ({ k, def, width, context: "input length 輸入長度", rowHead: "Input",
+        groups: ins.map(i => ({ label: kIn(i), sub: "", i })), series: mine.map((a, j) => ({ key: a, label: label(a), sum: label(a), color: COL[j % COL.length] })),
+        get: (key, g) => c2.find(c => c.arm === key && c.input === g.i) || null, baseline: null, message: "", noWarn: true, noSummary: true })));
+      return (m ? `<h4>${esc(armName(m))}</h4>` : "") + `<div class="ll-charts">${html}</div>`;
+    }).join("");
+  }
+  function show(D) {
+    const list = D.gpus.flatMap(g => g.items.filter(i => i.key !== "dynamo" && (i.status === "run" || (i.cells || []).length)).map(i => ({ g, it: i })));
+    list.forEach(({ it }) => { const has = (it.cells || []).some(c => c.arm === "batch4096"); if (has && it.arms) it.arms = it.arms.map(a => (a === "best" ? "batch4096" : a)); });
+    if (!list.length) { $("ltRun").innerHTML = ""; return; }
+    if (!list.some(x => x.it.key === tab)) tab = (list.find(x => x.it.status === "run" && (x.it.cells || []).length) || list[0]).it.key;
+    const cur = list.find(x => x.it.key === tab);
+    const btn = (attr, val, on, en, zh) => `<button type="button" class="lt-tab${on ? " on" : ""}" aria-pressed="${on}" ${attr}="${val}">${en === zh ? esc(en) : bi(esc(en), esc(zh))}</button>`;
+    $("ltRun").innerHTML = `<div class="lt-tabs">${list.map(({ g, it }) => btn("data-tab", it.key, it.key === tab, `GPU ${g.gpu} · ${it.name_en}`, it.name_zh === it.name_en ? `GPU ${g.gpu} · ${it.name_en}` : it.name_zh)).join("")}</div>
+      <div class="lt-tabs lt-view">${btn("data-view", "chart", view === "chart", "Charts", "圖")}${btn("data-view", "table", view === "table", "Table", "表")}</div><div id="ltBody"></div>`;
+    const box = document.createElement("div"); box.innerHTML = card(cur.g, cur.it);
+    if (view === "chart") { box.querySelector(".lt-grid").outerHTML = charts(cur.it); }
+    $("ltBody").innerHTML = box.innerHTML;
+    document.querySelectorAll(".lt-grid[data-now]").forEach(el => { const [r, c] = (el.dataset.now || "").split(",").map(Number); const td = r && el.querySelector(`tbody tr:nth-child(${r}) td:nth-child(${c})`); if (td) { td.classList.add("now"); td.textContent = "running"; } });
+  }
+  document.addEventListener("click", e => { const t = e.target.closest("[data-tab],[data-view],[data-np]"); if (!t || !last) return; if (t.dataset.tab) tab = t.dataset.tab; else if (t.dataset.np) people = Number(t.dataset.np); else view = t.dataset.view; show(last); });
   function draw(D) {
     const items = D.gpus.flatMap(g => g.items.filter(i => i.key !== "dynamo" || g.gpu === D.gpus[0].gpu));
     const run = D.gpus.filter(g => g.items.some(i => i.status === "run")).length, done = items.filter(i => i.status === "done").length;
@@ -61,8 +99,7 @@
     const starts = D.gpus.flatMap(g => g.items.map(i => min(i.start || i.plan[0]))), ends = D.gpus.flatMap(g => g.items.map(i => min(i.end || i.plan[1])));
     const t0 = Math.floor(Math.min(...starts) / 60) * 60, t1 = Math.ceil(Math.max(...ends) / 60) * 60;
     $("ltLanes").innerHTML = D.gpus.map(g => lane(g, t0, t1, D.updated)).join("");
-    $("ltRun").innerHTML = D.gpus.flatMap(g => g.items.filter(i => i.status === "run" && (i.cells || i.arms)).map(i => card(g, i))).join("");
-    document.querySelectorAll(".lt-grid[data-now]").forEach(el => { const [r, c] = (el.dataset.now || "").split(",").map(Number); const td = r && el.querySelector(`tbody tr:nth-child(${r}) td:nth-child(${c})`); if (td) { td.classList.add("now"); td.textContent = "running"; } });
+    last = D; show(D);
   }
   const load = () => fetch("data/live-tests.json?t=" + Date.now(), { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(D => { if (D) draw(D); }).catch(() => {});
   load(); setInterval(load, 60000);
