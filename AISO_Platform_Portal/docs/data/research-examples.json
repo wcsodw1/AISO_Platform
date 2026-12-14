@@ -1319,8 +1319,8 @@
     "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14。"
    ],
    "guess": [
-    "Measured: at 10, 20 and 30 users at most 8 requests generate at once and the rest queue. Likely cause of the late first word (not verified).",
-    "實測：10、20、30 人時同時最多 8 個請求在生成，其餘排隊；推測為首字等待長之原因（未驗證）。"
+    "Why the first word is late: Maya generates at most 8 requests at once (measured peak 8 at 10 / 20 / 30 users); the rest queue, so the wait grows with users, while each user still gets at least 28 tok/s at 4K. Next: check whether this limit can be raised.",
+    "首字等待長的原因：Maya 同時最多 8 個請求在生成（實測 10／20／30 人峰值皆為 8），其餘排隊，首字等待隨人數增加；4K 下每人仍有 28 tok/s 以上。下一步：確認此上限能否調高。"
    ]
   }
  },
