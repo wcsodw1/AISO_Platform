@@ -1020,6 +1020,33 @@
      "ubatch": 512,
      "load_s": 6.9,
      "note": "Unfinished: over 2 h, 2/3 runs 未測完：超過 2 小時，完成 2/3 輪"
+    },
+    {
+     "model": "inkling",
+     "np": 100,
+     "output": 1024,
+     "repeats": 3,
+     "input": 4096,
+     "status": "PASS",
+     "ttft_s": 1032.6336,
+     "tpot_ms": 1621.855,
+     "aggregate_tps": 37.299,
+     "normalized_tps": 0.373,
+     "cell_total_s": 7571.0,
+     "runs_done": 3,
+     "ctx_total": 518400,
+     "batch": 1024,
+     "load_s": 7.6
+    },
+    {
+     "model": "inkling",
+     "np": 100,
+     "output": 1024,
+     "repeats": 3,
+     "input": 8192,
+     "status": "UNFINISHED",
+     "runs_done": 0,
+     "note": "Unfinished: stopped to free the GPUs, 0/3 runs 未測完：讓出 GPU 停測，完成 0/3 輪"
     }
    ]
   }
