@@ -210,7 +210,6 @@ main.lr .v2-hero .v2-sub{margin-top:10px}
 @media(max-width:760px){.lr .lr-plan{grid-template-columns:1fr}}
 
 /* ===== earth tones (David): warm dark brown ground, sand / ochre / sage / terracotta ===== */
-body:has(main.lr){background:#1b1611}
 main.lr{--ivory:#f3ead9;--muted:#ab9f8b;--line:#3d3328;--gold:#d6b26b;--s1:#d6b26b;--s2:#9db88c;--s3:#c19a6b}
 .lr .lr-box{background:linear-gradient(180deg,rgba(214,178,107,.07),rgba(22,16,10,.45));border-color:#4a3d2e}
 .lr .lr-gold{background:linear-gradient(180deg,rgba(214,178,107,.09),rgba(22,16,10,.45));border-color:#6b5638}
