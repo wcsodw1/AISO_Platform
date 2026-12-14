@@ -4,9 +4,9 @@
   const host = document.getElementById("brEng"); if (!host) return;
   const bi = (en, zh) => `${en}<small class="zhs">${zh}</small>`;
   const MODEL = { inkling: "Inkling 2 Mini", gemma26: "Gemma 4 26B" };
-  const ENG = { llama: ["llama.cpp", "Q4_K_M"], maya: ["Project Maya", "Q4_K_M"], magnitude: ["Magnitude", "NVFP4"], basalt: ["Basalt", "NVFP4 + KV fp8"], kyojin: ["Kyojin", "EXL3 4.10 bpw"], vllm: ["vLLM 0.29.0", "BF16, 52 GB"], sglang: ["SGLang", "BF16, 52 GB"] };
-  const DIFF = { magnitude: 1, basalt: 1, kyojin: 1, vllm: 1, sglang: 1 };
-  const SAY = { llama: ["Baseline", "基準"], maya: ["Adopt", "導入"], magnitude: ["Adopt with conditions", "有條件導入"], basalt: ["Adopt with conditions", "有條件導入"], kyojin: ["Do not use: garbled answers", "不可用・答案錯亂"], vllm: ["Candidate for many users", "多人服務候選"], sglang: ["Usable; vLLM is faster", "可行・vLLM 較快"] };
+  const ENG = { llama: ["llama.cpp", "Q4_K_M"], maya: ["Project Maya", "Q4_K_M"], magnitude: ["Magnitude", "NVFP4"], basalt: ["Basalt", "NVFP4 + KV fp8"], kyojin: ["Kyojin", "EXL3 4.10 bpw"], vllm: ["vLLM 0.29.0", "BF16, 52 GB"], sglang: ["SGLang", "BF16, 52 GB"], tensorfold: ["TensorFold 1.3.10", "NVFP4"] };
+  const DIFF = { magnitude: 1, basalt: 1, kyojin: 1, vllm: 1, sglang: 1, tensorfold: 1 };
+  const SAY = { llama: ["Baseline", "基準"], maya: ["Adopt", "導入"], magnitude: ["Adopt with conditions", "有條件導入"], basalt: ["Adopt with conditions", "有條件導入"], kyojin: ["Do not use: garbled answers", "不可用・答案錯亂"], vllm: ["Candidate for many users", "多人服務候選"], sglang: ["Usable; vLLM is faster", "可行・vLLM 較快"], tensorfold: ["Pending score", "待評分"] };
   const CSS = `#brEng .eg-sw{display:flex;flex-wrap:wrap;gap:8px 28px;margin:14px 0}#brEng .eg-sw div{display:flex;gap:8px;align-items:center;font-size:16px;color:#cfc7b4}
 #brEng .eg-sw button{font:inherit;font-size:16px;padding:7px 16px;background:transparent;border:1px solid rgba(216,199,121,.5);color:#f3efe5;cursor:pointer}#brEng .eg-sw button[aria-pressed=true]{background:#d4bb6a;color:#14171c}
 #brEng .eg-r{display:grid;grid-template-columns:1.35fr 1.2fr 1.2fr 1.1fr .8fr 1.15fr;gap:4px 10px;align-items:center;padding:11px 6px;border-bottom:1px solid rgba(243,239,229,.12);font-size:16px;color:#f3efe5;min-width:0}

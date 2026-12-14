@@ -175,6 +175,49 @@
    "card": "GPU 3"
   },
   {
+   "model": "inkling",
+   "engine": "tensorfold",
+   "card": "GPU 3",
+   "cells": {
+    "1x4K": {
+     "total": 61.6,
+     "decode": 64.8,
+     "ttft": 0.81,
+     "runs": 3
+    },
+    "1x8K": {
+     "total": 59.0,
+     "decode": 64.8,
+     "ttft": 1.6,
+     "runs": 3
+    },
+    "1x16K": {
+     "total": 53.9,
+     "decode": 64.8,
+     "ttft": 3.21,
+     "runs": 3
+    },
+    "5x4K": {
+     "total": 164.5,
+     "decode": 36.1,
+     "ttft": 2.76,
+     "runs": 3
+    },
+    "5x8K": {
+     "total": 145.1,
+     "decode": 34.3,
+     "ttft": 5.44,
+     "runs": 3
+    },
+    "5x16K": {
+     "total": 115.1,
+     "decode": 30.7,
+     "ttft": 11.26,
+     "runs": 3
+    }
+   }
+  },
+  {
    "model": "gemma26",
    "engine": "llama",
    "cells": {
