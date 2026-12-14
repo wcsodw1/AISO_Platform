@@ -67,7 +67,7 @@
       <p class="kv-fine">${bi("Bar: the slowest request gets at least 20 tok/s and 95% of requests start answering within 3 s. Head count: fewer than 12.", "標準：最慢的請求每秒 ≥20 token，且 95% 的請求 3 秒內開始回答。可服務人數：少於 12 人。")}</p>
       ${models}
       <p class="kv-fine">${bi("At 12 people nothing waited in the router's line, yet the first word was slow. Likely (not verified): reading very long documents holds up the other requests on the same card. At 24 people, waiting in line adds to it.", "12 人時分流端沒有排隊，首字仍慢。推測（未驗證）：同一張卡讀入超長文件時，其他請求一起等。24 人時再加上排隊。")}</p>
-      <p class="kv-fine">${bi("Card stopped: every failed request (Gemma 7, Qwen 8) was already answering on that card; its answer broke off and was not sent again.", "停一張卡：失敗的請求（Gemma 7 筆、Qwen 8 筆）皆為該卡上已開始回答者，回答中斷且未重送。")}</p>
+      <p class="kv-fine">${bi("Card stopped: every failed request (Gemma 7, Qwen 8) was already answering on that card; its answer broke off and was not sent again. To hide this from users, the router must resend the whole request after a break (not built yet).", "停一張卡：失敗的請求（Gemma 7 筆、Qwen 8 筆）皆為該卡上已開始回答者，回答中斷且未重送。要讓使用者不受影響，分流程式需在斷線後重送整筆請求（尚未實作）。")}</p>
       <p class="kv-fine">${bi("RTX PRO 6000 × 2, llama.cpp b11561, Q4_K_M, 8 slots per card, 12/14. No one-card run of the same situations, so no one-card head count here.", "RTX PRO 6000 兩張、llama.cpp b11561、Q4_K_M、每卡 8 slot，12/14。同情境未跑單卡，本表不換算單卡人數。")}</p>
       <p class="kv-fine"><a href="${URL4}" download style="color:#d4bb6a">Download .JSON</a></p></div>`;
   }
