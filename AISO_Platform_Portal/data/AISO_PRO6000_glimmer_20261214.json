@@ -10,7 +10,7 @@
   "inkling": "Inkling 2 Mini Q4_K_M"
  },
  "vision": "5 of 5 image questions correct",
- "questions": "100 answered, not scored yet: 13 blank, 14 cut off at the 2048-token limit",
+ "questions": "100 answered; 13 blank at first, 9 of them answered on a re-run with a longer limit, 4 still blank and scored 0",
  "cases": [
   {
    "users": 1,
@@ -103,5 +103,16 @@
    }
   }
  ],
- "blank_rerun": "13 blank answers re-asked with an 8192-token limit: 9 answered, 4 still blank (cut off)"
+ "blank_rerun": "13 blank answers re-asked with an 8192-token limit: 9 answered, 4 still blank (cut off)",
+ "score": {
+  "glimmer": 89,
+  "gemma26": 90,
+  "inkling": 80,
+  "glimmer_parts": {
+   "HumanEval+": 45,
+   "MBPP+": 25,
+   "bugfix": 11,
+   "long_text": 8
+  }
+ }
 }
