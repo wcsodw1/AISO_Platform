@@ -1,0 +1,214 @@
+{
+ "machine": "PRO6000, one card",
+ "date": "2026-12-14",
+ "engine": "vLLM 0.29.0, Gemma 4 26B; LiteLLM 1.110.0 (one worker); A3: two llama.cpp b11561 Q4_K_M backends",
+ "overhead": [
+  {
+   "input": "1K",
+   "users": 1,
+   "path": "direct",
+   "ok": 48,
+   "n": 48,
+   "ttft_s": 0.07,
+   "ttft_p95_s": 0.073,
+   "total_s": 1.02,
+   "tok_s": 125.6
+  },
+  {
+   "input": "1K",
+   "users": 1,
+   "path": "litellm",
+   "ok": 48,
+   "n": 48,
+   "ttft_s": 0.089,
+   "ttft_p95_s": 0.099,
+   "total_s": 1.06,
+   "tok_s": 121.5
+  },
+  {
+   "input": "1K",
+   "users": 8,
+   "path": "direct",
+   "ok": 192,
+   "n": 192,
+   "ttft_s": 0.281,
+   "ttft_p95_s": 0.314,
+   "total_s": 2.06,
+   "tok_s": 498.9
+  },
+  {
+   "input": "1K",
+   "users": 8,
+   "path": "litellm",
+   "ok": 192,
+   "n": 192,
+   "ttft_s": 0.227,
+   "ttft_p95_s": 0.39,
+   "total_s": 2.23,
+   "tok_s": 455.4
+  },
+  {
+   "input": "8K",
+   "users": 1,
+   "path": "direct",
+   "ok": 48,
+   "n": 48,
+   "ttft_s": 0.385,
+   "ttft_p95_s": 0.393,
+   "total_s": 1.42,
+   "tok_s": 90.4
+  },
+  {
+   "input": "8K",
+   "users": 1,
+   "path": "litellm",
+   "ok": 48,
+   "n": 48,
+   "ttft_s": 0.408,
+   "ttft_p95_s": 0.415,
+   "total_s": 1.45,
+   "tok_s": 88.1
+  },
+  {
+   "input": "8K",
+   "users": 8,
+   "path": "direct",
+   "ok": 192,
+   "n": 192,
+   "ttft_s": 1.312,
+   "ttft_p95_s": 1.701,
+   "total_s": 4.48,
+   "tok_s": 228.4
+  },
+  {
+   "input": "8K",
+   "users": 8,
+   "path": "litellm",
+   "ok": 192,
+   "n": 192,
+   "ttft_s": 1.565,
+   "ttft_p95_s": 2.479,
+   "total_s": 4.53,
+   "tok_s": 225.0
+  }
+ ],
+ "long": [
+  {
+   "size": "64K",
+   "ok": 3,
+   "n": 3,
+   "total_s": 9.4,
+   "ttft_s": 6.6,
+   "in_tok": 64022,
+   "path": "direct"
+  },
+  {
+   "size": "64K",
+   "ok": 3,
+   "n": 3,
+   "total_s": 9.4,
+   "ttft_s": 6.7,
+   "in_tok": 64022,
+   "path": "litellm"
+  },
+  {
+   "size": "128K",
+   "ok": 3,
+   "n": 3,
+   "total_s": 25.4,
+   "ttft_s": 22.2,
+   "in_tok": 128022,
+   "path": "direct"
+  },
+  {
+   "size": "128K",
+   "ok": 3,
+   "n": 3,
+   "total_s": 25.5,
+   "ttft_s": 22.2,
+   "in_tok": 128022,
+   "path": "litellm"
+  },
+  {
+   "size": "64K x4",
+   "ok": 4,
+   "n": 4,
+   "total_s": 29.6,
+   "ttft_s": 19.4,
+   "in_tok": 64022,
+   "path": "direct"
+  },
+  {
+   "size": "64K x4",
+   "ok": 4,
+   "n": 4,
+   "total_s": 29.8,
+   "ttft_s": 19.7,
+   "in_tok": 64022,
+   "path": "litellm"
+  }
+ ],
+ "failover": [
+  {
+   "rep": 1,
+   "requests": 292,
+   "failed": 0,
+   "events": [
+    [
+     "kill_b",
+     25.4
+    ],
+    [
+     "start_b",
+     57.9
+    ]
+   ],
+   "b_serving_again_s": 89.6,
+   "slowest_total_s_around_kill": 5.4,
+   "slowest_total_s_before": 3.5,
+   "errors": []
+  },
+  {
+   "rep": 2,
+   "requests": 280,
+   "failed": 4,
+   "events": [
+    [
+     "kill_b",
+     25.5
+    ],
+    [
+     "start_b",
+     57.9
+    ]
+   ],
+   "b_serving_again_s": 87.2,
+   "slowest_total_s_around_kill": 5.5,
+   "slowest_total_s_before": 3.7,
+   "errors": [
+    "RuntimeError('{\\'message\\': \"litellm.APIConnectionError: APIConnectionError: Hosted_vllmException - Response payload is not completed: <TransferEncodingError: 400, message=\\'Not enough data to satisfy transfer length ')",
+    "RuntimeError('{\\'message\\': \"litellm.APIConnectionError: APIConnectionError: Hosted_vllmException - Response payload is not completed: <TransferEncodingError: 400, message=\\'Not enough data to satisfy transfer length ')",
+    "RuntimeError('{\\'message\\': \"litellm.APIConnectionError: APIConnectionError: Hosted_vllmException - Response payload is not completed: <TransferEncodingError: 400, message=\\'Not enough data to satisfy transfer length ')"
+   ]
+  },
+  {
+   "rep": 3,
+   "requests": 273,
+   "failed": 0,
+   "events": [
+    [
+     "kill_b",
+     25.4
+    ],
+    [
+     "start_b",
+     57.9
+    ]
+   ],
+   "b_serving_again_s": 87.6,
+   "slowest_total_s_around_kill": 5.6,
+   "slowest_total_s_before": 3.8,
+   "errors": []
+  }
+ ]
+}
