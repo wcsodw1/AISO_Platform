@@ -21,7 +21,7 @@
     if (!D) return;
     host.innerHTML = `<style>#brGw .v2-table{min-width:0;width:100%}#brGw .v2-table th,#brGw .v2-table td{white-space:normal;overflow-wrap:anywhere}</style><section class="report-section st-std" aria-label="Two-card tests">
       <header><h2>Two cards<span class="zh">兩卡實測 12/14</span></h2></header>
-      <p style="color:#f3efe5;font-size:28px;margin:8px 0">A second card added 21–42% total output, not double<small class="zhs">加第二張卡：總輸出只多 21～42%，不是兩倍</small></p>
+      <p style="color:#f3efe5;font-size:28px;margin:8px 0">A second card added 21–64% total output, not double<small class="zhs">加第二張卡：總輸出多 4K +21～42%、16K +28～64%，都不到兩倍</small></p>
       ${p("First word within 3 s (4K input, llama.cpp): one card did not meet it even with 4 people; two cards met it with 4, not with 8. Head count is not final: the slowest person's speed was not recorded.", "首字 3 秒內（4K、llama.cpp）：單卡 4 人即未達；兩卡 4 人達到、8 人未達。每人最慢速度未記錄，可服務人數待補。")}
       ${h3("One card against two", "單卡對兩卡")}
       <p class="kv-fine">${bi("Each cell: first word (95% of requests) · total output. llama.cpp, Q4_K_M.", "每格：首字（95% 請求）· 總輸出。llama.cpp、Q4_K_M。")}</p>
