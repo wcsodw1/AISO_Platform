@@ -77,6 +77,8 @@
       const rows = [5, 10, 20, 30].map(np => [np].concat(np > 10 ? [na, na, na] : [4096, 8192, 16384].map(n => c(np, n))));
       return `<h3 style="margin-top:26px">${bi("EAGLE-4 draft: twice as fast, still under 5 people", "EAGLE-4 草稿：快一倍以上，仍不到 5 人")}</h3>
         <p style="font-size:18px">5 people: slowest person 20–24 → 43–60 tok/s; first word stays above 3 s.<small class="zhs">5 人時最慢的人由每秒 20～24 升至 43～60 token；首字仍超過 3 秒。</small></p>
+        ${table([bi("Speed only: people", "只看速度的人數"), "4K", "8K", "16K"], [[bi("A · no draft", "A 無草稿"), 10, 5, 5], [bi("B · EAGLE-4", "B 有 EAGLE-4"), 10, 10, 5]])}
+        <p style="font-size:16px;color:#cfc8b8">People who all get at least 20 tok/s, all writing at once. With the draft, 16K ran only 5 at once, so it stays at 5.<small class="zhs">大家同時產生且每人至少每秒 20 token 的人數。16K 開草稿時同時只有 5 人，所以列 5。</small></p>
         ${table([bi("People", "人數"), "4K", "8K", "16K"], rows)}
         <p style="font-size:16px;color:#cfc8b8">A without draft, B with EAGLE-4 (8 steps, 12 tokens). Each: slowest tok/s · first word s. Qwen3.8 27B BF16 on SGLang, one card. At 20 and 30, card memory only held 8 at once. At 10 people 16K, at most 5 were writing at once with EAGLE-4.<small class="zhs">A 無草稿、B 有 EAGLE-4（8 步、12 字）。每行：最慢每秒字數 · 首字秒。Qwen3.8 27B BF16、SGLang、單卡。20、30 人時顯存只容得下同時 8 人。10 人 16K 有草稿時同時最多 5 個在產生。</small></p>`;
     };
