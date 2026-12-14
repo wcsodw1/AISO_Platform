@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-08",
  "headline": {
-  "en": "Performance: 10–28% more words per second on real documents",
-  "zh": "效能提升：真實文件每秒輸出增加 10～28%",
+  "en": "Performance: total output +29% to +98% on the baseline Q4_K_M file (12/14)",
+  "zh": "效能提升：基準 Q4_K_M 檔總輸出增加 29%～98%（12/14）",
   "items": [
    [
     "The problem: llama.cpp is our usual engine. Can an engine built for one model run the same file faster?",
@@ -13,8 +13,8 @@
     "做法：Project Maya 針對各支援模型開發專用引擎。"
    ],
    [
-    "Conclusion: faster on the same model file with no loss in quality. On real documents 10% to 28% more words per second; 93 of 100 questions right against 88. About 1.8 GiB more video memory.",
-    "結論：相同模型檔速度提升且品質未下降。真實文件每秒輸出增加 10% 至 28%；100 題答對 93，llama.cpp 88。顯存增加約 1.8 GiB。"
+    "Conclusion: on the baseline Q4_K_M file (12/14) total output is 29% to 98% higher and the first token 37% to 64% sooner; answer quality was not assessed in that round. Earlier round on the Q4_K_XL file: real documents 10% to 28% faster, 93 of 100 questions right against 88. About 1.8 GiB more video memory.",
+    "結論：以基準 Q4_K_M 檔測試（12/14），總輸出增加 29% 至 98%，首字時間改善 37% 至 64%；該輪未評估回答品質。先前以 Q4_K_XL 檔測試：真實文件每秒輸出增加 10% 至 28%，100 題答對 93，llama.cpp 88。顯存增加約 1.8 GiB。"
    ],
    [
     "Tuning: reading the prompt in batches adds 2% to 10% and the first word comes about 10% to 14% sooner, with the same 92 questions right.",
@@ -191,7 +191,7 @@
    "mean_en": "Same model file and prompts; longer input and up to 4 users.",
    "mean_zh": "相同模型檔與提示；增加輸入長度，最多 4 人。",
    "tone": "good",
-   "big": "+10~28%",
+   "big": "+29~98%",
    "big_en": "more words per second on real documents",
    "big_zh": "真實文件每秒輸出比 llama.cpp 多",
    "label_en": "Limits",
@@ -584,8 +584,8 @@
      ]
     ],
     "say": [
-     "On real documents Maya is 10–28% faster.",
-     "真實文件情境 Maya 快 10–28%。"
+     "On real documents Maya is 10–28% faster (Q4_K_XL file).",
+     "真實文件情境 Maya 快 10–28%（Q4_K_XL 檔）。"
     ]
    },
    {
@@ -680,8 +680,8 @@
      ]
     ],
     "say": [
-     "Maya answered 93 of 100 correctly, llama.cpp 88: no worse.",
-     "100 題 Maya 答對 93 題、llama.cpp 88 題，品質未下降。"
+     "Maya answered 93 of 100 correctly, llama.cpp 88: no worse (Q4_K_XL file; Q4_K_M not yet assessed).",
+     "100 題 Maya 答對 93 題、llama.cpp 88 題，品質未下降（Q4_K_XL 檔；Q4_K_M 尚未評估）。"
     ]
    },
    {
