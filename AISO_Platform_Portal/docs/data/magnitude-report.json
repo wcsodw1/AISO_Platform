@@ -1,16 +1,16 @@
 {
  "updated": "2026-12-14",
  "headline": {
-  "en": "Testing: no result yet",
-  "zh": "測試中：尚無結果",
+  "en": "Measured: faster, different precision",
+  "zh": "實測完成：速度提升，精度不同",
   "items": [
    [
-    "Inkling 2 Mini and Gemma 4 26B, same Q4_K_M files, one PRO 6000, 1 / 2 / 5 requests, 4K / 8K / 16K input, 3 runs per case.",
-    "Inkling 2 Mini 與 Gemma 4 26B，同一 Q4_K_M 檔，單張 PRO 6000，併發數 1／2／5，輸入 4K／8K／16K，每格 3 次。"
+    "3 runs per case, median; no failures; the first run stopped on a connection key setting and was run again.",
+    "每組 3 次取中位數，0 失敗；首次執行因連線金鑰設定中斷後重新執行。"
    ],
    [
-    "Expected to finish about 16:30; updated when complete.",
-    "預計約 16:30 完成，結果完成後更新。"
+    "Precision differs, so part of the speed-up may come from FP4 compute; 4 Inkling requests ended early.",
+    "運算精度不同，速度提升部分可能來自 FP4 運算；Inkling 有 4 個請求提早結束。"
    ]
   ]
  },
@@ -38,18 +38,18 @@
    "box": [
     "Magnitude",
     "same Q4_K_M file",
-    "GPU · RAM · SSD"
+    "added: expert layers → NVFP4"
    ],
    "cap": [
-    "An engine that can spread a model over GPU, memory and SSD.",
-    "可將模型分層置於 GPU、主記憶體與 SSD 之引擎。"
+    "Added step: the expert layers are converted to NVFP4 when loading.",
+    "新增步驟：載入時將專家層轉為 NVFP4 運算。"
    ]
   }
  },
  "statuses": {
-  "run": [
-   "Testing",
-   "測試中"
+  "done": [
+   "Done",
+   "完成"
   ]
  },
  "parts": [
@@ -57,44 +57,44 @@
    "n": 1,
    "en": "Test",
    "zh": "測試",
-   "status": "run",
+   "status": "done",
    "mean_en": "Inkling 2 Mini and Gemma 4 26B, same Q4_K_M files, one PRO 6000, 1 / 2 / 5 requests, 4K / 8K / 16K input, 3 runs per case.",
    "mean_zh": "Inkling 2 Mini 與 Gemma 4 26B，同一 Q4_K_M 檔，單張 PRO 6000，併發數 1／2／5，輸入 4K／8K／16K，每格 3 次。",
    "tone": "",
-   "big": "—",
-   "big_en": "testing",
-   "big_zh": "測試中",
+   "big": "+95%",
+   "big_en": "total output, Gemma 4 26B, one request, 16K",
+   "big_zh": "總輸出（Gemma 4 26B，單一請求、16K）",
    "label_en": "Note",
    "label_zh": "注意",
-   "sum_en": "The first run stopped on a connection key setting; fixed and restarted at 14:56.",
-   "sum_zh": "首次執行因連線金鑰設定中斷，已修正並自 14:56 重新執行。",
+   "sum_en": "Precision differs, so part of the speed-up may come from FP4 compute; 4 Inkling requests ended early.",
+   "sum_zh": "運算精度不同，速度提升部分可能來自 FP4 運算；Inkling 有 4 個請求提早結束。",
    "tables": []
   }
  ],
  "links": [],
  "notes": [
-  "資料來源：研發部 2026-12-14 測試安排；結果完成後更新"
+  "資料來源：AISO_PRO6000_magnitude_20261214.json（研發部，2026-12-14）"
  ],
  "verdict": {
   "a": [
-   "Engine swap: same file, compared with llama.cpp",
-   "推論引擎替換：與 llama.cpp 同檔對照"
+   "Much faster, but the compute precision differs from the baseline",
+   "速度顯著提升，惟運算精度與基準不同"
   ],
   "b": [
    "Inkling 2 Mini and Gemma 4 26B, same Q4_K_M files, one PRO 6000, 1 / 2 / 5 requests, 4K / 8K / 16K input, 3 runs per case.",
    "Inkling 2 Mini 與 Gemma 4 26B，同一 Q4_K_M 檔，單張 PRO 6000，併發數 1／2／5，輸入 4K／8K／16K，每格 3 次。"
   ],
   "res": [
-   "No result yet.",
-   "尚無結果。"
+   "Gemma 4 26B: total output +31% to +95%",
+   "Gemma 4 26B：總輸出 +31%～+95%"
   ],
   "rec": [
-   "Decide after the test.",
-   "測試完成後評估。"
+   "Do not adopt yet: decide after the quality test.",
+   "暫不導入，品質評估後再判斷。"
   ],
   "next": [
-   "Expected to finish about 16:30; updated when complete.",
-   "預計約 16:30 完成，結果完成後更新。"
+   "The 100-question quality test is on the R&D backlog. GPU · memory · SSD tiering (when GPU memory is short) is not tested yet.",
+   "100 題品質評估列入研發待辦。GPU·記憶體·SSD 分層（顯存不足時）尚未測試。"
   ],
   "rows": []
  }

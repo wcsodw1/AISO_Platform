@@ -2041,56 +2041,121 @@
  },
  "magnitude": {
   "title": [
-   "Engine swap: same file, compared with llama.cpp (testing)",
-   "推論引擎替換：與 llama.cpp 同檔對照（測試中）"
+   "Much faster, but the compute precision differs from the baseline",
+   "速度顯著提升，惟運算精度與基準不同"
   ],
-  "chips": [],
+  "chips": [
+   {
+    "v": "+95%",
+    "en": "total output (Gemma 4 26B)",
+    "zh": "總輸出（Gemma 4 26B）",
+    "good": true
+   },
+   {
+    "v": "+79%",
+    "en": "shorter first-word wait (Inkling)",
+    "zh": "首字等待縮短（Inkling）",
+    "good": true
+   }
+  ],
+  "a": [
+   [
+    "llama.cpp",
+    ""
+   ],
+   [
+    [
+     "84.7 tok/s",
+     ""
+    ],
+    [
+     "first word 3.94 s",
+     "首字 3.94 秒"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "Magnitude",
+    ""
+   ],
+   [
+    [
+     "165.4 tok/s",
+     ""
+    ],
+    [
+     "first word 1.28 s",
+     "首字 1.28 秒"
+    ]
+   ]
+  ],
+  "story": [
+   "Gemma 4 26B, one request, 16K input.",
+   "Gemma 4 26B，單一請求，輸入 1.6 萬 token。"
+  ],
+  "note": [
+   "Same GGUF Q4_K_M file; Magnitude computes the expert layers in NVFP4. One PRO 6000, 12/14.",
+   "同一 GGUF Q4_K_M 檔；Magnitude 之專家層以 NVFP4 運算。單張 PRO 6000（12/14）。"
+  ],
   "points": [
    [
     "Use when",
     "採用",
-    "Decide after the test",
-    "測試完成後評估",
+    "Do not adopt yet",
+    "暫不導入",
     [
      [
-      "No result yet",
-      "尚無結果"
+      "Decide after the quality test",
+      "品質評估後再判斷"
      ]
     ]
    ],
    [
-    "Benefit",
-    "效益",
-    "Testing",
-    "測試中",
+    "Trend",
+    "趨勢",
+    "Largest gain with one request and long input",
+    "單人與長輸入時優勢最大",
     [
      [
-      "Expected to finish about 16:30; updated when complete.",
-      "預計約 16:30 完成，結果完成後更新。"
+      "Inkling: total output +11% to +70%, first word +50% to +79%",
+      "Inkling：總輸出 +11%～+70%，首字 +50%～+79%"
+     ],
+     [
+      "Gemma 4 26B: total output +31% to +95%",
+      "Gemma 4 26B：總輸出 +31%～+95%"
+     ],
+     [
+      "Gemma, 5 requests at 16K: first word −16%",
+      "Gemma 併發 5、16K：首字 −16%"
      ]
     ]
    ],
    [
     "Setting",
     "設定",
-    "Same Q4_K_M files",
-    "相同 Q4_K_M 模型檔",
+    "Same GGUF Q4_K_M file",
+    "同一 GGUF Q4_K_M 檔",
     [
      [
-      "Inkling 2 Mini and Gemma 4 26B, same Q4_K_M files, one PRO 6000, 1 / 2 / 5 requests, 4K / 8K / 16K input, 3 runs per case.",
-      "Inkling 2 Mini 與 Gemma 4 26B，同一 Q4_K_M 檔，單張 PRO 6000，併發數 1／2／5，輸入 4K／8K／16K，每格 3 次。"
+      "One PRO 6000; 1 and 5 requests; 4K / 8K / 16K",
+      "單張 PRO 6000；併發數 1／5；輸入 4K／8K／16K"
      ]
     ]
    ],
    [
     "Limits",
     "限制",
-    "No result yet",
-    "尚無結果",
+    "Compute precision differs from the baseline",
+    "運算精度與基準不同",
     [
      [
-      "The first run stopped on a connection key setting; fixed and restarted at 14:56.",
-      "首次執行因連線金鑰設定中斷，已修正並自 14:56 重新執行。"
+      "Expert layers are converted to NVFP4 on loading",
+      "載入時將專家層轉為 NVFP4 運算"
+     ],
+     [
+      "Answer quality not tested",
+      "本輪未評估品質"
      ]
     ]
    ]
@@ -2099,22 +2164,117 @@
    [
     "Method",
     "測試方法",
-    "Inkling 2 Mini and Gemma 4 26B, same Q4_K_M files, one PRO 6000, 1 / 2 / 5 requests, 4K / 8K / 16K input, 3 runs per case.",
-    "Inkling 2 Mini 與 Gemma 4 26B，同一 Q4_K_M 檔，單張 PRO 6000，併發數 1／2／5，輸入 4K／8K／16K，每格 3 次。"
+    "3 runs per case, median; no failures; the first run stopped on a connection key setting and was run again.",
+    "每組 3 次取中位數，0 失敗；首次執行因連線金鑰設定中斷後重新執行。"
    ],
    [
     "Limitations",
     "研究限制",
-    "The first run stopped on a connection key setting; fixed and restarted at 14:56.",
-    "首次執行因連線金鑰設定中斷，已修正並自 14:56 重新執行。"
+    "Precision differs, so part of the speed-up may come from FP4 compute; 4 Inkling requests ended early.",
+    "運算精度不同，速度提升部分可能來自 FP4 運算；Inkling 有 4 個請求提早結束。"
    ],
    [
     "Future work",
     "後續工作",
-    "Expected to finish about 16:30; updated when complete.",
-    "預計約 16:30 完成，結果完成後更新。"
+    "The 100-question quality test is on the R&D backlog. GPU · memory · SSD tiering (when GPU memory is short) is not tested yet.",
+    "100 題品質評估列入研發待辦。GPU·記憶體·SSD 分層（顯存不足時）尚未測試。"
    ]
-  ]
+  ],
+  "out": {
+   "kind": "rate",
+   "a": 84.7,
+   "b": 165.4,
+   "unit": [
+    "tok/s",
+    "tok/s"
+   ],
+   "extra": [
+    "Gemma 4 26B, one request at 16K.",
+    "為 Gemma 4 26B、單一請求、16K 之輸出。"
+   ]
+  },
+  "cases": {
+   "head": [
+    "Total output, tok/s",
+    "總輸出（tok/s）"
+   ],
+   "a": "llama.cpp",
+   "b": "Magnitude",
+   "rows": [
+    [
+     "Inkling 1 × 4K",
+     "Inkling・併發 1・4K",
+     84.9,
+     94.3
+    ],
+    [
+     "Inkling 1 × 8K",
+     "Inkling・併發 1・8K",
+     72.1,
+     86.4
+    ],
+    [
+     "Inkling 1 × 16K",
+     "Inkling・併發 1・16K",
+     52.2,
+     71.1
+    ],
+    [
+     "Inkling 5 × 4K",
+     "Inkling・併發 5・4K",
+     189.9,
+     209.9
+    ],
+    [
+     "Inkling 5 × 8K",
+     "Inkling・併發 5・8K",
+     139.3,
+     175.4
+    ],
+    [
+     "Inkling 5 × 16K",
+     "Inkling・併發 5・16K",
+     76.9,
+     130.4
+    ],
+    [
+     "Gemma 1 × 4K",
+     "Gemma・併發 1・4K",
+     137.6,
+     212.5
+    ],
+    [
+     "Gemma 1 × 8K",
+     "Gemma・併發 1・8K",
+     102.8,
+     195.1
+    ],
+    [
+     "Gemma 1 × 16K",
+     "Gemma・併發 1・16K",
+     84.7,
+     165.4
+    ],
+    [
+     "Gemma 5 × 4K",
+     "Gemma・併發 5・4K",
+     301.7,
+     423.6
+    ],
+    [
+     "Gemma 5 × 8K",
+     "Gemma・併發 5・8K",
+     229.8,
+     322.4
+    ],
+    [
+     "Gemma 5 × 16K",
+     "Gemma・併發 5・16K",
+     162.8,
+     213.6
+    ]
+   ]
+  }
  },
  "glimmer": {
   "title": [
