@@ -183,10 +183,26 @@
     var machine = function (second) { return rect(392, 78, 160, 174, "rgba(157,184,140,.12)", "#9db88c") + txt(406, 106, "PRO6000", { a: "start", s: 20 }) + chip(122, "GPU 1", "model copy 1", false) + chip(188, "GPU 7", second, second !== "model copy 2"); };
     var badge = function (x, y, n, c) { return '<circle cx="' + x + '" cy="' + y + '" r="15" fill="' + c + '"/>' + txt(x, y + 6, String(n), { c: "#111", s: 18, w: 800 }); };
     var svgNo = apps() + gate() + line(238, 165, 392, 149, "#d98a66") + line(238, 165, 392, 215, "#d98a66") + machine("model copy 2");
+    /* David 12/14: animate the With side - few users: 1 copy; busy: Ray Serve starts copy 2 on GPU 7; quiet again: copy 2 is removed. 12 s loop, times on the label are the measured ones. */
+    var T = 12, kt = function (a) { return a.map(function (x) { return (x / T).toFixed(3); }).join(";"); };
+    var vis = function (on, off, f) { f = f || 0.4; return '<animate attributeName="opacity" dur="' + T + 's" repeatCount="indefinite" keyTimes="' + kt([0, on - f, on, off, off + f, T]) + '" values="0;0;1;1;0;0"/>'; };
+    var dot = function (p, begin, on, off, c) { return '<circle r="4.5" fill="' + c + '"' + (on == null ? "" : ' opacity="0"') + '><animateMotion dur="1.5s" begin="' + begin + 's" repeatCount="indefinite" path="' + p + '"/>' + (on == null ? "" : vis(on, off, 0.05)) + "</circle>"; };
+    var PA = "M238 165 L352 165 L404 149", PB = "M238 165 L352 165 L404 215";
+    var lab = function (on, off, en, zh) { return '<g opacity="0">' + vis(on, off) + txt(280, 296, en, { s: 15, w: 700, c: "#f3efe5" }) + txt(280, 318, zh, { s: 15, w: 600, c: "#cfc7b4" }) + "</g>"; };
+    var anim = '<g class="rs-anim">' +
+      dot(PA, 0, null, null, "#9fc0ff") + dot(PA, 0.75, 3, 9, "#9fc0ff") + dot(PA, 0.37, 3, 9, "#9fc0ff") + dot(PA, 1.12, 3, 9, "#9fc0ff") +
+      dot(PB, 0, 5, 9, "#5fd0c4") + dot(PB, 0.5, 5, 9, "#5fd0c4") + dot(PB, 1, 5, 9, "#5fd0c4") +
+      '<g opacity="0"><animate attributeName="opacity" dur="' + T + 's" repeatCount="indefinite" keyTimes="' + kt([0, 3, 5, 9, 10, T]) + '" values="0;0;1;1;0;0"/>' +
+        rect(404, 188, 136, 54, "#1d2b28", "#5fd0c4", 2) + txt(472, 212, "GPU 7", { s: 17 }) + txt(472, 232, "model copy 2", { s: 15, w: 600, c: "#bff0ea" }) + "</g>" +
+      lab(0.4, 3, "Few users: 1 copy", "人少：只開 1 份") +
+      lab(3, 5, "Busy: start copy 2 (about 106 s)", "人多：自動加開第 2 份（實測約 106 秒）") +
+      lab(5, 9, "2 copies share the work", "2 份一起處理") +
+      lab(9, 11.6, "Quiet again: remove copy 2 (76 s)", "人少：自動收掉第 2 份（實測 76 秒）") +
+      "</g>" + '<style>@media (prefers-reduced-motion: reduce){.rs-anim{display:none}}</style>';
     var svgYes = apps() + gate() + line(238, 165, 256, 165, "#d6b26b") +
       rect(256, 125, 96, 80, "rgba(122,167,255,.14)", "#7aa7ff", 2) + txt(304, 160, "Ray Serve", { c: "#9fc0ff", s: 16, w: 800 }) + txt(304, 182, "auto 1 to 2", { c: "#9fc0ff", s: 14, w: 500 }) +
       line(352, 165, 392, 149, "#7aa7ff") + line(352, 165, 392, 215, "#7aa7ff", true) + machine("added when busy") +
-      badge(262, 127, 3, "#7aa7ff") + badge(536, 92, 1, "#c8b875") + badge(410, 190, 2, "#5fd0c4");
+      badge(262, 127, 3, "#7aa7ff") + badge(536, 92, 1, "#c8b875") + anim + badge(410, 190, 2, "#5fd0c4");
     var svg = function (inner, label) { return '<svg class="lr-svg" viewBox="0 0 560 330" role="img" aria-label="' + label + '">' + inner + "</svg>"; };
     $("rsArch").innerHTML = '<div class="lr-vs">' +
       '<div class="lr-side lr-no"><h3>Without<small class="zhs">沒有 Ray Serve</small></h3>' + svg(svgNo, "Each GPU runs one fixed copy of the model") +
