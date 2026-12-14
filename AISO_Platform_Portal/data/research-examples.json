@@ -2828,8 +2828,8 @@
  },
  "glimmer": {
   "title": [
-   "Muse Glimmer 30B: quality and speed side by side; do not adopt yet",
-   "Muse Glimmer 30B：品質與速度並列呈現，暫不導入"
+   "Muse Glimmer 30B: same quality as Gemma 4 26B, lower speed; do not adopt yet",
+   "Muse Glimmer 30B：品質相當、速度較低，暫不導入"
   ],
   "chips": [
    {
@@ -2887,18 +2887,18 @@
   ],
   "points": [
    [
-    "Against Inkling",
-    "相對 Inkling",
-    "+82% at 5 requests, 16K",
-    "併發 5、16K：+82%",
+    "Use when",
+    "採用",
+    "Do not adopt yet",
+    "暫不導入",
     [
      [
-      "One request, 4K: −19%",
-      "單一請求、4K：−19%"
+      "Same quality, lower speed",
+      "品質相當、速度較低"
      ],
      [
-      "Inkling 2 Mini: 70.7 → Glimmer 129.0 tok/s at 5 requests, 16K",
-      "併發 5、16K：Inkling 2 Mini 70.7 → Glimmer 129.0 tok/s"
+      "Revisit if image input is needed",
+      "若需要影像輸入再評估"
      ]
     ]
    ],
@@ -2965,10 +2965,10 @@
     "答對（100 題）：Muse Glimmer 30B 89、Gemma 4 26B 90、Inkling 2 Mini 80（皆 llama.cpp Q4_K_M）。其中 4 題放寬長度上限後仍無答案，記 0 分。"
    ],
    [
-    "Verdict",
+    "Conclusion",
     "結論",
-    "Do not adopt yet: ability is level with Gemma 4 26B but it is 23% to 53% slower.",
-    "暫不導入：能力與 Gemma 4 26B 相當，但速度慢 23%～53%。"
+    "Muse Glimmer 30B is dense (about 29.6B, all parameters active for each token); Gemma 4 26B is MoE (about 4B active). On the same card and settings, Glimmer answered 89 questions against Gemma's 90, equal quality, while total output was 23% to 53% lower because more weights are read for each token. It passed all 5 image tasks. Do not adopt for now; revisit if image input is needed.",
+    "Muse Glimmer 30B 為 dense 架構（約 29.6B，每個 token 啟用全部參數），Gemma 4 26B 為 MoE（每個 token 約啟用 4B）。在同卡、同條件下，Glimmer 答對 89 題，與 Gemma 的 90 題相當；總輸出低 23%～53%，原因是每個 token 需讀取的權重較多。影像理解 5 題全對，為其額外能力。品質相當、速度較低，暫不導入；若需要影像輸入再評估。"
    ],
    [
     "Future work",
@@ -3046,7 +3046,7 @@
      "Gemma 4 26B 為 MoE、每個 token 約啟用 4B，故 Glimmer 須讀取多出數倍的權重。"
     ],
     [
-     "Source: public documents; to be checked against the model file on the machine.",
+     "Source: public documents; the model file on the machine is still to be checked.",
      "依公開資料；主機上之模型設定檔待核對。"
     ]
    ],
