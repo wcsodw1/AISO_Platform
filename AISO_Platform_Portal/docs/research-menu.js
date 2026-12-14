@@ -108,11 +108,13 @@
  var SHORT={"Optimize":["Acceleration combo","加速組合"],"Slot Benchmark":["Slot","單卡多人"],"Project Maya":["Maya"],"NVIDIA Dynamo":["Dynamo"],"AMD ROCm / AI 軟體":["ROCm"],"Questionnaire":["Questionnaire","需求問卷"],"Use":["Use","人數與模型"],"Memory budget":["Memory budget","記憶體預算"],"Machines":["Machines","推薦機台"]};
  var SAME={"AMD 平台":"推論引擎與加速"};
  var MOVE={"slot-report.html":"Customize"};   /* David 2026-12-14 「slot是Customize類」 */
- var PAIR=["推論引擎與加速","部署與服務管理"],NAME={"推論引擎與加速":["Inference","推論"],"部署與服務管理":["Deploy","部署"]};   /* ROCm sits with the engines, as on the Optimize page's method row */
+ var PAIR=["推論引擎與加速","推論加速技術","部署與服務管理"],NAME={"推論引擎與加速":["Engines","推論引擎"],"推論加速技術":["Speed-up","加速技術"],"部署與服務管理":["Deploy","部署"]};
+ /* David 2026-12-14 「請分開 推論引擎跟加速技術」: these keep the engine and change a setting, plug-in or backend */
+ var ACC={"optimize-report.html":1,"eagle4-report.html":1,"lmcache-report.html":1,"rocm-report.html":1};
  var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
  fetch("data/rd-list.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
   var rows=[],seen={};
-  (d.items||[]).concat(d.results||[]).forEach(function(x){if(!x.href||!x.category)return;var h=x.href.split(/[?#]/)[0];if(seen[h])return;seen[h]=1;rows.push({h:h,href:x.href,t:x.task,c:MOVE[h]||SAME[x.category]||x.category})});
+  (d.items||[]).concat(d.results||[]).forEach(function(x){if(!x.href||!x.category)return;var h=x.href.split(/[?#]/)[0];if(seen[h])return;seen[h]=1;rows.push({h:h,href:x.href,t:x.task,c:MOVE[h]||(ACC[h]?"推論加速技術":SAME[x.category]||x.category)})});
   [["Questionnaire","start"],["Use","use"],["Memory budget","memory"],["Machines","machines"]].forEach(function(k){rows.push({h:"customize.html",href:"customize.html#"+k[1],t:k[0],c:"Customize"})});
   /* David 2026-12-14 「套用到所有research」: the category list pages carry the same row */
   var LIST={"research-memory.html":"記憶體與 MoE 優化","research-deployment.html":"部署與服務管理","research-others.html":"推論引擎與加速"};

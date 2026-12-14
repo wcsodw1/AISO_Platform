@@ -2032,8 +2032,8 @@
    [
     "Method",
     "測試方法",
-    "One PRO 6000, Gemma 4 26B, EXL3 4.1 bit against GGUF Q4_K_M.",
-    "PRO 6000 單卡，Gemma 4 26B，EXL3 4.1 bit 對照 GGUF Q4_K_M。"
+    "One PRO 6000, Gemma 4 26B, EXL3 4.1 bit against GGUF Q4_K_M. Both model files are about 17.0 GB.",
+    "PRO 6000 單卡，Gemma 4 26B，EXL3 4.1 bit 對照 GGUF Q4_K_M。兩者模型檔皆約 17.0 GB。"
    ],
    [
     "Limitations",

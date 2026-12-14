@@ -23,7 +23,7 @@
    "box": [
     "llama.cpp",
     "Gemma 4 26B",
-    "GGUF Q4_K_M"
+    "GGUF Q4_K_M · 17.0 GB"
    ],
    "cap": [
     "Our usual engine and file format, the <b>baseline</b>.",
@@ -38,7 +38,7 @@
    "box": [
     "Kyojin (ExLlamaV3)",
     "same model",
-    "added: EXL3 4.1 bit"
+    "added: EXL3 4.1 bit · 17.0 GB"
    ],
    "cap": [
     "The same model in the <b>EXL3</b> format, on another engine.",
