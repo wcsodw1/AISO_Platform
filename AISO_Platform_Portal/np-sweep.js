@@ -57,6 +57,29 @@
           <p style="font-size:16px;color:#cfc8b8">Each line: total output tok/s · first word s. llama.cpp, Gemma 4 26B, one card, 12/15.<small class="zhs">每行：總輸出 · 首字秒。llama.cpp、Gemma 4 26B、單卡、12/15。</small></p>
         </details>`;
     };
+    const lmc = () => {
+      const L = D.lmcache; if (!L) return "";
+      const ns = [4096, 8192, 16384];
+      const count = (g, n) => { const rr = L.rows.filter(r => r.group === g && r.phase === "warm" && r.input === n), ok = rr.filter(pass).map(r => r.np), tested = rr.map(r => r.np);
+        if (!ok.length) return `<b style="color:#e0a283;font-size:22px">&lt;${Math.min(...tested)}</b>`;
+        const m = Math.max(...ok); return `<b style="color:#6fdc9a;font-size:22px">${m === 50 ? "50+" : m}</b>`; };
+      const rows = [["off", bi("No reuse", "不重用")], ["builtin", bi("vLLM built-in reuse", "vLLM 內建前綴快取")], ["lmcache", bi("LMCache", "LMCache")]].map(([g, name]) => [`<b>${name}</b>`].concat(ns.map(n => count(g, n))));
+      return `<h3 style="margin-top:26px">${bi("Shared documents: reuse lets one card serve more people", "共用文件：重用快取讓一張卡服務更多人")}</h3>
+        <p style="font-size:18px">4K: from 20 people to 50 or more.<small class="zhs">4K 由 20 人增為 50 人以上。</small></p>
+        ${table([bi("Setting", "設定"), "4K", "8K", "16K"], rows)}
+        <p style="font-size:16px;color:#cfc8b8">Second round: everyone asks about the same document (75% of each request) with new questions. Gemma 4 26B BF16 on vLLM, one card, same bar.<small class="zhs">第二輪數字：大家問同一份文件（占每個請求 75%）但問題不同。Gemma 4 26B BF16、vLLM、單卡、同一標準。</small></p>`;
+    };
+    const eagle = () => {
+      const E = D.eagle4; if (!E) return "";
+      const one = (g, np, n) => E.rows.find(r => r.group === g && r.np === np && r.input === n);
+      const c = (np, n) => ["off", "on"].map((g, i) => { const r = one(g, np, n); return `<span style="display:block;white-space:nowrap;color:${i ? "#f3efe5" : "#cfc8b8"}">${i ? "B" : "A"} ${r && r.status === "ok" ? `${Math.floor(r.per_user_tok_s_min)} · ${r.ttft_p95_s.toFixed(1)}` : "—"}</span>`; }).join("");
+      const na = bi("only 8 ran at once, not tested", "實際同時 8 人，未測到");
+      const rows = [5, 10, 20, 30].map(np => [np].concat(np > 10 ? [na, na, na] : [4096, 8192, 16384].map(n => c(np, n))));
+      return `<h3 style="margin-top:26px">${bi("EAGLE-4 draft: twice as fast, still under 5 people", "EAGLE-4 草稿：快一倍以上，仍不到 5 人")}</h3>
+        <p style="font-size:18px">5 people: slowest person 20–24 → 43–60 tok/s; first word stays above 3 s.<small class="zhs">5 人時最慢的人由每秒 20～24 升至 43～60 token；首字仍超過 3 秒。</small></p>
+        ${table([bi("People", "人數"), "4K", "8K", "16K"], rows)}
+        <p style="font-size:16px;color:#cfc8b8">A without draft, B with EAGLE-4 (8 steps, 12 tokens). Each: slowest tok/s · first word s. Qwen3.8 27B BF16 on SGLang, one card. At 20 and 30, card memory only held 8 at once. At 10 people 16K, at most 5 were writing at once with EAGLE-4.<small class="zhs">A 無草稿、B 有 EAGLE-4（8 步、12 字）。每行：最慢每秒字數 · 首字秒。Qwen3.8 27B BF16、SGLang、單卡。20、30 人時顯存只容得下同時 8 人。10 人 16K 有草稿時同時最多 5 個在產生。</small></p>`;
+    };
     host.innerHTML = `<section class="report-section st-std" aria-label="People per card">
       <header><h2>People per card<span class="zh">一張卡能服務幾人</span></h2></header>
       <p style="color:#f3efe5;font-size:28px;margin:8px 0">Gemma 4 on vLLM: 20 people; llama.cpp: not even 5<small class="zhs">Gemma 4 用 vLLM 可到 20 人；llama.cpp 連 5 人都未達標</small></p>
@@ -64,6 +87,8 @@
       <p style="font-size:18px">4K input. A person counts only if everyone gets at least 20 tok/s and 95% start answering within 3 s. Tried at 5, 10, 20, 30 people, all sending at once.<small class="zhs">4K 輸入。標準：每人每秒至少 20 token、95% 的請求 3 秒內開始回答、無失敗。測 5、10、20、30 人，同時送出。</small></p>
       ${["gemma26", "inkling"].map(m => `<h3 style="margin-top:22px">${MODEL[m]}</h3>${people(m)}`).join("")}
       <p style="font-size:16px;color:#e0a283">Engines run different precision: do not read the gap as the engine alone. One round per cell. Retested cells are marked. All sent at once is the hardest case; people arriving one by one was not tested.<small class="zhs">各引擎使用的精度不同，差距不能全歸因於引擎。每格 1 輪。同時送出是最嚴苛的情況；陸續到達尚未測。</small></p>
+      ${lmc()}
+      ${eagle()}
       ${accel()}
       <details><summary style="font-size:18px;cursor:pointer">Notes and every cell<small class="zhs">備註與全部數據</small></summary>
         <p style="font-size:16px">Each cell: slowest person tok/s · first word s (95%). * = some answers stopped before 1024 tokens.<small class="zhs">每格：最慢的人每秒字數 · 首字秒（95%）。* 代表部分回答未寫滿 1024。</small></p>
