@@ -23,7 +23,7 @@
 main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
 .rt-detail{margin:0 0 14px;padding:14px 18px;border:1px solid rgba(243,239,229,.18);border-radius:8px!important;text-align:left}.rt-detail h3{margin:0 0 8px;font-size:21.33px}
 .rt-detail dl{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr);gap:6px 14px;margin:0}.rt-detail dt{color:var(--gold,#d6b26b);font-weight:700;font-size:16px}.rt-detail dd{margin:0;font-size:17px;line-height:1.55;min-width:0;overflow-wrap:anywhere}
-.rt-detail a{display:inline-block;margin-top:8px;color:var(--gold,#d6b26b);font-size:16px}
+.rt-detail a{display:inline-block;margin:8px 24px 0 0;color:var(--gold,#d6b26b);font-size:16px}
 .rt-story{margin:8px 0 0;font-size:16px;color:#b9b2a3}.rt-arch{margin-top:14px}.rt-arch:empty{display:none}.rt-arch>.lr-box{border:0;padding:0;margin:0}
 .rt-c{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:14px}
 .rt-i{border:1px solid rgba(243,239,229,.18);border-radius:8px!important;padding:10px 14px;cursor:help;min-width:0}.rt-i>b{display:block;font-size:16px;color:var(--gold,#d6b26b)}.rt-i>b::after{content:" ⓘ";color:#98a0ad;font-weight:400}
@@ -75,7 +75,9 @@ main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
       detail = document.createElement("section");
       detail.className = "rt-detail";
       detail.innerHTML = "<h3>" + bi("Study notes", "研究說明") + "</h3><dl>" + x.detail.map(r => `<dt>${bi(r[0], r[1])}</dt><dd>${bi(r[2], r[3])}</dd>`).join("") + "</dl>" +
-        (key === "optimize" || key === "glimmer" || key === "kyojin" || key === "basalt" ? '<a href="benchmark-result.html' + (key === "optimize" ? "" : "#" + key) + '">' + bi("Benchmark Result →", "到 Benchmark Result →") + "</a>" : "");
+        (key === "optimize" || key === "glimmer" || key === "kyojin" || key === "basalt" ? '<a href="benchmark-result.html' + (key === "optimize" ? "" : "#" + key) + '">' + bi("Benchmark Result →", "到 Benchmark Result →") + "</a>" : "") +
+        /* the engines in the testing department's side-by-side table */
+        (["maya", "magnitude", "basalt", "kyojin"].indexOf(key) > -1 ? '<a href="benchmark-result.html#engines">' + bi("All engines side by side →", "推論引擎總表 →") + "</a>" : "");
     }
     /* before → after as a race to the finish: the faster side arrives first. Time values: less is faster; speeds: more is faster. */
     const num = v => { const t = String(v[1][0][0]).replace(/,/g, ""), f = t.match(/\d+(\.\d+)?/g); return f ? +f[f.length - 1] : 0; };
