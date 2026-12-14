@@ -147,6 +147,17 @@
         <p style="font-size:16px;color:#bdb7a9">llama.cpp → Maya. PRO6000, one card, Inkling 2 Mini Q4_K_M, 1 and 5 people, 3 runs per case, 12 of 12 passed, 12/14. Maya stopped before 1024 tokens in 8 of 54 requests (98.4% of target output).<small class="zhs">llama.cpp → Maya。PRO6000 一張卡、Inkling 2 Mini Q4_K_M、1 與 5 人、每格 3 次、12／12 成功，12/14。Maya 有 8／54 個請求未寫滿 1024 字即停止（總輸出量為目標的 98.4%）。</small> <a href="data/AISO_PRO6000_inkling_maya_20261214.json" download style="color:#d4bb6a">Download .JSON</a></p>
       </section>
     </div>
+    <div id="brMag" hidden>
+      <section class="report-section st-std" id="magCmp" aria-label="Magnitude against llama.cpp">
+        <header><h2>Magnitude<span class="zh">Magnitude 對照・條件不同</span></h2></header>
+        <p style="color:#f3efe5;font-size:28px;margin:8px 0">Markedly faster, but at a different precision; judge quality before adopting<small class="zhs">速度顯著提升，惟精度不同，須評估品質後才能判斷是否導入</small></p>
+        <p style="font-size:22px">Inkling　<b style="color:#6fdc9a">+11～+70%</b> total output<small class="zhs">總輸出</small>　<b style="color:#6fdc9a">−50～−79%</b> first-word wait<small class="zhs">首字等待</small></p>
+        <p style="font-size:22px">Gemma 4 26B　<b style="color:#6fdc9a">+31～+95%</b> total output<small class="zhs">總輸出</small>　<b style="color:#6fdc9a">−4～−75%</b> first-word wait<small class="zhs">首字等待</small>　<b style="color:#e0a283">+16%</b> first-word wait at 5 people, 16K<small class="zhs">5 人 16K 首字等待</small></p>
+        <p style="font-size:18px;color:#e0a283">Same GGUF file as input; Magnitude converts the expert layers to NVFP4 when loading, so precision differs from the baseline. Quality not tested.<small class="zhs">同一 GGUF 檔輸入；專家層於載入時轉為 NVFP4 運算，精度與基準不同；本輪未評估品質。</small></p>
+        <div class="table-wrap"><table class="v2-table"><thead><tr><th>Model · people × input<small class="zhs">模型・人數 × 輸入</small></th><th>Output tok/s<small class="zhs">總輸出</small></th><th>Change<small class="zhs">差異</small></th><th>First word (s)<small class="zhs">首字（秒）</small></th><th>Change<small class="zhs">差異</small></th></tr></thead><tbody><tr><td>Inkling 2 Mini · 1 × 4K</td><td>84.9 → 94.3</td><td><b style="color:#6fdc9a">+11%</b></td><td>1.37 → 0.52</td><td><b style="color:#6fdc9a">−62%</b></td></tr><tr><td>Inkling 2 Mini · 1 × 8K</td><td>72.1 → 86.4</td><td><b style="color:#6fdc9a">+20%</b></td><td>3.09 → 0.81</td><td><b style="color:#6fdc9a">−74%</b></td></tr><tr><td>Inkling 2 Mini · 1 × 16K</td><td>52.2 → 71.1</td><td><b style="color:#6fdc9a">+36%</b></td><td>7.73 → 1.59</td><td><b style="color:#6fdc9a">−79%</b></td></tr><tr><td>Inkling 2 Mini · 5 × 4K</td><td>189.9 → 209.9</td><td><b style="color:#6fdc9a">+11%</b></td><td>5.52 → 2.73</td><td><b style="color:#6fdc9a">−51%</b></td></tr><tr><td>Inkling 2 Mini · 5 × 8K</td><td>139.3 → 175.4</td><td><b style="color:#6fdc9a">+26%</b></td><td>10.59 → 5.26</td><td><b style="color:#6fdc9a">−50%</b></td></tr><tr><td>Inkling 2 Mini · 5 × 16K</td><td>76.9 → 130.4</td><td><b style="color:#6fdc9a">+70%</b></td><td>26.92 → 9.96</td><td><b style="color:#6fdc9a">−63%</b></td></tr><tr><td>Gemma 4 26B · 1 × 4K</td><td>137.6 → 212.5</td><td><b style="color:#6fdc9a">+54%</b></td><td>0.7 → 0.3</td><td><b style="color:#6fdc9a">−57%</b></td></tr><tr><td>Gemma 4 26B · 1 × 8K</td><td>102.8 → 195.1</td><td><b style="color:#6fdc9a">+90%</b></td><td>2.42 → 0.61</td><td><b style="color:#6fdc9a">−75%</b></td></tr><tr><td>Gemma 4 26B · 1 × 16K</td><td>84.7 → 165.4</td><td><b style="color:#6fdc9a">+95%</b></td><td>3.94 → 1.28</td><td><b style="color:#6fdc9a">−68%</b></td></tr><tr><td>Gemma 4 26B · 5 × 4K</td><td>301.7 → 423.6</td><td><b style="color:#6fdc9a">+40%</b></td><td>2.41 → 2.14</td><td><b style="color:#6fdc9a">−11%</b></td></tr><tr><td>Gemma 4 26B · 5 × 8K</td><td>229.8 → 322.4</td><td><b style="color:#6fdc9a">+40%</b></td><td>5.28 → 5.09</td><td><b style="color:#6fdc9a">−4%</b></td></tr><tr><td>Gemma 4 26B · 5 × 16K</td><td>162.8 → 213.6</td><td><b style="color:#6fdc9a">+31%</b></td><td>9.99 → 11.55</td><td><b style="color:#e0a283">+16%</b></td></tr></tbody></table></div>
+        <p style="font-size:16px;color:#bdb7a9">llama.cpp → Magnitude. PRO6000, one card, 3 runs per case, 12 of 12 cases, 12/14. Under Magnitude, 4 Inkling requests stopped before 1024 tokens. Part of the gain may come from FP4 arithmetic itself.<small class="zhs">llama.cpp → Magnitude。PRO6000 一張卡、每格 3 次、12／12 完成，12/14。Magnitude 下 Inkling 有 4 個請求未寫滿即停止。提升幅度部分可能來自 FP4 運算本身。</small> <a href="data/AISO_PRO6000_magnitude_20261214.json" download style="color:#d4bb6a">Download .JSON</a></p>
+      </section>
+    </div>
     <div id="brModels" hidden>
       <h3 class="mc-h">Gemma 4 26B A4B vs Inkling 2 Mini<small>AISO1-Windows · llama.cpp · Q4_K_M · 輸出 1024 新基準為 flash attention on；下方輸出 256 舊結果為 off、未重跑</small></h3>
       <section class="report-section st-std" id="purposeBox" aria-label="Purpose">
@@ -168,7 +179,7 @@
     </div>
   </main>
   <script src="machine-picker.js?v=21"></script>
-  <script src="benchmark-result.js?v=31"></script>
+  <script src="benchmark-result.js?v=32"></script>
   <script src="bench-viz.js?v=66"></script>
   <script src="dynamo-bench.js?v=1" defer></script>
   <script src="stress-test-aiso1win-cap.js?v=19"></script>
