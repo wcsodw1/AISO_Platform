@@ -197,7 +197,7 @@ const ENG = [
   let LAD = null;
   function ladder() {
     if (!LAD) return "";
-    const LM = [["gemma26", "Gemma 4 26B"], ["qwen36", "Qwen3.6-35B-A3B"], ["qwen38", "Qwen3.8-27B"]], NPS = [10, 20, 30, 50, 100], INS = [4096, 8192, 16384];
+    const LM = [["gemma26", "Gemma 4 26B"], ["qwen36", "Qwen3.6-35B-A3B"], ["qwen38", "Qwen3.8-27B"], ["inkling", "Inkling 2 Mini"]], NPS = [10, 20, 30, 50, 100], INS = [4096, 8192, 16384];
     const rows = (LAD.kv_types && LAD.kv_types[0] ? LAD.kv_types[0].rows : []);
     const nt = `<small class="zhs">未測</small>`;
     const cell = (m, np, i) => {
@@ -205,10 +205,11 @@ const ENG = [
       if (!r) return `<span class="ld-c off"><i>${k}</i>Not tested${nt}</span>`;
       if (r.status === "PASS") { const v = r.normalized_tps; return `<span class="ld-c ${v >= 20 ? "ok" : v >= 10 ? "mid" : "no"}" title="ctx ${r.ctx_total} · batch ${r.batch} · load ${r.load_s}s · TTFT ${r.ttft_s}s · TPOT ${r.tpot_ms}ms"><i>${k}</i><b>${v.toFixed(1)}</b></span>`; }
       if (r.status === "SKIPPED") return `<span class="ld-c off" title="${esc(r.note || "")}"><i>${k}</i>Skipped<small class="zhs">略過</small></span>`;
+      if (r.status === "UNFINISHED") return `<span class="ld-c off" title="${esc(r.note || "")}"><i>${k}</i>Unfinished<small class="zhs">未測完</small></span>`;
       return `<span class="ld-c off" title="${esc(r.note || "")}"><i>${k}</i>Not tested${nt}</span>`;
     };
     const style = '<style>.st .ld-w{overflow-x:auto}.st .ld-t{border-collapse:collapse;width:100%;font-size:16px}.st .ld-t th,.st .ld-t td{border:1px solid rgba(244,239,228,.2);padding:8px 10px;text-align:left;vertical-align:top}.st .ld-t thead th{color:#d4bb6a}.st .ld-t tbody th{white-space:nowrap}.st .ld-c{display:flex;gap:8px;align-items:baseline;white-space:nowrap}.st .ld-c i{font-style:normal;color:var(--muted,#98a0ad);min-width:2.4em}.st .ld-c.ok b{color:#6fdc9a}.st .ld-c.mid b{color:#d8c779}.st .ld-c.no b{color:#e0a283}.st .ld-c.off{color:var(--muted,#98a0ad)}</style>';
-    return S("Single-card ladder · many users", "單卡階梯 · 多人同時", `${style}<p class="kv-fine">Tokens per second for each of the N users (median of 3); green = 20 or more, yellow = 10 to 20, orange = under 10. llama.cpp b11561, one GPU, Q4_K_M, KV f16. Different protocol from the Standard test above.<small class="zhs">每位使用者每秒 token（3 次中位數），綠色 = 20 以上、黃色 = 10 到 20、橘色 = 10 以下。協定與上面的標準測試不同。</small></p><div class="ld-w"><table class="ld-t"><thead><tr><th></th>${NPS.map(n => `<th>NP ${n}</th>`).join("")}</tr></thead><tbody>${LM.map(([m, n]) => `<tr><th>${esc(n)}</th>${NPS.map(np => `<td>${INS.map(i => cell(m, np, i)).join("")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+    return S("Single-card ladder · many users", "單卡階梯 · 多人同時", `${style}<p class="kv-fine">Tokens per second for each of the N users (median of 3); green = 20 or more, yellow = 10 to 20, orange = under 10. llama.cpp b11561 (Inkling: b12887), one GPU, Q4_K_M, KV f16. Different protocol from the Standard test above.<small class="zhs">每位使用者每秒 token（3 次中位數），綠色 = 20 以上、黃色 = 10 到 20、橘色 = 10 以下。協定與上面的標準測試不同。</small></p><div class="ld-w"><table class="ld-t"><thead><tr><th></th>${NPS.map(n => `<th>NP ${n}</th>`).join("")}</tr></thead><tbody>${LM.map(([m, n]) => `<tr><th>${esc(n)}</th>${NPS.map(np => `<td>${INS.map(i => cell(m, np, i)).join("")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
   }
   function std() {
     const SK = VER === "new" && BYK.baseline_full ? "baseline_full" : "baseline";
