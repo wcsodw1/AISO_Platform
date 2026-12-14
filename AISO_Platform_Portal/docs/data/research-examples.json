@@ -1319,8 +1319,8 @@
     "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14。"
    ],
    "guess": [
-    "Likely cause (not verified): only a limited number of requests run at once, the rest queue, so the first word comes late.",
-    "推測（未驗證）：同時處理的人數有上限，其餘排隊，因此首字等待長。"
+    "Measured: at 10, 20 and 30 users at most 8 requests generate at once and the rest queue. Likely cause of the late first word (not verified).",
+    "實測：10、20、30 人時同時最多 8 個請求在生成，其餘排隊；推測為首字等待長之原因（未驗證）。"
    ]
   }
  },
