@@ -159,7 +159,12 @@
     "More than one machine is not tested.",
     "多機部署尚未驗證。"
    ]
-  ]
+  ],
+  "out": {
+   "kind": "wait",
+   "a": 1.69,
+   "b": 1.47
+  }
  },
  "lmcache": {
   "story": [
@@ -206,7 +211,7 @@
   ],
   "note": [
    "First figure: Qwen3-0.6B, 10/28. +64%: GPT-OSS-20B average of 8 cases, 10/29; runtimes differ.",
-   "兩組數字來自不同模型；+64% 兩邊執行環境不同。"
+   "首項數據：Qwen3-0.6B（10/28）。+64%：GPT-OSS-20B 8 情境平均（10/29）；兩者執行環境不同。"
   ],
   "title": [
    "Cache in main memory, earlier first word",
@@ -281,7 +286,12 @@
     "Adopt only for that usage pattern.",
     "僅建議於上述使用型態採用。"
    ]
-  ]
+  ],
+  "out": {
+   "kind": "wait",
+   "a": 0.22,
+   "b": 0.156
+  }
  },
  "optimize": {
   "story": [
@@ -336,7 +346,7 @@
   ],
   "note": [
    "Gemma 4 26B, one RTX PRO 6000. Seconds are 1,000 divided by the speed.",
-   "生成時間＝1,000 ÷ 輸出速度（換算值，未含首字等待）。"
+   "Gemma 4 26B、單張 RTX PRO 6000。生成時間＝1,000 ÷ 輸出速度（換算值，未含首字等待）。"
   ],
   "title": [
    "Same GPU, faster output",
@@ -431,7 +441,16 @@
     "Keep Inkling on the standard setting.",
     "Inkling 維持標準設定。"
    ]
-  ]
+  ],
+  "out": {
+   "kind": "rate",
+   "a": 132,
+   "b": 222,
+   "unit": [
+    "tok/s",
+    "tok/s"
+   ]
+  }
  },
  "sglang": {
   "story": [
@@ -478,7 +497,7 @@
   ],
   "note": [
    "SGLang, Gemma 4 26B BF16, one card, 12/06.",
-   "結論：前綴重用有效，惟無須更換推論引擎。"
+   "SGLang、Gemma 4 26B BF16、單一 GPU（12/06）。結論：前綴重用有效，惟無須更換推論引擎。"
   ],
   "title": [
    "Reuse works; no need to switch engines",
@@ -553,7 +572,12 @@
     "Stay on vLLM.",
     "維持採用 vLLM。"
    ]
-  ]
+  ],
+  "out": {
+   "kind": "wait",
+   "a": 0.714,
+   "b": 0.224
+  }
  },
  "eagle4": {
   "story": [
@@ -687,7 +711,20 @@
     "Test 8K input to find that turning point.",
     "補測 8K，以界定轉折點。"
    ]
-  ]
+  ],
+  "out": {
+   "kind": "rate",
+   "a": 100,
+   "b": 310,
+   "unit": [
+    "words/s (baseline 100)",
+    "字/秒（基準 100）"
+   ],
+   "extra": [
+    "One request only; at 32 requests it is slower.",
+    "僅為單一請求；32 併發時反而下降。"
+   ]
+  }
  },
  "gufo": {
   "story": [
@@ -813,7 +850,12 @@
     "Test 5 users at once.",
     "補測 5 併發。"
    ]
-  ]
+  ],
+  "out": {
+   "kind": "wait",
+   "a": 21.3,
+   "b": 7.5
+  }
  },
  "maya": {
   "story": [
@@ -945,7 +987,16 @@
     "Find which common models have one.",
     "清查通用模型中具 Maya 引擎者。"
    ]
-  ]
+  ],
+  "out": {
+   "kind": "rate",
+   "a": 70.7,
+   "b": 90.8,
+   "unit": [
+    "tok/s",
+    "tok/s"
+   ]
+  }
  },
  "tensorfold": {
   "story": [
@@ -1071,7 +1122,20 @@
     "Rerun the 100 questions.",
     "重測 100 題品質。"
    ]
-  ]
+  ],
+  "out": {
+   "kind": "rate",
+   "a": 235,
+   "b": 447,
+   "unit": [
+    "tok/s",
+    "tok/s"
+   ],
+   "extra": [
+    "Total output of all requests.",
+    "為全部請求之合計輸出。"
+   ]
+  }
  },
  "slot": {
   "story": [
@@ -1116,7 +1180,7 @@
   ],
   "note": [
    "Gemma 4 26B, one card, 12/11. When many people queue behind a very long document, waits grow to minutes.",
-   "超長文件請求插入時，其他請求須等待數分鐘。"
+   "Gemma 4 26B、單一 GPU（12/11）。超長文件請求插入時，其他請求之等待時間增至數分鐘。"
   ],
   "title": [
    "Split short and long requests",
@@ -1199,7 +1263,12 @@
     "Measure multi-card before buying.",
     "採購前應先完成多卡量測。"
    ]
-  ]
+  ],
+  "out": {
+   "kind": "wait",
+   "a": 1.0,
+   "b": 0.4
+  }
  },
  "basalt": {
   "story": [
@@ -1315,7 +1384,20 @@
     "Standard test with 4K / 8K / 16K and 100 questions.",
     "執行 4K／8K／16K 與 100 題之標準測試。"
    ]
-  ]
+  ],
+  "out": {
+   "kind": "rate",
+   "a": 181,
+   "b": 389,
+   "unit": [
+    "tok/s",
+    "tok/s"
+   ],
+   "extra": [
+    "Test settings are not matched yet.",
+    "測試條件尚未對齊。"
+   ]
+  }
  },
  "colibri": {
   "story": [
@@ -1360,7 +1442,7 @@
   ],
   "note": [
    "Converted from measured ratios; 22.1 GB model on a 102.6 GB card.",
-   "依實測比例換算。"
+   "依實測比例換算；22.1 GB 模型於 102.6 GB GPU 上執行。"
   ],
   "title": [
    "Less video memory, still ahead of llama.cpp",
@@ -1435,7 +1517,20 @@
     "Test a model larger than the card and check answers.",
     "測試超出顯存容量之模型並驗證回答品質。"
    ]
-  ]
+  ],
+  "out": {
+   "kind": "rate",
+   "a": 100,
+   "b": 126,
+   "unit": [
+    "words/s (baseline 100)",
+    "字/秒（基準 100）"
+   ],
+   "extra": [
+    "Lower end of the 126–138 range.",
+    "取 126～138 之下限。"
+   ]
+  }
  },
  "rocm": {
   "story": [
@@ -1476,7 +1571,7 @@
   ],
   "note": [
    "Same machine and files, 3 runs. Benefit: stay on Vulkan.",
-   "建議維持 Vulkan，以避免速度下降。"
+   "相同機器與模型檔，重複 3 次。建議維持 Vulkan，以避免速度下降。"
   ],
   "title": [
    "Stay on Vulkan",
@@ -1551,7 +1646,16 @@
     "Decide whether to test the full ROCm build.",
     "評估是否測試完整版 ROCm。"
    ]
-  ]
+  ],
+  "out": {
+   "kind": "rate",
+   "a": 40.4,
+   "b": 34.5,
+   "unit": [
+    "tok/s",
+    "tok/s"
+   ]
+  }
  },
  "litellm": {
   "story": [

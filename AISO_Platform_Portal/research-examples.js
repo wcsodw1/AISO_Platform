@@ -30,6 +30,13 @@ main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
 .rt-i>p{margin:2px 0 0;font-size:18px;font-weight:700;line-height:1.45}.rt-i:hover,.rt-i:focus{border-color:#d8c779;outline:0}
 .rt-pop{display:none;position:absolute;left:0;right:0;top:100%;z-index:6;margin:0;padding:12px 16px 12px 34px;background:#10141b;border:1px solid rgba(216,199,121,.6);box-shadow:0 22px 50px rgba(0,0,0,.65);font-size:16px;line-height:1.7}.rt-pop li{white-space:normal}
 .rt-i:hover>.rt-pop,.rt-i:focus>.rt-pop{display:block}
+.rt-out{margin-top:12px}.rt-out>h3{margin:0 0 8px;font-size:21.33px}.rt-out>h3 em{font-style:normal;font-size:16px;font-weight:400;color:#98a0ad;margin-left:10px}
+.rt-outg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.rt-o{border:1px solid rgba(243,239,229,.18);border-radius:8px!important;padding:12px 14px;min-width:0}.rt-o.hot{border-color:rgba(242,180,65,.7)}
+.rt-o>span{display:block;font-size:16px;color:#b9b2a3}.rt-o>b{display:block;font-size:40px;line-height:1.15;font-variant-numeric:tabular-nums;color:#b9b2a3}.rt-o.hot>b{color:#f2b441}.rt-o>b small{font-size:16px;font-weight:700;margin-left:8px}
+.rt-o>i{display:block;height:8px;margin:6px 0;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}.rt-o>i>u{display:block;height:100%;width:0;background:#8d8a80}.rt-o.hot>i>u{background:#f2b441}
+.rt-o>p{margin:0;min-height:3.2em;font-size:18px;line-height:1.6;overflow-wrap:anywhere}.rt-o>p::after{content:"▍";color:#f2b441;animation:rtCur .8s steps(1) infinite}.rt-o.done>p::after{content:""}
+@keyframes rtCur{50%{opacity:0}}
+@media(max-width:600px){.rt-outg{grid-template-columns:minmax(0,1fr)}.rt-o>b{font-size:32px}}
 @media(max-width:600px){.rt-fig.key b{font-size:56px}.rt-cmp{flex-direction:column;align-items:stretch}.rt-cmp>i{display:none}}`;
   fetch("data/research-examples.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(D => {
     const x = D && D[key], main = document.querySelector("main");
@@ -63,6 +70,46 @@ main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !bar.animate) { bar.style.width = (v / Math.max(a, b) * 100) + "%"; return; }
         bar.animate([{ width: "0%", offset: 0 }, { width: "100%", offset: run / T }, { width: "100%", offset: 1 }], { duration: T * 1000, iterations: Infinity });
       });
+    }
+    /* the two answers side by side, started together and replayed at the measured times (David 2026-12-14) */
+    if (x.out && x.a && x.b) {
+      const O = x.out, isWait = O.kind === "wait", slow = isWait ? Math.max(O.a, O.b) : 1;
+      const k = isWait ? 4 / slow : 1;                               // screen seconds per measured second
+      const total = isWait ? 0 : Math.round(5 * Math.min(O.a, O.b));  // same answer length on both sides; the slower one needs 5 s
+      const times = n => (n >= 10 ? n.toFixed(0) : n.toFixed(1).replace(/\.0$/, ""));
+      const same = O.unit && /tok/.test(O.unit[0]) ? [`${total} tokens`, `${total} tokens`] : [`${total} words`, `${total} 字`];
+      const pace = !isWait ? [`real time · same ${same[0]} each`, `原速播放・兩側同為 ${same[1]}`] : Math.abs(k - 1) < .15 ? ["real time", "原速播放"] : k > 1 ? [`slowed ${times(k)}×`, `放慢 ${times(k)} 倍播放`] : [`sped up ${times(1 / k)}×`, `加快 ${times(1 / k)} 倍播放`];
+      const what = isWait ? ["First-word wait is measured; the text is a sample.", "首字等待為實測值；文字為示意。"] : ["Output speed is measured; the text is a sample.", "輸出速度為實測值；文字為示意。"];
+      const TXT = ["This is a sample answer. It appears word by word, following the measured result of each side.", "此段為示意回答，文字依兩側各自之實測結果逐步呈現，以比較速度差異。"];
+      const out = document.createElement("div"); out.className = "rt-out";
+      const col = (v, i) => `<div class="rt-o${i ? " hot" : ""}"><span>${two(v[0])}</span><b></b><i><u></u></i><p></p></div>`;
+      out.innerHTML = `<h3>${bi("Output", "輸出對照")}<em>${bi(pace[0], pace[1])}</em></h3><div class="rt-outg">${col(x.a, 0)}${col(x.b, 1)}</div>` +
+        `<p class="rt-story">${bi(what[0], what[1])}${O.extra ? " " + two(O.extra) : ""}</p>`;
+      sol.querySelector(".rt-arch").after(out);
+      const boxes = [...out.querySelectorAll(".rt-o")];
+      const draw = t => {            // t = screen seconds since both started
+        const zh = document.documentElement.getAttribute("data-lang") === "zh", text = TXT[zh ? 1 : 0];
+        boxes.forEach((box, i) => {
+          const v = i ? O.b : O.a, head = box.children[1], bar = box.children[2].firstChild, p = box.children[3];
+          let shown, label;
+          if (isWait) {
+            const real = Math.min(t / k, v), after = t - v * k;       // the text speed is the same on both sides
+            shown = after <= 0 ? 0 : Math.min(1, after / 1.6);
+            label = `${real < 1 ? Math.round(real * 1000) : real.toFixed(2)}<small>${real < 1 ? "ms" : "s"} ${after >= 0 ? (zh ? "開始回答" : "first word") : (zh ? "等待中" : "waiting")}</small>`;
+            bar.style.width = (real / slow * 100) + "%";
+          } else {
+            const got = Math.min(total, t * v); shown = got / total;
+            label = `${(got / v).toFixed(1)}<small>s · ${v} ${esc(O.unit[zh ? 1 : 0])}${shown >= 1 ? (zh ? " · 完成" : " · done") : ""}</small>`;
+            bar.style.width = (shown * 100) + "%";
+          }
+          head.innerHTML = label;
+          p.textContent = text.slice(0, Math.round(text.length * shown));
+          box.classList.toggle("done", shown >= 1);
+        });
+      };
+      const cycle = (isWait ? slow * k + 1.6 : 5) + 2.5;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) draw(cycle);
+      else { let t0 = null; const tick = now => { if (t0 === null) t0 = now; draw(((now - t0) / 1000) % cycle); requestAnimationFrame(tick); }; requestAnimationFrame(tick); draw(0); }
     }
     const CHART = { eagle4: "#opPh2 .p3-figs", optimize: "#opPh2 .p3-figs", sglang: "#lmPh2 .p3-figs", lmcache: "#lmPh2 .p3-figs", colibri: "#opPh2 figure.p3-fig", rayserve: "#rsPh1 figure.p3-fig",
       litellm: "#lrMain .lr-charts" }[key] || "#opPh2 .e4-prev > *:first-child";
