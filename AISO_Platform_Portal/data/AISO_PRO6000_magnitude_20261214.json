@@ -9,7 +9,7 @@
  "output_tokens": 1024,
  "runs": "3 per case, 12 of 12 cases",
  "precision": "Magnitude converts the expert layers to NVFP4 when loading; not the same precision as the Q4_K_M baseline",
- "quality": "not tested",
+ "quality": "100 questions per model answered; static check only (no code run): parses 91/92 Inkling, 92/92 Gemma 4 26B, no repetition loops; accuracy not scored",
  "early_stops": "4 Inkling requests under Magnitude stopped before 1024 tokens",
  "cases": [
   {
