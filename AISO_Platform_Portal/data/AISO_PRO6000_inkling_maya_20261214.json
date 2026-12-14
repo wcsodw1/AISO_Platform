@@ -9,7 +9,7 @@
  "output_tokens": 1024,
  "runs": "3 per case, 12 of 12 cases passed",
  "early_stops": "Maya stopped before 1024 tokens in 8 of 54 requests (98.4% of target output); llama.cpp in 0",
- "quality": "not tested in this run",
+ "quality": "100 questions answered; static check only (no code run): 0 blank, 0 loops, code parses 91/92; accuracy not scored",
  "cases": [
   {
    "users": 1,
