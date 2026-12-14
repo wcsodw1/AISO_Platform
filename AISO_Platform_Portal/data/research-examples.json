@@ -2216,6 +2216,12 @@
   ],
   "chips": [
    {
+    "v": "+21～+42%",
+    "en": "total output, two cards (4K)",
+    "zh": "兩卡總輸出（4K）",
+    "good": true
+   },
+   {
     "v": "99.5%",
     "en": "requests answered",
     "zh": "請求完成",
@@ -2233,8 +2239,8 @@
    "12/14 實機測試。「單機部署」為推論值而非實測；+8% 來自閘道層額外負擔之另一項測試。"
   ],
   "title": [
-   "One entrance; one machine down is fine",
-   "單一入口，單機故障不中斷服務"
+   "Two cards: users with a first word within 3 s go from fewer than 4 to 4 (fewer than 8)",
+   "兩卡：首字 3 秒內由單卡不到 4 人增至 4 人（不到 8 人）"
   ],
   "points": [
    [
@@ -2288,6 +2294,12 @@
   ],
   "detail": [
    [
+    "Two cards (12/14)",
+    "兩卡實測（12/14）",
+    "Two cards, llama.cpp Q4, 4K: users with a first word within 3 s (p95) go from fewer than 4 to 4 (fewer than 8); total output +21% to +42% for twice the hardware. LiteLLM routing and simple turn-taking differ by at most 7% in total output. 4 LiteLLM workers were slower (8 users, median first word 4.6 → 6.3 s), so 1 is kept. Slowest speed per user: pending.",
+    "兩卡 llama.cpp Q4、4K：首字 3 秒內（p95）由單卡不到 4 人增至 4 人（不到 8 人）；總輸出 +21%～+42%，硬體成本加倍。LiteLLM 分派與單純輪流之總輸出差距在 7% 以內。開 4 個 workers 反而較慢（8 人首字中位 4.6→6.3 秒），維持 1 個。每人最慢速度待補。"
+   ],
+   [
     "Method",
     "測試方法",
     "Real requests through the gateway to two machines, one switched off partway.",
@@ -2319,6 +2331,10 @@
     [
      "With 8 people it is only 1% ahead of clients taking turns: the value is one entry point, not speed.",
      "8 人時僅較客戶端輪流分派高 1%；價值在統一入口，不在加速。"
+    ],
+    [
+     "With many users and long input, llama.cpp queues the reading of inputs (inferred, not verified).",
+     "多人長輸入時，llama.cpp 之讀入輸入互相排隊（推測，未驗證）。"
     ]
    ],
    "src": [
@@ -2383,8 +2399,8 @@
    "單一短樣本；節省量隨閒置時間增加（PRO 6000、Gemma 4 26B）。"
   ],
   "title": [
-   "Adds copies when busy, drops them when idle",
-   "依負載自動擴縮副本"
+   "Two cards: 32 users get the first word within 3 s at 4K (not at 8K)",
+   "兩卡：4K 輸入 32 人首字 3 秒內（8K 未達）"
   ],
   "points": [
    [
@@ -2441,6 +2457,12 @@
    ]
   ],
   "detail": [
+   [
+    "Two cards (12/14)",
+    "兩卡實測（12/14）",
+    "Two cards, vLLM BF16, 4K: 32 users, first word p95 2.87 s (2.44 s with LiteLLM routing), within the 3 s target; 8K at 32 users 6.04 s, not met. Autoscaling ran 16 users for 30 min: 1,622 requests, 0 failed, first word p95 0.54 s. LiteLLM in front of Ray adds only 0.1 s. Engine and precision differ from the llama.cpp Q4 gateway test, so 32 users against 8 is not an improvement figure.",
+    "兩卡 vLLM BF16、4K：32 人首字 p95 2.87 秒（LiteLLM 路由 2.44 秒），達 3 秒目標；8K 32 人 6.04 秒未達。自動擴充 16 人連續 30 分鐘 1,622 筆 0 失敗，首字 p95 0.54 秒。LiteLLM 前再疊 Ray 僅多 0.1 秒。引擎與精度與 llama.cpp Q4 閘道測試不同，32 人與 8 人之差不可視為優化幅度。"
+   ],
    [
     "Method",
     "測試方法",
