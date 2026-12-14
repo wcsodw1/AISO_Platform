@@ -658,8 +658,8 @@
    "SGLang、Gemma 4 26B BF16、單一 GPU（12/06）。結論：前綴重用有效，惟無須更換推論引擎。"
   ],
   "title": [
-   "SGLang: one card serves 5 users at 4K (vLLM 20); reuse works, no need to switch engines",
-   "SGLang：一張卡 4K 服務 5 人（vLLM 20 人）；前綴重用有效，無須更換引擎"
+   "SGLang: one card serves 10 users at 4K (vLLM 20); reuse works, no need to switch engines",
+   "SGLang：一張卡 4K 服務 10 人（vLLM 20 人）；前綴重用有效，無須更換引擎"
   ],
   "points": [
    [
@@ -771,7 +771,7 @@
      ],
      "v": [
       [
-       "5",
+       "10",
        "≥30"
       ],
       [
@@ -790,8 +790,8 @@
     "vLLM 同條件（Gemma 4）：20／5／<5（只看速度 ≥30／≥30／20）。兩者皆 BF16。"
    ],
    "common": [
-    "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14.",
-    "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14。"
+    "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14; warmed-up retest 12/15.",
+    "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14；12/15 暖機補測。"
    ]
   }
  },
@@ -1395,8 +1395,8 @@
     "與 llama.cpp 使用同一 Q4_K_M 模型檔。"
    ],
    "common": [
-    "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14.",
-    "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14。"
+    "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14; warmed-up retest 12/15.",
+    "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14；12/15 暖機補測。"
    ],
    "guess": [
     "Why the first word is late: Maya generates at most 8 requests at once (measured peak 8 at 10 / 20 / 30 users); the rest queue, so the wait grows with users, while each user still gets at least 28 tok/s at 4K. The limit of 8 is built into the program, not a setting.",
@@ -1430,8 +1430,8 @@
    "PRO 6000（GPU 3）、Inkling 2 Mini、TensorFold 1.3.10 使用 ModelOpt NVFP4，關閉草稿與提示快取；基準為同卡 llama.cpp Q4_K_M；輸出 1,024、3 次取中位數（12/14）。精度不同。先前 12/06 測試（Qwen3.6 35B，MLX 4-bit）保留於下方完整數據。"
   ],
   "title": [
-   "TensorFold: users served per card not yet tested; sooner first word, do not adopt yet",
-   "TensorFold：一張卡能服務幾人待補測；首字較快，暫不導入"
+   "TensorFold: one card serves fewer than 10 users at 4K; sooner first word, do not adopt yet",
+   "TensorFold：一張卡 4K 服務不到 10 人；首字較快，暫不導入"
   ],
   "points": [
    [
@@ -1647,27 +1647,27 @@
      ],
      "v": [
       [
-       "待測",
-       ""
+       "<10",
+       "10"
       ],
       [
-       "待測",
-       ""
+       "<10",
+       "<10"
       ],
       [
-       "待測",
-       ""
+       "<10",
+       "<10"
       ]
      ]
     }
    ],
    "note": [
-    "The 12/14 run did not start because it was set to 30 places (a setting, not the engine); 10 and 20 users will be retested.",
-    "12/14 因設定為 30 個位置而未啟動（屬設定問題，非引擎無法執行），10、20 人待補測。"
+    "At 4K, 10 users: slowest 22 tok/s, first word 8.3 s. 5 users not tested. 20 users did not start at 18,432 context per user; a retest with a smaller context is under way.",
+    "4K、10 人：最慢 22 tok/s、首字 8.3 秒。5 人未測。20 人在每人 18,432 上下文下啟動失敗，以較小上下文補測中。"
    ],
    "common": [
-    "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14.",
-    "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14。"
+    "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14; warmed-up retest 12/15.",
+    "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14；12/15 暖機補測。"
    ]
   }
  },
@@ -2131,8 +2131,8 @@
     "llama.cpp 同條件（Gemma 4）：<5／<5／<5（只看速度 10／10／5）。Basalt 為 NVFP4＋KV fp8、llama.cpp 為 Q4_K_M，精度不同。"
    ],
    "common": [
-    "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14.",
-    "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14。"
+    "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14; warmed-up retest 12/15.",
+    "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14；12/15 暖機補測。"
    ],
    "guess": [
     "Likely cause (not verified): with many long inputs at once, reading the input queues up; generation is fast but that stage is not shared.",
@@ -3223,15 +3223,15 @@
      ],
      "v": [
       [
-       "<10",
+       "<5",
        "10"
       ],
       [
-       "<10",
+       "<5",
        "10"
       ],
       [
-       "<10",
+       "<5",
        "10"
       ]
      ]
@@ -3242,8 +3242,8 @@
     "Inkling 20 人時每人僅約 1～3 tok/s。Magnitude 為 NVFP4、llama.cpp 為 Q4_K_M，精度不同。"
    ],
    "common": [
-    "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14.",
-    "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14。"
+    "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14; warmed-up retest 12/15.",
+    "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14；12/15 暖機補測。"
    ]
   }
  },
