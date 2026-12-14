@@ -336,14 +336,20 @@
        "status": "done",
        "en": "Real GPUs: with 3 retries 728 requests, 0 failed through the kill and the restart. With 1 retry 656 requests, 5 failed: 3 within 1.2 s of the kill, 2 about 32 s later when the restarted backend was still loading. Keep num_retries at 3 or more.",
        "zh": "真機：重試 3 次，728 個請求，關機與重啟全程 0 失敗。重試 1 次，656 個請求失敗 5 個：3 個在關機後 1.2 秒內，2 個在約 32 秒後（重啟的後端還在載入）。num_retries 建議 3 以上。"
+      },
+      {
+       "at": "2026-12-14",
+       "status": "done",
+       "en": "Real machine retest: two llama.cpp Q4 Gemma 4 26B servers (4 slots each) on PRO6000 GPU 2, least-busy, retries 2, cooldown 30 s, 8 at once; server B stopped at 25 s and restarted at 58 s, 3 runs. 4 of 845 failed (all in run 2: answers that were streaming from B at the moment it stopped). Slowest during the outage 5.5 s (normal 3.6 s). B back in service about 30 s after restart.",
+       "zh": "真機重測：PRO6000 GPU 2 上兩個 llama.cpp Q4 Gemma 4 26B（各 4 個位置），找最閒、重試 2 次、冷卻 30 秒、同時 8 筆；第 25 秒關掉 B、第 58 秒重開，3 次。845 筆中 4 筆失敗（都在第 2 次，是 B 關掉當下正在輸出的回答被切斷）。期間最慢 5.5 秒（平時 3.6 秒）。B 重開後約 30 秒回到服務。"
       }
      ],
-     "result_en": "Real GPUs: 0 of 728 failed (3 retries); 5 of 656 with 1 retry",
-     "result_zh": "真機：重試 3 次，728 個 0 失敗；重試 1 次，656 個失敗 5 個",
+     "result_en": "Real GPUs: 0 of 728 failed (3 retries); 5 of 656 with 1 retry Real machine retest: two llama.cpp Q4 Gemma 4 26B servers (4 slots each) on PRO6000 GPU 2, least-busy, retries 2, cooldown 30 s, 8 at once; server B stopped at 25 s and restarted at 58 s, 3 runs. 4 of 845 failed (all in run 2: answers that were streaming from B at the moment it stopped). Slowest during the outage 5.5 s (normal 3.6 s). B back in service about 30 s after restart.",
+     "result_zh": "真機：重試 3 次，728 個 0 失敗；重試 1 次，656 個失敗 5 個 真機重測：PRO6000 GPU 2 上兩個 llama.cpp Q4 Gemma 4 26B（各 4 個位置），找最閒、重試 2 次、冷卻 30 秒、同時 8 筆；第 25 秒關掉 B、第 58 秒重開，3 次。845 筆中 4 筆失敗（都在第 2 次，是 B 關掉當下正在輸出的回答被切斷）。期間最慢 5.5 秒（平時 3.6 秒）。B 重開後約 30 秒回到服務。",
      "why_en": "Do users notice?",
      "why_zh": "使用者會發現嗎？",
-     "res_en": "No: 0 of 728 requests failed",
-     "res_zh": "不會：728 個請求 0 失敗",
+     "res_en": "Real machine: 4 of 845 failed (answers cut while streaming); +1.9 s slowest; back in 30 s",
+     "res_zh": "真機：845 筆 4 筆失敗（正在輸出的回答被切斷）；最慢 +1.9 秒；30 秒恢復",
      "note_en": "Real machine. With 3 retries nothing failed; with 1 retry 5 of 656 failed. Raise retries from 1 to 3.",
      "note_zh": "真機。重試 3 次沒有失敗；重試 1 次 656 個失敗 5 個。建議重試次數從 1 調到 3。"
     },
@@ -398,14 +404,22 @@
        "status": "done",
        "en": "Real LiteLLM on a Mac with two fake models: one takes short questions only, one takes long ones. With the fallback set, a 5000-word question moved to the big model and worked. Without it, every long question failed.",
        "zh": "真的 LiteLLM 加兩個假模型（Mac）：一個只收短問題，一個收長問題。設了改送後，5000 字的問題自動改送大模型並成功；沒設時，長問題全部失敗。"
+      },
+      {
+       "at": "2026-12-14",
+       "status": "done",
+       "en": "Real machine: vLLM Gemma 4 26B (max length 140,000) on GPU 2, direct vs through LiteLLM. 64K: 9.3–10.6 vs 9.4–9.8 s; 128K: 25.3–25.4 vs 25.4–25.5 s; 4 at once at 64K median 29.6 vs 29.8 s. All succeeded, input token counts identical (no truncation, no timeout, default timeout settings).",
+       "zh": "真機：GPU 2 上 vLLM Gemma 4 26B（最長 140,000），直連對經 LiteLLM。64K：9.3–10.6 對 9.4–9.8 秒；128K：25.3–25.4 對 25.4–25.5 秒；4 筆同時 64K 中位 29.6 對 29.8 秒。全部成功、輸入 token 數一致（沒截斷、沒逾時，預設逾時設定）。"
       }
      ],
      "why_en": "Does it go to a machine that can take it?",
      "why_zh": "會交給撐得住的機器嗎？",
      "note_en": "Real LiteLLM on a Mac with two fake models: one takes short questions only, one takes long ones. With the fallback set, a 5000-word question moved to the big model and worked. Without it, every long question failed.",
      "note_zh": "真的 LiteLLM 加兩個假模型（Mac）：一個只收短問題，一個收長問題。設了改送後，5000 字的問題自動改送大模型並成功；沒設時，長問題全部失敗。",
-     "res_en": "Long question: 10 of 10 answered by the big model; without the setting 0 of 10",
-     "res_zh": "長問題：10 個全由大模型回答；沒設定時 0 個"
+     "res_en": "Real machine 128K: +0.1 s through LiteLLM, nothing cut off",
+     "res_zh": "真機 128K：經 LiteLLM 只多 0.1 秒，沒有截斷",
+     "result_en": " Real machine: vLLM Gemma 4 26B (max length 140,000) on GPU 2, direct vs through LiteLLM. 64K: 9.3–10.6 vs 9.4–9.8 s; 128K: 25.3–25.4 vs 25.4–25.5 s; 4 at once at 64K median 29.6 vs 29.8 s. All succeeded, input token counts identical (no truncation, no timeout, default timeout settings).",
+     "result_zh": " 真機：GPU 2 上 vLLM Gemma 4 26B（最長 140,000），直連對經 LiteLLM。64K：9.3–10.6 對 9.4–9.8 秒；128K：25.3–25.4 對 25.4–25.5 秒；4 筆同時 64K 中位 29.6 對 29.8 秒。全部成功、輸入 token 數一致（沒截斷、沒逾時，預設逾時設定）。"
     }
    ],
    "mean_en": "When a machine breaks, no request fails and users do not notice.",
