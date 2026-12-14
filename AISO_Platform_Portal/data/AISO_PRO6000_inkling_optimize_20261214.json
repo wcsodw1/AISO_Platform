@@ -1,0 +1,83 @@
+{
+ "date": "2026-12-14",
+ "machine": "PRO6000, one card",
+ "model": "Inkling 2 Mini Q4_K_M",
+ "engine": "llama.cpp b12887",
+ "change": "batch 4096 / ubatch 2048",
+ "output_tokens": 1024,
+ "runs": "3 per case, 12 of 12 cases passed",
+ "cases": [
+  {
+   "users": 1,
+   "input": "4K",
+   "standard": {
+    "tok_s": 88.0,
+    "ttft_s": 1.12
+   },
+   "batch4096": {
+    "tok_s": 88.0,
+    "ttft_s": 1.01
+   }
+  },
+  {
+   "users": 1,
+   "input": "8K",
+   "standard": {
+    "tok_s": 82.8,
+    "ttft_s": 1.92
+   },
+   "batch4096": {
+    "tok_s": 81.9,
+    "ttft_s": 1.84
+   }
+  },
+  {
+   "users": 1,
+   "input": "16K",
+   "standard": {
+    "tok_s": 70.5,
+    "ttft_s": 3.92
+   },
+   "batch4096": {
+    "tok_s": 70.1,
+    "ttft_s": 3.72
+   }
+  },
+  {
+   "users": 5,
+   "input": "4K",
+   "standard": {
+    "tok_s": 165.4,
+    "ttft_s": 6.56
+   },
+   "batch4096": {
+    "tok_s": 170.9,
+    "ttft_s": 7.95
+   }
+  },
+  {
+   "users": 5,
+   "input": "8K",
+   "standard": {
+    "tok_s": 116.1,
+    "ttft_s": 14.01
+   },
+   "batch4096": {
+    "tok_s": 118.8,
+    "ttft_s": 17.61
+   }
+  },
+  {
+   "users": 5,
+   "input": "16K",
+   "standard": {
+    "tok_s": 62.3,
+    "ttft_s": 35.32
+   },
+   "batch4096": {
+    "tok_s": 67.4,
+    "ttft_s": 39.37
+   }
+  }
+ ]
+}
