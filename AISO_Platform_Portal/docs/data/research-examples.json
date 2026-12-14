@@ -1101,8 +1101,8 @@
     "10 人時每人最慢速度：4K 21.3 → 43.1、8K 18.9 → 38.3 tok/s。總輸出：10 人 4K +79%、8K +82%；5 人 4K／8K／16K +142%／+124%／+99%。4K、5 人首字 p95 開關皆約 3.2～3.3 秒。草稿接受率 31～32%。"
    ],
    "common": [
-    "Not measured: 20 / 30 users (only 8 ran at once, the GPU memory limit) and 16K with 10 users on EAGLE-4 (only 5 ran at once). Qwen3.8 27B BF16, SGLang, one PRO6000 card, 1 run, 12/15.",
-    "未測到：20／30 人（顯存限制，實際同時僅 8 人）、EAGLE-4 的 16K 10 人（實際同時僅 5 人）。Qwen3.8 27B BF16、SGLang、PRO6000 單卡、1 次、12/15。"
+    "Not measured: 20 / 30 users (only 8 ran at once, the GPU memory limit) and 16K with 10 users on EAGLE-4 (only 5 ran at once). Tuned draft: 8 steps, 12 words. Qwen3.8 27B BF16, SGLang, one PRO6000 card, 1 run, 12/15.",
+    "未測到：20／30 人（顯存限制，實際同時僅 8 人）、EAGLE-4 的 16K 10 人（實際同時僅 5 人）。草稿為調校後設定（8 步、12 字）。Qwen3.8 27B BF16、SGLang、PRO6000 單卡、1 次、12/15。"
    ],
    "guess": [
     "Each user is faster, but the first word does not arrive sooner. More than 10 users needs a setup that holds more KV (for example two cards).",
