@@ -492,16 +492,16 @@
     }
    ],
    "now": {
-    "kind": "wait",
-    "zh": "已於 PRO6000 編譯完成；試跑排定今日 Muse Glimmer 之後（約 17:25）",
-    "en": "Built on PRO6000; smoke test scheduled today after Muse Glimmer (about 17:25)",
+    "kind": "wrap",
+    "zh": "測試完成（12/14）：速度較 llama.cpp 快 28%～38%，惟答案錯亂（單一請求亦同），暫不導入；報告更新中",
+    "en": "Tested (12/14): 28% to 38% faster than llama.cpp, but answers are garbled (also one request at a time); not adopted; report being updated",
     "as_of": "2026-12-14"
    },
    "stages": [
-    "wait",
-    "wait",
-    "wait",
-    "wait"
+    "done",
+    "done",
+    "done",
+    "part"
    ],
    "zh": "桌機跑大型量化模型",
    "href": "kyojin-report.html"
