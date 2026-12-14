@@ -75,7 +75,7 @@ main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
       detail = document.createElement("section");
       detail.className = "rt-detail";
       detail.innerHTML = "<h3>" + bi("Study notes", "研究說明") + "</h3><dl>" + x.detail.map(r => `<dt>${bi(r[0], r[1])}</dt><dd>${bi(r[2], r[3])}</dd>`).join("") + "</dl>" +
-        (key === "optimize" || key === "glimmer" ? '<a href="benchmark-result.html' + (key === "glimmer" ? "#glimmer" : "") + '">' + bi("Benchmark Result →", "到 Benchmark Result →") + "</a>" : "");
+        (key === "optimize" || key === "glimmer" || key === "kyojin" ? '<a href="benchmark-result.html' + (key === "optimize" ? "" : "#" + key) + '">' + bi("Benchmark Result →", "到 Benchmark Result →") + "</a>" : "");
     }
     /* before → after as a race to the finish: the faster side arrives first. Time values: less is faster; speeds: more is faster. */
     const num = v => { const t = String(v[1][0][0]).replace(/,/g, ""), f = t.match(/\d+(\.\d+)?/g); return f ? +f[f.length - 1] : 0; };

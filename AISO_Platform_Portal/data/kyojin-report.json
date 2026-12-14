@@ -1,16 +1,12 @@
 {
  "updated": "2026-12-14",
  "headline": {
-  "en": "Testing: speed and video memory",
-  "zh": "測試中：速度與顯存比較",
+  "en": "Kyojin (EXL3): total output 28–38% above llama.cpp in 5 of 6 cases",
+  "zh": "Kyojin（EXL3）：6 組中 5 組總輸出較 llama.cpp 提升 28%～38%",
   "items": [
    [
-    "(1) Faster than llama.cpp at about 4 bit? (2) How much video memory? (3) EXL3 can go below 3 bit: does quality hold, so larger models fit a desktop card?",
-    "（1）同級 4 bit 下，每秒輸出與首字時間是否優於 llama.cpp？（2）顯存占用多少？（3）EXL3 可降至 3 bit 以下，品質能否維持，使更大模型放進桌機顯卡？"
-   ],
-   [
-    "One PRO 6000, Gemma 4 26B, EXL3 4.1 bit against GGUF Q4_K_M.",
-    "PRO 6000 單卡，Gemma 4 26B，EXL3 4.1 bit 對照 GGUF Q4_K_M。"
+    "Gemma 4 26B, EXL3 4.1 bit against GGUF Q4_K_M (different files and quantisation). One PRO 6000 (GPU 2), same prompts, 1,024 output tokens, median of 3 runs, 12/14. Kyojin is called from Python, not over HTTP. Positive means better.",
+    "Gemma 4 26B，EXL3 4.1 bit 對照 GGUF Q4_K_M（檔案格式與量化方式不同）。單張 PRO 6000（GPU 2）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。Kyojin 由 Python 直接呼叫，未經 HTTP。正值代表較佳。"
    ]
   ]
  },
@@ -50,109 +46,52 @@
   "done": [
    "Done",
    "完成"
-  ],
-  "wait": [
-   "Not started",
-   "未開始"
   ]
  },
  "parts": [
   {
    "n": 1,
-   "en": "Can we use it?",
-   "zh": "可以用嗎",
+   "en": "Test",
+   "zh": "測試",
    "status": "done",
-   "mean_en": "Check the source, the machine, the download and the licence.",
-   "mean_zh": "檢查來源、機器、下載與授權。",
-   "tone": "good",
-   "big": "Possible",
-   "big_en": "MIT licence, but needs compiling and PyTorch",
-   "big_zh": "MIT 授權，但需要編譯與 PyTorch",
+   "mean_en": "Gemma 4 26B on one PRO 6000; 1 and 5 requests; 4K / 8K / 16K input. Both model files are about 17.0 GB.",
+   "mean_zh": "Gemma 4 26B，單張 PRO 6000；併發數 1／5；輸入 4K／8K／16K。兩者模型檔皆約 17.0 GB。",
+   "tone": "",
+   "big": "+28～+38%",
+   "big_en": "total output, 5 of 6 cases",
+   "big_zh": "總輸出（6 組中 5 組）",
    "label_en": "Note",
    "label_zh": "注意",
-   "sum_en": "Source: Yamz-Labs/kyojin v1.9.3, built on ExLlamaV3. Its main target is a 128 GB Strix Halo machine (Linux, ROCm 7); our AISO1 cannot be reached right now. The NVIDIA path was only tested on an RTX 3090. Smallest model: Flint-40B EXL3, 17.9 GB (Apache 2.0).",
-   "sum_zh": "來源：Yamz-Labs/kyojin v1.9.3，基於 ExLlamaV3。主要目標平台為 128 GB 的 Strix Halo（Linux、ROCm 7）；本平台 AISO1 目前無法連線。NVIDIA 路徑僅於 RTX 3090 測試。最小模型：Flint-40B EXL3，17.9 GB（Apache 2.0）。",
-   "tables": []
-  },
-  {
-   "n": 2,
-   "en": "Does it start on one machine?",
-   "zh": "單卡啟動可行性",
-   "status": "wait",
-   "mean_en": "Start Kyojin with the model we prefer: Gemma 4 26B.",
-   "mean_zh": "以偏好模型 Gemma 4 26B 啟動 Kyojin。",
-   "tone": "",
-   "big": "—",
-   "big_en": "not tested yet",
-   "big_zh": "尚未測試",
-   "label_en": "Plan",
-   "label_zh": "計畫",
-   "sum_en": "Candidate: turboderp Gemma-4-26B-A4B EXL3 4.10bpw, 16.9 GB (Apache 2.0). ExLlamaV3 supports Gemma 4, but Kyojin itself was only tested on other models. Needs a download.",
-   "sum_zh": "候選：turboderp Gemma-4-26B-A4B EXL3 4.10bpw，16.9 GB（Apache 2.0）。上游 ExLlamaV3 支援 Gemma 4；Kyojin 本身僅驗證過其他模型。需先下載。",
-   "tables": []
-  },
-  {
-   "n": 3,
-   "en": "Is it better than llama.cpp?",
-   "zh": "與 llama.cpp 比較",
-   "status": "wait",
-   "mean_en": "Same model, same questions, compare speed and answer quality.",
-   "mean_zh": "以相同模型與題目比較速度與回答品質。",
-   "tone": "",
-   "big": "—",
-   "big_en": "not tested yet",
-   "big_zh": "尚未測試",
-   "label_en": "Plan",
-   "label_zh": "計畫",
-   "sum_en": "Baseline: unsloth gemma-4-26B-A4B UD-Q4_K_M, 16.9 GB, the same file as our other tests.",
-   "sum_zh": "對照基準：unsloth gemma-4-26B-A4B UD-Q4_K_M，16.9 GB，與其他測試相同。",
+   "sum_en": "Answer quality not tested; one trial output repeated a sentence. Needs building from source and a PyTorch container.",
+   "sum_zh": "回答品質尚未評估；試跑時有一段輸出出現重複句。需自行編譯，並使用 PyTorch 容器。",
    "tables": []
   }
  ],
  "links": [],
  "notes": [
-  "資料來源：研究清單（rd-list.json）的可行性檢查，2026-12-08；尚無實測數字"
+  "資料來源：研發部 2026-12-14 實測（data/AISO_PRO6000_kyojin_20261214.json）"
  ],
  "verdict": {
   "a": [
-   "The same model as EXL3 on Kyojin: speed and video memory",
-   "同一模型以 EXL3 格式於 Kyojin 執行：速度與顯存比較"
+   "Kyojin (EXL3): total output 28–38% above llama.cpp in 5 of 6 cases",
+   "Kyojin（EXL3）：6 組中 5 組總輸出較 llama.cpp 提升 28%～38%"
   ],
   "b": [
-   "One PRO 6000, Gemma 4 26B, EXL3 4.1 bit against GGUF Q4_K_M.",
-   "PRO 6000 單卡，Gemma 4 26B，EXL3 4.1 bit 對照 GGUF Q4_K_M。"
+   "Gemma 4 26B on one PRO 6000; 1 and 5 requests; 4K / 8K / 16K input. Both model files are about 17.0 GB.",
+   "Gemma 4 26B，單張 PRO 6000；併發數 1／5；輸入 4K／8K／16K。兩者模型檔皆約 17.0 GB。"
   ],
   "res": [
-   "Testing.",
-   "測試中。"
+   "Total output +28% to +38% in 5 of 6 cases; −3% with one request at 4K",
+   "總輸出 6 組中 5 組 +28%～+38%；併發 1、4K 為 −3%"
   ],
   "rec": [
-   "Decide after the test.",
-   "測試完成後評估。"
+   "Adopt with conditions: quality test first.",
+   "有條件導入，先做品質評估。"
   ],
   "next": [
-   "Below 3 bit with quality check (not in this run).",
-   "3 bit 以下之品質與可容納模型大小（本輪未測）。"
+   "Quality test first: 100 questions against llama.cpp answers. Below 3 bit was not tested in this run.",
+   "先做品質評估（100 題，與 llama.cpp 答案對照）再決定。3 bit 以下本輪未測，列為後續。"
   ],
-  "rows": [
-   [
-    [
-     "Speed and quality",
-     "速度與品質"
-    ],
-    [
-     "Not tested",
-     "未測"
-    ],
-    [
-     "No data",
-     "沒有數據"
-    ],
-    [
-     "stress-test-pro6000-q4km.html#ot-engines-kyojin",
-     1
-    ]
-   ]
-  ]
+  "rows": []
  }
 }
