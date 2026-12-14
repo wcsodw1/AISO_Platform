@@ -4,9 +4,9 @@
   const host = document.getElementById("brEng"); if (!host) return;
   const bi = (en, zh) => `${en}<small class="zhs">${zh}</small>`;
   const MODEL = { inkling: "Inkling 2 Mini", gemma26: "Gemma 4 26B" };
-  const ENG = { llama: ["llama.cpp", "Q4_K_M"], maya: ["Project Maya", "Q4_K_M"], magnitude: ["Magnitude", "NVFP4"], basalt: ["Basalt", "NVFP4 + KV fp8"], kyojin: ["Kyojin", "EXL3 4.10 bpw"] };
-  const DIFF = { magnitude: 1, basalt: 1, kyojin: 1 };
-  const SAY = { llama: ["Baseline", "基準"], maya: ["Adopt", "導入"], magnitude: ["Adopt with conditions", "有條件導入"], basalt: ["Adopt with conditions", "有條件導入"], kyojin: ["Do not use: garbled answers", "不可用・答案錯亂"] };
+  const ENG = { llama: ["llama.cpp", "Q4_K_M"], maya: ["Project Maya", "Q4_K_M"], magnitude: ["Magnitude", "NVFP4"], basalt: ["Basalt", "NVFP4 + KV fp8"], kyojin: ["Kyojin", "EXL3 4.10 bpw"], vllm: ["vLLM 0.29.0", "BF16, 52 GB"], sglang: ["SGLang", "BF16, 52 GB"] };
+  const DIFF = { magnitude: 1, basalt: 1, kyojin: 1, vllm: 1, sglang: 1 };
+  const SAY = { llama: ["Baseline", "基準"], maya: ["Adopt", "導入"], magnitude: ["Adopt with conditions", "有條件導入"], basalt: ["Adopt with conditions", "有條件導入"], kyojin: ["Do not use: garbled answers", "不可用・答案錯亂"], vllm: ["Candidate for many users", "多人服務候選"], sglang: ["Usable; vLLM is faster", "可行・vLLM 較快"] };
   const CSS = `#brEng .eg-sw{display:flex;flex-wrap:wrap;gap:8px 28px;margin:14px 0}#brEng .eg-sw div{display:flex;gap:8px;align-items:center;font-size:16px;color:#cfc7b4}
 #brEng .eg-sw button{font:inherit;font-size:16px;padding:7px 16px;background:transparent;border:1px solid rgba(216,199,121,.5);color:#f3efe5;cursor:pointer}#brEng .eg-sw button[aria-pressed=true]{background:#d4bb6a;color:#14171c}
 #brEng .eg-r{display:grid;grid-template-columns:1.35fr 1.2fr 1.2fr 1.1fr .8fr 1.15fr;gap:4px 10px;align-items:center;padding:11px 6px;border-bottom:1px solid rgba(243,239,229,.12);font-size:16px;color:#f3efe5;min-width:0}
@@ -38,7 +38,7 @@
       <div class="eg-sw">${sw(bi("People", "人數"), [[1, "1"], [5, "5"]], np, "np")}${sw(bi("Input", "輸入"), [["4K", "4K"], ["8K", "8K"], ["16K", "16K"]], inp, "in")}</div>
       ${["inkling", "gemma26"].map(m => `<h3 class="eg-m">${MODEL[m]}</h3>${head}${D.rows.filter(r => r.model === m).map(r => line(r, D.rows)).join("")}`).join("")}
       <p style="font-size:16px;color:#bdb7a9">${bi("Each figure reads llama.cpp → engine on the same card; + is better. PRO6000, one card, 1024 output tokens, median of 3 runs, 12/14.", "數字為同一張卡的 llama.cpp → 引擎；+ 代表較佳。PRO6000 單卡、輸出 1024 字、3 次中位數，12/14。")}</p>
-      <p style="font-size:16px;color:#e0a283">${bi("Inkling score gap: llama.cpp ran out of length on 17 questions. On the other 83 all four are level (llama.cpp 80, Maya 79, Magnitude 79, Basalt 78). TensorFold could not load either model.", "Inkling 分數差距來自 llama.cpp 有 17 題超出長度上限未寫完；其餘 83 題四者相當（llama.cpp 80、Maya 79、Magnitude 79、Basalt 78），能力無實質差異。TensorFold 無法載入這兩個模型。")} <a href="data/AISO_PRO6000_engines_20261214.json" download style="color:#d4bb6a">Download .JSON</a></p>
+      <p style="font-size:16px;color:#e0a283">${bi("Inkling score gap: llama.cpp ran out of length on 17 questions. On the other 83 all four are level (llama.cpp 80, Maya 79, Magnitude 79, Basalt 78). vLLM and SGLang use BF16 weights (3x the size of Q4_K_M), with prefix reuse off, so SGLang's reuse advantage is not shown.", "Inkling 分數差距來自 llama.cpp 有 17 題超出長度上限未寫完；其餘 83 題四者相當（llama.cpp 80、Maya 79、Magnitude 79、Basalt 78），能力無實質差異。vLLM、SGLang 使用 BF16 權重（大小為 Q4_K_M 的 3 倍），且關閉前綴重用，故 SGLang 之重用優勢未反映。")} <a href="data/AISO_PRO6000_engines_20261214.json" download style="color:#d4bb6a">Download .JSON</a></p>
     </section>`;
   }
   host.addEventListener("click", e => { const b = e.target.closest("[data-np],[data-in]"); if (!b) return; if (b.dataset.np) np = +b.dataset.np; else inp = b.dataset.in; render(); });
