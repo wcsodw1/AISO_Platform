@@ -87,8 +87,10 @@
     /* conclusion (RD, 2026-12-11): recommended setup / benefit / to confirm before use, at the end of Part 3 */
     var C = P.concl;
     if (C) {
-      var col = function (en, zh, rows) { return '<div><p class="dy-h">' + bi(en, zh) + '</p><ul class="dy-l">' + rows.map(function (r) { return '<li><b class="dy-k">' + bi(r[0], r[1]) + "</b>" + bi(r[2], r[3]) + "</li>"; }).join("") + "</ul></div>"; };
-      $("opConcl").innerHTML = '<div class="dy-c">' + col("Conclusion", "結論", C.res) + col("Before use", "導入前", C.chk) + "</div>";
+      /* David 2026-12-14: one word and one sentence each, no repeated numbers; test conditions show on hover / tap */
+      $("opConcl").innerHTML = '<div class="dy-c">' + C.items.map(function (r) {
+        return '<div class="dy-i" tabindex="0"><b class="dy-k">' + bi(r[0], r[1]) + "</b><p>" + bi(r[2], r[3]) + '</p><ul class="dy-pop">' + r[4].map(function (x) { return "<li>" + bi(x[0], x[1]) + "</li>"; }).join("") + "</ul></div>";
+      }).join("") + "</div>";
     }
     var fig = function (cls, num, en, zh, sub) { return '<div class="dy-f ' + cls + '"><b>' + num + "</b><span>" + bi(en, zh) + "</span>" + (sub ? "<em>" + sub + "</em>" : "") + "</div>"; };
     get("data/AISO_PRO6000_dynamo_heavy.json").then(function (h) {
