@@ -442,10 +442,10 @@
     }
    ],
    "now": {
-    "kind": "idle",
-    "zh": "基本測試完成；標準測試待確認起跑",
-    "en": "Basic test done; standard test waiting for confirmation",
-    "as_of": "2026-12-11"
+    "kind": "wait",
+    "zh": "標準測試排定今日約 18:10（PRO6000 GPU 3）",
+    "en": "Standard test scheduled today about 18:10 (PRO6000 GPU 3)",
+    "as_of": "2026-12-14"
    },
    "stages": [
     "done",
@@ -492,10 +492,10 @@
     }
    ],
    "now": {
-    "kind": "idle",
-    "zh": "模型已下載；下一步：安裝 Kyojin 並做基本測試（起跑需 David 同意）",
-    "en": "Model downloaded; next: install Kyojin and run the basic test (starting needs David's approval)",
-    "as_of": "2026-12-11"
+    "kind": "wait",
+    "zh": "已於 PRO6000 編譯完成；試跑排定今日 Muse Glimmer 之後（約 17:25）",
+    "en": "Built on PRO6000; smoke test scheduled today after Muse Glimmer (about 17:25)",
+    "as_of": "2026-12-14"
    },
    "stages": [
     "wait",
@@ -1049,20 +1049,20 @@
    "desc": "meta-models/Muse-Glimmer-30B（Hugging Face，Apache 2.0，看圖＋文字）；有 GGUF 版（含 unsloth）。列入能力測試",
    "priority": null,
    "owner": "David",
-   "status": "todo",
+   "status": "progress",
    "added": "2026-12-14",
    "done": null,
    "parts": null,
    "stages": [
-    "wait",
+    "part",
     "wait",
     "wait",
     "wait"
    ],
    "now": {
-    "kind": "idle",
-    "zh": "測試已規劃（優先）；下載與起跑等 David 同意",
-    "en": "Tests planned (priority); download and start wait for David's approval",
+    "kind": "run",
+    "zh": "測試中（12/14 15:22 起，PRO6000 GPU 2，預計 17:20 完成）",
+    "en": "Testing (from 12/14 15:22, PRO6000 GPU 2, done about 17:20)",
     "as_of": "2026-12-14"
    },
    "href": null
@@ -1132,15 +1132,15 @@
    "done": null,
    "parts": null,
    "stages": [
-    "wait",
+    "part",
     "wait",
     "wait",
     "wait"
    ],
    "now": {
     "kind": "run",
-    "zh": "測試中（12/14 14:30 起，PRO6000 GPU 3）",
-    "en": "Testing (from 12/14 14:30, PRO6000 GPU 3)",
+    "zh": "測試中（12/14 14:56 重新執行，PRO6000 GPU 3，預計 16:30 完成）",
+    "en": "Testing (rerun from 12/14 14:56, PRO6000 GPU 3, done about 16:30)",
     "as_of": "2026-12-14"
    },
    "href": null
