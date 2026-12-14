@@ -2288,56 +2288,111 @@
  },
  "glimmer": {
   "title": [
-   "New model check: Muse Glimmer 30B (testing)",
-   "新模型驗測：Muse Glimmer 30B（測試中）"
+   "Muse Glimmer 30B: slower than Gemma 4 26B of similar size; do not adopt yet",
+   "Muse Glimmer 30B：速度低於同規模 Gemma 4 26B，暫不導入"
   ],
-  "chips": [],
+  "chips": [
+   {
+    "v": "−23～−53%",
+    "en": "total output vs Gemma 4 26B",
+    "zh": "總輸出（相對 Gemma 4 26B）",
+    "good": false
+   }
+  ],
+  "a": [
+   [
+    "Gemma 4 26B",
+    ""
+   ],
+   [
+    [
+     "172.7 tok/s",
+     ""
+    ],
+    [
+     "first word 8.8 s",
+     "首字 8.8 秒"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "Muse Glimmer 30B",
+    ""
+   ],
+   [
+    [
+     "129.0 tok/s",
+     ""
+    ],
+    [
+     "first word 13.48 s",
+     "首字 13.48 秒"
+    ]
+   ]
+  ],
+  "story": [
+   "Five requests, 16K input each.",
+   "併發 5，每個請求輸入 1.6 萬 token。"
+  ],
+  "note": [
+   "Same card (PRO 6000, GPU 2), same prompts, 1,024 output tokens, median of 3 runs, all Q4_K_M, 12/14. Positive means better.",
+   "同一張卡（PRO 6000 GPU 2）、同一批提示、輸出 1,024 tokens、3 次取中位數，皆 Q4_K_M（12/14）；正值代表較佳。"
+  ],
   "points": [
    [
-    "Use when",
-    "採用",
-    "Decide after the test",
-    "測試完成後評估",
+    "Against Inkling",
+    "相對 Inkling",
+    "+82% at 5 requests, 16K",
+    "併發 5、16K：+82%",
     [
      [
-      "No result yet",
-      "尚無結果"
+      "One request, 4K: −19%",
+      "單一請求、4K：−19%"
+     ],
+     [
+      "Inkling 2 Mini: 70.7 → Glimmer 129.0 tok/s at 5 requests, 16K",
+      "併發 5、16K：Inkling 2 Mini 70.7 → Glimmer 129.0 tok/s"
      ]
     ]
    ],
    [
-    "Benefit",
-    "效益",
-    "Testing",
-    "測試中",
+    "Images",
+    "看圖",
+    "5 of 5 correct",
+    "5／5 正確",
     [
      [
-      "Expected to finish about 17:20; updated when complete.",
-      "預計約 17:20 完成，結果完成後更新。"
+      "Five image questions",
+      "看圖題 5 題"
      ]
     ]
    ],
    [
-    "Setting",
-    "設定",
-    "Q4_K_M, llama.cpp",
-    "Q4_K_M、llama.cpp",
+    "Answers",
+    "回答",
+    "13 of 100 blank",
+    "100 題中 13 題無輸出",
     [
      [
-      "Q4_K_M, llama.cpp b12887, one PRO 6000, same conditions as Inkling 2 Mini and Gemma 4 26B.",
-      "Q4_K_M，llama.cpp b12887，單張 PRO 6000，與 Inkling 2 Mini、Gemma 4 26B 同條件對照。"
+      "14 reached the 2,048-token limit",
+      "14 題達 2,048 token 長度上限"
+     ],
+     [
+      "Quality scoring is on the backlog",
+      "品質評分列入待辦"
      ]
     ]
    ],
    [
-    "Limits",
-    "限制",
-    "No result yet",
-    "尚無結果",
+    "File",
+    "檔案",
+    "About 17 GB",
+    "約 17 GB",
     [
      [
-      "No result yet.",
-      "本輪尚無結果。"
+      "Same size as Gemma 4 26B",
+      "與 Gemma 4 26B 相同"
      ]
     ]
    ]
@@ -2346,21 +2401,73 @@
    [
     "Method",
     "測試方法",
-    "Q4_K_M, llama.cpp b12887, one PRO 6000, same conditions as Inkling 2 Mini and Gemma 4 26B.",
-    "Q4_K_M，llama.cpp b12887，單張 PRO 6000，與 Inkling 2 Mini、Gemma 4 26B 同條件對照。"
+    "Gemma 4 26B, Inkling 2 Mini and Muse Glimmer 30B, llama.cpp, one PRO 6000; 1 and 5 requests; 4K / 8K / 16K input.",
+    "Gemma 4 26B、Inkling 2 Mini、Muse Glimmer 30B，llama.cpp，單張 PRO 6000；併發數 1／5；輸入 4K／8K／16K。"
+   ],
+   [
+    "Comparison",
+    "比較基準",
+    "Same card (PRO 6000, GPU 2), same prompts, 1,024 output tokens, median of 3 runs, all Q4_K_M, 12/14. Positive means better.",
+    "同一張卡（PRO 6000 GPU 2）、同一批提示、輸出 1,024 tokens、3 次取中位數，皆 Q4_K_M（12/14）；正值代表較佳。"
    ],
    [
     "Limitations",
     "研究限制",
-    "No result yet.",
-    "本輪尚無結果。"
+    "Answers to 100 questions not scored yet. First word at 5 requests, 16K: 13.48 s against 8.8 s for Gemma 4 26B.",
+    "100 題回答尚未評分。併發 5、16K 之首字時間 13.48 秒，Gemma 4 26B 為 8.8 秒。"
    ],
    [
     "Future work",
     "後續工作",
-    "Expected to finish about 17:20; updated when complete.",
-    "預計約 17:20 完成，結果完成後更新。"
+    "Quality scoring of the 100 answers is on the backlog.",
+    "100 題品質評分列入待辦。"
    ]
-  ]
+  ],
+  "cases": {
+   "head": [
+    "Total output, tok/s",
+    "總輸出（tok/s）"
+   ],
+   "a": "Gemma 4 26B",
+   "b": "Muse Glimmer 30B",
+   "rows": [
+    [
+     "1 × 4K",
+     "併發 1・4K",
+     140.2,
+     66.3
+    ],
+    [
+     "1 × 8K",
+     "併發 1・8K",
+     101.1,
+     61.9
+    ],
+    [
+     "1 × 16K",
+     "併發 1・16K",
+     85.9,
+     55.1
+    ],
+    [
+     "5 × 4K",
+     "併發 5・4K",
+     290.9,
+     224.3
+    ],
+    [
+     "5 × 8K",
+     "併發 5・8K",
+     242.8,
+     181.7
+    ],
+    [
+     "5 × 16K",
+     "併發 5・16K",
+     172.7,
+     129.0
+    ]
+   ]
+  }
  }
 }

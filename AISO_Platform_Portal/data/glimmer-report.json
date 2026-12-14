@@ -1,16 +1,12 @@
 {
  "updated": "2026-12-14",
  "headline": {
-  "en": "Testing: no result yet",
-  "zh": "測試中：尚無結果",
+  "en": "Muse Glimmer 30B: slower than Gemma 4 26B of similar size; do not adopt yet",
+  "zh": "Muse Glimmer 30B：速度低於同規模 Gemma 4 26B，暫不導入",
   "items": [
    [
-    "Q4_K_M, llama.cpp b12887, one PRO 6000, same conditions as Inkling 2 Mini and Gemma 4 26B.",
-    "Q4_K_M，llama.cpp b12887，單張 PRO 6000，與 Inkling 2 Mini、Gemma 4 26B 同條件對照。"
-   ],
-   [
-    "Expected to finish about 17:20; updated when complete.",
-    "預計約 17:20 完成，結果完成後更新。"
+    "Same card (PRO 6000, GPU 2), same prompts, 1,024 output tokens, median of 3 runs, all Q4_K_M, 12/14. Positive means better.",
+    "同一張卡（PRO 6000 GPU 2）、同一批提示、輸出 1,024 tokens、3 次取中位數，皆 Q4_K_M（12/14）；正值代表較佳。"
    ]
   ]
  },
@@ -47,9 +43,9 @@
   }
  },
  "statuses": {
-  "run": [
-   "Testing",
-   "測試中"
+  "done": [
+   "Done",
+   "完成"
   ]
  },
  "parts": [
@@ -57,44 +53,44 @@
    "n": 1,
    "en": "Test",
    "zh": "測試",
-   "status": "run",
-   "mean_en": "Q4_K_M, llama.cpp b12887, one PRO 6000, same conditions as Inkling 2 Mini and Gemma 4 26B.",
-   "mean_zh": "Q4_K_M，llama.cpp b12887，單張 PRO 6000，與 Inkling 2 Mini、Gemma 4 26B 同條件對照。",
-   "tone": "",
-   "big": "—",
-   "big_en": "testing",
-   "big_zh": "測試中",
+   "status": "done",
+   "mean_en": "Gemma 4 26B, Inkling 2 Mini and Muse Glimmer 30B, llama.cpp, one PRO 6000; 1 and 5 requests; 4K / 8K / 16K input.",
+   "mean_zh": "Gemma 4 26B、Inkling 2 Mini、Muse Glimmer 30B，llama.cpp，單張 PRO 6000；併發數 1／5；輸入 4K／8K／16K。",
+   "tone": "bad",
+   "big": "−23～−53%",
+   "big_en": "total output vs Gemma 4 26B",
+   "big_zh": "總輸出（相對 Gemma 4 26B）",
    "label_en": "Note",
    "label_zh": "注意",
-   "sum_en": "No result yet.",
-   "sum_zh": "本輪尚無結果。",
+   "sum_en": "Answers to 100 questions not scored yet. First word at 5 requests, 16K: 13.48 s against 8.8 s for Gemma 4 26B.",
+   "sum_zh": "100 題回答尚未評分。併發 5、16K 之首字時間 13.48 秒，Gemma 4 26B 為 8.8 秒。",
    "tables": []
   }
  ],
  "links": [],
  "notes": [
-  "資料來源：研發部 2026-12-14 測試安排；結果完成後更新"
+  "資料來源：研發部 2026-12-14 實測（data/AISO_PRO6000_glimmer_20261214.json）"
  ],
  "verdict": {
   "a": [
-   "New model check: Muse Glimmer 30B",
-   "新模型驗測：Muse Glimmer 30B"
+   "Muse Glimmer 30B: slower than Gemma 4 26B of similar size; do not adopt yet",
+   "Muse Glimmer 30B：速度低於同規模 Gemma 4 26B，暫不導入"
   ],
   "b": [
-   "Q4_K_M, llama.cpp b12887, one PRO 6000, same conditions as Inkling 2 Mini and Gemma 4 26B.",
-   "Q4_K_M，llama.cpp b12887，單張 PRO 6000，與 Inkling 2 Mini、Gemma 4 26B 同條件對照。"
+   "Gemma 4 26B, Inkling 2 Mini and Muse Glimmer 30B, llama.cpp, one PRO 6000; 1 and 5 requests; 4K / 8K / 16K input.",
+   "Gemma 4 26B、Inkling 2 Mini、Muse Glimmer 30B，llama.cpp，單張 PRO 6000；併發數 1／5；輸入 4K／8K／16K。"
   ],
   "res": [
-   "No result yet.",
-   "尚無結果。"
+   "Total output −23% to −53% against Gemma 4 26B",
+   "總輸出相對 Gemma 4 26B 為 −23%～−53%"
   ],
   "rec": [
-   "Decide after the test.",
-   "測試完成後評估。"
+   "Do not adopt yet.",
+   "暫不導入。"
   ],
   "next": [
-   "Expected to finish about 17:20; updated when complete.",
-   "預計約 17:20 完成，結果完成後更新。"
+   "Quality scoring of the 100 answers is on the backlog.",
+   "100 題品質評分列入待辦。"
   ],
   "rows": []
  }
