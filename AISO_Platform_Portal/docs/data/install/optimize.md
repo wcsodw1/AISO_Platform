@@ -1,4 +1,4 @@
-# Optimize（llama.cpp 微調設定）安裝文件
+# 加速組合（llama.cpp 微調設定）安裝文件
 
 ## 機器與版本
 - PRO6000 單卡（GPU 2），NVIDIA 驅動 580
