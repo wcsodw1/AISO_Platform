@@ -98,7 +98,7 @@
         fig("good", pc((kv / one - 1) * 100), "first word at 16, second card added", "16 個請求時首字（加第二張卡）", ms(one, kv)) +
         fig("good", "+" + Math.round((m("round-robin", "agg_out_tok_s") / out - 1) * 100) + "～" + Math.round((m("kv", "agg_out_tok_s") / out - 1) * 100) + "%", "total output, second card added", "總輸出（加第二張卡）", "") +
         fig("cost", "+100%", "hardware: two cards instead of one", "代價：硬體（一張變兩張）", "") +
-        fig("cost", pc((kv / rr - 1) * 100), "all that cache-aware adds over taking turns", "「送到對的卡」只比輪流多快", ms(rr, kv));
+        fig("cost", pc((kv / rr - 1) * 100), "cache-aware over taking turns, 3K short text", "「送到對的卡」比輪流多快（3K 短前文）", ms(rr, kv));
       wrapEn();
     }).catch(function () {});
     $("opLinks").innerHTML = reportFoot(P.notes, P.links);
