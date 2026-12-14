@@ -59,7 +59,7 @@
     return `<div class="lt-card"><h3>${bi(esc(it.name_en), esc(it.name_zh))}</h3><p>${bi(`GPU ${g.gpu} · started ${it.start || "—"} · ${done} / ${all} cells done · tok/s, first word in s · median of 3 runs`, `開始 ${it.start || "—"}・完成 ${done}／${all} 格・tok/s 與首字秒數・3 次中位數`)}</p><div class="lt-grid" data-now="${it._now ? it._now.join(",") : ""}">${table}</div>${delta}</div>`;
   }
   /* David 2026-12-14: charts, one tab per test, one set per model; the table stays one tap away. */
-  let tab = null, view = "chart", people = null, last = null;
+  let tab = location.hash.slice(1) || null, view = "chart", people = null, last = null;
   const COL = ["#5b9bd5", "#6fdc9a", "#e0a040", "#c08bd8"];
   const MET = { tok_s: { short: "Total output", zh: "總輸出", unit: "tok/s", higher: true, d: 0 }, ttft_s: { short: "Wait for first word", zh: "首字等待", unit: "s", higher: false, d: 2 } };
   const model = a => (a.includes(":") ? a.split(":")[0] : "");
@@ -81,8 +81,9 @@
       return (m ? `<h4>${esc(armName(m))}</h4>` : "") + `<div class="ll-charts">${html}</div>`;
     }).join("");
   }
+  let scrolled = false;
   function show(D) {
-    const list = D.gpus.flatMap(g => g.items.filter(i => i.key !== "dynamo" && (i.status === "run" || (i.cells || []).length)).map(i => ({ g, it: i })));
+    const list = D.gpus.flatMap(g => g.items.filter(i => i.key !== "dynamo" && (i.status === "run" || (i.cells || []).length || i.key === location.hash.slice(1))).map(i => ({ g, it: i })));
     list.forEach(({ it }) => { const has = (it.cells || []).some(c => c.arm === "batch4096"); if (has && it.arms) it.arms = it.arms.map(a => (a === "best" ? "batch4096" : a)); });
     if (!list.length) { $("ltRun").innerHTML = ""; return; }
     if (!list.some(x => x.it.key === tab)) tab = (list.find(x => x.it.status === "run" && (x.it.cells || []).length) || list[0]).it.key;
@@ -106,6 +107,7 @@
     const t0 = Math.floor(Math.min(...starts) / 60) * 60, t1 = Math.ceil(Math.max(...ends) / 60) * 60;
     $("ltLanes").innerHTML = D.gpus.map(g => lane(g, t0, t1, D.updated)).join("");
     last = D; show(D);
+    if (location.hash && !scrolled) { scrolled = true; setTimeout(() => $("ltRun").scrollIntoView(), 300); }
   }
   const load = () => fetch("data/live-tests.json?t=" + Date.now(), { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(D => { if (D) draw(D); }).catch(() => {});
   load(); setInterval(load, 60000);
