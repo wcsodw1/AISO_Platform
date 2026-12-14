@@ -1840,8 +1840,8 @@
    [
     "Next",
     "下一步",
-    "Smoke test today on one PRO 6000 card",
-    "今天在單張 PRO 6000 試跑",
+    "Retry tonight on one PRO 6000 card",
+    "今晚在單張 PRO 6000 再試跑",
     [
      [
       "Built on PRO 6000; then 4K / 8K / 16K, 1 and 5 users",
@@ -1866,8 +1866,8 @@
    [
     "How it was measured",
     "怎麼測的",
-    "Built on PRO 6000; smoke test running today on one card.",
-    "已在 PRO 6000 編譯完成，今天單卡試跑中。"
+    "Built on PRO 6000; earlier smoke tests stopped at model loading (missing packages, now added).",
+    "已在 PRO 6000 編譯完成；前幾次試跑停在載入（容器缺套件，已補齊）。"
    ],
    [
     "Keep in mind",
