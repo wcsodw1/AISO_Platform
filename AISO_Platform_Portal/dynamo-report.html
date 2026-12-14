@@ -28,7 +28,11 @@ main.lr .dy-f b{font-size:26px;line-height:1.15;color:#7fd39a}
 main.lr .dy-f.cost{border-style:dashed;border-color:rgba(239,143,120,.6)}main.lr .dy-f.cost b{color:#ef8f78}
 main.lr .dy-f span{order:3;flex-basis:100%;font-size:16px;line-height:1.35}main.lr .dy-f span small.zhs{font-size:16px;margin:0;white-space:normal!important}
 main.lr .dy-f em{font-style:normal;font-size:16px;color:#98a0ad}
-main.lr #opConcl{margin-top:12px;padding-top:10px;border-top:1px solid rgba(243,239,229,.14)}
+main.lr #opValue{margin:10px 0 14px}main.lr #opConcl{margin-top:12px}
+main.lr .dy-ab{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}main.lr .dy-chips{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 28px}
+main.lr .dy-chip b{display:block;line-height:1.05;font-weight:800}main.lr .dy-chip span{font-size:16px}main.lr .dy-chip.key b{font-size:76px;color:#f2b441}main.lr .dy-chip.key span{font-size:20px;font-weight:700;color:#f2b441}main.lr .dy-chip.sub b{font-size:34px;color:#6fdc9a}
+main.lr .dy-cmp{display:flex;flex:1 1 340px;min-width:0;align-items:center;gap:10px}main.lr .dy-side{flex:1 1 0;min-width:0;border:1px solid rgba(243,239,229,.18);border-radius:8px!important;padding:6px 12px;color:#b9b2a3}main.lr .dy-side.hot{border-color:rgba(242,180,65,.7);color:#f3efe5}main.lr .dy-side>span{display:block;font-size:16px}main.lr .dy-side b{display:block;font-size:20px}main.lr .dy-side em{display:block;font-style:normal;font-size:16px}main.lr .dy-cmp>i{font-style:normal;font-size:22px;color:var(--gold,#d6b26b)}
+main.lr .dy-story{margin:8px 0 0;font-size:16px;color:#b9b2a3}
 main.lr .dy-c{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
 main.lr .dy-i{border:1px solid rgba(243,239,229,.18);border-radius:8px!important;padding:10px 14px;cursor:help}main.lr .dy-i>.dy-k{display:block;font-size:16px}main.lr .dy-i>p{margin:2px 0 0;font-size:18px;font-weight:700;line-height:1.45}
 main.lr .dy-i>.dy-k::after{content:" ⓘ";color:#98a0ad;font-weight:400}main.lr .dy-i:hover,main.lr .dy-i:focus{border-color:#d8c779;outline:0}
@@ -53,13 +57,11 @@ main.lr #dyRoute,main.lr #dyHeavy{grid-column:1/-1;min-width:0}
       <h1>NVIDIA Dynamo<small class="zhs">多卡分派</small></h1>
       <p class="v2-sub">Send Each Request Where the Text Already Is<span class="zh-i">快取感知請求路由</span></p>
     </section>
-    <div class="lr-box lr-concl rs-head" id="opHead"></div>
-    <p class="lr-stp s1"><i>1</i><span>Architecture<small class="zhs">架構</small></span></p>
-    <div class="lr-box" id="opArch"></div>
+    <div class="lr-box lr-concl rs-head dy-sol"><div id="opHead"></div><div id="opValue"></div><div id="opArch"></div><div id="opConcl"></div></div>
     <div class="lr-ptabs" role="tablist" aria-label="Part">
       <button type="button" class="lr-ptab p1c" role="tab" data-ph="1" id="lrTab1" aria-controls="opPh1">Part 1<small class="zhs">第一部分</small><em id="lrTab1n"></em><span class="lr-pdesc">Feasibility<small class="zhs">可行性驗證</small></span></button>
       <button type="button" class="lr-ptab p2c" role="tab" data-ph="2" id="lrTab2" aria-controls="opPh2">Part 2<small class="zhs">第二部分</small><em id="lrTab2n"></em><span class="lr-pdesc">Routing benefit<small class="zhs">路由效益</small></span></button>
-      <button type="button" class="lr-ptab p3c" role="tab" data-ph="3" id="lrTab3" aria-controls="opPh3">Part 3<small class="zhs">第三部分</small><em id="lrTab3n"></em><span class="lr-pdesc">Value assessment<small class="zhs">導入價值評估</small></span></button>
+      <button type="button" class="lr-ptab p3c" role="tab" data-ph="3" id="lrTab3" aria-controls="opPh3">Part 3<small class="zhs">第三部分</small><em id="lrTab3n"></em><span class="lr-pdesc">Load and tuning<small class="zhs">重載與調校</small></span></button>
     </div>
     <section class="report-section lr-ph2" id="opPh1" role="tabpanel" aria-labelledby="lrTab1"></section>
     <section class="report-section lr-ph2" id="opPh2" role="tabpanel" aria-labelledby="lrTab2"></section>
@@ -68,7 +70,7 @@ main.lr #dyRoute,main.lr #dyHeavy{grid-column:1/-1;min-width:0}
     <p class="rs-upd" id="opUpd"></p>
   </main>
     <script src="report-notes.js?v=1"></script>
-    <script src="dynamo-report.js?v=8"></script>
+    <script src="dynamo-report.js?v=10"></script>
     <script src="bench-viz.js?v=64"></script><script src="dynamo-charts.js?v=3"></script>
   <script src="research-menu.js?v=23" defer></script>
   <script src="ui-min-type.js?v=2" defer></script>
@@ -76,6 +78,5 @@ main.lr #dyRoute,main.lr #dyHeavy{grid-column:1/-1;min-width:0}
 <script src="lang-switch.js?v=9" defer></script>
 <script src="parts-accordion.js?v=2" defer></script>
   <script src="arch-anim.js?v=1" defer></script>
-<script src="research-examples.js?v=1" defer></script>
 </body>
 </html>

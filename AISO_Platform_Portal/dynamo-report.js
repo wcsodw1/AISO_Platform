@@ -58,7 +58,7 @@
     var change = function (c) { var a = stat("round-robin", c), b = stat("kv", c); return a && b ? (b.first / a.first - 1) * 100 : null; };
     var H = P.headline;
     drawArch(P.arch);
-    $("opHead").innerHTML = '<p class="lr-big">' + bi(H.en, H.zh) + '</p><div class="dy-figs" id="dyFigs"></div><div id="opConcl"></div>';
+    $("opHead").innerHTML = '<p class="lr-big">' + bi(H.en, H.zh) + '</p>';
     $("opUpd").innerHTML = "Updated " + esc(P.updated) + '<small class="zhs">更新日期</small>';
     var table = function (t) { return '<p class="lm-fn">' + bi(t.cap[0], t.cap[1]) + "</p><table><thead><tr>" + t.head.map(function (c) { return "<th>" + bi(c[0], c[1]) + "</th>"; }).join("") + "</tr></thead><tbody>" + t.rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + (c[0] === c[1] ? esc(c[0]) : bi(c[0], c[1])) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>"; };
     var measured = function () {
@@ -72,6 +72,7 @@
       return rows.length ? '<p class="lm-fn">' + bi("Average wait for the first word", "平均首字等待") + "</p><table><thead><tr><th>" + bi("Requests", "請求") + "</th><th>" + bi("Take turns", "輪流分派") + "</th><th>" + bi("Cache-aware", "看快取分派") + "</th><th>" + bi("Change", "變化") + "</th></tr></thead><tbody>" + rows.join("") + "</tbody></table>" : "";
     };
     var link = function (l) { return '<a class="lm-rep" href="' + esc(l[0]) + '"' + (/^https?:/.test(l[0]) ? ' target="_blank" rel="noopener"' : "") + ">" + bi(l[1], l[2]) + ' <span aria-hidden="true">→</span></a>'; };
+    var SUM = [["One card: text already read can be reused", "單卡確認：讀過的文字可重用"], ["Send each request to the card that already read it", "請求送到已讀過的卡"], ["Heavier load and tuning charts", "重載與調校圖表"]];   /* folded line: words only */
     P.parts.forEach(function (s) {
       var t = P.statuses[s.status] || [s.status, ""], big = s.big;
       if (s.calc) { var g = change(s.calc.conc); big = g == null ? "—" : pc(g); }
@@ -80,6 +81,7 @@
         '<p class="rs-m"><b>Meaning<small class="zhs">意義</small></b>' + bi(s.mean_en, s.mean_zh) + "</p>" +
         '<p class="rs-big' + (s.tone ? " t-" + s.tone : "") + '">' + esc(big) + "<span>" + bi(s.big_en, s.big_zh) + "</span></p>" +
         '<p class="rs-sum"><b>' + bi(s.label_en, s.label_zh) + "</b>" + bi(s.sum_en, s.sum_zh) + "</p>" +
+        '<span hidden data-pasum>' + bi(SUM[s.n - 1][0], SUM[s.n - 1][1]) + "</span>" +
         '<em class="p2-st ' + esc(s.status) + '">' + bi(t[0], t[1]) + "</em>" +
         (s.n === 1 ? '<button type="button" class="rs-tg">Data<small class="zhs">數據</small></button><div class="rs-data" hidden>' + mx + "</div>" : '<div id="dy' + (s.n === 2 ? "Route" : "Heavy") + '"></div>') + "</section>";
       $("lrTab" + s.n + "n").innerHTML = bi(t[0], t[1]);
@@ -93,14 +95,13 @@
       }).join("") + "</div>";
     }
     var fig = function (cls, num, en, zh, sub) { return '<div class="dy-f ' + cls + '"><b>' + num + "</b><span>" + bi(en, zh) + "</span>" + (sub ? "<em>" + sub + "</em>" : "") + "</div>"; };
-    get("data/AISO_PRO6000_dynamo_heavy.json").then(function (h) {
-      var m = function (mode, key) { var r = h.runs.filter(function (x) { return x.mode === mode && x.concurrency === 16; }); return r.reduce(function (t, x) { return t + x[key]; }, 0) / r.length; };
-      var one = m("single", "ttft_mean_s"), kv = m("kv", "ttft_mean_s"), rr = m("round-robin", "ttft_mean_s"), out = m("single", "agg_out_tok_s"), a1 = stat("round-robin", 1), b1 = stat("kv", 1), ms = function (x, y) { return Math.round(x * 1000) + " → " + Math.round(y * 1000) + " ms"; };
-      $("dyFigs").innerHTML = (a1 && b1 ? fig("good", pc(change(1)), "first word, one request at a time", "首字等待，逐一請求", Math.round(a1.first) + " → " + Math.round(b1.first) + " ms") : "") +
-        fig("good", pc((kv / one - 1) * 100), "first word at 16, second card added", "16 個請求時首字（加第二張卡）", ms(one, kv)) +
-        fig("good", "+" + Math.round((m("round-robin", "agg_out_tok_s") / out - 1) * 100) + "～" + Math.round((m("kv", "agg_out_tok_s") / out - 1) * 100) + "%", "total output, second card added", "總輸出（加第二張卡）", "") +
-        fig("cost", "+100%", "hardware: two cards instead of one", "代價：硬體（一張變兩張）", "") +
-        fig("cost", pc((kv / rr - 1) * 100), "cache-aware over taking turns, 3K short text", "「送到對的卡」比輪流多快（3K 短前文）", ms(rr, kv));
+    /* David 2026-12-14 「這邊是不是也有重疊的」「導入價值要結合整個架構solution」: the benefit appears once, right under the architecture (measured example, plus the cost) */
+    get("data/research-examples.json").then(function (D) {
+      var x = D && D.dynamo; if (!x) return;
+      var side = function (v, hot) { return '<div class="dy-side' + (hot ? " hot" : "") + '"><span>' + bi(v[0][0], v[0][1]) + "</span>" + v[1].map(function (t, i) { return (i ? "<em>" : "<b>") + (t[1] ? bi(t[0], t[1]) : esc(t[0])) + (i ? "</em>" : "</b>"); }).join("") + "</div>"; };
+      /* David 2026-12-14 「哪個數據是效益重點可以用大小或顏色區分」: the first figure is the key one (large, orange-gold), the next is smaller; the before / after values are detail */
+      var chip = function (c, i) { return '<div class="dy-chip ' + (i ? "sub" : "key") + '"><b>' + esc(c.v) + "</b><span>" + bi(c.en, c.zh) + "</span></div>"; };
+      $("opValue").innerHTML = '<div class="dy-ab"><div class="dy-chips">' + x.chips.map(chip).join("") + '</div><div class="dy-cmp">' + side(x.a) + '<i aria-hidden="true">→</i>' + side(x.b, true) + "</div></div>" + '<p class="dy-story"><span>' + bi(x.story[0], x.story[1]) + "</span></p>";
       wrapEn();
     }).catch(function () {});
     $("opLinks").innerHTML = reportFoot(P.notes, P.links);
