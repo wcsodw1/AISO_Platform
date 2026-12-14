@@ -1,0 +1,481 @@
+{
+ "machine": "PRO6000, one card",
+ "dates": "2026-12-11; Qwen3.6 rerun 2026-12-14",
+ "models": [
+  {
+   "key": "gemma26",
+   "name": "Gemma 4 26B",
+   "color": "#5b9bd5",
+   "engine": "llama.cpp b11561"
+  },
+  {
+   "key": "qwen36",
+   "name": "Qwen3.6-35B-A3B",
+   "color": "#d4a657",
+   "engine": "llama.cpp b11561"
+  },
+  {
+   "key": "inkling",
+   "name": "Inkling 2 Mini",
+   "color": "#c9785d",
+   "engine": "llama.cpp b12887"
+  }
+ ],
+ "long": [
+  {
+   "model": "gemma26",
+   "size": "128K",
+   "ok": 3,
+   "n": 3,
+   "ttft_s": 56.7,
+   "tok_s": 38.1
+  },
+  {
+   "model": "gemma26",
+   "size": "256K",
+   "ok": 3,
+   "n": 3,
+   "ttft_s": 198.3,
+   "tok_s": 22.1
+  },
+  {
+   "model": "qwen36",
+   "size": "128K",
+   "ok": 3,
+   "n": 3,
+   "ttft_s": 22.4,
+   "tok_s": 130.7
+  },
+  {
+   "model": "qwen36",
+   "size": "256K",
+   "ok": 3,
+   "n": 3,
+   "ttft_s": 53.0,
+   "tok_s": 106.7
+  },
+  {
+   "model": "inkling",
+   "size": "128K",
+   "ok": 3,
+   "n": 3,
+   "ttft_s": 216.4,
+   "tok_s": 34.6
+  },
+  {
+   "model": "inkling",
+   "size": "256K",
+   "ok": 3,
+   "n": 3,
+   "ttft_s": 782.4,
+   "tok_s": 20.9
+  }
+ ],
+ "load": [
+  {
+   "model": "gemma26",
+   "users": 6,
+   "ok": 54,
+   "n": 54,
+   "ttft_s": 9.6,
+   "ttft_p95_s": 73.5,
+   "tok_s": 20.1,
+   "tok_s_min": 8.0
+  },
+  {
+   "model": "gemma26",
+   "users": 12,
+   "ok": 62,
+   "n": 62,
+   "ttft_s": 98.6,
+   "ttft_p95_s": 234.9,
+   "tok_s": 17.8,
+   "tok_s_min": 6.7
+  },
+  {
+   "model": "qwen36",
+   "users": 6,
+   "ok": 92,
+   "n": 92,
+   "ttft_s": 5.1,
+   "ttft_p95_s": 31.9,
+   "tok_s": 36.2,
+   "tok_s_min": 18.1
+  },
+  {
+   "model": "qwen36",
+   "users": 12,
+   "ok": 104,
+   "n": 104,
+   "ttft_s": 42.5,
+   "ttft_p95_s": 103.2,
+   "tok_s": 26.1,
+   "tok_s_min": 12.3
+  },
+  {
+   "model": "inkling",
+   "users": 6,
+   "ok": 18,
+   "n": 18,
+   "ttft_s": 96.6,
+   "ttft_p95_s": 311.6,
+   "tok_s": 5.4,
+   "tok_s_min": 3.6
+  },
+  {
+   "model": "inkling",
+   "users": 12,
+   "ok": 32,
+   "n": 32,
+   "ttft_s": 281.3,
+   "ttft_p95_s": 502.8,
+   "tok_s": 8.6,
+   "tok_s_min": 3.5
+  }
+ ],
+ "insert": [
+  {
+   "model": "gemma26",
+   "phase": "before",
+   "n": 13,
+   "ttft_s": 50.5,
+   "ttft_max_s": 94.2
+  },
+  {
+   "model": "gemma26",
+   "phase": "during-128k",
+   "n": 33,
+   "ttft_s": 319.2,
+   "ttft_max_s": 557.4
+  },
+  {
+   "model": "gemma26",
+   "phase": "during-256k",
+   "n": 35,
+   "ttft_s": 546.0,
+   "ttft_max_s": 689.9
+  },
+  {
+   "model": "gemma26",
+   "phase": "after",
+   "n": 4,
+   "ttft_s": 52.7,
+   "ttft_max_s": 54.4
+  },
+  {
+   "model": "qwen36",
+   "phase": "before",
+   "n": 26,
+   "ttft_s": 23.9,
+   "ttft_max_s": 103.2
+  },
+  {
+   "model": "qwen36",
+   "phase": "during-128k",
+   "n": 60,
+   "ttft_s": 101.3,
+   "ttft_max_s": 176.2
+  },
+  {
+   "model": "qwen36",
+   "phase": "during-256k",
+   "n": 37,
+   "ttft_s": 154.4,
+   "ttft_max_s": 239.0
+  },
+  {
+   "model": "qwen36",
+   "phase": "after",
+   "n": 21,
+   "ttft_s": 39.2,
+   "ttft_max_s": 86.0
+  },
+  {
+   "model": "inkling",
+   "phase": "before",
+   "n": 12,
+   "ttft_s": 48.0,
+   "ttft_max_s": 155.7
+  },
+  {
+   "model": "inkling",
+   "phase": "during-128k",
+   "n": 54,
+   "ttft_s": 403.1,
+   "ttft_max_s": 903.5
+  },
+  {
+   "model": "inkling",
+   "phase": "during-256k",
+   "n": 26,
+   "ttft_s": 522.9,
+   "ttft_max_s": 761.7
+  },
+  {
+   "model": "inkling",
+   "phase": "after",
+   "n": 1,
+   "ttft_s": 410.8,
+   "ttft_max_s": 410.8
+  }
+ ],
+ "insert_totals": [
+  {
+   "model": "gemma26",
+   "run": "12/11 (128K)",
+   "ok": 3,
+   "n": 3,
+   "note": "128K part only"
+  },
+  {
+   "model": "gemma26",
+   "run": "12/11 (256K rerun)",
+   "ok": 62,
+   "n": 68,
+   "note": "6 waited over 600 s"
+  },
+  {
+   "model": "qwen36",
+   "run": "12/11 (before fix)",
+   "ok": 140,
+   "n": 148,
+   "note": "8 failed: memory full"
+  },
+  {
+   "model": "qwen36",
+   "run": "12/14 (fixed)",
+   "ok": 150,
+   "n": 150,
+   "note": ""
+  },
+  {
+   "model": "inkling",
+   "run": "12/11",
+   "ok": 96,
+   "n": 122,
+   "note": "26 waited over 600 s"
+  }
+ ],
+ "turns": [
+  {
+   "model": "gemma26",
+   "turn": 1,
+   "ttft_s": 1.0,
+   "cached_pct": 0
+  },
+  {
+   "model": "gemma26",
+   "turn": 2,
+   "ttft_s": 0.4,
+   "cached_pct": 96
+  },
+  {
+   "model": "gemma26",
+   "turn": 3,
+   "ttft_s": 0.4,
+   "cached_pct": 96
+  },
+  {
+   "model": "gemma26",
+   "turn": 4,
+   "ttft_s": 0.4,
+   "cached_pct": 96
+  },
+  {
+   "model": "gemma26",
+   "turn": 5,
+   "ttft_s": 0.5,
+   "cached_pct": 96
+  },
+  {
+   "model": "gemma26",
+   "turn": 6,
+   "ttft_s": 0.4,
+   "cached_pct": 96
+  },
+  {
+   "model": "qwen36",
+   "turn": 1,
+   "ttft_s": 1.9,
+   "cached_pct": 0
+  },
+  {
+   "model": "qwen36",
+   "turn": 2,
+   "ttft_s": 0.8,
+   "cached_pct": 99
+  },
+  {
+   "model": "qwen36",
+   "turn": 3,
+   "ttft_s": 0.9,
+   "cached_pct": 100
+  },
+  {
+   "model": "qwen36",
+   "turn": 4,
+   "ttft_s": 1.2,
+   "cached_pct": 100
+  },
+  {
+   "model": "qwen36",
+   "turn": 5,
+   "ttft_s": 1.2,
+   "cached_pct": 100
+  },
+  {
+   "model": "qwen36",
+   "turn": 6,
+   "ttft_s": 1.9,
+   "cached_pct": 21
+  },
+  {
+   "model": "inkling",
+   "turn": 1,
+   "ttft_s": 16.6,
+   "cached_pct": 0
+  },
+  {
+   "model": "inkling",
+   "turn": 2,
+   "ttft_s": 1.2,
+   "cached_pct": 96
+  },
+  {
+   "model": "inkling",
+   "turn": 3,
+   "ttft_s": 1.3,
+   "cached_pct": 96
+  },
+  {
+   "model": "inkling",
+   "turn": 4,
+   "ttft_s": 1.5,
+   "cached_pct": 95
+  },
+  {
+   "model": "inkling",
+   "turn": 5,
+   "ttft_s": 7.2,
+   "cached_pct": 78
+  },
+  {
+   "model": "inkling",
+   "turn": 6,
+   "ttft_s": 12.1,
+   "cached_pct": 58
+  }
+ ],
+ "cards": [
+  {
+   "model": "gemma26",
+   "card": "mixed",
+   "slots": 8,
+   "ok": 24,
+   "n": 24,
+   "tok_s": 24.9,
+   "ttft_p95_s": 27.8,
+   "pass": true
+  },
+  {
+   "model": "gemma26",
+   "card": "short",
+   "slots": 10,
+   "ok": 30,
+   "n": 30,
+   "tok_s": 28.7,
+   "ttft_p95_s": 15.4,
+   "pass": true
+  },
+  {
+   "model": "qwen36",
+   "card": "mixed",
+   "slots": 8,
+   "ok": 24,
+   "n": 24,
+   "tok_s": 24.7,
+   "ttft_p95_s": 26.7,
+   "pass": true
+  },
+  {
+   "model": "qwen36",
+   "card": "short",
+   "slots": 14,
+   "ok": 42,
+   "n": 42,
+   "tok_s": 19.9,
+   "ttft_p95_s": 26.5,
+   "pass": false
+  },
+  {
+   "model": "qwen36",
+   "card": "short",
+   "slots": 10,
+   "ok": 30,
+   "n": 30,
+   "tok_s": 27.2,
+   "ttft_p95_s": 15.9,
+   "pass": true
+  },
+  {
+   "model": "inkling",
+   "card": "mixed",
+   "slots": 8,
+   "ok": 24,
+   "n": 24,
+   "tok_s": 9.1,
+   "ttft_p95_s": 92.0,
+   "pass": false
+  },
+  {
+   "model": "inkling",
+   "card": "mixed",
+   "slots": 6,
+   "ok": 18,
+   "n": 18,
+   "tok_s": 20.8,
+   "ttft_p95_s": 65.0,
+   "pass": true
+  },
+  {
+   "model": "inkling",
+   "card": "short",
+   "slots": 14,
+   "ok": 42,
+   "n": 42,
+   "tok_s": 7.5,
+   "ttft_p95_s": 85.6,
+   "pass": false
+  },
+  {
+   "model": "inkling",
+   "card": "short",
+   "slots": 10,
+   "ok": 30,
+   "n": 30,
+   "tok_s": 12.0,
+   "ttft_p95_s": 47.2,
+   "pass": false
+  },
+  {
+   "model": "inkling",
+   "card": "short",
+   "slots": 8,
+   "ok": 24,
+   "n": 24,
+   "tok_s": 16.5,
+   "ttft_p95_s": 41.6,
+   "pass": false
+  },
+  {
+   "model": "inkling",
+   "card": "short",
+   "slots": 6,
+   "ok": 18,
+   "n": 18,
+   "tok_s": 26.0,
+   "ttft_p95_s": 20.1,
+   "pass": true
+  }
+ ]
+}
