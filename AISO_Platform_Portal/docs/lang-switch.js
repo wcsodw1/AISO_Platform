@@ -10,7 +10,7 @@
   function paint() { if (!box) return; [].forEach.call(box.querySelectorAll("button"), function (b) { var on = b.dataset.l === cur; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); }); }
   /* wrap the English that sits in front of each Chinese small, so Chinese-only mode can hide it (text nodes and plain <b>/<span> only; dots, cites and tips stay) */
   function wrap(scope) {
-    [].forEach.call((scope || document).querySelectorAll("small.zhs, main.st h2 > span.zh"), function (z) {
+    [].forEach.call((scope || document).querySelectorAll("small.zhs, main.st h2 > span.zh, main .v2-sub > span.zh-i"), function (z) {
       var p = z.parentNode; if (!p || z.dataset.lg) return; z.dataset.lg = "1";
       var n = z.previousSibling, grp = [];
       while (n && !(n.nodeType === 1 && (n.classList.contains("zhs") || n.classList.contains("zh")))) { var prev = n.previousSibling; if (n.nodeType === 3 ? n.textContent.trim() : (n.nodeType === 1 && /^(B|STRONG|SPAN|EM|I)$/.test(n.tagName) && (!n.className || n.className === "en"))) grp.unshift(n); n = prev; }
@@ -50,7 +50,8 @@
     box.innerHTML = '<button type="button" data-l="en">EN</button><button type="button" data-l="zh">中文</button>';
     box.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; set(b.dataset.l); });
     var host = document.getElementById("czCust"), slot = document.querySelector("[data-lang-host]"); if (host) { box.classList.add("in"); host.appendChild(box); } else if (slot) { box.classList.add("slot"); slot.appendChild(box); } else { var mn = document.querySelector("main"); if (mn) { box.classList.add("top"); mn.insertBefore(box, mn.firstChild); } else document.body.appendChild(box); } paint(); bench(); wrap(document);
-    var t = 0; new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { bench(); wrap(document); }, 150); }).observe(document.body, { childList: true, subtree: true });
+    /* throttle, not debounce: the replay and timers change the page all the time, so "wait until it is quiet" never came and new text stayed bilingual (David 2026-12-14) */
+    var t = 0; new MutationObserver(function () { if (!t) t = setTimeout(function () { t = 0; bench(); wrap(document); }, 150); }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

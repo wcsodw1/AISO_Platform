@@ -41,7 +41,22 @@ main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
 .rt-cr{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) 4.5em;gap:4px 12px;align-items:center;margin:8px 0;font-size:16px}.rt-cr>div{min-width:0}
 .rt-cr div div{display:flex;align-items:center;gap:8px}.rt-cr div div i{height:10px;border-radius:3px;background:#8d8a80}.rt-cr div div+div i{background:#f2b441}.rt-cr>b{color:#6fdc9a;text-align:right}.rt-cr>b.r{color:#ef8f78}
 .rt-detail dd,.rt-detail dd small.zhs{white-space:normal!important;overflow-wrap:anywhere}
-@media(max-width:600px){.rt-fig.key b{font-size:56px}.rt-cmp{flex-direction:column;align-items:stretch}.rt-cmp>i{display:none}}`;
+@media(max-width:600px){.rt-fig.key b{font-size:56px}.rt-cmp{flex-direction:column;align-items:stretch}.rt-cmp>i{display:none}}
+/* David 2026-12-14 「太雜了…空間舒服度 美感」: one thing per line, generous space between layers, conditions one hover away */
+.rt-sol{padding:32px 36px 36px;margin:18px 0 28px}
+.rt-sol>h2{font-size:28px;line-height:1.4;letter-spacing:.01em}
+.rt-lead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;margin:12px 0 0}
+.rt-lead .rt-story{margin:0;font-size:17px;line-height:1.7;max-width:46em}
+.rt-cond{position:relative;font-size:16px;color:#98a0ad;border:1px solid rgba(243,239,229,.16);border-radius:8px!important;padding:6px 14px;cursor:help;white-space:nowrap}
+.rt-cond>p{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:7;width:min(420px,78vw);margin:0;padding:12px 16px;white-space:normal;line-height:1.7;color:#e9e5da;background:#10141b;border:1px solid rgba(216,199,121,.6);box-shadow:0 22px 50px rgba(0,0,0,.65)}
+.rt-cond:hover>p,.rt-cond:focus>p{display:block}
+.rt-top{gap:28px 56px;margin:32px 0 0;padding:28px 0 0;border-top:1px solid rgba(243,239,229,.1)}
+.rt-figs{gap:18px 40px}.rt-fig>span{display:block;margin-top:6px;color:#b9b2a3}.rt-fig.key>span{margin-top:8px}
+.rt-cmp{gap:16px}.rt-side{padding:14px 20px}.rt-side>b{font-size:24px;margin:4px 0}.rt-track{margin-top:10px}
+.rt-arch{margin-top:36px}.rt-out{margin-top:36px}.rt-charts{margin-top:36px}.rt-c{gap:14px;margin-top:36px}.rt-i{padding:16px 18px}.rt-i>p{margin-top:8px}
+.rt-detail{padding:26px 36px;margin:0 0 24px}.rt-detail h3{margin-bottom:16px}.rt-detail dl{gap:14px 24px}.rt-detail dd{line-height:1.8;max-width:52em}
+@media(max-width:600px){.rt-sol{padding:20px 16px 24px}.rt-sol>h2{font-size:23px}.rt-top{margin-top:22px;padding-top:20px}.rt-detail{padding:18px 16px}.rt-detail dl{grid-template-columns:minmax(0,1fr);gap:4px}.rt-detail dd{margin-bottom:10px}.rt-cond>p{right:auto;left:0}}
+`;
   fetch("data/research-examples.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(D => {
     const x = D && D[key], main = document.querySelector("main");
     if (!x || !main || document.getElementById("rsExample")) return;
@@ -52,8 +67,8 @@ main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
     const sol = document.createElement("section");
     sol.id = "rsExample"; sol.className = "rt-sol";
     sol.innerHTML = (x.title ? `<h2>${two(x.title)}</h2>` : "") +
+      (x.story ? `<div class="rt-lead"><p class="rt-story">${two(x.story)}</p>${x.note ? `<span class="rt-cond" tabindex="0">${bi("Test conditions", "測試條件")} ⓘ<p>${two(x.note)}</p></span>` : ""}</div>` : "") +
       (x.chips ? `<div class="rt-top"><div class="rt-figs">${x.chips.map(fig).join("")}</div>${x.a ? `<div class="rt-cmp">${side(x.a)}<i aria-hidden="true">→</i>${side(x.b, true)}</div>` : ""}</div>` : "") +
-      (x.story ? `<p class="rt-story">${two(x.story)}${x.note ? " " + two(x.note) : ""}</p>` : "") +
       '<div class="rt-arch"></div><div class="rt-charts"></div>' + (x.points ? `<div class="rt-c">${x.points.map(box).join("")}</div>` : "");
     let detail = null;
     if (x.detail) {
