@@ -129,6 +129,15 @@
         <p style="font-size:16px;color:#bdb7a9;margin:14px 0 0" lang="en">This project includes or is derived from Eagle 4 technology developed by Eagle AI Corp. It is not an official Eagle AI Corp project unless expressly stated otherwise.</p><details style="margin-top:6px"><summary style="font-size:16px;cursor:pointer">License<small class="zhs">授權全文</small></summary><p style="font-size:16px;color:#bdb7a9" lang="en">This project includes or is derived from Eagle 4 technology developed by Eagle AI Corp. It is not an official Eagle AI Corp project unless expressly stated otherwise. Eagle 4 is provided under the Eagle 4 Source-Available License, which is not an OSI-approved open-source license and incorporates the Eagle Trademark Policy. The applicable LICENSE file, NOTICE file, source-file notices, and modification notices accompany this distribution. Downloading, cloning, forking, copying, accessing, modifying, using, hosting, distributing, or otherwise exercising any licensed right constitutes acceptance of that license and policy.</p></details>
       </section>
     </div>
+    <div id="brInk" hidden>
+      <section class="report-section st-std" id="inkOpt" aria-label="Speed-up set on Inkling 2 Mini">
+        <header><h2>Speed-up set on Inkling 2 Mini<span class="zh">加速組合・Inkling</span></h2></header>
+        <p style="color:#f3efe5;font-size:28px;margin:8px 0">Little benefit for Inkling; keep the standard setting<small class="zhs">Inkling 用加速組合幾乎沒有效益，建議維持標準設定</small></p>
+        <p style="font-size:22px"><b style="color:#6fdc9a">−4～−10%</b> first-word wait, 1 person<small class="zhs">單人首字等待</small>　<b style="color:#6fdc9a">+2～+8%</b> total output, 5 people<small class="zhs">5 人總輸出</small>　<b style="color:#e0a283">+11～+26%</b> first-word wait, 5 people<small class="zhs">5 人首字等待</small></p>
+        <div class="table-wrap"><table class="v2-table"><thead><tr><th>People × input<small class="zhs">人數 × 輸入</small></th><th>Output tok/s<small class="zhs">總輸出</small></th><th>Change<small class="zhs">差異</small></th><th>First word (s)<small class="zhs">首字（秒）</small></th><th>Change<small class="zhs">差異</small></th></tr></thead><tbody><tr><td>1 × 4K</td><td>88.0 → 88.0</td><td>0%</td><td>1.12 → 1.01</td><td><b style="color:#6fdc9a">−10%</b></td></tr><tr><td>1 × 8K</td><td>82.8 → 81.9</td><td><b style="color:#e0a283">−1%</b></td><td>1.92 → 1.84</td><td><b style="color:#6fdc9a">−4%</b></td></tr><tr><td>1 × 16K</td><td>70.5 → 70.1</td><td><b style="color:#e0a283">−1%</b></td><td>3.92 → 3.72</td><td><b style="color:#6fdc9a">−5%</b></td></tr><tr><td>5 × 4K</td><td>165.4 → 170.9</td><td><b style="color:#6fdc9a">+3%</b></td><td>6.56 → 7.95</td><td><b style="color:#e0a283">+21%</b></td></tr><tr><td>5 × 8K</td><td>116.1 → 118.8</td><td><b style="color:#6fdc9a">+2%</b></td><td>14.01 → 17.61</td><td><b style="color:#e0a283">+26%</b></td></tr><tr><td>5 × 16K</td><td>62.3 → 67.4</td><td><b style="color:#6fdc9a">+8%</b></td><td>35.32 → 39.37</td><td><b style="color:#e0a283">+11%</b></td></tr></tbody></table></div>
+        <p style="font-size:16px;color:#bdb7a9">PRO6000, one card, llama.cpp. Inkling has no draft helper (MTP), so only the batch size changed (4096 / 2048). 3 runs per case, 12 of 12 passed, 12/14.<small class="zhs">PRO6000 一張卡。Inkling 沒有猜字小幫手（MTP），只改批次大小（4096／2048）。每格 3 次，12／12 成功，12/14。</small> <a href="data/AISO_PRO6000_inkling_optimize_20261214.json" download style="color:#d4bb6a">Download .JSON</a></p>
+      </section>
+    </div>
     <div id="brModels" hidden>
       <h3 class="mc-h">Gemma 4 26B A4B vs Inkling 2 Mini<small>AISO1-Windows · llama.cpp · Q4_K_M · 輸出 1024 新基準為 flash attention on；下方輸出 256 舊結果為 off、未重跑</small></h3>
       <section class="report-section st-std" id="purposeBox" aria-label="Purpose">
@@ -150,7 +159,7 @@
     </div>
   </main>
   <script src="machine-picker.js?v=21"></script>
-  <script src="benchmark-result.js?v=29"></script>
+  <script src="benchmark-result.js?v=30"></script>
   <script src="bench-viz.js?v=64"></script>
   <script src="dynamo-bench.js?v=1" defer></script>
   <script src="stress-test-aiso1win-cap.js?v=19"></script>
