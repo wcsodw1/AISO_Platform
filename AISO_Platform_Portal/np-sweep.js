@@ -23,12 +23,12 @@
       return `${both}<small style="display:block;font-size:16px;color:#cfc8b8">speed only 只看速度 ${spd}</small>`;
     };
     const people = m => table([bi("Engine", "引擎"), "4K", "8K", "16K"], Object.keys(FMT[m]).map(e => [`<b>${NAME[e]}</b><br><small>${FMT[m][e]}</small>`].concat([4096, 8192, 16384].map(n => head(m, e, n)))));
-    /* labels R&D asked for (12/15): the SGLang anomaly, and cells that were never run (not timeouts) */
-    const odd = r => r.engine === "sglang" && r.model === "gemma26" && r.input === 16384 && r.np === 10 ? `<small style="display:block;font-size:16px;color:#e0a283">${bi("anomalous, retest queued", "異常，複測中")}</small>` : "";
+    /* labels: retested cells are marked; cells never run are not timeouts */
+    const odd = r => !r.retest ? "" : `<small style="display:block;font-size:16px;color:#e0a283">${r.engine === "sglang" && r.input === 16384 ? bi("retested, still slow", "複測仍偏慢") : bi("retest", "複測")}</small>`;
     const off = r => {
-      if (r.model === "inkling" && r.np === 5 && (r.engine === "llama" || r.engine === "magnitude")) return bi("Not run (time cap used up), retest queued", "未測（時間上限用完），補測中");
       if (r.model === "inkling" && r.np === 30 && r.engine === "magnitude") return bi("Not run (already collapsed at 20 users: about 1–3 tok/s each)", "未測（20 人時已崩潰：每人約 1～3 tok/s）");
-      return r.status;
+      if (r.status === "啟動失敗") return bi("did not start", "啟動失敗") + odd(r);
+      return r.status === "未跑" ? bi("not run", "未測") : r.status;
     };
     const cell = r => !r ? "—" : r.status !== "ok" ? `<span style="color:#8f8b82">${off(r)}</span>` : `<b style="color:${pass(r) ? "#6fdc9a" : "#e0a283"}">${Math.floor(r.per_user_tok_s_min)} · ${r.ttft_p95_s.toFixed(1)}</b>${r.short ? " *" : ""}${odd(r)}`;
     const full = m => Object.keys(FMT[m]).map(e => {
@@ -37,13 +37,25 @@
     }).join("");
     const accel = () => {
       const A = D.accel; if (!A) return "";
+      const G = [["off", "A", "#cfc8b8"], ["on_q4km", "B", "#f3efe5"], ["on_qat", "C", "#d4bb6a"]];
       const one = (g, np, n) => A.rows.find(r => r.group === g && r.np === np && r.input === n);
-      const v = r => r && r.status === "ok" ? `${Math.round(r.agg_tok_s)} · <b style="color:${r.ttft_p95_s <= 3 ? "#6fdc9a" : "#e0a283"}">${r.ttft_p95_s.toFixed(1)}</b>` : (r ? r.status : "—");
-      const c = (np, n) => `${v(one("off", np, n))} → <b>${v(one("on", np, n))}</b>`;
-      return `<h3 style="margin-top:26px">${bi("Speed-up settings: not yet conclusive", "加速組合：設定待確認，尚無結論")}</h3>
-        <p style="font-size:18px;color:#e0a283">This run used the Q4_K_M model, not the QAT model of the speed-up report, and its draft model log was not kept. A rerun is queued.<small class="zhs">本次主模型為 Q4_K_M，非加速組合報告的 QAT 檔；草稿模型是否作用的紀錄未保存。已排重跑。</small></p>
-        ${table([bi("People", "人數"), "4K", "8K", "16K"], [5, 10, 20, 30].map(np => [np].concat([4096, 8192, 16384].map(n => c(np, n)))))}
-        <p style="font-size:16px;color:#cfc8b8">Without → with. Each: total output tok/s · first word s. llama.cpp, Gemma 4 26B Q4_K_M, bigger input chunks plus a draft model.<small class="zhs">不加 → 加。每格：總輸出 · 首字秒。llama.cpp、Gemma 4 26B Q4_K_M；加大輸入批次並使用草稿模型。</small></p>`;
+      const c = (np, n) => G.map(([g, k, col]) => { const r = one(g, np, n); return `<span style="display:block;color:${col};white-space:nowrap">${k} ${r && r.status === "ok" ? `${Math.round(r.agg_tok_s)} · ${r.ttft_p95_s.toFixed(1)}` : "—"}</span>`; }).join("");
+      const range = g => { const v = A.rows.filter(r => r.group === g && r.status === "ok").map(r => r.agg_tok_s / one("off", r.np, r.input).agg_tok_s * 100 - 100); return `${Math.round(Math.min(...v))}% ～ +${Math.round(Math.max(...v))}%`; };
+      const sum = g => { const rows = A.rows.filter(r => r.group === g && r.status === "ok");
+        const both = rows.filter(r => pass(r)).length;
+        const spd = [4096, 8192, 16384].map(n => Math.max(0, ...rows.filter(r => r.input === n && r.per_user_tok_s_min >= 20).map(r => r.np))).join(" / ");
+        return [both ? Math.max(...rows.filter(pass).map(r => r.np)) : "&lt;5", spd]; };
+      const P = A.draft_acceptance_pct;
+      const line = [["off", bi("A · no speed-up", "A 不加速")], ["on_q4km", bi("B · same file + draft", "B 同檔＋草稿")], ["on_qat", bi("C · different model file QAT Q4_0 + draft", "C 不同模型檔 QAT Q4_0＋草稿")]]
+        .map(([g, name]) => [name, sum(g)[0], sum(g)[1], g === "off" ? "—" : range(g), g === "off" ? "—" : P[g] + "%"]);
+      return `<h3 style="margin-top:26px">${bi("Speed-up settings: no more people", "加速組合：沒有多服務任何人")}</h3>
+        <p style="font-size:18px">None of the three reached both bars, even at 5 people. The draft did work.<small class="zhs">三組在 5 人就都沒有兩項達標；草稿模型確實有作用。</small></p>
+        ${table([bi("Group", "組別"), bi("People at the bar", "兩項達標人數"), bi("Speed only, 4K / 8K / 16K", "只看速度"), bi("Total output vs A", "總輸出對 A"), bi("Draft accepted", "草稿接受率")], line)}
+        <p style="font-size:16px;color:#cfc8b8">4K and 8K at 5–10 people: total output up 6–21%. At 20 or more: mostly down. 100-question score: Q4_K_M 91, QAT 90.<small class="zhs">4K、8K 在 5～10 人時總輸出高 6～21%；20 人以上多為下降。100 題品質：Q4_K_M 91、QAT 90。</small></p>
+        <details><summary style="font-size:18px;cursor:pointer">Every cell<small class="zhs">全部數據</small></summary>
+          ${table([bi("People", "人數"), "4K", "8K", "16K"], [5, 10, 20, 30].map(np => [np].concat([4096, 8192, 16384].map(n => c(np, n)))))}
+          <p style="font-size:16px;color:#cfc8b8">Each line: total output tok/s · first word s. llama.cpp, Gemma 4 26B, one card, 12/15.<small class="zhs">每行：總輸出 · 首字秒。llama.cpp、Gemma 4 26B、單卡、12/15。</small></p>
+        </details>`;
     };
     host.innerHTML = `<section class="report-section st-std" aria-label="People per card">
       <header><h2>People per card<span class="zh">一張卡能服務幾人</span></h2></header>
@@ -51,18 +63,19 @@
       <p style="font-size:20px">The wait for the first word limits head count, not writing speed.<small class="zhs">限制人數的是首字等待，不是輸出速度。</small></p>
       <p style="font-size:18px">4K input. A person counts only if everyone gets at least 20 tok/s and 95% start answering within 3 s. Tried at 5, 10, 20, 30 people, all sending at once.<small class="zhs">4K 輸入。標準：每人每秒至少 20 token、95% 的請求 3 秒內開始回答、無失敗。測 5、10、20、30 人，同時送出。</small></p>
       ${["gemma26", "inkling"].map(m => `<h3 style="margin-top:22px">${MODEL[m]}</h3>${people(m)}`).join("")}
-      <p style="font-size:16px;color:#e0a283">Engines run different precision: do not read the gap as the engine alone. One round per cell. All sent at once is the hardest case; people arriving one by one was not tested.<small class="zhs">各引擎使用的精度不同，差距不能全歸因於引擎。每格 1 輪。同時送出是最嚴苛的情況；陸續到達尚未測。</small></p>
+      <p style="font-size:16px;color:#e0a283">Engines run different precision: do not read the gap as the engine alone. One round per cell. Retested cells are marked. All sent at once is the hardest case; people arriving one by one was not tested.<small class="zhs">各引擎使用的精度不同，差距不能全歸因於引擎。每格 1 輪。同時送出是最嚴苛的情況；陸續到達尚未測。</small></p>
       ${accel()}
       <details><summary style="font-size:18px;cursor:pointer">Notes and every cell<small class="zhs">備註與全部數據</small></summary>
         <p style="font-size:16px">Each cell: slowest person tok/s · first word s (95%). * = some answers stopped before 1024 tokens.<small class="zhs">每格：最慢的人每秒字數 · 首字秒（95%）。* 代表部分回答未寫滿 1024。</small></p>
-        <p style="font-size:16px">Inkling on vLLM, 10 people: the first cell ran right after start-up, so its first word is likely too slow; retest queued. TensorFold did not start because it was set to 30 places; 10 and 20 will be retested.<small class="zhs">Inkling × vLLM 10 人為啟動後第一格，首字可能偏高，已排複測。TensorFold 因設定為 30 個位置而未啟動，10、20 人將補測。</small></p>
+        <p style="font-size:16px">Cells marked "retest" were run again on 12/15, with vLLM and SGLang warmed up first. On Inkling + vLLM and Gemma + SGLang the warmed 10-person 4K run passed (first word 1.8 s) where the cold one did not.<small class="zhs">標「複測」的格子 12/15 重跑，vLLM、SGLang 先暖機。暖機後 Inkling × vLLM、Gemma × SGLang 的 10 人 4K 首字 1.8 秒、達標（冷啟動時未達標）。</small></p>
+        <p style="font-size:16px">Inkling + vLLM at 4K shows 10 passing while 5 did not (5.5 s). The 5-person cell was not warmed up, so this is probably the same start-up effect (not verified).<small class="zhs">Inkling × vLLM 4K 出現 10 人達標、5 人未達標（5.5 秒）。5 人格未暖機，推測是同一啟動效應（未驗證）。</small></p>
+        <p style="font-size:16px">TensorFold: 10 people run; 20 do not fit in memory at this context size (18,432 per person).<small class="zhs">TensorFold 10 人可跑；以每人 18,432 的上下文，20 人放不下。</small></p>
         <p style="font-size:16px">Project Maya: at most 8 requests were writing at once at 10, 20 and 30 people; the rest waited. 8 is a limit built into the program, not a setting.<small class="zhs">Project Maya 在 10、20、30 人時同時最多 8 個在產生，其餘排隊。上限 8 寫在程式內，無法用設定調高。</small></p>
-        <p style="font-size:16px">SGLang, Gemma 4, 16K, 10 people: anomalous, retest queued: KV cache pool full, requests retracted and recomputed.<small class="zhs">SGLang、Gemma 4、16K、10 人異常，複測中：記憶體快取池滿，請求被撤回重算。</small></p>
+        <p style="font-size:16px">SGLang, Gemma 4, 16K, 10 people: slow again on retest (9 tok/s slowest). The first run's server log showed its memory pool full and requests restarted.<small class="zhs">SGLang、Gemma 4、16K、10 人：複測仍慢（最慢 9 token）。首次的伺服器紀錄顯示記憶池滿、請求被撤回重算。</small></p>
         <p style="font-size:16px">Magnitude, Inkling, 20 people: speed collapsed to about 1–3 tok/s per person.<small class="zhs">Magnitude × Inkling 20 人：每人僅剩約 1～3 token，已無法使用。</small></p>
-        <p style="font-size:16px">llama.cpp, Inkling, 5 people: not measured. It was added after the other sizes had used up the 45-minute limit; retest queued.<small class="zhs">llama.cpp × Inkling 5 人未量到：補測排在最後，45 分鐘上限已用完；已排複測。</small></p>
         ${["gemma26", "inkling"].map(full).join("")}
       </details>
-      <p class="kv-fine">RTX PRO 6000, one card, 1024 output tokens, 12/14.<small class="zhs">RTX PRO 6000 單卡、輸出 1024、12/14。</small></p>
+      <p class="kv-fine">RTX PRO 6000, one card, 1024 output tokens, 12/14–12/15.<small class="zhs">RTX PRO 6000 單卡、輸出 1024、12/14～12/15。</small></p>
       <p class="kv-fine"><a href="${URL_}" download style="color:#d4bb6a">Download .JSON</a></p>
     </section>`;
   }).catch(() => {});
