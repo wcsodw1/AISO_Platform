@@ -1,0 +1,42 @@
+/* Live tests board (David 2026-12-14: 「測試的過程要能可視化在 aiso platform」). Flat frames, text >= 16px. */
+main.lt{max-width:1180px}
+main.lt .lt-head{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;margin:6px 0 18px;padding:14px 18px;border:1px solid rgba(243,239,229,.16)}
+main.lt .lt-head b{font-size:30px;color:#f2b441;line-height:1.1}
+main.lt .lt-head span{font-size:16px;color:#cfc7b4}
+main.lt .lt-head .lt-stale{color:#ef8f78}
+main.lt .lt-lane{margin:0 0 18px}
+main.lt .lt-lane h2{font-size:21.33px;margin:0 0 8px;color:#f3efe5}
+main.lt .lt-track{position:relative;height:64px;border:1px solid rgba(243,239,229,.16);background:#14161a}
+main.lt .lt-blk{position:absolute;top:6px;bottom:6px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0 6px;font-size:16px;color:#1b1712;font-weight:700;white-space:nowrap;text-overflow:ellipsis;border-right:2px solid #14161a}
+main.lt .lt-blk.done{background:#6fdc9a}
+main.lt .lt-blk.run{background:#f2b441;animation:ltPulse 1.6s ease-in-out infinite}
+main.lt .lt-blk.wait{background:#3a3f47;color:#e9e2d2}
+main.lt .lt-blk.fail{background:#ef8f78}
+@keyframes ltPulse{50%{opacity:.6}}
+@media (prefers-reduced-motion:reduce){main.lt .lt-blk.run,main.lt .lt-cell.now{animation:none}}
+main.lt .lt-now{position:absolute;top:-4px;bottom:-4px;width:2px;background:#f3efe5}
+main.lt .lt-axis{position:relative;height:22px;font-size:16px;color:#98a0ad}
+main.lt .lt-axis span{position:absolute;transform:translateX(-50%)}
+main.lt .lt-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px;margin:8px 0 0}
+main.lt .lt-li{font-size:16px;color:#e9e2d2;padding:6px 10px;border-left:4px solid #3a3f47;background:rgba(243,239,229,.03)}
+main.lt .lt-li.done{border-left-color:#6fdc9a}main.lt .lt-li.run{border-left-color:#f2b441}main.lt .lt-li.fail{border-left-color:#ef8f78}
+main.lt .lt-li em{font-style:normal;color:#98a0ad}
+main.lt .lt-li a{color:#f2b441}
+main.lt .lt-card{margin:22px 0;padding:14px 18px;border:1px solid rgba(242,180,65,.5)}
+main.lt .lt-card h3{font-size:21.33px;margin:0 0 4px;color:#f2b441}
+main.lt .lt-card p{font-size:16px;margin:0 0 10px;color:#cfc7b4}
+main.lt .lt-grid{overflow-x:auto}
+main.lt .lt-grid table{border-collapse:collapse;font-size:16px;min-width:100%}
+main.lt .lt-grid th,main.lt .lt-grid td{padding:8px 10px;text-align:center;border:1px solid rgba(243,239,229,.12);white-space:nowrap}
+main.lt .lt-grid th{color:#c8b875;font-weight:600}
+main.lt .lt-grid td:first-child{text-align:left;color:#f3efe5}
+main.lt .lt-cell.done{background:rgba(111,220,154,.16);color:#f3efe5}
+main.lt .lt-cell.done b{color:#6fdc9a}
+main.lt .lt-cell.wait{color:#6b717b}
+main.lt .lt-cell.now{background:rgba(242,180,65,.18);animation:ltPulse 1.6s ease-in-out infinite}
+main.lt .lt-cell small{display:block;font-size:16px;color:#98a0ad}
+main.lt .lt-delta{font-size:16px;margin:10px 0 0}
+main.lt .lt-delta b.g{color:#6fdc9a}main.lt .lt-delta b.r{color:#ef8f78}
+main.lt .lt-grid table{table-layout:fixed}
+main.lt .lt-grid td,main.lt .lt-grid th{white-space:normal;word-break:break-word}
+main.lt .lt-grid td.now{background:rgba(242,180,65,.18);animation:ltPulse 1.6s ease-in-out infinite}
