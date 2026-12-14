@@ -240,8 +240,8 @@
    "首項數據：Qwen3-0.6B（10/28）。+64%：GPT-OSS-20B 8 情境平均（10/29）；兩者執行環境不同。"
   ],
   "title": [
-   "Cache in main memory, earlier first word",
-   "快取移至主記憶體，縮短首字等待"
+   "Shared documents: reusing what was read takes one card from 20 users to 50 or more at 4K; use the built-in cache first",
+   "共用文件時重用已讀內容：一張卡 4K 由 20 人增至 50 人以上；建議先用內建快取"
   ],
   "points": [
    [
@@ -346,6 +346,87 @@
      "arxiv.org/2405.16444",
      "https://arxiv.org/abs/2405.16444"
     ]
+   ]
+  },
+  "serve": {
+   "bar": [
+    "Counts if: slowest user ≥20 tok/s, first word p95 ≤3 s, no failures, all sent at once (worst case). Brackets: speed only (≥20 tok/s per user).",
+    "門檻：每人最慢 ≥20 tok/s、首字 p95 ≤3 秒、0 失敗，同時送出（最壞情況）。括號＝只看每人 20 tok/s 的人數。"
+   ],
+   "link": false,
+   "rows": [
+    {
+     "m": [
+      "No reuse",
+      "不重用"
+     ],
+     "v": [
+      [
+       "20",
+       "≥30"
+      ],
+      [
+       "5",
+       "≥30"
+      ],
+      [
+       "<5",
+       "20"
+      ]
+     ]
+    },
+    {
+     "m": [
+      "vLLM built-in prefix cache",
+      "vLLM 內建前綴快取"
+     ],
+     "v": [
+      [
+       "≥50",
+       "≥50"
+      ],
+      [
+       "20",
+       "≥30"
+      ],
+      [
+       "10",
+       "≥30"
+      ]
+     ]
+    },
+    {
+     "m": [
+      "LMCache",
+      "LMCache"
+     ],
+     "v": [
+      [
+       "≥50",
+       "≥50"
+      ],
+      [
+       "20",
+       "≥30"
+      ],
+      [
+       "5",
+       "≥30"
+      ]
+     ]
+    }
+   ],
+   "note": [
+    "Total output with 30 users: 4K built-in +10%, LMCache +9%; 16K built-in +38%, LMCache +33%. First round (document not read yet): LMCache is about the same as no reuse; the built-in cache was already faster (reason not confirmed). At 16K with 10 users each setup had 1 failed request in the first round.",
+    "30 人總輸出：4K 內建 +10%、LMCache +9%；16K 內建 +38%、LMCache +33%。第一輪（文件未讀過）：LMCache 與不重用相近；內建快取第一輪即較快（原因未確認）。16K、10 人第一輪三組各有 1 筆失敗。"
+   ],
+   "common": [
+    "Shared-document case only: 75% of every request is the same document; figures from the second round (document read, new questions). Without shared content there is no gain. Gemma 4 26B BF16, vLLM, one PRO6000 card, 1 run, 12/15.",
+    "僅測共用文件情境：每個請求前 75% 為同一文件，數字取第二輪（文件已讀、問題換新）。無共用內容時沒有此增益。Gemma 4 26B BF16、vLLM、PRO6000 單卡、1 次、12/15。"
+   ],
+   "guess": [
+    "Recommendation: on one card use the built-in prefix cache first; keep LMCache for sharing the cache across cards or machines (not tested yet).",
+    "建議：單卡先用內建前綴快取；LMCache 留給跨卡、跨機共享快取（尚未測）。"
    ]
   }
  },
@@ -851,8 +932,8 @@
    "依實測比例換算；適用於低併發情境。"
   ],
   "title": [
-   "Faster alone, slower in a crowd",
-   "低併發加速，高併發反而下降"
+   "EAGLE-4: each user is faster, but one card serves no more people within 3 s (±0); 8K serves 5 more on speed alone",
+   "EAGLE-4：每人生成更快，惟一張卡未多服務任何人（±0 人）；僅看速度時 8K 多 5 人"
   ],
   "points": [
    [
@@ -965,6 +1046,67 @@
      "github.com/EAGLE-4",
      "https://github.com/eagle-hq/EAGLE-4"
     ]
+   ]
+  },
+  "serve": {
+   "bar": [
+    "Counts if: slowest user ≥20 tok/s, first word p95 ≤3 s, no failures, all sent at once (worst case). Brackets: speed only (≥20 tok/s per user).",
+    "門檻：每人最慢 ≥20 tok/s、首字 p95 ≤3 秒、0 失敗，同時送出（最壞情況）。括號＝只看每人 20 tok/s 的人數。"
+   ],
+   "link": false,
+   "rows": [
+    {
+     "m": [
+      "No draft",
+      "未用草稿"
+     ],
+     "v": [
+      [
+       "<5",
+       "10"
+      ],
+      [
+       "<5",
+       "5"
+      ],
+      [
+       "<5",
+       "5"
+      ]
+     ]
+    },
+    {
+     "m": [
+      "EAGLE-4",
+      "EAGLE-4"
+     ],
+     "v": [
+      [
+       "<5",
+       "10"
+      ],
+      [
+       "<5",
+       "10"
+      ],
+      [
+       "<5",
+       "5"
+      ]
+     ]
+    }
+   ],
+   "note": [
+    "Slowest user with 10 users: 4K 21.3 → 43.1, 8K 18.9 → 38.3 tok/s. Total output: +79% (4K) and +82% (8K) at 10 users; +142% / +124% / +99% at 5 users (4K / 8K / 16K). With 5 users the first word p95 at 4K is 3.2–3.3 s either way. Draft acceptance 31–32%.",
+    "10 人時每人最慢速度：4K 21.3 → 43.1、8K 18.9 → 38.3 tok/s。總輸出：10 人 4K +79%、8K +82%；5 人 4K／8K／16K +142%／+124%／+99%。4K、5 人首字 p95 開關皆約 3.2～3.3 秒。草稿接受率 31～32%。"
+   ],
+   "common": [
+    "Not measured: 20 / 30 users (only 8 ran at once, the GPU memory limit) and 16K with 10 users on EAGLE-4 (only 5 ran at once). Qwen3.8 27B BF16, SGLang, one PRO6000 card, 1 run, 12/15.",
+    "未測到：20／30 人（顯存限制，實際同時僅 8 人）、EAGLE-4 的 16K 10 人（實際同時僅 5 人）。Qwen3.8 27B BF16、SGLang、PRO6000 單卡、1 次、12/15。"
+   ],
+   "guess": [
+    "Each user is faster, but the first word does not arrive sooner. More than 10 users needs a setup that holds more KV (for example two cards).",
+    "每人生成較快，但首字等待未縮短。要回答 10 人以上，需可容納更多 KV 的設定（例如兩張卡）。"
    ]
   }
  },

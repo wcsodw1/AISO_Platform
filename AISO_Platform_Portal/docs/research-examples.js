@@ -69,7 +69,7 @@ main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
     /* how many people one card serves, first under the title (R&D 2026-12-15, NP sweep 12/14) */
     const cellv = v => `<td><b>${v[0] === "待測" ? bi("Retest", "待測") : esc(v[0])}</b>${v[1] ? ` <span>(${esc(v[1])})</span>` : ""}</td>`;
     const serve = S => `<div class="rt-serve"><h3>${bi("Users one card serves", "一張卡能服務幾人")}</h3><table><thead><tr><th>${bi("Input", "輸入")}</th><th>4K</th><th>8K</th><th>16K</th></tr></thead><tbody>${S.rows.map(r => `<tr><th>${two(r.m)}</th>${r.v.map(cellv).join("")}</tr>`).join("")}</tbody></table>` +
-      [S.bar, S.note, S.common, S.guess].filter(Boolean).map(t => `<p>${two(t)}</p>`).join("") + `<a href="benchmark-result.html#engines">${bi("Every cell →", "全部數據 →")}</a></div>`;
+      [S.bar, S.note, S.common, S.guess].filter(Boolean).map(t => `<p>${two(t)}</p>`).join("") + (S.link === false ? "" : `<a href="benchmark-result.html#engines">${bi("Every cell →", "全部數據 →")}</a>`) + "</div>";
     const sol = document.createElement("section");
     sol.id = "rsExample"; sol.className = "rt-sol";
     sol.innerHTML = (x.title ? `<h2>${two(x.title)}</h2>` : "") +

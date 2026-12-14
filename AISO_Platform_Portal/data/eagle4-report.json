@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "headline": {
   "en": "Performance: 3.1x faster for one user, 43% slower with 32 users",
   "zh": "效能：單人速度提升 3.1 倍，32 人時下降 43%",
@@ -89,12 +89,12 @@
   }
  ],
  "k8": {
-  "en": "8K input (12/14): more users served per card — not yet tested",
-  "zh": "8K 輸入（12/14）：單卡能多服務幾人——待測",
+  "en": "8K input (12/14): 1 and 5 users",
+  "zh": "8K 輸入（12/14）：1 人與 5 人",
   "sum_en": "EAGLE-4 total output +204% (3.0x) for 1 user and +117% for 5 users, 24% / 12% above MTP. First word is the same as without a draft, while MTP is 36% slower at 5 users.",
   "sum_zh": "EAGLE-4 總輸出 1 人 +204%（3.0 倍）、5 人 +117%，比 MTP 多 24%／12%。首字與不用草稿相同，MTP 在 5 人時首字慢 36%。",
-  "people_en": "At 5 users all three miss the 3 s first-word target (3.66 s); on 20 tok/s per user alone all pass. The number of extra users awaits the 10 / 20 / 30-user test.",
-  "people_zh": "5 人時三者首字皆超過 3 秒（EAGLE-4 與不用草稿均為 3.66 秒）；僅以每人 20 tok/s 判定則皆達標。能多服務幾人待 10／20／30 人實測。",
+  "people_en": "At 5 users all three miss the 3 s first-word target (3.66 s); on 20 tok/s per user alone all pass. The users one card serves (12/15) are in the table under the title.",
+  "people_zh": "5 人時三者首字皆超過 3 秒（EAGLE-4 與不用草稿均為 3.66 秒）；僅以每人 20 tok/s 判定則皆達標。一張卡能服務幾人（12/15）見標題下方表格。",
   "head": [
    [
     "Case",
