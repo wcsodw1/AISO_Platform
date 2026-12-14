@@ -5,6 +5,14 @@
   "zh": "Muse Glimmer 30B：速度低於同規模 Gemma 4 26B，暫不導入",
   "items": [
    [
+    "Ability is level with Gemma 4 26B but it is 23% to 53% slower, so there is no reason to switch.",
+    "能力與 Gemma 4 26B 相當，但速度慢 23%～53%，無替換理由。"
+   ],
+   [
+    "Correct /100: Muse Glimmer 30B 89; Gemma 4 26B 90; Inkling 2 Mini 80 (all llama.cpp Q4_K_M). 4 questions still had no answer with a longer limit and scored 0.",
+    "答對（100 題）：Muse Glimmer 30B 89、Gemma 4 26B 90、Inkling 2 Mini 80（皆 llama.cpp Q4_K_M）。其中 4 題放寬長度上限後仍無答案，記 0 分。"
+   ],
+   [
     "Same card (PRO 6000, GPU 2), same prompts, 1,024 output tokens, median of 3 runs, all Q4_K_M, 12/14. Positive means better.",
     "同一張卡（PRO 6000 GPU 2）、同一批提示、輸出 1,024 tokens、3 次取中位數，皆 Q4_K_M（12/14）；正值代表較佳。"
    ]
@@ -62,8 +70,8 @@
    "big_zh": "總輸出（相對 Gemma 4 26B）",
    "label_en": "Note",
    "label_zh": "注意",
-   "sum_en": "Answers to 100 questions not scored yet. First word at 5 requests, 16K: 13.48 s against 8.8 s for Gemma 4 26B.",
-   "sum_zh": "100 題回答尚未評分。併發 5、16K 之首字時間 13.48 秒，Gemma 4 26B 為 8.8 秒。",
+   "sum_en": "Correct /100: Muse Glimmer 30B 89; Gemma 4 26B 90; Inkling 2 Mini 80 (all llama.cpp Q4_K_M). 4 questions still had no answer with a longer limit and scored 0.",
+   "sum_zh": "答對（100 題）：Muse Glimmer 30B 89、Gemma 4 26B 90、Inkling 2 Mini 80（皆 llama.cpp Q4_K_M）。其中 4 題放寬長度上限後仍無答案，記 0 分。",
    "tables": []
   }
  ],
@@ -89,8 +97,8 @@
    "暫不導入。"
   ],
   "next": [
-   "Quality scoring of the 100 answers is on the backlog.",
-   "100 題品質評分列入待辦。"
+   "No further test planned.",
+   "無後續測試安排。"
   ],
   "rows": []
  }

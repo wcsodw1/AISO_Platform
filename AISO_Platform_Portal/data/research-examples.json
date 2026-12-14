@@ -2578,18 +2578,14 @@
     ]
    ],
    [
-    "Answers",
-    "回答",
-    "13 of 100 blank",
-    "100 題中 13 題無輸出",
+    "Correctness",
+    "正確率",
+    "89 of 100 (Gemma 4 26B 90)",
+    "100 題答對 89（Gemma 4 26B 90）",
     [
      [
-      "14 reached the 2,048-token limit",
-      "14 題達 2,048 token 長度上限"
-     ],
-     [
-      "Quality scoring is on the backlog",
-      "品質評分列入待辦"
+      "Correct /100: Muse Glimmer 30B 89; Gemma 4 26B 90; Inkling 2 Mini 80 (all llama.cpp Q4_K_M). 4 questions still had no answer with a longer limit and scored 0.",
+      "答對（100 題）：Muse Glimmer 30B 89、Gemma 4 26B 90、Inkling 2 Mini 80（皆 llama.cpp Q4_K_M）。其中 4 題放寬長度上限後仍無答案，記 0 分。"
      ]
     ]
    ],
@@ -2622,14 +2618,26 @@
    [
     "Limitations",
     "研究限制",
-    "Answers to 100 questions not scored yet. First word at 5 requests, 16K: 13.48 s against 8.8 s for Gemma 4 26B.",
-    "100 題回答尚未評分。併發 5、16K 之首字時間 13.48 秒，Gemma 4 26B 為 8.8 秒。"
+    "First word at 5 requests, 16K: 13.48 s against 8.8 s for Gemma 4 26B.",
+    "併發 5、16K 之首字時間 13.48 秒，Gemma 4 26B 為 8.8 秒。"
+   ],
+   [
+    "Correctness",
+    "正確率",
+    "Correct /100: Muse Glimmer 30B 89; Gemma 4 26B 90; Inkling 2 Mini 80 (all llama.cpp Q4_K_M). 4 questions still had no answer with a longer limit and scored 0.",
+    "答對（100 題）：Muse Glimmer 30B 89、Gemma 4 26B 90、Inkling 2 Mini 80（皆 llama.cpp Q4_K_M）。其中 4 題放寬長度上限後仍無答案，記 0 分。"
+   ],
+   [
+    "Verdict",
+    "結論",
+    "Do not adopt yet: ability is level with Gemma 4 26B but it is 23% to 53% slower.",
+    "暫不導入：能力與 Gemma 4 26B 相當，但速度慢 23%～53%。"
    ],
    [
     "Future work",
     "後續工作",
-    "Quality scoring of the 100 answers is on the backlog.",
-    "100 題品質評分列入待辦。"
+    "No further test planned.",
+    "無後續測試安排。"
    ]
   ],
   "cases": {
