@@ -930,8 +930,8 @@
    [
     "How it was measured",
     "怎麼測的",
-    "The same GGUF file as llama.cpp, one PRO 6000, 1 and 5 users, 4K / 8K / 16K, 3 runs.",
-    "與 llama.cpp 同一 GGUF 檔、單張 PRO 6000、1 與 5 人、4K／8K／16K、各 3 次。"
+    "Earlier run: both engines on the same Q4_K_XL file, one PRO 6000, 1 and 5 users, 3 runs. Rerunning today on the baseline Q4_K_M file.",
+    "先前兩邊用同一個 Q4_K_XL 檔、單張 PRO 6000、1 與 5 人、各 3 次；今天改用基準的 Q4_K_M 檔重跑。"
    ],
    [
     "Keep in mind",
@@ -1866,8 +1866,8 @@
    [
     "How it was measured",
     "怎麼測的",
-    "Feasibility check only; nothing has been run.",
-    "僅做可行性確認，尚未執行。"
+    "Built on PRO 6000; smoke test running today on one card.",
+    "已在 PRO 6000 編譯完成，今天單卡試跑中。"
    ],
    [
     "Keep in mind",
@@ -1878,8 +1878,8 @@
    [
     "Next",
     "下一步",
-    "Smoke test today, then 4K / 8K / 16K with 1 and 5 users.",
-    "今天試跑，通過後測 4K／8K／16K、1 與 5 人。"
+    "If the smoke test passes: 4K / 8K / 16K, 1 and 5 users.",
+    "試跑通過後測 4K／8K／16K、1 與 5 人。"
    ]
   ]
  }
