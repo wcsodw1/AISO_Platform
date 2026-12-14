@@ -48,3 +48,4 @@ main.lt .lt-tab.on{border-color:#f2b441;background:rgba(242,180,65,.14);color:#f
 main.lt .lt-card h4{font-size:21.33px;margin:14px 0 4px;color:#f3efe5}
 main.lt .lt-empty{font-size:16px}
 main.lt .lt-note{font-size:16px;margin:4px 0 0;color:#cfc7b4}
+main.lt .lt-cell i{font-style:normal;font-weight:800;font-size:16px}main.lt .lt-cell i.g{color:#5dff9f}main.lt .lt-cell i.r{color:#ff8a80}

@@ -398,12 +398,12 @@
     "沒有先猜字功能，調大批次幾乎沒加速",
     [
      [
-      "1 user: total output 0 to −1%, first word −4 to −10%",
-      "單人：總輸出 0～−1%、首字 −4～−10%"
+      "1 user: total output 0 to −1%, first word +4 to +10% (faster)",
+      "單人：總輸出 0～−1%、首字 +4～+10%（變快）"
      ],
      [
-      "5 users: total output +2 to +8%, first word +11 to +26% (slower)",
-      "5 人：總輸出 +2～+8%、首字 +11～+26%（變慢）"
+      "5 users: total output +2 to +8%, first word −11 to −26% (slower)",
+      "5 人：總輸出 +2～+8%、首字 −11～−26%（變慢）"
      ],
      [
       "PRO 6000 one card, Q4_K_M, batch 4096 / ubatch 2048, median of 3, 12/12 ok, 12/14",
