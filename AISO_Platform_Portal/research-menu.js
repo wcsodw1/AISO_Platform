@@ -117,7 +117,7 @@
   var bar=document.createElement("nav");bar.className="rs-sib";bar.setAttribute("aria-label","Related research");
   var btn=function(x){var s=SHORT[x.t]||[x.t];return '<a href="'+esc(x.href)+'"'+(x.h===here?' aria-current="page"':"")+">"+(s[1]?"<span>"+esc(s[0])+'</span><small class="zhs">'+esc(s[1])+"</small>":esc(s[0]))+"</a>"};
   var cats=PAIR.indexOf(me.c)>-1?PAIR:[me.c];
-  bar.innerHTML=cats.map(function(c,i){var n=NAME[c]||[EN[c]||c,c];return '<div class="rs-g"><span class="rs-l"><span>'+esc(n[0])+'</span><small class="zhs">'+esc(n[1])+"</small></span>"+rows.filter(function(x){return x.c===c}).map(btn).join("")+(i===cats.length-1?'<a class="rs-all" href="research.html"><span>All research</span><small class="zhs">全部研究</small></a>':"")+"</div>"}).join("");
+  bar.innerHTML=cats.map(function(c,i){var n=NAME[c]||[EN[c]||c,c];return '<div class="rs-g"><span class="rs-l"><span>'+esc(n[0])+'</span><small class="zhs">'+esc(n[1])+"</small></span>"+rows.filter(function(x){return x.c===c}).map(btn).join("")+"</div>"}).join("")+'<div class="rs-g"><span class="rs-l"><span>All</span><small class="zhs">全部</small></span><a class="rs-all" href="research.html#status"><span>By status</span><small class="zhs">依狀態</small></a><a class="rs-all" href="research.html#cat-inference"><span>By category</span><small class="zhs">依類別</small></a></div>';
   var hero=main.querySelector(".v2-hero");
   if(hero)hero.after(bar);else{var first=main.querySelector("section");if(first)first.before(bar);else main.prepend(bar)}
  }).catch(function(){});
