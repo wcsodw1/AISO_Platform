@@ -234,6 +234,7 @@ def export_catalog(base: Path, data_root: Path):
     shutil.copy2(base / "data" / "AISO_PRO6000_magnitude_20261214.json", temporary / "data" / "AISO_PRO6000_magnitude_20261214.json")
     shutil.copy2(base / "data" / "AISO_PRO6000_glimmer_20261214.json", temporary / "data" / "AISO_PRO6000_glimmer_20261214.json")
     shutil.copy2(base / "data" / "AISO_PRO6000_kyojin_20261214.json", temporary / "data" / "AISO_PRO6000_kyojin_20261214.json")
+    shutil.copy2(base / "data" / "AISO_PRO6000_basalt_20261214.json", temporary / "data" / "AISO_PRO6000_basalt_20261214.json")
     shutil.copy2(base / "data" / "gpu-usage.json", temporary / "data" / "gpu-usage.json")
     for extra in ("run-snapshot.json", "pro6000-preflight.json", "litellm-phase2.json"):      # view-only status of the running test; the preflight record shown under the PRO6000 result
         if (base / "data" / extra).exists():

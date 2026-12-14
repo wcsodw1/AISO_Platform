@@ -1,0 +1,179 @@
+{
+ "date": "2026-12-14",
+ "machine": "PRO6000, one card (GPU 3)",
+ "engines": [
+  "llama.cpp with Q4_K_M, KV f16",
+  "Basalt 0.7.3 with NVFP4, KV fp8"
+ ],
+ "precision": "different precision from the Q4_K_M baseline",
+ "output_tokens": 1024,
+ "runs": "3 per case, median",
+ "answer_check": {
+  "note": "static check only, no code executed; accuracy not scored",
+  "syntax_valid_of_92": {
+   "inkling_llama": 75,
+   "inkling_basalt": 92,
+   "gemma26_llama": 91,
+   "gemma26_basalt": 92
+  },
+  "repetition_loops": 0
+ },
+ "cases": [
+  {
+   "model": "Inkling 2 Mini",
+   "users": 1,
+   "input": "4K",
+   "llama": {
+    "tok_s": 84.5,
+    "ttft_s": 1.42
+   },
+   "basalt": {
+    "tok_s": 316.5,
+    "ttft_s": 0.2
+   }
+  },
+  {
+   "model": "Inkling 2 Mini",
+   "users": 1,
+   "input": "8K",
+   "llama": {
+    "tok_s": 71.8,
+    "ttft_s": 3.12
+   },
+   "basalt": {
+    "tok_s": 293.4,
+    "ttft_s": 0.39
+   }
+  },
+  {
+   "model": "Inkling 2 Mini",
+   "users": 1,
+   "input": "16K",
+   "llama": {
+    "tok_s": 52.3,
+    "ttft_s": 7.73
+   },
+   "basalt": {
+    "tok_s": 273.5,
+    "ttft_s": 0.76
+   }
+  },
+  {
+   "model": "Inkling 2 Mini",
+   "users": 5,
+   "input": "4K",
+   "llama": {
+    "tok_s": 189.9,
+    "ttft_s": 5.6
+   },
+   "basalt": {
+    "tok_s": 597.0,
+    "ttft_s": 0.69
+   }
+  },
+  {
+   "model": "Inkling 2 Mini",
+   "users": 5,
+   "input": "8K",
+   "llama": {
+    "tok_s": 139.9,
+    "ttft_s": 10.57
+   },
+   "basalt": {
+    "tok_s": 542.2,
+    "ttft_s": 1.27
+   }
+  },
+  {
+   "model": "Inkling 2 Mini",
+   "users": 5,
+   "input": "16K",
+   "llama": {
+    "tok_s": 77.2,
+    "ttft_s": 26.32
+   },
+   "basalt": {
+    "tok_s": 436.8,
+    "ttft_s": 2.5
+   }
+  },
+  {
+   "model": "Gemma 4 26B",
+   "users": 1,
+   "input": "4K",
+   "llama": {
+    "tok_s": 137.8,
+    "ttft_s": 0.66
+   },
+   "basalt": {
+    "tok_s": 322.2,
+    "ttft_s": 0.17
+   }
+  },
+  {
+   "model": "Gemma 4 26B",
+   "users": 1,
+   "input": "8K",
+   "llama": {
+    "tok_s": 102.1,
+    "ttft_s": 2.47
+   },
+   "basalt": {
+    "tok_s": 311.7,
+    "ttft_s": 0.33
+   }
+  },
+  {
+   "model": "Gemma 4 26B",
+   "users": 1,
+   "input": "16K",
+   "llama": {
+    "tok_s": 85.1,
+    "ttft_s": 3.89
+   },
+   "basalt": {
+    "tok_s": 248.4,
+    "ttft_s": 0.72
+   }
+  },
+  {
+   "model": "Gemma 4 26B",
+   "users": 5,
+   "input": "4K",
+   "llama": {
+    "tok_s": 305.9,
+    "ttft_s": 2.35
+   },
+   "basalt": {
+    "tok_s": 616.7,
+    "ttft_s": 0.57
+   }
+  },
+  {
+   "model": "Gemma 4 26B",
+   "users": 5,
+   "input": "8K",
+   "llama": {
+    "tok_s": 224.3,
+    "ttft_s": 5.36
+   },
+   "basalt": {
+    "tok_s": 520.5,
+    "ttft_s": 1.13
+   }
+  },
+  {
+   "model": "Gemma 4 26B",
+   "users": 5,
+   "input": "16K",
+   "llama": {
+    "tok_s": 168.2,
+    "ttft_s": 9.32
+   },
+   "basalt": {
+    "tok_s": 395.5,
+    "ttft_s": 2.48
+   }
+  }
+ ]
+}
