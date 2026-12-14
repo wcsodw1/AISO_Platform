@@ -258,7 +258,7 @@
    "href": "maya-report.html",
    "priority": "P1",
    "owner": "David",
-   "status": "done",
+   "status": "progress",
    "desc": "同一模型檔比 llama.cpp 快（真實文件 +10~28%），100 題答對 93 對 88；顯存多 1.8 GiB；調校再快 2~10%",
    "added": "2026-11-13",
    "done": "2026-12-08",
@@ -287,16 +287,16 @@
     }
    ],
    "now": {
-    "kind": "idle",
-    "zh": "四階段完成：建議開啟整批讀入",
-    "as_of": "2026-12-08 22:36",
-    "en": "All four stages done: enabling whole-batch prompt processing is recommended"
+    "kind": "wrap",
+    "zh": "測試完成（12/14）：同一 Q4_K_M 檔總輸出提升 29%～98%，正確率 91（llama.cpp 80），導入",
+    "en": "Tested (12/14): same Q4_K_M file, total output +29% to +98%, accuracy 91 (llama.cpp 80); adopt",
+    "as_of": "2026-12-14"
    },
    "stages": [
     "done",
     "done",
     "done",
-    "done"
+    "part"
    ],
    "zh": "地端推論引擎"
   },
@@ -442,16 +442,16 @@
     }
    ],
    "now": {
-    "kind": "wait",
-    "zh": "標準測試排定今日約 17:05（PRO6000 GPU 3）",
-    "en": "Standard test scheduled today about 17:05 (PRO6000 GPU 3)",
+    "kind": "wrap",
+    "zh": "測試完成（12/14）：總輸出提升 102%～466%，正確率 Inkling 89、Gemma 4 26B 93；NVFP4＋KV fp8，精度不同，有條件導入",
+    "en": "Tested (12/14): total output +102% to +466%, accuracy Inkling 89, Gemma 4 26B 93; NVFP4 + KV fp8, precision differs; conditional adoption",
     "as_of": "2026-12-14"
    },
    "stages": [
     "done",
-    "wait",
-    "wait",
-    "wait"
+    "done",
+    "done",
+    "part"
    ],
    "href": "basalt-report.html"
   },
@@ -1134,13 +1134,13 @@
    "stages": [
     "done",
     "done",
-    "wait",
-    "wait"
+    "done",
+    "part"
    ],
    "now": {
-    "kind": "wait",
-    "zh": "速度測試完成（12/14）：同檔速度較快，惟專家層以 NVFP4 運算，精度與基準不同；品質評估列入待辦",
-    "en": "Speed test done (12/14): faster on the same file, but expert weights run as NVFP4, so precision differs from the baseline; quality check pending",
+    "kind": "wrap",
+    "zh": "測試完成（12/14）：總輸出提升 11%～95%，正確率 Inkling 90、Gemma 4 26B 91（llama.cpp 80、90）；專家層以 NVFP4 運算，精度不同，有條件導入",
+    "en": "Tested (12/14): total output +11% to +95%, accuracy Inkling 90, Gemma 4 26B 91 (llama.cpp 80, 90); experts run as NVFP4, precision differs; conditional adoption",
     "as_of": "2026-12-14"
    },
    "href": "magnitude-report.html"
