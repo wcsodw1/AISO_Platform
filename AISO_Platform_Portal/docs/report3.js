@@ -7,6 +7,17 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function bi(v) { return '<span class="en">' + esc(v[0]) + '</span><small class="zhs">' + esc(v[1]) + "</small>"; }
   function row(en, zh, v) { return "<li><b>" + bi([en, zh]) + "</b> " + bi(v) + "</li>"; }
+  /* a chart with its numbers under the table, one for each thing the table claims (David 2026-12-14) */
+  function fig(c) {
+    var max = 0; c.groups.forEach(function (g) { g.v.forEach(function (x) { max = Math.max(max, x); }); });
+    var num = function (x) { return x.toLocaleString("en-US", { maximumFractionDigits: c.digits }); };
+    return '<figure class="p3-fig"><figcaption>' + bi(c.t) + "<em>" + bi(c.note) + "</em></figcaption>" +
+      (c.series.length > 1 ? '<p class="p3-key">' + c.series.map(function (s, i) { return '<span><i class="s' + i + '"></i>' + bi(s) + "</span>"; }).join("") + "</p>" : "") +
+      c.groups.map(function (g) {
+        return '<div class="p3-g"><b>' + bi(g.l) + '</b><div class="p3-bars">' + g.v.map(function (x, i) { return '<div class="p3-bar"><i class="s' + (g.v.length > 1 ? i : 1) + '" style="width:' + (x / max * 100 * 0.72).toFixed(1) + '%"></i><span>' + num(x) + " " + esc(c.unit) + "</span></div>"; }).join("") +
+          '</div><strong class="' + (g.good ? "up" : "down") + '">' + esc(g.d || "") + "</strong></div>";
+      }).join("") + "</figure>";
+  }
   fetch("data/report3.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (all) {
     var d = all[key], tries = 0;
     var wait = setInterval(function () {
@@ -22,6 +33,7 @@
       p[0].insertAdjacentHTML("beforeend", '<ol class="rs-hl p3-three">' + row("What it is", "這是什麼", d.intro[0]) + row("The problem", "解決什麼", d.intro[1]) + row("The benefit", "效益", d.intro[2].map(function (t) { return t.replace("{best}", best); })) + "</ol>");
       p[1].insertAdjacentHTML("beforeend", '<table class="p3-t"><thead><tr><th>' + bi(["a. What", "a. 測什麼"]) + "</th><th>" + bi(["b. How", "b. 怎麼測"]) + "</th><th>" + bi(["c. Result", "c. 結果"]) + "</th></tr></thead><tbody>" + d.rows.map(function (r) { var L = r[3] || ["", 0], go = L[0] ? '<a class="p3-go" href="' + L[0] + '">Benchmark \u2192</a>' : "", miss = L[1] ? "" : '<span class="p3-miss">' + bi(["These numbers are not on Benchmark yet", "這組數字尚未在 Benchmark"]) + "</span>"; return "<tr>" + r.slice(0, 3).map(function (c, i) { return "<td>" + bi(c) + (i === 0 ? go + miss : "") + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>" +
         d.links.map(function (l) { return '<a class="lm-rep" href="' + esc(l[0]) + '">' + bi([l[1], l[2]]) + ' <span aria-hidden="true">→</span></a> '; }).join(""));
+      if (d.charts) p[1].querySelector(".p3-t").insertAdjacentHTML("afterend", '<div class="p3-figs">' + d.charts.map(fig).join("") + "</div>");
       var more = document.createElement("details"); more.className = "p3-more";
       more.innerHTML = "<summary>" + bi(["More charts, numbers and test notes", "更多圖表、數字與測試紀錄"]) + "</summary>";
       var box = document.createElement("div"); steps.forEach(function (s) { box.appendChild(s); }); more.appendChild(box); p[1].appendChild(more);
@@ -35,5 +47,5 @@
       });
     }, 100);
   });
-  var css = document.createElement("style"); css.textContent = ".p3-more{margin:18px 0;border:1px solid rgba(255,255,255,.16)}.p3-more>summary{cursor:pointer;padding:12px 14px;font-size:17px;font-weight:700;color:var(--gold,#d8c779)}.p3-more[open]>summary{border-bottom:1px solid rgba(255,255,255,.16)}.p3-more>div{padding:6px 10px;overflow-wrap:anywhere}" + ".p3-t{width:100%;table-layout:fixed;border-collapse:collapse;margin:8px 0 16px}.p3-t th,.p3-t td{font-size:16px;padding:10px 8px;border:1px solid rgba(255,255,255,.16);vertical-align:top;text-align:left;white-space:normal;overflow-wrap:anywhere;letter-spacing:0}.p3-t th{color:var(--gold,#d8c779)}.p3-t th:nth-child(1){width:22%}.p3-t th:nth-child(3){width:30%}.p3-go,.p3-miss{display:block;margin-top:8px;font-size:16px}.p3-go{color:var(--gold,#d8c779);font-weight:700}.p3-miss{color:#e0a283}" + ".p3-three{font-size:18px}.p3-three li{margin:12px 0}.p3-three li>b{color:var(--gold,#d8c779);margin-right:6px}"; document.head.appendChild(css);
+  var css = document.createElement("style"); css.textContent = ".p3-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px;margin:4px 0 18px}.p3-fig{margin:0;padding:14px 16px;border:1px solid rgba(255,255,255,.16);min-width:0}.p3-fig figcaption{font-size:19px;font-weight:700}.p3-fig figcaption em{display:block;margin-top:2px;font-style:normal;font-weight:400;font-size:16px;color:#98a0ad}.p3-key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0;font-size:16px}.p3-key i{display:inline-block;width:12px;height:12px;margin-right:6px}.p3-g{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) 4.2em;gap:8px;align-items:center;margin-top:10px;font-size:16px}.p3-bar{display:flex;align-items:center;gap:8px;margin:2px 0}.p3-bar i{height:14px;min-width:2px}.p3-bar span{font-size:16px;white-space:nowrap}.p3-figs .s0{background:#77809a}.p3-figs .s1{background:#d4bb6a}.p3-g strong{font-size:18px;text-align:right}.p3-g strong.up{color:#7fd39a}.p3-g strong.down{color:#ef8f78}" + ".p3-more{margin:18px 0;border:1px solid rgba(255,255,255,.16)}.p3-more>summary{cursor:pointer;padding:12px 14px;font-size:17px;font-weight:700;color:var(--gold,#d8c779)}.p3-more[open]>summary{border-bottom:1px solid rgba(255,255,255,.16)}.p3-more>div{padding:6px 10px;overflow-wrap:anywhere}" + ".p3-t{width:100%;table-layout:fixed;border-collapse:collapse;margin:8px 0 16px}.p3-t th,.p3-t td{font-size:16px;padding:10px 8px;border:1px solid rgba(255,255,255,.16);vertical-align:top;text-align:left;white-space:normal;overflow-wrap:anywhere;letter-spacing:0}.p3-t th{color:var(--gold,#d8c779)}.p3-t th:nth-child(1){width:22%}.p3-t th:nth-child(3){width:30%}.p3-go,.p3-miss{display:block;margin-top:8px;font-size:16px}.p3-go{color:var(--gold,#d8c779);font-weight:700}.p3-miss{color:#e0a283}" + ".p3-three{font-size:18px}.p3-three li{margin:12px 0}.p3-three li>b{color:var(--gold,#d8c779);margin-right:6px}"; document.head.appendChild(css);
 })();

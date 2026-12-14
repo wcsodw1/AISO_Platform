@@ -83,6 +83,102 @@
      1
     ]
    ]
+  ],
+  "charts": [
+   {
+    "t": [
+     "Speed (all users together)",
+     "速度（全部使用者合計）"
+    ],
+    "unit": "tok/s",
+    "digits": 1,
+    "series": [
+     [
+      "No draft",
+      "不用草稿"
+     ],
+     [
+      "EAGLE-4",
+      "EAGLE-4"
+     ]
+    ],
+    "groups": [
+     {
+      "l": [
+       "NP1",
+       "1 人"
+      ],
+      "v": [
+       26.9,
+       84.7
+      ],
+      "d": "×3.1",
+      "good": true
+     },
+     {
+      "l": [
+       "NP8",
+       "8 人"
+      ],
+      "v": [
+       203.2,
+       293.0
+      ],
+      "d": "+44%",
+      "good": true
+     },
+     {
+      "l": [
+       "NP32",
+       "32 人"
+      ],
+      "v": [
+       684.8,
+       389.2
+      ],
+      "d": "−43%",
+      "good": false
+     }
+    ],
+    "note": [
+     "Higher is better · Qwen3.8 27B BF16 · 1 card · 12/06",
+     "越高越好 · Qwen3.8 27B BF16 · 1 張卡 · 12/06"
+    ]
+   },
+   {
+    "t": [
+     "Answer quality",
+     "回答品質"
+    ],
+    "unit": "/ 100",
+    "digits": 0,
+    "series": [
+     [
+      "No draft",
+      "不用草稿"
+     ],
+     [
+      "EAGLE-4",
+      "EAGLE-4"
+     ]
+    ],
+    "groups": [
+     {
+      "l": [
+       "100 questions",
+       "100 題"
+      ],
+      "v": [
+       91,
+       93
+      ]
+     }
+    ],
+    "note": [
+     "Questions answered right",
+     "答對題數"
+    ]
+   }
   ]
  },
  "sglang": {
@@ -143,8 +239,8 @@
      "Gemma 4 26B BF16 · 1 張卡 · 64 個請求分 8 組 · 暖機 1 次後量 3 輪 · 12/06"
     ],
     [
-     "First-word wait 63–69% shorter with SGLang (vLLM: 50–64%)",
-     "SGLang 首字等待縮短 63–69%（vLLM：50–64%）"
+     "First-word wait 63–69% shorter with SGLang (vLLM: 50–65%)",
+     "SGLang 首字等待縮短 63–69%（vLLM：50–65%）"
     ],
     [
      "stress-test-pro6000-q4km.html#ot-engines-sglang",
@@ -169,6 +265,186 @@
      1
     ]
    ]
+  ],
+  "charts": [
+   {
+    "t": [
+     "First word: reuse off → on",
+     "首字等待：不重用 → 重用"
+    ],
+    "unit": "ms",
+    "digits": 0,
+    "series": [
+     [
+      "Reuse off",
+      "不重用"
+     ],
+     [
+      "Reuse on",
+      "重用"
+     ]
+    ],
+    "groups": [
+     {
+      "l": [
+       "SGLang NP8",
+       "SGLang 8 個"
+      ],
+      "v": [
+       714,
+       224
+      ],
+      "d": "−69%",
+      "good": true
+     },
+     {
+      "l": [
+       "SGLang NP32",
+       "SGLang 32 個"
+      ],
+      "v": [
+       2159,
+       809
+      ],
+      "d": "−63%",
+      "good": true
+     },
+     {
+      "l": [
+       "vLLM NP8",
+       "vLLM 8 個"
+      ],
+      "v": [
+       583,
+       202
+      ],
+      "d": "−65%",
+      "good": true
+     },
+     {
+      "l": [
+       "vLLM NP32",
+       "vLLM 32 個"
+      ],
+      "v": [
+       1367,
+       687
+      ],
+      "d": "−50%",
+      "good": true
+     }
+    ],
+    "note": [
+     "Lower is better · Gemma 4 26B BF16 · 1 card · 12/06",
+     "越低越好 · Gemma 4 26B BF16 · 1 張卡 · 12/06"
+    ]
+   },
+   {
+    "t": [
+     "First word, no shared text",
+     "首字等待（無共用文字）"
+    ],
+    "unit": "ms",
+    "digits": 0,
+    "series": [
+     [
+      "vLLM",
+      "vLLM"
+     ],
+     [
+      "SGLang",
+      "SGLang"
+     ]
+    ],
+    "groups": [
+     {
+      "l": [
+       "NP1",
+       "1 人"
+      ],
+      "v": [
+       73.0,
+       84.0
+      ],
+      "d": "+15%",
+      "good": false
+     },
+     {
+      "l": [
+       "NP8",
+       "8 人"
+      ],
+      "v": [
+       271.0,
+       313.0
+      ],
+      "d": "+15%",
+      "good": false
+     },
+     {
+      "l": [
+       "NP32",
+       "32 人"
+      ],
+      "v": [
+       638.0,
+       864.0
+      ],
+      "d": "+35%",
+      "good": false
+     },
+     {
+      "l": [
+       "NP64",
+       "64 人"
+      ],
+      "v": [
+       951.0,
+       1386.0
+      ],
+      "d": "+46%",
+      "good": false
+     }
+    ],
+    "note": [
+     "Lower is better",
+     "越低越好"
+    ]
+   },
+   {
+    "t": [
+     "Answer quality",
+     "回答品質"
+    ],
+    "unit": "/ 100",
+    "digits": 0,
+    "series": [
+     [
+      "vLLM",
+      "vLLM"
+     ],
+     [
+      "SGLang",
+      "SGLang"
+     ]
+    ],
+    "groups": [
+     {
+      "l": [
+       "100 questions",
+       "100 題"
+      ],
+      "v": [
+       94,
+       93
+      ]
+     }
+    ],
+    "note": [
+     "Questions answered right",
+     "答對題數"
+    ]
+   }
   ]
  },
  "lmcache": {
@@ -237,6 +513,52 @@
      1
     ]
    ]
+  ],
+  "charts": [
+   {
+    "t": [
+     "Better than no cache",
+     "比沒有快取好多少"
+    ],
+    "unit": "%",
+    "digits": 1,
+    "series": [
+     [
+      "aiDAPTIV",
+      "aiDAPTIV"
+     ],
+     [
+      "LMCache",
+      "LMCache"
+     ]
+    ],
+    "groups": [
+     {
+      "l": [
+       "First word",
+       "首字"
+      ],
+      "v": [
+       70.7,
+       72.3
+      ]
+     },
+     {
+      "l": [
+       "Words per second",
+       "每秒輸出"
+      ],
+      "v": [
+       29.2,
+       64.1
+      ]
+     }
+    ],
+    "note": [
+     "Higher is better · GPT-OSS-20B",
+     "越高越好 · GPT-OSS-20B"
+    ]
+   }
   ]
  },
  "optimize": {
@@ -292,8 +614,8 @@
      "llama.cpp Q4_K_M · 1、5 人 · 4K／16K（8 個情境）"
     ],
     [
-     "Much faster, quality about the same",
-     "顯著加速、品質相當"
+     "+79% words per second; quality 91→90 and 92→93",
+     "每秒輸出 +79%；品質 91→90、92→93"
     ],
     [
      "stress-test-pro6000-q4km.html#ot-engines-optimize",
@@ -318,6 +640,171 @@
      1
     ]
    ]
+  ],
+  "charts": [
+   {
+    "t": [
+     "Speed: plain → best setting",
+     "速度：原本 → 最好設定"
+    ],
+    "unit": "tok/s",
+    "digits": 1,
+    "series": [
+     [
+      "Plain",
+      "原本"
+     ],
+     [
+      "Best setting",
+      "最好設定"
+     ]
+    ],
+    "groups": [
+     {
+      "l": [
+       "26B NP1",
+       "26B 1 人"
+      ],
+      "v": [
+       121.0,
+       197.2
+      ],
+      "d": "+63%",
+      "good": true
+     },
+     {
+      "l": [
+       "26B NP5",
+       "26B 5 人"
+      ],
+      "v": [
+       216.4,
+       284.7
+      ],
+      "d": "+32%",
+      "good": true
+     },
+     {
+      "l": [
+       "31B NP1",
+       "31B 1 人"
+      ],
+      "v": [
+       35.6,
+       83.0
+      ],
+      "d": "×2.3",
+      "good": true
+     },
+     {
+      "l": [
+       "31B NP5",
+       "31B 5 人"
+      ],
+      "v": [
+       61.1,
+       120.5
+      ],
+      "d": "+97%",
+      "good": true
+     }
+    ],
+    "note": [
+     "Higher is better · Gemma 4 · average of 4K and 16K input",
+     "越高越好 · Gemma 4 · 4K 與 16K 平均"
+    ]
+   },
+   {
+    "t": [
+     "Answer quality",
+     "回答品質"
+    ],
+    "unit": "/ 100",
+    "digits": 0,
+    "series": [
+     [
+      "Plain",
+      "原本"
+     ],
+     [
+      "Best setting",
+      "最好設定"
+     ]
+    ],
+    "groups": [
+     {
+      "l": [
+       "Gemma 26B",
+       "Gemma 26B"
+      ],
+      "v": [
+       91,
+       90
+      ]
+     },
+     {
+      "l": [
+       "Gemma 31B",
+       "Gemma 31B"
+      ],
+      "v": [
+       92,
+       93
+      ]
+     }
+    ],
+    "note": [
+     "Questions answered right",
+     "答對題數"
+    ]
+   },
+   {
+    "t": [
+     "Qwen: speed gain",
+     "Qwen：速度增加"
+    ],
+    "unit": "%",
+    "digits": 1,
+    "series": [
+     [
+      "Best setting",
+      "最好設定"
+     ]
+    ],
+    "groups": [
+     {
+      "l": [
+       "Qwen3.6 35B",
+       "Qwen3.6 35B"
+      ],
+      "v": [
+       22.6
+      ]
+     },
+     {
+      "l": [
+       "Qwen3.8 27B",
+       "Qwen3.8 27B"
+      ],
+      "v": [
+       2.1
+      ]
+     },
+     {
+      "l": [
+       "Qwen4 35B-A3B",
+       "Qwen4 35B-A3B"
+      ],
+      "v": [
+       9.6
+      ]
+     }
+    ],
+    "note": [
+     "Against plain Q4_K_M · average of 6 cases",
+     "相對原本 Q4_K_M · 6 個情境平均"
+    ]
+   }
   ]
  }
 }
