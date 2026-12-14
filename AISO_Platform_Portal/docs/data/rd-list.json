@@ -745,9 +745,9 @@
     "wait"
    ],
    "now": {
-    "kind": "run",
-    "zh": "調校進行中（12/14 12:56 起，GPU 2＋3，最多 3 小時）：路由權重、16K／32K 前文",
-    "en": "Tuning running (from 12/14 12:56, GPU 2+3, up to 3 h): routing weights, 16K/32K opening text",
+    "kind": "wait",
+    "zh": "調校完成（12/14）：前文越長效益越大，用預設即可",
+    "en": "Tuning done (12/14): longer text gains more; keep the default",
     "as_of": "2026-12-14"
    },
    "zh": "分散式推論調度"
@@ -1127,7 +1127,7 @@
    "desc": "magnitudedev/magnitude（GitHub，Apache 2.0）：把模型分散到 GPU、記憶體與 SSD，在一般電腦上跑；支援 NVIDIA、AMD、Intel、Apple。「給 AI Agent 工作流」的定位待確認。列入驗測",
    "priority": null,
    "owner": "David",
-   "status": "todo",
+   "status": "progress",
    "added": "2026-12-14",
    "done": null,
    "parts": null,
@@ -1138,9 +1138,9 @@
     "wait"
    ],
    "now": {
-    "kind": "idle",
-    "zh": "測試已規劃（優先）；下載與起跑等 David 同意",
-    "en": "Tests planned (priority); download and start wait for David's approval",
+    "kind": "run",
+    "zh": "測試中（12/14 14:30 起，PRO6000 GPU 3）",
+    "en": "Testing (from 12/14 14:30, PRO6000 GPU 3)",
     "as_of": "2026-12-14"
    },
    "href": null
