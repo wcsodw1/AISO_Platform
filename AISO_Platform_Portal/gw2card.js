@@ -17,12 +17,30 @@
       }));
     }));
   }
-  fetch(URL_, { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(D => {
+  const URL2 = "data/AISO_PRO6000_gateway_2card_20261215.json";
+  const get = u => fetch(u, { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+  function heads(N) {
+    if (!N) return "";
+    const H = N.heads, n = v => ok(typeof v === "number", typeof v === "number" ? v : v.replace("<", "&lt;"));
+    const S = N.slot_no64k, sr = (k, name) => [name, `${S[k].ok} / ${S[k].n}`, ok(S[k].ttft_p95 <= 3, S[k].ttft_p95.toFixed(1) + " s"), Math.floor(S[k].tok_s_min) + " tok/s", `${S[k].by_kind["8k"]} / ${S[k].n}`];
+    return `${h3("How many people: two cards, 12/15", "能服務幾人：兩卡 12/15")}
+      ${p("Bar: first word within 3 s (95%), slowest person at least 20 tok/s, nothing failed, in all 3 rounds.", "標準：3 輪都要首字 3 秒內（95%）、最慢的人每秒至少 20 token、無失敗。")}
+      ${table([bi("llama.cpp, Q4_K_M", "一張卡對兩張卡"), "4K", "16K"], [["one-card-direct", bi("One card", "單卡")], ["two-cards-litellm", bi("Two cards, LiteLLM", "兩卡 LiteLLM")]].map(([k, name]) => [name, n(H.l1["4K"][k]), n(H.l1["16K"][k])]))}
+      <p class="kv-fine">${bi("Two cards at 4 people: first word 4.0, 2.1 and 3.8 s across the 3 rounds, so not counted. One request failed at 8 people (round 3): LiteLLM stopped it because the model kept repeating the same blank text (error 500).", "兩卡 4 人三輪首字 4.0、2.1、3.8 秒，不穩定、不列入。8 人第 3 輪有 1 筆失敗：LiteLLM 偵測到模型重複輸出同一段空白而中斷（錯誤 500）。")}</p>
+      ${table([bi("vLLM, BF16, two cards", "兩卡分流"), "4K", "8K"], [["litellm-router", bi("LiteLLM", "LiteLLM")], ["ray-serve-router", bi("Ray Serve", "Ray Serve")]].map(([k, name]) => [name, n(H.r3["4K"][k]), n(H.r3["8K"][k])]))}
+      <p class="kv-fine">${bi("Ray Serve at 8K counts as 8: one round at 16 people was 3.4 s. Engine and precision differ from the table above.", "Ray Serve 8K 列 8 人：16 人有一輪 3.4 秒。引擎與精度和上表不同，兩表不可直接比較。")}</p>
+      ${h3("12 people, mixed requests without 64K", "12 人混合情境（不含 64K）")}
+      ${table([bi("Model", "模型"), bi("Requests done", "完成請求"), bi("First word (95%)", "首字"), bi("Slowest person", "最慢的人"), bi("8K requests", "8K 請求占比")], [sr("gemma26", "Gemma 4 26B"), sr("qwen36", "Qwen3.6 35B")])}
+      <p class="kv-fine">${bi("Neither meets the 3 s bar with 12 people. Almost all requests were 8K this time, a different mix from the run that included 64K. llama.cpp, one card.", "12 人兩者都未達 3 秒標準。本次幾乎全是 8K 請求，組成和含 64K 那次不同。llama.cpp、單卡。")}</p>
+      <p class="kv-fine"><a href="${URL2}" download style="color:#d4bb6a">Download .JSON (12/15)</a></p>`;
+  }
+  Promise.all([get(URL_), get(URL2)]).then(([D, N]) => {
     if (!D) return;
     host.innerHTML = `<style>#brGw .v2-table{min-width:0;width:100%}#brGw .v2-table th,#brGw .v2-table td{white-space:normal;overflow-wrap:anywhere}</style><section class="report-section st-std" aria-label="Two-card tests">
-      <header><h2>Two cards<span class="zh">兩卡實測 12/14</span></h2></header>
+      <header><h2>Two cards<span class="zh">兩卡實測 12/14～12/15</span></h2></header>
       <p style="color:#f3efe5;font-size:28px;margin:8px 0">A second card added 21–64% total output, not double<small class="zhs">加第二張卡：總輸出多 4K +21～42%、16K +28～64%，都不到兩倍</small></p>
-      ${p("First word within 3 s (4K input, llama.cpp): one card did not meet it even with 4 people; two cards met it with 4, not with 8. Head count is not final: the slowest person's speed was not recorded.", "首字 3 秒內（4K、llama.cpp）：單卡 4 人即未達；兩卡 4 人達到、8 人未達。每人最慢速度未記錄，可服務人數待補。")}
+      ${p("The 12/15 rerun, with each person's speed recorded, counts people below. The 12/14 tables follow.", "12/15 補測有記錄每人速度，人數以下面第一段為準；其後為 12/14 的表。")}
+      ${heads(N)}
       ${h3("One card against two", "單卡對兩卡")}
       <p class="kv-fine">${bi("Each cell: first word (95% of requests) · total output. llama.cpp, Q4_K_M.", "每格：首字（95% 請求）· 總輸出。llama.cpp、Q4_K_M。")}</p>
       ${grid(D.l1, ["one-card-direct", "two-cards-litellm", "two-cards-roundrobin"], [bi("One card", "單卡"), bi("Two, LiteLLM", "兩卡 LiteLLM"), bi("Two, taking turns", "兩卡輪流")])}
