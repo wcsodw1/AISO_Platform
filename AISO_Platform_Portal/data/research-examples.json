@@ -164,6 +164,32 @@
    "kind": "wait",
    "a": 1.69,
    "b": 1.47
+  },
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "It routes requests to the card that already holds their cache; measured only 2% to 8% ahead of taking turns.",
+     "快取感知路由；實測僅較輪流分派快 2%～8%。"
+    ],
+    [
+     "Sending one at a time, two rounds put every request on one card.",
+     "逐一送出請求時，有兩輪全部集中於同一張卡。"
+    ],
+    [
+     "It does not run llama.cpp, so only vLLM BF16 was tested.",
+     "不支援 llama.cpp，僅測 vLLM BF16。"
+    ]
+   ],
+   "src": [
+    [
+     "github.com/dynamo",
+     "https://github.com/ai-dynamo/dynamo"
+    ]
+   ]
   }
  },
  "lmcache": {
@@ -291,6 +317,36 @@
    "kind": "wait",
    "a": 0.22,
    "b": 0.156
+  },
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "The cache is kept outside the GPU and read back when the same opening returns, saving prefill work.",
+     "KV 快取存於 GPU 外，相同前綴再出現時直接讀回，省下預填運算。"
+    ],
+    [
+     "CacheBlend can reuse parts not at the start, but changing the document order gave no reuse here.",
+     "CacheBlend 可重用非開頭片段，惟本測試文件順序一換即無重用。"
+    ],
+    [
+     "The two setups differ in runtime, so not all of the gain is from the cache.",
+     "兩組執行環境不同，效益不能全部歸因於快取。"
+    ]
+   ],
+   "src": [
+    [
+     "github.com/LMCache",
+     "https://github.com/LMCache/LMCache"
+    ],
+    [
+     "arxiv.org/2405.16444",
+     "https://arxiv.org/abs/2405.16444"
+    ]
+   ]
   }
  },
  "optimize": {
@@ -450,6 +506,28 @@
     "tok/s",
     "tok/s"
    ]
+  },
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "A larger batch reads the prompt more efficiently.",
+     "較大批次使預填效率提高。"
+    ],
+    [
+     "MTP drafts 3 tokens at a time and the main model verifies them.",
+     "MTP 草稿每次預測 3 個 token，再由主模型驗證。"
+    ]
+   ],
+   "src": [
+    [
+     "github.com/speculative.md",
+     "https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md"
+    ]
+   ]
   }
  },
  "sglang": {
@@ -577,6 +655,28 @@
    "kind": "wait",
    "a": 0.714,
    "b": 0.224
+  },
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "Continuous batching serves many requests together.",
+     "連續批次合併多人請求。"
+    ],
+    [
+     "Its main feature, prefix reuse, was switched off here; the gain comes from scheduling and kernels only, slightly behind vLLM in every case.",
+     "主打之前綴重用本次刻意關閉，加速僅來自排程與 kernel，每格略慢於 vLLM。"
+    ]
+   ],
+   "src": [
+    [
+     "arxiv.org/2312.07104",
+     "https://arxiv.org/abs/2312.07104"
+    ]
+   ]
   }
  },
  "eagle4": {
@@ -724,6 +824,32 @@
     "One request only; at 32 requests it is slower.",
     "僅為單一請求；32 併發時反而下降。"
    ]
+  },
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "A light draft model predicts the next tokens; the main model verifies them in one step, so the output does not change.",
+     "輕量草稿模型先預測後續 token，主模型一次驗證，輸出內容不變。"
+    ],
+    [
+     "Official figures also show less gain with more people (3.42× at 1, 1.39× at 64).",
+     "官方數據同樣顯示人越多加速越少（1 人 3.42 倍、64 人 1.39 倍）。"
+    ],
+    [
+     "With the draft model this card holds 8 requests at once, so 32 people wait.",
+     "本卡加上草稿後僅能同時容納 8 個請求，故 32 人時變慢。"
+    ]
+   ],
+   "src": [
+    [
+     "github.com/EAGLE-4",
+     "https://github.com/eagle-hq/EAGLE-4"
+    ]
+   ]
   }
  },
  "gufo": {
@@ -855,6 +981,32 @@
    "kind": "wait",
    "a": 21.3,
    "b": 7.5
+  },
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "Kernels tuned for AMD Strix Halo.",
+     "kernel 針對 AMD Strix Halo 調校。"
+    ],
+    [
+     "The longer the document, the bigger the lead, mainly from faster prompt reading; the draft model helps short questions only.",
+     "文件越長差距越大，主因為讀取提示變快；草稿模型僅對短問題有效。"
+    ],
+    [
+     "Tested on the AMD mini PC, not the PRO 6000.",
+     "測試機為 AMD 迷你電腦，非 PRO 6000。"
+    ]
+   ],
+   "src": [
+    [
+     "github.com/gufo",
+     "https://github.com/gufo-org/gufo"
+    ]
+   ]
   }
  },
  "maya": {
@@ -1072,75 +1224,75 @@
   "list_con": [
    "Adopt",
    "導入"
-  ]
+  ],
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "A CUDA engine written for one model, reading the same GGUF file at the same precision.",
+     "專為單一模型撰寫之 CUDA 引擎，讀取同一 GGUF 檔，精度相同。"
+    ],
+    [
+     "Its tiered expert placement is not used when the model fits on the GPU, so the actual cause is unconfirmed (inference).",
+     "模型整個放得進 GPU 時用不到官方之專家分層放置，實際加速原因未確認（推測）。"
+    ]
+   ],
+   "src": [
+    [
+     "github.com/project-maya",
+     "https://github.com/mw00/project-maya"
+    ]
+   ]
+  }
  },
  "tensorfold": {
-  "story": [
-   "4 people send 4K-token requests at the same time.",
-   "4 個併發請求，各輸入 4 千 token。"
-  ],
-  "a": [
-   [
-    "llama.cpp",
-    ""
-   ],
-   [
-    [
-     "235 tok/s",
-     ""
-    ]
-   ]
-  ],
-  "b": [
-   [
-    "TensorFold",
-    ""
-   ],
-   [
-    [
-     "447 tok/s",
-     ""
-    ]
-   ]
-  ],
   "chips": [
    {
-    "v": "+90%",
-    "en": "total output",
-    "zh": "總輸出",
+    "v": "−43～−58%",
+    "en": "first-word wait",
+    "zh": "首字等待",
     "good": true
    },
    {
-    "v": "91→88",
-    "en": "answers right of 100",
-    "zh": "100 題答對",
+    "v": "−27～+49%",
+    "en": "total output",
+    "zh": "總輸出",
     "good": false
+   },
+   {
+    "v": "88/100",
+    "en": "correct (llama.cpp 80)",
+    "zh": "答對（llama.cpp 80）",
+    "good": true
    }
   ],
   "note": [
-   "Random-word prompt, 12/06; model file formats differ.",
-   "輸入為隨機詞彙；兩者模型檔格式不同。"
+   "12/14: Inkling 2 Mini, ModelOpt NVFP4 (precision differs from the Q4_K_M baseline), one PRO 6000. The charts and earlier figures below are the 12/06 run on Qwen3.6 35B (MLX 4-bit).",
+   "12/14：Inkling 2 Mini、ModelOpt NVFP4（與 Q4_K_M 基準精度不同）、單張 PRO 6000。下方圖表與舊數字為 12/06 Qwen3.6 35B（MLX 4-bit）。"
   ],
   "title": [
-   "More total output with several users",
-   "併發情境下總輸出提升"
+   "TensorFold: sooner first word, more total output only with long input and many users; do not adopt yet",
+   "TensorFold：首字較快，總輸出僅多人長文勝出，暫不導入"
   ],
   "points": [
    [
     "Use when",
     "採用",
-    "When speed matters most",
-    "速度優先時",
+    "Do not adopt yet",
+    "暫不導入",
     [
      [
-      "Adopt with conditions",
-      "有條件採用"
+      "Total output is lower than llama.cpp with short input",
+      "短輸入總輸出低於 llama.cpp"
      ]
     ]
    ],
    [
-    "Benefit",
-    "效益",
+    "Benefit (12/06)",
+    "效益（12/06）",
     "The more users, the bigger the lead",
     "優勢隨併發數增加",
     [
@@ -1151,8 +1303,8 @@
     ]
    ],
    [
-    "Setting",
-    "設定",
+    "Setting (12/06)",
+    "設定（12/06）",
     "Turn the MTP module on",
     "啟用 MTP 模組",
     [
@@ -1163,8 +1315,8 @@
     ]
    ],
    [
-    "Limits",
-    "限制",
+    "Limits (12/06)",
+    "限制（12/06）",
     "Different file format; slightly lower score",
     "模型格式不同，答對題數略低",
     [
@@ -1181,6 +1333,12 @@
   ],
   "detail": [
    [
+    "12/14 retest",
+    "12/14 補測",
+    "Inkling 2 Mini, ModelOpt NVFP4: first word 43% to 58% sooner, total output −27% to +49%, 88 of 100 correct (llama.cpp 80). Do not adopt yet.",
+    "Inkling 2 Mini、ModelOpt NVFP4：首字縮短 43%～58%，總輸出 −27%～+49%，答對 88 題（llama.cpp 80）。暫不導入。"
+   ],
+   [
     "Method",
     "測試方法",
     "Qwen3.6 35B on one PRO 6000, 1 and 5 users, 4K / 8K / 16K, 3 runs each.",
@@ -1195,23 +1353,40 @@
    [
     "Future work",
     "後續工作",
-    "Test again once the engine supports Gemma 4 MoE, or with a ModelOpt NVFP4 file; NVFP4 differs in precision from the baseline and must be marked as such.",
-    "待引擎支援 Gemma 4 MoE，或取得 ModelOpt NVFP4 格式後再測；NVFP4 與基準精度不同，須另行標示。"
+    "Retest when a newer engine version supports more models.",
+    "待引擎新版支援更多模型後再測。"
    ]
   ],
-  "out": {
-   "kind": "rate",
-   "a": 235,
-   "b": 447,
-   "unit": [
-    "tok/s",
-    "tok/s"
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
    ],
-   "extra": [
-    "Total output of all requests.",
-    "為全部請求之合計輸出。"
+   "p": [
+    [
+     "One executable calls CUDA kernels directly, with no Python layer (official description).",
+     "官方說明：單一執行檔直接呼叫 CUDA kernel，無 Python 層。"
+    ],
+    [
+     "Sooner first word; total output wins only at 5 × 16K. The reason is an inference.",
+     "首字較快；總輸出僅併發 5、16K 勝出，原因為推測。"
+    ]
+   ],
+   "src": [
+    [
+     "github.com/TensorFold",
+     "https://github.com/ashhart/TensorFold"
+    ]
    ]
-  }
+  },
+  "list_con": [
+   "Do not adopt yet",
+   "暫不導入"
+  ],
+  "story": [
+   "Inkling 2 Mini, 1 and 5 requests, 4K / 8K / 16K input.",
+   "Inkling 2 Mini，併發 1／5，輸入 4K／8K／16K。"
+  ]
  },
  "slot": {
   "story": [
@@ -1590,6 +1765,36 @@
      395.5
     ]
    ]
+  },
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "NVFP4 weights and an fp8 cache: less data to move for each token.",
+     "權重改用 NVFP4、KV 改用 fp8，每個 token 需搬移的資料變少。"
+    ],
+    [
+     "The RTX PRO 6000 computes FP4 natively, and the engine is optimised for Blackwell.",
+     "RTX PRO 6000 第五代 Tensor Core 支援 FP4，引擎為 Blackwell 最佳化。"
+    ],
+    [
+     "How much each part contributes is an inference; precision differs from the baseline.",
+     "各機制貢獻比例為推測；精度與基準不同。"
+    ]
+   ],
+   "src": [
+    [
+     "github.com/basalt",
+     "https://github.com/jesdga95/basalt"
+    ],
+    [
+     "nvidia.com/rtx-pro-6000",
+     "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/"
+    ]
+   ]
   }
  },
  "colibri": {
@@ -1723,6 +1928,28 @@
     "Lower end of the 126–138 range.",
     "取 126～138 之下限。"
    ]
+  },
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "Busy experts stay on the GPU and the rest in memory or SSD, so it is much faster when video memory is limited.",
+     "常用專家放 GPU、其餘放記憶體或 SSD，限制顯存時大幅較快。"
+    ],
+    [
+     "It is still 26% to 38% faster with the whole model on the GPU; the reason is an inference.",
+     "模型整個放進 GPU 時仍快 26%～38%，原因為推測。"
+    ]
+   ],
+   "src": [
+    [
+     "github.com/colibri",
+     "https://github.com/JustVugg/colibri"
+    ]
+   ]
   }
  },
  "rocm": {
@@ -1848,6 +2075,23 @@
     "tok/s",
     "tok/s"
    ]
+  },
+  "why": {
+   "h": [
+    "Why it is slower",
+    "為什麼變慢"
+   ],
+   "p": [
+    [
+     "4% to 70% slower than Vulkan.",
+     "較 Vulkan 慢 4%～70%。"
+    ],
+    [
+     "Possibly from mixed library versions (inference).",
+     "可能與函式庫版本混用有關（推測）。"
+    ]
+   ],
+   "src": []
   }
  },
  "litellm": {
@@ -1970,7 +2214,29 @@
     "Add a third machine.",
     "增加第三台機器進行驗證。"
    ]
-  ]
+  ],
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "The gateway sends each request to the least busy of two cards.",
+     "閘道以 least-busy 將請求分散至兩張卡。"
+    ],
+    [
+     "With 8 people it is only 1% ahead of clients taking turns: the value is one entry point, not speed.",
+     "8 人時僅較客戶端輪流多 1%；價值在統一入口，不在加速。"
+    ]
+   ],
+   "src": [
+    [
+     "docs.litellm.ai/routing",
+     "https://docs.litellm.ai/docs/routing"
+    ]
+   ]
+  }
  },
  "rayserve": {
   "story": [
@@ -2102,7 +2368,29 @@
     "Find the limit under longer, real load.",
     "以較長時間之實際負載驗證上限。"
    ]
-  ]
+  ],
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "Two copies share the load, about the same throughput as splitting by hand.",
+     "兩個副本分攤負載，處理量與人工分配相當。"
+    ],
+    [
+     "It also adds and removes copies by itself.",
+     "並可自動增減副本。"
+    ]
+   ],
+   "src": [
+    [
+     "docs.ray.io/autoscaling-guide.html",
+     "https://docs.ray.io/en/latest/serve/autoscaling-guide.html"
+    ]
+   ]
+  }
  },
  "kyojin": {
   "title": [
@@ -2232,7 +2520,33 @@
   "list_con": [
    "Do not adopt yet",
    "暫不導入"
-  ]
+  ],
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "Speculative decoding is on by default and officially gives the same output as normal decoding.",
+     "官方說明：預設開啟推測解碼，輸出與一般解碼相同。"
+    ],
+    [
+     "We measured garbled answers: 14 with repeat loops, 46 of 100 correct (llama.cpp 90). The cause is an inference.",
+     "本團隊實測答案錯亂：14 題重複迴圈、答對 46 題（llama.cpp 90），原因為推測。"
+    ]
+   ],
+   "src": [
+    [
+     "github.com/kyojin",
+     "https://github.com/Yamz-Labs/kyojin"
+    ],
+    [
+     "github.com/exllamav3",
+     "https://github.com/turboderp-org/exllamav3"
+    ]
+   ]
+  }
  },
  "magnitude": {
   "title": [
@@ -2493,7 +2807,24 @@
   "list_con": [
    "Adopt with conditions",
    "有條件導入"
-  ]
+  ],
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "Expert layers are converted to NVFP4 on loading (from our records; no public document found).",
+     "載入時將專家層轉為 NVFP4 計算（依本團隊紀錄，查無公開文件）。"
+    ],
+    [
+     "Why the first word is slower for Gemma at 5 × 16K is unknown.",
+     "Gemma 併發 5、16K 首字變慢之原因不明。"
+    ]
+   ],
+   "src": []
+  }
  },
  "glimmer": {
   "title": [
@@ -2501,6 +2832,12 @@
    "Muse Glimmer 30B：品質與速度並列呈現，暫不導入"
   ],
   "chips": [
+   {
+    "v": "89/100",
+    "en": "correct (Gemma 4 26B 90)",
+    "zh": "答對（Gemma 4 26B 90）",
+    "good": true
+   },
    {
     "v": "−23～−53%",
     "en": "total output vs Gemma 4 26B",
@@ -2693,6 +3030,36 @@
   "list_gain": [
    "89 of 100 correct (Gemma 4 26B 90)",
    "答對 89／100（Gemma 4 26B 90）"
-  ]
+  ],
+  "why": {
+   "h": [
+    "Why it is slower",
+    "為什麼變慢"
+   ],
+   "p": [
+    [
+     "Glimmer is dense: about 29.6B parameters, all used for every token.",
+     "Glimmer 為 dense：約 29.6B 參數，每個 token 全部啟用。"
+    ],
+    [
+     "Gemma 4 26B is MoE and uses about 4B per token, so Glimmer reads several times more weights.",
+     "Gemma 4 26B 為 MoE、每個 token 約啟用 4B，故 Glimmer 須讀取多出數倍的權重。"
+    ],
+    [
+     "Source: public documents; to be checked against the model file on the machine.",
+     "依公開資料；主機上之模型設定檔待核對。"
+    ]
+   ],
+   "src": [
+    [
+     "docs.nvidia.com/Muse-Glimmer-30B",
+     "https://docs.nvidia.com/nemo/automodel/model-coverage/large-language-models/meta-models/Muse-Glimmer-30B"
+    ],
+    [
+     "sebastianraschka.com/muse-glimmer-30b.md",
+     "https://sebastianraschka.com/llm-architecture-gallery/models/muse-glimmer-30b.md"
+    ]
+   ]
+  }
  }
 }

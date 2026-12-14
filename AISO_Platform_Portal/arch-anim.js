@@ -28,7 +28,7 @@
     glimmer: [[ask, box("<b>llama.cpp</b> loads a reference model", "<b>llama.cpp</b> 載入對照模型", "llama.cpp")], [ask, box("<b>llama.cpp</b> loads Muse Glimmer 30B", "<b>llama.cpp</b> 載入 Muse Glimmer 30B", "llama.cpp")]],
     maya: [[ask, box("<b>llama.cpp</b>, our usual engine, loads the model", "<b>llama.cpp</b>（平常的引擎）載入模型", "llama.cpp")], [ask, box("<b>Maya</b> loads the same model file", "<b>Maya</b> 載入同一個模型檔", "Maya")]],
     rocm: [[ask, box("<b>llama.cpp</b> runs the model", "<b>llama.cpp</b> 執行模型", "llama.cpp")], [ask, box("<b>llama.cpp</b> runs the same model", "<b>llama.cpp</b> 執行同一個模型", "llama.cpp")]],
-    tensorfold: [[ask, box("<b>llama.cpp</b> loads a GGUF model file", "<b>llama.cpp</b> 載入 GGUF 模型檔", "llama.cpp")], [ask, box("<b>TensorFold</b> loads an MLX 4-bit model file", "<b>TensorFold</b> 載入 MLX 4-bit 模型檔", "TensorFold")]]
+    tensorfold: [[ask, box("<b>llama.cpp</b> loads a GGUF model file", "<b>llama.cpp</b> 載入 GGUF 模型檔", "llama.cpp")], [ask, box("<b>TensorFold</b> loads its own model file", "<b>TensorFold</b> 載入 自有格式模型檔", "TensorFold")]]
   }[page];
   var RAY = page === "rayserve";
   if (!S && !RAY) return;

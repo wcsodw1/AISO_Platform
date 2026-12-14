@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-08",
  "headline": {
-  "en": "Performance: 19–125% more words per second on real documents",
-  "zh": "效能提升：真實文件每秒輸出增加 19～125%",
+  "en": "TensorFold: sooner first word, more total output only with long input and many users; do not adopt yet",
+  "zh": "TensorFold：首字較快，總輸出僅多人長文勝出，暫不導入",
   "items": [
    [
     "The problem: llama.cpp is our usual engine. Can another engine write answers faster on the same card?",
@@ -840,8 +840,8 @@
  ],
  "verdict": {
   "a": [
-   "TensorFold vs llama.cpp: does it answer faster on the same card?",
-   "TensorFold 對 llama.cpp：同一張卡會答得更快嗎？"
+   "TensorFold: sooner first word, more total output only with long input and many users; do not adopt yet",
+   "TensorFold：首字較快，總輸出僅多人長文勝出，暫不導入"
   ],
   "b": [
    "Qwen3.6 35B · 1 RTX PRO 6000 · 1 and 5 users · 4K / 8K / 16K input · control: llama.cpp Q4_K_M. Model files differ (TensorFold: MLX 4-bit).",
@@ -852,8 +852,8 @@
    "速度顯著提升；100 題少答對 3 題。"
   ],
   "rec": [
-   "Adopt with conditions: when speed matters more than a few answers. The model file differs.",
-   "有條件採用：速度優先於少量題目差異時。需注意模型檔格式不同。"
+   "Do not adopt yet.",
+   "暫不導入。"
   ],
   "next": [
    "Repeat the 100 questions to see if the gap is real (Test team).",
