@@ -1861,8 +1861,8 @@
    "Gemma 4 26B、單一 GPU（12/11）。超長文件請求插入時，其他請求之等待時間增至數分鐘。"
   ],
   "title": [
-   "Split short and long requests",
-   "長短請求分流，超長請求專卡處理"
+   "Two cards: 12 people on a mixed load keep their speed, but the first word misses 3 s (<12)",
+   "兩卡 12 人混合：速度達標、首字超過 3 秒（不到 12 人）"
   ],
   "points": [
    [
@@ -1946,6 +1946,57 @@
    "kind": "wait",
    "a": 1.0,
    "b": 0.4
+  },
+  "serve": {
+   "head": [
+    "Users two cards serve",
+    "兩張卡能服務幾人"
+   ],
+   "cols": [
+    [
+     "Mixed 4K / 8K",
+     "4K／8K 混合"
+    ]
+   ],
+   "rows": [
+    {
+     "m": [
+      "Gemma 4 26B",
+      "Gemma 4 26B"
+     ],
+     "v": [
+      [
+       "<12",
+       "≥12"
+      ]
+     ]
+    },
+    {
+     "m": [
+      "Qwen3.6",
+      "Qwen3.6"
+     ],
+     "v": [
+      [
+       "<12",
+       "≥12"
+      ]
+     ]
+    }
+   ],
+   "bar": [
+    "Passes when the first word arrives within 3 s (p95), the slowest user gets ≥20 tok/s and nothing fails. In brackets: speed only.",
+    "門檻：首字 3 秒內（p95）、最慢使用者每秒 ≥20 tok、0 失敗。括號內僅看速度。"
+   ],
+   "note": [
+    "12/15, two cards with 6 people each, long 64K requests left out of the mix. Gemma: 331 of 331 answered, first word p95 5.02 s, slowest 28.2 tok/s. Qwen3.6: 464 of 464, 3.2 s (just over 3 s), 43.8 tok/s.",
+    "12/15，兩卡、每卡 6 人，混合中不含 64K 長請求。Gemma：331／331 成功，首字 p95 5.02 秒，最慢 28.2 tok/s。Qwen3.6：464／464 成功，3.2 秒（略高於 3 秒），43.8 tok/s。"
+   ],
+   "common": [
+    "Removing 64K cut the first-word p95 from 35.7 to 5.0 s (Gemma) and from 18.7 to 3.2 s (Qwen3.6). This supports the view that reading a very long document holds up others on the same card (not directly verified). The new mix is almost all 8K (Gemma 326 of 331), unlike the earlier one.",
+    "拿掉 64K 後首字大幅改善（p95：Gemma 35.7→5.0 秒、Qwen3.6 18.7→3.2 秒），支持「同卡讀超長文件時其他人一起等」之推測（尚未直接驗證）。本次混合幾乎全為 8K 請求（Gemma 326／331），組成與含 64K 那次不同。"
+   ],
+   "link": false
   }
  },
  "basalt": {
@@ -2612,9 +2663,21 @@
   ],
   "chips": [
    {
-    "v": "+21～+42%",
-    "en": "total output, two cards (4K)",
-    "zh": "兩卡總輸出（4K）",
+    "v": "±0",
+    "en": "people served at 4K (2 → 2)",
+    "zh": "4K 服務人數（2→2）",
+    "good": false
+   },
+   {
+    "v": "−37～−48%",
+    "en": "first-word wait, 4K and 16K",
+    "zh": "首字等待（4K、16K）",
+    "good": true
+   },
+   {
+    "v": "+31～+67%",
+    "en": "total output, 4+ people",
+    "zh": "總輸出（4 人以上）",
     "good": true
    },
    {
@@ -2622,21 +2685,15 @@
     "en": "requests answered",
     "zh": "請求完成",
     "good": true
-   },
-   {
-    "v": "+8%",
-    "en": "slower with 8 people (2.06→2.23 s)",
-    "zh": "8 併發時整體耗時增加",
-    "good": false
    }
   ],
   "note": [
-   "Real hardware 12/14. The single-machine case is by design, not a measured run. +8% comes from a separate test of the extra layer.",
-   "12/14 實機測試。「單機部署」為推論值而非實測；+8% 來自閘道層額外負擔之另一項測試。"
+   "Real hardware 12/15. The single-machine outage case is by design, not a measured run.",
+   "12/15 實機測試。「單機部署服務中斷」為推論值而非實測。"
   ],
   "title": [
-   "Two cards: users with a first word within 3 s go from fewer than 4 to 4 (fewer than 8)",
-   "兩卡：首字 3 秒內由單卡不到 4 人增至 4 人（不到 8 人）"
+   "Two cards cut the first-word wait, but serve no more people at 4K (±0)",
+   "兩卡讓首字更快，但 4K 服務人數不增（±0 人）"
   ],
   "points": [
    [
@@ -2690,10 +2747,10 @@
   ],
   "detail": [
    [
-    "Two cards (12/14)",
-    "兩卡實測（12/14）",
-    "Two cards, llama.cpp Q4, 4K: users with a first word within 3 s (p95) go from fewer than 4 to 4 (fewer than 8); total output +21% to +42% for twice the hardware. LiteLLM routing and simple turn-taking differ by at most 7% in total output. At 4 users the first word p95 is 2.2 s with LiteLLM and 3.5 s with turn-taking (over 3 s). LiteLLM with 4 workers against no gateway: 1 user, median first word 2.14 → 2.14 s (1 of 18 failed); 8 users 4.6 → 6.3 s. Slowest speed per user: pending.",
-    "兩卡 llama.cpp Q4、4K：首字 3 秒內（p95）由單卡不到 4 人增至 4 人（不到 8 人）；總輸出 +21%～+42%，硬體成本加倍。LiteLLM 分派與單純輪流之總輸出差距在 7% 以內。4 人時首字 p95：LiteLLM 2.2 秒、輪流分派 3.5 秒（未達 3 秒）。LiteLLM 4 workers 對不經分流：1 人首字中位 2.14→2.14 秒（1/18 失敗）；8 人 4.6→6.3 秒。每人最慢速度待補。"
+    "Two cards (12/15)",
+    "兩卡實測（12/15）",
+    "Two cards, llama.cpp Q4, three rounds: with 4 people at 4K the first word took 3.96, 2.11 and 3.81 s, so only one round was within 3 s (an earlier single round had passed). Total output +31% to +67% with 4 or more people, for twice the hardware. A separate earlier run of LiteLLM with 4 workers against no gateway: 1 user, median first word 2.14 → 2.14 s (1 of 18 failed); 8 users 4.6 → 6.3 s.",
+    "兩卡 llama.cpp Q4、三輪：4K 4 人首字為 3.96、2.11、3.81 秒，僅一輪在 3 秒內（先前單輪結果為通過）。4 人以上總輸出 +31%～+67%，硬體成本加倍。另一次較早測試，LiteLLM 4 workers 對不經分流：1 人首字中位 2.14→2.14 秒（1/18 失敗）；8 人 4.6→6.3 秒。"
    ],
    [
     "Method",
@@ -2739,6 +2796,87 @@
      "https://docs.litellm.ai/docs/routing"
     ]
    ]
+  },
+  "serve": {
+   "head": [
+    "Users served: one card vs two",
+    "一張卡與兩張卡能服務幾人"
+   ],
+   "rows": [
+    {
+     "m": [
+      "One card · llama.cpp Q4",
+      "單卡 · llama.cpp Q4"
+     ],
+     "v": [
+      [
+       "2",
+       "8"
+      ],
+      [
+       "未測",
+       ""
+      ],
+      [
+       "<2",
+       "4"
+      ]
+     ]
+    },
+    {
+     "m": [
+      "Two cards + LiteLLM · llama.cpp Q4",
+      "兩卡＋LiteLLM · llama.cpp Q4"
+     ],
+     "v": [
+      [
+       "2",
+       "≥16"
+      ],
+      [
+       "未測",
+       ""
+      ],
+      [
+       "<2",
+       "8"
+      ]
+     ]
+    },
+    {
+     "m": [
+      "Two cards + LiteLLM · vLLM BF16",
+      "兩卡＋LiteLLM · vLLM BF16"
+     ],
+     "v": [
+      [
+       "32",
+       "≥48"
+      ],
+      [
+       "16",
+       "≥48"
+      ],
+      [
+       "未測",
+       ""
+      ]
+     ]
+    }
+   ],
+   "bar": [
+    "Passes when the first word arrives within 3 s (p95), the slowest user gets ≥20 tok/s and nothing fails. In brackets: speed only.",
+    "門檻：首字 3 秒內（p95）、最慢使用者每秒 ≥20 tok、0 失敗。括號內僅看速度。"
+   ],
+   "note": [
+    "Gemma 4 26B, 12/15, three rounds per cell; a cell passes only if all three do. Engine and precision differ between the llama.cpp and vLLM rows, so they are not an improvement figure.",
+    "Gemma 4 26B，12/15，每格三輪、三輪都過才算。llama.cpp 與 vLLM 兩列之引擎與精度不同，不可視為優化幅度。"
+   ],
+   "common": [
+    "4K with 8 people, round 3: one request failed after LiteLLM stopped a reply that kept repeating the same output (error 500). This is a gateway safeguard, not a card failure.",
+    "4K、8 人第 3 輪有 1 筆失敗：LiteLLM 偵測到回覆重複輸出同一段而中斷（錯誤碼 500），屬閘道保護機制，並非顯示卡故障。"
+   ],
+   "link": false
   }
  },
  "rayserve": {
@@ -2795,8 +2933,8 @@
    "單一短樣本；節省量隨閒置時間增加（PRO 6000、Gemma 4 26B）。"
   ],
   "title": [
-   "Two cards: 32 users get the first word within 3 s at 4K (not at 8K)",
-   "兩卡：4K 輸入 32 人首字 3 秒內（8K 未達）"
+   "Two cards serve 32 people at 4K; at 8K, 8 with Ray Serve",
+   "兩卡：4K 服務 32 人；8K 以 Ray Serve 服務 8 人"
   ],
   "points": [
    [
@@ -2854,10 +2992,10 @@
   ],
   "detail": [
    [
-    "Two cards (12/14)",
-    "兩卡實測（12/14）",
-    "Two cards, vLLM BF16, 4K: 32 users, first word p95 2.87 s (2.44 s with LiteLLM routing), within the 3 s target; 8K at 32 users 6.04 s, not met. Autoscaling ran 16 users for 30 min: 1,622 requests, 0 failed, first word p95 0.54 s. LiteLLM in front of Ray adds only 0.1 s. Engine and precision differ from the llama.cpp Q4 gateway test, so 32 users against 8 is not an improvement figure.",
-    "兩卡 vLLM BF16、4K：32 人首字 p95 2.87 秒（LiteLLM 路由 2.44 秒），達 3 秒目標；8K 32 人 6.04 秒未達。自動擴充 16 人連續 30 分鐘 1,622 筆 0 失敗，首字 p95 0.54 秒。LiteLLM 前再疊 Ray 僅多 0.1 秒。引擎與精度與 llama.cpp Q4 閘道測試不同，32 人與 8 人之差不可視為優化幅度。"
+    "Two cards (12/15)",
+    "兩卡實測（12/15）",
+    "4K: Ray Serve and LiteLLM both pass 32 people and miss 3 s at 48 (first word 3.5–4.7 s). 8K: LiteLLM passes 16 (2.76–2.84 s); neither passes 32. Autoscaling ran 16 users for 30 min: 1,622 requests, 0 failed, first word p95 0.54 s. LiteLLM in front of Ray adds only 0.1 s.",
+    "4K：Ray Serve 與 LiteLLM 均為 32 人通過、48 人超過 3 秒（首字 3.5～4.7 秒）。8K：LiteLLM 16 人通過（2.76～2.84 秒），兩者 32 人均未通過。自動擴充 16 人連續 30 分鐘 1,622 筆 0 失敗，首字 p95 0.54 秒。LiteLLM 前再疊 Ray 僅多 0.1 秒。"
    ],
    [
     "Method",
@@ -2899,6 +3037,63 @@
      "https://docs.ray.io/en/latest/serve/autoscaling-guide.html"
     ]
    ]
+  },
+  "serve": {
+   "head": [
+    "Users two cards serve",
+    "兩張卡能服務幾人"
+   ],
+   "rows": [
+    {
+     "m": [
+      "Two cards + Ray Serve",
+      "兩卡＋Ray Serve"
+     ],
+     "v": [
+      [
+       "32",
+       "≥48"
+      ],
+      [
+       "8",
+       "≥48"
+      ],
+      [
+       "未測",
+       ""
+      ]
+     ]
+    },
+    {
+     "m": [
+      "Two cards + LiteLLM",
+      "兩卡＋LiteLLM"
+     ],
+     "v": [
+      [
+       "32",
+       "≥48"
+      ],
+      [
+       "16",
+       "≥48"
+      ],
+      [
+       "未測",
+       ""
+      ]
+     ]
+    }
+   ],
+   "bar": [
+    "Passes when the first word arrives within 3 s (p95), the slowest user gets ≥20 tok/s and nothing fails. In brackets: speed only.",
+    "門檻：首字 3 秒內（p95）、最慢使用者每秒 ≥20 tok、0 失敗。括號內僅看速度。"
+   ],
+   "note": [
+    "Gemma 4 26B, vLLM BF16, 12/15, three rounds per cell; a cell passes only if all three do. At 8K with 16 people Ray Serve took 2.69, 2.70 and 3.37 s, so it counts as 8.",
+    "Gemma 4 26B、vLLM BF16，12/15，每格三輪、三輪都過才算。8K 16 人時 Ray Serve 首字為 2.69、2.70、3.37 秒，故以 8 人計。"
+   ],
+   "link": false
   }
  },
  "kyojin": {
