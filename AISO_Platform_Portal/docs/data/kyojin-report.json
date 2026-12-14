@@ -1,24 +1,16 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-14",
  "headline": {
-  "en": "Performance: not measured yet",
-  "zh": "效能：尚未量測",
+  "en": "Testing: speed and video memory",
+  "zh": "測試中：速度與顯存比較",
   "items": [
    [
-    "The problem: a large quantised model needs more memory than a normal desktop graphics card has.",
-    "問題：大型量化模型所需顯存超過一般桌機 GPU。"
+    "(1) Faster than llama.cpp at about 4 bit? (2) How much video memory? (3) EXL3 can go below 3 bit: does quality hold, so larger models fit a desktop card?",
+    "（1）同級 4 bit 下，每秒輸出與首字時間是否優於 llama.cpp？（2）顯存占用多少？（3）EXL3 可降至 3 bit 以下，品質能否維持，使更大模型放進桌機顯卡？"
    ],
    [
-    "The idea: Kyojin is built on ExLlamaV3 and aims to run such a model on a desktop.",
-    "做法：Kyojin 基於 ExLlamaV3，目標為於桌機執行大型量化模型。"
-   ],
-   [
-    "Status: only the feasibility check is done. No speed or quality number yet.",
-    "狀態：僅完成可行性檢查，尚無速度或品質數據。"
-   ],
-   [
-    "Next: the test model is waiting for a download. Once it is on the machine we run the basic test.",
-    "下一步：測試模型待下載，完成後執行基本測試。"
+    "One PRO 6000, Gemma 4 26B, EXL3 4.1 bit against GGUF Q4_K_M.",
+    "PRO 6000 單卡，Gemma 4 26B，EXL3 4.1 bit 對照 GGUF Q4_K_M。"
    ]
   ]
  },
@@ -30,12 +22,12 @@
    ],
    "box": [
     "llama.cpp",
-    "GGUF model file",
-    "same machine"
+    "Gemma 4 26B",
+    "GGUF Q4_K_M"
    ],
    "cap": [
-    "Our usual engine, the <b>baseline</b> to compare with.",
-    "本平台常用引擎，作為對照基準。"
+    "Our usual engine and file format, the <b>baseline</b>.",
+    "本平台常用引擎與格式，作為對照基準。"
    ]
   },
   "with": {
@@ -44,13 +36,13 @@
     "採用 Kyojin"
    ],
    "box": [
-    "Kyojin",
-    "EXL3 model file",
-    "ExLlamaV3 core"
+    "Kyojin (ExLlamaV3)",
+    "same model",
+    "added: EXL3 4.1 bit"
    ],
    "cap": [
-    "Another engine and another file format, <b>not tested yet</b>.",
-    "另一引擎與模型格式，尚未測試。"
+    "The same model in the <b>EXL3</b> format, on another engine.",
+    "同一模型改用 EXL3 格式，並更換引擎。"
    ]
   }
  },
@@ -123,24 +115,24 @@
  ],
  "verdict": {
   "a": [
-   "Kyojin: can a large model fit on one desktop card?",
-   "Kyojin：大型模型能否載入單張桌機 GPU？"
+   "The same model as EXL3 on Kyojin: speed and video memory",
+   "同一模型以 EXL3 格式於 Kyojin 執行：速度與顯存比較"
   ],
   "b": [
-   "Built on PRO 6000; the first smoke tests stopped at loading (missing container packages, now fixed).",
-   "已在 PRO 6000 編譯完成；前幾次試跑停在載入（容器缺套件，已補齊）。"
+   "One PRO 6000, Gemma 4 26B, EXL3 4.1 bit against GGUF Q4_K_M.",
+   "PRO 6000 單卡，Gemma 4 26B，EXL3 4.1 bit 對照 GGUF Q4_K_M。"
   ],
   "res": [
-   "No speed or quality number yet.",
-   "目前尚無速度或品質數據。"
+   "Testing.",
+   "測試中。"
   ],
   "rec": [
-   "Do not adopt for now: not tested.",
-   "暫不採用：尚未測試。"
+   "Decide after the test.",
+   "測試完成後評估。"
   ],
   "next": [
-   "Smoke test again on one PRO 6000 card tonight; if it passes, 4K / 8K / 16K with 1 and 5 users (R&D, then Test team).",
-   "今晚在單張 PRO 6000 再試跑；通過後測 4K／8K／16K、1 與 5 人（研發部試跑，測試部接手）。"
+   "Below 3 bit with quality check (not in this run).",
+   "3 bit 以下之品質與可容納模型大小（本輪未測）。"
   ],
   "rows": [
    [

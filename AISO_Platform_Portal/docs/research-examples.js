@@ -40,6 +40,7 @@ main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
 .rt-cases h3{margin:0 0 8px;font-size:21.33px}.rt-cases h3 em{font-style:normal;font-size:16px;font-weight:400;color:#98a0ad;margin-left:10px}
 .rt-cr{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) 4.5em;gap:4px 12px;align-items:center;margin:8px 0;font-size:16px}.rt-cr>div{min-width:0}
 .rt-cr div div{display:flex;align-items:center;gap:8px}.rt-cr div div i{height:10px;border-radius:3px;background:#8d8a80}.rt-cr div div+div i{background:#f2b441}.rt-cr>b{color:#6fdc9a;text-align:right}.rt-cr>b.r{color:#ef8f78}
+.rt-detail dd,.rt-detail dd small.zhs{white-space:normal!important;overflow-wrap:anywhere}
 @media(max-width:600px){.rt-fig.key b{font-size:56px}.rt-cmp{flex-direction:column;align-items:stretch}.rt-cmp>i{display:none}}`;
   fetch("data/research-examples.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(D => {
     const x = D && D[key], main = document.querySelector("main");

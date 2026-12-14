@@ -1965,77 +1965,87 @@
  },
  "kyojin": {
   "title": [
-   "Not measured yet",
-   "尚未實測"
+   "The same model as EXL3 on Kyojin: speed and video memory",
+   "同一模型以 EXL3 格式於 Kyojin 執行：速度與顯存比較"
   ],
   "points": [
    [
     "Use when",
     "採用",
-    "Not adopted: untested",
-    "暫不採用：尚未實測",
+    "Decide after the test",
+    "測試完成後評估",
     [
      [
-      "Only feasibility has been checked",
-      "僅完成可行性確認"
+      "No result yet",
+      "尚無結果"
      ]
     ]
    ],
    [
     "Benefit",
     "效益",
-    "No speed or quality data yet",
-    "尚無速度與品質數據",
+    "Testing",
+    "測試中",
     [
      [
-      "Question: can a large model load on one desktop GPU?",
-      "研究問題：大型模型可否載入單張桌上型 GPU"
+      "Output per second and first-word wait against llama.cpp at 4 bit",
+      "同級 4 bit 之每秒輸出與首字時間是否優於 llama.cpp"
+     ],
+     [
+      "Video memory used",
+      "顯存占用"
      ]
     ]
    ],
    [
-    "Next",
-    "後續工作",
-    "Retry tonight on one PRO 6000 card",
-    "今晚於單張 PRO 6000 再次試運行",
+    "Setting",
+    "設定",
+    "Same model, two file formats",
+    "同一模型、兩種格式",
     [
      [
-      "Built on PRO 6000; then 4K / 8K / 16K, 1 and 5 users",
-      "已於 PRO 6000 完成編譯；試運行通過後測試 4K／8K／16K、併發數 1 與 5"
+      "Gemma 4 26B: EXL3 4.1 bit against GGUF Q4_K_M, one PRO 6000",
+      "Gemma 4 26B：EXL3 4.1 bit 對照 GGUF Q4_K_M，單張 PRO 6000"
      ]
     ]
    ],
    [
     "Limits",
     "限制",
-    "Feasibility only",
-    "僅完成可行性確認",
+    "No result yet",
+    "尚無結果",
     [
      [
-      "No measurement to compare",
-      "沒有可比較的量測"
+      "Only 4.1 bit is tested in this run",
+      "本輪僅測 4.1 bit"
      ]
     ]
    ]
   ],
   "detail": [
    [
+    "Questions",
+    "研究問題",
+    "(1) Faster than llama.cpp at about 4 bit? (2) How much video memory? (3) EXL3 can go below 3 bit: does quality hold, so larger models fit a desktop card?",
+    "（1）同級 4 bit 下，每秒輸出與首字時間是否優於 llama.cpp？（2）顯存占用多少？（3）EXL3 可降至 3 bit 以下，品質能否維持，使更大模型放進桌機顯卡？"
+   ],
+   [
     "Method",
     "測試方法",
-    "Built on PRO 6000; earlier smoke tests stopped at model loading (missing packages, now added).",
-    "已於 PRO 6000 完成編譯；前次試運行中止於模型載入階段（容器缺少套件，現已補齊）。"
+    "One PRO 6000, Gemma 4 26B, EXL3 4.1 bit against GGUF Q4_K_M.",
+    "PRO 6000 單卡，Gemma 4 26B，EXL3 4.1 bit 對照 GGUF Q4_K_M。"
    ],
    [
     "Limitations",
     "研究限制",
-    "No speed or quality figure exists yet.",
-    "目前尚無速度與品質數據。"
+    "The first 3 attempts stopped on missing packages in the container; added since.",
+    "前 3 次試跑因容器環境缺套件中止，已補齊。"
    ],
    [
     "Future work",
     "後續工作",
-    "If the smoke test passes: 4K / 8K / 16K, 1 and 5 users.",
-    "試運行通過後，測試 4K／8K／16K、併發數 1 與 5。"
+    "Below 3 bit with quality check (not in this run).",
+    "3 bit 以下之品質與可容納模型大小（本輪未測）。"
    ]
   ]
  },
