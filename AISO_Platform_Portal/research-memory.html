@@ -91,7 +91,7 @@
   var done=d.results||[];
   var doneOf=function(x){return done.filter(function(r){return r.task.toLowerCase().indexOf(x.task.toLowerCase())===0})[0]};
   var ST={done:["Done","完成","done",2],prog:["On process","進行中","prog",0],wait:["Wait select","待選擇","wait",1]};
-  var CATS=[["Inference engines & acceleration","推論引擎與加速","推論引擎與加速"],["Memory & MoE optimisation","記憶體與 MoE 優化","記憶體與 MoE 優化"],["Deployment & serving","部署與服務管理","部署與服務管理"],["Others","其他",null]];
+  var CATS=[["Inference acceleration","推論加速","推論引擎與加速"],["Memory & MoE optimisation","記憶體與 MoE 優化","記憶體與 MoE 優化"],["Deployment & serving","部署與服務管理","部署與服務管理"],["Others","其他",null]];
   var named=CATS.filter(function(c){return c[2]}).map(function(c){return c[2]});
   var rows=(d.items||[]).map(function(x){var r=doneOf(x),st=(r||x.status==="done")?"done":(x.status==="progress"?"prog":"wait");return {task:x.task,zh:x.zh||(r&&r.zh)||"",href:(r&&r.href)||x.href,cat:x.category,pr:x.priority||"",owner:x.owner||(r&&r.owner)||"",desc:x.desc,parts:x.parts,stages:x.stages,now:x.now,st:st}});
   /* finished results with no row in the list (e.g. Ray Serve) still appear, in their own category */
@@ -150,7 +150,7 @@
 </script>
 <script src="debug-notes.js?v=3"></script>
 <script src="lang-switch.js?v=9" defer></script>
-<script src="research-menu.js?v=15" defer></script>
+<script src="research-menu.js?v=16" defer></script>
 <script src="ui-min-type.js?v=2" defer></script>
 <script src="update-check.js?v=2" defer></script>
 </body>

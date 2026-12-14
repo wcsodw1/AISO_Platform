@@ -42,7 +42,7 @@
   var isDone=function(x){return done.some(function(r){return r.task.toLowerCase().indexOf(x.task.toLowerCase())===0})};
   /* David 2026-12-04: the menu is grouped by category (3 R&D lines + Others), the state is a small tag on each row */
   var doneOf=function(x){return done.filter(function(r){return r.task.toLowerCase().indexOf(x.task.toLowerCase())===0})[0]};
-  var CATS=[["Inference & acceleration","推論引擎與加速","推論引擎與加速"],["Memory & MoE","記憶體與 MoE 優化","記憶體與 MoE 優化"],["Deployment & serving","部署與服務管理","部署與服務管理"],["Others","其他",null]];
+  var CATS=[["Inference acceleration","推論加速","推論引擎與加速"],["Memory & MoE","記憶體與 MoE 優化","記憶體與 MoE 優化"],["Deployment & serving","部署與服務管理","部署與服務管理"],["Others","其他",null]];
   var STATE={run:["In progress 進行中","#f2b441"],pend:["Pending 待你決定","#e8935a"],queue:["To start 待啟動","#7fb0ff"],done:["Done 完成","#3ddc84"],todo:["Not started 未開始","#8b93a3"],stage:["Next stage 待下一階段","#b9a1ff"]};
   var STG=["基本測試","完整測試","結論","研究報告＋調校"];
   var zone=function(x,r){if(r||x.status==="done")return "done";if(x.status!=="progress")return "todo";var k=x.now&&x.now.kind;return k==="run"?"run":(k==="decide"||k==="stuck")?"pend":(x.stages&&x.stages[0]==="done")?"stage":"queue"};
@@ -94,4 +94,28 @@
     if (!e.target.closest(".nav-dropdown")) closeAll();
   }, true);
   window.addEventListener("scroll", () => { const m = document.querySelector(".site-nav .nav-menu.open"); if (m) place(m); }, { passive: true });
+})();
+
+/* David 2026-12-14 「每個research可以直接在上方這區點擊其他同類的研究」: a row of the same category's reports at the top of each report page, from data/rd-list.json */
+(function(){
+ var main=document.querySelector("main");if(!main)return;
+ var here=(location.pathname.split("/").pop()||"").replace(/^_t_/,"");
+ if(!/\.html$/.test(here))return;
+ var EN={"推論引擎與加速":"Inference acceleration","記憶體與 MoE 優化":"Memory & MoE","部署與服務管理":"Deployment & serving","AMD 平台":"AMD"};
+ var SHORT={"Slot Benchmark":["Slot","單卡多人"],"Project Maya":["Maya"],"NVIDIA Dynamo":["Dynamo"],"AMD ROCm / AI 軟體":["ROCm"]};
+ var SAME={"AMD 平台":"推論引擎與加速"};   /* ROCm sits with the engines, as on the Optimize page's method row */
+ var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+ fetch("data/rd-list.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
+  var rows=[],seen={};
+  (d.items||[]).concat(d.results||[]).forEach(function(x){if(!x.href||!x.category)return;var h=x.href.split(/[?#]/)[0];if(seen[h])return;seen[h]=1;rows.push({h:h,href:x.href,t:x.task,c:SAME[x.category]||x.category})});
+  var me=rows.filter(function(x){return x.h===here})[0];if(!me)return;
+  var css=document.createElement("style");
+  css.textContent=".rs-sib{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 18px}.rs-sib>span{color:#98a0ad;font-size:15px;margin-right:4px}.rs-sib a{padding:7px 14px;border:1px solid rgba(243,239,229,.22);border-radius:8px!important;color:#f3efe5;text-decoration:none;font-size:15px;font-weight:700;line-height:1.4}.rs-sib a:hover{border-color:#d8c779}.rs-sib a[aria-current]{background:#f3efe5;border-color:#f3efe5;color:#14171c}.rs-sib a small.zhs{margin:0;font-size:inherit;color:inherit}.rs-sib a.rs-all{border-style:dashed;font-weight:400}";
+  document.head.appendChild(css);
+  var bar=document.createElement("nav");bar.className="rs-sib";bar.setAttribute("aria-label","Related research");
+  var btn=function(x){var s=SHORT[x.t]||[x.t];return '<a href="'+esc(x.href)+'"'+(x.h===here?' aria-current="page"':"")+">"+(s[1]?"<span>"+esc(s[0])+'</span><small class="zhs">'+esc(s[1])+"</small>":esc(s[0]))+"</a>"};
+  bar.innerHTML="<span><span>"+esc(EN[me.c]||me.c)+'</span><small class="zhs">'+esc(me.c==="推論引擎與加速"?"推論加速":me.c)+"</small></span>"+rows.filter(function(x){return x.c===me.c}).map(btn).join("")+'<a class="rs-all" href="research.html"><span>All research</span><small class="zhs">全部研究</small></a>';
+  var hero=main.querySelector(".v2-hero");
+  if(hero)hero.after(bar);else{var first=main.querySelector("section");if(first)first.before(bar);else main.prepend(bar)}
+ }).catch(function(){});
 })();

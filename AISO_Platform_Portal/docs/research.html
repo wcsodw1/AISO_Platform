@@ -90,7 +90,7 @@
   var done=d.results||[];
   var doneOf=function(x){return done.filter(function(r){return r.task.toLowerCase().indexOf(x.task.toLowerCase())===0})[0]};
   var ST={done:["Done","完成","done",2],prog:["On process","進行中","prog",0],wait:["Wait select","待選擇","wait",1]};
-  var CATS=[["Inference engines & acceleration","推論引擎與加速","推論引擎與加速"],["Memory & MoE optimisation","記憶體與 MoE 優化","記憶體與 MoE 優化"],["Deployment & serving","部署與服務管理","部署與服務管理"],["Others","其他",null]];
+  var CATS=[["Inference acceleration","推論加速","推論引擎與加速"],["Memory & MoE optimisation","記憶體與 MoE 優化","記憶體與 MoE 優化"],["Deployment & serving","部署與服務管理","部署與服務管理"],["Others","其他",null]];
   var named=CATS.filter(function(c){return c[2]}).map(function(c){return c[2]});
   var rows=(d.items||[]).map(function(x){var r=doneOf(x),st=(r||x.status==="done")?"done":(x.status==="progress"?"prog":"wait");return {task:x.task,zh:x.zh||(r&&r.zh)||"",href:(r&&r.href)||x.href,cat:x.category,pr:x.priority||"",owner:x.owner||(r&&r.owner)||"",desc:x.desc,parts:x.parts,stages:x.stages,now:x.now,st:st}});
   /* finished results with no row in the list (e.g. Ray Serve) still appear, in their own category */
@@ -148,7 +148,7 @@
   var MK={done:["✓","Done 完成"],part:["△","Half 做一半"],wait:["✕","Not yet 沒做"]};
   var finished=goal.filter(function(x){return x.stages.every(function(k){return k==="done"})}).length;
   var goalHtml=!goal.length?"":'<section class="rd-goal" id="cat-inference"><h2 class="rd-zh">Goal<small class="zhs">目標：推論引擎四階段全部打勾</small><span class="rd-n">'+finished+'/'+goal.length+'</span></h2>'+
-   '<p class="rd-cat">Type: '+CATS[0][0]+'<small class="zhs">類型：'+CATS[0][2]+'</small></p><p class="rd-key"><span class="num">✓</span> Done<small class="zhs">完成</small>　<span class="num">△</span> Partial<small class="zhs">部分完成</small>　<span class="num">✕</span> Not started<small class="zhs">未執行</small></p><div class="gl"><div class="gl-r gl-h" aria-hidden="true"><span>Item (report)<small class="zhs">項目（報告）</small></span><span>Technique<small class="zhs">技術說明</small></span><span class="gl-g">Benefit<small class="zhs">效益</small></span><span>Report / data<small class="zhs">報告／測試資料</small></span></div>'+
+   '<p class="rd-cat">Type: '+CATS[0][0]+'<small class="zhs">類型：'+CATS[0][1]+'</small></p><p class="rd-key"><span class="num">✓</span> Done<small class="zhs">完成</small>　<span class="num">△</span> Partial<small class="zhs">部分完成</small>　<span class="num">✕</span> Not started<small class="zhs">未執行</small></p><div class="gl"><div class="gl-r gl-h" aria-hidden="true"><span>Item (report)<small class="zhs">項目（報告）</small></span><span>Technique<small class="zhs">技術說明</small></span><span class="gl-g">Benefit<small class="zhs">效益</small></span><span>Report / data<small class="zhs">報告／測試資料</small></span></div>'+
    goal.map(function(x){var cells=x.stages.map(function(k,i){var m=MK[k]||MK.wait;return '<span class="gl-c '+esc(k)+'" data-s="'+["①","②","③","④"][i]+'" aria-label="'+STG[i][1]+' '+m[1]+'">'+m[0]+' <small>'+STG[i][0]+'<small class="zhs">'+["基本測試","完整測試","結論","報告＋調校"][i]+'</small></small></span>'}).join(""),n=x.stages.filter(function(k){return k==="done"}).length,
     body='<span class="gl-n">'+esc(x.task)+'</span><span class="gl-d">'+esc(TECHEN[x.task]||"")+'<small class="zhs">'+esc(TECH[x.task]||x.zh||x.desc||"")+'</small></span>'+'<span class="gl-g">'+(GAIN[x.task]?esc(GAIN[x.task][0])+'<small class="zhs">'+esc(GAIN[x.task][1].replace(/^(效益|效能)：/,""))+'</small>':'—')+'</span>'+'<span class="gl-l">'+(x.href?'<a class="gl-b" href="'+esc(x.href)+'">Report →<small class="zhs">報告 →</small></a>':'')+(BENCH[x.task]?'<a class="gl-b" href="stress-test-pro6000-q4km.html'+(BENCH[x.task]==="ot"?"?data=1":"")+'#'+BENCH[x.task]+'">Test data →<small class="zhs">測試資料 →</small></a>':'')+'</span>'+'<span class="gl-more"><span class="gl-p" tabindex="0"><b><span class="num">'+n+'/4</span> <span class="en">stages</span><small class="zhs">階段</small></b><span class="gl-pp">'+cells+'</span></span><span class="gl-x" tabindex="0"><b>'+(x.task==="Kyojin"?'Basic test ▸<small class="zhs">基本測試</small>':'Advanced test ▸<small class="zhs">進階測試</small>')+'</b><span class="gl-xx">'+esc(String(ADVEN[x.task]||"").replace(/^Advanced test: /,""))+'<small class="zhs">'+esc(String(ADV[x.task]||(x.now||{}).zh||"").replace(/^(建議進階測試|下一步)：/,""))+'</small></span></span></span>';
     return '<div class="gl-r" tabindex="0" aria-expanded="false">'+body+'</div>'}).join("")+'</div></section>';
@@ -160,7 +160,7 @@
 </script>
 <script src="debug-notes.js?v=3"></script>
 <script src="lang-switch.js?v=9" defer></script>
-<script src="research-menu.js?v=15" defer></script>
+<script src="research-menu.js?v=16" defer></script>
 <script src="ui-min-type.js?v=2" defer></script>
 <script src="update-check.js?v=2" defer></script>
 </body>
