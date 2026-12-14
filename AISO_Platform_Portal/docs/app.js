@@ -221,7 +221,6 @@ async function init(){
     $("modeBadge").textContent="Public · Read only";
     $("modeBadge").classList.add("public");
   }
-  $("productCount").textContent=state.catalog.products.length;
   $("updatedAt").textContent=`Updated ${(state.catalog.updated_at||"").slice(0,10).replaceAll("-",".")||"-"}`;
   renderHome();
 }
@@ -629,7 +628,7 @@ $("benchmarkLink").onclick=goBenchmark;
 if($("guideLink"))$("guideLink").onclick=renderConsulting; // the Consulting nav button moved into the Customize menu (12/01); without this guard the rest of app.js stopped here
 $("aboutLink").onclick=renderAbout;
 $("heroProductsLink").onclick=goProducts;
-$("heroModelsLink").onclick=renderModelList;
+
 $("homeResourcesLink").onclick=renderResources;
 document.querySelectorAll("[data-footer-route]").forEach(button=>button.onclick=()=>({products:goProducts,capabilities:goCapabilities,models:renderModelList,resources:renderResources,about:renderAbout,contact:()=>{renderAbout();requestAnimationFrame(()=>$("contactSection")?.scrollIntoView({behavior:"smooth",block:"start"}))}}[button.dataset.footerRoute]||renderHome)());
 
