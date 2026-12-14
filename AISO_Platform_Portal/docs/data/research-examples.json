@@ -858,9 +858,23 @@
   }
  },
  "maya": {
-  "story": [
-   "One person asks about a real 4K-token document.",
-   "單一請求查詢 4 千 token 真實文件。"
+  "title": [
+   "Same model file: the gain is largest on long input and many requests",
+   "同一模型檔，長輸入與高併發效益顯著"
+  ],
+  "chips": [
+   {
+    "v": "+98%",
+    "en": "total output",
+    "zh": "總輸出",
+    "good": true
+   },
+   {
+    "v": "+64%",
+    "en": "shorter first-word wait",
+    "zh": "首字等待縮短",
+    "good": true
+   }
   ],
   "a": [
    [
@@ -869,8 +883,12 @@
    ],
    [
     [
-     "70.7 tok/s",
+     "70.5 tok/s",
      ""
+    ],
+    [
+     "first word 28.9 s",
+     "首字 28.9 秒"
     ]
    ]
   ],
@@ -881,89 +899,73 @@
    ],
    [
     [
-     "90.8 tok/s",
+     "139.9 tok/s",
      ""
+    ],
+    [
+     "first word 10.4 s",
+     "首字 10.4 秒"
     ]
    ]
   ],
-  "chips": [
-   {
-    "v": "+28%",
-    "en": "output speed",
-    "zh": "輸出速度",
-    "good": true
-   },
-   {
-    "v": "88→93",
-    "en": "answers right of 100",
-    "zh": "100 題答對",
-    "good": true
-   },
-   {
-    "v": "+1.8 GiB",
-    "en": "video memory",
-    "zh": "顯存",
-    "good": false
-   }
+  "story": [
+   "5 requests at once, 16K input each.",
+   "5 個併發請求，各輸入 1.6 萬 token。"
   ],
   "note": [
-   "Same model file, one card.",
-   "相同模型檔。"
-  ],
-  "title": [
-   "Same model file, faster",
-   "相同模型檔之推論速度提升"
+   "Inkling 2 Mini Q4_K_M (the baseline file), one PRO 6000, 12/14.",
+   "Inkling 2 Mini Q4_K_M（與基準同檔）、單張 PRO 6000（12/14）。"
   ],
   "points": [
    [
     "Use when",
     "採用",
-    "Models that have a Maya engine",
-    "僅適用具 Maya 專用引擎之模型",
+    "Adopt with conditions",
+    "有條件導入",
     [
      [
-      "Adopt with conditions",
-      "有條件採用"
+      "After the quality test passes; only for models with a Maya engine",
+      "品質評估通過後導入；限具 Maya 專用引擎之模型"
      ]
     ]
    ],
    [
-    "Benefit",
-    "效益",
-    "Faster with no loss of quality",
-    "速度提升、品質未下降",
+    "Trend",
+    "趨勢",
+    "Longer input and more requests, larger gain",
+    "輸入越長、併發越高，優勢越大",
     [
      [
-      "Real documents +10% to +28%; 100 questions 93 vs 88",
-      "真實文件每秒 +10～28%；100 題答對 93 對 88"
+      "Total output +29% to +98%",
+      "總輸出 +29%～+98%"
+     ],
+     [
+      "First-word wait shorter by 37% to 64%",
+      "首字等待縮短 37%～64%"
      ]
     ]
    ],
    [
     "Setting",
     "設定",
-    "Read the input in one batch",
-    "啟用整批讀入",
+    "Same Q4_K_M file",
+    "相同 Q4_K_M 模型檔",
     [
      [
-      "Inkling 2 Mini, one PRO 6000, 1 and 5 users",
-      "Inkling 2 Mini、單張 PRO 6000、1 與 5 人"
+      "One PRO 6000; 1 and 5 requests; 4K / 8K / 16K",
+      "單張 PRO 6000；併發數 1／5；輸入 4K／8K／16K"
      ]
     ]
    ],
    [
     "Limits",
     "限制",
-    "Uses a little more video memory",
-    "顯存用量略增",
+    "Answer quality not tested in this run",
+    "本輪未評估回答品質",
     [
      [
-      "About +1.8 GiB",
-      "約增加 1.8 GiB"
-     ],
-     [
-      "Next: check which common models have a Maya engine",
-      "後續工作：確認通用模型中具 Maya 引擎者"
+      "The earlier Q4_K_XL run gained only 10% to 28% on real documents; to be re-tested",
+      "先前 Q4_K_XL 之真實文件僅 +10%～+28%，差異待重測確認"
      ]
     ]
    ]
@@ -972,29 +974,79 @@
    [
     "Method",
     "測試方法",
-    "Earlier run: both engines on the same Q4_K_XL file, one PRO 6000, 1 and 5 users, 3 runs. Rerunning today on the baseline Q4_K_M file.",
-    "前次測試兩引擎均使用 Q4_K_XL 檔（單張 PRO 6000、併發數 1 與 5、各 3 次）；本日改以基準 Q4_K_M 檔重測。"
+    "3 runs per case, median; 12 of 12 cases passed; 1,024 output tokens.",
+    "每組 3 次取中位數，12／12 成功；輸出 1,024 tokens。"
    ],
    [
     "Limitations",
     "研究限制",
-    "Only models with a dedicated Maya engine benefit.",
-    "效益僅及於具 Maya 專用引擎之模型。"
+    "Maya stopped early in 8 of 54 requests; quality not tested. Real-document and 100-question results in the full data are from the earlier Q4_K_XL file.",
+    "Maya 於 54 個請求中有 8 個提前停止；未評估品質。完整數據中之真實文件與 100 題結果（93 對 88）為前次 Q4_K_XL 檔。"
    ],
    [
     "Future work",
     "後續工作",
-    "Find which common models have one.",
-    "清查通用模型中具 Maya 引擎者。"
+    "100-question quality and real-document speed on Q4_K_M.",
+    "以 Q4_K_M 執行 100 題品質評估與真實文件速度測試。"
    ]
   ],
   "out": {
    "kind": "rate",
-   "a": 70.7,
-   "b": 90.8,
+   "a": 70.5,
+   "b": 139.9,
    "unit": [
     "tok/s",
     "tok/s"
+   ],
+   "extra": [
+    "Total output of 5 requests at 16K.",
+    "為併發 5、16K 之合計輸出。"
+   ]
+  },
+  "cases": {
+   "head": [
+    "Total output, tok/s",
+    "總輸出（tok/s）"
+   ],
+   "a": "llama.cpp",
+   "b": "Project Maya",
+   "rows": [
+    [
+     "1 × 4K",
+     "併發 1・4K",
+     82.2,
+     124.3
+    ],
+    [
+     "1 × 8K",
+     "併發 1・8K",
+     68.9,
+     112.5
+    ],
+    [
+     "1 × 16K",
+     "併發 1・16K",
+     49.9,
+     94.7
+    ],
+    [
+     "5 × 4K",
+     "併發 5・4K",
+     172.2,
+     222.4
+    ],
+    [
+     "5 × 8K",
+     "併發 5・8K",
+     127.5,
+     185.1
+    ],
+    [
+     "5 × 16K",
+     "併發 5・16K",
+     70.5,
+     139.9
+    ]
    ]
   }
  },

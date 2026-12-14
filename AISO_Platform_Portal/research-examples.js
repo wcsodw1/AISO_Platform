@@ -37,6 +37,9 @@ main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
 .rt-o>p{margin:0;min-height:3.2em;font-size:18px;line-height:1.6;overflow-wrap:anywhere}.rt-o>p::after{content:"▍";color:#f2b441;animation:rtCur .8s steps(1) infinite}.rt-o.done>p::after{content:""}
 @keyframes rtCur{50%{opacity:0}}
 @media(max-width:600px){.rt-outg{grid-template-columns:minmax(0,1fr)}.rt-o>b{font-size:32px}}
+.rt-cases h3{margin:0 0 8px;font-size:21.33px}.rt-cases h3 em{font-style:normal;font-size:16px;font-weight:400;color:#98a0ad;margin-left:10px}
+.rt-cr{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) 4.5em;gap:4px 12px;align-items:center;margin:8px 0;font-size:16px}.rt-cr>div{min-width:0}
+.rt-cr div div{display:flex;align-items:center;gap:8px}.rt-cr div div i{height:10px;border-radius:3px;background:#8d8a80}.rt-cr div div+div i{background:#f2b441}.rt-cr>b{color:#6fdc9a;text-align:right}.rt-cr>b.r{color:#ef8f78}
 @media(max-width:600px){.rt-fig.key b{font-size:56px}.rt-cmp{flex-direction:column;align-items:stretch}.rt-cmp>i{display:none}}`;
   fetch("data/research-examples.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(D => {
     const x = D && D[key], main = document.querySelector("main");
@@ -110,6 +113,13 @@ main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
       const cycle = (isWait ? slow * k + 1.6 : 5) + 2.5;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) draw(cycle);
       else { let t0 = null; const tick = now => { if (t0 === null) t0 = now; draw(((now - t0) / 1000) % cycle); requestAnimationFrame(tick); }; requestAnimationFrame(tick); draw(0); }
+    }
+    /* a page whose newest figures are not in its own report blocks draws them here (rows: label, control, candidate) */
+    if (x.cases) {
+      const C = x.cases, max = Math.max(...C.rows.flatMap(r => [r[2], r[3]]));
+      const bar = v => `<div><i style="width:${(v / max * 80).toFixed(1)}%"></i><span>${v}</span></div>`;
+      sol.querySelector(".rt-charts").innerHTML = `<div class="rt-cases"><h3>${two(C.head)}<em>${esc(C.a)} / <span style="color:#f2b441">${esc(C.b)}</span></em></h3>` +
+        C.rows.map(r => { const d = Math.round((r[3] / r[2] - 1) * 100); return `<div class="rt-cr"><span>${two([r[0], r[1]])}</span><div>${bar(r[2])}${bar(r[3])}</div><b class="${d < 0 ? "r" : ""}">${d > 0 ? "+" : d < 0 ? "−" : ""}${Math.abs(d)}%</b></div>`; }).join("") + "</div>";
     }
     const CHART = { eagle4: "#opPh2 .p3-figs", optimize: "#opPh2 .p3-figs", sglang: "#lmPh2 .p3-figs", lmcache: "#lmPh2 .p3-figs", colibri: "#opPh2 figure.p3-fig", rayserve: "#rsPh1 figure.p3-fig",
       litellm: "#lrMain .lr-charts" }[key] || "#opPh2 .e4-prev > *:first-child";
