@@ -1840,12 +1840,12 @@
    [
     "Next",
     "下一步",
-    "Run the basic test after download",
-    "下載後執行基本測試",
+    "Smoke test today on one PRO 6000 card",
+    "今天在單張 PRO 6000 試跑",
     [
      [
-      "4K / 8K / 16K",
-      "4K／8K／16K"
+      "Built on PRO 6000; then 4K / 8K / 16K, 1 and 5 users",
+      "已在 PRO 6000 編譯完成；試跑通過後測 4K／8K／16K、1 與 5 人"
      ]
     ]
    ],
@@ -1878,8 +1878,8 @@
    [
     "Next",
     "下一步",
-    "Basic test after the model is downloaded.",
-    "模型下載後做基本測試。"
+    "Smoke test today, then 4K / 8K / 16K with 1 and 5 users.",
+    "今天試跑，通過後測 4K／8K／16K、1 與 5 人。"
    ]
   ]
  }
