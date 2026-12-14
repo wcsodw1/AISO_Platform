@@ -26,7 +26,7 @@
     const base = r.engine === "llama" ? cur : r.card === "GPU 2" ? D.baseline_gpu2[r.model][k] : g3;
     const bad = r.engine === "kyojin", name = r.name || ENG[r.engine][0], fmt = r.format || ENG[r.engine][1], score = D.score[r.model][r.engine], ref = D.score[r.model].llama;
     const ms = bad ? ["total", "decode", "ttft"].map(m => `<div data-l="">${cur[m]}</div>`).join("") : metric("總輸出 tok/s", cur, base, "total") + metric("單一請求 decode tok/s", cur, base, "decode") + metric("首字（秒）", cur, base, "ttft", true);
-    const sc = score == null ? `<div data-l="答對（100 題）">${bi("Scoring", "評分中")}</div>` : `<div data-l="答對（100 題）"><b>${score}</b>${r.engine === "llama" ? "" : `<br><span class="${score >= ref ? "eg-up" : "eg-dn"}">${score >= ref ? "+" : "−"}${Math.abs(score - ref)}</span>`}</div>`;
+    const sc = score == null ? `<div data-l="答對（100 題）">${bi(...((D.score_note || {})[r.model] || {})[r.engine] || ["Scoring", "評分中"])}</div>` : `<div data-l="答對（100 題）"><b>${score}</b>${r.engine === "llama" ? "" : `<br><span class="${score >= ref ? "eg-up" : "eg-dn"}">${score >= ref ? "+" : "−"}${Math.abs(score - ref)}</span>`}</div>`;
     return `<div class="eg-r${bad ? " eg-off" : ""}"><div><b>${name}</b><small>${fmt}</small>${DIFF[r.engine] ? `<span class="eg-df">${bi("Different precision", "精度不同")}</span>` : ""}</div>${ms}${sc}<div>${score == null ? bi("Pending score", "待評分") : bi(SAY[r.engine][0], SAY[r.engine][1])}</div></div>`;
   }
   function render() {
