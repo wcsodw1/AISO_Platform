@@ -1,24 +1,12 @@
 {
  "updated": "2026-12-10",
  "headline": {
-  "en": "Performance: about 2.1x faster for one user (settings not matched)",
-  "zh": "效能：單人速度約提升 2.1 倍（條件未對齊）",
+  "en": "Basalt: total output up 102% to 466%, at a different compute precision; adopt with conditions",
+  "zh": "Basalt：總輸出提升 1～5 倍，惟精度不同，有條件導入",
   "items": [
    [
-    "The problem: our usual engine, llama.cpp, is built for many kinds of GPU, not one in particular.",
-    "問題：本平台常用之 llama.cpp 為通用引擎，並非針對單一世代 GPU 設計。"
-   ],
-   [
-    "The idea: Basalt is written only for NVIDIA Blackwell GPUs, and moves the experts that do not fit to system memory.",
-    "做法：Basalt 專為 NVIDIA Blackwell GPU 開發，顯存容納不下之專家層改置於系統記憶體。"
-   ],
-   [
-    "Status: basic test only, one user, short prompts.",
-    "狀態：僅完成基本測試（單人、短提示）。"
-   ],
-   [
-    "Next: standard test with matched settings and 100 quality questions.",
-    "下一步：於一致條件下執行標準測試與 100 題品質測試。"
+    "NVFP4 weights and KV fp8 against Q4_K_M and f16: compute precision differs. One PRO 6000 (GPU 3), same prompts, 1,024 output tokens, median of 3 runs, 12/14. Correctness not scored yet.",
+    "NVFP4 權重＋KV fp8 對照 Q4_K_M＋f16，計算精度不同。單張 PRO 6000（GPU 3）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。正確率尚未評分。"
    ]
   ]
  },
@@ -49,8 +37,8 @@
     "made for Blackwell"
    ],
    "cap": [
-    "Another engine and another file format, basic test done.",
-    "另一引擎與模型格式，已完成基本測試。"
+    "Another engine and another file format.",
+    "另一引擎與模型格式。"
    ]
   }
  },
@@ -58,137 +46,24 @@
   "done": [
    "Done",
    "完成"
-  ],
-  "wait": [
-   "Not started",
-   "未開始"
   ]
  },
  "parts": [
   {
    "n": 1,
-   "en": "Can we use it?",
-   "zh": "可以用嗎",
+   "en": "Test",
+   "zh": "測試",
    "status": "done",
-   "mean_en": "Check the licence, the GPU, the driver and the model files.",
-   "mean_zh": "檢查授權、GPU、驅動與模型檔。",
-   "tone": "good",
-   "big": "Yes",
-   "big_en": "MIT licence; PRO6000 and its driver meet the requirement",
-   "big_zh": "MIT 授權；PRO6000 與其驅動符合需求",
+   "mean_en": "Inkling 2 Mini and Gemma 4 26B on one PRO 6000; 1 and 5 requests; 4K / 8K / 16K input.",
+   "mean_zh": "Inkling 2 Mini 與 Gemma 4 26B，單張 PRO 6000；併發數 1／5；輸入 4K／8K／16K。",
+   "tone": "",
+   "big": "+214～+466%",
+   "big_en": "total output, Inkling 2 Mini",
+   "big_zh": "總輸出（Inkling 2 Mini）",
    "label_en": "Note",
    "label_zh": "注意",
-   "sum_en": "Source: github.com/jesdga95/basalt, a fork of Strata. It needs a Blackwell GPU, driver 580.95.05 or newer and CUDA 13; our host has driver 580.159.04. Model files are .basalt packs on personal accounts, so check the file hashes first.",
-   "sum_zh": "來源：github.com/jesdga95/basalt（Strata 之分支）。需 Blackwell GPU、驅動 580.95.05 以上與 CUDA 13；本平台主機驅動為 580.159.04。模型檔為個人帳號提供之 .basalt 格式，使用前應核對檔案雜湊。",
-   "tables": []
-  },
-  {
-   "n": 2,
-   "en": "Does it start on one GPU?",
-   "zh": "單卡啟動可行性",
-   "status": "done",
-   "mean_en": "Started and answered correctly on one card.",
-   "mean_zh": "單卡可啟動且回答正確。",
-   "tone": "good",
-   "big": "+115%",
-   "big_en": "words per second than llama.cpp for one user in a short-prompt test (settings not matched)",
-   "big_zh": "每秒輸出比 llama.cpp 多（單人短提示；條件未對齊）",
-   "label_en": "Measured",
-   "label_zh": "實測",
-   "sum_en": "PRO6000 GPU 3, no network. Basalt v0.7.2 + Gemma-4-26B-A4B NVFP4-F8, file hash checked; ready in 3.0 s; 5 of 5 simple questions right. llama.cpp b11561 + Q4_K_M: 5 of 5. Basalt's log shows speculative decoding on (spec=7); llama.cpp had none.",
-   "sum_zh": "PRO6000 GPU 3，容器未連外。Basalt v0.7.2＋Gemma-4-26B-A4B NVFP4-F8，檔案雜湊相符；3.0 秒就緒；5 題簡單問答全對。llama.cpp b11561＋Q4_K_M 亦 5／5。Basalt 紀錄顯示已啟用推測解碼（spec=7），llama.cpp 端未啟用。",
-   "tables": [
-    {
-     "cap": [
-      "Three runs, 1024 tokens each, one user",
-      "3 次，每次生成 1024 tokens，單人"
-     ],
-     "head": [
-      [
-       "Engine",
-       "引擎"
-      ],
-      [
-       "Run 1",
-       "第 1 次"
-      ],
-      [
-       "Run 2",
-       "第 2 次"
-      ],
-      [
-       "Run 3",
-       "第 3 次"
-      ],
-      [
-       "GPU memory",
-       "顯存"
-      ]
-     ],
-     "rows": [
-      [
-       [
-        "Basalt",
-        "Basalt"
-       ],
-       [
-        "378.4",
-        "378.4"
-       ],
-       [
-        "393.4",
-        "393.4"
-       ],
-       [
-        "396.4",
-        "396.4"
-       ],
-       [
-        "16.4 GB",
-        "16.4 GB"
-       ]
-      ],
-      [
-       [
-        "llama.cpp",
-        "llama.cpp"
-       ],
-       [
-        "182.0",
-        "182.0"
-       ],
-       [
-        "180.2",
-        "180.2"
-       ],
-       [
-        "181.0",
-        "181.0"
-       ],
-       [
-        "17.3 GB",
-        "17.3 GB"
-       ]
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "n": 3,
-   "en": "Is it better than llama.cpp?",
-   "zh": "與 llama.cpp 比較",
-   "status": "wait",
-   "mean_en": "Same model and questions, compare speed and answer quality.",
-   "mean_zh": "以相同模型與題目比較速度與回答品質。",
-   "tone": "",
-   "big": "—",
-   "big_en": "not tested yet",
-   "big_zh": "尚未測試",
-   "label_en": "Plan",
-   "label_zh": "計畫",
-   "sum_en": "Compare with llama.cpp Q4_K_M. Basalt cannot read that file, so the weights differ and the result must be marked as not the same baseline.",
-   "sum_zh": "以 llama.cpp Q4_K_M 為對照。Basalt 無法讀取該檔，兩者權重不同，結果須標示為非同一基準。",
+   "sum_en": "NVFP4 weights and KV fp8 against Q4_K_M and f16: compute precision differs. One PRO 6000 (GPU 3), same prompts, 1,024 output tokens, median of 3 runs, 12/14. Correctness not scored yet.",
+   "sum_zh": "NVFP4 權重＋KV fp8 對照 Q4_K_M＋f16，計算精度不同。單張 PRO 6000（GPU 3）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。正確率尚未評分。",
    "tables": []
   }
  ],
@@ -200,85 +75,30 @@
   ]
  ],
  "notes": [
-  "資料來源：測試部 2026-12-10 PRO6000 基本測試；非 Standard 條件，首字時間不採用"
+  "資料來源：研發部 2026-12-14 實測（data/engine-speed.json）"
  ],
  "verdict": {
   "a": [
-   "Basalt vs llama.cpp on one Blackwell card",
-   "單張 Blackwell GPU 上 Basalt 對 llama.cpp"
+   "Basalt: total output up 102% to 466%, at a different compute precision; adopt with conditions",
+   "Basalt：總輸出提升 1～5 倍，惟精度不同，有條件導入"
   ],
   "b": [
-   "One user, short prompt, 3 runs · .basalt pack vs GGUF Q4_K_M",
-   "單人短提示 3 次 · .basalt 模型包對 GGUF Q4_K_M"
+   "Inkling 2 Mini and Gemma 4 26B on one PRO 6000; 1 and 5 requests; 4K / 8K / 16K input.",
+   "Inkling 2 Mini 與 Gemma 4 26B，單張 PRO 6000；併發數 1／5；輸入 4K／8K／16K。"
   ],
   "res": [
-   "About 2.1x faster for one user, with different weights and speculative decoding on only one side.",
-   "單人速度約提升 2.1 倍；惟權重不同，且僅單側啟用推測解碼。"
+   "Much faster, and the answers read normally",
+   "速度大幅提升，答案通順"
   ],
   "rec": [
-   "Do not adopt yet: wait for the standard test and the quality questions.",
-   "暫不採用：待標準測試與品質測試結果。"
+   "Adopt with conditions.",
+   "有條件導入。"
   ],
   "next": [
-   "Test team: 4K／8K／16K, 1 and 5 users, matched settings, 100 questions.",
-   "測試部：4K／8K／16K、1 與 5 人、條件對齊、100 題品質。"
+   "Score correctness on the official test cases (test set download awaiting approval).",
+   "以官方測試案例評正確率（測試集下載待核准）。"
   ],
-  "rows": [
-   [
-    [
-     "Speed (basic test)",
-     "速度（基本測試）"
-    ],
-    [
-     "One user, short prompt, 3 runs · .basalt pack vs GGUF Q4_K_M",
-     "單人短提示 3 次 · .basalt 模型包對 GGUF Q4_K_M"
-    ],
-    [
-     "389 vs 181 tok/s",
-     "389 對 181 tok/s"
-    ],
-    [
-     "",
-     0
-    ]
-   ],
-   [
-    [
-     "Answers (basic check)",
-     "回答（基本檢查）"
-    ],
-    [
-     "5 simple questions each",
-     "雙方各 5 題簡單問答"
-    ],
-    [
-     "5/5 vs 5/5",
-     "5/5 對 5/5"
-    ],
-    [
-     "",
-     0
-    ]
-   ],
-   [
-    [
-     "Standard test and quality",
-     "標準測試與品質"
-    ],
-    [
-     "4K／8K／16K, 100 questions",
-     "4K／8K／16K、100 題"
-    ],
-    [
-     "Not measured yet",
-     "尚未量測"
-    ],
-    [
-     "",
-     0
-    ]
-   ]
-  ]
+  "rows": []
  },
  "result": {
   "en": "Result",

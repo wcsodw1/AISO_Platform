@@ -1323,9 +1323,23 @@
   }
  },
  "basalt": {
-  "story": [
-   "One person asks a short question.",
-   "單一請求之短提示。"
+  "title": [
+   "Basalt: total output up 102% to 466%, at a different compute precision; adopt with conditions",
+   "Basalt：總輸出提升 1～5 倍，惟精度不同，有條件導入"
+  ],
+  "chips": [
+   {
+    "v": "+214～+466%",
+    "en": "total output, Inkling 2 Mini (precision differs)",
+    "zh": "總輸出（Inkling 2 Mini，精度不同）",
+    "good": true
+   },
+   {
+    "v": "+102～+205%",
+    "en": "total output, Gemma 4 26B",
+    "zh": "總輸出（Gemma 4 26B）",
+    "good": true
+   }
   ],
   "a": [
    [
@@ -1334,8 +1348,12 @@
    ],
    [
     [
-     "181 tok/s",
+     "77.2 tok/s",
      ""
+    ],
+    [
+     "first word 26.3 s",
+     "首字 26.3 秒"
     ]
    ]
   ],
@@ -1346,73 +1364,77 @@
    ],
    [
     [
-     "389 tok/s",
+     "436.8 tok/s",
      ""
+    ],
+    [
+     "first word 2.5 s",
+     "首字 2.5 秒"
     ]
    ]
   ],
-  "chips": [
-   {
-    "v": "2.1×",
-    "en": "output speed (settings not matched)",
-    "zh": "輸出速度（條件未對齊）",
-    "good": true
-   }
+  "story": [
+   "Inkling 2 Mini, five requests, 16K input each.",
+   "Inkling 2 Mini，併發 5，每個請求輸入 1.6 萬 token。"
   ],
   "note": [
-   "Basic test only; a matched test is running next.",
-   "僅完成基本測試；一致條件之測試列為後續工作。"
+   "NVFP4 weights and KV fp8 against Q4_K_M and f16: compute precision differs. One PRO 6000 (GPU 3), same prompts, 1,024 output tokens, median of 3 runs, 12/14. Correctness not scored yet.",
+   "NVFP4 權重＋KV fp8 對照 Q4_K_M＋f16，計算精度不同。單張 PRO 6000（GPU 3）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。正確率尚未評分。"
   ],
-  "title": [
-   "Short questions faster; not yet like for like",
-   "短提示較快，惟測試條件未對齊"
+  "list_con": [
+   "Adopt with conditions",
+   "有條件導入"
   ],
   "points": [
    [
     "Use when",
     "採用",
-    "Not adopted until a standard test",
-    "暫不採用，待標準測試完成",
+    "Adopt with conditions",
+    "有條件導入",
     [
      [
-      "Next: 4K / 8K / 16K, 1 and 5 users, 100 questions",
-      "後續工作：4K／8K／16K、併發數 1 與 5、100 題品質"
+      "Much faster, and the answers read normally",
+      "速度大幅提升，答案通順"
+     ],
+     [
+      "Score correctness on the official test cases (test set download awaiting approval).",
+      "以官方測試案例評正確率（測試集下載待核准）。"
      ]
     ]
    ],
    [
-    "Benefit",
-    "效益",
-    "Faster on one short prompt",
-    "單一請求短提示速度較快",
+    "First word",
+    "首字時間",
+    "73% to 91% shorter",
+    "縮短 73%～91%",
     [
      [
-      "389 vs 181 tok/s, mean of 3",
-      "389 對 181 tok/s，3 次平均"
+      "Inkling, 5 requests, 16K: 26.3 → 2.5 s",
+      "Inkling 併發 5、16K：26.3 → 2.5 秒"
      ]
     ]
    ],
    [
-    "Setting",
-    "設定",
-    "Needs its own model package",
-    "須使用專用模型封裝",
+    "Answers",
+    "回答",
+    "Code answers 92 of 92 valid",
+    "程式題 92／92 有效",
     [
      [
-      ".basalt package vs GGUF Q4_K_M",
-      ".basalt 封裝對 GGUF Q4_K_M"
+      "Static check: all 92 code answers are valid Python (llama.cpp: 75 on Inkling, 91 on Gemma), no repeat loops; similarity to llama.cpp answers 0.65 / 0.73.",
+      "靜態檢查：程式題 92 題均為有效 Python（llama.cpp 於 Inkling 為 75 題、Gemma 為 91 題），無重複迴圈；與 llama.cpp 答案相似度 0.65／0.73。"
      ]
     ]
    ],
    [
-    "Limits",
-    "限制",
-    "Weights and settings differ",
-    "權重與設定未對齊",
+    "Cost",
+    "代價",
+    "Compute precision differs",
+    "計算精度不同",
     [
      [
-      "Speculative decoding on one side only",
-      "僅一方啟用推測解碼"
+      "NVFP4 weights and KV fp8 against Q4_K_M and f16: compute precision differs. One PRO 6000 (GPU 3), same prompts, 1,024 output tokens, median of 3 runs, 12/14. Correctness not scored yet.",
+      "NVFP4 權重＋KV fp8 對照 Q4_K_M＋f16，計算精度不同。單張 PRO 6000（GPU 3）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。正確率尚未評分。"
      ]
     ]
    ]
@@ -1421,33 +1443,108 @@
    [
     "Method",
     "測試方法",
-    "Basic test: one short prompt, one user, mean of 3.",
-    "基本測試：單一請求短提示，取 3 次平均。"
+    "Inkling 2 Mini and Gemma 4 26B on one PRO 6000; 1 and 5 requests; 4K / 8K / 16K input.",
+    "Inkling 2 Mini 與 Gemma 4 26B，單張 PRO 6000；併發數 1／5；輸入 4K／8K／16K。"
    ],
    [
-    "Limitations",
-    "研究限制",
-    "Not like for like yet: weights and decoding settings differ.",
-    "測試條件未對齊：權重與解碼設定不同。"
+    "Comparison",
+    "比較基準",
+    "NVFP4 weights and KV fp8 against Q4_K_M and f16: compute precision differs. One PRO 6000 (GPU 3), same prompts, 1,024 output tokens, median of 3 runs, 12/14. Correctness not scored yet.",
+    "NVFP4 權重＋KV fp8 對照 Q4_K_M＋f16，計算精度不同。單張 PRO 6000（GPU 3）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。正確率尚未評分。"
+   ],
+   [
+    "Quality",
+    "回答品質",
+    "Static check: all 92 code answers are valid Python (llama.cpp: 75 on Inkling, 91 on Gemma), no repeat loops; similarity to llama.cpp answers 0.65 / 0.73.",
+    "靜態檢查：程式題 92 題均為有效 Python（llama.cpp 於 Inkling 為 75 題、Gemma 為 91 題），無重複迴圈；與 llama.cpp 答案相似度 0.65／0.73。"
    ],
    [
     "Future work",
     "後續工作",
-    "Standard test with 4K / 8K / 16K and 100 questions.",
-    "執行 4K／8K／16K 與 100 題之標準測試。"
+    "Score correctness on the official test cases (test set download awaiting approval).",
+    "以官方測試案例評正確率（測試集下載待核准）。"
    ]
   ],
-  "out": {
-   "kind": "rate",
-   "a": 181,
-   "b": 389,
-   "unit": [
-    "tok/s",
-    "tok/s"
+  "cases": {
+   "head": [
+    "Total output, tok/s",
+    "總輸出（tok/s）"
    ],
-   "extra": [
-    "Test settings are not matched yet.",
-    "測試條件尚未對齊。"
+   "a": "llama.cpp",
+   "b": "Basalt",
+   "rows": [
+    [
+     "Inkling 1 × 4K",
+     "Inkling・併發 1・4K",
+     84.5,
+     316.5
+    ],
+    [
+     "Inkling 1 × 8K",
+     "Inkling・併發 1・8K",
+     71.8,
+     293.4
+    ],
+    [
+     "Inkling 1 × 16K",
+     "Inkling・併發 1・16K",
+     52.3,
+     273.5
+    ],
+    [
+     "Inkling 5 × 4K",
+     "Inkling・併發 5・4K",
+     189.9,
+     597.0
+    ],
+    [
+     "Inkling 5 × 8K",
+     "Inkling・併發 5・8K",
+     139.9,
+     542.2
+    ],
+    [
+     "Inkling 5 × 16K",
+     "Inkling・併發 5・16K",
+     77.2,
+     436.8
+    ],
+    [
+     "Gemma 1 × 4K",
+     "Gemma・併發 1・4K",
+     137.8,
+     322.2
+    ],
+    [
+     "Gemma 1 × 8K",
+     "Gemma・併發 1・8K",
+     102.1,
+     311.7
+    ],
+    [
+     "Gemma 1 × 16K",
+     "Gemma・併發 1・16K",
+     85.1,
+     248.4
+    ],
+    [
+     "Gemma 5 × 4K",
+     "Gemma・併發 5・4K",
+     305.9,
+     616.7
+    ],
+    [
+     "Gemma 5 × 8K",
+     "Gemma・併發 5・8K",
+     224.3,
+     520.5
+    ],
+    [
+     "Gemma 5 × 16K",
+     "Gemma・併發 5・16K",
+     168.2,
+     395.5
+    ]
    ]
   }
  },
@@ -1965,12 +2062,12 @@
  },
  "kyojin": {
   "title": [
-   "Kyojin: answers are garbled, not usable; the speed gain does not count",
-   "Kyojin：回答文字錯亂，不可用；速度提升不予採計"
+   "Kyojin (EXL3): 28–38% faster in 5 of 6 cases, but the answers are garbled; do not adopt yet",
+   "Kyojin（EXL3）：6 組中 5 組速度提升 28%～38%，惟答案錯亂，暫不導入"
   ],
   "story": [
-   "Broken code, repeated and foreign words, also with one request at a time.",
-   "程式碼損壞、重複與夾雜外文，單一請求亦同。"
+   "Faster, but the output is unusable.",
+   "速度較快，但輸出不可用。"
   ],
   "note": [
    "Gemma 4 26B, EXL3 4.1 bit against GGUF Q4_K_M (different files and quantisation). One PRO 6000 (GPU 2), same prompts, 1,024 output tokens, median of 3 runs, 12/14. Kyojin is called from Python, not over HTTP. Positive means better.",
@@ -1980,12 +2077,16 @@
    [
     "Use when",
     "採用",
-    "Do not adopt",
-    "不導入",
+    "Do not adopt yet",
+    "暫不導入",
     [
      [
-      "Broken code, repeated and foreign words, also with one request at a time.",
-      "程式碼損壞、重複與夾雜外文，單一請求亦同。"
+      "Faster, but the output is unusable",
+      "速度較快，但輸出不可用"
+     ],
+     [
+      "Wait for an ExLlamaV3 fix for Blackwell, or retest with the original author's EXL3 file (on the R&D backlog, not scheduled).",
+      "等上游 ExLlamaV3 修正 Blackwell 問題，或改用原作者之 EXL3 檔再驗證（研發部待辦，未排程）。"
      ]
     ]
    ],
@@ -2014,14 +2115,18 @@
     ]
    ],
    [
-    "Limits",
-    "限制",
-    "Answers unusable",
-    "回答不可用",
+    "Cost",
+    "代價",
+    "Answers garbled",
+    "答案錯亂",
     [
      [
-      "Broken code, repeated and foreign words, also with one request at a time.",
-      "程式碼損壞、重複與夾雜外文，單一請求亦同。"
+      "14 of 100 answers show repeat loops, broken code or foreign words; average similarity to llama.cpp answers is only 0.36.",
+      "100 題中 14 題出現重複迴圈、程式碼夾雜亂碼與外文字；與 llama.cpp 答案之平均相似度僅 0.36。"
+     ],
+     [
+      "Rerun of 10 questions one at a time is still garbled, so the cause is the engine or the EXL3 file.",
+      "改為一次處理 1 題、重跑 10 題仍錯亂，問題在引擎或 EXL3 檔本身。"
      ],
      [
       "Needs building from source and a PyTorch container",
@@ -2052,19 +2157,37 @@
    [
     "Limitations",
     "研究限制",
-    "Answers are garbled: Broken code, repeated and foreign words, also with one request at a time.",
-    "回答文字錯亂：程式碼損壞、重複與夾雜外文，單一請求亦同。"
+    "14 of 100 answers show repeat loops, broken code or foreign words; average similarity to llama.cpp answers is only 0.36. Rerun of 10 questions one at a time is still garbled, so the cause is the engine or the EXL3 file.",
+    "100 題中 14 題出現重複迴圈、程式碼夾雜亂碼與外文字；與 llama.cpp 答案之平均相似度僅 0.36。改為一次處理 1 題、重跑 10 題仍錯亂，問題在引擎或 EXL3 檔本身。"
    ],
    [
     "Future work",
     "後續工作",
-    "Find the cause before any new speed test. Below 3 bit was not tested.",
-    "查明錯亂原因後才重新測速。3 bit 以下未測。"
+    "Wait for an ExLlamaV3 fix for Blackwell, or retest with the original author's EXL3 file (on the R&D backlog, not scheduled).",
+    "等上游 ExLlamaV3 修正 Blackwell 問題，或改用原作者之 EXL3 檔再驗證（研發部待辦，未排程）。"
    ]
   ],
   "list_gain": [
    "Speed not counted",
    "速度不予採計"
+  ],
+  "chips": [
+   {
+    "v": "+28～+38%",
+    "en": "total output (5 of 6 cases)",
+    "zh": "總輸出（6 組中 5 組）",
+    "good": true
+   },
+   {
+    "v": "14/100",
+    "en": "answers garbled: speed not counted",
+    "zh": "答案錯亂，速度不予採計",
+    "good": false
+   }
+  ],
+  "list_con": [
+   "Do not adopt yet",
+   "暫不導入"
   ]
  },
  "magnitude": {
