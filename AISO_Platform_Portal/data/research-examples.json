@@ -1806,8 +1806,8 @@
     }
    ],
    "note": [
-    "At 4K, 10 users: slowest 22 tok/s, first word 8.3 s. 5 users not tested. 20 users did not start at 18,432 context per user; a retest with a smaller context is under way.",
-    "4K、10 人：最慢 22 tok/s、首字 8.3 秒。5 人未測。20 人在每人 18,432 上下文下啟動失敗，以較小上下文補測中。"
+    "At 4K, 10 users: slowest 22 tok/s, first word 8.3 s. 5 users not tested. 20 users do not fit on one card, even with the context cut to 6,144 (4K) and 10,240 (8K) tokens.",
+    "4K、10 人：最慢 22 tok/s、首字 8.3 秒。5 人未測。同時 20 人：一張卡放不下。每人上下文縮到 6144（4K）、10240（8K）後仍啟動失敗。"
    ],
    "common": [
     "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14; warmed-up retest 12/15.",
