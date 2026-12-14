@@ -615,5 +615,13 @@
    "vllm": 93,
    "sglang": 92
   }
+ },
+ "score_note": {
+  "inkling": {
+   "vllm": [
+    "Re-run pending: settings",
+    "待重測（設定問題）"
+   ]
+  }
  }
 }
