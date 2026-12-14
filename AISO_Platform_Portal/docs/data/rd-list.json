@@ -1040,6 +1040,111 @@
    "start": "2026-11-13",
    "end": "2026-11-26",
    "zh": "QA 自動化"
+  },
+  {
+   "category": "模型驗測",
+   "category_en": "Model validation",
+   "task": "Muse Glimmer 30B",
+   "zh": "小型多模態模型能力測試",
+   "desc": "meta-models/Muse-Glimmer-30B（Hugging Face，Apache 2.0，看圖＋文字）；有 GGUF 版（含 unsloth）。列入能力測試",
+   "priority": null,
+   "owner": null,
+   "status": "todo",
+   "added": "2026-12-14",
+   "done": null,
+   "parts": null,
+   "stages": null,
+   "now": {
+    "kind": "idle",
+    "zh": "待辦：只列入清單，未下載、未起跑",
+    "en": "To do: listed only, nothing downloaded or run",
+    "as_of": "2026-12-14"
+   },
+   "href": null
+  },
+  {
+   "category": "模型驗測",
+   "category_en": "Model validation",
+   "task": "Muse-Spark 816B",
+   "zh": "超大型多模態模型能力測試",
+   "desc": "meta-models/Muse-Spark-Open-816B-A42B（Hugging Face，看圖＋文字，MoE 816B／每次用 42B；授權為自有條款，待確認）。列入能力測試；需多卡或多機，機器需求待確認",
+   "priority": null,
+   "owner": null,
+   "status": "todo",
+   "added": "2026-12-14",
+   "done": null,
+   "parts": null,
+   "stages": null,
+   "now": {
+    "kind": "idle",
+    "zh": "待辦：只列入清單，未下載、未起跑",
+    "en": "To do: listed only, nothing downloaded or run",
+    "as_of": "2026-12-14"
+   },
+   "href": null
+  },
+  {
+   "category": "記憶體與 MoE 優化",
+   "category_en": "Memory & MoE optimisation",
+   "task": "MFlashKV",
+   "zh": "KV 快取放到 NVMe SSD",
+   "desc": "MiniMax-AI/MFlashKV（GitHub，MIT）：把 KV 快取放到 NVMe SSD 的讀寫引擎，用來跑超長上下文。列入驗測",
+   "priority": null,
+   "owner": null,
+   "status": "todo",
+   "added": "2026-12-14",
+   "done": null,
+   "parts": null,
+   "stages": null,
+   "now": {
+    "kind": "idle",
+    "zh": "待辦：只列入清單，未下載、未起跑",
+    "en": "To do: listed only, nothing downloaded or run",
+    "as_of": "2026-12-14"
+   },
+   "href": null
+  },
+  {
+   "category": "推論引擎與加速",
+   "category_en": "Inference engines & acceleration",
+   "task": "Magnitude",
+   "zh": "GPU＋記憶體＋SSD 分層推論引擎",
+   "desc": "magnitudedev/magnitude（GitHub，Apache 2.0）：把模型分散到 GPU、記憶體與 SSD，在一般電腦上跑；支援 NVIDIA、AMD、Intel、Apple。「給 AI Agent 工作流」的定位待確認。列入驗測",
+   "priority": null,
+   "owner": null,
+   "status": "todo",
+   "added": "2026-12-14",
+   "done": null,
+   "parts": null,
+   "stages": null,
+   "now": {
+    "kind": "idle",
+    "zh": "待辦：只列入清單，未下載、未起跑",
+    "en": "To do: listed only, nothing downloaded or run",
+    "as_of": "2026-12-14"
+   },
+   "href": null
+  },
+  {
+   "category": "部署與服務管理",
+   "category_en": "Deployment & serving",
+   "task": "LocModel",
+   "zh": "本地 AI 啟動器",
+   "desc": "本地 AI 模型啟動器（桌面程式）；官方來源與授權待確認（網路上只找到第三方修補與下載工具）。列入驗測",
+   "priority": null,
+   "owner": null,
+   "status": "todo",
+   "added": "2026-12-14",
+   "done": null,
+   "parts": null,
+   "stages": null,
+   "now": {
+    "kind": "idle",
+    "zh": "待辦：只列入清單，未下載、未起跑",
+    "en": "To do: listed only, nothing downloaded or run",
+    "as_of": "2026-12-14"
+   },
+   "href": null
   }
  ],
  "results": [],
