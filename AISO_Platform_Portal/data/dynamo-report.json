@@ -350,7 +350,7 @@
   "12/05 兩張 PRO6000；vLLM、Gemma 4 26B BF16、48 個請求、3 輪",
   "不可和 llama.cpp Q4_K_M 基準比"
  ],
- "concl": {"res": [["Use when", "採用條件", "vLLM and many users resend the same long text: first word −32%", "vLLM 且多人重送同一長前文：首字 −32%"], ["Today", "現行方案", "llama.cpp Q4: not needed", "llama.cpp Q4：不需要"], ["Cost", "代價", "2 cards (+100% hardware) for up to +22% output", "2 張卡（硬體 +100%）換總輸出最多 +22%"]], "chk": [["Precision", "精度", "BF16 only; not comparable with llama.cpp Q4", "僅 BF16，不能和 llama.cpp Q4 比"], ["Cache report", "快取回報", "off by default; turn it on", "預設關閉，需開啟"], ["SGLang", "SGLang", "599 ms at 16 requests, slower than vLLM 436 ms", "16 個請求首字 599 ms，慢於 vLLM 436 ms"], ["Tuning", "調校中", "16K / 32K text, 1–64 users", "16K／32K 長前文、1～64 人"], ["Not tested", "未測", "more than 1 machine; Inkling 2 Mini (vLLM 0.29.0)", "多台機器、Inkling 2 Mini（vLLM 0.29.0 不支援）"]]},
+ "concl": {"res": [["Use when", "採用條件", "vLLM and many users resend the same long text: first word −32%", "vLLM 且多人重送同一長前文：首字 −32%"], ["Today", "現行方案", "llama.cpp Q4: not needed", "llama.cpp Q4：不需要"], ["Cost", "代價", "2 cards (+100% hardware) for up to +22% output", "2 張卡（硬體 +100%）換總輸出最多 +22%"]], "chk": [["Precision", "精度", "BF16 only; not comparable with llama.cpp Q4", "僅 BF16，不能和 llama.cpp Q4 比"], ["Cache report", "快取回報", "off by default; turn it on", "預設關閉，需開啟"], ["SGLang", "SGLang", "599 ms at 16 requests, slower than vLLM 436 ms", "16 個請求首字 599 ms，慢於 vLLM 436 ms"], ["Tuning", "調校中", "routing weights, 16K / 32K text, 1–64 users", "路由權重、16K／32K 長前文、1～64 人"], ["Not tested", "未測", "more than 1 machine; Inkling 2 Mini (vLLM 0.29.0)", "多台機器、Inkling 2 Mini（vLLM 0.29.0 不支援）"]]},
   "verdict": {
   "a": [
    "Two cards: send to the card that already read the text, vs take turns",
