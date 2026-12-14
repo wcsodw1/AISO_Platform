@@ -405,15 +405,15 @@
    "Gemma 4 26B、單張 RTX PRO 6000。生成時間＝1,000 ÷ 輸出速度（換算值，未含首字等待）。"
   ],
   "title": [
-   "Same GPU, faster output",
-   "單一 GPU 之輸出速度提升"
+   "Speed-up set: one user faster, but one card serves no more people (±0)",
+   "加速組合：單一請求加速，惟一張卡沒有多服務任何人（±0 人）"
   ],
   "points": [
    [
     "Use when",
     "採用",
-    "Adopt, with the best setting per model",
-    "建議採用，並依模型分別設定",
+    "Conditional: small deployments of 1–10 users, best setting per model",
+    "有條件採用：限 1～10 人小型場景，依模型分別設定",
     [
      [
       "Each model keeps its own best setting; no shared one",
@@ -527,6 +527,86 @@
      "github.com/speculative.md",
      "https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md"
     ]
+   ]
+  },
+  "serve": {
+   "bar": [
+    "Counts if: slowest user ≥20 tok/s, first word p95 ≤3 s, no failures, all sent at once (worst case). Brackets: speed only (≥20 tok/s per user).",
+    "門檻：每人最慢 ≥20 tok/s、首字 p95 ≤3 秒、0 失敗，同時送出（最壞情況）。括號＝只看每人 20 tok/s 的人數。"
+   ],
+   "rows": [
+    {
+     "m": [
+      "Speed-up off",
+      "未加速"
+     ],
+     "v": [
+      [
+       "<5",
+       "10"
+      ],
+      [
+       "<5",
+       "10"
+      ],
+      [
+       "<5",
+       "5"
+      ]
+     ]
+    },
+    {
+     "m": [
+      "Q4_K_M + MTP",
+      "Q4_K_M + MTP"
+     ],
+     "v": [
+      [
+       "<5",
+       "10"
+      ],
+      [
+       "<5",
+       "10"
+      ],
+      [
+       "<5",
+       "5"
+      ]
+     ]
+    },
+    {
+     "m": [
+      "QAT + MTP",
+      "QAT + MTP"
+     ],
+     "v": [
+      [
+       "<5",
+       "10"
+      ],
+      [
+       "<5",
+       "10"
+      ],
+      [
+       "<5",
+       "5"
+      ]
+     ]
+    }
+   ],
+   "note": [
+    "Total output vs off: Q4_K_M + MTP −11% to +20%, QAT + MTP −9% to +21%. Gains at 5–10 users on 4K / 8K (+6% to +21%); from 20 users −11% to +3%; at 16K negative except QAT at 5 users (+10%). QAT is a different model file (QAT Q4_0; quality 91→90).",
+    "總輸出對未加速：Q4_K_M＋MTP −11%～+20%、QAT＋MTP −9%～+21%。5～10 人、4K／8K 有增益（+6%～+21%）；20 人以上為 −11%～+3%；16K 除 QAT 5 人（+10%）外皆為負。QAT 為不同模型檔（QAT Q4_0，品質 91→90）。"
+   ],
+   "common": [
+    "No arm passes both bars in any cell; first word p95 is already 3.6 s at 5 users (4K). Draft acceptance about 53% / 61%: the draft model was working. Gemma 4 26B, llama.cpp, one PRO6000 card, 5 / 10 / 20 / 30 users, 1 run, 12/15.",
+    "三組在所有格子皆未同時達到兩項門檻；4K、5 人的首字 p95 即為 3.6 秒。草稿接受率約 53%／61%，確認草稿模型有作用。Gemma 4 26B、llama.cpp、PRO6000 單卡、5／10／20／30 人、1 次、12/15。"
+   ],
+   "guess": [
+    "Likely reason (not verified): with many users the GPU is already fully busy, so the extra draft work has no spare compute. Recommendation: conditional, small deployments of 1–10 users only; serving more people needs another method (for example splitting across two cards).",
+    "推測（未驗證）：人數多時 GPU 已滿載，草稿模型的額外運算沒有閒置算力可用，故增益消失。建議：有條件採用，限 1～10 人小型場景；要多服務人數須搭配其他方法（例如兩卡分流）。"
    ]
   }
  },
