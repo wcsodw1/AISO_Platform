@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-26",
+ "updated": "2026-12-14",
  "note_en": "Status of every LiteLLM test. Pass criteria are proposed and fixed before each run. To record a run: change the status and add a line to its history.",
  "note_zh": "每項 LiteLLM 測試的狀態。通過標準先訂再測；每次測試後更新狀態並在 history 加一行。",
  "statuses": {
@@ -148,7 +148,7 @@
      "zh": "多出的延遲",
      "crit_en": "The extra delay is small next to a real answer",
      "crit_zh": "多出的延遲遠小於一次回答的時間",
-     "status": "sim",
+     "status": "done",
      "needs_en": "Mac only, instant fake backend, 3 repeats. At 8 requests at once the gateway queues (p50 41 ms) because one worker saturates; the PRO6000 gateway is started without --num_workers. Real model replies take seconds, so 5 ms is small; it matters for many short requests.",
      "needs_zh": "僅在 Mac 用「立即回應」的假後端，重複 3 次。同時 8 個請求時閘道會排隊（p50 41 ms），因為單一 worker 飽和；PRO6000 閘道啟動時沒設 --num_workers。真實模型回應要數秒，5 ms 相對很小；請求很短又很多時才看得出來。",
      "history": [
@@ -169,16 +169,22 @@
        "status": "sim",
        "en": "Relabelled: these numbers come from fake backends on a Mac, not from GPUs. They test the gateway logic only. Real-machine retest is in 1a.",
        "zh": "改標：這些數字來自 Mac 上的假後端，不是 GPU，只驗證閘道邏輯。真機重測在 1a。"
+      },
+      {
+       "at": "2026-12-14",
+       "status": "done",
+       "en": "Real machine: PRO6000 GPU 2, vLLM 0.29.0 Gemma 4 26B, LiteLLM 1.110.0 (one worker), output 128, median of 3, 480/480 OK. Direct -> through LiteLLM: 1K 1 user first token 70 -> 89 ms (+20), whole answer 1.02 -> 1.06 s; 8K 1 user 385 -> 408 ms (+24), 1.42 -> 1.45 s; 1K 8 users first token median 281 -> 227, p95 314 -> 390 ms, whole answer +8%, output 499 -> 455 tok/s (-9%); 8K 8 users median 1312 -> 1565, p95 1701 -> 2480 ms, whole answer +1%, 228 -> 225 tok/s.",
+       "zh": "真機：PRO6000 GPU 2，vLLM 0.29.0 Gemma 4 26B，LiteLLM 1.110.0（單一 worker），輸出 128，3 次中位，480/480 成功。直連 → 經 LiteLLM：1K、1 人首字 70→89 ms（+20），整筆 1.02→1.06 秒；8K、1 人 385→408 ms（+24），1.42→1.45 秒；1K、8 人首字中位 281→227、95% 314→390 ms，整筆 +8%，總輸出 499→455 tok/s（−9%）；8K、8 人中位 1312→1565、95% 1701→2480 ms，整筆 +1%，228→225 tok/s。"
       }
      ],
-     "result_en": "Adds about 5 ms per request (p50 +5.3, p95 +6.9), 5.7 ms to the first token and 0.5 ms per streamed chunk. One worker tops out near 190 requests/s.",
-     "result_zh": "每個請求約多 5 ms（p50 +5.3、p95 +6.9）；首字多 5.7 ms，串流每段多 0.5 ms。單一 worker 上限約每秒 190 個請求。",
+     "result_en": "Real machine: one user +20 to +24 ms to the first token (+2–4% on the whole answer). 8 at once: whole answer +1 to +8%, output -9% at 1K; one gateway worker is the limit.",
+     "result_zh": "真機：1 人時首字 +20～24 毫秒（整筆 +2～4%）；8 人同時整筆 +1～8%，1K 時總輸出 −9%；瓶頸在閘道只開 1 個 worker。",
      "why_en": "Does the middle layer slow answers down?",
      "why_zh": "中間這層會讓回答變慢嗎？",
-     "res_en": "About 5 ms, hardly noticeable",
-     "res_zh": "約 5 毫秒，幾乎無感",
-     "note_en": "Fake setup: about 5 ms. We tried it on the real machines too, but the link to them jitters by tens of ms, so the number was unusable and is not shown.",
-     "note_zh": "模擬環境約 5 毫秒。真機也試過，但連到機器的網路本身會抖動數十毫秒，數字不能用，所以不放。"
+     "res_en": "+20 ms for one user; up to +8% when 8 at once",
+     "res_zh": "1 人 +20 毫秒；8 人同時最多 +8%",
+     "note_en": "Measured on the machine itself (no network jitter). Fake setup earlier showed about 5 ms; the real gateway adds more under load because it runs one worker.",
+     "note_zh": "在機器本機量（沒有網路抖動）。先前模擬約 5 毫秒；真機多人時多出較多，因為閘道只開 1 個 worker。"
     },
     {
      "id": "1d",
