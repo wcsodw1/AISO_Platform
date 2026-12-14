@@ -980,14 +980,14 @@
    [
     "Limitations",
     "研究限制",
-    "Maya stopped early in 8 of 54 requests; quality not tested. Real-document and 100-question results in the full data are from the earlier Q4_K_XL file.",
-    "Maya 於 54 個請求中有 8 個提前停止；未評估品質。完整數據中之真實文件與 100 題結果（93 對 88）為前次 Q4_K_XL 檔。"
+    "Maya ran without ignore_eos: 1,008 output tokens on average against 1,024 for llama.cpp (minimum 800); 8 of 54 requests ended early. Quality not tested. Real-document and 100-question results in the full data are from the earlier Q4_K_XL file.",
+    "Maya 未啟用 ignore_eos，平均輸出 1,008 tokens，llama.cpp 為 1,024（最少 800）；54 個請求中 8 個提早結束。未評估品質。完整數據中之真實文件與 100 題結果（93 對 88）為前次 Q4_K_XL 檔。"
    ],
    [
     "Future work",
     "後續工作",
-    "100-question quality and real-document speed on Q4_K_M.",
-    "以 Q4_K_M 執行 100 題品質評估與真實文件速度測試。"
+    "The quality test is on the R&D backlog and deferred.",
+    "回答品質補測列入研發待辦，暫緩執行。"
    ]
   ],
   "out": {
