@@ -1,0 +1,44 @@
+/* Dynamo recorded tests (12/05-12/06) as charts and tables, same chart style as the benchmark pages (bench-viz.js). Renders into #dyCharts. Data only from the three recorded files; nothing estimated. */
+(() => {
+  const F = { r: "data/AISO_PRO6000_dynamo_routing.json", h: "data/AISO_PRO6000_dynamo_heavy.json", o: "data/AISO_PRO6000_dynamo_onecard.json" };
+  const bi = (en, zh) => `${en}<small class="zhs">${zh}</small>`;
+  const M = {
+    ttft_ms: { short: "Wait for first word", zh: "開始回答前等待（平均）", unit: "ms", higher: false, d: 0 },
+    tok_s: { short: "Total output", zh: "總輸出", unit: "tok/s", higher: true, d: 0 },
+    reuse: { short: "Text reused from memory", zh: "從快取重用的比例", unit: "%", higher: true, d: 0 }
+  };
+  const C = { "round-robin": "#5b9bd5", kv: "#6fdc9a", single: "#d4a657", sglang: "#c08bd8" };
+  const NAME = { "round-robin": ["2 cards, take turns", "兩張卡輪流"], kv: ["2 cards, send to the card that has it", "兩張卡看快取"], single: ["vLLM, 1 card", "vLLM 一張卡"], sglang: ["SGLang, 1 card", "SGLang 一張卡"] };
+  const series = keys => keys.map(k => ({ key: k, label: NAME[k][0], sum: NAME[k][0], color: C[k] }));
+  // average the 3 repeats per (mode, concurrency)
+  const avg = list => {
+    const g = {};
+    list.forEach(r => { const k = r.mode + "|" + r.concurrency; (g[k] = g[k] || []).push(r); });
+    return Object.keys(g).map(k => {
+      const rs = g[k], n = rs.length, m = f => rs.reduce((a, r) => a + f(r), 0) / n;
+      return { path: rs[0].mode, conc: rs[0].concurrency, reps: n, req: rs[0].n, ttft_ms: m(r => r.ttft_mean_s * 1000), tok_s: m(r => r.agg_out_tok_s || 0), reuse: m(r => 100 * r.cached_tokens / r.prompt_tokens) };
+    });
+  };
+  const table = (head, rows) => `<div class="table-wrap"><table class="v2-table v2-sc"><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const sec = (en, zh, how, howZh, body) => `<h3 style="margin-top:28px">${bi(en, zh)}</h3><p class="kv-fine">${bi(how, howZh)}</p>${body}`;
+  const r0 = v => Math.round(v).toLocaleString();
+  function html(R, H, O, width) {
+    const chart = (rows, concs, keys, metrics) => window.BV.blocks(metrics.map(k => ({ k, def: M[k], width, context: "requests at once 同時請求數", rowHead: "At once",
+      groups: concs.map(c => ({ label: String(c), sub: "", c })), series: series(keys),
+      get: (key, g) => rows.find(x => x.path === key && x.conc === g.c) || null, baseline: null, message: "", noWarn: true, noSummary: true })));
+    const tab = (rows, keys, withTok) => table([bi("At once", "同時"), bi("Setup", "做法"), bi("First word ms", "首字 ms"), ...(withTok ? [bi("Total tok/s", "總輸出")] : []), bi("Reused %", "重用比例")],
+      rows.slice().sort((a, b) => a.conc - b.conc || keys.indexOf(a.path) - keys.indexOf(b.path)).map(r => [r.conc, bi(NAME[r.path][0], NAME[r.path][1]), r0(r.ttft_ms), ...(withTok ? [r0(r.tok_s)] : []), r0(r.reuse) + "%"]));
+    const kR = ["round-robin", "kv"], kH = ["single", "round-robin", "kv", "sglang"];
+    return `<div class="ll-charts"><h2>${bi("Charts and data", "測試數據與圖表")}</h2><p class="kv-fine">${bi("Recorded tests on RTX PRO 6000 (GPU 2, 3), Gemma 4 26B BF16 on vLLM 0.29.0 with ai-dynamo 1.7.1; each point is the mean of 3 runs. Not comparable with the llama.cpp Q4 baseline.", "PRO6000 GPU 2、3 實測紀錄，Gemma 4 26B BF16（vLLM 0.29.0＋ai-dynamo 1.7.1），每點為 3 次平均；不能和 llama.cpp Q4 基準直接比。")}</p>
+      ${sec("Routing on two cards", "兩張卡的分派方式", "12/05 · 48 requests, 8 groups sharing about 3,000 words of opening text, 64 words out.", "48 個請求、8 組共用約 3,000 詞前文、輸出 64。", chart(R, [1, 4], kR, ["ttft_ms", "reuse"]) + tab(R, kR, false))}
+      ${sec("Heavier load: one card, two cards, SGLang", "加壓：一張卡、兩張卡、SGLang", "12/06 · same kind of load, 48 requests per wave.", "同類負載，每波 48 個請求。", chart(H, [4, 8, 16], kH, ["ttft_ms", "tok_s"]) + tab(H, kH, true))}
+      ${sec("One card, more people", "一張卡再加人", "12/06 · vLLM one card, 96 requests per wave (not the same wave size as above).", "vLLM 一張卡，每波 96 個請求（和上面的波數不同，不可直接比）。", chart(O, [16, 32, 64], ["single"], ["ttft_ms", "tok_s"]) + tab(O, ["single"], true))}
+    </div>`;
+  }
+  const get = u => fetch(u, { cache: "no-store" }).then(r => (r.ok ? r.json() : null));
+  Promise.all([get(F.r), get(F.h), get(F.o)]).then(([r, h, o]) => {
+    const box = document.getElementById("dyCharts");
+    if (!box || !r || !h || !o || !window.BV) return;
+    box.innerHTML = html(avg(r.runs), avg(h.runs), avg(o.waves), Math.max(320, (box.closest("main") || document.body).clientWidth - 80));
+  }).catch(() => {});
+})();
