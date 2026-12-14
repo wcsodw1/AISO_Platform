@@ -3189,36 +3189,8 @@ textarea{
 @media(max-width:1100px){.poc-roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.poc-case-head,.poc-case-goal{flex-direction:column;gap:12px}.poc-roadmap{grid-template-columns:1fr}.poc-phase-zh{min-height:0}.poc-real-case{padding:20px 16px}.poc-case-goal{align-items:flex-start;padding:16px}}
 
 /* Local AI interface carousel: illustrative, no live service connection. */
-.interface-showcase{overflow:hidden;border:1px solid #c8b87555;border-radius:24px;background:linear-gradient(145deg,#101723,#080c13);box-shadow:0 30px 80px #0006;color:#f3efe5;text-align:left;min-width:0}
-.interface-showcase-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-bottom:1px solid #ffffff14}.interface-showcase-head>span{font-size:10px;letter-spacing:.18em;color:#c8b875;font-weight:700}.interface-showcase button{cursor:pointer;font:inherit;color:#c6c7cc;border:1px solid #ffffff25;border-radius:7px;background:#ffffff05;padding:7px 10px;font-size:11px}.interface-showcase button:hover{border-color:#c8b875aa;color:#fff}.interface-showcase button:focus-visible,.interface-showcase a:focus-visible{outline:2px solid #c8b875;outline-offset:3px}.interface-viewport{overflow:hidden;touch-action:pan-y}.interface-track{display:flex;transition:transform .7s cubic-bezier(.22,.68,0,1);align-items:stretch}.interface-slide{flex:0 0 100%;width:100%;min-width:0;box-sizing:border-box;padding:24px 22px 18px;display:flex;flex-direction:column}.interface-copy small{font-size:9px;letter-spacing:.18em;color:#a2a8b1}.interface-copy h2{font-size:clamp(22px,2.2vw,34px);line-height:1.2;color:#f3efe5;margin:9px 0;letter-spacing:-.03em}.interface-tagline{font-size:13px;color:#d6c8a6;margin:0 0 20px;line-height:1.6}.interface-mock{border:1px solid #ffffff25;border-radius:10px;overflow:hidden;box-shadow:0 14px 35px #0005;background:#121720}.interface-windowbar{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;gap:8px;border-bottom:1px solid #ffffff12;font-size:10px}.interface-windowbar>span{display:flex;gap:4px}.interface-windowbar i{width:5px;height:5px;border-radius:50%;background:#8d8468}.interface-windowbar b{font-weight:500;color:#dcddd9}.interface-windowbar em{font-style:normal;color:#9eabb8;font-size:9px}.interface-app{display:grid;grid-template-columns:105px minmax(0,1fr);min-height:235px}.interface-app aside{background:#0c1119;padding:16px 10px;display:flex;flex-direction:column;gap:17px;color:#798593;font-size:9px}.interface-app aside strong{font-size:10px;color:#d8d7ce;font-weight:500}.interface-app aside small{margin-top:auto;font-size:8px;letter-spacing:.12em;color:#b1a581}.interface-chat{padding:12px;min-width:0;display:flex;flex-direction:column;gap:14px}.interface-chat>header{font-size:10px;color:#c6cdd5;border-bottom:1px solid #ffffff10;padding-bottom:8px}.interface-user{align-self:flex-end;font-size:10px;line-height:1.7;padding:8px 10px;border-radius:9px 9px 2px 9px;background:#2a333f;color:#dce0e5;max-width:90%}.interface-answer{font-size:10px;line-height:1.8;color:#aeb9c6}.interface-answer b{font-size:10px;font-weight:600;color:#dfd5ba}.interface-answer p{margin:6px 0;font-size:10px;line-height:1.8;color:#aeb9c6}.interface-skeleton{display:grid;gap:5px}.interface-skeleton i{height:3px;background:#ffffff09;border-radius:4px;width:90%}.interface-skeleton i+ i{width:65%}.interface-composer{margin-top:auto;border:1px solid #ffffff20;border-radius:7px;padding:8px 10px;display:flex;justify-content:space-between;color:#7d8a99;font-size:9px}.interface-composer span{color:#d5c18d}.interface-description{font-size:12px!important;line-height:1.8!important;color:#aeb9c7!important;margin:18px 0!important}.interface-slide>footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;font-size:9px;line-height:1.7;color:#c5b47c}.interface-slide>footer span{max-width:75%;overflow-wrap:anywhere}.interface-slide>footer a{color:#b8c1ca;white-space:nowrap}.interface-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #ffffff14;padding:15px 18px 8px}.interface-selectors{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}.interface-selectors button{font-size:10px;padding:7px 8px}.interface-selectors button[aria-pressed=true]{background:#c8b8751c;border-color:#c8b87588;color:#e5d6a8}.interface-position{font-size:9px!important;letter-spacing:.12em;color:#8e99a7!important;text-align:center;margin:4px 0 14px!important}
-@media(max-width:600px){.interface-showcase-head{padding:14px}.interface-slide{padding:20px 14px 14px}.interface-app{grid-template-columns:72px minmax(0,1fr)}.interface-app aside{padding:12px 7px;font-size:8px;gap:16px}.interface-controls{padding:12px 8px 6px;gap:5px}.interface-selectors button{font-size:9px;padding:6px}.interface-chat{padding:10px;gap:10px}.interface-slide>footer{align-items:flex-start}.interface-copy h2{font-size:25px}.interface-showcase-head>span{font-size:9px}}
-@media(prefers-reduced-motion:reduce){.interface-track{transition:none}}
 
-/* Quiet, chat-first llama.cpp illustration. */
-.llama-clean{background:#17191d;border-color:#ffffff1c;box-shadow:0 12px 30px #0003}
-.llama-clean .interface-windowbar{background:#14161a;border-bottom-color:#ffffff0b}.llama-clean .interface-windowbar>span{visibility:hidden}.llama-clean .interface-windowbar em{color:#81858c}
-.llama-toolbar{display:flex;align-items:center;gap:14px;padding:15px 18px;color:#b6b9c0;font-size:13px;border-bottom:1px solid #ffffff08}.llama-model{flex:1;color:#e3e4e8;font-weight:500;font-size:12px}.llama-model small{margin-left:8px;color:#92969e}.llama-new{font-size:18px;font-weight:300}.llama-menu{font-size:12px;color:#989ca5}
-.llama-conversation{padding:28px 22px 32px;display:flex;flex-direction:column;gap:27px;min-height:190px}.llama-message-user{align-self:flex-end;max-width:88%;padding:10px 14px;background:#292c32;border-radius:16px;color:#e6e7eb;font-size:11px;line-height:1.8}.llama-message-assistant{display:flex;align-items:flex-start;gap:12px;color:#d3d5db}.llama-message-assistant p{margin:0!important;font-size:11px!important;line-height:1.9!important;color:#d3d5db!important;max-width:92%}.llama-avatar{color:#a5abb4;font-size:14px;line-height:1.8}.llama-input{margin:0 18px;padding:12px 14px 9px;border:1px solid #ffffff1a;border-radius:13px;background:#202227;color:#888d97;font-size:11px}.llama-input>div{display:flex;align-items:center;justify-content:space-between;margin-top:15px;font-size:18px}.llama-send{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#c8cbd2;color:#202227;font-size:15px}.llama-input-hint{text-align:center;font-size:8px;letter-spacing:.02em;color:#777d87;padding:9px 8px 12px}
-@media(max-width:600px){.llama-toolbar{padding:13px}.llama-conversation{padding:22px 14px;gap:22px;min-height:180px}.llama-input{margin:0 12px}.llama-message-assistant{gap:8px}}
 
-/* Brighter interface previews with distinct conversation surfaces. */
-.interface-showcase{background:linear-gradient(145deg,#202b39,#16202d)}
-.interface-mock{background:#252e3b;border-color:#ffffff30}
-.interface-windowbar{background:#202936}
-.interface-app aside{background:#1b2532;color:#a9b5c3}
-.interface-user{background:#3b5068;color:#f1f5fa;border:1px solid #8bacce38}
-.interface-answer{padding:12px;border-radius:10px;background:#303a47;border:1px solid #ffffff12}
-.interface-answer p{color:#d2dae4}
-.interface-composer{background:#202a37;color:#a8b5c5}
-.llama-clean{background:#252c36;border-color:#ffffff2b}
-.llama-clean .interface-windowbar{background:#202731}
-.llama-toolbar{border-bottom-color:#ffffff12}
-.llama-message-user{background:#3b526c;border:1px solid #91b6dc33;color:#f1f6fc}
-.llama-message-assistant{padding:13px 14px;border-radius:14px;background:#343e4b;border:1px solid #ffffff12}
-.llama-message-assistant p{color:#e0e6ee!important}
-.llama-avatar{color:#c5d4e7}
-.llama-input{background:#202833;border-color:#ffffff30;color:#a9b4c2}
-.llama-input-hint{color:#a0aab7}
 
 /* Applications deck: let the card row shrink so all three cards fit on laptop widths */
 .app-cards{min-width:0}
@@ -3383,19 +3355,6 @@ textarea{
 
 /* Home hero + interface previews: same dark card as the rest of the site (the .mw card of "Choose a vendor"), no grey glass */
 .brand-hero{background:radial-gradient(900px 420px at 18% 30%,rgba(200,184,117,.12),transparent 60%),rgba(5,8,14,.6)!important}
-.interface-showcase{background:rgba(5,8,14,.6);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:rgba(244,239,228,.12);box-shadow:0 24px 60px rgba(0,0,0,.28)}
-.interface-showcase-head{border-bottom-color:rgba(244,239,228,.12)}
-.interface-mock{background:rgba(255,255,255,.03);border-color:rgba(244,239,228,.12)}
-.interface-windowbar{background:rgba(255,255,255,.04)}
-.interface-app aside{background:rgba(255,255,255,.02);color:#c3ccd8}
-.interface-user{background:rgba(200,184,117,.12);border-color:rgba(200,184,117,.35)}
-.interface-answer{background:rgba(255,255,255,.03);border-color:rgba(244,239,228,.12)}
-.interface-composer{background:rgba(255,255,255,.03)}
-.llama-clean{background:rgba(255,255,255,.03);border-color:rgba(244,239,228,.12)}
-.llama-clean .interface-windowbar{background:rgba(255,255,255,.04)}
-.llama-message-user{background:rgba(200,184,117,.12)}
-.interface-showcase .llama-message-assistant{background:rgba(255,255,255,.03);border-color:rgba(244,239,228,.12)}
-.interface-showcase .llama-input{background:rgba(255,255,255,.03);border-color:rgba(244,239,228,.12)}
 
 /* home: "Build your own system" is the main entry of the products section: solid, large, right under the heading */
 .button.bs-entry{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 14px;width:auto;height:auto;margin-top:26px;padding:16px 34px;border-radius:999px;background:#d9cb8f;color:#05050a;text-decoration:none;border:0;box-shadow:0 10px 34px rgba(217,203,143,.25)}
@@ -3404,32 +3363,4 @@ textarea{
 .button.bs-entry i{font-style:normal;font-size:26px;line-height:1}
 .button.bs-entry:hover{filter:brightness(1.08);transform:translateY(-1px)}
 
-/* Home interface previews: one live chat turn per slide (showcase-chat.js) */
-.llama-message-user,.llama-message-assistant,.interface-user,.interface-answer{transition:opacity .35s ease,transform .35s ease}
-.sc-hide{opacity:0;transform:translateY(6px)}
-.sc-typing{color:var(--fashion-ivory,#f3efe5)!important}
-.sc-typing:after,.sc-caret{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-2px;background:#c8b875;animation:scBlink 1s steps(1) infinite}
-.sc-send-on{background:#c8b875!important;color:#0a0a0a!important;transform:scale(1.15);transition:transform .15s ease,background-color .15s ease}
-.sc-dots{display:inline-flex;gap:5px;align-items:center;height:1.2em}.sc-dots i{width:6px;height:6px;border-radius:50%;background:#c8b875;opacity:.25;animation:scDot 1s ease-in-out infinite}.sc-dots i:nth-child(2){animation-delay:.15s}.sc-dots i:nth-child(3){animation-delay:.3s}
-@keyframes scBlink{50%{opacity:0}}
-@keyframes scDot{0%,100%{opacity:.25}50%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.sc-caret,.sc-typing:after,.sc-dots i{animation:none}}
 
-/* scenario label, attached file and "what the model is doing" in the home previews */
-.sc-tag{display:inline-flex;align-items:baseline;gap:6px;margin:0 10px 0 auto;padding:3px 10px;border:1px solid rgba(200,184,117,.45);border-radius:999px;color:#c8b875;font-size:12px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
-.sc-tag small{color:rgba(243,239,229,.7);font-weight:500;letter-spacing:0}
-.interface-chat>header{display:flex;align-items:center;gap:8px}
-.interface-chat>header .sc-tag{margin:0 0 0 auto}
-.sc-file{display:block;width:max-content;max-width:100%;margin:0 0 6px;padding:3px 9px;border:1px solid rgba(244,239,228,.2);border-radius:8px;background:rgba(255,255,255,.04);color:#e8e2d2;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.llama-input .sc-file,.interface-composer .sc-file{display:inline-block;margin:0 8px 0 0;vertical-align:middle}
-.sc-work{margin-left:10px;color:rgba(243,239,229,.75);font-size:12px}.sc-work small{margin-left:6px;color:rgba(200,184,117,.85)}
-.interface-viewport{display:flex;flex-direction:column}.interface-viewport>.interface-track{flex:1}
-.interface-slide{align-self:stretch}
-/* text the chat animation writes is set at the site minimum (16px) up front, so ui-min-type.js has nothing to lift later (no flicker, no height change) */
-.interface-showcase .llama-message-user,.interface-showcase .llama-message-assistant p,.interface-showcase .llama-input>span,.interface-showcase .interface-user,.interface-showcase .interface-answer p,.interface-showcase .sc-field,.interface-showcase .sc-file,.interface-showcase .sc-tag,.interface-showcase .sc-tag small,.interface-showcase .sc-work,.interface-showcase .sc-work small,.interface-showcase .llama-message-user .copy-zh,.interface-showcase .llama-message-assistant .copy-zh,.interface-showcase .interface-user .copy-zh,.interface-showcase .interface-answer .copy-zh{font-size:16px!important}
-.sc-tag{max-width:70%;overflow:hidden;text-overflow:ellipsis}
-.sc-tag b{margin:0 2px 0 0;padding:0 6px;border-radius:999px;background:rgba(200,184,117,.16);color:#e8d98a;font-weight:800}
-.interface-showcase .sc-tag b{font-size:16px!important}
-.llama-toolbar .llama-model{flex:0 0 auto;white-space:nowrap}.llama-toolbar .sc-tag{flex:0 1 auto;min-width:0;display:block;white-space:nowrap}
-.interface-chat>header .sc-tag{flex:0 1 auto;min-width:0;display:block;white-space:nowrap}
-.interface-chat>header{white-space:nowrap}.sc-tag small{margin-left:6px}

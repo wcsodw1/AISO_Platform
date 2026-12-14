@@ -679,42 +679,6 @@ document.querySelectorAll(".consulting-flow-six>span").forEach(step=>{
   step.addEventListener("keydown",event=>{if(event.key==="Escape"){setExpanded(false);step.blur()}});
 });
 
-const showreel=$("showreelSection");
-if(showreel){
-  const track=showreel.querySelector('.interface-track');
-  const slides=[...showreel.querySelectorAll('.interface-slide')];
-  const selectors=[...showreel.querySelectorAll('[data-interface-index]')];
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  let current=0,paused=reduced.matches,hovered=false,focused=false,visible=false;
-  const setSlide=index=>{
-    current=(index+slides.length)%slides.length;
-    track.style.transform=`translateX(-${current*100}%)`;
-    slides.forEach((slide,i)=>{slide.inert=i!==current;slide.setAttribute('aria-hidden',String(i!==current))});
-    selectors.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===current)));
-    $('interfacePosition').textContent=`0${current+1} / 03 · ${selectors[current].textContent}`;
-    if(window.ShowcaseChat)ShowcaseChat.play(slides[current]);
-  };
-  const playback=()=>{$('interfaceAuto').textContent=paused?'Play':'Pause';$('interfaceAuto').setAttribute('aria-label',paused?'Play automatic rotation':'Pause automatic rotation')};
-  const manual=index=>{paused=true;playback();setSlide(index)};
-  selectors.forEach((button,i)=>button.onclick=()=>manual(i));
-  $('interfacePrev').onclick=()=>manual(current-1);
-  $('interfaceNext').onclick=()=>manual(current+1);
-  $('interfaceAuto').onclick=()=>{paused=!paused;playback()};
-  showreel.addEventListener('mouseenter',()=>hovered=true);
-  showreel.addEventListener('mouseleave',()=>hovered=false);
-  showreel.addEventListener('focusin',()=>focused=true);
-  showreel.addEventListener('focusout',event=>focused=showreel.contains(event.relatedTarget));
-  showreel.querySelector('.interface-controls').addEventListener('keydown',event=>{
-    if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();manual(current+(event.key==='ArrowRight'?1:-1));selectors[current].focus()}
-  });
-  reduced.addEventListener('change',()=>{if(reduced.matches){paused=true;playback()}});
-  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting},{threshold:.15}).observe(showreel);
-  // rotate only after the current preview finished its chat turn, then hold it 2.5 s
-  setInterval(()=>{if(!paused&&!hovered&&!focused&&visible&&!document.hidden&&!reduced.matches&&(!window.ShowcaseChat||ShowcaseChat.ready(2500)))setSlide(current+1)},500);
-  playback();
-  if(window.ShowcaseChat)ShowcaseChat.play(slides[current]);
-}
-
 /* Consulting walk-through per project size. Data Center is the real reference case (static markup);
    the other sizes are illustrative scenarios built from AISO test records and are labelled as such. */
 const SCENARIOS=[

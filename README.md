@@ -34,7 +34,7 @@ Benchmark 的核心不是單一 GPU 跑分，而是整機服務能力的驗收�
 
 Consulting 新增匿名真實 POC 案例「半導體晶圓龍頭」，以原生 HTML 呈現 aiDAPTIVE 四階段 Roadmap：Model Selection、Validation、Advanced Smoke Test、Deployment & Support。只將模型選擇標示已完成，其他階段呈現驗證與導入規劃；保留 Gemma 4 31B／Qwen3.8-27B、Q8／Q4 與 MTP／DFlash／QAT 測試範圍。客戶名稱、英文縮寫與 Logo 不加入案例文字、DOM、圖片或公開輸出，未匿名化原始圖片不納管。
 
-首頁 Hero 的 Showreel 改為三頁介面輪播：llama.cpp Web UI、Open WebUI、SGLang + Open WebUI，以原生 HTML/CSS 製作並明確標示「介面示意」，不連線到實際模型服務。每 2 秒自動水平滑動，支援頁籤、前後按鈕與方向鍵；手動選擇會暫停自動播放，hover／focus、離開視窗或輪播不在可視範圍時不切換，並尊重 reduced-motion。llama.cpp 展示內建介面；Open WebUI 為聊天前端；SGLang 作為 OpenAI-compatible 推論後端，可串接 Open WebUI 或以 Gradio／Streamlit 自建介面。各頁附官方文件，實際功能依服務版本與模型支援驗證。
+首頁 Hero 的展示區（`LOCAL AI / USE CASES`，`showcase-chat.js`＋`showcase.css`）以同一個簡潔對話框輪播五個使用情境：圖片解讀、生成圖片、文件摘要（PDF／PowerPoint）、語音輸入、寫程式。以原生 HTML/CSS/SVG 製作並標示「UI concept」，不連線到實際模型、不含實測數字。內容中英文都寫在 `index.html`，用 `lang-switch.js` 切換。一輪播完停 2.5 秒後換下一個；手動選擇會暫停自動播放，hover／focus 或不在可視範圍時不切換，並尊重 reduced-motion。
 
 Data Center 首頁卡片使用經去背整合的 AI 機櫃與加速運算模組透明素材 `assets/products/data-center-ai-infrastructure-cutout.png`，用於呈現從單一系統提升到機櫃級基礎設施的方案層級；原始參考照片不直接發布。
 
