@@ -1,0 +1,101 @@
+{
+ "updated": "2026-12-14",
+ "headline": {
+  "en": "Testing: no result yet",
+  "zh": "測試中：尚無結果",
+  "items": [
+   [
+    "Q4_K_M, llama.cpp b12887, one PRO 6000, same conditions as Inkling 2 Mini and Gemma 4 26B.",
+    "Q4_K_M，llama.cpp b12887，單張 PRO 6000，與 Inkling 2 Mini、Gemma 4 26B 同條件對照。"
+   ],
+   [
+    "Expected to finish about 17:20; updated when complete.",
+    "預計約 17:20 完成，結果完成後更新。"
+   ]
+  ]
+ },
+ "arch": {
+  "without": {
+   "title": [
+    "Reference models",
+    "對照模型"
+   ],
+   "box": [
+    "llama.cpp",
+    "Inkling 2 Mini · Gemma 4 26B",
+    "one PRO 6000"
+   ],
+   "cap": [
+    "The models we already use.",
+    "本平台現用模型，作為對照。"
+   ]
+  },
+  "with": {
+   "title": [
+    "New model",
+    "受測模型"
+   ],
+   "box": [
+    "llama.cpp",
+    "Muse Glimmer 30B",
+    "one PRO 6000"
+   ],
+   "cap": [
+    "A new model that reads images and text.",
+    "可處理影像與文字之新模型。"
+   ]
+  }
+ },
+ "statuses": {
+  "run": [
+   "Testing",
+   "測試中"
+  ]
+ },
+ "parts": [
+  {
+   "n": 1,
+   "en": "Test",
+   "zh": "測試",
+   "status": "run",
+   "mean_en": "Q4_K_M, llama.cpp b12887, one PRO 6000, same conditions as Inkling 2 Mini and Gemma 4 26B.",
+   "mean_zh": "Q4_K_M，llama.cpp b12887，單張 PRO 6000，與 Inkling 2 Mini、Gemma 4 26B 同條件對照。",
+   "tone": "",
+   "big": "—",
+   "big_en": "testing",
+   "big_zh": "測試中",
+   "label_en": "Note",
+   "label_zh": "注意",
+   "sum_en": "No result yet.",
+   "sum_zh": "本輪尚無結果。",
+   "tables": []
+  }
+ ],
+ "links": [],
+ "notes": [
+  "資料來源：研發部 2026-12-14 測試安排；結果完成後更新"
+ ],
+ "verdict": {
+  "a": [
+   "New model check: Muse Glimmer 30B",
+   "新模型驗測：Muse Glimmer 30B"
+  ],
+  "b": [
+   "Q4_K_M, llama.cpp b12887, one PRO 6000, same conditions as Inkling 2 Mini and Gemma 4 26B.",
+   "Q4_K_M，llama.cpp b12887，單張 PRO 6000，與 Inkling 2 Mini、Gemma 4 26B 同條件對照。"
+  ],
+  "res": [
+   "No result yet.",
+   "尚無結果。"
+  ],
+  "rec": [
+   "Decide after the test.",
+   "測試完成後評估。"
+  ],
+  "next": [
+   "Expected to finish about 17:20; updated when complete.",
+   "預計約 17:20 完成，結果完成後更新。"
+  ],
+  "rows": []
+ }
+}

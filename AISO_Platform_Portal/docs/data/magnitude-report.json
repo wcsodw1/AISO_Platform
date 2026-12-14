@@ -1,0 +1,101 @@
+{
+ "updated": "2026-12-14",
+ "headline": {
+  "en": "Testing: no result yet",
+  "zh": "測試中：尚無結果",
+  "items": [
+   [
+    "Inkling 2 Mini and Gemma 4 26B, same Q4_K_M files, one PRO 6000, 1 / 2 / 5 requests, 4K / 8K / 16K input, 3 runs per case.",
+    "Inkling 2 Mini 與 Gemma 4 26B，同一 Q4_K_M 檔，單張 PRO 6000，併發數 1／2／5，輸入 4K／8K／16K，每格 3 次。"
+   ],
+   [
+    "Expected to finish about 16:30; updated when complete.",
+    "預計約 16:30 完成，結果完成後更新。"
+   ]
+  ]
+ },
+ "arch": {
+  "without": {
+   "title": [
+    "Without Magnitude",
+    "未採用 Magnitude"
+   ],
+   "box": [
+    "llama.cpp",
+    "Q4_K_M model file",
+    "same machine"
+   ],
+   "cap": [
+    "Our usual engine, the baseline to compare with.",
+    "本平台常用引擎，作為對照基準。"
+   ]
+  },
+  "with": {
+   "title": [
+    "With Magnitude",
+    "採用 Magnitude"
+   ],
+   "box": [
+    "Magnitude",
+    "same Q4_K_M file",
+    "GPU · RAM · SSD"
+   ],
+   "cap": [
+    "An engine that can spread a model over GPU, memory and SSD.",
+    "可將模型分層置於 GPU、主記憶體與 SSD 之引擎。"
+   ]
+  }
+ },
+ "statuses": {
+  "run": [
+   "Testing",
+   "測試中"
+  ]
+ },
+ "parts": [
+  {
+   "n": 1,
+   "en": "Test",
+   "zh": "測試",
+   "status": "run",
+   "mean_en": "Inkling 2 Mini and Gemma 4 26B, same Q4_K_M files, one PRO 6000, 1 / 2 / 5 requests, 4K / 8K / 16K input, 3 runs per case.",
+   "mean_zh": "Inkling 2 Mini 與 Gemma 4 26B，同一 Q4_K_M 檔，單張 PRO 6000，併發數 1／2／5，輸入 4K／8K／16K，每格 3 次。",
+   "tone": "",
+   "big": "—",
+   "big_en": "testing",
+   "big_zh": "測試中",
+   "label_en": "Note",
+   "label_zh": "注意",
+   "sum_en": "The first run stopped on a connection key setting; fixed and restarted at 14:56.",
+   "sum_zh": "首次執行因連線金鑰設定中斷，已修正並自 14:56 重新執行。",
+   "tables": []
+  }
+ ],
+ "links": [],
+ "notes": [
+  "資料來源：研發部 2026-12-14 測試安排；結果完成後更新"
+ ],
+ "verdict": {
+  "a": [
+   "Engine swap: same file, compared with llama.cpp",
+   "推論引擎替換：與 llama.cpp 同檔對照"
+  ],
+  "b": [
+   "Inkling 2 Mini and Gemma 4 26B, same Q4_K_M files, one PRO 6000, 1 / 2 / 5 requests, 4K / 8K / 16K input, 3 runs per case.",
+   "Inkling 2 Mini 與 Gemma 4 26B，同一 Q4_K_M 檔，單張 PRO 6000，併發數 1／2／5，輸入 4K／8K／16K，每格 3 次。"
+  ],
+  "res": [
+   "No result yet.",
+   "尚無結果。"
+  ],
+  "rec": [
+   "Decide after the test.",
+   "測試完成後評估。"
+  ],
+  "next": [
+   "Expected to finish about 16:30; updated when complete.",
+   "預計約 16:30 完成，結果完成後更新。"
+  ],
+  "rows": []
+ }
+}

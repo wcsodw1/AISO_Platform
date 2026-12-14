@@ -2038,5 +2038,159 @@
     "試運行通過後，測試 4K／8K／16K、併發數 1 與 5。"
    ]
   ]
+ },
+ "magnitude": {
+  "title": [
+   "Engine swap: same file, compared with llama.cpp (testing)",
+   "推論引擎替換：與 llama.cpp 同檔對照（測試中）"
+  ],
+  "chips": [],
+  "points": [
+   [
+    "Use when",
+    "採用",
+    "Decide after the test",
+    "測試完成後評估",
+    [
+     [
+      "No result yet",
+      "尚無結果"
+     ]
+    ]
+   ],
+   [
+    "Benefit",
+    "效益",
+    "Testing",
+    "測試中",
+    [
+     [
+      "Expected to finish about 16:30; updated when complete.",
+      "預計約 16:30 完成，結果完成後更新。"
+     ]
+    ]
+   ],
+   [
+    "Setting",
+    "設定",
+    "Same Q4_K_M files",
+    "相同 Q4_K_M 模型檔",
+    [
+     [
+      "Inkling 2 Mini and Gemma 4 26B, same Q4_K_M files, one PRO 6000, 1 / 2 / 5 requests, 4K / 8K / 16K input, 3 runs per case.",
+      "Inkling 2 Mini 與 Gemma 4 26B，同一 Q4_K_M 檔，單張 PRO 6000，併發數 1／2／5，輸入 4K／8K／16K，每格 3 次。"
+     ]
+    ]
+   ],
+   [
+    "Limits",
+    "限制",
+    "No result yet",
+    "尚無結果",
+    [
+     [
+      "The first run stopped on a connection key setting; fixed and restarted at 14:56.",
+      "首次執行因連線金鑰設定中斷，已修正並自 14:56 重新執行。"
+     ]
+    ]
+   ]
+  ],
+  "detail": [
+   [
+    "Method",
+    "測試方法",
+    "Inkling 2 Mini and Gemma 4 26B, same Q4_K_M files, one PRO 6000, 1 / 2 / 5 requests, 4K / 8K / 16K input, 3 runs per case.",
+    "Inkling 2 Mini 與 Gemma 4 26B，同一 Q4_K_M 檔，單張 PRO 6000，併發數 1／2／5，輸入 4K／8K／16K，每格 3 次。"
+   ],
+   [
+    "Limitations",
+    "研究限制",
+    "The first run stopped on a connection key setting; fixed and restarted at 14:56.",
+    "首次執行因連線金鑰設定中斷，已修正並自 14:56 重新執行。"
+   ],
+   [
+    "Future work",
+    "後續工作",
+    "Expected to finish about 16:30; updated when complete.",
+    "預計約 16:30 完成，結果完成後更新。"
+   ]
+  ]
+ },
+ "glimmer": {
+  "title": [
+   "New model check: Muse Glimmer 30B (testing)",
+   "新模型驗測：Muse Glimmer 30B（測試中）"
+  ],
+  "chips": [],
+  "points": [
+   [
+    "Use when",
+    "採用",
+    "Decide after the test",
+    "測試完成後評估",
+    [
+     [
+      "No result yet",
+      "尚無結果"
+     ]
+    ]
+   ],
+   [
+    "Benefit",
+    "效益",
+    "Testing",
+    "測試中",
+    [
+     [
+      "Expected to finish about 17:20; updated when complete.",
+      "預計約 17:20 完成，結果完成後更新。"
+     ]
+    ]
+   ],
+   [
+    "Setting",
+    "設定",
+    "Q4_K_M, llama.cpp",
+    "Q4_K_M、llama.cpp",
+    [
+     [
+      "Q4_K_M, llama.cpp b12887, one PRO 6000, same conditions as Inkling 2 Mini and Gemma 4 26B.",
+      "Q4_K_M，llama.cpp b12887，單張 PRO 6000，與 Inkling 2 Mini、Gemma 4 26B 同條件對照。"
+     ]
+    ]
+   ],
+   [
+    "Limits",
+    "限制",
+    "No result yet",
+    "尚無結果",
+    [
+     [
+      "No result yet.",
+      "本輪尚無結果。"
+     ]
+    ]
+   ]
+  ],
+  "detail": [
+   [
+    "Method",
+    "測試方法",
+    "Q4_K_M, llama.cpp b12887, one PRO 6000, same conditions as Inkling 2 Mini and Gemma 4 26B.",
+    "Q4_K_M，llama.cpp b12887，單張 PRO 6000，與 Inkling 2 Mini、Gemma 4 26B 同條件對照。"
+   ],
+   [
+    "Limitations",
+    "研究限制",
+    "No result yet.",
+    "本輪尚無結果。"
+   ],
+   [
+    "Future work",
+    "後續工作",
+    "Expected to finish about 17:20; updated when complete.",
+    "預計約 17:20 完成，結果完成後更新。"
+   ]
+  ]
  }
 }
