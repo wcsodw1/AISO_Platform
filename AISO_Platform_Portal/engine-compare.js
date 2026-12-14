@@ -24,10 +24,10 @@
   function line(r, all) {
     const k = `${np}x${inp}`, cur = r.cells[k], g3 = all.find(x => x.model === r.model && x.engine === "llama").cells[k];
     const base = r.engine === "llama" ? cur : r.card === "GPU 2" ? D.baseline_gpu2[r.model][k] : g3;
-    const bad = r.engine === "kyojin", [name, fmt] = ENG[r.engine], score = D.score[r.model][r.engine], ref = D.score[r.model].llama;
+    const bad = r.engine === "kyojin", name = r.name || ENG[r.engine][0], fmt = r.format || ENG[r.engine][1], score = D.score[r.model][r.engine], ref = D.score[r.model].llama;
     const ms = bad ? ["total", "decode", "ttft"].map(m => `<div data-l="">${cur[m]}</div>`).join("") : metric("總輸出 tok/s", cur, base, "total") + metric("單一請求 decode tok/s", cur, base, "decode") + metric("首字（秒）", cur, base, "ttft", true);
     const sc = score == null ? `<div data-l="答對（100 題）">${bi("Scoring", "評分中")}</div>` : `<div data-l="答對（100 題）"><b>${score}</b>${r.engine === "llama" ? "" : `<br><span class="${score >= ref ? "eg-up" : "eg-dn"}">${score >= ref ? "+" : "−"}${Math.abs(score - ref)}</span>`}</div>`;
-    return `<div class="eg-r${bad ? " eg-off" : ""}"><div><b>${name}</b><small>${fmt}</small>${DIFF[r.engine] ? `<span class="eg-df">${bi("Different precision", "精度不同")}</span>` : ""}</div>${ms}${sc}<div>${bi(SAY[r.engine][0], SAY[r.engine][1])}</div></div>`;
+    return `<div class="eg-r${bad ? " eg-off" : ""}"><div><b>${name}</b><small>${fmt}</small>${DIFF[r.engine] ? `<span class="eg-df">${bi("Different precision", "精度不同")}</span>` : ""}</div>${ms}${sc}<div>${score == null ? bi("Pending score", "待評分") : bi(SAY[r.engine][0], SAY[r.engine][1])}</div></div>`;
   }
   function render() {
     const sw = (label, list, cur, attr) => `<div><span>${label}</span>${list.map(([v, t]) => `<button type="button" aria-pressed="${String(v) === String(cur)}" data-${attr}="${v}">${t}</button>`).join("")}</div>`;
@@ -38,7 +38,7 @@
       <div class="eg-sw">${sw(bi("People", "人數"), [[1, "1"], [5, "5"]], np, "np")}${sw(bi("Input", "輸入"), [["4K", "4K"], ["8K", "8K"], ["16K", "16K"]], inp, "in")}</div>
       ${["inkling", "gemma26"].map(m => `<h3 class="eg-m">${MODEL[m]}</h3>${head}${D.rows.filter(r => r.model === m).map(r => line(r, D.rows)).join("")}`).join("")}
       <p style="font-size:16px;color:#bdb7a9">${bi("Each figure reads llama.cpp → engine on the same card; + is better. PRO6000, one card, 1024 output tokens, median of 3 runs, 12/14.", "數字為同一張卡的 llama.cpp → 引擎；+ 代表較佳。PRO6000 單卡、輸出 1024 字、3 次中位數，12/14。")}</p>
-      <p style="font-size:16px;color:#e0a283">${bi("Inkling score gap: llama.cpp ran out of length on 17 questions. On the other 83 all four are level (llama.cpp 80, Maya 79, Magnitude 79, Basalt 78). vLLM and SGLang use BF16 weights (3x the size of Q4_K_M), with prefix reuse off, so SGLang's reuse advantage is not shown.", "Inkling 分數差距來自 llama.cpp 有 17 題超出長度上限未寫完；其餘 83 題四者相當（llama.cpp 80、Maya 79、Magnitude 79、Basalt 78），能力無實質差異。vLLM、SGLang 使用 BF16 權重（大小為 Q4_K_M 的 3 倍），且關閉前綴重用，故 SGLang 之重用優勢未反映。")} <a href="data/AISO_PRO6000_engines_20261214.json" download style="color:#d4bb6a">Download .JSON</a></p>
+      <p style="font-size:16px;color:#e0a283">${bi("Inkling score gap: llama.cpp ran out of length on 17 questions. On the other 83 all four are level (llama.cpp 80, Maya 79, Magnitude 79, Basalt 78). On Gemma 4, vLLM and SGLang use BF16 weights (3x the size of Q4_K_M), with prefix reuse off, so SGLang's reuse advantage is not shown. SGLang cannot load Inkling 2 Mini.", "Inkling 分數差距來自 llama.cpp 有 17 題超出長度上限未寫完；其餘 83 題四者相當（llama.cpp 80、Maya 79、Magnitude 79、Basalt 78），能力無實質差異。Gemma 4 上之 vLLM、SGLang 使用 BF16 權重（大小為 Q4_K_M 的 3 倍），且關閉前綴重用，故 SGLang 之重用優勢未反映。SGLang 無法載入 Inkling 2 Mini。")} <a href="data/AISO_PRO6000_engines_20261214.json" download style="color:#d4bb6a">Download .JSON</a></p>
     </section>`;
   }
   host.addEventListener("click", e => { const b = e.target.closest("[data-np],[data-in]"); if (!b) return; if (b.dataset.np) np = +b.dataset.np; else inp = b.dataset.in; render(); });

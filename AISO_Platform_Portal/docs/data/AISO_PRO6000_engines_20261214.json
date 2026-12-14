@@ -218,6 +218,51 @@
    }
   },
   {
+   "model": "inkling",
+   "engine": "vllm",
+   "card": "GPU 2",
+   "name": "vLLM nightly",
+   "format": "NVFP4",
+   "cells": {
+    "1x4K": {
+     "total": 148.5,
+     "decode": 153.0,
+     "ttft": 0.21,
+     "runs": 3
+    },
+    "1x8K": {
+     "total": 144.9,
+     "decode": 152.5,
+     "ttft": 0.39,
+     "runs": 3
+    },
+    "1x16K": {
+     "total": 134.0,
+     "decode": 150.0,
+     "ttft": 0.79,
+     "runs": 3
+    },
+    "5x4K": {
+     "total": 420.2,
+     "decode": 91.7,
+     "ttft": 0.88,
+     "runs": 3
+    },
+    "5x8K": {
+     "total": 384.7,
+     "decode": 87.4,
+     "ttft": 1.61,
+     "runs": 3
+    },
+    "5x16K": {
+     "total": 319.4,
+     "decode": 77.9,
+     "ttft": 2.87,
+     "runs": 3
+    }
+   }
+  },
+  {
    "model": "gemma26",
    "engine": "llama",
    "cells": {
