@@ -26,7 +26,7 @@
   "without": {
    "title": [
     "Without TensorFold",
-    "不用 TensorFold"
+    "未採用 TensorFold"
    ],
    "box": [
     "llama.cpp",
@@ -35,13 +35,13 @@
    ],
    "cap": [
     "The usual engine runs a <b>GGUF</b> model file.",
-    "平常的引擎跑 GGUF 模型檔"
+    "常用引擎執行 GGUF 模型檔"
    ]
   },
   "with": {
    "title": [
     "With TensorFold",
-    "使用 TensorFold"
+    "採用 TensorFold"
    ],
    "box": [
     "TensorFold",
@@ -474,7 +474,7 @@
    ],
    "say": [
     "TensorFold is 9–90% faster; more users, bigger lead.",
-    "TensorFold 快 9–90%，併發數越高優勢越明顯。"
+    "TensorFold 快 9–90%，併發數越高優勢越顯著。"
    ]
   },
   "more": [
@@ -769,7 +769,7 @@
      [
       [
        "Bug fix (12)",
-       "修 bug"
+       "除錯"
       ],
       [
        "9",
@@ -835,7 +835,7 @@
  ],
  "notes": [
   "速度：30／30 次成功，每個請求輸出 256 tokens；推測解碼與提示快取兩邊都關",
-  "品質：兩邊都關閉思考，題目以寫程式為主、每組跑一次",
+  "品質：兩邊都關閉思考，題目以程式設計題為主、每組跑一次",
   "調校：llama.cpp 端未啟用對應輔助模組，調校後數值不可直接比較兩引擎；僅啟用內建複製式草稿無加速效果"
  ],
  "verdict": {

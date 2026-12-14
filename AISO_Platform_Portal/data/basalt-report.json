@@ -26,7 +26,7 @@
   "without": {
    "title": [
     "Without Basalt",
-    "不用 Basalt"
+    "未採用 Basalt"
    ],
    "box": [
     "llama.cpp",
@@ -41,7 +41,7 @@
   "with": {
    "title": [
     "With Basalt",
-    "使用 Basalt"
+    "採用 Basalt"
    ],
    "box": [
     "Basalt",

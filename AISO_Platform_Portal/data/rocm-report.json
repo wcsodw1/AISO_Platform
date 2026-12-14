@@ -22,7 +22,7 @@
   "without": {
    "title": [
     "Today: Vulkan",
-    "現在：Vulkan"
+    "現行：Vulkan"
    ],
    "box": [
     "llama.cpp",
@@ -37,7 +37,7 @@
   "with": {
    "title": [
     "Tried: ROCm",
-    "試用：ROCm"
+    "試驗：ROCm"
    ],
    "box": [
     "llama.cpp",

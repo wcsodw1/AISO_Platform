@@ -2,7 +2,7 @@
  "dynamo": {
   "story": [
    "16 people ask about the same long document (about 16K tokens) on two cards.",
-   "16 人同時問同一份長文件（約 1.6 萬 token），用兩張卡。"
+   "16 個併發請求查詢同一份長文件（約 1.6 萬 token），使用兩張 GPU。"
   ],
   "a": [
    [
@@ -23,7 +23,7 @@
   "b": [
    [
     "Look at memory",
-    "看快取分派"
+    "依快取位置分派"
    ],
    [
     [
@@ -59,7 +59,7 @@
     "Use when",
     "採用",
     "Many users resend the same long text",
-    "多人重送同一份長前文",
+    "多使用者重複使用同一長前文",
     [
      [
       "Engine: vLLM, 2 cards",
@@ -75,7 +75,7 @@
     "Trend",
     "趨勢",
     "The longer the text, the bigger the gain",
-    "前文越長，效益越大",
+    "效益隨前文長度增加",
     [
      [
       "First word, mean of 1–64 users: 3K −15%, 16K −18%, 32K −19%",
@@ -87,11 +87,11 @@
      ],
      [
       "Big figures: Gemma 4 26B, vLLM, 2× RTX PRO 6000, 3 runs, 12/14",
-      "大字數據：Gemma 4 26B、vLLM、2 張 RTX PRO 6000、3 次、12/14"
+      "主要數據：Gemma 4 26B、vLLM、2 張 RTX PRO 6000、重複 3 次（12/14）"
      ],
      [
       "Single cell, 1 user 32K: first word −51%, output +55%",
-      "單格 1 人 32K：首字 −51%、總輸出 +55%"
+      "單一條件（1 併發、32K）：首字 −51%、總輸出 +55%"
      ]
     ]
    ],
@@ -99,7 +99,7 @@
     "Setting",
     "設定",
     "Keep the default; no weight tuning",
-    "用預設，不必調權重",
+    "採用預設權重即可",
     [
      [
       "Cache weight 2.0 and load weight 0.2: no consistent gain",
@@ -115,11 +115,11 @@
     "Limits",
     "限制",
     "BF16 only; one machine tested",
-    "僅 BF16，只測單機",
+    "僅 BF16、單機測試",
     [
      [
       "Not comparable with llama.cpp Q4",
-      "不能和 llama.cpp Q4 比"
+      "不可與 llama.cpp Q4 直接比較"
      ],
      [
       "Second card doubles the hardware",
@@ -142,34 +142,34 @@
   ],
   "detail": [
    [
-    "How it was measured",
-    "怎麼測的",
+    "Method",
+    "測試方法",
     "Gemma 4 26B BF16 on vLLM, 2 PRO 6000 cards, 3K / 16K / 32K opening text, 1–64 users, median of 3 runs.",
-    "Gemma 4 26B BF16、vLLM、2 張 PRO 6000；前文 3K／16K／32K、1～64 人、3 次中位數。"
+    "Gemma 4 26B BF16、vLLM、2 張 PRO 6000；前文長度 3K／16K／32K，併發數 1～64，取 3 次中位數。"
    ],
    [
-    "Keep in mind",
-    "要注意",
+    "Limitations",
+    "研究限制",
     "Dynamo does not run llama.cpp, our usual engine, and cache reporting is off until switched on.",
-    "Dynamo 不支援本平台常用的 llama.cpp；快取回報預設關閉，要自己開。"
+    "Dynamo 不支援本平台主要使用之 llama.cpp；快取回報功能預設關閉，須另行啟用。"
    ],
    [
-    "Next",
-    "下一步",
+    "Future work",
+    "後續工作",
     "More than one machine is not tested.",
-    "多台機器尚未測試。"
+    "多機部署尚未驗證。"
    ]
   ]
  },
  "lmcache": {
   "story": [
    "10 people send the same long text again (about 5,000 tokens).",
-   "10 人同時重送同一份長文（約 5 千 token）。"
+   "10 個併發請求重送同一份長文（約 5 千 token）。"
   ],
   "a": [
    [
     "No cache",
-    "沒有快取"
+    "無額外快取"
    ],
    [
     [
@@ -181,7 +181,7 @@
   "b": [
    [
     "LMCache (CPU memory)",
-    "LMCache（用主記憶體）"
+    "LMCache（使用主記憶體）"
    ],
    [
     [
@@ -210,14 +210,14 @@
   ],
   "title": [
    "Cache in main memory, earlier first word",
-   "快取移到主記憶體，首字更快"
+   "快取移至主記憶體，縮短首字等待"
   ],
   "points": [
    [
     "Use when",
     "採用",
     "Documents come back after leaving the GPU cache",
-    "同批文件移出 GPU 快取後又送來",
+    "文件移出 GPU 快取後再次請求",
     [
      [
       "Adopt with conditions",
@@ -229,7 +229,7 @@
     "Benefit",
     "效益",
     "First word sooner, more output",
-    "首字提早、輸出增加",
+    "首字等待縮短、輸出提升",
     [
      [
       "The two figures come from different models",
@@ -241,11 +241,11 @@
     "Setting",
     "設定",
     "Save the cache to CPU or SSD",
-    "快取存到 CPU 或 SSD",
+    "快取儲存至 CPU 或 SSD",
     [
      [
       "Without it the cache stays in GPU memory only",
-      "不設定時快取只放在 GPU 記憶體"
+      "未設定時，快取僅存於 GPU 記憶體"
      ]
     ]
    ],
@@ -264,34 +264,34 @@
   ],
   "detail": [
    [
-    "How it was measured",
-    "怎麼測的",
+    "Method",
+    "測試方法",
     "The same documents sent again after they left the GPU cache, compared with no extra cache.",
-    "同一批文件移出 GPU 快取後再送一次，與沒有額外快取對照。"
+    "同批文件移出 GPU 快取後重新請求，並以無額外快取為對照組。"
    ],
    [
-    "Keep in mind",
-    "要注意",
+    "Limitations",
+    "研究限制",
     "Only helps when documents come back; the two figures use different models.",
-    "只有文件會再回來才有效；兩個數字用的是不同模型。"
+    "僅於文件重複請求時有效；兩項數據分屬不同模型。"
    ],
    [
-    "Next",
-    "下一步",
+    "Future work",
+    "後續工作",
     "Adopt only for that usage pattern.",
-    "只在這種使用型態採用。"
+    "僅建議於上述使用型態採用。"
    ]
   ]
  },
  "optimize": {
   "story": [
    "One person pastes a short report (4K tokens) and asks for a 1,000-token answer.",
-   "一個人貼一份短報告（4 千 token），要一份 1 千 token 的回答。"
+   "單一請求輸入短篇報告（4 千 token），生成 1 千 token 回答。"
   ],
   "a": [
    [
     "Before",
-    "原本"
+    "原始設定"
    ],
    [
     [
@@ -300,7 +300,7 @@
     ],
     [
      "written in about 7.5 s",
-     "約 7.5 秒寫完"
+     "生成時間約 7.5 秒"
     ]
    ]
   ],
@@ -316,7 +316,7 @@
     ],
     [
      "written in about 4.5 s",
-     "約 4.5 秒寫完"
+     "生成時間約 4.5 秒"
     ]
    ]
   ],
@@ -336,22 +336,22 @@
   ],
   "note": [
    "Gemma 4 26B, one RTX PRO 6000. Seconds are 1,000 divided by the speed.",
-   "秒數＝1,000 ÷ 速度（換算，不含首字等待）。"
+   "生成時間＝1,000 ÷ 輸出速度（換算值，未含首字等待）。"
   ],
   "title": [
    "Same GPU, faster output",
-   "同一張 GPU，輸出更快"
+   "單一 GPU 之輸出速度提升"
   ],
   "points": [
    [
     "Use when",
     "採用",
     "Adopt, with the best setting per model",
-    "建議採用，逐模型設定",
+    "建議採用，並依模型分別設定",
     [
      [
       "Each model keeps its own best setting; no shared one",
-      "每個模型用自己的最佳設定，不共用一套"
+      "各模型採用各自最佳設定，不共用"
      ]
     ]
    ],
@@ -375,7 +375,7 @@
     [
      [
       "Tested on 31B, 1 and 5 users, 4K and 16K input, median of 3",
-      "31B、1 與 5 人、4K 與 16K 輸入、3 次取中位數"
+      "31B，併發數 1 與 5，輸入 4K 與 16K，取 3 次中位數"
      ]
     ]
    ],
@@ -395,39 +395,39 @@
     "Inkling: no",
     "Inkling 不適用",
     "No draft feature; larger batch barely helps",
-    "沒有先猜字功能，調大批次幾乎沒加速",
+    "不支援推測解碼，增大批次量之效益有限",
     [
      [
-      "1 user: total output 0 to −1%, first word −4 to −10%",
-      "單人：總輸出 0～−1%、首字 −4～−10%"
+      "1 user: total output 0 to −1%, first word +4 to +10% (faster)",
+      "1 併發：總輸出 0～−1%、首字 +4～+10%（改善）"
      ],
      [
-      "5 users: total output +2 to +8%, first word +11 to +26% (slower)",
-      "5 人：總輸出 +2～+8%、首字 +11～+26%（變慢）"
+      "5 users: total output +2 to +8%, first word −11 to −26% (slower)",
+      "5 併發：總輸出 +2～+8%、首字 −11～−26%（退步）"
      ],
      [
       "PRO 6000 one card, Q4_K_M, batch 4096 / ubatch 2048, median of 3, 12/12 ok, 12/14",
-      "PRO 6000 單卡、Q4_K_M、batch 4096／ubatch 2048、3 次中位數、12／12 成功、12/14"
+      "PRO 6000 單卡、Q4_K_M、batch 4096／ubatch 2048、3 次中位數、12／12 成功（12/14）"
      ]
     ]
    ]
   ],
   "detail": [
    [
-    "How it was measured",
-    "怎麼測的",
+    "Method",
+    "測試方法",
     "Gemma 4 26B and 31B on one card, 1 and 5 users, 4K and 16K input, 1,024 output, median of 3.",
-    "Gemma 4 26B 與 31B、單卡、1 與 5 人、4K 與 16K 輸入、輸出 1,024、3 次中位數。"
+    "Gemma 4 26B 與 31B、單一 GPU，併發數 1 與 5，輸入 4K 與 16K、輸出 1,024，取 3 次中位數。"
    ],
    [
-    "Keep in mind",
-    "要注意",
+    "Limitations",
+    "研究限制",
     "Settings are per model; Inkling gains almost nothing.",
-    "設定要逐模型調；Inkling 幾乎沒有加速。"
+    "最佳設定依模型而異；Inkling 未見明顯加速。"
    ],
    [
-    "Next",
-    "下一步",
+    "Future work",
+    "後續工作",
     "Keep Inkling on the standard setting.",
     "Inkling 維持標準設定。"
    ]
@@ -436,12 +436,12 @@
  "sglang": {
   "story": [
    "8 people ask about documents that start the same way.",
-   "8 人同時問開頭相同的文件。"
+   "8 個併發請求查詢前綴相同之文件。"
   ],
   "a": [
    [
     "Reuse off",
-    "不重用"
+    "未啟用重用"
    ],
    [
     [
@@ -453,7 +453,7 @@
   "b": [
    [
     "Reuse on",
-    "開啟重用"
+    "啟用重用"
    ],
    [
     [
@@ -478,11 +478,11 @@
   ],
   "note": [
    "SGLang, Gemma 4 26B BF16, one card, 12/06.",
-   "結論：重用有效，但不需要換引擎。"
+   "結論：前綴重用有效，惟無須更換推論引擎。"
   ],
   "title": [
    "Reuse works; no need to switch engines",
-   "重用有效，但不必換引擎"
+   "前綴重用有效，無須更換引擎"
   ],
   "points": [
    [
@@ -493,7 +493,7 @@
     [
      [
       "The benefit comes from reuse, which vLLM also has",
-      "效益來自重用，vLLM 也有"
+      "效益源自前綴重用，vLLM 亦具備"
      ]
     ]
    ],
@@ -501,11 +501,11 @@
     "Benefit",
     "效益",
     "Repeated openings start much sooner",
-    "重複開頭的請求首字快很多",
+    "前綴重複之請求首字等待大幅縮短",
     [
      [
       "First-word wait down 63–69% with reuse on",
-      "開啟重用後首字等待縮短 63–69%"
+      "啟用重用後首字等待縮短 63–69%"
      ]
     ]
    ],
@@ -513,7 +513,7 @@
     "Setting",
     "設定",
     "Turn reuse on",
-    "開啟重用",
+    "啟用重用",
     [
      [
       "Gemma 4 26B BF16, one card, 12/06",
@@ -536,59 +536,59 @@
   ],
   "detail": [
    [
-    "How it was measured",
-    "怎麼測的",
+    "Method",
+    "測試方法",
     "Gemma 4 26B BF16 on one card, reuse on and off, SGLang against vLLM, 12/06.",
-    "Gemma 4 26B BF16、單卡，重用開關對照、SGLang 對 vLLM，12/06。"
+    "Gemma 4 26B BF16、單一 GPU；比較啟用與停用重用，以及 SGLang 與 vLLM（12/06）。"
    ],
    [
-    "Keep in mind",
-    "要注意",
+    "Limitations",
+    "研究限制",
     "The large gain comes from reuse itself, not from changing engines.",
-    "大幅改善來自重用本身，不是換引擎。"
+    "改善幅度主要源自重用機制，而非引擎差異。"
    ],
    [
-    "Next",
-    "下一步",
+    "Future work",
+    "後續工作",
     "Stay on vLLM.",
-    "維持 vLLM。"
+    "維持採用 vLLM。"
    ]
   ]
  },
  "eagle4": {
   "story": [
    "Per 100 words the card writes today.",
-   "以原本每秒 100 字來看。"
+   "以原始輸出每秒 100 字為基準。"
   ],
   "a": [
    [
     "No draft",
-    "不用草稿"
+    "未使用草稿模型"
    ],
    [
     [
      "1 person: 100",
-     "1 人：100"
+     "1 併發：100"
     ],
     [
      "32 people: 100",
-     "32 人：100"
+     "32 併發：100"
     ]
    ]
   ],
   "b": [
    [
     "With EAGLE-4 draft",
-    "用 EAGLE-4 草稿"
+    "使用 EAGLE-4 草稿模型"
    ],
    [
     [
      "1 person: 310",
-     "1 人：310"
+     "1 併發：310"
     ],
     [
      "32 people: 57",
-     "32 人：57"
+     "32 併發：57"
     ]
    ]
   ],
@@ -596,30 +596,30 @@
    {
     "v": "3.1×",
     "en": "one person",
-    "zh": "單人",
+    "zh": "單一請求",
     "good": true
    },
    {
     "v": "−43%",
     "en": "32 people at once",
-    "zh": "32 人同時",
+    "zh": "32 併發",
     "good": false
    }
   ],
   "note": [
    "Converted from the measured ratios; one card. Use it for few users.",
-   "由實測比例換算；適合人少的情境。"
+   "依實測比例換算；適用於低併發情境。"
   ],
   "title": [
    "Faster alone, slower in a crowd",
-   "單人更快，人多反而慢"
+   "低併發加速，高併發反而下降"
   ],
   "points": [
    [
     "Use when",
     "採用",
     "Only when few people use it at once",
-    "限少人同時使用時",
+    "僅限低併發使用",
     [
      [
       "Adopt with conditions: low concurrency only",
@@ -631,11 +631,11 @@
     "Benefit",
     "效益",
     "One person gets answers much faster",
-    "單人速度大幅提升",
+    "單一請求速度大幅提升",
     [
      [
       "1 person: 3.1× speed; answer quality unchanged",
-      "1 人 3.1 倍；回答品質維持不變"
+      "1 併發達 3.1 倍；回答品質不變"
      ]
     ]
    ],
@@ -643,11 +643,11 @@
     "Capacity",
     "容量",
     "One card holds few requests",
-    "單卡能同時處理的請求少",
+    "單一 GPU 可併發請求數減少",
     [
      [
       "At most 8 requests at once on one card",
-      "單卡同時僅能容納 8 個請求"
+      "單一 GPU 僅能容納 8 個併發請求"
      ]
     ]
    ],
@@ -655,44 +655,44 @@
     "Limits",
     "限制",
     "Slower when many people ask",
-    "人多時反而變慢",
+    "高併發時效能下降",
     [
      [
       "32 people: −43%",
-      "32 人時下降 43%"
+      "32 併發時下降 43%"
      ],
      [
       "Next: test 8K to find where the benefit ends",
-      "下一步：補測 8K，界定效益消失的併發人數"
+      "後續工作：補測 8K，界定效益消失之併發數"
      ]
     ]
    ]
   ],
   "detail": [
    [
-    "How it was measured",
-    "怎麼測的",
+    "Method",
+    "測試方法",
     "Qwen3.8 27B BF16 on one card, with and without the draft model, 1 / 8 / 32 users, 12/06.",
-    "Qwen3.8 27B BF16、單卡，有無草稿模型對照，1／8／32 人，12/06。"
+    "Qwen3.8 27B BF16、單一 GPU；比較有無草稿模型，併發數 1／8／32（12/06）。"
    ],
    [
-    "Keep in mind",
-    "要注意",
+    "Limitations",
+    "研究限制",
     "The gain turns into a loss as users grow; the turning point is not measured yet.",
-    "人數增加後效益會變成損失；轉折點人數尚未量到。"
+    "併發數增加時效益轉為損失；轉折點尚未測得。"
    ],
    [
-    "Next",
-    "下一步",
+    "Future work",
+    "後續工作",
     "Test 8K input to find that turning point.",
-    "補測 8K，找出轉折點。"
+    "補測 8K，以界定轉折點。"
    ]
   ]
  },
  "gufo": {
   "story": [
    "Someone uploads a 16K-token document and waits for the first word.",
-   "上傳一份 1.6 萬 token 的文件，等第一個字。"
+   "輸入 1.6 萬 token 文件，量測首字等待時間。"
   ],
   "a": [
    [
@@ -734,18 +734,18 @@
   ],
   "note": [
    "Same model file, one person, on the AMD mini PC (AISO1), not the PRO 6000.",
-   "相同模型檔、單人；在 AMD 迷你電腦（AISO1）上測，不是 PRO6000。"
+   "相同模型檔、單一請求；測試平台為 AMD 迷你電腦（AISO1），非 PRO 6000。"
   ],
   "title": [
    "Long documents are read faster",
-   "長文件讀得更快"
+   "長文件讀取速度提升"
   ],
   "points": [
    [
     "Use when",
     "採用",
     "Long documents on the AMD mini PC",
-    "AMD 迷你電腦上的長文件",
+    "AMD 迷你電腦處理長文件",
     [
      [
       "Recommended for this case",
@@ -757,11 +757,11 @@
     "Benefit",
     "效益",
     "The longer the file, the bigger the lead",
-    "文件越長，優勢越大",
+    "優勢隨文件長度增加",
     [
      [
       "Output +30% to +98%; first word 2–3× sooner",
-      "每秒輸出 +30～98%；首字快 2～3 倍"
+      "每秒輸出 +30～98%；首字等待縮短為 1／2～1／3"
      ]
     ]
    ],
@@ -769,11 +769,11 @@
     "Setting",
     "設定",
     "Same model file, new engine",
-    "沿用同一個模型檔",
+    "沿用相同模型檔",
     [
      [
       "Draft module: +22% on short questions, none on long files",
-      "草稿模組：短問題 +22%，長文件無效益"
+      "草稿模組：短輸入 +22%，長文件無效益"
      ]
     ]
    ],
@@ -781,44 +781,44 @@
     "Limits",
     "限制",
     "Several users not tested",
-    "多人併發未測",
+    "併發情境未驗證",
     [
      [
       "5 users at once not tested yet",
-      "5 人併發尚未測試"
+      "5 併發尚未測試"
      ],
      [
       "Measured on the AMD mini PC, not the PRO 6000",
-      "在 AMD 迷你電腦上測，不是 PRO 6000"
+      "測試平台為 AMD 迷你電腦，非 PRO 6000"
      ]
     ]
    ]
   ],
   "detail": [
    [
-    "How it was measured",
-    "怎麼測的",
+    "Method",
+    "測試方法",
     "The same model file as llama.cpp, one user, 4K / 8K / 16K, AMD mini PC, mean of 3 runs.",
-    "與 llama.cpp 同一模型檔、單人、4K／8K／16K、AMD 迷你電腦、3 次平均。"
+    "與 llama.cpp 使用相同模型檔；單一請求、輸入 4K／8K／16K、AMD 迷你電腦，取 3 次平均。"
    ],
    [
-    "Keep in mind",
-    "要注意",
+    "Limitations",
+    "研究限制",
     "Not measured on the PRO 6000.",
-    "沒有在 PRO 6000 上測。"
+    "未於 PRO 6000 驗證。"
    ],
    [
-    "Next",
-    "下一步",
+    "Future work",
+    "後續工作",
     "Test 5 users at once.",
-    "補測 5 人併發。"
+    "補測 5 併發。"
    ]
   ]
  },
  "maya": {
   "story": [
    "One person asks about a real 4K-token document.",
-   "一個人問一份 4 千 token 的真實文件。"
+   "單一請求查詢 4 千 token 真實文件。"
   ],
   "a": [
    [
@@ -870,14 +870,14 @@
   ],
   "title": [
    "Same model file, faster",
-   "同一模型檔，跑得更快"
+   "相同模型檔之推論速度提升"
   ],
   "points": [
    [
     "Use when",
     "採用",
     "Models that have a Maya engine",
-    "限有 Maya 專用引擎的模型",
+    "僅適用具 Maya 專用引擎之模型",
     [
      [
       "Adopt with conditions",
@@ -901,7 +901,7 @@
     "Setting",
     "設定",
     "Read the input in one batch",
-    "開啟整批讀入",
+    "啟用整批讀入",
     [
      [
       "Inkling 2 Mini, one PRO 6000, 1 and 5 users",
@@ -913,7 +913,7 @@
     "Limits",
     "限制",
     "Uses a little more video memory",
-    "顯存多用一些",
+    "顯存用量略增",
     [
      [
       "About +1.8 GiB",
@@ -921,36 +921,36 @@
      ],
      [
       "Next: check which common models have a Maya engine",
-      "下一步：確認通用模型中哪些有 Maya 引擎"
+      "後續工作：確認通用模型中具 Maya 引擎者"
      ]
     ]
    ]
   ],
   "detail": [
    [
-    "How it was measured",
-    "怎麼測的",
+    "Method",
+    "測試方法",
     "Earlier run: both engines on the same Q4_K_XL file, one PRO 6000, 1 and 5 users, 3 runs. Rerunning today on the baseline Q4_K_M file.",
-    "先前兩邊用同一個 Q4_K_XL 檔、單張 PRO 6000、1 與 5 人、各 3 次；今天改用基準的 Q4_K_M 檔重跑。"
+    "前次測試兩引擎均使用 Q4_K_XL 檔（單張 PRO 6000、併發數 1 與 5、各 3 次）；本日改以基準 Q4_K_M 檔重測。"
    ],
    [
-    "Keep in mind",
-    "要注意",
+    "Limitations",
+    "研究限制",
     "Only models with a dedicated Maya engine benefit.",
-    "只有具 Maya 專用引擎的模型受益。"
+    "效益僅及於具 Maya 專用引擎之模型。"
    ],
    [
-    "Next",
-    "下一步",
+    "Future work",
+    "後續工作",
     "Find which common models have one.",
-    "確認通用模型中哪些有。"
+    "清查通用模型中具 Maya 引擎者。"
    ]
   ]
  },
  "tensorfold": {
   "story": [
    "4 people send 4K-token requests at the same time.",
-   "4 人同時送出 4 千 token 的請求。"
+   "4 個併發請求，各輸入 4 千 token。"
   ],
   "a": [
    [
@@ -992,11 +992,11 @@
   ],
   "note": [
    "Random-word prompt, 12/06; model file formats differ.",
-   "隨機詞提示；兩者模型檔格式不同。"
+   "輸入為隨機詞彙；兩者模型檔格式不同。"
   ],
   "title": [
    "More total output with several users",
-   "多人同時，總輸出更高"
+   "併發情境下總輸出提升"
   ],
   "points": [
    [
@@ -1015,7 +1015,7 @@
     "Benefit",
     "效益",
     "The more users, the bigger the lead",
-    "併發越多，優勢越大",
+    "優勢隨併發數增加",
     [
      [
       "Real documents +19% to +125%",
@@ -1027,7 +1027,7 @@
     "Setting",
     "設定",
     "Turn the MTP module on",
-    "開啟 MTP 模組",
+    "啟用 MTP 模組",
     [
      [
       "Adds another 30–78%",
@@ -1047,41 +1047,41 @@
      ],
      [
       "100 questions: 88 vs 91; to be rerun",
-      "100 題答對 88 對 91，待重跑"
+      "100 題答對 88 對 91，待重測"
      ]
     ]
    ]
   ],
   "detail": [
    [
-    "How it was measured",
-    "怎麼測的",
+    "Method",
+    "測試方法",
     "Qwen3.6 35B on one PRO 6000, 1 and 5 users, 4K / 8K / 16K, 3 runs each.",
-    "Qwen3.6 35B、單張 PRO 6000、1 與 5 人、4K／8K／16K、各 3 次。"
+    "Qwen3.6 35B、單張 PRO 6000，併發數 1 與 5，輸入 4K／8K／16K，各 3 次。"
    ],
    [
-    "Keep in mind",
-    "要注意",
+    "Limitations",
+    "研究限制",
     "The two engines use different file formats, so part of the gap may come from that.",
-    "兩邊模型檔格式不同，差距可能部分來自格式。"
+    "兩者模型檔格式不同，差距可能部分源自格式。"
    ],
    [
-    "Next",
-    "下一步",
+    "Future work",
+    "後續工作",
     "Rerun the 100 questions.",
-    "重跑 100 題。"
+    "重測 100 題品質。"
    ]
   ]
  },
  "slot": {
   "story": [
    "One person asks a second question in the same conversation.",
-   "同一段對話裡問第二個問題。"
+   "同一對話之後續提問。"
   ],
   "a": [
    [
     "First question",
-    "第 1 問"
+    "首次提問"
    ],
    [
     [
@@ -1093,7 +1093,7 @@
   "b": [
    [
     "Follow-up",
-    "追問"
+    "後續提問"
    ],
    [
     [
@@ -1102,7 +1102,7 @@
     ],
     [
      "96% reused",
-     "96% 直接重用"
+     "重用 96%"
     ]
    ]
   ],
@@ -1116,22 +1116,22 @@
   ],
   "note": [
    "Gemma 4 26B, one card, 12/11. When many people queue behind a very long document, waits grow to minutes.",
-   "超長文件插入時，其他人要等數分鐘。"
+   "超長文件請求插入時，其他請求須等待數分鐘。"
   ],
   "title": [
    "Split short and long requests",
-   "長短請求分流，超長專卡"
+   "長短請求分流，超長請求專卡處理"
   ],
   "points": [
    [
     "Use when",
     "採用",
     "Add a server when traffic peaks",
-    "流量大時加開伺服器",
+    "高流量時增開伺服器",
     [
      [
       "PRO 6000 8-card servers: 2 normally, a 3rd at peak; Gemma 4 26B",
-      "PRO 6000 8 卡伺服器：一般 2 台、大流量第 3 台；Gemma 4 26B"
+      "8 卡 PRO 6000 伺服器：常態 2 台、高流量增至第 3 台（Gemma 4 26B）"
      ]
     ]
    ],
@@ -1139,11 +1139,11 @@
     "Benefit",
     "效益",
     "Every request keeps a usable speed",
-    "每筆請求速度達標",
+    "單一請求速度達標",
     [
      [
       "20+ tok/s per request (25 measured with 8 on one card)",
-      "每請求 TPS 20 以上（單卡 8 筆實測 25）"
+      "每請求 TPS 20 以上（單卡 8 併發實測 25）"
      ]
     ]
    ],
@@ -1151,7 +1151,7 @@
     "Setting",
     "設定",
     "Limit long requests per card",
-    "每卡限制長請求",
+    "限制每卡長請求數",
     [
      [
       "8 slots per card, at most 1 long request",
@@ -1159,7 +1159,7 @@
      ],
      [
       "Qwen3.8: 5 slots (short), 2 (long)",
-      "Qwen3.8：短請求卡 5、長請求卡 2"
+      "Qwen3.8：短請求 5 卡、長請求 2 卡"
      ]
     ]
    ],
@@ -1167,44 +1167,44 @@
     "Limits",
     "限制",
     "Wait before the answer misses target",
-    "開始回答前的等待未達標",
+    "首字等待時間未達目標",
     [
      [
       "27–78 s against a 3 s target",
-      "27～78 秒，目標 3 秒"
+      "27～78 秒（目標 3 秒）"
      ],
      [
       "Multi-card and multi-server not measured",
-      "多卡與多台尚未實測"
+      "多卡與多機尚未實測"
      ]
     ]
    ]
   ],
   "detail": [
    [
-    "How it was measured",
-    "怎麼測的",
+    "Method",
+    "測試方法",
     "One PRO 6000 card, mixed short and long requests; server counts are calculated from it.",
-    "單張 PRO 6000 混合長短請求；伺服器台數由單卡實測試算。"
+    "單張 PRO 6000 混合長短請求實測；伺服器台數依單卡結果推估。"
    ],
    [
-    "Keep in mind",
-    "要注意",
+    "Limitations",
+    "研究限制",
     "Whole servers and several cards are not measured.",
-    "整機與多卡未實測。"
+    "整機與多卡配置未實測。"
    ],
    [
-    "Next",
-    "下一步",
+    "Future work",
+    "後續工作",
     "Measure multi-card before buying.",
-    "採購前先量多卡。"
+    "採購前應先完成多卡量測。"
    ]
   ]
  },
  "basalt": {
   "story": [
    "One person asks a short question.",
-   "一個人問短問題。"
+   "單一請求之短提示。"
   ],
   "a": [
    [
@@ -1240,22 +1240,22 @@
   ],
   "note": [
    "Basic test only; a matched test is running next.",
-   "僅基本測試，條件一致的測試排在後面。"
+   "僅完成基本測試；一致條件之測試列為後續工作。"
   ],
   "title": [
    "Short questions faster; not yet like for like",
-   "短問題較快，條件尚未對齊"
+   "短提示較快，惟測試條件未對齊"
   ],
   "points": [
    [
     "Use when",
     "採用",
     "Not adopted until a standard test",
-    "暫不採用，待標準測試",
+    "暫不採用，待標準測試完成",
     [
      [
       "Next: 4K / 8K / 16K, 1 and 5 users, 100 questions",
-      "下一步：4K／8K／16K、1 與 5 人、100 題品質"
+      "後續工作：4K／8K／16K、併發數 1 與 5、100 題品質"
      ]
     ]
    ],
@@ -1263,7 +1263,7 @@
     "Benefit",
     "效益",
     "Faster on one short prompt",
-    "單人短提示較快",
+    "單一請求短提示速度較快",
     [
      [
       "389 vs 181 tok/s, mean of 3",
@@ -1275,11 +1275,11 @@
     "Setting",
     "設定",
     "Needs its own model package",
-    "需使用專用模型包",
+    "須使用專用模型封裝",
     [
      [
       ".basalt package vs GGUF Q4_K_M",
-      ".basalt 模型包對 GGUF Q4_K_M"
+      ".basalt 封裝對 GGUF Q4_K_M"
      ]
     ]
    ],
@@ -1291,36 +1291,36 @@
     [
      [
       "Speculative decoding on one side only",
-      "僅單側啟用推測解碼"
+      "僅一方啟用推測解碼"
      ]
     ]
    ]
   ],
   "detail": [
    [
-    "How it was measured",
-    "怎麼測的",
+    "Method",
+    "測試方法",
     "Basic test: one short prompt, one user, mean of 3.",
-    "基本測試：單人短提示、3 次平均。"
+    "基本測試：單一請求短提示，取 3 次平均。"
    ],
    [
-    "Keep in mind",
-    "要注意",
+    "Limitations",
+    "研究限制",
     "Not like for like yet: weights and decoding settings differ.",
-    "條件尚未對齊：權重與解碼設定不同。"
+    "測試條件未對齊：權重與解碼設定不同。"
    ],
    [
-    "Next",
-    "下一步",
+    "Future work",
+    "後續工作",
     "Standard test with 4K / 8K / 16K and 100 questions.",
-    "做 4K／8K／16K 與 100 題的標準測試。"
+    "執行 4K／8K／16K 與 100 題之標準測試。"
    ]
   ]
  },
  "colibri": {
   "story": [
    "Long input, up to 4 people, model fully on the card.",
-   "長輸入、最多 4 人、模型放在卡上。"
+   "長輸入、至多 4 併發、模型完全載入 GPU。"
   ],
   "a": [
    [
@@ -1334,7 +1334,7 @@
     ],
     [
      "per 100 words today",
-     "原本每秒 100 字"
+     "基準每秒 100 字"
     ]
    ]
   ],
@@ -1360,18 +1360,18 @@
   ],
   "note": [
    "Converted from measured ratios; 22.1 GB model on a 102.6 GB card.",
-   "由實測比例換算。"
+   "依實測比例換算。"
   ],
   "title": [
    "Less video memory, still ahead of llama.cpp",
-   "省顯存，仍快過 llama.cpp"
+   "節省顯存且速度高於 llama.cpp"
   ],
   "points": [
    [
     "Use when",
     "採用",
     "Models larger than the card: unproven",
-    "超出顯存的模型尚未驗證",
+    "超出顯存容量之模型尚未驗證",
     [
      [
       "Tested model 22.1 GB on a 102.6 GB card",
@@ -1383,11 +1383,11 @@
     "Benefit",
     "效益",
     "Ahead of llama.cpp in every case",
-    "各情境皆快過 llama.cpp",
+    "各情境速度均高於 llama.cpp",
     [
      [
       "+26–38% with the model on the card; +136–462% when memory is capped",
-      "模型在 GPU 高 26～38%；限制顯存高 136～462%"
+      "模型完全載入 GPU 時高 26～38%；限制顯存時高 136～462%"
      ]
     ]
    ],
@@ -1395,7 +1395,7 @@
     "Setting",
     "設定",
     "Use a supported model",
-    "須改用支援的模型",
+    "須改用支援之模型",
     [
      [
       "Gemma is not supported; tested with Qwen3.6-35B-A3B",
@@ -1407,45 +1407,45 @@
     "Limits",
     "限制",
     "Lower memory, slower; quality untested",
-    "顯存越少越慢；品質未測",
+    "速度隨顯存減少而下降；品質未驗證",
     [
      [
       "Long input was built from random words",
-      "長輸入為隨機詞彙組成，可能對 Colibri 有利"
+      "長輸入由隨機詞彙組成，結果可能偏向 Colibri"
      ]
     ]
    ]
   ],
   "detail": [
    [
-    "How it was measured",
-    "怎麼測的",
+    "Method",
+    "測試方法",
     "Qwen3.6-35B-A3B on one card, video memory limited step by step, same questions.",
-    "Qwen3.6-35B-A3B、單卡，逐步限制顯存、相同問題。"
+    "Qwen3.6-35B-A3B、單一 GPU，逐步限制顯存，使用相同題目。"
    ],
    [
-    "Keep in mind",
-    "要注意",
+    "Limitations",
+    "研究限制",
     "Not comparable with the Gemma baseline.",
     "不可與 Gemma 基準直接比較。"
    ],
    [
-    "Next",
-    "下一步",
+    "Future work",
+    "後續工作",
     "Test a model larger than the card and check answers.",
-    "測超出顯存的模型並查回答品質。"
+    "測試超出顯存容量之模型並驗證回答品質。"
    ]
   ]
  },
  "rocm": {
   "story": [
    "One person, 4K-token input on the AMD machine.",
-   "AMD 機器上，一個人、4 千 token 輸入。"
+   "AMD 平台、單一請求、4 千 token 輸入。"
   ],
   "a": [
    [
     "Vulkan (in use)",
-    "Vulkan（現用）"
+    "Vulkan（現行）"
    ],
    [
     [
@@ -1470,13 +1470,13 @@
    {
     "v": "−15%",
     "en": "output speed if we switch",
-    "zh": "換用的話速度",
+    "zh": "改用後之速度",
     "good": false
    }
   ],
   "note": [
    "Same machine and files, 3 runs. Benefit: stay on Vulkan.",
-   "效益：維持 Vulkan，避免變慢。"
+   "建議維持 Vulkan，以避免速度下降。"
   ],
   "title": [
    "Stay on Vulkan",
@@ -1491,7 +1491,7 @@
     [
      [
       "Keep Vulkan on the AMD mini PC",
-      "AMD 迷你電腦維持使用 Vulkan"
+      "AMD 迷你電腦維持採用 Vulkan"
      ]
     ]
    ],
@@ -1499,7 +1499,7 @@
     "Benefit",
     "效益",
     "Not switching avoids a slowdown",
-    "不換引擎，避免變慢",
+    "維持現行引擎，避免速度下降",
     [
      [
       "ROCm was 4–70% slower in all 12 cases, 3 runs each",
@@ -1515,7 +1515,7 @@
     [
      [
       "2 models, 1 and 2 users, 3 input lengths",
-      "2 個模型、1 與 2 人、3 種長度"
+      "2 個模型、併發數 1 與 2、3 種輸入長度"
      ]
     ]
    ],
@@ -1523,31 +1523,31 @@
     "Limits",
     "限制",
     "Full ROCm build not tested",
-    "完整版 ROCm 未測",
+    "完整版 ROCm 未驗證",
     [
      [
       "Next: decide whether to test it",
-      "下一步：評估是否測試"
+      "後續工作：評估是否測試"
      ]
     ]
    ]
   ],
   "detail": [
    [
-    "How it was measured",
-    "怎麼測的",
+    "Method",
+    "測試方法",
     "The same engine, files and settings, ROCm against Vulkan, 12 cases, 3 runs each, 12/06.",
-    "同引擎、同檔、同設定，ROCm 對 Vulkan，12 個情境各 3 次，12/06。"
+    "引擎、模型檔與設定一致，比較 ROCm 與 Vulkan；12 個情境各 3 次（12/06）。"
    ],
    [
-    "Keep in mind",
-    "要注意",
+    "Limitations",
+    "研究限制",
     "Only the AMD mini PC and this ROCm build were tested.",
-    "只測了 AMD 迷你電腦與這個 ROCm 版本。"
+    "僅涵蓋 AMD 迷你電腦與本 ROCm 版本。"
    ],
    [
-    "Next",
-    "下一步",
+    "Future work",
+    "後續工作",
     "Decide whether to test the full ROCm build.",
     "評估是否測試完整版 ROCm。"
    ]
@@ -1556,12 +1556,12 @@
  "litellm": {
   "story": [
    "8 people are using it and one of the two machines is switched off.",
-   "8 人使用中，兩台機器關掉一台。"
+   "8 併發期間停用兩台機器之一。"
   ],
   "a": [
    [
     "One machine",
-    "只有一台"
+    "單機部署"
    ],
    [
     [
@@ -1573,12 +1573,12 @@
   "b": [
    [
     "LiteLLM, two machines",
-    "LiteLLM 兩台"
+    "LiteLLM 雙機"
    ],
    [
     [
      "845 requests, 4 failed",
-     "845 個請求只失敗 4 個"
+     "845 個請求中失敗 4 個"
     ]
    ]
   ],
@@ -1592,28 +1592,28 @@
    {
     "v": "+8%",
     "en": "slower with 8 people (2.06→2.23 s)",
-    "zh": "8 人時整筆變慢",
+    "zh": "8 併發時整體耗時增加",
     "good": false
    }
   ],
   "note": [
    "Real hardware 12/14. The single-machine case is by design, not a measured run. +8% comes from a separate test of the extra layer.",
-   "12/14 實機。「只有一台」是推論，不是實測；+8% 是另一項「多一層」的測試。"
+   "12/14 實機測試。「單機部署」為推論值而非實測；+8% 來自閘道層額外負擔之另一項測試。"
   ],
   "title": [
    "One entrance; one machine down is fine",
-   "一個入口，壞一台不中斷"
+   "單一入口，單機故障不中斷服務"
   ],
   "points": [
    [
     "Use when",
     "採用",
     "Several machines shared by several apps",
-    "多台機器供多個應用共用",
+    "多台機器供多應用共用",
     [
      [
       "Apps keep one endpoint",
-      "應用只需一個 endpoint"
+      "應用端僅需單一 endpoint"
      ]
     ]
    ],
@@ -1621,11 +1621,11 @@
     "Benefit",
     "效益",
     "Shorter queues, no outage",
-    "排隊變短、服務不中斷",
+    "排隊時間縮短且服務不中斷",
     [
      [
       "Longest wait with 32 users: 13.5 → 7.5 s",
-      "32 人時最久等待 13.5→7.5 秒"
+      "32 併發時最長等待 13.5→7.5 秒"
      ]
     ]
    ],
@@ -1633,11 +1633,11 @@
     "Setting",
     "設定",
     "Point every app at the gateway",
-    "應用都接到閘道",
+    "所有應用接入閘道",
     [
      [
       "Requests are spread and fail over by themselves",
-      "自動分配請求並自動備援"
+      "自動分配請求並備援"
      ]
     ]
    ],
@@ -1645,45 +1645,45 @@
     "Limits",
     "限制",
     "One more service to run",
-    "需多維運一項服務",
+    "須增加一項服務之維運",
     [
      [
       "Apps that split requests themselves get similar speed",
-      "應用自行分流可得相近速度"
+      "由應用端自行分流亦可達相近速度"
      ]
     ]
    ]
   ],
   "detail": [
    [
-    "How it was measured",
-    "怎麼測的",
+    "Method",
+    "測試方法",
     "Real requests through the gateway to two machines, one switched off partway.",
-    "真實請求經閘道送到兩台機器，途中關掉一台。"
+    "實際請求經閘道分派至兩台機器，測試期間停用其中一台。"
    ],
    [
-    "Keep in mind",
-    "要注意",
+    "Limitations",
+    "研究限制",
     "The two machines run different precision, so speed multiples show load sharing only.",
-    "兩台精度不同，速度倍數只代表分流效果。"
+    "兩台機器模型精度不同，速度倍數僅反映分流效果。"
    ],
    [
-    "Next",
-    "下一步",
+    "Future work",
+    "後續工作",
     "Add a third machine.",
-    "再加一台機器。"
+    "增加第三台機器進行驗證。"
    ]
   ]
  },
  "rayserve": {
   "story": [
    "The number of people goes up and down during the day.",
-   "一天裡使用人數時多時少。"
+   "使用量於一日內變動。"
   ],
   "a": [
    [
     "2 copies always on",
-    "固定開 2 份"
+    "固定 2 個副本"
    ],
    [
     [
@@ -1695,7 +1695,7 @@
   "b": [
    [
     "Ray Serve adds and removes",
-    "Ray Serve 自動增減"
+    "Ray Serve 自動擴縮"
    ],
    [
     [
@@ -1714,34 +1714,34 @@
    {
     "v": "0",
     "en": "of 8,385 requests failed while scaling",
-    "zh": "8,385 個請求在擴縮期間的失敗數",
+    "zh": "擴縮期間 8,385 個請求之失敗數",
     "good": true
    },
    {
     "v": "106 s",
     "en": "wait for the 2nd copy",
-    "zh": "等第 2 份加開",
+    "zh": "第 2 副本啟動時間",
     "good": false
    }
   ],
   "note": [
    "One short sample; the quieter the day, the larger the saving. Gemma 4 26B on PRO 6000.",
-   "單一短樣本；閒的時間越長省越多。PRO6000、Gemma 4 26B。"
+   "單一短樣本；節省量隨閒置時間增加（PRO 6000、Gemma 4 26B）。"
   ],
   "title": [
    "Adds copies when busy, drops them when idle",
-   "忙時自動加開，閒時收掉"
+   "依負載自動擴縮副本"
   ],
   "points": [
    [
     "Use when",
     "採用",
     "When demand rises and falls",
-    "使用量時多時少時",
+    "使用量波動之情境",
     [
      [
       "Saves more the longer it is idle",
-      "閒置時間越長省越多"
+      "節省量隨閒置時間增加"
      ]
     ]
    ],
@@ -1749,7 +1749,7 @@
     "Benefit",
     "效益",
     "Less GPU time held",
-    "減少 GPU 占用時間",
+    "降低 GPU 占用時間",
     [
      [
       "1,248 → 1,047 GPU seconds; 0 of 8,385 requests failed",
@@ -1761,11 +1761,11 @@
     "Setting",
     "設定",
     "Let the replica count change itself",
-    "自動增減副本數",
+    "自動調整副本數",
     [
      [
       "Adding the 2nd copy took 106 s",
-      "第 2 份加開需 106 秒"
+      "第 2 副本啟動需 106 秒"
      ]
     ]
    ],
@@ -1777,7 +1777,7 @@
     [
      [
       "First word +34 ms from the extra layer",
-      "多一層使首字 +34 ms"
+      "額外服務層使首字等待增加 34 ms"
      ],
      [
       "PRO 6000, Gemma 4 26B",
@@ -1788,22 +1788,22 @@
   ],
   "detail": [
    [
-    "How it was measured",
-    "怎麼測的",
+    "Method",
+    "測試方法",
     "Gemma 4 26B on the PRO 6000, one short load cycle with copies added and removed.",
-    "Gemma 4 26B、PRO 6000，一次短的負載週期，自動加開與收掉。"
+    "Gemma 4 26B、PRO 6000；單一短負載週期，觀察自動擴縮。"
    ],
    [
-    "Keep in mind",
-    "要注意",
+    "Limitations",
+    "研究限制",
     "One short sample; real daily savings depend on idle time.",
-    "單一短樣本；每天實際省多少看閒置時間。"
+    "僅單一短樣本；實際每日節省量取決於閒置時間。"
    ],
    [
-    "Next",
-    "下一步",
+    "Future work",
+    "後續工作",
     "Find the limit under longer, real load.",
-    "用更長的真實負載找上限。"
+    "以較長時間之實際負載驗證上限。"
    ]
   ]
  },
@@ -1817,7 +1817,7 @@
     "Use when",
     "採用",
     "Not adopted: untested",
-    "暫不採用：尚未測試",
+    "暫不採用：尚未實測",
     [
      [
       "Only feasibility has been checked",
@@ -1833,19 +1833,19 @@
     [
      [
       "Question: can a large model load on one desktop GPU?",
-      "待回答：大型模型能否載入單張桌機 GPU"
+      "研究問題：大型模型可否載入單張桌上型 GPU"
      ]
     ]
    ],
    [
     "Next",
-    "下一步",
+    "後續工作",
     "Retry tonight on one PRO 6000 card",
-    "今晚在單張 PRO 6000 再試跑",
+    "今晚於單張 PRO 6000 再次試運行",
     [
      [
       "Built on PRO 6000; then 4K / 8K / 16K, 1 and 5 users",
-      "已在 PRO 6000 編譯完成；試跑通過後測 4K／8K／16K、1 與 5 人"
+      "已於 PRO 6000 完成編譯；試運行通過後測試 4K／8K／16K、併發數 1 與 5"
      ]
     ]
    ],
@@ -1864,22 +1864,22 @@
   ],
   "detail": [
    [
-    "How it was measured",
-    "怎麼測的",
+    "Method",
+    "測試方法",
     "Built on PRO 6000; earlier smoke tests stopped at model loading (missing packages, now added).",
-    "已在 PRO 6000 編譯完成；前幾次試跑停在載入（容器缺套件，已補齊）。"
+    "已於 PRO 6000 完成編譯；前次試運行中止於模型載入階段（容器缺少套件，現已補齊）。"
    ],
    [
-    "Keep in mind",
-    "要注意",
+    "Limitations",
+    "研究限制",
     "No speed or quality figure exists yet.",
-    "目前沒有任何速度或品質數字。"
+    "目前尚無速度與品質數據。"
    ],
    [
-    "Next",
-    "下一步",
+    "Future work",
+    "後續工作",
     "If the smoke test passes: 4K / 8K / 16K, 1 and 5 users.",
-    "試跑通過後測 4K／8K／16K、1 與 5 人。"
+    "試運行通過後，測試 4K／8K／16K、併發數 1 與 5。"
    ]
   ]
  }

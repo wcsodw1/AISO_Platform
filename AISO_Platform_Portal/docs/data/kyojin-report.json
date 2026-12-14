@@ -26,7 +26,7 @@
   "without": {
    "title": [
     "Without Kyojin",
-    "不用 Kyojin"
+    "未採用 Kyojin"
    ],
    "box": [
     "llama.cpp",
@@ -41,7 +41,7 @@
   "with": {
    "title": [
     "With Kyojin",
-    "使用 Kyojin"
+    "採用 Kyojin"
    ],
    "box": [
     "Kyojin",

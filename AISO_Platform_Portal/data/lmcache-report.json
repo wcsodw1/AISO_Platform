@@ -224,7 +224,7 @@
  ],
  "full": {
   "en": "Full comparison: first word wait when the same documents return",
-  "zh": "完整對照：同一批文件再送一次的首字等待（Gemma 4 26B，毫秒）",
+  "zh": "完整對照：同批文件再次請求之首字等待（Gemma 4 26B，毫秒）",
   "head": [
    [
     "Case",
@@ -276,7 +276,7 @@
   "notes": [
    "每份文件約 8K tokens；顯示卡的快取約放得下 105K tokens，LMCache 另用主記憶體 80 GB",
    "64 份（約 51 萬 tokens）超出 80 GB 配額：依序重送時已全數被移出快取，無任何效益——記憶體配額需大於重複存取的文件量",
-   "同一張 PRO6000、vLLM 0.31.0、LMCache 0.5.6；每份文件裡藏一個代碼，三種做法都全部答對",
+   "同一張 PRO6000、vLLM 0.31.0、LMCache 0.5.6；每份文件內嵌一組代碼，三種做法均全數答對",
    "回答品質 100 題：不重用 93、94（兩輪），加 LMCache 92（第二輪）"
   ]
  }

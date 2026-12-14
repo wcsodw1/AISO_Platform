@@ -5,7 +5,7 @@
   const bi = (en, zh) => `${en}<small class="zhs">${zh}</small>`;
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const min = t => { const [h, m] = String(t).split(":").map(Number); return h * 60 + m; };
-  const ST = { done: ["Done", "完成"], run: ["Running", "跑中"], wait: ["Queued", "排隊"], fail: ["Failed", "失敗"] };
+  const ST = { done: ["Done", "完成"], run: ["Running", "執行中"], wait: ["Queued", "待執行"], fail: ["Failed", "失敗"] };
   const ARM = { llama: "llama.cpp", standard: "Standard", best: "Best setting", batch4096: "Batch 4096" };
   const armName = a => a.split(":").map(p => ARM[p] || ({ inkling: "Inkling 2 Mini", gemma26: "Gemma 4 26B", glimmer: "Muse Glimmer 30B" }[p] || p)).join(" · ");
   const RESULT = { dynamo: "benchmark-result.html#dynamo" };
@@ -36,7 +36,12 @@
     // rows = people x input, columns = setups (fits a phone: at most 4 setups)
     const rows = cols.map(([n, i]) => `<tr><td>${n} × ${kIn(i)}<small class="zhs">${n} 人・${kIn(i)}</small></td>${arms.map(a => {
       const c = cells.find(x => x.arm === a && x.np === n && x.input === i);
-      if (c) return `<td class="lt-cell done"><b>${c.tok_s}</b><small>${c.ttft_s} s</small></td>`;
+      if (c) {
+        // every other setup against the first one of the same model: + = better (more output, or less waiting)
+        const first = arms.find(x => model(x) === model(a)), b = first !== a && cells.find(x => x.arm === first && x.np === n && x.input === i);
+        const d = v => (b ? ` <i class="${v > 0.05 ? "g" : v < -0.05 ? "r" : ""}">${v > 0.05 ? "+" : v < -0.05 ? "−" : ""}${Math.abs(v).toFixed(0)}%</i>` : "");
+        return `<td class="lt-cell done"><b>${c.tok_s}</b>${d(b ? (c.tok_s / b.tok_s - 1) * 100 : 0)}<small>${c.ttft_s} s${d(b ? (1 - c.ttft_s / b.ttft_s) * 100 : 0)}</small></td>`;
+      }
       return `<td class="lt-cell wait">—</td>`;
     }).join("")}</tr>`).join("");
     // first comparison: second arm vs first arm on the same cells
@@ -46,7 +51,7 @@
       const pairs = cols.map(([n, i]) => [cells.find(x => x.arm === base && x.np === n && x.input === i), cells.find(x => x.arm === alt && x.np === n && x.input === i)]).filter(p => p[0] && p[1]);
       if (pairs.length) {
         const r = pairs.map(([b, a]) => (a.tok_s / b.tok_s - 1) * 100), lo = Math.min(...r), hi = Math.max(...r), f = v => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(0) + "%";
-        delta = `<p class="lt-delta">${esc(armName(alt))} vs ${esc(armName(base))}: <b class="${hi >= 0 ? "g" : "r"}">${f(lo)} ～ ${f(hi)}</b> tok/s<small class="zhs">目前 ${pairs.length} 格的差異</small></p>`;
+        delta = `<p class="lt-delta">${esc(armName(alt))} vs ${esc(armName(base))}: <b class="${hi >= 0 ? "g" : "r"}">${f(lo)} ～ ${f(hi)}</b> tok/s<small class="zhs">現有 ${pairs.length} 組條件之差異</small></p>`;
       }
     }
     let table = `<table><thead><tr><th>${bi("People × input", "人數 × 輸入")}</th>${arms.map(a => `<th>${esc(armName(a))}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>`;
@@ -70,9 +75,9 @@
       if (!c2.length) return "";
       const ins = [...new Set(c2.map(c => c.input))].sort((a, b) => a - b);
       const label = a => armName(m ? a.slice(m.length + 1) : a);
-      const html = window.BV.blocks(Object.entries(MET).map(([k, def]) => ({ k, def, width, context: "input length 輸入長度", rowHead: "Input",
+      const html = window.BV.blocks(Object.entries(MET).map(([k, def]) => ({ k, def, width, context: "input length 輸入長度", rowHead: "Input", xName: mine.length > 1 ? [`Input length · % vs ${label(mine[0])}: green = better`, `輸入長度・百分比相較 ${label(mine[0])}：綠色表示較佳`] : null,
         groups: ins.map(i => ({ label: kIn(i), sub: "", i })), series: mine.map((a, j) => ({ key: a, label: label(a), sum: label(a), color: COL[j % COL.length] })),
-        get: (key, g) => c2.find(c => c.arm === key && c.input === g.i) || null, baseline: null, message: "", noWarn: true, noSummary: true })));
+        get: (key, g) => c2.find(c => c.arm === key && c.input === g.i) || null, baseline: mine.length > 1 ? mine[0] : null, message: "", noWarn: true, noSummary: true })));
       return (m ? `<h4>${esc(armName(m))}</h4>` : "") + `<div class="ll-charts">${html}</div>`;
     }).join("");
   }
@@ -97,7 +102,7 @@
     const run = D.gpus.filter(g => g.items.some(i => i.status === "run")).length, done = items.filter(i => i.status === "done").length;
     const nowStr = new Date().toTimeString().slice(0, 5), today = new Date().toISOString().slice(0, 10);
     const stale = D.date !== today || min(nowStr) - min(D.updated) > 30;
-    $("ltHead").innerHTML = `<b>${bi(`${run} ${run === 1 ? "card" : "cards"} running`, `${run} 張卡在跑`)}</b><span>${bi(`${items.length} items today · ${done} done`, `今天 ${items.length} 項・完成 ${done}`)}</span><span class="${stale ? "lt-stale" : ""}">${bi(`${esc(D.machine)} · data updated ${esc(D.date)} ${esc(D.updated)}${stale ? " · not live" : ""}`, `${esc(D.machine)}・資料更新 ${esc(D.date)} ${esc(D.updated)}${stale ? "・非即時" : ""}`)}</span>`;
+    $("ltHead").innerHTML = `<b>${bi(`${run} ${run === 1 ? "card" : "cards"} running`, `${run} 張 GPU 執行中`)}</b><span>${bi(`${items.length} items today · ${done} done`, `本日 ${items.length} 項・已完成 ${done}`)}</span><span class="${stale ? "lt-stale" : ""}">${bi(`${esc(D.machine)} · data updated ${esc(D.date)} ${esc(D.updated)}${stale ? " · not live" : ""}`, `${esc(D.machine)}・資料更新 ${esc(D.date)} ${esc(D.updated)}${stale ? "・非即時" : ""}`)}</span>`;
     const starts = D.gpus.flatMap(g => g.items.map(i => min(i.start || i.plan[0]))), ends = D.gpus.flatMap(g => g.items.map(i => min(i.end || i.plan[1])));
     const t0 = Math.floor(Math.min(...starts) / 60) * 60, t1 = Math.ceil(Math.max(...ends) / 60) * 60;
     $("ltLanes").innerHTML = D.gpus.map(g => lane(g, t0, t1, D.updated)).join("");

@@ -44,7 +44,7 @@
    "sum_en": "{bad} of {n} single methods are slower than the plain model; the worst ({worst}) is {worstpct}% slower.",
    "sum_zh": "{n} 個單一方法中有 {bad} 個較原模型慢；最差者（{worst}）慢 {worstpct}%。",
    "data_en": "Gain in words per second against plain Q4_K_M, average of 8 cases per method",
-   "data_zh": "每秒輸出的字相對原本 Q4_K_M 的增減，每個方法 8 個情境平均"
+   "data_zh": "每秒輸出的字相對原始 Q4_K_M 的增減，每個方法 8 個情境平均"
   },
   {
    "n": 2,
@@ -61,7 +61,7 @@
    "sum_en": "QAT + MTP alone is {mtp}%; the bigger batch adds {delta} more points. DFlash cannot be added on top: this build has one helper slot.",
    "sum_zh": "僅使用 QAT + MTP 為 {mtp}%；增大批次再增 {delta} 個百分點。此版本僅支援一個輔助模組，故無法再疊加 DFlash。",
    "data_en": "Words per second against plain Q4_K_M",
-   "data_zh": "每秒輸出的字相對原本 Q4_K_M"
+   "data_zh": "每秒輸出的字相對原始 Q4_K_M"
   },
   {
    "n": 3,
@@ -78,16 +78,16 @@
    "sum_en": "Use batch 4096 with helper sure-ness 0.3. All fine-tuning adds only {delta} points over QAT + MTP + Batch 2048: the settings are near their limit.",
    "sum_zh": "採用批次 4096、輔助模組信心門檻 0.3。全部微調僅較 QAT + MTP + Batch 2048 高 {delta} 個百分點：設定已趨近極限。",
    "data_en": "Words per second against plain Q4_K_M",
-   "data_zh": "每秒輸出的字相對原本 Q4_K_M"
+   "data_zh": "每秒輸出的字相對原始 Q4_K_M"
   }
  ],
  "notes": [
   "Gemma 4 26B 與 31B、1 與 5 人、4K 與 16K 輸入、輸出 1,024 字、3 次取中位數",
-  "品質：100 題以寫程式為主（HumanEval+ 50、MBPP+ 30、修 bug 12、長文件 8），每組跑 1 次、溫度 0、關閉思考；沒有測中文對話"
+  "品質：100 題以程式設計題為主（HumanEval+ 50、MBPP+ 30、除錯 12、長文件 8），每組跑 1 次、溫度 0、關閉思考；未測試中文對話"
  ],
  "quality": {
   "en": "Answer quality: same 100 questions, plain → best setting",
-  "zh": "回答品質：同樣 100 題，原本 → 最好設定",
+  "zh": "回答品質：同樣 100 題，原本 → 最佳設定",
   "rows": [
    [
     "HumanEval+ (50)",
@@ -103,7 +103,7 @@
    ],
    [
     "Bug fix (12)",
-    "修 bug",
+    "除錯",
     "12 → 12",
     "11 → 12"
    ],
@@ -145,7 +145,7 @@
    ]
   ],
   "table_en": "Mean change in words per second against plain Q4_K_M (NP1 / NP5 × 4K / 8K / 16K, 6 cases)",
-  "table_zh": "每秒輸出的字相對原本 Q4_K_M 的平均增減（NP1 / NP5 × 4K / 8K / 16K，6 個情境）",
+  "table_zh": "每秒輸出的字相對原始 Q4_K_M 的平均增減（NP1 / NP5 × 4K / 8K / 16K，6 個情境）",
   "models": [
    "Qwen3.6 35B",
    "Qwen3.8 27B",

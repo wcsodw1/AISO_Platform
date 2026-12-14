@@ -48,7 +48,7 @@ main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
     if (x.detail) {
       detail = document.createElement("section");
       detail.className = "rt-detail";
-      detail.innerHTML = "<h3>" + bi("Details that matter", "重要細節") + "</h3><dl>" + x.detail.map(r => `<dt>${bi(r[0], r[1])}</dt><dd>${bi(r[2], r[3])}</dd>`).join("") + "</dl>" +
+      detail.innerHTML = "<h3>" + bi("Study notes", "研究說明") + "</h3><dl>" + x.detail.map(r => `<dt>${bi(r[0], r[1])}</dt><dd>${bi(r[2], r[3])}</dd>`).join("") + "</dl>" +
         (key === "optimize" ? '<a href="benchmark-result.html">' + bi("Benchmark Result →", "到 Benchmark Result →") + "</a>" : "");
     }
     /* before → after as a race to the finish: the faster side arrives first. Time values: less is faster; speeds: more is faster. */

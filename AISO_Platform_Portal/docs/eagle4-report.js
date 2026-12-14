@@ -32,8 +32,8 @@
     var svg = function (inner, label) { return '<svg class="lr-svg" viewBox="0 0 430 330" role="img" aria-label="' + label + '">' + inner + "</svg>"; };
     var cap = function (c) { return '<p class="lr-pt">' + c[0] + '<small class="zhs">' + esc(c[1]) + "</small></p>"; };
     $("opArch").innerHTML = '<div class="lr-vs">' +
-      '<div class="lr-side lr-no"><h3>Without EAGLE-4<small class="zhs">不用草稿</small></h3>' + svg(svgNo, "Without EAGLE-4: the big model writes one word per step") + cap(A.without_cap) + "</div>" +
-      '<div class="lr-side lr-yes"><h3>With EAGLE-4<small class="zhs">用草稿</small></h3>' + svg(svgYes, "With EAGLE-4: a draft model guesses ahead and the big model checks in one step") + cap(A.with_cap) + "</div></div>";
+      '<div class="lr-side lr-no"><h3>Without EAGLE-4<small class="zhs">未使用草稿模型</small></h3>' + svg(svgNo, "Without EAGLE-4: the big model writes one word per step") + cap(A.without_cap) + "</div>" +
+      '<div class="lr-side lr-yes"><h3>With EAGLE-4<small class="zhs">使用草稿模型</small></h3>' + svg(svgYes, "With EAGLE-4: a draft model guesses ahead and the big model checks in one step") + cap(A.with_cap) + "</div></div>";
   }
   var tabs = [["1", $("lrTab1"), $("opPh1")], ["2", $("lrTab2"), $("opPh2")], ["3", $("lrTab3"), $("opPh3")]];
   function show(k) {
@@ -60,7 +60,7 @@
     var e3 = function (nps) {
       var rows = [];
       ["gemma26", "gemma31"].forEach(function (m) { nps.forEach(function (np) { [4096, 16384].forEach(function (i) { var p = pair(m, np, i); if (p) rows.push("<tr><td>" + esc(MN[m] + " · " + np + (np === 1 ? " user" : " users") + " · " + Math.round(i / 1024) + "K") + "</td><td>" + p.a.aggregate_tps.toFixed(1) + "</td><td>" + p.b.aggregate_tps.toFixed(1) + '</td><td class="' + (p.g >= 0 ? "rs-gain" : "e4-bad") + '">' + bi(pc(p.g) + (p.g >= 0 ? " faster" : " slower"), pc(p.g) + (p.g >= 0 ? " 變快" : " 變慢")) + "</td></tr>"); }); }); });
-      return rows.length ? '<p class="lm-fn">' + bi("EAGLE3 on our PRO6000, words per second", "EAGLE3 在我們的 PRO6000，每秒輸出") + "</p><table><thead><tr><th>" + bi("Case", "情境") + "</th><th>" + bi("No draft", "不用草稿") + "</th><th>EAGLE3</th><th>" + bi("Change", "增減") + "</th></tr></thead><tbody>" + rows.join("") + "</tbody></table>" : "";
+      return rows.length ? '<p class="lm-fn">' + bi("EAGLE3 on our PRO6000, words per second", "EAGLE3 在我們的 PRO6000，每秒輸出") + "</p><table><thead><tr><th>" + bi("Case", "情境") + "</th><th>" + bi("No draft", "未使用草稿模型") + "</th><th>EAGLE3</th><th>" + bi("Change", "增減") + "</th></tr></thead><tbody>" + rows.join("") + "</tbody></table>" : "";
     };
     P.parts.forEach(function (s) {
       var t = P.statuses[s.status] || [s.status, ""], big = s.big;
