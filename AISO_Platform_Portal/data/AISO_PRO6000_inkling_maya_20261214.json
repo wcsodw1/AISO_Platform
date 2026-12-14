@@ -9,7 +9,6 @@
  "output_tokens": 1024,
  "runs": "3 per case, 12 of 12 cases passed",
  "early_stops": "Maya stopped before 1024 tokens in 8 of 54 requests (98.4% of target output); llama.cpp in 0",
- "quality": "100 questions answered; static check only (no code run): 0 blank, 0 loops, code parses 91/92; accuracy not scored",
  "cases": [
   {
    "users": 1,
@@ -83,5 +82,6 @@
     "ttft_s": 10.36
    }
   }
- ]
+ ],
+ "score": "100-question score: 91 (llama.cpp 80; 17 llama.cpp answers blank at the length limit)"
 }

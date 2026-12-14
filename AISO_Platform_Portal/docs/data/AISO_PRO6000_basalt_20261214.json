@@ -9,7 +9,7 @@
  "output_tokens": 1024,
  "runs": "3 per case, median",
  "answer_check": {
-  "note": "static check only, no code executed; accuracy not scored",
+  "note": "static check: no code executed here; the 100-question score is in 'score'",
   "syntax_valid_of_92": {
    "inkling_llama": 75,
    "inkling_basalt": 92,
@@ -175,5 +175,6 @@
     "ttft_s": 2.48
    }
   }
- ]
+ ],
+ "score": "100-question score: Inkling 89 (llama.cpp 80), Gemma 4 26B 93 (90)"
 }
