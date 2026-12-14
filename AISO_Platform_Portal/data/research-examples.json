@@ -1319,8 +1319,8 @@
     "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14。"
    ],
    "guess": [
-    "Why the first word is late: Maya generates at most 8 requests at once (measured peak 8 at 10 / 20 / 30 users); the rest queue, so the wait grows with users, while each user still gets at least 28 tok/s at 4K. Next: check whether this limit can be raised.",
-    "首字等待長的原因：Maya 同時最多 8 個請求在生成（實測 10／20／30 人峰值皆為 8），其餘排隊，首字等待隨人數增加；4K 下每人仍有 28 tok/s 以上。下一步：確認此上限能否調高。"
+    "Why the first word is late: Maya generates at most 8 requests at once (measured peak 8 at 10 / 20 / 30 users); the rest queue, so the wait grows with users, while each user still gets at least 28 tok/s at 4K. The limit of 8 is built into the program, not a setting.",
+    "首字等待長的原因：Maya 同時最多 8 個請求在生成（實測 10／20／30 人峰值皆為 8），其餘排隊，首字等待隨人數增加；4K 下每人仍有 28 tok/s 以上。上限 8 寫在程式內，無法用設定調高。"
    ]
   }
  },
@@ -3158,8 +3158,8 @@
     }
    ],
    "note": [
-    "Inkling at 20 users: only about 1–2 tok/s each. Magnitude runs NVFP4, llama.cpp Q4_K_M: precision differs.",
-    "Inkling 20 人時每人僅約 1～2 tok/s。Magnitude 為 NVFP4、llama.cpp 為 Q4_K_M，精度不同。"
+    "Inkling at 20 users: only about 1–3 tok/s each. Magnitude runs NVFP4, llama.cpp Q4_K_M: precision differs.",
+    "Inkling 20 人時每人僅約 1～3 tok/s。Magnitude 為 NVFP4、llama.cpp 為 Q4_K_M，精度不同。"
    ],
    "common": [
     "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14.",
