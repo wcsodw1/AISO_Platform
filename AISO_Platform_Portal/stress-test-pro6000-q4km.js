@@ -146,7 +146,7 @@ const ENG = [
   function methodRow() {
     const btn = (attr, on, label) => `<button type="button" class="has${on ? " on" : ""}" ${attr}>${label}</button>`;
     const list = window.engineBench && window.engineBench.methods ? window.engineBench.methods() : [];
-    return `<div class="cmp-pick"><span>Methods <small class="zhs">推論優化方法</small></span><div class="st-tabs cmp-tabs">${list.map(([k, n]) => btn(`data-meth="${k}"`, sel.omodel === "engines" && window.engineBench.current() === k, esc(n))).join("")}${btn('data-qsel="omodel" data-v="slot"', sel.omodel === "slot", 'Slot test <small class="zhs">單卡多人</small>')}</div></div>`;
+    return `<div class="cmp-pick"><span>Methods <small class="zhs">推論優化方法</small></span><div class="st-tabs cmp-tabs">${list.map(([k, n]) => btn(`data-meth="${k}"`, sel.omodel === "engines" && window.engineBench.current() === k, esc(n))).join("")}</div></div><div class="cmp-pick"><span>Customize <small class="zhs">客製化</small></span><div class="st-tabs cmp-tabs">${btn('data-qsel="omodel" data-v="slot"', sel.omodel === "slot", 'Slot test <small class="zhs">單卡多人</small>')}</div></div>`;
   }
   document.addEventListener("click", e => { const m = e.target.closest("[data-meth]"); if (!m || !D) return; sel.omodel = "engines"; window.engineBench.pick(m.dataset.meth); history.replaceState(null, "", `#ot-engines-${m.dataset.meth}`); render(); });
   function engOpt() {
