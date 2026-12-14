@@ -21,7 +21,7 @@
     const charts = z => window.BV.blocks(["ttft", "tok"].map(k => ({ k, def: M[k], width, context: "requests at once 同時請求數", rowHead: "At once",
       groups: users.map(u => ({ label: String(u), sub: "", u })), series: MODES.map(m => ({ key: m, label: NAME[m][0], sum: NAME[m][0], color: COL[m] })),
       get: (key, g) => { const c = at(z, key, g.u); return c ? { ttft: c.ttft_mean_s, tok: c.agg_out_tok_s } : null; },
-      baseline: null, message: "", noWarn: true, noSummary: true })));
+      baseline: "round-robin", gain: "kv", gainHead: bi("Gain against not using it (take turns) · by requests at once", "改善效益：看快取分派，對比未採用（輪流分派）・依併發數"), message: "", noWarn: true, noSummary: true })));
     box.innerHTML = `<h2 style="font-size:24px">${bi("Tuning run 12/14: the longer the shared text, the more memory-aware routing helps", "12/14 調校：前文越長，看快取分派越有用；不必調權重")}</h2>
       <div class="table-wrap"><table class="v2-table"><thead><tr><th>${bi("Shared text", "前文長度")}</th><th>${bi("First-word wait", "首字等待")}</th><th>${bi("Total output", "總輸出")}</th></tr></thead><tbody>${rows}</tbody></table></div>
       <p class="kv-fine">${bi(`Look at memory against take turns, average over ${users.join(" / ")} requests at once. ${ok} of ${total} requests succeeded.`, `看快取相對輪流，${users.join("／")} 個同時請求的平均；${total} 個請求成功 ${ok} 個。`)}</p>

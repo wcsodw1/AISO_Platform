@@ -193,6 +193,13 @@ window.BV=(function(){
    if(odd)out.push(`<p class="bv-warn">⚠ ${esc(String(se.label).replace(/^Intel /,"").replace(/ AMD$/,""))}: ${esc(def.short)} at ${esc(groups[i].label)} (${fmt(k,b[k])}) is ${def.higher?"higher":"lower"} than at ${esc(groups[i-1].label)} (${fmt(k,a[k])}) — unexpected, check the repeats<small class="zhs">異常：${esc(groups[i].label)} 比 ${esc(groups[i-1].label)} 還${def.higher?"高":"低"}，請檢查逐次數值</small></p>`)}});
   return out.join("");
  }
+ /* gain over not using the technique, shown under the chart (David 2026-12-14). o.gain = series key, o.baseline = the series without it */
+ function gainStrip(o){
+  const {k,def,groups,series,get,baseline}=o,s=o.gain&&series.find(x=>x.key===o.gain);if(!s||!baseline)return "";
+  const chips=groups.map(g=>{const a=get(s.key,g),c=get(baseline,g);if(!a||!c)return "";const d=dd(a[k],c[k],def.higher),col=d.c==="gain"?"#5dff9f":d.c==="loss"?"#ff8a80":"var(--ivory,#f3efe5)";
+   return `<span style="display:inline-flex;gap:8px;align-items:baseline;padding:6px 12px;border:1px solid rgba(255,255,255,.14);border-radius:8px;font-size:16px">${esc(g.label)}<b style="font-size:21.33px;color:${col}">${d.t}</b></span>`}).join("");
+  return chips?`<div class="bv-gain" style="margin:10px 0 0"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:var(--gold,#d6b26b)">${o.gainHead||""}</p><div style="display:flex;flex-wrap:wrap;gap:8px">${chips}</div></div>`:"";
+ }
  /* one metric block: title + (badge · conclusion · legend) + chart + table */
  function block(o){
   const d=o.def,chart=charts(o);
@@ -203,7 +210,7 @@ window.BV=(function(){
   const head=`<h3 class="bv-h">${esc(d.short).replace("Decode",'<em class="bv-dec">Decode</em>')}<span class="zh-i">${esc(d.zh)}${o.context?"｜"+esc(o.context):""}</span></h3>${MEAN[o.k]&&!o.perCase?`<p class="bv-mean" title="${esc(MEAN[o.k][2])}">${esc(MEAN[o.k][0])}<small class="zhs">${esc(MEAN[o.k][1])}</small></p>`:""}
    <p class="v2-line"><span class="v2-dir ${d.higher?"hi":"lo"}">${d.higher?"↑ 越高越好":"↓ 越低越好"}</span><span>${o.baseline?"":esc(message(o))}</span><span class="v2-legend2">${legend}</span></p>`;
   if(!chart)return `<div class="bv-block">${head}<p class="v2-fine st-empty">這個組合目前沒有任何資料。</p></div>`;
-  return `<div class="bv-block">${head}<div class="v2-chart">${chart}</div>${o.noWarn?"":anomalies(o)}<div class="bv-foot">${o.noSummary?"<span></span>":`<p class="bv-sum">${summary(o)}</p>`}<button type="button" class="bv-more" aria-expanded="false">Full values<small class="zhs">完整數值</small> ▾</button></div><div class="bv-detail" hidden><h3 class="v2-sub3">${esc(d.short)} 數據<span class="zh-i">${esc(o.tableNote||"")}</span></h3>${table(o)}</div></div>`;
+  return `<div class="bv-block">${head}<div class="v2-chart">${chart}</div>${gainStrip(o)}${o.noWarn?"":anomalies(o)}<div class="bv-foot">${o.noSummary?"<span></span>":`<p class="bv-sum">${summary(o)}</p>`}<button type="button" class="bv-more" aria-expanded="false">Full values<small class="zhs">完整數值</small> ▾</button></div><div class="bv-detail" hidden><h3 class="v2-sub3">${esc(d.short)} 數據<span class="zh-i">${esc(o.tableNote||"")}</span></h3>${table(o)}</div></div>`;
  }
 /* one line under every metric title (David 2026-11-18): what the number means; the full formula is in the hover */
  const MEAN={

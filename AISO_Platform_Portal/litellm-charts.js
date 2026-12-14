@@ -12,7 +12,7 @@
   const who = p => (p === "direct" ? "Direct 直連" : "LiteLLM");
   function html(D, width) {
     const chart = (groups, rows, match, context, metrics) => window.BV.blocks(metrics.map(k => ({ k, def: M[k], groups, width, context, rowHead: "Case", series: SERIES,
-      get: (key, g) => rows.find(x => x.path === key && match(x, g)) || null, baseline: null, message: "", noWarn: true, noSummary: true })));
+      get: (key, g) => rows.find(x => x.path === key && match(x, g)) || null, baseline: "direct", message: "", noWarn: true, noSummary: true })));
     const cases = [["1K · 1", "1K", 1], ["1K · 8", "1K", 8], ["8K · 1", "8K", 1], ["8K · 8", "8K", 8]].map(([label, input, users]) => ({ label, sub: "", input, users }));
     const over = chart(cases, D.overhead, (x, g) => x.input === g.input && x.users === g.users, "input · people 輸入・人數", ["ttft_s", "total_s"])
       + table([bi("Input · people", "輸入・人數"), bi("Path", "路徑"), bi("Success", "成功"), bi("First word s (P95)", "首字秒"), bi("Whole answer s", "整筆秒"), bi("Total tok/s", "總輸出")],

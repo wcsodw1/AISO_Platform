@@ -8,7 +8,7 @@
     reuse: { short: "Text reused from memory", zh: "從快取重用的比例", unit: "%", higher: true, d: 0 }
   };
   const C = { "round-robin": "#5b9bd5", kv: "#6fdc9a", single: "#d4a657", sglang: "#c08bd8", "kv-cache2": "#e0a040", "kv-load02": "#ef8f78" };
-  const NAME = { "round-robin": ["2 cards, take turns", "雙卡輪流分派"], kv: ["2 cards, send to the card that has it", "雙卡快取感知分派"], single: ["vLLM, 1 card", "vLLM 一張卡"], sglang: ["SGLang, 1 card", "SGLang 一張卡"], "kv-cache2": ["Cache weight 2.0", "快取加權 2.0"], "kv-load02": ["Load weight 0.2", "負載權重 0.2"] };
+  const NAME = { "round-robin": ["Not used: 2 cards take turns", "未採用（雙卡輪流分派）"], kv: ["2 cards, send to the card that has it", "雙卡快取感知分派"], single: ["vLLM, 1 card", "vLLM 一張卡"], sglang: ["SGLang, 1 card", "SGLang 一張卡"], "kv-cache2": ["Cache weight 2.0", "快取加權 2.0"], "kv-load02": ["Load weight 0.2", "負載權重 0.2"] };
   const series = keys => keys.map(k => ({ key: k, label: NAME[k][0], sum: NAME[k][0], color: C[k] }));
   // average the 3 repeats per (mode, concurrency)
   const avg = list => {
@@ -25,7 +25,7 @@
   function html(R, H, O, width, part, T) {
     const chart = (rows, concs, keys, metrics) => window.BV.blocks(metrics.map(k => ({ k, def: M[k], width, context: "requests at once 同時請求數", rowHead: "At once", xName: ["Requests at once (NP)", "併發請求數 NP"],
       groups: concs.map(c => ({ label: String(c), sub: "", c })), series: series(keys),
-      get: (key, g) => rows.find(x => x.path === key && x.conc === g.c) || null, baseline: null, message: "", noWarn: true, noSummary: true })));
+      get: (key, g) => rows.find(x => x.path === key && x.conc === g.c) || null, baseline: keys.includes("round-robin") && keys.length > 1 ? "round-robin" : null, gain: "kv", gainHead: bi("Gain with cache-aware routing, against not using it (take turns) · by requests at once", "改善效益：雙卡快取感知分派，對比未採用（輪流分派）・依併發數"), message: "", noWarn: true, noSummary: true })));
     const kR = ["round-robin", "kv"], kH = ["single", "round-robin", "kv", "sglang"];
     if (part === 2) return `<div class="ll-charts"><p class="kv-fine">${bi("Recorded tests on RTX PRO 6000 (GPU 2, 3), Gemma 4 26B BF16 on vLLM 0.29.0 with ai-dynamo 1.7.1; each point is the mean of 3 runs. Not comparable with the llama.cpp Q4 baseline.", "PRO6000 GPU 2、3 實測紀錄，Gemma 4 26B BF16（vLLM 0.29.0＋ai-dynamo 1.7.1），每點為 3 次平均；不能和 llama.cpp Q4 基準直接比。")}</p>
       ${sec("Routing on two cards", "兩張卡的分派方式", "12/05 · 48 requests, 8 groups sharing about 3,000 words of opening text, 64 words out.", "48 個請求、8 組共用約 3,000 詞前文、輸出 64。", chart(R, [1, 4], kR, ["ttft_ms", "reuse"]))}
