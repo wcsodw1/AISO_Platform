@@ -5,7 +5,7 @@
   const bi = (en, zh) => `${en}<small class="zhs">${zh}</small>`;
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const min = t => { const [h, m] = String(t).split(":").map(Number); return h * 60 + m; };
-  const ST = { done: ["Done", "完成"], run: ["Running", "跑中"], wait: ["Queued", "排隊"], fail: ["Failed", "未通過"] };
+  const ST = { done: ["Done", "完成"], run: ["Running", "跑中"], wait: ["Queued", "排隊"], fail: ["Failed", "失敗"] };
   const ARM = { llama: "llama.cpp", standard: "Standard", best: "Best setting", batch4096: "Batch 4096" };
   const armName = a => a.split(":").map(p => ARM[p] || ({ inkling: "Inkling 2 Mini", gemma26: "Gemma 4 26B", glimmer: "Muse Glimmer 30B" }[p] || p)).join(" · ");
   const RESULT = { dynamo: "benchmark-result.html#dynamo" };
@@ -15,14 +15,15 @@
     const blks = g.items.map(it => {
       const a = it.start || it.plan[0], b = it.end || it.plan[1];
       const l = pos(a), w = Math.max(1.5, pos(b) - l);
-      return `<div class="lt-blk ${it.status}" style="left:${l}%;width:${w}%" title="${esc(it.name_en)} · ${a}–${b}">${esc(it.name_en.replace(/ \(.*\)$/, ""))}</div>`;
+      return `<div class="lt-blk ${it.status}" style="left:${l}%;width:${w}%" title="${esc(it.name_en)} · ${a}–${b}${it.note_zh ? " · " + esc(it.note_zh) : ""}">${esc(it.name_en.replace(/ \(.*\)$/, ""))}</div>`;
     }).join("");
     const ticks = []; for (let h = Math.ceil(t0 / 60); h * 60 <= t1; h++) ticks.push(`<span class="${h % 2 ? "odd" : ""}" style="left:${(h * 60 - t0) / W * 100}%">${h}:00</span>`);
     const nowM = min(now), mark = nowM >= t0 && nowM <= t1 ? `<div class="lt-now" style="left:${(nowM - t0) / W * 100}%"></div>` : "";
     const list = g.items.map(it => {
       const link = it.status === "done" && RESULT[it.key] ? ` · <a href="${RESULT[it.key]}">${bi("Result", "看結果")}</a>` : "";
       const n = (it.cells || []).length ? ` · ${it.cells.length} cells` : "";
-      return `<div class="lt-li ${it.status}">${bi(esc(it.name_en), esc(it.name_zh))} <em>${bi(`${ST[it.status][0]} · ${it.start || it.plan[0]}–${it.end || it.plan[1]}${n}`, ST[it.status][1])}</em>${link}</div>`;
+      const note = it.note_en || it.note_zh ? `<p class="lt-note">${bi(esc(it.note_en || it.note_zh), esc(it.note_zh || it.note_en))}</p>` : "";
+      return `<div class="lt-li ${it.status}" title="${esc(it.note_zh || it.note_en || "")}">${bi(esc(it.name_en), esc(it.name_zh))} <em>${bi(`${ST[it.status][0]} · ${it.start || it.plan[0]}–${it.end || it.plan[1]}${n}`, ST[it.status][1])}</em>${link}${note}</div>`;
     }).join("");
     return `<section class="lt-lane"><h2>${bi("GPU " + g.gpu, "第 " + g.gpu + " 張卡")}</h2><div class="lt-track">${blks}${mark}</div><div class="lt-axis">${ticks.join("")}</div><div class="lt-list">${list}</div></section>`;
   }
