@@ -1,0 +1,88 @@
+{
+ "date": "2026-12-14",
+ "machine": "PRO6000, one card (GPU 2)",
+ "engines": [
+  "llama.cpp with Gemma 4 26B Q4_K_M",
+  "Kyojin with Gemma 4 26B EXL3 4.10 bpw"
+ ],
+ "precision": "different file and quantisation from the Q4_K_M baseline",
+ "measure": "Kyojin is called from Python, not over HTTP; first token time is measured from submission",
+ "output_tokens": 1024,
+ "runs": "3 per case, median",
+ "vram_peak_gib": 20.2,
+ "quality": "not tested",
+ "cases": [
+  {
+   "users": 1,
+   "input": "4K",
+   "llama": {
+    "tok_s": 140.2,
+    "ttft_s": 0.64
+   },
+   "kyojin": {
+    "tok_s": 136.0,
+    "ttft_s": 0.55
+   }
+  },
+  {
+   "users": 1,
+   "input": "8K",
+   "llama": {
+    "tok_s": 101.1,
+    "ttft_s": 2.48
+   },
+   "kyojin": {
+    "tok_s": 129.5,
+    "ttft_s": 0.85
+   }
+  },
+  {
+   "users": 1,
+   "input": "16K",
+   "llama": {
+    "tok_s": 85.9,
+    "ttft_s": 3.79
+   },
+   "kyojin": {
+    "tok_s": 118.5,
+    "ttft_s": 1.42
+   }
+  },
+  {
+   "users": 5,
+   "input": "4K",
+   "llama": {
+    "tok_s": 290.9,
+    "ttft_s": 2.58
+   },
+   "kyojin": {
+    "tok_s": 393.5,
+    "ttft_s": 2.66
+   }
+  },
+  {
+   "users": 5,
+   "input": "8K",
+   "llama": {
+    "tok_s": 242.8,
+    "ttft_s": 4.58
+   },
+   "kyojin": {
+    "tok_s": 313.2,
+    "ttft_s": 3.54
+   }
+  },
+  {
+   "users": 5,
+   "input": "16K",
+   "llama": {
+    "tok_s": 172.7,
+    "ttft_s": 8.8
+   },
+   "kyojin": {
+    "tok_s": 235.3,
+    "ttft_s": 6.4
+   }
+  }
+ ]
+}
