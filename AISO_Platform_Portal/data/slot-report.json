@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-14",
  "headline": {
   "en": "Benefit: requests are routed automatically; full cards queue, very long documents borrow a card.",
   "zh": "效益：長短請求自動分流，滿載時佇列排隊，超長輸入專卡處理。",
@@ -2132,8 +2132,8 @@
         "Qwen3.6・情境 1–5（同條件）"
        ],
        [
-        "Scenario 1 (one very long request, alone): 6/6 OK. 128K: wait 22.4 s, 130 tok/s; 256K: wait 53.0 s, slowest 101 tok/s; memory 27,285 MiB. Gemma 4 same test: 128K 57 s / 38 tok/s, 256K 198 s / 22 tok/s, 73,921 MiB. Scenario 2 (random arrivals, one card): normal 6 users 92/92 OK; wait median 5.1 s (8K 4.7, 64K 20.3; 95% within 31.9); speed median 36, slowest 18.1 tok/s; queue up to 3, longest 37 s. Peak 12 users 104/104 OK; wait median 42.5 s (8K 38.6, 64K 58.8; 95% within 103); speed median 26, slowest 12.3 tok/s; queue up to 9, longest 123 s. Gemma 4 same test: normal median 9.6 s, 20 tok/s; peak 99 s, 18 tok/s. Scenario 3 (long request into a busy card, 12 users): 140 of 148 OK. 8 requests (3 × 64K, 5 × 8K) failed together at one moment: the engine said its memory was full although the gateway had reserved 254,976 of 262,144 tokens; cause not confirmed yet. 128K 3/3 (wait 111 s), 256K 3/3 (253 s). Short requests: before 34 s; during 128K 100 s (longest 213); during 256K 203 s (longest 329); after 49 s. Scenario 4: full pool 4/4 (longest wait 100 s); queue limit returns 429 as designed (3/4 OK); cancel frees in 0.12 s. Scenario 5 (multi-turn): 848/848 OK; first turn median 1.9 s, later turns 0.8–1.9 s, earlier conversation reused 99–100% (light load, not a capacity figure).",
-        "情境 1（超長單筆、單獨）：6/6 成功。128K 等待 22.4 秒、130 tok/s；256K 等待 53.0 秒、最慢 101 tok/s；顯存 27,285 MiB。同條件 Gemma 4：128K 57 秒／38 tok/s、256K 198 秒／22 tok/s、73,921 MiB。情境 2（隨機進出、單卡）：一般 6 人 92/92 成功；等待中位 5.1 秒（8K 4.7、64K 20.3；95% 的請求在 31.9 秒內）；速度中位 36、最慢 18.1 tok/s；排隊最多 3、最久 37 秒。巔峰 12 人 104/104 成功；等待中位 42.5 秒（8K 38.6、64K 58.8；95% 在 103 秒內）；速度中位 26、最慢 12.3 tok/s；排隊最多 9、最久 123 秒。同條件 Gemma 4：一般中位 9.6 秒、20 tok/s；巔峰 99 秒、18 tok/s。情境 3（忙碌中插入長請求、12 人）：148 筆中 140 成功。8 筆（64K 3 筆、8K 5 筆）同一瞬間一起失敗：引擎回「記憶體已滿」，但分流程式帳面只預扣 254,976／262,144；原因尚未查證。128K 3/3（等待 111 秒）、256K 3/3（253 秒）。短請求等待：插入前 34 秒；128K 期間 100 秒（最長 213）；256K 期間 203 秒（最長 329）；之後 49 秒。情境 4：滿載排隊 4/4（最久等 100 秒）；逾時照設計回 429（3/4 成功）；中斷 0.12 秒釋放。情境 5（多輪）：848/848 成功；第 1 輪等待中位 1.9 秒、後續 0.8–1.9 秒，前面對話重用 99–100%（負載輕，不推容量）。"
+        "Scenario 1 (one very long request, alone): 6/6 OK. 128K: wait 22.4 s, 130 tok/s; 256K: wait 53.0 s, slowest 101 tok/s; memory 27,285 MiB. Gemma 4 same test: 128K 57 s / 38 tok/s, 256K 198 s / 22 tok/s, 73,921 MiB. Scenario 2 (random arrivals, one card): normal 6 users 92/92 OK; wait median 5.1 s (8K 4.7, 64K 20.3; 95% within 31.9); speed median 36, slowest 18.1 tok/s; queue up to 3, longest 37 s. Peak 12 users 104/104 OK; wait median 42.5 s (8K 38.6, 64K 58.8; 95% within 103); speed median 26, slowest 12.3 tok/s; queue up to 9, longest 123 s. Gemma 4 same test: normal median 9.6 s, 20 tok/s; peak 99 s, 18 tok/s. Scenario 3 (long request into a busy card, 12 users): 140 of 148 OK. 8 requests (3 × 64K, 5 × 8K) failed together at one moment: the engine said its memory was full although the gateway had reserved 254,976 of 262,144 tokens; cause not confirmed yet. 128K 3/3 (wait 111 s), 256K 3/3 (253 s). Short requests: before 34 s; during 128K 100 s (longest 213); during 256K 203 s (longest 329); after 49 s. Scenario 4: full pool 4/4 (longest wait 100 s); queue limit returns 429 as designed (3/4 OK); cancel frees in 0.12 s. Scenario 5 (multi-turn): 848/848 OK; first turn median 1.9 s, later turns 0.8–1.9 s, earlier conversation reused 99–100% (light load, not a capacity figure). 12/14 rerun of scenario 3 with the fix: 150/150 OK, 0 failed; 128K 3/3 (109 s), 256K 3/3 (170 s); median 37, slowest 18.2 tok/s.",
+        "情境 1（超長單筆、單獨）：6/6 成功。128K 等待 22.4 秒、130 tok/s；256K 等待 53.0 秒、最慢 101 tok/s；顯存 27,285 MiB。同條件 Gemma 4：128K 57 秒／38 tok/s、256K 198 秒／22 tok/s、73,921 MiB。情境 2（隨機進出、單卡）：一般 6 人 92/92 成功；等待中位 5.1 秒（8K 4.7、64K 20.3；95% 的請求在 31.9 秒內）；速度中位 36、最慢 18.1 tok/s；排隊最多 3、最久 37 秒。巔峰 12 人 104/104 成功；等待中位 42.5 秒（8K 38.6、64K 58.8；95% 在 103 秒內）；速度中位 26、最慢 12.3 tok/s；排隊最多 9、最久 123 秒。同條件 Gemma 4：一般中位 9.6 秒、20 tok/s；巔峰 99 秒、18 tok/s。情境 3（忙碌中插入長請求、12 人）：148 筆中 140 成功。8 筆（64K 3 筆、8K 5 筆）同一瞬間一起失敗：引擎回「記憶體已滿」，但分流程式帳面只預扣 254,976／262,144；原因：做完的請求仍佔記憶體。12/14 修正版重跑：150/150 成功、0 失敗；128K 3/3（等待 109 秒）、256K 3/3（170 秒）；短請求等待插入前 24 秒、128K 期間 101、256K 期間 154、之後 39 秒；速度中位 37、最慢 18.2 tok/s。12/11 原始結果：128K 3/3（等待 111 秒）、256K 3/3（253 秒）。短請求等待：插入前 34 秒；128K 期間 100 秒（最長 213）；256K 期間 203 秒（最長 329）；之後 49 秒。情境 4：滿載排隊 4/4（最久等 100 秒）；逾時照設計回 429（3/4 成功）；中斷 0.12 秒釋放。情境 5（多輪）：848/848 成功；第 1 輪等待中位 1.9 秒、後續 0.8–1.9 秒，前面對話重用 99–100%（負載輕，不推容量）。"
        ],
        [
         "Done",
@@ -2285,8 +2285,8 @@
     }
    ],
    "story_note": [
-    "Single-card tests, 12/11, Gemma 4 26B. Speed and wait targets are not met yet under either load; borrowing a card is coded, not tested. Also: a 40-minute multi-turn run finished 902/902. 256K squeezed into a busy card: 6 of 68 short requests were turned away after 10 min in the queue, so borrow a card. Qwen3.6 done; Inkling 2 Mini done (newer engine build); model comparison in the full data. Qwen3.6, long request into a busy card: 8 of 148 failed at once (engine memory full while the gateway's count was below the limit); cause: finished requests still held memory; fix coded, not tested yet.",
-    "12/11 單卡實測，Gemma 4 26B。兩種負載都還沒達到速度與等待目標；借卡切換程式有、未實測。另：多輪對話連跑 40 分鐘 902/902 成功。256K 硬塞進忙碌的卡：68 筆短請求有 6 筆排隊 10 分鐘被拒，所以要借卡。Qwen3.6 已完成；Inkling 2 Mini 已完成（引擎版本較新）；模型比較見完整數據。Qwen3.6 忙碌中插入長請求：148 筆有 8 筆同時失敗（引擎記憶體已滿，分流帳面卻未超過），原因：做完的請求仍佔記憶體；修正程式有、未實測。"
+    "Single-card tests, 12/11, Gemma 4 26B. Speed and wait targets are not met yet under either load; borrowing a card is coded, not tested. Also: a 40-minute multi-turn run finished 902/902. 256K squeezed into a busy card: 6 of 68 short requests were turned away after 10 min in the queue, so borrow a card. Qwen3.6 done; Inkling 2 Mini done (newer engine build); model comparison in the full data. Qwen3.6, long request into a busy card: 8 of 148 failed at once (engine memory full while the gateway's count was below the limit); cause: finished requests still held memory; fixed and retested 12/14: 150/150 OK.",
+    "12/11 單卡實測，Gemma 4 26B。兩種負載都還沒達到速度與等待目標；借卡切換程式有、未實測。另：多輪對話連跑 40 分鐘 902/902 成功。256K 硬塞進忙碌的卡：68 筆短請求有 6 筆排隊 10 分鐘被拒，所以要借卡。Qwen3.6 已完成；Inkling 2 Mini 已完成（引擎版本較新）；模型比較見完整數據。Qwen3.6 忙碌中插入長請求：148 筆有 8 筆同時失敗（引擎記憶體已滿，分流帳面卻未超過），原因：做完的請求仍佔記憶體；已修正，12/14 重跑 150/150 成功。"
    ]
   }
  ],
@@ -2574,8 +2574,8 @@
    "每請求維持 TPS 20 以上（單卡固定 8 筆實測 25）；超長輸入以專卡處理，不拖慢一般請求。"
   ],
   "next": [
-   "First reply is 27–78 s against a 3 s target; multi-card and multi-server operation is not tested yet. Qwen3.6: 8 of 148 failed together (finished requests still held memory); the fix is not tested yet.",
-   "首次回應 27～78 秒，未達 3 秒目標；多卡與多台運作尚未實測。Qwen3.6 有 8/148 筆同時失敗（做完的請求仍佔記憶體），修正尚未實測。"
+   "First reply is 27–78 s against a 3 s target; multi-card and multi-server operation is not tested yet. Qwen3.6: 8 of 148 failed together (finished requests still held memory); fixed, 12/14 rerun 150/150 OK.",
+   "首次回應 27～78 秒，未達 3 秒目標；多卡與多台運作尚未實測。Qwen3.6 有 8/148 筆同時失敗（做完的請求仍佔記憶體），已修正，12/14 重跑 150/150 成功。"
   ],
   "rows": [
    [
