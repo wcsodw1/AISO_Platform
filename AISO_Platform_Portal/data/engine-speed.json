@@ -1,0 +1,277 @@
+{
+ "date": "2026-12-14",
+ "machine": "RTX PRO 6000 (single card)",
+ "conditions_en": "Same model, same prompts, output 1,024 tokens, temperature 0, median of 3 runs; each engine against llama.cpp run on the same card the same day",
+ "conditions_zh": "同一模型、同一批提示、輸出 1,024 tokens、溫度 0、3 次取中位數；每個引擎都與同一張卡、同一天的 llama.cpp 對照",
+ "models": [
+  {
+   "key": "inkling",
+   "name": "Inkling 2 Mini",
+   "file": "GGUF Q4_K_M",
+   "engines": [
+    {
+     "key": "maya",
+     "name": "Maya",
+     "same_precision": true,
+     "base": [
+      {
+       "cell": "1x4096",
+       "tok_s": 82.2,
+       "ttft_s": 1.43
+      },
+      {
+       "cell": "1x8192",
+       "tok_s": 68.9,
+       "ttft_s": 3.22
+      },
+      {
+       "cell": "1x16384",
+       "tok_s": 49.9,
+       "ttft_s": 8.11
+      },
+      {
+       "cell": "5x4096",
+       "tok_s": 172.2,
+       "ttft_s": 6.18
+      },
+      {
+       "cell": "5x8192",
+       "tok_s": 127.5,
+       "ttft_s": 11.35
+      },
+      {
+       "cell": "5x16384",
+       "tok_s": 70.5,
+       "ttft_s": 28.9
+      }
+     ],
+     "run": [
+      {
+       "cell": "1x4096",
+       "tok_s": 124.3,
+       "ttft_s": 0.9
+      },
+      {
+       "cell": "1x8192",
+       "tok_s": 112.5,
+       "ttft_s": 1.63
+      },
+      {
+       "cell": "1x16384",
+       "tok_s": 94.7,
+       "ttft_s": 3.2
+      },
+      {
+       "cell": "5x4096",
+       "tok_s": 222.4,
+       "ttft_s": 2.98
+      },
+      {
+       "cell": "5x8192",
+       "tok_s": 185.1,
+       "ttft_s": 5.47
+      },
+      {
+       "cell": "5x16384",
+       "tok_s": 139.9,
+       "ttft_s": 10.36
+      }
+     ],
+     "report": "maya-report.html",
+     "result": "benchmark-result.html#maya-inkling",
+     "note_en": "Quality not assessed in this round",
+     "note_zh": "本輪未評估品質"
+    },
+    {
+     "key": "magnitude",
+     "name": "Magnitude",
+     "same_precision": false,
+     "base": [
+      {
+       "cell": "1x4096",
+       "tok_s": 84.9,
+       "ttft_s": 1.37
+      },
+      {
+       "cell": "1x8192",
+       "tok_s": 72.1,
+       "ttft_s": 3.09
+      },
+      {
+       "cell": "1x16384",
+       "tok_s": 52.2,
+       "ttft_s": 7.73
+      },
+      {
+       "cell": "5x4096",
+       "tok_s": 189.9,
+       "ttft_s": 5.52
+      },
+      {
+       "cell": "5x8192",
+       "tok_s": 139.3,
+       "ttft_s": 10.59
+      },
+      {
+       "cell": "5x16384",
+       "tok_s": 76.9,
+       "ttft_s": 26.92
+      }
+     ],
+     "run": [
+      {
+       "cell": "1x4096",
+       "tok_s": 94.3,
+       "ttft_s": 0.52
+      },
+      {
+       "cell": "1x8192",
+       "tok_s": 86.4,
+       "ttft_s": 0.81
+      },
+      {
+       "cell": "1x16384",
+       "tok_s": 71.1,
+       "ttft_s": 1.59
+      },
+      {
+       "cell": "5x4096",
+       "tok_s": 209.9,
+       "ttft_s": 2.73
+      },
+      {
+       "cell": "5x8192",
+       "tok_s": 175.4,
+       "ttft_s": 5.26
+      },
+      {
+       "cell": "5x16384",
+       "tok_s": 130.4,
+       "ttft_s": 9.96
+      }
+     ],
+     "report": "magnitude-report.html",
+     "result": "benchmark-result.html#magnitude",
+     "note_en": "Reads the same file but runs expert weights as NVFP4: precision differs",
+     "note_zh": "讀同一檔，惟專家層以 NVFP4 運算：精度不同"
+    }
+   ]
+  },
+  {
+   "key": "gemma26",
+   "name": "Gemma 4 26B",
+   "file": "GGUF Q4_K_M",
+   "engines": [
+    {
+     "key": "magnitude",
+     "name": "Magnitude",
+     "same_precision": false,
+     "base": [
+      {
+       "cell": "1x4096",
+       "tok_s": 137.6,
+       "ttft_s": 0.7
+      },
+      {
+       "cell": "1x8192",
+       "tok_s": 102.8,
+       "ttft_s": 2.42
+      },
+      {
+       "cell": "1x16384",
+       "tok_s": 84.7,
+       "ttft_s": 3.94
+      },
+      {
+       "cell": "5x4096",
+       "tok_s": 301.7,
+       "ttft_s": 2.41
+      },
+      {
+       "cell": "5x8192",
+       "tok_s": 229.8,
+       "ttft_s": 5.28
+      },
+      {
+       "cell": "5x16384",
+       "tok_s": 162.8,
+       "ttft_s": 9.99
+      }
+     ],
+     "run": [
+      {
+       "cell": "1x4096",
+       "tok_s": 212.5,
+       "ttft_s": 0.3
+      },
+      {
+       "cell": "1x8192",
+       "tok_s": 195.1,
+       "ttft_s": 0.61
+      },
+      {
+       "cell": "1x16384",
+       "tok_s": 165.4,
+       "ttft_s": 1.28
+      },
+      {
+       "cell": "5x4096",
+       "tok_s": 423.6,
+       "ttft_s": 2.14
+      },
+      {
+       "cell": "5x8192",
+       "tok_s": 322.4,
+       "ttft_s": 5.09
+      },
+      {
+       "cell": "5x16384",
+       "tok_s": 213.6,
+       "ttft_s": 11.55
+      }
+     ],
+     "report": "magnitude-report.html",
+     "result": "benchmark-result.html#magnitude",
+     "note_en": "Expert weights run as NVFP4: precision differs",
+     "note_zh": "專家層以 NVFP4 運算：精度不同"
+    }
+   ]
+  }
+ ],
+ "pending": [
+  {
+   "name": "Kyojin",
+   "model": "Gemma 4 26B",
+   "en": "Running today about 17:25–18:15 (EXL3 4.1 bit, same size as Q4_K_M)",
+   "zh": "今日約 17:25–18:15 測試（EXL3 4.1 bit，與 Q4_K_M 同大小）",
+   "report": "kyojin-report.html"
+  },
+  {
+   "name": "Basalt",
+   "model": "Inkling 2 Mini, Gemma 4 26B",
+   "en": "Queued today after Kyojin",
+   "zh": "今日排在 Kyojin 之後",
+   "report": "basalt-report.html"
+  }
+ ],
+ "not_same": [
+  {
+   "name": "SGLang",
+   "en": "Tested on BF16 with vLLM as the reference, not against llama.cpp Q4_K_M",
+   "zh": "以 BF16、對照 vLLM 測試，未與 llama.cpp Q4_K_M 同條件",
+   "report": "sglang-report.html"
+  },
+  {
+   "name": "TensorFold",
+   "en": "Only Qwen3.6 35B in another format; this version cannot load Inkling or Gemma 4",
+   "zh": "僅有 Qwen3.6 35B 不同格式結果；此版本無法載入 Inkling 與 Gemma 4",
+   "report": "tensorfold-report.html"
+  },
+  {
+   "name": "gufo",
+   "en": "AMD mini PC only; no NVIDIA build",
+   "zh": "僅支援 AMD 迷你電腦，無 NVIDIA 版本",
+   "report": "gufo-report.html"
+  }
+ ]
+}

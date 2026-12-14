@@ -1,0 +1,32 @@
+/* Inference engine speed on one page (David 2026-12-14: 推論引擎全部放一頁，相同參數比較速度). Flat frames, text >= 16px. */
+main.es{max-width:1180px}
+main.es .es-head{margin:6px 0 16px;padding:14px 18px;border:1px solid rgba(243,239,229,.16);font-size:16px;color:#cfc7b4}
+main.es .es-head b{display:block;font-size:26px;line-height:1.2;color:#f2b441;margin-bottom:4px}
+main.es .es-pick{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 14px}
+main.es .es-grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+main.es .es-grp>span{font-size:16px;color:#98a0ad;margin-right:4px}
+main.es button.es-b{font:inherit;font-size:16px;padding:8px 14px;background:transparent;color:#e9e2d2;border:1px solid rgba(243,239,229,.25);cursor:pointer}
+main.es button.es-b.on{border-color:#f2b441;color:#f2b441;background:rgba(242,180,65,.1)}
+main.es .es-card{margin:0 0 18px;padding:14px 18px;border:1px solid rgba(243,239,229,.16)}
+main.es .es-card h2{font-size:21.33px;margin:0 0 10px;color:#f3efe5}
+main.es .es-row{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) 96px;gap:10px;align-items:center;margin:8px 0;font-size:16px}
+main.es .es-row .nm{color:#f3efe5}
+main.es .es-row .nm em{display:block;font-style:normal;color:#98a0ad;font-size:16px}
+main.es .es-bar{position:relative;height:30px;background:#14161a}
+main.es .es-bar i{position:absolute;left:0;top:0;bottom:0;background:#6b717b}
+main.es .es-bar i.eng{background:#6fdc9a}
+main.es .es-bar i.eng.diff{background:repeating-linear-gradient(135deg,#6fdc9a 0 8px,#4aa877 8px 14px)}
+main.es .es-bar span{position:absolute;left:8px;top:50%;transform:translateY(-50%);color:#1b1712;font-weight:700}
+main.es .es-row .pc{font-weight:800;text-align:right}
+main.es .g{color:#6fdc9a}main.es .r{color:#ef8f78}main.es .n{color:#98a0ad}
+main.es .es-note{font-size:16px;color:#98a0ad;margin:8px 0 0}
+main.es .es-tbl{overflow-x:auto}
+main.es table{border-collapse:collapse;width:100%;font-size:16px}
+main.es th,main.es td{padding:8px 10px;border-bottom:1px solid rgba(243,239,229,.12);text-align:center}
+main.es th{color:#c8b875;font-weight:600}
+main.es td:first-child,main.es th:first-child{text-align:left}
+main.es ul.es-l{margin:0;padding:0;list-style:none}
+main.es ul.es-l li{font-size:16px;color:#e9e2d2;padding:8px 0;border-bottom:1px solid rgba(243,239,229,.08)}
+main.es ul.es-l li b{color:#f3efe5;margin-right:8px}
+main.es ul.es-l a{color:#f2b441}
+@media(max-width:640px){main.es .es-row{grid-template-columns:96px minmax(0,1fr) 64px}main.es th,main.es td{padding:6px 4px}}
