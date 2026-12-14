@@ -138,6 +138,15 @@
         <p style="font-size:16px;color:#bdb7a9">PRO6000, one card, llama.cpp. Inkling has no draft helper (MTP), so only the batch size changed (4096 / 2048). 3 runs per case, 12 of 12 passed, 12/14.<small class="zhs">PRO6000 一張卡。Inkling 沒有猜字小幫手（MTP），只改批次大小（4096／2048）。每格 3 次，12／12 成功，12/14。</small> <a href="data/AISO_PRO6000_inkling_optimize_20261214.json" download style="color:#d4bb6a">Download .JSON</a></p>
       </section>
     </div>
+    <div id="brMaya" hidden>
+      <section class="report-section st-std" id="mayaInk" aria-label="Project Maya against llama.cpp on Inkling 2 Mini">
+        <header><h2>Project Maya on Inkling 2 Mini<span class="zh">Maya 對照・Inkling</span></h2></header>
+        <p style="color:#f3efe5;font-size:28px;margin:8px 0">Same model file: Maya is faster than llama.cpp in every case<small class="zhs">同一模型檔，Maya 於各條件皆快於 llama.cpp</small></p>
+        <p style="font-size:22px"><b style="color:#6fdc9a">+29～+98%</b> total output<small class="zhs">總輸出</small>　<b style="color:#6fdc9a">−37～−64%</b> first-word wait<small class="zhs">首字等待</small>　<b style="color:#e0a283">quality not tested<small class="zhs">品質未測</small></b></p>
+        <div class="table-wrap"><table class="v2-table"><thead><tr><th>People × input<small class="zhs">人數 × 輸入</small></th><th>Output tok/s<small class="zhs">總輸出</small></th><th>Change<small class="zhs">差異</small></th><th>First word (s)<small class="zhs">首字（秒）</small></th><th>Change<small class="zhs">差異</small></th></tr></thead><tbody><tr><td>1 × 4K</td><td>82.2 → 124.3</td><td><b style="color:#6fdc9a">+51%</b></td><td>1.43 → 0.9</td><td><b style="color:#6fdc9a">−37%</b></td></tr><tr><td>1 × 8K</td><td>68.9 → 112.5</td><td><b style="color:#6fdc9a">+63%</b></td><td>3.22 → 1.63</td><td><b style="color:#6fdc9a">−49%</b></td></tr><tr><td>1 × 16K</td><td>49.9 → 94.7</td><td><b style="color:#6fdc9a">+90%</b></td><td>8.11 → 3.2</td><td><b style="color:#6fdc9a">−61%</b></td></tr><tr><td>5 × 4K</td><td>172.2 → 222.4</td><td><b style="color:#6fdc9a">+29%</b></td><td>6.18 → 2.98</td><td><b style="color:#6fdc9a">−52%</b></td></tr><tr><td>5 × 8K</td><td>127.5 → 185.1</td><td><b style="color:#6fdc9a">+45%</b></td><td>11.35 → 5.47</td><td><b style="color:#6fdc9a">−52%</b></td></tr><tr><td>5 × 16K</td><td>70.5 → 139.9</td><td><b style="color:#6fdc9a">+98%</b></td><td>28.9 → 10.36</td><td><b style="color:#6fdc9a">−64%</b></td></tr></tbody></table></div>
+        <p style="font-size:16px;color:#bdb7a9">llama.cpp → Maya. PRO6000, one card, Inkling 2 Mini Q4_K_M, 1 and 5 people, 3 runs per case, 12 of 12 passed, 12/14. Maya stopped before 1024 tokens in 8 of 54 requests (98.4% of target output).<small class="zhs">llama.cpp → Maya。PRO6000 一張卡、Inkling 2 Mini Q4_K_M、1 與 5 人、每格 3 次、12／12 成功，12/14。Maya 有 8／54 個請求未寫滿 1024 字即停止（總輸出量為目標的 98.4%）。</small> <a href="data/AISO_PRO6000_inkling_maya_20261214.json" download style="color:#d4bb6a">Download .JSON</a></p>
+      </section>
+    </div>
     <div id="brModels" hidden>
       <h3 class="mc-h">Gemma 4 26B A4B vs Inkling 2 Mini<small>AISO1-Windows · llama.cpp · Q4_K_M · 輸出 1024 新基準為 flash attention on；下方輸出 256 舊結果為 off、未重跑</small></h3>
       <section class="report-section st-std" id="purposeBox" aria-label="Purpose">
@@ -159,7 +168,7 @@
     </div>
   </main>
   <script src="machine-picker.js?v=21"></script>
-  <script src="benchmark-result.js?v=30"></script>
+  <script src="benchmark-result.js?v=31"></script>
   <script src="bench-viz.js?v=66"></script>
   <script src="dynamo-bench.js?v=1" defer></script>
   <script src="stress-test-aiso1win-cap.js?v=19"></script>

@@ -1,0 +1,87 @@
+{
+ "date": "2026-12-14",
+ "machine": "PRO6000, one card",
+ "model": "Inkling 2 Mini Q4_K_M, same file for both engines",
+ "engines": [
+  "llama.cpp b12887",
+  "Project Maya"
+ ],
+ "output_tokens": 1024,
+ "runs": "3 per case, 12 of 12 cases passed",
+ "early_stops": "Maya stopped before 1024 tokens in 8 of 54 requests (98.4% of target output); llama.cpp in 0",
+ "quality": "not tested in this run",
+ "cases": [
+  {
+   "users": 1,
+   "input": "4K",
+   "llama": {
+    "tok_s": 82.2,
+    "ttft_s": 1.43
+   },
+   "maya": {
+    "tok_s": 124.3,
+    "ttft_s": 0.9
+   }
+  },
+  {
+   "users": 1,
+   "input": "8K",
+   "llama": {
+    "tok_s": 68.9,
+    "ttft_s": 3.22
+   },
+   "maya": {
+    "tok_s": 112.5,
+    "ttft_s": 1.63
+   }
+  },
+  {
+   "users": 1,
+   "input": "16K",
+   "llama": {
+    "tok_s": 49.9,
+    "ttft_s": 8.11
+   },
+   "maya": {
+    "tok_s": 94.7,
+    "ttft_s": 3.2
+   }
+  },
+  {
+   "users": 5,
+   "input": "4K",
+   "llama": {
+    "tok_s": 172.2,
+    "ttft_s": 6.18
+   },
+   "maya": {
+    "tok_s": 222.4,
+    "ttft_s": 2.98
+   }
+  },
+  {
+   "users": 5,
+   "input": "8K",
+   "llama": {
+    "tok_s": 127.5,
+    "ttft_s": 11.35
+   },
+   "maya": {
+    "tok_s": 185.1,
+    "ttft_s": 5.47
+   }
+  },
+  {
+   "users": 5,
+   "input": "16K",
+   "llama": {
+    "tok_s": 70.5,
+    "ttft_s": 28.9
+   },
+   "maya": {
+    "tok_s": 139.9,
+    "ttft_s": 10.36
+   }
+  }
+ ]
+}
