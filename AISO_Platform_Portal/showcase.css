@@ -29,8 +29,10 @@
 .uc-reply{display:grid;grid-template-columns:minmax(0,1fr);flex:1;min-width:0}
 .uc-wait,.uc-answer{grid-area:1/1;min-width:0}
 .uc-answer ul{padding-left:18px}
-.uc-pic{display:block;width:220px;max-width:100%;height:auto;border-radius:4px}
-.uc-answer .uc-pic{width:260px;margin-bottom:8px}
+.uc-pic{display:block;width:300px;max-width:100%;height:auto;border-radius:4px}
+.uc-answer .uc-pic{margin-bottom:8px;aspect-ratio:4/3;object-fit:cover}
+.uc-mark{transition:opacity .5s ease}
+.uc-scene.s-nobot .uc-mark,.uc-scene.s-work .uc-mark{opacity:0}
 .uc-files{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
 .uc-file{display:inline-flex;align-items:center;gap:8px;padding:4px 10px 4px 5px;border:1px solid rgba(244,239,228,.2);border-radius:4px;background:rgba(255,255,255,.05);white-space:nowrap}
 .uc-scene .uc-file b{padding:0 6px;border-radius:3px;background:rgba(200,184,117,.18);font-size:16px}

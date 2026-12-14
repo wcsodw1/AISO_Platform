@@ -18,6 +18,7 @@ Product imagery is used only when the hardware identity can be matched to an off
 | `hgx-h100-supermicro.jpg` / `hgx-h100-supermicro-cutout.png` | Supermicro SYS-821GE-TNHR eight-GPU HGX H100 chassis; the `-cutout.png` is the same photo with the background removed (去背處理) | [Supermicro system product page](https://www.supermicro.com/en/products/system/GPU/8U/SYS-821GE-TNHR) |
 | `dgx-h200-system.jpg` / `dgx-h200-system-cutout.png` | NVIDIA DGX H200 system, three-quarter view; the `-cutout.png` is the same photo with the background removed (去背處理) | [START CDC DGX H200 product gallery](https://startcdc.com/produkt/dgx-h200) |
 | `dgx-b200-reference.png` | DGX B200 chassis for the VIS equipment comparison | [NVIDIA DGX B200 User Guide, front view with bezel](https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html) |
+| `showcase-server.webp` | Home use-case demo (image understanding); not a catalog image | Cropped and resized from `pro6000-8gpu-server-cutout.png` on 2026-12-14 |
 | `sparkle-arc-pro-b70-blower.webp` | SPARKLE Intel Arc Pro B70 32GB Blower / SBP70W-32G | SPARKLE official product page: <https://www.sparkle.com.tw/en/products/view/23a450ddb59E>; official transparent 2000×2000 PNG converted to 1200×1200 WebP on 2026-11-12 |
 | `sparkle-arc-pro-b60-blower.webp` | SPARKLE Intel Arc Pro B60 24GB Blower | SPARKLE official product page: <https://www.sparkle.com.tw/en/products/view/26C8B0add19C>; official transparent 2000×2000 PNG converted to 1200×1200 WebP on 2026-11-12 |
 
