@@ -27,7 +27,7 @@
     const odd = r => !r.retest ? "" : `<small style="display:block;font-size:16px;color:#e0a283">${r.engine === "sglang" && r.input === 16384 ? bi("retested, still slow", "複測仍偏慢") : bi("retest", "複測")}</small>`;
     const off = r => {
       if (r.model === "inkling" && r.np === 30 && r.engine === "magnitude") return bi("Not run (already collapsed at 20 users: about 1–3 tok/s each)", "未測（20 人時已崩潰：每人約 1～3 tok/s）");
-      if (r.status === "啟動失敗") return bi("did not start", "啟動失敗") + odd(r);
+      if (r.status === "啟動失敗") return (r.engine === "tensorfold" ? bi("does not fit", "放不下") : bi("did not start", "啟動失敗")) + odd(r);
       return r.status === "未跑" ? bi("not run", "未測") : r.status;
     };
     const cell = r => !r ? "—" : r.status !== "ok" ? `<span style="color:#8f8b82">${off(r)}</span>` : `<b style="color:${pass(r) ? "#6fdc9a" : "#e0a283"}">${Math.floor(r.per_user_tok_s_min)} · ${r.ttft_p95_s.toFixed(1)}</b>${r.short ? " *" : ""}${odd(r)}`;
@@ -95,8 +95,8 @@
       <details><summary style="font-size:18px;cursor:pointer">Notes and every cell<small class="zhs">備註與全部數據</small></summary>
         <p style="font-size:16px">Each cell: slowest person tok/s · first word s (95%). * = some answers stopped before 1024 tokens.<small class="zhs">每格：最慢的人每秒字數 · 首字秒（95%）。* 代表部分回答未寫滿 1024。</small></p>
         <p style="font-size:16px">Cells marked "retest" were run again on 12/15, with vLLM and SGLang warmed up first. On Inkling + vLLM and Gemma + SGLang the warmed 10-person 4K run passed (first word 1.8 s) where the cold one did not.<small class="zhs">標「複測」的格子 12/15 重跑，vLLM、SGLang 先暖機。暖機後 Inkling × vLLM、Gemma × SGLang 的 10 人 4K 首字 1.8 秒、達標（冷啟動時未達標）。</small></p>
-        <p style="font-size:16px">Inkling + vLLM at 4K shows 10 passing while 5 did not (5.5 s). The 5-person cell was not warmed up, so this is probably the same start-up effect (not verified).<small class="zhs">Inkling × vLLM 4K 出現 10 人達標、5 人未達標（5.5 秒）。5 人格未暖機，推測是同一啟動效應（未驗證）。</small></p>
-        <p style="font-size:16px">TensorFold: 10 people run; 20 do not fit in memory at this context size (18,432 per person).<small class="zhs">TensorFold 10 人可跑；以每人 18,432 的上下文，20 人放不下。</small></p>
+        <p style="font-size:16px">Inkling + vLLM, 4K, 5 people: the earlier 5.5 s first word was a start-up effect; warmed up it is 0.89 s.<small class="zhs">Inkling × vLLM 4K 5 人：原本首字 5.5 秒是啟動效應，暖機後 0.89 秒。</small></p>
+        <p style="font-size:16px">TensorFold: 10 people run; 20 do not fit. It still did not start after the context was reduced to input + 2K (8K: the server log says it cannot reserve 20 places; 4K: cause not verified, log overwritten).<small class="zhs">TensorFold 10 人可跑；20 人放不下：上下文縮為「輸入＋2K」仍啟動失敗（8K 紀錄顯示無法保留 20 個位置；4K 原因未核實，紀錄被覆蓋）。</small></p>
         <p style="font-size:16px">Project Maya: at most 8 requests were writing at once at 10, 20 and 30 people; the rest waited. 8 is a limit built into the program, not a setting.<small class="zhs">Project Maya 在 10、20、30 人時同時最多 8 個在產生，其餘排隊。上限 8 寫在程式內，無法用設定調高。</small></p>
         <p style="font-size:16px">SGLang, Gemma 4, 16K, 10 people: slow again on retest (9 tok/s slowest). The first run's server log showed its memory pool full and requests restarted.<small class="zhs">SGLang、Gemma 4、16K、10 人：複測仍慢（最慢 9 token）。首次的伺服器紀錄顯示記憶池滿、請求被撤回重算。</small></p>
         <p style="font-size:16px">Magnitude, Inkling, 20 people: speed collapsed to about 1–3 tok/s per person.<small class="zhs">Magnitude × Inkling 20 人：每人僅剩約 1～3 token，已無法使用。</small></p>
