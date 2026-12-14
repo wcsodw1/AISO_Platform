@@ -4,9 +4,6 @@ const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&
 
 const EN_COPY = {
   "半導體製造龍頭 POC：於 PRO6000 8 GPU 系統中啟用 4 張 GPU，完成 GPT-OSS-120B 與 Llama-3.3-70B Benchmark。": "Leading semiconductor manufacturer POC: 4 of the 8 GPUs enabled on the PRO6000 system; GPT-OSS-120B and Llama-3.3-70B benchmarks completed.",
-  "把模型與算力，": "Turn models and compute",
-  "轉化為真正可用的企業 AI 能力。": "into enterprise AI that works.",
-  "從 Consumer AI PC、AI Workstation 到 AI Server，依模型規模、工作負載與部署需求，選擇經過實測驗證的本地 AI 系統。": "Choose local AI systems for your models, workloads and deployment needs—from personal AI PCs to enterprise servers.",
   "輕量模型，直接對話。": "Local models. Direct conversations.",
   "你好，請用一句話介紹你自己。": "Hi, introduce yourself in one sentence.",
   "你好！我是你的 AI 助理，可以協助你解答問題、整理資訊與撰寫內容。": "Hi! I can help you answer questions, organize information and write content.",

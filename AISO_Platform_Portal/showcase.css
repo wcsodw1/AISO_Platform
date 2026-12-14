@@ -73,3 +73,11 @@
 @keyframes ucWave{to{transform:scaleY(.35)}}
 @media(max-width:600px){.uc-head{padding:12px}.uc-head>span{letter-spacing:.08em}.uc-body{padding:16px 12px 12px}.uc-stage{padding:14px 10px}.uc-composer{margin:0 10px 10px}.uc-user{max-width:100%}.uc-bot{padding:10px;gap:8px}.uc-controls{padding:10px 8px 12px;gap:6px}.uc .uc-controls button{padding:6px 9px}}
 @media(prefers-reduced-motion:reduce){.uc *,.uc *:after{animation:none!important;transition:none!important}}
+/* home hero, left column: one title and one line per language */
+.hero-lang{margin:0 0 36px}
+.brand-hero h1{margin-bottom:0}
+.brand-hero .hero-title{max-width:620px;margin:32px 0 0;font-size:clamp(24px,2.4vw,32px);font-weight:700;line-height:1.35;color:#f3efe5}
+.brand-hero .hero-sub{margin:12px 0 0;font-size:18px;line-height:1.6;color:#c8b875}
+.brand-hero .hero-title .zhs,.brand-hero .hero-sub .zhs,.brand-hero .hero-actions .zhs,.brand-hero .hero-stat .zhs{color:inherit!important;font-size:inherit!important;margin:0!important}
+.brand-hero .hero-title,.brand-hero .hero-sub{text-wrap:balance}
+.brand-hero .hero-stat>span{font-size:16px!important}
