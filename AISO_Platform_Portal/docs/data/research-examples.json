@@ -307,8 +307,8 @@
    }
   ],
   "note": [
-   "Same model file, one person.",
-   "相同模型檔、單人。"
+   "Same model file, one person, on the AMD mini PC (AISO1), not the PRO 6000.",
+   "相同模型檔、單人；在 AMD 迷你電腦（AISO1）上測，不是 PRO6000。"
   ]
  },
  "maya": {
@@ -633,60 +633,62 @@
    }
   ],
   "note": [
-   "Real hardware 12/14. The single-machine case is what happens by design, not a measured run.",
-   "「只有一台」是推論，不是實測。"
+   "Real hardware 12/14. The single-machine case is by design, not a measured run. +8% comes from a separate test of the extra layer.",
+   "12/14 實機。「只有一台」是推論，不是實測；+8% 是另一項「多一層」的測試。"
   ]
  },
  "rayserve": {
   "story": [
-   "32 people send 4K-token requests to one card at once.",
-   "32 人同時對一張卡送 4 千 token 的請求。"
+   "The number of people goes up and down during the day.",
+   "一天裡使用人數時多時少。"
   ],
   "a": [
    [
-    "One at a time",
-    "一次一人"
+    "2 copies always on",
+    "固定開 2 份"
    ],
    [
     [
-     "118 tok/s",
-     ""
+     "1,248 GPU-seconds",
+     "占用 1,248 GPU 秒"
     ]
    ]
   ],
   "b": [
    [
-    "32 together",
-    "32 人一起"
+    "Ray Serve adds and removes",
+    "Ray Serve 自動增減"
    ],
    [
     [
-     "694 tok/s",
-     ""
-    ],
-    [
-     "first word 2.8 s",
-     "首字 2.8 秒"
+     "1,047 GPU-seconds",
+     "占用 1,047 GPU 秒"
     ]
    ]
   ],
   "chips": [
    {
-    "v": "+488%",
-    "en": "total output",
-    "zh": "總輸出",
+    "v": "−16%",
+    "en": "GPU time",
+    "zh": "GPU 占用時間",
     "good": true
    },
    {
-    "v": "160/160",
-    "en": "requests succeeded",
-    "zh": "請求成功",
+    "v": "0",
+    "en": "of 8,385 requests failed while scaling",
+    "zh": "8,385 個請求在擴縮期間的失敗數",
     "good": true
+   },
+   {
+    "v": "106 s",
+    "en": "wait for the 2nd copy",
+    "zh": "等第 2 份加開",
+    "good": false
    }
   ],
   "note": [
-   "Ray Serve 2.60 with vLLM, Gemma 4 26B, one card, 12/14.",
-   "一張卡、5 次。"
+   "One short sample; the quieter the day, the larger the saving. Gemma 4 26B on PRO 6000.",
+   "單一短樣本；閒的時間越長省越多。PRO6000、Gemma 4 26B。"
   ]
  }
 }
