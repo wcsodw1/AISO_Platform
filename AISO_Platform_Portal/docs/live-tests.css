@@ -47,3 +47,4 @@ main.lt .lt-tab{font:inherit;font-size:16px;text-align:left;color:#e9e2d2;backgr
 main.lt .lt-tab.on{border-color:#f2b441;background:rgba(242,180,65,.14);color:#f2b441}
 main.lt .lt-card h4{font-size:21.33px;margin:14px 0 4px;color:#f3efe5}
 main.lt .lt-empty{font-size:16px}
+main.lt .lt-note{font-size:16px;margin:4px 0 0;color:#cfc7b4}
