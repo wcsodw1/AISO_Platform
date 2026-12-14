@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-25",
+ "updated": "2026-12-14",
  "statuses": {
   "done": [
    "Done",
@@ -416,9 +416,21 @@
        "zh": "負載曲線",
        "crit_en": "NP 4, 8, 16, 32; 5 repeats; range reported",
        "crit_zh": "NP 4、8、16、32；各 5 次；報範圍",
-       "status": "planned",
+       "status": "done",
        "needs_en": "Finds where Ray Serve or the GPU saturates.",
-       "needs_zh": "找出 Ray Serve 或 GPU 的飽和點。"
+       "needs_zh": "找出 Ray Serve 或 GPU 的飽和點。",
+       "history": [
+        {
+         "at": "2026-12-14",
+         "status": "done",
+         "en": "PRO6000 GPU 2, one copy, vLLM 0.29.0 Gemma 4 26B, 256 output tokens, 5 repeats per point, 305/305 OK. Total tok/s at 1/4/8/16/32 at once: 1K 128/324/522/793/1108; 4K 118/270/393/538/694; 8K 102/224/302/370/447. Median first word at 32: 1K 0.69 s, 4K 2.8 s, 8K 6.1 s (slowest 11.7 s). Not saturated at 32.",
+         "zh": "PRO6000 GPU 2、單一副本、vLLM 0.29.0 Gemma 4 26B、輸出 256、每點 5 次，305/305 成功。總輸出 tok/s（同時 1/4/8/16/32）：1K 128/324/522/793/1108；4K 118/270/393/538/694；8K 102/224/302/370/447。32 人時首字中位：1K 0.69 秒、4K 2.8 秒、8K 6.1 秒（最慢 11.7 秒）。到 32 人仍未到頂。"
+        }
+       ],
+       "res_en": "One card keeps growing to 32 at once: 1,108 tok/s at 1K; first word waits 0.7 s at 1K, 6 s at 8K",
+       "res_zh": "一張卡到 32 人仍在成長：1K 總輸出 1,108 tok/s；首字 1K 約 0.7 秒、8K 約 6 秒",
+       "result_en": "PRO6000 GPU 2, one copy, vLLM 0.29.0 Gemma 4 26B, 256 output tokens, 5 repeats per point, 305/305 OK. Total tok/s at 1/4/8/16/32 at once: 1K 128/324/522/793/1108; 4K 118/270/393/538/694; 8K 102/224/302/370/447. Median first word at 32: 1K 0.69 s, 4K 2.8 s, 8K 6.1 s (slowest 11.7 s). Not saturated at 32.",
+       "result_zh": "PRO6000 GPU 2、單一副本、vLLM 0.29.0 Gemma 4 26B、輸出 256、每點 5 次，305/305 成功。總輸出 tok/s（同時 1/4/8/16/32）：1K 128/324/522/793/1108；4K 118/270/393/538/694；8K 102/224/302/370/447。32 人時首字中位：1K 0.69 秒、4K 2.8 秒、8K 6.1 秒（最慢 11.7 秒）。到 32 人仍未到頂。"
       }
      ],
      "mean_en": "Find how many users one setup can take.",
