@@ -654,8 +654,8 @@
       "category": "server",
       "name": "PRO6000 - HPE 2 GPU",
       "positioning": "HPE Dual-GPU AI Server",
-      "status": "Documentation Available",
-      "summary": "集中查看 HPE 兩卡設備的 SOP 與操作文件；Benchmark 待後續實機測試補充。",
+      "status": "Retired",
+      "summary": "HPE 兩卡設備已停用（2026-12-14）；SOP 與歷史測試數據保留。",
       "folder": "Workstation-Server/PRO6000-HPE-2GPU",
       "image": "assets/products/pro6000-server-chassis-cutout.png",
       "image_alt": "由使用者提供素材整理的 PRO6000 兩卡 AI Server 整機外型參考圖",
@@ -712,26 +712,9 @@
         "enabled": true
       },
       "family": {
-        "name": "PRO6000",
-        "positioning": "NVIDIA RTX PRO 6000 Blackwell Server · 2 / 4 / 8 GPU",
-        "gpus": [
-          {
-            "n": 2,
-            "id": "pro6000-hpe-2gpu",
-            "zh": "HPE · SOP 文件"
-          },
-          {
-            "n": 4,
-            "id": "pro6000-tpi-8gpu",
-            "zh": "半導體 POC · 8 卡機啟用 4 張 · Benchmark"
-          },
-          {
-            "n": 8,
-            "id": "pro6000-tpi-8gpu",
-            "zh": "TPI · 8 卡規格"
-          }
-        ]
-      }
+        "name": "PRO6000"
+      },
+      "retired": true
     },
     {
       "id": "pro6000-tpi-8gpu",
@@ -819,7 +802,20 @@
         "enabled": true
       },
       "family": {
-        "name": "PRO6000"
+        "name": "PRO6000",
+        "positioning": "NVIDIA RTX PRO 6000 Blackwell Server · 4 / 8 GPU",
+        "gpus": [
+          {
+            "n": 4,
+            "id": "pro6000-tpi-8gpu",
+            "zh": "半導體 POC · 8 卡機啟用 4 張 · Benchmark"
+          },
+          {
+            "n": 8,
+            "id": "pro6000-tpi-8gpu",
+            "zh": "TPI · 8 卡規格"
+          }
+        ]
       }
     },
     {

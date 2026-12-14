@@ -225,7 +225,7 @@ async function init(){
   renderHome();
 }
 
-const productsFor=category=>state.catalog.products.filter(product=>product.category===category);
+const productsFor=category=>state.catalog.products.filter(product=>product.category===category&&!product.retired);
 const categoryFor=id=>state.catalog.categories.find(category=>category.id===id);
 function machineMarkup(variant){
   const slots=variant==="server-eight"?8:variant==="server-dual"?2:4;
@@ -481,7 +481,7 @@ function renderModelList(){
 function renderResources(){
   state.category=null;state.product=null;state.previousView="resources";setSiteNav("resources");
   const grid=$("resourceProductGrid");grid.innerHTML="";
-  state.catalog.products.forEach(product=>{
+  state.catalog.products.filter(product=>!product.retired).forEach(product=>{
     const category=categoryFor(product.category)||{name:product.category};
     const button=document.createElement("button");button.className="resource-product-card";
     button.innerHTML=`<span>${esc(category.name)}</span><strong>${esc(product.name)}</strong><small>${esc(product.status||product.positioning)}</small><em>Open Resources →</em>`;
@@ -588,7 +588,7 @@ function searchableText(product){return JSON.stringify(product).toLowerCase()}
 function normalizedFolder(path){return String(path||"").replace(/\\/g,"/").replace(/^\/+|\/+$/g,"").toLowerCase()}
 async function runSearch(query){
   const normalized=query.trim().toLowerCase();if(normalized.length<2){show(previousViewId());return}
-  const hits=state.catalog.products.filter(product=>searchableText(product).includes(normalized));
+  const hits=state.catalog.products.filter(product=>!product.retired&&searchableText(product).includes(normalized));
   let fileHits=[];if(state.mode==="local"){try{fileHits=(await request(`/api/search?q=${encodeURIComponent(normalized)}`)).items||[]}catch(error){fileHits=[]}}
   const productFolders=new Set(state.catalog.products.map(product=>normalizedFolder(product.folder)));
   fileHits=fileHits.filter(file=>file.type!=="directory"||!productFolders.has(normalizedFolder(file.path)));
