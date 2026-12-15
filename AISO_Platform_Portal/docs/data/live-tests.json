@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "updated": "12:58",
+ "updated": "13:29",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -10,26 +10,42 @@
      "key": "rand_arrive_inkling",
      "name_en": "Users arriving over time (Inkling 2 Mini, 6 engines)",
      "name_zh": "使用者陸續到達（Inkling 2 Mini，6 個引擎）",
-     "status": "run",
+     "status": "done",
      "plan": [
       "11:34",
-      "13:20"
+      "13:09"
      ],
      "start": "11:34",
-     "note_en": "Started 11:34; end time is an estimate; results pending",
-     "note_zh": "11:34 起跑；結束時間為估計；結果待出"
+     "note_en": "Done 13:09; results pending",
+     "note_zh": "13:09 完成；結果待出",
+     "end": "13:09"
     },
     {
      "key": "coshare",
      "name_en": "Two models on one card (Gemma 4 26B + Inkling 2 Mini)",
      "name_zh": "兩個模型共卡（Gemma 4 26B＋Inkling 2 Mini）",
-     "status": "wait",
+     "status": "done",
      "plan": [
-      "13:20",
-      "13:45"
+      "13:10",
+      "13:21"
      ],
-     "note_en": "Times are estimates",
-     "note_zh": "時間為估計"
+     "note_en": "Done 13:21; results pending",
+     "note_zh": "13:21 完成；結果待出",
+     "start": "13:10",
+     "end": "13:21"
+    },
+    {
+     "key": "inkling_vllm_warm",
+     "name_en": "Inkling 2 Mini vLLM re-test after warm-up",
+     "name_zh": "Inkling 2 Mini vLLM 暖機重測",
+     "status": "run",
+     "plan": [
+      "13:28",
+      "14:00"
+     ],
+     "start": "13:28",
+     "note_en": "Started 13:28; end time is an estimate",
+     "note_zh": "13:28 起跑；結束時間為估計"
     }
    ]
   },
@@ -43,7 +59,7 @@
      "status": "run",
      "plan": [
       "11:34",
-      "13:25"
+      "13:55"
      ],
      "start": "11:34",
      "note_en": "Started 11:34; end time is an estimate; results pending",
@@ -55,8 +71,8 @@
      "name_zh": "Maya 同卡 1／2／3 個程序",
      "status": "wait",
      "plan": [
-      "13:25",
-      "14:00"
+      "13:55",
+      "14:30"
      ],
      "note_en": "Times are estimates",
      "note_zh": "時間為估計"
