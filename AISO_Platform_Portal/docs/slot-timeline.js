@@ -55,7 +55,7 @@
     g += rs.map(r => {
       const w = Math.max(2, x(r[3]) - x(r[2])), yb = r[1] * ROW + ROW - 3, curve = rk.get(r[6]), top = curve ? Math.max(...curve.map(p => p[1])) : 0;
       const line = curve ? `<polyline fill="none" stroke="rgba(0,0,0,.55)" stroke-width="2" points="${curve.map(p => x(p[0]).toFixed(1) + "," + (yb - p[1] / kmax * (ROW - 6)).toFixed(1)).join(" ")}"/>` : "";
-      return `<g><title>${LEN[r[4]][0]} · ${r[2]}–${r[3]} s · 首字 first word ${r[5]} s${r[7] ? ` · 排隊 queued ${r[7]} s` : ""}${curve ? ` · KV 最高 peak ${top.toLocaleString("en-US")} tokens（推算 estimated）` : ""}</title><rect x="${x(r[2]).toFixed(1)}" y="${r[1] * ROW + 3}" width="${w.toFixed(1)}" height="${ROW - 6}" fill="${LEN[r[4]][1]}"/>${line}${sw(r)}</g>`.replace("<g>", `<g data-s="${r[2]}" data-e="${r[3]}">`);
+      return `<g><title>${LEN[r[4]][0]} · ${r[2]}–${r[3]} s · 首字 first word ${r[5] == null ? "none 無（失敗）" : r[5] + " s"}${r[7] ? ` · 排隊 queued ${r[7]} s` : ""}${curve ? ` · KV 最高 peak ${top.toLocaleString("en-US")} tokens（推算 estimated）` : ""}</title><rect x="${x(r[2]).toFixed(1)}" y="${r[1] * ROW + 3}" width="${w.toFixed(1)}" height="${ROW - 6}" fill="${LEN[r[4]][1]}"/>${line}${sw(r)}</g>`.replace("<g>", `<g data-s="${r[2]}" data-e="${r[3]}">`);
     }).join("");
     const step = T > 600 ? 120 : T > 200 ? 60 : 20;
     for (let t = t0; t <= t1; t += step) g += `<text x="${x(t)}" y="${N * ROW + 20}" text-anchor="${t + step > t1 ? "end" : t > t0 ? "middle" : "start"}" class="st-lab">${t}s</text>`;
@@ -141,6 +141,8 @@
         fetch("data/slot-timeline/" + fileOf(c, scene), { cache: "no-store" }).then(r => r.json()).then(d => {
           /* R[2] may be the arrival time with R[6] = seconds queued: draw from when the request actually got a slot */
           d.conc = !!c.conc;
+          /* three-card files may name the card "a" / "b" / "c" (order of d.cards) instead of 0 / 1 / 2 */
+          if (d.R.some(r => typeof r[0] === "string")) d.R = d.R.map(r => typeof r[0] === "string" ? [r[0].charCodeAt(0) - 97, ...r.slice(1)] : r);
           d.R = d.R.map(r => r[6] > 0 ? [r[0], r[1], Math.round((r[2] + r[6]) * 10) / 10, ...r.slice(3), r[2]] : r);
           const fromDay = !ownFile(c, scene) && DAYWIN[scene];
           d._day = !!fromDay || scene === "day";
@@ -152,7 +154,7 @@
             (fromDay ? `<p class="st-cfg">${bi(`Seconds ${t0}–${t1} of the 20-minute script (${scene === "normal" ? "normal, 19 users" : scene === "peak" ? "peak, 38 users" : "three 64K in 10 s, then one card stops 60 s"})`, `20 分鐘劇本第 ${t0}～${t1} 秒（${scene === "normal" ? "一般 19 人" : scene === "peak" ? "尖峰 38 人" : "10 秒內 3 份 64K，接著停一卡 60 秒"}）`)}</p>` : "") +
             (!fromDay && scene === "fault" ? `<p class="st-cfg">${bi(`64K surge, ${t0}–${t1} s of the peak run, enlarged`, `64K 爆量：巔峰測試 ${t0}～${t1} 秒放大`)}</p>` : "") +
             `<p class="st-key">${LEN.map(l => `<i style="background:${l[1]}"></i>${l[0]}`).join("")}<span>${bi("Rows = slot (vLLM: n-th request in progress) · hover a bar for details", "列＝slot（vLLM：同卡同時第幾筆）・滑過橫條看細節")}</span></p>` +
-            `<p class="st-key"><i style="background:#e8d98a;height:3px"></i>${bi("Reserved", "預留")}` + ((d.KA || []).length ? `<i style="background:#5fd4c4;height:3px;margin-left:8px"></i>${d.KA_src === "measured" ? bi("Actually used (measured)", "實際使用（量測）") : bi("Actually used (estimated)", "實際使用（推算）")}` : `<span>${bi("Actually used: only in the new tests", "實際使用：新測試才有")}</span>`) +
+            `<p class="st-key"><i style="background:#e8d98a;height:3px"></i>${d.K_src === "est" ? bi("Reserved (estimated)", "預留（推算）") : bi("Reserved", "預留")}` + ((d.KA || []).length ? `<i style="background:#5fd4c4;height:3px;margin-left:8px"></i>${d.KA_src === "measured" ? bi("Actually used (measured)", "實際使用（量測）") : bi("Actually used (estimated)", "實際使用（推算）")}` : `<span>${bi("Actually used: only in the new tests", "實際使用：新測試才有")}</span>`) +
             `<span>${bi("dashed = 100% of the memory pool", "虛線＝記憶體池 100%")}</span>` + (d.R.some(r => r[7] != null) ? `<span><b style="color:#fff">↕</b> ${bi("Switched card (hover for when)", "轉卡（滑過看時間）")}</span>` : "") + ((d.RK || []).length ? `<span>${bi("dark line in a bar = that request's KV growth (estimated)", "橫條內深色線＝該筆 KV 增長（推算）")}</span>` : "") + `</p>` +
             `<div class="st-ctl"><button type="button" class="st-play">${bi("▶ Play", "▶ 播放")}</button><input type="range" class="st-range" min="${t0}" max="${t1}" step="1" value="${t0}" aria-label="Time"><output class="st-tval"></output><button type="button" class="st-ex">${bi("Example: a 64K request squeezes the others", "範例：64K 進來，其他被擠小")}</button></div>` +
             Array.from({ length: nCards(d) }, (_, k) => card(d, k, t0, t1)).join("") + "</section>";

@@ -194,13 +194,73 @@
      "blk_en": "T3d + switch",
      "blk_zh": "T3d＋轉卡",
      "status": "wait",
-     "note_en": "llama.cpp (baseline), 2 runs · after the T3d re-run · GPU 2 + 3 together",
-     "note_zh": "llama.cpp（基準）、2 輪・接在 T3d 重跑之後・GPU 2＋3 一起",
-     "result": "two-card-sim.html",
+     "note_en": "Moved back: runs after the three-card tests (V0–V3); time given when it starts",
+     "note_zh": "順延：排在三卡測試（V0～V3）之後；起跑時通知",
+     "result": "two-card-sim.html"
+    },
+    {
+     "key": "c3_v0",
+     "pair": true,
+     "name_en": "Three cards, one model each (priority) · V0 baseline",
+     "name_zh": "三卡（優先）・V0 基線",
+     "blk_en": "3 cards V0",
+     "blk_zh": "三卡 V0",
+     "status": "wait",
      "plan": [
-      "00:12",
-      "01:10"
-     ]
+      "00:13",
+      "01:08"
+     ],
+     "note_en": "Gemma 4 26B · Qwen3.6 35B · Qwen3.8 27B · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
+     "note_zh": "Gemma 4 26B・Qwen3.6 35B・Qwen3.8 27B・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",
+     "result": "three-card-sim.html"
+    },
+    {
+     "key": "c3_v1",
+     "pair": true,
+     "name_en": "Three cards, one model each (priority) · V1",
+     "name_zh": "三卡（優先）・V1",
+     "blk_en": "3 cards V1",
+     "blk_zh": "三卡 V1",
+     "status": "wait",
+     "plan": [
+      "01:08",
+      "02:03"
+     ],
+     "note_en": "Qwen3.8 replaced by Inkling 2 Mini · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
+     "note_zh": "Qwen3.8 換成 Inkling 2 Mini・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",
+     "result": "three-card-sim.html"
+    },
+    {
+     "key": "c3_v2",
+     "pair": true,
+     "name_en": "Three cards, one model each (priority) · V2",
+     "name_zh": "三卡（優先）・V2",
+     "blk_en": "3 cards V2",
+     "blk_zh": "三卡 V2",
+     "status": "wait",
+     "plan": [
+      "02:03",
+      "02:58"
+     ],
+     "note_en": "V0 optimized · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
+     "note_zh": "V0 加優化・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",
+     "result": "three-card-sim.html"
+    },
+    {
+     "key": "c3_v3",
+     "pair": true,
+     "name_en": "Three cards, one model each (priority) · V3",
+     "name_zh": "三卡（優先）・V3",
+     "blk_en": "3 cards V3",
+     "blk_zh": "三卡 V3",
+     "status": "wait",
+     "plan": [
+      "02:58",
+      "03:53"
+     ],
+     "note_en": "V1 optimized · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
+     "note_zh": "V1 加優化・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",
+     "result": "three-card-sim.html"
     }
    ]
   },
@@ -380,13 +440,73 @@
      "blk_en": "T3d + switch",
      "blk_zh": "T3d＋轉卡",
      "status": "wait",
-     "note_en": "llama.cpp (baseline), 2 runs · after the T3d re-run · GPU 2 + 3 together",
-     "note_zh": "llama.cpp（基準）、2 輪・接在 T3d 重跑之後・GPU 2＋3 一起",
-     "result": "two-card-sim.html",
+     "note_en": "Moved back: runs after the three-card tests (V0–V3); time given when it starts",
+     "note_zh": "順延：排在三卡測試（V0～V3）之後；起跑時通知",
+     "result": "two-card-sim.html"
+    },
+    {
+     "key": "c3_v0",
+     "pair": true,
+     "name_en": "Three cards, one model each (priority) · V0 baseline",
+     "name_zh": "三卡（優先）・V0 基線",
+     "blk_en": "3 cards V0",
+     "blk_zh": "三卡 V0",
+     "status": "wait",
      "plan": [
-      "00:12",
-      "01:10"
-     ]
+      "00:13",
+      "01:08"
+     ],
+     "note_en": "Gemma 4 26B · Qwen3.6 35B · Qwen3.8 27B · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
+     "note_zh": "Gemma 4 26B・Qwen3.6 35B・Qwen3.8 27B・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",
+     "result": "three-card-sim.html"
+    },
+    {
+     "key": "c3_v1",
+     "pair": true,
+     "name_en": "Three cards, one model each (priority) · V1",
+     "name_zh": "三卡（優先）・V1",
+     "blk_en": "3 cards V1",
+     "blk_zh": "三卡 V1",
+     "status": "wait",
+     "plan": [
+      "01:08",
+      "02:03"
+     ],
+     "note_en": "Qwen3.8 replaced by Inkling 2 Mini · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
+     "note_zh": "Qwen3.8 換成 Inkling 2 Mini・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",
+     "result": "three-card-sim.html"
+    },
+    {
+     "key": "c3_v2",
+     "pair": true,
+     "name_en": "Three cards, one model each (priority) · V2",
+     "name_zh": "三卡（優先）・V2",
+     "blk_en": "3 cards V2",
+     "blk_zh": "三卡 V2",
+     "status": "wait",
+     "plan": [
+      "02:03",
+      "02:58"
+     ],
+     "note_en": "V0 optimized · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
+     "note_zh": "V0 加優化・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",
+     "result": "three-card-sim.html"
+    },
+    {
+     "key": "c3_v3",
+     "pair": true,
+     "name_en": "Three cards, one model each (priority) · V3",
+     "name_zh": "三卡（優先）・V3",
+     "blk_en": "3 cards V3",
+     "blk_zh": "三卡 V3",
+     "status": "wait",
+     "plan": [
+      "02:58",
+      "03:53"
+     ],
+     "note_en": "V1 optimized · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
+     "note_zh": "V1 加優化・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",
+     "result": "three-card-sim.html"
     }
    ]
   },
@@ -406,16 +526,80 @@
       "23:07",
       "23:19"
      ]
+    },
+    {
+     "key": "c3_v0",
+     "pair": true,
+     "name_en": "Three cards, one model each (priority) · V0 baseline",
+     "name_zh": "三卡（優先）・V0 基線",
+     "blk_en": "3 cards V0",
+     "blk_zh": "三卡 V0",
+     "status": "wait",
+     "plan": [
+      "00:13",
+      "01:08"
+     ],
+     "note_en": "Gemma 4 26B · Qwen3.6 35B · Qwen3.8 27B · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
+     "note_zh": "Gemma 4 26B・Qwen3.6 35B・Qwen3.8 27B・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",
+     "result": "three-card-sim.html"
+    },
+    {
+     "key": "c3_v1",
+     "pair": true,
+     "name_en": "Three cards, one model each (priority) · V1",
+     "name_zh": "三卡（優先）・V1",
+     "blk_en": "3 cards V1",
+     "blk_zh": "三卡 V1",
+     "status": "wait",
+     "plan": [
+      "01:08",
+      "02:03"
+     ],
+     "note_en": "Qwen3.8 replaced by Inkling 2 Mini · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
+     "note_zh": "Qwen3.8 換成 Inkling 2 Mini・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",
+     "result": "three-card-sim.html"
+    },
+    {
+     "key": "c3_v2",
+     "pair": true,
+     "name_en": "Three cards, one model each (priority) · V2",
+     "name_zh": "三卡（優先）・V2",
+     "blk_en": "3 cards V2",
+     "blk_zh": "三卡 V2",
+     "status": "wait",
+     "plan": [
+      "02:03",
+      "02:58"
+     ],
+     "note_en": "V0 optimized · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
+     "note_zh": "V0 加優化・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",
+     "result": "three-card-sim.html"
+    },
+    {
+     "key": "c3_v3",
+     "pair": true,
+     "name_en": "Three cards, one model each (priority) · V3",
+     "name_zh": "三卡（優先）・V3",
+     "blk_en": "3 cards V3",
+     "blk_zh": "三卡 V3",
+     "status": "wait",
+     "plan": [
+      "02:58",
+      "03:53"
+     ],
+     "note_en": "V1 optimized · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
+     "note_zh": "V1 加優化・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",
+     "result": "three-card-sim.html"
     }
    ]
   }
  ],
  "later": [
   {
-   "name_en": "Two cards run one day's script · then in order: T3di → T3 → T3i → T3b → T3bi → T3c → T8",
-   "name_zh": "兩卡一起跑一天劇本・依序：T3di → T3 → T3i → T3b → T3bi → T3c → T8",
-   "note_en": "After T3d; items not yet built (T1i, T4, T4i, T5, T5b, T7) are skipped for now",
-   "note_zh": "T3d 之後接著跑；尚未完成的 T1i、T4、T4i、T5、T5b、T7 先跳過"
+   "name_en": "Moved back: T3d entrance queue + switch, then T3di → T3 → T3i → T3b → T3bi → T3c → T8",
+   "name_zh": "順延：T3d 入口排隊＋轉卡，接著 T3di → T3 → T3i → T3b → T3bi → T3c → T8",
+   "note_en": "After the three-card tests; items not yet built (T1i, T4, T4i, T5, T5b, T7) are skipped for now",
+   "note_zh": "三卡測試之後；尚未完成的 T1i、T4、T4i、T5、T5b、T7 先跳過"
   }
  ],
  "week": [
