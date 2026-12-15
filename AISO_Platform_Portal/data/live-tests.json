@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "04:00",
+ "updated": "04:44",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -285,13 +285,13 @@
      "name_zh": "三卡（優先）・V5",
      "blk_en": "3 cards V5",
      "blk_zh": "三卡 V5",
-     "status": "run",
+     "status": "done",
      "plan": [
       "03:58",
       "04:42"
      ],
-     "note_en": "Started 03:57:34 · Gemma QAT + MTP, batch 1024, engine same b12887 · to about 04:42",
-     "note_zh": "03:57:34 起跑・Gemma QAT＋MTP、批次 1024，引擎同 b12887・約到 04:42",
+     "note_en": "Done 03:58–04:42 · isolation passed: with the Qwen3.6 card off, Gemma and Qwen3.8 had 0 failures",
+     "note_zh": "03:58～04:42 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Qwen3.8 都 0 失敗",
      "result": "three-card-sim.html"
     },
     {
@@ -301,13 +301,13 @@
      "name_zh": "三卡（優先）・V6",
      "blk_en": "3 cards V6",
      "blk_zh": "三卡 V6",
-     "status": "wait",
+     "status": "run",
      "plan": [
       "04:42",
       "05:27"
      ],
-     "note_en": "Gemma on two cards (GPU 7 + GPU 2, hand-over after 2 s wait) + Qwen3.6 (GPU 3); Gemma 20 → 38 users; the GPU 2 Gemma card stops 60 s at minute 13",
-     "note_zh": "Gemma 兩卡（GPU 7＋GPU 2，卡內等超過 2 秒改送另一卡）＋Qwen3.6（GPU 3）；Gemma 20→38 人；第 13 分停 GPU 2 的 Gemma 卡 60 秒",
+     "note_en": "Started 04:42:13 · first real run of the hand-over: Gemma on GPU 7 + GPU 2 (wait > 2 s → other card), Qwen3.6 on GPU 3; Gemma 20 → 38 users; the GPU 2 Gemma card stops at minute 13 · to about 05:27",
+     "note_zh": "04:42:13 起跑・交接邏輯第一次真機跑：Gemma 在 GPU 7＋GPU 2（卡內等超過 2 秒改送另一卡），Qwen3.6 在 GPU 3；Gemma 20→38 人；第 13 分停 GPU 2 的 Gemma 卡・約到 05:27",
      "result": "three-card-sim.html"
     }
    ]
@@ -579,13 +579,13 @@
      "name_zh": "三卡（優先）・V5",
      "blk_en": "3 cards V5",
      "blk_zh": "三卡 V5",
-     "status": "run",
+     "status": "done",
      "plan": [
       "03:58",
       "04:42"
      ],
-     "note_en": "Started 03:57:34 · Gemma QAT + MTP, batch 1024, engine same b12887 · to about 04:42",
-     "note_zh": "03:57:34 起跑・Gemma QAT＋MTP、批次 1024，引擎同 b12887・約到 04:42",
+     "note_en": "Done 03:58–04:42 · isolation passed: with the Qwen3.6 card off, Gemma and Qwen3.8 had 0 failures",
+     "note_zh": "03:58～04:42 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Qwen3.8 都 0 失敗",
      "result": "three-card-sim.html"
     },
     {
@@ -595,13 +595,13 @@
      "name_zh": "三卡（優先）・V6",
      "blk_en": "3 cards V6",
      "blk_zh": "三卡 V6",
-     "status": "wait",
+     "status": "run",
      "plan": [
       "04:42",
       "05:27"
      ],
-     "note_en": "Gemma on two cards (GPU 7 + GPU 2, hand-over after 2 s wait) + Qwen3.6 (GPU 3); Gemma 20 → 38 users; the GPU 2 Gemma card stops 60 s at minute 13",
-     "note_zh": "Gemma 兩卡（GPU 7＋GPU 2，卡內等超過 2 秒改送另一卡）＋Qwen3.6（GPU 3）；Gemma 20→38 人；第 13 分停 GPU 2 的 Gemma 卡 60 秒",
+     "note_en": "Started 04:42:13 · first real run of the hand-over: Gemma on GPU 7 + GPU 2 (wait > 2 s → other card), Qwen3.6 on GPU 3; Gemma 20 → 38 users; the GPU 2 Gemma card stops at minute 13 · to about 05:27",
+     "note_zh": "04:42:13 起跑・交接邏輯第一次真機跑：Gemma 在 GPU 7＋GPU 2（卡內等超過 2 秒改送另一卡），Qwen3.6 在 GPU 3；Gemma 20→38 人；第 13 分停 GPU 2 的 Gemma 卡・約到 05:27",
      "result": "three-card-sim.html"
     }
    ]
@@ -710,13 +710,13 @@
      "name_zh": "三卡（優先）・V5",
      "blk_en": "3 cards V5",
      "blk_zh": "三卡 V5",
-     "status": "run",
+     "status": "done",
      "plan": [
       "03:58",
       "04:42"
      ],
-     "note_en": "Started 03:57:34 · Gemma QAT + MTP, batch 1024, engine same b12887 · to about 04:42",
-     "note_zh": "03:57:34 起跑・Gemma QAT＋MTP、批次 1024，引擎同 b12887・約到 04:42",
+     "note_en": "Done 03:58–04:42 · isolation passed: with the Qwen3.6 card off, Gemma and Qwen3.8 had 0 failures",
+     "note_zh": "03:58～04:42 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Qwen3.8 都 0 失敗",
      "result": "three-card-sim.html"
     },
     {
@@ -726,13 +726,13 @@
      "name_zh": "三卡（優先）・V6",
      "blk_en": "3 cards V6",
      "blk_zh": "三卡 V6",
-     "status": "wait",
+     "status": "run",
      "plan": [
       "04:42",
       "05:27"
      ],
-     "note_en": "Gemma on two cards (GPU 7 + GPU 2, hand-over after 2 s wait) + Qwen3.6 (GPU 3); Gemma 20 → 38 users; the GPU 2 Gemma card stops 60 s at minute 13",
-     "note_zh": "Gemma 兩卡（GPU 7＋GPU 2，卡內等超過 2 秒改送另一卡）＋Qwen3.6（GPU 3）；Gemma 20→38 人；第 13 分停 GPU 2 的 Gemma 卡 60 秒",
+     "note_en": "Started 04:42:13 · first real run of the hand-over: Gemma on GPU 7 + GPU 2 (wait > 2 s → other card), Qwen3.6 on GPU 3; Gemma 20 → 38 users; the GPU 2 Gemma card stops at minute 13 · to about 05:27",
+     "note_zh": "04:42:13 起跑・交接邏輯第一次真機跑：Gemma 在 GPU 7＋GPU 2（卡內等超過 2 秒改送另一卡），Qwen3.6 在 GPU 3；Gemma 20→38 人；第 13 分停 GPU 2 的 Gemma 卡・約到 05:27",
      "result": "three-card-sim.html"
     }
    ]
