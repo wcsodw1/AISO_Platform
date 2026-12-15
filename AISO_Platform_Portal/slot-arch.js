@@ -144,17 +144,6 @@ window.SlotArch = function (A, host, done) {
       var tiles = ""; for (var c = 0; c < NC; c++) { var cls = c < used ? hot[c] || "" : "idle"; tiles += '<i class="' + cls + '" tabindex="0"><span>G' + c + "</span>" + pop(n, c, cls, c < used ? held[(n - 1) * NC + c] || [] : []) + "</i>"; }
       return '<div class="sa-node"><span class="sa-bt">Server ' + n + '</span><span class="sa-tiles">' + tiles + '</span><span class="sa-bs">' + tx(role) + '</span><span class="sa-bs">' + NC + " × PRO 6000</span></div>";
     };
-    var sit = function (tab, name, pct, cardsUsed, hot, from, to, start, held) {
-      var ns = Math.ceil(cardsUsed / NC), req = Math.round(M.people * pct / 100), nodes = "";
-      for (var v = 0; v < ns; v++) {
-        var used = Math.min(NC, cardsUsed - v * NC);
-        var role = used === NC ? (hot[v] && hot[v][2] === "long" ? ["G2 runs one very long request", "G2 超長獨占"] : hot[v] && hot[v][0] === "next" ? ["Takes the overflow", "接手溢出請求"] : ["All 8 cards working", "8 張卡都在處理"]) : [used + " cards working, " + (NC - used) + " spare", used + " 張卡處理、" + (NC - used) + " 張備用"];
-        nodes += node(v + 1, used, hot[v] || {}, role, held);
-      }
-      return '<section class="sa-sit" data-ovp="' + (tab - 1) + '"' + (tab > 1 ? " hidden" : "") + '><div class="sa-sithead"><span class="sa-bt">' + tx(name) + '</span><span class="sa-bs">' + bi(req + " requests at once (" + pct + "%)", req + " 筆同時請求（" + pct + "%）") + '</span><span class="sa-count">' + bi(ns + " servers · " + cardsUsed + " cards", ns + " 台 · " + cardsUsed + " 卡") + '</span><button type="button" data-goto="' + tab + '">' + bi("Details →", "詳細資料 →") + "</button></div>" + '<p class="sa-p"><span>' + tx(tab === 1 ? ["Servers 1 and 2 run; requests are assigned by length, keeping 20+ tok/s.", "啟用 Server 1、2；依請求長度分配至可用 Slot，維持 TPS 20 以上。"] : ["Server 3 is started to keep 20+ tok/s; large input takes a dedicated card, overflow queues.", "啟用 Server 3 以維持 TPS 20 以上；超長輸入專卡處理，超出部分佇列排隊。"]) + "</span></p>" +
-        (tab === 2 ? '<p class="sa-case">' + bi("A 128K / 256K request suddenly arrives", "突然收到 128K／256K 請求") + "</p>" : "") +
-        '<div class="sa-nodes" style="grid-template-columns:repeat(' + ns + ',1fr)">' + nodes + "</div>" + "</section>";
-    };
     var sit2 = function (i, head, prelim, hot) {
       var tiles = "";
       for (var c = 0; c < NC; c++) {
