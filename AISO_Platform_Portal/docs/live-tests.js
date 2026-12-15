@@ -33,7 +33,8 @@
   function lane(all, t0, t1, now) {
     const g = { gpu: all.gpu, items: all.items.filter(i => i.status !== "done") };
     const W = t1 - t0, pos = t => Math.max(0, Math.min(100, (min(t) - t0) / W * 100));
-    const blks = g.items.map(it => {
+    /* queued items without times (waiting for David's go) appear in the list only, not on the time line */
+    const blks = g.items.filter(it => it.plan).map(it => {
       const a = it.start || it.plan[0], b = it.end || it.plan[1];
       const l = pos(a), w = Math.max(1.5, pos(b) - l);
       return `<div class="lt-blk ${it.status}" style="left:${l}%;width:${w}%" title="${esc(it.name_en)} · ${a}–${b}${it.note_zh ? " · " + esc(it.note_zh) : ""}">${esc(it.name_en.replace(/ \(.*\)$/, ""))}</div>`;
@@ -44,9 +45,9 @@
       const link = it.status === "done" && RESULT[it.key] ? ` · <a href="${RESULT[it.key]}">${bi("Result", "看結果")}</a>` : "";
       const n = (it.cells || []).length ? ` · ${it.cells.length} cells` : "";
       const note = it.note_en || it.note_zh ? `<p class="lt-note">${bi(esc(it.note_en || it.note_zh), esc(it.note_zh || it.note_en))}</p>` : "";
-      return `<div class="lt-li ${it.status}" title="${esc(it.note_zh || it.note_en || "")}">${bi(esc(it.name_en), esc(it.name_zh))} <em>${bi(`${ST[it.status][0]} · ${it.start || it.plan[0]}–${it.end || it.plan[1]}${n}`, ST[it.status][1] + (it.status === "run" && (it.cells || []).length ? `・已完成 ${it.cells.length} 組` : ""))}</em>${link}${note}${jump(all.gpu, it)}</div>`;
+      return `<div class="lt-li ${it.status}" title="${esc(it.note_zh || it.note_en || "")}">${bi(esc(it.name_en), esc(it.name_zh))} <em>${bi(`${ST[it.status][0]}${it.plan ? ` · ${it.start || it.plan[0]}–${it.end || it.plan[1]}` : ""}${n}`, ST[it.status][1] + (it.status === "run" && (it.cells || []).length ? `・已完成 ${it.cells.length} 組` : ""))}</em>${link}${note}${jump(all.gpu, it)}</div>`;
     }).join("");
-    return `<section class="lt-lane"><h2>${bi("GPU " + g.gpu, "第 " + g.gpu + " 張卡")}</h2><div class="lt-track">${blks || `<p class="lt-idle">${bi("No test scheduled", "目前無排程")}</p>`}${mark}</div><div class="lt-axis">${ticks.join("")}</div><div class="lt-list">${list}</div></section>`;
+    return `<section class="lt-lane"><h2>${bi("GPU " + g.gpu, "第 " + g.gpu + " 張卡")}</h2><div class="lt-track">${blks || `<p class="lt-idle">${g.items.length ? bi("Queued; starts when David gives the go", "已排，待 David 核准起跑") : bi("No test scheduled", "目前無排程")}</p>`}${mark}</div><div class="lt-axis">${ticks.join("")}</div><div class="lt-list">${list}</div></section>`;
   }
   /* David 2026-12-14: 「重點是目前測試狀況跟安排 完成的結果還是要到 research 以及 benchmark result」. Finished items are one line each with links, no figures here. */
   let scrolled = false;
@@ -59,6 +60,18 @@
       `<div class="lt-done" id="${esc(it.key)}"><div class="lt-dhead"><h3>${bi(esc(it.name_en), esc(it.name_zh))}</h3><div class="lt-btns">${go(it.result || RESULT[it.key], "Benchmark Result →", "測試結果 →")}${go(it.report, "Research report →", "研究報告 →")}</div></div></div>`).join("");
     return `<section class="lt-lane"><h2>${bi("Finished today", "本日完成")}</h2>${rows}</section>`;
   }
+  /* David 2026-12-15 「加上本週」: earlier days of this week, from D.week (one entry per day, newest first) */
+  function week(D) {
+    const days = (D.week || []).filter(d => d.date !== D.date && (d.items || []).length);
+    if (!days.length) return "";
+    const go = (href, en, zh) => (href ? `<a class="lt-btn" href="${esc(href)}">${bi(en, zh)}</a>` : "");
+    const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], WZ = "日一二三四五六";
+    return `<section class="lt-lane"><h2>${bi("Earlier this week", "本週完成")}</h2>` + days.map(d => {
+      const w = new Date(d.date + "T12:00").getDay(), md = d.date.slice(5).replace("-", "/");
+      return `<h3 class="lt-day">${bi(`${WD[w]} ${md}`, `${md}（${WZ[w]}）`)}</h3>` + d.items.map(it =>
+        `<div class="lt-done${it.status === "fail" ? " fail" : ""}"><div class="lt-dhead"><h3>${bi(esc(it.name_en), esc(it.name_zh))}${it.status === "fail" ? ` <em class="lt-fail">${bi("Failed", "失敗")}</em>` : ""}</h3><div class="lt-btns">${go(it.result, "Benchmark Result →", "測試結果 →")}${go(it.report, "Research report →", "研究報告 →")}</div></div></div>`).join("");
+    }).join("") + "</section>";
+  }
   let last = null;
   function draw(D) {
     last = D;
@@ -68,10 +81,11 @@
     const stale = D.date !== today || min(nowStr) - min(D.updated) > 30;
     $("ltHead").innerHTML = `<b>${bi(`${run} ${run === 1 ? "card" : "cards"} running`, `${run} 張 GPU 執行中`)}</b><span>${bi(`${items.length} items today · ${done} done`, `本日 ${items.length} 項・已完成 ${done}`)}</span><span class="${stale ? "lt-stale" : ""}">${bi(`${esc(D.machine)} · data updated ${esc(D.date)} ${esc(D.updated)}${stale ? " · not live" : ""}`, `${esc(D.machine)}・資料更新 ${esc(D.date)} ${esc(D.updated)}${stale ? "・非即時" : ""}`)}</span>`;
     const shown = D.gpus.map(g => ({ items: g.items.filter(i => i.status !== "done") })).some(g => g.items.length) ? D.gpus.map(g => ({ items: g.items.filter(i => i.status !== "done") })) : D.gpus;
-    const starts = shown.flatMap(g => g.items.map(i => min(i.start || i.plan[0]))), ends = shown.flatMap(g => g.items.map(i => min(i.end || i.plan[1])));
-    const t0 = Math.floor(Math.min(...starts) / 60) * 60, t1 = Math.ceil(Math.max(...ends) / 60) * 60;
+    const timed = shown.flatMap(g => g.items.filter(i => i.plan)), nowMin = min(D.updated);
+    const starts = timed.map(i => min(i.start || i.plan[0])), ends = timed.map(i => min(i.end || i.plan[1]));
+    const t0 = timed.length ? Math.floor(Math.min(...starts) / 60) * 60 : Math.floor(nowMin / 60) * 60, t1 = timed.length ? Math.ceil(Math.max(...ends) / 60) * 60 : t0 + 360;
     $("ltLanes").innerHTML = D.gpus.map(g => lane(g, t0, t1, D.updated)).join("");
-    $("ltRun").innerHTML = finished(D);
+    $("ltRun").innerHTML = ((D.later || []).length ? `<section class="lt-lane"><h2>${bi("Queued after these", "後續排隊")}</h2><div class="lt-list">${D.later.map(it => `<div class="lt-li wait">${bi(esc(it.name_en), esc(it.name_zh))} <em>${bi("Queued", "待執行")}</em></div>`).join("")}</div></section>` : "") + finished(D) + week(D);
     const hit = location.hash && document.getElementById(location.hash.slice(1));
     if (hit && !scrolled) { scrolled = true; setTimeout(() => hit.scrollIntoView(), 300); }
   }

@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "updated": "16:48",
+ "updated": "16:58",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -64,6 +64,22 @@
      "note_en": "Done 15:32 · 30 people",
      "note_zh": "15:32 完成・30 人",
      "end": "15:32"
+    },
+    {
+     "key": "q38_v2",
+     "name_en": "Qwen3.8 27B, unified method v2: users arriving over 10 min (VIS mix) + all at once (llama.cpp Q4_K_M)",
+     "name_zh": "Qwen3.8 27B，統一測法 v2：陸續到達 10 分鐘 VIS 混合＋同時送出（llama.cpp Q4_K_M）",
+     "status": "wait",
+     "note_en": "Queued; starts when David gives the go · about 2–3 h (estimate)",
+     "note_zh": "已排，待 David 貼指令起跑・約 2～3 小時（估計）"
+    },
+    {
+     "key": "q36_v2",
+     "name_en": "Qwen3.6 35B, unified method v2: users arriving over 10 min (VIS mix) + all at once (llama.cpp Q4_K_M)",
+     "name_zh": "Qwen3.6 35B，統一測法 v2：陸續到達 10 分鐘 VIS 混合＋同時送出（llama.cpp Q4_K_M）",
+     "status": "wait",
+     "note_en": "Queued; starts when David gives the go · about 2–3 h (estimate)",
+     "note_zh": "已排，待 David 貼指令起跑・約 2～3 小時（估計）"
     }
    ]
   },
@@ -113,6 +129,151 @@
      "note_en": "Done 16:20 · vLLM 50+, SGLang 20 people",
      "note_zh": "16:20 完成・vLLM 50 人以上、SGLang 20 人",
      "end": "16:20"
+    },
+    {
+     "key": "gemma_opt_v2",
+     "name_en": "Gemma 4 26B optimized (QAT + MTP + batch 4096)",
+     "name_zh": "Gemma 4 26B 優化版（QAT＋MTP＋batch 4096）",
+     "status": "wait",
+     "note_en": "Queued; starts when David gives the go · about 2–3 h (estimate)",
+     "note_zh": "已排，待 David 貼指令起跑・約 2～3 小時（估計）"
+    },
+    {
+     "key": "gemma_base_v2",
+     "name_en": "Gemma 4 26B llama.cpp baseline",
+     "name_zh": "Gemma 4 26B llama.cpp 基準",
+     "status": "wait",
+     "note_en": "Queued; starts when David gives the go · about 2–3 h (estimate)",
+     "note_zh": "已排，待 David 貼指令起跑・約 2～3 小時（估計）"
+    }
+   ]
+  }
+ ],
+ "later": [
+  {
+   "name_en": "Gemma 4 26B, 8K users arriving over time, rerun (vLLM / Basalt / SGLang)",
+   "name_zh": "Gemma 4 26B 8K 陸續到達重測（vLLM／Basalt／SGLang）"
+  },
+  {
+   "name_en": "Gemma 4 26B vLLM, 8K all at once",
+   "name_zh": "Gemma 4 26B vLLM 8K 同時送出"
+  }
+ ],
+ "week": [
+  {
+   "date": "2026-12-14",
+   "items": [
+    {
+     "name_en": "Engines at 10 / 20 / 30 users (5 if 10 fails, 40 / 50 if 30 passes)",
+     "name_zh": "各引擎同時 10／20／30 人（10 人未達補 5 人，30 人達標續測 40／50）",
+     "status": "done",
+     "end": "23:21",
+     "result": null,
+     "report": "engine-speed.html"
+    },
+    {
+     "name_en": "Two cards: Ray Serve, 30-min load",
+     "name_zh": "兩卡實測：Ray Serve 30 分鐘負載",
+     "status": "done",
+     "end": "21:56",
+     "result": null,
+     "report": "rayserve-report.html"
+    },
+    {
+     "name_en": "Two cards: LiteLLM",
+     "name_zh": "兩卡實測：LiteLLM",
+     "status": "done",
+     "end": "20:51",
+     "result": null,
+     "report": "litellm-report.html"
+    },
+    {
+     "name_en": "Two cards: Slot gateway",
+     "name_zh": "兩卡實測：Slot 分流",
+     "status": "done",
+     "end": "19:50",
+     "result": null,
+     "report": "slot-report.html"
+    },
+    {
+     "name_en": "vLLM + SGLang (BF16)",
+     "name_zh": "vLLM、SGLang（BF16）",
+     "status": "done",
+     "end": "17:54",
+     "result": "benchmark-result.html#engines",
+     "report": null
+    },
+    {
+     "name_en": "TensorFold retry (Inkling, ModelOpt NVFP4)",
+     "name_zh": "TensorFold 重測（Inkling，ModelOpt NVFP4）",
+     "status": "done",
+     "end": "17:51",
+     "result": null,
+     "report": "tensorfold-report.html"
+    },
+    {
+     "name_en": "Basalt",
+     "name_zh": "Basalt",
+     "status": "done",
+     "end": "16:18",
+     "result": "benchmark-result.html#basalt",
+     "report": "basalt-report.html"
+    },
+    {
+     "name_en": "Kyojin",
+     "name_zh": "Kyojin",
+     "status": "fail",
+     "end": "16:05",
+     "result": null,
+     "report": "kyojin-report.html"
+    },
+    {
+     "name_en": "Muse Glimmer 30B",
+     "name_zh": "Muse Glimmer 30B",
+     "status": "done",
+     "end": "15:54",
+     "result": "benchmark-result.html#glimmer",
+     "report": "glimmer-report.html"
+    },
+    {
+     "name_en": "TensorFold",
+     "name_zh": "TensorFold",
+     "status": "fail",
+     "end": "15:32",
+     "result": null,
+     "report": "tensorfold-report.html"
+    },
+    {
+     "name_en": "Magnitude",
+     "name_zh": "Magnitude",
+     "status": "done",
+     "end": "15:27",
+     "result": "benchmark-result.html#magnitude",
+     "report": "magnitude-report.html"
+    },
+    {
+     "name_en": "Project Maya",
+     "name_zh": "Project Maya",
+     "status": "done",
+     "end": "15:17",
+     "result": "benchmark-result.html#maya-inkling",
+     "report": "maya-report.html"
+    },
+    {
+     "name_en": "Speed-up set (Inkling)",
+     "name_zh": "加速組合（Inkling）",
+     "status": "done",
+     "end": "14:50",
+     "result": "benchmark-result.html#inkling-opt",
+     "report": "optimize-report.html"
+    },
+    {
+     "name_en": "Dynamo tuning",
+     "name_zh": "Dynamo 調校",
+     "status": "done",
+     "end": "14:24",
+     "result": "benchmark-result.html#dynamo",
+     "report": "dynamo-report.html"
     }
    ]
   }
