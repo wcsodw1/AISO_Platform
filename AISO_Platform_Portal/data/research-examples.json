@@ -1989,12 +1989,12 @@
     "門檻：首字 3 秒內（p95）、最慢使用者每秒 ≥20 tok、0 失敗。括號內僅看速度。"
    ],
    "note": [
-    "12/15, two cards with 6 people each, long 64K requests left out of the mix. Gemma: 331 of 331 answered, first word p95 5.02 s, slowest 28.2 tok/s. Qwen3.6: 464 of 464, 3.2 s (just over 3 s), 43.8 tok/s.",
-    "12/15，兩卡、每卡 6 人，混合中不含 64K 長請求。Gemma：331／331 成功，首字 p95 5.02 秒，最慢 28.2 tok/s。Qwen3.6：464／464 成功，3.2 秒（略高於 3 秒），43.8 tok/s。"
+    "12/15, two cards, 6 per card, no 64K: first word 5.0 s (Gemma) and 3.2 s (Qwen3.6), both over 3 s; speed 28–44 tok/s passes.",
+    "12/15 兩卡、每卡 6 人、不含 64K：首字 Gemma 5.0 秒、Qwen3.6 3.2 秒，皆超過 3 秒；速度 28～44 tok/s 達標。"
    ],
    "common": [
-    "Removing 64K cut the first-word p95 from 35.7 to 5.0 s (Gemma) and from 18.7 to 3.2 s (Qwen3.6). This supports the view that reading a very long document holds up others on the same card (not directly verified). The new mix is almost all 8K (Gemma 326 of 331), unlike the earlier one.",
-    "拿掉 64K 後首字大幅改善（p95：Gemma 35.7→5.0 秒、Qwen3.6 18.7→3.2 秒），支持「同卡讀超長文件時其他人一起等」之推測（尚未直接驗證）。本次混合幾乎全為 8K 請求（Gemma 326／331），組成與含 64K 那次不同。"
+    "Without 64K, first-word p95 fell from 35.7 to 5.0 s: long documents are likely the main cause (inferred).",
+    "拿掉 64K 後首字 p95 由 35.7 降到 5.0 秒：長文件很可能是主因（推測）。"
    ],
    "link": false
   }
