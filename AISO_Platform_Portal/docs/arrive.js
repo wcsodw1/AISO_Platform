@@ -22,6 +22,17 @@
     const get = (m, n, both) => C.find(r => r.model === m && r.users_each === n && (r.loaded.length === 2) === both);
     const pair = (m, n) => { const a = get(m, n, false), b = get(m, n, true); return !a || !b ? "—" :
       `<span style="display:block;white-space:nowrap">${a.ttft_p95_s.toFixed(1)} → <b style="color:#e0a283">${b.ttft_p95_s.toFixed(1)}</b> s</span><span style="display:block;white-space:nowrap;color:#cfc8b8">${Math.floor(a.tok_s_min)} → ${Math.floor(b.tok_s_min)} tok/s</span>`; };
+    const maya = () => {
+      const M = D.maya_multi; if (!M) return "";
+      const at = (k, n) => M.rows.find(r => r.processes === k && r.users === n);
+      const cell = (k, n) => { const r = at(k, n); return !r ? "—" : `<span style="display:block;white-space:nowrap"><b style="color:#e0a283">${r.ttft_p95_s.toFixed(1)}</b> s</span><span style="display:block;white-space:nowrap;color:#cfc8b8">${Math.floor(r.tok_s_min)} tok/s</span>`; };
+      const mem = k => { const r = at(k, 24); return r ? `${Math.round(r.gpu_mib_peak / 1024)} GB` : "—"; };
+      const rows = [1, 2, 3].map(k => [`<b>${k}</b>`].concat([4, 8, 16, 24].map(n => cell(k, n))).concat([mem(k)]));
+      return `<h3 style="margin-top:26px">${bi("Project Maya: more processes on one card", "Project Maya：同一張卡開多個程序")}</h3>
+        <p style="font-size:18px">${bi("More processes shorten the wait but slow every answer and take more memory. No setting reached the bar.", "多開程序能縮短等待，但每個人的回答變慢、顯存增加；沒有任何設定達標。")}</p>
+        ${table([bi("Processes", "程序數"), bi("4 people", "4 人"), bi("8 people", "8 人"), bi("16 people", "16 人"), bi("24 people", "24 人"), bi("GPU memory at 24", "24 人時顯存")], rows)}
+        ${note("Each cell: first word (p95) and slowest answer speed; all people at once. One process handles at most 8 requests at once, so 2 and 3 processes reach 16 and 24. Inkling 2 Mini, Q4_K_M, 4K input, one round.", "每格：首字 p95 與最慢一筆的速度；所有人同時送出。單一程序最多同時處理 8 筆，所以 2、3 個程序可到 16、24 筆。Inkling 2 Mini、Q4_K_M、輸入 4K、各 1 輪。")}`;
+    };
     host.innerHTML = `<section class="report-section st-std" aria-label="Users arriving at random times">
       <header><h2>Users arriving at random times<span class="zh">使用者陸續到達</span></h2></header>
       <p style="color:#f3efe5;font-size:28px;margin:8px 0">${bi("Spread-out questions: one card serves far more people", "提問錯開時，一張卡能服務的人多很多")}</p>
@@ -38,6 +49,7 @@
       ${table([bi("People per model", "每個模型人數"), "Gemma 4 26B", "Inkling 2 Mini"], [4, 8, 16].map(n => [n, pair("gemma26", n), pair("inkling", n)]))}
       ${note("Alone → sharing: first word (p95) and slowest answer speed. Memory fits (36–44 GB of 96). llama.cpp, all requests at once, one round.",
              "單獨 → 共卡：首字 p95 與最慢一筆的速度。顯存放得下（96 GB 用 36～44 GB）。llama.cpp、同時送出、各 1 輪。")}
+      ${maya()}
       <p style="font-size:16px"><a href="${URL_}" download style="color:#d4bb6a">Download .JSON</a></p>
     </section>`;
   }).catch(() => {});
