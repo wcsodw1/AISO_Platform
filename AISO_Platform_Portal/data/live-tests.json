@@ -363,8 +363,8 @@
      "name_zh": "Inkling 2 Mini 標準測試",
      "status": "run",
      "start": "23:07",
-     "note_en": "Started 23:07 · separate from the two-card tests; end time not given",
-     "note_zh": "23:07 開始・與兩卡測試無關；結束時間未提供"
+     "note_en": "Started 23:07 · 1 or 5 users × 4K / 8K / 16K input × 3 repeats, 1,024 output · separate from the two-card tests; end time not given",
+     "note_zh": "23:07 開始・並發 1／5 × 輸入 4K／8K／16K × 重複 3 次，輸出 1024・與兩卡測試無關；結束時間未提供"
     }
    ]
   }
