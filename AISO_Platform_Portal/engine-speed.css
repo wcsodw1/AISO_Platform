@@ -30,3 +30,12 @@ main.es ul.es-l li{font-size:16px;color:#e9e2d2;padding:8px 0;border-bottom:1px 
 main.es ul.es-l li b{color:#f3efe5;margin-right:8px}
 main.es ul.es-l a{color:#f2b441}
 @media(max-width:640px){main.es .es-row{grid-template-columns:96px minmax(0,1fr) 64px}main.es th,main.es td{padding:6px 4px}}
+
+.es-inlink{align-self:center;font-size:16px;margin-left:6px}
+#esInputs tr.on td{background:rgba(214,178,107,.12)}
+#esInputs td{white-space:normal;vertical-align:top}
+.es-dlg{width:min(900px,94vw);max-height:86vh;padding:0;border:1px solid var(--ln,#3a3a3a);background:#111;color:#f3efe5}
+.es-dlg::backdrop{background:rgba(0,0,0,.6)}
+.es-dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--ln,#3a3a3a);font-size:16px}
+.es-x{font-size:24px;line-height:1;background:none;border:0;color:inherit;cursor:pointer}
+.es-dlg pre{margin:0;padding:16px;max-height:calc(86vh - 60px);overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:16px;line-height:1.6}

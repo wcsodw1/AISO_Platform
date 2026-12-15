@@ -484,5 +484,50 @@
    "zh": "BF16，未與 llama.cpp Q4_K_M 同條件。Gemma 4 因注意力頭維度不一（256 與 512），vLLM 無法使用 Flash Attention，改以 Triton 執行；Gemma 4 的 vLLM 數據皆為 Triton 結果",
    "report": "lmcache-report.html"
   }
- ]
+ ],
+ "inputs": {
+  "source_en": "Public Vim help files (vim91/doc), joined in file-name order; each request takes a different slice cut to the input length by llama.cpp's tokenizer, starts with \"Case k.\" and ends with one fixed instruction. No customer data.",
+  "source_zh": "公開的 Vim 說明文件（vim91/doc）依檔名串接；每個請求取不同段落，以 llama.cpp 的 tokenizer 裁到輸入長度，開頭為「Case k.」，結尾附固定指示句。無客戶資料。",
+  "task": "Explain the text above in detail, section by section, as a long technical guide for a new user.",
+  "task_zh": "（請逐段詳細說明上文，寫成給新手的長篇技術指南）",
+  "five_en": "5 users: 5 different slices per run, 15 across 3 runs. 1 user: 1 slice per run, 3 in all.",
+  "five_zh": "5 人：每輪 5 段不同文字，3 輪共 15 段；1 人：每輪 1 段，共 3 段。",
+  "models": {
+   "gemma26": {
+    "tokens": {
+     "4096": "4,076–4,077",
+     "8192": "8,173",
+     "16384": "16,363–16,365"
+    },
+    "sets": [
+     {
+      "dir": "data/prompts-1214/gemma26",
+      "en": "All engines",
+      "zh": "所有引擎"
+     }
+    ]
+   },
+   "inkling": {
+    "tokens": {
+     "4096": "4,074–4,078",
+     "8192": "8,171–8,174",
+     "16384": "16,363–16,366"
+    },
+    "sets": [
+     {
+      "dir": "data/prompts-1214/inkling-g2",
+      "en": "Set A: Maya (GPU 2)",
+      "zh": "A 組：Maya（GPU 2）"
+     },
+     {
+      "dir": "data/prompts-1214/inkling-g3",
+      "en": "Set B: Basalt, Magnitude (GPU 3)",
+      "zh": "B 組：Basalt、Magnitude（GPU 3）"
+     }
+    ],
+    "sets_en": "Two sets with the same lengths but different slices; each engine is compared with llama.cpp on the same card, run on the same set.",
+    "sets_zh": "兩組長度相同、段落不同；每個引擎都與同一張卡、同一組文字的 llama.cpp 比較。"
+   }
+  }
+ }
 }
