@@ -345,8 +345,9 @@ function categoryVisual(category,products){
   }
   if(category.id==="server"){
     const seen=new Set();
-    const images=products.filter(product=>product.image&&!seen.has(product.image)&&seen.add(product.image)).slice(0,3);
-    if(images.length)return `<div class="category-visual category-visual-server-products" aria-hidden="true">${images.map((product,index)=>`<img class="category-product-image image-${index+1}" src="${esc(product.image)}" alt="" loading="lazy">`).join("")}<span class="category-projection-base"></span></div>`;
+    const images=products.filter(product=>product.image&&!seen.has(product.image)&&seen.add(product.image)).slice(0,2);
+    // style.css hides image-1 (the old HPE slot), so the two current servers are numbered 2 and 3
+    if(images.length)return `<div class="category-visual category-visual-server-products" aria-hidden="true">${images.map((product,index)=>`<img class="category-product-image image-${index+2}" src="${esc(product.image)}" alt="" loading="lazy">`).join("")}<span class="category-projection-base"></span></div>`;
     return `<div class="category-visual category-visual-server" aria-hidden="true"><span class="category-machine machine-one">${machineMarkup("server-dual")}</span><span class="category-machine machine-two">${machineMarkup("server-eight")}</span></div>`;
   }
   const product=products.find(item=>item.image);
