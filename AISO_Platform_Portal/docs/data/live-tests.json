@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "updated": "17:28",
+ "updated": "18:42",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -69,14 +69,96 @@
      "key": "q38_v2",
      "name_en": "Qwen3.8 27B (llama.cpp Q4_K_M, unified v2)",
      "name_zh": "Qwen3.8 27B（llama.cpp Q4_K_M，統一測法 v2）",
-     "status": "run",
-     "note_en": "Started 16:59 · Single-card run, finishes then stops (David moved to two cards). Round 1 used the old KV setting: reference only.",
-     "note_zh": "16:59 開始・單卡測試，做完這條就停（David 已改全部用兩卡）。第 1 輪受舊 KV 設定影響，僅參考。",
+     "status": "stop",
+     "note_en": "Started 16:59 · stopped 18:42 for the two-card tests; reference only",
+     "note_zh": "16:59 開始・18:42 停止，改跑兩卡測試；僅參考",
      "start": "16:59",
      "plan": [
       "16:59",
-      "19:30"
-     ]
+      "18:42"
+     ],
+     "end": "18:42"
+    },
+    {
+     "key": "tc_s0",
+     "pair": true,
+     "name_en": "Two cards run one day's script · S0 trial",
+     "name_zh": "兩卡一起跑一天劇本・S0 試跑",
+     "status": "run",
+     "plan": [
+      "18:42",
+      "19:07"
+     ],
+     "note_en": "llama.cpp, entrance queue, 1 run · GPU 2 + 3 together · started 18:42",
+     "note_zh": "llama.cpp、入口排隊、1 輪・GPU 2＋3 一起・18:42 開始",
+     "result": "two-card-sim.html",
+     "start": "18:42",
+     "blk_en": "S0 trial",
+     "blk_zh": "S0 試跑"
+    },
+    {
+     "key": "tc_s1",
+     "pair": true,
+     "name_en": "Two cards run one day's script · S1 trial",
+     "name_zh": "兩卡一起跑一天劇本・S1 試跑",
+     "status": "wait",
+     "plan": [
+      "19:07",
+      "19:37"
+     ],
+     "note_en": "GPU 2 + 3 together",
+     "note_zh": "GPU 2＋3 一起",
+     "result": "two-card-sim.html",
+     "blk_en": "S1 trial",
+     "blk_zh": "S1 試跑"
+    },
+    {
+     "key": "tc_t1_r0",
+     "pair": true,
+     "name_en": "Two cards run one day's script · T1 no hand-over",
+     "name_zh": "兩卡一起跑一天劇本・T1 不交接",
+     "status": "wait",
+     "plan": [
+      "19:37",
+      "20:32"
+     ],
+     "note_en": "llama.cpp old Slot · GPU 2 + 3 together",
+     "note_zh": "llama.cpp 舊 Slot・GPU 2＋3 一起",
+     "result": "two-card-sim.html",
+     "blk_en": "T1 no hand-over",
+     "blk_zh": "T1 不交接"
+    },
+    {
+     "key": "tc_t1_r1",
+     "pair": true,
+     "name_en": "Two cards run one day's script · T1 entrance queue",
+     "name_zh": "兩卡一起跑一天劇本・T1 入口排隊",
+     "status": "wait",
+     "plan": [
+      "20:32",
+      "21:27"
+     ],
+     "note_en": "llama.cpp old Slot · GPU 2 + 3 together",
+     "note_zh": "llama.cpp 舊 Slot・GPU 2＋3 一起",
+     "result": "two-card-sim.html",
+     "blk_en": "T1 entrance queue",
+     "blk_zh": "T1 入口排隊"
+    },
+    {
+     "key": "tc_t3d_r1",
+     "pair": true,
+     "name_en": "Two cards run one day's script · T3d entrance queue",
+     "name_zh": "兩卡一起跑一天劇本・T3d 入口排隊",
+     "status": "wait",
+     "plan": [
+      "21:27",
+      "22:22"
+     ],
+     "note_en": "llama.cpp (baseline) · GPU 2 + 3 together",
+     "note_zh": "llama.cpp（基準）・GPU 2＋3 一起",
+     "result": "two-card-sim.html",
+     "blk_en": "T3d entrance queue",
+     "blk_zh": "T3d 入口排隊"
     }
    ]
   },
@@ -131,36 +213,118 @@
      "key": "gemma_opt_v2",
      "name_en": "Gemma 4 26B optimized (QAT + MTP + batch 4096) · unified v2",
      "name_zh": "Gemma 4 26B 優化版（QAT＋MTP＋batch 4096）・統一測法 v2",
-     "status": "run",
-     "note_en": "Started 16:59 · Single-card run, finishes then stops (David moved to two cards). Round 1 used the old KV setting: reference only.",
-     "note_zh": "16:59 開始・單卡測試，做完這條就停（David 已改全部用兩卡）。第 1 輪受舊 KV 設定影響，僅參考。",
+     "status": "stop",
+     "note_en": "Started 16:59 · stopped 18:42 for the two-card tests; reference only",
+     "note_zh": "16:59 開始・18:42 停止，改跑兩卡測試；僅參考",
      "start": "16:59",
      "plan": [
       "16:59",
-      "19:30"
-     ]
+      "18:42"
+     ],
+     "end": "18:42"
+    },
+    {
+     "key": "tc_s0",
+     "pair": true,
+     "name_en": "Two cards run one day's script · S0 trial",
+     "name_zh": "兩卡一起跑一天劇本・S0 試跑",
+     "status": "run",
+     "plan": [
+      "18:42",
+      "19:07"
+     ],
+     "note_en": "llama.cpp, entrance queue, 1 run · GPU 2 + 3 together · started 18:42",
+     "note_zh": "llama.cpp、入口排隊、1 輪・GPU 2＋3 一起・18:42 開始",
+     "result": "two-card-sim.html",
+     "start": "18:42",
+     "blk_en": "S0 trial",
+     "blk_zh": "S0 試跑"
+    },
+    {
+     "key": "tc_s1",
+     "pair": true,
+     "name_en": "Two cards run one day's script · S1 trial",
+     "name_zh": "兩卡一起跑一天劇本・S1 試跑",
+     "status": "wait",
+     "plan": [
+      "19:07",
+      "19:37"
+     ],
+     "note_en": "GPU 2 + 3 together",
+     "note_zh": "GPU 2＋3 一起",
+     "result": "two-card-sim.html",
+     "blk_en": "S1 trial",
+     "blk_zh": "S1 試跑"
+    },
+    {
+     "key": "tc_t1_r0",
+     "pair": true,
+     "name_en": "Two cards run one day's script · T1 no hand-over",
+     "name_zh": "兩卡一起跑一天劇本・T1 不交接",
+     "status": "wait",
+     "plan": [
+      "19:37",
+      "20:32"
+     ],
+     "note_en": "llama.cpp old Slot · GPU 2 + 3 together",
+     "note_zh": "llama.cpp 舊 Slot・GPU 2＋3 一起",
+     "result": "two-card-sim.html",
+     "blk_en": "T1 no hand-over",
+     "blk_zh": "T1 不交接"
+    },
+    {
+     "key": "tc_t1_r1",
+     "pair": true,
+     "name_en": "Two cards run one day's script · T1 entrance queue",
+     "name_zh": "兩卡一起跑一天劇本・T1 入口排隊",
+     "status": "wait",
+     "plan": [
+      "20:32",
+      "21:27"
+     ],
+     "note_en": "llama.cpp old Slot · GPU 2 + 3 together",
+     "note_zh": "llama.cpp 舊 Slot・GPU 2＋3 一起",
+     "result": "two-card-sim.html",
+     "blk_en": "T1 entrance queue",
+     "blk_zh": "T1 入口排隊"
+    },
+    {
+     "key": "tc_t3d_r1",
+     "pair": true,
+     "name_en": "Two cards run one day's script · T3d entrance queue",
+     "name_zh": "兩卡一起跑一天劇本・T3d 入口排隊",
+     "status": "wait",
+     "plan": [
+      "21:27",
+      "22:22"
+     ],
+     "note_en": "llama.cpp (baseline) · GPU 2 + 3 together",
+     "note_zh": "llama.cpp（基準）・GPU 2＋3 一起",
+     "result": "two-card-sim.html",
+     "blk_en": "T3d entrance queue",
+     "blk_zh": "T3d 入口排隊"
     }
    ]
   }
  ],
  "later": [
   {
-   "name_en": "S0 baseline, two cards (earlier Slot setup)",
-   "name_zh": "S0 基準・兩張卡（之前的 Slot）",
-   "note_en": "About 1 h; waiting for David's go",
-   "note_zh": "約 1 小時；待 David 核准起跑"
+   "name_en": "Two cards run one day's script · T3d entrance queue + switch",
+   "name_zh": "兩卡一起跑一天劇本・T3d 入口排隊＋轉卡",
+   "note_en": "Starts only if it fits before 23:00",
+   "note_zh": "23:00 前放得下才開"
   },
   {
-   "name_en": "S1 vLLM, two cards",
-   "name_zh": "S1 換 vLLM・兩張卡",
-   "note_en": "Script ready",
-   "note_zh": "腳本已好"
+   "name_en": "Two cards run one day's script · T3 vLLM entrance queue",
+   "name_zh": "兩卡一起跑一天劇本・T3 vLLM 入口排隊",
+   "note_en": "Starts only if it fits before 23:00",
+   "note_zh": "23:00 前放得下才開"
   },
   {
-   "name_en": "S4 our optimized build, two cards",
-   "name_zh": "S4 我們的優化版・兩張卡",
-   "note_en": "Script being written",
-   "note_zh": "腳本撰寫中"
+   "name_en": "Two cards run one day's script · T3 vLLM entrance queue + switch",
+   "name_zh": "兩卡一起跑一天劇本・T3 vLLM 入口排隊＋轉卡",
+   "note_en": "Starts only if it fits before 23:00; the queue is expected to stop about 22:50",
+   "note_zh": "23:00 前放得下才開；預計約 22:50 停"
   }
  ],
  "week": [
