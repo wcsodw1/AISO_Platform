@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "updated": "11:38",
+ "updated": "12:58",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -13,7 +13,7 @@
      "status": "run",
      "plan": [
       "11:34",
-      "13:05"
+      "13:20"
      ],
      "start": "11:34",
      "note_en": "Started 11:34; end time is an estimate; results pending",
@@ -25,8 +25,8 @@
      "name_zh": "兩個模型共卡（Gemma 4 26B＋Inkling 2 Mini）",
      "status": "wait",
      "plan": [
-      "13:05",
-      "13:30"
+      "13:20",
+      "13:45"
      ],
      "note_en": "Times are estimates",
      "note_zh": "時間為估計"
@@ -43,7 +43,7 @@
      "status": "run",
      "plan": [
       "11:34",
-      "12:45"
+      "13:25"
      ],
      "start": "11:34",
      "note_en": "Started 11:34; end time is an estimate; results pending",
@@ -55,8 +55,8 @@
      "name_zh": "Maya 同卡 1／2／3 個程序",
      "status": "wait",
      "plan": [
-      "12:45",
-      "13:20"
+      "13:25",
+      "14:00"
      ],
      "note_en": "Times are estimates",
      "note_zh": "時間為估計"
