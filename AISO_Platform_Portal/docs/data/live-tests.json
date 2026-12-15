@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "updated": "16:44",
+ "updated": "16:45",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -104,14 +104,15 @@
      "key": "arrive8k_vllm_sglang",
      "name_en": "Users arriving over time, 8K (Gemma 4 26B, vLLM then SGLang, 2 runs per cell)",
      "name_zh": "使用者陸續到達 8K（Gemma 4 26B，vLLM 再 SGLang，每格 2 輪）",
-     "status": "run",
+     "status": "done",
      "plan": [
       "14:51",
-      "16:30"
+      "16:20"
      ],
      "start": "14:51",
-     "note_en": "vLLM done about 15:50; SGLang running, end about 16:30 (estimate)",
-     "note_zh": "vLLM 約 15:50 完成；SGLang 執行中，預計約 16:30 結束（估計）"
+     "note_en": "vLLM done about 15:50, SGLang 16:20; results pending",
+     "note_zh": "vLLM 約 15:50、SGLang 16:20 完成；結果待出",
+     "end": "16:20"
     }
    ]
   }
