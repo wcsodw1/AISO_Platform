@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "updated": "17:00",
+ "updated": "17:25",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -67,8 +67,8 @@
     },
     {
      "key": "q38_v2",
-     "name_en": "Qwen3.8 27B, unified method v2: users arriving over 10 min (VIS mix 4K 5% / 8K 90% / 64K 5%) + all at once 4K/8K/64K, 2 runs per point (llama.cpp Q4_K_M)",
-     "name_zh": "Qwen3.8 27B，統一測法 v2：陸續到達 10 分鐘 VIS 混合（4K 5%／8K 90%／64K 5%）＋同時送出 4K／8K／64K，每點 2 輪（llama.cpp Q4_K_M）",
+     "name_en": "Qwen3.8 27B (llama.cpp Q4_K_M, unified v2)",
+     "name_zh": "Qwen3.8 27B（llama.cpp Q4_K_M，統一測法 v2）",
      "status": "run",
      "note_en": "Started 16:59 · about 2–3 h (estimate); first numbers after about 18:00",
      "note_zh": "16:59 開始・約 2～3 小時（估計）；第一批數字約 18:00 後",
@@ -80,8 +80,8 @@
     },
     {
      "key": "q36_v2",
-     "name_en": "Qwen3.6 35B, unified method v2: users arriving over 10 min (VIS mix 4K 5% / 8K 90% / 64K 5%) + all at once 4K/8K/64K, 2 runs per point (llama.cpp Q4_K_M)",
-     "name_zh": "Qwen3.6 35B，統一測法 v2：陸續到達 10 分鐘 VIS 混合（4K 5%／8K 90%／64K 5%）＋同時送出 4K／8K／64K，每點 2 輪（llama.cpp Q4_K_M）",
+     "name_en": "Qwen3.6 35B (llama.cpp Q4_K_M, unified v2)",
+     "name_zh": "Qwen3.6 35B（llama.cpp Q4_K_M，統一測法 v2）",
      "status": "wait",
      "note_en": "Next on this card, after the first model · card done before about 22:00 (estimate)",
      "note_zh": "接在前一個模型之後・本卡約 22:00 前完成（估計）",
@@ -141,8 +141,8 @@
     },
     {
      "key": "gemma_opt_v2",
-     "name_en": "Gemma 4 26B optimized (QAT + MTP + batch 4096)",
-     "name_zh": "Gemma 4 26B 優化版（QAT＋MTP＋batch 4096）",
+     "name_en": "Gemma 4 26B optimized (QAT + MTP + batch 4096) · unified v2",
+     "name_zh": "Gemma 4 26B 優化版（QAT＋MTP＋batch 4096）・統一測法 v2",
      "status": "run",
      "note_en": "Started 16:59 · about 2–3 h (estimate); first numbers after about 18:00",
      "note_zh": "16:59 開始・約 2～3 小時（估計）；第一批數字約 18:00 後",
@@ -154,8 +154,8 @@
     },
     {
      "key": "gemma_base_v2",
-     "name_en": "Gemma 4 26B llama.cpp baseline",
-     "name_zh": "Gemma 4 26B llama.cpp 基準",
+     "name_en": "Gemma 4 26B llama.cpp baseline · unified v2",
+     "name_zh": "Gemma 4 26B llama.cpp 基準・統一測法 v2",
      "status": "wait",
      "note_en": "Next on this card, after the first model · card done before about 22:00 (estimate)",
      "note_zh": "接在前一個模型之後・本卡約 22:00 前完成（估計）",
@@ -295,5 +295,73 @@
     }
    ]
   }
- ]
+ ],
+ "method": {
+  "title": [
+   "Test method: unified v2 (R&D 12/15)",
+   "測法：統一測法 v2（研發部 12/15）"
+  ],
+  "rows": [
+   [
+    [
+     "Load",
+     "負載"
+    ],
+    [
+     "Main: users arriving over time (N people enter within 0–30 s, think about 30 s before asking again). Worst case: all at once (N requests in the same second).",
+     "主：陸續到達（N 人 0～30 秒內隨機進場，答完平均想 30 秒再問）。最壞：同時送出（N 筆同一秒）。"
+    ]
+   ],
+   [
+    [
+     "Runs",
+     "輪數"
+    ],
+    [
+     "10 minutes per run for arrivals; 2 runs per point, both must pass.",
+     "陸續到達每輪 10 分鐘；每點 2 輪，兩輪都過才算。"
+    ]
+   ],
+   [
+    [
+     "Input",
+     "輸入"
+    ],
+    [
+     "Arrivals: VIS mix 4K 5% / 8K 90% / 64K 5%. All at once: 4K, 8K, 64K each. Output fixed at 1,024. Prompts: prompts-1215.",
+     "陸續到達：VIS 混合 4K 5%／8K 90%／64K 5%。同時送出：4K、8K、64K 各測。輸出固定 1,024。題庫 prompts-1215。"
+    ]
+   ],
+   [
+    [
+     "Users",
+     "人數"
+    ],
+    [
+     "5 / 10 / 20 / 30 / 40 / 50; if passed, 60 / 80 / 100 until it fails. 64K all at once: 1 / 2 / 5 / 10.",
+     "5／10／20／30／40／50；過了續測 60／80／100 到不過。64K 同時送出：1／2／5／10。"
+    ]
+   ],
+   [
+    [
+     "Bar",
+     "門檻"
+    ],
+    [
+     "4K / 8K first word p95 ≤ 3 s; slowest request ≥ 20 tok/s; no failures. 64K first word recorded only.",
+     "4K／8K 首字 p95 ≤3 秒；最慢一筆 ≥20 tok/s；0 失敗。64K 首字只記錄。"
+    ]
+   ],
+   [
+    [
+     "Engines",
+     "引擎參數"
+    ],
+    [
+     "llama.cpp b12887 Q4_K_M, KV f16, flash attention on, batch 1024, prompt cache off. vLLM v0.29.0 BF16, prefix cache off. SGLang BF16, radix cache off. An optimization changes only its own setting.",
+     "llama.cpp b12887 Q4_K_M、KV f16、Flash Attention 開、batch 1024、prompt cache 關。vLLM v0.29.0 BF16、前綴快取關。SGLang BF16、radix cache 關。開優化時只改該項參數。"
+    ]
+   ]
+  ]
+ }
 }

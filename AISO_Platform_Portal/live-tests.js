@@ -37,7 +37,7 @@
     const blks = g.items.filter(it => it.plan).map(it => {
       const a = it.start || it.plan[0], b = it.end || it.plan[1];
       const l = pos(a), w = Math.max(1.5, pos(b) - l);
-      return `<div class="lt-blk ${it.status}" style="left:${l}%;width:${w}%" title="${esc(it.name_en)} · ${a}–${b}${it.note_zh ? " · " + esc(it.note_zh) : ""}">${esc(it.name_en.replace(/ \(.*\)$/, ""))}</div>`;
+      return `<div class="lt-blk ${it.status}" style="left:${l}%;width:${w}%" title="${esc(it.name_zh)} · ${a}–${b}${it.note_zh ? " · " + esc(it.note_zh) : ""}">${bi(esc(it.name_en.replace(/ · .*$/, "").replace(/ \(.*\)$/, "")), esc(it.name_zh.replace(/・.*$/, "").replace(/（.*）$/, "")))}</div>`;
     }).join("");
     const ticks = []; for (let h = Math.ceil(t0 / 60); h * 60 <= t1; h++) ticks.push(`<span class="${h % 2 ? "odd" : ""}" style="left:${(h * 60 - t0) / W * 100}%">${h}:00</span>`);
     const nowM = min(now), mark = nowM >= t0 && nowM <= t1 ? `<div class="lt-now" style="left:${(nowM - t0) / W * 100}%"></div>` : "";
@@ -84,7 +84,8 @@
     const timed = shown.flatMap(g => g.items.filter(i => i.plan)), nowMin = min(D.updated);
     const starts = timed.map(i => min(i.start || i.plan[0])), ends = timed.map(i => min(i.end || i.plan[1]));
     const t0 = timed.length ? Math.floor(Math.min(...starts) / 60) * 60 : Math.floor(nowMin / 60) * 60, t1 = timed.length ? Math.ceil(Math.max(...ends) / 60) * 60 : t0 + 360;
-    $("ltLanes").innerHTML = D.gpus.map(g => lane(g, t0, t1, D.updated)).join("");
+    const mt = D.method ? `<details class="lt-method"><summary>${bi(esc(D.method.title[0]), esc(D.method.title[1]))}</summary><table>${D.method.rows.map(r => `<tr><th>${bi(esc(r[0][0]), esc(r[0][1]))}</th><td>${bi(esc(r[1][0]), esc(r[1][1]))}</td></tr>`).join("")}</table></details>` : "";
+    $("ltLanes").innerHTML = mt + D.gpus.map(g => lane(g, t0, t1, D.updated)).join("");
     $("ltRun").innerHTML = ((D.later || []).length ? `<section class="lt-lane"><h2>${bi("Queued after these", "後續排隊")}</h2><div class="lt-list">${D.later.map(it => `<div class="lt-li wait">${bi(esc(it.name_en), esc(it.name_zh))} <em>${bi("Queued", "待執行")}</em></div>`).join("")}</div></section>` : "") + finished(D) + week(D);
     const hit = location.hash && document.getElementById(location.hash.slice(1));
     if (hit && !scrolled) { scrolled = true; setTimeout(() => hit.scrollIntoView(), 300); }

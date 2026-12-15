@@ -64,3 +64,4 @@ main.lt .lt-btn{font:inherit;font-size:16px;color:#f2b441;background:transparent
 
 .lt-list{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}.lt-li{min-width:0;overflow-wrap:anywhere}.lt-li small,.lt-li .zhs{white-space:normal}
 .lt-day{margin:14px 0 6px;font-size:16px;color:#cfc7b4}.lt-fail{font-style:normal;font-size:16px;color:#e48a7a;margin-left:6px}
+.lt-method{margin:0 0 14px;border:1px solid #3a3f47;padding:8px 12px;font-size:16px;color:#e9e2d2}.lt-method summary{cursor:pointer;color:#e8d98a}.lt-method table{width:100%;border-collapse:collapse;margin-top:8px}.lt-method th{text-align:left;vertical-align:top;white-space:nowrap;padding:6px 12px 6px 0;color:#cfc7b4;font-weight:600}.lt-method td{padding:6px 0;border-top:1px solid #2a2e35}.lt-method th{border-top:1px solid #2a2e35}.lt-blk .zhs{display:inline}
