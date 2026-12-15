@@ -1198,6 +1198,41 @@
       '<span class="cz-nw"><span class="cz-dot e" aria-hidden="true"></span>Assumption or estimate<small class="zhs">假設或估算</small></span>' +
       "</p>";
   }
+  /* R&D 2026-12-15 (tpi-daily/shared/vis-capacity-3s-20261215.md): users per card at the 3 s bar, measured; no data = 待測, never estimated.
+     Card counts assume every user at once is served by Gemma 4 26B at 8K input. */
+  var V3 = {
+    rows: [
+      ["Gemma 4 26B", "vLLM BF16", "", ["20（≥30）", "5（≥30）", "<5（20）", "待測"]],
+      ["Gemma 4 26B", "vLLM BF16 + prefix cache", "vLLM BF16＋前綴快取", ["≥50", "20（≥30）", "10（≥30）", "待測"], 1],
+      ["Gemma 4 26B", "SGLang BF16", "", ["10（≥30）", "5（20）", "<5（5）", "待測"]],
+      ["Gemma 4 26B", "llama.cpp Q4_K_M", "", ["<5（10）", "<5（10）", "<5（5）", "待測"]],
+      ["Qwen3.6 35B", "any engine", "任何引擎", ["待測", "待測", "待測", "待測"]],
+      ["Qwen3.8 27B", "Q4_K_M", "", ["待測", "待測", "待測", "待測"]],
+      ["Qwen3.8 27B", "SGLang BF16", "", ["<5（10）", "<5（5）", "<5（5）", "待測"]]
+    ],
+    cards: [
+      ["vLLM BF16", "", "5", ["70 cards (9 servers)", "70 張（9 台）"], ["560 cards (70 servers)", "560 張（70 台）"]],
+      ["vLLM BF16 + prefix cache", "vLLM BF16＋前綴快取", "20", ["18 cards (3 servers)", "18 張（3 台）"], ["140 cards (18 servers)", "140 張（18 台）"], 1],
+      ["Speed only (vLLM BF16)", "只看速度（vLLM BF16）", "≥30", ["≤12 cards (2 servers)", "≤12 張（2 台）"], ["≤94 cards (12 servers)", "≤94 張（12 台）"]],
+      ["llama.cpp Q4_K_M", "", "<5", ["over 70 cards, cannot size", ">70 張，無法算準"], ["cannot size", "無法算準"]]
+    ]
+  };
+  function vis3s() {
+    var b = function (en, zh) { return zh && zh !== en ? en + '<small class="zhs">' + zh + "</small>" : en; };
+    var cell = function (v) { return v === "待測" ? 'Untested<small class="zhs">待測</small>' : v.replace(/（/g, " (").replace(/）/g, ")") + '<small class="zhs">' + v + "</small>"; };
+    var star = ' <sup>*</sup>';
+    var t1 = '<div class="cz-v3w"><table class="cz-vmini cz-v3"><thead><tr><th>Model · engine<small class="zhs">模型・引擎</small></th><th>4K</th><th>8K</th><th>16K</th><th>64K</th></tr></thead><tbody>' +
+      V3.rows.map(function (r) { return "<tr><th>" + b(r[0] + " · " + r[1], r[2] ? r[0] + "・" + r[2] : "") + (r[4] ? star : "") + "</th>" + r[3].map(function (v) { return "<td>" + cell(v) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
+    var t2 = '<div class="cz-v3w"><table class="cz-vmini cz-v3"><thead><tr><th>Setting<small class="zhs">設定</small></th><th>Per card<small class="zhs">每卡</small></th><th>Phase 1 · 350 at once<small class="zhs">第一階段・同時 350</small></th><th>Phase 2 · 2,800 at once<small class="zhs">第二階段・同時 2,800</small></th></tr></thead><tbody>' +
+      V3.cards.map(function (r) { return "<tr><th>" + b(r[0], r[1]) + (r[5] ? star : "") + "</th><td>" + r[2] + "</td><td>" + b(r[3][0], r[3][1]) + "</td><td>" + b(r[4][0], r[4][1]) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+    return '<p class="cz-vsay">Users per card at the 3 s bar (measured)<small class="zhs">3 秒門檻下每卡人數（實測）</small></p>' + t1 +
+      '<p class="cz-fine">Bar: first word p95 within 3 s, slowest user ≥20 tok/s, no failures. Brackets: speed only. One RTX PRO 6000 card, one run per cell, 12/14–12/15.<small class="zhs">門檻：首字 p95 3 秒內、最慢使用者 ≥20 tok/s、0 失敗；括號＝只看速度。RTX PRO 6000 單卡，每格 1 輪，12/14～12/15。</small></p>' +
+      '<p class="cz-vsay">Cards needed<small class="zhs">換算卡數</small></p>' + t2 +
+      '<p class="cz-fine">Assumption: everyone at once (500 × 70% = 350; 4,000 × 70% = 2,800) is served by Gemma 4 26B at 8K input; the share between the three models is not set, and 64K is untested. 8-card servers.<small class="zhs">假設：同時使用者（500 × 70% = 350；4,000 × 70% = 2,800）全部由 Gemma 4 26B 以 8K 輸入服務；三模型比例待定，64K 待測。每台 8 卡。</small></p>' +
+      '<p class="cz-fine">* Needs 75% shared opening text in each request.<small class="zhs">* 須有 75% 共用前文。</small></p>' +
+      '<p class="cz-vsay">Earlier estimate, by machine<small class="zhs">先前估算（各機型）</small></p>' +
+      '<p class="cz-fine">PRO6000 below comes from the 12/10 Slot test without the 3 s first-word bar; other machines are not measured.<small class="zhs">以下 PRO6000 依 12/10 Slot 測試，未套 3 秒首字門檻；其他機型未實測。</small></p>';
+  }
   /* David 2026-12-08 「點擊後下面應該是不同的計算同一個邏輯」: the Summary shows only the selected phase (same layout, other numbers) */
   function visSumHw(rs, phase) {
     var fmt = function (x) { return x.toLocaleString("en-US"); }, SHORT = { pro: "PRO6000", h100: "H100", h200: "H200", b200: "B200", b300: "B300" };
@@ -1306,7 +1341,7 @@
         '<li><a href="https://lenovopress.lenovo.com/lp2130-lenovo-llm-sizing-guide" target="_blank" rel="noopener">Lenovo LLM sizing guide</a><small class="zhs">以尖峰規劃</small></li></ul>');
     var p3 = part(3, "Hardware to buy", "需購買的硬體",
       "", "",
-      visSumHw(rs, phase));
+      vis3s() + visSumHw(rs, phase));
     return '<section class="cz-vsumm"><header class="cz-vsh">' + vh("Σ", "Summary", "摘要") + '<p class="cz-vnote">All figures are estimates until tested<small class="zhs">實測前皆為預估</small></p></header>' +
       '<div class="cz-vparts">' + p1 + p2 + p3 + "</div></section>";
   }
