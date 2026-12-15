@@ -193,10 +193,10 @@ window.SlotArch = function (A, host, done) {
     var suggest = '<div class="sa-tip"><p class="sa-tipt">' + bi("Conclusion: Phase 1, " + M.people + " people", "結論：Phase 1（" + M.people + " 人）") + "</p>" +
       /* R&D 2026-12-15: conclusion replaced; the earlier 2–3 servers is speed only */
       '<p class="sa-tipn"><span>' + bi("Two-card tests (S0–S5) not run yet. Preliminary: one server for both normal and peak (2 / 3 cards; Gemma 4 only, vLLM, users arriving over time). The earlier '2–3 servers' was a speed-only (20 tok/s) figure, kept for reference.", "兩卡模擬測試（S0～S5）待跑；目前初步：一般與大流量都是 1 台（2 張／3 張卡；只測 Gemma 4、vLLM、使用者陸續到達）。舊『2～3 台』是只看速度（20 tok/s）的結論，列為參考。") + "</span></p>" +
-      fact(["Allocation", "分配邏輯"], ["Large input takes a dedicated card; other cards hold 8 slots each, at most 1 long request.", "超長輸入專卡處理；其餘每卡 8 Slot，長請求至多 1 筆。"]) +
+      fact(["Allocation", "分配邏輯"], ["One model per card with several slots; a new request goes to the less busy card and moves on when one is full. Whether long documents get their own card is decided by S3.", "每卡一個模型、多個 slot；新請求送到較空的卡，卡滿時轉另一張；長文件是否用專卡由 S3 決定。"]) +
       fact(["Model", "建議模型"], ["Gemma 4 26B (Qwen3.6 measured faster; see the full figures)", "Gemma 4 26B（本次實測 Qwen3.6 較快，見完整數據）"]) +
-      fact(["Heavy traffic", "大流量對策"], ["Start Server 3 and keep 20+ tok/s.", "啟用第 3 台（Server 3），維持 TPS 20 以上。"]) +
-      fact(["Measured, one card (Gemma 4)", "單卡實測（Gemma 4）"], ["Large input alone 38 tok/s; 8 mixed 25; 12 users at random: median 18, slowest 7.", "超長輸入專卡 38 tok/s；混合 8 筆 25；12 人隨機併發中位 18、最慢 7。"]) +
+      fact(["Heavy traffic", "大流量對策"], ["Peak, 150 at once: preliminary one server (3 cards); being checked with 38 users on two cards ×4. No third server needed.", "尖峰 150 人同時：初步 1 台（3 張卡）即可；兩卡測試 38 人 ×4 驗證中，不需要啟用第 3 台。"]) +
+      fact(["Measured, one card (Gemma 4) (old method, reference)", "單卡實測（Gemma 4）（舊測法，參考）"], ["Large input alone 38 tok/s; 8 mixed 25; 12 users at random: median 18, slowest 7.", "超長輸入專卡 38 tok/s；混合 8 筆 25；12 人隨機併發中位 18、最慢 7。"]) +
       '<p class="sa-note">' + bi("Speed: 20+ smooth, 15+ good, 10+ acceptable. Server counts are estimates from one card; whole servers are not tested yet. Eight per card meets the speed target only, not the first-reply wait.", "速度分級：20 以上流暢、15 以上良好、10 以上可接受。台數由單卡實測試算，整機與多卡未實測。每卡 8 筆僅速度達標，開始回答前等待未達標。") + "</p></div>";
     var overview = suggest + sketch +
       more(O.more, para(["Offload sends a request that has not started to another service; one already running is not moved. The scheduler decides, not the inference engine. Server counts are estimates from single-card tests; sending to another server is planned.", "Offload 是把還沒開始推論的請求轉給另一個推論服務，不搬走執行中的。決定送哪張卡的是分流程式，不是推論引擎。台數由單卡實測試算；跨伺服器分流為規劃。"]) + '<p class="sa-note">' + tx(A.depts.note) + "</p>" + table(A.depts.head, deptRows) +
@@ -254,7 +254,6 @@ window.SlotArch = function (A, host, done) {
 
     var many = term(["Dynamic allocation", "動態分配"], ["The Gateway (LiteLLM) assigns each request to an available GPU by length, slot and KV budget (LiteLLM integration planned).", "Gateway（LiteLLM）依請求長度、可用 Slot 與 KV 預算，分配至可用 GPU。（LiteLLM 串接規劃中）"], ["c"]) +
       term(["Queueing", "佇列排隊"], ["When every slot is taken, requests wait and are served in order.", "全部滿載時依序排隊處理。"], ["m"]) +
-      term(["Start Server 3", "啟用 Server 3"], ["In heavy traffic a third PRO 6000 server is started to keep 20+ tok/s.", "大流量時啟用第 3 台 PRO 6000，維持 TPS 20 以上。"], ["p"]) +
       term(["Measured, one card, 12 users", "單卡實測（12 人併發）"], ["62 of 62 completed; median 18 tok/s, slowest 7; first reply 99 s (target not met).", "62/62 完成；速度中位 18、最慢 7 tok/s；首次回應 99 秒，未達目標。"]) +
       pictureTitle(["Server 1 full: new requests go to server 2", "第 1 台滿載：新請求分配至第 2 台"]) + '<div class="sa-pair">' + server(["Server 1 · full", "Server 1 · 滿載"], s1) + server(["Server 2", "Server 2"], s2c) + "</div>" +
       queue(["Gateway (LiteLLM) queue (9, the most seen on one card)", "Gateway（LiteLLM）佇列（單卡實測最多 9 筆）"], line) +
