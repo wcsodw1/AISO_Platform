@@ -1868,12 +1868,12 @@
    [
     "Use when",
     "採用",
-    "Add a server when traffic peaks",
-    "高流量時增開伺服器",
+    "Servers needed",
+    "所需台數",
     [
      [
-      "PRO 6000 8-card servers: 2 normally, a 3rd at peak; Gemma 4 26B",
-      "8 卡 PRO 6000 伺服器：常態 2 台、高流量增至第 3 台（Gemma 4 26B）"
+      "Preliminary: one server (2 cards normal, 3 at peak; Gemma 4 on vLLM only); being checked in the two-card tests",
+      "初步 1 台（一般 2 張、尖峰 3 張卡；只測 Gemma 4、vLLM）；兩卡測試驗證中"
      ]
     ]
    ],

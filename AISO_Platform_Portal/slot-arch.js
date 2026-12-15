@@ -216,8 +216,8 @@ window.SlotArch = function (A, host, done) {
     /* KV per card is the tested mix: 1×64K + 6×8K + 1×4K = 116K of the 256K pool */
     var why = '<ul class="sa-why"><li><span>' + bi("Normal: " + calm + " requests, " + longs(calm) + " of them long; 8 slots and at most 1 long per card (KV about 116K of the 256K pool) → " + gN + " cards, " + sN + " servers.", "一般：" + calm + " 筆併發（長請求 " + longs(calm) + " 筆）；每卡 8 Slot、長請求至多 1 筆，KV 約用 116K／256K → " + gN + " 卡，" + sN + " 台。") + "</span></li><li><span>" +
       bi("Peak: " + peak + " requests, " + longs(peak) + " of them long; the long ones set the count → " + gP + " cards, " + sP + " servers.", "巔峰：" + peak + " 筆併發（長請求 " + longs(peak) + " 筆）；每卡限 1 筆長請求決定卡數 → " + gP + " 卡，" + sP + " 台。") + "</span></li></ul>";
-    var general = lead([M.people + " people: " + sN + " servers normally, " + sP + " at peak", M.people + " 人：一般 " + sN + " 台、巔峰 " + sP + " 台"]) + why + basis() +
-      toggle("data-gv", [["Normal hours", "一般時段"], ["Peak", "巔峰時段"]]) + '<div data-gvp="0">' + pictureTitle(["Normal hours | " + calm + " requests at once", "一般時段｜" + calm + " 筆同時請求"]) + legend() + fleet(deal(alloc(calm), gN), gN) + '</div><div data-gvp="1" hidden>' + pictureTitle(["Peak | " + peak + " requests at once (dashed = added)", "巔峰時段｜" + peak + " 筆同時請求（虛線＝加開）"]) + fleet(held, gN) + "</div>" + badge([F0.st]) + para(["Qwen3.8 (dense, slower): split cards, 5 slots for short requests, 2 for long.", "Qwen3.8（Dense，單卡較慢）：長短分卡，短請求卡 5 Slot、長請求卡 2 Slot。"]) +
+    /* R&D 2026-12-15: old fleet (2 servers normal, 3 at peak; speed only) replaced until the two-card results */
+    var general = lead(["New fleet view after the two-card tests", "新機群圖待兩卡測試結果"]) + '<p class="sa-note">' + bi("Old estimate below (speed only, reference):", "以下為舊試算（只看速度，參考）：") + "</p>" + why + basis()  + badge([F0.st]) + para(["Qwen3.8 (dense, slower): split cards, 5 slots for short requests, 2 for long.", "Qwen3.8（Dense，單卡較慢）：長短分卡，短請求卡 5 Slot、長請求卡 2 Slot。"]) +
       more(["Details", "細節"], para(F0.note) + para(T[0].note) + kv(0));
 
     /* ---- heavy traffic: routing, one very long request, peak ---- */
