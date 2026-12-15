@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "updated": "20:23",
+ "updated": "21:23",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -138,17 +138,18 @@
      "pair": true,
      "name_en": "Two cards run one day's script · T1 entrance queue",
      "name_zh": "兩卡一起跑一天劇本・T1 入口排隊",
-     "status": "run",
+     "status": "done",
      "plan": [
       "20:23",
       "21:15"
      ],
-     "note_en": "llama.cpp old Slot · GPU 2 + 3 together · started 20:23",
-     "note_zh": "llama.cpp 舊 Slot・GPU 2＋3 一起・20:23 開始",
+     "note_en": "llama.cpp old Slot, 2 runs · done 21:15; grading pending",
+     "note_zh": "llama.cpp 舊 Slot、2 輪・21:15 完成；待研發部評分",
      "result": "two-card-sim.html",
      "blk_en": "T1 entrance queue",
      "blk_zh": "T1 入口排隊",
-     "start": "20:23"
+     "start": "20:23",
+     "end": "21:15"
     },
     {
      "key": "tc_t3d_r1",
@@ -156,12 +157,8 @@
      "name_en": "Two cards run one day's script · T3d entrance queue",
      "name_zh": "兩卡一起跑一天劇本・T3d 入口排隊",
      "status": "wait",
-     "plan": [
-      "21:15",
-      "22:10"
-     ],
-     "note_en": "llama.cpp (baseline) · GPU 2 + 3 together",
-     "note_zh": "llama.cpp（基準）・GPU 2＋3 一起",
+     "note_en": "Paused: the card-stop check at 21:23 failed on a too-strict rule (not a fault); waiting for a restart, then about 21:35 onward",
+     "note_zh": "T3d 暫停，等重啟：21:23 停卡驗證判未通過（判準太嚴，非功能壞）；重啟後約 21:35 起",
      "result": "two-card-sim.html",
      "blk_en": "T3d entrance queue",
      "blk_zh": "T3d 入口排隊"
@@ -288,17 +285,18 @@
      "pair": true,
      "name_en": "Two cards run one day's script · T1 entrance queue",
      "name_zh": "兩卡一起跑一天劇本・T1 入口排隊",
-     "status": "run",
+     "status": "done",
      "plan": [
       "20:23",
       "21:15"
      ],
-     "note_en": "llama.cpp old Slot · GPU 2 + 3 together · started 20:23",
-     "note_zh": "llama.cpp 舊 Slot・GPU 2＋3 一起・20:23 開始",
+     "note_en": "llama.cpp old Slot, 2 runs · done 21:15; grading pending",
+     "note_zh": "llama.cpp 舊 Slot、2 輪・21:15 完成；待研發部評分",
      "result": "two-card-sim.html",
      "blk_en": "T1 entrance queue",
      "blk_zh": "T1 入口排隊",
-     "start": "20:23"
+     "start": "20:23",
+     "end": "21:15"
     },
     {
      "key": "tc_t3d_r1",
@@ -306,12 +304,8 @@
      "name_en": "Two cards run one day's script · T3d entrance queue",
      "name_zh": "兩卡一起跑一天劇本・T3d 入口排隊",
      "status": "wait",
-     "plan": [
-      "21:15",
-      "22:10"
-     ],
-     "note_en": "llama.cpp (baseline) · GPU 2 + 3 together",
-     "note_zh": "llama.cpp（基準）・GPU 2＋3 一起",
+     "note_en": "Paused: the card-stop check at 21:23 failed on a too-strict rule (not a fault); waiting for a restart, then about 21:35 onward",
+     "note_zh": "T3d 暫停，等重啟：21:23 停卡驗證判未通過（判準太嚴，非功能壞）；重啟後約 21:35 起",
      "result": "two-card-sim.html",
      "blk_en": "T3d entrance queue",
      "blk_zh": "T3d 入口排隊"

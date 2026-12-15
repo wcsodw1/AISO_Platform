@@ -41,6 +41,22 @@
    "zh": "T1：舊 Slot、不交接（R0），第 2 輪",
    "note_en": "Memory use estimated",
    "note_zh": "記憶體用量為估算"
+  },
+  {
+   "id": "t1-r1-r1",
+   "day": "t1-R1-day-r1.json",
+   "en": "T1: old Slot, entry queue (R1), run 1",
+   "zh": "T1：舊 Slot、入口排隊（R1），第 1 輪",
+   "note_en": "Memory use estimated",
+   "note_zh": "記憶體用量為估算"
+  },
+  {
+   "id": "t1-r1-r2",
+   "day": "t1-R1-day-r2.json",
+   "en": "T1: old Slot, entry queue (R1), run 2",
+   "zh": "T1：舊 Slot、入口排隊（R1），第 2 輪",
+   "note_en": "Memory use estimated",
+   "note_zh": "記憶體用量為估算"
   }
  ]
 }
