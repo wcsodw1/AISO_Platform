@@ -91,7 +91,14 @@
     d.R.forEach(r => { if (r[4] !== 2) return; for (let t = r[2] + r[5] + 5; t < r[3]; t += 10) { const p = poolAt(d, r[0], t); const n = p.act.filter(a => a.r[4] !== 2).length; if (p.act.some(a => a.r[4] === 2) && (!best || n > best.n)) best = { t: Math.round(t), n }; } });
     return best ? best.t : 0;
   }
+  /* David 2026-12-15: V0 must be watched side by side with V1 / V2 / V3. Hosts with the same data-st-sync move together:
+     dragging or playing one moves the others to the same second. */
   function paint(host, d, t) {
+    paint1(host, d, t);
+    const g = host.dataset.stSync; if (!g || host._sy) return;
+    document.querySelectorAll(`[data-st-sync="${g}"]`).forEach(o => { if (o === host || !o._d) return; o._sy = 1; const tt = Math.max(o._t0, Math.min(o._t1, t)); const rg = o.querySelector(".st-range"); if (rg) rg.value = tt; paint1(o, o._d, tt); o._sy = 0; });
+  }
+  function paint1(host, d, t) {
     host.querySelectorAll(".st-now").forEach(l => { const t0 = +l.dataset.t0, t1 = +l.dataset.t1, X = +l.dataset.l + (Math.max(t0, Math.min(t1, t)) - t0) / (t1 - t0) * +l.dataset.rw; l.setAttribute("x1", X); l.setAttribute("x2", X); });
     host.querySelectorAll("g[data-s]").forEach(g => { g.style.opacity = +g.dataset.s > t ? 0.18 : 1; });
     host.querySelectorAll(".st-card").forEach(cd => {
@@ -108,6 +115,7 @@
     const o = host.querySelector(".st-tval"); if (o) o.textContent = Math.round(t) + " s";
   }
   function player(host, d, t0, t1) {
+    host._d = d; host._t0 = t0; host._t1 = t1;
     const ex = Math.max(t0, Math.min(t1, example(d) || t0));
     host.querySelector(".st-play").addEventListener("click", e => {
       const b = e.currentTarget; if (host._raf) { cancelAnimationFrame(host._raf); host._raf = 0; b.innerHTML = bi("▶ Play", "▶ 播放"); return; }
@@ -125,7 +133,7 @@
     const scene = host.dataset.stScene || "normal", titled = host.dataset.stTitle !== "0";
     const head = titled ? `<h2>${bi("What each card does: every slot serves a different user", "每張卡的實際狀況：每個 slot 同時處理不同使用者")}</h2>` : "";
     getIdx().then(I => {
-      const list = (I.configs || []).filter(c => fileOf(c, scene));
+      const want = host.dataset.stConfig, list = (I.configs || []).filter(c => fileOf(c, scene) && (!want || c.id === want));
       if (!list.length) { host.innerHTML = `<section class="st">${head}<div class="st-none">${bi("Not tested yet: the chart appears when the two-card runs are in", "待測：兩卡測試完成後自動顯示")}</div></section>`; return; }
       let cur = 0;
       const show = () => {
