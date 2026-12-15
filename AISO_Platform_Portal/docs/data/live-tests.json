@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "updated": "14:30",
+ "updated": "14:55",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -50,6 +50,19 @@
      "note_zh": "13:50 完成；結果見 Benchmark Result",
      "end": "13:50",
      "result": "benchmark-result.html#engines"
+    },
+    {
+     "key": "arrive8k_basalt",
+     "name_en": "Users arriving over time, 8K (Gemma 4 26B, Basalt, 2 runs per cell)",
+     "name_zh": "使用者陸續到達 8K（Gemma 4 26B，Basalt，每格 2 輪）",
+     "status": "run",
+     "plan": [
+      "14:51",
+      "15:50"
+     ],
+     "start": "14:51",
+     "note_en": "Started 14:51; end time is an estimate",
+     "note_zh": "14:51 起跑；結束時間為估計"
     }
    ]
   },
@@ -85,6 +98,19 @@
      "start": "13:54",
      "end": "14:12",
      "result": "benchmark-result.html#engines"
+    },
+    {
+     "key": "arrive8k_vllm_sglang",
+     "name_en": "Users arriving over time, 8K (Gemma 4 26B, vLLM then SGLang, 2 runs per cell)",
+     "name_zh": "使用者陸續到達 8K（Gemma 4 26B，vLLM 再 SGLang，每格 2 輪）",
+     "status": "run",
+     "plan": [
+      "14:51",
+      "16:30"
+     ],
+     "start": "14:51",
+     "note_en": "Started 14:51; end time is an estimate",
+     "note_zh": "14:51 起跑；結束時間為估計"
     }
    ]
   }
