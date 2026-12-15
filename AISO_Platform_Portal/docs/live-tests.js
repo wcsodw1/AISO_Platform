@@ -4,7 +4,8 @@
   const $ = id => document.getElementById(id);
   const bi = (en, zh) => `${en}<small class="zhs">${zh}</small>`;
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const min = t => { const [h, m] = String(t).split(":").map(Number); return h * 60 + m; };
+  /* the day runs past midnight: 00:00–05:59 counts as the next day */
+  const min = t => { const [h, m] = String(t).split(":").map(Number); return (h < 6 ? h + 24 : h) * 60 + m; };
   const ST = { done: ["Done", "完成"], run: ["Running", "執行中"], wait: ["Queued", "待執行"], fail: ["Failed", "失敗"], stop: ["Stopped", "已停止"] };
   const ARM = { llama: "llama.cpp", standard: "Standard", best: "Best setting", batch4096: "Batch 4096" };
   const armName = a => a.split(":").map(p => ARM[p] || ({ inkling: "Inkling 2 Mini", gemma26: "Gemma 4 26B", glimmer: "Muse Glimmer 30B" }[p] || p)).join(" · ");
@@ -39,7 +40,7 @@
       const l = pos(a), w = Math.max(1.5, pos(b) - l);
       return `<div class="lt-blk ${it.status}" style="left:${l}%;width:${w}%" title="${esc(it.name_zh)} · ${a}–${b}${it.note_zh ? " · " + esc(it.note_zh) : ""}">${bi(esc(it.blk_en || it.name_en.replace(/ · .*$/, "").replace(/ \(.*\)$/, "")), esc(it.blk_zh || it.name_zh.replace(/・.*$/, "").replace(/（.*）$/, "")))}</div>`;
     }).join("");
-    const ticks = []; for (let h = Math.ceil(t0 / 60); h * 60 <= t1; h++) ticks.push(`<span class="${h % 2 ? "odd" : ""}" style="left:${(h * 60 - t0) / W * 100}%">${h}:00</span>`);
+    const ticks = []; for (let h = Math.ceil(t0 / 60); h * 60 <= t1; h++) ticks.push(`<span class="${h % 2 ? "odd" : ""}" style="left:${(h * 60 - t0) / W * 100}%">${h % 24}:00</span>`);
     const nowM = min(now), mark = nowM >= t0 && nowM <= t1 ? `<div class="lt-now" style="left:${(nowM - t0) / W * 100}%"></div>` : "";
     const list = g.items.map(it => {
       const link = it.status === "done" && RESULT[it.key] ? ` · <a href="${RESULT[it.key]}">${bi("Result", "看結果")}</a>` : "";
@@ -47,7 +48,7 @@
       const note = it.note_en || it.note_zh ? `<p class="lt-note">${bi(esc(it.note_en || it.note_zh), esc(it.note_zh || it.note_en))}</p>` : "";
       return `<div class="lt-li ${it.status}" title="${esc(it.note_zh || it.note_en || "")}">${bi(esc(it.name_en), esc(it.name_zh))} <em>${bi(`${ST[it.status][0]}${it.plan ? ` · ${it.start || it.plan[0]}–${it.end || it.plan[1]}` : ""}${n}`, ST[it.status][1] + (it.status === "run" && (it.cells || []).length ? `・已完成 ${it.cells.length} 組` : ""))}</em>${link}${note}${jump(all.gpu, it)}</div>`;
     }).join("");
-    return `<section class="lt-lane"><h2>${bi("GPU " + g.gpu, "第 " + g.gpu + " 張卡")}</h2><div class="lt-track">${blks || `<p class="lt-idle">${g.items.length ? bi("Queued; starts when David gives the go", "已排，待 David 核准起跑") : bi("No test scheduled", "目前無排程")}</p>`}${mark}</div><div class="lt-axis">${ticks.join("")}</div><div class="lt-list">${list}</div></section>`;
+    return `<section class="lt-lane"><h2>${bi("GPU " + g.gpu, "第 " + g.gpu + " 張卡")}</h2><div class="lt-track">${blks || `<p class="lt-idle">${g.items.some(i => i.status === "run") ? bi("Running; end time not given", "執行中；結束時間未提供") : g.items.length ? bi("Queued; starts when David gives the go", "已排，待 David 核准起跑") : bi("No test scheduled", "目前無排程")}</p>`}${mark}</div><div class="lt-axis">${ticks.join("")}</div><div class="lt-list">${list}</div></section>`;
   }
   /* David 2026-12-14: 「重點是目前測試狀況跟安排 完成的結果還是要到 research 以及 benchmark result」. Finished items are one line each with links, no figures here. */
   let scrolled = false;
