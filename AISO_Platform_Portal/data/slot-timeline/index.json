@@ -12,8 +12,8 @@
   {
    "id": "smoke-s0",
    "day": "smoke-S0-R1-day-r1.json",
-   "en": "S0 trial (llama.cpp old Slot, entrance queue R1, 1 run, 12/15)",
-   "zh": "S0 試跑（llama.cpp 舊 Slot、入口排隊 R1、1 輪，12/15）",
+   "en": "Trial: old Slot (llama.cpp), entry queue, 1 run",
+   "zh": "試跑：舊 Slot（llama.cpp）、入口排隊、1 輪",
    "note_en": "Trial run, 1 run only; memory use estimated",
    "note_zh": "試跑，只跑 1 輪；記憶體用量為估算"
   }

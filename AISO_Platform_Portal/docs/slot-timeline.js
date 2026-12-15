@@ -19,7 +19,10 @@
     ".st-none{border:1px dashed #3a3f47;padding:18px;text-align:center;font-size:16px;color:#cfc7b4;margin:8px 0}";
   let idx = null;
   const getIdx = () => idx || (idx = fetch("data/slot-timeline/index.json", { cache: "no-store" }).then(r => r.json()).catch(() => ({ configs: [] })));
-  const fileOf = (c, scene) => c[scene === "fault" ? "peak" : scene];
+  /* a "day" file is the whole 20-minute two-card script; the three scene buttons show its stages */
+  const DAYWIN = { normal: [0, 300], peak: [300, 600], fault: [600, 900] };
+  const ownFile = (c, scene) => c[scene === "fault" ? "peak" : scene];
+  const fileOf = (c, scene) => ownFile(c, scene) || (DAYWIN[scene] && c.day);
   function card(d, c, t0, t1) {
     const T = t1 - t0, x = s => L + (Math.max(t0, Math.min(t1, s)) - t0) / T * RW;
     const rk = new Map((d.RK || []).map(e => [e[0], e[1]])), kmax = Math.max(1, ...[...rk.values()].flatMap(v => v.map(p => p[1])));
@@ -113,12 +116,14 @@
         fetch("data/slot-timeline/" + fileOf(c, scene), { cache: "no-store" }).then(r => r.json()).then(d => {
           /* R[2] may be the arrival time with R[6] = seconds queued: draw from when the request actually got a slot */
           d.R = d.R.map(r => r[6] > 0 ? [r[0], r[1], Math.round((r[2] + r[6]) * 10) / 10, ...r.slice(3), r[2]] : r);
-          const t0 = scene === "fault" ? FAULT[0] : 0, t1 = scene === "fault" ? FAULT[1] : Math.ceil(Math.max(...d.R.map(r => r[3]), ...d.K.map(k => k[0])) / 60) * 60;
+          const fromDay = !ownFile(c, scene) && DAYWIN[scene];
+          const t0 = fromDay ? fromDay[0] : scene === "fault" ? FAULT[0] : 0, t1 = fromDay ? fromDay[1] : scene === "fault" ? FAULT[1] : Math.ceil(Math.max(...d.R.map(r => r[3]), ...d.K.map(k => k[0])) / 60) * 60;
           const note = c["note_" + scene + "_en"] || c.note_en, noteZ = c["note_" + scene + "_zh"] || c.note_zh;
           host.innerHTML = `<section class="st">${head}` +
             (list.length > 1 ? `<div class="st-tabs">${list.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === cur}">${bi(x.en, x.zh)}</button>`).join("")}</div>` : `<p class="st-cfg">${bi(c.en, c.zh)}</p>`) +
             (note ? `<p class="st-warn">${bi(note, noteZ || note)}</p>` : "") +
-            (scene === "fault" ? `<p class="st-cfg">${bi(`64K surge, ${t0}–${t1} s of the peak run, enlarged`, `64K 爆量：巔峰測試 ${t0}～${t1} 秒放大`)}</p>` : "") +
+            (fromDay ? `<p class="st-cfg">${bi(`Seconds ${t0}–${t1} of the 20-minute script (${scene === "normal" ? "normal, 19 users" : scene === "peak" ? "peak, 38 users" : "three 64K in 10 s, then one card stops 60 s"})`, `20 分鐘劇本第 ${t0}～${t1} 秒（${scene === "normal" ? "一般 19 人" : scene === "peak" ? "尖峰 38 人" : "10 秒內 3 份 64K，接著停一卡 60 秒"}）`)}</p>` : "") +
+            (!fromDay && scene === "fault" ? `<p class="st-cfg">${bi(`64K surge, ${t0}–${t1} s of the peak run, enlarged`, `64K 爆量：巔峰測試 ${t0}～${t1} 秒放大`)}</p>` : "") +
             `<p class="st-key">${LEN.map(l => `<i style="background:${l[1]}"></i>${l[0]}`).join("")}<span>${bi("Rows = slot (vLLM: n-th request in progress) · hover a bar for details", "列＝slot（vLLM：同卡同時第幾筆）・滑過橫條看細節")}</span></p>` +
             `<p class="st-key"><i style="background:#e8d98a;height:3px"></i>${bi("Reserved", "預留")}` + ((d.KA || []).length ? `<i style="background:#5fd4c4;height:3px;margin-left:8px"></i>${d.KA_src === "measured" ? bi("Actually used (measured)", "實際使用（量測）") : bi("Actually used (estimated)", "實際使用（推算）")}` : `<span>${bi("Actually used: only in the new tests", "實際使用：新測試才有")}</span>`) +
             `<span>${bi("dashed = 100% of the memory pool", "虛線＝記憶體池 100%")}</span>` + (d.R.some(r => r[7] != null) ? `<span><b style="color:#fff">↕</b> ${bi("Switched card (hover for when)", "轉卡（滑過看時間）")}</span>` : "") + ((d.RK || []).length ? `<span>${bi("dark line in a bar = that request's KV growth (estimated)", "橫條內深色線＝該筆 KV 增長（推算）")}</span>` : "") + `</p>` +

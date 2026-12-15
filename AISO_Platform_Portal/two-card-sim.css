@@ -8,3 +8,5 @@
 .tc-sec small,.tc-sec span{white-space:normal;overflow-wrap:anywhere}
 .tc-grp td{color:#e8d98a;font-weight:700;border-bottom:1px solid #3a3f47;padding-top:14px}
 .tc-h3{font-size:18px;color:#f3efe5;margin:16px 0 8px}
+.tc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}.tc-tabs button{font-size:16px;padding:8px 16px;background:#1d2026;color:#e9e2d2;border:1px solid #3a3f47;cursor:pointer}.tc-tabs button[aria-pressed=true]{background:#e8d98a;color:#111}
+.tc-say{font-size:18px!important;color:#f3efe5!important;border-left:3px solid #e8d98a;padding-left:12px}
