@@ -106,7 +106,7 @@
     const head = titled ? `<h2>${bi("What each card does: every slot serves a different user", "每張卡的實際狀況：每個 slot 同時處理不同使用者")}</h2>` : "";
     getIdx().then(I => {
       const list = (I.configs || []).filter(c => fileOf(c, scene));
-      if (!list.length) { host.innerHTML = `<section class="st">${head}<div class="st-none">${bi("Not tested yet: the chart appears when the two-card S0–S5 runs are in", "待測：S0～S5 兩卡測試完成後自動顯示")}</div></section>`; return; }
+      if (!list.length) { host.innerHTML = `<section class="st">${head}<div class="st-none">${bi("Not tested yet: the chart appears when the two-card runs are in", "待測：兩卡測試完成後自動顯示")}</div></section>`; return; }
       let cur = 0;
       const show = () => {
         const c = list[cur];

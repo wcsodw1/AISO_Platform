@@ -1,0 +1,6 @@
+.tc-sec{margin:22px 0}.tc-sec h2{font-size:22px;color:#f3efe5;margin:0 0 10px}.tc-sec p{font-size:16px;color:#cfc7b4;margin:8px 0}
+.tc-key{border:1px solid #3a3f47;border-left:4px solid #e8d98a;padding:12px 16px}.tc-big{font-size:22px!important;color:#e8d98a!important;font-weight:700}
+.tc-w{overflow-x:auto}.tc-t{width:100%;border-collapse:collapse;font-size:16px}.tc-t th{text-align:left;color:#e8d98a;font-weight:600;padding:8px 10px;border-bottom:1px solid #3a3f47;vertical-align:bottom}
+.tc-t td{padding:8px 10px;border-bottom:1px solid #2a2e35;color:#e9e2d2;vertical-align:top}.tc-cmp{min-width:1100px}.tc-tbd{color:#8b8678}
+.tc-t th small,.tc-t td small,.tc-sec h2 small{font-size:inherit}
+.tc-t thead th{font-size:16px;letter-spacing:0;text-transform:none}

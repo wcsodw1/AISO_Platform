@@ -70,3 +70,4 @@ main.lt .lt-btn{font:inherit;font-size:16px;color:#f2b441;background:transparent
 .st-lab{fill:#cfc7b4;font-size:16px}.st-grid{stroke:#2a2e35}.st-full{stroke:#e2734f;stroke-dasharray:6 5}
 .st-key{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:16px;color:#e9e2d2;margin:6px 0}.st-key i{display:inline-block;width:22px;height:12px;margin-right:6px;vertical-align:middle}.st-key span{color:#cfc7b4}
 .st-cfg,.st-ax{font-size:16px;color:#cfc7b4;margin:4px 0}.st-tabs{display:flex;flex-wrap:wrap;gap:6px}.st-tabs button{font:inherit;font-size:16px;padding:6px 10px;background:none;border:1px solid #3a3f47;color:#e9e2d2;cursor:pointer}.st-tabs button[aria-pressed=true]{border-color:#e8d98a;color:#e8d98a}
+.lt-link{font-size:16px;margin:8px 0}.lt-link a{color:#e8d98a}
