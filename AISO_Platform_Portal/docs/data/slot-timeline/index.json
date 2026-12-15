@@ -199,8 +199,8 @@
    "set": "three",
    "variant": "V6",
    "day": "three-V6-day-r1.json",
-   "en": "Three cards V6: Gemma × 2 (GPU 7 + GPU 2, hand-over) / Qwen3.6 (GPU 3), run 1",
-   "zh": "三卡 V6：Gemma×2（GPU 7＋GPU 2，交接）／Qwen3.6（GPU 3），第 1 輪",
+   "en": "Three cards V6: Gemma × 2 (hand-over) / Qwen3.6, run 1",
+   "zh": "三卡 V6：Gemma×2（交接）／Qwen3.6，第 1 輪",
    "note_en": "KV is estimated; GPU memory measured",
    "note_zh": "KV 為估算；GPU 記憶體為實測"
   },
@@ -209,8 +209,8 @@
    "set": "three",
    "variant": "V6",
    "day": "three-V6-day-r2.json",
-   "en": "Three cards V6: Gemma × 2 (GPU 7 + GPU 2, hand-over) / Qwen3.6 (GPU 3), run 2",
-   "zh": "三卡 V6：Gemma×2（GPU 7＋GPU 2，交接）／Qwen3.6（GPU 3），第 2 輪",
+   "en": "Three cards V6: Gemma × 2 (hand-over) / Qwen3.6, run 2",
+   "zh": "三卡 V6：Gemma×2（交接）／Qwen3.6，第 2 輪",
    "note_en": "KV is estimated; GPU memory measured",
    "note_zh": "KV 為估算；GPU 記憶體為實測"
   }

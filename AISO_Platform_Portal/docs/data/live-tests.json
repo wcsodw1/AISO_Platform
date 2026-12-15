@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "05:28",
+ "updated": "05:40",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -194,10 +194,13 @@
      "blk_en": "T3d + switch",
      "blk_zh": "T3d＋轉卡",
      "status": "run",
-     "note_en": "Started 05:26:14 after the three-card tests; end time not given yet",
-     "note_zh": "三卡測試完成後 05:26:14 起跑；結束時間未提供",
+     "note_en": "Started 05:26:14 after the three-card tests · to about 06:20",
+     "note_zh": "三卡完成後 05:26:14 起跑・約到 06:20",
      "result": "two-card-sim.html",
-     "start": "05:26"
+     "plan": [
+      "05:26",
+      "06:20"
+     ]
     },
     {
      "key": "c3_v0",
@@ -310,6 +313,42 @@
      "note_en": "Done 04:42–05:26 · Qwen3.6 unaffected when the GPU 2 Gemma card stopped · Gemma card-stop failures for reference only (re-send bug, fixed)",
      "note_zh": "04:42～05:26 完成・停 GPU 2 Gemma 卡時 Qwen3.6 不受影響・Gemma 停卡失敗數僅供參考（改送條件缺陷，已修正）",
      "result": "three-card-sim.html"
+    },
+    {
+     "key": "tc_t3i_r1",
+     "name_en": "Two cards, one-day script · T3i Inkling vLLM, run 1",
+     "name_zh": "兩卡一起跑一天劇本・T3i・Inkling vLLM 第 1 輪",
+     "status": "wait",
+     "plan": [
+      "06:20",
+      "07:15"
+     ],
+     "note_en": "Planned; times adjusted as runs go",
+     "note_zh": "預計；時間隨實際調整"
+    },
+    {
+     "key": "tc_t3i_r2",
+     "name_en": "Two cards, one-day script · T3i Inkling vLLM, run 2",
+     "name_zh": "兩卡一起跑一天劇本・T3i・Inkling vLLM 第 2 輪",
+     "status": "wait",
+     "plan": [
+      "07:15",
+      "08:10"
+     ],
+     "note_en": "Planned; times adjusted as runs go",
+     "note_zh": "預計；時間隨實際調整"
+    },
+    {
+     "key": "tc_t3bi_r1",
+     "name_en": "Two cards, one-day script · T3bi Inkling Basalt, run 1",
+     "name_zh": "兩卡一起跑一天劇本・T3bi・Inkling Basalt 第 1 輪",
+     "status": "wait",
+     "plan": [
+      "08:10",
+      "09:10"
+     ],
+     "note_en": "Planned; times adjusted as runs go",
+     "note_zh": "預計；時間隨實際調整"
     }
    ]
   },
@@ -489,10 +528,13 @@
      "blk_en": "T3d + switch",
      "blk_zh": "T3d＋轉卡",
      "status": "run",
-     "note_en": "Started 05:26:14 after the three-card tests; end time not given yet",
-     "note_zh": "三卡測試完成後 05:26:14 起跑；結束時間未提供",
+     "note_en": "Started 05:26:14 after the three-card tests · to about 06:20",
+     "note_zh": "三卡完成後 05:26:14 起跑・約到 06:20",
      "result": "two-card-sim.html",
-     "start": "05:26"
+     "plan": [
+      "05:26",
+      "06:20"
+     ]
     },
     {
      "key": "c3_v0",
@@ -605,6 +647,42 @@
      "note_en": "Done 04:42–05:26 · Qwen3.6 unaffected when the GPU 2 Gemma card stopped · Gemma card-stop failures for reference only (re-send bug, fixed)",
      "note_zh": "04:42～05:26 完成・停 GPU 2 Gemma 卡時 Qwen3.6 不受影響・Gemma 停卡失敗數僅供參考（改送條件缺陷，已修正）",
      "result": "three-card-sim.html"
+    },
+    {
+     "key": "tc_t3i_r1",
+     "name_en": "Two cards, one-day script · T3i Inkling vLLM, run 1",
+     "name_zh": "兩卡一起跑一天劇本・T3i・Inkling vLLM 第 1 輪",
+     "status": "wait",
+     "plan": [
+      "06:20",
+      "07:15"
+     ],
+     "note_en": "Planned; times adjusted as runs go",
+     "note_zh": "預計；時間隨實際調整"
+    },
+    {
+     "key": "tc_t3i_r2",
+     "name_en": "Two cards, one-day script · T3i Inkling vLLM, run 2",
+     "name_zh": "兩卡一起跑一天劇本・T3i・Inkling vLLM 第 2 輪",
+     "status": "wait",
+     "plan": [
+      "07:15",
+      "08:10"
+     ],
+     "note_en": "Planned; times adjusted as runs go",
+     "note_zh": "預計；時間隨實際調整"
+    },
+    {
+     "key": "tc_t3bi_r1",
+     "name_en": "Two cards, one-day script · T3bi Inkling Basalt, run 1",
+     "name_zh": "兩卡一起跑一天劇本・T3bi・Inkling Basalt 第 1 輪",
+     "status": "wait",
+     "plan": [
+      "08:10",
+      "09:10"
+     ],
+     "note_en": "Planned; times adjusted as runs go",
+     "note_zh": "預計；時間隨實際調整"
     }
    ]
   },
@@ -742,10 +820,16 @@
  ],
  "later": [
   {
-   "name_en": "Next: T3di → T3 → T3i → T3b → T3bi → T3c → T8",
-   "name_zh": "之後：T3di → T3 → T3i → T3b → T3bi → T3c → T8",
-   "note_en": "T1i, T4, T4i, T5, T5b, T7 skipped for now",
-   "note_zh": "T1i、T4、T4i、T5、T5b、T7 先跳過"
+   "name_en": "V7 (extra test): waiting for David's approval; not run until approved",
+   "name_zh": "V7（補測）：待 David 同意，同意前不跑",
+   "note_en": "Waiting for approval",
+   "note_zh": "待同意"
+  },
+  {
+   "name_en": "Then (about 55 min each, to about 17:00): T3 vLLM Gemma ×2 → T3b Basalt Gemma ×2 → T3c SGLang ×2 → T3di Inkling llama.cpp ×2 → T8 Qwen3.6 ×2 → V6b (V6 re-run with the fix, last)",
+   "name_zh": "之後（每格約 55 分，到約 17:00）：T3 vLLM Gemma ×2 → T3b Basalt Gemma ×2 → T3c SGLang ×2 → T3di Inkling llama.cpp ×2 → T8 Qwen3.6 ×2 → V6b（V6 修正版重跑，排最後）",
+   "note_en": "Skipped: T7 / T7i (need the best engine file), T4 / T4i / T1i (script not built); T5 / T5b not scheduled",
+   "note_zh": "略過：T7／T7i（需最佳引擎檔）、T4／T4i／T1i（腳本未實作）；T5／T5b 不排"
   }
  ],
  "week": [
