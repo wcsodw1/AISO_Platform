@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "updated": "16:45",
+ "updated": "16:48",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -61,8 +61,8 @@
       "15:32"
      ],
      "start": "14:51",
-     "note_en": "Done 15:32; results pending",
-     "note_zh": "15:32 完成；結果待出",
+     "note_en": "Done 15:32 · 30 people",
+     "note_zh": "15:32 完成・30 人",
      "end": "15:32"
     }
    ]
@@ -110,8 +110,8 @@
       "16:20"
      ],
      "start": "14:51",
-     "note_en": "vLLM done about 15:50, SGLang 16:20; results pending",
-     "note_zh": "vLLM 約 15:50、SGLang 16:20 完成；結果待出",
+     "note_en": "Done 16:20 · vLLM 50+, SGLang 20 people",
+     "note_zh": "16:20 完成・vLLM 50 人以上、SGLang 20 人",
      "end": "16:20"
     }
    ]
