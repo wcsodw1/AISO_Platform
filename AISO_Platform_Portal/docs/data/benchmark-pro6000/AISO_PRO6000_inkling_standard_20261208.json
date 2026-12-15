@@ -610,5 +610,72 @@
  "text_modes": {
   "chat": "real chat requests (default)",
   "fixed": "fixed texts"
+ },
+ "recheck_gpu7": {
+  "run_id": "standard_20261215_230734",
+  "date": "2026-12-15",
+  "gpu": "PRO6000 GPU 7 (trial after the swap; ECC total 165, no new errors; power limit 600 W during the test)",
+  "engine": "llama.cpp b12887",
+  "weights": "UD Q4_K_M",
+  "kv": "f16",
+  "batch": "1024 / 512",
+  "repeats": 3,
+  "note": "Each cell: median of 3 repeats",
+  "rows": [
+   {
+    "concurrency": 1,
+    "input_tokens": 4096,
+    "ttft_p50_s": 1.48,
+    "ttft_p95_s": 1.48,
+    "per_user_tok_s_min": 86.6,
+    "per_user_tok_s_median": 86.6,
+    "total_tok_s": 76.8
+   },
+   {
+    "concurrency": 1,
+    "input_tokens": 8192,
+    "ttft_p50_s": 3.07,
+    "ttft_p95_s": 3.07,
+    "per_user_tok_s_min": 86.8,
+    "per_user_tok_s_median": 86.8,
+    "total_tok_s": 69.2
+   },
+   {
+    "concurrency": 1,
+    "input_tokens": 16384,
+    "ttft_p50_s": 5.37,
+    "ttft_p95_s": 5.37,
+    "per_user_tok_s_min": 88.9,
+    "per_user_tok_s_median": 88.9,
+    "total_tok_s": 60.8
+   },
+   {
+    "concurrency": 5,
+    "input_tokens": 4096,
+    "ttft_p50_s": 9.21,
+    "ttft_p95_s": 12.16,
+    "per_user_tok_s_min": 32.7,
+    "per_user_tok_s_median": 38.5,
+    "total_tok_s": 147.4
+   },
+   {
+    "concurrency": 5,
+    "input_tokens": 8192,
+    "ttft_p50_s": 20.55,
+    "ttft_p95_s": 30.51,
+    "per_user_tok_s_min": 21.0,
+    "per_user_tok_s_median": 28.1,
+    "total_tok_s": 91.9
+   },
+   {
+    "concurrency": 5,
+    "input_tokens": 16384,
+    "ttft_p50_s": 39.3,
+    "ttft_p95_s": 62.89,
+    "per_user_tok_s_min": 13.6,
+    "per_user_tok_s_median": 20.7,
+    "total_tok_s": 58.4
+   }
+  ]
  }
 }

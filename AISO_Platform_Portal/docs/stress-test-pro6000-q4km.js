@@ -173,6 +173,14 @@ const ENG = [
     const tab2 = `<p class="v2-hint">← 左右滑動 →</p><div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead><tr><th>NP</th><th>Input</th><th>TTFT s</th><th>TPOT ms</th><th>TPS (Agg.)</th><th>TPS vs base</th><th>TTFT vs base</th><th>TPOT vs base</th></tr></thead><tbody>${trs(INKO.q4_rows)}</tbody></table></div>`;
     return `<div id="inkopt">` + S("Inkling 2 Mini · Optimize", "Inkling 2 Mini 優化", `<p class="kv-fine">Mean change in total speed over NP1 / NP5 × 4K / 16K against Inkling Q4_K_M Standard, same engine (llama.cpp b12887), real chat input.${/2026-12-11/.test(INKO.note || "") ? " N-gram cache and CUDA graphs off were measured 12/11 while another test ran on the same machine." : ""}<small class="zhs">NP1 / NP5 × 4K / 16K 相對 Inkling Q4_K_M 基準的總速度平均變化，同一個引擎版本、真實對話輸入。${/2026-12-11/.test(INKO.note || "") ? "N-gram cache、CUDA graphs off 兩項於 12/11 測，當時同機另有測試。" : ""}</small></p><div class="ob-rows">${cards}</div>`) + `</div>`;
   }
+  /* GPU 7 trial re-run 12/15 (Benchmark, standard_20261215_230734): same build and settings as the 12/08 GPU 3 run, so the change is shown against it. */
+  function gpu7() {
+    const R = INK && INK.recheck_gpu7; if (!R) return "";
+    const old = (np, x) => irow("inkling_m", np, x);
+    const pct = (a, b) => b ? (a / b - 1) * 100 : null, sg = v => v == null ? "—" : `${v > 0.05 ? "+" : v < -0.05 ? "−" : ""}${Math.abs(v).toFixed(1)}%`;
+    const tr = R.rows.map(r => { const o = old(r.concurrency, r.input_tokens); return `<tr><td>${r.concurrency}</td><td>${kn(r.input_tokens)}</td><td>${num(r.ttft_p50_s, 2)}</td><td>${num(r.ttft_p95_s, 2)}</td><td>${num(r.per_user_tok_s_min, 1)}</td><td>${num(r.per_user_tok_s_median, 1)}</td><td><b>${num(r.total_tok_s, 1)}</b></td><td>${o ? num(o.aggregate_tps, 1) : "—"}</td><td>${o ? sg(pct(r.total_tok_s, o.aggregate_tps)) : "—"}</td></tr>`; }).join("");
+    return F("GPU 7 trial, 12/15", "GPU 7 試用重測（12/15）", `<p class="kv-fine">GPU 7 on trial after the swap (ECC total 165, no new errors). Same build and settings as the 12/08 run on GPU 3 (llama.cpp b12887, UD Q4_K_M, KV f16, batch 1024 / 512, chat requests, 1,024 output); median of 3 repeats.<small class="zhs">GPU 7 換列後試用（ECC 累計 165 無新增）。與 12/08 GPU 3 同引擎與設定（llama.cpp b12887、UD Q4_K_M、KV f16、batch 1024／512、聊天請求、輸出 1024）；每組取 3 次中位數。</small></p><p class="v2-hint">← 左右滑動 →</p><div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead><tr><th>NP</th><th>Input</th><th>TTFT p50 s</th><th>TTFT p95 s</th><th>Slowest user tok/s<small>每人最慢</small></th><th>Median user tok/s<small>每人中位</small></th><th>TPS (Agg.)<small>總計</small></th><th>12/08 GPU 3</th><th>vs 12/08<small>對照 12/08</small></th></tr></thead><tbody>${tr}</tbody></table></div>`);
+  }
   function inkStd() {
     if (VER !== "new" || !INK || !(INK.groups || []).length) return "";
     if (sel.itext !== "fixed") sel.itext = "chat";
@@ -190,7 +198,7 @@ const ENG = [
       + `<p class="kv-fine"><span class="in-tip" tabindex="0">Build b12887, not b11561 above 版本與上面不同<i><b>Why a separate group 為什麼獨立一組</b><br>Inkling needs llama.cpp b12887; the Gemma rows above were measured on b11561, and b12887 is about 30% faster. So Gemma 4 26B was measured again on b12887 and only that Gemma is compared with Inkling.<br>Inkling 需要 b12887；上面的 Gemma 是 b11561 測的，b12887 速度約高 30%，所以 Gemma 4 26B 在 b12887 上重測，只拿它和 Inkling 比。<br><br>${src}</i></span></p>`
       + pick([["chat", "Real chat 真實對話"], ["fixed", "Fixed text 固定文字"]], "itext", 'Text <small class="zhs">文字</small>')
       + pick(ins.map(x => [x, "Input " + kn(x)]), "input", 'Input <small class="zhs">輸入</small>')
-      + legend(INKS) + `<div>${charts}</div>`) + F("Values by scenario", `逐情境數值（${rows.length} 組）`, tab) + `</div>`;
+      + legend(INKS) + `<div>${charts}</div>`) + F("Values by scenario", `逐情境數值（${rows.length} 組）`, tab) + gpu7() + `</div>`;
   }
 
   /* David 2026-12-08 「standard」: the single-card capacity ladder (Customize runs) sits in the Standard view, right after the Conclusion. Values and status come from the data file. */
@@ -233,7 +241,7 @@ const ENG = [
     return fallNote
       + ladder()
       + S("Select conditions", "選擇條件", pick(inputs().map(i => [i, "Input " + kn(i)]), "input", 'Input <small class="zhs">輸入</small>') + `<p class="kv-fine">NP ${nps().join(" / ")} are on the x axis of the charts.<small class="zhs">NP 在圖的橫軸。</small></p>`)
-      + S("TTFT · TPOT · TPS", "四項指標", legend(L3) + `<div>${charts}</div>`) + F("Values by scenario", `逐情境數值（${base.length + inkTab.length} 組）`, tab);
+      + S("TTFT · TPOT · TPS", "四項指標", legend(L3) + `<div>${charts}</div>`) + F("Values by scenario", `逐情境數值（${base.length + inkTab.length} 組）`, tab) + (withInk ? gpu7() : "");
   }
 
   function kv() {
