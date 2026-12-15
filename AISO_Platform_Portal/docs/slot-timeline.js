@@ -14,6 +14,8 @@
     ".st-w{overflow-x:auto}.st-w svg{display:block;width:100%;min-width:720px;height:auto}.st-lab{fill:#cfc7b4;font-size:16px}.st-grid{stroke:#2a2e35}.st-full{stroke:#e2734f;stroke-dasharray:6 5}" +
     ".st-key{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:16px;color:#e9e2d2;margin:6px 0}.st-key i{display:inline-block;width:22px;height:12px;margin-right:6px;vertical-align:middle}.st-key span{color:#cfc7b4}" +
     ".st-cfg,.st-ax{font-size:16px;color:#cfc7b4;margin:4px 0}.st-warn{font-size:16px;color:#e8d98a;margin:4px 0}.st-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.st-tabs button{font:inherit;font-size:16px;padding:6px 10px;background:none;border:1px solid #3a3f47;color:#e9e2d2;cursor:pointer}.st-tabs button[aria-pressed=true]{border-color:#e8d98a;color:#e8d98a}" +
+    ".st-now{stroke:#f3efe5;stroke-width:2}.st-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.st-ctl button{font:inherit;font-size:16px;padding:6px 12px;background:none;border:1px solid #e8d98a;color:#e8d98a;cursor:pointer}.st-range{flex:1;min-width:160px;accent-color:#e8d98a}.st-tval{font-size:16px;color:#f3efe5;min-width:56px}" +
+    ".st-pool{margin:4px 0 6px}.st-pt,.st-ps{font-size:16px;color:#cfc7b4;margin:4px 0}.st-ps{color:#f3efe5}.st-pbar{display:flex;height:26px;background:rgba(255,255,255,.06);border:1px solid #3a3f47}.st-pbar span{display:block;height:100%;border-right:1px solid #14161a;font-size:14px;line-height:26px;text-align:center;color:#14161a;font-weight:700;overflow:hidden}" +
     ".st-none{border:1px dashed #3a3f47;padding:18px;text-align:center;font-size:16px;color:#cfc7b4;margin:8px 0}";
   let idx = null;
   const getIdx = () => idx || (idx = fetch("data/slot-timeline/index.json", { cache: "no-store" }).then(r => r.json()).catch(() => ({ configs: [] })));
@@ -32,7 +34,7 @@
     g += rs.map(r => {
       const w = Math.max(2, x(r[3]) - x(r[2])), yb = r[1] * ROW + ROW - 3, curve = rk.get(r[6]), top = curve ? Math.max(...curve.map(p => p[1])) : 0;
       const line = curve ? `<polyline fill="none" stroke="rgba(0,0,0,.55)" stroke-width="2" points="${curve.map(p => x(p[0]).toFixed(1) + "," + (yb - p[1] / kmax * (ROW - 6)).toFixed(1)).join(" ")}"/>` : "";
-      return `<g><title>${LEN[r[4]][0]} · ${r[2]}–${r[3]} s · 首字 first word ${r[5]} s${r[7] ? ` · 排隊 queued ${r[7]} s` : ""}${curve ? ` · KV 最高 peak ${top.toLocaleString("en-US")} tokens（推算 estimated）` : ""}</title><rect x="${x(r[2]).toFixed(1)}" y="${r[1] * ROW + 3}" width="${w.toFixed(1)}" height="${ROW - 6}" fill="${LEN[r[4]][1]}"/>${line}</g>`;
+      return `<g><title>${LEN[r[4]][0]} · ${r[2]}–${r[3]} s · 首字 first word ${r[5]} s${r[7] ? ` · 排隊 queued ${r[7]} s` : ""}${curve ? ` · KV 最高 peak ${top.toLocaleString("en-US")} tokens（推算 estimated）` : ""}</title><rect x="${x(r[2]).toFixed(1)}" y="${r[1] * ROW + 3}" width="${w.toFixed(1)}" height="${ROW - 6}" fill="${LEN[r[4]][1]}"/>${line}</g>`.replace("<g>", `<g data-s="${r[2]}" data-e="${r[3]}">`);
     }).join("");
     const step = T > 600 ? 120 : T > 200 ? 60 : 20;
     for (let t = t0; t <= t1; t += step) g += `<text x="${x(t)}" y="${N * ROW + 20}" text-anchor="${t + step > t1 ? "end" : t > t0 ? "middle" : "start"}" class="st-lab">${t}s</text>`;
@@ -41,8 +43,56 @@
     if (ks.length) g += `<polyline fill="none" stroke="#e8d98a" stroke-width="2" points="${ks.map(k => x(k[0]).toFixed(1) + "," + py(k[1 + c]).toFixed(1)).join(" ")}"/>`;
     if (ka.length) g += `<polyline fill="none" stroke="#5fd4c4" stroke-width="2" points="${ka.map(k => x(k[0]).toFixed(1) + "," + py(k[1 + c]).toFixed(1)).join(" ")}"/>`;
     const peak = ks.length ? Math.max(...ks.map(k => k[1 + c])) : 0, peakA = ka.length ? Math.max(...ka.map(k => k[1 + c])) : null;
-    return `<div class="st-card"><h3>${N > 8 ? bi(`GPU ${c + 2} · up to ${N} requests at once`, `第 ${c + 2} 張卡・同時最多 ${N} 筆`) : bi(`GPU ${c + 2} · 8 slots`, `第 ${c + 2} 張卡・8 個 slot`)} <small>${bi(`${rs.length} requests · reserved peak ${peak}%` + (peakA !== null ? ` · actually used peak ${peakA}%` : ""), `${rs.length} 筆請求・預留最高 ${peak}%` + (peakA !== null ? `・實際使用最高 ${peakA}%` : ""))}</small></h3>
-      <div class="st-w"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="GPU ${c + 2} slot timeline">${g}</svg></div></div>`;
+    g += `<line class="st-now" x1="${L}" x2="${L}" y1="0" y2="${H}" data-l="${L}" data-rw="${RW}" data-t0="${t0}" data-t1="${t1}"/>`;
+    return `<div class="st-card" data-c="${c}"><h3>${N > 8 ? bi(`GPU ${c + 2} · up to ${N} requests at once`, `第 ${c + 2} 張卡・同時最多 ${N} 筆`) : bi(`GPU ${c + 2} · 8 slots`, `第 ${c + 2} 張卡・8 個 slot`)} <small>${bi(`${rs.length} requests · reserved peak ${peak}%` + (peakA !== null ? ` · actually used peak ${peakA}%` : ""), `${rs.length} 筆請求・預留最高 ${peak}%` + (peakA !== null ? `・實際使用最高 ${peakA}%` : ""))}</small></h3>
+      <div class="st-w"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="GPU ${c + 2} slot timeline">${g}</svg></div><div class="st-pool"></div></div>`;
+  }
+  /* David 2026-12-15 「動態？」「要有大input其他被擠得相對、小的範例」: play the run over time; under each card a bar shows how the
+     memory pool is split between the requests running at that second (each request's KV is an estimate unless RK is given:
+     reading the question grows to its input length, then +1,024 while answering). Opens on an example second where one 64K
+     request is running beside several short ones, so the long one takes most of the pool and the others are squeezed. */
+  const INP = [4096, 8192, 65536];
+  function kvAt(d, i, r, t) {
+    const rk = (d._rk || (d._rk = new Map((d.RK || []).map(e => [e[0], e[1]])))).get(i);
+    if (rk) { let v = 0; for (const p of rk) { if (p[0] <= t) v = p[1]; else break; } return v; }
+    const fw = Math.max(0.1, r[5]), a = t - r[2];
+    return a < fw ? INP[r[4]] * a / fw : INP[r[4]] + 1024 * Math.min(1, (a - fw) / Math.max(1, r[3] - r[2] - fw));
+  }
+  function poolAt(d, c, t) {
+    const act = d.R.map((r, i) => [r, i]).filter(([r]) => r[0] === c && r[2] <= t && r[3] > t).map(([r, i]) => ({ r, kv: kvAt(d, i, r, t) }));
+    let k = 0; for (const p of d.K) { if (p[0] <= t) k = p[1 + c]; else break; }
+    return { act, k };
+  }
+  function example(d) {
+    let best = null;
+    d.R.forEach(r => { if (r[4] !== 2) return; for (let t = r[2] + r[5] + 5; t < r[3]; t += 10) { const p = poolAt(d, r[0], t); const n = p.act.filter(a => a.r[4] !== 2).length; if (p.act.some(a => a.r[4] === 2) && (!best || n > best.n)) best = { t: Math.round(t), n }; } });
+    return best ? best.t : 0;
+  }
+  function paint(host, d, t) {
+    host.querySelectorAll(".st-now").forEach(l => { const t0 = +l.dataset.t0, t1 = +l.dataset.t1, X = +l.dataset.l + (Math.max(t0, Math.min(t1, t)) - t0) / (t1 - t0) * +l.dataset.rw; l.setAttribute("x1", X); l.setAttribute("x2", X); });
+    host.querySelectorAll("g[data-s]").forEach(g => { g.style.opacity = +g.dataset.s > t ? 0.18 : 1; });
+    host.querySelectorAll(".st-card").forEach(cd => {
+      const c = +cd.dataset.c, p = poolAt(d, c, t), tot = p.act.reduce((a, b) => a + b.kv, 0) || 1, used = Math.min(100, p.k);
+      const segs = p.act.sort((a, b) => b.kv - a.kv).map(a => { const w = a.kv / tot * used; return `<span style="width:${w}%;background:${LEN[a.r[4]][1]}" title="${LEN[a.r[4]][0]} · KV ${Math.round(a.kv).toLocaleString("en-US")} tokens">${w > 9 ? LEN[a.r[4]][0] : ""}</span>`; }).join("");
+      const big = p.act.filter(a => a.r[4] === 2), bigW = Math.round(big.reduce((a, b) => a + b.kv, 0) / tot * used), rest = p.act.length - big.length;
+      const say = big.length && rest ? bi(`${big.length} × 64K take ${bigW}% of the pool; the other ${rest} requests share ${Math.round(used - bigW)}%`, `${big.length} 筆 64K 占記憶體池 ${bigW}%；其他 ${rest} 筆合計 ${Math.round(used - bigW)}%`) : bi(`${p.act.length} requests running · pool ${Math.round(used)}% reserved`, `${p.act.length} 筆處理中・記憶體池預留 ${Math.round(used)}%`);
+      cd.querySelector(".st-pool").innerHTML = `<p class="st-pt">${bi(`At ${Math.round(t)} s: memory pool split by request (estimated)`, `第 ${Math.round(t)} 秒：記憶體池各筆占比（推算）`)}</p><div class="st-pbar">${segs}</div><p class="st-ps">${say}</p>`;
+    });
+    const r = host.querySelector(".st-range"); if (r && +r.value !== Math.round(t)) r.value = Math.round(t);
+    const o = host.querySelector(".st-tval"); if (o) o.textContent = Math.round(t) + " s";
+  }
+  function player(host, d, t0, t1) {
+    const ex = Math.max(t0, Math.min(t1, example(d) || t0));
+    host.querySelector(".st-play").addEventListener("click", e => {
+      const b = e.currentTarget; if (host._raf) { cancelAnimationFrame(host._raf); host._raf = 0; b.innerHTML = bi("▶ Play", "▶ 播放"); return; }
+      let t = +host.querySelector(".st-range").value; if (t >= t1) t = t0; let last = performance.now(); const speed = (t1 - t0) / 25;
+      b.innerHTML = bi("❚❚ Pause", "❚❚ 暫停");
+      const step = now => { t += (now - last) / 1000 * speed; last = now; paint(host, d, Math.min(t, t1)); if (t < t1) host._raf = requestAnimationFrame(step); else { host._raf = 0; b.innerHTML = bi("▶ Play", "▶ 播放"); } };
+      host._raf = requestAnimationFrame(step);
+    });
+    host.querySelector(".st-range").addEventListener("input", e => paint(host, d, +e.target.value));
+    host.querySelector(".st-ex").addEventListener("click", () => paint(host, d, ex));
+    paint(host, d, ex);
   }
   function mount(host) {
     if (host.dataset.stDone) return; host.dataset.stDone = "1";
@@ -64,7 +114,9 @@
             `<p class="st-key">${LEN.map(l => `<i style="background:${l[1]}"></i>${l[0]}`).join("")}<span>${bi("Rows = slot (vLLM: n-th request in progress) · hover a bar for details", "列＝slot（vLLM：同卡同時第幾筆）・滑過橫條看細節")}</span></p>` +
             `<p class="st-key"><i style="background:#e8d98a;height:3px"></i>${bi("Reserved", "預留")}` + ((d.KA || []).length ? `<i style="background:#5fd4c4;height:3px;margin-left:8px"></i>${d.KA_src === "measured" ? bi("Actually used (measured)", "實際使用（量測）") : bi("Actually used (estimated)", "實際使用（推算）")}` : `<span>${bi("Actually used: only in the new tests", "實際使用：新測試才有")}</span>`) +
             `<span>${bi("dashed = 100% of the memory pool", "虛線＝記憶體池 100%")}</span>` + ((d.RK || []).length ? `<span>${bi("dark line in a bar = that request's KV growth (estimated)", "橫條內深色線＝該筆 KV 增長（推算）")}</span>` : "") + `</p>` +
+            `<div class="st-ctl"><button type="button" class="st-play">${bi("▶ Play", "▶ 播放")}</button><input type="range" class="st-range" min="${t0}" max="${t1}" step="1" value="${t0}" aria-label="Time"><output class="st-tval"></output><button type="button" class="st-ex">${bi("Example: a 64K request squeezes the others", "範例：64K 進來，其他被擠小")}</button></div>` +
             [0, 1].map(k => card(d, k, t0, t1)).join("") + "</section>";
+          player(host, d, t0, t1);
         }).catch(() => { host.innerHTML = ""; });
       };
       host.addEventListener("click", e => { const b = e.target.closest(".st-tabs button"); if (b) { cur = +b.dataset.i; show(); } });
