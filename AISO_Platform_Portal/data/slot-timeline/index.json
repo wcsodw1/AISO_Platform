@@ -16,6 +16,22 @@
    "zh": "試跑：舊 Slot（llama.cpp）、入口排隊、1 輪",
    "note_en": "Trial run, 1 run only; memory use estimated",
    "note_zh": "試跑，只跑 1 輪；記憶體用量為估算"
+  },
+  {
+   "id": "t1-r0-r1",
+   "day": "t1-R0-day-r1.json",
+   "en": "T1 no hand-over: old Slot (llama.cpp), run 1",
+   "zh": "T1 不交接：舊 Slot（llama.cpp）、第 1 輪",
+   "note_en": "Memory use estimated; grading pending",
+   "note_zh": "記憶體用量為估算；待研發部評分"
+  },
+  {
+   "id": "t1-r0-r2",
+   "day": "t1-R0-day-r2.json",
+   "en": "T1 no hand-over: old Slot (llama.cpp), run 2",
+   "zh": "T1 不交接：舊 Slot（llama.cpp）、第 2 輪",
+   "note_en": "Memory use estimated; grading pending",
+   "note_zh": "記憶體用量為估算；待研發部評分"
   }
  ]
 }
