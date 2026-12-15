@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "02:31",
+ "updated": "03:15",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -253,13 +253,13 @@
      "name_zh": "三卡（優先）・V3",
      "blk_en": "3 cards V3",
      "blk_zh": "三卡 V3",
-     "status": "run",
+     "status": "done",
      "plan": [
       "02:29",
-      "03:25"
+      "03:13"
      ],
-     "note_en": "Started 02:29:18 · V1 optimized (Inkling batch 4096; Gemma, Qwen3.6 as V2) · to about 03:25",
-     "note_zh": "02:29:18 起跑・V1 加優化（Inkling batch 4096；Gemma、Qwen3.6 同 V2）・約到 03:25",
+     "note_en": "Done 02:29–03:13 · isolation passed: with the Qwen3.6 card off, Gemma and Inkling had 0 failures",
+     "note_zh": "02:29～03:13 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Inkling 都 0 失敗",
      "result": "three-card-sim.html"
     },
     {
@@ -269,13 +269,13 @@
      "name_zh": "三卡（優先）・V4",
      "blk_en": "3 cards V4",
      "blk_zh": "三卡 V4",
-     "status": "wait",
+     "status": "run",
      "plan": [
-      "03:25",
-      "04:15"
+      "03:13",
+      "03:58"
      ],
-     "note_en": "Bigger batch only: V0 models, batch 4096, engine b12887",
-     "note_zh": "只加大批次：V0 三模型 batch 4096，引擎 b12887",
+     "note_en": "Started 03:13:00 · V0 models with batch 4096 only (b12887) · to about 03:58",
+     "note_zh": "03:13:00 起跑・V0 三模型只加大批次 4096（b12887）・約到 03:58",
      "result": "three-card-sim.html"
     },
     {
@@ -287,8 +287,8 @@
      "blk_zh": "三卡 V5",
      "status": "wait",
      "plan": [
-      "04:15",
-      "05:05"
+      "03:58",
+      "04:43"
      ],
      "note_en": "QAT + MTP only on Gemma (batch 1024; engine b12887 first, b11561 if needed)",
      "note_zh": "Gemma 只加 QAT＋MTP（batch 1024；引擎先試 b12887，不行才 b11561）",
@@ -303,11 +303,11 @@
      "blk_zh": "三卡 V6",
      "status": "wait",
      "plan": [
-      "05:05",
-      "05:55"
+      "04:43",
+      "05:28"
      ],
-     "note_en": "Gemma on two cards (GPU 7 + GPU 2, hand-over after 2 s wait) + Qwen3.6 (GPU 3); Gemma 20 → 38 users; the GPU 2 Gemma card stops 60 s at minute 13 · could run to 06:10",
-     "note_zh": "Gemma 兩卡（GPU 7＋GPU 2，卡內等超過 2 秒改送另一卡）＋Qwen3.6（GPU 3）；Gemma 20→38 人；第 13 分停 GPU 2 的 Gemma 卡 60 秒・保守估到 06:10",
+     "note_en": "Gemma on two cards (GPU 7 + GPU 2, hand-over after 2 s wait) + Qwen3.6 (GPU 3); Gemma 20 → 38 users; the GPU 2 Gemma card stops 60 s at minute 13",
+     "note_zh": "Gemma 兩卡（GPU 7＋GPU 2，卡內等超過 2 秒改送另一卡）＋Qwen3.6（GPU 3）；Gemma 20→38 人；第 13 分停 GPU 2 的 Gemma 卡 60 秒",
      "result": "three-card-sim.html"
     }
    ]
@@ -547,13 +547,13 @@
      "name_zh": "三卡（優先）・V3",
      "blk_en": "3 cards V3",
      "blk_zh": "三卡 V3",
-     "status": "run",
+     "status": "done",
      "plan": [
       "02:29",
-      "03:25"
+      "03:13"
      ],
-     "note_en": "Started 02:29:18 · V1 optimized (Inkling batch 4096; Gemma, Qwen3.6 as V2) · to about 03:25",
-     "note_zh": "02:29:18 起跑・V1 加優化（Inkling batch 4096；Gemma、Qwen3.6 同 V2）・約到 03:25",
+     "note_en": "Done 02:29–03:13 · isolation passed: with the Qwen3.6 card off, Gemma and Inkling had 0 failures",
+     "note_zh": "02:29～03:13 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Inkling 都 0 失敗",
      "result": "three-card-sim.html"
     },
     {
@@ -563,13 +563,13 @@
      "name_zh": "三卡（優先）・V4",
      "blk_en": "3 cards V4",
      "blk_zh": "三卡 V4",
-     "status": "wait",
+     "status": "run",
      "plan": [
-      "03:25",
-      "04:15"
+      "03:13",
+      "03:58"
      ],
-     "note_en": "Bigger batch only: V0 models, batch 4096, engine b12887",
-     "note_zh": "只加大批次：V0 三模型 batch 4096，引擎 b12887",
+     "note_en": "Started 03:13:00 · V0 models with batch 4096 only (b12887) · to about 03:58",
+     "note_zh": "03:13:00 起跑・V0 三模型只加大批次 4096（b12887）・約到 03:58",
      "result": "three-card-sim.html"
     },
     {
@@ -581,8 +581,8 @@
      "blk_zh": "三卡 V5",
      "status": "wait",
      "plan": [
-      "04:15",
-      "05:05"
+      "03:58",
+      "04:43"
      ],
      "note_en": "QAT + MTP only on Gemma (batch 1024; engine b12887 first, b11561 if needed)",
      "note_zh": "Gemma 只加 QAT＋MTP（batch 1024；引擎先試 b12887，不行才 b11561）",
@@ -597,11 +597,11 @@
      "blk_zh": "三卡 V6",
      "status": "wait",
      "plan": [
-      "05:05",
-      "05:55"
+      "04:43",
+      "05:28"
      ],
-     "note_en": "Gemma on two cards (GPU 7 + GPU 2, hand-over after 2 s wait) + Qwen3.6 (GPU 3); Gemma 20 → 38 users; the GPU 2 Gemma card stops 60 s at minute 13 · could run to 06:10",
-     "note_zh": "Gemma 兩卡（GPU 7＋GPU 2，卡內等超過 2 秒改送另一卡）＋Qwen3.6（GPU 3）；Gemma 20→38 人；第 13 分停 GPU 2 的 Gemma 卡 60 秒・保守估到 06:10",
+     "note_en": "Gemma on two cards (GPU 7 + GPU 2, hand-over after 2 s wait) + Qwen3.6 (GPU 3); Gemma 20 → 38 users; the GPU 2 Gemma card stops 60 s at minute 13",
+     "note_zh": "Gemma 兩卡（GPU 7＋GPU 2，卡內等超過 2 秒改送另一卡）＋Qwen3.6（GPU 3）；Gemma 20→38 人；第 13 分停 GPU 2 的 Gemma 卡 60 秒",
      "result": "three-card-sim.html"
     }
    ]
@@ -678,13 +678,13 @@
      "name_zh": "三卡（優先）・V3",
      "blk_en": "3 cards V3",
      "blk_zh": "三卡 V3",
-     "status": "run",
+     "status": "done",
      "plan": [
       "02:29",
-      "03:25"
+      "03:13"
      ],
-     "note_en": "Started 02:29:18 · V1 optimized (Inkling batch 4096; Gemma, Qwen3.6 as V2) · to about 03:25",
-     "note_zh": "02:29:18 起跑・V1 加優化（Inkling batch 4096；Gemma、Qwen3.6 同 V2）・約到 03:25",
+     "note_en": "Done 02:29–03:13 · isolation passed: with the Qwen3.6 card off, Gemma and Inkling had 0 failures",
+     "note_zh": "02:29～03:13 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Inkling 都 0 失敗",
      "result": "three-card-sim.html"
     },
     {
@@ -694,13 +694,13 @@
      "name_zh": "三卡（優先）・V4",
      "blk_en": "3 cards V4",
      "blk_zh": "三卡 V4",
-     "status": "wait",
+     "status": "run",
      "plan": [
-      "03:25",
-      "04:15"
+      "03:13",
+      "03:58"
      ],
-     "note_en": "Bigger batch only: V0 models, batch 4096, engine b12887",
-     "note_zh": "只加大批次：V0 三模型 batch 4096，引擎 b12887",
+     "note_en": "Started 03:13:00 · V0 models with batch 4096 only (b12887) · to about 03:58",
+     "note_zh": "03:13:00 起跑・V0 三模型只加大批次 4096（b12887）・約到 03:58",
      "result": "three-card-sim.html"
     },
     {
@@ -712,8 +712,8 @@
      "blk_zh": "三卡 V5",
      "status": "wait",
      "plan": [
-      "04:15",
-      "05:05"
+      "03:58",
+      "04:43"
      ],
      "note_en": "QAT + MTP only on Gemma (batch 1024; engine b12887 first, b11561 if needed)",
      "note_zh": "Gemma 只加 QAT＋MTP（batch 1024；引擎先試 b12887，不行才 b11561）",
@@ -728,11 +728,11 @@
      "blk_zh": "三卡 V6",
      "status": "wait",
      "plan": [
-      "05:05",
-      "05:55"
+      "04:43",
+      "05:28"
      ],
-     "note_en": "Gemma on two cards (GPU 7 + GPU 2, hand-over after 2 s wait) + Qwen3.6 (GPU 3); Gemma 20 → 38 users; the GPU 2 Gemma card stops 60 s at minute 13 · could run to 06:10",
-     "note_zh": "Gemma 兩卡（GPU 7＋GPU 2，卡內等超過 2 秒改送另一卡）＋Qwen3.6（GPU 3）；Gemma 20→38 人；第 13 分停 GPU 2 的 Gemma 卡 60 秒・保守估到 06:10",
+     "note_en": "Gemma on two cards (GPU 7 + GPU 2, hand-over after 2 s wait) + Qwen3.6 (GPU 3); Gemma 20 → 38 users; the GPU 2 Gemma card stops 60 s at minute 13",
+     "note_zh": "Gemma 兩卡（GPU 7＋GPU 2，卡內等超過 2 秒改送另一卡）＋Qwen3.6（GPU 3）；Gemma 20→38 人；第 13 分停 GPU 2 的 Gemma 卡 60 秒",
      "result": "three-card-sim.html"
     }
    ]

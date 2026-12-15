@@ -133,6 +133,26 @@
    "zh": "三卡 V2：Gemma 優化／Qwen3.6／Qwen3.8（batch 4096），第 2 輪",
    "note_en": "KV is estimated; GPU memory measured",
    "note_zh": "KV 為估算；GPU 記憶體為實測"
+  },
+  {
+   "id": "three-v3-r1",
+   "set": "three",
+   "variant": "V3",
+   "day": "three-V3-day-r1.json",
+   "en": "Three cards V3: Gemma optimized / Qwen3.6 / Inkling (batch 4096), run 1",
+   "zh": "三卡 V3：Gemma 優化／Qwen3.6／Inkling（batch 4096），第 1 輪",
+   "note_en": "KV is estimated; GPU memory measured",
+   "note_zh": "KV 為估算；GPU 記憶體為實測"
+  },
+  {
+   "id": "three-v3-r2",
+   "set": "three",
+   "variant": "V3",
+   "day": "three-V3-day-r2.json",
+   "en": "Three cards V3: Gemma optimized / Qwen3.6 / Inkling (batch 4096), run 2",
+   "zh": "三卡 V3：Gemma 優化／Qwen3.6／Inkling（batch 4096），第 2 輪",
+   "note_en": "KV is estimated; GPU memory measured",
+   "note_zh": "KV 為估算；GPU 記憶體為實測"
   }
  ]
 }
