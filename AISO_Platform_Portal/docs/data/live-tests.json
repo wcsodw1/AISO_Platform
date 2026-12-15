@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "01:40",
+ "updated": "01:47",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -221,13 +221,13 @@
      "name_zh": "三卡（優先）・V1",
      "blk_en": "3 cards V1",
      "blk_zh": "三卡 V1",
-     "status": "run",
+     "status": "done",
      "plan": [
       "01:00",
-      "01:55"
+      "01:46"
      ],
-     "note_en": "Started 00:59:47 · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 Inkling 2 Mini · to about 01:55",
-     "note_zh": "00:59:47 起跑・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 Inkling 2 Mini・約到 01:55",
+     "note_en": "Done 01:00–01:46 · isolation passed: with the Qwen3.6 card off, Gemma and Inkling had 0 failures",
+     "note_zh": "01:00～01:46 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Inkling 都 0 失敗",
      "result": "three-card-sim.html"
     },
     {
@@ -237,13 +237,13 @@
      "name_zh": "三卡（優先）・V2",
      "blk_en": "3 cards V2",
      "blk_zh": "三卡 V2",
-     "status": "wait",
+     "status": "run",
      "plan": [
-      "01:55",
-      "02:50"
+      "01:46",
+      "02:41"
      ],
-     "note_en": "V0 optimized · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
-     "note_zh": "V0 加優化・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",
+     "note_en": "Started 01:45:32 · V0 optimized: Gemma QAT + MTP + batch 4096 (b11561), Qwen batch 4096 · to about 02:41",
+     "note_zh": "01:45:32 起跑・V0 加優化：Gemma QAT＋MTP＋batch 4096（b11561）、Qwen batch 4096・約到 02:41",
      "result": "three-card-sim.html"
     },
     {
@@ -515,13 +515,13 @@
      "name_zh": "三卡（優先）・V1",
      "blk_en": "3 cards V1",
      "blk_zh": "三卡 V1",
-     "status": "run",
+     "status": "done",
      "plan": [
       "01:00",
-      "01:55"
+      "01:46"
      ],
-     "note_en": "Started 00:59:47 · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 Inkling 2 Mini · to about 01:55",
-     "note_zh": "00:59:47 起跑・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 Inkling 2 Mini・約到 01:55",
+     "note_en": "Done 01:00–01:46 · isolation passed: with the Qwen3.6 card off, Gemma and Inkling had 0 failures",
+     "note_zh": "01:00～01:46 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Inkling 都 0 失敗",
      "result": "three-card-sim.html"
     },
     {
@@ -531,13 +531,13 @@
      "name_zh": "三卡（優先）・V2",
      "blk_en": "3 cards V2",
      "blk_zh": "三卡 V2",
-     "status": "wait",
+     "status": "run",
      "plan": [
-      "01:55",
-      "02:50"
+      "01:46",
+      "02:41"
      ],
-     "note_en": "V0 optimized · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
-     "note_zh": "V0 加優化・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",
+     "note_en": "Started 01:45:32 · V0 optimized: Gemma QAT + MTP + batch 4096 (b11561), Qwen batch 4096 · to about 02:41",
+     "note_zh": "01:45:32 起跑・V0 加優化：Gemma QAT＋MTP＋batch 4096（b11561）、Qwen batch 4096・約到 02:41",
      "result": "three-card-sim.html"
     },
     {
@@ -646,13 +646,13 @@
      "name_zh": "三卡（優先）・V1",
      "blk_en": "3 cards V1",
      "blk_zh": "三卡 V1",
-     "status": "run",
+     "status": "done",
      "plan": [
       "01:00",
-      "01:55"
+      "01:46"
      ],
-     "note_en": "Started 00:59:47 · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 Inkling 2 Mini · to about 01:55",
-     "note_zh": "00:59:47 起跑・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 Inkling 2 Mini・約到 01:55",
+     "note_en": "Done 01:00–01:46 · isolation passed: with the Qwen3.6 card off, Gemma and Inkling had 0 failures",
+     "note_zh": "01:00～01:46 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Inkling 都 0 失敗",
      "result": "three-card-sim.html"
     },
     {
@@ -662,13 +662,13 @@
      "name_zh": "三卡（優先）・V2",
      "blk_en": "3 cards V2",
      "blk_zh": "三卡 V2",
-     "status": "wait",
+     "status": "run",
      "plan": [
-      "01:55",
-      "02:50"
+      "01:46",
+      "02:41"
      ],
-     "note_en": "V0 optimized · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
-     "note_zh": "V0 加優化・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",
+     "note_en": "Started 01:45:32 · V0 optimized: Gemma QAT + MTP + batch 4096 (b11561), Qwen batch 4096 · to about 02:41",
+     "note_zh": "01:45:32 起跑・V0 加優化：Gemma QAT＋MTP＋batch 4096（b11561）、Qwen batch 4096・約到 02:41",
      "result": "three-card-sim.html"
     },
     {
