@@ -5,8 +5,8 @@
   const bi = (en, zh) => `${en}<small class="zhs">${zh}</small>`;
   const MODEL = { gemma26: "Gemma 4 26B", inkling: "Inkling 2 Mini" };
   const NAME = { llama: "llama.cpp", maya: "Project Maya", magnitude: "Magnitude", basalt: "Basalt", vllm: "vLLM", sglang: "SGLang", tensorfold: "TensorFold" };
-  const FMT = { gemma26: { llama: "Q4_K_M", basalt: "NVFP4 + KV fp8", vllm: "BF16", magnitude: "NVFP4", sglang: "BF16" },
-    inkling: { llama: "Q4_K_M", basalt: "NVFP4 + KV fp8", vllm: "NVFP4", maya: "Q4_K_M", magnitude: "NVFP4", tensorfold: "NVFP4" } };
+  const FMT = { gemma26: { llama: "Q4_K_M · FA on", basalt: "NVFP4 + KV fp8", vllm: "BF16 · Triton attention (no FA)", magnitude: "NVFP4", sglang: "BF16 · Triton attention" },
+    inkling: { llama: "Q4_K_M · FA on", basalt: "NVFP4 + KV fp8", vllm: "NVFP4", maya: "Q4_K_M", magnitude: "NVFP4", tensorfold: "NVFP4" } };
   const th = t => `<th style="white-space:normal">${t}</th>`;
   const table = (head, rows) => `<div class="table-wrap"><table class="v2-table" style="min-width:0;width:100%"><thead><tr>${head.map(th).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td style="white-space:normal">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   fetch(URL_, { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(D => {
@@ -67,7 +67,7 @@
       return `<h3 style="margin-top:26px">${bi("Shared documents: reuse lets one card serve more people", "共用文件：重用快取讓一張卡服務更多人")}</h3>
         <p style="font-size:18px">4K: from 20 people to 50 or more.<small class="zhs">4K 由 20 人增為 50 人以上。</small></p>
         ${table([bi("Setting", "設定"), "4K", "8K", "16K"], rows)}
-        <p style="font-size:16px;color:#cfc8b8">Second round: everyone asks about the same document (75% of each request) with new questions. Gemma 4 26B BF16 on vLLM, one card, same bar.<small class="zhs">第二輪數字：大家問同一份文件（占每個請求 75%）但問題不同。Gemma 4 26B BF16、vLLM、單卡、同一標準。</small></p>`;
+        <p style="font-size:16px;color:#cfc8b8">Second round: everyone asks about the same document (75% of each request) with new questions. Gemma 4 26B BF16 on vLLM (Triton attention, no Flash Attention), one card, same bar.<small class="zhs">第二輪數字：大家問同一份文件（占每個請求 75%）但問題不同。Gemma 4 26B BF16、vLLM（Triton 注意力，未用 Flash Attention）、單卡、同一標準。</small></p>`;
     };
     const eagle = () => {
       const E = D.eagle4; if (!E) return "";

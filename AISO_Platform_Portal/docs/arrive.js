@@ -4,7 +4,7 @@
   const URL_ = "data/AISO_PRO6000_arrivals_20261215.json";
   const bi = (en, zh) => `${en}<small class="zhs">${zh}</small>`;
   const NAME = { llama: "llama.cpp", maya: "Project Maya", magnitude: "Magnitude", basalt: "Basalt", vllm: "vLLM", sglang: "SGLang", tensorfold: "TensorFold" };
-  const FMT = { gemma26: { llama: "Q4_K_M", basalt: "NVFP4", vllm: "BF16", sglang: "BF16", magnitude: "NVFP4" }, inkling: { llama: "Q4_K_M", basalt: "NVFP4", vllm: "NVFP4", magnitude: "NVFP4", tensorfold: "NVFP4", maya: "Q4_K_M" } };
+  const FMT = { gemma26: { llama: "Q4_K_M · FA on", basalt: "NVFP4", vllm: "BF16 · Triton attention", sglang: "BF16 · Triton attention", magnitude: "NVFP4" }, inkling: { llama: "Q4_K_M · FA on", basalt: "NVFP4", vllm: "NVFP4", magnitude: "NVFP4", tensorfold: "NVFP4", maya: "Q4_K_M" } };
   const th = t => `<th style="white-space:normal">${t}</th>`;
   const table = (head, rows) => `<div class="table-wrap"><table class="v2-table" style="min-width:0;width:100%"><thead><tr>${head.map(th).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td style="white-space:normal">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   const note = (en, zh) => `<p style="font-size:16px;color:#cfc8b8">${en}<small class="zhs">${zh}</small></p>`;
@@ -17,7 +17,8 @@
       const busy = x.peak_in_flight ? bi(`up to ${x.peak_in_flight} requests at once`, `最多同時 ${x.peak_in_flight} 筆`) : "";
       return `<b style="color:#6fdc9a;font-size:28px">${x.people}</b><span style="display:block;font-size:16px;color:#cfc8b8">${bi("all at once", "同時送出")}: ${x.all_at_once.replace("<", "&lt;")}</span><span style="display:block;font-size:16px;color:#8f8b82">${busy}</span>`;
     };
-    const rows = Object.keys(NAME).map(e => [`<b>${NAME[e]}</b>`, one("gemma26", e), one("inkling", e)]);
+    const fm = (m, e, tag) => FMT[m][e] ? `<small style="display:block;font-size:16px;color:#cfc8b8">${tag}: ${FMT[m][e]}</small>` : "";
+    const rows = Object.keys(NAME).map(e => [`<b>${NAME[e]}</b>${fm("gemma26", e, "Gemma 4")}${fm("inkling", e, "Inkling")}`, one("gemma26", e), one("inkling", e)]);
     const C = D.coshare.rows;
     const get = (m, n, both) => C.find(r => r.model === m && r.users_each === n && (r.loaded.length === 2) === both);
     const pair = (m, n) => { const a = get(m, n, false), b = get(m, n, true); return !a || !b ? "—" :
@@ -45,6 +46,8 @@
         ${note("Model precision differs between engines, so engine-to-engine gaps are not the engine alone.", "各引擎的模型精度不同，引擎之間的差距不能全算在引擎上。")}
         ${note("Inkling on vLLM is the warmed-up rerun; the first run read 24.8 s at 10 people right after start-up. Other engines were not warmed up first.", "Inkling vLLM 採暖機後重測值；第一次剛啟動時 10 人首字 24.8 秒。其他引擎未先暖機。")}
         ${note("Why more people fit (our reading, not verified): requests arrive apart, so reading the input does not pile up at one moment.", "人數增加的原因（推測，未驗證）：請求錯開抵達，讀入前文的計算不會擠在同一刻。")}
+        ${note("Flash Attention (FA): all llama.cpp runs have it on. vLLM and SGLang do not use it on Gemma 4 (heterogeneous head sizes; both fall back to Triton attention). Settings of the other engines are not recorded here.", "Flash Attention（FA）：所有 llama.cpp 測試都開著。vLLM、SGLang 跑 Gemma 4 時沒有用 FA（注意力頭大小不一，兩者都改用 Triton 注意力）；其他引擎的設定這裡未記錄。")}
+        ${note("FA on vs off was compared only on AISO1-Windows (Gemma 4 26B Q4_K_M, llama.cpp Vulkan): 1 person at 8K 36.5 vs 11.7 tok/s; 2 people at 8K 46.5 vs 13.7 tok/s, first word 13.2 vs 18.7 s.", "FA 開／關只在 AISO1-Windows 比過（Gemma 4 26B Q4_K_M、llama.cpp Vulkan）：8K 1 人 36.5 對 11.7 tok/s；8K 2 人 46.5 對 13.7 tok/s，首字 13.2 對 18.7 秒。")}
       </details>
       <h3 style="margin-top:26px">${bi("Two models on one card: slower for both", "兩個模型共用一張卡：雙方都變慢")}</h3>
       ${table([bi("People per model", "每個模型人數"), "Gemma 4 26B", "Inkling 2 Mini"], [4, 8, 16].map(n => [n, pair("gemma26", n), pair("inkling", n)]))}
