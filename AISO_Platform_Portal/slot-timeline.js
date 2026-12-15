@@ -14,6 +14,7 @@
     ".st-w{overflow-x:auto}.st-w svg{display:block;width:100%;min-width:720px;height:auto}.st-lab{fill:#cfc7b4;font-size:16px}.st-grid{stroke:#2a2e35}.st-full{stroke:#e2734f;stroke-dasharray:6 5}" +
     ".st-key{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:16px;color:#e9e2d2;margin:6px 0}.st-key i{display:inline-block;width:22px;height:12px;margin-right:6px;vertical-align:middle}.st-key span{color:#cfc7b4}" +
     ".st-cfg,.st-ax{font-size:16px;color:#cfc7b4;margin:4px 0}.st-warn{font-size:16px;color:#e8d98a;margin:4px 0}.st-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.st-tabs button{font:inherit;font-size:16px;padding:6px 10px;background:none;border:1px solid #3a3f47;color:#e9e2d2;cursor:pointer}.st-tabs button[aria-pressed=true]{border-color:#e8d98a;color:#e8d98a}" +
+    ".st-seg{stroke:#8b8678;stroke-width:1;stroke-dasharray:4 4}.st-segt{fill:#cfc7b4;font-size:16px}.st-ev{stroke:#e0a283;stroke-width:2}.st-evt{fill:#e0a283;font-size:16px;font-weight:700}"+
     ".st-now{stroke:#f3efe5;stroke-width:2}.st-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.st-ctl button{font:inherit;font-size:16px;padding:6px 12px;background:none;border:1px solid #e8d98a;color:#e8d98a;cursor:pointer}.st-range{flex:1;min-width:160px;accent-color:#e8d98a}.st-tval{font-size:16px;color:#f3efe5;min-width:56px}" +
     ".st-pool{margin:4px 0 6px}.st-pt,.st-ps{font-size:16px;color:#cfc7b4;margin:4px 0}.st-ps{color:#f3efe5}.st-big{color:#e8d98a;font-weight:700}.st-pbar{display:flex;height:26px;background:rgba(255,255,255,.06);border:1px solid #3a3f47}.st-pbar span{display:block;height:100%;border-right:1px solid #14161a;font-size:14px;line-height:26px;text-align:center;color:#14161a;font-weight:700;overflow:hidden}" +
     ".st-none{border:1px dashed #3a3f47;padding:18px;text-align:center;font-size:16px;color:#cfc7b4;margin:8px 0}";
@@ -23,6 +24,20 @@
   const DAYWIN = { normal: [0, 300], peak: [300, 600], fault: [600, 900] };
   const ownFile = (c, scene) => c[scene === "fault" ? "peak" : scene];
   const fileOf = (c, scene) => ownFile(c, scene) || (DAYWIN[scene] && c.day);
+  /* three-card files (Benchmark 12/15) name each card: d.cards[c] = {gpu, model, build, slots, trial}; two-card files are GPU 2 and 3 */
+  const gpuOf = (d, c) => (d.cards && d.cards[c] && d.cards[c].gpu != null) ? d.cards[c].gpu : c + 2;
+  const nCards = d => (d.cards && d.cards.length) || Math.max(2, ...d.R.map(r => r[0] + 1));
+  /* script stages of the 20-minute day (SEG from the file when given) and events (EV: card stop / back / surge) drawn as lines */
+  const SEG0 = [[0, "A"], [300, "B"], [600, "C"], [780, "D"], [840, "E"], [900, "F"]];
+  const SEGN = { A: ["Normal", "一般"], B: ["Peak", "尖峰"], C: ["Surge", "爆量"], D: ["Card stop", "停卡"], E: ["Recovery", "恢復"], F: ["Back to normal", "回一般"] };
+  function marks(d, x, t0, t1, h) {
+    if (!d._day) return "";
+    let g = "";
+    (d.SEG || SEG0).forEach(([t, k]) => { if (t <= t0 || t >= t1 || !SEGN[k]) return; g += `<line x1="${x(t)}" x2="${x(t)}" y1="0" y2="${h}" class="st-seg"/><text x="${x(t) + 4}" y="12" class="st-segt">${SEGN[k][1]} ${SEGN[k][0]}</text>`; });
+    (d.EV || []).forEach(([t, k, c]) => { if (t < t0 || t > t1) return; const w = k === "stop" ? ["Card stop", "停卡"] : k === "back" ? ["Card back", "恢復"] : ["Surge", "爆量"];
+      g += `<line x1="${x(t)}" x2="${x(t)}" y1="0" y2="${h}" class="st-ev"/><text x="${x(t) + 4}" y="26" class="st-evt">${w[1]}${c != null ? " GPU " + gpuOf(d, c) : ""}</text>`; });
+    return g;
+  }
   function card(d, c, t0, t1) {
     const T = t1 - t0, x = s => L + (Math.max(t0, Math.min(t1, s)) - t0) / T * RW;
     const rk = new Map((d.RK || []).map(e => [e[0], e[1]])), kmax = Math.max(1, ...[...rk.values()].flatMap(v => v.map(p => p[1])));
@@ -34,7 +49,7 @@
     let g = "";
     for (let s = 0; s < N; s++) g += `<text x="${L - 8}" y="${s * ROW + ROW / 2 + 5}" text-anchor="end" class="st-lab">${s + 1}</text><line x1="${L}" x2="${W - 10}" y1="${(s + 1) * ROW}" y2="${(s + 1) * ROW}" class="st-grid"/>`;
     /* David 「offload 或 switch request」: R field 8 = second the request moved to this card (null = stayed); a white arrow on the bar */
-    const sw = r => { if (r[8] == null) return ""; const X = x(r[8]), y = r[1] * ROW + 3, from = 2 + (1 - c), to = 2 + c, up = c === 1;
+    const sw = r => { if (r[8] == null) return ""; const X = x(r[8]), y = r[1] * ROW + 3, from = gpuOf(d, 1 - c), to = gpuOf(d, c), up = c === 1;
       return `<g class="st-sw"><title>從 GPU ${from} 轉到 GPU ${to}，第 ${r[8]} 秒 · moved from GPU ${from} to GPU ${to} at ${r[8]} s</title><line x1="${X}" x2="${X}" y1="${y - 2}" y2="${y + ROW - 4}" stroke="#fff" stroke-width="2"/><path d="${up ? `M${X - 6} ${y + 6}L${X} ${y - 2}L${X + 6} ${y + 6}` : `M${X - 6} ${y + ROW - 12}L${X} ${y + ROW - 4}L${X + 6} ${y + ROW - 12}`}" fill="#fff"/></g>`; };
     /* R&D: KV growth per request (RK, always an estimate) drawn inside its bar, from reading the question to the last word */
     g += rs.map(r => {
@@ -49,9 +64,11 @@
     if (ks.length) g += `<polyline fill="none" stroke="#e8d98a" stroke-width="2" points="${ks.map(k => x(k[0]).toFixed(1) + "," + py(k[1 + c]).toFixed(1)).join(" ")}"/>`;
     if (ka.length) g += `<polyline fill="none" stroke="#5fd4c4" stroke-width="2" points="${ka.map(k => x(k[0]).toFixed(1) + "," + py(k[1 + c]).toFixed(1)).join(" ")}"/>`;
     const peak = ks.length ? Math.max(...ks.map(k => k[1 + c])) : 0, peakA = ka.length ? Math.max(...ka.map(k => k[1 + c])) : null;
+    g += marks(d, x, t0, t1, N * ROW);
     g += `<line class="st-now" x1="${L}" x2="${L}" y1="0" y2="${H}" data-l="${L}" data-rw="${RW}" data-t0="${t0}" data-t1="${t1}"/>`;
-    return `<div class="st-card" data-c="${c}"><h3>${N > 8 || d.conc ? bi(`GPU ${c + 2} · up to ${N} requests at once`, `第 ${c + 2} 張卡・同時最多 ${N} 筆`) : bi(`GPU ${c + 2} · 8 slots`, `第 ${c + 2} 張卡・8 個 slot`)} <small>${bi(`${rs.length} requests · reserved peak ${peak}%` + (peakA !== null ? ` · actually used peak ${peakA}%` : ""), `${rs.length} 筆請求・預留最高 ${peak}%` + (peakA !== null ? `・實際使用最高 ${peakA}%` : ""))}</small></h3>
-      <div class="st-w"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="GPU ${c + 2} slot timeline">${g}</svg></div><div class="st-pool"></div></div>`;
+    const G = gpuOf(d, c), cd = (d.cards || [])[c], mdl = cd && cd.model ? ` · ${cd.model}${cd.trial ? " (trial 試用)" : ""}` : "";
+    return `<div class="st-card" data-c="${c}"><h3>${N > 8 || d.conc ? bi(`GPU ${G}${mdl} · up to ${N} requests at once`, `第 ${G} 張卡${mdl}・同時最多 ${N} 筆`) : bi(`GPU ${G}${mdl} · 8 slots`, `第 ${G} 張卡${mdl}・8 個 slot`)} <small>${bi(`${rs.length} requests · reserved peak ${peak}%` + (peakA !== null ? ` · actually used peak ${peakA}%` : ""), `${rs.length} 筆請求・預留最高 ${peak}%` + (peakA !== null ? `・實際使用最高 ${peakA}%` : ""))}</small></h3>
+      <div class="st-w"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="GPU ${G} slot timeline">${g}</svg></div><div class="st-pool"></div></div>`;
   }
   /* David 2026-12-15 「動態？」「要有大input其他被擠得相對、小的範例」: play the run over time; under each card a bar shows how the
      memory pool is split between the requests running at that second (each request's KV is an estimate unless RK is given:
@@ -118,6 +135,7 @@
           d.conc = !!c.conc;
           d.R = d.R.map(r => r[6] > 0 ? [r[0], r[1], Math.round((r[2] + r[6]) * 10) / 10, ...r.slice(3), r[2]] : r);
           const fromDay = !ownFile(c, scene) && DAYWIN[scene];
+          d._day = !!fromDay || scene === "day";
           const t0 = fromDay ? fromDay[0] : scene === "fault" ? FAULT[0] : 0, t1 = fromDay ? fromDay[1] : scene === "fault" ? FAULT[1] : Math.ceil(Math.max(...d.R.map(r => r[3]), ...d.K.map(k => k[0])) / 60) * 60;
           const note = c["note_" + scene + "_en"] || c.note_en, noteZ = c["note_" + scene + "_zh"] || c.note_zh;
           host.innerHTML = `<section class="st">${head}` +
@@ -129,7 +147,7 @@
             `<p class="st-key"><i style="background:#e8d98a;height:3px"></i>${bi("Reserved", "預留")}` + ((d.KA || []).length ? `<i style="background:#5fd4c4;height:3px;margin-left:8px"></i>${d.KA_src === "measured" ? bi("Actually used (measured)", "實際使用（量測）") : bi("Actually used (estimated)", "實際使用（推算）")}` : `<span>${bi("Actually used: only in the new tests", "實際使用：新測試才有")}</span>`) +
             `<span>${bi("dashed = 100% of the memory pool", "虛線＝記憶體池 100%")}</span>` + (d.R.some(r => r[7] != null) ? `<span><b style="color:#fff">↕</b> ${bi("Switched card (hover for when)", "轉卡（滑過看時間）")}</span>` : "") + ((d.RK || []).length ? `<span>${bi("dark line in a bar = that request's KV growth (estimated)", "橫條內深色線＝該筆 KV 增長（推算）")}</span>` : "") + `</p>` +
             `<div class="st-ctl"><button type="button" class="st-play">${bi("▶ Play", "▶ 播放")}</button><input type="range" class="st-range" min="${t0}" max="${t1}" step="1" value="${t0}" aria-label="Time"><output class="st-tval"></output><button type="button" class="st-ex">${bi("Example: a 64K request squeezes the others", "範例：64K 進來，其他被擠小")}</button></div>` +
-            [0, 1].map(k => card(d, k, t0, t1)).join("") + "</section>";
+            Array.from({ length: nCards(d) }, (_, k) => card(d, k, t0, t1)).join("") + "</section>";
           player(host, d, t0, t1);
         }).catch(() => { host.innerHTML = ""; });
       };
