@@ -1,8 +1,8 @@
 {
  "date": "2026-12-14",
  "machine": "RTX PRO 6000 (single card)",
- "conditions_en": "Same model, same prompts, output 1,024 tokens, temperature 0, median of 3 runs; each engine against llama.cpp run on the same card the same day",
- "conditions_zh": "同一模型、同一批提示、輸出 1,024 tokens、溫度 0、3 次取中位數；每個引擎都與同一張卡、同一天的 llama.cpp 對照",
+ "conditions_en": "Same model, same prompts, output 1,024 tokens, temperature 0, median of 3 runs; each engine against llama.cpp run on the same card the same day; llama.cpp runs with Flash Attention on",
+ "conditions_zh": "同一模型、同一批提示、輸出 1,024 tokens、溫度 0、3 次取中位數；每個引擎都與同一張卡、同一天的 llama.cpp 對照；llama.cpp 皆開啟 Flash Attention",
  "models": [
   {
    "key": "inkling",
@@ -477,6 +477,12 @@
    "en": "AMD mini PC only; no NVIDIA build",
    "zh": "僅支援 AMD 迷你電腦，無 NVIDIA 版本",
    "report": "gufo-report.html"
+  },
+  {
+   "name": "vLLM",
+   "en": "BF16, not against llama.cpp Q4_K_M. On Gemma 4, vLLM cannot use Flash Attention (two head sizes, 256 and 512) and falls back to Triton attention; Gemma 4 vLLM figures are Triton figures",
+   "zh": "BF16，未與 llama.cpp Q4_K_M 同條件。Gemma 4 因注意力頭維度不一（256 與 512），vLLM 無法使用 Flash Attention，改以 Triton 執行；Gemma 4 的 vLLM 數據皆為 Triton 結果",
+   "report": "lmcache-report.html"
   }
  ]
 }
