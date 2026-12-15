@@ -76,7 +76,7 @@
       else g += `<text x="${L + 6}" y="${y + h / 2 + 5}" class="st-lab">無人等 slot · none waiting</text>`; }
     g += marks(d, x, t0, t1, N * ROW);
     g += `<line class="st-now" x1="${L}" x2="${L}" y1="0" y2="${H}" data-l="${L}" data-rw="${RW}" data-t0="${t0}" data-t1="${t1}"/>`;
-    const G = gpuOf(d, c), cd = (d.cards || [])[c], mdl = cd && cd.model ? ` · ${cd.model}${cd.trial ? " (trial)" : ""}` : "", mdz = cd && cd.model ? `・${cd.model}${cd.trial ? "（試用）" : ""}` : "";
+    const G = gpuOf(d, c), cd = (d.cards || [])[c], mdl = cd && cd.model ? ` · ${cd.model}${cd.trial ? " (first use after swap)" : ""}` : "", mdz = cd && cd.model ? `・${cd.model}${cd.trial ? "（換列後首次使用）" : ""}` : "";
     return `<div class="st-card" data-c="${c}"><h3>${N > 8 || d.conc ? bi(`GPU ${G}${mdl} · up to ${N} requests at once`, `第 ${G} 張卡${mdz}・同時最多 ${N} 筆`) : bi(`GPU ${G}${mdl} · 8 slots`, `第 ${G} 張卡${mdz}・8 個 slot`)} <small>${bi(`${rs.length} requests · reserved peak ${peak}%` + (peakA !== null ? ` · actually used peak ${peakA}%` : ""), `${rs.length} 筆請求・預留最高 ${peak}%` + (peakA !== null ? `・實際使用最高 ${peakA}%` : ""))}</small></h3>
       <div class="st-w"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="GPU ${G} slot timeline">${g}</svg></div><div class="st-pool"></div></div>`;
   }

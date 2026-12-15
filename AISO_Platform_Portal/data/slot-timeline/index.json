@@ -79,8 +79,8 @@
    "set": "three",
    "variant": "V0",
    "day": "three-V0-day-r1.json",
-   "en": "V0 baseline, run 1",
-   "zh": "V0 基線，第 1 輪",
+   "en": "Three cards V0: Gemma / Qwen3.6 / Qwen3.8, run 1",
+   "zh": "三卡 V0：Gemma／Qwen3.6／Qwen3.8，第 1 輪",
    "note_en": "KV is estimated; GPU memory measured",
    "note_zh": "KV 為估算；GPU 記憶體為實測"
   },
@@ -89,8 +89,8 @@
    "set": "three",
    "variant": "V0",
    "day": "three-V0-day-r2.json",
-   "en": "V0 baseline, run 2",
-   "zh": "V0 基線，第 2 輪",
+   "en": "Three cards V0: Gemma / Qwen3.6 / Qwen3.8, run 2",
+   "zh": "三卡 V0：Gemma／Qwen3.6／Qwen3.8，第 2 輪",
    "note_en": "KV is estimated; GPU memory measured",
    "note_zh": "KV 為估算；GPU 記憶體為實測"
   }

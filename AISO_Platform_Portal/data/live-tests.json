@@ -210,8 +210,8 @@
       "00:15",
       "01:00"
      ],
-     "note_en": "Done 00:15–01:00 · isolation passed: with the Qwen3.6 card off, Gemma and Qwen3.8 had 0 failures · GPU 7 ECC 165 → 165",
-     "note_zh": "00:15～01:00 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Qwen3.8 都 0 失敗・GPU 7 ECC 165→165",
+     "note_en": "Done 00:15–01:00 · isolation passed: with the Qwen3.6 card off, Gemma and Qwen3.8 had 0 failures · GPU 7 judged normal",
+     "note_zh": "00:15～01:00 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Qwen3.8 都 0 失敗・GPU 7 判定正常",
      "result": "three-card-sim.html"
     },
     {
@@ -456,8 +456,8 @@
       "00:15",
       "01:00"
      ],
-     "note_en": "Done 00:15–01:00 · isolation passed: with the Qwen3.6 card off, Gemma and Qwen3.8 had 0 failures · GPU 7 ECC 165 → 165",
-     "note_zh": "00:15～01:00 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Qwen3.8 都 0 失敗・GPU 7 ECC 165→165",
+     "note_en": "Done 00:15–01:00 · isolation passed: with the Qwen3.6 card off, Gemma and Qwen3.8 had 0 failures · GPU 7 judged normal",
+     "note_zh": "00:15～01:00 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Qwen3.8 都 0 失敗・GPU 7 判定正常",
      "result": "three-card-sim.html"
     },
     {
@@ -539,8 +539,8 @@
       "00:15",
       "01:00"
      ],
-     "note_en": "Done 00:15–01:00 · isolation passed: with the Qwen3.6 card off, Gemma and Qwen3.8 had 0 failures · GPU 7 ECC 165 → 165",
-     "note_zh": "00:15～01:00 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Qwen3.8 都 0 失敗・GPU 7 ECC 165→165",
+     "note_en": "Done 00:15–01:00 · isolation passed: with the Qwen3.6 card off, Gemma and Qwen3.8 had 0 failures · GPU 7 judged normal",
+     "note_zh": "00:15～01:00 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Qwen3.8 都 0 失敗・GPU 7 判定正常",
      "result": "three-card-sim.html"
     },
     {
