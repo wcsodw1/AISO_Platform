@@ -194,8 +194,8 @@
      "blk_en": "T3d + switch",
      "blk_zh": "T3d＋轉卡",
      "status": "done",
-     "note_en": "Done 05:26–06:10 · animation up; R&D reading pending",
-     "note_zh": "05:26～06:10 完成・動畫已上，研發部解讀待補",
+     "note_en": "Done 05:26–06:10 · same as R1: switching does not help on llama.cpp (both cards full at 8 slots)",
+     "note_zh": "05:26～06:10 完成・結果和 R1 差不多：兩張卡同時 8 個 slot 滿載，轉卡在 llama.cpp 上沒有效果",
      "result": "two-card-sim.html",
      "plan": [
       "05:26",
@@ -536,8 +536,8 @@
      "blk_en": "T3d + switch",
      "blk_zh": "T3d＋轉卡",
      "status": "done",
-     "note_en": "Done 05:26–06:10 · animation up; R&D reading pending",
-     "note_zh": "05:26～06:10 完成・動畫已上，研發部解讀待補",
+     "note_en": "Done 05:26–06:10 · same as R1: switching does not help on llama.cpp (both cards full at 8 slots)",
+     "note_zh": "05:26～06:10 完成・結果和 R1 差不多：兩張卡同時 8 個 slot 滿載，轉卡在 llama.cpp 上沒有效果",
      "result": "two-card-sim.html",
      "plan": [
       "05:26",
