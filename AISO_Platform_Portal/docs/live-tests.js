@@ -5,7 +5,7 @@
   const bi = (en, zh) => `${en}<small class="zhs">${zh}</small>`;
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   /* the day runs past midnight: 00:00–05:59 counts as the next day */
-  const min = t => { const [h, m] = String(t).split(":").map(Number); return (h < 6 ? h + 24 : h) * 60 + m; };
+  const min = t => { const [h, m] = String(t).split(":").map(Number); return (h < 12 ? h + 24 : h) * 60 + m; };  /* overnight runs reach about 07:00 (three-card V6), so morning hours count as the next day */
   const ST = { done: ["Done", "完成"], run: ["Running", "執行中"], wait: ["Queued", "待執行"], fail: ["Failed", "失敗"], stop: ["Stopped", "已停止"] };
   const ARM = { llama: "llama.cpp", standard: "Standard", best: "Best setting", batch4096: "Batch 4096" };
   const armName = a => a.split(":").map(p => ARM[p] || ({ inkling: "Inkling 2 Mini", gemma26: "Gemma 4 26B", glimmer: "Muse Glimmer 30B" }[p] || p)).join(" · ");

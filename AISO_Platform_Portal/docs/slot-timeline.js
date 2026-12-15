@@ -44,6 +44,9 @@
   /* Benchmark 12/16: failed requests (ok = false) get a red outline. The file lists them in F (row indices); without F,
      a request with no first word (null) is the only failure we can tell. r[6] is the row index in card(). */
   const failed = (d, r) => (d._F || (d._F = new Set(d.F || []))).has(r[6]) || r[5] == null;
+  /* hand-over partner: the other card running the same model (three-card V6: Gemma on GPU 7 and GPU 2); two-card files: 1 − c */
+  const base = m => String(m || "").replace(/\s*\(card \d+\)$/, "");
+  const peerOf = (d, c) => { const cs = d.cards || []; if (!cs[c]) return 1 - c; const k = cs.findIndex((o, j) => j !== c && base(o.model) === base(cs[c].model)); return k < 0 ? 1 - c : k; };
   function card(d, c, t0, t1) {
     const T = t1 - t0, x = s => L + (Math.max(t0, Math.min(t1, s)) - t0) / T * RW;
     const rk = new Map((d.RK || []).map(e => [e[0], e[1]])), kmax = Math.max(1, ...[...rk.values()].flatMap(v => v.map(p => p[1])));
@@ -55,7 +58,7 @@
     let g = "";
     for (let s = 0; s < N; s++) g += `<text x="${L - 8}" y="${s * ROW + ROW / 2 + 5}" text-anchor="end" class="st-lab">${s + 1}</text><line x1="${L}" x2="${W - 10}" y1="${(s + 1) * ROW}" y2="${(s + 1) * ROW}" class="st-grid"/>`;
     /* David 「offload 或 switch request」: R field 8 = second the request moved to this card (null = stayed); a white arrow on the bar */
-    const sw = r => { if (r[8] == null) return ""; const X = x(r[8]), y = r[1] * ROW + 3, from = gpuOf(d, 1 - c), to = gpuOf(d, c), up = c === 1;
+    const sw = r => { if (r[8] == null) return ""; const X = x(r[8]), y = r[1] * ROW + 3, from = gpuOf(d, peerOf(d, c)), to = gpuOf(d, c), up = peerOf(d, c) > c;
       return `<g class="st-sw"><title>從 GPU ${from} 轉到 GPU ${to}，第 ${r[8]} 秒 · moved from GPU ${from} to GPU ${to} at ${r[8]} s</title><line x1="${X}" x2="${X}" y1="${y - 2}" y2="${y + ROW - 4}" stroke="#fff" stroke-width="2"/><path d="${up ? `M${X - 6} ${y + 6}L${X} ${y - 2}L${X + 6} ${y + 6}` : `M${X - 6} ${y + ROW - 12}L${X} ${y + ROW - 4}L${X + 6} ${y + ROW - 12}`}" fill="#fff"/></g>`; };
     /* R&D: KV growth per request (RK, always an estimate) drawn inside its bar, from reading the question to the last word */
     g += rs.map(r => {

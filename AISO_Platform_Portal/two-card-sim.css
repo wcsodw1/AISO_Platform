@@ -16,3 +16,4 @@
 .tc-vh{font-size:18px;margin:18px 0 6px;color:#e8d98a}
 .tc-c3 td{white-space:nowrap;vertical-align:top}.tc-c3 td b{color:#e8d98a}.tc-ok{color:#8fd19e}.tc .tc-t th{white-space:nowrap}
 .tc-up{color:#8fd19e;font-weight:700}.tc-dn{color:#ff7a6e;font-weight:700}.tc-eq{color:#cfc7b4}
+.tc-c3 td,.tc-c3 th{white-space:normal;min-width:96px}
