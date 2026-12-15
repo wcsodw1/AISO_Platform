@@ -41,6 +41,9 @@
       g += `<line x1="${x(t)}" x2="${x(t)}" y1="0" y2="${h}" class="st-ev"/><text x="${x(t) + (end ? -4 : 4)}" y="${k === "surge" ? 14 : 36}" text-anchor="${end ? "end" : "start"}" class="st-evt">${w[1]}${c != null ? " GPU " + gpuOf(d, c) : ""}</text>`; });
     return g;
   }
+  /* Benchmark 12/16: failed requests (ok = false) get a red outline. The file lists them in F (row indices); without F,
+     a request with no first word (null) is the only failure we can tell. r[6] is the row index in card(). */
+  const failed = (d, r) => (d._F || (d._F = new Set(d.F || []))).has(r[6]) || r[5] == null;
   function card(d, c, t0, t1) {
     const T = t1 - t0, x = s => L + (Math.max(t0, Math.min(t1, s)) - t0) / T * RW;
     const rk = new Map((d.RK || []).map(e => [e[0], e[1]])), kmax = Math.max(1, ...[...rk.values()].flatMap(v => v.map(p => p[1])));
@@ -58,7 +61,7 @@
     g += rs.map(r => {
       const w = Math.max(2, x(r[3]) - x(r[2])), yb = r[1] * ROW + ROW - 3, curve = rk.get(r[6]), top = curve ? Math.max(...curve.map(p => p[1])) : 0;
       const line = curve ? `<polyline fill="none" stroke="rgba(0,0,0,.55)" stroke-width="2" points="${curve.map(p => x(p[0]).toFixed(1) + "," + (yb - p[1] / kmax * (ROW - 6)).toFixed(1)).join(" ")}"/>` : "";
-      return `<g><title>${LEN[r[4]][0]} · ${r[2]}–${r[3]} s · 首字 first word ${r[5] == null ? "none 無（失敗）" : r[5] + " s"}${r[7] ? ` · 排隊 queued ${r[7]} s` : ""}${curve ? ` · KV 最高 peak ${top.toLocaleString("en-US")} tokens（推算 estimated）` : ""}</title><rect x="${x(r[2]).toFixed(1)}" y="${r[1] * ROW + 3}" width="${w.toFixed(1)}" height="${ROW - 6}" fill="${LEN[r[4]][1]}"/>${line}${sw(r)}</g>`.replace("<g>", `<g data-s="${r[2]}" data-e="${r[3]}">`);
+      return `<g><title>${LEN[r[4]][0]} · ${r[2]}–${r[3]} s · 首字 first word ${r[5] == null ? "none 無" : r[5] + " s"}${failed(d, r) ? " · 失敗 failed" : ""}${r[7] ? ` · 排隊 queued ${r[7]} s` : ""}${curve ? ` · KV 最高 peak ${top.toLocaleString("en-US")} tokens（推算 estimated）` : ""}</title><rect x="${x(r[2]).toFixed(1)}" y="${r[1] * ROW + 3}" width="${w.toFixed(1)}" height="${ROW - 6}" fill="${LEN[r[4]][1]}"${failed(d, r) ? ` stroke="#ff5a4e" stroke-width="2.5" fill-opacity=".45"` : ""}/>${line}${sw(r)}</g>`.replace("<g>", `<g data-s="${r[2]}" data-e="${r[3]}">`);
     }).join("");
     const step = T > 600 ? 120 : T > 200 ? 60 : 20;
     for (let t = t0; t <= t1; t += step) g += `<text x="${x(t)}" y="${N * ROW + QH + 20}" text-anchor="${t + step > t1 ? "end" : t > t0 ? "middle" : "start"}" class="st-lab">${t}s</text>`;
