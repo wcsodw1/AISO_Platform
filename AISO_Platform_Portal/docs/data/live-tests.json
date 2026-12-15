@@ -177,8 +177,8 @@
      "blk_en": "T3d re-run",
      "blk_zh": "T3d 重跑",
      "status": "done",
-     "note_en": "Done 23:29–00:14; grading table in, R&D reading pending",
-     "note_zh": "23:29～00:14 完成；達標表已出，研發部解讀待補",
+     "note_en": "Done 23:29–00:14; normal load now conditional, peak and later still fail",
+     "note_zh": "23:29～00:14 完成；一般段進到有條件，尖峰以後仍未達",
      "result": "two-card-sim.html",
      "start": "23:29",
      "plan": [
@@ -423,8 +423,8 @@
      "blk_en": "T3d re-run",
      "blk_zh": "T3d 重跑",
      "status": "done",
-     "note_en": "Done 23:29–00:14; grading table in, R&D reading pending",
-     "note_zh": "23:29～00:14 完成；達標表已出，研發部解讀待補",
+     "note_en": "Done 23:29–00:14; normal load now conditional, peak and later still fail",
+     "note_zh": "23:29～00:14 完成；一般段進到有條件，尖峰以後仍未達",
      "result": "two-card-sim.html",
      "start": "23:29",
      "plan": [
