@@ -247,7 +247,8 @@ window.SlotArch = function (A, host, done) {
       pictureTitle(["Server 1 full: new requests go to server 2", "第 1 台滿載：新請求分配至第 2 台"]) + '<div class="sa-pair">' + server(["Server 1 · full", "Server 1 · 滿載"], s1) + server(["Server 2", "Server 2"], s2c) + "</div>" +
       queue(["Gateway (LiteLLM) queue (9, the most seen on one card)", "Gateway（LiteLLM）佇列（單卡實測最多 9 筆）"], line) +
       more(["Details", "細節"], layers + table([["Situation", "情境"], ["What happens", "處理"], ["Status", "狀態"]], R.table.map(function (r) { return ['<span class="sa-h">' + tx(r.s) + "</span>", tx(r.h), badge(r.st)]; })) + para(R.note, "sa-note") +
-        legend() + fleet(full, gN) + para(A.farms["4"].note) + P.points.map(function (x) { return para(x); }).join("") + kv(4));
+        /* R&D 2026-12-15: the old fleet (32 slots, 20 cards, speed only) clashes with the two-card design; removed until the two-card results */
+        para(["New fleet view after the two-card tests", "新機群圖待兩卡測試結果"]) + para(A.farms["4"].note) + P.points.map(function (x) { return para(x); }).join("") + kv(4));
 
     var big = term(["Dedicated card", "專卡處理"], ["One card stops taking new requests, empties, runs only the large input, then returns.", "指定 1 張卡暫停接收新請求，清空後僅處理超長輸入，完成後恢復。"], ["c"]) +
       term(["Measured, empty card (Gemma 4)", "單卡實測（Gemma 4、空卡）"], ["128K: 38 tok/s, first reply 57 s. 256K: 22 tok/s, 198 s.", "128K：38 tok/s，首次回應 57 秒；256K：22 tok/s，198 秒。"], ["m"]) +

@@ -2217,16 +2217,16 @@
       "大流量"
      ],
      "say": [
-      "Heavy traffic: start PRO 6000 Server 3, at most 8 requests per card, keeping 20+ tok/s.",
-      "大流量時啟用 PRO 6000 Server 3，單卡併發限 8 筆，維持 TPS 20 以上。"
+      "Peak: the same 8-card server shares the load, no third server; when a long document fills one card the other takes over.",
+      "尖峰：同一台 8 張卡分擔，不加開第 3 台；長文件塞滿一張卡時由另一張接手。"
      ],
      "unit": [
       "s",
       "秒"
      ],
      "cap": [
-      "First reply without scaling out",
-      "未擴充時的首次回應"
+      "Old method (llama.cpp, one card): First reply without scaling out",
+      "舊測法（llama.cpp 單卡）：未擴充時的首次回應"
      ],
      "bars": [
       {
