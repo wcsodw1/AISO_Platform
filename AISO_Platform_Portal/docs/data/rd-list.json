@@ -89,8 +89,8 @@
    }
   },
   {
-   "category": "模型驗測",
-   "category_en": "Model validation",
+   "category": "推論能力（品質）",
+   "category_en": "Inference quality",
    "task": "B300 大模型驗測（整體任務）",
    "priority": "P1",
    "owner": "Howie/Howard",
@@ -1042,8 +1042,8 @@
    "zh": "QA 自動化"
   },
   {
-   "category": "模型驗測",
-   "category_en": "Model validation",
+   "category": "推論能力（品質）",
+   "category_en": "Inference quality",
    "task": "Muse Glimmer 30B",
    "zh": "小型多模態模型能力測試",
    "desc": "meta-models/Muse-Glimmer-30B（Hugging Face，Apache 2.0，看圖＋文字）；有 GGUF 版（含 unsloth）。列入能力測試",
@@ -1068,8 +1068,8 @@
    "href": "glimmer-report.html"
   },
   {
-   "category": "模型驗測",
-   "category_en": "Model validation",
+   "category": "推論能力（品質）",
+   "category_en": "Inference quality",
    "task": "Muse-Spark 816B",
    "zh": "超大型多模態模型能力測試",
    "desc": "meta-models/Muse-Spark-Open-816B-A42B（Hugging Face，看圖＋文字，MoE 816B／每次用 42B；授權為自有條款，待確認）。列入能力測試；需多卡或多機，機器需求待確認",
