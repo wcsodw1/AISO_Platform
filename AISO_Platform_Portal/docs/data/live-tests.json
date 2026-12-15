@@ -397,11 +397,15 @@
      "key": "inkling_std_g7",
      "name_en": "Inkling 2 Mini standard test",
      "name_zh": "Inkling 2 Mini 標準測試",
-     "status": "stop",
+     "status": "done",
      "start": "23:07",
-     "note_en": "Started 23:07 · 1 or 5 users × 4K / 8K / 16K input × 3 repeats, 1,024 output · separate from the two-card tests; end time not given · the machine rebooted at 23:24; whether this test finished is not confirmed",
-     "note_zh": "23:07 開始・並發 1／5 × 輸入 4K／8K／16K × 重複 3 次，輸出 1024・與兩卡測試無關；結束時間未提供・23:24 機器重開機，此測試是否完成待確認",
-     "end": "23:24"
+     "note_en": "Done 23:19, before the reboot · 18 cells (1 or 5 users × 4K / 8K / 16K × 3 repeats) all passed · GPU 7 on trial after the swap (ECC total 165, no new errors); figures to be added",
+     "note_zh": "23:19 完成（早於重開機）・18 組（並發 1／5 × 4K／8K／16K × 重複 3 次）全部 PASS・GPU 7 換列後試用（ECC 累計 165 無新增）；數字待整理",
+     "end": "23:19",
+     "plan": [
+      "23:07",
+      "23:19"
+     ]
     }
    ]
   }
