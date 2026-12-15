@@ -1230,8 +1230,7 @@
       '<p class="cz-vsay">Cards needed<small class="zhs">換算卡數</small></p>' + t2 +
       '<p class="cz-fine">Assumption: everyone at once (500 × 70% = 350; 4,000 × 70% = 2,800) is served by Gemma 4 26B at 8K input; the share between the three models is not set, and 64K is untested. 8-card servers.<small class="zhs">假設：同時使用者（500 × 70% = 350；4,000 × 70% = 2,800）全部由 Gemma 4 26B 以 8K 輸入服務；三模型比例待定，64K 待測。每台 8 卡。</small></p>' +
       '<p class="cz-fine">* Needs 75% shared opening text in each request.<small class="zhs">* 須有 75% 共用前文。</small></p>' +
-      '<p class="cz-vsay">Earlier estimate, by machine<small class="zhs">先前估算（各機型）</small></p>' +
-      '<p class="cz-fine">PRO6000 below comes from the 12/10 Slot test without the 3 s first-word bar; other machines are not measured.<small class="zhs">以下 PRO6000 依 12/10 Slot 測試，未套 3 秒首字門檻；其他機型未實測。</small></p>';
+      '<p class="cz-fine">Other machines (H100, H200, B300): untested at the 3 s bar.<small class="zhs">其他機型（H100、H200、B300）：3 秒門檻待測。</small></p>';
   }
   /* David 2026-12-08 「點擊後下面應該是不同的計算同一個邏輯」: the Summary shows only the selected phase (same layout, other numbers) */
   function visSumHw(rs, phase) {
@@ -1341,7 +1340,7 @@
         '<li><a href="https://lenovopress.lenovo.com/lp2130-lenovo-llm-sizing-guide" target="_blank" rel="noopener">Lenovo LLM sizing guide</a><small class="zhs">以尖峰規劃</small></li></ul>');
     var p3 = part(3, "Hardware to buy", "需購買的硬體",
       "", "",
-      vis3s() + visSumHw(rs, phase));
+      vis3s() + '<details class="cz-v3old"><summary>Notes<small class="zhs">備註</small></summary><p class="cz-fine">Earlier estimate, without the 3 s first-word bar; no longer used. PRO6000 from the 12/10 Slot test; other machines from memory only.<small class="zhs">先前估算，未套 3 秒首字門檻，已不採用。PRO6000 依 12/10 Slot 測試推算；其他機型僅依記憶體換算。</small></p>' + visSumHw(rs, phase) + "</details>");
     return '<section class="cz-vsumm"><header class="cz-vsh">' + vh("Σ", "Summary", "摘要") + '<p class="cz-vnote">All figures are estimates until tested<small class="zhs">實測前皆為預估</small></p></header>' +
       '<div class="cz-vparts">' + p1 + p2 + p3 + "</div></section>";
   }
@@ -1523,7 +1522,7 @@
     write(vmKey(n), vmIds(n).filter(function (x) { return s.indexOf(x) >= 0; }).join(",")); render();
   });
   /* Summary cards jump to their section (David 2026-12-07); no hash change, so the phase router is not touched */
-  function goPart(e) { var c = e.target.closest(".cz-vpart[data-go]"); if (!c || e.target.closest(".cz-dot")) return false; var t = document.getElementById(c.dataset.go); if (t) t.scrollIntoView({ block: "start" }); return true; }
+  function goPart(e) { var c = e.target.closest(".cz-vpart[data-go]"); if (!c || e.target.closest(".cz-dot") || e.target.closest(".cz-v3old")) return false; var t = document.getElementById(c.dataset.go); if (t) t.scrollIntoView({ block: "start" }); return true; }
   $("#czPlanT").addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".cz-vpart[data-go]")) { e.preventDefault(); goPart(e); } });
   $("#czPlanT").addEventListener("click", function (e) { var cn = e.target.closest(".cz-cn"); if (cn) { e.preventDefault(); var li = document.getElementById(cn.getAttribute("href").slice(1)); if (li) { var fold = li.closest("details"); if (fold && !fold.open) fold.open = true; li.scrollIntoView({ block: "center" }); li.classList.remove("hit"); void li.offsetWidth; li.classList.add("hit"); } return; } if (goPart(e)) return; if (e.target.closest("#czVmixReset")) { try { localStorage.removeItem(VMIX); } catch (x) {} drawPlanTables(); } });
   window.addEventListener("aiso-workforce", function () { if (!$("#plan").hidden) drawPlanTables(); });

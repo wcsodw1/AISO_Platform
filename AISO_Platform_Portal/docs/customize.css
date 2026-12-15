@@ -567,7 +567,7 @@
 .cz .cz-vupmini td small.zhs,.cz .cz-vupmini th small.zhs{display:block;white-space:normal}
 .cz .cz-vupmini{min-width:600px}
 .cz .cz-vupnote{margin:0;font-size:16px;color:var(--mut)}
-.cz .cz-v3w{overflow-x:auto;max-width:100%}.cz .cz-v3{width:100%;min-width:560px;margin:6px 0}.cz .cz-v3 th,.cz .cz-v3 td{font-size:16px;text-align:left;white-space:normal}.cz .cz-v3 small.zhs{white-space:normal}.cz .cz-v3 sup{color:var(--gold,#d6b26b)}
+.cz .cz-v3old{margin-top:4px}.cz .cz-v3old>summary{cursor:pointer;font-size:16px;color:var(--mut)}.cz .cz-v3w{overflow-x:auto;max-width:100%}.cz .cz-v3{width:100%;min-width:560px;margin:6px 0}.cz .cz-v3 th,.cz .cz-v3 td{font-size:16px;text-align:left;white-space:normal}.cz .cz-v3 small.zhs{white-space:normal}.cz .cz-v3 sup{color:var(--gold,#d6b26b)}
 .cz .cz-vupnote small.zhs{display:block;white-space:normal}
 .cz .cz-vhwt{min-width:520px}
 .cz .cz-vhwt td{white-space:normal;font-weight:600}
