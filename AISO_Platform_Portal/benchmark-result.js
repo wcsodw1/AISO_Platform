@@ -101,6 +101,7 @@
     document.getElementById("brBas").hidden = mode !== "s";
     document.getElementById("brEng").hidden = mode !== "n";
     document.getElementById("brNp").hidden = mode !== "n";
+    document.getElementById("brArrive").hidden = mode !== "n";
     document.getElementById("brGw").hidden = mode !== "w";
   }
   document.getElementById("brRoot").addEventListener("click", e => { const ch = e.target.closest(".br-ch"); if (ch) { const k = ch.dataset.cat; if (OPENC.has(k)) OPENC.delete(k); else OPENC.add(k); render(); return; } const gb = e.target.closest(".br-grp"); if (gb) { mode = gb.dataset.grp === "s" ? "m" : "l"; history.replaceState(null, "", mode === "m" ? "#" + cur : mode === "l" ? "#optimize" : mode === "t" ? "#tier" : mode === "k" ? "#models" : mode === "g" ? "#gufo" : mode === "e" ? "#eagle4" : mode === "d" ? "#dynamo" : "#aidaptiv"); render(); return; } const t = e.target.closest(".br-mode"); if (t) { mode = t.dataset.mode; lastOpt = mode; history.replaceState(null, "", mode === "a" ? "#aidaptiv" : mode === "t" ? "#tier" : mode === "k" ? "#models" : mode === "g" ? "#gufo" : mode === "e" ? "#eagle4" : mode === "d" ? "#dynamo" : "#" + cur); render(); return; } const b = e.target.closest(".br-m"); if (b) { cur = b.dataset.id; history.replaceState(null, "", "#" + cur); render(); } });
