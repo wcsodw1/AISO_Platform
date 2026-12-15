@@ -70,14 +70,14 @@
      "name_en": "Qwen3.8 27B (llama.cpp Q4_K_M, unified v2)",
      "name_zh": "Qwen3.8 27B（llama.cpp Q4_K_M，統一測法 v2）",
      "status": "stop",
-     "note_en": "Started 16:59 · stopped 18:42 for the two-card tests; reference only",
-     "note_zh": "16:59 開始・18:42 停止，改跑兩卡測試；僅參考",
+     "note_en": "Started 16:59 · stopped 17:26 when the queue changed (8 rows done); round 1 used the old KV setting: reference only",
+     "note_zh": "16:59 開始・17:26 依佇列變更停止（已做完 8 列）；第 1 輪受舊 KV 設定影響，僅參考",
      "start": "16:59",
      "plan": [
       "16:59",
-      "18:42"
+      "17:26"
      ],
-     "end": "18:42"
+     "end": "17:26"
     },
     {
      "key": "tc_s0",
@@ -214,14 +214,14 @@
      "name_en": "Gemma 4 26B optimized (QAT + MTP + batch 4096) · unified v2",
      "name_zh": "Gemma 4 26B 優化版（QAT＋MTP＋batch 4096）・統一測法 v2",
      "status": "stop",
-     "note_en": "Started 16:59 · stopped 18:42 for the two-card tests; reference only",
-     "note_zh": "16:59 開始・18:42 停止，改跑兩卡測試；僅參考",
+     "note_en": "Started 16:59 · stopped 17:26 when the queue changed (8 rows done); round 1 used the old KV setting: reference only",
+     "note_zh": "16:59 開始・17:26 依佇列變更停止（已做完 8 列）；第 1 輪受舊 KV 設定影響，僅參考",
      "start": "16:59",
      "plan": [
       "16:59",
-      "18:42"
+      "17:26"
      ],
-     "end": "18:42"
+     "end": "17:26"
     },
     {
      "key": "tc_s0",
