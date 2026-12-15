@@ -1993,8 +1993,8 @@
     "12/15 兩卡、每卡 6 人、不含 64K：首字 Gemma 5.0 秒、Qwen3.6 3.2 秒，皆超過 3 秒；速度 28～44 tok/s 達標。"
    ],
    "common": [
-    "Without 64K, first-word p95 fell from 35.7 to 5.0 s: long documents are likely the main cause (inferred).",
-    "拿掉 64K 後首字 p95 由 35.7 降到 5.0 秒：長文件很可能是主因（推測）。"
+    "Without 64K, first-token p95: Gemma 35.7→5.0 s, Qwen3.6 18.7→3.2 s; long documents are likely the main cause (inferred; the two runs had different request mixes).",
+    "拿掉 64K 後首字 p95：Gemma 35.7→5.0 秒、Qwen3.6 18.7→3.2 秒；長文件很可能是主因（推測，兩組請求組成不同）。"
    ],
    "link": false
   }
