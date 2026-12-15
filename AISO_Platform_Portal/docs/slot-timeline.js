@@ -45,7 +45,7 @@
     const rs = d.R.map((r, i) => [r[0], r[1], r[2], r[3], r[4], r[5], i, r[6] || 0, r[7] == null ? null : r[7]]).filter(r => r[0] === c && r[3] >= t0 && r[2] <= t1), ks = d.K.filter(k => k[0] >= t0 && k[0] <= t1), ka = (d.KA || []).filter(k => k[0] >= t0 && k[0] <= t1);
     /* vLLM has no fixed slots: field 1 is "n-th request in progress on this card" and can pass 7, so the rows follow the data */
     const N = Math.max(8, ...d.R.filter(r => r[0] === c).map(r => r[1] + 1));
-    const H = N * ROW + 26 + POOL + 30;
+    const QH = 44, H = N * ROW + QH + 26 + POOL + 30;
     let g = "";
     for (let s = 0; s < N; s++) g += `<text x="${L - 8}" y="${s * ROW + ROW / 2 + 5}" text-anchor="end" class="st-lab">${s + 1}</text><line x1="${L}" x2="${W - 10}" y1="${(s + 1) * ROW}" y2="${(s + 1) * ROW}" class="st-grid"/>`;
     /* David 「offload 或 switch request」: R field 8 = second the request moved to this card (null = stayed); a white arrow on the bar */
@@ -58,12 +58,19 @@
       return `<g><title>${LEN[r[4]][0]} · ${r[2]}–${r[3]} s · 首字 first word ${r[5] == null ? "none 無（失敗）" : r[5] + " s"}${r[7] ? ` · 排隊 queued ${r[7]} s` : ""}${curve ? ` · KV 最高 peak ${top.toLocaleString("en-US")} tokens（推算 estimated）` : ""}</title><rect x="${x(r[2]).toFixed(1)}" y="${r[1] * ROW + 3}" width="${w.toFixed(1)}" height="${ROW - 6}" fill="${LEN[r[4]][1]}"/>${line}${sw(r)}</g>`.replace("<g>", `<g data-s="${r[2]}" data-e="${r[3]}">`);
     }).join("");
     const step = T > 600 ? 120 : T > 200 ? 60 : 20;
-    for (let t = t0; t <= t1; t += step) g += `<text x="${x(t)}" y="${N * ROW + 20}" text-anchor="${t + step > t1 ? "end" : t > t0 ? "middle" : "start"}" class="st-lab">${t}s</text>`;
-    const y0 = N * ROW + 30, py = p => y0 + POOL - Math.min(110, p) / 110 * POOL;
+    for (let t = t0; t <= t1; t += step) g += `<text x="${x(t)}" y="${N * ROW + QH + 20}" text-anchor="${t + step > t1 ? "end" : t > t0 ? "middle" : "start"}" class="st-lab">${t}s</text>`;
+    const y0 = N * ROW + QH + 30, py = p => y0 + POOL - Math.min(110, p) / 110 * POOL;
     g += `<text x="${L - 8}" y="${py(100) + 5}" text-anchor="end" class="st-lab">100%</text><line x1="${L}" x2="${W - 10}" y1="${py(100)}" y2="${py(100)}" class="st-full"/><line x1="${L}" x2="${W - 10}" y1="${py(0)}" y2="${py(0)}" class="st-grid"/><text x="${L - 8}" y="${py(0) + 5}" text-anchor="end" class="st-lab">0%</text>`;
     if (ks.length) g += `<polyline fill="none" stroke="#e8d98a" stroke-width="2" points="${ks.map(k => x(k[0]).toFixed(1) + "," + py(k[1 + c]).toFixed(1)).join(" ")}"/>`;
     if (ka.length) g += `<polyline fill="none" stroke="#5fd4c4" stroke-width="2" points="${ka.map(k => x(k[0]).toFixed(1) + "," + py(k[1 + c]).toFixed(1)).join(" ")}"/>`;
     const peak = ks.length ? Math.max(...ks.map(k => k[1 + c])) : 0, peakA = ka.length ? Math.max(...ka.map(k => k[1 + c])) : null;
+    /* R&D 12/16: time spent waiting for a slot (arrival → slot) is not on the bars; a pale strip under the slots shows how many
+       requests are waiting at this card each second (from R: arrival = slot start − queue seconds) */
+    { const all = d.R.filter(r => r[0] === c && r[6] > 0).map(r => [r[2] - r[6], r[2]]), y = N * ROW + 4, h = QH - 8, pts = [];
+      let qm = 0; for (let t = t0; t <= t1; t += Math.max(1, T / 300)) { const n = all.filter(q => q[0] <= t && t < q[1]).length; qm = Math.max(qm, n); pts.push([t, n]); }
+      g += `<text x="${L - 8}" y="${y + h / 2 + 5}" text-anchor="end" class="st-lab">排隊</text>`;
+      if (qm) g += `<polygon fill="rgba(160,170,190,.35)" points="${x(t0)},${y + h} ${pts.map(p => x(p[0]).toFixed(1) + "," + (y + h - p[1] / qm * h).toFixed(1)).join(" ")} ${x(t1)},${y + h}"/><text x="${W - 14}" y="${y + 12}" text-anchor="end" class="st-lab">最多 ${qm} 筆等 slot · up to ${qm} waiting</text>`;
+      else g += `<text x="${L + 6}" y="${y + h / 2 + 5}" class="st-lab">無人等 slot · none waiting</text>`; }
     g += marks(d, x, t0, t1, N * ROW);
     g += `<line class="st-now" x1="${L}" x2="${L}" y1="0" y2="${H}" data-l="${L}" data-rw="${RW}" data-t0="${t0}" data-t1="${t1}"/>`;
     const G = gpuOf(d, c), cd = (d.cards || [])[c], mdl = cd && cd.model ? ` · ${cd.model}${cd.trial ? " (trial 試用)" : ""}` : "";
