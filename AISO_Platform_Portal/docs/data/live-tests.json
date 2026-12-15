@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "updated": "23:24",
+ "updated": "23:29",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -176,10 +176,15 @@
      "name_zh": "兩卡一起跑一天劇本・T3d 入口排隊（重跑）",
      "blk_en": "T3d re-run",
      "blk_zh": "T3d 重跑",
-     "status": "wait",
-     "note_en": "After the reboot; start time given when the machine is back",
-     "note_zh": "重開機後重跑；起跑時間待機器回來後通知",
-     "result": "two-card-sim.html"
+     "status": "run",
+     "note_en": "llama.cpp b12887, Gemma 4 ×2, 2 runs · machine back 23:27; started 23:29 (card-stop check already passed, not repeated) · GPU 2 + 3 together",
+     "note_zh": "llama.cpp b12887、Gemma 4 ×2、2 輪・23:27 開機完成，23:29 起跑（停卡驗證已通過，不再重做）・GPU 2＋3 一起",
+     "result": "two-card-sim.html",
+     "start": "23:29",
+     "plan": [
+      "23:29",
+      "00:12"
+     ]
     },
     {
      "key": "tc_t3d_r2",
@@ -189,9 +194,13 @@
      "blk_en": "T3d + switch",
      "blk_zh": "T3d＋轉卡",
      "status": "wait",
-     "note_en": "llama.cpp (baseline), 2 runs · after the T3d re-run; start time given when the machine is back",
-     "note_zh": "llama.cpp（基準）、2 輪・接在 T3d 重跑之後；起跑時間待機器回來後通知",
-     "result": "two-card-sim.html"
+     "note_en": "llama.cpp (baseline), 2 runs · after the T3d re-run · GPU 2 + 3 together",
+     "note_zh": "llama.cpp（基準）、2 輪・接在 T3d 重跑之後・GPU 2＋3 一起",
+     "result": "two-card-sim.html",
+     "plan": [
+      "00:12",
+      "01:10"
+     ]
     }
    ]
   },
@@ -353,10 +362,15 @@
      "name_zh": "兩卡一起跑一天劇本・T3d 入口排隊（重跑）",
      "blk_en": "T3d re-run",
      "blk_zh": "T3d 重跑",
-     "status": "wait",
-     "note_en": "After the reboot; start time given when the machine is back",
-     "note_zh": "重開機後重跑；起跑時間待機器回來後通知",
-     "result": "two-card-sim.html"
+     "status": "run",
+     "note_en": "llama.cpp b12887, Gemma 4 ×2, 2 runs · machine back 23:27; started 23:29 (card-stop check already passed, not repeated) · GPU 2 + 3 together",
+     "note_zh": "llama.cpp b12887、Gemma 4 ×2、2 輪・23:27 開機完成，23:29 起跑（停卡驗證已通過，不再重做）・GPU 2＋3 一起",
+     "result": "two-card-sim.html",
+     "start": "23:29",
+     "plan": [
+      "23:29",
+      "00:12"
+     ]
     },
     {
      "key": "tc_t3d_r2",
@@ -366,9 +380,13 @@
      "blk_en": "T3d + switch",
      "blk_zh": "T3d＋轉卡",
      "status": "wait",
-     "note_en": "llama.cpp (baseline), 2 runs · after the T3d re-run; start time given when the machine is back",
-     "note_zh": "llama.cpp（基準）、2 輪・接在 T3d 重跑之後；起跑時間待機器回來後通知",
-     "result": "two-card-sim.html"
+     "note_en": "llama.cpp (baseline), 2 runs · after the T3d re-run · GPU 2 + 3 together",
+     "note_zh": "llama.cpp（基準）、2 輪・接在 T3d 重跑之後・GPU 2＋3 一起",
+     "result": "two-card-sim.html",
+     "plan": [
+      "00:12",
+      "01:10"
+     ]
     }
    ]
   },
