@@ -86,7 +86,7 @@
     const t0 = timed.length ? Math.floor(Math.min(...starts) / 60) * 60 : Math.floor(nowMin / 60) * 60, t1 = timed.length ? Math.ceil(Math.max(...ends) / 60) * 60 : t0 + 360;
     const mt = D.method ? `<details class="lt-method"><summary>${bi(esc(D.method.title[0]), esc(D.method.title[1]))}</summary><table>${D.method.rows.map(r => `<tr><th>${bi(esc(r[0][0]), esc(r[0][1]))}</th><td>${bi(esc(r[1][0]), esc(r[1][1]))}</td></tr>`).join("")}</table></details>` : "";
     $("ltLanes").innerHTML = mt + D.gpus.map(g => lane(g, t0, t1, D.updated)).join("");
-    $("ltRun").innerHTML = ((D.later || []).length ? `<section class="lt-lane"><h2>${bi("Queued after these", "後續排隊")}</h2><div class="lt-list">${D.later.map(it => `<div class="lt-li wait">${bi(esc(it.name_en), esc(it.name_zh))} <em>${bi("Queued", "待執行")}</em></div>`).join("")}</div></section>` : "") + finished(D) + week(D);
+    $("ltRun").innerHTML = ((D.later || []).length ? `<section class="lt-lane"><h2>${bi("Queued after these", "後續排隊")}</h2><div class="lt-list">${D.later.map(it => `<div class="lt-li wait">${bi(esc(it.name_en), esc(it.name_zh))} <em>${bi("Queued", "待執行")}</em>${it.note_en || it.note_zh ? `<p class="lt-note">${bi(esc(it.note_en || it.note_zh), esc(it.note_zh || it.note_en))}</p>` : ""}</div>`).join("")}</div></section>` : "") + finished(D) + week(D);
     const hit = location.hash && document.getElementById(location.hash.slice(1));
     if (hit && !scrolled) { scrolled = true; setTimeout(() => hit.scrollIntoView(), 300); }
   }
