@@ -191,8 +191,8 @@ window.SlotArch = function (A, host, done) {
     /* the counts still hold with one card per server set aside for large input: 2 servers give 14 cards for 10, 3 give 21 for 20 */
     var fact = function (t, d) { return '<div class="sa-term"><b><span>' + tx(t) + "</span></b><span>" + tx(d) + "</span></div>"; };
     var suggest = '<div class="sa-tip"><p class="sa-tipt">' + bi("Conclusion: Phase 1, " + M.people + " people", "結論：Phase 1（" + M.people + " 人）") + "</p>" +
-      '<p class="sa-tipn"><span>' + bi(sN + " to " + sP + " PRO 6000 servers (8 cards each), speed only (20 tok/s), reference", sN + "～" + sP + " 台 PRO 6000 伺服器（每台 8 卡），只看速度（20 tok/s），列為參考") + "</span></p>" +
-      '<p class="sa-tips"><span>' + bi("Normal " + sN + " servers (" + gN + " cards), peak " + sP + " (" + gP + " cards)", "一般 " + sN + " 台（" + gN + " 卡）、巔峰 " + sP + " 台（" + gP + " 卡）") + "</span></p>" +
+      /* R&D 2026-12-15: conclusion replaced; the earlier 2–3 servers is speed only */
+      '<p class="sa-tipn"><span>' + bi("Two-card tests (S0–S5) not run yet. Preliminary: one server for both normal and peak (2 / 3 cards; Gemma 4 only, vLLM, users arriving over time). The earlier '2–3 servers' was a speed-only (20 tok/s) figure, kept for reference.", "兩卡模擬測試（S0～S5）待跑；目前初步：一般與大流量都是 1 台（2 張／3 張卡；只測 Gemma 4、vLLM、使用者陸續到達）。舊『2～3 台』是只看速度（20 tok/s）的結論，列為參考。") + "</span></p>" +
       fact(["Allocation", "分配邏輯"], ["Large input takes a dedicated card; other cards hold 8 slots each, at most 1 long request.", "超長輸入專卡處理；其餘每卡 8 Slot，長請求至多 1 筆。"]) +
       fact(["Model", "建議模型"], ["Gemma 4 26B (Qwen3.6 measured faster; see the full figures)", "Gemma 4 26B（本次實測 Qwen3.6 較快，見完整數據）"]) +
       fact(["Heavy traffic", "大流量對策"], ["Start Server 3 and keep 20+ tok/s.", "啟用第 3 台（Server 3），維持 TPS 20 以上。"]) +
