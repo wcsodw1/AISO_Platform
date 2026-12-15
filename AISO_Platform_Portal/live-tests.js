@@ -64,7 +64,7 @@
     last = D;
     const items = D.gpus.flatMap(g => g.items.filter(i => i.key !== "dynamo" || g.gpu === D.gpus[0].gpu));
     const run = D.gpus.filter(g => g.items.some(i => i.status === "run")).length, done = items.filter(i => i.status === "done").length;
-    const nowStr = new Date().toTimeString().slice(0, 5), today = new Date().toISOString().slice(0, 10);
+    const nowStr = new Date().toTimeString().slice(0, 5), today = new Date().toLocaleDateString("sv-SE");
     const stale = D.date !== today || min(nowStr) - min(D.updated) > 30;
     $("ltHead").innerHTML = `<b>${bi(`${run} ${run === 1 ? "card" : "cards"} running`, `${run} 張 GPU 執行中`)}</b><span>${bi(`${items.length} items today · ${done} done`, `本日 ${items.length} 項・已完成 ${done}`)}</span><span class="${stale ? "lt-stale" : ""}">${bi(`${esc(D.machine)} · data updated ${esc(D.date)} ${esc(D.updated)}${stale ? " · not live" : ""}`, `${esc(D.machine)}・資料更新 ${esc(D.date)} ${esc(D.updated)}${stale ? "・非即時" : ""}`)}</span>`;
     const shown = D.gpus.map(g => ({ items: g.items.filter(i => i.status !== "done") })).some(g => g.items.length) ? D.gpus.map(g => ({ items: g.items.filter(i => i.status !== "done") })) : D.gpus;
