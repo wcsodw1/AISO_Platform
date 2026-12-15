@@ -50,7 +50,7 @@
     if (ka.length) g += `<polyline fill="none" stroke="#5fd4c4" stroke-width="2" points="${ka.map(k => x(k[0]).toFixed(1) + "," + py(k[1 + c]).toFixed(1)).join(" ")}"/>`;
     const peak = ks.length ? Math.max(...ks.map(k => k[1 + c])) : 0, peakA = ka.length ? Math.max(...ka.map(k => k[1 + c])) : null;
     g += `<line class="st-now" x1="${L}" x2="${L}" y1="0" y2="${H}" data-l="${L}" data-rw="${RW}" data-t0="${t0}" data-t1="${t1}"/>`;
-    return `<div class="st-card" data-c="${c}"><h3>${N > 8 ? bi(`GPU ${c + 2} · up to ${N} requests at once`, `第 ${c + 2} 張卡・同時最多 ${N} 筆`) : bi(`GPU ${c + 2} · 8 slots`, `第 ${c + 2} 張卡・8 個 slot`)} <small>${bi(`${rs.length} requests · reserved peak ${peak}%` + (peakA !== null ? ` · actually used peak ${peakA}%` : ""), `${rs.length} 筆請求・預留最高 ${peak}%` + (peakA !== null ? `・實際使用最高 ${peakA}%` : ""))}</small></h3>
+    return `<div class="st-card" data-c="${c}"><h3>${N > 8 || d.conc ? bi(`GPU ${c + 2} · up to ${N} requests at once`, `第 ${c + 2} 張卡・同時最多 ${N} 筆`) : bi(`GPU ${c + 2} · 8 slots`, `第 ${c + 2} 張卡・8 個 slot`)} <small>${bi(`${rs.length} requests · reserved peak ${peak}%` + (peakA !== null ? ` · actually used peak ${peakA}%` : ""), `${rs.length} 筆請求・預留最高 ${peak}%` + (peakA !== null ? `・實際使用最高 ${peakA}%` : ""))}</small></h3>
       <div class="st-w"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="GPU ${c + 2} slot timeline">${g}</svg></div><div class="st-pool"></div></div>`;
   }
   /* David 2026-12-15 「動態？」「要有大input其他被擠得相對、小的範例」: play the run over time; under each card a bar shows how the
@@ -115,6 +115,7 @@
         const c = list[cur];
         fetch("data/slot-timeline/" + fileOf(c, scene), { cache: "no-store" }).then(r => r.json()).then(d => {
           /* R[2] may be the arrival time with R[6] = seconds queued: draw from when the request actually got a slot */
+          d.conc = !!c.conc;
           d.R = d.R.map(r => r[6] > 0 ? [r[0], r[1], Math.round((r[2] + r[6]) * 10) / 10, ...r.slice(3), r[2]] : r);
           const fromDay = !ownFile(c, scene) && DAYWIN[scene];
           const t0 = fromDay ? fromDay[0] : scene === "fault" ? FAULT[0] : 0, t1 = fromDay ? fromDay[1] : scene === "fault" ? FAULT[1] : Math.ceil(Math.max(...d.R.map(r => r[3]), ...d.K.map(k => k[0])) / 60) * 60;

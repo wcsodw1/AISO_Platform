@@ -107,8 +107,8 @@
       "19:06",
       "19:37"
      ],
-     "note_en": "vLLM, entrance queue + switch (R2), 1 run · finished by 19:37; result files to come",
-     "note_zh": "vLLM、入口排隊＋轉卡（R2）、1 輪・19:37 前結束；結果檔待提供",
+     "note_en": "vLLM, entrance queue + switch (R2), 1 run · done 19:37; trial with an entrance-layer fault, reference only",
+     "note_zh": "vLLM、入口排隊＋轉卡（R2）、1 輪・19:37 完成；試跑，入口層缺陷，僅供參考",
      "result": "two-card-sim.html",
      "blk_en": "S1 trial",
      "blk_zh": "S1 試跑",
@@ -257,8 +257,8 @@
       "19:06",
       "19:37"
      ],
-     "note_en": "vLLM, entrance queue + switch (R2), 1 run · finished by 19:37; result files to come",
-     "note_zh": "vLLM、入口排隊＋轉卡（R2）、1 輪・19:37 前結束；結果檔待提供",
+     "note_en": "vLLM, entrance queue + switch (R2), 1 run · done 19:37; trial with an entrance-layer fault, reference only",
+     "note_zh": "vLLM、入口排隊＋轉卡（R2）、1 輪・19:37 完成；試跑，入口層缺陷，僅供參考",
      "result": "two-card-sim.html",
      "blk_en": "S1 trial",
      "blk_zh": "S1 試跑",

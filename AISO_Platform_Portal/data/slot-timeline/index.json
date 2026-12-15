@@ -18,6 +18,15 @@
    "note_zh": "試跑，只跑 1 輪；記憶體用量為估算"
   },
   {
+   "id": "smoke-s1",
+   "day": "smoke-S1-vllm-R2-day-r1.json",
+   "conc": true,
+   "en": "Trial: vLLM, entry queue + switch (R2), 1 run",
+   "zh": "試跑：vLLM、入口排隊＋轉卡（R2）、1 輪",
+   "note_en": "Trial; entrance-layer fault, reference only (after the card stop the entrance kept sending to the stopped card)",
+   "note_zh": "試跑；入口層缺陷，僅供參考（停卡後入口仍送請求到停掉的卡）"
+  },
+  {
    "id": "t1-r0-r1",
    "day": "t1-R0-day-r1.json",
    "en": "T1: old Slot, no handoff (R0), run 1",
