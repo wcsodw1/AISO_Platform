@@ -462,8 +462,8 @@
  "not_same": [
   {
    "name": "SGLang",
-   "en": "Tested on BF16 with vLLM as the reference, not against llama.cpp Q4_K_M",
-   "zh": "以 BF16、對照 vLLM 測試，未與 llama.cpp Q4_K_M 同條件",
+   "en": "Tested on BF16 with vLLM as the reference, not against llama.cpp Q4_K_M. On Gemma 4, SGLang also uses Triton attention by default (no Flash Attention)",
+   "zh": "以 BF16、對照 vLLM 測試，未與 llama.cpp Q4_K_M 同條件。Gemma 4 於 SGLang 亦預設以 Triton 執行注意力（非 Flash Attention）",
    "report": "sglang-report.html"
   },
   {
