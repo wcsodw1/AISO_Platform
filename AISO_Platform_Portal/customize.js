@@ -565,7 +565,7 @@
   function tbl(head, rows) { return '<div class="cz-tw"><table class="cz-tb"><thead><tr>' + head.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" + rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>"; }
   /* ---------- 4. customer block (David 2026-12-07): Customize stays a general calculator; this block is ONE customer's plan.
      The customer name lives only here (CLIENT). Public pages do not name customers: David decides whether to show it or use "Real case". ---------- */
-  var CLIENT = { en: "VIS plan", zh: "VIS 規劃（客戶案）" };
+  var CLIENT = { en: "500-person enterprise case", zh: "500 人企業案例" };   /* David via TPI-Admin 2026-12-15: no customer name on the public page */
   /* each phase uses its OWN use case, taken from the questionnaire's options (data/customize-questionnaire.json); the choice is assumed, to confirm */
   /* each phase picks its OWN input token category (same list as step 1b / benchmark-hub); the picks are assumed, to confirm */
   var VPH = [
@@ -1140,8 +1140,8 @@
       var head = '<p style="border-color:' + VMC[id] + '"><span style="color:' + VMC[id] + '">' + VM_SHORT[id] + ' · Servers<small class="zhs">機台數量</small></span>';
       if (id !== "pro") return head + "<b>" + V3_UNT[0] + '<small class="zhs">' + V3_UNT[1] + "</small></b><em>" + m.en + ": " + m.spec + '<small class="zhs">' + m.zh + "：" + m.specZh + "</small></em></p>";
       return head + "<b>" + r.sv + ' <small class="cz-unit">台</small></b>' +
-        "<em>" + r.at.toLocaleString("en-US") + " at once ÷ " + V3_PER + " per GPU = " + r.cards + " GPUs ÷ " + GPU_PER + " per server, rounded up; normal use " + n.cards + " GPUs, " + n.sv + " servers" + '<small class="zhs">巔峰同時 ' + r.at.toLocaleString("en-US") + " 人 ÷ 每卡 " + V3_PER + " 人 = " + r.cards + " 張 ÷ 每台 " + GPU_PER + " 張，進位；一般使用 " + n.cards + " 張・" + n.sv + " 台</small></em>" +
-        '<em>Gemma 4 26B · vLLM BF16 · 8K · 3 s bar (R&D 12/15)<small class="zhs">Gemma 4 26B・vLLM BF16・8K・3 秒門檻（研發部 12/15 實測）</small></em>' + v3star(people) + "</p>";
+        "<em>" + r.at.toLocaleString("en-US") + " at once ÷ " + V3_PER + " per GPU (random arrival, preliminary) = " + r.cards + " GPUs ÷ " + GPU_PER + " per server, rounded up; normal use " + n.cards + " GPUs, " + n.sv + " servers" + '<small class="zhs">巔峰同時 ' + r.at.toLocaleString("en-US") + " 人 ÷ 每卡 " + V3_PER + " 人（陸續到達，初步）= " + r.cards + " 張 ÷ 每台 " + GPU_PER + " 張，進位；一般使用 " + n.cards + " 張・" + n.sv + " 台</small></em>" +
+        '<em>Gemma 4 26B · vLLM · 8K · 3 s bar (R&D 12/15)<small class="zhs">Gemma 4 26B・vLLM・8K・3 秒門檻（研發部 12/15 實測）</small></em>' + v3star(people) + "</p>";
     }).join("") + "</div>";
   }
   /* at once per server, same idea as the people rule: a span wider than 20 shows its midpoint (to 10) +-10 */
@@ -1161,9 +1161,9 @@
         (m.imgSrc ? "Image: " + (m.imgLink ? '<a href="' + m.imgLink + '">' + m.imgSrc + "</a>" : m.imgSrc) + '<small class="zhs">圖片來源：' + m.imgSrcZh + "</small>" : "") + "</i></span>";
       var body = m.id === "pro" ?
         '<p class="cz-vbig cz-vsv"><b>' + r.sv + "</b> servers" + '<small class="zhs">' + r.sv + " 台</small></p>" +
-        '<p class="cz-vnorm">' + r.cards + " GPUs · " + V3_PER + " at once per GPU" + '<small class="zhs">' + r.cards + " 張・每卡同時 " + V3_PER + " 人</small></p>" +
+        '<p class="cz-vnorm">' + r.cards + " GPUs · " + V3_PER + " per GPU, random arrival (preliminary)" + '<small class="zhs">' + r.cards + " 張・每卡 " + V3_PER + " 人（陸續到達，初步）</small></p>" +
         '<p class="cz-vnorm">Normal use ' + n.sv + " servers (" + n.cards + " GPUs)" + '<small class="zhs">一般使用 ' + n.sv + " 台（" + n.cards + " 張）</small></p>" +
-        '<p class="cz-vnorm">Gemma 4 26B · vLLM BF16 · 8K</p>' + v3star(people) :
+        '<p class="cz-vnorm">Gemma 4 26B · vLLM · 8K</p>' + v3star(people) :
         '<p class="cz-vbig cz-vsv">' + V3_UNT[0] + '<small class="zhs">' + V3_UNT[1] + "</small></p>";
       return '<article class="cz-vsol cz-vmach"><header><b style="color:' + VMC[m.id] + '">' + SHORT[m.id] + vcite([{ pro: 11, h100: 12, h200: 13, b200: 13, b300: 13 }[m.id]]) + more + "</b></header>" +
         (m.img ? '<figure class="cz-vmimg"><img src="' + m.img + '" alt="' + m.en + '" loading="lazy"' + (m.imgScale ? ' style="transform:scale(' + m.imgScale + ')"' : "") + "></figure>" : '<figure class="cz-vmimg cz-noimg">No product image<small class="zhs">無產品圖</small></figure>') +
@@ -1172,17 +1172,18 @@
     if (!cards) return "";
     return '<div class="cz-vsols cz-vsols4">' + cards + "</div>" +
       '<ul class="cz-vfine cz-vnotes">' +
-      '<li><b class="cz-tag n">Note<small class="zhs">提醒</small></b>Bar: first word p95 within 3 s, slowest user ≥20 tok/s, no failures; one RTX PRO 6000 card, 12/14–12/15. Sized for peak use ' + VIS_AT_ONCE + "% (" + r.at.toLocaleString("en-US") + " at once); everyone at once is assumed to use Gemma 4 26B at 8K; the share between the three models is not set, and Qwen3.6 / Qwen3.8 and 64K are untested.<small class=\"zhs\">門檻：首字 p95 3 秒內、最慢使用者 ≥20 tok/s、0 失敗；RTX PRO 6000 單卡，12/14～12/15。以巔峰同時 " + VIS_AT_ONCE + "%（" + r.at.toLocaleString("en-US") + " 人）規劃，假設全部使用 Gemma 4 26B、8K；三模型比例待定，Qwen3.6／Qwen3.8 與 64K 待測。</small></li>" +
+      '<li><b class="cz-tag n">Note<small class="zhs">提醒</small></b>Bar: first word p95 within 3 s, slowest user ≥20 tok/s, no failures; one RTX PRO 6000 card, 12/14–12/15. Sized for peak use ' + VIS_AT_ONCE + "% (" + r.at.toLocaleString("en-US") + " at once, assumed) by random arrival; vLLM 50 per GPU is preliminary (just passes, not tested above 50, 3-minute run). Only Gemma 4 26B at 8K is tested; Qwen3.6 / Qwen3.8, 64K and Q8 are untested.<small class=\"zhs\">門檻：首字 p95 3 秒內、最慢使用者 ≥20 tok/s、0 失敗；RTX PRO 6000 單卡，12/14～12/15。以巔峰同時 " + VIS_AT_ONCE + "%（" + r.at.toLocaleString("en-US") + " 人）規劃，假設全部使用 Gemma 4 26B、8K；三模型比例待定，Qwen3.6／Qwen3.8 與 64K 待測。</small></li>" +
       '<li><b class="cz-tag n">Note<small class="zhs">提醒</small></b>Earlier server counts (Slot test of 12/10, memory) are no longer used; they remain only in the Summary notes.<small class="zhs">先前台數（12/10 Slot 測試、記憶體換算）已不採用，只留在摘要備註。</small></li></ul>';
   }
   /* R&D 2026-12-15: one set of numbers for the summary, section 2, section 3 and the routing view.
      Users at once = people x VIS_AT_ONCE % (peak; normal VIS_NORMAL %); Gemma 4 26B, vLLM BF16, 8K input: 5 per GPU at the 3 s bar, 20 with 75% shared opening text. */
   /* R&D 2026-12-15 (corrected): at once = page peak VIS_AT_ONCE % (normal VIS_NORMAL % in brackets), as David set on 12/09; not 70% */
-  var V3_PER = 5, V3_PER_PC = 20, V3_PER_SPEED = 30;
+  /* David via TPI-Admin + R&D 2026-12-15: size by random arrival (vLLM 50 per card, preliminary); all at once is the worst case */
+  var V3_PER = 50, V3_PER_ONCE = 5, V3_PER_PC = 20, V3_PER_SPEED = 30;
   function v3n(people, per, pct) { var at = Math.ceil(people * (pct || VIS_AT_ONCE) / 100), c = Math.ceil(at / per); return { at: at, cards: c, sv: Math.ceil(c / GPU_PER) }; }
   function v3nn(people, per) { return v3n(people, per, VIS_NORMAL); }
   var V3_UNT = ['3 s bar: untested', '3 秒門檻待測'];
-  function v3star(people) { var p = v3n(people, V3_PER_PC); var q = v3nn(people, V3_PER_PC); return '<p class="cz-fine">* With 75% shared opening text: ' + V3_PER_PC + " per GPU → " + p.cards + " GPUs, " + p.sv + " servers (normal " + q.cards + " GPUs, " + q.sv + ")" + '<small class="zhs">* 須有 75% 共用前文：每卡 ' + V3_PER_PC + " 人 → " + p.cards + " 張・" + p.sv + " 台（一般 " + q.cards + " 張・" + q.sv + " 台）</small></p>"; }
+  function v3star(people) { var w = v3n(people, V3_PER_ONCE), wn = v3nn(people, V3_PER_ONCE), p = v3n(people, V3_PER_PC), q = v3nn(people, V3_PER_PC); return '<p class="cz-fine">Worst case, all at once: ' + V3_PER_ONCE + " per GPU → " + w.cards + " GPUs, " + w.sv + " servers (normal " + wn.cards + ", " + wn.sv + "); with prefix cache (75% shared opening text): " + V3_PER_PC + " per GPU → " + p.cards + " GPUs, " + p.sv + " servers (normal " + q.cards + ", " + q.sv + ")" + '<small class="zhs">最壞情況（同時送出）：每卡 ' + V3_PER_ONCE + " 人 → " + w.cards + " 張・" + w.sv + " 台（一般 " + wn.cards + " 張・" + wn.sv + " 台）；有前綴快取（須 75% 共用前文）：每卡 " + V3_PER_PC + " 人 → " + p.cards + " 張・" + p.sv + " 台（一般 " + q.cards + " 張・" + q.sv + " 台）</small></p>"; }
   /* R&D 2026-12-15 (tpi-daily/shared/vis-capacity-3s-20261215.md): users per card at the 3 s bar, measured; no data = 待測, never estimated.
      Card counts assume every user at once is served by Gemma 4 26B at 8K input. */
   var V3 = {
@@ -1198,9 +1199,13 @@
     cards: function () {
       var ph = VPH.map(function (x) { return x.people; }), f = function (n) { return n.toLocaleString("en-US"); };
       var cs = function (per) { return ph.map(function (pp) { var r = v3n(pp, per), n = v3nn(pp, per); return [f(r.cards) + " cards · " + r.sv + " servers (normal " + f(n.cards) + " · " + n.sv + ")", f(r.cards) + " 張・" + r.sv + " 台（一般 " + f(n.cards) + " 張・" + n.sv + " 台）"]; }); };
-      var a = cs(V3_PER), b = cs(V3_PER_PC);
-      return [["vLLM BF16", "", String(V3_PER), a[0], a[1]], ["vLLM BF16 + prefix cache", "vLLM BF16＋前綴快取", String(V3_PER_PC), b[0], b[1], 1],
-        ["llama.cpp Q4_K_M", "", "<5", ["over " + f(v3n(ph[0], V3_PER).cards) + " cards, cannot size", ">" + f(v3n(ph[0], V3_PER).cards) + " 張，無法算準"], ["cannot size", "無法算準"]]];
+      var NT = ["Not tested", "待測"];
+      return [["Random arrival (main)", "陸續到達（主）", "vLLM", V3_PER + '<sup>†</sup>', cs(V3_PER)],
+        ["Random arrival", "陸續到達", "Basalt", "30", cs(30)],
+        ["Random arrival", "陸續到達", "SGLang", "20", cs(20)],
+        ["Random arrival + prefix cache", "陸續到達＋前綴快取", "vLLM", 'Not tested<small class="zhs">待測</small>', [NT, NT]],
+        ["All at once (worst case)", "同時送出（最壞）", "vLLM", String(V3_PER_ONCE), cs(V3_PER_ONCE)],
+        ["All at once + prefix cache", "同時送出＋前綴快取", "vLLM", String(V3_PER_PC) + " <sup>*</sup>", cs(V3_PER_PC)]];
     }
   };
   function vis3s() {
@@ -1209,13 +1214,16 @@
     var star = ' <sup>*</sup>';
     var t1 = '<div class="cz-v3w"><table class="cz-vmini cz-v3"><thead><tr><th>Model · engine<small class="zhs">模型・引擎</small></th><th>4K</th><th>8K</th><th>16K</th><th>64K</th></tr></thead><tbody>' +
       V3.rows.map(function (r) { return "<tr><th>" + b(r[0] + " · " + r[1], r[2] ? r[0] + "・" + r[2] : "") + (r[4] ? star : "") + "</th>" + r[3].map(function (v) { return "<td>" + cell(v) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
-    var t2 = '<div class="cz-v3w"><table class="cz-vmini cz-v3"><thead><tr><th>Setting<small class="zhs">設定</small></th><th>Per card<small class="zhs">每卡</small></th>' + VPH.map(function (x, i) { var at = v3n(x.people, 1).at.toLocaleString("en-US"), nt = v3nn(x.people, 1).at.toLocaleString("en-US"); return "<th>Phase " + (i + 1) + " · peak " + at + " at once (normal " + nt + ')<small class="zhs">第' + "一二"[i] + "階段・巔峰同時 " + at + "（一般 " + nt + "）</small></th>"; }).join("") + '</tr></thead><tbody>' +
-      V3.cards().map(function (r) { return "<tr><th>" + b(r[0], r[1]) + (r[5] ? star : "") + "</th><td>" + r[2] + "</td><td>" + b(r[3][0], r[3][1]) + "</td><td>" + b(r[4][0], r[4][1]) + "</td></tr>"; }).join("") + "</tbody></table></div>";
-    return '<p class="cz-vsay">Users per card at the 3 s bar (measured)<small class="zhs">3 秒門檻下每卡人數（實測）</small></p>' + t1 +
+    var t2 = '<div class="cz-v3w"><table class="cz-vmini cz-v3"><thead><tr><th>Basis<small class="zhs">依據</small></th><th>Engine<small class="zhs">引擎</small></th><th>Per card<small class="zhs">每卡</small></th>' + VPH.map(function (x, i) { var at = v3n(x.people, 1).at.toLocaleString("en-US"), nt = v3nn(x.people, 1).at.toLocaleString("en-US"); return "<th>Phase " + (i + 1) + " · peak " + at + " at once (normal " + nt + ')<small class="zhs">第' + "一二"[i] + "階段・巔峰同時 " + at + "（一般 " + nt + "）</small></th>"; }).join("") + '</tr></thead><tbody>' +
+      V3.cards().map(function (r, i) { return "<tr" + (i ? "" : ' class="cz-v3main"') + "><th>" + b(r[0], r[1]) + "</th><td>" + r[2] + "</td><td>" + r[3] + "</td><td>" + b(r[4][0][0], r[4][0][1]) + "</td><td>" + b(r[4][1][0], r[4][1][1]) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+    return '<p class="cz-vsay">Cards needed at the 3 s bar<small class="zhs">3 秒門檻換算卡數</small></p>' + t2 +
+      '<ul class="cz-fine cz-v3n"><li>Random arrival: each user reads the answer and asks again about 30 s later. All at once: everyone presses send in the same second.<small class="zhs">陸續到達＝使用者看完回答、想 30 秒再問；同時送出＝大家同一秒按送出。</small></li>' +
+      '<li>† vLLM 50 per card is preliminary: just passes, not tested above 50, 3-minute run.<small class="zhs">† vLLM 每卡 50 人為初步數字：剛過線、未往上測、只測 3 分鐘。</small></li>' +
+      '<li>* Needs 75% shared opening text in each request.<small class="zhs">* 須有 75% 共用前文。</small></li>' +
+      '<li>Only Gemma 4 26B is tested; Qwen3.6 and Qwen3.8 are untested. 64K input (4.83% of requests) and Q8 are untested.<small class="zhs">只測 Gemma 4 26B；Qwen3.6、Qwen3.8 待測。64K 輸入（占 4.83%）與 Q8 待測。</small></li>' +
+      '<li>Assumed: normal use ' + VIS_NORMAL + '% and peak ' + VIS_AT_ONCE + '% of people at once; phase 1 500 people, phase 2 4,000. Bar: first word p95 within 3 s, slowest user ≥20 tok/s, no failures; one RTX PRO 6000 card, 8K input, 2 runs per cell. 8-card servers. Price: to be set.<small class="zhs">假設：一般 ' + VIS_NORMAL + '%、巔峰 ' + VIS_AT_ONCE + '% 同時使用；第一期 500 人、第二期 4,000 人。門檻：首字 p95 3 秒內、最慢使用者 ≥20 tok/s、0 失敗；RTX PRO 6000 單卡、8K 輸入、每格 2 輪。每台 8 卡。價格：待定。</small></li></ul>' +
+      '<p class="cz-vsay">All at once (worst case): users per card at the 3 s bar<small class="zhs">同時送出（最壞情況）：3 秒門檻下每卡人數</small></p>' + t1 +
       '<p class="cz-fine">Bar: first word p95 within 3 s, slowest user ≥20 tok/s, no failures. Brackets: speed only. One RTX PRO 6000 card, one run per cell, 12/14–12/15.<small class="zhs">門檻：首字 p95 3 秒內、最慢使用者 ≥20 tok/s、0 失敗；括號＝只看速度。RTX PRO 6000 單卡，每格 1 輪，12/14～12/15。</small></p>' +
-      '<p class="cz-vsay">Cards needed<small class="zhs">換算卡數</small></p>' + t2 +
-      '<p class="cz-fine">Assumption: sized for peak use ' + VIS_AT_ONCE + '% at once (normal use ' + VIS_NORMAL + '% in brackets), as on the rest of this page; everyone at once is served by Gemma 4 26B at 8K input; the share between the three models is not set, and 64K is untested. 8-card servers.<small class="zhs">假設：以巔峰同時 ' + VIS_AT_ONCE + '% 規劃（括號為一般使用 ' + VIS_NORMAL + '%），與本頁其他段落相同；同時使用者全部由 Gemma 4 26B 以 8K 輸入服務；三模型比例待定，64K 待測。每台 8 卡。</small></p>' +
-      '<p class="cz-fine">* Needs 75% shared opening text in each request.<small class="zhs">* 須有 75% 共用前文。</small></p>' +
       '<p class="cz-fine">Speed only (≥' + V3_PER_SPEED + ' per GPU, first-word bar not applied): ' + VPH.map(function (x, i) { var r = v3n(x.people, V3_PER_SPEED); return "Phase " + (i + 1) + " ≤" + r.cards + " GPUs · " + r.sv + " servers"; }).join("; ") + '. Not used for sizing.<small class="zhs">只看速度（每卡 ≥' + V3_PER_SPEED + ' 人、未套首字門檻）：' + VPH.map(function (x, i) { var r = v3n(x.people, V3_PER_SPEED); return "第" + "一二"[i] + "階段 ≤" + r.cards + " 張・" + r.sv + " 台"; }).join("；") + '。不作為規劃依據。</small></p>' +
       '<p class="cz-fine">Other machines (H100, H200, B200, B300): untested at the 3 s bar.<small class="zhs">其他機型（H100、H200、B200、B300）：3 秒門檻待測。</small></p>';
   }
@@ -1351,7 +1359,7 @@
       }).join("") + "</svg>";
     var rowsT = pools.map(function (x) {
       return ['<i class="cz-rsw" style="background:' + x.color + '"></i>' + x.name, 'To be set<small class="zhs">待定</small>',
-        x.g ? x.g : 'Untested<small class="zhs">待測</small>', x.g ? V3_PER + ' at once<small class="zhs">同時 ' + V3_PER + " 人</small>" : 'Untested<small class="zhs">待測</small>'];
+        x.g ? x.g : 'Untested<small class="zhs">待測</small>', x.g ? V3_PER + ' (random arrival)<small class="zhs">' + V3_PER + " 人（陸續到達）</small>" : 'Untested<small class="zhs">待測</small>'];
     });
     var after = (servers - 1) * GPU_PER, srvOk = after >= used;
     var failOne = '<p class="cz-rlead">' + idle + " idle GPUs: one failed GPU is " + (idle ? "covered after a model is loaded onto a spare card" : "not covered") + "; a whole server failing leaves " + after + " GPUs for " + used + " needed" + (srvOk ? "." : ", so add 1 spare server.") + est("From the card count, not tested", "依卡數推算，未實測") +
@@ -1359,11 +1367,11 @@
     var evOne = '<p class="cz-rlead">LiteLLM routing was tested on two PRO6000 GPUs only, not on this cluster. <a href="litellm-report.html">Source</a><small class="zhs">LiteLLM 分流只在兩張 PRO6000 實測，非本機群。</small></p>';
     var routeOpen = Boolean(document.querySelector("#czVisRoute[open]"));
     return '<div class="cz-route cz-vroute" id="plan-routing">' +
-      '<p class="cz-rlead">At peak, LiteLLM spreads ' + fmt(r.at) + " users at once over " + used + " PRO6000 GPUs in " + servers + " servers, " + V3_PER + " per GPU; a busy GPU is skipped." + est("Not tested on this cluster", "尚未在此機群實測") + '<small class="zhs">尖峰時 LiteLLM 把同時 ' + fmt(r.at) + " 人分到 " + servers + " 台 PRO6000 的 " + used + " 張卡，每卡 " + V3_PER + " 人；忙碌的卡略過。</small></p>" +
+      '<p class="cz-rlead">At peak, LiteLLM spreads ' + fmt(r.at) + " users at once over " + used + " PRO6000 GPUs in " + servers + " servers, " + V3_PER + " per GPU (random arrival, preliminary); a busy GPU is skipped." + est("Not tested on this cluster", "尚未在此機群實測") + '<small class="zhs">尖峰時 LiteLLM 把同時 ' + fmt(r.at) + " 人分到 " + servers + " 台 PRO6000 的 " + used + " 張卡，每卡 " + V3_PER + " 人（陸續到達，初步）；忙碌的卡略過。</small></p>" +
       '<details class="cz-vis-method" id="czVisRoute"' + (routeOpen ? " open" : "") + '><summary class="cz-vcalc"><i class="cz-vcarr" aria-hidden="true">▶</i><span class="cz-vct"><span class="cz-vshow">View Routing<small class="zhs">看分流細節</small></span><span class="cz-vhide">Hide<small class="zhs">收起</small></span></span></summary>' +
       svg + '<p class="cz-sub">Per GPU at peak<small class="zhs">尖峰時每卡</small></p>' +
       tbl(['Pool<small class="zhs">模型池</small>', 'Share<small class="zhs">分配比例</small>', 'GPUs<small class="zhs">張</small>', 'Per GPU<small class="zhs">每卡</small>'], rowsT) +
-      '<p class="cz-fine">Assumption: all users at once on Gemma 4 26B (8K, vLLM BF16, 3 s bar); the three-model share is to be set.<small class="zhs">假設：同時使用者全部在 Gemma 4 26B（8K、vLLM BF16、3 秒門檻）；三模型分配比例待定。</small></p>' +
+      '<p class="cz-fine">Assumption: all users at once on Gemma 4 26B (8K, vLLM, 3 s bar, random arrival); the three-model share is to be set.<small class="zhs">假設：同時使用者全部在 Gemma 4 26B（8K、vLLM、3 秒門檻、陸續到達）；三模型分配比例待定。</small></p>' +
       '<p class="cz-sub">When something fails<small class="zhs">故障時</small></p>' + failOne +
       '<p class="cz-sub">Evidence<small class="zhs">依據</small></p>' + evOne + "</details></div>";
   }
@@ -1448,10 +1456,10 @@
       s2: { other: [["LiteLLM research (routing and backup, as the page states it)", "LiteLLM 研究（分流與備援，頁面自述）", "litellm-report.html"]],
         asm: [["Concurrent requests = people × " + VIS_AT_ONCE + "% at once.", "同時請求 = 人數 × 同時 " + VIS_AT_ONCE + "%。"],
           ["Memory budget: our formula (weights + KV cache + runtime, 15% headroom once), shown in View Calculation.", "記憶體預算：本頁公式（權重＋KV＋執行開銷，15% 餘裕只算一次），見 View Calculation。"],
-          ["" + V3_PER + " users at once per GPU: Gemma 4 26B, vLLM BF16, 8K, 3 s bar (R&D 12/15).", "每卡同時 " + V3_PER + " 人：Gemma 4 26B、vLLM BF16、8K、3 秒門檻（研發部 12/15 實測）。"],
+          ["" + V3_PER + " users per GPU, random arrival (preliminary): Gemma 4 26B, vLLM, 8K, 3 s bar (R&D 12/15). Worst case all at once: " + V3_PER_ONCE + ".", "每卡 " + V3_PER + " 人（陸續到達，初步）：Gemma 4 26B、vLLM、8K、3 秒門檻（研發部 12/15 實測）。最壞情況同時送出：" + V3_PER_ONCE + " 人。"],
           ["Routing was measured on 2 PRO6000 GPUs and on AISO1 + PRO6000, not on this cluster.", "分流實測範圍：PRO6000 兩張卡與 AISO1＋PRO6000，非本機群。"]] },
       s3: { other: [["Images: the source of each picture is in the card's ● details", "圖片：來源在各卡 ● 詳細裡", ""]],
-        asm: [["Gemma 4 26B measured at the 3 s bar; Qwen3.6 / Qwen3.8 and other machines untested.", "Gemma 4 26B 已在 3 秒門檻實測；Qwen3.6／Qwen3.8 與其他機型待測。"]] } };
+        asm: [["Gemma 4 26B measured at the 3 s bar; Qwen3.6 / Qwen3.8, 64K, Q8 and other machines untested. Price to be set.", "Gemma 4 26B 已在 3 秒門檻實測；Qwen3.6／Qwen3.8、64K、Q8 與其他機型待測。價格待定。"]] } };
     el.innerHTML = ('<div class="cz-vb cz-vis-phase-content">' + visRefs(visSummary(rows, phase), "S") + visRefs(s1, "1", VX.s1) + visRefs(s2, "2", VX.s2) + visRefs(s3, "3", VX.s3) + "</div>").replace(/\b1 servers\b/g, "1 server");
   }
   function renderWorkforce(data, toNP) {

@@ -899,3 +899,5 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 
 /* row reached from the Slot report (#plan-dept-<slug>) */
 .cz tr.cz-hit td{background:rgba(201,168,76,.14);transition:background .6s}
+
+.cz-v3 tr.cz-v3main th,.cz-v3 tr.cz-v3main td{color:#e8d98a;font-weight:700}.cz-v3n{margin:6px 0 14px;padding-left:18px}.cz-v3n li{margin:3px 0}
