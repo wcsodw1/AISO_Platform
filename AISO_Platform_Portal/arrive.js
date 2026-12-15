@@ -19,6 +19,20 @@
     };
     const fm = (m, e, tag) => FMT[m][e] ? `<small style="display:block;font-size:16px;color:#cfc8b8">${tag}: ${FMT[m][e]}</small>` : "";
     const rows = Object.keys(NAME).map(e => [`<b>${NAME[e]}</b>${fm("gemma26", e, "Gemma 4")}${fm("inkling", e, "Inkling")}`, one("gemma26", e), one("inkling", e)]);
+    const E8 = D.arrivals8k;
+    const eight = () => {
+      if (!E8) return "";
+      const four = e => (S.find(s => s.model === "gemma26" && s.engine === e) || {}).people || "—";
+      const r8 = E8.summary.map(x => [`<b>${NAME[x.engine]}</b>`, `<b style="color:#6fdc9a;font-size:28px">${four(x.engine)}</b>`, `<b style="color:#6fdc9a;font-size:28px">${x.people}</b><span style="display:block;font-size:16px;color:#cfc8b8">${x.note}</span>`]);
+      const steps = [10, 20, 30, 40, 50].map(n => [n].concat(E8.summary.map(x => { const q = E8.rows.filter(r => r.engine === x.engine && r.users === n); return !q.length ? "—" : q.map(r => `<span style="display:block;white-space:nowrap">${r.ttft_p95_s.toFixed(1)} s · ${Math.floor(r.tok_s_min)} tok/s</span>`).join(""); })));
+      return `<h3 style="margin-top:26px">${bi("Longer input: 8K, Gemma 4 26B", "較長輸入：8K、Gemma 4 26B")}</h3>
+        ${table([bi("Engine", "引擎"), bi("4K input", "輸入 4K"), bi("8K input", "輸入 8K")], r8)}
+        ${note("People per card at the same bar, two rounds per step. Longer input costs people on Basalt (50+ → 30) and SGLang (40 → 20); vLLM stays at 50+.", "同一標準下一張卡的人數，每格 2 輪。輸入變長後 Basalt 由 50+ 降到 30、SGLang 由 40 降到 20；vLLM 仍為 50+。")}
+        <details><summary style="font-size:18px;cursor:pointer">Notes<small class="zhs">備註</small></summary>
+          ${note("Each step, two rounds: first word (p95) · slowest answer speed. A dash means the step was not run (the ladder stops at the first failing step).", "每格兩輪：首字 p95 · 最慢一筆速度。「—」代表未測（遇到第一個未達標的格就停）。")}
+          ${table([bi("People", "人數")].concat(E8.summary.map(x => NAME[x.engine])), steps)}
+        </details>`;
+    };
     const C = D.coshare.rows;
     const get = (m, n, both) => C.find(r => r.model === m && r.users_each === n && (r.loaded.length === 2) === both);
     const pair = (m, n) => { const a = get(m, n, false), b = get(m, n, true); return !a || !b ? "—" :
@@ -49,6 +63,7 @@
         ${note("Flash Attention (FA): all llama.cpp runs have it on. vLLM and SGLang do not use it on Gemma 4 (heterogeneous head sizes; both fall back to Triton attention). Settings of the other engines are not recorded here.", "Flash Attention（FA）：所有 llama.cpp 測試都開著。vLLM、SGLang 跑 Gemma 4 時沒有用 FA（注意力頭大小不一，兩者都改用 Triton 注意力）；其他引擎的設定這裡未記錄。")}
         ${note("FA on vs off was compared only on AISO1-Windows (Gemma 4 26B Q4_K_M, llama.cpp Vulkan): 1 person at 8K 36.5 vs 11.7 tok/s; 2 people at 8K 46.5 vs 13.7 tok/s, first word 13.2 vs 18.7 s.", "FA 開／關只在 AISO1-Windows 比過（Gemma 4 26B Q4_K_M、llama.cpp Vulkan）：8K 1 人 36.5 對 11.7 tok/s；8K 2 人 46.5 對 13.7 tok/s，首字 13.2 對 18.7 秒。")}
       </details>
+      ${eight()}
       <h3 style="margin-top:26px">${bi("Two models on one card: slower for both", "兩個模型共用一張卡：雙方都變慢")}</h3>
       ${table([bi("People per model", "每個模型人數"), "Gemma 4 26B", "Inkling 2 Mini"], [4, 8, 16].map(n => [n, pair("gemma26", n), pair("inkling", n)]))}
       ${note("Alone → sharing: first word (p95) and slowest answer speed. Memory fits (36–44 GB of 96). llama.cpp, all requests at once, one round.",
