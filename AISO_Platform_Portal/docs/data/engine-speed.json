@@ -516,13 +516,13 @@
     "sets": [
      {
       "dir": "data/prompts-1214/inkling-g2",
-      "en": "Set A: Maya (GPU 2)",
-      "zh": "A 組：Maya（GPU 2）"
+      "en": "Set A (GPU 2): Maya, vLLM, llama.cpp baseline",
+      "zh": "A 組（GPU 2）：Maya、vLLM、llama.cpp 基準"
      },
      {
       "dir": "data/prompts-1214/inkling-g3",
-      "en": "Set B: Basalt, Magnitude (GPU 3)",
-      "zh": "B 組：Basalt、Magnitude（GPU 3）"
+      "en": "Set B (GPU 3): Basalt, Magnitude, TensorFold, llama.cpp baseline",
+      "zh": "B 組（GPU 3）：Basalt、Magnitude、TensorFold、llama.cpp 基準"
      }
     ],
     "sets_en": "Two sets with the same lengths but different slices; each engine is compared with llama.cpp on the same card, run on the same set.",
