@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "updated": "23:07",
+ "updated": "23:15",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -157,8 +157,8 @@
      "name_en": "Two cards run one day's script · T3d entrance queue",
      "name_zh": "兩卡一起跑一天劇本・T3d 入口排隊",
      "status": "run",
-     "note_en": "llama.cpp b12887 Q4_K_M, KV f16 · restarted 23:07: 5-min card-stop check first, then 2 runs · GPU 2 + 3 together",
-     "note_zh": "llama.cpp b12887 Q4_K_M、KV f16・23:07 重新起跑：先 5 分鐘停卡驗證，再跑 2 輪・GPU 2＋3 一起",
+     "note_en": "llama.cpp b12887 Q4_K_M, KV f16 · restarted 23:07; card-stop check passed 23:15 (nothing sent to the stopped card; card back in 65.1 s); 2 runs under way · the machine reboots after this run · GPU 2 + 3 together",
+     "note_zh": "llama.cpp b12887 Q4_K_M、KV f16・23:07 重新起跑；23:15 停卡驗證通過（停卡時 0 筆送進停掉的卡，65.1 秒恢復）；正式 2 輪進行中・跑完後重開機・GPU 2＋3 一起",
      "result": "two-card-sim.html",
      "blk_en": "T3d entrance queue",
      "blk_zh": "T3d 入口排隊",
@@ -177,11 +177,11 @@
      "blk_zh": "T3d＋轉卡",
      "status": "wait",
      "plan": [
-      "00:20",
-      "01:15"
+      "00:40",
+      "01:35"
      ],
-     "note_en": "llama.cpp (baseline), 2 runs · GPU 2 + 3 together",
-     "note_zh": "llama.cpp（基準）、2 輪・GPU 2＋3 一起",
+     "note_en": "llama.cpp (baseline), 2 runs · starts after the reboot that follows T3d R1, about 00:40 (confirmed when it starts) · GPU 2 + 3 together",
+     "note_zh": "llama.cpp（基準）、2 輪・T3d R1 完成後重開機，R2 重開後接續，約 00:40 起（以實際起跑為準）・GPU 2＋3 一起",
      "result": "two-card-sim.html"
     }
    ]
@@ -325,8 +325,8 @@
      "name_en": "Two cards run one day's script · T3d entrance queue",
      "name_zh": "兩卡一起跑一天劇本・T3d 入口排隊",
      "status": "run",
-     "note_en": "llama.cpp b12887 Q4_K_M, KV f16 · restarted 23:07: 5-min card-stop check first, then 2 runs · GPU 2 + 3 together",
-     "note_zh": "llama.cpp b12887 Q4_K_M、KV f16・23:07 重新起跑：先 5 分鐘停卡驗證，再跑 2 輪・GPU 2＋3 一起",
+     "note_en": "llama.cpp b12887 Q4_K_M, KV f16 · restarted 23:07; card-stop check passed 23:15 (nothing sent to the stopped card; card back in 65.1 s); 2 runs under way · the machine reboots after this run · GPU 2 + 3 together",
+     "note_zh": "llama.cpp b12887 Q4_K_M、KV f16・23:07 重新起跑；23:15 停卡驗證通過（停卡時 0 筆送進停掉的卡，65.1 秒恢復）；正式 2 輪進行中・跑完後重開機・GPU 2＋3 一起",
      "result": "two-card-sim.html",
      "blk_en": "T3d entrance queue",
      "blk_zh": "T3d 入口排隊",
@@ -345,11 +345,11 @@
      "blk_zh": "T3d＋轉卡",
      "status": "wait",
      "plan": [
-      "00:20",
-      "01:15"
+      "00:40",
+      "01:35"
      ],
-     "note_en": "llama.cpp (baseline), 2 runs · GPU 2 + 3 together",
-     "note_zh": "llama.cpp（基準）、2 輪・GPU 2＋3 一起",
+     "note_en": "llama.cpp (baseline), 2 runs · starts after the reboot that follows T3d R1, about 00:40 (confirmed when it starts) · GPU 2 + 3 together",
+     "note_zh": "llama.cpp（基準）、2 輪・T3d R1 完成後重開機，R2 重開後接續，約 00:40 起（以實際起跑為準）・GPU 2＋3 一起",
      "result": "two-card-sim.html"
     }
    ]
