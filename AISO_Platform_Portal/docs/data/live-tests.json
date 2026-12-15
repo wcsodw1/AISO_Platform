@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "updated": "23:29",
+ "updated": "00:22",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -176,14 +176,14 @@
      "name_zh": "兩卡一起跑一天劇本・T3d 入口排隊（重跑）",
      "blk_en": "T3d re-run",
      "blk_zh": "T3d 重跑",
-     "status": "run",
-     "note_en": "llama.cpp b12887, Gemma 4 ×2, 2 runs · machine back 23:27; started 23:29 (card-stop check already passed, not repeated) · GPU 2 + 3 together",
-     "note_zh": "llama.cpp b12887、Gemma 4 ×2、2 輪・23:27 開機完成，23:29 起跑（停卡驗證已通過，不再重做）・GPU 2＋3 一起",
+     "status": "done",
+     "note_en": "Done 23:29–00:14; grading table in, R&D reading pending",
+     "note_zh": "23:29～00:14 完成；達標表已出，研發部解讀待補",
      "result": "two-card-sim.html",
      "start": "23:29",
      "plan": [
       "23:29",
-      "00:12"
+      "00:14"
      ]
     },
     {
@@ -193,9 +193,9 @@
      "name_zh": "兩卡一起跑一天劇本・T3d 入口排隊＋轉卡",
      "blk_en": "T3d + switch",
      "blk_zh": "T3d＋轉卡",
-     "status": "wait",
-     "note_en": "Moved back: runs after the three-card tests (V0–V3); time given when it starts",
-     "note_zh": "順延：排在三卡測試（V0～V3）之後；起跑時通知",
+     "status": "stop",
+     "note_en": "Stopped 7 s after start when the three-card tests were inserted; no result. Re-run after the three-card tests, time to be set",
+     "note_zh": "起跑 7 秒即因三卡插入停掉，無結果；三卡後重跑，時間待定",
      "result": "two-card-sim.html"
     },
     {
@@ -205,13 +205,13 @@
      "name_zh": "三卡（優先）・V0 基線",
      "blk_en": "3 cards V0",
      "blk_zh": "三卡 V0",
-     "status": "wait",
+     "status": "run",
      "plan": [
-      "00:13",
-      "01:08"
+      "00:15",
+      "01:10"
      ],
-     "note_en": "Gemma 4 26B · Qwen3.6 35B · Qwen3.8 27B · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
-     "note_zh": "Gemma 4 26B・Qwen3.6 35B・Qwen3.8 27B・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",
+     "note_en": "Started 00:14:54 · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 Qwen3.8 · run 1 of 2",
+     "note_zh": "00:14:54 起跑・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 Qwen3.8・第 1 輪（共 2 輪）",
      "result": "three-card-sim.html"
     },
     {
@@ -422,14 +422,14 @@
      "name_zh": "兩卡一起跑一天劇本・T3d 入口排隊（重跑）",
      "blk_en": "T3d re-run",
      "blk_zh": "T3d 重跑",
-     "status": "run",
-     "note_en": "llama.cpp b12887, Gemma 4 ×2, 2 runs · machine back 23:27; started 23:29 (card-stop check already passed, not repeated) · GPU 2 + 3 together",
-     "note_zh": "llama.cpp b12887、Gemma 4 ×2、2 輪・23:27 開機完成，23:29 起跑（停卡驗證已通過，不再重做）・GPU 2＋3 一起",
+     "status": "done",
+     "note_en": "Done 23:29–00:14; grading table in, R&D reading pending",
+     "note_zh": "23:29～00:14 完成；達標表已出，研發部解讀待補",
      "result": "two-card-sim.html",
      "start": "23:29",
      "plan": [
       "23:29",
-      "00:12"
+      "00:14"
      ]
     },
     {
@@ -439,9 +439,9 @@
      "name_zh": "兩卡一起跑一天劇本・T3d 入口排隊＋轉卡",
      "blk_en": "T3d + switch",
      "blk_zh": "T3d＋轉卡",
-     "status": "wait",
-     "note_en": "Moved back: runs after the three-card tests (V0–V3); time given when it starts",
-     "note_zh": "順延：排在三卡測試（V0～V3）之後；起跑時通知",
+     "status": "stop",
+     "note_en": "Stopped 7 s after start when the three-card tests were inserted; no result. Re-run after the three-card tests, time to be set",
+     "note_zh": "起跑 7 秒即因三卡插入停掉，無結果；三卡後重跑，時間待定",
      "result": "two-card-sim.html"
     },
     {
@@ -451,13 +451,13 @@
      "name_zh": "三卡（優先）・V0 基線",
      "blk_en": "3 cards V0",
      "blk_zh": "三卡 V0",
-     "status": "wait",
+     "status": "run",
      "plan": [
-      "00:13",
-      "01:08"
+      "00:15",
+      "01:10"
      ],
-     "note_en": "Gemma 4 26B · Qwen3.6 35B · Qwen3.8 27B · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
-     "note_zh": "Gemma 4 26B・Qwen3.6 35B・Qwen3.8 27B・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",
+     "note_en": "Started 00:14:54 · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 Qwen3.8 · run 1 of 2",
+     "note_zh": "00:14:54 起跑・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 Qwen3.8・第 1 輪（共 2 輪）",
      "result": "three-card-sim.html"
     },
     {
@@ -534,13 +534,13 @@
      "name_zh": "三卡（優先）・V0 基線",
      "blk_en": "3 cards V0",
      "blk_zh": "三卡 V0",
-     "status": "wait",
+     "status": "run",
      "plan": [
-      "00:13",
-      "01:08"
+      "00:15",
+      "01:10"
      ],
-     "note_en": "Gemma 4 26B · Qwen3.6 35B · Qwen3.8 27B · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
-     "note_zh": "Gemma 4 26B・Qwen3.6 35B・Qwen3.8 27B・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",
+     "note_en": "Started 00:14:54 · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 Qwen3.8 · run 1 of 2",
+     "note_zh": "00:14:54 起跑・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 Qwen3.8・第 1 輪（共 2 輪）",
      "result": "three-card-sim.html"
     },
     {
