@@ -45,11 +45,11 @@
     const I = D.inputs, m = D.models[M], mi = I && I.models[m.key];
     if (!mi) { $("esInputs").innerHTML = ""; return; }
     const cells = m.engines[0].base.map(x => x.cell);
-    const head = `<tr><th>${bi("Users · input", "人數・輸入")}</th><th>${bi("Tokens sent", "實際送出 tokens")}</th><th>${bi("Texts", "段數")}</th>${mi.sets.map(s => `<th>${bi(esc(s.en), esc(s.zh))}</th>`).join("")}</tr>`;
+    const head = `<tr><th>${bi("Users · input", "人數・輸入")}</th><th>${bi("Tokens sent", "實際送出 tokens")}</th><th>${bi("Texts", "段數")}</th><th>${bi("Full text", "全文")}</th></tr>`;
     const rows = cells.map(c => {
       const [u, n] = c.split("x"), k = +n / 1024, cnt = +u * 3;
-      const btn = s => `<button type="button" class="es-b es-open" data-f="${esc(s.dir)}/${k}k-${u}.txt" data-t="${esc(CELL(c)[0])} · ${esc(s.en)}" data-z="${esc(CELL(c)[1])}・${esc(s.zh)}">${bi("View full text", "看全文")}</button>`;
-      return `<tr${c === C ? ' class="on"' : ""}><td>${bi(...CELL(c))}</td><td>${esc(mi.tokens[n] || "")}</td><td>${bi(cnt + " different", cnt + " 段不同")}</td>${mi.sets.map(s => `<td>${btn(s)}</td>`).join("")}</tr>`;
+      const btn = `<button type="button" class="es-b es-open" data-f="${mi.sets.map(s => esc(s.dir) + "/" + k + "k-" + u + ".txt").join(",")}" data-t="${esc(CELL(c)[0])}" data-z="${esc(CELL(c)[1])}">${bi("View full text", "看全文")}</button>`;
+      return `<tr${c === C ? ' class="on"' : ""}><td>${bi(...CELL(c))}</td><td>${esc(mi.tokens[n] || "")}</td><td>${bi(cnt + " different", cnt + " 段不同")}</td><td>${btn}</td></tr>`;
     }).join("");
     $("esInputs").innerHTML = `<div class="es-card" id="inputs"><h2>${bi("What each input is", "各輸入的內容")}</h2>` +
       `<p class="es-note">${bi(esc(I.source_en), esc(I.source_zh))}</p>` +
@@ -62,7 +62,8 @@
     if (!d) { d = document.createElement("dialog"); d.id = "esDlg"; d.className = "es-dlg"; document.body.appendChild(d); d.addEventListener("click", e => { if (e.target === d || e.target.closest(".es-x")) d.close(); }); }
     d.innerHTML = `<div class="es-dh"><b>${bi(esc(t) + " · full text", esc(z) + "・全文")}</b><button type="button" class="es-x" aria-label="Close 關閉">×</button></div><pre>${bi("Loading", "載入中")}</pre>`;
     d.showModal();
-    fetch(f, { cache: "no-store" }).then(r => (r.ok ? r.text() : Promise.reject())).then(s => { d.querySelector("pre").textContent = s; }).catch(() => { d.querySelector("pre").innerHTML = bi("Could not load the text", "無法載入全文"); });
+    const fs = f.split(","), lab = ["Card A (GPU 2) / A 卡（GPU 2）", "Card B (GPU 3) / B 卡（GPU 3）"];
+    Promise.all(fs.map(u => fetch(u, { cache: "no-store" }).then(r => (r.ok ? r.text() : Promise.reject())))).then(a => { d.querySelector("pre").textContent = a.length > 1 ? a.map((s, i) => "########## " + lab[i] + " ##########\n\n" + s).join("\n\n") : a[0]; }).catch(() => { d.querySelector("pre").innerHTML = bi("Could not load the text", "無法載入全文"); });
   }
   function pick() {
     const mb = D.models.map((m, i) => `<button type="button" class="es-b${i === M ? " on" : ""}" data-m="${i}">${esc(m.name)}</button>`).join("");

@@ -525,8 +525,8 @@
       "zh": "B 組（GPU 3）：Basalt、Magnitude、TensorFold、llama.cpp 基準"
      }
     ],
-    "sets_en": "Two sets with the same lengths but different slices; each engine is compared with llama.cpp on the same card, run on the same set.",
-    "sets_zh": "兩組長度相同、段落不同；每個引擎都與同一張卡、同一組文字的 llama.cpp 比較。"
+    "sets_en": "Same token counts on both cards; the two cards used different slices, both shown in the full text.",
+    "sets_zh": "兩張卡 token 數相同；段落不同，全文中兩組都列出。"
    }
   }
  }
