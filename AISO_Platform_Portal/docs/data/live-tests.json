@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "updated": "00:22",
+ "updated": "01:02",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -205,13 +205,13 @@
      "name_zh": "三卡（優先）・V0 基線",
      "blk_en": "3 cards V0",
      "blk_zh": "三卡 V0",
-     "status": "run",
+     "status": "done",
      "plan": [
       "00:15",
-      "01:10"
+      "01:00"
      ],
-     "note_en": "Started 00:14:54 · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 Qwen3.8 · run 1 of 2",
-     "note_zh": "00:14:54 起跑・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 Qwen3.8・第 1 輪（共 2 輪）",
+     "note_en": "Done 00:15–01:00 · isolation passed: with the Qwen3.6 card off, Gemma and Qwen3.8 had 0 failures · GPU 7 ECC 165 → 165",
+     "note_zh": "00:15～01:00 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Qwen3.8 都 0 失敗・GPU 7 ECC 165→165",
      "result": "three-card-sim.html"
     },
     {
@@ -221,13 +221,13 @@
      "name_zh": "三卡（優先）・V1",
      "blk_en": "3 cards V1",
      "blk_zh": "三卡 V1",
-     "status": "wait",
+     "status": "run",
      "plan": [
-      "01:08",
-      "02:03"
+      "01:00",
+      "01:55"
      ],
-     "note_en": "Qwen3.8 replaced by Inkling 2 Mini · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
-     "note_zh": "Qwen3.8 換成 Inkling 2 Mini・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",
+     "note_en": "Started 00:59:47 · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 Inkling 2 Mini · to about 01:55",
+     "note_zh": "00:59:47 起跑・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 Inkling 2 Mini・約到 01:55",
      "result": "three-card-sim.html"
     },
     {
@@ -239,8 +239,8 @@
      "blk_zh": "三卡 V2",
      "status": "wait",
      "plan": [
-      "02:03",
-      "02:58"
+      "01:55",
+      "02:50"
      ],
      "note_en": "V0 optimized · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
      "note_zh": "V0 加優化・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",
@@ -255,8 +255,8 @@
      "blk_zh": "三卡 V3",
      "status": "wait",
      "plan": [
-      "02:58",
-      "03:53"
+      "02:50",
+      "03:45"
      ],
      "note_en": "V1 optimized · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
      "note_zh": "V1 加優化・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",
@@ -451,13 +451,13 @@
      "name_zh": "三卡（優先）・V0 基線",
      "blk_en": "3 cards V0",
      "blk_zh": "三卡 V0",
-     "status": "run",
+     "status": "done",
      "plan": [
       "00:15",
-      "01:10"
+      "01:00"
      ],
-     "note_en": "Started 00:14:54 · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 Qwen3.8 · run 1 of 2",
-     "note_zh": "00:14:54 起跑・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 Qwen3.8・第 1 輪（共 2 輪）",
+     "note_en": "Done 00:15–01:00 · isolation passed: with the Qwen3.6 card off, Gemma and Qwen3.8 had 0 failures · GPU 7 ECC 165 → 165",
+     "note_zh": "00:15～01:00 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Qwen3.8 都 0 失敗・GPU 7 ECC 165→165",
      "result": "three-card-sim.html"
     },
     {
@@ -467,13 +467,13 @@
      "name_zh": "三卡（優先）・V1",
      "blk_en": "3 cards V1",
      "blk_zh": "三卡 V1",
-     "status": "wait",
+     "status": "run",
      "plan": [
-      "01:08",
-      "02:03"
+      "01:00",
+      "01:55"
      ],
-     "note_en": "Qwen3.8 replaced by Inkling 2 Mini · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
-     "note_zh": "Qwen3.8 換成 Inkling 2 Mini・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",
+     "note_en": "Started 00:59:47 · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 Inkling 2 Mini · to about 01:55",
+     "note_zh": "00:59:47 起跑・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 Inkling 2 Mini・約到 01:55",
      "result": "three-card-sim.html"
     },
     {
@@ -485,8 +485,8 @@
      "blk_zh": "三卡 V2",
      "status": "wait",
      "plan": [
-      "02:03",
-      "02:58"
+      "01:55",
+      "02:50"
      ],
      "note_en": "V0 optimized · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
      "note_zh": "V0 加優化・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",
@@ -501,8 +501,8 @@
      "blk_zh": "三卡 V3",
      "status": "wait",
      "plan": [
-      "02:58",
-      "03:53"
+      "02:50",
+      "03:45"
      ],
      "note_en": "V1 optimized · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
      "note_zh": "V1 加優化・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",
@@ -534,13 +534,13 @@
      "name_zh": "三卡（優先）・V0 基線",
      "blk_en": "3 cards V0",
      "blk_zh": "三卡 V0",
-     "status": "run",
+     "status": "done",
      "plan": [
       "00:15",
-      "01:10"
+      "01:00"
      ],
-     "note_en": "Started 00:14:54 · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 Qwen3.8 · run 1 of 2",
-     "note_zh": "00:14:54 起跑・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 Qwen3.8・第 1 輪（共 2 輪）",
+     "note_en": "Done 00:15–01:00 · isolation passed: with the Qwen3.6 card off, Gemma and Qwen3.8 had 0 failures · GPU 7 ECC 165 → 165",
+     "note_zh": "00:15～01:00 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Qwen3.8 都 0 失敗・GPU 7 ECC 165→165",
      "result": "three-card-sim.html"
     },
     {
@@ -550,13 +550,13 @@
      "name_zh": "三卡（優先）・V1",
      "blk_en": "3 cards V1",
      "blk_zh": "三卡 V1",
-     "status": "wait",
+     "status": "run",
      "plan": [
-      "01:08",
-      "02:03"
+      "01:00",
+      "01:55"
      ],
-     "note_en": "Qwen3.8 replaced by Inkling 2 Mini · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
-     "note_zh": "Qwen3.8 換成 Inkling 2 Mini・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",
+     "note_en": "Started 00:59:47 · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 Inkling 2 Mini · to about 01:55",
+     "note_zh": "00:59:47 起跑・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 Inkling 2 Mini・約到 01:55",
      "result": "three-card-sim.html"
     },
     {
@@ -568,8 +568,8 @@
      "blk_zh": "三卡 V2",
      "status": "wait",
      "plan": [
-      "02:03",
-      "02:58"
+      "01:55",
+      "02:50"
      ],
      "note_en": "V0 optimized · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
      "note_zh": "V0 加優化・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",
@@ -584,8 +584,8 @@
      "blk_zh": "三卡 V3",
      "status": "wait",
      "plan": [
-      "02:58",
-      "03:53"
+      "02:50",
+      "03:45"
      ],
      "note_en": "V1 optimized · GPU 7 Gemma, GPU 2 Qwen3.6, GPU 3 third model · about 55 min, 2 runs",
      "note_zh": "V1 加優化・GPU 7 Gemma、GPU 2 Qwen3.6、GPU 3 第三個模型・約 55 分、2 輪",

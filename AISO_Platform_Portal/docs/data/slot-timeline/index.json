@@ -73,6 +73,26 @@
    "zh": "T3d：llama.cpp 新版、入口排隊（R1），第 2 輪",
    "note_en": "KV is estimated",
    "note_zh": "KV 為估算"
+  },
+  {
+   "id": "three-v0-r1",
+   "set": "three",
+   "variant": "V0",
+   "day": "three-V0-day-r1.json",
+   "en": "V0 baseline, run 1",
+   "zh": "V0 基線，第 1 輪",
+   "note_en": "KV is estimated; GPU memory measured",
+   "note_zh": "KV 為估算；GPU 記憶體為實測"
+  },
+  {
+   "id": "three-v0-r2",
+   "set": "three",
+   "variant": "V0",
+   "day": "three-V0-day-r2.json",
+   "en": "V0 baseline, run 2",
+   "zh": "V0 基線，第 2 輪",
+   "note_en": "KV is estimated; GPU memory measured",
+   "note_zh": "KV 為估算；GPU 記憶體為實測"
   }
  ]
 }

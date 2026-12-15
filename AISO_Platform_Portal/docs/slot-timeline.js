@@ -33,9 +33,12 @@
   function marks(d, x, t0, t1, h) {
     if (!d._day) return "";
     let g = "";
-    (d.SEG || SEG0).forEach(([t, k]) => { if (t <= t0 || t >= t1 || !SEGN[k]) return; g += `<line x1="${x(t)}" x2="${x(t)}" y1="0" y2="${h}" class="st-seg"/><text x="${x(t) + 4}" y="12" class="st-segt">${SEGN[k][1]} ${SEGN[k][0]}</text>`; });
+    const ev = d.EV || [], hasEv = k => ev.some(e => e[1] === k);
+    /* event lines carry their own labels: skip the stage label that would sit on the same spot */
+    (d.SEG || SEG0).forEach(([t, k]) => { if (t <= t0 || t >= t1 || !SEGN[k] || (k === "C" && hasEv("surge")) || (k === "D" && hasEv("stop")) || (k === "E" && hasEv("back"))) return; g += `<line x1="${x(t)}" x2="${x(t)}" y1="0" y2="${h}" class="st-seg"/><text x="${x(t) + 4}" y="14" class="st-segt">${SEGN[k][1]} ${SEGN[k][0]}</text>`; });
     (d.EV || []).forEach(([t, k, c]) => { if (t < t0 || t > t1) return; const w = k === "stop" ? ["Card stop", "停卡"] : k === "back" ? ["Card back", "恢復"] : ["Surge", "爆量"];
-      g += `<line x1="${x(t)}" x2="${x(t)}" y1="0" y2="${h}" class="st-ev"/><text x="${x(t) + 4}" y="26" class="st-evt">${w[1]}${c != null ? " GPU " + gpuOf(d, c) : ""}</text>`; });
+      const end = k === "stop";   /* stop label to the left of its line, back to the right, so the two never overlap */
+      g += `<line x1="${x(t)}" x2="${x(t)}" y1="0" y2="${h}" class="st-ev"/><text x="${x(t) + (end ? -4 : 4)}" y="${k === "surge" ? 14 : 36}" text-anchor="${end ? "end" : "start"}" class="st-evt">${w[1]}${c != null ? " GPU " + gpuOf(d, c) : ""}</text>`; });
     return g;
   }
   function card(d, c, t0, t1) {
@@ -73,8 +76,8 @@
       else g += `<text x="${L + 6}" y="${y + h / 2 + 5}" class="st-lab">無人等 slot · none waiting</text>`; }
     g += marks(d, x, t0, t1, N * ROW);
     g += `<line class="st-now" x1="${L}" x2="${L}" y1="0" y2="${H}" data-l="${L}" data-rw="${RW}" data-t0="${t0}" data-t1="${t1}"/>`;
-    const G = gpuOf(d, c), cd = (d.cards || [])[c], mdl = cd && cd.model ? ` · ${cd.model}${cd.trial ? " (trial 試用)" : ""}` : "";
-    return `<div class="st-card" data-c="${c}"><h3>${N > 8 || d.conc ? bi(`GPU ${G}${mdl} · up to ${N} requests at once`, `第 ${G} 張卡${mdl}・同時最多 ${N} 筆`) : bi(`GPU ${G}${mdl} · 8 slots`, `第 ${G} 張卡${mdl}・8 個 slot`)} <small>${bi(`${rs.length} requests · reserved peak ${peak}%` + (peakA !== null ? ` · actually used peak ${peakA}%` : ""), `${rs.length} 筆請求・預留最高 ${peak}%` + (peakA !== null ? `・實際使用最高 ${peakA}%` : ""))}</small></h3>
+    const G = gpuOf(d, c), cd = (d.cards || [])[c], mdl = cd && cd.model ? ` · ${cd.model}${cd.trial ? " (trial)" : ""}` : "", mdz = cd && cd.model ? `・${cd.model}${cd.trial ? "（試用）" : ""}` : "";
+    return `<div class="st-card" data-c="${c}"><h3>${N > 8 || d.conc ? bi(`GPU ${G}${mdl} · up to ${N} requests at once`, `第 ${G} 張卡${mdz}・同時最多 ${N} 筆`) : bi(`GPU ${G}${mdl} · 8 slots`, `第 ${G} 張卡${mdz}・8 個 slot`)} <small>${bi(`${rs.length} requests · reserved peak ${peak}%` + (peakA !== null ? ` · actually used peak ${peakA}%` : ""), `${rs.length} 筆請求・預留最高 ${peak}%` + (peakA !== null ? `・實際使用最高 ${peakA}%` : ""))}</small></h3>
       <div class="st-w"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="GPU ${G} slot timeline">${g}</svg></div><div class="st-pool"></div></div>`;
   }
   /* David 2026-12-15 「動態？」「要有大input其他被擠得相對、小的範例」: play the run over time; under each card a bar shows how the
@@ -140,7 +143,8 @@
     const scene = host.dataset.stScene || "normal", titled = host.dataset.stTitle !== "0";
     const head = titled ? `<h2>${bi("What each card does: every slot serves a different user", "每張卡的實際狀況：每個 slot 同時處理不同使用者")}</h2>` : "";
     getIdx().then(I => {
-      const want = host.dataset.stConfig, list = (I.configs || []).filter(c => fileOf(c, scene) && (!want || c.id === want));
+      /* two-card and three-card configs share the index: a host shows only its own set (data-st-set, default two) and variant */
+      const want = host.dataset.stConfig, set = host.dataset.stSet || "two", vr = host.dataset.stVariant, list = (I.configs || []).filter(c => fileOf(c, scene) && (!want || c.id === want) && (c.set || "two") === set && (!vr || c.variant === vr));
       if (!list.length) { host.innerHTML = `<section class="st">${head}<div class="st-none">${bi("Not tested yet: the chart appears when the two-card runs are in", "待測：兩卡測試完成後自動顯示")}</div></section>`; return; }
       let cur = 0;
       const show = () => {

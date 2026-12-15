@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="gptoss-v2.css?v=60">
   <link rel="stylesheet" href="tesla.css?v=49">
   <link rel="stylesheet" href="live-tests.css?v=11">
-  <link rel="stylesheet" href="two-card-sim.css?v=11">
+  <link rel="stylesheet" href="two-card-sim.css?v=12">
 </head>
 <body>
   <header class="site-header">
@@ -51,7 +51,7 @@
     <section class="tc-sec"><h2><span class="lg-en">What each card does</span><small class="zhs" data-lg="1">每張卡的實際狀況</small></h2><div class="tc-tabs"><button type="button" data-tcs="0" aria-pressed="true"><span class="lg-en">Normal</span><small class="zhs" data-lg="1">一般</small></button><button type="button" data-tcs="1" aria-pressed="false"><span class="lg-en">Peak</span><small class="zhs" data-lg="1">尖峰</small></button><button type="button" data-tcs="2" aria-pressed="false"><span class="lg-en">Surge / card stop</span><small class="zhs" data-lg="1">異常</small></button></div><div data-tcp="0"><div data-st-scene="normal" data-st-title="0"></div></div><div data-tcp="1" hidden><div data-st-scene="peak" data-st-title="0"></div></div><div data-tcp="2" hidden><div data-st-scene="fault" data-st-title="0"></div></div><script>document.querySelector(".tc-tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var i=b.dataset.tcs;this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});document.querySelectorAll("[data-tcp]").forEach(function(p){p.hidden=p.dataset.tcp!==i})});</script>
       <p><a href="slot-report.html"><span class="lg-en">Earlier single-setup charts: Slot report →</span><small class="zhs" data-lg="1">先前的圖：Slot 報告 →</small></a></p></section>
   </main>
-  <script src="slot-timeline.js?v=16"></script>
+  <script src="slot-timeline.js?v=21"></script>
   <script src="research-menu.js?v=33" defer></script>
   <script src="ui-min-type.js?v=2" defer></script>
   <script src="update-check.js?v=2" defer></script>
