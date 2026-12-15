@@ -29,7 +29,8 @@
       const mem = k => { const r = at(k, 24); return r ? `${Math.round(r.gpu_mib_peak / 1024)} GB` : "—"; };
       const rows = [1, 2, 3].map(k => [`<b>${k}</b>`].concat([4, 8, 16, 24].map(n => cell(k, n))).concat([mem(k)]));
       return `<h3 style="margin-top:26px">${bi("Project Maya: more processes on one card", "Project Maya：同一張卡開多個程序")}</h3>
-        <p style="font-size:18px">${bi("More processes shorten the wait but slow every answer and take more memory. No setting reached the bar.", "多開程序能縮短等待，但每個人的回答變慢、顯存增加；沒有任何設定達標。")}</p>
+        <p style="font-size:18px">${bi("Not adopted: more processes on one card.", "同卡多開不採用。")}</p>
+        ${note("At the 3-second bar none of 1, 2 or 3 processes reached even 4 people. Looking at 20 tok/s alone: 1 process holds 24 or more people, 2 and 3 processes drop to 8, and memory nearly doubles (25 / 45 / 66 GB at 24 people). Likely cause (our reading, not verified): the processes share the same card's compute and bandwidth.", "3 秒門檻下，1、2、3 個程序皆未達 4 人。只看 20 tok/s：1 個程序 24 人以上，2、3 個程序降為 8 人，顯存近倍增（24 人時 25／45／66 GB）。原因推測為多程序共用同卡的計算與頻寬，未驗證。")}
         ${table([bi("Processes", "程序數"), bi("4 people", "4 人"), bi("8 people", "8 人"), bi("16 people", "16 人"), bi("24 people", "24 人"), bi("GPU memory at 24", "24 人時顯存")], rows)}
         ${note("Each cell: first word (p95) and slowest answer speed; all people at once. One process handles at most 8 requests at once, so 2 and 3 processes reach 16 and 24. Inkling 2 Mini, Q4_K_M, 4K input, one round.", "每格：首字 p95 與最慢一筆的速度；所有人同時送出。單一程序最多同時處理 8 筆，所以 2、3 個程序可到 16、24 筆。Inkling 2 Mini、Q4_K_M、輸入 4K、各 1 輪。")}`;
     };
