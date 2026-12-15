@@ -111,6 +111,8 @@
       const show = () => {
         const c = list[cur];
         fetch("data/slot-timeline/" + fileOf(c, scene), { cache: "no-store" }).then(r => r.json()).then(d => {
+          /* R[2] may be the arrival time with R[6] = seconds queued: draw from when the request actually got a slot */
+          d.R = d.R.map(r => r[6] > 0 ? [r[0], r[1], Math.round((r[2] + r[6]) * 10) / 10, ...r.slice(3), r[2]] : r);
           const t0 = scene === "fault" ? FAULT[0] : 0, t1 = scene === "fault" ? FAULT[1] : Math.ceil(Math.max(...d.R.map(r => r[3]), ...d.K.map(k => k[0])) / 60) * 60;
           const note = c["note_" + scene + "_en"] || c.note_en, noteZ = c["note_" + scene + "_zh"] || c.note_zh;
           host.innerHTML = `<section class="st">${head}` +

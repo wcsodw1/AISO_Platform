@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "updated": "18:42",
+ "updated": "19:06",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -84,33 +84,35 @@
      "pair": true,
      "name_en": "Two cards run one day's script · S0 trial",
      "name_zh": "兩卡一起跑一天劇本・S0 試跑",
-     "status": "run",
+     "status": "done",
      "plan": [
       "18:42",
-      "19:07"
+      "19:06"
      ],
-     "note_en": "llama.cpp, entrance queue, 1 run · GPU 2 + 3 together · started 18:42",
-     "note_zh": "llama.cpp、入口排隊、1 輪・GPU 2＋3 一起・18:42 開始",
+     "note_en": "llama.cpp old Slot, entrance queue (R1), 1 run · done 19:06; trial only, graded by R&D",
+     "note_zh": "llama.cpp 舊 Slot、入口排隊（R1）、1 輪・19:06 完成；試跑，待研發部評分",
      "result": "two-card-sim.html",
      "start": "18:42",
      "blk_en": "S0 trial",
-     "blk_zh": "S0 試跑"
+     "blk_zh": "S0 試跑",
+     "end": "19:06"
     },
     {
      "key": "tc_s1",
      "pair": true,
      "name_en": "Two cards run one day's script · S1 trial",
      "name_zh": "兩卡一起跑一天劇本・S1 試跑",
-     "status": "wait",
+     "status": "run",
      "plan": [
-      "19:07",
-      "19:37"
+      "19:06",
+      "19:35"
      ],
-     "note_en": "GPU 2 + 3 together",
-     "note_zh": "GPU 2＋3 一起",
+     "note_en": "vLLM, entrance queue + switch (R2), 1 run · GPU 2 + 3 together · started 19:06",
+     "note_zh": "vLLM、入口排隊＋轉卡（R2）、1 輪・GPU 2＋3 一起・19:06 開始",
      "result": "two-card-sim.html",
      "blk_en": "S1 trial",
-     "blk_zh": "S1 試跑"
+     "blk_zh": "S1 試跑",
+     "start": "19:06"
     },
     {
      "key": "tc_t1_r0",
@@ -119,8 +121,8 @@
      "name_zh": "兩卡一起跑一天劇本・T1 不交接",
      "status": "wait",
      "plan": [
-      "19:37",
-      "20:32"
+      "19:35",
+      "20:30"
      ],
      "note_en": "llama.cpp old Slot · GPU 2 + 3 together",
      "note_zh": "llama.cpp 舊 Slot・GPU 2＋3 一起",
@@ -135,8 +137,8 @@
      "name_zh": "兩卡一起跑一天劇本・T1 入口排隊",
      "status": "wait",
      "plan": [
-      "20:32",
-      "21:27"
+      "20:30",
+      "21:25"
      ],
      "note_en": "llama.cpp old Slot · GPU 2 + 3 together",
      "note_zh": "llama.cpp 舊 Slot・GPU 2＋3 一起",
@@ -151,8 +153,8 @@
      "name_zh": "兩卡一起跑一天劇本・T3d 入口排隊",
      "status": "wait",
      "plan": [
-      "21:27",
-      "22:22"
+      "21:25",
+      "22:20"
      ],
      "note_en": "llama.cpp (baseline) · GPU 2 + 3 together",
      "note_zh": "llama.cpp（基準）・GPU 2＋3 一起",
@@ -228,33 +230,35 @@
      "pair": true,
      "name_en": "Two cards run one day's script · S0 trial",
      "name_zh": "兩卡一起跑一天劇本・S0 試跑",
-     "status": "run",
+     "status": "done",
      "plan": [
       "18:42",
-      "19:07"
+      "19:06"
      ],
-     "note_en": "llama.cpp, entrance queue, 1 run · GPU 2 + 3 together · started 18:42",
-     "note_zh": "llama.cpp、入口排隊、1 輪・GPU 2＋3 一起・18:42 開始",
+     "note_en": "llama.cpp old Slot, entrance queue (R1), 1 run · done 19:06; trial only, graded by R&D",
+     "note_zh": "llama.cpp 舊 Slot、入口排隊（R1）、1 輪・19:06 完成；試跑，待研發部評分",
      "result": "two-card-sim.html",
      "start": "18:42",
      "blk_en": "S0 trial",
-     "blk_zh": "S0 試跑"
+     "blk_zh": "S0 試跑",
+     "end": "19:06"
     },
     {
      "key": "tc_s1",
      "pair": true,
      "name_en": "Two cards run one day's script · S1 trial",
      "name_zh": "兩卡一起跑一天劇本・S1 試跑",
-     "status": "wait",
+     "status": "run",
      "plan": [
-      "19:07",
-      "19:37"
+      "19:06",
+      "19:35"
      ],
-     "note_en": "GPU 2 + 3 together",
-     "note_zh": "GPU 2＋3 一起",
+     "note_en": "vLLM, entrance queue + switch (R2), 1 run · GPU 2 + 3 together · started 19:06",
+     "note_zh": "vLLM、入口排隊＋轉卡（R2）、1 輪・GPU 2＋3 一起・19:06 開始",
      "result": "two-card-sim.html",
      "blk_en": "S1 trial",
-     "blk_zh": "S1 試跑"
+     "blk_zh": "S1 試跑",
+     "start": "19:06"
     },
     {
      "key": "tc_t1_r0",
@@ -263,8 +267,8 @@
      "name_zh": "兩卡一起跑一天劇本・T1 不交接",
      "status": "wait",
      "plan": [
-      "19:37",
-      "20:32"
+      "19:35",
+      "20:30"
      ],
      "note_en": "llama.cpp old Slot · GPU 2 + 3 together",
      "note_zh": "llama.cpp 舊 Slot・GPU 2＋3 一起",
@@ -279,8 +283,8 @@
      "name_zh": "兩卡一起跑一天劇本・T1 入口排隊",
      "status": "wait",
      "plan": [
-      "20:32",
-      "21:27"
+      "20:30",
+      "21:25"
      ],
      "note_en": "llama.cpp old Slot · GPU 2 + 3 together",
      "note_zh": "llama.cpp 舊 Slot・GPU 2＋3 一起",
@@ -295,8 +299,8 @@
      "name_zh": "兩卡一起跑一天劇本・T3d 入口排隊",
      "status": "wait",
      "plan": [
-      "21:27",
-      "22:22"
+      "21:25",
+      "22:20"
      ],
      "note_en": "llama.cpp (baseline) · GPU 2 + 3 together",
      "note_zh": "llama.cpp（基準）・GPU 2＋3 一起",
