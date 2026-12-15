@@ -139,3 +139,16 @@
   if(hero)hero.after(bar);else{var first=main.querySelector("section");if(first)first.before(bar);else main.prepend(bar)}
  }).catch(function(){});
 })();
+
+/* David 2026-12-15 「benchmark result 不要依照機器 應該是滑過去有幾個選項 Pro6000, AISO1, By Tool」: the Benchmark Result item opens a flyout. */
+(function(){
+ var a=document.querySelector('.site-nav .nav-dropdown a[href="benchmark-result.html"]');if(!a||a.closest(".nd-sub"))return;
+ var L=[["stress-test-pro6000-q4km.html#std","PRO 6000","NVIDIA 伺服器"],["benchmark-result.html#models","AISO1","AMD 迷你工作站"],["benchmark-result.html#optimize","By Tool","依工具：引擎・加速・閘道"],["benchmark-result.html","Other machines","其他機台：GB10・B60・B70"]];
+ var w=document.createElement("div");w.className="nd-sub";a.parentNode.insertBefore(w,a);w.appendChild(a);
+ var s=a.querySelector("small");if(s)s.textContent="PRO 6000 · AISO1 · By Tool";
+ a.insertAdjacentHTML("beforeend",'<span class="nd-arrow" aria-hidden="true"></span>');a.setAttribute("aria-haspopup","true");
+ var f=document.createElement("div");f.className="nd-fly";f.setAttribute("role","menu");
+ w.addEventListener("mouseenter",function(){w.classList.remove("flip");var b=w.getBoundingClientRect();if(b.right+260>innerWidth-8)w.classList.add("flip")});
+ f.innerHTML=L.map(function(x){return '<a role="menuitem" href="'+x[0]+'">'+x[1]+'<small>'+x[2]+'</small></a>'}).join("");w.appendChild(f);
+ f.addEventListener("click",function(e){var t=e.target.closest("a");if(t&&/^benchmark-result\.html#/.test(t.getAttribute("href"))&&/benchmark-result\.html$/.test(location.pathname)){location.hash=t.getAttribute("href").split("#")[1];location.reload();}});
+})();
