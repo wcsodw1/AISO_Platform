@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "updated": "16:58",
+ "updated": "17:00",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -67,19 +67,28 @@
     },
     {
      "key": "q38_v2",
-     "name_en": "Qwen3.8 27B, unified method v2: users arriving over 10 min (VIS mix) + all at once (llama.cpp Q4_K_M)",
-     "name_zh": "Qwen3.8 27B，統一測法 v2：陸續到達 10 分鐘 VIS 混合＋同時送出（llama.cpp Q4_K_M）",
-     "status": "wait",
-     "note_en": "Queued; starts when David gives the go · about 2–3 h (estimate)",
-     "note_zh": "已排，待 David 貼指令起跑・約 2～3 小時（估計）"
+     "name_en": "Qwen3.8 27B, unified method v2: users arriving over 10 min (VIS mix 4K 5% / 8K 90% / 64K 5%) + all at once 4K/8K/64K, 2 runs per point (llama.cpp Q4_K_M)",
+     "name_zh": "Qwen3.8 27B，統一測法 v2：陸續到達 10 分鐘 VIS 混合（4K 5%／8K 90%／64K 5%）＋同時送出 4K／8K／64K，每點 2 輪（llama.cpp Q4_K_M）",
+     "status": "run",
+     "note_en": "Started 16:59 · about 2–3 h (estimate); first numbers after about 18:00",
+     "note_zh": "16:59 開始・約 2～3 小時（估計）；第一批數字約 18:00 後",
+     "start": "16:59",
+     "plan": [
+      "16:59",
+      "19:30"
+     ]
     },
     {
      "key": "q36_v2",
-     "name_en": "Qwen3.6 35B, unified method v2: users arriving over 10 min (VIS mix) + all at once (llama.cpp Q4_K_M)",
-     "name_zh": "Qwen3.6 35B，統一測法 v2：陸續到達 10 分鐘 VIS 混合＋同時送出（llama.cpp Q4_K_M）",
+     "name_en": "Qwen3.6 35B, unified method v2: users arriving over 10 min (VIS mix 4K 5% / 8K 90% / 64K 5%) + all at once 4K/8K/64K, 2 runs per point (llama.cpp Q4_K_M)",
+     "name_zh": "Qwen3.6 35B，統一測法 v2：陸續到達 10 分鐘 VIS 混合（4K 5%／8K 90%／64K 5%）＋同時送出 4K／8K／64K，每點 2 輪（llama.cpp Q4_K_M）",
      "status": "wait",
-     "note_en": "Queued; starts when David gives the go · about 2–3 h (estimate)",
-     "note_zh": "已排，待 David 貼指令起跑・約 2～3 小時（估計）"
+     "note_en": "Next on this card, after the first model · card done before about 22:00 (estimate)",
+     "note_zh": "接在前一個模型之後・本卡約 22:00 前完成（估計）",
+     "plan": [
+      "19:30",
+      "22:00"
+     ]
     }
    ]
   },
@@ -134,17 +143,26 @@
      "key": "gemma_opt_v2",
      "name_en": "Gemma 4 26B optimized (QAT + MTP + batch 4096)",
      "name_zh": "Gemma 4 26B 優化版（QAT＋MTP＋batch 4096）",
-     "status": "wait",
-     "note_en": "Queued; starts when David gives the go · about 2–3 h (estimate)",
-     "note_zh": "已排，待 David 貼指令起跑・約 2～3 小時（估計）"
+     "status": "run",
+     "note_en": "Started 16:59 · about 2–3 h (estimate); first numbers after about 18:00",
+     "note_zh": "16:59 開始・約 2～3 小時（估計）；第一批數字約 18:00 後",
+     "start": "16:59",
+     "plan": [
+      "16:59",
+      "19:30"
+     ]
     },
     {
      "key": "gemma_base_v2",
      "name_en": "Gemma 4 26B llama.cpp baseline",
      "name_zh": "Gemma 4 26B llama.cpp 基準",
      "status": "wait",
-     "note_en": "Queued; starts when David gives the go · about 2–3 h (estimate)",
-     "note_zh": "已排，待 David 貼指令起跑・約 2～3 小時（估計）"
+     "note_en": "Next on this card, after the first model · card done before about 22:00 (estimate)",
+     "note_zh": "接在前一個模型之後・本卡約 22:00 前完成（估計）",
+     "plan": [
+      "19:30",
+      "22:00"
+     ]
     }
    ]
   }
