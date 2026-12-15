@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "04:44",
+ "updated": "05:28",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -193,10 +193,11 @@
      "name_zh": "兩卡一起跑一天劇本・T3d 入口排隊＋轉卡",
      "blk_en": "T3d + switch",
      "blk_zh": "T3d＋轉卡",
-     "status": "stop",
-     "note_en": "Stopped 7 s after start when the three-card tests were inserted; no result. Re-run after the three-card tests, time to be set",
-     "note_zh": "起跑 7 秒即因三卡插入停掉，無結果；三卡後重跑，時間待定",
-     "result": "two-card-sim.html"
+     "status": "run",
+     "note_en": "Started 05:26:14 after the three-card tests; end time not given yet",
+     "note_zh": "三卡測試完成後 05:26:14 起跑；結束時間未提供",
+     "result": "two-card-sim.html",
+     "start": "05:26"
     },
     {
      "key": "c3_v0",
@@ -301,13 +302,13 @@
      "name_zh": "三卡（優先）・V6",
      "blk_en": "3 cards V6",
      "blk_zh": "三卡 V6",
-     "status": "run",
+     "status": "done",
      "plan": [
       "04:42",
-      "05:27"
+      "05:26"
      ],
-     "note_en": "Started 04:42:13 · first real run of the hand-over: Gemma on GPU 7 + GPU 2 (wait > 2 s → other card), Qwen3.6 on GPU 3; Gemma 20 → 38 users; the GPU 2 Gemma card stops at minute 13 · to about 05:27",
-     "note_zh": "04:42:13 起跑・交接邏輯第一次真機跑：Gemma 在 GPU 7＋GPU 2（卡內等超過 2 秒改送另一卡），Qwen3.6 在 GPU 3；Gemma 20→38 人；第 13 分停 GPU 2 的 Gemma 卡・約到 05:27",
+     "note_en": "Done 04:42–05:26 · Qwen3.6 unaffected when the GPU 2 Gemma card stopped · Gemma card-stop failures for reference only (re-send bug, fixed)",
+     "note_zh": "04:42～05:26 完成・停 GPU 2 Gemma 卡時 Qwen3.6 不受影響・Gemma 停卡失敗數僅供參考（改送條件缺陷，已修正）",
      "result": "three-card-sim.html"
     }
    ]
@@ -487,10 +488,11 @@
      "name_zh": "兩卡一起跑一天劇本・T3d 入口排隊＋轉卡",
      "blk_en": "T3d + switch",
      "blk_zh": "T3d＋轉卡",
-     "status": "stop",
-     "note_en": "Stopped 7 s after start when the three-card tests were inserted; no result. Re-run after the three-card tests, time to be set",
-     "note_zh": "起跑 7 秒即因三卡插入停掉，無結果；三卡後重跑，時間待定",
-     "result": "two-card-sim.html"
+     "status": "run",
+     "note_en": "Started 05:26:14 after the three-card tests; end time not given yet",
+     "note_zh": "三卡測試完成後 05:26:14 起跑；結束時間未提供",
+     "result": "two-card-sim.html",
+     "start": "05:26"
     },
     {
      "key": "c3_v0",
@@ -595,13 +597,13 @@
      "name_zh": "三卡（優先）・V6",
      "blk_en": "3 cards V6",
      "blk_zh": "三卡 V6",
-     "status": "run",
+     "status": "done",
      "plan": [
       "04:42",
-      "05:27"
+      "05:26"
      ],
-     "note_en": "Started 04:42:13 · first real run of the hand-over: Gemma on GPU 7 + GPU 2 (wait > 2 s → other card), Qwen3.6 on GPU 3; Gemma 20 → 38 users; the GPU 2 Gemma card stops at minute 13 · to about 05:27",
-     "note_zh": "04:42:13 起跑・交接邏輯第一次真機跑：Gemma 在 GPU 7＋GPU 2（卡內等超過 2 秒改送另一卡），Qwen3.6 在 GPU 3；Gemma 20→38 人；第 13 分停 GPU 2 的 Gemma 卡・約到 05:27",
+     "note_en": "Done 04:42–05:26 · Qwen3.6 unaffected when the GPU 2 Gemma card stopped · Gemma card-stop failures for reference only (re-send bug, fixed)",
+     "note_zh": "04:42～05:26 完成・停 GPU 2 Gemma 卡時 Qwen3.6 不受影響・Gemma 停卡失敗數僅供參考（改送條件缺陷，已修正）",
      "result": "three-card-sim.html"
     }
    ]
@@ -726,13 +728,13 @@
      "name_zh": "三卡（優先）・V6",
      "blk_en": "3 cards V6",
      "blk_zh": "三卡 V6",
-     "status": "run",
+     "status": "done",
      "plan": [
       "04:42",
-      "05:27"
+      "05:26"
      ],
-     "note_en": "Started 04:42:13 · first real run of the hand-over: Gemma on GPU 7 + GPU 2 (wait > 2 s → other card), Qwen3.6 on GPU 3; Gemma 20 → 38 users; the GPU 2 Gemma card stops at minute 13 · to about 05:27",
-     "note_zh": "04:42:13 起跑・交接邏輯第一次真機跑：Gemma 在 GPU 7＋GPU 2（卡內等超過 2 秒改送另一卡），Qwen3.6 在 GPU 3；Gemma 20→38 人；第 13 分停 GPU 2 的 Gemma 卡・約到 05:27",
+     "note_en": "Done 04:42–05:26 · Qwen3.6 unaffected when the GPU 2 Gemma card stopped · Gemma card-stop failures for reference only (re-send bug, fixed)",
+     "note_zh": "04:42～05:26 完成・停 GPU 2 Gemma 卡時 Qwen3.6 不受影響・Gemma 停卡失敗數僅供參考（改送條件缺陷，已修正）",
      "result": "three-card-sim.html"
     }
    ]
@@ -740,10 +742,10 @@
  ],
  "later": [
   {
-   "name_en": "Moved back: T3d entrance queue + switch, then T3di → T3 → T3i → T3b → T3bi → T3c → T8",
-   "name_zh": "順延：T3d 入口排隊＋轉卡，接著 T3di → T3 → T3i → T3b → T3bi → T3c → T8",
-   "note_en": "After the three-card tests V0–V6; T1i, T4, T4i, T5, T5b, T7 skipped for now",
-   "note_zh": "三卡 V0～V6 之後；T1i、T4、T4i、T5、T5b、T7 先跳過"
+   "name_en": "Next: T3di → T3 → T3i → T3b → T3bi → T3c → T8",
+   "name_zh": "之後：T3di → T3 → T3i → T3b → T3bi → T3c → T8",
+   "note_en": "T1i, T4, T4i, T5, T5b, T7 skipped for now",
+   "note_zh": "T1i、T4、T4i、T5、T5b、T7 先跳過"
   }
  ],
  "week": [
