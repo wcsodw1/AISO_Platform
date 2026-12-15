@@ -1,1 +1,2 @@
-{"configs":[{"id":"s0old","file":"s0old-gemma-12users.json","en":"S0 old (Slot, Gemma 4 26B, 12 users incl. 64K, 12/14)","zh":"S0 舊版（Slot、Gemma 4 26B、12 人含 64K，12/14 實測）"}]}
+{"note":"One entry per setup (S0–S5). normal / peak = file for that load; the fault view is cut from the peak file (300–420 s). Leave a scene out until its file exists.",
+ "configs":[{"id":"s0old","normal":"s0old-gemma-12users.json","en":"S0 old (Slot, Gemma 4 26B, 12/14)","zh":"S0 舊版（Slot、Gemma 4 26B，12/14 實測）","note_en":"Old data: 12 users incl. 64K, not 19; the new test has not run yet","note_zh":"舊資料、12 人（含 64K），非 19 人；新測試待跑"}]}
