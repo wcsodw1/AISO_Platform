@@ -271,8 +271,8 @@
      "blk_zh": "三卡 V4",
      "status": "wait",
      "plan": [
-      "03:50",
-      "04:45"
+      "03:25",
+      "04:15"
      ],
      "note_en": "Bigger batch only: V0 models, batch 4096, engine b12887",
      "note_zh": "只加大批次：V0 三模型 batch 4096，引擎 b12887",
@@ -287,8 +287,8 @@
      "blk_zh": "三卡 V5",
      "status": "wait",
      "plan": [
-      "04:45",
-      "05:40"
+      "04:15",
+      "05:05"
      ],
      "note_en": "QAT + MTP only on Gemma (batch 1024; engine b12887 first, b11561 if needed)",
      "note_zh": "Gemma 只加 QAT＋MTP（batch 1024；引擎先試 b12887，不行才 b11561）",
@@ -303,11 +303,11 @@
      "blk_zh": "三卡 V6",
      "status": "wait",
      "plan": [
-      "05:40",
-      "06:35"
+      "05:05",
+      "05:55"
      ],
-     "note_en": "Gemma on two cards (GPU 7 + GPU 2, hand-over after 2 s wait) + Qwen3.6 (GPU 3); Gemma 20 → 38 users; the GPU 2 Gemma card stops 60 s at minute 13",
-     "note_zh": "Gemma 兩卡（GPU 7＋GPU 2，卡內等超過 2 秒改送另一卡）＋Qwen3.6（GPU 3）；Gemma 20→38 人；第 13 分停 GPU 2 的 Gemma 卡 60 秒",
+     "note_en": "Gemma on two cards (GPU 7 + GPU 2, hand-over after 2 s wait) + Qwen3.6 (GPU 3); Gemma 20 → 38 users; the GPU 2 Gemma card stops 60 s at minute 13 · could run to 06:10",
+     "note_zh": "Gemma 兩卡（GPU 7＋GPU 2，卡內等超過 2 秒改送另一卡）＋Qwen3.6（GPU 3）；Gemma 20→38 人；第 13 分停 GPU 2 的 Gemma 卡 60 秒・保守估到 06:10",
      "result": "three-card-sim.html"
     }
    ]
@@ -565,8 +565,8 @@
      "blk_zh": "三卡 V4",
      "status": "wait",
      "plan": [
-      "03:50",
-      "04:45"
+      "03:25",
+      "04:15"
      ],
      "note_en": "Bigger batch only: V0 models, batch 4096, engine b12887",
      "note_zh": "只加大批次：V0 三模型 batch 4096，引擎 b12887",
@@ -581,8 +581,8 @@
      "blk_zh": "三卡 V5",
      "status": "wait",
      "plan": [
-      "04:45",
-      "05:40"
+      "04:15",
+      "05:05"
      ],
      "note_en": "QAT + MTP only on Gemma (batch 1024; engine b12887 first, b11561 if needed)",
      "note_zh": "Gemma 只加 QAT＋MTP（batch 1024；引擎先試 b12887，不行才 b11561）",
@@ -597,11 +597,11 @@
      "blk_zh": "三卡 V6",
      "status": "wait",
      "plan": [
-      "05:40",
-      "06:35"
+      "05:05",
+      "05:55"
      ],
-     "note_en": "Gemma on two cards (GPU 7 + GPU 2, hand-over after 2 s wait) + Qwen3.6 (GPU 3); Gemma 20 → 38 users; the GPU 2 Gemma card stops 60 s at minute 13",
-     "note_zh": "Gemma 兩卡（GPU 7＋GPU 2，卡內等超過 2 秒改送另一卡）＋Qwen3.6（GPU 3）；Gemma 20→38 人；第 13 分停 GPU 2 的 Gemma 卡 60 秒",
+     "note_en": "Gemma on two cards (GPU 7 + GPU 2, hand-over after 2 s wait) + Qwen3.6 (GPU 3); Gemma 20 → 38 users; the GPU 2 Gemma card stops 60 s at minute 13 · could run to 06:10",
+     "note_zh": "Gemma 兩卡（GPU 7＋GPU 2，卡內等超過 2 秒改送另一卡）＋Qwen3.6（GPU 3）；Gemma 20→38 人；第 13 分停 GPU 2 的 Gemma 卡 60 秒・保守估到 06:10",
      "result": "three-card-sim.html"
     }
    ]
@@ -696,8 +696,8 @@
      "blk_zh": "三卡 V4",
      "status": "wait",
      "plan": [
-      "03:50",
-      "04:45"
+      "03:25",
+      "04:15"
      ],
      "note_en": "Bigger batch only: V0 models, batch 4096, engine b12887",
      "note_zh": "只加大批次：V0 三模型 batch 4096，引擎 b12887",
@@ -712,8 +712,8 @@
      "blk_zh": "三卡 V5",
      "status": "wait",
      "plan": [
-      "04:45",
-      "05:40"
+      "04:15",
+      "05:05"
      ],
      "note_en": "QAT + MTP only on Gemma (batch 1024; engine b12887 first, b11561 if needed)",
      "note_zh": "Gemma 只加 QAT＋MTP（batch 1024；引擎先試 b12887，不行才 b11561）",
@@ -728,11 +728,11 @@
      "blk_zh": "三卡 V6",
      "status": "wait",
      "plan": [
-      "05:40",
-      "06:35"
+      "05:05",
+      "05:55"
      ],
-     "note_en": "Gemma on two cards (GPU 7 + GPU 2, hand-over after 2 s wait) + Qwen3.6 (GPU 3); Gemma 20 → 38 users; the GPU 2 Gemma card stops 60 s at minute 13",
-     "note_zh": "Gemma 兩卡（GPU 7＋GPU 2，卡內等超過 2 秒改送另一卡）＋Qwen3.6（GPU 3）；Gemma 20→38 人；第 13 分停 GPU 2 的 Gemma 卡 60 秒",
+     "note_en": "Gemma on two cards (GPU 7 + GPU 2, hand-over after 2 s wait) + Qwen3.6 (GPU 3); Gemma 20 → 38 users; the GPU 2 Gemma card stops 60 s at minute 13 · could run to 06:10",
+     "note_zh": "Gemma 兩卡（GPU 7＋GPU 2，卡內等超過 2 秒改送另一卡）＋Qwen3.6（GPU 3）；Gemma 20→38 人；第 13 分停 GPU 2 的 Gemma 卡 60 秒・保守估到 06:10",
      "result": "three-card-sim.html"
     }
    ]

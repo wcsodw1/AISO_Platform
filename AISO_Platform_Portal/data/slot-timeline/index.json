@@ -119,8 +119,8 @@
    "set": "three",
    "variant": "V2",
    "day": "three-V2-day-r1.json",
-   "en": "Three cards V2: Gemma / Qwen3.6 / Qwen3.8 optimized, run 1",
-   "zh": "三卡 V2：Gemma／Qwen3.6／Qwen3.8 加優化，第 1 輪",
+   "en": "Three cards V2: Gemma optimized / Qwen3.6 / Qwen3.8 (batch 4096), run 1",
+   "zh": "三卡 V2：Gemma 優化／Qwen3.6／Qwen3.8（batch 4096），第 1 輪",
    "note_en": "KV is estimated; GPU memory measured",
    "note_zh": "KV 為估算；GPU 記憶體為實測"
   },
@@ -129,8 +129,8 @@
    "set": "three",
    "variant": "V2",
    "day": "three-V2-day-r2.json",
-   "en": "Three cards V2: Gemma / Qwen3.6 / Qwen3.8 optimized, run 2",
-   "zh": "三卡 V2：Gemma／Qwen3.6／Qwen3.8 加優化，第 2 輪",
+   "en": "Three cards V2: Gemma optimized / Qwen3.6 / Qwen3.8 (batch 4096), run 2",
+   "zh": "三卡 V2：Gemma 優化／Qwen3.6／Qwen3.8（batch 4096），第 2 輪",
    "note_en": "KV is estimated; GPU memory measured",
    "note_zh": "KV 為估算；GPU 記憶體為實測"
   }
