@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "updated": "13:58",
+ "updated": "14:30",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -16,9 +16,10 @@
       "13:09"
      ],
      "start": "11:34",
-     "note_en": "Done 13:09; results pending",
-     "note_zh": "13:09 完成；結果待出",
-     "end": "13:09"
+     "note_en": "Done 13:09; results on Benchmark Result",
+     "note_zh": "13:09 完成；結果見 Benchmark Result",
+     "end": "13:09",
+     "result": "benchmark-result.html#engines"
     },
     {
      "key": "coshare",
@@ -29,10 +30,11 @@
       "13:10",
       "13:21"
      ],
-     "note_en": "Done 13:21; results pending",
-     "note_zh": "13:21 完成；結果待出",
+     "note_en": "Done 13:21; results on Benchmark Result",
+     "note_zh": "13:21 完成；結果見 Benchmark Result",
      "start": "13:10",
-     "end": "13:21"
+     "end": "13:21",
+     "result": "benchmark-result.html#engines"
     },
     {
      "key": "inkling_vllm_warm",
@@ -44,9 +46,10 @@
       "13:50"
      ],
      "start": "13:28",
-     "note_en": "Done 13:50; results pending",
-     "note_zh": "13:50 完成；結果待出",
-     "end": "13:50"
+     "note_en": "Done 13:50; results on Benchmark Result",
+     "note_zh": "13:50 完成；結果見 Benchmark Result",
+     "end": "13:50",
+     "result": "benchmark-result.html#engines"
     }
    ]
   },
@@ -63,22 +66,25 @@
       "13:53"
      ],
      "start": "11:34",
-     "note_en": "Done 13:53; results pending",
-     "note_zh": "13:53 完成；結果待出",
-     "end": "13:53"
+     "note_en": "Done 13:53; results on Benchmark Result",
+     "note_zh": "13:53 完成；結果見 Benchmark Result",
+     "end": "13:53",
+     "result": "benchmark-result.html#engines"
     },
     {
      "key": "maya_multi",
      "name_en": "Maya: 1, 2 or 3 processes on one card",
      "name_zh": "Maya 同卡 1／2／3 個程序",
-     "status": "run",
+     "status": "done",
      "plan": [
       "13:54",
-      "14:30"
+      "14:12"
      ],
-     "note_en": "Started 13:54; end time is an estimate",
-     "note_zh": "13:54 起跑；結束時間為估計",
-     "start": "13:54"
+     "note_en": "Done 14:12; results on Benchmark Result",
+     "note_zh": "14:12 完成；結果見 Benchmark Result",
+     "start": "13:54",
+     "end": "14:12",
+     "result": "benchmark-result.html#engines"
     }
    ]
   }

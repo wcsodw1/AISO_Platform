@@ -8,7 +8,7 @@
   const ST = { done: ["Done", "完成"], run: ["Running", "執行中"], wait: ["Queued", "待執行"], fail: ["Failed", "失敗"] };
   const ARM = { llama: "llama.cpp", standard: "Standard", best: "Best setting", batch4096: "Batch 4096" };
   const armName = a => a.split(":").map(p => ARM[p] || ({ inkling: "Inkling 2 Mini", gemma26: "Gemma 4 26B", glimmer: "Muse Glimmer 30B" }[p] || p)).join(" · ");
-  const RESULT = { dynamo: "benchmark-result.html#dynamo", optimize: "benchmark-result.html", glimmer: "benchmark-result.html", maya: "maya-report.html", tensorfold: "tensorfold-report.html", basalt: "basalt-report.html", kyojin: "kyojin-report.html" };
+  const RESULT = { rand_arrive_inkling: "benchmark-result.html#engines", rand_arrive_gemma: "benchmark-result.html#engines", coshare: "benchmark-result.html#engines", inkling_vllm_warm: "benchmark-result.html#engines", maya_multi: "benchmark-result.html#engines", dynamo: "benchmark-result.html#dynamo", optimize: "benchmark-result.html", glimmer: "benchmark-result.html", maya: "maya-report.html", tensorfold: "tensorfold-report.html", basalt: "basalt-report.html", kyojin: "kyojin-report.html" };
   const kIn = n => (n >= 1024 ? Math.round(n / 1024) + "K" : n);
   /* David 2026-12-14: 「有在測試時能直接跳入(機器 model 測試類型)確認」. A running item opens one view per model and engine: #key/arm, so the address can be shared. */
   const ENGINE = { llama: "llama.cpp", tensorfold: "TensorFold", basalt: "Basalt", magnitude: "Magnitude", maya: "Maya" };
@@ -46,7 +46,7 @@
       const note = it.note_en || it.note_zh ? `<p class="lt-note">${bi(esc(it.note_en || it.note_zh), esc(it.note_zh || it.note_en))}</p>` : "";
       return `<div class="lt-li ${it.status}" title="${esc(it.note_zh || it.note_en || "")}">${bi(esc(it.name_en), esc(it.name_zh))} <em>${bi(`${ST[it.status][0]} · ${it.start || it.plan[0]}–${it.end || it.plan[1]}${n}`, ST[it.status][1] + (it.status === "run" && (it.cells || []).length ? `・已完成 ${it.cells.length} 組` : ""))}</em>${link}${note}${jump(all.gpu, it)}</div>`;
     }).join("");
-    return `<section class="lt-lane"><h2>${bi("GPU " + g.gpu, "第 " + g.gpu + " 張卡")}</h2><div class="lt-track">${blks}${mark}</div><div class="lt-axis">${ticks.join("")}</div><div class="lt-list">${list}</div></section>`;
+    return `<section class="lt-lane"><h2>${bi("GPU " + g.gpu, "第 " + g.gpu + " 張卡")}</h2><div class="lt-track">${blks || `<p class="lt-idle">${bi("No test scheduled", "目前無排程")}</p>`}${mark}</div><div class="lt-axis">${ticks.join("")}</div><div class="lt-list">${list}</div></section>`;
   }
   /* David 2026-12-14: 「重點是目前測試狀況跟安排 完成的結果還是要到 research 以及 benchmark result」. Finished items are one line each with links, no figures here. */
   let scrolled = false;
