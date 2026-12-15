@@ -15,7 +15,7 @@
     ".st-key{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:16px;color:#e9e2d2;margin:6px 0}.st-key i{display:inline-block;width:22px;height:12px;margin-right:6px;vertical-align:middle}.st-key span{color:#cfc7b4}" +
     ".st-cfg,.st-ax{font-size:16px;color:#cfc7b4;margin:4px 0}.st-warn{font-size:16px;color:#e8d98a;margin:4px 0}.st-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.st-tabs button{font:inherit;font-size:16px;padding:6px 10px;background:none;border:1px solid #3a3f47;color:#e9e2d2;cursor:pointer}.st-tabs button[aria-pressed=true]{border-color:#e8d98a;color:#e8d98a}" +
     ".st-now{stroke:#f3efe5;stroke-width:2}.st-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.st-ctl button{font:inherit;font-size:16px;padding:6px 12px;background:none;border:1px solid #e8d98a;color:#e8d98a;cursor:pointer}.st-range{flex:1;min-width:160px;accent-color:#e8d98a}.st-tval{font-size:16px;color:#f3efe5;min-width:56px}" +
-    ".st-pool{margin:4px 0 6px}.st-pt,.st-ps{font-size:16px;color:#cfc7b4;margin:4px 0}.st-ps{color:#f3efe5}.st-pbar{display:flex;height:26px;background:rgba(255,255,255,.06);border:1px solid #3a3f47}.st-pbar span{display:block;height:100%;border-right:1px solid #14161a;font-size:14px;line-height:26px;text-align:center;color:#14161a;font-weight:700;overflow:hidden}" +
+    ".st-pool{margin:4px 0 6px}.st-pt,.st-ps{font-size:16px;color:#cfc7b4;margin:4px 0}.st-ps{color:#f3efe5}.st-big{color:#e8d98a;font-weight:700}.st-pbar{display:flex;height:26px;background:rgba(255,255,255,.06);border:1px solid #3a3f47}.st-pbar span{display:block;height:100%;border-right:1px solid #14161a;font-size:14px;line-height:26px;text-align:center;color:#14161a;font-weight:700;overflow:hidden}" +
     ".st-none{border:1px dashed #3a3f47;padding:18px;text-align:center;font-size:16px;color:#cfc7b4;margin:8px 0}";
   let idx = null;
   const getIdx = () => idx || (idx = fetch("data/slot-timeline/index.json", { cache: "no-store" }).then(r => r.json()).catch(() => ({ configs: [] })));
@@ -24,17 +24,20 @@
     const T = t1 - t0, x = s => L + (Math.max(t0, Math.min(t1, s)) - t0) / T * RW;
     const rk = new Map((d.RK || []).map(e => [e[0], e[1]])), kmax = Math.max(1, ...[...rk.values()].flatMap(v => v.map(p => p[1])));
     /* keep the request's index as field 7; R may carry queue seconds as field 6 (Benchmark 12/15) */
-    const rs = d.R.map((r, i) => [r[0], r[1], r[2], r[3], r[4], r[5], i, r[6] || 0]).filter(r => r[0] === c && r[3] >= t0 && r[2] <= t1), ks = d.K.filter(k => k[0] >= t0 && k[0] <= t1), ka = (d.KA || []).filter(k => k[0] >= t0 && k[0] <= t1);
+    const rs = d.R.map((r, i) => [r[0], r[1], r[2], r[3], r[4], r[5], i, r[6] || 0, r[7] == null ? null : r[7]]).filter(r => r[0] === c && r[3] >= t0 && r[2] <= t1), ks = d.K.filter(k => k[0] >= t0 && k[0] <= t1), ka = (d.KA || []).filter(k => k[0] >= t0 && k[0] <= t1);
     /* vLLM has no fixed slots: field 1 is "n-th request in progress on this card" and can pass 7, so the rows follow the data */
     const N = Math.max(8, ...d.R.filter(r => r[0] === c).map(r => r[1] + 1));
     const H = N * ROW + 26 + POOL + 30;
     let g = "";
     for (let s = 0; s < N; s++) g += `<text x="${L - 8}" y="${s * ROW + ROW / 2 + 5}" text-anchor="end" class="st-lab">${s + 1}</text><line x1="${L}" x2="${W - 10}" y1="${(s + 1) * ROW}" y2="${(s + 1) * ROW}" class="st-grid"/>`;
+    /* David 「offload 或 switch request」: R field 8 = second the request moved to this card (null = stayed); a white arrow on the bar */
+    const sw = r => { if (r[8] == null) return ""; const X = x(r[8]), y = r[1] * ROW + 3, from = 2 + (1 - c), to = 2 + c, up = c === 1;
+      return `<g class="st-sw"><title>從 GPU ${from} 轉到 GPU ${to}，第 ${r[8]} 秒 · moved from GPU ${from} to GPU ${to} at ${r[8]} s</title><line x1="${X}" x2="${X}" y1="${y - 2}" y2="${y + ROW - 4}" stroke="#fff" stroke-width="2"/><path d="${up ? `M${X - 6} ${y + 6}L${X} ${y - 2}L${X + 6} ${y + 6}` : `M${X - 6} ${y + ROW - 12}L${X} ${y + ROW - 4}L${X + 6} ${y + ROW - 12}`}" fill="#fff"/></g>`; };
     /* R&D: KV growth per request (RK, always an estimate) drawn inside its bar, from reading the question to the last word */
     g += rs.map(r => {
       const w = Math.max(2, x(r[3]) - x(r[2])), yb = r[1] * ROW + ROW - 3, curve = rk.get(r[6]), top = curve ? Math.max(...curve.map(p => p[1])) : 0;
       const line = curve ? `<polyline fill="none" stroke="rgba(0,0,0,.55)" stroke-width="2" points="${curve.map(p => x(p[0]).toFixed(1) + "," + (yb - p[1] / kmax * (ROW - 6)).toFixed(1)).join(" ")}"/>` : "";
-      return `<g><title>${LEN[r[4]][0]} · ${r[2]}–${r[3]} s · 首字 first word ${r[5]} s${r[7] ? ` · 排隊 queued ${r[7]} s` : ""}${curve ? ` · KV 最高 peak ${top.toLocaleString("en-US")} tokens（推算 estimated）` : ""}</title><rect x="${x(r[2]).toFixed(1)}" y="${r[1] * ROW + 3}" width="${w.toFixed(1)}" height="${ROW - 6}" fill="${LEN[r[4]][1]}"/>${line}</g>`.replace("<g>", `<g data-s="${r[2]}" data-e="${r[3]}">`);
+      return `<g><title>${LEN[r[4]][0]} · ${r[2]}–${r[3]} s · 首字 first word ${r[5]} s${r[7] ? ` · 排隊 queued ${r[7]} s` : ""}${curve ? ` · KV 最高 peak ${top.toLocaleString("en-US")} tokens（推算 estimated）` : ""}</title><rect x="${x(r[2]).toFixed(1)}" y="${r[1] * ROW + 3}" width="${w.toFixed(1)}" height="${ROW - 6}" fill="${LEN[r[4]][1]}"/>${line}${sw(r)}</g>`.replace("<g>", `<g data-s="${r[2]}" data-e="${r[3]}">`);
     }).join("");
     const step = T > 600 ? 120 : T > 200 ? 60 : 20;
     for (let t = t0; t <= t1; t += step) g += `<text x="${x(t)}" y="${N * ROW + 20}" text-anchor="${t + step > t1 ? "end" : t > t0 ? "middle" : "start"}" class="st-lab">${t}s</text>`;
@@ -76,7 +79,10 @@
       const segs = p.act.sort((a, b) => b.kv - a.kv).map(a => { const w = a.kv / tot * used; return `<span style="width:${w}%;background:${LEN[a.r[4]][1]}" title="${LEN[a.r[4]][0]} · KV ${Math.round(a.kv).toLocaleString("en-US")} tokens">${w > 9 ? LEN[a.r[4]][0] : ""}</span>`; }).join("");
       const big = p.act.filter(a => a.r[4] === 2), bigW = Math.round(big.reduce((a, b) => a + b.kv, 0) / tot * used), rest = p.act.length - big.length;
       const say = big.length && rest ? bi(`${big.length} × 64K take ${bigW}% of the pool; the other ${rest} requests share ${Math.round(used - bigW)}%`, `${big.length} 筆 64K 占記憶體池 ${bigW}%；其他 ${rest} 筆合計 ${Math.round(used - bigW)}%`) : bi(`${p.act.length} requests running · pool ${Math.round(used)}% reserved`, `${p.act.length} 筆處理中・記憶體池預留 ${Math.round(used)}%`);
-      cd.querySelector(".st-pool").innerHTML = `<p class="st-pt">${bi(`At ${Math.round(t)} s: memory pool split by request (estimated)`, `第 ${Math.round(t)} 秒：記憶體池各筆占比（推算）`)}</p><div class="st-pbar">${segs}</div><p class="st-ps">${say}</p>`;
+      /* R&D 12/15: when one long document matches the rest (within 20%), say it in plain words */
+      const same = big.length === 1 && rest > 1 && Math.abs(bigW - (used - bigW)) <= 0.2 * Math.max(bigW, used - bigW);
+      const plain = same ? `<p class="st-ps st-big">${bi(`One long document takes about as much memory as the other ${rest} users combined`, `一筆長文件占的記憶體≈其他 ${rest} 人加起來`)}</p>` : "";
+      cd.querySelector(".st-pool").innerHTML = `<p class="st-pt">${bi(`At ${Math.round(t)} s: memory pool split by request (estimated)`, `第 ${Math.round(t)} 秒：記憶體池各筆占比（推算）`)}</p><div class="st-pbar">${segs}</div><p class="st-ps">${say}</p>${plain}`;
     });
     const r = host.querySelector(".st-range"); if (r && +r.value !== Math.round(t)) r.value = Math.round(t);
     const o = host.querySelector(".st-tval"); if (o) o.textContent = Math.round(t) + " s";
@@ -113,7 +119,7 @@
             (scene === "fault" ? `<p class="st-cfg">${bi(`64K surge, ${t0}–${t1} s of the peak run, enlarged`, `64K 爆量：巔峰測試 ${t0}～${t1} 秒放大`)}</p>` : "") +
             `<p class="st-key">${LEN.map(l => `<i style="background:${l[1]}"></i>${l[0]}`).join("")}<span>${bi("Rows = slot (vLLM: n-th request in progress) · hover a bar for details", "列＝slot（vLLM：同卡同時第幾筆）・滑過橫條看細節")}</span></p>` +
             `<p class="st-key"><i style="background:#e8d98a;height:3px"></i>${bi("Reserved", "預留")}` + ((d.KA || []).length ? `<i style="background:#5fd4c4;height:3px;margin-left:8px"></i>${d.KA_src === "measured" ? bi("Actually used (measured)", "實際使用（量測）") : bi("Actually used (estimated)", "實際使用（推算）")}` : `<span>${bi("Actually used: only in the new tests", "實際使用：新測試才有")}</span>`) +
-            `<span>${bi("dashed = 100% of the memory pool", "虛線＝記憶體池 100%")}</span>` + ((d.RK || []).length ? `<span>${bi("dark line in a bar = that request's KV growth (estimated)", "橫條內深色線＝該筆 KV 增長（推算）")}</span>` : "") + `</p>` +
+            `<span>${bi("dashed = 100% of the memory pool", "虛線＝記憶體池 100%")}</span>` + (d.R.some(r => r[7] != null) ? `<span><b style="color:#fff">↕</b> ${bi("Switched card (hover for when)", "轉卡（滑過看時間）")}</span>` : "") + ((d.RK || []).length ? `<span>${bi("dark line in a bar = that request's KV growth (estimated)", "橫條內深色線＝該筆 KV 增長（推算）")}</span>` : "") + `</p>` +
             `<div class="st-ctl"><button type="button" class="st-play">${bi("▶ Play", "▶ 播放")}</button><input type="range" class="st-range" min="${t0}" max="${t1}" step="1" value="${t0}" aria-label="Time"><output class="st-tval"></output><button type="button" class="st-ex">${bi("Example: a 64K request squeezes the others", "範例：64K 進來，其他被擠小")}</button></div>` +
             [0, 1].map(k => card(d, k, t0, t1)).join("") + "</section>";
           player(host, d, t0, t1);
