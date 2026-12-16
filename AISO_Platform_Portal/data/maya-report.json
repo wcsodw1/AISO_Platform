@@ -680,8 +680,8 @@
      ]
     ],
     "say": [
-     "Maya answered 93 of 100 correctly, llama.cpp 88: no worse (Q4_K_XL file; Q4_K_M, 12/14: Maya 91, llama.cpp 80).",
-     "100 題 Maya 答對 93 題、llama.cpp 88 題，品質未下降（Q4_K_XL 檔；Q4_K_M 於 12/14 評測：Maya 91、llama.cpp 80）。"
+     "Q4_K_XL file (12/06): Maya 93 of 100, llama.cpp 88 on the same file; not the baseline. Baseline (Q4_K_M, 12/14, b12887): llama.cpp 80, Maya 91.",
+     "Q4_K_XL 檔（12/06）：Maya 答對 93、同檔 llama.cpp 88，非基準。基準（Q4_K_M，12/14，b12887）：llama.cpp 80，Maya 91。"
     ]
    },
    {

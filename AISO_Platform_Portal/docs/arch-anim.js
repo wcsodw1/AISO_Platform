@@ -9,8 +9,8 @@
   var S = {
     dynamo: [[[U, UZ, ["Users"], [0]], ["Dynamo does <b>not look at memory</b>", "Dynamo <b>未考量快取</b>，依序輪流分派", ["Dynamo"], [1, 2]], [["GPU B"], [2]]],
              [[U, UZ, ["Users"], [0]], ["Dynamo first <b>looks at memory</b>", "Dynamo 先<b>查詢快取位置</b>", ["Dynamo"], []], [["GPU A"], [1]]]],
-    sglang: [[["Users send the <b>same opening text</b>", "使用者送出<b>相同的開頭文字</b>", ["Users"], [0]], box("Reuse is <b>switched off</b>", "<b>未啟用重用</b>", "reuse switched off"), [["Reads it again"], [0]]],
-             [["Users send the <b>same opening text</b>", "使用者送出<b>相同的開頭文字</b>", ["Users"], [0]], box("Reuse is <b>switched on</b>", "<b>啟用重用</b>", "reuse switched on"), [["Reads it once"], [0]]]],
+    sglang: [[["<b>38 users</b> at peak on two cards", "尖峰 <b>38 人</b>同時使用兩張卡", ["Users"], [0]], box("Baseline: <b>llama.cpp Q4_K_M</b>", "基準：<b>llama.cpp Q4_K_M</b>", "Q4_K_M, 2 cards"), [["Peak: 50.6 s"], [0]]],
+             [["<b>38 users</b> at peak on two cards", "尖峰 <b>38 人</b>同時使用兩張卡", ["Users"], [0]], box("<b>SGLang BF16</b>, reuse off", "<b>SGLang BF16</b>，關閉重用", "BF16, 2 cards"), [["Peak: 21.1 s"], [0]]]],
     lmcache: [[["The <b>same prompt</b> arrives", "<b>同一段提示</b>輸入", ["Users"], [0]], box("The KV cache is kept in <b>GPU memory only</b>", "KV 快取<b>只放在 GPU 記憶體</b>", "KV cache: GPU memory only"), [["Cache thrown away"], []]],
               [["The <b>same prompt</b> arrives", "<b>同一段提示</b>輸入", ["Users"], [0]], ["The KV cache is <b>saved</b> to CPU / SSD", "KV 快取<b>存到 CPU／SSD</b>", ["LMCache", "CPU / SSD"], [1]], [["CPU / SSD"], [-1]]]],
     eagle4: [[["Users send a request", "使用者送出請求", ["Users"], [0]], box("The big model writes <b>every word itself</b>", "大模型<b>每個詞皆自行生成</b>", "One word per step"), [["One word per step"], []]],

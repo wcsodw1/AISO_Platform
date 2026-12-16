@@ -14,7 +14,7 @@
    ],
    [
     "Conclusion: worth using for long documents. 30% to 98% more words per second and the first word 2 to 3 times sooner; answers are as good (91 of 100 right against 93).",
-    "結論：建議用於長文件情境。每秒輸出增加 30% 至 98%、首字延遲縮短 2 至 3 倍；回答品質相當（100 題答對 91，llama.cpp 93）。"
+    "結論：建議用於長文件情境。每秒輸出增加 30% 至 98%、首字延遲縮短 2 至 3 倍；回答品質相當（100 題答對 91，llama.cpp 93；AMD 機器、無同條件基準）。"
    ],
    [
     "Tuning: turning on its draft helper adds 22% on short questions only; on long documents it guessed nothing right.",
@@ -249,8 +249,8 @@
    "mean_zh": "三種設定各回答 100 題，比較草稿模型啟用與否。",
    "tone": "good",
    "big": "91/100",
-   "big_en": "questions right (llama.cpp 93)",
-   "big_zh": "題答對（llama.cpp 93）",
+   "big_en": "questions right (llama.cpp 93, AMD machine, no same-condition baseline)",
+   "big_zh": "題答對（llama.cpp 93，AMD 機器、無同條件基準）",
    "label_en": "Limits",
    "label_zh": "限制",
    "sum_en": "The draft was not actually on in the 12/05 test; this time it was, and it only helps short questions.",
@@ -669,8 +669,8 @@
      ]
     ],
     "say": [
-     "Answers are almost the same: 91 right with gufo, 93 with llama.cpp.",
-     "回答品質相當：gufo 答對 91 題，llama.cpp 答對 93 題。"
+     "Answers are almost the same: 91 right with gufo, 93 with llama.cpp on the AMD machine (no same-condition baseline).",
+     "回答品質相當：gufo 答對 91 題，llama.cpp 答對 93 題（AMD 機器、無同條件基準）。"
     ]
    }
   ],
