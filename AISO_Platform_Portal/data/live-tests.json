@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "13:58",
+ "updated": "14:27",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -504,13 +504,13 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T8 Qwen3.6, run 1",
      "name_zh": "兩卡一起跑一天劇本・T8・Qwen3.6 第 1 輪",
-     "status": "run",
+     "status": "done",
      "plan": [
       "11:57",
       "12:45"
      ],
-     "note_en": "Running · to about 12:45",
-     "note_zh": "執行中・約到 12:45",
+     "note_en": "Done 11:57–12:45 · normal passes, peak fails (about 10 users per card)",
+     "note_zh": "完成 11:57–12:45・平時達標，尖峰撐不住（每卡約 10 人）",
      "blk_en": "T8",
      "blk_zh": "T8"
     },
@@ -563,13 +563,13 @@
      "key": "c3_v6b",
      "name_en": "Three cards · V6b (V6 re-run with the fixed re-send rule)",
      "name_zh": "三卡・V6b（V6 改送條件修正後重跑）",
-     "status": "wait",
+     "status": "stop",
      "plan": [
       "17:00",
       "17:45"
      ],
-     "note_en": "About 17:00–17:45",
-     "note_zh": "約 17:00～17:45",
+     "note_en": "Paused: GPU 7 hardware memory error at 14:25, card disabled",
+     "note_zh": "暫停：GPU 7 於 14:25 發生硬體記憶體錯誤，已停用",
      "blk_en": "V6b",
      "blk_zh": "V6b"
     },
@@ -577,13 +577,13 @@
      "key": "c3_v7",
      "name_en": "Three cards · V7 (Gemma batch 4096 + QAT + MTP on b12887)",
      "name_zh": "三卡・V7（Gemma 在 b12887 上同時加大 batch＋QAT＋MTP）",
-     "status": "wait",
+     "status": "stop",
      "plan": [
       "16:30",
       "17:15"
      ],
-     "note_en": "Approved by David · from about 16:30",
-     "note_zh": "David 已同意・約 16:30 起",
+     "note_en": "Paused: GPU 7 hardware memory error at 14:25, card disabled",
+     "note_zh": "暫停：GPU 7 於 14:25 發生硬體記憶體錯誤，已停用",
      "blk_en": "V7",
      "blk_zh": "V7"
     },
@@ -591,13 +591,13 @@
      "key": "c3_v8",
      "name_en": "Three cards · V8 (each card on its best engine)",
      "name_zh": "三卡・V8（三卡各用最佳引擎）",
-     "status": "wait",
+     "status": "stop",
      "plan": [
       "17:45",
       "18:30"
      ],
-     "note_en": "Approved by David · from about 17:45, about 45 min · waits for R&D's engine choice",
-     "note_zh": "David 已同意・約 17:45 起、約 45 分鐘・等研發部選引擎",
+     "note_en": "Paused: GPU 7 hardware memory error at 14:25, card disabled",
+     "note_zh": "暫停：GPU 7 於 14:25 發生硬體記憶體錯誤，已停用",
      "blk_en": "V8",
      "blk_zh": "V8"
     },
@@ -610,8 +610,8 @@
       "18:30",
       "01:00"
      ],
-     "note_en": "Approved by David · after V8, to about 01:00 tomorrow · scripts being written; each start time sent per run",
-     "note_zh": "David 已同意・接在 V8 後，約到明天 01:00・腳本陸續寫，開跑時間逐格通知",
+     "note_en": "To be rescheduled without GPU 7",
+     "note_zh": "待重排（不用 GPU 7）",
      "blk_en": "Pairings",
      "blk_zh": "配搭"
     }
@@ -1103,13 +1103,13 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T8 Qwen3.6, run 1",
      "name_zh": "兩卡一起跑一天劇本・T8・Qwen3.6 第 1 輪",
-     "status": "run",
+     "status": "done",
      "plan": [
       "11:57",
       "12:45"
      ],
-     "note_en": "Running · to about 12:45",
-     "note_zh": "執行中・約到 12:45",
+     "note_en": "Done 11:57–12:45 · normal passes, peak fails (about 10 users per card)",
+     "note_zh": "完成 11:57–12:45・平時達標，尖峰撐不住（每卡約 10 人）",
      "blk_en": "T8",
      "blk_zh": "T8"
     },
@@ -1162,13 +1162,13 @@
      "key": "c3_v6b",
      "name_en": "Three cards · V6b (V6 re-run with the fixed re-send rule)",
      "name_zh": "三卡・V6b（V6 改送條件修正後重跑）",
-     "status": "wait",
+     "status": "stop",
      "plan": [
       "17:00",
       "17:45"
      ],
-     "note_en": "About 17:00–17:45",
-     "note_zh": "約 17:00～17:45",
+     "note_en": "Paused: GPU 7 hardware memory error at 14:25, card disabled",
+     "note_zh": "暫停：GPU 7 於 14:25 發生硬體記憶體錯誤，已停用",
      "blk_en": "V6b",
      "blk_zh": "V6b"
     },
@@ -1176,13 +1176,13 @@
      "key": "c3_v7",
      "name_en": "Three cards · V7 (Gemma batch 4096 + QAT + MTP on b12887)",
      "name_zh": "三卡・V7（Gemma 在 b12887 上同時加大 batch＋QAT＋MTP）",
-     "status": "wait",
+     "status": "stop",
      "plan": [
       "16:30",
       "17:15"
      ],
-     "note_en": "Approved by David · from about 16:30",
-     "note_zh": "David 已同意・約 16:30 起",
+     "note_en": "Paused: GPU 7 hardware memory error at 14:25, card disabled",
+     "note_zh": "暫停：GPU 7 於 14:25 發生硬體記憶體錯誤，已停用",
      "blk_en": "V7",
      "blk_zh": "V7"
     },
@@ -1190,13 +1190,13 @@
      "key": "c3_v8",
      "name_en": "Three cards · V8 (each card on its best engine)",
      "name_zh": "三卡・V8（三卡各用最佳引擎）",
-     "status": "wait",
+     "status": "stop",
      "plan": [
       "17:45",
       "18:30"
      ],
-     "note_en": "Approved by David · from about 17:45, about 45 min · waits for R&D's engine choice",
-     "note_zh": "David 已同意・約 17:45 起、約 45 分鐘・等研發部選引擎",
+     "note_en": "Paused: GPU 7 hardware memory error at 14:25, card disabled",
+     "note_zh": "暫停：GPU 7 於 14:25 發生硬體記憶體錯誤，已停用",
      "blk_en": "V8",
      "blk_zh": "V8"
     },
@@ -1209,8 +1209,8 @@
       "18:30",
       "01:00"
      ],
-     "note_en": "Approved by David · after V8, to about 01:00 tomorrow · scripts being written; each start time sent per run",
-     "note_zh": "David 已同意・接在 V8 後，約到明天 01:00・腳本陸續寫，開跑時間逐格通知",
+     "note_en": "To be rescheduled without GPU 7",
+     "note_zh": "待重排（不用 GPU 7）",
      "blk_en": "Pairings",
      "blk_zh": "配搭"
     }
@@ -1349,13 +1349,13 @@
      "key": "c3_v6b",
      "name_en": "Three cards · V6b (V6 re-run with the fixed re-send rule)",
      "name_zh": "三卡・V6b（V6 改送條件修正後重跑）",
-     "status": "wait",
+     "status": "stop",
      "plan": [
       "17:00",
       "17:45"
      ],
-     "note_en": "About 17:00–17:45",
-     "note_zh": "約 17:00～17:45",
+     "note_en": "Paused: GPU 7 hardware memory error at 14:25, card disabled",
+     "note_zh": "暫停：GPU 7 於 14:25 發生硬體記憶體錯誤，已停用",
      "blk_en": "V6b",
      "blk_zh": "V6b"
     },
@@ -1363,13 +1363,13 @@
      "key": "c3_v7",
      "name_en": "Three cards · V7 (Gemma batch 4096 + QAT + MTP on b12887)",
      "name_zh": "三卡・V7（Gemma 在 b12887 上同時加大 batch＋QAT＋MTP）",
-     "status": "wait",
+     "status": "stop",
      "plan": [
       "16:30",
       "17:15"
      ],
-     "note_en": "Approved by David · from about 16:30",
-     "note_zh": "David 已同意・約 16:30 起",
+     "note_en": "Paused: GPU 7 hardware memory error at 14:25, card disabled",
+     "note_zh": "暫停：GPU 7 於 14:25 發生硬體記憶體錯誤，已停用",
      "blk_en": "V7",
      "blk_zh": "V7"
     },
@@ -1377,15 +1377,29 @@
      "key": "c3_v8",
      "name_en": "Three cards · V8 (each card on its best engine)",
      "name_zh": "三卡・V8（三卡各用最佳引擎）",
-     "status": "wait",
+     "status": "stop",
      "plan": [
       "17:45",
       "18:30"
      ],
-     "note_en": "Approved by David · from about 17:45, about 45 min · waits for R&D's engine choice",
-     "note_zh": "David 已同意・約 17:45 起、約 45 分鐘・等研發部選引擎",
+     "note_en": "Paused: GPU 7 hardware memory error at 14:25, card disabled",
+     "note_zh": "暫停：GPU 7 於 14:25 發生硬體記憶體錯誤，已停用",
      "blk_en": "V8",
      "blk_zh": "V8"
+    },
+    {
+     "key": "g7_hw",
+     "status": "stop",
+     "plan": [
+      "14:25",
+      "—"
+     ],
+     "note_en": "Paused: GPU 7 hardware memory error at 14:25, card disabled",
+     "note_zh": "暫停：GPU 7 於 14:25 發生硬體記憶體錯誤，已停用",
+     "name_en": "GPU 7 single-card supplementary tests",
+     "name_zh": "GPU 7 單卡補測",
+     "blk_en": "GPU 7",
+     "blk_zh": "GPU 7"
     }
    ]
   }
