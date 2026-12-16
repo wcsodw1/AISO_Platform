@@ -1,0 +1,248 @@
+{
+ "intro": [
+  "Same RTX PRO 6000, same engine (llama.cpp Q4_K_M): how well each model answers.",
+  "同一張 RTX PRO 6000、同一引擎（llama.cpp Q4_K_M），比較各模型答題能力。"
+ ],
+ "first": [
+  "First pair: Inkling 2 Mini vs Gemma 4 26B, starting once the benchmarks are downloaded",
+  "第一組比較：Inkling 2 Mini 對 Gemma 4 26B，題庫下載後開測"
+ ],
+ "foot": [
+  "Other benchmarks run after download approval (Gemma 4 26B first); output cap 4,096.",
+  "其餘題庫待 David 同意下載後測（先測 Gemma 4 26B）；輸出上限 4,096。"
+ ],
+ "cmp": [
+  "for comparison",
+  "比較用"
+ ],
+ "vis": [
+  "VIS model",
+  "VIS 正式"
+ ],
+ "cols": [
+  {
+   "en": "Coding, 100 questions",
+   "zh": "程式 100 題",
+   "tip_en": "Our quick screen: HumanEval+ 50, MBPP+ 30, debugging 12, long-document 8; count of correct answers",
+   "tip_zh": "自製快篩：HumanEval+ 50、MBPP+ 30、除錯 12、長文件 8；計答對題數"
+  },
+  {
+   "en": "Traditional Chinese knowledge · TMMLU+",
+   "zh": "繁中知識 TMMLU+",
+   "tip_en": "660 questions (66 subjects × 10): Traditional Chinese knowledge",
+   "tip_zh": "660 題（66 科 × 10）：繁體中文知識"
+  },
+  {
+   "en": "Following instructions · IFEval",
+   "zh": "照指示 IFEval",
+   "tip_en": "541 prompts: does the answer follow format and length instructions",
+   "tip_zh": "541 題：回答是否照格式、長度等指示"
+  },
+  {
+   "en": "Calling tools · BFCL",
+   "zh": "呼叫工具 BFCL",
+   "tip_en": "52 cases (single, multiple, parallel calls): are tool calls correct",
+   "tip_zh": "52 題（單一／多個／平行呼叫）：工具呼叫是否正確"
+  },
+  {
+   "en": "Writing code · HumanEval+ 164",
+   "zh": "寫程式 HumanEval 164",
+   "tip_en": "164 problems: write a function that passes the tests (EvalPlus)",
+   "tip_zh": "164 題：寫出通過測試的函式（EvalPlus）"
+  },
+  {
+   "en": "Long documents · RULER 8K / 64K",
+   "zh": "長文件 RULER 8K／64K",
+   "tip_en": "13 task types × 10 at 8K and 64K: finding and using facts in long input",
+   "tip_zh": "8K 與 64K 各 13 類 × 10 題：在長文件中找出並使用資訊"
+  }
+ ],
+ "rows": [
+  {
+   "en": "Gemma 4 26B",
+   "zh": "Gemma 4 26B",
+   "cmp": false,
+   "cells": [
+    [
+     "90–91 (12/08, 12/14, b11561)",
+     "90～91（12/08、12/14，b11561）"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ]
+   ]
+  },
+  {
+   "en": "Inkling 2 Mini",
+   "zh": "Inkling 2 Mini",
+   "cmp": true,
+   "cells": [
+    [
+     "80 (12/14, b12887; 17 cut off at the 2,048-token cap, so low)",
+     "80（12/14，b12887；17 題被 2,048 token 上限截斷，偏低）"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ]
+   ]
+  },
+  {
+   "en": "Qwen3.6 35B",
+   "zh": "Qwen3.6 35B",
+   "cmp": false,
+   "cells": [
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ]
+   ]
+  },
+  {
+   "en": "Qwen3.8 27B",
+   "zh": "Qwen3.8 27B",
+   "cmp": false,
+   "cells": [
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ]
+   ]
+  },
+  {
+   "en": "Gemma 4 31B",
+   "zh": "Gemma 4 31B",
+   "cmp": true,
+   "cells": [
+    [
+     "92 (12/08, b11561, standard settings in the Optimize report)",
+     "92（12/08，b11561，Optimize 報告原始設定）"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ]
+   ]
+  },
+  {
+   "en": "Muse Glimmer 30B",
+   "zh": "Muse Glimmer 30B",
+   "cmp": true,
+   "cells": [
+    [
+     "89 (Glimmer report)",
+     "89（Glimmer 報告）"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ]
+   ]
+  }
+ ]
+}
