@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "14:42",
+ "updated": "16:30",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -590,18 +590,78 @@
      "blk_zh": "V8"
     },
     {
-     "key": "pair_b1",
-     "name_en": "First batch of pairings (G4, G5, G2, Q3, Q2, I5 Maya, G13 Magnitude; about 55 min each)",
-     "name_zh": "第一批配搭測試（G4、G5、G2、Q3、Q2、I5 Maya、G13 Magnitude，各約 55 分鐘）",
+     "key": "q38_single",
+     "name_en": "Qwen3.8 27B on one card, llama.cpp, 12 cells (1/5/10/20 users × 4K/8K/16K)",
+     "name_zh": "Qwen3.8 27B 單卡 llama.cpp 12 格（1／5／10／20 人 × 4K／8K／16K）",
+     "status": "run",
+     "plan": [
+      "16:12",
+      "17:05"
+     ],
+     "note_en": "Running since 16:12; ends about 17:05 (estimate)",
+     "note_zh": "16:12 起執行中；約 17:05 結束（推估）",
+     "blk_en": "Qwen3.8 single",
+     "blk_zh": "Qwen3.8 單卡",
+     "start": "16:12"
+    },
+    {
+     "key": "tc_q3",
+     "name_en": "Two cards, one-day script · Q3: Qwen3.8 SGLang (EAGLE-4 off)",
+     "name_zh": "兩卡一起跑一天劇本・Q3：Qwen3.8 SGLang（不開 EAGLE-4）",
      "status": "wait",
      "plan": [
-      "18:30",
-      "01:00"
+      "17:05",
+      "18:05"
      ],
-     "note_en": "To be rescheduled without GPU 7",
-     "note_zh": "待重排（不用 GPU 7）",
-     "blk_en": "Pairings",
-     "blk_zh": "配搭"
+     "note_en": "Queued; starts once both single-card runs end; about 17:05–18:05 (estimate)",
+     "note_zh": "已排；兩張單卡都結束才開跑；約 17:05～18:05（推估）",
+     "blk_en": "Q3",
+     "blk_zh": "Q3",
+     "pair": true
+    },
+    {
+     "key": "cap_ink_gemma",
+     "name_en": "Capability test: Inkling 2 Mini / Gemma 4 26B (llama.cpp b12887)",
+     "name_zh": "能力測試：Inkling 2 Mini／Gemma 4 26B（llama.cpp b12887）",
+     "status": "wait",
+     "plan": [
+      "18:05",
+      "19:35"
+     ],
+     "note_en": "Queued; GPU 2 Inkling, GPU 3 Gemma; TMMLU+, IFEval, BFCL, HumanEval 164, RULER, coding 100; about 18:05–19:35 (estimate)",
+     "note_zh": "排隊；GPU 2 Inkling、GPU 3 Gemma；TMMLU+、IFEval、BFCL、HumanEval 164、RULER、程式 100 題；約 18:05～19:35（推估）",
+     "blk_en": "Capability",
+     "blk_zh": "能力測試"
+    },
+    {
+     "key": "tc_q2",
+     "name_en": "Two cards, one-day script · Q2: Qwen3.8 SGLang + EAGLE-4",
+     "name_zh": "兩卡一起跑一天劇本・Q2：Qwen3.8 SGLang＋EAGLE-4",
+     "status": "wait",
+     "plan": [
+      "19:35",
+      "20:35"
+     ],
+     "note_en": "Only if Q3 peak is 10 s or less; about 19:35–20:35 (estimate)",
+     "note_zh": "只在 Q3 尖峰 ≤10 秒時跑；約 19:35～20:35（推估）",
+     "blk_en": "Q2",
+     "blk_zh": "Q2",
+     "pair": true
+    },
+    {
+     "key": "tc_t7_vara",
+     "name_en": "Two cards, one-day script · T7 variant: stop card A (4K/8K)",
+     "name_zh": "兩卡一起跑一天劇本・T7 變體：停卡 A（4K／8K）",
+     "status": "wait",
+     "plan": [
+      "20:35",
+      "21:25"
+     ],
+     "note_en": "Awaiting David's approval; about 20:35–21:25 (estimate)",
+     "note_zh": "待 David 同意；約 20:35～21:25（推估）",
+     "blk_en": "T7 stop A",
+     "blk_zh": "T7 停卡 A",
+     "pair": true
     }
    ]
   },
@@ -1177,18 +1237,110 @@
      "blk_zh": "V8"
     },
     {
-     "key": "pair_b1",
-     "name_en": "First batch of pairings (G4, G5, G2, Q3, Q2, I5 Maya, G13 Magnitude; about 55 min each)",
-     "name_zh": "第一批配搭測試（G4、G5、G2、Q3、Q2、I5 Maya、G13 Magnitude，各約 55 分鐘）",
+     "key": "g3_gemma_cal",
+     "name_en": "Gemma 4 26B calibration, 2 cells (1 × 8K, 5 × 8K)",
+     "name_zh": "Gemma 4 26B 校正 2 格（1×8K、5×8K）",
+     "status": "done",
+     "plan": [
+      "16:12",
+      "16:16"
+     ],
+     "note_en": "Done 16:12–16:16",
+     "note_zh": "16:12～16:16 完成",
+     "blk_en": "Gemma cal.",
+     "blk_zh": "Gemma 校正",
+     "start": "16:12",
+     "end": "16:16"
+    },
+    {
+     "key": "g3_gemma_vllm",
+     "name_en": "Gemma 4 26B vLLM, 6 cells",
+     "name_zh": "Gemma 4 26B vLLM 6 格",
+     "status": "done",
+     "plan": [
+      "16:16",
+      "16:24"
+     ],
+     "note_en": "Done 16:16–16:24",
+     "note_zh": "16:16～16:24 完成",
+     "blk_en": "Gemma vLLM",
+     "blk_zh": "Gemma vLLM",
+     "start": "16:16",
+     "end": "16:24"
+    },
+    {
+     "key": "g3_inkling_vllm",
+     "name_en": "Inkling 2 Mini vLLM, 6 cells",
+     "name_zh": "Inkling 2 Mini vLLM 6 格",
+     "status": "run",
+     "plan": [
+      "16:24",
+      "16:40"
+     ],
+     "note_en": "Running since 16:24; ends about 16:40 (estimate)",
+     "note_zh": "16:24 起執行中；約 16:40 結束（推估）",
+     "blk_en": "Inkling vLLM",
+     "blk_zh": "Inkling vLLM",
+     "start": "16:24"
+    },
+    {
+     "key": "tc_q3",
+     "name_en": "Two cards, one-day script · Q3: Qwen3.8 SGLang (EAGLE-4 off)",
+     "name_zh": "兩卡一起跑一天劇本・Q3：Qwen3.8 SGLang（不開 EAGLE-4）",
      "status": "wait",
      "plan": [
-      "18:30",
-      "01:00"
+      "17:05",
+      "18:05"
      ],
-     "note_en": "To be rescheduled without GPU 7",
-     "note_zh": "待重排（不用 GPU 7）",
-     "blk_en": "Pairings",
-     "blk_zh": "配搭"
+     "note_en": "Queued; starts once both single-card runs end; about 17:05–18:05 (estimate)",
+     "note_zh": "已排；兩張單卡都結束才開跑；約 17:05～18:05（推估）",
+     "blk_en": "Q3",
+     "blk_zh": "Q3",
+     "pair": true
+    },
+    {
+     "key": "cap_ink_gemma",
+     "name_en": "Capability test: Inkling 2 Mini / Gemma 4 26B (llama.cpp b12887)",
+     "name_zh": "能力測試：Inkling 2 Mini／Gemma 4 26B（llama.cpp b12887）",
+     "status": "wait",
+     "plan": [
+      "18:05",
+      "19:35"
+     ],
+     "note_en": "Queued; GPU 2 Inkling, GPU 3 Gemma; TMMLU+, IFEval, BFCL, HumanEval 164, RULER, coding 100; about 18:05–19:35 (estimate)",
+     "note_zh": "排隊；GPU 2 Inkling、GPU 3 Gemma；TMMLU+、IFEval、BFCL、HumanEval 164、RULER、程式 100 題；約 18:05～19:35（推估）",
+     "blk_en": "Capability",
+     "blk_zh": "能力測試"
+    },
+    {
+     "key": "tc_q2",
+     "name_en": "Two cards, one-day script · Q2: Qwen3.8 SGLang + EAGLE-4",
+     "name_zh": "兩卡一起跑一天劇本・Q2：Qwen3.8 SGLang＋EAGLE-4",
+     "status": "wait",
+     "plan": [
+      "19:35",
+      "20:35"
+     ],
+     "note_en": "Only if Q3 peak is 10 s or less; about 19:35–20:35 (estimate)",
+     "note_zh": "只在 Q3 尖峰 ≤10 秒時跑；約 19:35～20:35（推估）",
+     "blk_en": "Q2",
+     "blk_zh": "Q2",
+     "pair": true
+    },
+    {
+     "key": "tc_t7_vara",
+     "name_en": "Two cards, one-day script · T7 variant: stop card A (4K/8K)",
+     "name_zh": "兩卡一起跑一天劇本・T7 變體：停卡 A（4K／8K）",
+     "status": "wait",
+     "plan": [
+      "20:35",
+      "21:25"
+     ],
+     "note_en": "Awaiting David's approval; about 20:35–21:25 (estimate)",
+     "note_zh": "待 David 同意；約 20:35～21:25（推估）",
+     "blk_en": "T7 stop A",
+     "blk_zh": "T7 停卡 A",
+     "pair": true
     }
    ]
   },
@@ -1383,6 +1535,16 @@
    "tag": [
     "Not scheduled",
     "未排"
+   ]
+  },
+  {
+   "name_en": "Deferred: first batch of pairings (G4, G5, G2, I5 Maya, G13 Magnitude)",
+   "name_zh": "延後：第一批配搭（G4、G5、G2、I5 Maya、G13 Magnitude）",
+   "note_en": "Gemma and Inkling already use Basalt; reuse waits for VIS",
+   "note_zh": "Gemma、Inkling 已定 Basalt；重用等 VIS 回覆",
+   "tag": [
+    "Deferred",
+    "延後"
    ]
   }
  ],

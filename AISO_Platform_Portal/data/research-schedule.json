@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-16 16:25",
+ "as_of": "2026-12-16 16:30",
  "sections": [
   {
    "key": "done",
@@ -135,8 +135,8 @@
      "zh": "Gemma、Inkling vLLM（GPU 3）",
      "what_en": "Gemma calibration 2 cells, then Gemma vLLM 6 cells and Inkling vLLM 6 cells",
      "what_zh": "Gemma 校正 2 格，接 Gemma vLLM 6 格、Inkling vLLM 6 格",
-     "time_en": "16:12 – 16:40",
-     "time_zh": "16:12～16:40",
+     "time_en": "16:12 – about 16:40 (Gemma done; Inkling from 16:24)",
+     "time_zh": "16:12～約 16:40（Gemma 完成；Inkling 16:24 起）",
      "href": ""
     },
     {
@@ -187,26 +187,35 @@
      "zh": "1. Q3：Qwen3.8 兩卡 SGLang",
      "what_en": "One-day scenario without EAGLE-4: can Qwen3.8 leave llama.cpp?",
      "what_zh": "一天情境、不開 EAGLE-4：Qwen3.8 能否脫離 llama.cpp",
-     "time_en": "about 17:30 – 18:30 (script not ready yet, may start later)",
-     "time_zh": "約 17:30～18:30（腳本尚未完成，可能延後）",
+     "time_en": "about 17:05 – 18:05 (estimate; after both single cards)",
+     "time_zh": "約 17:05～18:05（推估；兩張單卡都結束後）",
      "href": ""
     },
     {
-     "en": "2. Q2: Qwen3.8 SGLang + EAGLE-4",
-     "zh": "2. Q2：Qwen3.8 SGLang＋EAGLE-4",
+     "en": "2. Capability test: Inkling 2 Mini / Gemma 4 26B",
+     "zh": "2. 能力測試：Inkling 2 Mini／Gemma 4 26B",
+     "what_en": "llama.cpp b12887; TMMLU+, IFEval, BFCL, HumanEval 164, RULER, coding 100",
+     "what_zh": "llama.cpp b12887；TMMLU+、IFEval、BFCL、HumanEval 164、RULER、程式 100 題",
+     "time_en": "about 18:05 – 19:35 (estimate)",
+     "time_zh": "約 18:05～19:35（推估）",
+     "href": "research.html#cat-models"
+    },
+    {
+     "en": "3. Q2: Qwen3.8 SGLang + EAGLE-4",
+     "zh": "3. Q2：Qwen3.8 SGLang＋EAGLE-4",
      "what_en": "Only if Q3 peak is 10 s or less",
      "what_zh": "只在 Q3 尖峰 ≤10 秒時執行",
-     "time_en": "about 18:30 – 19:30, only if Q3 peak ≤10 s",
-     "time_zh": "約 18:30～19:30（Q3 尖峰 ≤10 秒才執行）",
+     "time_en": "about 19:35 – 20:35 (estimate; only if Q3 peak ≤10 s)",
+     "time_zh": "約 19:35～20:35（推估；Q3 尖峰 ≤10 秒才執行）",
      "href": ""
     },
     {
-     "en": "3. T7 variant: stop card A",
-     "zh": "3. T7 變體：停卡 A",
+     "en": "4. T7 variant: stop card A",
+     "zh": "4. T7 變體：停卡 A",
      "what_en": "Stop the 4K/8K card instead; needs David's approval, skipped otherwise",
      "what_zh": "改停 4K／8K 那張卡；需 David 同意，否則跳過",
-     "time_en": "about 19:30 – 20:20, awaiting David's approval",
-     "time_zh": "約 19:30～20:20（待同意）",
+     "time_en": "about 20:35 – 21:25 (estimate; awaiting approval)",
+     "time_zh": "約 20:35～21:25（推估；待同意）",
      "href": ""
     },
     {
