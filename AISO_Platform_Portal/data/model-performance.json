@@ -99,7 +99,9 @@
    "tip_zh": "量化／引擎品質損失：對原始精度，固定 100 段文字；A 層 BF16 對 Q4_K_M；KLD 越低、選同一個字的比例越高，代表量化損失越小。",
    "stars_en": "llama.cpp tool",
    "stars_zh": "llama.cpp 內建工具",
-   "raw": true
+   "raw": true,
+   "note_en": "Small quantization loss: about 93% of tokens match the full-precision top choice",
+   "note_zh": "Q4_K_M 量化損失小：約 93% 的字和原始精度選的一樣"
   }
  ],
  "rows": [
@@ -157,10 +159,10 @@
      "撞上限 7 題；只算有作答 69.7%；最弱 business、other 各 14／30；取 420 題（每類 30），抓回答開頭或結尾的選項字母評分"
     ],
     [
-     "KLD 0.093 · 92.7%",
-     "KLD 0.093 · 92.7%",
-     "92.7% = share of tokens where the quantized model picks the same top token as BF16. Gemma's own answers in chat format, 100 passages × 2,048 tokens; llama-perplexity tokenizer set to parse special tokens (one-line change, KL-only build); BF16 perplexity 3.50",
-     "92.7%＝量化版與原始精度選同一個字的比例。用 Gemma 自己的回答套聊天格式，100 段 × 2,048 token；llama-perplexity 斷詞改為解析特殊符號（單行修改，僅 KL 專用建置）；原始精度困惑度 3.50"
+     "KLD 0.093 | same top choice 92.7%",
+     "KLD 0.093｜同首選 92.7%",
+     "BF16 vs Q4_K_M; Gemma's own chat answers, 100 passages × 2,048 tokens; median 0.002 — most tokens barely differ, a few differ a lot (99th percentile 1.62); BF16 perplexity 3.50",
+     "原始精度 BF16 對 Q4_K_M；用 Gemma 自己的對話回答 100 段 × 2,048 token；中位數 0.002，大部分字幾乎沒差，少數字差異大（第 99 百分位 1.62）；BF16 困惑度 3.50"
     ]
    ]
   },
@@ -210,8 +212,8 @@
     [
      "31.0% (31/100)",
      "31.0%（31／100）",
-     "43 hit the 4,096 cap (reasoning not finished, no answer); answered only: 54.4%; short 18/41, medium 9/43, long 4/16",
-     "43 題撞 4,096 上限（思考未寫完答案）；只算有作答 54.4%；短 18／41、中 9／43、長 4／16"
+     "43 hit the cap and count as wrong; answered only: 54.4%; short 18/41, medium 9/43, long 4/16; 2,564 output tokens on average (Gemma 671), about 6.6× the time",
+     "撞上限 43 題算錯；只算有作答 54.4%；短 18／41、中 9／43、長 4／16；平均輸出 2,564 token（Gemma 671）、耗時約 6.6 倍"
     ],
     [
      "77.1% (324/420)",
@@ -518,8 +520,8 @@
  ],
  "summary": [
   [
-   "Result: on par with Gemma on tool calling, coding and instruction following; Inkling is better on knowledge and reasoning (Traditional Chinese +4.9, MMLU-Pro +8.5); clearly weaker on long documents (RULER 8K −15.4, 64K −7.3)",
-   "結果：呼叫工具、寫程式、照指示回答與 Gemma 相當；知識與推理 Inkling 較好（繁中知識 +4.9、MMLU-Pro +8.5）；長文件 Inkling 明顯較弱（RULER 8K −15.4、64K −7.3）"
+   "Result: on par with Gemma on tool calling, coding and instruction following; Inkling is better on knowledge and reasoning (Traditional Chinese +4.9, MMLU-Pro +8.5); clearly weaker on long documents (RULER 8K −15.4, 64K −7.3, LongBench v2 −12)",
+   "結果：呼叫工具、寫程式、照指示回答與 Gemma 相當；知識與推理 Inkling 較好（繁中知識 +4.9、MMLU-Pro +8.5）；長文件 Inkling 明顯較弱（RULER 8K −15.4、64K −7.3、LongBench v2 −12）"
   ],
   [
    "Cost: Inkling's reasoning cannot be turned off; it writes 2–14× more per question and takes 5–12× longer, and some answers never get written within the cap",
