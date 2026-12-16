@@ -49,3 +49,10 @@ Reference pages: `litellm-report.html` (original) and `rayserve-report.html` (+ 
 - "推" / "合併" = do it, do not ask again. Never publish from the stale working checkout (it can be hundreds of commits behind): `git worktree add` a `release/<date>-<topic>` branch from `origin/main`, copy only the changed page files + their `docs/` copies, PR, merge, then curl the live URL.
 - Ship only web files; never backend `benchmark/*.py`, tests, skills, secrets.
 - Every reply ends with the verified AISO home links (local, LAN, live) + the page link, Terminal status, two workstreams, NT notes (see CLAUDE.md and `reply-links`).
+
+## Research 清單版型（David，2026-12-16，五類全部套用）
+
+- **總覽**：一類一列；實測結果用條列「技術：效益」，一句話，下面一行基準。
+- **各分類清單**：三欄＝① 名稱（金色）② 主要功能與效益（功能一句 → 效益數字＋負載一行 → 基準）③ 支援與測試環境（條列：硬體／框架／模型／精度；灰標籤、象牙白內容、金色項目符號）。
+- 「導入／暫不導入」、限制與備註放點開後的「描述」。
+- 新增項目時在 `shared-list.js` 的 `EC` 補一筆（功能、負載、基準、環境），只寫查得到依據的內容。
