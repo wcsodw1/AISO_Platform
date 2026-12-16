@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-16 17:05",
+ "as_of": "2026-12-16 17:32",
  "sections": [
   {
    "key": "done",
@@ -13,7 +13,8 @@
      "what_zh": "llama.cpp，1／5／10／20 人 × 4K／8K／16K；結果待評",
      "time_en": "12/16 16:12 – 16:45",
      "time_zh": "12/16 16:12～16:45",
-     "href": ""
+     "href": "",
+     "cat": "models"
     },
     {
      "en": "Inkling 2 Mini vLLM (single card)",
@@ -30,7 +31,8 @@
      "base_en": "llama.cpp UD-Q4_K_M b12887 (12/14)",
      "base_zh": "llama.cpp UD-Q4_K_M b12887（12/14）",
      "verdict_en": "Basalt > vLLM > llama.cpp",
-     "verdict_zh": "Basalt ＞ vLLM ＞ llama.cpp"
+     "verdict_zh": "Basalt ＞ vLLM ＞ llama.cpp",
+     "cat": "inf"
     },
     {
      "en": "Gemma 4 26B vLLM (single card)",
@@ -47,18 +49,20 @@
      "base_en": "llama.cpp b12887 Q4_K_M (earlier reference, ±6%)",
      "base_zh": "llama.cpp b12887 Q4_K_M（先前參考值，±6%）",
      "verdict_en": "Better with many users and long input",
-     "verdict_zh": "人多、輸入長時較佳"
+     "verdict_zh": "人多、輸入長時較佳",
+     "cat": "inf"
     },
     {
      "en": "T7i (Inkling, Basalt, long-document card)",
      "zh": "T7i（Inkling、Basalt、長文件專用卡）",
-     "what_en": "Two-card one-day test, round 1 finished; grading by the research team pending",
-     "what_zh": "兩卡一天情境第 1 輪完成；待研發部評定",
+     "what_en": "Ordinary work meets target all day; at 4K/8K one card holds 38 people (0 overflow); the stopped card is the 64K one",
+     "what_zh": "一般工作全段達標；4K／8K 一卡撐 38 人（溢出 0）；停的是 64K 卡",
      "time_en": "12/16 15:26 – 16:11",
      "time_zh": "12/16 15:26～16:11",
      "href": "two-card-sim.html",
      "does_en": "One card kept for long documents (Inkling)",
-     "does_zh": "長文件單獨用一張卡（Inkling）"
+     "does_zh": "長文件單獨用一張卡（Inkling）",
+     "cat": "deploy"
     },
     {
      "en": "Basalt",
@@ -75,7 +79,8 @@
      "base_en": "Baseline: llama.cpp, two cards, 38 users at peak, Gemma 4 26B",
      "base_zh": "基準：llama.cpp，兩卡尖峰 38 人，Gemma 4 26B",
      "verdict_en": "Adopt (customer must accept NVFP4 precision)",
-     "verdict_zh": "採用（NVFP4 精度需客戶接受）"
+     "verdict_zh": "採用（NVFP4 精度需客戶接受）",
+     "cat": "inf"
     },
     {
      "en": "vLLM",
@@ -92,7 +97,8 @@
      "base_en": "Baseline: llama.cpp, two cards, 38 users at peak, Gemma 4 26B",
      "base_zh": "基準：llama.cpp，兩卡尖峰 38 人，Gemma 4 26B",
      "verdict_en": "Adopt with conditions: second choice",
-     "verdict_zh": "有條件採用：第二選擇"
+     "verdict_zh": "有條件採用：第二選擇",
+     "cat": "inf"
     },
     {
      "en": "Slot routing",
@@ -103,7 +109,8 @@
      "time_zh": "12/16 15:26",
      "href": "two-card-sim.html",
      "does_en": "Decides which card takes a request; queues when full",
-     "does_zh": "決定請求送哪張卡、滿了排隊"
+     "does_zh": "決定請求送哪張卡、滿了排隊",
+     "cat": "deploy"
     },
     {
      "en": "SGLang",
@@ -120,7 +127,8 @@
      "base_en": "Baseline: llama.cpp, two cards, 38 users at peak, Gemma 4 26B",
      "base_zh": "基準：llama.cpp，兩卡尖峰 38 人，Gemma 4 26B",
      "verdict_en": "Not adopted for now: behind Basalt and vLLM",
-     "verdict_zh": "暫不採用：不如 Basalt、vLLM"
+     "verdict_zh": "暫不採用：不如 Basalt、vLLM",
+     "cat": "inf"
     },
     {
      "en": "Acceleration combo",
@@ -137,7 +145,8 @@
      "base_en": "Baseline: llama.cpp b12887 standard settings, Gemma 4 26B",
      "base_zh": "基準：llama.cpp b12887 原始設定，Gemma 4 26B",
      "verdict_en": "Adopt with conditions",
-     "verdict_zh": "有條件採用"
+     "verdict_zh": "有條件採用",
+     "cat": "speedup"
     },
     {
      "en": "gufo",
@@ -148,7 +157,8 @@
      "time_zh": "12/14",
      "href": "gufo-report.html",
      "does_en": "Another engine, for the AMD AISO1 machine",
-     "does_zh": "AMD AISO1 專用的另一套引擎"
+     "does_zh": "AMD AISO1 專用的另一套引擎",
+     "cat": "inf"
     },
     {
      "en": "Kyojin (EXL3)",
@@ -159,7 +169,8 @@
      "time_zh": "12/14",
      "href": "kyojin-report.html",
      "does_en": "EXL3 engine",
-     "does_zh": "EXL3 格式的引擎"
+     "does_zh": "EXL3 格式的引擎",
+     "cat": "inf"
     },
     {
      "en": "TensorFold",
@@ -170,7 +181,8 @@
      "time_zh": "12/14",
      "href": "tensorfold-report.html",
      "does_en": "NVFP4 engine for long input",
-     "does_zh": "長輸入用的 NVFP4 引擎"
+     "does_zh": "長輸入用的 NVFP4 引擎",
+     "cat": "inf"
     },
     {
      "en": "Glimmer",
@@ -181,7 +193,8 @@
      "time_zh": "12/14",
      "href": "glimmer-report.html",
      "does_en": "A 30B model in place of Gemma 4 26B",
-     "does_zh": "30B 模型能否取代 Gemma 4 26B"
+     "does_zh": "30B 模型能否取代 Gemma 4 26B",
+     "cat": "models"
     },
     {
      "en": "ROCm",
@@ -192,7 +205,8 @@
      "time_zh": "12/14",
      "href": "rocm-report.html",
      "does_en": "AMD GPU compute platform",
-     "does_zh": "AMD GPU 運算平台"
+     "does_zh": "AMD GPU 運算平台",
+     "cat": "inf"
     },
     {
      "en": "Dynamo",
@@ -209,7 +223,8 @@
      "base_en": "Baseline: vLLM taking turns over 2 cards",
      "base_zh": "基準：vLLM 兩張卡輪流分派",
      "verdict_en": "Paused: one machine is enough",
-     "verdict_zh": "暫停：單機足夠"
+     "verdict_zh": "暫停：單機足夠",
+     "cat": "deploy"
     }
    ]
   },
@@ -219,22 +234,14 @@
    "zh": "進行中",
    "rows": [
     {
-     "what_en": "llama.cpp b12887, output cap 4,096; TMMLU+, IFEval, BFCL, HumanEval+, RULER, coding 100 and tier B",
-     "what_zh": "llama.cpp b12887、輸出上限 4,096；TMMLU+、IFEval、BFCL、HumanEval+、RULER、程式 100 題與 B 層",
+     "en": "Capability test: Inkling 2 Mini vs Gemma 4 26B (GPU 2, GPU 3)",
+     "zh": "能力測試：Inkling 2 Mini 對 Gemma 4 26B（GPU 2、GPU 3）",
+     "what_en": "llama.cpp b12887; TMMLU+, IFEval, BFCL, HumanEval+, RULER, coding 100 and tier B. First Gemma scores in; Inkling (minimum thinking, cap 16,384) all done about 21:00",
+     "what_zh": "llama.cpp b12887；TMMLU+、IFEval、BFCL、HumanEval+、RULER、程式 100 題與 B 層。Gemma 第一批分數已出；Inkling（最少思考、上限 16,384）約 21:00 全部完成",
+     "time_en": "From 16:59",
+     "time_zh": "16:59 起",
      "href": "research.html#cat-models",
-     "en": "Capability test: Gemma 4 26B (GPU 3)",
-     "zh": "能力測試：Gemma 4 26B（GPU 3）",
-     "time_en": "16:59 – about 17:30 (estimate)",
-     "time_zh": "16:59～約 17:30（推估）"
-    },
-    {
-     "what_en": "llama.cpp b12887, output cap 4,096; TMMLU+, IFEval, BFCL, HumanEval+, RULER, coding 100 and tier B",
-     "what_zh": "llama.cpp b12887、輸出上限 4,096；TMMLU+、IFEval、BFCL、HumanEval+、RULER、程式 100 題與 B 層",
-     "href": "research.html#cat-models",
-     "en": "Capability test: Inkling 2 Mini (GPU 2)",
-     "zh": "能力測試：Inkling 2 Mini（GPU 2）",
-     "time_en": "From 16:59, about 3–4 hours (estimate)",
-     "time_zh": "16:59 起，約 3～4 小時（推估）"
+     "cat": "models"
     },
     {
      "en": "Colibri",
@@ -243,7 +250,8 @@
      "what_zh": "第 3 部分 90%；等超出顯存大模型的下載決定",
      "time_en": "Waiting on decision",
      "time_zh": "等決定",
-     "href": "colibri-report.html"
+     "href": "colibri-report.html",
+     "cat": "memory"
     },
     {
      "en": "Prefix reuse",
@@ -252,7 +260,8 @@
      "what_zh": "首字加速 50～69%；兩卡測試等 VIS 回覆",
      "time_en": "Waiting on VIS",
      "time_zh": "等 VIS 回覆",
-     "href": "reuse-report.html"
+     "href": "reuse-report.html",
+     "cat": "speedup"
     },
     {
      "en": "EAGLE-4",
@@ -261,7 +270,8 @@
      "what_zh": "單人快 3.1 倍；今晚測 Qwen3.8",
      "time_en": "Tonight",
      "time_zh": "今晚",
-     "href": "eagle4-report.html"
+     "href": "eagle4-report.html",
+     "cat": "speedup"
     },
     {
      "en": "LMCache",
@@ -270,7 +280,8 @@
      "what_zh": "GPT-OSS-20B 首字加速 67%；待同模型驗證（G6）",
      "time_en": "Not scheduled",
      "time_zh": "尚未排定",
-     "href": "lmcache-report.html"
+     "href": "lmcache-report.html",
+     "cat": "speedup"
     }
    ]
   },
@@ -286,7 +297,8 @@
      "what_zh": "一天情境、不開 EAGLE-4：Qwen3.8 能否脫離 llama.cpp",
      "time_en": "Paused (as instructed)",
      "time_zh": "暫停（依指示）",
-     "href": ""
+     "href": "",
+     "cat": "deploy"
     },
     {
      "en": "Q2: Qwen3.8 SGLang + EAGLE-4",
@@ -295,7 +307,8 @@
      "what_zh": "只在 Q3 尖峰 ≤10 秒時執行",
      "time_en": "Paused (as instructed)",
      "time_zh": "暫停（依指示）",
-     "href": ""
+     "href": "",
+     "cat": "deploy"
     },
     {
      "en": "T7 variant: stop card A",
@@ -304,7 +317,8 @@
      "what_zh": "改停 4K／8K 那張卡；需同意，否則跳過",
      "time_en": "Paused (as instructed)",
      "time_zh": "暫停（依指示）",
-     "href": ""
+     "href": "",
+     "cat": "deploy"
     },
     {
      "en": "Three-card V6b, V7, V8",
@@ -313,7 +327,8 @@
      "what_zh": "暫停：GPU 7 硬體錯誤已停用",
      "time_en": "After GPU 7 is repaired",
      "time_zh": "GPU 7 修復後",
-     "href": ""
+     "href": "",
+     "cat": "deploy"
     },
     {
      "en": "Magnitude (G13), Maya (I5)",
@@ -322,7 +337,8 @@
      "what_zh": "延後：Gemma、Inkling 已定 Basalt，不改變結論",
      "time_en": "Deferred",
      "time_zh": "延後",
-     "href": ""
+     "href": "",
+     "cat": "inf"
     },
     {
      "en": "Prefix reuse on two cards (G4, G5)",
@@ -331,7 +347,8 @@
      "what_zh": "等 VIS 回覆：同一份文件是否會被反覆詢問",
      "time_en": "After VIS replies",
      "time_zh": "VIS 回覆後",
-     "href": ""
+     "href": "",
+     "cat": "speedup"
     }
    ]
   }
