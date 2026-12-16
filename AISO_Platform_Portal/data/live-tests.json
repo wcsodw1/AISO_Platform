@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "09:20",
+ "updated": "09:58",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -411,28 +411,29 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T3b Gemma Basalt, run 1",
      "name_zh": "兩卡一起跑一天劇本・T3b・Gemma Basalt 第 1 輪",
-     "status": "run",
+     "status": "done",
      "plan": [
       "09:00",
-      "10:00"
+      "09:51"
      ],
-     "note_en": "Started 09:00:56 · to about 10:00",
-     "note_zh": "09:00:56 起跑・約到 10:00",
+     "note_en": "Done 09:00:56–09:51 · Basalt 0.7.3 · Basalt runs NVFP4, a different precision from Q4_K_M · animation up; R&D grading pending",
+     "note_zh": "09:00:56～09:51 完成・Basalt 0.7.3・Basalt 為 NVFP4，精度與 Q4_K_M 不同・動畫已上，研發部評定待補",
      "blk_en": "T3b",
-     "blk_zh": "T3b"
+     "blk_zh": "T3b",
+     "result": "two-card-sim.html"
     },
     {
      "key": "tc_t3bi_r1b",
      "pair": true,
      "name_en": "Two cards, one-day script · T3bi Inkling Basalt, run 1 (re-run)",
      "name_zh": "兩卡一起跑一天劇本・T3bi・Inkling Basalt 第 1 輪（重跑）",
-     "status": "wait",
+     "status": "run",
      "plan": [
-      "10:00",
-      "11:00"
+      "09:51",
+      "10:50"
      ],
-     "note_en": "About 10:00–11:00 · card-stop check about 10:15",
-     "note_zh": "約 10:00～11:00・停卡驗證約 10:15",
+     "note_en": "Started 09:51:38 · card-stop check running, result about 10:10 · if it passes, done about 10:50",
+     "note_zh": "09:51:38 起跑・停卡驗證中，約 10:10 知道結果・通過則約 10:50 完成",
      "blk_en": "T3bi",
      "blk_zh": "T3bi"
     },
@@ -920,28 +921,29 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T3b Gemma Basalt, run 1",
      "name_zh": "兩卡一起跑一天劇本・T3b・Gemma Basalt 第 1 輪",
-     "status": "run",
+     "status": "done",
      "plan": [
       "09:00",
-      "10:00"
+      "09:51"
      ],
-     "note_en": "Started 09:00:56 · to about 10:00",
-     "note_zh": "09:00:56 起跑・約到 10:00",
+     "note_en": "Done 09:00:56–09:51 · Basalt 0.7.3 · Basalt runs NVFP4, a different precision from Q4_K_M · animation up; R&D grading pending",
+     "note_zh": "09:00:56～09:51 完成・Basalt 0.7.3・Basalt 為 NVFP4，精度與 Q4_K_M 不同・動畫已上，研發部評定待補",
      "blk_en": "T3b",
-     "blk_zh": "T3b"
+     "blk_zh": "T3b",
+     "result": "two-card-sim.html"
     },
     {
      "key": "tc_t3bi_r1b",
      "pair": true,
      "name_en": "Two cards, one-day script · T3bi Inkling Basalt, run 1 (re-run)",
      "name_zh": "兩卡一起跑一天劇本・T3bi・Inkling Basalt 第 1 輪（重跑）",
-     "status": "wait",
+     "status": "run",
      "plan": [
-      "10:00",
-      "11:00"
+      "09:51",
+      "10:50"
      ],
-     "note_en": "About 10:00–11:00 · card-stop check about 10:15",
-     "note_zh": "約 10:00～11:00・停卡驗證約 10:15",
+     "note_en": "Started 09:51:38 · card-stop check running, result about 10:10 · if it passes, done about 10:50",
+     "note_zh": "09:51:38 起跑・停卡驗證中，約 10:10 知道結果・通過則約 10:50 完成",
      "blk_en": "T3bi",
      "blk_zh": "T3bi"
     },

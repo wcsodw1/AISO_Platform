@@ -123,6 +123,22 @@
    "note_zh": "KV 為估算"
   },
   {
+   "id": "t3b-r1-r1",
+   "day": "t3b-R1-day-r1.json",
+   "en": "T3b: Gemma 4 26B × 2, Basalt 0.7.3 (NVFP4), entry queue (R1), run 1",
+   "zh": "T3b：Gemma 4 26B 兩卡、Basalt 0.7.3（NVFP4）、入口排隊（R1），第 1 輪",
+   "note_en": "KV is estimated · Basalt runs NVFP4, a different precision from Q4_K_M",
+   "note_zh": "KV 為估算・Basalt 為 NVFP4，精度與 Q4_K_M 不同"
+  },
+  {
+   "id": "t3b-r1-r2",
+   "day": "t3b-R1-day-r2.json",
+   "en": "T3b: Gemma 4 26B × 2, Basalt 0.7.3 (NVFP4), entry queue (R1), run 2",
+   "zh": "T3b：Gemma 4 26B 兩卡、Basalt 0.7.3（NVFP4）、入口排隊（R1），第 2 輪",
+   "note_en": "KV is estimated · Basalt runs NVFP4, a different precision from Q4_K_M",
+   "note_zh": "KV 為估算・Basalt 為 NVFP4，精度與 Q4_K_M 不同"
+  },
+  {
    "id": "three-v0-r1",
    "set": "three",
    "variant": "V0",
