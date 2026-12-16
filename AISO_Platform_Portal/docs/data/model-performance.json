@@ -145,8 +145,8 @@
     [
      "76.5% (289/378)",
      "76.5%（289／378）",
-     "Official EvalPlus v0.2.0, all 378 questions, plus tests; base tests only 340/378 = 89.9%; cap 4,096, 2 hit the cap; avg output 418 tokens; 1,318 s of requests; graded offline in a sandbox",
-     "EvalPlus v0.2.0 官方完整 378 題（含加強測試）；只用基本測試 340／378 = 89.9%；上限 4,096，2 題撞上限；平均輸出 418 token；請求合計 1,318 秒；離線沙盒評分"
+     "Official v0.2.0, 378 questions; plus tests 289, base tests 340 (89.9%); 2 hit the cap; avg output 418 tokens",
+     "官方 v0.2.0 共 378 題；加強測試 289、基本測試 340（89.9%）；撞上限 2 題；平均輸出 418 token"
     ],
     [
      "43.0% (43/100)",
@@ -208,8 +208,8 @@
      "撞上限 91 題（迴圈 30、太長 61）算錯；只算有作答 88.4%"
     ],
     [
-     "Testing (from 07:43)",
-     "測試中（07:43 起）"
+     "Testing (GPU 2)",
+     "測試中（GPU 2）"
     ],
     [
      "31.0% (31/100)",
