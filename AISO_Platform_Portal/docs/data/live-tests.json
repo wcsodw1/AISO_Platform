@@ -552,10 +552,10 @@
      "status": "run",
      "plan": [
       "14:41",
-      "16:30"
+      "16:10"
      ],
-     "note_en": "T7 (Basalt) running to about 15:35, then T7i to about 16:30",
-     "note_zh": "T7（Basalt）執行中約到 15:35，接著 T7i 約到 16:30",
+     "note_en": "T7 done (14:41–15:26); T7i running from 15:26 to about 16:10",
+     "note_zh": "T7 完成（14:41–15:26）；T7i 15:26 起執行中，約到 16:10",
      "blk_en": "T7 / T7i",
      "blk_zh": "T7／T7i"
     },
@@ -1139,10 +1139,10 @@
      "status": "run",
      "plan": [
       "14:41",
-      "16:30"
+      "16:10"
      ],
-     "note_en": "T7 (Basalt) running to about 15:35, then T7i to about 16:30",
-     "note_zh": "T7（Basalt）執行中約到 15:35，接著 T7i 約到 16:30",
+     "note_en": "T7 done (14:41–15:26); T7i running from 15:26 to about 16:10",
+     "note_zh": "T7 完成（14:41–15:26）；T7i 15:26 起執行中，約到 16:10",
      "blk_en": "T7 / T7i",
      "blk_zh": "T7／T7i"
     },
