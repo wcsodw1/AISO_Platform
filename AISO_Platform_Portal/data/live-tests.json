@@ -337,8 +337,8 @@
       "07:32",
       "08:27"
      ],
-     "note_en": "Done 07:32–08:27 (2 runs) · vLLM nightly 0.34.0rc1 · animation up; R&D grading pending",
-     "note_zh": "07:32～08:27 完成（兩輪）・vLLM nightly 0.34.0rc1・動畫已上，研發部評定待補",
+     "note_en": "Done 07:32–08:27 (2 runs) · vLLM nightly 0.34.0rc1 · switching does not help: surge 4.5 → 10.1 s, card-stop failures 5/6 → 9/8",
+     "note_zh": "07:32～08:27 完成（兩輪）・vLLM nightly 0.34.0rc1・轉卡沒有幫助：爆量首字 4.5→10.1 秒、停卡失敗 5／6→9／8 筆",
      "result": "two-card-sim.html"
     },
     {
@@ -689,8 +689,8 @@
       "07:32",
       "08:27"
      ],
-     "note_en": "Done 07:32–08:27 (2 runs) · vLLM nightly 0.34.0rc1 · animation up; R&D grading pending",
-     "note_zh": "07:32～08:27 完成（兩輪）・vLLM nightly 0.34.0rc1・動畫已上，研發部評定待補",
+     "note_en": "Done 07:32–08:27 (2 runs) · vLLM nightly 0.34.0rc1 · switching does not help: surge 4.5 → 10.1 s, card-stop failures 5/6 → 9/8",
+     "note_zh": "07:32～08:27 完成（兩輪）・vLLM nightly 0.34.0rc1・轉卡沒有幫助：爆量首字 4.5→10.1 秒、停卡失敗 5／6→9／8 筆",
      "result": "two-card-sim.html"
     },
     {
