@@ -110,7 +110,7 @@
  var MOVE={"slot-report.html":"Customize"};   /* David 2026-12-14 「slot是Customize類」 */
  var PAIR=["推論引擎與加速","推論加速技術","部署與服務管理"],NAME={"推論引擎與加速":["Engines","推論引擎"],"推論加速技術":["Speed-up","加速技術"],"部署與服務管理":["Deploy","部署"]};
  /* David 2026-12-14 「請分開 推論引擎跟加速技術」: these keep the engine and change a setting, plug-in or backend */
- var ACC={"optimize-report.html":1,"eagle4-report.html":1,"lmcache-report.html":1,"rocm-report.html":1};
+ var ACC={"optimize-report.html":1,"eagle4-report.html":1,"lmcache-report.html":1,"reuse-report.html":1,"rocm-report.html":1};
  var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
  fetch("data/rd-list.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
   var rows=[],seen={};

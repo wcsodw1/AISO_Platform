@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-08",
  "headline": {
-  "en": "Performance: first word 63–69% sooner with reuse, no better than vLLM",
-  "zh": "效能：重用使首字等待縮短 63–69%，未優於 vLLM",
+  "en": "SGLang: 11–46% slower than vLLM on the same card; 21 s at peak in the two-card one-day test (Basalt 1.5 s, vLLM 3.1 s); not adopted for now",
+  "zh": "SGLang：同卡比 vLLM 慢 11～46%；兩卡一天情境尖峰 21 秒（Basalt 1.5、vLLM 3.1），暫不採用",
   "items": [
    [
     "The problem: many users send requests that start with the same long text, and the server reads it again and again.",

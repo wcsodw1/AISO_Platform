@@ -103,3 +103,6 @@ const out={};for(const e of document.body.querySelectorAll('*')){if(e.closest('[
 
 ## Before saying "done"
 `make export`, run the unit tests, curl every link you paste (localhost, LAN IP, live) and only paste the ones that return 200. Related skills: PF_Sync, PF_Bench.
+
+- Every quality score says what was tested and how it was scored, e.g. 「測試：100 題程式能力題（HumanEval+ 50、MBPP+ 30、除錯 12、長文件 8），計算答對題數」; a bare 「答對 89／93」 is not enough (David 2026-12-16).
+- Classification: a whole replaceable runtime is an inference engine; a feature switched on or off inside an engine (e.g. prefix reuse) is a speed-up technique with its own item (R&D 2026-12-16).

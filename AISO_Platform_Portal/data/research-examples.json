@@ -1,3893 +1,4020 @@
 {
-  "dynamo": {
-    "story": [
-      "NVIDIA Dynamo 1.7.1 on vLLM 0.29.0, Gemma 4 26B (BF16), 2 × NVIDIA RTX PRO 6000. 16 people ask about the same long document (about 16K tokens); cache-aware routing against taking turns.",
-      "NVIDIA Dynamo 1.7.1 搭配 vLLM 0.29.0、Gemma 4 26B（BF16）、2 張 NVIDIA RTX PRO 6000。16 人同時查詢同一份長文件（約 1.6 萬 token），比較依快取位置分派與輪流分派。"
-    ],
-    "a": [
-      [
-        "Take turns",
-        "輪流分派"
-      ],
-      [
-        [
-          "206 tok/s",
-          ""
-        ],
-        [
-          "first word 1.69 s",
-          "首字 1.69 秒"
-        ]
-      ]
-    ],
-    "b": [
-      [
-        "Look at memory",
-        "依快取位置分派"
-      ],
-      [
-        [
-          "273 tok/s",
-          ""
-        ],
-        [
-          "first word 1.47 s",
-          "首字 1.47 秒"
-        ]
-      ]
-    ],
-    "chips": [
-      {
-        "v": "+33%",
-        "en": "total output",
-        "zh": "總輸出",
-        "good": true
-      },
-      {
-        "v": "−13%",
-        "en": "first-word wait",
-        "zh": "首字等待",
-        "good": true
-      }
-    ],
-    "title": [
-      "Send it to the right card · More output",
-      "導向正確 GPU・總輸出提升"
-    ],
-    "points": [
-      [
-        "Use when",
-        "採用",
-        "Many users resend the same long text",
-        "多使用者重複使用同一長前文",
-        [
-          [
-            "Engine: vLLM, 2 cards",
-            "引擎：vLLM、2 張卡"
-          ],
-          [
-            "llama.cpp Q4 (today): not needed",
-            "現行 llama.cpp Q4：不需要"
-          ]
-        ]
-      ],
-      [
-        "Trend",
-        "趨勢",
-        "The longer the text, the bigger the gain",
-        "效益隨前文長度增加",
-        [
-          [
-            "First word, mean of 1–64 users: 3K −15%, 16K −18%, 32K −19%",
-            "首字（1～64 人平均）：3K −15%、16K −18%、32K −19%"
-          ],
-          [
-            "Total output: +3% / +22% / +28%",
-            "總輸出：+3%／+22%／+28%"
-          ],
-          [
-            "Big figures: Gemma 4 26B, vLLM, 2× RTX PRO 6000, 3 runs, 12/14",
-            "主要數據：Gemma 4 26B、vLLM、2 張 RTX PRO 6000、重複 3 次（12/14）"
-          ],
-          [
-            "Single cell, 1 user 32K: first word −51%, output +55%",
-            "單一條件（1 併發、32K）：首字 −51%、總輸出 +55%"
-          ]
-        ]
-      ],
-      [
-        "Setting",
-        "設定",
-        "Keep the default; no weight tuning",
-        "採用預設權重即可",
-        [
-          [
-            "Cache weight 2.0 and load weight 0.2: no consistent gain",
-            "快取加權 2.0、負載權重 0.2：無一致差異"
-          ],
-          [
-            "Load weight 0.2 at 16K: 64 users −11%, 4 users +22% first word",
-            "負載權重 0.2（16K 首字）：64 人 −11%、4 人 +22%"
-          ]
-        ]
-      ],
-      [
-        "Limits",
-        "限制",
-        "BF16 only; one machine tested",
-        "僅 BF16、單機測試",
-        [
-          [
-            "Not comparable with llama.cpp Q4",
-            "不可與 llama.cpp Q4 直接比較"
-          ],
-          [
-            "Second card doubles the hardware",
-            "加第二張卡硬體成本加倍"
-          ],
-          [
-            "Cache reporting is off by default; turn it on",
-            "快取回報預設關閉，需開啟"
-          ],
-          [
-            "SGLang first word 599 ms at 16 requests (vLLM 436 ms)",
-            "SGLang 16 個請求首字 599 ms（vLLM 436 ms）"
-          ],
-          [
-            "Not tested: more machines; Inkling 2 Mini (vLLM 0.29.0)",
-            "未測：多台機器；Inkling 2 Mini（vLLM 0.29.0 不支援）"
-          ]
-        ]
-      ]
-    ],
-    "detail": [
-      [
-        "Method",
-        "測試方法",
-        "Gemma 4 26B BF16 on vLLM, 2 PRO 6000 cards, 3K / 16K / 32K opening text, 1–64 users, median of 3 runs.",
-        "Gemma 4 26B BF16、vLLM、2 張 PRO 6000；前文長度 3K／16K／32K，併發數 1～64，取 3 次中位數。"
-      ],
-      [
-        "Limitations",
-        "研究限制",
-        "Dynamo does not run llama.cpp, our usual engine, and cache reporting is off until switched on.",
-        "Dynamo 不支援本平台主要使用之 llama.cpp；快取回報功能預設關閉，須另行啟用。"
-      ],
-      [
-        "Future work",
-        "後續工作",
-        "More than one machine is not tested.",
-        "多機部署尚未驗證。"
-      ]
-    ],
-    "out": {
-      "kind": "wait",
-      "a": 1.69,
-      "b": 1.47
-    },
-    "why": {
-      "h": [
-        "Why it is faster",
-        "為什麼變快"
-      ],
-      "p": [
-        [
-          "It sends a request to the card that already holds the cache of its opening text, so that text is not computed again; the longer it is, the more is saved: average total output over 1–64 users +3% at 3K, +22% at 16K, +28% at 32K (+33% for 16K with 16 users, the large figure above). With short opening text on 12/06 it was only 2–8% faster.",
-          "把請求送到已存有該段前文快取的卡，省去重算前文；前文越長省越多：1～64 人平均總輸出 3K +3%、16K +22%、32K +28%（16K 16 人單格 +33%，即上方大字）。12/06 短前文時僅快 2～8%。"
-        ],
-        [
-          "Sending one at a time, two rounds put every request on one card.",
-          "逐一送出請求時，有兩輪全部集中於同一張卡。"
-        ],
-        [
-          "It does not run llama.cpp, so only vLLM BF16 was tested.",
-          "不支援 llama.cpp，僅測 vLLM BF16。"
-        ]
-      ],
-      "src": [
-        [
-          "github.com/dynamo",
-          "https://github.com/ai-dynamo/dynamo"
-        ]
-      ]
-    }
-  },
-  "lmcache": {
-    "story": [
-      "vLLM with LMCache, 1 × NVIDIA RTX PRO 6000. The same text is sent again: −29% is Qwen3-0.6B, 10 people, 5K tokens; +64% is GPT-OSS-20B, mean of 8 cases. Against vLLM with no extra cache.",
-      "vLLM 搭配 LMCache、1 張 NVIDIA RTX PRO 6000。同一段文字重送：−29% 為 Qwen3-0.6B、10 人、5 千 token；+64% 為 GPT-OSS-20B 8 情境平均。對照組為無額外快取之 vLLM。"
-    ],
-    "a": [
-      [
-        "No cache",
-        "無額外快取"
-      ],
-      [
-        [
-          "first word 220 ms",
-          "首字 220 毫秒"
-        ]
-      ]
-    ],
-    "b": [
-      [
-        "LMCache (CPU memory)",
-        "LMCache（使用主記憶體）"
-      ],
-      [
-        [
-          "first word 156 ms",
-          "首字 156 毫秒"
-        ]
-      ]
-    ],
-    "chips": [
-      {
-        "v": "−29%",
-        "en": "first-word wait",
-        "zh": "首字等待",
-        "good": true
-      },
-      {
-        "v": "+64%",
-        "en": "words per second, GPT-OSS-20B",
-        "zh": "每秒輸出（GPT-OSS-20B）",
-        "good": true
-      }
-    ],
-    "note": [
-      "First figure: Qwen3-0.6B, 10/28. +64%: GPT-OSS-20B average of 8 cases, 10/29; runtimes differ.",
-      "首項數據：Qwen3-0.6B（10/28）。+64%：GPT-OSS-20B 8 情境平均（10/29）；兩者執行環境不同。"
-    ],
-    "title": [
-      "Shared documents: reusing what was read takes one card from 20 users to 50 or more at 4K; use the built-in cache first",
-      "共用文件時重用已讀內容：一張卡 4K 由 20 人增至 50 人以上；建議先用內建快取"
-    ],
-    "points": [
-      [
-        "Use when",
-        "採用",
-        "Documents are requested again after leaving the GPU cache",
-        "文件移出 GPU 快取後再次請求",
-        [
-          [
-            "Adopt with conditions",
-            "有條件採用"
-          ]
-        ]
-      ],
-      [
-        "Benefit",
-        "效益",
-        "First word sooner, more output",
-        "首字等待縮短、輸出提升",
-        [
-          [
-            "The two figures come from different models",
-            "兩組數字來自不同模型"
-          ]
-        ]
-      ],
-      [
-        "Setting",
-        "設定",
-        "Save the cache to CPU or SSD",
-        "快取儲存至 CPU 或 SSD",
-        [
-          [
-            "Without it, the cache stays in GPU memory only",
-            "未設定時，快取僅存於 GPU 記憶體"
-          ]
-        ]
-      ],
-      [
-        "Limits",
-        "限制",
-        "Runtimes differ in one comparison",
-        "其中一組比較的執行環境不同",
-        [
-          [
-            "The +64% compares different runtimes",
-            "+64% 兩邊執行環境不同"
-          ]
-        ]
-      ]
-    ],
-    "detail": [
-      [
-        "Method",
-        "測試方法",
-        "The same documents sent again after they left the GPU cache, compared with no extra cache.",
-        "同批文件移出 GPU 快取後重新請求，並以無額外快取為對照組。"
-      ],
-      [
-        "Limitations",
-        "研究限制",
-        "Only helps when documents come back; the two figures use different models.",
-        "僅於文件重複請求時有效；兩項數據分屬不同模型。"
-      ],
-      [
-        "Future work",
-        "後續工作",
-        "Adopt only for that usage pattern.",
-        "僅建議於上述使用型態採用。"
-      ]
-    ],
-    "out": {
-      "kind": "wait",
-      "a": 0.22,
-      "b": 0.156
-    },
-    "why": {
-      "h": [
-        "Why it is faster",
-        "為什麼變快"
-      ],
-      "p": [
-        [
-          "The cache is kept outside the GPU and read back when the same opening returns, saving prefill work.",
-          "KV 快取存於 GPU 外，相同前綴再出現時直接讀回，省下預填運算。"
-        ],
-        [
-          "CacheBlend can reuse parts not at the start, but changing the document order gave no reuse here.",
-          "CacheBlend 可重用非開頭片段，惟本測試中，文件順序一經變更即無法重用。"
-        ],
-        [
-          "The two setups differ in runtime, so not all of the gain is from the cache.",
-          "兩組執行環境不同，效益不能全部歸因於快取。"
-        ]
-      ],
-      "src": [
-        [
-          "github.com/LMCache",
-          "https://github.com/LMCache/LMCache"
-        ],
-        [
-          "arxiv.org/2405.16444",
-          "https://arxiv.org/abs/2405.16444"
-        ]
-      ]
-    },
-    "serve": {
-      "bar": [
-        "Counts if: slowest user ≥20 tok/s, first word p95 ≤3 s, no failures, all sent at once (worst case). Brackets: speed only (≥20 tok/s per user).",
-        "門檻：每人最慢 ≥20 tok/s、首字 p95 ≤3 秒、0 失敗，同時送出（最壞情況）。括號＝只看每人 20 tok/s 的人數。"
-      ],
-      "link": false,
-      "rows": [
-        {
-          "m": [
-            "No reuse",
-            "不重用"
-          ],
-          "v": [
-            [
-              "20",
-              "≥30"
-            ],
-            [
-              "5",
-              "≥30"
-            ],
-            [
-              "<5",
-              "20"
-            ]
-          ]
-        },
-        {
-          "m": [
-            "vLLM built-in prefix cache",
-            "vLLM 內建前綴快取"
-          ],
-          "v": [
-            [
-              "≥50",
-              "≥50"
-            ],
-            [
-              "20",
-              "≥30"
-            ],
-            [
-              "10",
-              "≥30"
-            ]
-          ]
-        },
-        {
-          "m": [
-            "LMCache",
-            "LMCache"
-          ],
-          "v": [
-            [
-              "≥50",
-              "≥50"
-            ],
-            [
-              "20",
-              "≥30"
-            ],
-            [
-              "5",
-              "≥30"
-            ]
-          ]
-        }
-      ],
-      "note": [
-        "Total output with 30 users: 4K built-in +10%, LMCache +9%; 16K built-in +38%, LMCache +33%. First round (document not read yet): LMCache is about the same as no reuse; the built-in cache was already faster. Likely (not verified): requests in one round share the document, so the built-in cache reuses what earlier ones have read; LMCache by default helps only from the second read. At 16K with 10 users each setup had 1 failed request in the first round.",
-        "30 人總輸出：4K 內建 +10%、LMCache +9%；16K 內建 +38%、LMCache +33%。第一輪（文件未讀過）：LMCache 與不重用相近；內建快取第一輪即較快。推測（未驗證）：同一輪的請求共用同一份文件，內建前綴快取在同一輪內就能重用先到請求讀過的部分；LMCache 預設只在第二次讀取時才發揮作用。16K、10 人第一輪三組各有 1 筆失敗。"
-      ],
-      "common": [
-        "Shared-document case only: 75% of every request is the same document; figures from the second round (document read, new questions). Without shared content there is no gain. Gemma 4 26B BF16, vLLM, one PRO6000 card, 1 run, 12/15.",
-        "僅測共用文件情境：每個請求前 75% 為同一文件，數字取第二輪（文件已讀、問題換新）。無共用內容時沒有此增益。Gemma 4 26B BF16、vLLM、PRO6000 單卡、1 次、12/15。"
-      ],
-      "guess": [
-        "Recommendation: on one card use the built-in prefix cache first; keep LMCache for sharing the cache across cards or machines (not tested yet).",
-        "建議：單卡先用內建前綴快取；LMCache 留給跨卡、跨機共享快取（尚未測）。"
-      ]
-    }
-  },
-  "optimize": {
-    "story": [
-      "llama.cpp b11561, Gemma 4 26B (Q4), 1 × NVIDIA RTX PRO 6000. One person, 4K input, 1,024 output; standard setting against QAT model file + MTP draft + batch 4096.",
-      "llama.cpp b11561、Gemma 4 26B（Q4）、1 張 NVIDIA RTX PRO 6000。1 人、輸入 4 千 token、輸出 1,024；比較原始設定與 QAT 模型檔＋MTP 草稿＋批次 4096。"
-    ],
-    "a": [
-      [
-        "Before",
-        "原始設定"
-      ],
-      [
-        [
-          "132 tok/s",
-          ""
-        ],
-        [
-          "written in about 7.5 s",
-          "生成時間約 7.5 秒"
-        ]
-      ]
-    ],
-    "b": [
-      [
-        "Best setting",
-        "最佳設定"
-      ],
-      [
-        [
-          "222 tok/s",
-          ""
-        ],
-        [
-          "written in about 4.5 s",
-          "生成時間約 4.5 秒"
-        ]
-      ]
-    ],
-    "chips": [
-      {
-        "v": "+68%",
-        "en": "output speed",
-        "zh": "輸出速度",
-        "good": true
-      },
-      {
-        "v": "91→90",
-        "en": "answers right of 100",
-        "zh": "100 題答對",
-        "good": false
-      }
-    ],
-    "note": [
-      "Gemma 4 26B, one RTX PRO 6000. Seconds are 1,000 divided by the speed.",
-      "Gemma 4 26B、單張 RTX PRO 6000。生成時間＝1,000 ÷ 輸出速度（換算值，未含首字等待）。"
-    ],
-    "title": [
-      "Speed-up set: one user faster, but one card serves no more people (±0)",
-      "加速組合：單一請求加速，惟一張卡沒有多服務任何人（±0 人）"
-    ],
-    "points": [
-      [
-        "Use when",
-        "採用",
-        "Conditional: only 4K / 8K input with up to 10 users at once",
-        "有條件採用：限 4K／8K 輸入、同時 10 人以下",
-        [
-          [
-            "Each model keeps its own best setting; no shared one",
-            "各模型採用各自最佳設定，不共用"
-          ]
-        ]
-      ],
-      [
-        "Benefit",
-        "效益",
-        "Three changes add up; MTP helps most",
-        "三項可疊加，MTP 效益最大",
-        [
-          [
-            "Each alone: MTP +34%, QAT +11%, larger batch +6%",
-            "各項單獨測試：MTP +34%、QAT +11%、加大批次 +6%"
-          ]
-        ]
-      ],
-      [
-        "Setting",
-        "設定",
-        "MTP, QAT and a larger batch",
-        "MTP、QAT、加大批次",
-        [
-          [
-            "Tested on Gemma 4 26B and 31B with 1 and 5 users, 4K and 16K input; median of 3 runs",
-            "Gemma 4 26B 與 31B，併發數 1 與 5，輸入 4K 與 16K，取 3 次中位數"
-          ]
-        ]
-      ],
-      [
-        "Quality",
-        "品質",
-        "Answer quality holds",
-        "回答品質相當",
-        [
-          [
-            "100 questions: 91 → 90 and 92 → 93",
-            "100 題：91→90、92→93"
-          ]
-        ]
-      ],
-      [
-        "Inkling: no",
-        "Inkling 不適用",
-        "No draft model; a larger batch barely helps",
-        "不支援推測解碼，增大批次量之效益有限",
-        [
-          [
-            "1 user: total output 0 to −1%, first word +4 to +10% (faster)",
-            "1 併發：總輸出 0～−1%、首字 +4～+10%（改善）"
-          ],
-          [
-            "5 users: total output +2 to +8%, first word −11 to −26% (slower)",
-            "5 併發：總輸出 +2～+8%、首字 −11～−26%（退步）"
-          ],
-          [
-            "One PRO 6000 card, Q4_K_M, batch 4096 / ubatch 2048, median of 3, 12 of 12 passed, 12/14",
-            "PRO 6000 單卡、Q4_K_M、batch 4096／ubatch 2048、3 次中位數、12／12 成功（12/14）"
-          ]
-        ]
-      ]
-    ],
-    "detail": [
-      [
-        "Method",
-        "測試方法",
-        "Gemma 4 26B and 31B on one card, 1 and 5 users, 4K and 16K input, 1,024 output, median of 3.",
-        "Gemma 4 26B 與 31B、單一 GPU，併發數 1 與 5，輸入 4K 與 16K、輸出 1,024，取 3 次中位數。"
-      ],
-      [
-        "Limitations",
-        "研究限制",
-        "Settings are per model; Inkling gains almost nothing.",
-        "最佳設定依模型而異；Inkling 未見明顯加速。"
-      ],
-      [
-        "Future work",
-        "後續工作",
-        "Keep Inkling on the standard setting.",
-        "Inkling 維持標準設定。"
-      ]
-    ],
-    "out": {
-      "kind": "rate",
-      "a": 132,
-      "b": 222,
-      "unit": [
-        "tok/s",
-        "tok/s"
-      ]
-    },
-    "why": {
-      "h": [
-        "Why it is faster",
-        "為什麼變快"
-      ],
-      "p": [
-        [
-          "A larger batch reads the prompt more efficiently.",
-          "較大批次使預填效率提高。"
-        ],
-        [
-          "MTP drafts 3 tokens at a time and the main model verifies them.",
-          "MTP 草稿每次預測 3 個 token，再由主模型驗證。"
-        ]
-      ],
-      "src": [
-        [
-          "github.com/speculative.md",
-          "https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md"
-        ]
-      ]
-    },
-    "serve": {
-      "bar": [
-        "Counts if: slowest user ≥20 tok/s, first word p95 ≤3 s, no failures, all sent at once (worst case). Brackets: speed only (≥20 tok/s per user).",
-        "門檻：每人最慢 ≥20 tok/s、首字 p95 ≤3 秒、0 失敗，同時送出（最壞情況）。括號＝只看每人 20 tok/s 的人數。"
-      ],
-      "rows": [
-        {
-          "m": [
-            "Speed-up off",
-            "未加速"
-          ],
-          "v": [
-            [
-              "<5",
-              "10"
-            ],
-            [
-              "<5",
-              "10"
-            ],
-            [
-              "<5",
-              "5"
-            ]
-          ]
-        },
-        {
-          "m": [
-            "Q4_K_M + MTP",
-            "Q4_K_M + MTP"
-          ],
-          "v": [
-            [
-              "<5",
-              "10"
-            ],
-            [
-              "<5",
-              "10"
-            ],
-            [
-              "<5",
-              "5"
-            ]
-          ]
-        },
-        {
-          "m": [
-            "QAT + MTP",
-            "QAT + MTP"
-          ],
-          "v": [
-            [
-              "<5",
-              "10"
-            ],
-            [
-              "<5",
-              "10"
-            ],
-            [
-              "<5",
-              "5"
-            ]
-          ]
-        }
-      ],
-      "note": [
-        "Total output vs off: Q4_K_M + MTP −11% to +20%, QAT + MTP −9% to +21%. Gains at 5–10 users on 4K / 8K (+6% to +21%); from 20 users −11% to +3%; at 16K negative except QAT at 5 users (+10%). QAT is a different model file (QAT Q4_0; quality 91→90).",
-        "總輸出對未加速：Q4_K_M＋MTP −11%～+20%、QAT＋MTP −9%～+21%。5～10 人、4K／8K 有增益（+6%～+21%）；20 人以上為 −11%～+3%；16K 除 QAT 5 人（+10%）外皆為負。QAT 為不同模型檔（QAT Q4_0，品質 91→90）。"
-      ],
-      "common": [
-        "No arm passes both bars in any cell; first word p95 is already 3.6 s at 5 users (4K). Draft acceptance about 53% / 61%: the draft model was working. Gemma 4 26B, llama.cpp, one PRO6000 card, 5 / 10 / 20 / 30 users, 1 run, 12/15.",
-        "三組在所有格子皆未同時達到兩項門檻；4K、5 人的首字 p95 即為 3.6 秒。草稿接受率約 53%／61%，確認草稿模型有作用。Gemma 4 26B、llama.cpp、PRO6000 單卡、5／10／20／30 人、1 次、12/15。"
-      ],
-      "guess": [
-        "Likely reason (not verified): with many users the GPU is already fully busy, so the extra draft work has no spare compute. Recommendation: conditional, only 4K / 8K input with up to 10 users; not for 16K; serving more people needs another method (for example splitting across two cards).",
-        "推測（未驗證）：人數多時 GPU 已滿載，草稿模型的額外運算沒有閒置算力可用，故增益消失。建議：有條件採用，限 4K／8K、同時 10 人以下，16K 不建議使用；要多服務人數須搭配其他方法（例如兩卡分流）。"
-      ]
-    }
-  },
-  "sglang": {
-    "story": [
-      "SGLang (development build), Gemma 4 26B (BF16), 1 × NVIDIA RTX PRO 6000. 8 requests at once, sharing about 3K tokens of opening text; reuse off against on. vLLM 0.29.0 is the second reference.",
-      "SGLang（開發版）、Gemma 4 26B（BF16）、1 張 NVIDIA RTX PRO 6000。8 個併發請求、共用約 3 千 token 前文；比較停用與啟用重用，另以 vLLM 0.29.0 對照。"
-    ],
-    "a": [
-      [
-        "Reuse off",
-        "未啟用重用"
-      ],
-      [
-        [
-          "first word 714 ms",
-          "首字 714 毫秒"
-        ]
-      ]
-    ],
-    "b": [
-      [
-        "Reuse on",
-        "啟用重用"
-      ],
-      [
-        [
-          "first word 224 ms",
-          "首字 224 毫秒"
-        ]
-      ]
-    ],
-    "chips": [
-      {
-        "v": "−69%",
-        "en": "first-word wait",
-        "zh": "首字等待",
-        "good": true
-      },
-      {
-        "v": "+11%",
-        "en": "slower than vLLM with reuse (224 vs 202 ms)",
-        "zh": "較啟用重用之 vLLM 慢",
-        "good": false
-      }
-    ],
-    "note": [
-      "SGLang, Gemma 4 26B BF16, one card, 12/06.",
-      "SGLang、Gemma 4 26B BF16、單一 GPU（12/06）。結論：前綴重用有效，惟無須更換推論引擎。"
-    ],
-    "title": [
-      "SGLang: one card serves 10 users at 4K (vLLM 20); reuse works, no need to switch engines",
-      "SGLang：一張卡 4K 服務 10 人（vLLM 20 人）；前綴重用有效，無須更換引擎"
-    ],
-    "points": [
-      [
-        "Use when",
-        "採用",
-        "Not adopted; keep vLLM",
-        "暫不採用，維持 vLLM",
-        [
-          [
-            "The benefit comes from reuse, which vLLM also has",
-            "效益源自前綴重用，vLLM 亦具備"
-          ]
-        ]
-      ],
-      [
-        "Benefit",
-        "效益",
-        "Repeated openings start much sooner",
-        "前綴重複之請求首字等待大幅縮短",
-        [
-          [
-            "First-word wait down 63–69% with reuse on",
-            "啟用重用後首字等待縮短 63–69%"
-          ]
-        ]
-      ],
-      [
-        "Setting",
-        "設定",
-        "Turn reuse on",
-        "啟用重用",
-        [
-          [
-            "Gemma 4 26B BF16, one card, 12/06",
-            "Gemma 4 26B BF16、單卡、12/06"
-          ]
-        ]
-      ],
-      [
-        "Limits",
-        "限制",
-        "Not better than vLLM",
-        "未優於 vLLM",
-        [
-          [
-            "First word 224 ms vs 202 ms",
-            "首字 224 毫秒，vLLM 202 毫秒"
-          ]
-        ]
-      ]
-    ],
-    "detail": [
-      [
-        "Method",
-        "測試方法",
-        "Gemma 4 26B BF16 on one card, reuse on and off, SGLang against vLLM, 12/06.",
-        "Gemma 4 26B BF16、單一 GPU；比較啟用與停用重用，以及 SGLang 與 vLLM（12/06）。"
-      ],
-      [
-        "Limitations",
-        "研究限制",
-        "The large gain comes from reuse itself, not from changing engines.",
-        "改善幅度主要源自重用機制，而非引擎差異。"
-      ],
-      [
-        "Future work",
-        "後續工作",
-        "Stay on vLLM.",
-        "維持採用 vLLM。"
-      ]
-    ],
-    "out": {
-      "kind": "wait",
-      "a": 0.714,
-      "b": 0.224
-    },
-    "why": {
-      "h": [
-        "Why it is faster",
-        "為什麼變快"
-      ],
-      "p": [
-        [
-          "Continuous batching serves many requests together.",
-          "連續批次合併多人請求。"
-        ],
-        [
-          "Prefix reuse: a shared opening is computed only once, so the first word waits 50–69% less; vLLM has the same feature, so changing engine gives no extra benefit (224 vs 202 ms with reuse on, slightly slower than vLLM).",
-          "前綴重用：共用開頭只算一次，首字等待少 50～69%；vLLM 也有同功能，所以換引擎沒有額外好處（啟用重用時 224 對 202 ms，略慢於 vLLM）。"
-        ]
-      ],
-      "src": [
-        [
-          "arxiv.org/2312.07104",
-          "https://arxiv.org/abs/2312.07104"
-        ]
-      ]
-    },
-    "serve": {
-      "bar": [
-        "Counts if: slowest user ≥20 tok/s, first word p95 ≤3 s, no failures, all sent at once (worst case). Brackets: speed only (≥20 tok/s per user).",
-        "門檻：每人最慢 ≥20 tok/s、首字 p95 ≤3 秒、0 失敗，同時送出（最壞情況）。括號＝只看每人 20 tok/s 的人數。"
-      ],
-      "rows": [
-        {
-          "m": [
-            "Gemma 4 26B",
-            "Gemma 4 26B"
-          ],
-          "v": [
-            [
-              "10",
-              "≥30"
-            ],
-            [
-              "5",
-              "20"
-            ],
-            [
-              "<5",
-              "5"
-            ]
-          ]
-        }
-      ],
-      "note": [
-        "vLLM, same bar, Gemma 4: 20 / 5 / <5 (speed only ≥30 / ≥30 / 20). Both BF16.",
-        "vLLM 同條件（Gemma 4）：20／5／<5（只看速度 ≥30／≥30／20）。兩者皆 BF16。"
-      ],
-      "common": [
-        "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14; warmed-up retest 12/15.",
-        "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14；12/15 暖機補測。"
-      ]
-    }
-  },
-  "eagle4": {
-    "story": [
-      "SGLang, Qwen3.8 27B (BF16), 1 × NVIDIA RTX PRO 6000. 5 to 30 people, 4K and 8K input, 1,024 output; EAGLE-4 draft model against no draft model.",
-      "SGLang、Qwen3.8 27B（BF16）、1 張 NVIDIA RTX PRO 6000。5～30 人、輸入 4K 與 8K、輸出 1,024；比較使用 EAGLE-4 草稿模型與不使用。"
-    ],
-    "a": [
-      [
-        "No draft",
-        "未使用草稿模型"
-      ],
-      [
-        [
-          "1 person: 100",
-          "1 併發：100"
-        ]
-      ]
-    ],
-    "b": [
-      [
-        "With EAGLE-4 draft",
-        "使用 EAGLE-4 草稿模型"
-      ],
-      [
-        [
-          "1 person: 310",
-          "1 併發：310"
-        ]
-      ]
-    ],
-    "chips": [
-      {
-        "v": "+79%",
-        "en": "total output, 10 users at once (4K)",
-        "zh": "總輸出（同時 10 人、4K）",
-        "good": true
-      },
-      {
-        "v": "+5",
-        "en": "users at 8K, speed only",
-        "zh": "8K 多服務人數（僅看速度）",
-        "good": true
-      },
-      {
-        "v": "±0",
-        "en": "first-word wait (4K / 8K)",
-        "zh": "首字等待不變（4K／8K）",
-        "good": false
-      }
-    ],
-    "note": [
-      "Before / after: one user, converted from the measured ratio (12/06), one card.",
-      "前後對照：單一請求，依 12/06 實測比例換算；單張 GPU。"
-    ],
-    "title": [
-      "EAGLE-4: each user is faster, but one card serves no more people within 3 s (±0); 8K serves 5 more on speed alone",
-      "EAGLE-4：每人生成更快，惟一張卡未多服務任何人（±0 人）；僅看速度時 8K 多 5 人"
-    ],
-    "points": [
-      [
-        "Use when",
-        "採用",
-        "When each user's speed matters",
-        "重視每人生成速度時採用",
-        [
-          [
-            "Adopt with conditions: it does not raise the users served within 3 s",
-            "有條件採用：兩項門檻下不會多服務人"
-          ]
-        ]
-      ],
-      [
-        "Benefit",
-        "效益",
-        "One person gets answers much faster",
-        "單一請求速度大幅提升",
-        [
-          [
-            "1 person: 3.1× faster; answer quality unchanged",
-            "1 併發時速度達 3.1 倍；回答品質不變"
-          ],
-          [
-            "10 users at once, 4K: total output +79%",
-            "同時 10 人、4K：總輸出 +79%"
-          ]
-        ]
-      ],
-      [
-        "Capacity",
-        "容量",
-        "One card holds few requests",
-        "單一 GPU 可併發請求數減少",
-        [
-          [
-            "At most 8 requests at once on one card",
-            "單一 GPU 僅能容納 8 個併發請求"
-          ]
-        ]
-      ],
-      [
-        "Limits",
-        "限制",
-        "First word is not sooner",
-        "首字等待未縮短",
-        [
-          [
-            "Within 3 s it serves no more users (±0)",
-            "兩項門檻下未多服務人（±0 人）"
-          ],
-          [
-            "20 / 30 users not measured: only 8 ran at once",
-            "20／30 人未測到：實際同時僅 8 人"
-          ]
-        ]
-      ]
-    ],
-    "detail": [
-      [
-        "Method",
-        "測試方法",
-        "Qwen3.8 27B BF16 on one card, with and without the draft model. 12/15: 5 / 10 / 20 / 30 users, draft 8 steps / 12 words.",
-        "Qwen3.8 27B BF16、單一 GPU；比較有無草稿模型。12/15：併發 5／10／20／30，草稿 8 步／12 字。"
-      ],
-      [
-        "Earlier test",
-        "舊測試備註",
-        "Old test, 12/06 (SGLang, 12 steps / 16 words): −43% with 32 users. The draft side then ran at most 8 at once, no draft 85, so the gap comes mainly from queueing; the two sides were not on equal terms.",
-        "12/06 舊測試（SGLang，12 步／16 字）：32 人時 −43%。當時草稿組同時最多 8 人、未用草稿 85 人，差距主要來自排隊，兩組條件不對等。"
-      ],
-      [
-        "Future work",
-        "後續工作",
-        "More than 10 users needs a setup that holds more KV, for example two cards.",
-        "10 人以上需可容納更多 KV 的設定（例如兩張卡）。"
-      ]
-    ],
-    "out": {
-      "kind": "rate",
-      "a": 100,
-      "b": 310,
-      "unit": [
-        "words/s (baseline 100)",
-        "字/秒（基準 100）"
-      ],
-      "extra": [
-        "One request only.",
-        "僅為單一請求。"
-      ]
-    },
-    "why": {
-      "h": [
-        "Why it is faster",
-        "為什麼變快"
-      ],
-      "p": [
-        [
-          "A light draft model predicts the next tokens; the main model verifies them in one step, so the output does not change.",
-          "輕量草稿模型先預測後續 token，主模型一次驗證，輸出內容不變。"
-        ],
-        [
-          "Official figures also show less gain with more people (3.42× at 1, 1.39× at 64).",
-          "官方數據同樣顯示併發人數越多，加速幅度越小（1 人 3.42 倍、64 人 1.39 倍）。"
-        ],
-        [
-          "With the draft model this card holds about 8 requests at once, so more users queue.",
-          "本卡加上草稿模型後同時約僅能容納 8 個請求，更多人須排隊。"
-        ]
-      ],
-      "src": [
-        [
-          "github.com/EAGLE-4",
-          "https://github.com/eagle-hq/EAGLE-4"
-        ]
-      ]
-    },
-    "serve": {
-      "bar": [
-        "Counts if: slowest user ≥20 tok/s, first word p95 ≤3 s, no failures, all sent at once (worst case). Brackets: speed only (≥20 tok/s per user).",
-        "門檻：每人最慢 ≥20 tok/s、首字 p95 ≤3 秒、0 失敗，同時送出（最壞情況）。括號＝只看每人 20 tok/s 的人數。"
-      ],
-      "link": false,
-      "rows": [
-        {
-          "m": [
-            "No draft",
-            "未用草稿"
-          ],
-          "v": [
-            [
-              "<5",
-              "10"
-            ],
-            [
-              "<5",
-              "5"
-            ],
-            [
-              "<5",
-              "5"
-            ]
-          ]
-        },
-        {
-          "m": [
-            "EAGLE-4",
-            "EAGLE-4"
-          ],
-          "v": [
-            [
-              "<5",
-              "10"
-            ],
-            [
-              "<5",
-              "10"
-            ],
-            [
-              "<5",
-              "5"
-            ]
-          ]
-        }
-      ],
-      "note": [
-        "Slowest user with 10 users: 4K 21.3 → 43.1, 8K 18.9 → 38.3 tok/s. Total output: +79% (4K) and +82% (8K) at 10 users; +142% / +124% / +99% at 5 users (4K / 8K / 16K). With 5 users the first word p95 at 4K is 3.2–3.3 s either way. Draft acceptance 31–32%.",
-        "10 人時每人最慢速度：4K 21.3 → 43.1、8K 18.9 → 38.3 tok/s。總輸出：10 人 4K +79%、8K +82%；5 人 4K／8K／16K +142%／+124%／+99%。4K、5 人首字 p95 開關皆約 3.2～3.3 秒。草稿接受率 31～32%。"
-      ],
-      "common": [
-        "Not measured: 20 / 30 users (only 8 ran at once, the GPU memory limit) and 16K with 10 users on EAGLE-4 (only 5 ran at once). Tuned draft: 8 steps, 12 words. Qwen3.8 27B BF16, SGLang, one PRO6000 card, 1 run, 12/15.",
-        "未測到：20／30 人（顯存限制，實際同時僅 8 人）、EAGLE-4 的 16K 10 人（實際同時僅 5 人）。草稿為調校後設定（8 步、12 字）。Qwen3.8 27B BF16、SGLang、PRO6000 單卡、1 次、12/15。"
-      ],
-      "guess": [
-        "Each user is faster, but the first word does not arrive sooner. More than 10 users needs a setup that holds more KV (for example two cards).",
-        "每人生成較快，但首字等待未縮短。要回答 10 人以上，需可容納更多 KV 的設定（例如兩張卡）。"
-      ]
-    }
-  },
-  "gufo": {
-    "story": [
-      "gufo 0.40.0 against llama.cpp b12887 (Vulkan), Gemma 4 26B (Q4_K_M, same file), AMD Radeon 8060S mini PC. One person, 16K-token document, wait for the first word.",
-      "gufo 0.40.0 對照 llama.cpp b12887（Vulkan）、Gemma 4 26B（Q4_K_M，同一檔案）、AMD Radeon 8060S 迷你電腦。單人、1.6 萬 token 文件、量測首字等待。"
-    ],
-    "a": [
-      [
-        "llama.cpp",
-        ""
-      ],
-      [
-        [
-          "21.3 s",
-          "21.3 秒"
-        ]
-      ]
-    ],
-    "b": [
-      [
-        "gufo",
-        ""
-      ],
-      [
-        [
-          "7.5 s",
-          "7.5 秒"
-        ]
-      ]
-    ],
-    "chips": [
-      {
-        "v": "−65%",
-        "en": "first-word wait",
-        "zh": "首字等待",
-        "good": true
-      },
-      {
-        "v": "93→91",
-        "en": "answers right of 100",
-        "zh": "100 題答對",
-        "good": false
-      }
-    ],
-    "note": [
-      "Same model file, one person, on the AMD AISO1 (Ryzen AI Max+ 395), not the PRO 6000.",
-      "相同模型檔、單一請求；測試平台為 AMD AISO1（Ryzen AI Max+ 395），非 PRO 6000。"
-    ],
-    "title": [
-      "Long documents are read faster",
-      "長文件讀取速度提升"
-    ],
-    "points": [
-      [
-        "Use when",
-        "採用",
-        "Long documents on the AMD AISO1 (Ryzen AI Max+ 395)",
-        "AMD AISO1（Ryzen AI Max+ 395）處理長文件",
-        [
-          [
-            "Recommended for this case",
-            "此情境建議採用"
-          ]
-        ]
-      ],
-      [
-        "Benefit",
-        "效益",
-        "The longer the file, the bigger the lead",
-        "優勢隨文件長度增加",
-        [
-          [
-            "Output +30% to +98%; first word 2–3× sooner",
-            "每秒輸出 +30～98%；首字等待縮短為 1／2～1／3"
-          ]
-        ]
-      ],
-      [
-        "Setting",
-        "設定",
-        "Same model file, new engine",
-        "沿用相同模型檔",
-        [
-          [
-            "Draft module: +22% on short questions, none on long files",
-            "草稿模組：短輸入 +22%，長文件無效益"
-          ]
-        ]
-      ],
-      [
-        "Limits",
-        "限制",
-        "Several users not tested",
-        "併發情境未驗證",
-        [
-          [
-            "5 users at once not tested yet",
-            "5 併發尚未測試"
-          ],
-          [
-            "Measured on the AMD AISO1 (Ryzen AI Max+ 395), not the PRO 6000",
-            "測試平台為 AMD AISO1（Ryzen AI Max+ 395），非 PRO 6000"
-          ]
-        ]
-      ]
-    ],
-    "detail": [
-      [
-        "Method",
-        "測試方法",
-        "The same model file as llama.cpp, one user, 4K / 8K / 16K, AMD AISO1 (Ryzen AI Max+ 395), mean of 3 runs.",
-        "與 llama.cpp 使用相同模型檔；單一請求、輸入 4K／8K／16K、AMD AISO1（Ryzen AI Max+ 395），取 3 次平均。"
-      ],
-      [
-        "Limitations",
-        "研究限制",
-        "Not measured on the PRO 6000.",
-        "未於 PRO 6000 驗證。"
-      ],
-      [
-        "Future work",
-        "後續工作",
-        "Test 5 users at once.",
-        "補測 5 併發。"
-      ]
-    ],
-    "out": {
-      "kind": "wait",
-      "a": 21.3,
-      "b": 7.5
-    },
-    "why": {
-      "h": [
-        "Why it is faster",
-        "為什麼變快"
-      ],
-      "p": [
-        [
-          "Kernels tuned for AMD Strix Halo.",
-          "kernel 針對 AMD Strix Halo 調校。"
-        ],
-        [
-          "The longer the document, the bigger the lead, mainly from faster prompt reading; the draft model helps short questions only.",
-          "文件越長差距越大，主因為提示讀取速度提升；草稿模型僅對短問題有效。"
-        ],
-        [
-          "Tested on the AMD AISO1 (Ryzen AI Max+ 395), not the PRO 6000.",
-          "測試機為 AMD AISO1（Ryzen AI Max+ 395），非 PRO 6000。"
-        ]
-      ],
-      "src": [
-        [
-          "github.com/gufo",
-          "https://github.com/gufo-org/gufo"
-        ]
-      ]
-    }
-  },
-  "maya": {
-    "title": [
-      "Project Maya: one card serves fewer than 5 users at 4K; speed holds, first-word wait is the limit",
-      "Project Maya：一張卡 4K 服務不到 5 人；速度足夠，瓶頸在首字等待"
-    ],
-    "chips": [
-      {
-        "v": "+98%",
-        "en": "total output",
-        "zh": "總輸出",
-        "good": true
-      },
-      {
-        "v": "+64%",
-        "en": "shorter first-word wait",
-        "zh": "首字等待縮短",
-        "good": true
-      }
-    ],
-    "a": [
-      [
-        "llama.cpp",
-        ""
-      ],
-      [
-        [
-          "70.5 tok/s",
-          ""
-        ],
-        [
-          "first word 28.9 s",
-          "首字 28.9 秒"
-        ]
-      ]
-    ],
-    "b": [
-      [
-        "Project Maya",
-        ""
-      ],
-      [
-        [
-          "139.9 tok/s",
-          ""
-        ],
-        [
-          "first word 10.4 s",
-          "首字 10.4 秒"
-        ]
-      ]
-    ],
-    "story": [
-      "Project Maya against llama.cpp b12887, Inkling 2 Mini (Q4_K_M, same file), 1 × NVIDIA RTX PRO 6000. 5 people, 16K input each, 1,024 output.",
-      "Project Maya 對照 llama.cpp b12887、Inkling 2 Mini（Q4_K_M，同一檔案）、1 張 NVIDIA RTX PRO 6000。5 人、每人輸入 1.6 萬 token、輸出 1,024。"
-    ],
-    "note": [
-      "Inkling 2 Mini Q4_K_M (the baseline file), one PRO 6000, 12/14.",
-      "Inkling 2 Mini Q4_K_M（與基準同檔）、單張 PRO 6000（12/14）。"
-    ],
-    "points": [
-      [
-        "Use when",
-        "採用",
-        "Adopt",
-        "導入",
-        [
-          [
-            "Same Q4_K_M file and precision as the baseline: total output +29% to +98%, with no fewer correct answers.",
-            "與基準同一 Q4_K_M 檔、同精度，總輸出提升 29%～98%，正確率未下降。"
-          ],
-          [
-            "Only for models that have a Maya engine",
-            "限具 Maya 專用引擎之模型"
-          ]
-        ]
-      ],
-      [
-        "Trend",
-        "趨勢",
-        "Longer input and more requests, larger gain",
-        "輸入越長、併發越高，優勢越大",
-        [
-          [
-            "Total output +29% to +98%",
-            "總輸出 +29%～+98%"
-          ],
-          [
-            "First-word wait shorter by 37% to 64%",
-            "首字等待縮短 37%～64%"
-          ]
-        ]
-      ],
-      [
-        "Setting",
-        "設定",
-        "Same Q4_K_M file",
-        "相同 Q4_K_M 模型檔",
-        [
-          [
-            "One PRO 6000; 1 and 5 requests; 4K / 8K / 16K",
-            "單張 PRO 6000；併發數 1／5；輸入 4K／8K／16K"
-          ]
-        ]
-      ],
-      [
-        "Correctness",
-        "正確率",
-        "Correct: 91 (llama.cpp 80)",
-        "答對 91（llama.cpp 80）",
-        [
-          [
-            "Correct /100: Inkling 91 (llama.cpp 80)",
-            "答對（100 題）：Inkling 91（llama.cpp 80）"
-          ],
-          [
-            "On Inkling, llama.cpp scored 0 on 17 answers cut off at the length limit. On the 83 questions llama.cpp answered in full: llama.cpp 80, Maya 79, Magnitude 79, Basalt 78, comparable ability.",
-            "Inkling 在 llama.cpp 有 17 題因長度上限截斷記 0 分；只計 llama.cpp 有完整作答的 83 題時：llama.cpp 80、Maya 79、Magnitude 79、Basalt 78，能力相當。"
-          ]
-        ]
-      ]
-    ],
-    "detail": [
-      [
-        "Method",
-        "測試方法",
-        "3 runs per case, median; 12 of 12 cases passed; 1,024 output tokens.",
-        "每組 3 次取中位數，12／12 成功；輸出 1,024 tokens。"
-      ],
-      [
-        "Limitations",
-        "研究限制",
-        "Maya was run without ignore_eos: 1,008 output tokens on average against 1,024 for llama.cpp (minimum 800); 8 of 54 requests ended early. It works only for models that have a Maya engine. Real-document and 100-question results in the full data are from the earlier Q4_K_XL file.",
-        "Maya 未啟用 ignore_eos，平均輸出 1,008 tokens，llama.cpp 為 1,024（最少 800）；54 個請求中 8 個提早結束。限具 Maya 專用引擎之模型。完整數據中之真實文件與 100 題結果係以前次 Q4_K_XL 檔測得。"
-      ],
-      [
-        "Correctness",
-        "正確率",
-        "Correct /100: Inkling 91 (llama.cpp 80)",
-        "答對（100 題）：Inkling 91（llama.cpp 80）"
-      ],
-      [
-        "About the scores",
-        "分數說明",
-        "100 questions (HumanEval+ 50, MBPP+ 30, bug fixing 12, long text 8), run in a container without network. On Inkling, llama.cpp scored 0 on 17 answers cut off at the length limit. On the 83 questions llama.cpp answered in full: llama.cpp 80, Maya 79, Magnitude 79, Basalt 78, comparable ability.",
-        "100 題（HumanEval+ 50／MBPP+ 30／修錯 12／長文 8），無網路容器實測。Inkling 在 llama.cpp 有 17 題因長度上限截斷記 0 分；只計 llama.cpp 有完整作答的 83 題時：llama.cpp 80、Maya 79、Magnitude 79、Basalt 78，能力相當。"
-      ],
-      [
-        "Future work",
-        "後續工作",
-        "Re-test real documents on the Q4_K_M file.",
-        "以 Q4_K_M 檔重測真實文件。"
-      ]
-    ],
-    "out": {
-      "kind": "rate",
-      "a": 70.5,
-      "b": 139.9,
-      "unit": [
-        "tok/s",
-        "tok/s"
-      ],
-      "extra": [
-        "Total output of 5 requests at 16K.",
-        "為併發 5、16K 之合計輸出。"
-      ]
-    },
-    "cases": {
-      "head": [
-        "Total output, tok/s",
-        "總輸出（tok/s）"
-      ],
-      "a": "llama.cpp",
-      "b": "Project Maya",
-      "rows": [
-        [
-          "1 × 4K",
-          "併發 1・4K",
-          82.2,
-          124.3
-        ],
-        [
-          "1 × 8K",
-          "併發 1・8K",
-          68.9,
-          112.5
-        ],
-        [
-          "1 × 16K",
-          "併發 1・16K",
-          49.9,
-          94.7
-        ],
-        [
-          "5 × 4K",
-          "併發 5・4K",
-          172.2,
-          222.4
-        ],
-        [
-          "5 × 8K",
-          "併發 5・8K",
-          127.5,
-          185.1
-        ],
-        [
-          "5 × 16K",
-          "併發 5・16K",
-          70.5,
-          139.9
-        ]
-      ]
-    },
-    "list_con": [
-      "Adopt",
-      "導入"
-    ],
-    "why": {
-      "h": [
-        "Why it is faster",
-        "為什麼變快"
-      ],
-      "p": [
-        [
-          "A CUDA engine written for one model, reading the same GGUF file at the same precision.",
-          "專為單一模型撰寫之 CUDA 引擎，讀取同一 GGUF 檔，精度相同。"
-        ],
-        [
-          "Its tiered expert placement is not used when the model fits on the GPU, so the actual cause is unconfirmed (inference).",
-          "模型可完整載入 GPU 時不會使用官方之專家分層放置，實際加速原因未經確認（推測）。"
-        ]
-      ],
-      "src": [
-        [
-          "github.com/project-maya",
-          "https://github.com/mw00/project-maya"
-        ]
-      ]
-    },
-    "serve": {
-      "bar": [
-        "Counts if: slowest user ≥20 tok/s, first word p95 ≤3 s, no failures, all sent at once (worst case). Brackets: speed only (≥20 tok/s per user).",
-        "門檻：每人最慢 ≥20 tok/s、首字 p95 ≤3 秒、0 失敗，同時送出（最壞情況）。括號＝只看每人 20 tok/s 的人數。"
-      ],
-      "rows": [
-        {
-          "m": [
-            "Inkling 2 Mini",
-            "Inkling 2 Mini"
-          ],
-          "v": [
-            [
-              "<5",
-              "≥30"
-            ],
-            [
-              "<5",
-              "≥30"
-            ],
-            [
-              "<5",
-              "20"
-            ]
-          ]
-        }
-      ],
-      "note": [
-        "Same Q4_K_M model file as llama.cpp.",
-        "與 llama.cpp 使用同一 Q4_K_M 模型檔。"
-      ],
-      "common": [
-        "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14; warmed-up retest 12/15.",
-        "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14；12/15 暖機補測。"
-      ],
-      "guess": [
-        "Why the first word is late: Maya generates at most 8 requests at once (measured peak 8 at 10 / 20 / 30 users); the rest queue, so the wait grows with users, while each user still gets at least 28 tok/s at 4K. The limit of 8 is built into the program, not a setting.",
-        "首字等待長的原因：Maya 同時最多 8 個請求在生成（實測 10／20／30 人峰值皆為 8），其餘排隊，首字等待隨人數增加；4K 下每人仍有 28 tok/s 以上。上限 8 寫在程式內，無法用設定調高。"
-      ]
-    }
-  },
-  "tensorfold": {
-    "chips": [
-      {
-        "v": "−43～−58%",
-        "en": "first-word wait",
-        "zh": "首字等待",
-        "good": true
-      },
-      {
-        "v": "−27～+49%",
-        "en": "total output",
-        "zh": "總輸出",
-        "good": false
-      },
-      {
-        "v": "88/100",
-        "en": "correct (llama.cpp 80)",
-        "zh": "答對（llama.cpp 80）",
-        "good": true
-      }
-    ],
-    "note": [
-      "PRO 6000 (GPU 3), Inkling 2 Mini, TensorFold 1.3.10 with ModelOpt NVFP4, drafts and prompt cache off; baseline llama.cpp Q4_K_M on the same card; 1,024 output, median of 3 runs, 12/14. Precision differs. The earlier 12/06 test (Qwen3.6 35B, MLX 4-bit) is kept in the full data below.",
-      "PRO 6000（GPU 3）、Inkling 2 Mini、TensorFold 1.3.10 使用 ModelOpt NVFP4，關閉草稿與提示快取；基準為同卡 llama.cpp Q4_K_M；輸出 1,024、3 次取中位數（12/14）。精度不同。先前 12/06 測試（Qwen3.6 35B，MLX 4-bit）保留於下方完整數據。"
-    ],
-    "title": [
-      "TensorFold: one card serves fewer than 10 users at 4K; sooner first word, do not adopt yet",
-      "TensorFold：一張卡 4K 服務不到 10 人；首字較快，暫不導入"
-    ],
-    "points": [
-      [
-        "Does it run",
-        "可否執行",
-        "Yes",
-        "可以",
-        [
-          [
-            "The 12/06 retry failed because the wrong model file was used",
-            "先前載入失敗係因使用了錯誤的模型檔"
-          ]
-        ]
-      ],
-      [
-        "Speed",
-        "速度",
-        "First word 43–58% sooner",
-        "首字快 43%～58%",
-        [
-          [
-            "Total output clearly higher only at 5 × 16K; lower with short input",
-            "總輸出僅併發 5、16K 明顯較高，短輸入反而較低"
-          ]
-        ]
-      ],
-      [
-        "Quality",
-        "品質",
-        "88 of 100 correct",
-        "100 題答對 88",
-        [
-          [
-            "llama.cpp on the same card: 80. HumanEval+ 44, MBPP+ 24, bug fixing 12, long text 8; 5 answers blank",
-            "同卡 llama.cpp 80。HumanEval+ 44、MBPP+ 24、修錯 12、長文 8；5 題空白"
-          ]
-        ]
-      ],
-      [
-        "Verdict",
-        "結論",
-        "Do not adopt yet",
-        "暫不導入",
-        [
-          [
-            "Use Basalt for the same need",
-            "同一類需求改用 Basalt"
-          ]
-        ]
-      ]
-    ],
-    "detail": [
-      [
-        "12/14 retest",
-        "12/14 補測",
-        "Inkling 2 Mini, ModelOpt NVFP4: first word 43% to 58% sooner, total output −27% to +49%, 88 of 100 correct (llama.cpp 80). Do not adopt yet.",
-        "Inkling 2 Mini、ModelOpt NVFP4：首字等待縮短 43%～58%，總輸出 −27%～+49%，答對 88 題（llama.cpp 80）。暫不導入。"
-      ],
-      [
-        "Earlier test (12/06)",
-        "先前測試（12/06）",
-        "Qwen3.6 35B on one PRO 6000, 1 and 5 users, 4K / 8K / 16K, 3 runs each.",
-        "Qwen3.6 35B、單張 PRO 6000，併發數 1 與 5，輸入 4K／8K／16K，各 3 次。"
-      ],
-      [
-        "Limitations",
-        "研究限制",
-        "The 12/14 test uses NVFP4, a different precision from the Q4_K_M baseline. In the 12/06 test the two engines used different file formats.",
-        "12/14 測試使用 NVFP4，與 Q4_K_M 基準精度不同；12/06 測試兩引擎之模型檔格式不同。"
-      ],
-      [
-        "Future work",
-        "後續工作",
-        "Retest when a newer engine version supports more models.",
-        "待引擎新版支援更多模型後再測。"
-      ]
-    ],
-    "why": {
-      "h": [
-        "Why it is faster",
-        "為什麼變快"
-      ],
-      "p": [
-        [
-          "One executable calls CUDA kernels directly, with no Python layer (official description).",
-          "官方說明：單一執行檔直接呼叫 CUDA kernel，無 Python 層。"
-        ],
-        [
-          "Sooner first word; total output wins only at 5 × 16K. The reason is an inference.",
-          "首字較快；總輸出僅併發 5、16K 勝出，原因為推測。"
-        ]
-      ],
-      "src": [
-        [
-          "github.com/TensorFold",
-          "https://github.com/ashhart/TensorFold"
-        ]
-      ]
-    },
-    "list_con": [
-      "Do not adopt yet",
-      "暫不導入"
-    ],
-    "story": [
-      "TensorFold 1.3.10 (NVFP4) against llama.cpp (Q4_K_M), Inkling 2 Mini, 1 × NVIDIA RTX PRO 6000. 1 and 5 people, 4K to 16K input; the picture shows 5 people at 16K, the largest gap.",
-      "TensorFold 1.3.10（NVFP4）對照 llama.cpp（Q4_K_M）、Inkling 2 Mini、1 張 NVIDIA RTX PRO 6000。1 與 5 人、輸入 4K～16K；對照圖為 5 人、16K（差距最大）。"
-    ],
-    "cases": [
-      {
-        "head": [
-          "12/14 total output, tok/s (higher is better)",
-          "12/14 總輸出 tok/s（越高越好）"
-        ],
-        "a": "llama.cpp",
-        "b": "TensorFold",
-        "rows": [
-          [
-            "1 × 4K",
-            "1 人・4K",
-            84.5,
-            61.6
-          ],
-          [
-            "1 × 8K",
-            "1 人・8K",
-            71.8,
-            59.0
-          ],
-          [
-            "1 × 16K",
-            "1 人・16K",
-            52.3,
-            53.9
-          ],
-          [
-            "5 × 4K",
-            "5 人・4K",
-            189.9,
-            164.5
-          ],
-          [
-            "5 × 8K",
-            "5 人・8K",
-            139.9,
-            145.1
-          ],
-          [
-            "5 × 16K",
-            "5 人・16K",
-            77.2,
-            115.1
-          ]
-        ]
-      },
-      {
-        "head": [
-          "12/14 first-word wait, s (lower is better)",
-          "12/14 首字時間（秒，越低越好）"
-        ],
-        "a": "llama.cpp",
-        "b": "TensorFold",
-        "lower": true,
-        "rows": [
-          [
-            "1 × 4K",
-            "1 人・4K",
-            1.42,
-            0.81
-          ],
-          [
-            "1 × 8K",
-            "1 人・8K",
-            3.12,
-            1.6
-          ],
-          [
-            "1 × 16K",
-            "1 人・16K",
-            7.73,
-            3.21
-          ],
-          [
-            "5 × 4K",
-            "5 人・4K",
-            5.6,
-            2.76
-          ],
-          [
-            "5 × 8K",
-            "5 人・8K",
-            10.57,
-            5.44
-          ],
-          [
-            "5 × 16K",
-            "5 人・16K",
-            26.32,
-            11.26
-          ]
-        ]
-      }
-    ],
-    "serve": {
-      "bar": [
-        "Counts if: slowest user ≥20 tok/s, first word p95 ≤3 s, no failures, all sent at once (worst case). Brackets: speed only (≥20 tok/s per user).",
-        "門檻：每人最慢 ≥20 tok/s、首字 p95 ≤3 秒、0 失敗，同時送出（最壞情況）。括號＝只看每人 20 tok/s 的人數。"
-      ],
-      "rows": [
-        {
-          "m": [
-            "Inkling 2 Mini",
-            "Inkling 2 Mini"
-          ],
-          "v": [
-            [
-              "<10",
-              "10"
-            ],
-            [
-              "<10",
-              "<10"
-            ],
-            [
-              "<10",
-              "<10"
-            ]
-          ]
-        }
-      ],
-      "note": [
-        "At 4K, 10 users: slowest 22 tok/s, first word 8.3 s. 5 users not tested. 20 users do not fit on one card, even with the context cut to 6,144 (4K) and 10,240 (8K) tokens.",
-        "4K、10 人：最慢 22 tok/s、首字 8.3 秒。5 人未測。同時 20 人：一張卡放不下。每人上下文縮到 6144（4K）、10240（8K）後仍啟動失敗。"
-      ],
-      "common": [
-        "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14; warmed-up retest 12/15.",
-        "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14；12/15 暖機補測。"
-      ]
-    },
-    "a": [
-      [
-        "llama.cpp",
-        ""
-      ],
-      [
-        [
-          "77.2 tok/s",
-          ""
-        ],
-        [
-          "first word 26.3 s",
-          "首字 26.3 秒"
-        ]
-      ]
-    ],
-    "b": [
-      [
-        "TensorFold",
-        ""
-      ],
-      [
-        [
-          "115.1 tok/s",
-          ""
-        ],
-        [
-          "first word 11.3 s",
-          "首字 11.3 秒"
-        ]
-      ]
+ "dynamo": {
+  "story": [
+   "NVIDIA Dynamo 1.7.1 on vLLM 0.29.0, Gemma 4 26B (BF16), 2 × NVIDIA RTX PRO 6000. 16 people ask about the same long document (about 16K tokens); cache-aware routing against taking turns.",
+   "NVIDIA Dynamo 1.7.1 搭配 vLLM 0.29.0、Gemma 4 26B（BF16）、2 張 NVIDIA RTX PRO 6000。16 人同時查詢同一份長文件（約 1.6 萬 token），比較依快取位置分派與輪流分派。"
+  ],
+  "a": [
+   [
+    "Take turns",
+    "輪流分派"
+   ],
+   [
+    [
+     "206 tok/s",
+     ""
+    ],
+    [
+     "first word 1.69 s",
+     "首字 1.69 秒"
     ]
+   ]
+  ],
+  "b": [
+   [
+    "Look at memory",
+    "依快取位置分派"
+   ],
+   [
+    [
+     "273 tok/s",
+     ""
+    ],
+    [
+     "first word 1.47 s",
+     "首字 1.47 秒"
+    ]
+   ]
+  ],
+  "chips": [
+   {
+    "v": "+33%",
+    "en": "total output",
+    "zh": "總輸出",
+    "good": true
+   },
+   {
+    "v": "−13%",
+    "en": "first-word wait",
+    "zh": "首字等待",
+    "good": true
+   }
+  ],
+  "title": [
+   "Send it to the right card · More output",
+   "導向正確 GPU・總輸出提升"
+  ],
+  "points": [
+   [
+    "Use when",
+    "採用",
+    "Many users resend the same long text",
+    "多使用者重複使用同一長前文",
+    [
+     [
+      "Engine: vLLM, 2 cards",
+      "引擎：vLLM、2 張卡"
+     ],
+     [
+      "llama.cpp Q4 (today): not needed",
+      "現行 llama.cpp Q4：不需要"
+     ]
+    ]
+   ],
+   [
+    "Trend",
+    "趨勢",
+    "The longer the text, the bigger the gain",
+    "效益隨前文長度增加",
+    [
+     [
+      "First word, mean of 1–64 users: 3K −15%, 16K −18%, 32K −19%",
+      "首字（1～64 人平均）：3K −15%、16K −18%、32K −19%"
+     ],
+     [
+      "Total output: +3% / +22% / +28%",
+      "總輸出：+3%／+22%／+28%"
+     ],
+     [
+      "Big figures: Gemma 4 26B, vLLM, 2× RTX PRO 6000, 3 runs, 12/14",
+      "主要數據：Gemma 4 26B、vLLM、2 張 RTX PRO 6000、重複 3 次（12/14）"
+     ],
+     [
+      "Single cell, 1 user 32K: first word −51%, output +55%",
+      "單一條件（1 併發、32K）：首字 −51%、總輸出 +55%"
+     ]
+    ]
+   ],
+   [
+    "Setting",
+    "設定",
+    "Keep the default; no weight tuning",
+    "採用預設權重即可",
+    [
+     [
+      "Cache weight 2.0 and load weight 0.2: no consistent gain",
+      "快取加權 2.0、負載權重 0.2：無一致差異"
+     ],
+     [
+      "Load weight 0.2 at 16K: 64 users −11%, 4 users +22% first word",
+      "負載權重 0.2（16K 首字）：64 人 −11%、4 人 +22%"
+     ]
+    ]
+   ],
+   [
+    "Limits",
+    "限制",
+    "BF16 only; one machine tested",
+    "僅 BF16、單機測試",
+    [
+     [
+      "Not comparable with llama.cpp Q4",
+      "不可與 llama.cpp Q4 直接比較"
+     ],
+     [
+      "Second card doubles the hardware",
+      "加第二張卡硬體成本加倍"
+     ],
+     [
+      "Cache reporting is off by default; turn it on",
+      "快取回報預設關閉，需開啟"
+     ],
+     [
+      "SGLang first word 599 ms at 16 requests (vLLM 436 ms)",
+      "SGLang 16 個請求首字 599 ms（vLLM 436 ms）"
+     ],
+     [
+      "Not tested: more machines; Inkling 2 Mini (vLLM 0.29.0)",
+      "未測：多台機器；Inkling 2 Mini（vLLM 0.29.0 不支援）"
+     ]
+    ]
+   ]
+  ],
+  "detail": [
+   [
+    "Method",
+    "測試方法",
+    "Gemma 4 26B BF16 on vLLM, 2 PRO 6000 cards, 3K / 16K / 32K opening text, 1–64 users, median of 3 runs.",
+    "Gemma 4 26B BF16、vLLM、2 張 PRO 6000；前文長度 3K／16K／32K，併發數 1～64，取 3 次中位數。"
+   ],
+   [
+    "Limitations",
+    "研究限制",
+    "Dynamo does not run llama.cpp, our usual engine, and cache reporting is off until switched on.",
+    "Dynamo 不支援本平台主要使用之 llama.cpp；快取回報功能預設關閉，須另行啟用。"
+   ],
+   [
+    "Future work",
+    "後續工作",
+    "More than one machine is not tested.",
+    "多機部署尚未驗證。"
+   ]
+  ],
+  "out": {
+   "kind": "wait",
+   "a": 1.69,
+   "b": 1.47
   },
-  "slot": {
-    "story": [
-      "llama.cpp b11561, Gemma 4 26B (Q4_K_M), 1 × NVIDIA RTX PRO 6000. 8 people hold multi-turn chats for 40 minutes; first question against follow-up questions.",
-      "llama.cpp b11561、Gemma 4 26B（Q4_K_M）、1 張 NVIDIA RTX PRO 6000。8 人多輪對話持續 40 分鐘；比較首次提問與後續提問。"
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "It sends a request to the card that already holds the cache of its opening text, so that text is not computed again; the longer it is, the more is saved: average total output over 1–64 users +3% at 3K, +22% at 16K, +28% at 32K (+33% for 16K with 16 users, the large figure above). With short opening text on 12/06 it was only 2–8% faster.",
+     "把請求送到已存有該段前文快取的卡，省去重算前文；前文越長省越多：1～64 人平均總輸出 3K +3%、16K +22%、32K +28%（16K 16 人單格 +33%，即上方大字）。12/06 短前文時僅快 2～8%。"
     ],
-    "a": [
+    [
+     "Sending one at a time, two rounds put every request on one card.",
+     "逐一送出請求時，有兩輪全部集中於同一張卡。"
+    ],
+    [
+     "It does not run llama.cpp, so only vLLM BF16 was tested.",
+     "不支援 llama.cpp，僅測 vLLM BF16。"
+    ]
+   ],
+   "src": [
+    [
+     "github.com/dynamo",
+     "https://github.com/ai-dynamo/dynamo"
+    ]
+   ]
+  }
+ },
+ "lmcache": {
+  "story": [
+   "vLLM with LMCache, 1 × NVIDIA RTX PRO 6000. The same text is sent again: −29% is Qwen3-0.6B, 10 people, 5K tokens; +64% is GPT-OSS-20B, mean of 8 cases. Against vLLM with no extra cache.",
+   "vLLM 搭配 LMCache、1 張 NVIDIA RTX PRO 6000。同一段文字重送：−29% 為 Qwen3-0.6B、10 人、5 千 token；+64% 為 GPT-OSS-20B 8 情境平均。對照組為無額外快取之 vLLM。"
+  ],
+  "a": [
+   [
+    "No cache",
+    "無額外快取"
+   ],
+   [
+    [
+     "first word 220 ms",
+     "首字 220 毫秒"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "LMCache (CPU memory)",
+    "LMCache（使用主記憶體）"
+   ],
+   [
+    [
+     "first word 156 ms",
+     "首字 156 毫秒"
+    ]
+   ]
+  ],
+  "chips": [
+   {
+    "v": "−29%",
+    "en": "first-word wait",
+    "zh": "首字等待",
+    "good": true
+   },
+   {
+    "v": "+64%",
+    "en": "words per second, GPT-OSS-20B",
+    "zh": "每秒輸出（GPT-OSS-20B）",
+    "good": true
+   }
+  ],
+  "note": [
+   "First figure: Qwen3-0.6B, 10/28. +64%: GPT-OSS-20B average of 8 cases, 10/29; runtimes differ.",
+   "首項數據：Qwen3-0.6B（10/28）。+64%：GPT-OSS-20B 8 情境平均（10/29）；兩者執行環境不同。"
+  ],
+  "title": [
+   "Shared documents: reusing what was read takes one card from 20 users to 50 or more at 4K; use the built-in cache first",
+   "共用文件時重用已讀內容：一張卡 4K 由 20 人增至 50 人以上；建議先用內建快取"
+  ],
+  "points": [
+   [
+    "Use when",
+    "採用",
+    "Documents are requested again after leaving the GPU cache",
+    "文件移出 GPU 快取後再次請求",
+    [
+     [
+      "Adopt with conditions",
+      "有條件採用"
+     ]
+    ]
+   ],
+   [
+    "Benefit",
+    "效益",
+    "First word sooner, more output",
+    "首字等待縮短、輸出提升",
+    [
+     [
+      "The two figures come from different models",
+      "兩組數字來自不同模型"
+     ]
+    ]
+   ],
+   [
+    "Setting",
+    "設定",
+    "Save the cache to CPU or SSD",
+    "快取儲存至 CPU 或 SSD",
+    [
+     [
+      "Without it, the cache stays in GPU memory only",
+      "未設定時，快取僅存於 GPU 記憶體"
+     ]
+    ]
+   ],
+   [
+    "Limits",
+    "限制",
+    "Runtimes differ in one comparison",
+    "其中一組比較的執行環境不同",
+    [
+     [
+      "The +64% compares different runtimes",
+      "+64% 兩邊執行環境不同"
+     ]
+    ]
+   ]
+  ],
+  "detail": [
+   [
+    "Method",
+    "測試方法",
+    "The same documents sent again after they left the GPU cache, compared with no extra cache.",
+    "同批文件移出 GPU 快取後重新請求，並以無額外快取為對照組。"
+   ],
+   [
+    "Limitations",
+    "研究限制",
+    "Only helps when documents come back; the two figures use different models.",
+    "僅於文件重複請求時有效；兩項數據分屬不同模型。"
+   ],
+   [
+    "Future work",
+    "後續工作",
+    "Adopt only for that usage pattern.",
+    "僅建議於上述使用型態採用。"
+   ]
+  ],
+  "out": {
+   "kind": "wait",
+   "a": 0.22,
+   "b": 0.156
+  },
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "The cache is kept outside the GPU and read back when the same opening returns, saving prefill work.",
+     "KV 快取存於 GPU 外，相同前綴再出現時直接讀回，省下預填運算。"
+    ],
+    [
+     "CacheBlend can reuse parts not at the start, but changing the document order gave no reuse here.",
+     "CacheBlend 可重用非開頭片段，惟本測試中，文件順序一經變更即無法重用。"
+    ],
+    [
+     "The two setups differ in runtime, so not all of the gain is from the cache.",
+     "兩組執行環境不同，效益不能全部歸因於快取。"
+    ]
+   ],
+   "src": [
+    [
+     "github.com/LMCache",
+     "https://github.com/LMCache/LMCache"
+    ],
+    [
+     "arxiv.org/2405.16444",
+     "https://arxiv.org/abs/2405.16444"
+    ]
+   ]
+  },
+  "serve": {
+   "bar": [
+    "Counts if: slowest user ≥20 tok/s, first word p95 ≤3 s, no failures, all sent at once (worst case). Brackets: speed only (≥20 tok/s per user).",
+    "門檻：每人最慢 ≥20 tok/s、首字 p95 ≤3 秒、0 失敗，同時送出（最壞情況）。括號＝只看每人 20 tok/s 的人數。"
+   ],
+   "link": false,
+   "rows": [
+    {
+     "m": [
+      "No reuse",
+      "不重用"
+     ],
+     "v": [
       [
-        "First question",
-        "首次提問"
+       "20",
+       "≥30"
       ],
       [
-        [
-          "wait 1.0 s",
-          "等待 1.0 秒"
-        ]
+       "5",
+       "≥30"
+      ],
+      [
+       "<5",
+       "20"
       ]
-    ],
-    "b": [
-      [
-        "Follow-up",
-        "後續提問"
-      ],
-      [
-        [
-          "wait 0.4 s",
-          "等待 0.4 秒"
-        ],
-        [
-          "96% reused",
-          "重用 96%"
-        ]
-      ]
-    ],
-    "chips": [
-      {
-        "v": "−60%",
-        "en": "first-word wait",
-        "zh": "首字等待",
-        "good": true
-      }
-    ],
-    "note": [
-      "Gemma 4 26B, one card, 12/11. When many people queue behind a very long document, waits grow to minutes.",
-      "Gemma 4 26B、單一 GPU（12/11）。超長文件請求插入時，其他請求之等待時間增至數分鐘。"
-    ],
-    "title": [
-      "Two cards: 12 people on a mixed load keep their speed, but the first word misses 3 s (<12)",
-      "兩卡 12 人混合：速度達標、首字超過 3 秒（不到 12 人）"
-    ],
-    "points": [
-      [
-        "Use when",
-        "採用",
-        "Servers needed",
-        "所需台數",
-        [
-          [
-            "Preliminary: one server (2 cards normal, 3 at peak; Gemma 4 on vLLM only); being checked in the two-card tests",
-            "初步 1 台（一般 2 張、尖峰 3 張卡；只測 Gemma 4、vLLM）；兩卡測試驗證中"
-          ]
-        ]
-      ],
-      [
-        "Benefit",
-        "效益",
-        "Every request keeps a usable speed",
-        "單一請求速度達標",
-        [
-          [
-            "20+ tok/s per request (25 measured with 8 on one card)",
-            "每請求 TPS 20 以上（單卡 8 併發實測 25）"
-          ]
-        ]
-      ],
-      [
-        "Setting",
-        "設定",
-        "Limit long requests per card",
-        "限制每卡長請求數",
-        [
-          [
-            "8 slots per card, at most 1 long request",
-            "每卡 8 Slot，長請求至多 1 筆"
-          ],
-          [
-            "Qwen3.8: 5 slots (short), 2 (long)",
-            "Qwen3.8：短請求 5 Slot、長請求 2 Slot"
-          ]
-        ]
-      ],
-      [
-        "Limits",
-        "限制",
-        "Wait before the answer misses target",
-        "首字等待時間未達目標",
-        [
-          [
-            "27–78 s against a 3 s target",
-            "27～78 秒（目標 3 秒）"
-          ],
-          [
-            "Multi-card and multi-server not measured",
-            "多卡與多機尚未實測"
-          ]
-        ]
-      ]
-    ],
-    "detail": [
-      [
-        "Method",
-        "測試方法",
-        "One PRO 6000 card, mixed short and long requests; server counts are calculated from it.",
-        "單張 PRO 6000 混合長短請求實測；伺服器台數依單卡結果推估。"
-      ],
-      [
-        "Limitations",
-        "研究限制",
-        "Whole servers and several cards are not measured.",
-        "整機與多卡配置未實測。"
-      ],
-      [
-        "Future work",
-        "後續工作",
-        "Measure multi-card before buying.",
-        "採購前應先完成多卡量測。"
-      ]
-    ],
-    "out": {
-      "kind": "wait",
-      "a": 1.0,
-      "b": 0.4
+     ]
     },
-    "serve": {
-      "head": [
-        "Users two cards serve",
-        "兩張卡能服務幾人"
+    {
+     "m": [
+      "vLLM built-in prefix cache",
+      "vLLM 內建前綴快取"
+     ],
+     "v": [
+      [
+       "≥50",
+       "≥50"
       ],
-      "cols": [
-        [
-          "Mixed 4K / 8K",
-          "4K／8K 混合"
-        ]
+      [
+       "20",
+       "≥30"
       ],
-      "rows": [
-        {
-          "m": [
-            "Gemma 4 26B",
-            "Gemma 4 26B"
-          ],
-          "v": [
-            [
-              "<12",
-              "≥12"
-            ]
-          ]
-        },
-        {
-          "m": [
-            "Qwen3.6",
-            "Qwen3.6"
-          ],
-          "v": [
-            [
-              "<12",
-              "≥12"
-            ]
-          ]
-        }
+      [
+       "10",
+       "≥30"
+      ]
+     ]
+    },
+    {
+     "m": [
+      "LMCache",
+      "LMCache"
+     ],
+     "v": [
+      [
+       "≥50",
+       "≥50"
       ],
-      "bar": [
-        "Passes when the first word arrives within 3 s (p95), the slowest user gets ≥20 tok/s and nothing fails. In brackets: speed only.",
-        "門檻：首字 3 秒內（p95）、最慢使用者每秒 ≥20 tok、0 失敗。括號內僅看速度。"
+      [
+       "20",
+       "≥30"
       ],
-      "note": [
-        "12/15, two cards, 6 per card, no 64K: first word 5.0 s (Gemma) and 3.2 s (Qwen3.6), both over 3 s; speed 28–44 tok/s passes.",
-        "12/15 兩卡、每卡 6 人、不含 64K：首字 Gemma 5.0 秒、Qwen3.6 3.2 秒，皆超過 3 秒；速度 28～44 tok/s 達標。"
-      ],
-      "common": [
-        "Without 64K, first-token p95: Gemma 35.7→5.0 s, Qwen3.6 18.7→3.2 s; long documents are likely the main cause (inferred; the two runs had different request mixes).",
-        "拿掉 64K 後首字 p95：Gemma 35.7→5.0 秒、Qwen3.6 18.7→3.2 秒；長文件很可能是主因（推測，兩組請求組成不同）。"
-      ],
-      "link": false
+      [
+       "5",
+       "≥30"
+      ]
+     ]
     }
+   ],
+   "note": [
+    "Total output with 30 users: 4K built-in +10%, LMCache +9%; 16K built-in +38%, LMCache +33%. First round (document not read yet): LMCache is about the same as no reuse; the built-in cache was already faster. Likely (not verified): requests in one round share the document, so the built-in cache reuses what earlier ones have read; LMCache by default helps only from the second read. At 16K with 10 users each setup had 1 failed request in the first round.",
+    "30 人總輸出：4K 內建 +10%、LMCache +9%；16K 內建 +38%、LMCache +33%。第一輪（文件未讀過）：LMCache 與不重用相近；內建快取第一輪即較快。推測（未驗證）：同一輪的請求共用同一份文件，內建前綴快取在同一輪內就能重用先到請求讀過的部分；LMCache 預設只在第二次讀取時才發揮作用。16K、10 人第一輪三組各有 1 筆失敗。"
+   ],
+   "common": [
+    "Shared-document case only: 75% of every request is the same document; figures from the second round (document read, new questions). Without shared content there is no gain. Gemma 4 26B BF16, vLLM, one PRO6000 card, 1 run, 12/15.",
+    "僅測共用文件情境：每個請求前 75% 為同一文件，數字取第二輪（文件已讀、問題換新）。無共用內容時沒有此增益。Gemma 4 26B BF16、vLLM、PRO6000 單卡、1 次、12/15。"
+   ],
+   "guess": [
+    "Recommendation: on one card use the built-in prefix cache first; keep LMCache for sharing the cache across cards or machines (not tested yet).",
+    "建議：單卡先用內建前綴快取；LMCache 留給跨卡、跨機共享快取（尚未測）。"
+   ]
+  }
+ },
+ "optimize": {
+  "story": [
+   "llama.cpp b11561, Gemma 4 26B (Q4), 1 × NVIDIA RTX PRO 6000. One person, 4K input, 1,024 output; standard setting against QAT model file + MTP draft + batch 4096.",
+   "llama.cpp b11561、Gemma 4 26B（Q4）、1 張 NVIDIA RTX PRO 6000。1 人、輸入 4 千 token、輸出 1,024；比較原始設定與 QAT 模型檔＋MTP 草稿＋批次 4096。"
+  ],
+  "a": [
+   [
+    "Before",
+    "原始設定"
+   ],
+   [
+    [
+     "132 tok/s",
+     ""
+    ],
+    [
+     "written in about 7.5 s",
+     "生成時間約 7.5 秒"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "Best setting",
+    "最佳設定"
+   ],
+   [
+    [
+     "222 tok/s",
+     ""
+    ],
+    [
+     "written in about 4.5 s",
+     "生成時間約 4.5 秒"
+    ]
+   ]
+  ],
+  "chips": [
+   {
+    "v": "+68%",
+    "en": "output speed",
+    "zh": "輸出速度",
+    "good": true
+   },
+   {
+    "v": "91→90",
+    "en": "answers right of 100",
+    "zh": "100 題答對",
+    "good": false
+   }
+  ],
+  "note": [
+   "Gemma 4 26B, one RTX PRO 6000. Seconds are 1,000 divided by the speed.",
+   "Gemma 4 26B、單張 RTX PRO 6000。生成時間＝1,000 ÷ 輸出速度（換算值，未含首字等待）。"
+  ],
+  "title": [
+   "Speed-up set: one user faster, but one card serves no more people (±0)",
+   "加速組合：單一請求加速，惟一張卡沒有多服務任何人（±0 人）"
+  ],
+  "points": [
+   [
+    "Use when",
+    "採用",
+    "Conditional: only 4K / 8K input with up to 10 users at once",
+    "有條件採用：限 4K／8K 輸入、同時 10 人以下",
+    [
+     [
+      "Each model keeps its own best setting; no shared one",
+      "各模型採用各自最佳設定，不共用"
+     ]
+    ]
+   ],
+   [
+    "Benefit",
+    "效益",
+    "Three changes add up; MTP helps most",
+    "三項可疊加，MTP 效益最大",
+    [
+     [
+      "Each alone: MTP +34%, QAT +11%, larger batch +6%",
+      "各項單獨測試：MTP +34%、QAT +11%、加大批次 +6%"
+     ]
+    ]
+   ],
+   [
+    "Setting",
+    "設定",
+    "MTP, QAT and a larger batch",
+    "MTP、QAT、加大批次",
+    [
+     [
+      "Tested on Gemma 4 26B and 31B with 1 and 5 users, 4K and 16K input; median of 3 runs",
+      "Gemma 4 26B 與 31B，併發數 1 與 5，輸入 4K 與 16K，取 3 次中位數"
+     ]
+    ]
+   ],
+   [
+    "Quality",
+    "品質",
+    "Answer quality holds",
+    "回答品質相當",
+    [
+     [
+      "100 questions: 91 → 90 and 92 → 93",
+      "100 題：91→90、92→93"
+     ]
+    ]
+   ],
+   [
+    "Inkling: no",
+    "Inkling 不適用",
+    "No draft model; a larger batch barely helps",
+    "不支援推測解碼，增大批次量之效益有限",
+    [
+     [
+      "1 user: total output 0 to −1%, first word +4 to +10% (faster)",
+      "1 併發：總輸出 0～−1%、首字 +4～+10%（改善）"
+     ],
+     [
+      "5 users: total output +2 to +8%, first word −11 to −26% (slower)",
+      "5 併發：總輸出 +2～+8%、首字 −11～−26%（退步）"
+     ],
+     [
+      "One PRO 6000 card, Q4_K_M, batch 4096 / ubatch 2048, median of 3, 12 of 12 passed, 12/14",
+      "PRO 6000 單卡、Q4_K_M、batch 4096／ubatch 2048、3 次中位數、12／12 成功（12/14）"
+     ]
+    ]
+   ]
+  ],
+  "detail": [
+   [
+    "Method",
+    "測試方法",
+    "Gemma 4 26B and 31B on one card, 1 and 5 users, 4K and 16K input, 1,024 output, median of 3.",
+    "Gemma 4 26B 與 31B、單一 GPU，併發數 1 與 5，輸入 4K 與 16K、輸出 1,024，取 3 次中位數。"
+   ],
+   [
+    "Limitations",
+    "研究限制",
+    "Settings are per model; Inkling gains almost nothing.",
+    "最佳設定依模型而異；Inkling 未見明顯加速。"
+   ],
+   [
+    "Future work",
+    "後續工作",
+    "Keep Inkling on the standard setting.",
+    "Inkling 維持標準設定。"
+   ]
+  ],
+  "out": {
+   "kind": "rate",
+   "a": 132,
+   "b": 222,
+   "unit": [
+    "tok/s",
+    "tok/s"
+   ]
   },
-  "basalt": {
-    "title": [
-      "Basalt: one card at 4K goes from fewer than 5 users to 10; precision differs, adopt with conditions",
-      "Basalt：一張卡 4K 由不到 5 人增至 10 人；精度不同，有條件導入"
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "A larger batch reads the prompt more efficiently.",
+     "較大批次使預填效率提高。"
     ],
-    "chips": [
-      {
-        "v": "+214～+466%",
-        "en": "total output, Inkling 2 Mini (precision differs)",
-        "zh": "總輸出（Inkling 2 Mini，精度不同）",
-        "good": true
-      },
-      {
-        "v": "+102～+205%",
-        "en": "total output, Gemma 4 26B",
-        "zh": "總輸出（Gemma 4 26B）",
-        "good": true
-      }
-    ],
-    "a": [
+    [
+     "MTP drafts 3 tokens at a time and the main model verifies them.",
+     "MTP 草稿每次預測 3 個 token，再由主模型驗證。"
+    ]
+   ],
+   "src": [
+    [
+     "github.com/speculative.md",
+     "https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md"
+    ]
+   ]
+  },
+  "serve": {
+   "bar": [
+    "Counts if: slowest user ≥20 tok/s, first word p95 ≤3 s, no failures, all sent at once (worst case). Brackets: speed only (≥20 tok/s per user).",
+    "門檻：每人最慢 ≥20 tok/s、首字 p95 ≤3 秒、0 失敗，同時送出（最壞情況）。括號＝只看每人 20 tok/s 的人數。"
+   ],
+   "rows": [
+    {
+     "m": [
+      "Speed-up off",
+      "未加速"
+     ],
+     "v": [
       [
-        "llama.cpp",
-        ""
+       "<5",
+       "10"
       ],
       [
-        [
-          "77.2 tok/s",
-          ""
-        ],
-        [
-          "first word 26.3 s",
-          "首字 26.3 秒"
-        ]
-      ]
-    ],
-    "b": [
-      [
-        "Basalt",
-        ""
+       "<5",
+       "10"
       ],
       [
-        [
-          "436.8 tok/s",
-          ""
-        ],
-        [
-          "first word 2.5 s",
-          "首字 2.5 秒"
-        ]
+       "<5",
+       "5"
       ]
+     ]
+    },
+    {
+     "m": [
+      "Q4_K_M + MTP",
+      "Q4_K_M + MTP"
+     ],
+     "v": [
+      [
+       "<5",
+       "10"
+      ],
+      [
+       "<5",
+       "10"
+      ],
+      [
+       "<5",
+       "5"
+      ]
+     ]
+    },
+    {
+     "m": [
+      "QAT + MTP",
+      "QAT + MTP"
+     ],
+     "v": [
+      [
+       "<5",
+       "10"
+      ],
+      [
+       "<5",
+       "10"
+      ],
+      [
+       "<5",
+       "5"
+      ]
+     ]
+    }
+   ],
+   "note": [
+    "Total output vs off: Q4_K_M + MTP −11% to +20%, QAT + MTP −9% to +21%. Gains at 5–10 users on 4K / 8K (+6% to +21%); from 20 users −11% to +3%; at 16K negative except QAT at 5 users (+10%). QAT is a different model file (QAT Q4_0; quality 91→90).",
+    "總輸出對未加速：Q4_K_M＋MTP −11%～+20%、QAT＋MTP −9%～+21%。5～10 人、4K／8K 有增益（+6%～+21%）；20 人以上為 −11%～+3%；16K 除 QAT 5 人（+10%）外皆為負。QAT 為不同模型檔（QAT Q4_0，品質 91→90）。"
+   ],
+   "common": [
+    "No arm passes both bars in any cell; first word p95 is already 3.6 s at 5 users (4K). Draft acceptance about 53% / 61%: the draft model was working. Gemma 4 26B, llama.cpp, one PRO6000 card, 5 / 10 / 20 / 30 users, 1 run, 12/15.",
+    "三組在所有格子皆未同時達到兩項門檻；4K、5 人的首字 p95 即為 3.6 秒。草稿接受率約 53%／61%，確認草稿模型有作用。Gemma 4 26B、llama.cpp、PRO6000 單卡、5／10／20／30 人、1 次、12/15。"
+   ],
+   "guess": [
+    "Likely reason (not verified): with many users the GPU is already fully busy, so the extra draft work has no spare compute. Recommendation: conditional, only 4K / 8K input with up to 10 users; not for 16K; serving more people needs another method (for example splitting across two cards).",
+    "推測（未驗證）：人數多時 GPU 已滿載，草稿模型的額外運算沒有閒置算力可用，故增益消失。建議：有條件採用，限 4K／8K、同時 10 人以下，16K 不建議使用；要多服務人數須搭配其他方法（例如兩卡分流）。"
+   ]
+  }
+ },
+ "sglang": {
+  "story": [
+   "Gemma 4 26B (BF16), 1 × NVIDIA RTX PRO 6000, 8 requests at once sharing about 3K tokens of opening text, reuse on in both engines. SGLang (development build) against vLLM 0.29.0.",
+   "Gemma 4 26B（BF16）、1 張 NVIDIA RTX PRO 6000；8 個併發請求、共用約 3 千 token 前文，兩引擎皆啟用重用。比較 SGLang（開發版）與 vLLM 0.29.0。"
+  ],
+  "a": [
+   [
+    "vLLM (baseline)",
+    "vLLM（基準）"
+   ],
+   [
+    [
+     "first word 202 ms",
+     "首字 202 毫秒"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "SGLang",
+    "SGLang"
+   ],
+   [
+    [
+     "first word 224 ms",
+     "首字 224 毫秒"
+    ]
+   ]
+  ],
+  "chips": [
+   {
+    "v": "+11%",
+    "en": "first word, slower than vLLM (224 vs 202 ms, both with reuse on)",
+    "zh": "首字比 vLLM 慢（224 對 202 毫秒，兩者皆啟用重用）",
+    "good": false
+   },
+   {
+    "v": "21 s",
+    "en": "two cards, one-day test, first word p95 at peak (Basalt 1.5 s, vLLM 3.1 s)",
+    "zh": "兩卡一天情境尖峰首字 p95（Basalt 1.5 秒、vLLM 3.1 秒）",
+    "good": false
+   }
+  ],
+  "note": [
+   "The two-card one-day test (T3c) ran SGLang with prefix reuse switched off (--disable-radix-cache), so the reuse gain is not counted in its 21 s.",
+   "兩卡一天情境（T3c）的 SGLang 關閉前綴重用（--disable-radix-cache），21 秒未計入重用效益，比較較公平。"
+  ],
+  "title": [
+   "SGLang: 11–46% slower than vLLM on the same card; 21 s at peak in the two-card one-day test (Basalt 1.5 s, vLLM 3.1 s); not adopted for now",
+   "SGLang：同卡比 vLLM 慢 11～46%；兩卡一天情境尖峰 21 秒（Basalt 1.5、vLLM 3.1），暫不採用"
+  ],
+  "points": [
+   [
+    "Use when",
+    "採用",
+    "Not adopted for now",
+    "暫不採用",
+    [
+     [
+      "Gemma stays on Basalt; vLLM is the second choice",
+      "Gemma 維持 Basalt，vLLM 為第二選擇"
+     ]
+    ]
+   ],
+   [
+    "Benefit",
+    "效益",
+    "No gain over vLLM",
+    "未優於 vLLM",
+    [
+     [
+      "First word 15–46% later without shared text; total output within 6%",
+      "無共用前文時首字慢 15～46%；合計輸出差距 6% 以內"
+     ]
+    ]
+   ],
+   [
+    "Setting",
+    "設定",
+    "Gemma 4 26B, BF16",
+    "Gemma 4 26B、BF16",
+    [
+     [
+      "Inkling not supported",
+      "不支援 Inkling"
+     ]
+    ]
+   ],
+   [
+    "Limits",
+    "限制",
+    "Fails at peak on two cards",
+    "兩卡尖峰未達標",
+    [
+     [
+      "T3c: 1.2 / 21.1 / 104.8 s (normal / peak / surge)",
+      "T3c：平時／尖峰／爆量 1.2／21.1／104.8 秒"
+     ]
+    ]
+   ]
+  ],
+  "detail": [
+   [
+    "Method",
+    "測試方法",
+    "Gemma 4 26B BF16 on one card against vLLM (12/06); two-card one-day test T3c with reuse off (12/16).",
+    "Gemma 4 26B BF16 單卡與 vLLM 比較（12/06）；兩卡一天情境 T3c 關閉重用（12/16）。"
+   ],
+   [
+    "Limitations",
+    "研究限制",
+    "Prefix reuse is a feature that vLLM and llama.cpp also have; its gain is reported on the prefix-reuse page, not here.",
+    "前綴重用為 vLLM、llama.cpp 亦具備之功能，其效益另見「前綴重用」頁，不計入本頁。"
+   ],
+   [
+    "Future work",
+    "後續工作",
+    "None planned; keep Basalt and vLLM.",
+    "無後續；維持 Basalt 與 vLLM。"
+   ]
+  ],
+  "out": {
+   "kind": "wait",
+   "a": 0.202,
+   "b": 0.224
+  },
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "Continuous batching serves many requests together.",
+     "連續批次合併多人請求。"
     ],
-    "story": [
-      "Basalt 0.7.3 (NVFP4) against llama.cpp (Q4_K_M), Inkling 2 Mini, 1 × NVIDIA RTX PRO 6000. 5 people, 16K input each, 1,024 output. Precision differs.",
-      "Basalt 0.7.3（NVFP4）對照 llama.cpp（Q4_K_M）、Inkling 2 Mini、1 張 NVIDIA RTX PRO 6000。5 人、每人輸入 1.6 萬 token、輸出 1,024。兩者精度不同。"
+    [
+     "Prefix reuse (RadixAttention) is covered on the prefix-reuse page; vLLM has the same feature.",
+     "前綴重用（RadixAttention）另見「前綴重用」頁；vLLM 亦具備同一功能。"
+    ]
+   ],
+   "src": [
+    [
+     "arxiv.org/2312.07104",
+     "https://arxiv.org/abs/2312.07104"
+    ]
+   ]
+  },
+  "serve": {
+   "bar": [
+    "Counts if: slowest user ≥20 tok/s, first word p95 ≤3 s, no failures, all sent at once (worst case). Brackets: speed only (≥20 tok/s per user).",
+    "門檻：每人最慢 ≥20 tok/s、首字 p95 ≤3 秒、0 失敗，同時送出（最壞情況）。括號＝只看每人 20 tok/s 的人數。"
+   ],
+   "rows": [
+    {
+     "m": [
+      "Gemma 4 26B",
+      "Gemma 4 26B"
+     ],
+     "v": [
+      [
+       "10",
+       "≥30"
+      ],
+      [
+       "5",
+       "20"
+      ],
+      [
+       "<5",
+       "5"
+      ]
+     ]
+    }
+   ],
+   "note": [
+    "vLLM, same bar, Gemma 4: 20 / 5 / <5 (speed only ≥30 / ≥30 / 20). Both BF16.",
+    "vLLM 同條件（Gemma 4）：20／5／<5（只看速度 ≥30／≥30／20）。兩者皆 BF16。"
+   ],
+   "common": [
+    "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14; warmed-up retest 12/15.",
+    "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14；12/15 暖機補測。"
+   ]
+  }
+ },
+ "eagle4": {
+  "story": [
+   "SGLang, Qwen3.8 27B (BF16), 1 × NVIDIA RTX PRO 6000. 5 to 30 people, 4K and 8K input, 1,024 output; EAGLE-4 draft model against no draft model.",
+   "SGLang、Qwen3.8 27B（BF16）、1 張 NVIDIA RTX PRO 6000。5～30 人、輸入 4K 與 8K、輸出 1,024；比較使用 EAGLE-4 草稿模型與不使用。"
+  ],
+  "a": [
+   [
+    "No draft",
+    "未使用草稿模型"
+   ],
+   [
+    [
+     "1 person: 100",
+     "1 併發：100"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "With EAGLE-4 draft",
+    "使用 EAGLE-4 草稿模型"
+   ],
+   [
+    [
+     "1 person: 310",
+     "1 併發：310"
+    ]
+   ]
+  ],
+  "chips": [
+   {
+    "v": "+79%",
+    "en": "total output, 10 users at once (4K)",
+    "zh": "總輸出（同時 10 人、4K）",
+    "good": true
+   },
+   {
+    "v": "+5",
+    "en": "users at 8K, speed only",
+    "zh": "8K 多服務人數（僅看速度）",
+    "good": true
+   },
+   {
+    "v": "±0",
+    "en": "first-word wait (4K / 8K)",
+    "zh": "首字等待不變（4K／8K）",
+    "good": false
+   }
+  ],
+  "note": [
+   "Before / after: one user, converted from the measured ratio (12/06), one card.",
+   "前後對照：單一請求，依 12/06 實測比例換算；單張 GPU。"
+  ],
+  "title": [
+   "EAGLE-4: each user is faster, but one card serves no more people within 3 s (±0); 8K serves 5 more on speed alone",
+   "EAGLE-4：每人生成更快，惟一張卡未多服務任何人（±0 人）；僅看速度時 8K 多 5 人"
+  ],
+  "points": [
+   [
+    "Use when",
+    "採用",
+    "When each user's speed matters",
+    "重視每人生成速度時採用",
+    [
+     [
+      "Adopt with conditions: it does not raise the users served within 3 s",
+      "有條件採用：兩項門檻下不會多服務人"
+     ]
+    ]
+   ],
+   [
+    "Benefit",
+    "效益",
+    "One person gets answers much faster",
+    "單一請求速度大幅提升",
+    [
+     [
+      "1 person: 3.1× faster; answer quality unchanged",
+      "1 併發時速度達 3.1 倍；回答品質不變"
+     ],
+     [
+      "10 users at once, 4K: total output +79%",
+      "同時 10 人、4K：總輸出 +79%"
+     ]
+    ]
+   ],
+   [
+    "Capacity",
+    "容量",
+    "One card holds few requests",
+    "單一 GPU 可併發請求數減少",
+    [
+     [
+      "At most 8 requests at once on one card",
+      "單一 GPU 僅能容納 8 個併發請求"
+     ]
+    ]
+   ],
+   [
+    "Limits",
+    "限制",
+    "First word is not sooner",
+    "首字等待未縮短",
+    [
+     [
+      "Within 3 s it serves no more users (±0)",
+      "兩項門檻下未多服務人（±0 人）"
+     ],
+     [
+      "20 / 30 users not measured: only 8 ran at once",
+      "20／30 人未測到：實際同時僅 8 人"
+     ]
+    ]
+   ]
+  ],
+  "detail": [
+   [
+    "Method",
+    "測試方法",
+    "Qwen3.8 27B BF16 on one card, with and without the draft model. 12/15: 5 / 10 / 20 / 30 users, draft 8 steps / 12 words.",
+    "Qwen3.8 27B BF16、單一 GPU；比較有無草稿模型。12/15：併發 5／10／20／30，草稿 8 步／12 字。"
+   ],
+   [
+    "Earlier test",
+    "舊測試備註",
+    "Old test, 12/06 (SGLang, 12 steps / 16 words): −43% with 32 users. The draft side then ran at most 8 at once, no draft 85, so the gap comes mainly from queueing; the two sides were not on equal terms.",
+    "12/06 舊測試（SGLang，12 步／16 字）：32 人時 −43%。當時草稿組同時最多 8 人、未用草稿 85 人，差距主要來自排隊，兩組條件不對等。"
+   ],
+   [
+    "Future work",
+    "後續工作",
+    "More than 10 users needs a setup that holds more KV, for example two cards.",
+    "10 人以上需可容納更多 KV 的設定（例如兩張卡）。"
+   ]
+  ],
+  "out": {
+   "kind": "rate",
+   "a": 100,
+   "b": 310,
+   "unit": [
+    "words/s (baseline 100)",
+    "字/秒（基準 100）"
+   ],
+   "extra": [
+    "One request only.",
+    "僅為單一請求。"
+   ]
+  },
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "A light draft model predicts the next tokens; the main model verifies them in one step, so the output does not change.",
+     "輕量草稿模型先預測後續 token，主模型一次驗證，輸出內容不變。"
     ],
-    "note": [
+    [
+     "Official figures also show less gain with more people (3.42× at 1, 1.39× at 64).",
+     "官方數據同樣顯示併發人數越多，加速幅度越小（1 人 3.42 倍、64 人 1.39 倍）。"
+    ],
+    [
+     "With the draft model this card holds about 8 requests at once, so more users queue.",
+     "本卡加上草稿模型後同時約僅能容納 8 個請求，更多人須排隊。"
+    ]
+   ],
+   "src": [
+    [
+     "github.com/EAGLE-4",
+     "https://github.com/eagle-hq/EAGLE-4"
+    ]
+   ]
+  },
+  "serve": {
+   "bar": [
+    "Counts if: slowest user ≥20 tok/s, first word p95 ≤3 s, no failures, all sent at once (worst case). Brackets: speed only (≥20 tok/s per user).",
+    "門檻：每人最慢 ≥20 tok/s、首字 p95 ≤3 秒、0 失敗，同時送出（最壞情況）。括號＝只看每人 20 tok/s 的人數。"
+   ],
+   "link": false,
+   "rows": [
+    {
+     "m": [
+      "No draft",
+      "未用草稿"
+     ],
+     "v": [
+      [
+       "<5",
+       "10"
+      ],
+      [
+       "<5",
+       "5"
+      ],
+      [
+       "<5",
+       "5"
+      ]
+     ]
+    },
+    {
+     "m": [
+      "EAGLE-4",
+      "EAGLE-4"
+     ],
+     "v": [
+      [
+       "<5",
+       "10"
+      ],
+      [
+       "<5",
+       "10"
+      ],
+      [
+       "<5",
+       "5"
+      ]
+     ]
+    }
+   ],
+   "note": [
+    "Slowest user with 10 users: 4K 21.3 → 43.1, 8K 18.9 → 38.3 tok/s. Total output: +79% (4K) and +82% (8K) at 10 users; +142% / +124% / +99% at 5 users (4K / 8K / 16K). With 5 users the first word p95 at 4K is 3.2–3.3 s either way. Draft acceptance 31–32%.",
+    "10 人時每人最慢速度：4K 21.3 → 43.1、8K 18.9 → 38.3 tok/s。總輸出：10 人 4K +79%、8K +82%；5 人 4K／8K／16K +142%／+124%／+99%。4K、5 人首字 p95 開關皆約 3.2～3.3 秒。草稿接受率 31～32%。"
+   ],
+   "common": [
+    "Not measured: 20 / 30 users (only 8 ran at once, the GPU memory limit) and 16K with 10 users on EAGLE-4 (only 5 ran at once). Tuned draft: 8 steps, 12 words. Qwen3.8 27B BF16, SGLang, one PRO6000 card, 1 run, 12/15.",
+    "未測到：20／30 人（顯存限制，實際同時僅 8 人）、EAGLE-4 的 16K 10 人（實際同時僅 5 人）。草稿為調校後設定（8 步、12 字）。Qwen3.8 27B BF16、SGLang、PRO6000 單卡、1 次、12/15。"
+   ],
+   "guess": [
+    "Each user is faster, but the first word does not arrive sooner. More than 10 users needs a setup that holds more KV (for example two cards).",
+    "每人生成較快，但首字等待未縮短。要回答 10 人以上，需可容納更多 KV 的設定（例如兩張卡）。"
+   ]
+  }
+ },
+ "gufo": {
+  "story": [
+   "gufo 0.40.0 against llama.cpp b12887 (Vulkan), Gemma 4 26B (Q4_K_M, same file), AMD Radeon 8060S mini PC. One person, 16K-token document, wait for the first word.",
+   "gufo 0.40.0 對照 llama.cpp b12887（Vulkan）、Gemma 4 26B（Q4_K_M，同一檔案）、AMD Radeon 8060S 迷你電腦。單人、1.6 萬 token 文件、量測首字等待。"
+  ],
+  "a": [
+   [
+    "llama.cpp",
+    ""
+   ],
+   [
+    [
+     "21.3 s",
+     "21.3 秒"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "gufo",
+    ""
+   ],
+   [
+    [
+     "7.5 s",
+     "7.5 秒"
+    ]
+   ]
+  ],
+  "chips": [
+   {
+    "v": "−65%",
+    "en": "first-word wait",
+    "zh": "首字等待",
+    "good": true
+   },
+   {
+    "v": "93→91",
+    "en": "answers right of 100",
+    "zh": "100 題答對",
+    "good": false
+   }
+  ],
+  "note": [
+   "Same model file, one person, on the AMD AISO1 (Ryzen AI Max+ 395), not the PRO 6000.",
+   "相同模型檔、單一請求；測試平台為 AMD AISO1（Ryzen AI Max+ 395），非 PRO 6000。"
+  ],
+  "title": [
+   "Long documents are read faster",
+   "長文件讀取速度提升"
+  ],
+  "points": [
+   [
+    "Use when",
+    "採用",
+    "Long documents on the AMD AISO1 (Ryzen AI Max+ 395)",
+    "AMD AISO1（Ryzen AI Max+ 395）處理長文件",
+    [
+     [
+      "Recommended for this case",
+      "此情境建議採用"
+     ]
+    ]
+   ],
+   [
+    "Benefit",
+    "效益",
+    "The longer the file, the bigger the lead",
+    "優勢隨文件長度增加",
+    [
+     [
+      "Output +30% to +98%; first word 2–3× sooner",
+      "每秒輸出 +30～98%；首字等待縮短為 1／2～1／3"
+     ]
+    ]
+   ],
+   [
+    "Setting",
+    "設定",
+    "Same model file, new engine",
+    "沿用相同模型檔",
+    [
+     [
+      "Draft module: +22% on short questions, none on long files",
+      "草稿模組：短輸入 +22%，長文件無效益"
+     ]
+    ]
+   ],
+   [
+    "Limits",
+    "限制",
+    "Several users not tested",
+    "併發情境未驗證",
+    [
+     [
+      "5 users at once not tested yet",
+      "5 併發尚未測試"
+     ],
+     [
+      "Measured on the AMD AISO1 (Ryzen AI Max+ 395), not the PRO 6000",
+      "測試平台為 AMD AISO1（Ryzen AI Max+ 395），非 PRO 6000"
+     ]
+    ]
+   ]
+  ],
+  "detail": [
+   [
+    "Method",
+    "測試方法",
+    "The same model file as llama.cpp, one user, 4K / 8K / 16K, AMD AISO1 (Ryzen AI Max+ 395), mean of 3 runs.",
+    "與 llama.cpp 使用相同模型檔；單一請求、輸入 4K／8K／16K、AMD AISO1（Ryzen AI Max+ 395），取 3 次平均。"
+   ],
+   [
+    "Limitations",
+    "研究限制",
+    "Not measured on the PRO 6000.",
+    "未於 PRO 6000 驗證。"
+   ],
+   [
+    "Future work",
+    "後續工作",
+    "Test 5 users at once.",
+    "補測 5 併發。"
+   ]
+  ],
+  "out": {
+   "kind": "wait",
+   "a": 21.3,
+   "b": 7.5
+  },
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "Kernels tuned for AMD Strix Halo.",
+     "kernel 針對 AMD Strix Halo 調校。"
+    ],
+    [
+     "The longer the document, the bigger the lead, mainly from faster prompt reading; the draft model helps short questions only.",
+     "文件越長差距越大，主因為提示讀取速度提升；草稿模型僅對短問題有效。"
+    ],
+    [
+     "Tested on the AMD AISO1 (Ryzen AI Max+ 395), not the PRO 6000.",
+     "測試機為 AMD AISO1（Ryzen AI Max+ 395），非 PRO 6000。"
+    ]
+   ],
+   "src": [
+    [
+     "github.com/gufo",
+     "https://github.com/gufo-org/gufo"
+    ]
+   ]
+  }
+ },
+ "maya": {
+  "title": [
+   "Project Maya: one card serves fewer than 5 users at 4K; speed holds, first-word wait is the limit",
+   "Project Maya：一張卡 4K 服務不到 5 人；速度足夠，瓶頸在首字等待"
+  ],
+  "chips": [
+   {
+    "v": "+98%",
+    "en": "total output",
+    "zh": "總輸出",
+    "good": true
+   },
+   {
+    "v": "+64%",
+    "en": "shorter first-word wait",
+    "zh": "首字等待縮短",
+    "good": true
+   }
+  ],
+  "a": [
+   [
+    "llama.cpp",
+    ""
+   ],
+   [
+    [
+     "70.5 tok/s",
+     ""
+    ],
+    [
+     "first word 28.9 s",
+     "首字 28.9 秒"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "Project Maya",
+    ""
+   ],
+   [
+    [
+     "139.9 tok/s",
+     ""
+    ],
+    [
+     "first word 10.4 s",
+     "首字 10.4 秒"
+    ]
+   ]
+  ],
+  "story": [
+   "Project Maya against llama.cpp b12887, Inkling 2 Mini (Q4_K_M, same file), 1 × NVIDIA RTX PRO 6000. 5 people, 16K input each, 1,024 output.",
+   "Project Maya 對照 llama.cpp b12887、Inkling 2 Mini（Q4_K_M，同一檔案）、1 張 NVIDIA RTX PRO 6000。5 人、每人輸入 1.6 萬 token、輸出 1,024。"
+  ],
+  "note": [
+   "Inkling 2 Mini Q4_K_M (the baseline file), one PRO 6000, 12/14.",
+   "Inkling 2 Mini Q4_K_M（與基準同檔）、單張 PRO 6000（12/14）。"
+  ],
+  "points": [
+   [
+    "Use when",
+    "採用",
+    "Adopt",
+    "導入",
+    [
+     [
+      "Same Q4_K_M file and precision as the baseline: total output +29% to +98%, with no fewer correct answers.",
+      "與基準同一 Q4_K_M 檔、同精度，總輸出提升 29%～98%，正確率未下降。"
+     ],
+     [
+      "Only for models that have a Maya engine",
+      "限具 Maya 專用引擎之模型"
+     ]
+    ]
+   ],
+   [
+    "Trend",
+    "趨勢",
+    "Longer input and more requests, larger gain",
+    "輸入越長、併發越高，優勢越大",
+    [
+     [
+      "Total output +29% to +98%",
+      "總輸出 +29%～+98%"
+     ],
+     [
+      "First-word wait shorter by 37% to 64%",
+      "首字等待縮短 37%～64%"
+     ]
+    ]
+   ],
+   [
+    "Setting",
+    "設定",
+    "Same Q4_K_M file",
+    "相同 Q4_K_M 模型檔",
+    [
+     [
+      "One PRO 6000; 1 and 5 requests; 4K / 8K / 16K",
+      "單張 PRO 6000；併發數 1／5；輸入 4K／8K／16K"
+     ]
+    ]
+   ],
+   [
+    "Correctness",
+    "正確率",
+    "Correct: 91 (llama.cpp 80)",
+    "答對 91（llama.cpp 80）",
+    [
+     [
+      "Correct /100: Inkling 91 (llama.cpp 80)",
+      "答對（100 題）：Inkling 91（llama.cpp 80）"
+     ],
+     [
+      "On Inkling, llama.cpp scored 0 on 17 answers cut off at the length limit. On the 83 questions llama.cpp answered in full: llama.cpp 80, Maya 79, Magnitude 79, Basalt 78, comparable ability.",
+      "Inkling 在 llama.cpp 有 17 題因長度上限截斷記 0 分；只計 llama.cpp 有完整作答的 83 題時：llama.cpp 80、Maya 79、Magnitude 79、Basalt 78，能力相當。"
+     ]
+    ]
+   ]
+  ],
+  "detail": [
+   [
+    "Method",
+    "測試方法",
+    "3 runs per case, median; 12 of 12 cases passed; 1,024 output tokens.",
+    "每組 3 次取中位數，12／12 成功；輸出 1,024 tokens。"
+   ],
+   [
+    "Limitations",
+    "研究限制",
+    "Maya was run without ignore_eos: 1,008 output tokens on average against 1,024 for llama.cpp (minimum 800); 8 of 54 requests ended early. It works only for models that have a Maya engine. Real-document and 100-question results in the full data are from the earlier Q4_K_XL file.",
+    "Maya 未啟用 ignore_eos，平均輸出 1,008 tokens，llama.cpp 為 1,024（最少 800）；54 個請求中 8 個提早結束。限具 Maya 專用引擎之模型。完整數據中之真實文件與 100 題結果係以前次 Q4_K_XL 檔測得。"
+   ],
+   [
+    "Correctness",
+    "正確率",
+    "Correct /100: Inkling 91 (llama.cpp 80)",
+    "答對（100 題）：Inkling 91（llama.cpp 80）"
+   ],
+   [
+    "About the scores",
+    "分數說明",
+    "100 questions (HumanEval+ 50, MBPP+ 30, bug fixing 12, long text 8), run in a container without network. On Inkling, llama.cpp scored 0 on 17 answers cut off at the length limit. On the 83 questions llama.cpp answered in full: llama.cpp 80, Maya 79, Magnitude 79, Basalt 78, comparable ability.",
+    "100 題（HumanEval+ 50／MBPP+ 30／修錯 12／長文 8），無網路容器實測。Inkling 在 llama.cpp 有 17 題因長度上限截斷記 0 分；只計 llama.cpp 有完整作答的 83 題時：llama.cpp 80、Maya 79、Magnitude 79、Basalt 78，能力相當。"
+   ],
+   [
+    "Future work",
+    "後續工作",
+    "Re-test real documents on the Q4_K_M file.",
+    "以 Q4_K_M 檔重測真實文件。"
+   ]
+  ],
+  "out": {
+   "kind": "rate",
+   "a": 70.5,
+   "b": 139.9,
+   "unit": [
+    "tok/s",
+    "tok/s"
+   ],
+   "extra": [
+    "Total output of 5 requests at 16K.",
+    "為併發 5、16K 之合計輸出。"
+   ]
+  },
+  "cases": {
+   "head": [
+    "Total output, tok/s",
+    "總輸出（tok/s）"
+   ],
+   "a": "llama.cpp",
+   "b": "Project Maya",
+   "rows": [
+    [
+     "1 × 4K",
+     "併發 1・4K",
+     82.2,
+     124.3
+    ],
+    [
+     "1 × 8K",
+     "併發 1・8K",
+     68.9,
+     112.5
+    ],
+    [
+     "1 × 16K",
+     "併發 1・16K",
+     49.9,
+     94.7
+    ],
+    [
+     "5 × 4K",
+     "併發 5・4K",
+     172.2,
+     222.4
+    ],
+    [
+     "5 × 8K",
+     "併發 5・8K",
+     127.5,
+     185.1
+    ],
+    [
+     "5 × 16K",
+     "併發 5・16K",
+     70.5,
+     139.9
+    ]
+   ]
+  },
+  "list_con": [
+   "Adopt",
+   "導入"
+  ],
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "A CUDA engine written for one model, reading the same GGUF file at the same precision.",
+     "專為單一模型撰寫之 CUDA 引擎，讀取同一 GGUF 檔，精度相同。"
+    ],
+    [
+     "Its tiered expert placement is not used when the model fits on the GPU, so the actual cause is unconfirmed (inference).",
+     "模型可完整載入 GPU 時不會使用官方之專家分層放置，實際加速原因未經確認（推測）。"
+    ]
+   ],
+   "src": [
+    [
+     "github.com/project-maya",
+     "https://github.com/mw00/project-maya"
+    ]
+   ]
+  },
+  "serve": {
+   "bar": [
+    "Counts if: slowest user ≥20 tok/s, first word p95 ≤3 s, no failures, all sent at once (worst case). Brackets: speed only (≥20 tok/s per user).",
+    "門檻：每人最慢 ≥20 tok/s、首字 p95 ≤3 秒、0 失敗，同時送出（最壞情況）。括號＝只看每人 20 tok/s 的人數。"
+   ],
+   "rows": [
+    {
+     "m": [
+      "Inkling 2 Mini",
+      "Inkling 2 Mini"
+     ],
+     "v": [
+      [
+       "<5",
+       "≥30"
+      ],
+      [
+       "<5",
+       "≥30"
+      ],
+      [
+       "<5",
+       "20"
+      ]
+     ]
+    }
+   ],
+   "note": [
+    "Same Q4_K_M model file as llama.cpp.",
+    "與 llama.cpp 使用同一 Q4_K_M 模型檔。"
+   ],
+   "common": [
+    "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14; warmed-up retest 12/15.",
+    "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14；12/15 暖機補測。"
+   ],
+   "guess": [
+    "Why the first word is late: Maya generates at most 8 requests at once (measured peak 8 at 10 / 20 / 30 users); the rest queue, so the wait grows with users, while each user still gets at least 28 tok/s at 4K. The limit of 8 is built into the program, not a setting.",
+    "首字等待長的原因：Maya 同時最多 8 個請求在生成（實測 10／20／30 人峰值皆為 8），其餘排隊，首字等待隨人數增加；4K 下每人仍有 28 tok/s 以上。上限 8 寫在程式內，無法用設定調高。"
+   ]
+  }
+ },
+ "tensorfold": {
+  "chips": [
+   {
+    "v": "−43～−58%",
+    "en": "first-word wait",
+    "zh": "首字等待",
+    "good": true
+   },
+   {
+    "v": "−27～+49%",
+    "en": "total output",
+    "zh": "總輸出",
+    "good": false
+   },
+   {
+    "v": "88/100",
+    "en": "correct (llama.cpp 80)",
+    "zh": "答對（llama.cpp 80）",
+    "good": true
+   }
+  ],
+  "note": [
+   "PRO 6000 (GPU 3), Inkling 2 Mini, TensorFold 1.3.10 with ModelOpt NVFP4, drafts and prompt cache off; baseline llama.cpp Q4_K_M on the same card; 1,024 output, median of 3 runs, 12/14. Precision differs. The earlier 12/06 test (Qwen3.6 35B, MLX 4-bit) is kept in the full data below.",
+   "PRO 6000（GPU 3）、Inkling 2 Mini、TensorFold 1.3.10 使用 ModelOpt NVFP4，關閉草稿與提示快取；基準為同卡 llama.cpp Q4_K_M；輸出 1,024、3 次取中位數（12/14）。精度不同。先前 12/06 測試（Qwen3.6 35B，MLX 4-bit）保留於下方完整數據。"
+  ],
+  "title": [
+   "TensorFold: one card serves fewer than 10 users at 4K; sooner first word, do not adopt yet",
+   "TensorFold：一張卡 4K 服務不到 10 人；首字較快，暫不導入"
+  ],
+  "points": [
+   [
+    "Does it run",
+    "可否執行",
+    "Yes",
+    "可以",
+    [
+     [
+      "The 12/06 retry failed because the wrong model file was used",
+      "先前載入失敗係因使用了錯誤的模型檔"
+     ]
+    ]
+   ],
+   [
+    "Speed",
+    "速度",
+    "First word 43–58% sooner",
+    "首字快 43%～58%",
+    [
+     [
+      "Total output clearly higher only at 5 × 16K; lower with short input",
+      "總輸出僅併發 5、16K 明顯較高，短輸入反而較低"
+     ]
+    ]
+   ],
+   [
+    "Quality",
+    "品質",
+    "88 of 100 correct",
+    "100 題答對 88",
+    [
+     [
+      "llama.cpp on the same card: 80. HumanEval+ 44, MBPP+ 24, bug fixing 12, long text 8; 5 answers blank",
+      "同卡 llama.cpp 80。HumanEval+ 44、MBPP+ 24、修錯 12、長文 8；5 題空白"
+     ]
+    ]
+   ],
+   [
+    "Verdict",
+    "結論",
+    "Do not adopt yet",
+    "暫不導入",
+    [
+     [
+      "Use Basalt for the same need",
+      "同一類需求改用 Basalt"
+     ]
+    ]
+   ]
+  ],
+  "detail": [
+   [
+    "12/14 retest",
+    "12/14 補測",
+    "Inkling 2 Mini, ModelOpt NVFP4: first word 43% to 58% sooner, total output −27% to +49%, 88 of 100 correct (llama.cpp 80). Do not adopt yet.",
+    "Inkling 2 Mini、ModelOpt NVFP4：首字等待縮短 43%～58%，總輸出 −27%～+49%，答對 88 題（llama.cpp 80）。暫不導入。"
+   ],
+   [
+    "Earlier test (12/06)",
+    "先前測試（12/06）",
+    "Qwen3.6 35B on one PRO 6000, 1 and 5 users, 4K / 8K / 16K, 3 runs each.",
+    "Qwen3.6 35B、單張 PRO 6000，併發數 1 與 5，輸入 4K／8K／16K，各 3 次。"
+   ],
+   [
+    "Limitations",
+    "研究限制",
+    "The 12/14 test uses NVFP4, a different precision from the Q4_K_M baseline. In the 12/06 test the two engines used different file formats.",
+    "12/14 測試使用 NVFP4，與 Q4_K_M 基準精度不同；12/06 測試兩引擎之模型檔格式不同。"
+   ],
+   [
+    "Future work",
+    "後續工作",
+    "Retest when a newer engine version supports more models.",
+    "待引擎新版支援更多模型後再測。"
+   ]
+  ],
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "One executable calls CUDA kernels directly, with no Python layer (official description).",
+     "官方說明：單一執行檔直接呼叫 CUDA kernel，無 Python 層。"
+    ],
+    [
+     "Sooner first word; total output wins only at 5 × 16K. The reason is an inference.",
+     "首字較快；總輸出僅併發 5、16K 勝出，原因為推測。"
+    ]
+   ],
+   "src": [
+    [
+     "github.com/TensorFold",
+     "https://github.com/ashhart/TensorFold"
+    ]
+   ]
+  },
+  "list_con": [
+   "Do not adopt yet",
+   "暫不導入"
+  ],
+  "story": [
+   "TensorFold 1.3.10 (NVFP4) against llama.cpp (Q4_K_M), Inkling 2 Mini, 1 × NVIDIA RTX PRO 6000. 1 and 5 people, 4K to 16K input; the picture shows 5 people at 16K, the largest gap.",
+   "TensorFold 1.3.10（NVFP4）對照 llama.cpp（Q4_K_M）、Inkling 2 Mini、1 張 NVIDIA RTX PRO 6000。1 與 5 人、輸入 4K～16K；對照圖為 5 人、16K（差距最大）。"
+  ],
+  "cases": [
+   {
+    "head": [
+     "12/14 total output, tok/s (higher is better)",
+     "12/14 總輸出 tok/s（越高越好）"
+    ],
+    "a": "llama.cpp",
+    "b": "TensorFold",
+    "rows": [
+     [
+      "1 × 4K",
+      "1 人・4K",
+      84.5,
+      61.6
+     ],
+     [
+      "1 × 8K",
+      "1 人・8K",
+      71.8,
+      59.0
+     ],
+     [
+      "1 × 16K",
+      "1 人・16K",
+      52.3,
+      53.9
+     ],
+     [
+      "5 × 4K",
+      "5 人・4K",
+      189.9,
+      164.5
+     ],
+     [
+      "5 × 8K",
+      "5 人・8K",
+      139.9,
+      145.1
+     ],
+     [
+      "5 × 16K",
+      "5 人・16K",
+      77.2,
+      115.1
+     ]
+    ]
+   },
+   {
+    "head": [
+     "12/14 first-word wait, s (lower is better)",
+     "12/14 首字時間（秒，越低越好）"
+    ],
+    "a": "llama.cpp",
+    "b": "TensorFold",
+    "lower": true,
+    "rows": [
+     [
+      "1 × 4K",
+      "1 人・4K",
+      1.42,
+      0.81
+     ],
+     [
+      "1 × 8K",
+      "1 人・8K",
+      3.12,
+      1.6
+     ],
+     [
+      "1 × 16K",
+      "1 人・16K",
+      7.73,
+      3.21
+     ],
+     [
+      "5 × 4K",
+      "5 人・4K",
+      5.6,
+      2.76
+     ],
+     [
+      "5 × 8K",
+      "5 人・8K",
+      10.57,
+      5.44
+     ],
+     [
+      "5 × 16K",
+      "5 人・16K",
+      26.32,
+      11.26
+     ]
+    ]
+   }
+  ],
+  "serve": {
+   "bar": [
+    "Counts if: slowest user ≥20 tok/s, first word p95 ≤3 s, no failures, all sent at once (worst case). Brackets: speed only (≥20 tok/s per user).",
+    "門檻：每人最慢 ≥20 tok/s、首字 p95 ≤3 秒、0 失敗，同時送出（最壞情況）。括號＝只看每人 20 tok/s 的人數。"
+   ],
+   "rows": [
+    {
+     "m": [
+      "Inkling 2 Mini",
+      "Inkling 2 Mini"
+     ],
+     "v": [
+      [
+       "<10",
+       "10"
+      ],
+      [
+       "<10",
+       "<10"
+      ],
+      [
+       "<10",
+       "<10"
+      ]
+     ]
+    }
+   ],
+   "note": [
+    "At 4K, 10 users: slowest 22 tok/s, first word 8.3 s. 5 users not tested. 20 users do not fit on one card, even with the context cut to 6,144 (4K) and 10,240 (8K) tokens.",
+    "4K、10 人：最慢 22 tok/s、首字 8.3 秒。5 人未測。同時 20 人：一張卡放不下。每人上下文縮到 6144（4K）、10240（8K）後仍啟動失敗。"
+   ],
+   "common": [
+    "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14; warmed-up retest 12/15.",
+    "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14；12/15 暖機補測。"
+   ]
+  },
+  "a": [
+   [
+    "llama.cpp",
+    ""
+   ],
+   [
+    [
+     "77.2 tok/s",
+     ""
+    ],
+    [
+     "first word 26.3 s",
+     "首字 26.3 秒"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "TensorFold",
+    ""
+   ],
+   [
+    [
+     "115.1 tok/s",
+     ""
+    ],
+    [
+     "first word 11.3 s",
+     "首字 11.3 秒"
+    ]
+   ]
+  ]
+ },
+ "slot": {
+  "story": [
+   "llama.cpp b11561, Gemma 4 26B (Q4_K_M), 1 × NVIDIA RTX PRO 6000. 8 people hold multi-turn chats for 40 minutes; first question against follow-up questions.",
+   "llama.cpp b11561、Gemma 4 26B（Q4_K_M）、1 張 NVIDIA RTX PRO 6000。8 人多輪對話持續 40 分鐘；比較首次提問與後續提問。"
+  ],
+  "a": [
+   [
+    "First question",
+    "首次提問"
+   ],
+   [
+    [
+     "wait 1.0 s",
+     "等待 1.0 秒"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "Follow-up",
+    "後續提問"
+   ],
+   [
+    [
+     "wait 0.4 s",
+     "等待 0.4 秒"
+    ],
+    [
+     "96% reused",
+     "重用 96%"
+    ]
+   ]
+  ],
+  "chips": [
+   {
+    "v": "−60%",
+    "en": "first-word wait",
+    "zh": "首字等待",
+    "good": true
+   }
+  ],
+  "note": [
+   "Gemma 4 26B, one card, 12/11. When many people queue behind a very long document, waits grow to minutes.",
+   "Gemma 4 26B、單一 GPU（12/11）。超長文件請求插入時，其他請求之等待時間增至數分鐘。"
+  ],
+  "title": [
+   "Two cards: 12 people on a mixed load keep their speed, but the first word misses 3 s (<12)",
+   "兩卡 12 人混合：速度達標、首字超過 3 秒（不到 12 人）"
+  ],
+  "points": [
+   [
+    "Use when",
+    "採用",
+    "Servers needed",
+    "所需台數",
+    [
+     [
+      "Preliminary: one server (2 cards normal, 3 at peak; Gemma 4 on vLLM only); being checked in the two-card tests",
+      "初步 1 台（一般 2 張、尖峰 3 張卡；只測 Gemma 4、vLLM）；兩卡測試驗證中"
+     ]
+    ]
+   ],
+   [
+    "Benefit",
+    "效益",
+    "Every request keeps a usable speed",
+    "單一請求速度達標",
+    [
+     [
+      "20+ tok/s per request (25 measured with 8 on one card)",
+      "每請求 TPS 20 以上（單卡 8 併發實測 25）"
+     ]
+    ]
+   ],
+   [
+    "Setting",
+    "設定",
+    "Limit long requests per card",
+    "限制每卡長請求數",
+    [
+     [
+      "8 slots per card, at most 1 long request",
+      "每卡 8 Slot，長請求至多 1 筆"
+     ],
+     [
+      "Qwen3.8: 5 slots (short), 2 (long)",
+      "Qwen3.8：短請求 5 Slot、長請求 2 Slot"
+     ]
+    ]
+   ],
+   [
+    "Limits",
+    "限制",
+    "Wait before the answer misses target",
+    "首字等待時間未達目標",
+    [
+     [
+      "27–78 s against a 3 s target",
+      "27～78 秒（目標 3 秒）"
+     ],
+     [
+      "Multi-card and multi-server not measured",
+      "多卡與多機尚未實測"
+     ]
+    ]
+   ]
+  ],
+  "detail": [
+   [
+    "Method",
+    "測試方法",
+    "One PRO 6000 card, mixed short and long requests; server counts are calculated from it.",
+    "單張 PRO 6000 混合長短請求實測；伺服器台數依單卡結果推估。"
+   ],
+   [
+    "Limitations",
+    "研究限制",
+    "Whole servers and several cards are not measured.",
+    "整機與多卡配置未實測。"
+   ],
+   [
+    "Future work",
+    "後續工作",
+    "Measure multi-card before buying.",
+    "採購前應先完成多卡量測。"
+   ]
+  ],
+  "out": {
+   "kind": "wait",
+   "a": 1.0,
+   "b": 0.4
+  },
+  "serve": {
+   "head": [
+    "Users two cards serve",
+    "兩張卡能服務幾人"
+   ],
+   "cols": [
+    [
+     "Mixed 4K / 8K",
+     "4K／8K 混合"
+    ]
+   ],
+   "rows": [
+    {
+     "m": [
+      "Gemma 4 26B",
+      "Gemma 4 26B"
+     ],
+     "v": [
+      [
+       "<12",
+       "≥12"
+      ]
+     ]
+    },
+    {
+     "m": [
+      "Qwen3.6",
+      "Qwen3.6"
+     ],
+     "v": [
+      [
+       "<12",
+       "≥12"
+      ]
+     ]
+    }
+   ],
+   "bar": [
+    "Passes when the first word arrives within 3 s (p95), the slowest user gets ≥20 tok/s and nothing fails. In brackets: speed only.",
+    "門檻：首字 3 秒內（p95）、最慢使用者每秒 ≥20 tok、0 失敗。括號內僅看速度。"
+   ],
+   "note": [
+    "12/15, two cards, 6 per card, no 64K: first word 5.0 s (Gemma) and 3.2 s (Qwen3.6), both over 3 s; speed 28–44 tok/s passes.",
+    "12/15 兩卡、每卡 6 人、不含 64K：首字 Gemma 5.0 秒、Qwen3.6 3.2 秒，皆超過 3 秒；速度 28～44 tok/s 達標。"
+   ],
+   "common": [
+    "Without 64K, first-token p95: Gemma 35.7→5.0 s, Qwen3.6 18.7→3.2 s; long documents are likely the main cause (inferred; the two runs had different request mixes).",
+    "拿掉 64K 後首字 p95：Gemma 35.7→5.0 秒、Qwen3.6 18.7→3.2 秒；長文件很可能是主因（推測，兩組請求組成不同）。"
+   ],
+   "link": false
+  }
+ },
+ "basalt": {
+  "title": [
+   "Basalt: one card at 4K goes from fewer than 5 users to 10; precision differs, adopt with conditions",
+   "Basalt：一張卡 4K 由不到 5 人增至 10 人；精度不同，有條件導入"
+  ],
+  "chips": [
+   {
+    "v": "+214～+466%",
+    "en": "total output, Inkling 2 Mini (precision differs)",
+    "zh": "總輸出（Inkling 2 Mini，精度不同）",
+    "good": true
+   },
+   {
+    "v": "+102～+205%",
+    "en": "total output, Gemma 4 26B",
+    "zh": "總輸出（Gemma 4 26B）",
+    "good": true
+   }
+  ],
+  "a": [
+   [
+    "llama.cpp",
+    ""
+   ],
+   [
+    [
+     "77.2 tok/s",
+     ""
+    ],
+    [
+     "first word 26.3 s",
+     "首字 26.3 秒"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "Basalt",
+    ""
+   ],
+   [
+    [
+     "436.8 tok/s",
+     ""
+    ],
+    [
+     "first word 2.5 s",
+     "首字 2.5 秒"
+    ]
+   ]
+  ],
+  "story": [
+   "Basalt 0.7.3 (NVFP4) against llama.cpp (Q4_K_M), Inkling 2 Mini, 1 × NVIDIA RTX PRO 6000. 5 people, 16K input each, 1,024 output. Precision differs.",
+   "Basalt 0.7.3（NVFP4）對照 llama.cpp（Q4_K_M）、Inkling 2 Mini、1 張 NVIDIA RTX PRO 6000。5 人、每人輸入 1.6 萬 token、輸出 1,024。兩者精度不同。"
+  ],
+  "note": [
+   "NVFP4 weights and KV fp8 against Q4_K_M and f16: compute precision differs. One PRO 6000 (GPU 3), same prompts, 1,024 output tokens, median of 3 runs, 12/14.",
+   "NVFP4 權重＋KV fp8 對照 Q4_K_M＋f16，計算精度不同。單張 PRO 6000（GPU 3）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。"
+  ],
+  "list_con": [
+   "Adopt with conditions",
+   "有條件導入"
+  ],
+  "points": [
+   [
+    "Use when",
+    "採用",
+    "Adopt with conditions",
+    "有條件導入",
+    [
+     [
+      "Much faster, and the answers read normally",
+      "速度大幅提升，答案通順"
+     ],
+     [
+      "Compute precision differs from the baseline; the correct-answer count did not drop.",
+      "計算精度與基準不同；正確率未下降。"
+     ]
+    ]
+   ],
+   [
+    "First word",
+    "首字時間",
+    "73% to 91% shorter",
+    "縮短 73%～91%",
+    [
+     [
+      "Inkling, 5 requests, 16K: 26.3 → 2.5 s",
+      "Inkling 併發 5、16K：26.3 → 2.5 秒"
+     ]
+    ]
+   ],
+   [
+    "Correctness",
+    "正確率",
+    "Correct: 89 / 93 (llama.cpp 80 / 90)",
+    "答對 89／93（llama.cpp 80／90）",
+    [
+     [
+      "Correct /100: Inkling 89 (llama.cpp 80); Gemma 4 26B 93 (llama.cpp 90)",
+      "答對（100 題）：Inkling 89（llama.cpp 80）；Gemma 4 26B 93（llama.cpp 90）"
+     ],
+     [
+      "On Inkling, llama.cpp scored 0 on 17 answers cut off at the length limit. On the 83 questions llama.cpp answered in full: llama.cpp 80, Maya 79, Magnitude 79, Basalt 78, comparable ability.",
+      "Inkling 在 llama.cpp 有 17 題因長度上限截斷記 0 分；只計 llama.cpp 有完整作答的 83 題時：llama.cpp 80、Maya 79、Magnitude 79、Basalt 78，能力相當。"
+     ],
+     [
+      "Static check: all 92 code answers are valid Python (llama.cpp: 75 on Inkling, 91 on Gemma), no repeat loops; similarity to llama.cpp answers 0.65 / 0.73.",
+      "靜態檢查：程式題 92 題均為有效 Python（llama.cpp 於 Inkling 為 75 題、Gemma 為 91 題），無重複迴圈；與 llama.cpp 答案相似度 0.65／0.73。"
+     ]
+    ]
+   ],
+   [
+    "Cost",
+    "代價",
+    "Compute precision differs",
+    "計算精度不同",
+    [
+     [
       "NVFP4 weights and KV fp8 against Q4_K_M and f16: compute precision differs. One PRO 6000 (GPU 3), same prompts, 1,024 output tokens, median of 3 runs, 12/14.",
       "NVFP4 權重＋KV fp8 對照 Q4_K_M＋f16，計算精度不同。單張 PRO 6000（GPU 3）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。"
-    ],
-    "list_con": [
-      "Adopt with conditions",
-      "有條件導入"
-    ],
-    "points": [
-      [
-        "Use when",
-        "採用",
-        "Adopt with conditions",
-        "有條件導入",
-        [
-          [
-            "Much faster, and the answers read normally",
-            "速度大幅提升，答案通順"
-          ],
-          [
-            "Compute precision differs from the baseline; the correct-answer count did not drop.",
-            "計算精度與基準不同；正確率未下降。"
-          ]
-        ]
-      ],
-      [
-        "First word",
-        "首字時間",
-        "73% to 91% shorter",
-        "縮短 73%～91%",
-        [
-          [
-            "Inkling, 5 requests, 16K: 26.3 → 2.5 s",
-            "Inkling 併發 5、16K：26.3 → 2.5 秒"
-          ]
-        ]
-      ],
-      [
-        "Correctness",
-        "正確率",
-        "Correct: 89 / 93 (llama.cpp 80 / 90)",
-        "答對 89／93（llama.cpp 80／90）",
-        [
-          [
-            "Correct /100: Inkling 89 (llama.cpp 80); Gemma 4 26B 93 (llama.cpp 90)",
-            "答對（100 題）：Inkling 89（llama.cpp 80）；Gemma 4 26B 93（llama.cpp 90）"
-          ],
-          [
-            "On Inkling, llama.cpp scored 0 on 17 answers cut off at the length limit. On the 83 questions llama.cpp answered in full: llama.cpp 80, Maya 79, Magnitude 79, Basalt 78, comparable ability.",
-            "Inkling 在 llama.cpp 有 17 題因長度上限截斷記 0 分；只計 llama.cpp 有完整作答的 83 題時：llama.cpp 80、Maya 79、Magnitude 79、Basalt 78，能力相當。"
-          ],
-          [
-            "Static check: all 92 code answers are valid Python (llama.cpp: 75 on Inkling, 91 on Gemma), no repeat loops; similarity to llama.cpp answers 0.65 / 0.73.",
-            "靜態檢查：程式題 92 題均為有效 Python（llama.cpp 於 Inkling 為 75 題、Gemma 為 91 題），無重複迴圈；與 llama.cpp 答案相似度 0.65／0.73。"
-          ]
-        ]
-      ],
-      [
-        "Cost",
-        "代價",
-        "Compute precision differs",
-        "計算精度不同",
-        [
-          [
-            "NVFP4 weights and KV fp8 against Q4_K_M and f16: compute precision differs. One PRO 6000 (GPU 3), same prompts, 1,024 output tokens, median of 3 runs, 12/14.",
-            "NVFP4 權重＋KV fp8 對照 Q4_K_M＋f16，計算精度不同。單張 PRO 6000（GPU 3）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。"
-          ]
-        ]
-      ]
-    ],
-    "detail": [
-      [
-        "Method",
-        "測試方法",
-        "Inkling 2 Mini and Gemma 4 26B on one PRO 6000; 1 and 5 requests; 4K / 8K / 16K input.",
-        "Inkling 2 Mini 與 Gemma 4 26B，單張 PRO 6000；併發數 1／5；輸入 4K／8K／16K。"
-      ],
-      [
-        "Comparison",
-        "比較基準",
-        "NVFP4 weights and KV fp8 against Q4_K_M and f16: compute precision differs. One PRO 6000 (GPU 3), same prompts, 1,024 output tokens, median of 3 runs, 12/14.",
-        "NVFP4 權重＋KV fp8 對照 Q4_K_M＋f16，計算精度不同。單張 PRO 6000（GPU 3）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。"
-      ],
-      [
-        "Quality",
-        "回答品質",
-        "Static check: all 92 code answers are valid Python (llama.cpp: 75 on Inkling, 91 on Gemma), no repeat loops; similarity to llama.cpp answers 0.65 / 0.73.",
-        "靜態檢查：程式題 92 題均為有效 Python（llama.cpp 於 Inkling 為 75 題、Gemma 為 91 題），無重複迴圈；與 llama.cpp 答案相似度 0.65／0.73。"
-      ],
-      [
-        "Correctness",
-        "正確率",
-        "Correct /100: Inkling 89 (llama.cpp 80); Gemma 4 26B 93 (llama.cpp 90)",
-        "答對（100 題）：Inkling 89（llama.cpp 80）；Gemma 4 26B 93（llama.cpp 90）"
-      ],
-      [
-        "About the scores",
-        "分數說明",
-        "100 questions (HumanEval+ 50, MBPP+ 30, bug fixing 12, long text 8), run in a container without network. On Inkling, llama.cpp scored 0 on 17 answers cut off at the length limit. On the 83 questions llama.cpp answered in full: llama.cpp 80, Maya 79, Magnitude 79, Basalt 78, comparable ability.",
-        "100 題（HumanEval+ 50／MBPP+ 30／修錯 12／長文 8），無網路容器實測。Inkling 在 llama.cpp 有 17 題因長度上限截斷記 0 分；只計 llama.cpp 有完整作答的 83 題時：llama.cpp 80、Maya 79、Magnitude 79、Basalt 78，能力相當。"
-      ],
-      [
-        "Future work",
-        "後續工作",
-        "Verify with long sessions and many users.",
-        "於長時間、多使用者情境再行驗證。"
-      ]
-    ],
-    "cases": {
-      "head": [
-        "Total output, tok/s",
-        "總輸出（tok/s）"
-      ],
-      "a": "llama.cpp",
-      "b": "Basalt",
-      "rows": [
-        [
-          "Inkling 1 × 4K",
-          "Inkling・併發 1・4K",
-          84.5,
-          316.5
-        ],
-        [
-          "Inkling 1 × 8K",
-          "Inkling・併發 1・8K",
-          71.8,
-          293.4
-        ],
-        [
-          "Inkling 1 × 16K",
-          "Inkling・併發 1・16K",
-          52.3,
-          273.5
-        ],
-        [
-          "Inkling 5 × 4K",
-          "Inkling・併發 5・4K",
-          189.9,
-          597.0
-        ],
-        [
-          "Inkling 5 × 8K",
-          "Inkling・併發 5・8K",
-          139.9,
-          542.2
-        ],
-        [
-          "Inkling 5 × 16K",
-          "Inkling・併發 5・16K",
-          77.2,
-          436.8
-        ],
-        [
-          "Gemma 1 × 4K",
-          "Gemma・併發 1・4K",
-          137.8,
-          322.2
-        ],
-        [
-          "Gemma 1 × 8K",
-          "Gemma・併發 1・8K",
-          102.1,
-          311.7
-        ],
-        [
-          "Gemma 1 × 16K",
-          "Gemma・併發 1・16K",
-          85.1,
-          248.4
-        ],
-        [
-          "Gemma 5 × 4K",
-          "Gemma・併發 5・4K",
-          305.9,
-          616.7
-        ],
-        [
-          "Gemma 5 × 8K",
-          "Gemma・併發 5・8K",
-          224.3,
-          520.5
-        ],
-        [
-          "Gemma 5 × 16K",
-          "Gemma・併發 5・16K",
-          168.2,
-          395.5
-        ]
-      ]
-    },
-    "why": {
-      "h": [
-        "Why it is faster",
-        "為什麼變快"
-      ],
-      "p": [
-        [
-          "NVFP4 weights and an fp8 cache: less data to move for each token.",
-          "權重改用 NVFP4、KV 改用 fp8，每個 token 需搬移之資料量減少。"
-        ],
-        [
-          "The RTX PRO 6000 computes FP4 natively, and the engine is optimised for Blackwell.",
-          "RTX PRO 6000 第五代 Tensor Core 支援 FP4，引擎為 Blackwell 最佳化。"
-        ],
-        [
-          "How much each part contributes is an inference; precision differs from the baseline.",
-          "各機制貢獻比例為推測；精度與基準不同。"
-        ]
-      ],
-      "src": [
-        [
-          "github.com/basalt",
-          "https://github.com/jesdga95/basalt"
-        ],
-        [
-          "nvidia.com/rtx-pro-6000",
-          "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/"
-        ]
-      ]
-    },
-    "serve": {
-      "bar": [
-        "Counts if: slowest user ≥20 tok/s, first word p95 ≤3 s, no failures, all sent at once (worst case). Brackets: speed only (≥20 tok/s per user).",
-        "門檻：每人最慢 ≥20 tok/s、首字 p95 ≤3 秒、0 失敗，同時送出（最壞情況）。括號＝只看每人 20 tok/s 的人數。"
-      ],
-      "rows": [
-        {
-          "m": [
-            "Gemma 4 26B",
-            "Gemma 4 26B"
-          ],
-          "v": [
-            [
-              "10",
-              "≥30"
-            ],
-            [
-              "5",
-              "≥30"
-            ],
-            [
-              "<5",
-              "≥30"
-            ]
-          ]
-        },
-        {
-          "m": [
-            "Inkling 2 Mini",
-            "Inkling 2 Mini"
-          ],
-          "v": [
-            [
-              "10",
-              "≥30"
-            ],
-            [
-              "5",
-              "≥30"
-            ],
-            [
-              "<5",
-              "≥30"
-            ]
-          ]
-        }
-      ],
-      "note": [
-        "llama.cpp, same bar, Gemma 4: <5 / <5 / <5 (speed only 10 / 10 / 5). Basalt runs NVFP4 + KV fp8, llama.cpp Q4_K_M: precision differs.",
-        "llama.cpp 同條件（Gemma 4）：<5／<5／<5（只看速度 10／10／5）。Basalt 為 NVFP4＋KV fp8、llama.cpp 為 Q4_K_M，精度不同。"
-      ],
-      "common": [
-        "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14; warmed-up retest 12/15.",
-        "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14；12/15 暖機補測。"
-      ],
-      "guess": [
-        "Likely cause (not verified): with many long inputs at once, reading the input queues up; generation is fast but that stage is not shared.",
-        "推測（未驗證）：多人同時送長輸入時，讀入輸入互相排隊；生成速度高，但讀入階段沒有分攤。"
-      ]
-    }
-  },
-  "colibri": {
-    "story": [
-      "colibri 2.2.0 against llama.cpp, Qwen3.6 35B (Q4_K_M, same file), 1 × NVIDIA RTX PRO 6000. Long input, up to 4 people, model fully on the GPU.",
-      "colibri 2.2.0 對照 llama.cpp、Qwen3.6 35B（Q4_K_M，同一檔案）、1 張 NVIDIA RTX PRO 6000。長輸入、至多 4 人、模型完全載入 GPU。"
-    ],
-    "a": [
-      [
-        "llama.cpp",
-        ""
-      ],
-      [
-        [
-          "100",
-          "100"
-        ],
-        [
-          "per 100 words today",
-          "基準每秒 100 字"
-        ]
-      ]
-    ],
-    "b": [
-      [
-        "Colibri",
-        ""
-      ],
-      [
-        [
-          "126–138",
-          ""
-        ]
-      ]
-    ],
-    "chips": [
-      {
-        "v": "+26–38%",
-        "en": "output speed",
-        "zh": "輸出速度",
-        "good": true
-      }
-    ],
-    "note": [
-      "Converted from measured ratios; 22.1 GB model on a 102.6 GB card.",
-      "依實測比例換算；22.1 GB 模型於 102.6 GB GPU 上執行。"
-    ],
-    "title": [
-      "Less video memory, still ahead of llama.cpp",
-      "節省顯存且速度高於 llama.cpp"
-    ],
-    "points": [
-      [
-        "Use when",
-        "採用",
-        "Models larger than the card: unproven",
-        "超出顯存容量之模型尚未驗證",
-        [
-          [
-            "Tested with a 22.1 GB model on a 102.6 GB card",
-            "測試模型 22.1 GB，GPU 102.6 GB"
-          ]
-        ]
-      ],
-      [
-        "Benefit",
-        "效益",
-        "Ahead of llama.cpp in every case",
-        "各情境速度均高於 llama.cpp",
-        [
-          [
-            "+26–38% with the model on the card; +136–462% when memory is capped",
-            "模型完全載入 GPU 時高 26～38%；限制顯存時高 136～462%"
-          ]
-        ]
-      ],
-      [
-        "Setting",
-        "設定",
-        "Use a supported model",
-        "須改用支援之模型",
-        [
-          [
-            "Gemma is not supported; tested with Qwen3.6-35B-A3B",
-            "Gemma 系列未支援，改用 Qwen3.6-35B-A3B"
-          ]
-        ]
-      ],
-      [
-        "Limits",
-        "限制",
-        "Less memory means slower output; quality not tested",
-        "速度隨顯存減少而下降；品質未驗證",
-        [
-          [
-            "Long input was built from random words",
-            "長輸入由隨機詞彙組成，結果可能偏向 Colibri"
-          ]
-        ]
-      ]
-    ],
-    "detail": [
-      [
-        "Method",
-        "測試方法",
-        "Qwen3.6-35B-A3B on one card, video memory limited step by step, same questions.",
-        "Qwen3.6-35B-A3B、單一 GPU，逐步限制顯存，使用相同題目。"
-      ],
-      [
-        "Limitations",
-        "研究限制",
-        "Not comparable with the Gemma baseline.",
-        "不可與 Gemma 基準直接比較。"
-      ],
-      [
-        "Future work",
-        "後續工作",
-        "Test a model larger than the card and check answers.",
-        "測試超出顯存容量之模型並驗證回答品質。"
-      ]
-    ],
-    "out": {
-      "kind": "rate",
-      "a": 100,
-      "b": 126,
-      "unit": [
-        "words/s (baseline 100)",
-        "字/秒（基準 100）"
-      ],
-      "extra": [
-        "Lower end of the 126–138 range.",
-        "取 126～138 之下限。"
-      ]
-    },
-    "why": {
-      "h": [
-        "Why it is faster",
-        "為什麼變快"
-      ],
-      "p": [
-        [
-          "Busy experts stay on the GPU and the rest in memory or SSD, so it is much faster when video memory is limited.",
-          "常用專家放 GPU、其餘放記憶體或 SSD，故顯存受限時速度大幅領先。"
-        ],
-        [
-          "It is still 26% to 38% faster with the whole model on the GPU; the reason is an inference.",
-          "模型完全載入 GPU 時仍快 26%～38%，原因為推測。"
-        ]
-      ],
-      "src": [
-        [
-          "github.com/colibri",
-          "https://github.com/JustVugg/colibri"
-        ]
-      ]
-    },
-    "list_con": [
-      "To be verified",
-      "待驗證"
+     ]
     ]
-  },
-  "rocm": {
-    "story": [
-      "llama.cpp b12887, ROCm against Vulkan, Gemma 4 26B (Q4_K_M, same file), AMD Radeon 8060S mini PC. One person, 4K input, 1,024 output.",
-      "llama.cpp b12887、ROCm 對照 Vulkan、Gemma 4 26B（Q4_K_M，同一檔案）、AMD Radeon 8060S 迷你電腦。單人、輸入 4 千 token、輸出 1,024。"
+   ]
+  ],
+  "detail": [
+   [
+    "Method",
+    "測試方法",
+    "Inkling 2 Mini and Gemma 4 26B on one PRO 6000; 1 and 5 requests; 4K / 8K / 16K input.",
+    "Inkling 2 Mini 與 Gemma 4 26B，單張 PRO 6000；併發數 1／5；輸入 4K／8K／16K。"
+   ],
+   [
+    "Comparison",
+    "比較基準",
+    "NVFP4 weights and KV fp8 against Q4_K_M and f16: compute precision differs. One PRO 6000 (GPU 3), same prompts, 1,024 output tokens, median of 3 runs, 12/14.",
+    "NVFP4 權重＋KV fp8 對照 Q4_K_M＋f16，計算精度不同。單張 PRO 6000（GPU 3）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。"
+   ],
+   [
+    "Quality",
+    "回答品質",
+    "Static check: all 92 code answers are valid Python (llama.cpp: 75 on Inkling, 91 on Gemma), no repeat loops; similarity to llama.cpp answers 0.65 / 0.73.",
+    "靜態檢查：程式題 92 題均為有效 Python（llama.cpp 於 Inkling 為 75 題、Gemma 為 91 題），無重複迴圈；與 llama.cpp 答案相似度 0.65／0.73。"
+   ],
+   [
+    "Correctness",
+    "正確率",
+    "Correct /100: Inkling 89 (llama.cpp 80); Gemma 4 26B 93 (llama.cpp 90)",
+    "答對（100 題）：Inkling 89（llama.cpp 80）；Gemma 4 26B 93（llama.cpp 90）"
+   ],
+   [
+    "About the scores",
+    "分數說明",
+    "100 questions (HumanEval+ 50, MBPP+ 30, bug fixing 12, long text 8), run in a container without network. On Inkling, llama.cpp scored 0 on 17 answers cut off at the length limit. On the 83 questions llama.cpp answered in full: llama.cpp 80, Maya 79, Magnitude 79, Basalt 78, comparable ability.",
+    "100 題（HumanEval+ 50／MBPP+ 30／修錯 12／長文 8），無網路容器實測。Inkling 在 llama.cpp 有 17 題因長度上限截斷記 0 分；只計 llama.cpp 有完整作答的 83 題時：llama.cpp 80、Maya 79、Magnitude 79、Basalt 78，能力相當。"
+   ],
+   [
+    "Future work",
+    "後續工作",
+    "Verify with long sessions and many users.",
+    "於長時間、多使用者情境再行驗證。"
+   ]
+  ],
+  "cases": {
+   "head": [
+    "Total output, tok/s",
+    "總輸出（tok/s）"
+   ],
+   "a": "llama.cpp",
+   "b": "Basalt",
+   "rows": [
+    [
+     "Inkling 1 × 4K",
+     "Inkling・併發 1・4K",
+     84.5,
+     316.5
     ],
-    "a": [
-      [
-        "Vulkan (in use)",
-        "Vulkan（現行）"
-      ],
-      [
-        [
-          "40.4 tok/s",
-          ""
-        ]
-      ]
+    [
+     "Inkling 1 × 8K",
+     "Inkling・併發 1・8K",
+     71.8,
+     293.4
     ],
-    "b": [
-      [
-        "ROCm",
-        ""
-      ],
-      [
-        [
-          "34.5 tok/s",
-          ""
-        ]
-      ]
+    [
+     "Inkling 1 × 16K",
+     "Inkling・併發 1・16K",
+     52.3,
+     273.5
     ],
-    "chips": [
-      {
-        "v": "−15%",
-        "en": "output speed if we switch",
-        "zh": "改用後之速度",
-        "good": false
-      }
+    [
+     "Inkling 5 × 4K",
+     "Inkling・併發 5・4K",
+     189.9,
+     597.0
     ],
-    "note": [
-      "Same machine and files, 3 runs. Benefit: stay on Vulkan.",
-      "相同機器與模型檔，重複 3 次。建議維持 Vulkan，以避免速度下降。"
+    [
+     "Inkling 5 × 8K",
+     "Inkling・併發 5・8K",
+     139.9,
+     542.2
     ],
-    "title": [
-      "Stay on Vulkan",
-      "維持 Vulkan"
+    [
+     "Inkling 5 × 16K",
+     "Inkling・併發 5・16K",
+     77.2,
+     436.8
     ],
-    "points": [
-      [
-        "Use when",
-        "採用",
-        "Do not switch to ROCm",
-        "暫不採用 ROCm",
-        [
-          [
-            "Keep Vulkan on the AMD AISO1 (Ryzen AI Max+ 395)",
-            "AMD AISO1（Ryzen AI Max+ 395）維持採用 Vulkan"
-          ]
-        ]
-      ],
-      [
-        "Benefit",
-        "效益",
-        "Not switching avoids a slowdown",
-        "維持現行引擎，避免速度下降",
-        [
-          [
-            "ROCm was 4–70% slower in all 12 cases, 3 runs each",
-            "12 個情境 ROCm 每秒輸出低 4～70%，各 3 次"
-          ]
-        ]
-      ],
-      [
-        "Setting",
-        "設定",
-        "Same engine, file and settings",
-        "同引擎、同模型檔、同設定",
-        [
-          [
-            "2 models, 1 and 2 users, 3 input lengths",
-            "2 個模型、併發數 1 與 2、3 種輸入長度"
-          ]
-        ]
-      ],
-      [
-        "Limits",
-        "限制",
-        "Full ROCm build not tested",
-        "完整版 ROCm 未驗證",
-        [
-          [
-            "Next: decide whether to test it",
-            "後續工作：評估是否測試"
-          ]
-        ]
-      ]
+    [
+     "Gemma 1 × 4K",
+     "Gemma・併發 1・4K",
+     137.8,
+     322.2
     ],
-    "detail": [
-      [
-        "Method",
-        "測試方法",
-        "The same engine, files and settings, ROCm against Vulkan, 12 cases, 3 runs each, 12/06.",
-        "引擎、模型檔與設定一致，比較 ROCm 與 Vulkan；12 個情境各 3 次（12/06）。"
-      ],
-      [
-        "Limitations",
-        "研究限制",
-        "Only the AMD AISO1 (Ryzen AI Max+ 395) and this ROCm build were tested.",
-        "僅涵蓋 AMD AISO1（Ryzen AI Max+ 395）與本 ROCm 版本。"
-      ],
-      [
-        "Future work",
-        "後續工作",
-        "Decide whether to test the full ROCm build.",
-        "評估是否測試完整版 ROCm。"
-      ]
+    [
+     "Gemma 1 × 8K",
+     "Gemma・併發 1・8K",
+     102.1,
+     311.7
     ],
-    "out": {
-      "kind": "rate",
-      "a": 40.4,
-      "b": 34.5,
-      "unit": [
-        "tok/s",
-        "tok/s"
-      ]
-    },
-    "why": {
-      "h": [
-        "Why it is slower",
-        "為什麼變慢"
-      ],
-      "p": [
-        [
-          "4% to 70% slower than Vulkan.",
-          "較 Vulkan 慢 4%～70%。"
-        ],
-        [
-          "Possibly from mixed library versions (inference).",
-          "可能與函式庫版本混用有關（推測）。"
-        ]
-      ],
-      "src": []
-    }
-  },
-  "litellm": {
-    "story": [
-      "LiteLLM with llama.cpp, Gemma 4 26B (Q4), NVIDIA RTX PRO 6000. Speed: two cards against one. Outage: two servers on one card, one switched off (8 at once).",
-      "LiteLLM 搭配 llama.cpp、Gemma 4 26B（Q4）、NVIDIA RTX PRO 6000。速度：兩張卡對一張卡；停機：同卡兩服務關一個（8 併發）。"
+    [
+     "Gemma 1 × 16K",
+     "Gemma・併發 1・16K",
+     85.1,
+     248.4
     ],
-    "a": [
-      [
-        "One server",
-        "單一服務"
-      ],
-      [
-        [
-          "service stops",
-          "服務中斷"
-        ]
-      ]
+    [
+     "Gemma 5 × 4K",
+     "Gemma・併發 5・4K",
+     305.9,
+     616.7
     ],
-    "b": [
-      [
-        "LiteLLM, two servers",
-        "LiteLLM 雙服務"
-      ],
-      [
-        [
-          "845 requests, 4 failed",
-          "845 個請求中失敗 4 個"
-        ]
-      ]
+    [
+     "Gemma 5 × 8K",
+     "Gemma・併發 5・8K",
+     224.3,
+     520.5
     ],
-    "chips": [
-      {
-        "v": "±0",
-        "en": "people served at 4K (2 → 2)",
-        "zh": "4K 服務人數（2→2）",
-        "good": false
-      },
-      {
-        "v": "−37～−48%",
-        "en": "first-word wait, 4K and 16K",
-        "zh": "首字等待（4K、16K）",
-        "good": true
-      },
-      {
-        "v": "+31～+67%",
-        "en": "total output, 4+ people",
-        "zh": "總輸出（4 人以上）",
-        "good": true
-      },
-      {
-        "v": "99.5%",
-        "en": "answered; 4 of 845 cut off at the stop",
-        "zh": "完成；845 個中 4 個停機時中斷",
-        "good": true
-      }
-    ],
-    "note": [
-      "Speed: two cards, 12/15. Outage: two servers on one card, 12/14. The single-server outage is by design, not a measured run.",
-      "速度：兩張卡，12/15。停機：同一張卡上兩個服務，12/14。「單一服務中斷」為推論值而非實測。"
-    ],
-    "title": [
-      "Two cards cut the first-word wait, but serve no more people at 4K (±0)",
-      "兩卡讓首字更快，但 4K 服務人數不增（±0 人）"
-    ],
-    "points": [
-      [
-        "Use when",
-        "採用",
-        "Several cards or machines shared by several apps",
-        "多張卡或多台機器供多應用共用",
-        [
-          [
-            "Apps keep one endpoint",
-            "應用端僅需單一 endpoint"
-          ]
-        ]
-      ],
-      [
-        "Benefit",
-        "效益",
-        "Shorter queues, no outage",
-        "排隊時間縮短且服務不中斷",
-        [
-          [
-            "Longest wait with 32 users: 13.5 → 7.5 s",
-            "32 併發時最長等待 13.5→7.5 秒"
-          ]
-        ]
-      ],
-      [
-        "Setting",
-        "設定",
-        "Point every app at the gateway",
-        "所有應用接入閘道",
-        [
-          [
-            "Requests are spread and fail over by themselves",
-            "自動分配請求並備援"
-          ]
-        ]
-      ],
-      [
-        "Limits",
-        "限制",
-        "One more service to run",
-        "須增加一項服務之維運",
-        [
-          [
-            "Apps that split requests themselves get similar speed",
-            "由應用端自行分流亦可達相近速度"
-          ]
-        ]
-      ]
-    ],
-    "detail": [
-      [
-        "Two cards (12/15)",
-        "兩卡實測（12/15）",
-        "Two cards, llama.cpp Q4, three rounds: with 4 people at 4K the first word took 3.96, 2.11 and 3.81 s, so only one round was within 3 s (an earlier single round had passed). Total output +31% to +67% with 4 or more people, for twice the hardware. A separate earlier run of LiteLLM with 4 workers against no gateway: 1 user, median first word 2.14 → 2.14 s (1 of 18 failed); 8 users 4.6 → 6.3 s.",
-        "兩卡 llama.cpp Q4、三輪：4K 4 人首字為 3.96、2.11、3.81 秒，僅一輪在 3 秒內（先前單輪結果為通過）。4 人以上總輸出 +31%～+67%，硬體成本加倍。另一次較早測試，LiteLLM 4 workers 對不經分流：1 人首字中位 2.14→2.14 秒（1/18 失敗）；8 人 4.6→6.3 秒。"
-      ],
-      [
-        "Method",
-        "測試方法",
-        "Real requests through the gateway. Speed: two cards against one. Outage: two llama.cpp servers on one card, one switched off partway.",
-        "實際請求經閘道分派。速度：兩張卡對照一張卡。停機：同一張卡上兩個 llama.cpp 服務，測試期間停用其中一個。"
-      ],
-      [
-        "Limitations",
-        "研究限制",
-        "The two servers in the outage test shared one card; losing a whole card or machine is not verified.",
-        "停機測試的兩個服務位於同一張卡；整張卡或整台機器故障尚未驗證。"
-      ],
-      [
-        "Future work",
-        "後續工作",
-        "Verify takeover with two separate machines.",
-        "以兩台獨立機器驗證故障接手。"
-      ]
-    ],
-    "why": {
-      "h": [
-        "Why it is faster",
-        "為什麼變快"
-      ],
-      "p": [
-        [
-          "The gateway sends each request to the least busy of two cards.",
-          "閘道以 least-busy 將請求分散至兩張卡。"
-        ],
-        [
-          "With 8 people it is only 1% ahead of clients taking turns: the value is one entry point, not speed.",
-          "8 人時僅較客戶端輪流分派高 1%；價值在統一入口，不在加速。"
-        ],
-        [
-          "With many users and long input, llama.cpp queues the reading of inputs (inferred, not verified).",
-          "多人長輸入時，llama.cpp 之讀入輸入互相排隊（推測，未驗證）。"
-        ]
-      ],
-      "src": [
-        [
-          "docs.litellm.ai/routing",
-          "https://docs.litellm.ai/docs/routing"
-        ]
-      ]
-    },
-    "serve": {
-      "head": [
-        "Users served: one card vs two",
-        "一張卡與兩張卡能服務幾人"
-      ],
-      "rows": [
-        {
-          "m": [
-            "One card · llama.cpp Q4",
-            "單卡 · llama.cpp Q4"
-          ],
-          "v": [
-            [
-              "2",
-              "8"
-            ],
-            [
-              "未測",
-              ""
-            ],
-            [
-              "<2",
-              "4"
-            ]
-          ]
-        },
-        {
-          "m": [
-            "Two cards + LiteLLM · llama.cpp Q4",
-            "兩卡＋LiteLLM · llama.cpp Q4"
-          ],
-          "v": [
-            [
-              "2",
-              "≥16"
-            ],
-            [
-              "未測",
-              ""
-            ],
-            [
-              "<2",
-              "8"
-            ]
-          ]
-        },
-        {
-          "m": [
-            "Two cards + LiteLLM · vLLM BF16",
-            "兩卡＋LiteLLM · vLLM BF16"
-          ],
-          "v": [
-            [
-              "32",
-              "≥48"
-            ],
-            [
-              "16",
-              "≥48"
-            ],
-            [
-              "未測",
-              ""
-            ]
-          ]
-        }
-      ],
-      "bar": [
-        "Passes when the first word arrives within 3 s (p95), the slowest user gets ≥20 tok/s and nothing fails. In brackets: speed only.",
-        "門檻：首字 3 秒內（p95）、最慢使用者每秒 ≥20 tok、0 失敗。括號內僅看速度。"
-      ],
-      "note": [
-        "Gemma 4 26B, 12/15, three rounds per cell; a cell passes only if all three do. Engine and precision differ between the llama.cpp and vLLM rows, so they are not an improvement figure.",
-        "Gemma 4 26B，12/15，每格三輪、三輪都過才算。llama.cpp 與 vLLM 兩列之引擎與精度不同，不可視為優化幅度。"
-      ],
-      "common": [
-        "4K with 8 people, round 3: one request failed after LiteLLM stopped a reply that kept repeating the same output (error 500). This is a gateway safeguard, not a card failure.",
-        "4K、8 人第 3 輪有 1 筆失敗：LiteLLM 偵測到回覆重複輸出同一段而中斷（錯誤碼 500），屬閘道保護機制，並非顯示卡故障。"
-      ],
-      "link": false
-    }
-  },
-  "rayserve": {
-    "story": [
-      "Ray Serve with vLLM, Gemma 4 26B (BF16), 2 × NVIDIA RTX PRO 6000. A 10-minute load, 6 busy and 4 quiet; automatic scaling against 2 copies always on.",
-      "Ray Serve 搭配 vLLM、Gemma 4 26B（BF16）、2 張 NVIDIA RTX PRO 6000。10 分鐘負載（忙 6 分、閒 4 分）；比較自動擴縮與固定 2 個副本。"
-    ],
-    "a": [
-      [
-        "2 copies always on",
-        "固定 2 個副本"
-      ],
-      [
-        [
-          "1,248 GPU-seconds",
-          "占用 1,248 GPU 秒"
-        ]
-      ]
-    ],
-    "b": [
-      [
-        "Ray Serve adds and removes",
-        "Ray Serve 自動擴縮"
-      ],
-      [
-        [
-          "1,047 GPU-seconds",
-          "占用 1,047 GPU 秒"
-        ]
-      ]
-    ],
-    "chips": [
-      {
-        "v": "−16%",
-        "en": "GPU time",
-        "zh": "GPU 占用時間",
-        "good": true
-      },
-      {
-        "v": "0",
-        "en": "of 8,385 requests failed while scaling",
-        "zh": "擴縮期間 8,385 個請求之失敗數",
-        "good": true
-      },
-      {
-        "v": "106 s",
-        "en": "wait for the 2nd copy",
-        "zh": "第 2 副本啟動時間",
-        "good": false
-      }
-    ],
-    "note": [
-      "One short sample; the quieter the day, the larger the saving. Gemma 4 26B on PRO 6000.",
-      "單一短樣本；節省量隨閒置時間增加（PRO 6000、Gemma 4 26B）。"
-    ],
-    "title": [
-      "Two cards serve 32 people at 4K; at 8K, 8 with Ray Serve",
-      "兩卡：4K 服務 32 人；8K 以 Ray Serve 服務 8 人"
-    ],
-    "points": [
-      [
-        "Use when",
-        "採用",
-        "When demand rises and falls",
-        "使用量波動之情境",
-        [
-          [
-            "Saves more the longer it is idle",
-            "節省量隨閒置時間增加"
-          ]
-        ]
-      ],
-      [
-        "Benefit",
-        "效益",
-        "Less GPU time held",
-        "降低 GPU 占用時間",
-        [
-          [
-            "1,248 → 1,047 GPU seconds; 0 of 8,385 requests failed",
-            "1,248→1,047 GPU 秒；8,385 筆請求 0 失敗"
-          ]
-        ]
-      ],
-      [
-        "Setting",
-        "設定",
-        "Let the number of replicas adjust itself",
-        "自動調整副本數",
-        [
-          [
-            "Adding the 2nd copy took 106 s",
-            "第 2 副本啟動需 106 秒"
-          ]
-        ]
-      ],
-      [
-        "Limits",
-        "限制",
-        "One short sample",
-        "單一短樣本",
-        [
-          [
-            "First word +34 ms from the extra layer",
-            "額外服務層使首字等待增加 34 ms"
-          ],
-          [
-            "PRO 6000, Gemma 4 26B",
-            "PRO 6000、Gemma 4 26B"
-          ]
-        ]
-      ]
-    ],
-    "detail": [
-      [
-        "Two cards (12/15)",
-        "兩卡實測（12/15）",
-        "4K: Ray Serve and LiteLLM both pass 32 people and miss 3 s at 48 (first word 3.5–4.7 s). 8K: LiteLLM passes 16 (2.76–2.84 s); neither passes 32. Autoscaling ran 16 users for 30 min: 1,622 requests, 0 failed, first word p95 0.54 s. LiteLLM in front of Ray adds only 0.1 s.",
-        "4K：Ray Serve 與 LiteLLM 均為 32 人通過、48 人超過 3 秒（首字 3.5～4.7 秒）。8K：LiteLLM 16 人通過（2.76～2.84 秒），兩者 32 人均未通過。自動擴充 16 人連續 30 分鐘 1,622 筆 0 失敗，首字 p95 0.54 秒。LiteLLM 前再疊 Ray 僅多 0.1 秒。"
-      ],
-      [
-        "Method",
-        "測試方法",
-        "Gemma 4 26B on the PRO 6000, one short load cycle with copies added and removed.",
-        "Gemma 4 26B、PRO 6000；單一短負載週期，觀察自動擴縮。"
-      ],
-      [
-        "Limitations",
-        "研究限制",
-        "One short sample; real daily savings depend on idle time.",
-        "僅單一短樣本；實際每日節省量取決於閒置時間。"
-      ],
-      [
-        "Future work",
-        "後續工作",
-        "Find the limit under longer, real load.",
-        "以較長時間之實際負載驗證上限。"
-      ]
-    ],
-    "why": {
-      "h": [
-        "Why it is faster",
-        "為什麼變快"
-      ],
-      "p": [
-        [
-          "Two copies share the load, about the same throughput as splitting by hand.",
-          "兩個副本分攤負載，處理量與人工分配相當。"
-        ],
-        [
-          "It also adds and removes copies by itself.",
-          "並可自動增減副本。"
-        ]
-      ],
-      "src": [
-        [
-          "docs.ray.io/autoscaling-guide.html",
-          "https://docs.ray.io/en/latest/serve/autoscaling-guide.html"
-        ]
-      ]
-    },
-    "serve": {
-      "head": [
-        "Users two cards serve",
-        "兩張卡能服務幾人"
-      ],
-      "rows": [
-        {
-          "m": [
-            "Two cards + Ray Serve",
-            "兩卡＋Ray Serve"
-          ],
-          "v": [
-            [
-              "32",
-              "≥48"
-            ],
-            [
-              "8",
-              "≥48"
-            ],
-            [
-              "未測",
-              ""
-            ]
-          ]
-        },
-        {
-          "m": [
-            "Two cards + LiteLLM",
-            "兩卡＋LiteLLM"
-          ],
-          "v": [
-            [
-              "32",
-              "≥48"
-            ],
-            [
-              "16",
-              "≥48"
-            ],
-            [
-              "未測",
-              ""
-            ]
-          ]
-        }
-      ],
-      "bar": [
-        "Passes when the first word arrives within 3 s (p95), the slowest user gets ≥20 tok/s and nothing fails. In brackets: speed only.",
-        "門檻：首字 3 秒內（p95）、最慢使用者每秒 ≥20 tok、0 失敗。括號內僅看速度。"
-      ],
-      "note": [
-        "Gemma 4 26B, vLLM BF16, 12/15, three rounds per cell; a cell passes only if all three do. At 8K with 16 people Ray Serve took 2.69, 2.70 and 3.37 s, so it counts as 8.",
-        "Gemma 4 26B、vLLM BF16，12/15，每格三輪、三輪都過才算。8K 16 人時 Ray Serve 首字為 2.69、2.70、3.37 秒，故以 8 人計。"
-      ],
-      "link": false
-    }
-  },
-  "kyojin": {
-    "title": [
-      "Kyojin (EXL3): 28–38% faster in 5 of 6 cases, but the answers are garbled; do not adopt yet",
-      "Kyojin（EXL3）：6 組中 5 組速度提升 28%～38%，惟答案錯亂，暫不導入"
-    ],
-    "story": [
-      "Kyojin (EXL3 4.1 bit) against llama.cpp (Q4_K_M), Gemma 4 26B, 1 × NVIDIA RTX PRO 6000. 1 and 5 people, 4K to 16K input; the picture shows 5 people at 16K.",
-      "Kyojin（EXL3 4.1 bit）對照 llama.cpp（Q4_K_M）、Gemma 4 26B、1 張 NVIDIA RTX PRO 6000。1 與 5 人、輸入 4K～16K；對照圖為 5 人、16K。"
-    ],
-    "note": [
-      "Gemma 4 26B, EXL3 4.1 bit against GGUF Q4_K_M (different files and quantisation). One PRO 6000 (GPU 2), same prompts, 1,024 output tokens, median of 3 runs, 12/14. Kyojin is called from Python, not over HTTP. Positive means better.",
-      "Gemma 4 26B，EXL3 4.1 bit 對照 GGUF Q4_K_M（檔案格式與量化方式不同）。單張 PRO 6000（GPU 2）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。Kyojin 由 Python 直接呼叫，未經 HTTP。正值代表較佳。"
-    ],
-    "points": [
-      [
-        "Use when",
-        "採用",
-        "Do not adopt yet",
-        "暫不導入",
-        [
-          [
-            "Faster, but the output is unusable",
-            "速度較快，但輸出不可用"
-          ],
-          [
-            "Wait for an ExLlamaV3 fix for Blackwell, or retest with the original author's EXL3 file (on the R&D backlog, not scheduled).",
-            "待上游 ExLlamaV3 修正 Blackwell 問題，或改用原作者之 EXL3 檔再驗證（研發部待辦，未排程）。"
-          ]
-        ]
-      ],
-      [
-        "First word",
-        "首字時間",
-        "Not counted",
-        "不予採計",
-        [
-          [
-            "Measured faster in most cases, but the answers are unusable",
-            "多數組合實測較快，惟回答不可用"
-          ]
-        ]
-      ],
-      [
-        "Video memory",
-        "顯存",
-        "Same 17.0 GB file",
-        "模型檔同為 17.0 GB",
-        [
-          [
-            "Peak 20.2 GiB with a 5 × 18K cache",
-            "含 5 × 18K 快取，峰值 20.2 GiB"
-          ]
-        ]
-      ],
-      [
-        "Cost",
-        "代價",
-        "Answers garbled",
-        "答案錯亂",
-        [
-          [
-            "14 of 100 answers show repeat loops, broken code or foreign words; average similarity to llama.cpp answers is only 0.36.",
-            "100 題中 14 題出現重複迴圈、程式碼夾雜亂碼與外文字；與 llama.cpp 答案之平均相似度僅 0.36。"
-          ],
-          [
-            "Rerun of 10 questions one at a time is still garbled, so the cause is the engine or the EXL3 file.",
-            "改為一次處理 1 題、重跑 10 題仍錯亂，問題在引擎或 EXL3 檔本身。"
-          ],
-          [
-            "Needs building from source and a PyTorch container",
-            "需自行編譯，並使用 PyTorch 容器"
-          ]
-        ]
-      ]
-    ],
-    "detail": [
-      [
-        "Questions",
-        "研究問題",
-        "(1) Faster than llama.cpp at about 4 bit? (2) How much video memory? (3) EXL3 can go below 3 bit: does quality hold? Question 3 is not tested yet.",
-        "（1）同級 4 bit 下是否快於 llama.cpp？（2）顯存占用多少？（3）EXL3 降至 3 bit 以下，品質能否維持？第 3 項尚未測試。"
-      ],
-      [
-        "Method",
-        "測試方法",
-        "Gemma 4 26B on one PRO 6000; 1 and 5 requests; 4K / 8K / 16K input. Both model files are about 17.0 GB.",
-        "Gemma 4 26B，單張 PRO 6000；併發數 1／5；輸入 4K／8K／16K。兩者模型檔皆約 17.0 GB。"
-      ],
-      [
-        "Comparison",
-        "比較基準",
-        "Gemma 4 26B, EXL3 4.1 bit against GGUF Q4_K_M (different files and quantisation). One PRO 6000 (GPU 2), same prompts, 1,024 output tokens, median of 3 runs, 12/14. Kyojin is called from Python, not over HTTP. Positive means better.",
-        "Gemma 4 26B，EXL3 4.1 bit 對照 GGUF Q4_K_M（檔案格式與量化方式不同）。單張 PRO 6000（GPU 2）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。Kyojin 由 Python 直接呼叫，未經 HTTP。正值代表較佳。"
-      ],
-      [
-        "Limitations",
-        "研究限制",
-        "14 of 100 answers show repeat loops, broken code or foreign words; average similarity to llama.cpp answers is only 0.36. Rerun of 10 questions one at a time is still garbled, so the cause is the engine or the EXL3 file.",
-        "100 題中 14 題出現重複迴圈、程式碼夾雜亂碼與外文字；與 llama.cpp 答案之平均相似度僅 0.36。改為一次處理 1 題、重跑 10 題仍錯亂，問題在引擎或 EXL3 檔本身。"
-      ],
-      [
-        "Future work",
-        "後續工作",
-        "Wait for an ExLlamaV3 fix for Blackwell, or retest with the original author's EXL3 file (on the R&D backlog, not scheduled).",
-        "待上游 ExLlamaV3 修正 Blackwell 問題，或改用原作者之 EXL3 檔再驗證（研發部待辦，未排程）。"
-      ]
-    ],
-    "list_gain": [
-      "Speed not counted",
-      "速度不予採計"
-    ],
-    "chips": [
-      {
-        "v": "+28～+38%",
-        "en": "total output (5 of 6 cases)",
-        "zh": "總輸出（6 組中 5 組）",
-        "good": true
-      },
-      {
-        "v": "14/100",
-        "en": "answers garbled: speed not counted",
-        "zh": "答案錯亂，速度不予採計",
-        "good": false
-      }
-    ],
-    "list_con": [
-      "Do not adopt yet",
-      "暫不導入"
-    ],
-    "why": {
-      "h": [
-        "Why it is faster",
-        "為什麼變快"
-      ],
-      "p": [
-        [
-          "Speculative decoding is on by default and officially gives the same output as normal decoding.",
-          "官方說明：預設開啟推測解碼，輸出與一般解碼相同。"
-        ],
-        [
-          "We measured garbled answers: 14 with repeat loops, 46 of 100 correct (llama.cpp 90). The cause is an inference.",
-          "本團隊實測答案錯亂：14 題出現重複迴圈、答對 46 題（llama.cpp 90），原因為推測。"
-        ]
-      ],
-      "src": [
-        [
-          "github.com/kyojin",
-          "https://github.com/Yamz-Labs/kyojin"
-        ],
-        [
-          "github.com/exllamav3",
-          "https://github.com/turboderp-org/exllamav3"
-        ]
-      ]
-    },
-    "a": [
-      [
-        "llama.cpp",
-        ""
-      ],
-      [
-        [
-          "172.7 tok/s",
-          ""
-        ],
-        [
-          "first word 8.8 s",
-          "首字 8.8 秒"
-        ]
-      ]
-    ],
-    "b": [
-      [
-        "Kyojin (answers garbled)",
-        "Kyojin（答案錯亂）"
-      ],
-      [
-        [
-          "235.3 tok/s",
-          ""
-        ],
-        [
-          "first word 6.4 s",
-          "首字 6.4 秒"
-        ]
-      ]
+    [
+     "Gemma 5 × 16K",
+     "Gemma・併發 5・16K",
+     168.2,
+     395.5
     ]
+   ]
   },
-  "magnitude": {
-    "title": [
-      "Magnitude: one card serves 5 users at 4K with Gemma 4 (llama.cpp fewer than 5); adopt with conditions",
-      "Magnitude：Gemma 4 一張卡 4K 服務 5 人（llama.cpp 不到 5 人）；有條件導入"
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "NVFP4 weights and an fp8 cache: less data to move for each token.",
+     "權重改用 NVFP4、KV 改用 fp8，每個 token 需搬移之資料量減少。"
     ],
-    "chips": [
-      {
-        "v": "+95%",
-        "en": "total output (Gemma 4 26B)",
-        "zh": "總輸出（Gemma 4 26B）",
-        "good": true
-      },
-      {
-        "v": "+79%",
-        "en": "shorter first-word wait (Inkling)",
-        "zh": "首字等待縮短（Inkling）",
-        "good": true
-      }
+    [
+     "The RTX PRO 6000 computes FP4 natively, and the engine is optimised for Blackwell.",
+     "RTX PRO 6000 第五代 Tensor Core 支援 FP4，引擎為 Blackwell 最佳化。"
     ],
-    "a": [
-      [
-        "llama.cpp",
-        ""
-      ],
-      [
-        [
-          "84.7 tok/s",
-          ""
-        ],
-        [
-          "first word 3.94 s",
-          "首字 3.94 秒"
-        ]
-      ]
+    [
+     "How much each part contributes is an inference; precision differs from the baseline.",
+     "各機制貢獻比例為推測；精度與基準不同。"
+    ]
+   ],
+   "src": [
+    [
+     "github.com/basalt",
+     "https://github.com/jesdga95/basalt"
     ],
-    "b": [
-      [
-        "Magnitude",
-        ""
-      ],
-      [
-        [
-          "165.4 tok/s",
-          ""
-        ],
-        [
-          "first word 1.28 s",
-          "首字 1.28 秒"
-        ]
-      ]
-    ],
-    "story": [
-      "Magnitude (expert layers in NVFP4) against llama.cpp, Gemma 4 26B (Q4_K_M, same file), 1 × NVIDIA RTX PRO 6000. One person, 16K input; 1,024 output.",
-      "Magnitude（專家層以 NVFP4 運算）對照 llama.cpp、Gemma 4 26B（Q4_K_M，同一檔案）、1 張 NVIDIA RTX PRO 6000。單人、輸入 1.6 萬 token、輸出 1,024。"
-    ],
-    "note": [
-      "Same GGUF Q4_K_M file; Magnitude computes the expert layers in NVFP4. One PRO 6000, 12/14.",
-      "同一 GGUF Q4_K_M 檔；Magnitude 之專家層以 NVFP4 運算。單張 PRO 6000（12/14）。"
-    ],
-    "points": [
-      [
-        "Use when",
-        "採用",
-        "Adopt with conditions",
-        "有條件導入",
-        [
-          [
-            "Faster, with no fewer correct answers",
-            "速度提升，答對題數未下降"
-          ],
-          [
-            "Expert layers run in NVFP4, a different precision from the baseline; Gemma 4 26B at 5 requests, 16K has a 16% slower first word.",
-            "專家層以 NVFP4 運算，精度與基準不同；Gemma 4 26B 在併發 5、16K 首字較慢 16%。"
-          ]
-        ]
-      ],
-      [
-        "Trend",
-        "趨勢",
-        "Largest gain with one request and long input",
-        "單人與長輸入時優勢最大",
-        [
-          [
-            "Inkling: total output +11% to +70%, first word +50% to +79%",
-            "Inkling：總輸出 +11%～+70%，首字 +50%～+79%"
-          ],
-          [
-            "Gemma 4 26B: total output +31% to +95%",
-            "Gemma 4 26B：總輸出 +31%～+95%"
-          ],
-          [
-            "Gemma, 5 requests at 16K: first word −16%",
-            "Gemma 併發 5、16K：首字 −16%"
-          ]
-        ]
-      ],
-      [
-        "Setting",
-        "設定",
-        "Same GGUF Q4_K_M file",
-        "同一 GGUF Q4_K_M 檔",
-        [
-          [
-            "One PRO 6000; 1 and 5 requests; 4K / 8K / 16K",
-            "單張 PRO 6000；併發數 1／5；輸入 4K／8K／16K"
-          ]
-        ]
-      ],
-      [
-        "Correctness",
-        "正確率",
-        "Correct: 90 / 91 (llama.cpp 80 / 90)",
-        "答對 90／91（llama.cpp 80／90）",
-        [
-          [
-            "Correct /100: Inkling 90 (llama.cpp 80); Gemma 4 26B 91 (llama.cpp 90)",
-            "答對（100 題）：Inkling 90（llama.cpp 80）；Gemma 4 26B 91（llama.cpp 90）"
-          ],
-          [
-            "On Inkling, llama.cpp scored 0 on 17 answers cut off at the length limit. On the 83 questions llama.cpp answered in full: llama.cpp 80, Maya 79, Magnitude 79, Basalt 78, comparable ability.",
-            "Inkling 在 llama.cpp 有 17 題因長度上限截斷記 0 分；只計 llama.cpp 有完整作答的 83 題時：llama.cpp 80、Maya 79、Magnitude 79、Basalt 78，能力相當。"
-          ],
-          [
-            "Expert layers run in NVFP4, a different precision from the baseline; Gemma 4 26B at 5 requests, 16K has a 16% slower first word.",
-            "專家層以 NVFP4 運算，精度與基準不同；Gemma 4 26B 在併發 5、16K 首字較慢 16%。"
-          ]
-        ]
-      ]
-    ],
-    "detail": [
-      [
-        "Method",
-        "測試方法",
-        "3 runs per case, median; no failures; the first run stopped on a connection key setting and was run again.",
-        "每組 3 次取中位數，0 失敗；首次執行因連線金鑰設定中斷後重新執行。"
-      ],
-      [
-        "Limitations",
-        "研究限制",
-        "Expert layers run in NVFP4, a different precision from the baseline; Gemma 4 26B at 5 requests, 16K has a 16% slower first word. 4 Inkling requests ended early.",
-        "專家層以 NVFP4 運算，精度與基準不同；Gemma 4 26B 在併發 5、16K 首字較慢 16%。Inkling 有 4 個請求提早結束。"
-      ],
-      [
-        "Correctness",
-        "正確率",
-        "Correct /100: Inkling 90 (llama.cpp 80); Gemma 4 26B 91 (llama.cpp 90)",
-        "答對（100 題）：Inkling 90（llama.cpp 80）；Gemma 4 26B 91（llama.cpp 90）"
-      ],
-      [
-        "About the scores",
-        "分數說明",
-        "100 questions (HumanEval+ 50, MBPP+ 30, bug fixing 12, long text 8), run in a container without network. On Inkling, llama.cpp scored 0 on 17 answers cut off at the length limit. On the 83 questions llama.cpp answered in full: llama.cpp 80, Maya 79, Magnitude 79, Basalt 78, comparable ability.",
-        "100 題（HumanEval+ 50／MBPP+ 30／修錯 12／長文 8），無網路容器實測。Inkling 在 llama.cpp 有 17 題因長度上限截斷記 0 分；只計 llama.cpp 有完整作答的 83 題時：llama.cpp 80、Maya 79、Magnitude 79、Basalt 78，能力相當。"
-      ],
-      [
-        "Future work",
-        "後續工作",
-        "Verify again with long sessions and many users. GPU · memory · SSD tiering is not tested yet.",
-        "於長時間、多使用者情境再行驗證。GPU·記憶體·SSD 分層尚未測試。"
-      ]
-    ],
-    "out": {
-      "kind": "rate",
-      "a": 84.7,
-      "b": 165.4,
-      "unit": [
-        "tok/s",
-        "tok/s"
-      ],
-      "extra": [
-        "Gemma 4 26B, one request at 16K.",
-        "為 Gemma 4 26B、單一請求、16K 之輸出。"
-      ]
-    },
-    "cases": {
-      "head": [
-        "Total output, tok/s",
-        "總輸出（tok/s）"
-      ],
-      "a": "llama.cpp",
-      "b": "Magnitude",
-      "rows": [
-        [
-          "Inkling 1 × 4K",
-          "Inkling・併發 1・4K",
-          84.9,
-          94.3
-        ],
-        [
-          "Inkling 1 × 8K",
-          "Inkling・併發 1・8K",
-          72.1,
-          86.4
-        ],
-        [
-          "Inkling 1 × 16K",
-          "Inkling・併發 1・16K",
-          52.2,
-          71.1
-        ],
-        [
-          "Inkling 5 × 4K",
-          "Inkling・併發 5・4K",
-          189.9,
-          209.9
-        ],
-        [
-          "Inkling 5 × 8K",
-          "Inkling・併發 5・8K",
-          139.3,
-          175.4
-        ],
-        [
-          "Inkling 5 × 16K",
-          "Inkling・併發 5・16K",
-          76.9,
-          130.4
-        ],
-        [
-          "Gemma 1 × 4K",
-          "Gemma・併發 1・4K",
-          137.6,
-          212.5
-        ],
-        [
-          "Gemma 1 × 8K",
-          "Gemma・併發 1・8K",
-          102.8,
-          195.1
-        ],
-        [
-          "Gemma 1 × 16K",
-          "Gemma・併發 1・16K",
-          84.7,
-          165.4
-        ],
-        [
-          "Gemma 5 × 4K",
-          "Gemma・併發 5・4K",
-          301.7,
-          423.6
-        ],
-        [
-          "Gemma 5 × 8K",
-          "Gemma・併發 5・8K",
-          229.8,
-          322.4
-        ],
-        [
-          "Gemma 5 × 16K",
-          "Gemma・併發 5・16K",
-          162.8,
-          213.6
-        ]
-      ]
-    },
-    "list_con": [
-      "Adopt with conditions",
-      "有條件導入"
-    ],
-    "why": {
-      "h": [
-        "Why it is faster",
-        "為什麼變快"
-      ],
-      "p": [
-        [
-          "Expert layers are converted to NVFP4 on loading (from our records; no public document found).",
-          "載入時將專家層轉為 NVFP4 計算（依本團隊紀錄，查無公開文件）。"
-        ],
-        [
-          "Why the first word is slower for Gemma at 5 × 16K is unknown.",
-          "Gemma 併發 5、16K 首字變慢之原因不明。"
-        ]
-      ],
-      "src": []
-    },
-    "serve": {
-      "bar": [
-        "Counts if: slowest user ≥20 tok/s, first word p95 ≤3 s, no failures, all sent at once (worst case). Brackets: speed only (≥20 tok/s per user).",
-        "門檻：每人最慢 ≥20 tok/s、首字 p95 ≤3 秒、0 失敗，同時送出（最壞情況）。括號＝只看每人 20 tok/s 的人數。"
-      ],
-      "rows": [
-        {
-          "m": [
-            "Gemma 4 26B",
-            "Gemma 4 26B"
-          ],
-          "v": [
-            [
-              "5",
-              "20"
-            ],
-            [
-              "<5",
-              "10"
-            ],
-            [
-              "<5",
-              "10"
-            ]
-          ]
-        },
-        {
-          "m": [
-            "Inkling 2 Mini",
-            "Inkling 2 Mini"
-          ],
-          "v": [
-            [
-              "<5",
-              "10"
-            ],
-            [
-              "<5",
-              "10"
-            ],
-            [
-              "<5",
-              "10"
-            ]
-          ]
-        }
-      ],
-      "note": [
-        "Inkling at 20 users: only about 1–3 tok/s each. Magnitude runs NVFP4, llama.cpp Q4_K_M: precision differs.",
-        "Inkling 20 人時每人僅約 1～3 tok/s。Magnitude 為 NVFP4、llama.cpp 為 Q4_K_M，精度不同。"
-      ],
-      "common": [
-        "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14; warmed-up retest 12/15.",
-        "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14；12/15 暖機補測。"
-      ]
-    }
+    [
+     "nvidia.com/rtx-pro-6000",
+     "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/"
+    ]
+   ]
   },
-  "glimmer": {
-    "title": [
-      "Muse Glimmer 30B: same quality as Gemma 4 26B, lower speed; do not adopt yet",
-      "Muse Glimmer 30B：品質相當、速度較低，暫不導入"
-    ],
-    "chips": [
-      {
-        "v": "89/100",
-        "en": "correct (Gemma 4 26B 90)",
-        "zh": "答對（Gemma 4 26B 90）",
-        "good": true
-      },
-      {
-        "v": "−23～−53%",
-        "en": "total output vs Gemma 4 26B",
-        "zh": "總輸出（相對 Gemma 4 26B）",
-        "good": false
-      }
-    ],
-    "a": [
+  "serve": {
+   "bar": [
+    "Counts if: slowest user ≥20 tok/s, first word p95 ≤3 s, no failures, all sent at once (worst case). Brackets: speed only (≥20 tok/s per user).",
+    "門檻：每人最慢 ≥20 tok/s、首字 p95 ≤3 秒、0 失敗，同時送出（最壞情況）。括號＝只看每人 20 tok/s 的人數。"
+   ],
+   "rows": [
+    {
+     "m": [
+      "Gemma 4 26B",
+      "Gemma 4 26B"
+     ],
+     "v": [
       [
-        "Gemma 4 26B",
-        ""
+       "10",
+       "≥30"
       ],
       [
-        [
-          "172.7 tok/s",
-          ""
-        ],
-        [
-          "first word 8.8 s",
-          "首字 8.8 秒"
-        ]
+       "5",
+       "≥30"
+      ],
+      [
+       "<5",
+       "≥30"
       ]
-    ],
-    "b": [
-      [
-        "Muse Glimmer 30B",
-        ""
-      ],
-      [
-        [
-          "129.0 tok/s",
-          ""
-        ],
-        [
-          "first word 13.48 s",
-          "首字 13.48 秒"
-        ]
-      ]
-    ],
-    "story": [
-      "llama.cpp, Muse Glimmer 30B against Gemma 4 26B (both Q4_K_M), 1 × NVIDIA RTX PRO 6000. 5 people, 16K input each, 1,024 output.",
-      "llama.cpp、Muse Glimmer 30B 對照 Gemma 4 26B（皆 Q4_K_M）、1 張 NVIDIA RTX PRO 6000。5 人、每人輸入 1.6 萬 token、輸出 1,024。"
-    ],
-    "note": [
-      "Same card (PRO 6000, GPU 2), same prompts, 1,024 output tokens, median of 3 runs, all Q4_K_M, 12/14. Positive means better.",
-      "同一張卡（PRO 6000 GPU 2）、同一批提示、輸出 1,024 tokens、3 次取中位數，皆為 Q4_K_M（12/14）；正值代表較佳。"
-    ],
-    "points": [
-      [
-        "Use when",
-        "採用",
-        "Do not adopt yet",
-        "暫不導入",
-        [
-          [
-            "Same quality, lower speed",
-            "品質相當、速度較低"
-          ],
-          [
-            "Revisit if image input is needed",
-            "若需要影像輸入再評估"
-          ]
-        ]
-      ],
-      [
-        "Images",
-        "影像理解",
-        "5 of 5 correct",
-        "5／5 正確",
-        [
-          [
-            "Five image questions",
-            "影像理解題 5 題"
-          ]
-        ]
-      ],
-      [
-        "Correctness",
-        "正確率",
-        "89 of 100 (Gemma 4 26B 90)",
-        "100 題答對 89（Gemma 4 26B 90）",
-        [
-          [
-            "Correct /100: Muse Glimmer 30B 89; Gemma 4 26B 90; Inkling 2 Mini 80 (all llama.cpp Q4_K_M). 4 questions still had no answer with a longer limit and scored 0.",
-            "答對（100 題）：Muse Glimmer 30B 89、Gemma 4 26B 90、Inkling 2 Mini 80（皆 llama.cpp Q4_K_M）。其中 4 題放寬長度上限後仍無答案，記 0 分。"
-          ]
-        ]
-      ],
-      [
-        "File",
-        "檔案",
-        "About 17 GB",
-        "約 17 GB",
-        [
-          [
-            "Same size as Gemma 4 26B",
-            "與 Gemma 4 26B 相同"
-          ]
-        ]
-      ]
-    ],
-    "detail": [
-      [
-        "Method",
-        "測試方法",
-        "Gemma 4 26B, Inkling 2 Mini and Muse Glimmer 30B, llama.cpp, one PRO 6000; 1 and 5 requests; 4K / 8K / 16K input.",
-        "Gemma 4 26B、Inkling 2 Mini、Muse Glimmer 30B，llama.cpp，單張 PRO 6000；併發數 1／5；輸入 4K／8K／16K。"
-      ],
-      [
-        "Comparison",
-        "比較基準",
-        "Same card (PRO 6000, GPU 2), same prompts, 1,024 output tokens, median of 3 runs, all Q4_K_M, 12/14. Positive means better.",
-        "同一張卡（PRO 6000 GPU 2）、同一批提示、輸出 1,024 tokens、3 次取中位數，皆為 Q4_K_M（12/14）；正值代表較佳。"
-      ],
-      [
-        "Limitations",
-        "研究限制",
-        "First word at 5 requests, 16K: 13.48 s against 8.8 s for Gemma 4 26B.",
-        "併發 5、16K 之首字時間 13.48 秒，Gemma 4 26B 為 8.8 秒。"
-      ],
-      [
-        "Correctness",
-        "正確率",
-        "Correct /100: Muse Glimmer 30B 89; Gemma 4 26B 90; Inkling 2 Mini 80 (all llama.cpp Q4_K_M). 4 questions still had no answer with a longer limit and scored 0.",
-        "答對（100 題）：Muse Glimmer 30B 89、Gemma 4 26B 90、Inkling 2 Mini 80（皆 llama.cpp Q4_K_M）。其中 4 題放寬長度上限後仍無答案，記 0 分。"
-      ],
-      [
-        "Conclusion",
-        "結論",
-        "Muse Glimmer 30B is dense (about 29.6B, all parameters active for each token); Gemma 4 26B is MoE (about 4B active). On the same card and settings, Glimmer answered 89 questions correctly against Gemma's 90, equal quality, while total output was 23% to 53% lower because more weights are read for each token. It passed all 5 image tasks. Do not adopt for now; revisit if image input is needed.",
-        "Muse Glimmer 30B 為 dense 架構（約 29.6B，每個 token 啟用全部參數），Gemma 4 26B 為 MoE（每個 token 約啟用 4B）。在同卡、同條件下，Glimmer 答對 89 題，與 Gemma 的 90 題相當；總輸出低 23%～53%，原因是每個 token 需讀取的權重較多。影像理解 5 題全對，為其額外能力。品質相當、速度較低，暫不導入；若需要影像輸入再評估。"
-      ],
-      [
-        "Future work",
-        "後續工作",
-        "No further test planned.",
-        "無後續測試安排。"
-      ]
-    ],
-    "cases": {
-      "head": [
-        "Total output, tok/s",
-        "總輸出（tok/s）"
-      ],
-      "a": "Gemma 4 26B",
-      "b": "Muse Glimmer 30B",
-      "rows": [
-        [
-          "1 × 4K",
-          "併發 1・4K",
-          140.2,
-          66.3
-        ],
-        [
-          "1 × 8K",
-          "併發 1・8K",
-          101.1,
-          61.9
-        ],
-        [
-          "1 × 16K",
-          "併發 1・16K",
-          85.9,
-          55.1
-        ],
-        [
-          "5 × 4K",
-          "併發 5・4K",
-          290.9,
-          224.3
-        ],
-        [
-          "5 × 8K",
-          "併發 5・8K",
-          242.8,
-          181.7
-        ],
-        [
-          "5 × 16K",
-          "併發 5・16K",
-          172.7,
-          129.0
-        ]
-      ]
+     ]
     },
-    "list_con": [
-      "Do not adopt yet",
-      "暫不導入"
-    ],
-    "list_gain": [
-      "89 of 100 correct (Gemma 4 26B 90)",
-      "答對 89／100（Gemma 4 26B 90）"
-    ],
-    "why": {
-      "h": [
-        "Why it is slower",
-        "為什麼變慢"
+    {
+     "m": [
+      "Inkling 2 Mini",
+      "Inkling 2 Mini"
+     ],
+     "v": [
+      [
+       "10",
+       "≥30"
       ],
-      "p": [
-        [
-          "Glimmer is dense: about 29.6B parameters, all used for every token.",
-          "Glimmer 為 dense：約 29.6B 參數，每個 token 全部啟用。"
-        ],
-        [
-          "Gemma 4 26B is MoE and uses about 4B per token, so Glimmer reads several times more weights.",
-          "Gemma 4 26B 為 MoE、每個 token 約啟用 4B，故 Glimmer 須讀取多出數倍的權重。"
-        ],
-        [
-          "Source: public documents; the model file on the machine is still to be checked.",
-          "依公開資料；主機上之模型設定檔待核對。"
-        ]
+      [
+       "5",
+       "≥30"
       ],
-      "src": [
-        [
-          "docs.nvidia.com/Muse-Glimmer-30B",
-          "https://docs.nvidia.com/nemo/automodel/model-coverage/large-language-models/meta-models/Muse-Glimmer-30B"
-        ],
-        [
-          "sebastianraschka.com/muse-glimmer-30b.md",
-          "https://sebastianraschka.com/llm-architecture-gallery/models/muse-glimmer-30b.md"
-        ]
+      [
+       "<5",
+       "≥30"
       ]
+     ]
     }
+   ],
+   "note": [
+    "llama.cpp, same bar, Gemma 4: <5 / <5 / <5 (speed only 10 / 10 / 5). Basalt runs NVFP4 + KV fp8, llama.cpp Q4_K_M: precision differs.",
+    "llama.cpp 同條件（Gemma 4）：<5／<5／<5（只看速度 10／10／5）。Basalt 為 NVFP4＋KV fp8、llama.cpp 為 Q4_K_M，精度不同。"
+   ],
+   "common": [
+    "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14; warmed-up retest 12/15.",
+    "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14；12/15 暖機補測。"
+   ],
+   "guess": [
+    "Likely cause (not verified): with many long inputs at once, reading the input queues up; generation is fast but that stage is not shared.",
+    "推測（未驗證）：多人同時送長輸入時，讀入輸入互相排隊；生成速度高，但讀入階段沒有分攤。"
+   ]
   }
+ },
+ "colibri": {
+  "story": [
+   "colibri 2.2.0 against llama.cpp, Qwen3.6 35B (Q4_K_M, same file), 1 × NVIDIA RTX PRO 6000. Long input, up to 4 people, model fully on the GPU.",
+   "colibri 2.2.0 對照 llama.cpp、Qwen3.6 35B（Q4_K_M，同一檔案）、1 張 NVIDIA RTX PRO 6000。長輸入、至多 4 人、模型完全載入 GPU。"
+  ],
+  "a": [
+   [
+    "llama.cpp",
+    ""
+   ],
+   [
+    [
+     "100",
+     "100"
+    ],
+    [
+     "per 100 words today",
+     "基準每秒 100 字"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "Colibri",
+    ""
+   ],
+   [
+    [
+     "126–138",
+     ""
+    ]
+   ]
+  ],
+  "chips": [
+   {
+    "v": "+26–38%",
+    "en": "output speed",
+    "zh": "輸出速度",
+    "good": true
+   }
+  ],
+  "note": [
+   "Converted from measured ratios; 22.1 GB model on a 102.6 GB card.",
+   "依實測比例換算；22.1 GB 模型於 102.6 GB GPU 上執行。"
+  ],
+  "title": [
+   "Less video memory, still ahead of llama.cpp",
+   "節省顯存且速度高於 llama.cpp"
+  ],
+  "points": [
+   [
+    "Use when",
+    "採用",
+    "Models larger than the card: unproven",
+    "超出顯存容量之模型尚未驗證",
+    [
+     [
+      "Tested with a 22.1 GB model on a 102.6 GB card",
+      "測試模型 22.1 GB，GPU 102.6 GB"
+     ]
+    ]
+   ],
+   [
+    "Benefit",
+    "效益",
+    "Ahead of llama.cpp in every case",
+    "各情境速度均高於 llama.cpp",
+    [
+     [
+      "+26–38% with the model on the card; +136–462% when memory is capped",
+      "模型完全載入 GPU 時高 26～38%；限制顯存時高 136～462%"
+     ]
+    ]
+   ],
+   [
+    "Setting",
+    "設定",
+    "Use a supported model",
+    "須改用支援之模型",
+    [
+     [
+      "Gemma is not supported; tested with Qwen3.6-35B-A3B",
+      "Gemma 系列未支援，改用 Qwen3.6-35B-A3B"
+     ]
+    ]
+   ],
+   [
+    "Limits",
+    "限制",
+    "Less memory means slower output; quality not tested",
+    "速度隨顯存減少而下降；品質未驗證",
+    [
+     [
+      "Long input was built from random words",
+      "長輸入由隨機詞彙組成，結果可能偏向 Colibri"
+     ]
+    ]
+   ]
+  ],
+  "detail": [
+   [
+    "Method",
+    "測試方法",
+    "Qwen3.6-35B-A3B on one card, video memory limited step by step, same questions.",
+    "Qwen3.6-35B-A3B、單一 GPU，逐步限制顯存，使用相同題目。"
+   ],
+   [
+    "Limitations",
+    "研究限制",
+    "Not comparable with the Gemma baseline.",
+    "不可與 Gemma 基準直接比較。"
+   ],
+   [
+    "Future work",
+    "後續工作",
+    "Test a model larger than the card and check answers.",
+    "測試超出顯存容量之模型並驗證回答品質。"
+   ]
+  ],
+  "out": {
+   "kind": "rate",
+   "a": 100,
+   "b": 126,
+   "unit": [
+    "words/s (baseline 100)",
+    "字/秒（基準 100）"
+   ],
+   "extra": [
+    "Lower end of the 126–138 range.",
+    "取 126～138 之下限。"
+   ]
+  },
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "Busy experts stay on the GPU and the rest in memory or SSD, so it is much faster when video memory is limited.",
+     "常用專家放 GPU、其餘放記憶體或 SSD，故顯存受限時速度大幅領先。"
+    ],
+    [
+     "It is still 26% to 38% faster with the whole model on the GPU; the reason is an inference.",
+     "模型完全載入 GPU 時仍快 26%～38%，原因為推測。"
+    ]
+   ],
+   "src": [
+    [
+     "github.com/colibri",
+     "https://github.com/JustVugg/colibri"
+    ]
+   ]
+  },
+  "list_con": [
+   "To be verified",
+   "待驗證"
+  ]
+ },
+ "rocm": {
+  "story": [
+   "llama.cpp b12887, ROCm against Vulkan, Gemma 4 26B (Q4_K_M, same file), AMD Radeon 8060S mini PC. One person, 4K input, 1,024 output.",
+   "llama.cpp b12887、ROCm 對照 Vulkan、Gemma 4 26B（Q4_K_M，同一檔案）、AMD Radeon 8060S 迷你電腦。單人、輸入 4 千 token、輸出 1,024。"
+  ],
+  "a": [
+   [
+    "Vulkan (in use)",
+    "Vulkan（現行）"
+   ],
+   [
+    [
+     "40.4 tok/s",
+     ""
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "ROCm",
+    ""
+   ],
+   [
+    [
+     "34.5 tok/s",
+     ""
+    ]
+   ]
+  ],
+  "chips": [
+   {
+    "v": "−15%",
+    "en": "output speed if we switch",
+    "zh": "改用後之速度",
+    "good": false
+   }
+  ],
+  "note": [
+   "Same machine and files, 3 runs. Benefit: stay on Vulkan.",
+   "相同機器與模型檔，重複 3 次。建議維持 Vulkan，以避免速度下降。"
+  ],
+  "title": [
+   "Stay on Vulkan",
+   "維持 Vulkan"
+  ],
+  "points": [
+   [
+    "Use when",
+    "採用",
+    "Do not switch to ROCm",
+    "暫不採用 ROCm",
+    [
+     [
+      "Keep Vulkan on the AMD AISO1 (Ryzen AI Max+ 395)",
+      "AMD AISO1（Ryzen AI Max+ 395）維持採用 Vulkan"
+     ]
+    ]
+   ],
+   [
+    "Benefit",
+    "效益",
+    "Not switching avoids a slowdown",
+    "維持現行引擎，避免速度下降",
+    [
+     [
+      "ROCm was 4–70% slower in all 12 cases, 3 runs each",
+      "12 個情境 ROCm 每秒輸出低 4～70%，各 3 次"
+     ]
+    ]
+   ],
+   [
+    "Setting",
+    "設定",
+    "Same engine, file and settings",
+    "同引擎、同模型檔、同設定",
+    [
+     [
+      "2 models, 1 and 2 users, 3 input lengths",
+      "2 個模型、併發數 1 與 2、3 種輸入長度"
+     ]
+    ]
+   ],
+   [
+    "Limits",
+    "限制",
+    "Full ROCm build not tested",
+    "完整版 ROCm 未驗證",
+    [
+     [
+      "Next: decide whether to test it",
+      "後續工作：評估是否測試"
+     ]
+    ]
+   ]
+  ],
+  "detail": [
+   [
+    "Method",
+    "測試方法",
+    "The same engine, files and settings, ROCm against Vulkan, 12 cases, 3 runs each, 12/06.",
+    "引擎、模型檔與設定一致，比較 ROCm 與 Vulkan；12 個情境各 3 次（12/06）。"
+   ],
+   [
+    "Limitations",
+    "研究限制",
+    "Only the AMD AISO1 (Ryzen AI Max+ 395) and this ROCm build were tested.",
+    "僅涵蓋 AMD AISO1（Ryzen AI Max+ 395）與本 ROCm 版本。"
+   ],
+   [
+    "Future work",
+    "後續工作",
+    "Decide whether to test the full ROCm build.",
+    "評估是否測試完整版 ROCm。"
+   ]
+  ],
+  "out": {
+   "kind": "rate",
+   "a": 40.4,
+   "b": 34.5,
+   "unit": [
+    "tok/s",
+    "tok/s"
+   ]
+  },
+  "why": {
+   "h": [
+    "Why it is slower",
+    "為什麼變慢"
+   ],
+   "p": [
+    [
+     "4% to 70% slower than Vulkan.",
+     "較 Vulkan 慢 4%～70%。"
+    ],
+    [
+     "Possibly from mixed library versions (inference).",
+     "可能與函式庫版本混用有關（推測）。"
+    ]
+   ],
+   "src": []
+  }
+ },
+ "litellm": {
+  "story": [
+   "LiteLLM with llama.cpp, Gemma 4 26B (Q4), NVIDIA RTX PRO 6000. Speed: two cards against one. Outage: two servers on one card, one switched off (8 at once).",
+   "LiteLLM 搭配 llama.cpp、Gemma 4 26B（Q4）、NVIDIA RTX PRO 6000。速度：兩張卡對一張卡；停機：同卡兩服務關一個（8 併發）。"
+  ],
+  "a": [
+   [
+    "One server",
+    "單一服務"
+   ],
+   [
+    [
+     "service stops",
+     "服務中斷"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "LiteLLM, two servers",
+    "LiteLLM 雙服務"
+   ],
+   [
+    [
+     "845 requests, 4 failed",
+     "845 個請求中失敗 4 個"
+    ]
+   ]
+  ],
+  "chips": [
+   {
+    "v": "±0",
+    "en": "people served at 4K (2 → 2)",
+    "zh": "4K 服務人數（2→2）",
+    "good": false
+   },
+   {
+    "v": "−37～−48%",
+    "en": "first-word wait, 4K and 16K",
+    "zh": "首字等待（4K、16K）",
+    "good": true
+   },
+   {
+    "v": "+31～+67%",
+    "en": "total output, 4+ people",
+    "zh": "總輸出（4 人以上）",
+    "good": true
+   },
+   {
+    "v": "99.5%",
+    "en": "answered; 4 of 845 cut off at the stop",
+    "zh": "完成；845 個中 4 個停機時中斷",
+    "good": true
+   }
+  ],
+  "note": [
+   "Speed: two cards, 12/15. Outage: two servers on one card, 12/14. The single-server outage is by design, not a measured run.",
+   "速度：兩張卡，12/15。停機：同一張卡上兩個服務，12/14。「單一服務中斷」為推論值而非實測。"
+  ],
+  "title": [
+   "Two cards cut the first-word wait, but serve no more people at 4K (±0)",
+   "兩卡讓首字更快，但 4K 服務人數不增（±0 人）"
+  ],
+  "points": [
+   [
+    "Use when",
+    "採用",
+    "Several cards or machines shared by several apps",
+    "多張卡或多台機器供多應用共用",
+    [
+     [
+      "Apps keep one endpoint",
+      "應用端僅需單一 endpoint"
+     ]
+    ]
+   ],
+   [
+    "Benefit",
+    "效益",
+    "Shorter queues, no outage",
+    "排隊時間縮短且服務不中斷",
+    [
+     [
+      "Longest wait with 32 users: 13.5 → 7.5 s",
+      "32 併發時最長等待 13.5→7.5 秒"
+     ]
+    ]
+   ],
+   [
+    "Setting",
+    "設定",
+    "Point every app at the gateway",
+    "所有應用接入閘道",
+    [
+     [
+      "Requests are spread and fail over by themselves",
+      "自動分配請求並備援"
+     ]
+    ]
+   ],
+   [
+    "Limits",
+    "限制",
+    "One more service to run",
+    "須增加一項服務之維運",
+    [
+     [
+      "Apps that split requests themselves get similar speed",
+      "由應用端自行分流亦可達相近速度"
+     ]
+    ]
+   ]
+  ],
+  "detail": [
+   [
+    "Two cards (12/15)",
+    "兩卡實測（12/15）",
+    "Two cards, llama.cpp Q4, three rounds: with 4 people at 4K the first word took 3.96, 2.11 and 3.81 s, so only one round was within 3 s (an earlier single round had passed). Total output +31% to +67% with 4 or more people, for twice the hardware. A separate earlier run of LiteLLM with 4 workers against no gateway: 1 user, median first word 2.14 → 2.14 s (1 of 18 failed); 8 users 4.6 → 6.3 s.",
+    "兩卡 llama.cpp Q4、三輪：4K 4 人首字為 3.96、2.11、3.81 秒，僅一輪在 3 秒內（先前單輪結果為通過）。4 人以上總輸出 +31%～+67%，硬體成本加倍。另一次較早測試，LiteLLM 4 workers 對不經分流：1 人首字中位 2.14→2.14 秒（1/18 失敗）；8 人 4.6→6.3 秒。"
+   ],
+   [
+    "Method",
+    "測試方法",
+    "Real requests through the gateway. Speed: two cards against one. Outage: two llama.cpp servers on one card, one switched off partway.",
+    "實際請求經閘道分派。速度：兩張卡對照一張卡。停機：同一張卡上兩個 llama.cpp 服務，測試期間停用其中一個。"
+   ],
+   [
+    "Limitations",
+    "研究限制",
+    "The two servers in the outage test shared one card; losing a whole card or machine is not verified.",
+    "停機測試的兩個服務位於同一張卡；整張卡或整台機器故障尚未驗證。"
+   ],
+   [
+    "Future work",
+    "後續工作",
+    "Verify takeover with two separate machines.",
+    "以兩台獨立機器驗證故障接手。"
+   ]
+  ],
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "The gateway sends each request to the least busy of two cards.",
+     "閘道以 least-busy 將請求分散至兩張卡。"
+    ],
+    [
+     "With 8 people it is only 1% ahead of clients taking turns: the value is one entry point, not speed.",
+     "8 人時僅較客戶端輪流分派高 1%；價值在統一入口，不在加速。"
+    ],
+    [
+     "With many users and long input, llama.cpp queues the reading of inputs (inferred, not verified).",
+     "多人長輸入時，llama.cpp 之讀入輸入互相排隊（推測，未驗證）。"
+    ]
+   ],
+   "src": [
+    [
+     "docs.litellm.ai/routing",
+     "https://docs.litellm.ai/docs/routing"
+    ]
+   ]
+  },
+  "serve": {
+   "head": [
+    "Users served: one card vs two",
+    "一張卡與兩張卡能服務幾人"
+   ],
+   "rows": [
+    {
+     "m": [
+      "One card · llama.cpp Q4",
+      "單卡 · llama.cpp Q4"
+     ],
+     "v": [
+      [
+       "2",
+       "8"
+      ],
+      [
+       "未測",
+       ""
+      ],
+      [
+       "<2",
+       "4"
+      ]
+     ]
+    },
+    {
+     "m": [
+      "Two cards + LiteLLM · llama.cpp Q4",
+      "兩卡＋LiteLLM · llama.cpp Q4"
+     ],
+     "v": [
+      [
+       "2",
+       "≥16"
+      ],
+      [
+       "未測",
+       ""
+      ],
+      [
+       "<2",
+       "8"
+      ]
+     ]
+    },
+    {
+     "m": [
+      "Two cards + LiteLLM · vLLM BF16",
+      "兩卡＋LiteLLM · vLLM BF16"
+     ],
+     "v": [
+      [
+       "32",
+       "≥48"
+      ],
+      [
+       "16",
+       "≥48"
+      ],
+      [
+       "未測",
+       ""
+      ]
+     ]
+    }
+   ],
+   "bar": [
+    "Passes when the first word arrives within 3 s (p95), the slowest user gets ≥20 tok/s and nothing fails. In brackets: speed only.",
+    "門檻：首字 3 秒內（p95）、最慢使用者每秒 ≥20 tok、0 失敗。括號內僅看速度。"
+   ],
+   "note": [
+    "Gemma 4 26B, 12/15, three rounds per cell; a cell passes only if all three do. Engine and precision differ between the llama.cpp and vLLM rows, so they are not an improvement figure.",
+    "Gemma 4 26B，12/15，每格三輪、三輪都過才算。llama.cpp 與 vLLM 兩列之引擎與精度不同，不可視為優化幅度。"
+   ],
+   "common": [
+    "4K with 8 people, round 3: one request failed after LiteLLM stopped a reply that kept repeating the same output (error 500). This is a gateway safeguard, not a card failure.",
+    "4K、8 人第 3 輪有 1 筆失敗：LiteLLM 偵測到回覆重複輸出同一段而中斷（錯誤碼 500），屬閘道保護機制，並非顯示卡故障。"
+   ],
+   "link": false
+  }
+ },
+ "rayserve": {
+  "story": [
+   "Ray Serve with vLLM, Gemma 4 26B (BF16), 2 × NVIDIA RTX PRO 6000. A 10-minute load, 6 busy and 4 quiet; automatic scaling against 2 copies always on.",
+   "Ray Serve 搭配 vLLM、Gemma 4 26B（BF16）、2 張 NVIDIA RTX PRO 6000。10 分鐘負載（忙 6 分、閒 4 分）；比較自動擴縮與固定 2 個副本。"
+  ],
+  "a": [
+   [
+    "2 copies always on",
+    "固定 2 個副本"
+   ],
+   [
+    [
+     "1,248 GPU-seconds",
+     "占用 1,248 GPU 秒"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "Ray Serve adds and removes",
+    "Ray Serve 自動擴縮"
+   ],
+   [
+    [
+     "1,047 GPU-seconds",
+     "占用 1,047 GPU 秒"
+    ]
+   ]
+  ],
+  "chips": [
+   {
+    "v": "−16%",
+    "en": "GPU time",
+    "zh": "GPU 占用時間",
+    "good": true
+   },
+   {
+    "v": "0",
+    "en": "of 8,385 requests failed while scaling",
+    "zh": "擴縮期間 8,385 個請求之失敗數",
+    "good": true
+   },
+   {
+    "v": "106 s",
+    "en": "wait for the 2nd copy",
+    "zh": "第 2 副本啟動時間",
+    "good": false
+   }
+  ],
+  "note": [
+   "One short sample; the quieter the day, the larger the saving. Gemma 4 26B on PRO 6000.",
+   "單一短樣本；節省量隨閒置時間增加（PRO 6000、Gemma 4 26B）。"
+  ],
+  "title": [
+   "Two cards serve 32 people at 4K; at 8K, 8 with Ray Serve",
+   "兩卡：4K 服務 32 人；8K 以 Ray Serve 服務 8 人"
+  ],
+  "points": [
+   [
+    "Use when",
+    "採用",
+    "When demand rises and falls",
+    "使用量波動之情境",
+    [
+     [
+      "Saves more the longer it is idle",
+      "節省量隨閒置時間增加"
+     ]
+    ]
+   ],
+   [
+    "Benefit",
+    "效益",
+    "Less GPU time held",
+    "降低 GPU 占用時間",
+    [
+     [
+      "1,248 → 1,047 GPU seconds; 0 of 8,385 requests failed",
+      "1,248→1,047 GPU 秒；8,385 筆請求 0 失敗"
+     ]
+    ]
+   ],
+   [
+    "Setting",
+    "設定",
+    "Let the number of replicas adjust itself",
+    "自動調整副本數",
+    [
+     [
+      "Adding the 2nd copy took 106 s",
+      "第 2 副本啟動需 106 秒"
+     ]
+    ]
+   ],
+   [
+    "Limits",
+    "限制",
+    "One short sample",
+    "單一短樣本",
+    [
+     [
+      "First word +34 ms from the extra layer",
+      "額外服務層使首字等待增加 34 ms"
+     ],
+     [
+      "PRO 6000, Gemma 4 26B",
+      "PRO 6000、Gemma 4 26B"
+     ]
+    ]
+   ]
+  ],
+  "detail": [
+   [
+    "Two cards (12/15)",
+    "兩卡實測（12/15）",
+    "4K: Ray Serve and LiteLLM both pass 32 people and miss 3 s at 48 (first word 3.5–4.7 s). 8K: LiteLLM passes 16 (2.76–2.84 s); neither passes 32. Autoscaling ran 16 users for 30 min: 1,622 requests, 0 failed, first word p95 0.54 s. LiteLLM in front of Ray adds only 0.1 s.",
+    "4K：Ray Serve 與 LiteLLM 均為 32 人通過、48 人超過 3 秒（首字 3.5～4.7 秒）。8K：LiteLLM 16 人通過（2.76～2.84 秒），兩者 32 人均未通過。自動擴充 16 人連續 30 分鐘 1,622 筆 0 失敗，首字 p95 0.54 秒。LiteLLM 前再疊 Ray 僅多 0.1 秒。"
+   ],
+   [
+    "Method",
+    "測試方法",
+    "Gemma 4 26B on the PRO 6000, one short load cycle with copies added and removed.",
+    "Gemma 4 26B、PRO 6000；單一短負載週期，觀察自動擴縮。"
+   ],
+   [
+    "Limitations",
+    "研究限制",
+    "One short sample; real daily savings depend on idle time.",
+    "僅單一短樣本；實際每日節省量取決於閒置時間。"
+   ],
+   [
+    "Future work",
+    "後續工作",
+    "Find the limit under longer, real load.",
+    "以較長時間之實際負載驗證上限。"
+   ]
+  ],
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "Two copies share the load, about the same throughput as splitting by hand.",
+     "兩個副本分攤負載，處理量與人工分配相當。"
+    ],
+    [
+     "It also adds and removes copies by itself.",
+     "並可自動增減副本。"
+    ]
+   ],
+   "src": [
+    [
+     "docs.ray.io/autoscaling-guide.html",
+     "https://docs.ray.io/en/latest/serve/autoscaling-guide.html"
+    ]
+   ]
+  },
+  "serve": {
+   "head": [
+    "Users two cards serve",
+    "兩張卡能服務幾人"
+   ],
+   "rows": [
+    {
+     "m": [
+      "Two cards + Ray Serve",
+      "兩卡＋Ray Serve"
+     ],
+     "v": [
+      [
+       "32",
+       "≥48"
+      ],
+      [
+       "8",
+       "≥48"
+      ],
+      [
+       "未測",
+       ""
+      ]
+     ]
+    },
+    {
+     "m": [
+      "Two cards + LiteLLM",
+      "兩卡＋LiteLLM"
+     ],
+     "v": [
+      [
+       "32",
+       "≥48"
+      ],
+      [
+       "16",
+       "≥48"
+      ],
+      [
+       "未測",
+       ""
+      ]
+     ]
+    }
+   ],
+   "bar": [
+    "Passes when the first word arrives within 3 s (p95), the slowest user gets ≥20 tok/s and nothing fails. In brackets: speed only.",
+    "門檻：首字 3 秒內（p95）、最慢使用者每秒 ≥20 tok、0 失敗。括號內僅看速度。"
+   ],
+   "note": [
+    "Gemma 4 26B, vLLM BF16, 12/15, three rounds per cell; a cell passes only if all three do. At 8K with 16 people Ray Serve took 2.69, 2.70 and 3.37 s, so it counts as 8.",
+    "Gemma 4 26B、vLLM BF16，12/15，每格三輪、三輪都過才算。8K 16 人時 Ray Serve 首字為 2.69、2.70、3.37 秒，故以 8 人計。"
+   ],
+   "link": false
+  }
+ },
+ "kyojin": {
+  "title": [
+   "Kyojin (EXL3): 28–38% faster in 5 of 6 cases, but the answers are garbled; do not adopt yet",
+   "Kyojin（EXL3）：6 組中 5 組速度提升 28%～38%，惟答案錯亂，暫不導入"
+  ],
+  "story": [
+   "Kyojin (EXL3 4.1 bit) against llama.cpp (Q4_K_M), Gemma 4 26B, 1 × NVIDIA RTX PRO 6000. 1 and 5 people, 4K to 16K input; the picture shows 5 people at 16K.",
+   "Kyojin（EXL3 4.1 bit）對照 llama.cpp（Q4_K_M）、Gemma 4 26B、1 張 NVIDIA RTX PRO 6000。1 與 5 人、輸入 4K～16K；對照圖為 5 人、16K。"
+  ],
+  "note": [
+   "Gemma 4 26B, EXL3 4.1 bit against GGUF Q4_K_M (different files and quantisation). One PRO 6000 (GPU 2), same prompts, 1,024 output tokens, median of 3 runs, 12/14. Kyojin is called from Python, not over HTTP. Positive means better.",
+   "Gemma 4 26B，EXL3 4.1 bit 對照 GGUF Q4_K_M（檔案格式與量化方式不同）。單張 PRO 6000（GPU 2）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。Kyojin 由 Python 直接呼叫，未經 HTTP。正值代表較佳。"
+  ],
+  "points": [
+   [
+    "Use when",
+    "採用",
+    "Do not adopt yet",
+    "暫不導入",
+    [
+     [
+      "Faster, but the output is unusable",
+      "速度較快，但輸出不可用"
+     ],
+     [
+      "Wait for an ExLlamaV3 fix for Blackwell, or retest with the original author's EXL3 file (on the R&D backlog, not scheduled).",
+      "待上游 ExLlamaV3 修正 Blackwell 問題，或改用原作者之 EXL3 檔再驗證（研發部待辦，未排程）。"
+     ]
+    ]
+   ],
+   [
+    "First word",
+    "首字時間",
+    "Not counted",
+    "不予採計",
+    [
+     [
+      "Measured faster in most cases, but the answers are unusable",
+      "多數組合實測較快，惟回答不可用"
+     ]
+    ]
+   ],
+   [
+    "Video memory",
+    "顯存",
+    "Same 17.0 GB file",
+    "模型檔同為 17.0 GB",
+    [
+     [
+      "Peak 20.2 GiB with a 5 × 18K cache",
+      "含 5 × 18K 快取，峰值 20.2 GiB"
+     ]
+    ]
+   ],
+   [
+    "Cost",
+    "代價",
+    "Answers garbled",
+    "答案錯亂",
+    [
+     [
+      "14 of 100 answers show repeat loops, broken code or foreign words; average similarity to llama.cpp answers is only 0.36.",
+      "100 題中 14 題出現重複迴圈、程式碼夾雜亂碼與外文字；與 llama.cpp 答案之平均相似度僅 0.36。"
+     ],
+     [
+      "Rerun of 10 questions one at a time is still garbled, so the cause is the engine or the EXL3 file.",
+      "改為一次處理 1 題、重跑 10 題仍錯亂，問題在引擎或 EXL3 檔本身。"
+     ],
+     [
+      "Needs building from source and a PyTorch container",
+      "需自行編譯，並使用 PyTorch 容器"
+     ]
+    ]
+   ]
+  ],
+  "detail": [
+   [
+    "Questions",
+    "研究問題",
+    "(1) Faster than llama.cpp at about 4 bit? (2) How much video memory? (3) EXL3 can go below 3 bit: does quality hold? Question 3 is not tested yet.",
+    "（1）同級 4 bit 下是否快於 llama.cpp？（2）顯存占用多少？（3）EXL3 降至 3 bit 以下，品質能否維持？第 3 項尚未測試。"
+   ],
+   [
+    "Method",
+    "測試方法",
+    "Gemma 4 26B on one PRO 6000; 1 and 5 requests; 4K / 8K / 16K input. Both model files are about 17.0 GB.",
+    "Gemma 4 26B，單張 PRO 6000；併發數 1／5；輸入 4K／8K／16K。兩者模型檔皆約 17.0 GB。"
+   ],
+   [
+    "Comparison",
+    "比較基準",
+    "Gemma 4 26B, EXL3 4.1 bit against GGUF Q4_K_M (different files and quantisation). One PRO 6000 (GPU 2), same prompts, 1,024 output tokens, median of 3 runs, 12/14. Kyojin is called from Python, not over HTTP. Positive means better.",
+    "Gemma 4 26B，EXL3 4.1 bit 對照 GGUF Q4_K_M（檔案格式與量化方式不同）。單張 PRO 6000（GPU 2）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。Kyojin 由 Python 直接呼叫，未經 HTTP。正值代表較佳。"
+   ],
+   [
+    "Limitations",
+    "研究限制",
+    "14 of 100 answers show repeat loops, broken code or foreign words; average similarity to llama.cpp answers is only 0.36. Rerun of 10 questions one at a time is still garbled, so the cause is the engine or the EXL3 file.",
+    "100 題中 14 題出現重複迴圈、程式碼夾雜亂碼與外文字；與 llama.cpp 答案之平均相似度僅 0.36。改為一次處理 1 題、重跑 10 題仍錯亂，問題在引擎或 EXL3 檔本身。"
+   ],
+   [
+    "Future work",
+    "後續工作",
+    "Wait for an ExLlamaV3 fix for Blackwell, or retest with the original author's EXL3 file (on the R&D backlog, not scheduled).",
+    "待上游 ExLlamaV3 修正 Blackwell 問題，或改用原作者之 EXL3 檔再驗證（研發部待辦，未排程）。"
+   ]
+  ],
+  "list_gain": [
+   "Speed not counted",
+   "速度不予採計"
+  ],
+  "chips": [
+   {
+    "v": "+28～+38%",
+    "en": "total output (5 of 6 cases)",
+    "zh": "總輸出（6 組中 5 組）",
+    "good": true
+   },
+   {
+    "v": "14/100",
+    "en": "answers garbled: speed not counted",
+    "zh": "答案錯亂，速度不予採計",
+    "good": false
+   }
+  ],
+  "list_con": [
+   "Do not adopt yet",
+   "暫不導入"
+  ],
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "Speculative decoding is on by default and officially gives the same output as normal decoding.",
+     "官方說明：預設開啟推測解碼，輸出與一般解碼相同。"
+    ],
+    [
+     "We measured garbled answers: 14 with repeat loops, 46 of 100 correct (llama.cpp 90). The cause is an inference.",
+     "本團隊實測答案錯亂：14 題出現重複迴圈、答對 46 題（llama.cpp 90），原因為推測。"
+    ]
+   ],
+   "src": [
+    [
+     "github.com/kyojin",
+     "https://github.com/Yamz-Labs/kyojin"
+    ],
+    [
+     "github.com/exllamav3",
+     "https://github.com/turboderp-org/exllamav3"
+    ]
+   ]
+  },
+  "a": [
+   [
+    "llama.cpp",
+    ""
+   ],
+   [
+    [
+     "172.7 tok/s",
+     ""
+    ],
+    [
+     "first word 8.8 s",
+     "首字 8.8 秒"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "Kyojin (answers garbled)",
+    "Kyojin（答案錯亂）"
+   ],
+   [
+    [
+     "235.3 tok/s",
+     ""
+    ],
+    [
+     "first word 6.4 s",
+     "首字 6.4 秒"
+    ]
+   ]
+  ]
+ },
+ "magnitude": {
+  "title": [
+   "Magnitude: one card serves 5 users at 4K with Gemma 4 (llama.cpp fewer than 5); adopt with conditions",
+   "Magnitude：Gemma 4 一張卡 4K 服務 5 人（llama.cpp 不到 5 人）；有條件導入"
+  ],
+  "chips": [
+   {
+    "v": "+95%",
+    "en": "total output (Gemma 4 26B)",
+    "zh": "總輸出（Gemma 4 26B）",
+    "good": true
+   },
+   {
+    "v": "+79%",
+    "en": "shorter first-word wait (Inkling)",
+    "zh": "首字等待縮短（Inkling）",
+    "good": true
+   }
+  ],
+  "a": [
+   [
+    "llama.cpp",
+    ""
+   ],
+   [
+    [
+     "84.7 tok/s",
+     ""
+    ],
+    [
+     "first word 3.94 s",
+     "首字 3.94 秒"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "Magnitude",
+    ""
+   ],
+   [
+    [
+     "165.4 tok/s",
+     ""
+    ],
+    [
+     "first word 1.28 s",
+     "首字 1.28 秒"
+    ]
+   ]
+  ],
+  "story": [
+   "Magnitude (expert layers in NVFP4) against llama.cpp, Gemma 4 26B (Q4_K_M, same file), 1 × NVIDIA RTX PRO 6000. One person, 16K input; 1,024 output.",
+   "Magnitude（專家層以 NVFP4 運算）對照 llama.cpp、Gemma 4 26B（Q4_K_M，同一檔案）、1 張 NVIDIA RTX PRO 6000。單人、輸入 1.6 萬 token、輸出 1,024。"
+  ],
+  "note": [
+   "Same GGUF Q4_K_M file; Magnitude computes the expert layers in NVFP4. One PRO 6000, 12/14.",
+   "同一 GGUF Q4_K_M 檔；Magnitude 之專家層以 NVFP4 運算。單張 PRO 6000（12/14）。"
+  ],
+  "points": [
+   [
+    "Use when",
+    "採用",
+    "Adopt with conditions",
+    "有條件導入",
+    [
+     [
+      "Faster, with no fewer correct answers",
+      "速度提升，答對題數未下降"
+     ],
+     [
+      "Expert layers run in NVFP4, a different precision from the baseline; Gemma 4 26B at 5 requests, 16K has a 16% slower first word.",
+      "專家層以 NVFP4 運算，精度與基準不同；Gemma 4 26B 在併發 5、16K 首字較慢 16%。"
+     ]
+    ]
+   ],
+   [
+    "Trend",
+    "趨勢",
+    "Largest gain with one request and long input",
+    "單人與長輸入時優勢最大",
+    [
+     [
+      "Inkling: total output +11% to +70%, first word +50% to +79%",
+      "Inkling：總輸出 +11%～+70%，首字 +50%～+79%"
+     ],
+     [
+      "Gemma 4 26B: total output +31% to +95%",
+      "Gemma 4 26B：總輸出 +31%～+95%"
+     ],
+     [
+      "Gemma, 5 requests at 16K: first word −16%",
+      "Gemma 併發 5、16K：首字 −16%"
+     ]
+    ]
+   ],
+   [
+    "Setting",
+    "設定",
+    "Same GGUF Q4_K_M file",
+    "同一 GGUF Q4_K_M 檔",
+    [
+     [
+      "One PRO 6000; 1 and 5 requests; 4K / 8K / 16K",
+      "單張 PRO 6000；併發數 1／5；輸入 4K／8K／16K"
+     ]
+    ]
+   ],
+   [
+    "Correctness",
+    "正確率",
+    "Correct: 90 / 91 (llama.cpp 80 / 90)",
+    "答對 90／91（llama.cpp 80／90）",
+    [
+     [
+      "Correct /100: Inkling 90 (llama.cpp 80); Gemma 4 26B 91 (llama.cpp 90)",
+      "答對（100 題）：Inkling 90（llama.cpp 80）；Gemma 4 26B 91（llama.cpp 90）"
+     ],
+     [
+      "On Inkling, llama.cpp scored 0 on 17 answers cut off at the length limit. On the 83 questions llama.cpp answered in full: llama.cpp 80, Maya 79, Magnitude 79, Basalt 78, comparable ability.",
+      "Inkling 在 llama.cpp 有 17 題因長度上限截斷記 0 分；只計 llama.cpp 有完整作答的 83 題時：llama.cpp 80、Maya 79、Magnitude 79、Basalt 78，能力相當。"
+     ],
+     [
+      "Expert layers run in NVFP4, a different precision from the baseline; Gemma 4 26B at 5 requests, 16K has a 16% slower first word.",
+      "專家層以 NVFP4 運算，精度與基準不同；Gemma 4 26B 在併發 5、16K 首字較慢 16%。"
+     ]
+    ]
+   ]
+  ],
+  "detail": [
+   [
+    "Method",
+    "測試方法",
+    "3 runs per case, median; no failures; the first run stopped on a connection key setting and was run again.",
+    "每組 3 次取中位數，0 失敗；首次執行因連線金鑰設定中斷後重新執行。"
+   ],
+   [
+    "Limitations",
+    "研究限制",
+    "Expert layers run in NVFP4, a different precision from the baseline; Gemma 4 26B at 5 requests, 16K has a 16% slower first word. 4 Inkling requests ended early.",
+    "專家層以 NVFP4 運算，精度與基準不同；Gemma 4 26B 在併發 5、16K 首字較慢 16%。Inkling 有 4 個請求提早結束。"
+   ],
+   [
+    "Correctness",
+    "正確率",
+    "Correct /100: Inkling 90 (llama.cpp 80); Gemma 4 26B 91 (llama.cpp 90)",
+    "答對（100 題）：Inkling 90（llama.cpp 80）；Gemma 4 26B 91（llama.cpp 90）"
+   ],
+   [
+    "About the scores",
+    "分數說明",
+    "100 questions (HumanEval+ 50, MBPP+ 30, bug fixing 12, long text 8), run in a container without network. On Inkling, llama.cpp scored 0 on 17 answers cut off at the length limit. On the 83 questions llama.cpp answered in full: llama.cpp 80, Maya 79, Magnitude 79, Basalt 78, comparable ability.",
+    "100 題（HumanEval+ 50／MBPP+ 30／修錯 12／長文 8），無網路容器實測。Inkling 在 llama.cpp 有 17 題因長度上限截斷記 0 分；只計 llama.cpp 有完整作答的 83 題時：llama.cpp 80、Maya 79、Magnitude 79、Basalt 78，能力相當。"
+   ],
+   [
+    "Future work",
+    "後續工作",
+    "Verify again with long sessions and many users. GPU · memory · SSD tiering is not tested yet.",
+    "於長時間、多使用者情境再行驗證。GPU·記憶體·SSD 分層尚未測試。"
+   ]
+  ],
+  "out": {
+   "kind": "rate",
+   "a": 84.7,
+   "b": 165.4,
+   "unit": [
+    "tok/s",
+    "tok/s"
+   ],
+   "extra": [
+    "Gemma 4 26B, one request at 16K.",
+    "為 Gemma 4 26B、單一請求、16K 之輸出。"
+   ]
+  },
+  "cases": {
+   "head": [
+    "Total output, tok/s",
+    "總輸出（tok/s）"
+   ],
+   "a": "llama.cpp",
+   "b": "Magnitude",
+   "rows": [
+    [
+     "Inkling 1 × 4K",
+     "Inkling・併發 1・4K",
+     84.9,
+     94.3
+    ],
+    [
+     "Inkling 1 × 8K",
+     "Inkling・併發 1・8K",
+     72.1,
+     86.4
+    ],
+    [
+     "Inkling 1 × 16K",
+     "Inkling・併發 1・16K",
+     52.2,
+     71.1
+    ],
+    [
+     "Inkling 5 × 4K",
+     "Inkling・併發 5・4K",
+     189.9,
+     209.9
+    ],
+    [
+     "Inkling 5 × 8K",
+     "Inkling・併發 5・8K",
+     139.3,
+     175.4
+    ],
+    [
+     "Inkling 5 × 16K",
+     "Inkling・併發 5・16K",
+     76.9,
+     130.4
+    ],
+    [
+     "Gemma 1 × 4K",
+     "Gemma・併發 1・4K",
+     137.6,
+     212.5
+    ],
+    [
+     "Gemma 1 × 8K",
+     "Gemma・併發 1・8K",
+     102.8,
+     195.1
+    ],
+    [
+     "Gemma 1 × 16K",
+     "Gemma・併發 1・16K",
+     84.7,
+     165.4
+    ],
+    [
+     "Gemma 5 × 4K",
+     "Gemma・併發 5・4K",
+     301.7,
+     423.6
+    ],
+    [
+     "Gemma 5 × 8K",
+     "Gemma・併發 5・8K",
+     229.8,
+     322.4
+    ],
+    [
+     "Gemma 5 × 16K",
+     "Gemma・併發 5・16K",
+     162.8,
+     213.6
+    ]
+   ]
+  },
+  "list_con": [
+   "Adopt with conditions",
+   "有條件導入"
+  ],
+  "why": {
+   "h": [
+    "Why it is faster",
+    "為什麼變快"
+   ],
+   "p": [
+    [
+     "Expert layers are converted to NVFP4 on loading (from our records; no public document found).",
+     "載入時將專家層轉為 NVFP4 計算（依本團隊紀錄，查無公開文件）。"
+    ],
+    [
+     "Why the first word is slower for Gemma at 5 × 16K is unknown.",
+     "Gemma 併發 5、16K 首字變慢之原因不明。"
+    ]
+   ],
+   "src": []
+  },
+  "serve": {
+   "bar": [
+    "Counts if: slowest user ≥20 tok/s, first word p95 ≤3 s, no failures, all sent at once (worst case). Brackets: speed only (≥20 tok/s per user).",
+    "門檻：每人最慢 ≥20 tok/s、首字 p95 ≤3 秒、0 失敗，同時送出（最壞情況）。括號＝只看每人 20 tok/s 的人數。"
+   ],
+   "rows": [
+    {
+     "m": [
+      "Gemma 4 26B",
+      "Gemma 4 26B"
+     ],
+     "v": [
+      [
+       "5",
+       "20"
+      ],
+      [
+       "<5",
+       "10"
+      ],
+      [
+       "<5",
+       "10"
+      ]
+     ]
+    },
+    {
+     "m": [
+      "Inkling 2 Mini",
+      "Inkling 2 Mini"
+     ],
+     "v": [
+      [
+       "<5",
+       "10"
+      ],
+      [
+       "<5",
+       "10"
+      ],
+      [
+       "<5",
+       "10"
+      ]
+     ]
+    }
+   ],
+   "note": [
+    "Inkling at 20 users: only about 1–3 tok/s each. Magnitude runs NVFP4, llama.cpp Q4_K_M: precision differs.",
+    "Inkling 20 人時每人僅約 1～3 tok/s。Magnitude 為 NVFP4、llama.cpp 為 Q4_K_M，精度不同。"
+   ],
+   "common": [
+    "At 16K no tested engine passes 5 users on one card: first-word wait is the limit, not speed. One PRO6000 card, 1 run, 12/14; warmed-up retest 12/15.",
+    "16K 單卡測過 5 人的引擎皆未達標：受首字等待限制，非受速度限制。PRO6000 單卡、1 次、12/14；12/15 暖機補測。"
+   ]
+  }
+ },
+ "glimmer": {
+  "title": [
+   "Muse Glimmer 30B: same quality as Gemma 4 26B, lower speed; do not adopt yet",
+   "Muse Glimmer 30B：品質相當、速度較低，暫不導入"
+  ],
+  "chips": [
+   {
+    "v": "89/100",
+    "en": "correct (Gemma 4 26B 90)",
+    "zh": "答對（Gemma 4 26B 90）",
+    "good": true
+   },
+   {
+    "v": "−23～−53%",
+    "en": "total output vs Gemma 4 26B",
+    "zh": "總輸出（相對 Gemma 4 26B）",
+    "good": false
+   }
+  ],
+  "a": [
+   [
+    "Gemma 4 26B",
+    ""
+   ],
+   [
+    [
+     "172.7 tok/s",
+     ""
+    ],
+    [
+     "first word 8.8 s",
+     "首字 8.8 秒"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "Muse Glimmer 30B",
+    ""
+   ],
+   [
+    [
+     "129.0 tok/s",
+     ""
+    ],
+    [
+     "first word 13.48 s",
+     "首字 13.48 秒"
+    ]
+   ]
+  ],
+  "story": [
+   "llama.cpp, Muse Glimmer 30B against Gemma 4 26B (both Q4_K_M), 1 × NVIDIA RTX PRO 6000. 5 people, 16K input each, 1,024 output.",
+   "llama.cpp、Muse Glimmer 30B 對照 Gemma 4 26B（皆 Q4_K_M）、1 張 NVIDIA RTX PRO 6000。5 人、每人輸入 1.6 萬 token、輸出 1,024。"
+  ],
+  "note": [
+   "Same card (PRO 6000, GPU 2), same prompts, 1,024 output tokens, median of 3 runs, all Q4_K_M, 12/14. Positive means better.",
+   "同一張卡（PRO 6000 GPU 2）、同一批提示、輸出 1,024 tokens、3 次取中位數，皆為 Q4_K_M（12/14）；正值代表較佳。"
+  ],
+  "points": [
+   [
+    "Use when",
+    "採用",
+    "Do not adopt yet",
+    "暫不導入",
+    [
+     [
+      "Same quality, lower speed",
+      "品質相當、速度較低"
+     ],
+     [
+      "Revisit if image input is needed",
+      "若需要影像輸入再評估"
+     ]
+    ]
+   ],
+   [
+    "Images",
+    "影像理解",
+    "5 of 5 correct",
+    "5／5 正確",
+    [
+     [
+      "Five image questions",
+      "影像理解題 5 題"
+     ]
+    ]
+   ],
+   [
+    "Correctness",
+    "正確率",
+    "89 of 100 (Gemma 4 26B 90)",
+    "100 題答對 89（Gemma 4 26B 90）",
+    [
+     [
+      "Correct /100: Muse Glimmer 30B 89; Gemma 4 26B 90; Inkling 2 Mini 80 (all llama.cpp Q4_K_M). 4 questions still had no answer with a longer limit and scored 0.",
+      "答對（100 題）：Muse Glimmer 30B 89、Gemma 4 26B 90、Inkling 2 Mini 80（皆 llama.cpp Q4_K_M）。其中 4 題放寬長度上限後仍無答案，記 0 分。"
+     ]
+    ]
+   ],
+   [
+    "File",
+    "檔案",
+    "About 17 GB",
+    "約 17 GB",
+    [
+     [
+      "Same size as Gemma 4 26B",
+      "與 Gemma 4 26B 相同"
+     ]
+    ]
+   ]
+  ],
+  "detail": [
+   [
+    "Method",
+    "測試方法",
+    "Gemma 4 26B, Inkling 2 Mini and Muse Glimmer 30B, llama.cpp, one PRO 6000; 1 and 5 requests; 4K / 8K / 16K input.",
+    "Gemma 4 26B、Inkling 2 Mini、Muse Glimmer 30B，llama.cpp，單張 PRO 6000；併發數 1／5；輸入 4K／8K／16K。"
+   ],
+   [
+    "Comparison",
+    "比較基準",
+    "Same card (PRO 6000, GPU 2), same prompts, 1,024 output tokens, median of 3 runs, all Q4_K_M, 12/14. Positive means better.",
+    "同一張卡（PRO 6000 GPU 2）、同一批提示、輸出 1,024 tokens、3 次取中位數，皆為 Q4_K_M（12/14）；正值代表較佳。"
+   ],
+   [
+    "Limitations",
+    "研究限制",
+    "First word at 5 requests, 16K: 13.48 s against 8.8 s for Gemma 4 26B.",
+    "併發 5、16K 之首字時間 13.48 秒，Gemma 4 26B 為 8.8 秒。"
+   ],
+   [
+    "Correctness",
+    "正確率",
+    "Correct /100: Muse Glimmer 30B 89; Gemma 4 26B 90; Inkling 2 Mini 80 (all llama.cpp Q4_K_M). 4 questions still had no answer with a longer limit and scored 0.",
+    "答對（100 題）：Muse Glimmer 30B 89、Gemma 4 26B 90、Inkling 2 Mini 80（皆 llama.cpp Q4_K_M）。其中 4 題放寬長度上限後仍無答案，記 0 分。"
+   ],
+   [
+    "Conclusion",
+    "結論",
+    "Muse Glimmer 30B is dense (about 29.6B, all parameters active for each token); Gemma 4 26B is MoE (about 4B active). On the same card and settings, Glimmer answered 89 questions correctly against Gemma's 90, equal quality, while total output was 23% to 53% lower because more weights are read for each token. It passed all 5 image tasks. Do not adopt for now; revisit if image input is needed.",
+    "Muse Glimmer 30B 為 dense 架構（約 29.6B，每個 token 啟用全部參數），Gemma 4 26B 為 MoE（每個 token 約啟用 4B）。在同卡、同條件下，Glimmer 答對 89 題，與 Gemma 的 90 題相當；總輸出低 23%～53%，原因是每個 token 需讀取的權重較多。影像理解 5 題全對，為其額外能力。品質相當、速度較低，暫不導入；若需要影像輸入再評估。"
+   ],
+   [
+    "Future work",
+    "後續工作",
+    "No further test planned.",
+    "無後續測試安排。"
+   ]
+  ],
+  "cases": {
+   "head": [
+    "Total output, tok/s",
+    "總輸出（tok/s）"
+   ],
+   "a": "Gemma 4 26B",
+   "b": "Muse Glimmer 30B",
+   "rows": [
+    [
+     "1 × 4K",
+     "併發 1・4K",
+     140.2,
+     66.3
+    ],
+    [
+     "1 × 8K",
+     "併發 1・8K",
+     101.1,
+     61.9
+    ],
+    [
+     "1 × 16K",
+     "併發 1・16K",
+     85.9,
+     55.1
+    ],
+    [
+     "5 × 4K",
+     "併發 5・4K",
+     290.9,
+     224.3
+    ],
+    [
+     "5 × 8K",
+     "併發 5・8K",
+     242.8,
+     181.7
+    ],
+    [
+     "5 × 16K",
+     "併發 5・16K",
+     172.7,
+     129.0
+    ]
+   ]
+  },
+  "list_con": [
+   "Do not adopt yet",
+   "暫不導入"
+  ],
+  "list_gain": [
+   "89 of 100 correct (Gemma 4 26B 90)",
+   "答對 89／100（Gemma 4 26B 90）"
+  ],
+  "why": {
+   "h": [
+    "Why it is slower",
+    "為什麼變慢"
+   ],
+   "p": [
+    [
+     "Glimmer is dense: about 29.6B parameters, all used for every token.",
+     "Glimmer 為 dense：約 29.6B 參數，每個 token 全部啟用。"
+    ],
+    [
+     "Gemma 4 26B is MoE and uses about 4B per token, so Glimmer reads several times more weights.",
+     "Gemma 4 26B 為 MoE、每個 token 約啟用 4B，故 Glimmer 須讀取多出數倍的權重。"
+    ],
+    [
+     "Source: public documents; the model file on the machine is still to be checked.",
+     "依公開資料；主機上之模型設定檔待核對。"
+    ]
+   ],
+   "src": [
+    [
+     "docs.nvidia.com/Muse-Glimmer-30B",
+     "https://docs.nvidia.com/nemo/automodel/model-coverage/large-language-models/meta-models/Muse-Glimmer-30B"
+    ],
+    [
+     "sebastianraschka.com/muse-glimmer-30b.md",
+     "https://sebastianraschka.com/llm-architecture-gallery/models/muse-glimmer-30b.md"
+    ]
+   ]
+  }
+ },
+ "reuse": {
+  "title": [
+   "Prefix reuse: requests sharing a prefix get the first word 50–69% sooner; vLLM and SGLang both have it, so reuse is no reason to switch engines",
+   "前綴重用：前綴重複的請求首字快 50～69%；vLLM、SGLang 都有，換引擎不是為了重用"
+  ],
+  "chips": [
+   {
+    "v": "−50～−69%",
+    "en": "first-word wait (8 / 32 requests sharing a prefix)",
+    "zh": "首字等待（8／32 個請求共用前綴）",
+    "good": true
+   },
+   {
+    "v": "+58～+140%",
+    "en": "total output",
+    "zh": "合計輸出",
+    "good": true
+   }
+  ],
+  "story": [
+   "Gemma 4 26B (BF16), 1 × NVIDIA RTX PRO 6000; 64 requests in 8 groups, each group sharing about 3K tokens of opening text; same requests with reuse off and on, in vLLM 0.29.0 and SGLang (development build).",
+   "Gemma 4 26B（BF16）、1 張 NVIDIA RTX PRO 6000；64 個請求分 8 組，每組共用約 3 千 token 前文；同一批請求分別關閉與啟用重用，vLLM 0.29.0 與 SGLang（開發版）各測一次。"
+  ],
+  "a": [
+   [
+    "Reuse off (baseline)",
+    "關閉重用（基準）"
+   ],
+   [
+    [
+     "SGLang, 8 at once: first word 714 ms",
+     "SGLang、8 個併發：首字 714 毫秒"
+    ]
+   ]
+  ],
+  "b": [
+   [
+    "Reuse on",
+    "啟用重用"
+   ],
+   [
+    [
+     "SGLang, 8 at once: first word 224 ms",
+     "SGLang、8 個併發：首字 224 毫秒"
+    ]
+   ]
+  ],
+  "out": {
+   "kind": "wait",
+   "a": 0.714,
+   "b": 0.224
+  },
+  "note": [
+   "A feature, not an engine: SGLang (RadixAttention), vLLM (prefix caching) and llama.cpp (cache_prompt) all have it; LMCache extends it across cards and machines.",
+   "前綴重用是功能，不是引擎：SGLang（RadixAttention）、vLLM（prefix caching）、llama.cpp（cache_prompt）皆具備；LMCache 則把重用擴展到多卡、多機。"
+  ],
+  "points": [
+   [
+    "Use when",
+    "採用",
+    "Many requests share the same opening",
+    "大量請求共用相同前文時",
+    [
+     [
+      "System prompt, shared documents, multi-turn chat",
+      "系統提示、共用文件、多輪對話"
+     ]
+    ]
+   ],
+   [
+    "Benefit",
+    "效益",
+    "First word much sooner",
+    "首字等待顯著縮短",
+    [
+     [
+      "SGLang −69% / −63%, vLLM −65% / −50% (8 / 32 at once)",
+      "SGLang −69%／−63%，vLLM −65%／−50%（8／32 個併發）"
+     ]
+    ]
+   ],
+   [
+    "Setting",
+    "設定",
+    "On by default in vLLM and SGLang",
+    "vLLM、SGLang 預設啟用",
+    [
+     [
+      "SGLang --disable-radix-cache switches it off",
+      "SGLang 以 --disable-radix-cache 關閉"
+     ]
+    ]
+   ],
+   [
+    "Limits",
+    "限制",
+    "No gain without a shared opening",
+    "無共用前文時無效益",
+    [
+     [
+      "One card; two-card one-day test with reuse in progress (G4, G5)",
+      "單卡；兩卡一天情境重用測試進行中（G4、G5）"
+     ]
+    ]
+   ]
+  ],
+  "detail": [
+   [
+    "Method",
+    "測試方法",
+    "64 requests, 8 groups each sharing about 3K tokens, 64 output tokens, 3 waves averaged; reuse off against on in both engines (12/06).",
+    "64 個請求、8 組各共用約 3K token、輸出 64 token、3 波平均；兩引擎分別比較關閉與啟用重用（12/06）。"
+   ],
+   [
+    "Limitations",
+    "研究限制",
+    "One card and one model; real document mixes not tested yet.",
+    "僅單卡、單一模型；真實文件組合尚未測試。"
+   ],
+   [
+    "Future work",
+    "後續工作",
+    "Tonight G4 and G5 test reuse in the two-card one-day scenario. Reuse across cards and machines: see LMCache.",
+    "今晚 G4、G5 於兩卡一天情境測試重用。多卡、多機重用另見 LMCache。"
+   ]
+  ]
+ }
 }

@@ -110,7 +110,7 @@
    "priority": "P1",
    "owner": "David",
    "status": "done",
-   "desc": "重用開頭讓首字少等 50~69%；和 vLLM 合計輸出相近、首字較晚（調校後仍是），品質 93 對 94",
+   "desc": "同卡比 vLLM 慢 11～46%；兩卡一天情境尖峰 21 秒（Basalt 1.5、vLLM 3.1），暫不採用；前綴重用另列一項",
    "added": "2026-11-13",
    "done": "2026-12-08",
    "days": 5,
@@ -153,6 +153,33 @@
     "en": "All four stages done: no need to migrate from vLLM at present"
    },
    "zh": "快取重用推論"
+  },
+  {
+   "category": "推論引擎與加速",
+   "category_en": "Inference engines & acceleration",
+   "task": "前綴重用（KV 重用）",
+   "priority": "P1",
+   "owner": "David",
+   "status": "doing",
+   "desc": "前綴重複的請求首字快 50～69%；vLLM、SGLang 都有，換引擎不是為了重用；今晚 G4、G5 測兩卡一天情境",
+   "added": "2026-12-16",
+   "href": "reuse-report.html",
+   "parts": [
+    {
+     "en": "Same card, reuse off vs on",
+     "zh": "同卡關閉與啟用重用",
+     "state": "done",
+     "why": "SGLang −69%／−63%，vLLM −65%／−50%",
+     "session": "TPI-Benchmark"
+    },
+    {
+     "en": "Two cards, one-day scenario",
+     "zh": "兩卡一天情境",
+     "state": "doing",
+     "why": "今晚 G4、G5",
+     "session": "TPI-Benchmark"
+    }
+   ]
   },
   {
    "category": "推論引擎與加速",

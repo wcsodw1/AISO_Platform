@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-gated>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Prefix reuse (KV reuse): a shared opening is computed once; vLLM and SGLang both have it.">
+  <title>AISO — Prefix reuse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site-header.css?v=1.29.6">
+  <script src="access-gate.js?v=1.29.1"></script>
+  <script src="site-glow.js?v=1.28.0" defer></script>
+  <script src="back-nav.js?v=1" defer></script>
+  <link rel="stylesheet" href="benchmark.css?v=family-31">
+  <link rel="stylesheet" href="gptoss-v2.css?v=60">
+  <link rel="stylesheet" href="tesla.css?v=49">
+  <link rel="stylesheet" href="litellm-report.css?v=41">
+  <link rel="stylesheet" href="rayserve-report.css?v=40">
+  <style>.lm-rep{grid-column:1/-1;display:inline-block;justify-self:start;margin:6px 0;padding:10px 16px;border:1px solid var(--gold,#c8b875);color:var(--gold,#c8b875);font-size:1.1rem;font-weight:700;text-decoration:none}.lm-rep:hover{background:rgba(200,184,117,.12)}.lm-fold{grid-column:1/-1;position:relative}.lm-fold-b{display:none;margin:4px 0 8px;padding:14px 16px;background:#14161a;border:1px solid var(--gold,#c8b875);overflow-x:auto}.lm-fold:hover .lm-fold-b,.lm-fold:focus-within .lm-fold-b{display:block;animation:lmUnroll .25s ease-out}@keyframes lmUnroll{from{clip-path:inset(0 0 100% 100%)}to{clip-path:inset(0)}}.lm-ft{width:100%;border-collapse:collapse;font-size:1rem;white-space:nowrap}.lm-ft th{padding:4px 10px;color:var(--gold,#c8b875);text-align:center;font-weight:600;border-bottom:1px solid rgba(243,239,229,.15)}.lm-ft td{padding:5px 10px;text-align:center;color:var(--ivory,#f3efe5)}.lm-ft td:first-child{text-align:left}.lm-ft td.g{color:var(--green,#70d3a2);font-weight:700}.lm-ft td.b{color:var(--red,#ed786f)}.lm-ft small.zhs,.lm-fn small.zhs{font-size:16px!important;margin-left:6px}.lm-fn{margin:8px 0 0;font-size:1rem;color:rgba(243,239,229,.7)}</style><link rel="stylesheet" href="rayserve-report.css?v=40">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="AISO home"><span class="brand-mark">AISO</span><span><strong>Local AI Systems</strong><small>VERIFIED / DEPLOYABLE</small></span></a>
+    <nav class="site-nav" aria-label="Main"><div class="nav-menu"><a href="./">Home<span class="caret" aria-hidden="true"></span></a><div class="nav-dropdown" role="menu" aria-label="Home sections"><a role="menuitem" href="./#overview">Overview<small>Platform summary</small></a><a role="menuitem" href="./#applications">Applications<small>AI agents on verified hardware</small></a><a role="menuitem" href="./#products">Products<small>Systems by tier</small></a></div></div><div class="nav-menu"><a href="benchmark-hub.html#benchmarking">Benchmark<span class="caret" aria-hidden="true"></span></a><div class="nav-dropdown" role="menu" aria-label="Benchmark menu"><a role="menuitem" href="benchmark-hub.html#benchmarking">Benchmarking<small>實測：選機型 → Run → Result</small></a><a role="menuitem" href="benchmark-result.html">Benchmark Result<small>依機台：NVIDIA · AMD · INTEL</small></a><a role="menuitem" href="live-tests.html">Live Tests<small>測試進度</small></a><a role="menuitem" href="framework-compare.html">Framework Comparison<small>框架比較：vLLM · SGLang · llama.cpp</small></a></div></div><a href="research.html" aria-current="page">Research</a><div class="nav-menu"><a href="customize.html">Customize<span class="caret" aria-hidden="true"></span></a><div class="nav-dropdown" role="menu" aria-label="Customize menu"><a role="menuitem" href="customize.html#start">0 · Questionnaire<small>需求問卷（起點）</small></a><a role="menuitem" href="customize.html#use">1 · Use<small>人數、情境、模型</small></a><a role="menuitem" href="customize.html#memory">2 · Memory budget<small>記憶體預算</small></a><a role="menuitem" href="customize.html#machines">3 · Recommended machines<small>推薦機台</small></a></div></div><div class="nav-menu"><button type="button" onclick="location.href='ai-server-intake.html'">Others<span class="caret" aria-hidden="true"></span></button><div class="nav-dropdown" role="menu" aria-label="Others menu"><a role="menuitem" href="ai-server-intake.html">AI Server Intake<small>進機與維運流程</small></a></div></div><a href="./#contact" hidden style="display:none">Contact</a></nav>
+    
+  </header>
+
+  <main class="v2 st lr">
+    <section class="v2-hero">
+      <a class="pg-back" href="research.html"><span aria-hidden="true">←</span> 返回 Research</a>
+      <style>h1 .h1-zh{display:none}html[data-lang="zh"] h1 .h1-zh{display:inline;margin-right:.35em}html[data-lang="zh"] h1 .h1-en{display:inline-block}</style><h1><span class="h1-zh">前綴重用</span><span class="h1-en">Prefix reuse</span></h1>
+      <p class="v2-sub">Compute a Shared Opening Once<span class="zh-i">共用前文只計算一次（KV 重用）</span></p>
+    </section>
+    <div class="lr-box lr-concl rs-head" id="lmHead"></div>
+    <section class="report-section" id="ruData">
+      <h2><span class="lg-en">Reuse off → on, same card</span><small class="zhs">關閉 → 啟用重用（同一張卡）</small></h2>
+      <div class="tc-w" style="overflow-x:auto"><table class="ru-t">
+        <thead><tr><th><span class="lg-en">Requests at once</span><small class="zhs">併發數</small></th><th><span class="lg-en">Engine</span><small class="zhs">引擎</small></th><th><span class="lg-en">First word (TTFT)</span><small class="zhs">首字（TTFT）</small></th><th><span class="lg-en">Total output (TPS)</span><small class="zhs">合計輸出（TPS）</small></th></tr></thead>
+        <tbody>
+          <tr><td>8</td><td>SGLang</td><td>714 → 224 ms <b class="ru-g">−69%</b></td><td>271 → 464 tok/s <b class="ru-g">+71%</b></td></tr>
+          <tr><td>32</td><td>SGLang</td><td>2159 → 809 ms <b class="ru-g">−63%</b></td><td>386 → 925 tok/s <b class="ru-g">+140%</b></td></tr>
+          <tr><td>8</td><td>vLLM</td><td>583 → 202 ms <b class="ru-g">−65%</b></td><td>296 → 469 tok/s <b class="ru-g">+58%</b></td></tr>
+          <tr><td>32</td><td>vLLM</td><td>1367 → 687 ms <b class="ru-g">−50%</b></td><td>433 → 888 tok/s <b class="ru-g">+105%</b></td></tr>
+        </tbody></table></div>
+      <p class="ru-n"><span class="lg-en" style="white-space:normal!important">Gemma 4 26B (BF16), 1 × PRO 6000, 64 requests in 8 groups sharing about 3K tokens, 3 waves averaged, 12/06. Source: <a href="sglang-report.html">SGLang report</a> part 2. Across cards and machines: <a href="lmcache-report.html">LMCache</a>.</span><small class="zhs" style="white-space:normal!important">Gemma 4 26B（BF16）、PRO 6000 1 張、64 個請求分 8 組共用約 3K token、3 波平均，12/06。數據來源：<a href="sglang-report.html">SGLang 研究報告</a>第 2 部分。多卡、多機重用另見 <a href="lmcache-report.html">LMCache</a>。</small></p>
+    </section>
+    <p class="rs-upd" id="lmUpd"><span class="lg-en">Updated 2026-12-16</span><small class="zhs">更新 2026-12-16</small></p>
+  </main>
+  <style>.ru-t{width:100%;border-collapse:collapse}.ru-t th,.ru-t td{font-size:16px;padding:8px 10px;text-align:left;border-bottom:1px solid rgba(243,239,229,.12);vertical-align:top}.ru-t th small.zhs,.ru-n small.zhs{display:block}.ru-g{color:#6fdc9a;margin-left:.4em}.ru-n{font-size:16px;color:#c9ccd3;line-height:1.6}.ru-n a{color:#d8c779}#ruData h2{font-size:22px}</style>
+  <script src="research-menu.js?v=36" defer></script>
+  <script src="ui-min-type.js?v=2" defer></script>
+<script src="update-check.js?v=2" defer></script>
+<script src="lang-switch.js?v=12" defer></script>
+<script src="parts-accordion.js?v=2" defer></script>
+  <script src="arch-anim.js?v=7" defer></script>
+<script src="research-examples.js?v=34" defer></script>
+</body>
+</html>
