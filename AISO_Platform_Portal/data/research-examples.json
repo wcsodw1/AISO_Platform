@@ -2666,8 +2666,8 @@
  },
  "litellm": {
   "story": [
-   "LiteLLM in front of llama.cpp, Gemma 4 26B (Q4), NVIDIA RTX PRO 6000. Speed figures: two cards against one (12/15). Outage figure: two servers on one card, one switched off with 8 requests at once.",
-   "LiteLLM 搭配 llama.cpp、Gemma 4 26B（Q4）、NVIDIA RTX PRO 6000。速度數字：兩張卡對照一張卡（12/15）。停機數字：同一張卡上兩個服務，8 個併發時關閉其中一個。"
+   "LiteLLM with llama.cpp, Gemma 4 26B (Q4), NVIDIA RTX PRO 6000. Speed: two cards against one. Outage: two servers on one card, one switched off (8 at once).",
+   "LiteLLM 搭配 llama.cpp、Gemma 4 26B（Q4）、NVIDIA RTX PRO 6000。速度：兩張卡對一張卡；停機：同卡兩服務關一個（8 併發）。"
   ],
   "a": [
    [
