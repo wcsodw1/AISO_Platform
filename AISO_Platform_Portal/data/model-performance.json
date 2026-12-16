@@ -8,8 +8,8 @@
   "第一組比較：Inkling 2 Mini 對 Gemma 4 26B，題庫下載後開測"
  ],
  "foot": [
-  "Other benchmarks run after download approval (Gemma 4 26B first); output cap 4,096.",
-  "其餘題庫待 David 同意下載後測（先測 Gemma 4 26B）；輸出上限 4,096。"
+  "Coding 100 figures are older runs (different builds; Inkling had 17 answers cut off) and will be replaced. Inkling 2 Mini and Gemma 4 26B are rerun first on the same build (llama.cpp b12887), output cap 4,096, with every benchmark once downloaded. Tier A runs every time (about 1 hour per model); tier B when choosing a model.",
+  "程式 100 題為舊數據（版本不同，Inkling 17 題被截斷），將由重跑結果取代。先以同版本（llama.cpp b12887）、輸出上限 4,096 重跑 Inkling 2 Mini 與 Gemma 4 26B，題庫下載後全部題庫一起測。A 層每次都跑（每模型約 1 小時），B 層於選模型時跑。"
  ],
  "cmp": [
   "for comparison",
@@ -29,32 +29,74 @@
   {
    "en": "Traditional Chinese knowledge · TMMLU+",
    "zh": "繁中知識 TMMLU+",
-   "tip_en": "660 questions (66 subjects × 10): Traditional Chinese knowledge",
-   "tip_zh": "660 題（66 科 × 10）：繁體中文知識"
+   "tip_en": "660 questions (66 subjects × 10); tier A",
+   "tip_zh": "660 題（66 科 × 10）；A 層"
+  },
+  {
+   "en": "Taiwan knowledge · TMLU",
+   "zh": "台灣知識 TMLU",
+   "tip_en": "370 questions (37 subjects × 10); tier B",
+   "tip_zh": "370 題（37 科 × 10）；B 層"
+  },
+  {
+   "en": "Knowledge and reasoning · MMLU-Pro",
+   "zh": "知識與推理 MMLU-Pro",
+   "tip_en": "420 questions (14 subjects × 30); tier B",
+   "tip_zh": "420 題（14 科 × 30）；B 層"
+  },
+  {
+   "en": "Hard reasoning · GPQA Diamond",
+   "zh": "高難度推理 GPQA Diamond",
+   "tip_en": "198 questions; tier B; questions not published",
+   "tip_zh": "198 題；B 層；題目不公開"
   },
   {
    "en": "Following instructions · IFEval",
    "zh": "照指示 IFEval",
-   "tip_en": "541 prompts: does the answer follow format and length instructions",
-   "tip_zh": "541 題：回答是否照格式、長度等指示"
+   "tip_en": "541 prompts: does the answer follow format and length instructions; tier A",
+   "tip_zh": "541 題：回答是否照格式、長度等指示；A 層"
+  },
+  {
+   "en": "Writing code · HumanEval+",
+   "zh": "寫程式 HumanEval+",
+   "tip_en": "164 problems, EvalPlus; tier A",
+   "tip_zh": "164 題，EvalPlus；A 層"
+  },
+  {
+   "en": "Writing code · MBPP+",
+   "zh": "寫程式 MBPP+",
+   "tip_en": "378 problems, EvalPlus; tier B",
+   "tip_zh": "378 題，EvalPlus；B 層"
+  },
+  {
+   "en": "Code, unseen · LiveCodeBench",
+   "zh": "寫程式（防背題）LiveCodeBench",
+   "tip_en": "About 150 problems from the last 6 months, fixed version; tier B",
+   "tip_zh": "約 150 題，最近 6 個月、版本固定；B 層"
   },
   {
    "en": "Calling tools · BFCL",
    "zh": "呼叫工具 BFCL",
-   "tip_en": "52 cases (single, multiple, parallel calls): are tool calls correct",
-   "tip_zh": "52 題（單一／多個／平行呼叫）：工具呼叫是否正確"
-  },
-  {
-   "en": "Writing code · HumanEval+ 164",
-   "zh": "寫程式 HumanEval 164",
-   "tip_en": "164 problems: write a function that passes the tests (EvalPlus)",
-   "tip_zh": "164 題：寫出通過測試的函式（EvalPlus）"
+   "tip_en": "52 cases (single, multiple, parallel calls), AST match; tier A",
+   "tip_zh": "52 題（單一／多個／平行呼叫），AST 比對；A 層"
   },
   {
    "en": "Long documents · RULER 8K / 64K",
    "zh": "長文件 RULER 8K／64K",
-   "tip_en": "13 task types × 10 at 8K and 64K: finding and using facts in long input",
-   "tip_zh": "8K 與 64K 各 13 類 × 10 題：在長文件中找出並使用資訊"
+   "tip_en": "13 task types × 10 at 8K and 64K; tier A",
+   "tip_zh": "8K 與 64K 各 13 類 × 10 題；A 層"
+  },
+  {
+   "en": "Long documents, real · LongBench v2",
+   "zh": "長文件（真實）LongBench v2",
+   "tip_en": "100 sampled, over 128K removed; tier B",
+   "tip_zh": "抽 100 題、去掉超過 128K；B 層"
+  },
+  {
+   "en": "Quantisation loss · KL divergence",
+   "zh": "量化／引擎品質損失 KL divergence",
+   "tip_en": "Against full precision, 100 fixed passages; tier A",
+   "tip_zh": "對原始精度，固定 100 段文字；A 層"
   }
  ],
  "rows": [
@@ -66,6 +108,34 @@
     [
      "90–91 (12/08, 12/14, b11561)",
      "90～91（12/08、12/14，b11561）"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
     ],
     [
      "Not tested",
@@ -117,6 +187,34 @@
     [
      "Not tested",
      "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
     ]
    ]
   },
@@ -125,6 +223,34 @@
    "zh": "Qwen3.6 35B",
    "cmp": false,
    "cells": [
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
     [
      "Not tested",
      "未測"
@@ -179,6 +305,34 @@
     [
      "Not tested",
      "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
     ]
    ]
   },
@@ -210,6 +364,34 @@
     [
      "Not tested",
      "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
     ]
    ]
   },
@@ -221,6 +403,34 @@
     [
      "89 (Glimmer report)",
      "89（Glimmer 報告）"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
+    ],
+    [
+     "Not tested",
+     "未測"
     ],
     [
      "Not tested",
