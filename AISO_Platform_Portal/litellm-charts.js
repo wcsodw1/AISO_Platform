@@ -26,7 +26,7 @@
     return `<div class="ll-charts"><h2>${bi("Charts and data", "測試數據與圖表")}</h2><p class="kv-fine">${bi("Real hardware, one RTX PRO 6000, 2026-12-14.", "實機測試：單張 RTX PRO 6000。")}</p>
       ${sec("Extra delay added by LiteLLM", "LiteLLM 多出的延遲", "Gemma 4 26B on vLLM, 128 output tokens, median of 3 runs.", "3 次的中位數。", over)}
       ${sec("Very long documents", "超長文件", "Nothing cut off, nothing timed out.", "沒有截斷、沒有逾時。", long)}
-      ${sec("One of two machines stops", "兩台壞一台", "8 people for 130 seconds; the failed ones were answers cut off at the moment of the stop.", "失敗的是關掉當下正在回答的請求。", fail)}
+      ${sec("One of two model servers stops", "兩個服務停一個", "8 people for 130 seconds; the failed ones were answers cut off at the moment of the stop.", "失敗的是關掉當下正在回答的請求。", fail)}
     </div>`;
   }
   fetch(URL_, { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(D => {

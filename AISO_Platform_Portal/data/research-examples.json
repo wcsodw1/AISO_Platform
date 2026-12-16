@@ -2671,8 +2671,8 @@
   ],
   "a": [
    [
-    "One machine",
-    "單機部署"
+    "One server",
+    "單一服務"
    ],
    [
     [
@@ -2683,8 +2683,8 @@
   ],
   "b": [
    [
-    "LiteLLM, two machines",
-    "LiteLLM 雙機"
+    "LiteLLM, two servers",
+    "LiteLLM 雙服務"
    ],
    [
     [
@@ -2720,8 +2720,8 @@
    }
   ],
   "note": [
-   "Real hardware 12/15. The single-machine outage case is by design, not a measured run.",
-   "12/15 實機測試。「單機部署服務中斷」為推論值而非實測。"
+   "Speed: two cards, 12/15. Outage: two servers on one card, 12/14. The single-server outage is by design, not a measured run.",
+   "速度：兩張卡，12/15。停機：同一張卡上兩個服務，12/14。「單一服務中斷」為推論值而非實測。"
   ],
   "title": [
    "Two cards cut the first-word wait, but serve no more people at 4K (±0)",
@@ -2731,8 +2731,8 @@
    [
     "Use when",
     "採用",
-    "Several machines shared by several apps",
-    "多台機器供多應用共用",
+    "Several cards or machines shared by several apps",
+    "多張卡或多台機器供多應用共用",
     [
      [
       "Apps keep one endpoint",
@@ -2787,20 +2787,20 @@
    [
     "Method",
     "測試方法",
-    "Real requests through the gateway to two machines, one switched off partway.",
-    "實際請求經閘道分派至兩台機器，測試期間停用其中一台。"
+    "Real requests through the gateway. Speed: two cards against one. Outage: two llama.cpp servers on one card, one switched off partway.",
+    "實際請求經閘道分派。速度：兩張卡對照一張卡。停機：同一張卡上兩個 llama.cpp 服務，測試期間停用其中一個。"
    ],
    [
     "Limitations",
     "研究限制",
-    "The two machines run different precision, so speed multiples show load sharing only.",
-    "兩台機器模型精度不同，速度倍數僅反映分流效果。"
+    "The two servers in the outage test shared one card; losing a whole card or machine is not verified.",
+    "停機測試的兩個服務位於同一張卡；整張卡或整台機器故障尚未驗證。"
    ],
    [
     "Future work",
     "後續工作",
-    "Add a third machine.",
-    "增加第三台機器進行驗證。"
+    "Verify takeover with two separate machines.",
+    "以兩台獨立機器驗證故障接手。"
    ]
   ],
   "why": {
