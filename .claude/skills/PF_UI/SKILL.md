@@ -89,5 +89,16 @@ const out={};for(const e of document.body.querySelectorAll('*')){if(e.closest('[
 - Rules: 16px side gutters; header nav is one row that scrolls sideways; nested panels get light padding; charts (SVG) scale to 100% width; wide tables scroll inside their own box; Chinese glosses may wrap; section header rows stack; nothing may make the page wider than the screen.
 - Check every changed page at 375px: `document.documentElement.scrollWidth` must equal the viewport width and no visible element may end past the right edge.
 
+
+## Lists and descriptions (David 2026-12-16 「圖一有點醜…照圖二條列」「讓他在一行完成」「你覺得可過嗎」)
+- Any detail or description panel is a labelled bullet list, like the research "支援與測試環境" column: grey label (`.al-k`), ivory text, gold bullet (`.al-env`, `.al-dl`). Each item is "Label: one fact", e.g. 結論：… / 建議：… / 效益來源：… / 品質：… / 限制：… / 後續：…. No loose sentences in grey, no bare grey dots.
+- No stale status in details: when a test finishes, replace "重跑已排程 / 排程中" with its result in the same edit.
+- Gain cells: number + metric + load on ONE line ("+214～+466% 總輸出・1 與 5 人"); no stacked brackets; model / precision go to the baseline or environment column. If a narrow window cannot fit it, let it wrap — never overflow.
+- Benefit = baseline → new (±%), both TTFT (or TPOT) and TPS; slower results say "slower" and are red.
+- Bilingual: wrap every sentence as `<span class="lg-en">…</span><small class="zhs" data-lg="1">…</small>` with numbers inside both. Never leave English bare next to `.zhs` (it shows "total output總輸出" side by side and can drop numbers).
+- The global `.zhs` white-space rule beats page CSS; for one element use an inline `style="white-space:normal!important"` (or `nowrap`).
+- Category names in overview tables are gold `#f2b441`, brighter on hover.
+- Before pushing, look at the changed block in BOTH languages: side-by-side text, missing numbers, glued tokens ("+16%5 人"), horizontal overflow. If any, it does not ship.
+
 ## Before saying "done"
 `make export`, run the unit tests, curl every link you paste (localhost, LAN IP, live) and only paste the ones that return 200. Related skills: PF_Sync, PF_Bench.
