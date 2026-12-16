@@ -8,8 +8,8 @@
   "第一組比較：Inkling 2 Mini 對 Gemma 4 26B，Gemma 完成；Inkling 其餘六套約 19:00，繁中知識因思考太長會到深夜（推估）"
  ],
  "foot": [
-  "Retested from 12/16 on llama.cpp b12887 with standard test sets only. Gemma without thinking, cap 4,096; Inkling cannot turn thinking off, so minimum thinking with cap 16,384 so cut-off answers are not counted wrong.",
-  "12/16 起以 llama.cpp b12887 重測，只用標準測試集。Gemma 不思考、上限 4,096；Inkling 思考無法關閉，用最少思考、上限 16,384，避免截斷算錯。"
+  "Retested from 12/16 on llama.cpp b12887 with standard test sets only. Gemma without thinking, cap 4,096. Inkling cannot turn thinking off, so minimum thinking; BFCL and HumanEval+ capped at 16,384, the rest at 4,096 (same as Gemma); hitting the cap counts as wrong, with the cut count listed.",
+  "12/16 起以 llama.cpp b12887 重測，只用標準測試集。Gemma 不思考、上限 4,096。Inkling 思考無法關閉，用最少思考；BFCL、HumanEval+ 上限 16,384，其餘 4,096（與 Gemma 相同），撞上限算錯，另列截斷題數。"
  ],
  "cmp": [
   "for comparison",
@@ -21,58 +21,76 @@
  ],
  "cols": [
   {
-   "en": "TMMLU+",
-   "zh": "TMMLU+",
-   "tip_en": "Traditional Chinese knowledge: 660 questions (66 subjects × 10); tier A",
-   "tip_zh": "繁中知識：660 題（66 科 × 10）；A 層"
-  },
-  {
-   "en": "IFEval",
-   "zh": "IFEval",
-   "tip_en": "Following instructions: 541 prompts: does the answer follow format and length instructions; tier A",
-   "tip_zh": "照指示：541 題：回答是否照格式、長度等指示；A 層"
-  },
-  {
    "en": "BFCL",
    "zh": "BFCL",
    "tip_en": "Calling tools: 52 cases (single, multiple, parallel calls), AST match; tier A",
-   "tip_zh": "呼叫工具：52 題（單一／多個／平行呼叫），AST 比對；A 層"
+   "tip_zh": "呼叫工具：52 題（單一／多個／平行呼叫），AST 比對；A 層",
+   "stars_en": "★13.1K",
+   "stars_zh": "★13.1K"
   },
   {
    "en": "HumanEval+",
    "zh": "HumanEval+",
    "tip_en": "Writing code: 164 problems, EvalPlus; tier A",
-   "tip_zh": "寫程式：164 題，EvalPlus；A 層"
+   "tip_zh": "寫程式：164 題，EvalPlus；A 層",
+   "stars_en": "★3.4K",
+   "stars_zh": "★3.4K"
   },
   {
    "en": "RULER 8K/64K",
    "zh": "RULER 8K／64K",
    "tip_en": "Long documents: 13 task types × 10 at 8K and 64K; tier A",
-   "tip_zh": "長文件：8K 與 64K 各 13 類 × 10 題；A 層"
+   "tip_zh": "長文件：8K 與 64K 各 13 類 × 10 題；A 層",
+   "stars_en": "★1.7K",
+   "stars_zh": "★1.7K"
   },
   {
-   "en": "MMLU-Pro",
-   "zh": "MMLU-Pro",
-   "tip_en": "Knowledge and reasoning: 420 questions (14 subjects × 30); tier B",
-   "tip_zh": "知識與推理：420 題（14 科 × 30）；B 層"
+   "en": "IFEval",
+   "zh": "IFEval",
+   "tip_en": "Following instructions: 541 prompts: does the answer follow format and length instructions; tier A",
+   "tip_zh": "照指示：541 題：回答是否照格式、長度等指示；A 層",
+   "stars_en": "★— (HF 214K downloads/month)",
+   "stars_zh": "★—（HF 月下載 214K）"
+  },
+  {
+   "en": "TMMLU+",
+   "zh": "TMMLU+",
+   "tip_en": "Traditional Chinese knowledge: 660 questions (66 subjects × 10); tier A",
+   "tip_zh": "繁中知識：660 題（66 科 × 10）；A 層",
+   "stars_en": "★50",
+   "stars_zh": "★50"
   },
   {
    "en": "MBPP+",
    "zh": "MBPP+",
    "tip_en": "Writing code: 378 problems, EvalPlus; tier B",
-   "tip_zh": "寫程式：378 題，EvalPlus；B 層"
+   "tip_zh": "寫程式：378 題，EvalPlus；B 層",
+   "stars_en": "★1.9K",
+   "stars_zh": "★1.9K"
   },
   {
    "en": "LongBench v2",
    "zh": "LongBench v2",
    "tip_en": "Long documents, real: 100 sampled, over 128K removed; tier B",
-   "tip_zh": "長文件（真實）：抽 100 題、去掉超過 128K；B 層"
+   "tip_zh": "長文件（真實）：抽 100 題、去掉超過 128K；B 層",
+   "stars_en": "★1.3K",
+   "stars_zh": "★1.3K"
+  },
+  {
+   "en": "MMLU-Pro",
+   "zh": "MMLU-Pro",
+   "tip_en": "Knowledge and reasoning: 420 questions (14 subjects × 30); tier B",
+   "tip_zh": "知識與推理：420 題（14 科 × 30）；B 層",
+   "stars_en": "★440",
+   "stars_zh": "★440"
   },
   {
    "en": "KL divergence",
    "zh": "KL divergence",
    "tip_en": "Quantisation loss: Against full precision, 100 fixed passages; tier A",
-   "tip_zh": "量化／引擎品質損失：對原始精度，固定 100 段文字；A 層"
+   "tip_zh": "量化／引擎品質損失：對原始精度，固定 100 段文字；A 層",
+   "stars_en": "llama.cpp tool",
+   "stars_zh": "llama.cpp 內建工具"
   }
  ],
  "rows": [
@@ -81,16 +99,6 @@
    "zh": "Gemma 4 26B",
    "cmp": false,
    "cells": [
-    [
-     "71.5% (479/670)",
-     "71.5%（479／670）"
-    ],
-    [
-     "88.9% (481/541)",
-     "88.9%（481／541）",
-     "strict; loose 90.6–90.8% (grader language detection not seeded)",
-     "嚴格；寬鬆 90.6～90.8%（評分器語言偵測不固定）"
-    ],
     [
      "84.6% (44/52)",
      "84.6%（44／52）"
@@ -106,6 +114,16 @@
      "8K 97.7%；64K 93.5%",
      "130 questions each. 64K: needle-in-haystack tasks 95–100%, the two document-QA tasks 60% each",
      "各 130 題。64K：大海撈針類 95～100%，文件問答 2 類各 60%"
+    ],
+    [
+     "88.9% (481/541)",
+     "88.9%（481／541）",
+     "strict; loose 90.6–90.8% (grader language detection not seeded)",
+     "嚴格；寬鬆 90.6～90.8%（評分器語言偵測不固定）"
+    ],
+    [
+     "71.5% (479/670)",
+     "71.5%（479／670）"
     ],
     [
      "Tier B: run when choosing a model",
@@ -131,16 +149,6 @@
    "cmp": true,
    "cells": [
     [
-     "Testing",
-     "測試中",
-     "TMMLU+ cap 4,096 (other sets 16,384); hitting the cap counts as wrong, and the count of capped answers is listed",
-     "TMMLU+ 上限 4,096（其他套 16,384），撞上限算答錯，另列撞上限題數"
-    ],
-    [
-     "Testing",
-     "測試中"
-    ],
-    [
      "82.7% (43/52)",
      "82.7%（43／52）"
     ],
@@ -153,6 +161,16 @@
     [
      "Testing",
      "測試中"
+    ],
+    [
+     "Testing",
+     "測試中"
+    ],
+    [
+     "Testing",
+     "測試中",
+     "TMMLU+ cap 4,096 (other sets 16,384); hitting the cap counts as wrong, and the count of capped answers is listed",
+     "TMMLU+ 上限 4,096（其他套 16,384），撞上限算答錯，另列撞上限題數"
     ],
     [
      "Tier B: run when choosing a model",
@@ -353,14 +371,18 @@
  ],
  "first_notes": [
   {
-   "col": 2,
+   "col": 0,
    "en": "Tool calling: on par (1 question apart)",
    "zh": "呼叫工具：相當（差 1 題）"
   },
   {
-   "col": 3,
+   "col": 1,
    "en": "Coding: identical (151 vs 151)",
    "zh": "寫程式：相同（151 對 151）"
   }
+ ],
+ "stars_note": [
+  "Cards in order of GitHub stars of each test set's repo (checked 12/16).",
+  "卡片依各測試集 GitHub repo 星星數排序（12/16 查）。"
  ]
 }

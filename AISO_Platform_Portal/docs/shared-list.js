@@ -190,7 +190,7 @@
     }
     /* David 2026-12-16 「能力最高的也要有顏色跟放大標註」: a gold ring on the most correct */
     var qmax = Math.max.apply(null, pts.filter(function (p) { return !p.bad; }).map(function (p) { return p.q; }));
-    pts.filter(function (p) { return !plain && !p.bad && p.q === qmax; }).forEach(function (p) {
+    pts.filter(function (p) { return false && !plain && !p.bad && p.q === qmax; }).forEach(function (p) {
       var on = best && p.key === best.key;
       s += '<circle cx="' + X(p.x) + '" cy="' + Y(p.q) + '" r="' + (on ? 17 : 10) + '" fill="none" stroke="#f2b441" stroke-width="3" pointer-events="none"/>';
     });
@@ -223,7 +223,8 @@
             rows.map(function (p) {
               var q = p.q == null ? bi("Retest", "待重測") : p.q;
               var v = val(p), isBase = p.key === "llama", best = !isBase && v === top, worst = !isBase && p.q != null && v === low && v < blv;
-              var strong = p.q != null && !p.bad && p.q === qtop;
+              /* R&D 2026-12-16: the 'most capable' tag rested on the old in-house 100, so it is off until engines are retested on standard test sets */
+              var strong = false;
               var tag = (best ? '<em class="al-tag">' + bi("Best", "最佳") + "</em>" : worst ? '<em class="al-tag">' + bi("Worst", "最差") + "</em>" : "") + (strong ? '<em class="al-tag al-tq">' + bi("Most capable", "能力最強") + "</em>" : "");
               var c = p.q == null ? bi("Pending", "待測") : p.bad ? "<b>" + bi("Unusable", "不可用") + "</b>" : '<u aria-hidden="true"><i style="width:' + Math.round(v / top * 100) + '%"></i></u><b>' + v.toFixed(2) + "</b>";
               return '<tr class="' + (best ? "al-best" : worst ? "al-worst" : isBase ? "al-base-r" : "") + (strong ? " al-strong" : "") + '"><td><i style="background:' + p.color + '"></i>' + p.name + (p.key === "llama" ? " " + bi("(baseline)", "（基準）") : "") + tag + '</td><td class="' + cmp(+p.x.toFixed(2), 1) + '">' + p.x.toFixed(2) + '×</td><td class="' + (p.q == null ? "" : cmp(p.q, bl.q)) + (strong ? " al-qtop" : "") + " al-qold" + '">' + q + "</td><td>" + p.prec + '</td><td class="al-qm ' + (p.q == null ? "" : cmp(+v.toFixed(2), +blv.toFixed(2))) + '">' + c + "</td></tr>";
