@@ -95,8 +95,8 @@
   {
    "en": "KL divergence",
    "zh": "KL divergence",
-   "tip_en": "Quantisation loss: Against full precision, 100 fixed passages; tier A",
-   "tip_zh": "量化／引擎品質損失：對原始精度，固定 100 段文字；A 層",
+   "tip_en": "Quantisation loss: Against full precision, 100 fixed passages; tier A BF16 vs Q4_K_M, 100 passages × 2,048 tokens of English text.",
+   "tip_zh": "量化／引擎品質損失：對原始精度，固定 100 段文字；A 層 BF16 對 Q4_K_M，100 段 × 2,048 token 英文文章。",
    "stars_en": "llama.cpp tool",
    "stars_zh": "llama.cpp 內建工具"
   }
@@ -148,12 +148,16 @@
      "準備中：排隊"
     ],
     [
-     "Testing (from 23:29)",
-     "測試中（23:29 起）"
+     "68.6% (288/420)",
+     "68.6%（288／420）",
+     "Hit the cap on 7; answered only: 69.7%; weakest business and other at 14/30 each; 420 questions (30 per category), scored on the option letter at the start or end of the answer",
+     "撞上限 7 題；只算有作答 69.7%；最弱 business、other 各 14／30；取 420 題（每類 30），抓回答開頭或結尾的選項字母評分"
     ],
     [
-     "Preparing: queued",
-     "準備中：排隊"
+     "Preparing: runs on each card after its question sets",
+     "準備中：各卡跑完題庫後自動接著跑",
+     "BF16 vs Q4_K_M, 100 passages × 2,048 tokens of English text",
+     "BF16 對 Q4_K_M，100 段 × 2,048 token 英文文章"
     ]
    ]
   },
@@ -209,8 +213,10 @@
      "測試中（23:29 起）"
     ],
     [
-     "Preparing: queued",
-     "準備中：排隊"
+     "Preparing: runs on each card after its question sets",
+     "準備中：各卡跑完題庫後自動接著跑",
+     "BF16 vs Q4_K_M, 100 passages × 2,048 tokens of English text",
+     "BF16 對 Q4_K_M，100 段 × 2,048 token 英文文章"
     ]
    ]
   },

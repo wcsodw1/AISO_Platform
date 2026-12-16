@@ -451,8 +451,8 @@
      [
       "MMLU-Pro",
       [
-       "run",
-       "from 23:29"
+       "done",
+       "68.6%"
       ],
       [
        "run",
@@ -463,11 +463,15 @@
       "KL divergence",
       [
        "queue",
-       ""
+       "after the question sets"
       ],
       [
        "queue",
-       ""
+       "after the question sets"
+      ],
+      [
+       "BF16 vs Q4_K_M, 100 passages × 2,048 tokens of English text",
+       "BF16 對 Q4_K_M，100 段 × 2,048 token 英文文章"
       ]
      ]
     ]
