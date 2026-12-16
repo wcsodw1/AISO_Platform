@@ -109,3 +109,8 @@ const out={};for(const e of document.body.querySelectorAll('*')){if(e.closest('[
 - Every comparison has a baseline (R&D 2026-12-16, David 「每個比較都要有 baseline」): single-card speed = same RTX PRO 6000, llama.cpp b12887 Q4_K_M KV f16, same model and prompts, 1/5 users × 4K/8K/16K; two-card one-day = same-model llama.cpp (Gemma T3d R1, Inkling T3di R1, Qwen3.6 T8 R1). Baseline row first, grey, with engine, precision and test id; % always against it; engine-vs-engine is a second layer; numbers without a same-condition baseline say 「無同條件基準」 and get no %.
 - Green benefit lines read as the gain itself: for lower-is-better metrics write 「首字加速 50～69%」「GPU 占用減少 16%」, not 「首字 −50～−69%」 in green (David 2026-12-16).
 - Baseline type is named first on every row (R&D 2026-12-16): inference engine → llama.cpp Q4_K_M; speed-up technique → same engine with that feature off; deployment → same card count without routing; memory → llama.cpp same model file; model comparison → Gemma 4 26B llama.cpp. Write e.g. 「基準：推論引擎・llama.cpp Q4_K_M（同卡；Basalt 為 NVFP4，精度不同）」. Different model / machine: say so (「模型不同，非標準模型」「AMD 機器，與 PRO 6000 無同條件基準」).
+
+## 標題寫意義、條件寫清楚（David，2026-12-16）
+- 結論標題寫這項技術「做了什麼」，例：「動態調配顯存：常用專家留在 GPU，其餘移到記憶體」，不寫「節省顯存且速度高於 llama.cpp」這種比較句。
+- 測試條件列出實際格子，例：「1 人輸入 4K／8K／16K；2 人、4 人輸入 4K」，不用「至多 4 人」「長輸入」這類含糊詞。
+- Research「研究排程」分頁：完成在最上、進行中在中間、下一步在最下；下一步要寫規劃內容與時間（資料：data/research-schedule.json）。
