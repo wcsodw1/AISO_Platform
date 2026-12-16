@@ -5,7 +5,8 @@
   const bi = (en, zh) => `${en}<small class="zhs">${zh}</small>`;
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   /* the day runs past midnight: 00:00–05:59 counts as the next day */
-  const min = t => { const [h, m] = String(t).split(":").map(Number); return (h < 12 ? h + 24 : h) * 60 + m; };  /* overnight runs reach about 07:00 (three-card V6), so morning hours count as the next day */
+  let CUT = 12; /* D.cut: hours before it count as the next day; 0 = one plain day */
+  const min = t => { const [h, m] = String(t).split(":").map(Number); return (h < CUT ? h + 24 : h) * 60 + m; };  /* overnight runs reach about 07:00 (three-card V6), so morning hours count as the next day */
   const ST = { done: ["Done", "完成"], run: ["Running", "執行中"], wait: ["Queued", "待執行"], fail: ["Failed", "失敗"], stop: ["Stopped", "已停止"] };
   const ARM = { llama: "llama.cpp", standard: "Standard", best: "Best setting", batch4096: "Batch 4096" };
   const armName = a => a.split(":").map(p => ARM[p] || ({ inkling: "Inkling 2 Mini", gemma26: "Gemma 4 26B", glimmer: "Muse Glimmer 30B" }[p] || p)).join(" · ");
@@ -35,7 +36,7 @@
     const g = { gpu: all.gpu, items: all.items.filter(i => i.status !== "done") };
     const W = t1 - t0, pos = t => Math.max(0, Math.min(100, (min(t) - t0) / W * 100));
     /* queued items without times (waiting for David's go) appear in the list only, not on the time line */
-    const blks = g.items.filter(it => it.plan).map(it => {
+    const blks = g.items.filter(it => it.plan && !it.prev).map(it => {
       const a = it.start || it.plan[0], b = it.end || it.plan[1];
       const l = pos(a), w = Math.max(1.5, pos(b) - l);
       return `<div class="lt-blk ${it.status}" style="left:${l}%;width:${w}%" title="${esc(it.name_zh)} · ${a}–${b}${it.note_zh ? " · " + esc(it.note_zh) : ""}">${bi(esc(it.blk_en || it.name_en.replace(/ · .*$/, "").replace(/ \(.*\)$/, "")), esc(it.blk_zh || it.name_zh.replace(/・.*$/, "").replace(/（.*）$/, "")))}</div>`;
@@ -79,15 +80,16 @@
     const items = D.gpus.flatMap(g => g.items.filter(i => (i.key !== "dynamo" && !i.pair) || g.gpu === D.gpus[0].gpu));
     const run = D.gpus.filter(g => g.items.some(i => i.status === "run")).length, done = items.filter(i => i.status === "done").length;
     const nowStr = new Date().toTimeString().slice(0, 5), today = new Date().toLocaleDateString("sv-SE");
+    CUT = D.cut ?? 12;
     const stale = D.date !== today || min(nowStr) - min(D.updated) > 30;
     $("ltHead").innerHTML = `<b>${bi(`${run} ${run === 1 ? "card" : "cards"} running`, `${run} 張 GPU 執行中`)}</b><span>${bi(`${items.length} items today · ${done} done`, `本日 ${items.length} 項・已完成 ${done}`)}</span><span class="${stale ? "lt-stale" : ""}">${bi(`${esc(D.machine)} · data updated ${esc(D.date)} ${esc(D.updated)}${stale ? " · not live" : ""}`, `${esc(D.machine)}・資料更新 ${esc(D.date)} ${esc(D.updated)}${stale ? "・非即時" : ""}`)}</span>`;
     const shown = D.gpus.map(g => ({ items: g.items.filter(i => i.status !== "done") })).some(g => g.items.length) ? D.gpus.map(g => ({ items: g.items.filter(i => i.status !== "done") })) : D.gpus;
-    const timed = shown.flatMap(g => g.items.filter(i => i.plan)), nowMin = min(D.updated);
+    const timed = shown.flatMap(g => g.items.filter(i => i.plan && !i.prev)), nowMin = min(D.updated);
     const starts = timed.map(i => min(i.start || i.plan[0])), ends = timed.map(i => min(i.end || i.plan[1]));
     const t0 = timed.length ? Math.floor(Math.min(...starts) / 60) * 60 : Math.floor(nowMin / 60) * 60, t1 = timed.length ? Math.ceil(Math.max(...ends) / 60) * 60 : t0 + 360;
     const mt = D.method ? `<details class="lt-method"><summary>${bi(esc(D.method.title[0]), esc(D.method.title[1]))}</summary><table>${D.method.rows.map(r => `<tr><th>${bi(esc(r[0][0]), esc(r[0][1]))}</th><td>${bi(esc(r[1][0]), esc(r[1][1]))}</td></tr>`).join("")}</table></details>` : "";
     $("ltLanes").innerHTML = mt + D.gpus.map(g => lane(g, t0, t1, D.updated)).join("");
-    $("ltRun").innerHTML = ((D.later || []).length ? `<section class="lt-lane"><h2>${bi("Queued after these", "後續排隊")}</h2><div class="lt-list">${D.later.map(it => `<div class="lt-li wait">${bi(esc(it.name_en), esc(it.name_zh))} <em>${bi("Queued", "待執行")}</em>${it.note_en || it.note_zh ? `<p class="lt-note">${bi(esc(it.note_en || it.note_zh), esc(it.note_zh || it.note_en))}</p>` : ""}</div>`).join("")}</div></section>` : "") + finished(D) + week(D);
+    $("ltRun").innerHTML = ((D.later || []).length ? `<section class="lt-lane"><h2>${bi(...(D.later_title || ["Queued after these", "後續排隊"]))}</h2><div class="lt-list">${D.later.map(it => `<div class="lt-li ${it.tag ? "stop" : "wait"}">${bi(esc(it.name_en), esc(it.name_zh))} <em>${bi(...(it.tag || ["Queued", "待執行"]))}</em>${it.note_en || it.note_zh ? `<p class="lt-note">${bi(esc(it.note_en || it.note_zh), esc(it.note_zh || it.note_en))}</p>` : ""}</div>`).join("")}</div></section>` : "") + finished(D) + week(D);
     const hit = location.hash && document.getElementById(location.hash.slice(1));
     if (hit && !scrolled) { scrolled = true; setTimeout(() => hit.scrollIntoView(), 300); }
   }

@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "09:02",
+ "updated": "09:10",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -70,14 +70,15 @@
      "name_en": "Qwen3.8 27B (llama.cpp Q4_K_M, unified v2)",
      "name_zh": "Qwen3.8 27B（llama.cpp Q4_K_M，統一測法 v2）",
      "status": "stop",
-     "note_en": "Started 16:59 · stopped 17:26 when the queue changed (8 rows done); round 1 used the old KV setting: reference only",
-     "note_zh": "16:59 開始・17:26 依佇列變更停止（已做完 8 列）；第 1 輪受舊 KV 設定影響，僅參考",
+     "note_en": "Started 16:59 · stopped 17:26 when the queue changed (8 rows done); round 1 used the old KV setting: reference only (12/15)",
+     "note_zh": "16:59 開始・17:26 依佇列變更停止（已做完 8 列）；第 1 輪受舊 KV 設定影響，僅參考（12/15）",
      "start": "16:59",
      "plan": [
       "16:59",
       "17:26"
      ],
-     "end": "17:26"
+     "end": "17:26",
+     "prev": true
     },
     {
      "key": "tc_s0",
@@ -157,8 +158,8 @@
      "name_en": "Two cards run one day's script · T3d entrance queue",
      "name_zh": "兩卡一起跑一天劇本・T3d 入口排隊",
      "status": "stop",
-     "note_en": "Card-stop check passed 23:15; run 1 was stopped at about 400 s at 23:22 for the reboot, no usable result; re-run after the reboot",
-     "note_zh": "23:15 停卡驗證通過；23:22 中斷（重開機），第 1 輪跑到約 400 秒，沒有可用結果；重開後重跑",
+     "note_en": "Card-stop check passed 23:15; run 1 was stopped at about 400 s at 23:22 for the reboot, no usable result; re-run after the reboot (12/15)",
+     "note_zh": "23:15 停卡驗證通過；23:22 中斷（重開機），第 1 輪跑到約 400 秒，沒有可用結果；重開後重跑（12/15）",
      "result": "two-card-sim.html",
      "blk_en": "T3d entrance queue",
      "blk_zh": "T3d 入口排隊",
@@ -167,7 +168,8 @@
       "23:07",
       "23:22"
      ],
-     "end": "23:22"
+     "end": "23:22",
+     "prev": true
     },
     {
      "key": "tc_t3d_r1b",
@@ -325,7 +327,9 @@
       "06:47",
       "07:32"
      ],
-     "result": "two-card-sim.html"
+     "result": "two-card-sim.html",
+     "blk_en": "T3i",
+     "blk_zh": "T3i"
     },
     {
      "key": "tc_t3i_r2",
@@ -339,27 +343,31 @@
      ],
      "note_en": "Done 07:32–08:27 (2 runs) · vLLM nightly 0.34.0rc1 · switching does not help: surge 4.5 → 10.1 s, card-stop failures 5/6 → 9/8",
      "note_zh": "07:32～08:27 完成（兩輪）・vLLM nightly 0.34.0rc1・轉卡沒有幫助：爆量首字 4.5→10.1 秒、停卡失敗 5／6→9／8 筆",
-     "result": "two-card-sim.html"
+     "result": "two-card-sim.html",
+     "blk_en": "T3i R2",
+     "blk_zh": "T3i R2"
     },
     {
      "key": "tc_t3bi_r1",
      "name_en": "Two cards, one-day script · T3bi Inkling Basalt, run 1",
      "name_zh": "兩卡一起跑一天劇本・T3bi・Inkling Basalt 第 1 輪",
      "status": "fail",
-     "note_en": "Card-stop check failed at 08:35. Cause found: Basalt's host-name protection (DNS rebinding) rejected requests that the entry sent by container name; the earlier 0-of-111 result had the same cause, not Inkling producing nothing. Fixed (Basalt now starts with --allowed-host); re-runs after T3b run 1",
-     "note_zh": "08:35 停卡驗證失敗。原因已查明：Basalt 的主機名保護（DNS rebinding）擋掉入口用容器名送來的請求；先前 111 筆 0 成功也是同原因，不是 Inkling 沒輸出。已修（Basalt 啟動加 --allowed-host），T3b 第 1 輪完成後重跑",
+     "note_en": "Card-stop check failed at 08:35. Cause found: Basalt's host-name protection (DNS rebinding) rejected requests that the entry sent by container name; the earlier 0-of-111 result had the same cause, not Inkling producing nothing. Fixed (Basalt now starts with --allowed-host); re-runs about 10:00",
+     "note_zh": "08:35 停卡驗證失敗。原因已查明：Basalt 的主機名保護（DNS rebinding）擋掉入口用容器名送來的請求；先前 111 筆 0 成功也是同原因，不是 Inkling 沒輸出。已修（Basalt 啟動加 --allowed-host），約 10:00 重跑",
      "plan": [
       "08:27",
       "08:35"
-     ]
+     ],
+     "blk_en": "T3bi",
+     "blk_zh": "T3bi"
     },
     {
      "key": "tc_t3_r1",
      "pair": true,
      "name_en": "Two cards, one-day script · T3 Gemma vLLM, run 1",
      "name_zh": "兩卡一起跑一天劇本・T3・Gemma vLLM 第 1 輪",
-     "blk_en": "T3 vLLM",
-     "blk_zh": "T3 vLLM",
+     "blk_en": "T3",
+     "blk_zh": "T3",
      "status": "stop",
      "plan": [
       "06:19",
@@ -378,17 +386,144 @@
       "08:35",
       "08:59"
      ],
-     "note_en": "Card-stop check passed 08:50; stopped 08:59:14 after about 9 min of the day script, no usable result: a bug in the queue-switch script let the wait condition pass early. T3 ×2 re-run near the end of the queue",
-     "note_zh": "08:50 停卡驗證通過；08:59:14 停止（日測跑約 9 分，無可用結果）：佇列切換腳本出錯，等待條件提早成立。T3 ×2 排在佇列後段補跑"
+     "note_en": "Card-stop check passed 08:50; stopped 08:59:14 after about 9 min of the day script, no usable result: a bug in the queue-switch script let the wait condition pass early. T3 run 1 re-runs about 11:00",
+     "note_zh": "08:50 停卡驗證通過；08:59:14 停止（日測跑約 9 分，無可用結果）：佇列切換腳本出錯，等待條件提早成立。T3 第 1 輪約 11:00 重跑",
+     "blk_en": "T3",
+     "blk_zh": "T3"
     },
     {
      "key": "tc_t3b_r1",
      "pair": true,
      "name_en": "Two cards, one-day script · T3b Gemma Basalt, run 1",
      "name_zh": "兩卡一起跑一天劇本・T3b・Gemma Basalt 第 1 輪",
+     "status": "stop",
+     "note_en": "Started 08:59:14 and stopped by mistake at 09:00 (about 1 min, no result); restarted 09:00:56",
+     "note_zh": "08:59:14 起跑、09:00 誤停（約 1 分鐘，無結果）；09:00:56 重新起跑",
+     "plan": [
+      "08:59",
+      "09:00"
+     ],
+     "blk_en": "T3b",
+     "blk_zh": "T3b"
+    },
+    {
+     "key": "tc_t3b_r1b",
+     "pair": true,
+     "name_en": "Two cards, one-day script · T3b Gemma Basalt, run 1",
+     "name_zh": "兩卡一起跑一天劇本・T3b・Gemma Basalt 第 1 輪",
      "status": "run",
-     "note_en": "Started 08:59:14 with the new settings; end time to be sent",
-     "note_zh": "08:59:14 起跑（用新參數）；結束時間待通知"
+     "plan": [
+      "09:00",
+      "10:00"
+     ],
+     "note_en": "Started 09:00:56 · to about 10:00",
+     "note_zh": "09:00:56 起跑・約到 10:00",
+     "blk_en": "T3b",
+     "blk_zh": "T3b"
+    },
+    {
+     "key": "tc_t3bi_r1b",
+     "pair": true,
+     "name_en": "Two cards, one-day script · T3bi Inkling Basalt, run 1 (re-run)",
+     "name_zh": "兩卡一起跑一天劇本・T3bi・Inkling Basalt 第 1 輪（重跑）",
+     "status": "wait",
+     "plan": [
+      "10:00",
+      "11:00"
+     ],
+     "note_en": "About 10:00–11:00 · card-stop check about 10:15",
+     "note_zh": "約 10:00～11:00・停卡驗證約 10:15",
+     "blk_en": "T3bi",
+     "blk_zh": "T3bi"
+    },
+    {
+     "key": "tc_t3_r1c",
+     "pair": true,
+     "name_en": "Two cards, one-day script · T3 Gemma vLLM, run 1 (re-run)",
+     "name_zh": "兩卡一起跑一天劇本・T3・Gemma vLLM 第 1 輪（重跑）",
+     "status": "wait",
+     "plan": [
+      "11:00",
+      "11:55"
+     ],
+     "note_en": "About 11:00–11:55",
+     "note_zh": "約 11:00～11:55",
+     "blk_en": "T3",
+     "blk_zh": "T3"
+    },
+    {
+     "key": "tc_t3c_r1",
+     "pair": true,
+     "name_en": "Two cards, one-day script · T3c SGLang, run 1",
+     "name_zh": "兩卡一起跑一天劇本・T3c・SGLang 第 1 輪",
+     "status": "wait",
+     "plan": [
+      "11:55",
+      "12:50"
+     ],
+     "note_en": "To about 12:50",
+     "note_zh": "約到 12:50",
+     "blk_en": "T3c",
+     "blk_zh": "T3c"
+    },
+    {
+     "key": "tc_t3di_r1",
+     "pair": true,
+     "name_en": "Two cards, one-day script · T3di Inkling llama.cpp, run 1",
+     "name_zh": "兩卡一起跑一天劇本・T3di・Inkling llama.cpp 第 1 輪",
+     "status": "wait",
+     "plan": [
+      "12:50",
+      "13:45"
+     ],
+     "note_en": "To about 13:45",
+     "note_zh": "約到 13:45",
+     "blk_en": "T3di",
+     "blk_zh": "T3di"
+    },
+    {
+     "key": "tc_t8_r1",
+     "pair": true,
+     "name_en": "Two cards, one-day script · T8 Qwen3.6, run 1",
+     "name_zh": "兩卡一起跑一天劇本・T8・Qwen3.6 第 1 輪",
+     "status": "wait",
+     "plan": [
+      "13:45",
+      "14:40"
+     ],
+     "note_en": "To about 14:40",
+     "note_zh": "約到 14:40",
+     "blk_en": "T8",
+     "blk_zh": "T8"
+    },
+    {
+     "key": "tc_t7",
+     "pair": true,
+     "name_en": "Two cards, one-day script · T7 / T7i best engine",
+     "name_zh": "兩卡一起跑一天劇本・T7／T7i 最佳引擎",
+     "status": "wait",
+     "plan": [
+      "14:40",
+      "16:30"
+     ],
+     "note_en": "To about 16:30 · needs the engine choice from R&D (best_engine.txt)",
+     "note_zh": "約到 16:30・需研發部給引擎（best_engine.txt）",
+     "blk_en": "T7 / T7i",
+     "blk_zh": "T7／T7i"
+    },
+    {
+     "key": "c3_v6b",
+     "name_en": "Three cards · V6b (V6 re-run with the fixed re-send rule)",
+     "name_zh": "三卡・V6b（V6 改送條件修正後重跑）",
+     "status": "wait",
+     "plan": [
+      "16:30",
+      "17:15"
+     ],
+     "note_en": "About 16:30–17:15, last in the queue",
+     "note_zh": "約 16:30～17:15，排在最後",
+     "blk_en": "V6b",
+     "blk_zh": "V6b"
     }
    ]
   },
@@ -444,14 +579,15 @@
      "name_en": "Gemma 4 26B optimized (QAT + MTP + batch 4096) · unified v2",
      "name_zh": "Gemma 4 26B 優化版（QAT＋MTP＋batch 4096）・統一測法 v2",
      "status": "stop",
-     "note_en": "Started 16:59 · stopped 17:26 when the queue changed (8 rows done); round 1 used the old KV setting: reference only",
-     "note_zh": "16:59 開始・17:26 依佇列變更停止（已做完 8 列）；第 1 輪受舊 KV 設定影響，僅參考",
+     "note_en": "Started 16:59 · stopped 17:26 when the queue changed (8 rows done); round 1 used the old KV setting: reference only (12/15)",
+     "note_zh": "16:59 開始・17:26 依佇列變更停止（已做完 8 列）；第 1 輪受舊 KV 設定影響，僅參考（12/15）",
      "start": "16:59",
      "plan": [
       "16:59",
       "17:26"
      ],
-     "end": "17:26"
+     "end": "17:26",
+     "prev": true
     },
     {
      "key": "tc_s0",
@@ -531,8 +667,8 @@
      "name_en": "Two cards run one day's script · T3d entrance queue",
      "name_zh": "兩卡一起跑一天劇本・T3d 入口排隊",
      "status": "stop",
-     "note_en": "Card-stop check passed 23:15; run 1 was stopped at about 400 s at 23:22 for the reboot, no usable result; re-run after the reboot",
-     "note_zh": "23:15 停卡驗證通過；23:22 中斷（重開機），第 1 輪跑到約 400 秒，沒有可用結果；重開後重跑",
+     "note_en": "Card-stop check passed 23:15; run 1 was stopped at about 400 s at 23:22 for the reboot, no usable result; re-run after the reboot (12/15)",
+     "note_zh": "23:15 停卡驗證通過；23:22 中斷（重開機），第 1 輪跑到約 400 秒，沒有可用結果；重開後重跑（12/15）",
      "result": "two-card-sim.html",
      "blk_en": "T3d entrance queue",
      "blk_zh": "T3d 入口排隊",
@@ -541,7 +677,8 @@
       "23:07",
       "23:22"
      ],
-     "end": "23:22"
+     "end": "23:22",
+     "prev": true
     },
     {
      "key": "tc_t3d_r1b",
@@ -699,7 +836,9 @@
       "06:47",
       "07:32"
      ],
-     "result": "two-card-sim.html"
+     "result": "two-card-sim.html",
+     "blk_en": "T3i",
+     "blk_zh": "T3i"
     },
     {
      "key": "tc_t3i_r2",
@@ -713,27 +852,31 @@
      ],
      "note_en": "Done 07:32–08:27 (2 runs) · vLLM nightly 0.34.0rc1 · switching does not help: surge 4.5 → 10.1 s, card-stop failures 5/6 → 9/8",
      "note_zh": "07:32～08:27 完成（兩輪）・vLLM nightly 0.34.0rc1・轉卡沒有幫助：爆量首字 4.5→10.1 秒、停卡失敗 5／6→9／8 筆",
-     "result": "two-card-sim.html"
+     "result": "two-card-sim.html",
+     "blk_en": "T3i R2",
+     "blk_zh": "T3i R2"
     },
     {
      "key": "tc_t3bi_r1",
      "name_en": "Two cards, one-day script · T3bi Inkling Basalt, run 1",
      "name_zh": "兩卡一起跑一天劇本・T3bi・Inkling Basalt 第 1 輪",
      "status": "fail",
-     "note_en": "Card-stop check failed at 08:35. Cause found: Basalt's host-name protection (DNS rebinding) rejected requests that the entry sent by container name; the earlier 0-of-111 result had the same cause, not Inkling producing nothing. Fixed (Basalt now starts with --allowed-host); re-runs after T3b run 1",
-     "note_zh": "08:35 停卡驗證失敗。原因已查明：Basalt 的主機名保護（DNS rebinding）擋掉入口用容器名送來的請求；先前 111 筆 0 成功也是同原因，不是 Inkling 沒輸出。已修（Basalt 啟動加 --allowed-host），T3b 第 1 輪完成後重跑",
+     "note_en": "Card-stop check failed at 08:35. Cause found: Basalt's host-name protection (DNS rebinding) rejected requests that the entry sent by container name; the earlier 0-of-111 result had the same cause, not Inkling producing nothing. Fixed (Basalt now starts with --allowed-host); re-runs about 10:00",
+     "note_zh": "08:35 停卡驗證失敗。原因已查明：Basalt 的主機名保護（DNS rebinding）擋掉入口用容器名送來的請求；先前 111 筆 0 成功也是同原因，不是 Inkling 沒輸出。已修（Basalt 啟動加 --allowed-host），約 10:00 重跑",
      "plan": [
       "08:27",
       "08:35"
-     ]
+     ],
+     "blk_en": "T3bi",
+     "blk_zh": "T3bi"
     },
     {
      "key": "tc_t3_r1",
      "pair": true,
      "name_en": "Two cards, one-day script · T3 Gemma vLLM, run 1",
      "name_zh": "兩卡一起跑一天劇本・T3・Gemma vLLM 第 1 輪",
-     "blk_en": "T3 vLLM",
-     "blk_zh": "T3 vLLM",
+     "blk_en": "T3",
+     "blk_zh": "T3",
      "status": "stop",
      "plan": [
       "06:19",
@@ -752,17 +895,144 @@
       "08:35",
       "08:59"
      ],
-     "note_en": "Card-stop check passed 08:50; stopped 08:59:14 after about 9 min of the day script, no usable result: a bug in the queue-switch script let the wait condition pass early. T3 ×2 re-run near the end of the queue",
-     "note_zh": "08:50 停卡驗證通過；08:59:14 停止（日測跑約 9 分，無可用結果）：佇列切換腳本出錯，等待條件提早成立。T3 ×2 排在佇列後段補跑"
+     "note_en": "Card-stop check passed 08:50; stopped 08:59:14 after about 9 min of the day script, no usable result: a bug in the queue-switch script let the wait condition pass early. T3 run 1 re-runs about 11:00",
+     "note_zh": "08:50 停卡驗證通過；08:59:14 停止（日測跑約 9 分，無可用結果）：佇列切換腳本出錯，等待條件提早成立。T3 第 1 輪約 11:00 重跑",
+     "blk_en": "T3",
+     "blk_zh": "T3"
     },
     {
      "key": "tc_t3b_r1",
      "pair": true,
      "name_en": "Two cards, one-day script · T3b Gemma Basalt, run 1",
      "name_zh": "兩卡一起跑一天劇本・T3b・Gemma Basalt 第 1 輪",
+     "status": "stop",
+     "note_en": "Started 08:59:14 and stopped by mistake at 09:00 (about 1 min, no result); restarted 09:00:56",
+     "note_zh": "08:59:14 起跑、09:00 誤停（約 1 分鐘，無結果）；09:00:56 重新起跑",
+     "plan": [
+      "08:59",
+      "09:00"
+     ],
+     "blk_en": "T3b",
+     "blk_zh": "T3b"
+    },
+    {
+     "key": "tc_t3b_r1b",
+     "pair": true,
+     "name_en": "Two cards, one-day script · T3b Gemma Basalt, run 1",
+     "name_zh": "兩卡一起跑一天劇本・T3b・Gemma Basalt 第 1 輪",
      "status": "run",
-     "note_en": "Started 08:59:14 with the new settings; end time to be sent",
-     "note_zh": "08:59:14 起跑（用新參數）；結束時間待通知"
+     "plan": [
+      "09:00",
+      "10:00"
+     ],
+     "note_en": "Started 09:00:56 · to about 10:00",
+     "note_zh": "09:00:56 起跑・約到 10:00",
+     "blk_en": "T3b",
+     "blk_zh": "T3b"
+    },
+    {
+     "key": "tc_t3bi_r1b",
+     "pair": true,
+     "name_en": "Two cards, one-day script · T3bi Inkling Basalt, run 1 (re-run)",
+     "name_zh": "兩卡一起跑一天劇本・T3bi・Inkling Basalt 第 1 輪（重跑）",
+     "status": "wait",
+     "plan": [
+      "10:00",
+      "11:00"
+     ],
+     "note_en": "About 10:00–11:00 · card-stop check about 10:15",
+     "note_zh": "約 10:00～11:00・停卡驗證約 10:15",
+     "blk_en": "T3bi",
+     "blk_zh": "T3bi"
+    },
+    {
+     "key": "tc_t3_r1c",
+     "pair": true,
+     "name_en": "Two cards, one-day script · T3 Gemma vLLM, run 1 (re-run)",
+     "name_zh": "兩卡一起跑一天劇本・T3・Gemma vLLM 第 1 輪（重跑）",
+     "status": "wait",
+     "plan": [
+      "11:00",
+      "11:55"
+     ],
+     "note_en": "About 11:00–11:55",
+     "note_zh": "約 11:00～11:55",
+     "blk_en": "T3",
+     "blk_zh": "T3"
+    },
+    {
+     "key": "tc_t3c_r1",
+     "pair": true,
+     "name_en": "Two cards, one-day script · T3c SGLang, run 1",
+     "name_zh": "兩卡一起跑一天劇本・T3c・SGLang 第 1 輪",
+     "status": "wait",
+     "plan": [
+      "11:55",
+      "12:50"
+     ],
+     "note_en": "To about 12:50",
+     "note_zh": "約到 12:50",
+     "blk_en": "T3c",
+     "blk_zh": "T3c"
+    },
+    {
+     "key": "tc_t3di_r1",
+     "pair": true,
+     "name_en": "Two cards, one-day script · T3di Inkling llama.cpp, run 1",
+     "name_zh": "兩卡一起跑一天劇本・T3di・Inkling llama.cpp 第 1 輪",
+     "status": "wait",
+     "plan": [
+      "12:50",
+      "13:45"
+     ],
+     "note_en": "To about 13:45",
+     "note_zh": "約到 13:45",
+     "blk_en": "T3di",
+     "blk_zh": "T3di"
+    },
+    {
+     "key": "tc_t8_r1",
+     "pair": true,
+     "name_en": "Two cards, one-day script · T8 Qwen3.6, run 1",
+     "name_zh": "兩卡一起跑一天劇本・T8・Qwen3.6 第 1 輪",
+     "status": "wait",
+     "plan": [
+      "13:45",
+      "14:40"
+     ],
+     "note_en": "To about 14:40",
+     "note_zh": "約到 14:40",
+     "blk_en": "T8",
+     "blk_zh": "T8"
+    },
+    {
+     "key": "tc_t7",
+     "pair": true,
+     "name_en": "Two cards, one-day script · T7 / T7i best engine",
+     "name_zh": "兩卡一起跑一天劇本・T7／T7i 最佳引擎",
+     "status": "wait",
+     "plan": [
+      "14:40",
+      "16:30"
+     ],
+     "note_en": "To about 16:30 · needs the engine choice from R&D (best_engine.txt)",
+     "note_zh": "約到 16:30・需研發部給引擎（best_engine.txt）",
+     "blk_en": "T7 / T7i",
+     "blk_zh": "T7／T7i"
+    },
+    {
+     "key": "c3_v6b",
+     "name_en": "Three cards · V6b (V6 re-run with the fixed re-send rule)",
+     "name_zh": "三卡・V6b（V6 改送條件修正後重跑）",
+     "status": "wait",
+     "plan": [
+      "16:30",
+      "17:15"
+     ],
+     "note_en": "About 16:30–17:15, last in the queue",
+     "note_zh": "約 16:30～17:15，排在最後",
+     "blk_en": "V6b",
+     "blk_zh": "V6b"
     }
    ]
   },
@@ -894,22 +1164,54 @@
      "note_en": "Done 04:42–05:26 · Qwen3.6 unaffected when the GPU 2 Gemma card stopped · Gemma card-stop failures for reference only (re-send bug, fixed)",
      "note_zh": "04:42～05:26 完成・停 GPU 2 Gemma 卡時 Qwen3.6 不受影響・Gemma 停卡失敗數僅供參考（改送條件缺陷，已修正）",
      "result": "three-card-sim.html"
+    },
+    {
+     "key": "c3_v6b",
+     "name_en": "Three cards · V6b (V6 re-run with the fixed re-send rule)",
+     "name_zh": "三卡・V6b（V6 改送條件修正後重跑）",
+     "status": "wait",
+     "plan": [
+      "16:30",
+      "17:15"
+     ],
+     "note_en": "About 16:30–17:15, last in the queue",
+     "note_zh": "約 16:30～17:15，排在最後",
+     "blk_en": "V6b",
+     "blk_zh": "V6b"
     }
    ]
   }
  ],
  "later": [
   {
+   "name_en": "Cancelled: run 2 (switching) of T3b, T3, T3c, T3di and T8",
+   "name_zh": "取消：T3b、T3、T3c、T3di、T8 的第 2 輪（轉卡）",
+   "note_en": "R&D decision: switching does not help",
+   "note_zh": "研發部決定，轉卡沒有幫助",
+   "tag": [
+    "Cancelled",
+    "取消"
+   ]
+  },
+  {
+   "name_en": "Not scheduled: T4 / T4i / T1i (script not written)",
+   "name_zh": "未排：T4／T4i／T1i（腳本未寫）",
+   "note_en": "T5 / T5b not scheduled either",
+   "note_zh": "T5／T5b 也不排",
+   "tag": [
+    "Not scheduled",
+    "未排"
+   ]
+  },
+  {
    "name_en": "V7 (extra test): skipped, not approved by David",
    "name_zh": "V7（補測）：略過，David 未同意",
    "note_en": "Runs only if David approves",
-   "note_zh": "David 同意才跑"
-  },
-  {
-   "name_en": "Next (times sent per run): T3b run 2 → T3bi (after T3b run 1 finishes) → T3c → T3di → T8 → T7 / T7i → T4 / T4i → T1i → T3 ×2 re-run → V6b (last)",
-   "name_zh": "之後（時間逐格通知）：T3b 第 2 輪 → T3bi（T3b 第 1 輪完成才跑）→ T3c → T3di → T8 → T7／T7i → T4／T4i → T1i → T3 ×2 補跑 → V6b（最後）",
-   "note_en": "T5 / T5b not scheduled",
-   "note_zh": "T5／T5b 不排"
+   "note_zh": "David 同意才跑",
+   "tag": [
+    "Skipped",
+    "略過"
+   ]
   }
  ],
  "week": [
@@ -1098,5 +1400,10 @@
     ]
    ]
   ]
- }
+ },
+ "cut": 0,
+ "later_title": [
+  "Cancelled, not scheduled or skipped",
+  "取消、未排與略過"
+ ]
 }
