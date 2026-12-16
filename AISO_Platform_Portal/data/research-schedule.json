@@ -336,7 +336,7 @@
    "Full capability test: Gemma 4 26B vs Inkling 2 Mini (6 core + 4 extended)",
    "完整能力測試：Gemma 4 26B 對 Inkling 2 Mini（A 層 6 項＋B 層 4 項）"
   ],
-  "as_of": "23:53",
+  "as_of": "23:58",
   "models": [
    "Gemma 4 26B",
    "Inkling 2 Mini"
@@ -440,8 +440,8 @@
        "43.0%"
       ],
       [
-       "queue",
-       ""
+       "run",
+       "GPU 2 + 3 · from 23:58"
       ],
       [
        "Documents over 86K are cut from the middle to 64K, as the official script does",
@@ -455,15 +455,15 @@
        "68.6%"
       ],
       [
-       "run",
-       "GPU 2 · 110/420"
+       "done",
+       "77.1%"
       ]
      ],
      [
       "KL divergence",
       [
-       "run",
-       "GPU 3 · from 23:53"
+       "chk",
+       ""
       ],
       [
        "queue",

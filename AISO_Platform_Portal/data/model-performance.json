@@ -156,8 +156,8 @@
      "撞上限 7 題；只算有作答 69.7%；最弱 business、other 各 14／30；取 420 題（每類 30），抓回答開頭或結尾的選項字母評分"
     ],
     [
-     "Testing (GPU 3, from 23:53)",
-     "測試中（GPU 3，23:53 起）",
+     "Checking: baseline result looks wrong, not published",
+     "排查中：基準結果異常，暫不公布",
      "BF16 vs Q4_K_M, 100 passages × 2,048 tokens of English text",
      "BF16 對 Q4_K_M，100 段 × 2,048 token 英文文章"
     ]
@@ -207,12 +207,14 @@
      "準備中：待下載同意（1 MB）"
     ],
     [
-     "Queued (GPU 2, after MMLU-Pro)",
-     "排隊（GPU 2，接在 MMLU-Pro 後）"
+     "Testing (GPU 2 + 3, from 23:58)",
+     "測試中（GPU 2＋3，23:58 起）"
     ],
     [
-     "Testing (GPU 2)",
-     "測試中（GPU 2）"
+     "77.1% (324/420)",
+     "77.1%（324／420）",
+     "38 hit the 4,096 cap; answered only: 84.8%; math 30/30",
+     "38 題撞 4,096 上限；只算有作答 84.8%；數學 30／30"
     ],
     [
      "Preparing: runs on each card after its question sets",
@@ -447,6 +449,11 @@
    "col": 5,
    "en": "Traditional-Chinese knowledge: better (+4.9)",
    "zh": "繁中知識：較好（+4.9）"
+  },
+  {
+   "col": 8,
+   "en": "Knowledge (MMLU-Pro): better (+8.5)",
+   "zh": "知識 MMLU-Pro：較好（+8.5）"
   }
  ],
  "stars_note": [
