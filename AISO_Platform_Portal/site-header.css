@@ -150,3 +150,5 @@ body .br-go .zhs,body .br-go .zh,body .br-go .zh-i,body .br-go small,body .prima
 .site-nav .nd-sub2:hover>.nd-fly,.site-nav .nd-sub2:focus-within>.nd-fly{display:block}
 .site-nav .nd-sub2.flip>.nd-fly{left:auto;right:100%}
 @media(max-width:700px){.site-nav .nd-sub .nd-fly .nd-fly{display:block}.site-nav .nd-sub2 .nd-arrow{display:none}}
+/* R&D 2026-12-16: at 1024px and below-wide screens the hidden Research menu stuck out past the right edge and made the page scroll sideways; open it leftwards instead */
+@media(max-width:1280px){.nav-dropdown.nav-research{left:auto;right:0}.nav-research .nd-fly{left:auto;right:100%}}
