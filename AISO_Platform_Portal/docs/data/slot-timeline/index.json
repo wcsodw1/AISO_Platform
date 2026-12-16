@@ -155,6 +155,22 @@
    "note_zh": "KV 為估算・Basalt 為 NVFP4，精度與 Q4_K_M／BF16 不同"
   },
   {
+   "id": "t8-r1-r1",
+   "day": "t8-R1-day-r1.json",
+   "en": "T8: Qwen3.6 35B × 2, llama.cpp b12887 batch 4096 (Q4_K_M), entry queue (R1), run 1",
+   "zh": "T8：Qwen3.6 35B 兩卡、llama.cpp b12887 batch 4096（Q4_K_M）、入口排隊（R1），第 1 輪",
+   "note_en": "KV is estimated",
+   "note_zh": "KV 為估算"
+  },
+  {
+   "id": "t8-r1-r2",
+   "day": "t8-R1-day-r2.json",
+   "en": "T8: Qwen3.6 35B × 2, llama.cpp b12887 batch 4096 (Q4_K_M), entry queue (R1), run 2",
+   "zh": "T8：Qwen3.6 35B 兩卡、llama.cpp b12887 batch 4096（Q4_K_M）、入口排隊（R1），第 2 輪",
+   "note_en": "KV is estimated",
+   "note_zh": "KV 為估算"
+  },
+  {
    "id": "t3-r1-r1",
    "day": "t3-R1-day-r1.json",
    "en": "T3: Gemma 4 26B × 2, vLLM nightly 0.34.0rc1 (BF16), entry queue (R1), run 1",
