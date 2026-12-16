@@ -4,8 +4,8 @@
   "同一張 RTX PRO 6000、同一引擎（llama.cpp Q4_K_M），比較各模型答題能力。"
  ],
  "first": [
-  "First pair: Inkling 2 Mini vs Gemma 4 26B — Gemma done; Inkling has only TMMLU+ left, about 20:30 (estimate)",
-  "第一組比較：Inkling 2 Mini 對 Gemma 4 26B，Gemma 完成；Inkling 只剩 TMMLU+，約 20:30 完成（推估）"
+  "First pair: Inkling 2 Mini vs Gemma 4 26B — tier A complete for both",
+  "第一組比較：Inkling 2 Mini 對 Gemma 4 26B，A 層兩模型全部完成"
  ],
  "foot": [
   "Retested from 12/16 on llama.cpp b12887 with standard test sets only. Gemma without thinking, cap 4,096. Inkling cannot turn thinking off, so minimum thinking; BFCL and HumanEval+ capped at 16,384, the rest at 4,096 (same as Gemma); hitting the cap counts as wrong, with the cut count listed.",
@@ -47,8 +47,8 @@
   {
    "en": "RULER 64K",
    "zh": "RULER 64K",
-   "tip_en": "Long documents: 13 task types × 10 at 8K and 64K; tier A 64K: 13 categories × 5 questions (Inkling takes about 4 min per 64K question on llama.cpp).",
-   "tip_zh": "長文件：8K 與 64K 各 13 類 × 10 題；A 層 64K 取 13 類 × 5 題（Inkling 在 llama.cpp 上 64K 一題約 4 分鐘）。",
+   "tip_en": "Long documents: 13 task types × 10 at 8K and 64K; tier A 64K: both models on the same 13 categories × 5 (Inkling takes about 4 min per question on llama.cpp).",
+   "tip_zh": "長文件：8K 與 64K 各 13 類 × 10 題；A 層 64K 兩模型同取 13 類 × 5 題（Inkling 在 llama.cpp 上一題約 4 分鐘）。",
    "stars_en": "★1.7K",
    "stars_zh": "★1.7K"
   },
@@ -126,8 +126,8 @@
     [
      "95.0% (same 65)",
      "95.0%（同 65 題）",
-     "Same 65 questions as Inkling (13 categories × 5); all 130: 93.5%",
-     "與 Inkling 同一批 65 題（13 類 × 5）；全 130 題為 93.5%"
+     "64K: both models on the same 13 categories × 5; Gemma on all 130: 93.5%. Cost: Gemma 49 output tokens on average, 2,188 s of requests in total",
+     "64K 兩模型同取 13 類 × 5 題；Gemma 全 130 題為 93.5%。成本：Gemma 平均輸出 49 token，請求耗時合計 2,188 秒"
     ],
     [
      "88.9% (481/541)",
@@ -140,20 +140,20 @@
      "71.5%（479／670）"
     ],
     [
-     "Preparing: after tier A",
-     "準備中：A 層之後"
+     "Preparing: question file awaiting download approval",
+     "準備中：題庫檔待下載同意"
     ],
     [
-     "Preparing: after tier A",
-     "準備中：A 層之後"
+     "Testing (from 23:29)",
+     "測試中（23:29 起）"
     ],
     [
-     "Preparing: after tier A",
-     "準備中：A 層之後"
+     "Testing (from 23:29)",
+     "測試中（23:29 起）"
     ],
     [
-     "Preparing: after tier A",
-     "準備中：A 層之後"
+     "Preparing: after MMLU-Pro and LongBench v2",
+     "準備中：排在 MMLU-Pro、LongBench v2 之後"
     ]
    ]
   },
@@ -181,8 +181,8 @@
     [
      "87.7% (65)",
      "87.7%（65 題）",
-     "13 categories × 5; 7 hit the 4,096 cap; cwe 0%, fwe 60%",
-     "13 類 × 5 題；7 題撞 4,096 上限；cwe 0%、fwe 60%"
+     "Hit the cap on 7 (1 loop, 6 too long); weakest: cwe 0%, fwe 60%; qa_2: Inkling 80% beats Gemma 40%. Cost: 697 output tokens on average, 26,737 s of requests in total (about 12× Gemma)",
+     "撞上限 7 題（迴圈 1、太長 6）；弱項 cwe 0%、fwe 60%；qa_2 Inkling 80% 優於 Gemma 40%。成本：平均輸出 697 token，請求耗時合計 26,737 秒（約 Gemma 的 12 倍）"
     ],
     [
      "87.6% (474/541)",
@@ -191,26 +191,26 @@
      "嚴格；寬鬆 482。撞上限 35 題（迴圈 30、太長 5）"
     ],
     [
-     "Testing",
-     "測試中",
-     "From 17:53 IFEval, RULER and TMMLU+ capped at 4,096 (only BFCL and HumanEval+ at 16,384); hitting the cap counts as wrong, with the cut count listed",
-     "17:53 起 IFEval、RULER、TMMLU+ 上限 4,096（只有 BFCL、HumanEval+ 是 16,384），撞上限算答錯，另列撞上限題數"
+     "76.4% (512/670)",
+     "76.4%（512／670）",
+     "91 hit the 4,096 cap (30 reasoning loops); counting only answered questions: 88.4%",
+     "91 題撞 4,096 上限（其中 30 題思考迴圈）；只算有作答的答對率 88.4%"
     ],
     [
-     "Preparing: after tier A",
-     "準備中：A 層之後"
+     "Preparing: question file awaiting download approval",
+     "準備中：題庫檔待下載同意"
     ],
     [
-     "Preparing: after tier A",
-     "準備中：A 層之後"
+     "Testing (from 23:29)",
+     "測試中（23:29 起）"
     ],
     [
-     "Preparing: after tier A",
-     "準備中：A 層之後"
+     "Testing (from 23:29)",
+     "測試中（23:29 起）"
     ],
     [
-     "Preparing: after tier A",
-     "準備中：A 層之後"
+     "Preparing: after MMLU-Pro and LongBench v2",
+     "準備中：排在 MMLU-Pro、LongBench v2 之後"
     ]
    ]
   },
@@ -427,13 +427,18 @@
   },
   {
    "col": 3,
-   "en": "Long documents 64K: weaker (−7.3)",
-   "zh": "長文件 64K：較弱（−7.3）"
+   "en": "Long documents 64K: clearly weaker (−7.3)",
+   "zh": "長文件 64K：明顯較弱（−7.3）"
   },
   {
    "col": 4,
    "en": "Following instructions: on par (−1.3)",
    "zh": "照指示回答：相當（−1.3）"
+  },
+  {
+   "col": 5,
+   "en": "Traditional-Chinese knowledge: better (+4.9)",
+   "zh": "繁中知識：較好（+4.9）"
   }
  ],
  "stars_note": [
@@ -489,7 +494,7 @@
   }
  ],
  "verdict": [
-  "Inkling matches Gemma on following instructions; it is clearly weaker on long documents, mainly because its reasoning does not stop and the answer never gets written within the cap",
-  "Inkling 照指示回答與 Gemma 相當；長文件明顯較弱，主因是思考停不下來，在上限內沒寫出答案"
+  "Inkling matches Gemma on tool calling, coding and following instructions, is better on Traditional-Chinese knowledge (+4.9), and is clearly weaker on long documents (8K −15.4, 64K −7.3), mainly because its reasoning does not stop and the answer never gets written within the cap",
+  "Inkling 呼叫工具、寫程式、照指示回答與 Gemma 相當，繁中知識較好（+4.9）；長文件明顯較弱（8K −15.4、64K −7.3），主因是思考停不下來，在上限內沒寫出答案"
  ]
 }
