@@ -166,6 +166,27 @@
     var row = function (p) { return '<a class="al-go" href="#' + p[0] + '"><b>' + bi(p[1][0], p[1][1]) + "</b><span>" + bi(p[2][0], p[2][1]) + '</span><span' + (p[0] === "cat-quality" ? "" : ' class="al-pm"') + '>' + '<ul class="al-ul">' + p[3].map(function (t) { var sp = function (s, k) { var i = s.indexOf(k); return i < 0 ? '<b class="al-gn">' + s + '</b>' : '<b class="al-gn">' + s.slice(0, i) + '</b>'; }; /* David 2026-12-16: green = the gain only; 「細節拿掉 再點進去的項目提到就好」「總攬不要太多細節」: no brackets here */ return "<li>" + bi(t[0] + ": " + sp(t[2], " ("), t[1] + "：" + sp(t[3], "（")) + "</li>"; }).join("") + '</ul><span class="al-base">' + bi(p[4][0], p[4][1]) + '</span></span><i aria-hidden="true">→</i></a>'; };
     return '<section class="al-ps"><h2 class="al-cat">' + bi("Each kind of technique and what it brought", "各類技術與帶來的改善") + '</h2><div class="al-go al-hd5"><span>' + bi("Category", "類別") + "</span><span>" + bi("What it changes", "做什麼") + "</span><span>" + bi("Measured result", "實測結果") + "</span><i></i></div>" + PS.map(row).join("") + "</section>";
   }
+  /* David 2026-12-16 「能力的部分我說過全部都要提到測試集」: the overview names every test set, measured or not.
+     Read from data/model-performance.json (the Model Performance tab), so new results show up here by themselves. */
+  function capSets(root) {
+    var ul = root.querySelector('.al-go[href="#cat-models"] .al-ul'); if (!ul) return;
+    fetch("data/model-performance.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (M) {
+      var pair = ["Gemma 4 26B", "Inkling 2 Mini"].map(function (n) { return M.rows.filter(function (x) { return x.en === n; })[0]; }).filter(Boolean);
+      ul.innerHTML = M.cols.map(function (c, i) {
+        var n = (/^(\d+) 題/.exec(c.tip_zh) || [])[1], more = n && c.zh.indexOf(n) < 0;
+        var en = c.en + (more ? " (" + n + ")" : ""), zh = c.zh + (more ? "（" + n + " 題）" : "");
+        var got = pair.filter(function (r) { return r.cells[i] && r.cells[i][1] !== "未測"; });
+        if (!got.length) return "<li>" + bi(en + ': <span class="al-gy">not tested</span>', zh + '：<span class="al-gy">未測</span>') + "</li>";
+        var val = function (r, k) {
+          if (got.indexOf(r) < 0) return k ? "未測" : "not tested";
+          var cut = /(\d+) 題被[^；）]*截斷/.exec(r.cells[i][1]);
+          return r.cells[i][k].replace(/\s*[（(].*$/, "") + (cut ? (k ? "（" + cut[1] + " 題被截斷，偏低）" : " (" + cut[1] + " cut off, so low)") : "");
+        };
+        return "<li>" + bi(en + ': <b class="al-gn">' + pair.map(function (r) { return r.en + " " + val(r, 0); }).join(" · ") + "</b>",
+          zh + '：<b class="al-gn">' + pair.map(function (r) { return r.zh + " " + val(r, 1); }).join("・") + "</b>") + "</li>";
+      }).join("");
+    }).catch(function () {});
+  }
   /* put the list into a host element; the same element is reused when the page redraws itself */
   window.aisoList = function (host) {
     if (!host) return;
@@ -187,6 +208,7 @@
         if (!host.classList.contains("br-list")) c = [c[0], c[1], c[2].filter(function (it) { return !/#(models|tier)$/.test(it[4]); })];
         return '<section id="al-' + i + '"><h2 class="al-cat">' + bi(c[0], c[1]) + " <b>" + c[2].length + "</b></h2>" + (!i && !host.classList.contains("br-list") ? DASH : "") /* DASH_HOOK */ + (i || (MF && MF !== "pro6000") ? "" : '<div class="al-bl"><details><summary>' + bi("Baseline: PRO 6000 · llama.cpp · Inkling 2 Mini / Gemma 4 26B · Q4_K_M ⓘ", "基準：PRO 6000・llama.cpp・Inkling 2 Mini／Gemma 4 26B・Q4_K_M ⓘ") + "</summary><p>" + bi("Baseline = one RTX PRO 6000 (96 GB) · llama.cpp · Inkling 2 Mini and Gemma 4 26B · Q4_K_M (KV f16) · 1 and 5 users × 4K/8K/16K input · 1,024 output · median of 3 · prefix cache off. Every engine in the side-by-side table is compared with this baseline on the same card; each row below names its own.", "基準＝RTX PRO 6000 單卡（96 GB）・llama.cpp・Inkling 2 Mini 與 Gemma 4 26B・Q4_K_M（KV f16）・1 人／5 人 × 輸入 4K／8K／16K・輸出 1024・3 次取中位數・前綴快取關閉。總表各引擎皆與同一張卡上的此基準比較；下列各項另標自己的對照。") + "</p><p>" + bi("llama.cpp (baseline): still competitive for one user with short input. vLLM: clearly faster with long input and more users, slower for one user at 4K; BF16 for Gemma, about 3× the video memory.", "llama.cpp（基準）：1 人、短輸入仍具競爭力。vLLM：長輸入、多人時明顯較快，1 人 4K 較慢；Gemma 用 BF16，顯存約 3 倍。") + "</p></details><p>" + bi("Most people per card at 4K (Gemma 4 26B): vLLM 20, then Basalt and SGLang 10.", "高併發：4K 單卡可服務人數最多為 vLLM 20 人，其次 Basalt、SGLang 10 人（Gemma 4 26B）。") + "</p></div>" + "") + (i || (MF && MF !== "pro6000") ? "" : host.classList.contains("br-list") ? '<a class="al-speed" href="' + B + 'engines">' + bi("Inference engines, side by side", "推論引擎比較") + "<span>" + bi("Speed, first word and answers →", "速度、首字與能力 →") + "</span></a>" : '<div class="al-speed al-two"><span>' + bi("Inference engines, side by side", "推論引擎比較") + '</span><span><a href="' + B + 'engines">' + bi("Summary: people, speed, answers →", "總表：人數、速度、答題 →") + '</a><a href="engine-speed.html">' + bi("Speed only, same conditions →", "同條件速度 →") + "</a></span></div>") + (c[2].some(function (it) { return NOTES[it[0]]; }) ? '<div class="al-r al-r4 al-hd" aria-hidden="true"><b>' + bi("Name", "名稱") + "</b><span>" + bi("Benefit", "效益") + "</span><span>" + bi("Result", "結果") + "</span><span>" + bi("Notes", "補充") + "</span><i></i></div>" : "") + c[2].map(function (it) { return row(E, it); }).join("") + "</section>";
       }).join("");
+      capSets(box);
       /* David 2026-12-16 「推論引擎為什麼長得跟其他不一樣」「那些描述可以放下面」: on Research the engine list comes first like every other category; the overview, baseline and links sit folded under it. */
       var s0 = box.querySelector("#al-0");
       if (s0 && !box.classList.contains("br-list")) {
