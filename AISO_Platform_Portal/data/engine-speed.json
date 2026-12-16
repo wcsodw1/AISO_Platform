@@ -454,6 +454,81 @@
      "result": "benchmark-result.html#magnitude",
      "note_en": "Expert weights run as NVFP4: precision differs",
      "note_zh": "專家層以 NVFP4 運算：精度不同"
+    },
+    {
+     "key": "vllm",
+     "name": "vLLM",
+     "same_precision": false,
+     "base": [
+      {
+       "cell": "1x4096",
+       "tok_s": 172.1,
+       "ttft_s": 0.61
+      },
+      {
+       "cell": "1x8192",
+       "tok_s": 161.1,
+       "ttft_s": 0.97
+      },
+      {
+       "cell": "1x16384",
+       "tok_s": 134.0,
+       "ttft_s": 1.62
+      },
+      {
+       "cell": "5x4096",
+       "tok_s": 394.4,
+       "ttft_s": 1.8
+      },
+      {
+       "cell": "5x8192",
+       "tok_s": 327.6,
+       "ttft_s": 3.13
+      },
+      {
+       "cell": "5x16384",
+       "tok_s": 235.3,
+       "ttft_s": 6.06
+      }
+     ],
+     "run": [
+      {
+       "cell": "1x4096",
+       "tok_s": 131.4,
+       "ttft_s": 0.19
+      },
+      {
+       "cell": "1x8192",
+       "tok_s": 128.3,
+       "ttft_s": 0.35
+      },
+      {
+       "cell": "1x16384",
+       "tok_s": 119.7,
+       "ttft_s": 0.81
+      },
+      {
+       "cell": "5x4096",
+       "tok_s": 361.7,
+       "ttft_s": 0.52
+      },
+      {
+       "cell": "5x8192",
+       "tok_s": 336.2,
+       "ttft_s": 0.99
+      },
+      {
+       "cell": "5x16384",
+       "tok_s": 285.7,
+       "ttft_s": 2.31
+      }
+     ],
+     "report": "research.html#cat-inference",
+     "result": "two-card-sim.html#pass-t3-R1",
+     "note_en": "vLLM starts answering 50–71% sooner; with one user it writes 11–24% fewer words per second (larger BF16 weights), and with 5 users on long inputs it pulls ahead (+3% to +21%). Matches the two-card day test. BF16 vs Q4_K_M: precision differs. Baseline llama.cpp b12887 Q4_K_M from GPU 7 before its fault, the two 8K cells from GPU 3 calibration, error about ±6%; vLLM figures are the mean of 3 runs on GPU 3 (12/16)",
+     "note_zh": "vLLM 首字快 50～71%；人少時每秒輸出略低（BF16 權重較大），人多、輸入長時反超。與兩卡情境一致。BF16 對 Q4_K_M：精度不同。基準 llama.cpp b12887 Q4_K_M 取自 GPU 7 故障前的值，8K 兩格改用 GPU 3 校正值，誤差約 ±6%；vLLM 為 GPU 3 三輪平均（12/16）",
+     "base_en": "b12887, earlier reference (±6%)",
+     "base_zh": "b12887，先前參考值（±6%）"
     }
    ]
   }
@@ -480,8 +555,8 @@
   },
   {
    "name": "vLLM",
-   "en": "BF16, not against llama.cpp Q4_K_M. On Gemma 4, vLLM cannot use Flash Attention (two head sizes, 256 and 512) and falls back to Triton attention; Gemma 4 vLLM figures are Triton figures",
-   "zh": "BF16，未與 llama.cpp Q4_K_M 同條件。Gemma 4 因注意力頭維度不一（256 與 512），vLLM 無法使用 Flash Attention，改以 Triton 執行；Gemma 4 的 vLLM 數據皆為 Triton 結果",
+   "en": "Gemma 4 26B now measured against llama.cpp b12887 Q4_K_M (table above); Inkling still running. BF16 on vLLM: precision differs. On Gemma 4, vLLM cannot use Flash Attention (head sizes 256 and 512) and runs Triton attention",
+   "zh": "Gemma 4 26B 已與 llama.cpp b12887 Q4_K_M 對照（見上表）；Inkling 測試中。vLLM 為 BF16，精度不同。Gemma 4 因注意力頭維度不一（256 與 512），vLLM 無法使用 Flash Attention，改以 Triton 執行",
    "report": "lmcache-report.html"
   }
  ],
