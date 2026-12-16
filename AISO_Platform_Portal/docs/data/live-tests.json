@@ -416,8 +416,8 @@
       "09:00",
       "09:51"
      ],
-     "note_en": "Done 09:00:56–09:51 · Basalt 0.7.3 · Basalt runs NVFP4, a different precision from Q4_K_M · animation up; R&D grading pending",
-     "note_zh": "09:00:56～09:51 完成・Basalt 0.7.3・Basalt 為 NVFP4，精度與 Q4_K_M 不同・動畫已上，研發部評定待補",
+     "note_en": "Done 09:00:56–09:51 · Basalt 0.7.3, NVFP4 (different precision from Q4_K_M) · work tasks within 2.1 s from normal through surge; card stop 48–69 s with 3–6 failures per run",
+     "note_zh": "09:00:56～09:51 完成・Basalt 0.7.3、NVFP4（精度與 Q4_K_M 不同）・平時到爆量一般工作 2.1 秒內出字；停卡時 48～69 秒、每輪失敗 3～6 筆",
      "blk_en": "T3b",
      "blk_zh": "T3b",
      "result": "two-card-sim.html"
@@ -926,8 +926,8 @@
       "09:00",
       "09:51"
      ],
-     "note_en": "Done 09:00:56–09:51 · Basalt 0.7.3 · Basalt runs NVFP4, a different precision from Q4_K_M · animation up; R&D grading pending",
-     "note_zh": "09:00:56～09:51 完成・Basalt 0.7.3・Basalt 為 NVFP4，精度與 Q4_K_M 不同・動畫已上，研發部評定待補",
+     "note_en": "Done 09:00:56–09:51 · Basalt 0.7.3, NVFP4 (different precision from Q4_K_M) · work tasks within 2.1 s from normal through surge; card stop 48–69 s with 3–6 failures per run",
+     "note_zh": "09:00:56～09:51 完成・Basalt 0.7.3、NVFP4（精度與 Q4_K_M 不同）・平時到爆量一般工作 2.1 秒內出字；停卡時 48～69 秒、每輪失敗 3～6 筆",
      "blk_en": "T3b",
      "blk_zh": "T3b",
      "result": "two-card-sim.html"
