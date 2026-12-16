@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "14:27",
+ "updated": "14:31",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -564,12 +564,8 @@
      "name_en": "Three cards · V6b (V6 re-run with the fixed re-send rule)",
      "name_zh": "三卡・V6b（V6 改送條件修正後重跑）",
      "status": "stop",
-     "plan": [
-      "17:00",
-      "17:45"
-     ],
-     "note_en": "Paused: GPU 7 hardware memory error at 14:25, card disabled",
-     "note_zh": "暫停：GPU 7 於 14:25 發生硬體記憶體錯誤，已停用",
+     "note_en": "Paused (hardware): GPU 7 disabled",
+     "note_zh": "暫停（硬體）：GPU 7 已停用",
      "blk_en": "V6b",
      "blk_zh": "V6b"
     },
@@ -578,12 +574,8 @@
      "name_en": "Three cards · V7 (Gemma batch 4096 + QAT + MTP on b12887)",
      "name_zh": "三卡・V7（Gemma 在 b12887 上同時加大 batch＋QAT＋MTP）",
      "status": "stop",
-     "plan": [
-      "16:30",
-      "17:15"
-     ],
-     "note_en": "Paused: GPU 7 hardware memory error at 14:25, card disabled",
-     "note_zh": "暫停：GPU 7 於 14:25 發生硬體記憶體錯誤，已停用",
+     "note_en": "Paused (hardware): GPU 7 disabled",
+     "note_zh": "暫停（硬體）：GPU 7 已停用",
      "blk_en": "V7",
      "blk_zh": "V7"
     },
@@ -592,12 +584,8 @@
      "name_en": "Three cards · V8 (each card on its best engine)",
      "name_zh": "三卡・V8（三卡各用最佳引擎）",
      "status": "stop",
-     "plan": [
-      "17:45",
-      "18:30"
-     ],
-     "note_en": "Paused: GPU 7 hardware memory error at 14:25, card disabled",
-     "note_zh": "暫停：GPU 7 於 14:25 發生硬體記憶體錯誤，已停用",
+     "note_en": "Paused (hardware): GPU 7 disabled",
+     "note_zh": "暫停（硬體）：GPU 7 已停用",
      "blk_en": "V8",
      "blk_zh": "V8"
     },
@@ -1163,12 +1151,8 @@
      "name_en": "Three cards · V6b (V6 re-run with the fixed re-send rule)",
      "name_zh": "三卡・V6b（V6 改送條件修正後重跑）",
      "status": "stop",
-     "plan": [
-      "17:00",
-      "17:45"
-     ],
-     "note_en": "Paused: GPU 7 hardware memory error at 14:25, card disabled",
-     "note_zh": "暫停：GPU 7 於 14:25 發生硬體記憶體錯誤，已停用",
+     "note_en": "Paused (hardware): GPU 7 disabled",
+     "note_zh": "暫停（硬體）：GPU 7 已停用",
      "blk_en": "V6b",
      "blk_zh": "V6b"
     },
@@ -1177,12 +1161,8 @@
      "name_en": "Three cards · V7 (Gemma batch 4096 + QAT + MTP on b12887)",
      "name_zh": "三卡・V7（Gemma 在 b12887 上同時加大 batch＋QAT＋MTP）",
      "status": "stop",
-     "plan": [
-      "16:30",
-      "17:15"
-     ],
-     "note_en": "Paused: GPU 7 hardware memory error at 14:25, card disabled",
-     "note_zh": "暫停：GPU 7 於 14:25 發生硬體記憶體錯誤，已停用",
+     "note_en": "Paused (hardware): GPU 7 disabled",
+     "note_zh": "暫停（硬體）：GPU 7 已停用",
      "blk_en": "V7",
      "blk_zh": "V7"
     },
@@ -1191,12 +1171,8 @@
      "name_en": "Three cards · V8 (each card on its best engine)",
      "name_zh": "三卡・V8（三卡各用最佳引擎）",
      "status": "stop",
-     "plan": [
-      "17:45",
-      "18:30"
-     ],
-     "note_en": "Paused: GPU 7 hardware memory error at 14:25, card disabled",
-     "note_zh": "暫停：GPU 7 於 14:25 發生硬體記憶體錯誤，已停用",
+     "note_en": "Paused (hardware): GPU 7 disabled",
+     "note_zh": "暫停（硬體）：GPU 7 已停用",
      "blk_en": "V8",
      "blk_zh": "V8"
     },
@@ -1350,12 +1326,8 @@
      "name_en": "Three cards · V6b (V6 re-run with the fixed re-send rule)",
      "name_zh": "三卡・V6b（V6 改送條件修正後重跑）",
      "status": "stop",
-     "plan": [
-      "17:00",
-      "17:45"
-     ],
-     "note_en": "Paused: GPU 7 hardware memory error at 14:25, card disabled",
-     "note_zh": "暫停：GPU 7 於 14:25 發生硬體記憶體錯誤，已停用",
+     "note_en": "Paused (hardware): GPU 7 disabled",
+     "note_zh": "暫停（硬體）：GPU 7 已停用",
      "blk_en": "V6b",
      "blk_zh": "V6b"
     },
@@ -1364,12 +1336,8 @@
      "name_en": "Three cards · V7 (Gemma batch 4096 + QAT + MTP on b12887)",
      "name_zh": "三卡・V7（Gemma 在 b12887 上同時加大 batch＋QAT＋MTP）",
      "status": "stop",
-     "plan": [
-      "16:30",
-      "17:15"
-     ],
-     "note_en": "Paused: GPU 7 hardware memory error at 14:25, card disabled",
-     "note_zh": "暫停：GPU 7 於 14:25 發生硬體記憶體錯誤，已停用",
+     "note_en": "Paused (hardware): GPU 7 disabled",
+     "note_zh": "暫停（硬體）：GPU 7 已停用",
      "blk_en": "V7",
      "blk_zh": "V7"
     },
@@ -1378,24 +1346,16 @@
      "name_en": "Three cards · V8 (each card on its best engine)",
      "name_zh": "三卡・V8（三卡各用最佳引擎）",
      "status": "stop",
-     "plan": [
-      "17:45",
-      "18:30"
-     ],
-     "note_en": "Paused: GPU 7 hardware memory error at 14:25, card disabled",
-     "note_zh": "暫停：GPU 7 於 14:25 發生硬體記憶體錯誤，已停用",
+     "note_en": "Paused (hardware): GPU 7 disabled",
+     "note_zh": "暫停（硬體）：GPU 7 已停用",
      "blk_en": "V8",
      "blk_zh": "V8"
     },
     {
      "key": "g7_hw",
      "status": "stop",
-     "plan": [
-      "14:25",
-      "—"
-     ],
-     "note_en": "Paused: GPU 7 hardware memory error at 14:25, card disabled",
-     "note_zh": "暫停：GPU 7 於 14:25 發生硬體記憶體錯誤，已停用",
+     "note_en": "Paused (hardware): GPU 7 disabled",
+     "note_zh": "暫停（硬體）：GPU 7 已停用",
      "name_en": "GPU 7 single-card supplementary tests",
      "name_zh": "GPU 7 單卡補測",
      "blk_en": "GPU 7",
