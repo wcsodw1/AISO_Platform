@@ -693,44 +693,44 @@
  },
  "sglang": {
   "story": [
-   "Gemma 4 26B (BF16), 1 × NVIDIA RTX PRO 6000, 8 requests at once sharing about 3K tokens of opening text, reuse on in both engines. SGLang (development build) against vLLM 0.29.0.",
-   "Gemma 4 26B（BF16）、1 張 NVIDIA RTX PRO 6000；8 個併發請求、共用約 3 千 token 前文，兩引擎皆啟用重用。比較 SGLang（開發版）與 vLLM 0.29.0。"
+   "Two cards, one-day scenario (19 users normal → 38 at peak), Gemma 4 26B, everyday-work first word p95. Baseline: llama.cpp b12887 Q4_K_M on the same scenario (T3d R1). Comparison: vLLM 3.1 s (−94%), Basalt 1.5 s (−97%).",
+   "兩卡一天情境（平時 19 人 → 尖峰 38 人）、Gemma 4 26B，一般工作首字 p95。基準：同情境 llama.cpp b12887 Q4_K_M（T3d R1）。比較：vLLM 3.1 秒（−94%）、Basalt 1.5 秒（−97%）。"
   ],
   "a": [
    [
-    "vLLM (baseline)",
-    "vLLM（基準）"
+    "llama.cpp Q4_K_M (baseline, T3d)",
+    "llama.cpp Q4_K_M（基準，T3d）"
    ],
    [
     [
-     "first word 202 ms",
-     "首字 202 毫秒"
+     "peak first word 50.6 s",
+     "尖峰首字 50.6 秒"
     ]
    ]
   ],
   "b": [
    [
-    "SGLang",
-    "SGLang"
+    "SGLang BF16 (T3c)",
+    "SGLang BF16（T3c）"
    ],
    [
     [
-     "first word 224 ms",
-     "首字 224 毫秒"
+     "peak first word 21.1 s",
+     "尖峰首字 21.1 秒"
     ]
    ]
   ],
   "chips": [
    {
-    "v": "+11%",
-    "en": "first word, slower than vLLM (224 vs 202 ms, both with reuse on)",
-    "zh": "首字比 vLLM 慢（224 對 202 毫秒，兩者皆啟用重用）",
-    "good": false
+    "v": "−58%",
+    "en": "peak first word 50.6 → 21.1 s vs baseline llama.cpp Q4_K_M (T3d); normal 5.6 → 1.2 s (−79%); surge unchanged (103.7 → 104.8 s)",
+    "zh": "尖峰首字 50.6 → 21.1 秒，對基準 llama.cpp Q4_K_M（T3d）；平時 5.6 → 1.2 秒（−79%）；爆量持平（103.7 → 104.8 秒）",
+    "good": true
    },
    {
-    "v": "21 s",
-    "en": "two cards, one-day test, first word p95 at peak (Basalt 1.5 s, vLLM 3.1 s)",
-    "zh": "兩卡一天情境尖峰首字 p95（Basalt 1.5 秒、vLLM 3.1 秒）",
+    "v": "−1～−6%",
+    "en": "total output vs vLLM (1/8/32/64 users: 121/490/1078/1510 vs 129/509/1089/1580 tok/s); no same-condition baseline",
+    "zh": "合計每秒輸出對 vLLM（1／8／32／64 人：121／490／1078／1510 對 129／509／1089／1580 tok/s）；無同條件基準",
     "good": false
    }
   ],
@@ -739,8 +739,8 @@
    "兩卡一天情境（T3c）的 SGLang 關閉前綴重用（--disable-radix-cache），21 秒未計入重用效益，比較較公平。"
   ],
   "title": [
-   "SGLang: 11–46% slower than vLLM on the same card; 21 s at peak in the two-card one-day test (Basalt 1.5 s, vLLM 3.1 s); not adopted for now",
-   "SGLang：同卡比 vLLM 慢 11～46%；兩卡一天情境尖峰 21 秒（Basalt 1.5、vLLM 3.1），暫不採用"
+   "SGLang: peak first word 50.6 → 21.1 s (−58%) against llama.cpp, but behind vLLM (3.1 s) and Basalt (1.5 s); not adopted for now",
+   "SGLang：尖峰首字 50.6 → 21.1 秒（對 llama.cpp −58%），但不如 vLLM（3.1 秒）、Basalt（1.5 秒），暫不採用"
   ],
   "points": [
    [
@@ -758,12 +758,12 @@
    [
     "Benefit",
     "效益",
-    "No gain over vLLM",
-    "未優於 vLLM",
+    "Better than llama.cpp, behind vLLM and Basalt",
+    "優於 llama.cpp，不如 vLLM、Basalt",
     [
      [
-      "First word 15–46% later without shared text; total output within 6%",
-      "無共用前文時首字慢 15～46%；合計輸出差距 6% 以內"
+      "The output gain comes from reuse, which vLLM also has; SGLang itself is not faster than vLLM",
+      "每秒輸出的提升來自重用，vLLM 也有；SGLang 本身不比 vLLM 快"
      ]
     ]
    ],
@@ -796,8 +796,8 @@
    [
     "Method",
     "測試方法",
-    "Gemma 4 26B BF16 on one card against vLLM (12/06); two-card one-day test T3c with reuse off (12/16).",
-    "Gemma 4 26B BF16 單卡與 vLLM 比較（12/06）；兩卡一天情境 T3c 關閉重用（12/16）。"
+    "Two-card one-day test T3c against baseline T3d (llama.cpp Q4_K_M), reuse off (12/16). One-card test against vLLM (1K input, BF16, 12/06): no same-condition baseline, llama.cpp was not run on the same input.",
+    "兩卡一天情境 T3c 對基準 T3d（llama.cpp Q4_K_M），關閉重用（12/16）。單卡對 vLLM（1K 輸入、BF16，12/06）：無同條件基準（llama.cpp 未在相同輸入下測）。"
    ],
    [
     "Limitations",
@@ -814,8 +814,8 @@
   ],
   "out": {
    "kind": "wait",
-   "a": 0.202,
-   "b": 0.224
+   "a": 50.6,
+   "b": 21.1
   },
   "why": {
    "h": [
