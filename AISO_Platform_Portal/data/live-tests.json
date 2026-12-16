@@ -549,13 +549,13 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T7 / T7i best engine",
      "name_zh": "兩卡一起跑一天劇本・T7／T7i 最佳引擎",
-     "status": "run",
+     "status": "done",
      "plan": [
       "14:41",
-      "16:10"
+      "16:11"
      ],
      "note_en": "T7 done (14:41–15:26); T7i running from 15:26 to about 16:10",
-     "note_zh": "T7 完成（14:41–15:26）；T7i 15:26 起執行中，約到 16:10",
+     "note_zh": "T7 完成（14:41–15:26）；T7i 完成（15:26–16:11）",
      "blk_en": "T7 / T7i",
      "blk_zh": "T7／T7i"
     },
@@ -1136,13 +1136,13 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T7 / T7i best engine",
      "name_zh": "兩卡一起跑一天劇本・T7／T7i 最佳引擎",
-     "status": "run",
+     "status": "done",
      "plan": [
       "14:41",
-      "16:10"
+      "16:11"
      ],
      "note_en": "T7 done (14:41–15:26); T7i running from 15:26 to about 16:10",
-     "note_zh": "T7 完成（14:41–15:26）；T7i 15:26 起執行中，約到 16:10",
+     "note_zh": "T7 完成（14:41–15:26）；T7i 完成（15:26–16:11）",
      "blk_en": "T7 / T7i",
      "blk_zh": "T7／T7i"
     },

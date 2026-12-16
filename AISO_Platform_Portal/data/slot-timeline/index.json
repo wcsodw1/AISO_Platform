@@ -203,6 +203,22 @@
    "note_zh": "停卡停的是 64K 專用卡 B"
   },
   {
+   "id": "t7i-r1-r1",
+   "day": "t7i-R1-day-r1.json",
+   "en": "T7i: Inkling 2 Mini × 2, Basalt (NVFP4), long-document card (A: 4K/8K, B: 64K only), run 1",
+   "zh": "T7i：Inkling 2 Mini 兩卡、Basalt（NVFP4）、長文件專用卡（A 收 4K／8K，B 只收 64K），第 1 輪",
+   "note_en": "The card stop stopped card B (64K only)",
+   "note_zh": "停卡停的是 64K 專用卡 B"
+  },
+  {
+   "id": "t7i-r1-r2",
+   "day": "t7i-R1-day-r2.json",
+   "en": "T7i: Inkling 2 Mini × 2, Basalt (NVFP4), long-document card (A: 4K/8K, B: 64K only), run 2",
+   "zh": "T7i：Inkling 2 Mini 兩卡、Basalt（NVFP4）、長文件專用卡（A 收 4K／8K，B 只收 64K），第 2 輪",
+   "note_en": "The card stop stopped card B (64K only)",
+   "note_zh": "停卡停的是 64K 專用卡 B"
+  },
+  {
    "id": "t3c-r1-r1",
    "day": "t3c-R1-day-r1.json",
    "en": "T3c: Gemma 4 26B × 2, SGLang (BF16), entry queue (R1), run 1",
