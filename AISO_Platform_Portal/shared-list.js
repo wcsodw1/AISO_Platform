@@ -82,7 +82,7 @@
         QM.forEach(function (m, i) { all[i].innerHTML = qPlot(qRows(D, m[0]), Math.max(280, all[i].clientWidth || 320)); });
       };
       draw();
-      var last = window.innerWidth; window.addEventListener("resize", function () { if (window.innerWidth !== last) { last = window.innerWidth; draw(); } });
+      var last = host.clientWidth; new ResizeObserver(function () { var w = host.clientWidth; if (w && w !== last) { last = w; draw(); } }).observe(host);
       new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
     }).catch(function () { host.innerHTML = ""; });
   }
