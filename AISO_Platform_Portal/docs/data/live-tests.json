@@ -474,13 +474,13 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T3c SGLang, run 1 (rerun, memory 0.90)",
      "name_zh": "兩卡一起跑一天劇本・T3c・SGLang 第 1 輪（重跑，記憶體 0.90）",
-     "status": "wait",
+     "status": "fail",
      "plan": [
-      "12:30",
-      "13:25"
+      "11:46",
+      "11:57"
      ],
-     "note_en": "About 12:30–13:25",
-     "note_zh": "約 12:30～13:25",
+     "note_en": "Failed 11:57: the card-stop pre-check threshold was too strict (not an engine problem); fixed, re-run after T3di",
+     "note_zh": "11:57 失敗：停卡預檢門檻太嚴（非引擎問題），已修正，排在 T3di 後重跑",
      "blk_en": "T3c",
      "blk_zh": "T3c"
     },
@@ -489,13 +489,13 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T3di Inkling llama.cpp, run 1",
      "name_zh": "兩卡一起跑一天劇本・T3di・Inkling llama.cpp 第 1 輪",
-     "status": "run",
+     "status": "fail",
      "plan": [
       "11:34",
-      "12:30"
+      "11:46"
      ],
-     "note_en": "Started 11:34:31 · to about 12:30",
-     "note_zh": "11:34:31 起跑・約到 12:30",
+     "note_en": "Failed 11:46: the card-stop pre-check threshold was too strict (not an engine problem); fixed, re-run after T8",
+     "note_zh": "11:46 失敗：停卡預檢門檻太嚴（非引擎問題），已修正，排在 T8 後重跑",
      "blk_en": "T3di",
      "blk_zh": "T3di"
     },
@@ -504,15 +504,45 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T8 Qwen3.6, run 1",
      "name_zh": "兩卡一起跑一天劇本・T8・Qwen3.6 第 1 輪",
-     "status": "wait",
+     "status": "run",
      "plan": [
-      "13:25",
-      "14:20"
+      "11:57",
+      "12:45"
      ],
-     "note_en": "About 13:25–14:20",
-     "note_zh": "約 13:25～14:20",
+     "note_en": "Running · to about 12:45",
+     "note_zh": "執行中・約到 12:45",
      "blk_en": "T8",
      "blk_zh": "T8"
+    },
+    {
+     "key": "tc_t3di_r1b",
+     "pair": true,
+     "name_en": "Two cards, one-day script · T3di Inkling llama.cpp, run 1 (re-run)",
+     "name_zh": "兩卡一起跑一天劇本・T3di・Inkling llama.cpp 第 1 輪（重跑）",
+     "status": "wait",
+     "plan": [
+      "12:45",
+      "13:35"
+     ],
+     "note_en": "About 12:45–13:35",
+     "note_zh": "約 12:45～13:35",
+     "blk_en": "T3di",
+     "blk_zh": "T3di"
+    },
+    {
+     "key": "tc_t3c_r1c",
+     "pair": true,
+     "name_en": "Two cards, one-day script · T3c SGLang, run 1 (re-run)",
+     "name_zh": "兩卡一起跑一天劇本・T3c・SGLang 第 1 輪（重跑）",
+     "status": "wait",
+     "plan": [
+      "13:35",
+      "14:25"
+     ],
+     "note_en": "About 13:35–14:25",
+     "note_zh": "約 13:35～14:25",
+     "blk_en": "T3c",
+     "blk_zh": "T3c"
     },
     {
      "key": "tc_t7",
@@ -521,11 +551,11 @@
      "name_zh": "兩卡一起跑一天劇本・T7／T7i 最佳引擎",
      "status": "wait",
      "plan": [
-      "14:20",
-      "16:10"
+      "14:25",
+      "16:05"
      ],
-     "note_en": "About 14:20–16:10 · Inkling on Basalt; Gemma on Basalt",
-     "note_zh": "約 14:20～16:10・Inkling 用 Basalt；Gemma 用 Basalt",
+     "note_en": "About 14:25–16:05 · Inkling on Basalt; Gemma on Basalt",
+     "note_zh": "約 14:25～16:05・Inkling 用 Basalt；Gemma 用 Basalt",
      "blk_en": "T7 / T7i",
      "blk_zh": "T7／T7i"
     },
@@ -1043,13 +1073,13 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T3c SGLang, run 1 (rerun, memory 0.90)",
      "name_zh": "兩卡一起跑一天劇本・T3c・SGLang 第 1 輪（重跑，記憶體 0.90）",
-     "status": "wait",
+     "status": "fail",
      "plan": [
-      "12:30",
-      "13:25"
+      "11:46",
+      "11:57"
      ],
-     "note_en": "About 12:30–13:25",
-     "note_zh": "約 12:30～13:25",
+     "note_en": "Failed 11:57: the card-stop pre-check threshold was too strict (not an engine problem); fixed, re-run after T3di",
+     "note_zh": "11:57 失敗：停卡預檢門檻太嚴（非引擎問題），已修正，排在 T3di 後重跑",
      "blk_en": "T3c",
      "blk_zh": "T3c"
     },
@@ -1058,13 +1088,13 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T3di Inkling llama.cpp, run 1",
      "name_zh": "兩卡一起跑一天劇本・T3di・Inkling llama.cpp 第 1 輪",
-     "status": "run",
+     "status": "fail",
      "plan": [
       "11:34",
-      "12:30"
+      "11:46"
      ],
-     "note_en": "Started 11:34:31 · to about 12:30",
-     "note_zh": "11:34:31 起跑・約到 12:30",
+     "note_en": "Failed 11:46: the card-stop pre-check threshold was too strict (not an engine problem); fixed, re-run after T8",
+     "note_zh": "11:46 失敗：停卡預檢門檻太嚴（非引擎問題），已修正，排在 T8 後重跑",
      "blk_en": "T3di",
      "blk_zh": "T3di"
     },
@@ -1073,15 +1103,45 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T8 Qwen3.6, run 1",
      "name_zh": "兩卡一起跑一天劇本・T8・Qwen3.6 第 1 輪",
-     "status": "wait",
+     "status": "run",
      "plan": [
-      "13:25",
-      "14:20"
+      "11:57",
+      "12:45"
      ],
-     "note_en": "About 13:25–14:20",
-     "note_zh": "約 13:25～14:20",
+     "note_en": "Running · to about 12:45",
+     "note_zh": "執行中・約到 12:45",
      "blk_en": "T8",
      "blk_zh": "T8"
+    },
+    {
+     "key": "tc_t3di_r1b",
+     "pair": true,
+     "name_en": "Two cards, one-day script · T3di Inkling llama.cpp, run 1 (re-run)",
+     "name_zh": "兩卡一起跑一天劇本・T3di・Inkling llama.cpp 第 1 輪（重跑）",
+     "status": "wait",
+     "plan": [
+      "12:45",
+      "13:35"
+     ],
+     "note_en": "About 12:45–13:35",
+     "note_zh": "約 12:45～13:35",
+     "blk_en": "T3di",
+     "blk_zh": "T3di"
+    },
+    {
+     "key": "tc_t3c_r1c",
+     "pair": true,
+     "name_en": "Two cards, one-day script · T3c SGLang, run 1 (re-run)",
+     "name_zh": "兩卡一起跑一天劇本・T3c・SGLang 第 1 輪（重跑）",
+     "status": "wait",
+     "plan": [
+      "13:35",
+      "14:25"
+     ],
+     "note_en": "About 13:35–14:25",
+     "note_zh": "約 13:35～14:25",
+     "blk_en": "T3c",
+     "blk_zh": "T3c"
     },
     {
      "key": "tc_t7",
@@ -1090,11 +1150,11 @@
      "name_zh": "兩卡一起跑一天劇本・T7／T7i 最佳引擎",
      "status": "wait",
      "plan": [
-      "14:20",
-      "16:10"
+      "14:25",
+      "16:05"
      ],
-     "note_en": "About 14:20–16:10 · Inkling on Basalt; Gemma on Basalt",
-     "note_zh": "約 14:20～16:10・Inkling 用 Basalt；Gemma 用 Basalt",
+     "note_en": "About 14:25–16:05 · Inkling on Basalt; Gemma on Basalt",
+     "note_zh": "約 14:25～16:05・Inkling 用 Basalt；Gemma 用 Basalt",
      "blk_en": "T7 / T7i",
      "blk_zh": "T7／T7i"
     },
