@@ -213,7 +213,7 @@
    "zh": "引擎速度對照",
    "owner": "David",
    "status": "done",
-   "desc": "AMD 迷你電腦、同一模型檔：單人比 llama.cpp 快 30~98%、首字快 2~3 倍；100 題答對 91 對 93",
+   "desc": "AMD AISO1（Ryzen AI Max+ 395）、同一模型檔：單人比 llama.cpp 快 30~98%、首字快 2~3 倍；100 題答對 91 對 93",
    "added": "2026-12-04",
    "done": "2026-12-09",
    "parts": [

@@ -1156,8 +1156,8 @@
    }
   ],
   "note": [
-   "Same model file, one person, on the AMD mini PC (AISO1), not the PRO 6000.",
-   "相同模型檔、單一請求；測試平台為 AMD 迷你電腦（AISO1），非 PRO 6000。"
+   "Same model file, one person, on the AMD AISO1 (Ryzen AI Max+ 395), not the PRO 6000.",
+   "相同模型檔、單一請求；測試平台為 AMD AISO1（Ryzen AI Max+ 395），非 PRO 6000。"
   ],
   "title": [
    "Long documents are read faster",
@@ -1167,8 +1167,8 @@
    [
     "Use when",
     "採用",
-    "Long documents on the AMD mini PC",
-    "AMD 迷你電腦處理長文件",
+    "Long documents on the AMD AISO1 (Ryzen AI Max+ 395)",
+    "AMD AISO1（Ryzen AI Max+ 395）處理長文件",
     [
      [
       "Recommended for this case",
@@ -1211,8 +1211,8 @@
       "5 併發尚未測試"
      ],
      [
-      "Measured on the AMD mini PC, not the PRO 6000",
-      "測試平台為 AMD 迷你電腦，非 PRO 6000"
+      "Measured on the AMD AISO1 (Ryzen AI Max+ 395), not the PRO 6000",
+      "測試平台為 AMD AISO1（Ryzen AI Max+ 395），非 PRO 6000"
      ]
     ]
    ]
@@ -1221,8 +1221,8 @@
    [
     "Method",
     "測試方法",
-    "The same model file as llama.cpp, one user, 4K / 8K / 16K, AMD mini PC, mean of 3 runs.",
-    "與 llama.cpp 使用相同模型檔；單一請求、輸入 4K／8K／16K、AMD 迷你電腦，取 3 次平均。"
+    "The same model file as llama.cpp, one user, 4K / 8K / 16K, AMD AISO1 (Ryzen AI Max+ 395), mean of 3 runs.",
+    "與 llama.cpp 使用相同模型檔；單一請求、輸入 4K／8K／16K、AMD AISO1（Ryzen AI Max+ 395），取 3 次平均。"
    ],
    [
     "Limitations",
@@ -1257,8 +1257,8 @@
      "文件越長差距越大，主因為提示讀取速度提升；草稿模型僅對短問題有效。"
     ],
     [
-     "Tested on the AMD mini PC, not the PRO 6000.",
-     "測試機為 AMD 迷你電腦，非 PRO 6000。"
+     "Tested on the AMD AISO1 (Ryzen AI Max+ 395), not the PRO 6000.",
+     "測試機為 AMD AISO1（Ryzen AI Max+ 395），非 PRO 6000。"
     ]
    ],
    "src": [
@@ -2575,8 +2575,8 @@
     "暫不採用 ROCm",
     [
      [
-      "Keep Vulkan on the AMD mini PC",
-      "AMD 迷你電腦維持採用 Vulkan"
+      "Keep Vulkan on the AMD AISO1 (Ryzen AI Max+ 395)",
+      "AMD AISO1（Ryzen AI Max+ 395）維持採用 Vulkan"
      ]
     ]
    ],
@@ -2627,8 +2627,8 @@
    [
     "Limitations",
     "研究限制",
-    "Only the AMD mini PC and this ROCm build were tested.",
-    "僅涵蓋 AMD 迷你電腦與本 ROCm 版本。"
+    "Only the AMD AISO1 (Ryzen AI Max+ 395) and this ROCm build were tested.",
+    "僅涵蓋 AMD AISO1（Ryzen AI Max+ 395）與本 ROCm 版本。"
    ],
    [
     "Future work",

@@ -474,8 +474,8 @@
   },
   {
    "name": "gufo",
-   "en": "AMD mini PC only; no NVIDIA build",
-   "zh": "僅支援 AMD 迷你電腦，無 NVIDIA 版本",
+   "en": "AMD AISO1 (Ryzen AI Max+ 395) only; no NVIDIA build",
+   "zh": "僅支援 AMD AISO1（Ryzen AI Max+ 395），無 NVIDIA 版本",
    "report": "gufo-report.html"
   },
   {

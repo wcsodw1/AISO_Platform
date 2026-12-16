@@ -5,8 +5,8 @@
   "zh": "效能下降：每秒輸出較 Vulkan 少 4～70%",
   "items": [
    [
-    "The problem: on our AMD mini PC we run models through Vulkan. AMD also offers ROCm, its own software for AI.",
-    "問題：本平台 AMD 迷你電腦以 Vulkan 執行模型；AMD 另提供自有 AI 軟體 ROCm。"
+    "The problem: on our AMD AISO1 (Ryzen AI Max+ 395) we run models through Vulkan. AMD also offers ROCm, its own software for AI.",
+    "問題：本平台 AMD AISO1（Ryzen AI Max+ 395）以 Vulkan 執行模型；AMD 另提供自有 AI 軟體 ROCm。"
    ],
    [
     "The idea: keep the same engine, model and settings, and change only that layer.",
@@ -803,8 +803,8 @@
  ],
  "verdict": {
   "a": [
-   "ROCm vs Vulkan on our AMD mini PC",
-   "AMD 迷你電腦上 ROCm 對 Vulkan"
+   "ROCm vs Vulkan on our AMD AISO1 (Ryzen AI Max+ 395)",
+   "AMD AISO1（Ryzen AI Max+ 395）上 ROCm 對 Vulkan"
   ],
   "b": [
    "Same engine, model files and settings · 12 cases, 3 runs each · control: Vulkan",
