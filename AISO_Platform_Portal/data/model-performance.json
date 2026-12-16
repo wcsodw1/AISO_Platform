@@ -21,58 +21,58 @@
  ],
  "cols": [
   {
-   "en": "Traditional Chinese knowledge · TMMLU+",
-   "zh": "繁中知識 TMMLU+",
-   "tip_en": "660 questions (66 subjects × 10); tier A",
-   "tip_zh": "660 題（66 科 × 10）；A 層"
+   "en": "TMMLU+",
+   "zh": "TMMLU+",
+   "tip_en": "Traditional Chinese knowledge: 660 questions (66 subjects × 10); tier A",
+   "tip_zh": "繁中知識：660 題（66 科 × 10）；A 層"
   },
   {
-   "en": "Following instructions · IFEval",
-   "zh": "照指示 IFEval",
-   "tip_en": "541 prompts: does the answer follow format and length instructions; tier A",
-   "tip_zh": "541 題：回答是否照格式、長度等指示；A 層"
+   "en": "IFEval",
+   "zh": "IFEval",
+   "tip_en": "Following instructions: 541 prompts: does the answer follow format and length instructions; tier A",
+   "tip_zh": "照指示：541 題：回答是否照格式、長度等指示；A 層"
   },
   {
-   "en": "Calling tools · BFCL",
-   "zh": "呼叫工具 BFCL",
-   "tip_en": "52 cases (single, multiple, parallel calls), AST match; tier A",
-   "tip_zh": "52 題（單一／多個／平行呼叫），AST 比對；A 層"
+   "en": "BFCL",
+   "zh": "BFCL",
+   "tip_en": "Calling tools: 52 cases (single, multiple, parallel calls), AST match; tier A",
+   "tip_zh": "呼叫工具：52 題（單一／多個／平行呼叫），AST 比對；A 層"
   },
   {
-   "en": "Writing code · HumanEval+",
-   "zh": "寫程式 HumanEval+",
-   "tip_en": "164 problems, EvalPlus; tier A",
-   "tip_zh": "164 題，EvalPlus；A 層"
+   "en": "HumanEval+",
+   "zh": "HumanEval+",
+   "tip_en": "Writing code: 164 problems, EvalPlus; tier A",
+   "tip_zh": "寫程式：164 題，EvalPlus；A 層"
   },
   {
-   "en": "Long documents · RULER 8K / 64K",
-   "zh": "長文件 RULER 8K／64K",
-   "tip_en": "13 task types × 10 at 8K and 64K; tier A",
-   "tip_zh": "8K 與 64K 各 13 類 × 10 題；A 層"
+   "en": "RULER 8K/64K",
+   "zh": "RULER 8K／64K",
+   "tip_en": "Long documents: 13 task types × 10 at 8K and 64K; tier A",
+   "tip_zh": "長文件：8K 與 64K 各 13 類 × 10 題；A 層"
   },
   {
-   "en": "Knowledge and reasoning · MMLU-Pro",
-   "zh": "知識與推理 MMLU-Pro",
-   "tip_en": "420 questions (14 subjects × 30); tier B",
-   "tip_zh": "420 題（14 科 × 30）；B 層"
+   "en": "MMLU-Pro",
+   "zh": "MMLU-Pro",
+   "tip_en": "Knowledge and reasoning: 420 questions (14 subjects × 30); tier B",
+   "tip_zh": "知識與推理：420 題（14 科 × 30）；B 層"
   },
   {
-   "en": "Writing code · MBPP+",
-   "zh": "寫程式 MBPP+",
-   "tip_en": "378 problems, EvalPlus; tier B",
-   "tip_zh": "378 題，EvalPlus；B 層"
+   "en": "MBPP+",
+   "zh": "MBPP+",
+   "tip_en": "Writing code: 378 problems, EvalPlus; tier B",
+   "tip_zh": "寫程式：378 題，EvalPlus；B 層"
   },
   {
-   "en": "Long documents, real · LongBench v2",
-   "zh": "長文件（真實）LongBench v2",
-   "tip_en": "100 sampled, over 128K removed; tier B",
-   "tip_zh": "抽 100 題、去掉超過 128K；B 層"
+   "en": "LongBench v2",
+   "zh": "LongBench v2",
+   "tip_en": "Long documents, real: 100 sampled, over 128K removed; tier B",
+   "tip_zh": "長文件（真實）：抽 100 題、去掉超過 128K；B 層"
   },
   {
-   "en": "Quantisation loss · KL divergence",
-   "zh": "量化／引擎品質損失 KL divergence",
-   "tip_en": "Against full precision, 100 fixed passages; tier A",
-   "tip_zh": "對原始精度，固定 100 段文字；A 層"
+   "en": "KL divergence",
+   "zh": "KL divergence",
+   "tip_en": "Quantisation loss: Against full precision, 100 fixed passages; tier A",
+   "tip_zh": "量化／引擎品質損失：對原始精度，固定 100 段文字；A 層"
   }
  ],
  "rows": [
