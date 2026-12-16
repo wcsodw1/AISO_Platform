@@ -395,6 +395,13 @@
       draws.push(box ? function () { if (box.clientWidth) box.innerHTML = qPlot(rows, Math.max(280, Math.min(720, box.clientWidth)), true); } : null);
       panes[panes.length - 1].insertAdjacentElement("afterend", p); panes.push(p); old.remove();
     });
+    /* David 2026-12-16 「這部分每頁都重複出現就移動到最後一塊 四」: the vendor table gets its own fourth button instead of sitting under every block */
+    var ves = [].slice.call(s0.querySelectorAll(".al-ve, .al-vd")).filter(function (v) { return !v.closest(".al-ve") || v.classList.contains("al-ve"); }).filter(function (v) { return !panes.some(function (p) { return p.contains(v); }) || v.classList.contains("al-ve"); });
+    if (ves.length) {
+      var p4 = pane(); p4.className += " al-p4"; ves.forEach(function (v, i) { if (i) v.remove(); else p4.appendChild(v); });
+      panes[panes.length - 1].insertAdjacentElement("afterend", p4); panes.push(p4); draws.push(null);
+      bar.insertAdjacentHTML("beforeend", '<button type="button" role="tab" data-i="' + (panes.length - 1) + '" aria-selected="false">' + bi("4. Best setup by vendor", "四、各廠牌建議配置") + "</button>");
+    }
     var cur = 0, show = function (i) {
       cur = i;
       panes.forEach(function (p, j) { p.hidden = j !== i; });
