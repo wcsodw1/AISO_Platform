@@ -2714,8 +2714,8 @@
    },
    {
     "v": "99.5%",
-    "en": "requests answered",
-    "zh": "請求完成",
+    "en": "answered; 4 of 845 cut off at the stop",
+    "zh": "完成；845 個中 4 個停機時中斷",
     "good": true
    }
   ],
