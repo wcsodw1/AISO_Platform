@@ -30,11 +30,26 @@
     sec.querySelector(".al-cat").insertAdjacentHTML("afterend", h);
   }
   /* the detail list repeats the comparison above, so it is folded (「一樣的就該合併」) */
+  /* David 2026-12-16 「這個蠻重要的可以顯眼一點或展開名稱 滑動過去在展開條功能效益以及測試條件」: no collapsed fold.
+     The names stand open; hovering (or tapping) one shows what it does and brings, its test conditions and its reports below.
+     The names stay above the panel, so switching never moves the pointer off them. */
   function fold(sec) {
     var panel = sec.querySelector(".al-cm, .al-q"), n = panel && panel.nextSibling; if (!n) return;
-    var d = document.createElement("details"); d.className = "al-fold"; d.innerHTML = "<summary>" + bi("Test conditions and research reports", "各項測試條件與研究報告") + "</summary>";
+    var d = document.createElement("div"); d.className = "al-md"; d.innerHTML = "<h3>" + bi("Test conditions and research reports", "各項測試條件與研究報告") + "</h3><p>" + bi("Point at or tap a name for benefits and test conditions", "滑到或點一下名稱，看功能效益與測試條件") + '</p><div class="al-names"></div>';
     while (n) { var next = n.nextSibling; d.appendChild(n); n = next; }
     sec.appendChild(d);
+    var names = d.querySelector(".al-names"), rows = [].slice.call(d.querySelectorAll(".al-r[data-k]"));
+    var pick = function (r) {
+      rows.forEach(function (x, i) { var on = x === r; x.classList.toggle("on", on); if (x.nextElementSibling) x.nextElementSibling.classList.toggle("on", on); names.children[i].setAttribute("aria-pressed", on); });
+    };
+    rows.forEach(function (r) {
+      var c = document.createElement("button"); c.type = "button"; c.innerHTML = r.querySelector("b").innerHTML; names.appendChild(c);
+      c.addEventListener("click", function () { pick(r); });
+      c.addEventListener("focus", function () { pick(r); });
+      c.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") pick(r); });
+      var what = r.querySelector("b + span"); if (what) what.insertAdjacentHTML("afterbegin", '<strong class="al-th">' + bi("What it does and brings", "主要功能與效益") + "</strong>");
+    });
+    if (rows[0]) pick(rows[0]);
   }
   /* David 2026-12-16 「要提到 limitation：Basalt 僅能用在 NVIDIA Blackwell；其他廠牌與晶片最好的是哪些推論框架」 */
   var VD = [[["NVIDIA Blackwell (RTX PRO 6000)", "NVIDIA Blackwell（RTX PRO 6000）"], ["Basalt", "Basalt"], ["total output +147% (Gemma), +320% (Inkling) vs llama.cpp; correct 93 / 89", "總輸出對 llama.cpp：Gemma +147%、Inkling +320%；答對 93／89"], ["Blackwell only; needs its own NVFP4 model file", "僅限 Blackwell；需用它專屬的 NVFP4 模型檔"]], [["AMD (AISO1, Ryzen AI Max+ 395)", "AMD（AISO1，Ryzen AI Max+ 395）"], ["gufo for long documents; llama.cpp on Vulkan", "長文件用 gufo；llama.cpp 用 Vulkan"], ["first word 65% faster, 1 user 16K; correct 91 (llama.cpp 93); ROCm is 15% slower than Vulkan", "首字快 65%（1 人 16K）；答對 91（llama.cpp 93）；ROCm 比 Vulkan 慢 15%"], ["AMD discrete cards: not tested", "AMD 獨立顯卡未測"]], [["Intel Arc Pro B60", "Intel Arc Pro B60"], ["Depends on the model: SGLang (Gemma 4 31B), vLLM (Laguna XS 2.1)", "看模型：Gemma 4 31B 用 SGLang、Laguna XS 2.1 用 vLLM"], ["Gemma 31B: SGLang 18.2 / vLLM 13.0 / llama.cpp 10.1 tok/s; Laguna: vLLM 92 / llama.cpp 36 / SGLang 16; correct: not tested", "Gemma 31B：SGLang 18.2／vLLM 13.0／llama.cpp 10.1 tok/s；Laguna：vLLM 92／llama.cpp 36／SGLang 16；答對未測"], ["1–5 users, 4K–16K; precision differs by engine", "1～5 人、4K～16K；各引擎精度不同"]], [["Intel Arc Pro B70", "Intel Arc Pro B70"], ["SGLang (provisional)", "SGLang（暫定）"], ["Gemma 31B, 2 users: SGLang 23.7 / llama.cpp 17.6 / vLLM 13.0 tok/s; correct: not tested", "Gemma 31B、2 人：SGLang 23.7／llama.cpp 17.6／vLLM 13.0 tok/s；答對未測"], ["older runs, settings not identical", "舊資料，設定不完全相同"]]];
@@ -67,7 +82,12 @@
     ".al-ul{margin:0;padding-left:20px;line-height:1.65;font-weight:400}.al-go .al-ul+.al-base{margin-top:6px}.al-ul li{color:inherit}.al-g{display:block;margin-top:6px}.al-load{color:#c9ccd3}.al-h3{cursor:default;color:#a3a9b5;font-weight:600}.al-h3:hover{background:none}.al .al-h3.al-r>b{font-size:inherit!important}.al-qa{display:block;margin-top:4px}.al-qa.bad{color:#ef8f78}.al-why li .al-n{font-size:inherit;margin-right:6px}.al-why li,.al-why li *{white-space:normal!important}.al-why li{overflow-wrap:anywhere}.al-th{display:block;color:var(--gold,#d6b26b);font-weight:700;margin:0 0 2px}.al-env+.al-th{margin-top:10px}.al-g>.al-k,.al-qa>.al-k{color:#a3a9b5;margin-right:10px;font-weight:600}.al-env li{color:#f3efe5;font-weight:400}.al-env li::marker{color:var(--gold,#d6b26b)}.al-env .al-k{color:#a3a9b5}.al-h3~.al-r[data-k]>b{color:var(--gold,#d6b26b);font-weight:800}@media(min-width:701px){.al-h3,.al-h3~.al-r{grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr) minmax(0,1.4fr) 1.5em;align-items:center}}@media(max-width:700px){.al-h3{display:none}}" +
     ".al-pick{display:none;flex-wrap:wrap;gap:12px;padding:14px 12px 20px;background:rgba(216,199,121,.08);border-bottom:1px solid rgba(243,239,229,.12)}.al-r[aria-expanded=true]+.al-pick{display:flex}" +
     ".al-pick>*{flex:1 1 240px;max-width:360px;padding:14px 18px;border:1px solid rgba(216,199,121,.7);border-radius:8px!important;color:#f3efe5;text-decoration:none;font-size:18px;font-weight:700}.al-pick>a:hover{background:#d4bb6a;color:#14171c}.al-pick>span{border-style:dashed;opacity:.45}" +
-    "@media(max-width:700px){.al-r{grid-template-columns:minmax(0,1fr) 1.5em}.al-r>b{grid-column:1}.al-r>span{grid-column:1/-1}.al-r>i{grid-column:2;grid-row:1}}";
+    "@media(max-width:700px){.al-r{grid-template-columns:minmax(0,1fr) 1.5em}.al-r>b{grid-column:1}.al-r>span{grid-column:1/-1}.al-r>i{grid-column:2;grid-row:1}}" +
+    ".al-md{margin-top:34px}.al-md>h3{margin:0;font-size:30px;line-height:1.3;color:var(--gold,#d6b26b)}.al-md>p{margin:6px 0 14px;font-size:16px;color:#a3a9b5}"+
+    ".al-names{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}.al-names>button{min-height:48px;padding:10px 18px;border:1px solid rgba(216,199,121,.55);border-radius:8px!important;background:transparent;color:#f3efe5;font:inherit;font-size:20px;font-weight:800;line-height:1.3;cursor:pointer}.al-names>button[aria-pressed=true]{background:#d4bb6a;border-color:#d4bb6a;color:#14171c}.al-names>button[aria-pressed=true] *{color:#14171c!important}"+
+    ".al-md .al-h3,.al-md .al-r[data-k]:not(.on),.al-md .al-r[data-k]:not(.on)+.al-pick{display:none}.al-md .al-r[data-k].on>b{display:none}.al-md .al-r[data-k].on+.al-pick{display:flex}.al-md .al-r[data-k].on[aria-expanded=false]+.al-pick>.al-why{display:none}"+
+    ".al-md .al-r[data-k].on{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 1.5em;align-items:start;border-top:1px solid rgba(216,199,121,.55)}"+
+    "@media(max-width:700px){.al-md>h3{font-size:24px}.al-names>button{font-size:17px;padding:8px 12px}.al-md .al-r[data-k].on{grid-template-columns:minmax(0,1fr) 1.5em}}";
   /* David 2026-12-16: engines read as name | benefit | result | notes (three short lines: models and framework, precision, caveat) */
   var NOTES = {
     optimize: [["Models: Gemma 4 26B", "支援模型：Gemma 4 26B"], ["Engine build: llama.cpp b11561", "引擎版本：llama.cpp b11561"], ["Not comparable: On the newer b12887 the three-card V5 test showed only 12–14%; this item, +68% (1 user, 4K) and +79% on average (8 cases, +31% to +159%), was measured on the old b11561, so the two are not directly comparable.", "不可直接比較：新版 b12887 在三卡 V5 只快 12～14%；本項 +68%（1 人、4K）與平均 +79%（8 個情境 +31～+159%）都是舊版 b11561 上的結果，兩者不能直接比較。"]],
