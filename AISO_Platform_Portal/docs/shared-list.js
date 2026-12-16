@@ -106,7 +106,7 @@
     "@media(max-width:700px){.al-r{grid-template-columns:minmax(0,1fr) 1.5em}.al-r>b{grid-column:1}.al-r>span{grid-column:1/-1}.al-r>i{grid-column:2;grid-row:1}}" +
     ".al-md{margin-top:34px}.al-md>h3{margin:0;font-size:30px;line-height:1.3;color:var(--gold,#d6b26b)}.al-md>p{margin:6px 0 14px;font-size:16px;color:#a3a9b5}"+
     ".al-names{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}.al-names>button{min-height:48px;padding:10px 18px;border:1px solid rgba(216,199,121,.55);border-radius:8px!important;background:transparent;color:#f3efe5;font:inherit;font-size:20px;font-weight:800;line-height:1.3;cursor:pointer}.al-names>button[aria-pressed=true]{background:#d4bb6a;border-color:#d4bb6a;color:#14171c}.al-names>button[aria-pressed=true] *{color:#14171c!important}"+
-    ".al-part{margin:44px 0 14px!important;padding-top:18px;border-top:2px solid rgba(216,199,121,.6);font-size:30px!important;line-height:1.3;color:var(--gold,#d6b26b)!important}.al-qgh{margin:30px 0 12px;font-size:22px;line-height:1.3;color:#f3efe5}@media(max-width:700px){.al-part{font-size:24px!important}.al-qgh{font-size:21.33px}}.al-vp{display:none;border-top:1px solid rgba(216,199,121,.55)}.al-vp.on{display:block}.al-vp .al-vd>h3,.al-vp .al-vx>summary{display:none}.al-vp .al-vd{margin:6px 0 0}.al-vp .al-vx{margin:14px 0}.al-vp .al-vx li{color:#c9ccd3;line-height:1.6}.al-md .al-h3,.al-md .al-r[data-k]:not(.on),.al-md .al-r[data-k]:not(.on)+.al-pick{display:none}.al-md .al-r[data-k].on>b{display:none}.al-md .al-r[data-k].on+.al-pick{display:flex}.al-md .al-r[data-k].on[aria-expanded=false]+.al-pick>.al-why{display:none}"+
+    ".al-sub{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 22px}.al-sub button{font:inherit;font-size:21.33px;font-weight:800;padding:12px 22px;min-height:48px;border:2px solid rgba(216,199,121,.6);border-radius:10px;background:transparent;color:#f3efe5;cursor:pointer}.al-sub button[aria-selected=true]{background:var(--gold,#d6b26b);border-color:var(--gold,#d6b26b);color:#14171c}.al-sub button[aria-selected=true] *{color:#14171c!important}.al-pn[hidden]{display:none!important}.al-qx .al-qp{max-width:none}.al-qx .al-qc{max-width:720px;margin:0 auto}.al-ms{display:block;font-size:16px;font-weight:400;color:#a3a9b5;white-space:normal}@media(max-width:600px){.al-sub button{font-size:17px;padding:10px 12px}}.al-part{margin:44px 0 14px!important;padding-top:18px;border-top:2px solid rgba(216,199,121,.6);font-size:30px!important;line-height:1.3;color:var(--gold,#d6b26b)!important}.al-qgh{margin:30px 0 12px;font-size:22px;line-height:1.3;color:#f3efe5}@media(max-width:700px){.al-part{font-size:24px!important}.al-qgh{font-size:21.33px}}.al-vp{display:none;border-top:1px solid rgba(216,199,121,.55)}.al-vp.on{display:block}.al-vp .al-vd>h3,.al-vp .al-vx>summary{display:none}.al-vp .al-vd{margin:6px 0 0}.al-vp .al-vx{margin:14px 0}.al-vp .al-vx li{color:#c9ccd3;line-height:1.6}.al-md .al-h3,.al-md .al-r[data-k]:not(.on),.al-md .al-r[data-k]:not(.on)+.al-pick{display:none}.al-md .al-r[data-k].on>b{display:none}.al-md .al-r[data-k].on+.al-pick{display:flex}.al-md .al-r[data-k].on[aria-expanded=false]+.al-pick>.al-why{display:none}"+
     ".al-md .al-r[data-k].on{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 1.5em;align-items:start;border-top:1px solid rgba(216,199,121,.55)}"+
     "@media(max-width:700px){.al-md>h3{font-size:24px}.al-names>button{font-size:17px;padding:8px 12px}.al-md .al-r[data-k].on{grid-template-columns:minmax(0,1fr) 1.5em}}.al-qp tr.al-strong td{font-size:20px;font-weight:800;padding-top:12px;padding-bottom:12px}.al-qp tr.al-strong:not(.al-best) td{background:rgba(242,180,65,.16)}.al-qp tr.al-strong td.al-qtop{font-size:28px}.al-qp tr.al-strong .al-tq{background:#f2b441;color:#14171c!important}.al-qp tr.al-strong .al-tq *{color:#14171c!important}.al-qp tr.al-strong:not(.al-best) td>i{width:15px;height:15px;box-shadow:0 0 0 4px rgba(242,180,65,.35),0 0 14px #f2b441}@media(max-width:600px){.al-qp tr.al-strong td{font-size:17px}.al-qp tr.al-strong td.al-qtop{font-size:22px}}";
   /* David 2026-12-16: engines read as name | benefit | result | notes (three short lines: models and framework, precision, caveat) */
@@ -162,7 +162,7 @@
       return { tps: gm(r.cells), tpsBase: gm(b), key: e[0], name: e[1], color: e[2], prec: (QM.filter(function (z) { return z[0] === m; })[0][2][e[0]]) || e[3], x: x, q: q, bad: q != null && q < need };
     }).filter(Boolean);
   }
-  function qPlot(rows, w) {
+  function qPlot(rows, w, plain) {
     var h = 300, l = 46, r = 14, t = 14, bt = 46;
     var pts = rows.filter(function (p) { return p.q != null; });
     var xmax = Math.ceil(Math.max.apply(null, pts.map(function (p) { return p.x; })) + .4), ymin = Math.floor((Math.min.apply(null, pts.map(function (p) { return p.q; })) - 4) / 10) * 10;
@@ -170,10 +170,10 @@
     var s = '<svg viewBox="0 0 ' + w + " " + h + '" width="100%" role="img" aria-label="speed and correct answers">';
     for (var i = 1; i <= xmax; i++) s += '<line x1="' + X(i) + '" y1="' + t + '" x2="' + X(i) + '" y2="' + (h - bt) + '" stroke="rgba(243,239,229,.1)"/><text x="' + X(i) + '" y="' + (h - bt + 18) + '" text-anchor="middle">' + i + "×</text>";
     for (var v = ymin; v <= 100; v += (100 - ymin > 40 ? 20 : 10)) s += '<line x1="' + l + '" y1="' + Y(v) + '" x2="' + (w - r) + '" y2="' + Y(v) + '" stroke="rgba(243,239,229,.1)"/><text x="' + (l - 8) + '" y="' + (Y(v) + 6) + '" text-anchor="end">' + v + "</text>";
-    s += '<text x="' + (l + (w - l - r) / 2) + '" y="' + (h - 6) + '" text-anchor="middle">' + (document.documentElement.getAttribute("data-lang") === "zh" ? "速度倍數（右＝快）・答對 /100（上＝好）" : "speed × (right) · correct /100 (up)") + "</text>";
+    s += '<text x="' + (l + (w - l - r) / 2) + '" y="' + (h - 6) + '" text-anchor="middle">' + (document.documentElement.getAttribute("data-lang") === "zh" ? (w < 340 ? "速度倍數（右快）・答對（上好）" : "速度倍數（右＝快）・答對 /100（上＝好）") : "speed × (right) · correct /100 (up)") + "</text>";
     /* David 2026-12-16 (via R&D): name every point, push labels apart when they overlap, legend below; hover shows precision and date */
     var zh = document.documentElement.getAttribute("data-lang") === "zh", nm = function (p) { return p.key === "llama" ? p.name + (zh ? "（基準）" : " (baseline)") : p.name; };
-    var tip = function (p) { return nm(p) + " " + (p.prec || "") + (zh ? "（12/14）" : " (12/14)") + " · " + p.x.toFixed(2) + "× · " + p.q + "/100"; };
+    var tip = function (p) { return nm(p) + " " + (p.prec || "") + (plain ? "" : zh ? "（12/14）" : " (12/14)") + " · " + p.x.toFixed(2) + "× · " + p.q + "/100"; };
     pts.forEach(function (p) { s += '<circle cx="' + X(p.x) + '" cy="' + Y(p.q) + '" r="6" fill="' + p.color + '"' + (p.bad ? ' opacity=".5"' : "") + "><title>" + tip(p) + "</title></circle>"; });
     var placed = pts.map(function (p) { return { x0: X(p.x) - 8, x1: X(p.x) + 8, y: Y(p.q) + 5 }; });   /* labels also keep off the dots */
     pts.slice().sort(function (a, b) { return Y(a.q) - Y(b.q) || X(a.x) - X(b.x); }).forEach(function (p) {
@@ -184,13 +184,13 @@
       s += '<text x="' + lx + '" y="' + ly + '" text-anchor="' + (right ? "start" : "end") + '" style="fill:' + p.color + ';font-size:15px;font-weight:700">' + txt + "</text>";
     });
     var best = pts.filter(function (p) { return p.key !== "llama" && !p.bad; }).sort(function (a, b) { return b.x * b.q - a.x * a.q; })[0];
-    if (best) {
+    if (best && !plain) {
       var bx = X(best.x), by = Y(best.q);
       s += '<circle cx="' + bx + '" cy="' + by + '" r="20" fill="' + best.color + '" opacity=".28"/><circle cx="' + bx + '" cy="' + by + '" r="11" fill="' + best.color + '" stroke="#fff" stroke-width="2.5"><title>' + tip(best) + '</title></circle>';
     }
     /* David 2026-12-16 「能力最高的也要有顏色跟放大標註」: a gold ring on the most correct */
     var qmax = Math.max.apply(null, pts.filter(function (p) { return !p.bad; }).map(function (p) { return p.q; }));
-    pts.filter(function (p) { return !p.bad && p.q === qmax; }).forEach(function (p) {
+    pts.filter(function (p) { return !plain && !p.bad && p.q === qmax; }).forEach(function (p) {
       var on = best && p.key === best.key;
       s += '<circle cx="' + X(p.x) + '" cy="' + Y(p.q) + '" r="' + (on ? 17 : 10) + '" fill="none" stroke="#f2b441" stroke-width="3" pointer-events="none"/>';
     });
@@ -342,6 +342,69 @@
     /* tap (touch) or click pins the report / data buttons open; hover shows them on a mouse */
     if (!sec.dataset.lk) { sec.dataset.lk = 1; sec.addEventListener("click", function (e) { if (e.target.closest("a")) return; var it = e.target.closest(".al-qr[data-k], .al-er"); if (it) it.classList.toggle("open"); }); }
   }
+  /* David 2026-12-16 「推論優化裡面要有三個按鈕區塊」「每一頁都有自己的圖」「他們自己的呈現方式要先一致」:
+     three buttons, each block in the same order: headline + scenario, before/after, speed x capability chart and table, item details. */
+  function split(s0) {
+    var q = s0.querySelector(":scope>.al-q"); if (!q || s0.querySelector(":scope>.al-sub")) return;
+    var cms = [].slice.call(s0.querySelectorAll(":scope>.al-cm")); if (cms.length < 2) return;
+    var names = [["1. Engines", "一、框架引擎"], ["2. Speed-up techniques", "二、加速技術"], ["3. Memory", "三、記憶體"]];
+    var bar = document.createElement("div"); bar.className = "al-sub"; bar.setAttribute("role", "tablist");
+    bar.innerHTML = names.map(function (n, i) { return '<button type="button" role="tab" data-i="' + i + '" aria-selected="' + !i + '">' + bi(n[0], n[1]) + "</button>"; }).join("");
+    s0.querySelector(":scope>h2").insertAdjacentElement("afterend", bar);
+    var pane = function () { var d = document.createElement("div"); d.className = "al-pn"; return d; };
+    var p1 = pane(), el = s0.querySelector(":scope>.al-el"), part = s0.querySelector(":scope>.al-part");
+    if (part) part.remove();
+    bar.insertAdjacentElement("afterend", p1); p1.appendChild(q); if (el) p1.appendChild(el);
+    var panes = [p1], draws = [null];
+    var head = [
+      ["al-1", ["eagle4", "optimize"], ["Speed-up techniques: 1.1–3.2× faster", "加速技術：有效的項目快 1.1～3.2 倍"], ["Each against the same engine with the feature off; the measures differ, so do not compare rows", "各對自己的基準（同引擎關閉該功能）；量的項目不同，不可互比"], ["Every technique: speed and capability (correct answers)", "各技術比較：速度與能力（答對題數）"], ["What each does and how it was tested", "各技術功能與測試條件"]],
+      ["al-3", ["colibri"], ["Colibri: 26–38% faster with part of the model outside VRAM; capability not tested", "Colibri 快 26～38%（模型部分放到顯存外）；答題能力待測"], ["Against llama.cpp with the same model file", "對 llama.cpp，同一個模型檔"], ["Memory: speed and capability (correct answers)", "記憶體比較：速度與能力（答對題數）"], ["What it does and how it was tested", "功能與測試條件"]]
+    ];
+    var COL = ["#f2c14e", "#6fb7ff", "#6fdc9a", "#d99bff", "#ff9f6e", "#5fd6d6", "#ef8f78"];
+    head.forEach(function (H, n) {
+      var old = cms[n], p = pane(), list = CMP[H[0]];
+      var cards = [].slice.call(old.querySelectorAll(":scope>.al-qr[data-k]"));
+      var top = '<div class="al-qh"><h3>' + bi(H[2][0], H[2][1]) + '</h3><p class="al-qs"><b>' + bi("Scenario: ", "測試情境：") + "</b>" + bi(H[3][0], H[3][1]) + "</p></div>";
+      var wrap = document.createElement("div"); wrap.innerHTML = top; var qh = wrap.firstChild; p.appendChild(qh);
+      var el = document.createElement("div"); el.className = "al-el"; el.innerHTML = '<h4 class="al-qgh">' + bi(H[5][0], H[5][1]) + "</h4>";
+      cards.forEach(function (c) {
+        var er = document.createElement("div"); er.className = "al-er";
+        [].forEach.call(c.querySelectorAll(":scope>.al-hn, :scope>.al-hf, :scope>.al-hp, :scope>.al-lk"), function (x) {
+          if (x.classList.contains("al-hn")) { var h5 = document.createElement("h5"); h5.className = x.className; h5.innerHTML = x.innerHTML; er.appendChild(h5); x.remove(); }
+          else er.appendChild(x);
+        });
+        el.appendChild(er);
+        var o = list.filter(function (z) { return z.k === c.dataset.k; })[0], qn = c.querySelector(".al-qn");
+        if (o && H[1].indexOf(o.k) > -1) { qn.insertAdjacentHTML("afterbegin", "<span>" + bi(o.name[0], o.name[1]) + "</span>"); qh.appendChild(c); }
+      });
+      var rows = list.map(function (o) {
+        var less = /^(reuse|lmcache|aidaptiv)$/.test(o.k);
+        return { o: o, key: o.k, name: o.name[1], x: less ? o.a.n / o.b.n : o.b.n / o.a.n, q: o.q ? o.q[1] : null, prec: "" };
+      }).sort(function (a, b) { return b.x - a.x; });
+      rows.forEach(function (r, i) { r.color = COL[i % COL.length]; });
+      var tb = rows.map(function (r) {
+        var o = r.o, c = r.x > 1.005 ? "al-up" : r.x < .995 ? "al-dn" : "";
+        return '<tr><td><i style="background:' + r.color + '"></i>' + bi(o.name[0], o.name[1]) + '<small class="al-ms">' + bi(o.load[0] + ": " + o.a.v[0] + " → " + o.b.v[0], o.load[1] + "：" + o.a.v[1] + " → " + o.b.v[1]) + '</small></td><td class="' + c + '">' + r.x.toFixed(2) + "×</td><td>" + (o.q ? o.q[0] + " → " + o.q[1] : bi("Not tested", "待測")) + "</td></tr>";
+      }).join("");
+      var has = rows.some(function (r) { return r.q != null; });
+      var g = document.createElement("div"); g.className = "al-qx";
+      g.innerHTML = '<h3 class="al-qgh">' + bi(H[4][0], H[4][1]) + '</h3><div class="al-qp">' + (has ? '<div class="al-qc"></div>' : '<p class="al-qs">' + bi("Capability not tested yet, so there is no chart.", "答題能力尚未測，暫無散點圖。") + "</p>") +
+        "<table><thead><tr><th>" + bi("Technique", "技術") + "</th><th>" + bi("Speed", "速度") + "</th><th>" + bi("Correct /100", "答對 /100") + "</th></tr></thead><tbody>" + tb + "</tbody></table></div>";
+      p.appendChild(g); p.appendChild(el);
+      var box = g.querySelector(".al-qc");
+      draws.push(box ? function () { if (box.clientWidth) box.innerHTML = qPlot(rows, Math.max(280, Math.min(720, box.clientWidth)), true); } : null);
+      panes[panes.length - 1].insertAdjacentElement("afterend", p); panes.push(p); old.remove();
+    });
+    var cur = 0, show = function (i) {
+      cur = i;
+      panes.forEach(function (p, j) { p.hidden = j !== i; });
+      [].forEach.call(bar.children, function (b, j) { b.setAttribute("aria-selected", j === i); });
+      if (draws[i]) draws[i]();
+    };
+    bar.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) show(+b.dataset.i); });
+    new MutationObserver(function () { if (draws[cur]) draws[cur](); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
+    show(0);
+  }
   /* put the list into a host element; the same element is reused when the page redraws itself */
   window.aisoList = function (host) {
     if (!host) return;
@@ -436,7 +499,7 @@
       });
       /* David 2026-12-16 「一樣的就該合併」: the engine comparison sits with the engines */
       if (box.querySelector("#al-0") && (!MF || MF === "pro6000")) quality(box.querySelector("#al-0"), !!MF);
-      if (!MF) { ["al-1", "al-2", "al-3"].forEach(function (id) { var sec = box.querySelector("#" + id); if (sec) combos(sec, CMP[id]); }); if (!host.classList.contains("br-list")) optimize(box); ["al-1", "al-2", "al-3"].forEach(function (id) { var sec = box.querySelector("#" + id); if (sec) fold(sec); }); var e0s = box.querySelector("#al-0"); if (e0s) fold(e0s); if (!host.classList.contains("br-list")) ["al-0", "al-2"].forEach(function (id) { var sec = box.querySelector("#" + id); if (sec) merge(sec); }); }
+      if (!MF) { ["al-1", "al-2", "al-3"].forEach(function (id) { var sec = box.querySelector("#" + id); if (sec) combos(sec, CMP[id]); }); if (!host.classList.contains("br-list")) optimize(box); ["al-1", "al-2", "al-3"].forEach(function (id) { var sec = box.querySelector("#" + id); if (sec) fold(sec); }); var e0s = box.querySelector("#al-0"); if (e0s) fold(e0s); if (!host.classList.contains("br-list")) ["al-0", "al-2"].forEach(function (id) { var sec = box.querySelector("#" + id); if (sec) merge(sec); }); if (!host.classList.contains("br-list")) { var so = box.querySelector("#al-0"); if (so) split(so); } }
     }).catch(function () { box.innerHTML = "<p>" + bi("Could not load the list", "清單載入失敗") + "</p>"; });
   };
 })();
