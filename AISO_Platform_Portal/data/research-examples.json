@@ -2369,8 +2369,8 @@
  },
  "colibri": {
   "story": [
-   "colibri 2.2.0 against llama.cpp, Qwen3.6 35B (Q4_K_M, same file), 1 × NVIDIA RTX PRO 6000. Long input, up to 4 people, model fully on the GPU.",
-   "colibri 2.2.0 對照 llama.cpp、Qwen3.6 35B（Q4_K_M，同一檔案）、1 張 NVIDIA RTX PRO 6000。長輸入、至多 4 人、模型完全載入 GPU。"
+   "colibri 2.2.0 against llama.cpp, Qwen3.6 35B (Q4_K_M, same file), 1 × NVIDIA RTX PRO 6000. Tested: 1 user at 4K, 8K and 16K input; 2 and 4 users at 4K input; whole model on the GPU.",
+   "colibri 2.2.0 對照 llama.cpp、Qwen3.6 35B（Q4_K_M，同一檔案）、1 張 NVIDIA RTX PRO 6000。測試：1 人輸入 4K／8K／16K；2 人、4 人輸入 4K；模型全部放在 GPU。"
   ],
   "a": [
    [

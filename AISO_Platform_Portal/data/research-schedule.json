@@ -1,0 +1,242 @@
+{
+ "as_of": "2026-12-16 16:10",
+ "sections": [
+  {
+   "key": "done",
+   "en": "Done",
+   "zh": "完成",
+   "rows": [
+    {
+     "en": "Basalt",
+     "zh": "Basalt",
+     "what_en": "Adopt (customer must accept NVFP4): two cards at peak give the first word in 1–2 s, best so far",
+     "what_zh": "採用（NVFP4 精度需客戶接受）：兩卡尖峰 1～2 秒出字，目前最佳",
+     "time_en": "12/16",
+     "time_zh": "12/16",
+     "href": "basalt-report.html"
+    },
+    {
+     "en": "vLLM",
+     "zh": "vLLM",
+     "what_en": "Adopt with conditions: 2–3 s at peak, second choice",
+     "what_zh": "有條件採用：尖峰 2～3 秒，第二選擇",
+     "time_en": "12/16",
+     "time_zh": "12/16",
+     "href": "research.html#cat-inference"
+    },
+    {
+     "en": "Slot routing",
+     "zh": "Slot 分派",
+     "what_en": "Adopt the entry queue; card switching does not help; T7 long-document card done (R1)",
+     "what_zh": "採用入口排隊；轉卡無效益；T7 長文件專用卡完成（R1）",
+     "time_en": "12/16 15:26",
+     "time_zh": "12/16 15:26",
+     "href": "two-card-sim.html"
+    },
+    {
+     "en": "SGLang",
+     "zh": "SGLang",
+     "what_en": "Not adopted for now: 21 s at peak, behind Basalt (1.5 s) and vLLM (3.1 s)",
+     "what_zh": "暫不採用：尖峰 21 秒，不如 Basalt（1.5 秒）、vLLM（3.1 秒）",
+     "time_en": "12/16 14:41",
+     "time_zh": "12/16 14:41",
+     "href": "sglang-report.html"
+    },
+    {
+     "en": "Acceleration combo",
+     "zh": "加速組合",
+     "what_en": "Adopt with conditions: on b12887 Gemma is 12–14% faster",
+     "what_zh": "有條件採用：b12887 上 Gemma 快 12～14%",
+     "time_en": "12/16",
+     "time_zh": "12/16",
+     "href": "optimize-report.html"
+    },
+    {
+     "en": "gufo",
+     "zh": "gufo",
+     "what_en": "Concluded: cannot share the baseline (another engine)",
+     "what_zh": "結案：無法同基準（另一引擎）",
+     "time_en": "12/14",
+     "time_zh": "12/14",
+     "href": "gufo-report.html"
+    },
+    {
+     "en": "Kyojin (EXL3)",
+     "zh": "Kyojin（EXL3）",
+     "what_en": "Not adopted: 28–38% faster but answers are garbled",
+     "what_zh": "不採用：快 28～38%，但答案錯亂",
+     "time_en": "12/14",
+     "time_zh": "12/14",
+     "href": "kyojin-report.html"
+    },
+    {
+     "en": "TensorFold",
+     "zh": "TensorFold",
+     "what_en": "Not adopted: wins only with many users and long documents",
+     "what_zh": "不採用：只在多人長文件勝出",
+     "time_en": "12/14",
+     "time_zh": "12/14",
+     "href": "tensorfold-report.html"
+    },
+    {
+     "en": "Glimmer",
+     "zh": "Glimmer",
+     "what_en": "Not adopted: quality on par, lower speed",
+     "what_zh": "不採用：品質相當、速度較低",
+     "time_en": "12/14",
+     "time_zh": "12/14",
+     "href": "glimmer-report.html"
+    },
+    {
+     "en": "ROCm",
+     "zh": "ROCm",
+     "what_en": "Not adopted: 4–70% slower than Vulkan",
+     "what_zh": "不採用：比 Vulkan 慢 4～70%",
+     "time_en": "12/14",
+     "time_zh": "12/14",
+     "href": "rocm-report.html"
+    },
+    {
+     "en": "Dynamo",
+     "zh": "Dynamo",
+     "what_en": "Paused: one machine is enough; revisit when VIS needs several machines",
+     "what_zh": "暫停：單機足夠；VIS 需多機時再評估",
+     "time_en": "12/14",
+     "time_zh": "12/14",
+     "href": "dynamo-report.html"
+    }
+   ]
+  },
+  {
+   "key": "run",
+   "en": "In progress",
+   "zh": "進行中",
+   "rows": [
+    {
+     "en": "T7i (Inkling, Basalt, long-document card)",
+     "zh": "T7i（Inkling、Basalt、長文件專用卡）",
+     "what_en": "Two-card one-day test, round 1",
+     "what_zh": "兩卡一天情境第 1 輪",
+     "time_en": "15:26 – about 16:10",
+     "time_zh": "15:26～約 16:10",
+     "href": "two-card-sim.html"
+    },
+    {
+     "en": "Colibri",
+     "zh": "Colibri",
+     "what_en": "Part 3 at 90%; waiting on the decision to download a model larger than video memory",
+     "what_zh": "第 3 部分 90%；等超出顯存大模型的下載決定",
+     "time_en": "Waiting on decision",
+     "time_zh": "等決定",
+     "href": "colibri-report.html"
+    },
+    {
+     "en": "Prefix reuse",
+     "zh": "前綴重用",
+     "what_en": "First word 50–69% faster; two-card test waits for VIS's answer",
+     "what_zh": "首字加速 50～69%；兩卡測試等 VIS 回覆",
+     "time_en": "Waiting on VIS",
+     "time_zh": "等 VIS 回覆",
+     "href": "reuse-report.html"
+    },
+    {
+     "en": "EAGLE-4",
+     "zh": "EAGLE-4",
+     "what_en": "3.1× faster for one user; Qwen3.8 runs tonight",
+     "what_zh": "單人快 3.1 倍；今晚測 Qwen3.8",
+     "time_en": "Tonight",
+     "time_zh": "今晚",
+     "href": "eagle4-report.html"
+    },
+    {
+     "en": "LMCache",
+     "zh": "LMCache",
+     "what_en": "First word 67% faster on GPT-OSS-20B; same-model check (G6) to come",
+     "what_zh": "GPT-OSS-20B 首字加速 67%；待同模型驗證（G6）",
+     "time_en": "Not scheduled",
+     "time_zh": "尚未排定",
+     "href": "lmcache-report.html"
+    }
+   ]
+  },
+  {
+   "key": "next",
+   "en": "Next steps (plan)",
+   "zh": "下一步（規劃）",
+   "rows": [
+    {
+     "en": "1. Qwen3.8 single card (GPU 2)",
+     "zh": "1. Qwen3.8 單卡（GPU 2）",
+     "what_en": "llama.cpp, 1/5/10/20 users × 4K/8K/16K; sets the Qwen3.8 baseline",
+     "what_zh": "llama.cpp，1／5／10／20 人 × 4K／8K／16K；建立 Qwen3.8 基準",
+     "time_en": "Tonight, time to be set by the test team",
+     "time_zh": "今晚，時間待測試部排定",
+     "href": ""
+    },
+    {
+     "en": "2. Gemma and Inkling on vLLM (GPU 3)",
+     "zh": "2. Gemma、Inkling vLLM（GPU 3）",
+     "what_en": "Gemma calibration 2 cells, then Gemma vLLM 6 cells and Inkling vLLM 6 cells",
+     "what_zh": "Gemma 校正 2 格，接 Gemma vLLM 6 格、Inkling vLLM 6 格",
+     "time_en": "Tonight, time to be set by the test team",
+     "time_zh": "今晚，時間待測試部排定",
+     "href": ""
+    },
+    {
+     "en": "3. Q3: Qwen3.8 on two cards, SGLang",
+     "zh": "3. Q3：Qwen3.8 兩卡 SGLang",
+     "what_en": "One-day scenario without EAGLE-4: can Qwen3.8 leave llama.cpp?",
+     "what_zh": "一天情境、不開 EAGLE-4：Qwen3.8 能否脫離 llama.cpp",
+     "time_en": "Tonight, time to be set by the test team",
+     "time_zh": "今晚，時間待測試部排定",
+     "href": ""
+    },
+    {
+     "en": "4. T7 variant: stop card A",
+     "zh": "4. T7 變體：停卡 A",
+     "what_en": "Stop the 4K/8K card instead; needs David's approval, skipped otherwise",
+     "what_zh": "改停 4K／8K 那張卡；需 David 同意，否則跳過",
+     "time_en": "Tonight, time to be set by the test team",
+     "time_zh": "今晚，時間待測試部排定",
+     "href": ""
+    },
+    {
+     "en": "5. Q2: Qwen3.8 SGLang + EAGLE-4",
+     "zh": "5. Q2：Qwen3.8 SGLang＋EAGLE-4",
+     "what_en": "Only if Q3 peak is 10 s or less",
+     "what_zh": "只在 Q3 尖峰 ≤10 秒時執行",
+     "time_en": "Tonight, time to be set by the test team",
+     "time_zh": "今晚，時間待測試部排定",
+     "href": ""
+    },
+    {
+     "en": "Three-card V6b, V7, V8",
+     "zh": "三卡 V6b、V7、V8",
+     "what_en": "Paused: GPU 7 is disabled after a hardware error",
+     "what_zh": "暫停：GPU 7 硬體錯誤已停用",
+     "time_en": "After GPU 7 is repaired",
+     "time_zh": "GPU 7 修復後",
+     "href": ""
+    },
+    {
+     "en": "Magnitude (G13), Maya (I5)",
+     "zh": "Magnitude（G13）、Maya（I5）",
+     "what_en": "Deferred: Gemma and Inkling already use Basalt, so these do not change the answer",
+     "what_zh": "延後：Gemma、Inkling 已定 Basalt，不改變結論",
+     "time_en": "Deferred",
+     "time_zh": "延後",
+     "href": ""
+    },
+    {
+     "en": "Prefix reuse on two cards (G4, G5)",
+     "zh": "前綴重用兩卡（G4、G5）",
+     "what_en": "Waits for VIS: is the same document asked about repeatedly?",
+     "what_zh": "等 VIS 回覆：同一份文件是否會被反覆詢問",
+     "time_en": "After VIS replies",
+     "time_zh": "VIS 回覆後",
+     "href": ""
+    }
+   ]
+  }
+ ]
+}
