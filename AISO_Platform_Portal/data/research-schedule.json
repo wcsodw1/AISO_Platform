@@ -336,7 +336,7 @@
    "Full capability test: Gemma 4 26B vs Inkling 2 Mini (6 core + 4 extended)",
    "完整能力測試：Gemma 4 26B 對 Inkling 2 Mini（A 層 6 項＋B 層 4 項）"
   ],
-  "as_of": "23:37",
+  "as_of": "23:53",
   "models": [
    "Gemma 4 26B",
    "Inkling 2 Mini"
@@ -436,8 +436,8 @@
      [
       "LongBench v2",
       [
-       "run",
-       "GPU 3 · 10/100"
+       "done",
+       "43.0%"
       ],
       [
        "queue",
@@ -462,8 +462,8 @@
      [
       "KL divergence",
       [
-       "queue",
-       "after the question sets"
+       "run",
+       "GPU 3 · from 23:53"
       ],
       [
        "queue",
