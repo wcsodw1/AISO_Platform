@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "12:00",
+ "updated": "13:58",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -519,13 +519,13 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T3di Inkling llama.cpp, run 1 (re-run)",
      "name_zh": "兩卡一起跑一天劇本・T3di・Inkling llama.cpp 第 1 輪（重跑）",
-     "status": "wait",
+     "status": "done",
      "plan": [
-      "12:45",
-      "13:35"
+      "12:48",
+      "13:45"
      ],
-     "note_en": "About 12:45–13:35",
-     "note_zh": "約 12:45～13:35",
+     "note_en": "Done 12:48–13:45 · first word p95 71–560 s, far slower than vLLM / Basalt; grading by R&D pending",
+     "note_zh": "完成 12:48–13:45・首字 p95 71–560 秒，遠慢於 vLLM／Basalt；評定待研發部",
      "blk_en": "T3di",
      "blk_zh": "T3di"
     },
@@ -534,13 +534,13 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T3c SGLang, run 1 (re-run)",
      "name_zh": "兩卡一起跑一天劇本・T3c・SGLang 第 1 輪（重跑）",
-     "status": "wait",
+     "status": "run",
      "plan": [
-      "13:35",
-      "14:25"
+      "13:45",
+      "14:40"
      ],
-     "note_en": "About 13:35–14:25",
-     "note_zh": "約 13:35～14:25",
+     "note_en": "Card-stop pre-check passed · to about 14:40",
+     "note_zh": "已通過停卡預檢・約到 14:40",
      "blk_en": "T3c",
      "blk_zh": "T3c"
     },
@@ -551,11 +551,11 @@
      "name_zh": "兩卡一起跑一天劇本・T7／T7i 最佳引擎",
      "status": "wait",
      "plan": [
-      "14:25",
-      "16:05"
+      "14:40",
+      "16:30"
      ],
-     "note_en": "About 14:25–16:05 · Inkling on Basalt; Gemma on Basalt",
-     "note_zh": "約 14:25～16:05・Inkling 用 Basalt；Gemma 用 Basalt",
+     "note_en": "T7 about 14:40–15:35, T7i about 15:35–16:30",
+     "note_zh": "T7 約 14:40–15:35、T7i 約 15:35–16:30",
      "blk_en": "T7 / T7i",
      "blk_zh": "T7／T7i"
     },
@@ -579,11 +579,11 @@
      "name_zh": "三卡・V7（Gemma 在 b12887 上同時加大 batch＋QAT＋MTP）",
      "status": "wait",
      "plan": [
-      "16:15",
-      "17:00"
+      "16:30",
+      "17:15"
      ],
-     "note_en": "Approved by David · about 16:15–17:00",
-     "note_zh": "David 已同意・約 16:15～17:00",
+     "note_en": "Approved by David · from about 16:30",
+     "note_zh": "David 已同意・約 16:30 起",
      "blk_en": "V7",
      "blk_zh": "V7"
     },
@@ -1118,13 +1118,13 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T3di Inkling llama.cpp, run 1 (re-run)",
      "name_zh": "兩卡一起跑一天劇本・T3di・Inkling llama.cpp 第 1 輪（重跑）",
-     "status": "wait",
+     "status": "done",
      "plan": [
-      "12:45",
-      "13:35"
+      "12:48",
+      "13:45"
      ],
-     "note_en": "About 12:45–13:35",
-     "note_zh": "約 12:45～13:35",
+     "note_en": "Done 12:48–13:45 · first word p95 71–560 s, far slower than vLLM / Basalt; grading by R&D pending",
+     "note_zh": "完成 12:48–13:45・首字 p95 71–560 秒，遠慢於 vLLM／Basalt；評定待研發部",
      "blk_en": "T3di",
      "blk_zh": "T3di"
     },
@@ -1133,13 +1133,13 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T3c SGLang, run 1 (re-run)",
      "name_zh": "兩卡一起跑一天劇本・T3c・SGLang 第 1 輪（重跑）",
-     "status": "wait",
+     "status": "run",
      "plan": [
-      "13:35",
-      "14:25"
+      "13:45",
+      "14:40"
      ],
-     "note_en": "About 13:35–14:25",
-     "note_zh": "約 13:35～14:25",
+     "note_en": "Card-stop pre-check passed · to about 14:40",
+     "note_zh": "已通過停卡預檢・約到 14:40",
      "blk_en": "T3c",
      "blk_zh": "T3c"
     },
@@ -1150,11 +1150,11 @@
      "name_zh": "兩卡一起跑一天劇本・T7／T7i 最佳引擎",
      "status": "wait",
      "plan": [
-      "14:25",
-      "16:05"
+      "14:40",
+      "16:30"
      ],
-     "note_en": "About 14:25–16:05 · Inkling on Basalt; Gemma on Basalt",
-     "note_zh": "約 14:25～16:05・Inkling 用 Basalt；Gemma 用 Basalt",
+     "note_en": "T7 about 14:40–15:35, T7i about 15:35–16:30",
+     "note_zh": "T7 約 14:40–15:35、T7i 約 15:35–16:30",
      "blk_en": "T7 / T7i",
      "blk_zh": "T7／T7i"
     },
@@ -1178,11 +1178,11 @@
      "name_zh": "三卡・V7（Gemma 在 b12887 上同時加大 batch＋QAT＋MTP）",
      "status": "wait",
      "plan": [
-      "16:15",
-      "17:00"
+      "16:30",
+      "17:15"
      ],
-     "note_en": "Approved by David · about 16:15–17:00",
-     "note_zh": "David 已同意・約 16:15～17:00",
+     "note_en": "Approved by David · from about 16:30",
+     "note_zh": "David 已同意・約 16:30 起",
      "blk_en": "V7",
      "blk_zh": "V7"
     },
@@ -1365,11 +1365,11 @@
      "name_zh": "三卡・V7（Gemma 在 b12887 上同時加大 batch＋QAT＋MTP）",
      "status": "wait",
      "plan": [
-      "16:15",
-      "17:00"
+      "16:30",
+      "17:15"
      ],
-     "note_en": "Approved by David · about 16:15–17:00",
-     "note_zh": "David 已同意・約 16:15～17:00",
+     "note_en": "Approved by David · from about 16:30",
+     "note_zh": "David 已同意・約 16:30 起",
      "blk_en": "V7",
      "blk_zh": "V7"
     },
