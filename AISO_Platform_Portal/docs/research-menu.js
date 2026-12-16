@@ -36,7 +36,7 @@
  el.parentNode.insertBefore(wrap,el);wrap.appendChild(el);
  var caret=document.createElement("span");caret.className="caret";caret.setAttribute("aria-hidden","true");el.appendChild(caret);
  var dd=document.createElement("div");dd.className="nav-dropdown nav-research";dd.setAttribute("role","menu");dd.setAttribute("aria-label","Research menu");wrap.appendChild(dd);
- var all='<a role="menuitem" class="nd-all" href="research.html">All research<small>全部研究</small></a><a role="menuitem" class="nd-mb" href="sizing.html">Memory Budget<small>記憶體預算</small></a><a role="menuitem" class="nd-mb" href="live-tests.html">Live Tests<small>測試進度</small></a><a role="menuitem" class="nd-mb" href="two-card-sim.html">Two-card simulation<small>兩卡模擬測試（500 人案例）</small></a><a role="menuitem" class="nd-mb" href="three-card-sim.html">Three-card simulation<small>三卡模擬測試（三模型各一卡）</small></a>';
+ var all='<a role="menuitem" class="nd-all" href="research.html">All research<small>全部研究</small></a><a role="menuitem" class="nd-mb" href="sizing.html">Memory Budget<small>記憶體預算</small></a><a role="menuitem" class="nd-mb" href="live-tests.html">Live Tests<small>測試進度</small></a><a role="menuitem" class="nd-mb" href="two-card-sim.html">Multi-card Slot simulation<small>多卡 Slot 模擬測試</small></a>';
  dd.innerHTML=all;
  fetch("data/rd-list.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
   var DAY=864e5,W0=new Date((d.weeks_from||"2026-11-09")+"T00:00:00"),NOW=Math.floor((Date.now()-W0)/DAY/7),wk=function(v){return Math.floor((new Date(v+"T00:00:00")-W0)/DAY/7)};
@@ -146,7 +146,7 @@
  var a=document.querySelector('.site-nav .nav-dropdown a[href="benchmark-result.html"]');if(!a||a.closest(".nd-sub,.nd-sub2"))return;
  var dd=a.parentNode;
  dd.insertAdjacentHTML("beforeend","");
- var tc=dd.querySelector('a[href="live-tests.html"]');if(tc&&!dd.querySelector('a[href="two-card-sim.html"]'))tc.insertAdjacentHTML("afterend",'<a role="menuitem" href="two-card-sim.html">Two-card simulation<small>兩卡模擬測試</small></a><a role="menuitem" href="three-card-sim.html">Three-card simulation<small>三卡模擬測試</small></a>');
+ var tc=dd.querySelector('a[href="live-tests.html"]');if(tc&&!dd.querySelector('a[href="two-card-sim.html"],a[href="three-card-sim.html"]'))tc.insertAdjacentHTML("afterend",'<a role="menuitem" href="two-card-sim.html">Multi-card Slot simulation<small>多卡 Slot 模擬測試</small></a>');
  var pro=document.createElement("a");pro.setAttribute("role","menuitem");pro.href="stress-test-pro6000-q4km.html#std";pro.innerHTML="PRO 6000<small>NVIDIA 伺服器・最常用</small>";dd.insertBefore(pro,a);
  var fly=function(list){return '<div class="nd-fly" role="menu">'+list.map(function(x){return '<a role="menuitem" href="'+x[0]+'">'+x[1]+'<small>'+x[2]+'</small></a>'}).join("")+'</div>'};
  var T=[["benchmark-result.html#optimize-pro6000","PRO 6000","NVIDIA 伺服器上測的工具"],["benchmark-result.html#optimize-aiso1","AISO1","AMD 迷你工作站上測的工具"],["benchmark-result.html#optimize-other","Other machines","其他機台：GB10・B60・B70"]];
