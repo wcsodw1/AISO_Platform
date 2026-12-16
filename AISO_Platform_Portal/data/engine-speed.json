@@ -227,6 +227,81 @@
      "result": "benchmark-result.html#magnitude",
      "note_en": "Reads the same file but runs expert weights as NVFP4: precision differs",
      "note_zh": "讀同一檔，惟專家層以 NVFP4 運算：精度不同"
+    },
+    {
+     "key": "vllm",
+     "name": "vLLM",
+     "same_precision": false,
+     "base_en": "UD-Q4_K_M b12887, 12/14",
+     "base_zh": "UD-Q4_K_M b12887，12/14",
+     "base": [
+      {
+       "cell": "1x4096",
+       "tok_s": 84.5,
+       "ttft_s": 1.42
+      },
+      {
+       "cell": "1x8192",
+       "tok_s": 71.8,
+       "ttft_s": 3.12
+      },
+      {
+       "cell": "1x16384",
+       "tok_s": 52.3,
+       "ttft_s": 7.73
+      },
+      {
+       "cell": "5x4096",
+       "tok_s": 189.9,
+       "ttft_s": 5.6
+      },
+      {
+       "cell": "5x8192",
+       "tok_s": 139.9,
+       "ttft_s": 10.57
+      },
+      {
+       "cell": "5x16384",
+       "tok_s": 77.2,
+       "ttft_s": 26.32
+      }
+     ],
+     "run": [
+      {
+       "cell": "1x4096",
+       "tok_s": 146.6,
+       "ttft_s": 0.22
+      },
+      {
+       "cell": "1x8192",
+       "tok_s": 143.0,
+       "ttft_s": 0.4
+      },
+      {
+       "cell": "1x16384",
+       "tok_s": 132.8,
+       "ttft_s": 0.79
+      },
+      {
+       "cell": "5x4096",
+       "tok_s": 416.6,
+       "ttft_s": 0.9
+      },
+      {
+       "cell": "5x8192",
+       "tok_s": 379.3,
+       "ttft_s": 1.6
+      },
+      {
+       "cell": "5x16384",
+       "tok_s": 317.6,
+       "ttft_s": 2.87
+      }
+     ],
+     "report": "research.html#cat-inference",
+     "result": "two-card-sim.html#pass-t3i-R1",
+     "note_en": "On Inkling, vLLM beats llama.cpp everywhere: first word 84–90% sooner, +73% to +311% words per second; still about half to 70% of Basalt. Ranking: Basalt > vLLM > llama.cpp. BF16 vs Q4_K_M: precision differs. vLLM measured 12/16, baseline 12/14 (not the same day); median of 3 runs, run 1 includes warm-up",
+     "note_zh": "vLLM 對 Inkling 全面優於 llama.cpp：首字快 84～90%，每秒輸出 +73～+311%；但仍約為 Basalt 的一半到七成，排名 Basalt ＞ vLLM ＞ llama.cpp。BF16 對 Q4_K_M：精度不同。vLLM 12/16 測，基準為 12/14 資料（不同天）；3 輪取中位數，第 1 輪含暖機"
     }
    ]
   },
@@ -555,8 +630,8 @@
   },
   {
    "name": "vLLM",
-   "en": "Gemma 4 26B now measured against llama.cpp b12887 Q4_K_M (table above); Inkling still running. BF16 on vLLM: precision differs. On Gemma 4, vLLM cannot use Flash Attention (head sizes 256 and 512) and runs Triton attention",
-   "zh": "Gemma 4 26B 已與 llama.cpp b12887 Q4_K_M 對照（見上表）；Inkling 測試中。vLLM 為 BF16，精度不同。Gemma 4 因注意力頭維度不一（256 與 512），vLLM 無法使用 Flash Attention，改以 Triton 執行",
+   "en": "Gemma 4 26B and Inkling 2 Mini are now measured against llama.cpp Q4_K_M (table above). BF16 on vLLM: precision differs. On Gemma 4, vLLM cannot use Flash Attention (head sizes 256 and 512) and runs Triton attention",
+   "zh": "Gemma 4 26B、Inkling 2 Mini 已與 llama.cpp Q4_K_M 對照（見上表）。vLLM 為 BF16，精度不同。Gemma 4 因注意力頭維度不一（256 與 512），vLLM 無法使用 Flash Attention，改以 Triton 執行",
    "report": "lmcache-report.html"
   }
  ],

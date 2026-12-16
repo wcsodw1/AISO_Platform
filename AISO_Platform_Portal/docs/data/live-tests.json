@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "16:30",
+ "updated": "16:58",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -598,8 +598,8 @@
       "16:12",
       "17:05"
      ],
-     "note_en": "Running since 16:12; ends about 17:05 (estimate)",
-     "note_zh": "16:12 起執行中；約 17:05 結束（推估）",
+     "note_en": "Running since 16:12",
+     "note_zh": "16:12 起執行中",
      "blk_en": "Qwen3.8 single",
      "blk_zh": "Qwen3.8 單卡",
      "start": "16:12"
@@ -608,13 +608,9 @@
      "key": "tc_q3",
      "name_en": "Two cards, one-day script · Q3: Qwen3.8 SGLang (EAGLE-4 off)",
      "name_zh": "兩卡一起跑一天劇本・Q3：Qwen3.8 SGLang（不開 EAGLE-4）",
-     "status": "wait",
-     "plan": [
-      "17:05",
-      "18:05"
-     ],
-     "note_en": "Queued; starts once both single-card runs end; about 17:05–18:05 (estimate)",
-     "note_zh": "已排；兩張單卡都結束才開跑；約 17:05～18:05（推估）",
+     "status": "stop",
+     "note_en": "Paused (as instructed)",
+     "note_zh": "暫停（依指示）",
      "blk_en": "Q3",
      "blk_zh": "Q3",
      "pair": true
@@ -623,13 +619,9 @@
      "key": "cap_ink_gemma",
      "name_en": "Capability test: Inkling 2 Mini / Gemma 4 26B (llama.cpp b12887)",
      "name_zh": "能力測試：Inkling 2 Mini／Gemma 4 26B（llama.cpp b12887）",
-     "status": "wait",
-     "plan": [
-      "18:05",
-      "19:35"
-     ],
-     "note_en": "Queued; GPU 2 Inkling, GPU 3 Gemma; TMMLU+, IFEval, BFCL, HumanEval 164, RULER, coding 100; about 18:05–19:35 (estimate)",
-     "note_zh": "排隊；GPU 2 Inkling、GPU 3 Gemma；TMMLU+、IFEval、BFCL、HumanEval 164、RULER、程式 100 題；約 18:05～19:35（推估）",
+     "status": "stop",
+     "note_en": "Paused (as instructed)",
+     "note_zh": "暫停（依指示）",
      "blk_en": "Capability",
      "blk_zh": "能力測試"
     },
@@ -637,13 +629,9 @@
      "key": "tc_q2",
      "name_en": "Two cards, one-day script · Q2: Qwen3.8 SGLang + EAGLE-4",
      "name_zh": "兩卡一起跑一天劇本・Q2：Qwen3.8 SGLang＋EAGLE-4",
-     "status": "wait",
-     "plan": [
-      "19:35",
-      "20:35"
-     ],
-     "note_en": "Only if Q3 peak is 10 s or less; about 19:35–20:35 (estimate)",
-     "note_zh": "只在 Q3 尖峰 ≤10 秒時跑；約 19:35～20:35（推估）",
+     "status": "stop",
+     "note_en": "Paused (as instructed)",
+     "note_zh": "暫停（依指示）",
      "blk_en": "Q2",
      "blk_zh": "Q2",
      "pair": true
@@ -652,13 +640,9 @@
      "key": "tc_t7_vara",
      "name_en": "Two cards, one-day script · T7 variant: stop card A (4K/8K)",
      "name_zh": "兩卡一起跑一天劇本・T7 變體：停卡 A（4K／8K）",
-     "status": "wait",
-     "plan": [
-      "20:35",
-      "21:25"
-     ],
-     "note_en": "Awaiting David's approval; about 20:35–21:25 (estimate)",
-     "note_zh": "待 David 同意；約 20:35～21:25（推估）",
+     "status": "stop",
+     "note_en": "Paused (as instructed)",
+     "note_zh": "暫停（依指示）",
      "blk_en": "T7 stop A",
      "blk_zh": "T7 停卡 A",
      "pair": true
@@ -1270,30 +1254,28 @@
     },
     {
      "key": "g3_inkling_vllm",
-     "name_en": "Inkling 2 Mini vLLM, 6 cells",
-     "name_zh": "Inkling 2 Mini vLLM 6 格",
-     "status": "run",
+     "name_en": "Inkling 2 Mini vLLM, 6 cells (first priority)",
+     "name_zh": "Inkling 2 Mini vLLM 6 格（第一優先）",
+     "status": "done",
      "plan": [
       "16:24",
-      "16:40"
+      "16:28"
      ],
-     "note_en": "Running since 16:24; ends about 16:40 (estimate)",
-     "note_zh": "16:24 起執行中；約 16:40 結束（推估）",
+     "note_en": "Done 16:24–16:28; first priority; results on the engine speed page",
+     "note_zh": "16:24～16:28 完成；第一優先；結果見引擎速度頁",
      "blk_en": "Inkling vLLM",
      "blk_zh": "Inkling vLLM",
-     "start": "16:24"
+     "start": "16:24",
+     "end": "16:28",
+     "result": "engine-speed.html"
     },
     {
      "key": "tc_q3",
      "name_en": "Two cards, one-day script · Q3: Qwen3.8 SGLang (EAGLE-4 off)",
      "name_zh": "兩卡一起跑一天劇本・Q3：Qwen3.8 SGLang（不開 EAGLE-4）",
-     "status": "wait",
-     "plan": [
-      "17:05",
-      "18:05"
-     ],
-     "note_en": "Queued; starts once both single-card runs end; about 17:05–18:05 (estimate)",
-     "note_zh": "已排；兩張單卡都結束才開跑；約 17:05～18:05（推估）",
+     "status": "stop",
+     "note_en": "Paused (as instructed)",
+     "note_zh": "暫停（依指示）",
      "blk_en": "Q3",
      "blk_zh": "Q3",
      "pair": true
@@ -1302,13 +1284,9 @@
      "key": "cap_ink_gemma",
      "name_en": "Capability test: Inkling 2 Mini / Gemma 4 26B (llama.cpp b12887)",
      "name_zh": "能力測試：Inkling 2 Mini／Gemma 4 26B（llama.cpp b12887）",
-     "status": "wait",
-     "plan": [
-      "18:05",
-      "19:35"
-     ],
-     "note_en": "Queued; GPU 2 Inkling, GPU 3 Gemma; TMMLU+, IFEval, BFCL, HumanEval 164, RULER, coding 100; about 18:05–19:35 (estimate)",
-     "note_zh": "排隊；GPU 2 Inkling、GPU 3 Gemma；TMMLU+、IFEval、BFCL、HumanEval 164、RULER、程式 100 題；約 18:05～19:35（推估）",
+     "status": "stop",
+     "note_en": "Paused (as instructed)",
+     "note_zh": "暫停（依指示）",
      "blk_en": "Capability",
      "blk_zh": "能力測試"
     },
@@ -1316,13 +1294,9 @@
      "key": "tc_q2",
      "name_en": "Two cards, one-day script · Q2: Qwen3.8 SGLang + EAGLE-4",
      "name_zh": "兩卡一起跑一天劇本・Q2：Qwen3.8 SGLang＋EAGLE-4",
-     "status": "wait",
-     "plan": [
-      "19:35",
-      "20:35"
-     ],
-     "note_en": "Only if Q3 peak is 10 s or less; about 19:35–20:35 (estimate)",
-     "note_zh": "只在 Q3 尖峰 ≤10 秒時跑；約 19:35～20:35（推估）",
+     "status": "stop",
+     "note_en": "Paused (as instructed)",
+     "note_zh": "暫停（依指示）",
      "blk_en": "Q2",
      "blk_zh": "Q2",
      "pair": true
@@ -1331,13 +1305,9 @@
      "key": "tc_t7_vara",
      "name_en": "Two cards, one-day script · T7 variant: stop card A (4K/8K)",
      "name_zh": "兩卡一起跑一天劇本・T7 變體：停卡 A（4K／8K）",
-     "status": "wait",
-     "plan": [
-      "20:35",
-      "21:25"
-     ],
-     "note_en": "Awaiting David's approval; about 20:35–21:25 (estimate)",
-     "note_zh": "待 David 同意；約 20:35～21:25（推估）",
+     "status": "stop",
+     "note_en": "Paused (as instructed)",
+     "note_zh": "暫停（依指示）",
      "blk_en": "T7 stop A",
      "blk_zh": "T7 停卡 A",
      "pair": true
