@@ -9,8 +9,8 @@
     {
      "en": "Capability test: Inkling 2 Mini vs Gemma 4 26B (tiers A and B)",
      "zh": "能力測試：Inkling 2 Mini 對 Gemma 4 26B（A、B 層）",
-     "what_en": "Tool calling, coding and instructions on par; knowledge better (TMMLU+ +4.9, MMLU-Pro +8.5); long documents weaker (RULER 8K −15.4, 64K −7.3, LongBench v2 −12); MBPP+ testing",
-     "what_zh": "呼叫工具、寫程式、照指示回答相當；知識較好（TMMLU+ +4.9、MMLU-Pro +8.5）；長文件較弱（RULER 8K −15.4、64K −7.3、LongBench v2 −12）；MBPP+ 測試中",
+     "what_en": "Tool calling, coding and instructions on par; knowledge better (TMMLU+ +4.9, MMLU-Pro +8.5); long documents weaker (RULER 8K −15.4, 64K −7.3, LongBench v2 −12); MBPP+ preparing",
+     "what_zh": "呼叫工具、寫程式、照指示回答相當；知識較好（TMMLU+ +4.9、MMLU-Pro +8.5）；長文件較弱（RULER 8K −15.4、64K −7.3、LongBench v2 −12）；MBPP+ 準備中",
      "time_en": "12/16 16:59 – 12/17 01:09",
      "time_zh": "12/16 16:59～12/17 01:09",
      "href": "research.html#cat-models",
@@ -409,17 +409,17 @@
     ]
    },
    {
-    "en": "Tier B (extended) · MBPP+ testing, rest complete",
-    "zh": "B 層・MBPP+ 測試中，其餘完成",
+    "en": "Tier B (extended) · MBPP+ preparing, rest complete",
+    "zh": "B 層・MBPP+ 準備中，其餘完成",
     "rows": [
      [
       "MBPP+",
       [
-       "dling",
+       "queue",
        "1 MB"
       ],
       [
-       "dling",
+       "queue",
        "1 MB"
       ]
      ],
@@ -468,8 +468,8 @@
    }
   ],
   "note": [
-   "Tier A and tier B complete; MBPP+ download approved; testing in progress. GPU 2 and 3 are idle; the up-next items await approval.",
-   "A 層、B 層完成；MBPP+ 已同意下載，測試中。GPU 2、3 目前空著；「接著跑」各項待決策者同意。"
+   "Tier A and tier B complete; MBPP+ approved; waiting for the test team to start. GPU 2 and 3 are idle; the up-next items await approval.",
+   "A 層、B 層完成；MBPP+ 已同意，待測試部開始。GPU 2、3 目前空著；「接著跑」各項待決策者同意。"
   ]
  }
 }
