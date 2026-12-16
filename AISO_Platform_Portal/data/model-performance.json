@@ -146,8 +146,8 @@
     [
      "43.0% (43/100)",
      "43.0%（43／100）",
-     "Four choices, random guessing about 25%; short 23/41, medium 13/43, long 7/16; 65 documents over about 60K tokens were cut from the middle, as LongBench v2 does",
-     "四選一，亂猜約 25%；短 23／41、中 13／43、長 7／16；65 題文章超過約 60K token，照 LongBench v2 做法中間截斷"
+     "Four choices, random guessing 25%; short 23/41, medium 13/43, long 7/16; 65 went over the limit and were cut from the middle to about 60K tokens, as the official script does; 100 of the 503 questions",
+     "四選一，亂猜 25%；短 23／41、中 13／43、長 7／16；65 題超過上限，照官方做法從中間截到約 60K token；取 503 題中的 100 題"
     ],
     [
      "68.6% (288/420)",
@@ -207,8 +207,8 @@
      "準備中：待下載同意（1 MB）"
     ],
     [
-     "Testing (GPU 2, after MMLU-Pro)",
-     "測試中（GPU 2，接在 MMLU-Pro 後）"
+     "Queued (GPU 2, after MMLU-Pro)",
+     "排隊（GPU 2，接在 MMLU-Pro 後）"
     ],
     [
      "Testing (GPU 2)",
