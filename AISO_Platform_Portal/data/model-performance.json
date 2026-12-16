@@ -126,20 +126,20 @@
      "71.5%（479／670）"
     ],
     [
-     "Tier B: run when choosing a model",
-     "B 層：選模型時再跑"
+     "run when choosing a model",
+     "選模型時再跑"
     ],
     [
-     "Tier B: run when choosing a model",
-     "B 層：選模型時再跑"
+     "run when choosing a model",
+     "選模型時再跑"
     ],
     [
-     "Tier B: run when choosing a model",
-     "B 層：選模型時再跑"
+     "run when choosing a model",
+     "選模型時再跑"
     ],
     [
-     "Tier B: run when choosing a model",
-     "B 層：選模型時再跑"
+     "run when choosing a model",
+     "選模型時再跑"
     ]
    ]
   },
@@ -173,20 +173,20 @@
      "17:53 起 IFEval、RULER、TMMLU+ 上限 4,096（只有 BFCL、HumanEval+ 是 16,384），撞上限算答錯，另列撞上限題數"
     ],
     [
-     "Tier B: run when choosing a model",
-     "B 層：選模型時再跑"
+     "run when choosing a model",
+     "選模型時再跑"
     ],
     [
-     "Tier B: run when choosing a model",
-     "B 層：選模型時再跑"
+     "run when choosing a model",
+     "選模型時再跑"
     ],
     [
-     "Tier B: run when choosing a model",
-     "B 層：選模型時再跑"
+     "run when choosing a model",
+     "選模型時再跑"
     ],
     [
-     "Tier B: run when choosing a model",
-     "B 層：選模型時再跑"
+     "run when choosing a model",
+     "選模型時再跑"
     ]
    ]
   },
@@ -382,7 +382,54 @@
   }
  ],
  "stars_note": [
-  "Cards in order of GitHub stars of each test set's repo (checked 12/16).",
-  "卡片依各測試集 GitHub repo 星星數排序（12/16 查）。"
+  "Cards are grouped by what they test; within a group, by GitHub stars (checked 12/16). Tier B sets run when choosing a model.",
+  "卡片依測試類型分組，同組內依 GitHub 星星數排序（12/16 查）；標 B 層的測試集在選模型時再跑。"
+ ],
+ "groups": [
+  {
+   "en": "Tool calling",
+   "zh": "呼叫工具",
+   "cols": [
+    0
+   ]
+  },
+  {
+   "en": "Coding",
+   "zh": "寫程式",
+   "cols": [
+    1,
+    5
+   ]
+  },
+  {
+   "en": "Long documents",
+   "zh": "長文件",
+   "cols": [
+    2,
+    6
+   ]
+  },
+  {
+   "en": "Following instructions",
+   "zh": "照指示回答",
+   "cols": [
+    3
+   ]
+  },
+  {
+   "en": "Knowledge",
+   "zh": "知識",
+   "cols": [
+    4,
+    7
+   ]
+  },
+  {
+   "en": "Quantization quality",
+   "zh": "量化品質",
+   "cols": [
+    8
+   ]
+  }
  ]
 }
