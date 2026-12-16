@@ -14,6 +14,8 @@ Reference pages: `litellm-report.html` (original) and `rayserve-report.html` (+ 
 3. **效益**：帶正負號的數字（最重要的放第一個、最大），代價用紅色。
 4. **視覺化呈現**：前後對照兩格（快的先到）＋架構圖；對照圖若只取某一格（例如差距最大者），情境句要寫明是哪一格。
 
+**版面以 Dynamo 頁為準（David 2026-12-16「怎麼又變冗長了 看看 dynamo」）：**標題 → 測試情境（兩行內）→ 大數字＋前後兩格 → 架構圖。標題與大數字之間不放表格、備註或按鈕；服務人數表與測試條件收合在頁面方案區塊最後。
+
 情境句放在 `data/research-examples.json` 的 `story`（source 與 `docs/` 兩份），開頭標籤由 `research-examples.js` 自動加上，JSON 裡不要重複寫。圖表、架構圖與圖例文字要跟著中英切換，中文模式不可殘留英文標題。
 
 ## Page order (top to bottom, nothing else)
