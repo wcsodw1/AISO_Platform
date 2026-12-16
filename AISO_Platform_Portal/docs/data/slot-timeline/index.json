@@ -61,64 +61,64 @@
   {
    "id": "t3d-r1-r1",
    "day": "t3d-R1-day-r1.json",
-   "en": "T3d: new llama.cpp, entry queue (R1), run 1",
-   "zh": "T3d：llama.cpp 新版、入口排隊（R1），第 1 輪",
+   "en": "T3d: Gemma 4 26B × 2, llama.cpp b12887 (Q4_K_M), entry queue (R1), run 1",
+   "zh": "T3d：Gemma 4 26B 兩卡、llama.cpp b12887（Q4_K_M）、入口排隊（R1），第 1 輪",
    "note_en": "KV is estimated",
    "note_zh": "KV 為估算"
   },
   {
    "id": "t3d-r1-r2",
    "day": "t3d-R1-day-r2.json",
-   "en": "T3d: new llama.cpp, entry queue (R1), run 2",
-   "zh": "T3d：llama.cpp 新版、入口排隊（R1），第 2 輪",
+   "en": "T3d: Gemma 4 26B × 2, llama.cpp b12887 (Q4_K_M), entry queue (R1), run 2",
+   "zh": "T3d：Gemma 4 26B 兩卡、llama.cpp b12887（Q4_K_M）、入口排隊（R1），第 2 輪",
    "note_en": "KV is estimated",
    "note_zh": "KV 為估算"
   },
   {
    "id": "t3d-r2-r1",
    "day": "t3d-R2-day-r1.json",
-   "en": "T3d: new llama.cpp, entry queue + switch (R2), run 1",
-   "zh": "T3d：llama.cpp 新版、入口排隊＋轉卡（R2），第 1 輪",
+   "en": "T3d: Gemma 4 26B × 2, llama.cpp b12887 (Q4_K_M), entry queue + switch (R2), run 1",
+   "zh": "T3d：Gemma 4 26B 兩卡、llama.cpp b12887（Q4_K_M）、入口排隊＋轉卡（R2），第 1 輪",
    "note_en": "KV is estimated",
    "note_zh": "KV 為估算"
   },
   {
    "id": "t3d-r2-r2",
    "day": "t3d-R2-day-r2.json",
-   "en": "T3d: new llama.cpp, entry queue + switch (R2), run 2",
-   "zh": "T3d：llama.cpp 新版、入口排隊＋轉卡（R2），第 2 輪",
+   "en": "T3d: Gemma 4 26B × 2, llama.cpp b12887 (Q4_K_M), entry queue + switch (R2), run 2",
+   "zh": "T3d：Gemma 4 26B 兩卡、llama.cpp b12887（Q4_K_M）、入口排隊＋轉卡（R2），第 2 輪",
    "note_en": "KV is estimated",
    "note_zh": "KV 為估算"
   },
   {
    "id": "t3i-r1-r1",
    "day": "t3i-R1-day-r1.json",
-   "en": "T3i: Inkling 2 Mini × 2, vLLM nightly 0.34.0rc1, entry queue (R1), run 1",
-   "zh": "T3i：Inkling 2 Mini 兩卡、vLLM nightly 0.34.0rc1、入口排隊（R1），第 1 輪",
+   "en": "T3i: Inkling 2 Mini × 2, vLLM nightly 0.34.0rc1 (BF16), entry queue (R1), run 1",
+   "zh": "T3i：Inkling 2 Mini 兩卡、vLLM nightly 0.34.0rc1（BF16）、入口排隊（R1），第 1 輪",
    "note_en": "KV is estimated",
    "note_zh": "KV 為估算"
   },
   {
    "id": "t3i-r1-r2",
    "day": "t3i-R1-day-r2.json",
-   "en": "T3i: Inkling 2 Mini × 2, vLLM nightly 0.34.0rc1, entry queue (R1), run 2",
-   "zh": "T3i：Inkling 2 Mini 兩卡、vLLM nightly 0.34.0rc1、入口排隊（R1），第 2 輪",
+   "en": "T3i: Inkling 2 Mini × 2, vLLM nightly 0.34.0rc1 (BF16), entry queue (R1), run 2",
+   "zh": "T3i：Inkling 2 Mini 兩卡、vLLM nightly 0.34.0rc1（BF16）、入口排隊（R1），第 2 輪",
    "note_en": "KV is estimated",
    "note_zh": "KV 為估算"
   },
   {
    "id": "t3i-r2-r1",
    "day": "t3i-R2-day-r1.json",
-   "en": "T3i: Inkling 2 Mini × 2, vLLM nightly 0.34.0rc1, entry queue + switch (R2), run 1",
-   "zh": "T3i：Inkling 2 Mini 兩卡、vLLM nightly 0.34.0rc1、入口排隊＋轉卡（R2），第 1 輪",
+   "en": "T3i: Inkling 2 Mini × 2, vLLM nightly 0.34.0rc1 (BF16), entry queue + switch (R2), run 1",
+   "zh": "T3i：Inkling 2 Mini 兩卡、vLLM nightly 0.34.0rc1（BF16）、入口排隊＋轉卡（R2），第 1 輪",
    "note_en": "KV is estimated",
    "note_zh": "KV 為估算"
   },
   {
    "id": "t3i-r2-r2",
    "day": "t3i-R2-day-r2.json",
-   "en": "T3i: Inkling 2 Mini × 2, vLLM nightly 0.34.0rc1, entry queue + switch (R2), run 2",
-   "zh": "T3i：Inkling 2 Mini 兩卡、vLLM nightly 0.34.0rc1、入口排隊＋轉卡（R2），第 2 輪",
+   "en": "T3i: Inkling 2 Mini × 2, vLLM nightly 0.34.0rc1 (BF16), entry queue + switch (R2), run 2",
+   "zh": "T3i：Inkling 2 Mini 兩卡、vLLM nightly 0.34.0rc1（BF16）、入口排隊＋轉卡（R2），第 2 輪",
    "note_en": "KV is estimated",
    "note_zh": "KV 為估算"
   },
