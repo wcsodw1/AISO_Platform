@@ -207,8 +207,8 @@
         if (!got.length) return "<li>" + bi(en + ': <span class="al-gy">not tested</span>', zh + '：<span class="al-gy">未測</span>') + "</li>";
         var val = function (r, k) {
           if (got.indexOf(r) < 0) return k ? "未測" : "not tested";
-          var cut = /(\d+) 題被[^；）]*截斷/.exec(r.cells[i][1]);
-          return r.cells[i][k].replace(/\s*[（(].*$/, "") + (cut ? (k ? "（" + cut[1] + " 題被截斷，偏低）" : " (" + cut[1] + " cut off, so low)") : "");
+          var cut = /(\d+) 題被[^；）]*截斷/.exec(r.cells[i][1] + (r.cells[i][3] || ""));
+          return r.cells[i][k].replace(/\s*[（(].*$/, "").replace(/\*$/, "") + (cut ? (k ? "（" + cut[1] + " 題被截斷，偏低）" : " (" + cut[1] + " cut off, so low)") : "");
         };
         return "<li>" + bi(en + ': <b class="al-gn">' + pair.map(function (r) { return r.en + " " + val(r, 0); }).join(" · ") + "</b>",
           zh + '：<b class="al-gn">' + pair.map(function (r) { return r.zh + " " + val(r, 1); }).join("・") + "</b>") + "</li>";

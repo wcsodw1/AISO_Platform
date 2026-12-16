@@ -1,15 +1,15 @@
 {
  "intro": [
-  "Same RTX PRO 6000, same engine (llama.cpp Q4_K_M): each model's speed and answers.",
-  "同一張 RTX PRO 6000、同一引擎（llama.cpp Q4_K_M），比較各模型速度與答題能力。"
+  "Same RTX PRO 6000, same engine (llama.cpp Q4_K_M): how well each model answers.",
+  "同一張 RTX PRO 6000、同一引擎（llama.cpp Q4_K_M），比較各模型答題能力。"
  ],
  "first": [
-  "First pair: Inkling 2 Mini vs Gemma 4 26B, starting once the benchmarks are downloaded",
-  "第一組比較：Inkling 2 Mini 對 Gemma 4 26B，題庫下載後開測"
+  "First pair: Inkling 2 Mini vs Gemma 4 26B — benchmarks downloaded, test being prepared",
+  "第一組比較：Inkling 2 Mini 對 Gemma 4 26B，題庫已下載，測試準備中"
  ],
  "foot": [
-  "Coding 100 figures are older runs (different builds; Inkling had 17 answers cut off) and will be replaced. Inkling 2 Mini and Gemma 4 26B are rerun first on the same build (llama.cpp b12887), output cap 4,096, with every benchmark once downloaded. Tier A runs every time (about 1 hour per model); tier B when choosing a model.",
-  "程式 100 題為舊數據（版本不同，Inkling 17 題被截斷），將由重跑結果取代。先以同版本（llama.cpp b12887）、輸出上限 4,096 重跑 Inkling 2 Mini 與 Gemma 4 26B，題庫下載後全部題庫一起測。A 層每次都跑（每模型約 1 小時），B 層於選模型時跑。"
+  "Coding 100 figures are older runs (different builds; Inkling had 17 answers cut off) and will be replaced. Inkling 2 Mini and Gemma 4 26B are rerun first on the same build (llama.cpp b12887), output cap 4,096, with every benchmark (downloaded; test being prepared). Tier A runs every time (about 1 hour per model); tier B when choosing a model.",
+  "程式 100 題為舊數據（版本不同，Inkling 17 題被截斷），將由重跑結果取代。先以同版本（llama.cpp b12887）、輸出上限 4,096 重跑 Inkling 2 Mini 與 Gemma 4 26B，全部題庫一起測（題庫已下載，測試準備中）。A 層每次都跑（每模型約 1 小時），B 層於選模型時跑。"
  ],
  "cmp": [
   "for comparison",
@@ -33,6 +33,30 @@
    "tip_zh": "660 題（66 科 × 10）；A 層"
   },
   {
+   "en": "Following instructions · IFEval",
+   "zh": "照指示 IFEval",
+   "tip_en": "541 prompts: does the answer follow format and length instructions; tier A",
+   "tip_zh": "541 題：回答是否照格式、長度等指示；A 層"
+  },
+  {
+   "en": "Calling tools · BFCL",
+   "zh": "呼叫工具 BFCL",
+   "tip_en": "52 cases (single, multiple, parallel calls), AST match; tier A",
+   "tip_zh": "52 題（單一／多個／平行呼叫），AST 比對；A 層"
+  },
+  {
+   "en": "Writing code · HumanEval+",
+   "zh": "寫程式 HumanEval+",
+   "tip_en": "164 problems, EvalPlus; tier A",
+   "tip_zh": "164 題，EvalPlus；A 層"
+  },
+  {
+   "en": "Long documents · RULER 8K / 64K",
+   "zh": "長文件 RULER 8K／64K",
+   "tip_en": "13 task types × 10 at 8K and 64K; tier A",
+   "tip_zh": "8K 與 64K 各 13 類 × 10 題；A 層"
+  },
+  {
    "en": "Taiwan knowledge · TMLU",
    "zh": "台灣知識 TMLU",
    "tip_en": "370 questions (37 subjects × 10); tier B",
@@ -51,18 +75,6 @@
    "tip_zh": "198 題；B 層；題目不公開"
   },
   {
-   "en": "Following instructions · IFEval",
-   "zh": "照指示 IFEval",
-   "tip_en": "541 prompts: does the answer follow format and length instructions; tier A",
-   "tip_zh": "541 題：回答是否照格式、長度等指示；A 層"
-  },
-  {
-   "en": "Writing code · HumanEval+",
-   "zh": "寫程式 HumanEval+",
-   "tip_en": "164 problems, EvalPlus; tier A",
-   "tip_zh": "164 題，EvalPlus；A 層"
-  },
-  {
    "en": "Writing code · MBPP+",
    "zh": "寫程式 MBPP+",
    "tip_en": "378 problems, EvalPlus; tier B",
@@ -73,18 +85,6 @@
    "zh": "寫程式（防背題）LiveCodeBench",
    "tip_en": "About 150 problems from the last 6 months, fixed version; tier B",
    "tip_zh": "約 150 題，最近 6 個月、版本固定；B 層"
-  },
-  {
-   "en": "Calling tools · BFCL",
-   "zh": "呼叫工具 BFCL",
-   "tip_en": "52 cases (single, multiple, parallel calls), AST match; tier A",
-   "tip_zh": "52 題（單一／多個／平行呼叫），AST 比對；A 層"
-  },
-  {
-   "en": "Long documents · RULER 8K / 64K",
-   "zh": "長文件 RULER 8K／64K",
-   "tip_en": "13 task types × 10 at 8K and 64K; tier A",
-   "tip_zh": "8K 與 64K 各 13 類 × 10 題；A 層"
   },
   {
    "en": "Long documents, real · LongBench v2",
@@ -101,13 +101,15 @@
  ],
  "rows": [
   {
-   "en": "Gemma 4 26B", "speed": ["155 tok/s (baseline)", "155 tok/s（基準）"],
+   "en": "Gemma 4 26B",
    "zh": "Gemma 4 26B",
    "cmp": false,
    "cells": [
     [
-     "90–91 (12/08, 12/14, b11561)",
-     "90～91（12/08、12/14，b11561）"
+     "90–91",
+     "90～91",
+     "12/08, 12/14, b11561",
+     "12/08、12/14，b11561"
     ],
     [
      "Not tested",
@@ -160,13 +162,15 @@
    ]
   },
   {
-   "en": "Inkling 2 Mini", "speed": ["93 tok/s (40% slower)", "93 tok/s（慢 40%）", "dn"],
+   "en": "Inkling 2 Mini",
    "zh": "Inkling 2 Mini",
    "cmp": true,
    "cells": [
     [
-     "80 (12/14, b12887; 17 cut off at the 2,048-token cap, so low)",
-     "80（12/14，b12887；17 題被 2,048 token 上限截斷，偏低）"
+     "80*",
+     "80*",
+     "12/14, b12887; 17 cut off at the 2,048-token cap, so low",
+     "12/14，b12887；17 題被 2,048 token 上限截斷，偏低"
     ],
     [
      "Not tested",
@@ -342,8 +346,10 @@
    "cmp": true,
    "cells": [
     [
-     "92 (12/08, b11561, standard settings in the Optimize report)",
-     "92（12/08，b11561，Optimize 報告原始設定）"
+     "92",
+     "92",
+     "12/08, b11561, standard settings in the Optimize report",
+     "12/08，b11561，Optimize 報告原始設定"
     ],
     [
      "Not tested",
@@ -396,13 +402,16 @@
    ]
   },
   {
-   "en": "Muse Glimmer 30B", "speed": ["23–53% slower (5 users, 16K)", "慢 23～53%（5 人 16K）", "dn"], "href": "glimmer-report.html",
+   "en": "Muse Glimmer 30B",
+   "href": "glimmer-report.html",
    "zh": "Muse Glimmer 30B",
    "cmp": true,
    "cells": [
     [
-     "89 (Glimmer report)",
-     "89（Glimmer 報告）"
+     "89",
+     "89",
+     "Glimmer report",
+     "Glimmer 報告"
     ],
     [
      "Not tested",
@@ -454,5 +463,10 @@
     ]
    ]
   }
+ ],
+ "main_n": 6,
+ "speed_note": [
+  "Speed is on the engine-speed page: the same model runs 2–4× faster on a better engine, so pick the model by capability and get speed from the engine.",
+  "速度另見引擎速度頁：同一模型換引擎可快 2～4 倍，所以選模型看能力，速度靠引擎解決。"
  ]
 }
