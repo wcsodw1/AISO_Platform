@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "10:46",
+ "updated": "11:00",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -432,8 +432,8 @@
       "09:51",
       "10:44"
      ],
-     "note_en": "Done 09:51:38–10:44 (card-stop check passed 09:58) · Basalt 0.7.3, NVFP4 (different precision from Q4_K_M / BF16) · animation up; R&D grading pending",
-     "note_zh": "09:51:38～10:44 完成（09:58 停卡驗證通過）・Basalt 0.7.3、NVFP4（精度與 Q4_K_M／BF16 不同）・動畫已上，研發部評定待補",
+     "note_en": "Done 09:51:38–10:44 · Basalt 0.7.3, NVFP4 (different precision from Q4_K_M / BF16) · best two-card result so far: about 1 s from normal through surge",
+     "note_zh": "09:51:38～10:44 完成・Basalt 0.7.3、NVFP4（精度與 Q4_K_M／BF16 不同）・目前兩卡最好：平時到爆量約 1 秒出字",
      "blk_en": "T3bi",
      "blk_zh": "T3bi",
      "result": "two-card-sim.html"
@@ -460,11 +460,11 @@
      "name_zh": "兩卡一起跑一天劇本・T3c・SGLang 第 1 輪",
      "status": "wait",
      "plan": [
-      "11:45",
-      "12:40"
+      "11:40",
+      "12:35"
      ],
-     "note_en": "About 11:45–12:40",
-     "note_zh": "約 11:45～12:40",
+     "note_en": "To about 12:35",
+     "note_zh": "約到 12:35",
      "blk_en": "T3c",
      "blk_zh": "T3c"
     },
@@ -475,11 +475,11 @@
      "name_zh": "兩卡一起跑一天劇本・T3di・Inkling llama.cpp 第 1 輪",
      "status": "wait",
      "plan": [
-      "12:40",
-      "13:35"
+      "12:35",
+      "13:30"
      ],
-     "note_en": "About 12:40–13:35",
-     "note_zh": "約 12:40～13:35",
+     "note_en": "To about 13:30",
+     "note_zh": "約到 13:30",
      "blk_en": "T3di",
      "blk_zh": "T3di"
     },
@@ -490,11 +490,11 @@
      "name_zh": "兩卡一起跑一天劇本・T8・Qwen3.6 第 1 輪",
      "status": "wait",
      "plan": [
-      "13:35",
-      "14:30"
+      "13:30",
+      "14:25"
      ],
-     "note_en": "About 13:35–14:30",
-     "note_zh": "約 13:35～14:30",
+     "note_en": "To about 14:25",
+     "note_zh": "約到 14:25",
      "blk_en": "T8",
      "blk_zh": "T8"
     },
@@ -505,11 +505,11 @@
      "name_zh": "兩卡一起跑一天劇本・T7／T7i 最佳引擎",
      "status": "wait",
      "plan": [
-      "14:30",
-      "16:20"
+      "14:25",
+      "16:15"
      ],
-     "note_en": "About 14:30–16:20 · on the best engine chosen by R&D",
-     "note_zh": "約 14:30～16:20・用研發部選的最佳引擎",
+     "note_en": "To about 16:15 · on the best engine chosen by R&D",
+     "note_zh": "約到 16:15・用研發部選的最佳引擎",
      "blk_en": "T7 / T7i",
      "blk_zh": "T7／T7i"
     },
@@ -519,13 +519,55 @@
      "name_zh": "三卡・V6b（V6 改送條件修正後重跑）",
      "status": "wait",
      "plan": [
-      "16:20",
-      "17:05"
+      "17:00",
+      "17:45"
      ],
-     "note_en": "About 16:20–17:05, last in the queue",
-     "note_zh": "約 16:20～17:05，排在最後",
+     "note_en": "About 17:00–17:45",
+     "note_zh": "約 17:00～17:45",
      "blk_en": "V6b",
      "blk_zh": "V6b"
+    },
+    {
+     "key": "c3_v7",
+     "name_en": "Three cards · V7 (Gemma batch 4096 + QAT + MTP on b12887)",
+     "name_zh": "三卡・V7（Gemma 在 b12887 上同時加大 batch＋QAT＋MTP）",
+     "status": "wait",
+     "plan": [
+      "16:15",
+      "17:00"
+     ],
+     "note_en": "Approved by David · about 16:15–17:00",
+     "note_zh": "David 已同意・約 16:15～17:00",
+     "blk_en": "V7",
+     "blk_zh": "V7"
+    },
+    {
+     "key": "c3_v8",
+     "name_en": "Three cards · V8 (each card on its best engine)",
+     "name_zh": "三卡・V8（三卡各用最佳引擎）",
+     "status": "wait",
+     "plan": [
+      "17:45",
+      "18:30"
+     ],
+     "note_en": "Approved by David · from about 17:45, about 45 min · waits for R&D's engine choice",
+     "note_zh": "David 已同意・約 17:45 起、約 45 分鐘・等研發部選引擎",
+     "blk_en": "V8",
+     "blk_zh": "V8"
+    },
+    {
+     "key": "pair_b1",
+     "name_en": "First batch of pairings (G4, G5, G2, Q3, Q2, I5 Maya, G13 Magnitude; about 55 min each)",
+     "name_zh": "第一批配搭測試（G4、G5、G2、Q3、Q2、I5 Maya、G13 Magnitude，各約 55 分鐘）",
+     "status": "wait",
+     "plan": [
+      "18:30",
+      "01:00"
+     ],
+     "note_en": "Approved by David · after V8, to about 01:00 tomorrow · scripts being written; each start time sent per run",
+     "note_zh": "David 已同意・接在 V8 後，約到明天 01:00・腳本陸續寫，開跑時間逐格通知",
+     "blk_en": "Pairings",
+     "blk_zh": "配搭"
     }
    ]
   },
@@ -943,8 +985,8 @@
       "09:51",
       "10:44"
      ],
-     "note_en": "Done 09:51:38–10:44 (card-stop check passed 09:58) · Basalt 0.7.3, NVFP4 (different precision from Q4_K_M / BF16) · animation up; R&D grading pending",
-     "note_zh": "09:51:38～10:44 完成（09:58 停卡驗證通過）・Basalt 0.7.3、NVFP4（精度與 Q4_K_M／BF16 不同）・動畫已上，研發部評定待補",
+     "note_en": "Done 09:51:38–10:44 · Basalt 0.7.3, NVFP4 (different precision from Q4_K_M / BF16) · best two-card result so far: about 1 s from normal through surge",
+     "note_zh": "09:51:38～10:44 完成・Basalt 0.7.3、NVFP4（精度與 Q4_K_M／BF16 不同）・目前兩卡最好：平時到爆量約 1 秒出字",
      "blk_en": "T3bi",
      "blk_zh": "T3bi",
      "result": "two-card-sim.html"
@@ -971,11 +1013,11 @@
      "name_zh": "兩卡一起跑一天劇本・T3c・SGLang 第 1 輪",
      "status": "wait",
      "plan": [
-      "11:45",
-      "12:40"
+      "11:40",
+      "12:35"
      ],
-     "note_en": "About 11:45–12:40",
-     "note_zh": "約 11:45～12:40",
+     "note_en": "To about 12:35",
+     "note_zh": "約到 12:35",
      "blk_en": "T3c",
      "blk_zh": "T3c"
     },
@@ -986,11 +1028,11 @@
      "name_zh": "兩卡一起跑一天劇本・T3di・Inkling llama.cpp 第 1 輪",
      "status": "wait",
      "plan": [
-      "12:40",
-      "13:35"
+      "12:35",
+      "13:30"
      ],
-     "note_en": "About 12:40–13:35",
-     "note_zh": "約 12:40～13:35",
+     "note_en": "To about 13:30",
+     "note_zh": "約到 13:30",
      "blk_en": "T3di",
      "blk_zh": "T3di"
     },
@@ -1001,11 +1043,11 @@
      "name_zh": "兩卡一起跑一天劇本・T8・Qwen3.6 第 1 輪",
      "status": "wait",
      "plan": [
-      "13:35",
-      "14:30"
+      "13:30",
+      "14:25"
      ],
-     "note_en": "About 13:35–14:30",
-     "note_zh": "約 13:35～14:30",
+     "note_en": "To about 14:25",
+     "note_zh": "約到 14:25",
      "blk_en": "T8",
      "blk_zh": "T8"
     },
@@ -1016,11 +1058,11 @@
      "name_zh": "兩卡一起跑一天劇本・T7／T7i 最佳引擎",
      "status": "wait",
      "plan": [
-      "14:30",
-      "16:20"
+      "14:25",
+      "16:15"
      ],
-     "note_en": "About 14:30–16:20 · on the best engine chosen by R&D",
-     "note_zh": "約 14:30～16:20・用研發部選的最佳引擎",
+     "note_en": "To about 16:15 · on the best engine chosen by R&D",
+     "note_zh": "約到 16:15・用研發部選的最佳引擎",
      "blk_en": "T7 / T7i",
      "blk_zh": "T7／T7i"
     },
@@ -1030,13 +1072,55 @@
      "name_zh": "三卡・V6b（V6 改送條件修正後重跑）",
      "status": "wait",
      "plan": [
-      "16:20",
-      "17:05"
+      "17:00",
+      "17:45"
      ],
-     "note_en": "About 16:20–17:05, last in the queue",
-     "note_zh": "約 16:20～17:05，排在最後",
+     "note_en": "About 17:00–17:45",
+     "note_zh": "約 17:00～17:45",
      "blk_en": "V6b",
      "blk_zh": "V6b"
+    },
+    {
+     "key": "c3_v7",
+     "name_en": "Three cards · V7 (Gemma batch 4096 + QAT + MTP on b12887)",
+     "name_zh": "三卡・V7（Gemma 在 b12887 上同時加大 batch＋QAT＋MTP）",
+     "status": "wait",
+     "plan": [
+      "16:15",
+      "17:00"
+     ],
+     "note_en": "Approved by David · about 16:15–17:00",
+     "note_zh": "David 已同意・約 16:15～17:00",
+     "blk_en": "V7",
+     "blk_zh": "V7"
+    },
+    {
+     "key": "c3_v8",
+     "name_en": "Three cards · V8 (each card on its best engine)",
+     "name_zh": "三卡・V8（三卡各用最佳引擎）",
+     "status": "wait",
+     "plan": [
+      "17:45",
+      "18:30"
+     ],
+     "note_en": "Approved by David · from about 17:45, about 45 min · waits for R&D's engine choice",
+     "note_zh": "David 已同意・約 17:45 起、約 45 分鐘・等研發部選引擎",
+     "blk_en": "V8",
+     "blk_zh": "V8"
+    },
+    {
+     "key": "pair_b1",
+     "name_en": "First batch of pairings (G4, G5, G2, Q3, Q2, I5 Maya, G13 Magnitude; about 55 min each)",
+     "name_zh": "第一批配搭測試（G4、G5、G2、Q3、Q2、I5 Maya、G13 Magnitude，各約 55 分鐘）",
+     "status": "wait",
+     "plan": [
+      "18:30",
+      "01:00"
+     ],
+     "note_en": "Approved by David · after V8, to about 01:00 tomorrow · scripts being written; each start time sent per run",
+     "note_zh": "David 已同意・接在 V8 後，約到明天 01:00・腳本陸續寫，開跑時間逐格通知",
+     "blk_en": "Pairings",
+     "blk_zh": "配搭"
     }
    ]
   },
@@ -1175,28 +1259,46 @@
      "name_zh": "三卡・V6b（V6 改送條件修正後重跑）",
      "status": "wait",
      "plan": [
-      "16:20",
-      "17:05"
+      "17:00",
+      "17:45"
      ],
-     "note_en": "About 16:20–17:05, last in the queue",
-     "note_zh": "約 16:20～17:05，排在最後",
+     "note_en": "About 17:00–17:45",
+     "note_zh": "約 17:00～17:45",
      "blk_en": "V6b",
      "blk_zh": "V6b"
+    },
+    {
+     "key": "c3_v7",
+     "name_en": "Three cards · V7 (Gemma batch 4096 + QAT + MTP on b12887)",
+     "name_zh": "三卡・V7（Gemma 在 b12887 上同時加大 batch＋QAT＋MTP）",
+     "status": "wait",
+     "plan": [
+      "16:15",
+      "17:00"
+     ],
+     "note_en": "Approved by David · about 16:15–17:00",
+     "note_zh": "David 已同意・約 16:15～17:00",
+     "blk_en": "V7",
+     "blk_zh": "V7"
+    },
+    {
+     "key": "c3_v8",
+     "name_en": "Three cards · V8 (each card on its best engine)",
+     "name_zh": "三卡・V8（三卡各用最佳引擎）",
+     "status": "wait",
+     "plan": [
+      "17:45",
+      "18:30"
+     ],
+     "note_en": "Approved by David · from about 17:45, about 45 min · waits for R&D's engine choice",
+     "note_zh": "David 已同意・約 17:45 起、約 45 分鐘・等研發部選引擎",
+     "blk_en": "V8",
+     "blk_zh": "V8"
     }
    ]
   }
  ],
  "later": [
-  {
-   "name_en": "V7 and V8: waiting for David to confirm in the Test team's session",
-   "name_zh": "V7、V8：等 David 在測試部確認",
-   "note_en": "V7 (Gemma batch 4096 + QAT + MTP on b12887, about 45 min) would go after T3bi; V8 (three cards, each on its best engine, about 45 min) after T3c. Each moves later items back 45 min",
-   "note_zh": "V7（Gemma 在 b12887 上同時加大 batch＋QAT＋MTP，約 45 分）同意後排在 T3bi 之後；V8（三卡各用最佳引擎，約 45 分）同意後排在 T3c 之後。各讓後面順延 45 分鐘",
-   "tag": [
-    "Waiting",
-    "待確認"
-   ]
-  },
   {
    "name_en": "Cancelled: run 2 (switching) of T3b, T3, T3c, T3di and T8",
    "name_zh": "取消：T3b、T3、T3c、T3di、T8 的第 2 輪（轉卡）",
@@ -1405,7 +1507,7 @@
    ]
   ]
  },
- "cut": 0,
+ "cut": 3,
  "later_title": [
   "Cancelled, not scheduled or skipped",
   "取消、未排與略過"
