@@ -161,8 +161,10 @@
      "82.7%（43／52）"
     ],
     [
-     "Testing",
-     "測試中"
+     "92.1% (151/164)",
+     "92.1%（151／164）",
+     "EvalPlus official grader, 12/16; 3 answers hit the 16,384 cap",
+     "EvalPlus 官方評分，12/16；3 題撞 16,384 上限"
     ],
     [
      "Testing",
