@@ -267,10 +267,10 @@
      "queue": 5
     },
     {
-     "en": "Prefix reuse",
-     "zh": "前綴重用",
-     "what_en": "Gemma Basalt, two-card day scenario, assuming a shared system prompt",
-     "what_zh": "Gemma Basalt 兩卡一天情境，假設共用系統提示",
+     "en": "Prefix reuse on two cards (G4, G5)",
+     "zh": "前綴重用兩卡（G4、G5）",
+     "what_en": "G4: Basalt with reuse on (assuming a shared system prompt); G5 runs after VIS replies",
+     "what_zh": "G4 Basalt 開重用（假設共用系統提示）；G5 等 VIS 回覆再跑",
      "time_en": "About 22:45–23:35 (estimate) · GPU 2 + 3 · awaiting approval",
      "time_zh": "約 22:45～23:35（推估）・GPU 2＋3・待決策者同意",
      "href": "reuse-report.html",
@@ -327,16 +327,6 @@
      "href": "",
      "cat": "inf",
      "queue": 6
-    },
-    {
-     "en": "Prefix reuse on two cards (G4, G5)",
-     "zh": "前綴重用兩卡（G4、G5）",
-     "what_en": "Waits for VIS: is the same document asked about repeatedly?",
-     "what_zh": "等 VIS 回覆：同一份文件是否會被反覆詢問",
-     "time_en": "After VIS replies",
-     "time_zh": "VIS 回覆後",
-     "href": "",
-     "cat": "speedup"
     }
    ]
   }
