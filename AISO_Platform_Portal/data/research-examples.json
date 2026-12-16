@@ -2413,8 +2413,8 @@
    "依實測比例換算；22.1 GB 模型於 102.6 GB GPU 上執行。"
   ],
   "title": [
-   "Less video memory, still ahead of llama.cpp",
-   "節省顯存且速度高於 llama.cpp"
+   "Dynamic video-memory use: busy experts stay on the GPU, the rest move to memory",
+   "動態調配顯存：常用專家留在 GPU，其餘移到記憶體"
   ],
   "points": [
    [
