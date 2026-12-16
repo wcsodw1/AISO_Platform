@@ -91,3 +91,5 @@ main.lt .lt-c-grade{color:#d6b26b}
 main.lt .lt-c-queue,main.lt .lt-c-dl{color:#a3a9b5}
 .lt-cap-at{font-size:16px;color:#a3a9b5;font-weight:400}
 .lt-cap-n{font-size:16px;color:#a3a9b5;margin:8px 0 0}
+.lt-cap-rn{display:block;font-size:16px;font-weight:400;color:#a3a9b5;margin-top:4px}main.lt .lt-c-conv{color:#d6b26b}
+.lt-cap-n .zhs,.lt-cap-n .lg-en,.lt-cap-rn .zhs,.lt-cap .zhs,.lt-lane h2 .zhs{white-space:normal!important}
