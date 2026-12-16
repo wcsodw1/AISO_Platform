@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-16 17:32",
+ "as_of": "2026-12-16 17:55",
  "sections": [
   {
    "key": "done",
@@ -9,12 +9,14 @@
     {
      "en": "Qwen3.8 single card (GPU 2)",
      "zh": "Qwen3.8 單卡（GPU 2）",
-     "what_en": "llama.cpp, 1/5/10/20 users × 4K/8K/16K; results to be graded",
-     "what_zh": "llama.cpp，1／5／10／20 人 × 4K／8K／16K；結果待評",
+     "what_en": "About 5 users per card (estimate confirmed): words per second still pass at 10 users on 8K, but with 5 arriving at once the first word takes 6.9 s (bar 5 s); about 2.2× slower than Gemma on llama.cpp (dense vs MoE)",
+     "what_zh": "每卡約 5 人（原推估成立）：8K 到 10 人時每秒字數仍達標，但 5 人同時到達首字 6.9 秒，超過 5 秒；比 Gemma llama.cpp 慢約 2.2 倍（dense 對 MoE）",
      "time_en": "12/16 16:12 – 16:45",
      "time_zh": "12/16 16:12～16:45",
-     "href": "",
-     "cat": "models"
+     "href": "benchmark-result.html#qwen38-single",
+     "cat": "models",
+     "base_en": "llama.cpp b12887 Q4_K_M; compared with Gemma 4 26B on the same card and build",
+     "base_zh": "llama.cpp b12887 Q4_K_M；對照 Gemma 4 26B 同卡同版本"
     },
     {
      "en": "Inkling 2 Mini vLLM (single card)",
@@ -236,8 +238,8 @@
     {
      "en": "Capability test: Inkling 2 Mini vs Gemma 4 26B (GPU 2, GPU 3)",
      "zh": "能力測試：Inkling 2 Mini 對 Gemma 4 26B（GPU 2、GPU 3）",
-     "what_en": "llama.cpp b12887; TMMLU+, IFEval, BFCL, HumanEval+, RULER, coding 100 and tier B. First Gemma scores in; Inkling (minimum thinking, cap 16,384) all done about 21:00",
-     "what_zh": "llama.cpp b12887；TMMLU+、IFEval、BFCL、HumanEval+、RULER、程式 100 題與 B 層。Gemma 第一批分數已出；Inkling（最少思考、上限 16,384）約 21:00 全部完成",
+     "what_en": "llama.cpp b12887. Gemma 4 26B tier A all done 17:35; Inkling 2 Mini (minimum thinking, cap 16,384) around 20:00",
+     "what_zh": "llama.cpp b12887。Gemma 4 26B A 層 17:35 全部完成；Inkling 2 Mini（最少思考、上限 16,384）約 20:00 完成",
      "time_en": "From 16:59",
      "time_zh": "16:59 起",
      "href": "research.html#cat-models",

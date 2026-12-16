@@ -327,7 +327,7 @@
   var DAY = {
     "gemma4-26b": { np: 19, plus: true, day: "Basalt NVFP4", href: "two-card-sim.html#pass-t3b-R1", src: "day-scenario simulation, Basalt NVFP4" },
     "qwen36-35b": { np: 10, day: "llama.cpp", href: "three-card-sim.html#v4", src: "day-scenario simulation, llama.cpp" },
-    "qwen38-27b": { np: 5, day: "llama.cpp", dayEst: true, href: "three-card-sim.html#v4", src: "day-scenario simulation, llama.cpp" }
+    "qwen38-27b": { np: 5, day: "llama.cpp", meas: "12/16", href: "benchmark-result.html#qwen38-single", src: "single-card test, llama.cpp" }
   };
   function plan(list, kk) {
     kk = kk || scn().k;
@@ -388,6 +388,8 @@
   function whyCore(r) {
     var sp = r.sp;
     if (!sp) return "memory only: KV for " + r.memNp + " requests fits; speed not measured yet";
+    /* R&D 2026-12-16: Qwen3.8 per-card count now measured on one card */
+    if (sp.meas) return "measured about " + sp.np + " per GPU (" + sp.meas + ", single card, 5 arriving at once wait 6.9 s) · engine " + sp.day + ' <small class="zhs">實測約 ' + sp.np + "（" + sp.meas + "，單卡；5 人同時到達首字 6.9 秒）・引擎 " + sp.day + "</small>";
     if (sp.day) return (sp.dayEst ? "estimated " + sp.np + " per GPU, retest pending (10 users took 16.9 s)" : sp.np + (sp.plus ? "+" : "") + " per GPU at peak, measured") + " · day-scenario simulation, engine " + sp.day + ' <small class="zhs">' + (sp.dayEst ? "推估每卡 " + sp.np + " 人，待補測" : "一天情境實測，每卡 " + sp.np + (sp.plus ? " 人以上（下限）" : " 人")) + "；引擎 " + sp.day + "</small>" + ' <a href="' + sp.href + '">Proof<small class="zhs">模擬證明</small></a>';
     if (sp.q8 && !sp.est) return "Q8_0 speed not measured yet (待補): using the " + sp.src + " run, " + sp.np + (sp.plus ? "+" : "") + " requests at " + sp.len / 1024 + "K";
     if (sp.est) return "estimated like " + nameOf(MODELS.filter(function (q) { return q.id === sp.est; })[0] || { name: sp.est }) + " (" + sp.np + (sp.plus ? "+" : "") + " requests at " + sp.len / 1024 + "K); its own test: not tested yet 待測";

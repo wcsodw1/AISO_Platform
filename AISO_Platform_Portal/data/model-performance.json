@@ -4,8 +4,8 @@
   "同一張 RTX PRO 6000、同一引擎（llama.cpp Q4_K_M），比較各模型答題能力。"
  ],
  "first": [
-  "First pair: Inkling 2 Mini vs Gemma 4 26B — first scores in; Inkling all done about 21:00",
-  "第一組比較：Inkling 2 Mini 對 Gemma 4 26B，第一批分數已出，Inkling 約 21:00 全部完成"
+  "First pair: Inkling 2 Mini vs Gemma 4 26B — Gemma done; Inkling around 20:00",
+  "第一組比較：Inkling 2 Mini 對 Gemma 4 26B，Gemma 完成；Inkling 約 20:00"
  ],
  "foot": [
   "Retested from 12/16 on llama.cpp b12887. Gemma without thinking, cap 4,096; Inkling cannot turn thinking off, so minimum thinking with cap 16,384 so cut-off answers are not counted wrong. Old 100-question scores (other dates and builds) will be replaced.",
@@ -100,8 +100,8 @@
     [
      "88.9% (481/541)",
      "88.9%（481／541）",
-     "strict; loose 90.8%",
-     "嚴格（strict）；寬鬆 90.8%"
+     "strict; loose 90.6–90.8% (grader language detection not seeded)",
+     "嚴格；寬鬆 90.6～90.8%（評分器語言偵測不固定）"
     ],
     [
      "84.6% (44/52)",
@@ -114,26 +114,26 @@
      "EvalPlus 官方評分，12/16"
     ],
     [
-     "8K 97.7%; 64K about 17:50",
-     "8K 97.7%；64K 約 17:50 完成",
-     "8K: average of 13 tasks",
-     "8K：13 類平均"
+     "8K 97.7%; 64K 93.5%",
+     "8K 97.7%；64K 93.5%",
+     "130 questions each. 64K: needle-in-haystack tasks 95–100%, the two document-QA tasks 60% each",
+     "各 130 題。64K：大海撈針類 95～100%，文件問答 2 類各 60%"
     ],
     [
-     "Testing",
-     "測試中"
+     "Tier B: run when choosing a model",
+     "B 層：選模型時再跑"
     ],
     [
-     "Testing",
-     "測試中"
+     "Tier B: run when choosing a model",
+     "B 層：選模型時再跑"
     ],
     [
-     "Testing",
-     "測試中"
+     "Tier B: run when choosing a model",
+     "B 層：選模型時再跑"
     ],
     [
-     "Testing",
-     "測試中"
+     "Tier B: run when choosing a model",
+     "B 層：選模型時再跑"
     ]
    ]
   },
@@ -169,20 +169,20 @@
      "測試中"
     ],
     [
-     "Testing",
-     "測試中"
+     "Tier B: run when choosing a model",
+     "B 層：選模型時再跑"
     ],
     [
-     "Testing",
-     "測試中"
+     "Tier B: run when choosing a model",
+     "B 層：選模型時再跑"
     ],
     [
-     "Testing",
-     "測試中"
+     "Tier B: run when choosing a model",
+     "B 層：選模型時再跑"
     ],
     [
-     "Testing",
-     "測試中"
+     "Tier B: run when choosing a model",
+     "B 層：選模型時再跑"
     ]
    ]
   },
