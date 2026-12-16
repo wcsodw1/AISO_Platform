@@ -358,7 +358,12 @@
     var setConc = Math.floor(Math.min.apply(null, rows.map(function (r) { return r.hold / r.w; })));
     var perPerson = peak() / 100, setPeople = Math.floor(setConc / perPerson);
     var sets = Math.max(1, Math.ceil(np() / setConc));
-    return { rows: rows, setMachines: setMachines, setConc: setConc, setPeople: setPeople, sets: sets, machines: sets * setMachines, gpus: sets * setMachines * GPU_PER, used: rows.reduce(function (a, r) { return a + r.gpus; }, 0) };
+    /* R&D 2026-12-16: LiteLLM routes across machines, so machines need not share one layout. Size by the GPUs each model needs
+       (its requests ÷ per-GPU users, rounded up), summed ÷ 8; the repeated same-layout count is kept for the note */
+    var needBy = rows.map(function (r) { return Math.ceil(np() * r.w / r.cap) * r.k; }), need = needBy.reduce(function (a, b) { return a + b; }, 0);
+    var sameMachines = sets * setMachines, needMachines = Math.max(setMachines, Math.ceil(need / GPU_PER)), byNeed = needMachines < sameMachines;
+    var machines = byNeed ? needMachines : sameMachines;
+    return { rows: rows, setMachines: setMachines, setConc: setConc, setPeople: setPeople, sets: sets, machines: machines, gpus: machines * GPU_PER, need: need, needBy: needBy, byNeed: byNeed, sameMachines: sameMachines, used: rows.reduce(function (a, r) { return a + r.gpus; }, 0) };
   }
   var MSG = '<p class="cz-wait">Enter the number of people in 1a<small class="zhs">請先在 1a 輸入人數</small></p>';
   var short = function (n) { return n.replace(/ A\dB$/, "").replace(/-A\dB$/, ""); };
@@ -398,13 +403,13 @@
     if (!pl) { el.innerHTML = MSG; $("#czWhy").innerHTML = ""; return; }
     var per = peak() / 100, sl = slots(pl);
     var html = '<p class="cz-conc">One machine holds <strong>' + pl.setConc + '</strong> at once<small class="zhs">一台同時撐</small> ≈ <strong>' + pl.setPeople + '</strong> people<small class="zhs">人</small></p>' +
-      '<p class="cz-conc2">' + "Phase " + PHASE + " · " + people() + " × " + peak() + "% = NP " + np() + " ÷ " + pl.setConc + " per machine = " + (pl.alt ? '<span class="cz-tip" tabindex="0">' : "") + "<strong>" + pl.machines + "</strong> machine" + (pl.machines > 1 ? "s" : "") + '<small class="zhs">台</small>' +
+      '<p class="cz-conc2">' + "Phase " + PHASE + " · " + people() + " × " + peak() + "% = NP " + np() + (pl.byNeed ? " → " + pl.need + " GPUs ÷ " + GPU_PER + " = " : " ÷ " + pl.setConc + " per machine = ") + (pl.alt ? '<span class="cz-tip" tabindex="0">' : "") + "<strong>" + pl.machines + "</strong> machine" + (pl.machines > 1 ? "s" : "") + '<small class="zhs">台</small>' +
       (pl.alt ? "<i>Questions vary in length: long (" + TESTED_LEN(scn().k) / 1024 + "K) " + pl.setPeople + " people per machine · " + pl.machines + " 台; short (" + pl.alt.k + "K) " + pl.alt.people + " people · " + pl.alt.machines + " 台. Sized for long questions.<small>問題有長有短：以長問題估算，比較保險。</small></i></span>" : "") + " · " + pl.gpus + " GPUs" + '<small class="zhs">張</small></p>';
     /* David 2026-12-01: key numbers only; the long / short range and the LiteLLM routing are one hover away */
     /* GPUs actually needed vs the slots of the repeated machines (R&D 2026-12-16): the spare slots can hold standby copies or later growth */
-    var needBy = pl.rows.map(function (r) { return Math.ceil(np() * r.w / r.cap) * r.k; }), need = needBy.reduce(function (a, b) { return a + b; }, 0);
-    if (need < pl.gpus) html += '<p class="cz-fine cz-need">' + need + " GPUs needed (" + pl.rows.map(function (r, i) { return short(r.x.name) + " " + needBy[i]; }).join(", ") + "); " + pl.machines + " server" + (pl.machines > 1 ? "s" : "") + " give " + pl.gpus + " slots, the other " + (pl.gpus - need) + " can hold spares or later growth." +
-      '<small class="zhs">需要 ' + need + " 張（" + pl.rows.map(function (r, i) { return short(r.x.name) + " " + needBy[i]; }).join("、") + "），" + pl.machines + " 台共 " + pl.gpus + " 格，其餘 " + (pl.gpus - need) + " 格可放備援或之後擴充。</small></p>";
+    var needBy = pl.needBy, need = pl.need, same = pl.byNeed ? "; with the same layout on every server it would be " + pl.sameMachines : "", sameZ = pl.byNeed ? "；若每台固定同一配置則需 " + pl.sameMachines + " 台" : "";
+    if (need < pl.gpus) html += '<p class="cz-fine cz-need">' + need + " GPUs needed (" + pl.rows.map(function (r, i) { return short(r.x.name) + " " + needBy[i]; }).join(", ") + "); " + pl.machines + " server" + (pl.machines > 1 ? "s" : "") + " give " + pl.gpus + " slots, " + (pl.gpus - need) + " left for spares or later growth" + same + "." +
+      '<small class="zhs">需要 ' + need + " 張（" + pl.rows.map(function (r, i) { return short(r.x.name) + " " + needBy[i]; }).join("、") + "），" + pl.machines + " 台共 " + pl.gpus + " 格，餘 " + (pl.gpus - need) + " 格可放備援或之後擴充" + sameZ + "。</small></p>";
     html += '<p class="cz-router"><span class="cz-tip" tabindex="0"><b>LiteLLM</b> routing<small class="zhs">分流</small><i>Routes each request to the least busy GPU of its model; all full → waits or goes to the next machine.<small>送到該模型最空的卡；都滿了就排隊或轉下一台。</small></i></span></p>';
     for (var mm = 0; mm < pl.setMachines; mm++) {
       html += '<div class="cz-box">' + (pl.setMachines > 1 ? '<p class="cz-boxh">Machine ' + (mm + 1) + '<small class="zhs">第 ' + (mm + 1) + " 台</small></p>" : '<p class="cz-boxh">One RTX PRO 6000 8-GPU machine<small class="zhs">一台 8 卡機</small></p>') + '<div class="cz-slots">';
@@ -417,7 +422,8 @@
       }
       html += "</div></div>";
     }
-    if (pl.sets > 1) html += '<p class="cz-rep">× ' + pl.sets + " — the same machine repeated, LiteLLM spreads the users over them<small class=\"zhs\">同樣配置複製 " + pl.sets + " 份，由 LiteLLM 分流</small></p>";
+    if (pl.byNeed && pl.machines > pl.setMachines) html += '<p class="cz-rep">Machine 1 shown; the other ' + (pl.machines - pl.setMachines) + " are filled by the GPUs each model needs, LiteLLM spreads the users over them<small class=\"zhs\">只畫第一台；其餘 " + (pl.machines - pl.setMachines) + " 台依需要卡數排，由 LiteLLM 分流</small></p>";
+    else if (pl.sets > 1) html += '<p class="cz-rep">× ' + pl.sets + " — the same machine repeated, LiteLLM spreads the users over them<small class=\"zhs\">同樣配置複製 " + pl.sets + " 份，由 LiteLLM 分流</small></p>";
     el.innerHTML = html;
     /* per model: GPUs x requests per GPU (measured at 20 tok/s, or memory only) */
     $("#czWhy").innerHTML = '<p class="cz-sub">Per GPU<small class="zhs">每張卡撐多少</small></p>' + pl.rows.map(function (r) {
@@ -462,7 +468,7 @@
     var keep = PHASE; PHASE = ph;
     var n = np(), list = n ? budgets() : [], pl = n ? plan(list) : null; PHASE = keep;
     if (!pl) return null;
-    var gpus = pl.rows.reduce(function (a, r) { return a + r.gpus; }, 0) * pl.sets;
+    var gpus = pl.byNeed ? pl.need : pl.rows.reduce(function (a, r) { return a + r.gpus; }, 0) * pl.sets;
     return { ph: ph, people: people(ph), np: n, mem: list.reduce(function (a, x) { return a + x.total; }, 0), gpus: gpus, machines: pl.machines, lv: levelOf(gpus, pl.machines),
              est: pl.rows.some(function (r) { return !r.sp || r.sp.est || r.sp.lowEst || r.sp.interp || r.sp.q8 || r.sp.beyond; }) };
   }
