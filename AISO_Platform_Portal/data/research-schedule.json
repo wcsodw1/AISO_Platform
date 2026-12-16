@@ -208,7 +208,7 @@
      "href": "rocm-report.html",
      "does_en": "AMD GPU compute platform",
      "does_zh": "AMD GPU 運算平台",
-     "cat": "inf"
+     "cat": "speedup"
     },
     {
      "en": "Dynamo",
@@ -292,46 +292,6 @@
    "en": "Next steps (plan)",
    "zh": "下一步（規劃）",
    "rows": [
-    {
-     "en": "Q3: Qwen3.8 on two cards, SGLang",
-     "zh": "Q3：Qwen3.8 兩卡 SGLang",
-     "what_en": "One-day scenario without EAGLE-4: can Qwen3.8 leave llama.cpp?",
-     "what_zh": "一天情境、不開 EAGLE-4：Qwen3.8 能否脫離 llama.cpp",
-     "time_en": "Paused (as instructed)",
-     "time_zh": "暫停（依指示）",
-     "href": "",
-     "cat": "deploy"
-    },
-    {
-     "en": "Q2: Qwen3.8 SGLang + EAGLE-4",
-     "zh": "Q2：Qwen3.8 SGLang＋EAGLE-4",
-     "what_en": "Only if Q3 peak is 10 s or less",
-     "what_zh": "只在 Q3 尖峰 ≤10 秒時執行",
-     "time_en": "Paused (as instructed)",
-     "time_zh": "暫停（依指示）",
-     "href": "",
-     "cat": "deploy"
-    },
-    {
-     "en": "T7 variant: stop card A",
-     "zh": "T7 變體：停卡 A",
-     "what_en": "Stop the 4K/8K card instead; needs approval, skipped otherwise",
-     "what_zh": "改停 4K／8K 那張卡；需同意，否則跳過",
-     "time_en": "Paused (as instructed)",
-     "time_zh": "暫停（依指示）",
-     "href": "",
-     "cat": "deploy"
-    },
-    {
-     "en": "Three-card V6b, V7, V8",
-     "zh": "三卡 V6b、V7、V8",
-     "what_en": "Paused: GPU 7 is disabled after a hardware error",
-     "what_zh": "暫停：GPU 7 硬體錯誤已停用",
-     "time_en": "After GPU 7 is repaired",
-     "time_zh": "GPU 7 修復後",
-     "href": "",
-     "cat": "deploy"
-    },
     {
      "en": "Magnitude (G13), Maya (I5)",
      "zh": "Magnitude（G13）、Maya（I5）",
