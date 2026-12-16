@@ -482,8 +482,8 @@
    }
   ],
   "note": [
-   "Gemma 4 26B, one RTX PRO 6000. Seconds are 1,000 divided by the speed.",
-   "Gemma 4 26B、單張 RTX PRO 6000。生成時間＝1,000 ÷ 輸出速度（換算值，未含首字等待）。"
+   "Gemma 4 26B, one RTX PRO 6000, llama.cpp b11561. Seconds are 1,000 divided by the speed. On the newer b12887 the three-card V5 test showed only 12–14%; the gain here was measured on the old b11561, so the two are not directly comparable.",
+   "Gemma 4 26B、單張 RTX PRO 6000、llama.cpp b11561。生成時間＝1,000 ÷ 輸出速度（換算值，未含首字等待）。新版 b12887 在三卡 V5 只快 12～14%；本項提升是舊版 b11561 上的結果，兩者不能直接比較。"
   ],
   "title": [
    "Speed-up set: one user faster, but one card serves no more people (±0)",
