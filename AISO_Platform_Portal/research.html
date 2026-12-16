@@ -177,7 +177,7 @@
     if(!st&&cur!=="cat-models"&&window.aisoList)aisoList(document.getElementById("rdCat"));
     /* David 2026-12-16 「research 裡面有一欄是比較多個 model 能力的 Model Performance」「先由 inking v.s Gemma4 26B 開始」 */
     if(cur==="cat-models")fetch("data/model-performance.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(M){var e=document.getElementById("rdModels");if(!e)return;
-     var nt=function(c){return c[1]==="未測"},N=M.main_n||M.cols.length;
+     var nt=function(c){return c[1]==="未測"||c[1]==="排在第一組之後"},N=M.main_n||M.cols.length;
      /* R&D 2026-12-16 (David: 「這邊跟速度就沒關係了吧」): capability only, no speed column; 6 tier-A sets in the main table, tier B folded; notes on hover; must not overflow */
      var cell=function(c){return '<td'+(nt(c)?' class="mp-nt"':'')+(c[2]?' title="'+esc(c[2]+" / "+c[3])+'"':'')+'>'+(c[0]===c[1]?esc(c[0]):bi(c[0],c[1]))+(c[2]?' <span class="mp-i">ⓘ</span>':'')+'</td>'};
      var tr=function(x,a,b){return '<tr'+(x.cmp?' class="mp-cmp"':'')+'><th scope="row">'+(x.href?'<a href="'+esc(x.href)+'">'+bi(x.en,x.zh)+' →</a>':bi(x.en,x.zh))+'<span class="mp-tag">'+bi.apply(null,x.cmp?M.cmp:M.vis)+'</span></th>'+x.cells.slice(a,b).map(cell).join("")+'</tr>'};
