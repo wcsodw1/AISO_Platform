@@ -138,7 +138,7 @@
     function pill(s) { var t = ST[s] || [s, ""]; return '<em class="p2-st ' + esc(s) + '">' + bi(t[0], t[1]) + "</em>"; }
     var H = P.headline;
     $("rsHead").innerHTML = '<p class="lr-big">' + bi(H.en, H.zh) + "</p>" + (H.items ? '<ol class="rs-hl">' + H.items.map(function (i) { return "<li>" + bi(i[0], i[1]) + "</li>"; }).join("") + "</ol>" : "") + (H.price ? '<p class="rs-price">' + bi(H.price[0], H.price[1]) + "</p>" : "");
-    $("rsUpd").innerHTML = "Updated " + esc(P.updated) + '<small class="zhs">更新日期</small>';
+    $("rsUpd").innerHTML = 'Technology by AISO-Team TPISoftware<small class="zhs">技術提供：AISO-Team TPISoftware</small>';
     ["1", "2"].forEach(function (k) {
       var ph = P.phases[k], done = 0, n = 0;
       var steps = ph.steps.map(function (s) {

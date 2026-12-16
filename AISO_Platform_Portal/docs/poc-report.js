@@ -47,7 +47,7 @@
     drawArch(P.arch);
     /* David 2026-12-10: Part 1 introduce (picture + three lines), Part 2 test data (linked to Benchmark), Part 3 conclude. The top box keeps only the two-term headline. */
     $("opHead").innerHTML = '<p class="lr-big">' + bi(H.en, H.zh) + "</p>";
-    $("opUpd").innerHTML = "Updated " + esc(P.updated) + '<small class="zhs">更新日期</small>';
+    $("opUpd").innerHTML = 'Technology by AISO-Team TPISoftware<small class="zhs">技術提供：AISO-Team TPISoftware</small>';
     var table = function (t) { return '<p class="lm-fn">' + bi(t.cap[0], t.cap[1]) + "</p><table><thead><tr>" + t.head.map(function (c) { return "<th>" + (c[0] === c[1] ? esc(c[0]) : bi(c[0], c[1])) + "</th>"; }).join("") + "</tr></thead><tbody>" + t.rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + (c[0] === c[1] ? esc(c[0]) : bi(c[0], c[1])) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>"; };
     /* Result tables (David 2026-12-09 "呈現清楚一點"): numbered blocks, headline comparison first, improvement % coloured like the ladder: >=20 green, 10-20 yellow, <10 orange (negative too) */
     var pctCls = function (t) { var m = /^[+\u2212-]?\s*(\d+(?:\.\d+)?)\s*%$/.exec(t.trim()); if (!m) return ""; var v = parseFloat(m[1]) * (/^[\u2212-]/.test(t.trim()) ? -1 : 1); return v >= 20 ? "rs-g" : v >= 10 ? "rs-y" : "rs-o"; };

@@ -158,7 +158,7 @@
     return '<div class="gl-r" tabindex="0" aria-expanded="false">'+body+'</div>'};
   var glsec=function(id,en,zh,list){return !list.length?"":'<section class="rd-goal" id="'+id+'"><h2 class="rd-zh">'+en+'<small class="zhs">'+zh+'</small><span class="rd-n">'+list.length+'</span></h2>'+(id==="cat-inference"?'<a class="rd-speed" href="engine-speed.html"><span><span>Engine speed, side by side</span><small class="zhs">推論引擎速度比較</small></span><span>Same card, same model, same prompts →<small class="zhs">同卡、同模型、同提示 →</small></span></a>':'')+'<div class="gl"><div class="gl-r gl-h" aria-hidden="true"><span>Item (report)<small class="zhs">項目（報告）</small></span><span>Technique<small class="zhs">技術說明</small></span><span class="gl-g">Benefit<small class="zhs">效益</small></span><span>Report / data<small class="zhs">報告／測試資料</small></span></div>'+list.map(glrow).join("")+'</div></section>'};
 
-  var asof=d.status_as_of?'<p class="rd-legend">Status as of '+esc(d.status_as_of)+'<small class="zhs">更新日期：'+esc(d.status_as_of)+'（人工更新）</small></p>':'';
+  var asof='<p class="rd-legend">Technology by AISO-Team TPISoftware<small class="zhs">技術提供：AISO-Team TPISoftware</small></p>';
   var zones=function(list){return ZONES.map(function(z){var l=list.filter(function(x){return zoneOf(x)===z[0]});
    return '<section class="rd-zone z-'+z[0]+'" id="zone-'+z[0]+'"><h2 class="rd-zh">'+z[1]+'<small class="zhs">'+z[2]+'</small><span class="rd-n">'+l.length+'</span></h2>'+(l.length?l.map(function(x){return zrow(x,z)}).join(""):'<p class="rd-none">None<small class="zhs">目前沒有</small></p>')+'</section>'}).join("")};
   var box=document.getElementById("rdAll");

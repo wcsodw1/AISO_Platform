@@ -86,7 +86,7 @@
         W.std.map(function (r) { return "<tr><td>" + esc(r[0]) + "</td>" + r.slice(1).map(function (v) { return "<td>" + v.toFixed(1) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>" +
         '<p class="lm-fn">' + bi(W.note_en, W.note_zh) + '</p><a class="lm-rep" href="stress-test-pro6000-q4km.html#ot">' + bi("Full test on Benchmark: Qwen Standard and Optimize", "到 Benchmark 看完整測試：Qwen 標準與優化") + ' <span aria-hidden="true">→</span></a>';
     }
-    $("opUpd").innerHTML = "Updated " + esc(P.updated) + '<small class="zhs">更新日期</small>' + reportFoot(P.notes, []);
+    $("opUpd").innerHTML = 'Technology by AISO-Team TPISoftware<small class="zhs">技術提供：AISO-Team TPISoftware</small>' + reportFoot(P.notes, []);
     var gk = function (k) { return k === "qat" || k === "mtp_q4km" ? gain(k) : G[k]; };
     var tuneKeys = tuneDone.map(function (x) { return x[0]; });
     var sums = [

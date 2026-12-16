@@ -404,7 +404,7 @@
     $("lrP2").innerHTML =
       '<div class="rs-mean"><b>Meaning<small class="zhs">意義</small></b><span>' + bi(P.meaning.en, P.meaning.zh) + "</span></div>" +
       '<div class="rs-steps">' + steps + "</div>" +
-      '<p class="p2-upd rs-upd">Updated ' + esc(P.updated) + '<small class="zhs">更新日期</small></p>';
+      '<p class="p2-upd rs-upd">Technology by AISO-Team TPISoftware<small class="zhs">技術提供：AISO-Team TPISoftware</small></p>';
     Array.prototype.forEach.call($("lrP2").querySelectorAll(".rs-tg"), function (b) { b.onclick = function () { var x = b.nextElementSibling; x.hidden = !x.hidden; }; });
   }
   /* Phase 1 / Phase 2 switch: #phase1 or #phase2 in the address opens that one; Phase 2 (the open work) is the default */

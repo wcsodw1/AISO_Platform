@@ -44,7 +44,7 @@
   fetch("data/sglang-report.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (P) {
     var ST = P.statuses, H = P.headline;
     $("lmHead").innerHTML = '<p class="lr-big">' + bi(H.en, H.zh) + '</p><ol class="rs-hl">' + H.items.map(function (i) { return "<li>" + bi(i[0], i[1]) + "</li>"; }).join("") + "</ol>";
-    $("lmUpd").innerHTML = "Updated " + esc(P.updated) + '<small class="zhs">更新日期</small>';
+    $("lmUpd").innerHTML = 'Technology by AISO-Team TPISoftware<small class="zhs">技術提供：AISO-Team TPISoftware</small>';
     P.parts.forEach(function (s) {
       var t = ST[s.status] || [s.status, ""];
       var mx = "";
