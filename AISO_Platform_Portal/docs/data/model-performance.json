@@ -144,8 +144,8 @@
      "準備中：待下載同意（1 MB）"
     ],
     [
-     "Preparing: queued",
-     "準備中：排隊"
+     "Testing (GPU 3)",
+     "測試中（GPU 3）"
     ],
     [
      "68.6% (288/420)",
@@ -209,8 +209,8 @@
      "準備中：排隊"
     ],
     [
-     "Testing (from 23:29)",
-     "測試中（23:29 起）"
+     "Testing (GPU 2)",
+     "測試中（GPU 2）"
     ],
     [
      "Preparing: runs on each card after its question sets",
