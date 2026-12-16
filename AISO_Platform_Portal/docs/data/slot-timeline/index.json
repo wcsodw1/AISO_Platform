@@ -187,6 +187,22 @@
    "note_zh": "KV 為估算・研發部評定待補"
   },
   {
+   "id": "t3c-r1-r1",
+   "day": "t3c-R1-day-r1.json",
+   "en": "T3c: Gemma 4 26B × 2, SGLang (BF16), entry queue (R1), run 1",
+   "zh": "T3c：Gemma 4 26B 兩卡、SGLang（BF16）、入口排隊（R1），第 1 輪",
+   "note_en": "KV is estimated · grading by R&D pending",
+   "note_zh": "KV 為估算・研發部評定待補"
+  },
+  {
+   "id": "t3c-r1-r2",
+   "day": "t3c-R1-day-r2.json",
+   "en": "T3c: Gemma 4 26B × 2, SGLang (BF16), entry queue (R1), run 2",
+   "zh": "T3c：Gemma 4 26B 兩卡、SGLang（BF16）、入口排隊（R1），第 2 輪",
+   "note_en": "KV is estimated · grading by R&D pending",
+   "note_zh": "KV 為估算・研發部評定待補"
+  },
+  {
    "id": "t3-r1-r1",
    "day": "t3-R1-day-r1.json",
    "en": "T3: Gemma 4 26B × 2, vLLM nightly 0.34.0rc1 (BF16), entry queue (R1), run 1",

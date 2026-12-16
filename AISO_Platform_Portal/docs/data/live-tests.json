@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "14:31",
+ "updated": "14:42",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -534,13 +534,13 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T3c SGLang, run 1 (re-run)",
      "name_zh": "兩卡一起跑一天劇本・T3c・SGLang 第 1 輪（重跑）",
-     "status": "run",
+     "status": "done",
      "plan": [
       "13:45",
-      "14:40"
+      "14:41"
      ],
-     "note_en": "Card-stop pre-check passed · to about 14:40",
-     "note_zh": "已通過停卡預檢・約到 14:40",
+     "note_en": "Done 13:45–14:41 · normal mostly passes; peak first word 18.8–36.6 s, fails; grading by R&D pending",
+     "note_zh": "完成 13:45–14:41・平時大致達標；尖峰首字 18.8～36.6 秒，未達；評定待研發部",
      "blk_en": "T3c",
      "blk_zh": "T3c"
     },
@@ -549,13 +549,13 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T7 / T7i best engine",
      "name_zh": "兩卡一起跑一天劇本・T7／T7i 最佳引擎",
-     "status": "wait",
+     "status": "run",
      "plan": [
-      "14:40",
+      "14:41",
       "16:30"
      ],
-     "note_en": "T7 about 14:40–15:35, T7i about 15:35–16:30",
-     "note_zh": "T7 約 14:40–15:35、T7i 約 15:35–16:30",
+     "note_en": "T7 (Basalt) running to about 15:35, then T7i to about 16:30",
+     "note_zh": "T7（Basalt）執行中約到 15:35，接著 T7i 約到 16:30",
      "blk_en": "T7 / T7i",
      "blk_zh": "T7／T7i"
     },
@@ -1121,13 +1121,13 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T3c SGLang, run 1 (re-run)",
      "name_zh": "兩卡一起跑一天劇本・T3c・SGLang 第 1 輪（重跑）",
-     "status": "run",
+     "status": "done",
      "plan": [
       "13:45",
-      "14:40"
+      "14:41"
      ],
-     "note_en": "Card-stop pre-check passed · to about 14:40",
-     "note_zh": "已通過停卡預檢・約到 14:40",
+     "note_en": "Done 13:45–14:41 · normal mostly passes; peak first word 18.8–36.6 s, fails; grading by R&D pending",
+     "note_zh": "完成 13:45–14:41・平時大致達標；尖峰首字 18.8～36.6 秒，未達；評定待研發部",
      "blk_en": "T3c",
      "blk_zh": "T3c"
     },
@@ -1136,13 +1136,13 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T7 / T7i best engine",
      "name_zh": "兩卡一起跑一天劇本・T7／T7i 最佳引擎",
-     "status": "wait",
+     "status": "run",
      "plan": [
-      "14:40",
+      "14:41",
       "16:30"
      ],
-     "note_en": "T7 about 14:40–15:35, T7i about 15:35–16:30",
-     "note_zh": "T7 約 14:40–15:35、T7i 約 15:35–16:30",
+     "note_en": "T7 (Basalt) running to about 15:35, then T7i to about 16:30",
+     "note_zh": "T7（Basalt）執行中約到 15:35，接著 T7i 約到 16:30",
      "blk_en": "T7 / T7i",
      "blk_zh": "T7／T7i"
     },
