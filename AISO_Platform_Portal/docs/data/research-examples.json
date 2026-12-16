@@ -1,8 +1,8 @@
 {
  "dynamo": {
   "story": [
-   "NVIDIA Dynamo 1.7.1 on vLLM 0.29.0, Gemma 4 26B (BF16), 2 × NVIDIA RTX PRO 6000. 16 people ask about the same long document (about 16K tokens); cache-aware routing against taking turns.",
-   "NVIDIA Dynamo 1.7.1 搭配 vLLM 0.29.0、Gemma 4 26B（BF16）、2 張 NVIDIA RTX PRO 6000。16 人同時查詢同一份長文件（約 1.6 萬 token），比較依快取位置分派與輪流分派。"
+   "Dynamo + vLLM, Gemma 4 26B, 2 × PRO 6000; 16 people ask about one 16K-token document; cache-aware routing against taking turns.",
+   "Dynamo＋vLLM、Gemma 4 26B、2 張 PRO 6000；16 人查同一份 1.6 萬 token 文件，快取位置分派對輪流分派。"
   ],
   "a": [
    [
@@ -190,12 +190,16 @@
      "https://github.com/ai-dynamo/dynamo"
     ]
    ]
-  }
+  },
+  "note": [
+   "NVIDIA Dynamo 1.7.1 on vLLM 0.29.0, Gemma 4 26B (BF16), 2 × NVIDIA RTX PRO 6000.",
+   "版本：NVIDIA Dynamo 1.7.1、vLLM 0.29.0、Gemma 4 26B（BF16）、2 張 NVIDIA RTX PRO 6000。"
+  ]
  },
  "lmcache": {
   "story": [
-   "vLLM with LMCache, 1 × NVIDIA RTX PRO 6000. The same text is sent again: −29% is Qwen3-0.6B, 10 people, 5K tokens; +64% is GPT-OSS-20B, mean of 8 cases. Against vLLM with no extra cache.",
-   "vLLM 搭配 LMCache、1 張 NVIDIA RTX PRO 6000。同一段文字重送：−29% 為 Qwen3-0.6B、10 人、5 千 token；+64% 為 GPT-OSS-20B 8 情境平均。對照組為無額外快取之 vLLM。"
+   "vLLM + LMCache, 1 × PRO 6000; the same text sent again, against vLLM with no extra cache.",
+   "vLLM＋LMCache、1 張 PRO 6000；同一段文字重送，對照無額外快取的 vLLM。"
   ],
   "a": [
    [
@@ -236,8 +240,8 @@
    }
   ],
   "note": [
-   "First figure: Qwen3-0.6B, 10/28. +64%: GPT-OSS-20B average of 8 cases, 10/29; runtimes differ.",
-   "首項數據：Qwen3-0.6B（10/28）。+64%：GPT-OSS-20B 8 情境平均（10/29）；兩者執行環境不同。"
+   "First figure: Qwen3-0.6B, 10/28. +64%: GPT-OSS-20B average of 8 cases, 10/29; runtimes differ. Qwen3-0.6B: 10 people, 5K tokens.",
+   "首項數據：Qwen3-0.6B（10/28）。+64%：GPT-OSS-20B 8 情境平均（10/29）；兩者執行環境不同。Qwen3-0.6B 測試為 10 人、5 千 token。"
   ],
   "title": [
    "Shared documents: reusing what was read takes one card from 20 users to 50 or more at 4K; use the built-in cache first",
@@ -693,8 +697,8 @@
  },
  "sglang": {
   "story": [
-   "Two cards, one-day scenario (19 users normal → 38 at peak), Gemma 4 26B, everyday-work first word p95. Baseline: llama.cpp b12887 Q4_K_M on the same scenario (T3d R1). Comparison: vLLM 3.1 s (−94%), Basalt 1.5 s (−97%).",
-   "兩卡一天情境（平時 19 人 → 尖峰 38 人）、Gemma 4 26B，一般工作首字 p95。基準：同情境 llama.cpp b12887 Q4_K_M（T3d R1）。比較：vLLM 3.1 秒（−94%）、Basalt 1.5 秒（−97%）。"
+   "Two cards, one day (19 → 38 users at peak), Gemma 4 26B, first word p95; baseline llama.cpp Q4_K_M.",
+   "兩卡一天情境（19 人 → 尖峰 38 人）、Gemma 4 26B、首字 p95；基準 llama.cpp Q4_K_M。"
   ],
   "a": [
    [
@@ -723,24 +727,24 @@
   "chips": [
    {
     "v": "−58%",
-    "en": "peak first word 50.6 → 21.1 s vs baseline llama.cpp Q4_K_M (T3d); normal 5.6 → 1.2 s (−79%); surge unchanged (103.7 → 104.8 s)",
-    "zh": "尖峰首字 50.6 → 21.1 秒，對基準 llama.cpp Q4_K_M（T3d）；平時 5.6 → 1.2 秒（−79%）；爆量持平（103.7 → 104.8 秒）",
+    "en": "peak first word, vs llama.cpp",
+    "zh": "尖峰首字（對 llama.cpp）",
     "good": true
    },
    {
     "v": "−1～−6%",
-    "en": "total output vs vLLM (1/8/32/64 users: 121/490/1078/1510 vs 129/509/1089/1580 tok/s); no same-condition baseline",
-    "zh": "合計每秒輸出對 vLLM（1／8／32／64 人：121／490／1078／1510 對 129／509／1089／1580 tok/s）；無同條件基準",
+    "en": "total output, vs vLLM",
+    "zh": "合計每秒輸出（對 vLLM）",
     "good": false
    }
   ],
   "note": [
-   "The two-card one-day test (T3c) ran SGLang with prefix reuse switched off (--disable-radix-cache), so the reuse gain is not counted in its 21 s.",
-   "兩卡一天情境（T3c）的 SGLang 關閉前綴重用（--disable-radix-cache），21 秒未計入重用效益，比較較公平。"
+   "The two-card one-day test (T3c) ran SGLang with prefix reuse switched off (--disable-radix-cache), so the reuse gain is not counted in its 21 s. Comparison: vLLM 3.1 s (−94%), Basalt 1.5 s (−97%). Normal load 5.6 → 1.2 s (−79%); surge 103.7 → 104.8 s. Total output, 1/8/32/64 users: 121/490/1078/1510 vs vLLM 129/509/1089/1580 tok/s (no same-condition baseline). llama.cpp b12887, T3d R1.",
+   "兩卡一天情境（T3c）的 SGLang 關閉前綴重用（--disable-radix-cache），21 秒未計入重用效益，比較較公平。比較：vLLM 3.1 秒（−94%）、Basalt 1.5 秒（−97%）。平時 5.6 → 1.2 秒（−79%）；爆量 103.7 → 104.8 秒。合計每秒輸出 1／8／32／64 人：121／490／1078／1510，vLLM 為 129／509／1089／1580 tok/s（無同條件基準）。基準版本 llama.cpp b12887（T3d R1）。"
   ],
   "title": [
-   "SGLang: peak first word 50.6 → 21.1 s (−58%) against llama.cpp, but behind vLLM (3.1 s) and Basalt (1.5 s); not adopted for now",
-   "SGLang：尖峰首字 50.6 → 21.1 秒（對 llama.cpp −58%），但不如 vLLM（3.1 秒）、Basalt（1.5 秒），暫不採用"
+   "SGLang: peak first word −58%, still behind vLLM and Basalt; not adopted",
+   "SGLang：尖峰首字快 58%，仍不如 vLLM、Basalt，暫不採用"
   ],
   "points": [
    [
@@ -3657,7 +3661,7 @@
  "glimmer": {
   "title": [
    "Muse Glimmer 30B: same quality as Gemma 4 26B, lower speed; do not adopt yet",
-   "Muse Glimmer 30B：品質相當、速度較低，暫不導入"
+   "Muse Glimmer 30B：品質與 Gemma 4 26B 相當、速度較低，暫不導入"
   ],
   "chips": [
    {
@@ -3892,8 +3896,8 @@
  },
  "reuse": {
   "title": [
-   "Prefix reuse: requests sharing a prefix get the first word 50–69% sooner; vLLM and SGLang both have it, so reuse is no reason to switch engines",
-   "前綴重用：前綴重複的請求首字快 50～69%；vLLM、SGLang 都有，換引擎不是為了重用"
+   "Prefix reuse: first word 50–69% sooner; vLLM and SGLang both have it",
+   "前綴重用：首字快 50～69%；vLLM、SGLang 都有，不必為此換引擎"
   ],
   "chips": [
    {
@@ -3910,8 +3914,8 @@
    }
   ],
   "story": [
-   "Gemma 4 26B (BF16), 1 × NVIDIA RTX PRO 6000; 64 requests in 8 groups, each group sharing about 3K tokens of opening text; same requests with reuse off and on, in vLLM 0.29.0 and SGLang (development build).",
-   "Gemma 4 26B（BF16）、1 張 NVIDIA RTX PRO 6000；64 個請求分 8 組，每組共用約 3 千 token 前文；同一批請求分別關閉與啟用重用，vLLM 0.29.0 與 SGLang（開發版）各測一次。"
+   "Gemma 4 26B, 1 × PRO 6000; 64 requests in 8 groups sharing about 3K tokens; reuse off against on.",
+   "Gemma 4 26B、1 張 PRO 6000；64 個請求分 8 組、共用約 3 千 token 前文，重用關閉對啟用。"
   ],
   "a": [
    [
@@ -3920,8 +3924,12 @@
    ],
    [
     [
-     "SGLang, 8 at once: first word 714 ms",
-     "SGLang、8 個併發：首字 714 毫秒"
+     "714 ms",
+     "714 毫秒"
+    ],
+    [
+     "first word · SGLang, 8 at once",
+     "首字・SGLang、8 併發"
     ]
    ]
   ],
@@ -3932,8 +3940,12 @@
    ],
    [
     [
-     "SGLang, 8 at once: first word 224 ms",
-     "SGLang、8 個併發：首字 224 毫秒"
+     "224 ms",
+     "224 毫秒"
+    ],
+    [
+     "first word · SGLang, 8 at once",
+     "首字・SGLang、8 併發"
     ]
    ]
   ],
@@ -3943,8 +3955,8 @@
    "b": 0.224
   },
   "note": [
-   "A feature, not an engine: SGLang (RadixAttention), vLLM (prefix caching) and llama.cpp (cache_prompt) all have it; LMCache extends it across cards and machines.",
-   "前綴重用是功能，不是引擎：SGLang（RadixAttention）、vLLM（prefix caching）、llama.cpp（cache_prompt）皆具備；LMCache 則把重用擴展到多卡、多機。"
+   "A feature, not an engine: SGLang (RadixAttention), vLLM (prefix caching) and llama.cpp (cache_prompt) all have it; LMCache extends it across cards and machines. Measured in vLLM 0.29.0 and SGLang (development build).",
+   "前綴重用是功能，不是引擎：SGLang（RadixAttention）、vLLM（prefix caching）、llama.cpp（cache_prompt）皆具備；LMCache 則把重用擴展到多卡、多機。vLLM 0.29.0 與 SGLang（開發版）各測一次。"
   ],
   "points": [
    [
