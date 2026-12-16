@@ -167,7 +167,7 @@
    /* Slot belongs to Customize, so it is in neither table */
    var inf=goal.filter(function(x){return x.task!=="Slot Benchmark"}),dep=mine.filter(function(x){return x.cat==="部署與服務管理"&&x.stages});
    /* David 2026-12-16 「改成選項類 推論引擎 加速技術」: one option per category instead of By category / By status */
-   var TABS=[["problems","Problems","遇到的問題","ps"],["cat-inference","Inference engines","推論引擎","al-0"],["cat-speedup","Speed-up techniques","加速技術","al-1"],["cat-deploy","Deployment","部署","al-2"],["cat-memory","Memory & MoE","記憶體與 MoE","al-3"],["cat-quality","Inference quality","推論能力","al-4"],["status","By status","依狀態",""]];
+   var TABS=[["problems","Techniques & gains","技術與改善","ps"],["cat-inference","Inference engines","推論引擎","al-0"],["cat-speedup","Speed-up techniques","加速技術","al-1"],["cat-deploy","Deployment","部署","al-2"],["cat-memory","Memory & MoE","記憶體與 MoE","al-3"],["cat-quality","Inference quality","推論能力","al-4"],["status","By status","依狀態",""]];
    document.head.insertAdjacentHTML("beforeend","<style>.rd-sw{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;grid-column:1/-1}.rd-sw a{display:inline-flex;align-items:center;padding:8px 16px;border:1px solid rgba(243,239,229,.22);border-radius:8px!important;background:transparent;color:#f3efe5;text-decoration:none;font-weight:700;line-height:1.4}.rd-sw a:hover{border-color:rgba(216,199,121,.6)}.rd-sw a[aria-current]{border-color:#d8c779;color:#d8c779}.rd-sw a[aria-current] small{color:#d8c779!important}.v2-hero .pg-back{border-radius:8px;border-color:rgba(243,239,229,.22)}.rd-more a{margin-left:12px;color:var(--gold,#c8b875)}#rdCat[data-view] .al{margin-top:0}#rdCat[data-view] .al>section{display:none}#rdCat[data-view] .al-cat{margin-top:0}"+TABS.filter(function(t){return t[3]}).map(function(t){return '#rdCat[data-view="'+t[3]+'"] .al>'+(t[3]==="ps"?".al-ps":"#"+t[3])+"{display:block}"}).join("")+"</style>");
    var show=function(){
     var h=location.hash.slice(1),st=/^(status|zone-)/.test(h),cur=st?"status":(TABS.filter(function(t){return t[0]===h})[0]||TABS[0])[0];
@@ -183,7 +183,7 @@
  }).catch(function(){document.getElementById("rdAll").innerHTML='<div class="sp-model soon"><span class="sp-name">Could not load the list</span></div>'});
 })();
 </script>
-<script src="shared-list.js?v=26"></script>
+<script src="shared-list.js?v=27"></script>
 <script src="debug-notes.js?v=3"></script>
 <script src="lang-switch.js?v=12" defer></script>
 <script src="research-menu.js?v=35" defer></script>
