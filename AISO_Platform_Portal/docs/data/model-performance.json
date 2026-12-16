@@ -4,8 +4,8 @@
   "同一張 RTX PRO 6000、同一引擎（llama.cpp Q4_K_M），比較各模型答題能力。"
  ],
  "first": [
-  "First pair: Inkling 2 Mini vs Gemma 4 26B — tier A complete for both",
-  "第一組比較：Inkling 2 Mini 對 Gemma 4 26B，A 層兩模型全部完成"
+  "First pair: Inkling 2 Mini vs Gemma 4 26B — tier A and tier B complete (MBPP+ awaiting download approval)",
+  "第一組比較：Inkling 2 Mini 對 Gemma 4 26B，A 層、B 層完成（MBPP+ 待下載同意）"
  ],
  "foot": [
   "Retested from 12/16 on llama.cpp b12887 with standard test sets only. Gemma without thinking, cap 4,096. Inkling cannot turn thinking off, so minimum thinking; BFCL and HumanEval+ capped at 16,384, the rest at 4,096 (same as Gemma); hitting the cap counts as wrong, with the cut count listed.",
@@ -100,8 +100,8 @@
    "stars_en": "llama.cpp tool",
    "stars_zh": "llama.cpp 內建工具",
    "raw": true,
-   "note_en": "Small quantization loss: about 93% of tokens match the full-precision top choice",
-   "note_zh": "Q4_K_M 量化損失小：約 93% 的字和原始精度選的一樣"
+   "note_en": "Quantization loss is small for both: about 93–95% of tokens match the full-precision top choice. The texts differ, so read each on its own rather than comparing them",
+   "note_zh": "兩個模型的 Q4_K_M 量化損失都小：約 93～95% 的字和原始精度選的一樣。兩者用的文字不同，只能看各自損失，不直接比高低"
   }
  ],
  "rows": [
@@ -222,10 +222,10 @@
      "撞上限 38 題算錯；只算有作答 84.8%；數學 30／30、工程 17／30；平均輸出 924 token（Gemma 236）"
     ],
     [
-     "Testing (GPU 2, from 01:02)",
-     "測試中（GPU 2，01:02 起）",
-     "BF16 vs Q4_K_M, 100 passages × 2,048 tokens of English text",
-     "BF16 對 Q4_K_M，100 段 × 2,048 token 英文文章"
+     "KLD 0.037 | same top choice 94.6%",
+     "KLD 0.037｜同首選 94.6%",
+     "BF16 vs Q4_K_M; Inkling's own chat answers, 100 passages × 2,048 tokens; median 0.004, 99th percentile 0.53; BF16 perplexity 3.54",
+     "原始精度 BF16 對 Q4_K_M；用 Inkling 自己的對話回答 100 段 × 2,048 token；中位數 0.004、第 99 百分位 0.53；BF16 困惑度 3.54"
     ]
    ]
   },

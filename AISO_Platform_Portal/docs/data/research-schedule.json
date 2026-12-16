@@ -1,11 +1,21 @@
 {
- "as_of": "2026-12-16 23:40",
+ "as_of": "2026-12-17 01:09",
  "sections": [
   {
    "key": "done",
    "en": "Done",
    "zh": "完成",
    "rows": [
+    {
+     "en": "Capability test: Inkling 2 Mini vs Gemma 4 26B (tiers A and B)",
+     "zh": "能力測試：Inkling 2 Mini 對 Gemma 4 26B（A、B 層）",
+     "what_en": "Tool calling, coding and instructions on par; knowledge better (TMMLU+ +4.9, MMLU-Pro +8.5); long documents weaker (RULER 8K −15.4, 64K −7.3, LongBench v2 −12); MBPP+ awaiting download",
+     "what_zh": "呼叫工具、寫程式、照指示回答相當；知識較好（TMMLU+ +4.9、MMLU-Pro +8.5）；長文件較弱（RULER 8K −15.4、64K −7.3、LongBench v2 −12）；MBPP+ 待下載",
+     "time_en": "12/16 16:59 – 12/17 01:09",
+     "time_zh": "12/16 16:59～12/17 01:09",
+     "href": "research.html#cat-models",
+     "cat": "models"
+    },
     {
      "en": "Qwen3.8 single card (GPU 2)",
      "zh": "Qwen3.8 單卡（GPU 2）",
@@ -236,32 +246,12 @@
    "zh": "進行中",
    "rows": [
     {
-     "en": "Capability test, tier B: Inkling (GPU 2)",
-     "zh": "能力測試 B 層：Inkling（GPU 2）",
-     "what_en": "MMLU-Pro first, then LongBench v2 and KL; done about 02:30 (estimate); tier A complete",
-     "what_zh": "先跑 MMLU-Pro，再跑 LongBench v2、KL；約 02:30 完成（推估）；A 層已全部完成",
-     "time_en": "From 23:29",
-     "time_zh": "23:29 起",
-     "href": "research.html#cat-models",
-     "cat": "models"
-    },
-    {
-     "en": "Capability test, tier B: Gemma (GPU 3)",
-     "zh": "能力測試 B 層：Gemma（GPU 3）",
-     "what_en": "MMLU-Pro first, then LongBench v2 and KL; done about 02:30 (estimate); tier A complete",
-     "what_zh": "先跑 MMLU-Pro，再跑 LongBench v2、KL；約 02:30 完成（推估）；A 層已全部完成",
-     "time_en": "From 23:29",
-     "time_zh": "23:29 起",
-     "href": "research.html#cat-models",
-     "cat": "models"
-    },
-    {
      "en": "Colibri",
      "zh": "Colibri",
      "what_en": "Qwen3.6, real prompts + IFEval; only what fits",
      "what_zh": "Qwen3.6 真實提示＋IFEval，只跑放得下的",
-     "time_en": "In order from about 02:30 (estimate) · about 90 min · GPU 2 · awaiting approval",
-     "time_zh": "約 02:30 起依序（推估）・約 90 分・GPU 2・待決策者同意",
+     "time_en": "In order once approved · about 90 min · GPU 2 · awaiting approval",
+     "time_zh": "待同意後依序・約 90 分・GPU 2・待決策者同意",
      "href": "colibri-report.html",
      "cat": "memory",
      "queue": 5
@@ -271,8 +261,8 @@
      "zh": "前綴重用兩卡（G4、G5）",
      "what_en": "G4: Basalt with reuse on (assuming a shared system prompt); G5 runs after VIS replies",
      "what_zh": "G4 Basalt 開重用（假設共用系統提示）；G5 等 VIS 回覆再跑",
-     "time_en": "In order from about 02:30 (estimate) · about 50 min · GPU 2 + 3 · awaiting approval",
-     "time_zh": "約 02:30 起依序（推估）・約 50 分・GPU 2＋3・待決策者同意",
+     "time_en": "In order once approved · about 50 min · GPU 2 + 3 · awaiting approval",
+     "time_zh": "待同意後依序・約 50 分・GPU 2＋3・待決策者同意",
      "href": "reuse-report.html",
      "cat": "speedup",
      "queue": 4
@@ -282,8 +272,8 @@
      "zh": "EAGLE-4",
      "what_en": "Qwen3.8 SGLang, draft off / on",
      "what_zh": "Qwen3.8 SGLang 不開／開草稿",
-     "time_en": "In order from about 02:30 (estimate) · about 75 min · GPU 2 · awaiting approval",
-     "time_zh": "約 02:30 起依序（推估）・約 75 分・GPU 2・待決策者同意",
+     "time_en": "In order once approved · about 75 min · GPU 2 · awaiting approval",
+     "time_zh": "待同意後依序・約 75 分・GPU 2・待決策者同意",
      "href": "eagle4-report.html",
      "cat": "speedup",
      "queue": 1
@@ -293,8 +283,8 @@
      "zh": "LMCache",
      "what_en": "Gemma vLLM; then Magnitude on the same card",
      "what_zh": "Gemma vLLM；接著同卡跑 Magnitude",
-     "time_en": "In order from about 02:30 (estimate) · about 60 min · GPU 3 · awaiting approval",
-     "time_zh": "約 02:30 起依序（推估）・約 60 分・GPU 3・待決策者同意",
+     "time_en": "In order once approved · about 60 min · GPU 3 · awaiting approval",
+     "time_zh": "待同意後依序・約 60 分・GPU 3・待決策者同意",
      "href": "lmcache-report.html",
      "cat": "speedup",
      "queue": 2
@@ -311,8 +301,8 @@
      "zh": "Magnitude（G13）",
      "what_en": "Gemma and Inkling",
      "what_zh": "Gemma、Inkling",
-     "time_en": "In order from about 02:30 (estimate) · about 60 min · GPU 3 after LMCache · awaiting approval",
-     "time_zh": "約 02:30 起依序（推估）・約 60 分・GPU 3，接在 LMCache 後・待決策者同意",
+     "time_en": "In order once approved · about 60 min · GPU 3 after LMCache · awaiting approval",
+     "time_zh": "待同意後依序・約 60 分・GPU 3，接在 LMCache 後・待決策者同意",
      "href": "",
      "cat": "inf",
      "queue": 3
@@ -322,8 +312,8 @@
      "zh": "Maya（I5）",
      "what_en": "Inkling",
      "what_zh": "Inkling",
-     "time_en": "In order from about 02:30 (estimate) · about 40 min · GPU 3 · awaiting approval",
-     "time_zh": "約 02:30 起依序（推估）・約 40 分・GPU 3・待決策者同意",
+     "time_en": "In order once approved · about 40 min · GPU 3 · awaiting approval",
+     "time_zh": "待同意後依序・約 40 分・GPU 3・待決策者同意",
      "href": "",
      "cat": "inf",
      "queue": 6
@@ -336,7 +326,7 @@
    "Full capability test: Gemma 4 26B vs Inkling 2 Mini (6 core + 4 extended)",
    "完整能力測試：Gemma 4 26B 對 Inkling 2 Mini（A 層 6 項＋B 層 4 項）"
   ],
-  "as_of": "01:02",
+  "as_of": "01:09",
   "models": [
    "Gemma 4 26B",
    "Inkling 2 Mini"
@@ -419,8 +409,8 @@
     ]
    },
    {
-    "en": "Tier B (extended) · from 23:29, done about 02:30 (estimate)",
-    "zh": "B 層・23:29 起，約 02:30 完成（推估）",
+    "en": "Tier B (extended) · complete except MBPP+",
+    "zh": "B 層・除 MBPP+ 外全部完成",
     "rows": [
      [
       "MBPP+",
@@ -466,20 +456,20 @@
        "KLD 0.093 · 92.7%"
       ],
       [
-       "run",
-       "GPU 2 · from 01:02"
+       "done",
+       "KLD 0.037 · 94.6%"
       ],
       [
-       "Gemma's own answers in chat format, 100 passages × 2,048 tokens; BF16 vs Q4_K_M",
-       "用 Gemma 自己的回答套聊天格式，100 段 × 2,048 token；BF16 對 Q4_K_M"
+       "BF16 vs Q4_K_M; each model's own chat answers, 100 passages × 2,048 tokens",
+       "原始精度 BF16 對 Q4_K_M；各模型用自己的對話回答，100 段 × 2,048 token"
       ]
      ]
     ]
    }
   ],
   "note": [
-   "Tier A complete. Tier B from 23:29, about 02:30 (estimate): MMLU-Pro first, then LongBench v2 and KL; MBPP+ waits for approval to download its 1 MB question file (an earlier note saying no download was needed was wrong). The six up-next items run from about 02:30 and finish about 07:00 (estimate).",
-   "A 層全部完成。B 層 23:29 起，約 02:30 完成（推估）：先跑 MMLU-Pro，再跑 LongBench v2、KL；MBPP+ 題庫檔（1 MB）待同意下載（先前寫「不用下載」有誤）。「接著跑」6 項約 02:30 起依序，約 07:00 全部完成（推估）。"
+   "Tier A and tier B complete; MBPP+ waits for approval to download its 1 MB question file. GPU 2 and 3 are idle; the up-next items await approval.",
+   "A 層、B 層完成；MBPP+ 題庫檔（1 MB）待同意下載。GPU 2、3 目前空著；「接著跑」各項待決策者同意。"
   ]
  }
 }
