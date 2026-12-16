@@ -7,6 +7,15 @@ description: The one layout every Research item page must follow (Architecture W
 
 Reference pages: `litellm-report.html` (original) and `rayserve-report.html` (+ `.js`, `.css`, `data/rayserve-phase2.json`). Copy the Ray Serve page for a new item. Read PF_UI first.
 
+## 四項框架（David，2026-12-16，套用到所有 research 頁）
+每一頁由上到下一定要有這四項，缺一項就不算完成：
+1. **清楚標題**：一句話講結論，看標題就知道採不採用。
+2. **測試情境配置（Scenario）**：標題下方一句，固定以「測試情境配置（Scenario）：」開頭（英文 Test scenario:）。依序寫：軟體＋版本、模型（精度）、硬體（廠牌型號、幾張卡）、負載（人數、輸入／輸出長度）、和誰比。大數字出自不同測試時分開寫清楚。只寫資料檔查得到的內容，查不到的不寫、不猜。
+3. **效益**：帶正負號的數字（最重要的放第一個、最大），代價用紅色。
+4. **視覺化呈現**：前後對照兩格（快的先到）＋架構圖；對照圖若只取某一格（例如差距最大者），情境句要寫明是哪一格。
+
+情境句放在 `data/research-examples.json` 的 `story`（source 與 `docs/` 兩份），開頭標籤由 `research-examples.js` 自動加上，JSON 裡不要重複寫。圖表、架構圖與圖例文字要跟著中英切換，中文模式不可殘留英文標題。
+
 ## Page order (top to bottom, nothing else)
 1. **Hero**: big ivory title (English + small Chinese) and one small gold line.
 2. **Headline box**: TWO short terms, not a sentence. Example: "Auto-scaling request handling · Lower resource consumption" / 「自動增減處理請求・減少資源消耗」.

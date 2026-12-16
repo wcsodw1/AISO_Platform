@@ -45,7 +45,7 @@
    ],
    "box": [
     "TensorFold",
-    "MLX 4-bit model file",
+    "NVFP4 model file",
     "its own GPU code"
    ],
    "cap": [

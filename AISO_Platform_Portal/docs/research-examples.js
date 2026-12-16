@@ -46,7 +46,7 @@ main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
 .rt-sol{padding:32px 36px 36px;margin:18px 0 28px}
 .rt-sol>h2{font-size:28px;line-height:1.4;letter-spacing:.01em}
 .rt-lead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;margin:12px 0 0}
-.rt-lead .rt-story{margin:0;font-size:17px;line-height:1.7;max-width:46em}
+.rt-scn{color:var(--gold,#d6b26b)}.rt-scn small{display:inline;margin:0;font-size:inherit;color:inherit}.rt-lead .rt-story{margin:0;font-size:17px;line-height:1.7;max-width:46em}
 .rt-cond{position:relative;font-size:16px;color:#98a0ad;border:1px solid rgba(243,239,229,.16);border-radius:8px!important;padding:6px 14px;cursor:help;white-space:nowrap}
 .rt-cond>p{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:7;width:min(420px,78vw);margin:0;padding:12px 16px;white-space:normal;line-height:1.7;color:#e9e5da;background:#10141b;border:1px solid rgba(216,199,121,.6);box-shadow:0 22px 50px rgba(0,0,0,.65)}
 .rt-cond:hover>p,.rt-cond:focus>p{display:block}
@@ -74,7 +74,7 @@ main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
     sol.id = "rsExample"; sol.className = "rt-sol";
     sol.innerHTML = (x.title ? `<h2>${two(x.title)}</h2>` : "") +
       (x.serve ? serve(x.serve) : "") +
-      (x.story ? `<div class="rt-lead"><p class="rt-story">${two(x.story)}</p>${x.note ? `<span class="rt-cond" tabindex="0">${bi("Test conditions", "測試條件")} ⓘ<p>${two(x.note)}</p></span>` : ""}</div>` : "") +
+      (x.story ? `<div class="rt-lead"><p class="rt-story"><b class="rt-scn">${bi("Test scenario: ", "測試情境配置（Scenario）：")}</b>${two(x.story)}</p>${x.note ? `<span class="rt-cond" tabindex="0">${bi("Test conditions", "測試條件")} ⓘ<p>${two(x.note)}</p></span>` : ""}</div>` : "") +
       (x.chips ? `<div class="rt-top"><div class="rt-figs">${x.chips.map(fig).join("")}</div>${x.a ? `<div class="rt-cmp">${side(x.a)}<i aria-hidden="true">→</i>${side(x.b, true)}</div>` : ""}</div>` : "") +
       '<div class="rt-arch"></div><div class="rt-charts"></div>' + (x.points ? `<div class="rt-c">${x.points.map(box).join("")}</div>` : "") +
       /* why it is faster or slower: R&D points; sources folded (David 2026-12-14, reader feedback) */
