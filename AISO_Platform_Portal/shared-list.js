@@ -39,8 +39,19 @@
     while (n) { var next = n.nextSibling; d.appendChild(n); n = next; }
     sec.appendChild(d);
     var names = d.querySelector(".al-names"), rows = [].slice.call(d.querySelectorAll(".al-r[data-k]"));
+    /* David 2026-12-16 「這邊應該整合在一起 … 甚至不用兩塊」「放這下面變成個 vendor 最佳配置即可」「limitation 在這裡面補充即可」「內容沒問題，只是 UI 要調整」:
+       the engines' vendor table is the first name here; its limits stay open under it, with the pages that back it. Wording unchanged. */
+    var vp = null, vc = null;
+    if (sec.id === "al-0") {
+      vp = document.createElement("div"); vp.className = "al-vp"; vp.innerHTML = vendors();
+      var vx = vp.querySelector(".al-vx"); vx.open = true;
+      vx.querySelector("ul").insertAdjacentHTML("afterbegin", "<li>" + bi("Basalt: NVIDIA Blackwell only.", "Basalt 僅限 NVIDIA Blackwell。") + "</li>");
+      vp.insertAdjacentHTML("beforeend", '<div class="al-pick"><a href="basalt-report.html">' + bi("Basalt report →", "Basalt 研究報告 →") + '</a><a href="stress-test-b60.html">' + bi("B60 data →", "B60 實測數據 →") + '</a><a href="stress-test-b70.html">' + bi("B70 data →", "B70 實測數據 →") + "</a></div>");
+      names.insertAdjacentElement("afterend", vp);
+    }
     var pick = function (r) {
-      rows.forEach(function (x, i) { var on = x === r; x.classList.toggle("on", on); if (x.nextElementSibling) x.nextElementSibling.classList.toggle("on", on); names.children[i].setAttribute("aria-pressed", on); });
+      if (vp) { vp.classList.toggle("on", !r); vc.setAttribute("aria-pressed", !r); }
+      rows.forEach(function (x, i) { var on = x === r; x.classList.toggle("on", on); if (x.nextElementSibling) x.nextElementSibling.classList.toggle("on", on); names.children[i + (vp ? 1 : 0)].setAttribute("aria-pressed", on); });
     };
     rows.forEach(function (r) {
       var c = document.createElement("button"); c.type = "button"; c.innerHTML = r.querySelector("b").innerHTML; names.appendChild(c);
@@ -49,7 +60,13 @@
       c.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") pick(r); });
       var what = r.querySelector("b + span"); if (what) what.insertAdjacentHTML("afterbegin", '<strong class="al-th">' + bi("What it does and brings", "主要功能與效益") + "</strong>");
     });
-    if (rows[0]) pick(rows[0]);
+    if (vp) {
+      vc = document.createElement("button"); vc.type = "button"; vc.innerHTML = bi("Best setup by vendor", "各廠牌最佳配置"); names.insertBefore(vc, names.firstChild);
+      vc.addEventListener("click", function () { pick(null); });
+      vc.addEventListener("focus", function () { pick(null); });
+      vc.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") pick(null); });
+      pick(null);
+    } else if (rows[0]) pick(rows[0]);
   }
   /* David 2026-12-16 「要提到 limitation：Basalt 僅能用在 NVIDIA Blackwell；其他廠牌與晶片最好的是哪些推論框架」 */
   var VD = [[["NVIDIA Blackwell", "NVIDIA Blackwell"], [[["General serving", "一般服務"], ["Basalt + NVFP4", "Basalt＋NVFP4"], ["total output +147–320%", "總輸出 +147～320%"], ["93 / 89 (baseline 90 / 80)", "93／89（基準 90／80）"]], [["Repeated opening text", "重複前文"], ["vLLM or SGLang + prefix reuse", "vLLM 或 SGLang＋前綴重用"], ["first word 50–69% faster", "首字快 50～69%"], ["not tested", "未測"]], [["Two cards, same document", "兩卡查同份文件"], ["vLLM + Dynamo", "vLLM＋Dynamo"], ["total output +33%", "總輸出 +33%"], ["not tested", "未測"]], [["Qwen3.8, 10 users", "Qwen3.8、10 人"], ["SGLang + EAGLE-4", "SGLang＋EAGLE-4"], ["total output +79%", "總輸出 +79%"], ["93 (baseline 91)", "93（基準 91）"]], [["One user generating", "單人生成"], ["llama.cpp + QAT + MTP", "llama.cpp＋QAT＋MTP"], ["output +68%", "輸出 +68%"], ["90 (baseline 91)", "90（基準 91）"]]]], [["AMD (AISO1)", "AMD（AISO1）"], [[["Long documents", "長文件"], ["gufo", "gufo"], ["first word 65% faster", "首字快 65%"], ["91 (baseline 93)", "91（基準 93）"]], [["General", "一般"], ["llama.cpp + Vulkan", "llama.cpp＋Vulkan"], ["faster than ROCm (ROCm −15%)", "勝過 ROCm（ROCm −15%）"], ["not tested", "未測"]]]], [["Intel Arc Pro B60", "Intel Arc Pro B60"], [[["Gemma 4 31B", "Gemma 4 31B"], ["SGLang", "SGLang"], ["total output +80%", "總輸出 +80%"], ["not tested", "未測"]], [["Laguna XS 2.1", "Laguna XS 2.1"], ["vLLM", "vLLM"], ["total output +157%", "總輸出 +157%"], ["not tested", "未測"]]]], [["Intel Arc Pro B70", "Intel Arc Pro B70"], [[["Gemma 4 31B, 2 users", "Gemma 4 31B、2 人"], ["SGLang (provisional)", "SGLang（暫定）"], ["total output +35%", "總輸出 +35%"], ["not tested", "未測"]]]]];
@@ -89,7 +106,7 @@
     "@media(max-width:700px){.al-r{grid-template-columns:minmax(0,1fr) 1.5em}.al-r>b{grid-column:1}.al-r>span{grid-column:1/-1}.al-r>i{grid-column:2;grid-row:1}}" +
     ".al-md{margin-top:34px}.al-md>h3{margin:0;font-size:30px;line-height:1.3;color:var(--gold,#d6b26b)}.al-md>p{margin:6px 0 14px;font-size:16px;color:#a3a9b5}"+
     ".al-names{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}.al-names>button{min-height:48px;padding:10px 18px;border:1px solid rgba(216,199,121,.55);border-radius:8px!important;background:transparent;color:#f3efe5;font:inherit;font-size:20px;font-weight:800;line-height:1.3;cursor:pointer}.al-names>button[aria-pressed=true]{background:#d4bb6a;border-color:#d4bb6a;color:#14171c}.al-names>button[aria-pressed=true] *{color:#14171c!important}"+
-    ".al-md .al-h3,.al-md .al-r[data-k]:not(.on),.al-md .al-r[data-k]:not(.on)+.al-pick{display:none}.al-md .al-r[data-k].on>b{display:none}.al-md .al-r[data-k].on+.al-pick{display:flex}.al-md .al-r[data-k].on[aria-expanded=false]+.al-pick>.al-why{display:none}"+
+    ".al-qgh{margin:30px 0 12px;font-size:30px;line-height:1.3;color:var(--gold,#d6b26b)}@media(max-width:700px){.al-qgh{font-size:24px}}.al-vp{display:none;border-top:1px solid rgba(216,199,121,.55)}.al-vp.on{display:block}.al-vp .al-vd>h3,.al-vp .al-vx>summary{display:none}.al-vp .al-vd{margin:6px 0 0}.al-vp .al-vx{margin:14px 0}.al-vp .al-vx li{color:#c9ccd3;line-height:1.6}.al-md .al-h3,.al-md .al-r[data-k]:not(.on),.al-md .al-r[data-k]:not(.on)+.al-pick{display:none}.al-md .al-r[data-k].on>b{display:none}.al-md .al-r[data-k].on+.al-pick{display:flex}.al-md .al-r[data-k].on[aria-expanded=false]+.al-pick>.al-why{display:none}"+
     ".al-md .al-r[data-k].on{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 1.5em;align-items:start;border-top:1px solid rgba(216,199,121,.55)}"+
     "@media(max-width:700px){.al-md>h3{font-size:24px}.al-names>button{font-size:17px;padding:8px 12px}.al-md .al-r[data-k].on{grid-template-columns:minmax(0,1fr) 1.5em}}";
   /* David 2026-12-16: engines read as name | benefit | result | notes (three short lines: models and framework, precision, caveat) */
@@ -173,7 +190,7 @@
     }
     return s + '</svg>';
   }
-  function quality(sec) {
+  function quality(sec, ownVendors) {
     var host = document.createElement("div"); host.className = "al-q"; sec.insertBefore(host, sec.children[1]);
     fetch("data/AISO_PRO6000_engines_20261214.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (D) {
       var draw = function () {
@@ -186,7 +203,7 @@
         host.innerHTML = '<div class="al-qh"><h3>' + bi((same ? best[0].b.name : "The best engine") + " is " + lo.toFixed(1) + "–" + hi.toFixed(1) + "× faster with no loss in correct answers", (same ? best[0].b.name : "最佳引擎") + " 速度提升 " + lo.toFixed(1) + "～" + hi.toFixed(1) + " 倍，答對題數不降") + '</h3><p class="al-qs"><b>' + bi("Scenario: ", "測試情境：") + "</b>" + bi("1 PRO 6000 · 1 and 5 users × 4K–16K · 100 questions", "PRO 6000 一張・1、5 人 × 4K～16K・100 題") + "</p>" + best.map(function (o) {
           var sp = Math.round((o.b.x - 1) * 100), max = Math.max(o.b.tps, o.b.tpsBase);
           return '<div class="al-qr"><div class="al-qn"><span>' + o.m[1] + "</span><b>" + sg(sp) + "%</b><em>" + bi("Correct " + o.base.q + " → " + o.b.q, "答對 " + o.base.q + " → " + o.b.q) + "</em></div>" + card(bi("llama.cpp (baseline)", "llama.cpp（基準）"), "Q4_K_M", o.b.tpsBase, max) + '<i class="al-qar" aria-hidden="true">→</i>' + card(o.b.name, o.b.prec, o.b.tps, max, true) + "</div>";
-        }).join("") + '</div><div class="al-qg">' + QM.map(function (m) {
+        }).join("") + '</div><h3 class="al-qgh">' + bi("Every engine: speed and capability (correct answers)", "各引擎比較：速度與能力（答對題數）") + '</h3><div class="al-qg">' + QM.map(function (m) {
           var rows = qRows(D, m[0]);
           /* David 2026-12-16 「這邊的最好最差看不出來」: sorted by combined score, best green, worst red */
           var val = function (p) { return p.q == null ? -.5 : p.bad ? -1 : p.x * p.q / 100; };
@@ -202,7 +219,7 @@
               var c = p.q == null ? bi("Pending", "待測") : p.bad ? "<b>" + bi("Unusable", "不可用") + "</b>" : '<u aria-hidden="true"><i style="width:' + Math.round(v / top * 100) + '%"></i></u><b>' + v.toFixed(2) + "</b>";
               return '<tr class="' + (best ? "al-best" : worst ? "al-worst" : isBase ? "al-base-r" : "") + '"><td><i style="background:' + p.color + '"></i>' + p.name + (p.key === "llama" ? " " + bi("(baseline)", "（基準）") : "") + tag + '</td><td class="' + cmp(+p.x.toFixed(2), 1) + '">' + p.x.toFixed(2) + '×</td><td class="' + (p.q == null ? "" : cmp(p.q, bl.q)) + '">' + q + "</td><td>" + p.prec + '</td><td class="al-qm ' + (p.q == null ? "" : cmp(+v.toFixed(2), +blv.toFixed(2))) + '">' + c + "</td></tr>";
             }).join("") + (m[0] === "inkling" ? "<tr><td>SGLang</td><td colspan=\"4\">" + bi("Not supported", "不支援") + "</td></tr>" : "") + "</tbody></table></div>";
-        }).join("") + "</div>" + /* David 2026-12-16 「文字描述在圖後面」「文字在圖前面只要精簡的」: the vendor table follows the charts */ vendors() + "<details><summary>" + bi("How to read", "計算方式與備註") + "</summary><ul><li>" + bi("Scenario: 1 NVIDIA RTX PRO 6000; Inkling 2 Mini and Gemma 4 26B; 1 and 5 users × 4K / 8K / 16K input, 1,024 output; 100 coding and long-text questions; each engine against llama.cpp Q4_K_M on the same card.", "測試情境：1 張 NVIDIA RTX PRO 6000；Inkling 2 Mini 與 Gemma 4 26B；1 人、5 人 × 4K／8K／16K 輸入、輸出 1,024；100 題程式與長文題；各引擎對比同卡 llama.cpp Q4_K_M。") + "</li><li>" + bi("An engine below 85% of the baseline's correct answers is unusable at any speed (Kyojin).", "答對低於基準 85% 的引擎不論多快都不可用（Kyojin）。") + "</li><li>" + bi("Speed: geometric mean of total output over 1 and 5 users × 4K / 8K / 16K, against llama.cpp on the same card.", "速度倍數：1 人、5 人 × 4K／8K／16K 六格總輸出相對同卡 llama.cpp 之幾何平均。") + "</li><li>" + bi("Correct: 100 questions (HumanEval+ 50, MBPP+ 30, bug fixing 12, long text 8).", "答對：100 題（HumanEval+ 50、MBPP+ 30、修錯 12、長文 8）。") + "</li><li>" + bi("Combined = speed × correct ÷ 100. Below 85% of the baseline's correct answers: unusable at any speed.", "綜合值＝速度倍數 × 答對數 ÷ 100。答對低於基準 85% 者，不論速度一律標不可用。") + "</li><li>" + bi("Never compare combined values across the two models. NVFP4* is partial.", "綜合值不跨模型比較。NVFP4* 為部分層使用。") + "</li><li>" + bi("Inkling baseline scored 80: 17 answers were cut off at the 2,048 limit. Differences of 2–3 answers count as level.", "Inkling 基準答對 80 題，其中 17 題於 2048 上限截斷；相差 2～3 題視為同級。") + "</li><li>" + bi("Up to 5 users only; how many people one machine serves: pending.", "僅量至 5 人；一台機器可服務幾人：待測。") + "</li></ul></details>";
+        }).join("") + "</div>" + /* David 2026-12-16 「文字描述在圖後面」「文字在圖前面只要精簡的」: the vendor table follows the charts */ (ownVendors ? vendors() : "") + "<details><summary>" + bi("How to read", "計算方式與備註") + "</summary><ul><li>" + bi("Scenario: 1 NVIDIA RTX PRO 6000; Inkling 2 Mini and Gemma 4 26B; 1 and 5 users × 4K / 8K / 16K input, 1,024 output; 100 coding and long-text questions; each engine against llama.cpp Q4_K_M on the same card.", "測試情境：1 張 NVIDIA RTX PRO 6000；Inkling 2 Mini 與 Gemma 4 26B；1 人、5 人 × 4K／8K／16K 輸入、輸出 1,024；100 題程式與長文題；各引擎對比同卡 llama.cpp Q4_K_M。") + "</li><li>" + bi("An engine below 85% of the baseline's correct answers is unusable at any speed (Kyojin).", "答對低於基準 85% 的引擎不論多快都不可用（Kyojin）。") + "</li><li>" + bi("Speed: geometric mean of total output over 1 and 5 users × 4K / 8K / 16K, against llama.cpp on the same card.", "速度倍數：1 人、5 人 × 4K／8K／16K 六格總輸出相對同卡 llama.cpp 之幾何平均。") + "</li><li>" + bi("Correct: 100 questions (HumanEval+ 50, MBPP+ 30, bug fixing 12, long text 8).", "答對：100 題（HumanEval+ 50、MBPP+ 30、修錯 12、長文 8）。") + "</li><li>" + bi("Combined = speed × correct ÷ 100. Below 85% of the baseline's correct answers: unusable at any speed.", "綜合值＝速度倍數 × 答對數 ÷ 100。答對低於基準 85% 者，不論速度一律標不可用。") + "</li><li>" + bi("Never compare combined values across the two models. NVFP4* is partial.", "綜合值不跨模型比較。NVFP4* 為部分層使用。") + "</li><li>" + bi("Inkling baseline scored 80: 17 answers were cut off at the 2,048 limit. Differences of 2–3 answers count as level.", "Inkling 基準答對 80 題，其中 17 題於 2048 上限截斷；相差 2～3 題視為同級。") + "</li><li>" + bi("Up to 5 users only; how many people one machine serves: pending.", "僅量至 5 人；一台機器可服務幾人：待測。") + "</li></ul></details>";
         var all = host.querySelectorAll(".al-qc");
         QM.forEach(function (m, i) { all[i].innerHTML = qPlot(qRows(D, m[0]), Math.max(280, all[i].clientWidth || 320)); });
       };
@@ -332,7 +349,7 @@
       }
       });
       /* David 2026-12-16 「一樣的就該合併」: the engine comparison sits with the engines */
-      if (box.querySelector("#al-0") && (!MF || MF === "pro6000")) quality(box.querySelector("#al-0"));
+      if (box.querySelector("#al-0") && (!MF || MF === "pro6000")) quality(box.querySelector("#al-0"), !!MF);
       if (!MF) { ["al-1", "al-2", "al-3"].forEach(function (id) { var sec = box.querySelector("#" + id); if (sec) { combos(sec, CMP[id]); fold(sec); } }); var e0s = box.querySelector("#al-0"); if (e0s) fold(e0s); }
     }).catch(function () { box.innerHTML = "<p>" + bi("Could not load the list", "清單載入失敗") + "</p>"; });
   };
