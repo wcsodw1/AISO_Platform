@@ -93,16 +93,16 @@
   {
    "id": "t3i-r1-r1",
    "day": "t3i-R1-day-r1.json",
-   "en": "T3i: Inkling 2 Mini × 2 on vLLM, entry queue + switch, run 1",
-   "zh": "T3i：Inkling 2 Mini 兩卡、vLLM、入口排隊＋轉卡，第 1 輪",
+   "en": "T3i: Inkling 2 Mini × 2, vLLM nightly 0.34.0rc1, entry queue (R1), run 1",
+   "zh": "T3i：Inkling 2 Mini 兩卡、vLLM nightly 0.34.0rc1、入口排隊（R1），第 1 輪",
    "note_en": "KV is estimated",
    "note_zh": "KV 為估算"
   },
   {
    "id": "t3i-r1-r2",
    "day": "t3i-R1-day-r2.json",
-   "en": "T3i: Inkling 2 Mini × 2 on vLLM, entry queue + switch, run 2",
-   "zh": "T3i：Inkling 2 Mini 兩卡、vLLM、入口排隊＋轉卡，第 2 輪",
+   "en": "T3i: Inkling 2 Mini × 2, vLLM nightly 0.34.0rc1, entry queue (R1), run 2",
+   "zh": "T3i：Inkling 2 Mini 兩卡、vLLM nightly 0.34.0rc1、入口排隊（R1），第 2 輪",
    "note_en": "KV is estimated",
    "note_zh": "KV 為估算"
   },

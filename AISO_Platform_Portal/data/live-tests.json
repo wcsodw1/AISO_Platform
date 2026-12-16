@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "07:35",
+ "updated": "07:50",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -319,8 +319,8 @@
      "name_en": "Two cards, one-day script · T3i Inkling vLLM, run 1",
      "name_zh": "兩卡一起跑一天劇本・T3i・Inkling vLLM 第 1 輪",
      "status": "done",
-     "note_en": "Done 06:47–07:32 (2 runs) · image vLLM nightly 0.34.0rc1 + reasoning-parser inkling · animation up; R&D grading pending",
-     "note_zh": "06:47～07:32 完成（兩輪）・映像 vLLM nightly 0.34.0rc1＋reasoning-parser inkling・動畫已上，研發部評定待補",
+     "note_en": "Done 06:47–07:32 (2 runs; start-up and card-stop check from 06:29) · vLLM nightly 0.34.0rc1 · work tasks pass at normal, peak and surge",
+     "note_zh": "06:47～07:32 完成（兩輪；06:29 起含啟動與停卡驗證）・vLLM nightly 0.34.0rc1・一般、尖峰、爆量的一般工作都達標",
      "plan": [
       "06:47",
       "07:32"
@@ -362,10 +362,10 @@
      "status": "stop",
      "plan": [
       "06:19",
-      "06:47"
+      "06:29"
      ],
-     "note_en": "Stopped; re-run later in the queue",
-     "note_zh": "已停止；之後重跑（排在佇列後面）"
+     "note_en": "Stopped at 06:29:46 after about 10.5 min, no result: the queue was reordered to re-run T3i (Inkling image corrected). T3 runs 1–2 re-run after T3bi",
+     "note_zh": "06:29:46 停止（跑約 10 分半，無結果）：為重跑 T3i（Inkling 映像更正）重排佇列而停止。T3 第 1、2 輪排在 T3bi 之後重跑"
     }
    ]
   },
@@ -670,8 +670,8 @@
      "name_en": "Two cards, one-day script · T3i Inkling vLLM, run 1",
      "name_zh": "兩卡一起跑一天劇本・T3i・Inkling vLLM 第 1 輪",
      "status": "done",
-     "note_en": "Done 06:47–07:32 (2 runs) · image vLLM nightly 0.34.0rc1 + reasoning-parser inkling · animation up; R&D grading pending",
-     "note_zh": "06:47～07:32 完成（兩輪）・映像 vLLM nightly 0.34.0rc1＋reasoning-parser inkling・動畫已上，研發部評定待補",
+     "note_en": "Done 06:47–07:32 (2 runs; start-up and card-stop check from 06:29) · vLLM nightly 0.34.0rc1 · work tasks pass at normal, peak and surge",
+     "note_zh": "06:47～07:32 完成（兩輪；06:29 起含啟動與停卡驗證）・vLLM nightly 0.34.0rc1・一般、尖峰、爆量的一般工作都達標",
      "plan": [
       "06:47",
       "07:32"
@@ -713,10 +713,10 @@
      "status": "stop",
      "plan": [
       "06:19",
-      "06:47"
+      "06:29"
      ],
-     "note_en": "Stopped; re-run later in the queue",
-     "note_zh": "已停止；之後重跑（排在佇列後面）"
+     "note_en": "Stopped at 06:29:46 after about 10.5 min, no result: the queue was reordered to re-run T3i (Inkling image corrected). T3 runs 1–2 re-run after T3bi",
+     "note_zh": "06:29:46 停止（跑約 10 分半，無結果）：為重跑 T3i（Inkling 映像更正）重排佇列而停止。T3 第 1、2 輪排在 T3bi 之後重跑"
     }
    ]
   },
@@ -860,8 +860,8 @@
    "note_zh": "David 同意才跑"
   },
   {
-   "name_en": "Then (T3 re-run first; moved back; about 55 min each, times sent per run): T3b Basalt Gemma ×2 → T3c SGLang ×2 → T3di Inkling llama.cpp ×2 → T8 Qwen3.6 ×2 → V6b (V6 re-run with the fix, last)",
-   "name_zh": "之後（先重跑 T3，其餘順延；每格約 55 分，實際時間逐格通知）：T3b Basalt Gemma ×2 → T3c SGLang ×2 → T3di Inkling llama.cpp ×2 → T8 Qwen3.6 ×2 → V6b（V6 修正版重跑，排最後）",
+   "name_en": "Then (after T3bi: T3 Gemma vLLM ×2 re-run, then the rest moved back; about 55 min each, times sent per run): T3b Basalt Gemma ×2 → T3c SGLang ×2 → T3di Inkling llama.cpp ×2 → T8 Qwen3.6 ×2 → V6b (V6 re-run with the fix, last)",
+   "name_zh": "之後（T3bi 後先重跑 T3 Gemma vLLM ×2，其餘順延；每格約 55 分，實際時間逐格通知）：T3b Basalt Gemma ×2 → T3c SGLang ×2 → T3di Inkling llama.cpp ×2 → T8 Qwen3.6 ×2 → V6b（V6 修正版重跑，排最後）",
    "note_en": "Skipped: T7 / T7i (need the best engine file), T4 / T4i / T1i (script not built); T5 / T5b not scheduled",
    "note_zh": "略過：T7／T7i（需最佳引擎檔）、T4／T4i／T1i（腳本未實作）；T5／T5b 不排"
   }
