@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "09:10",
+ "updated": "09:20",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -1204,14 +1204,10 @@
    ]
   },
   {
-   "name_en": "V7 (extra test): skipped, not approved by David",
-   "name_zh": "V7（補測）：略過，David 未同意",
-   "note_en": "Runs only if David approves",
-   "note_zh": "David 同意才跑",
-   "tag": [
-    "Skipped",
-    "略過"
-   ]
+   "name_en": "V7 (extra test): approved by David; slot and time from the Test team",
+   "name_zh": "V7（補測）：David 已同意；排在哪一格、時間待測試部給",
+   "note_en": "Approved 12/16",
+   "note_zh": "12/16 同意"
   }
  ],
  "week": [
