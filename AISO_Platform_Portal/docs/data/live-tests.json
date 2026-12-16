@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "07:50",
+ "updated": "08:30",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -330,26 +330,27 @@
     {
      "key": "tc_t3i_r2",
      "pair": true,
-     "name_en": "Two cards, one-day script · T3i Inkling vLLM, run 2",
-     "name_zh": "兩卡一起跑一天劇本・T3i・Inkling vLLM 第 2 輪",
-     "status": "run",
+     "name_en": "Two cards, one-day script · T3i Inkling vLLM, entry queue + switch (R2)",
+     "name_zh": "兩卡一起跑一天劇本・T3i・Inkling vLLM 入口排隊＋轉卡（R2）",
+     "status": "done",
      "plan": [
       "07:32",
-      "08:30"
+      "08:27"
      ],
-     "note_en": "Started 07:32 · to about 08:30",
-     "note_zh": "07:32 起跑・約到 08:30"
+     "note_en": "Done 07:32–08:27 (2 runs) · vLLM nightly 0.34.0rc1 · animation up; R&D grading pending",
+     "note_zh": "07:32～08:27 完成（兩輪）・vLLM nightly 0.34.0rc1・動畫已上，研發部評定待補",
+     "result": "two-card-sim.html"
     },
     {
      "key": "tc_t3bi_r1",
      "name_en": "Two cards, one-day script · T3bi Inkling Basalt, run 1",
      "name_zh": "兩卡一起跑一天劇本・T3bi・Inkling Basalt 第 1 輪",
-     "status": "wait",
-     "note_en": "Starts about 08:30; the earlier failure (0 of 111 succeeded in the card-stop check) still awaits R&D's cause",
-     "note_zh": "約 08:30 起跑；先前停卡驗證 111 筆 0 成功的原因仍待研發部回覆",
+     "status": "run",
+     "note_en": "Started 08:27:47 · Basalt up and loaded; card-stop check running, result about 08:40 · if it passes, two runs to about 10:00; if not, skipped automatically",
+     "note_zh": "08:27:47 起跑・Basalt 已起來並載入完成；停卡驗證進行中，約 08:40 知道結果・通過則兩輪日測約到 10:00，不通過自動跳過",
      "plan": [
-      "08:30",
-      "09:25"
+      "08:27",
+      "10:00"
      ]
     },
     {
@@ -681,26 +682,27 @@
     {
      "key": "tc_t3i_r2",
      "pair": true,
-     "name_en": "Two cards, one-day script · T3i Inkling vLLM, run 2",
-     "name_zh": "兩卡一起跑一天劇本・T3i・Inkling vLLM 第 2 輪",
-     "status": "run",
+     "name_en": "Two cards, one-day script · T3i Inkling vLLM, entry queue + switch (R2)",
+     "name_zh": "兩卡一起跑一天劇本・T3i・Inkling vLLM 入口排隊＋轉卡（R2）",
+     "status": "done",
      "plan": [
       "07:32",
-      "08:30"
+      "08:27"
      ],
-     "note_en": "Started 07:32 · to about 08:30",
-     "note_zh": "07:32 起跑・約到 08:30"
+     "note_en": "Done 07:32–08:27 (2 runs) · vLLM nightly 0.34.0rc1 · animation up; R&D grading pending",
+     "note_zh": "07:32～08:27 完成（兩輪）・vLLM nightly 0.34.0rc1・動畫已上，研發部評定待補",
+     "result": "two-card-sim.html"
     },
     {
      "key": "tc_t3bi_r1",
      "name_en": "Two cards, one-day script · T3bi Inkling Basalt, run 1",
      "name_zh": "兩卡一起跑一天劇本・T3bi・Inkling Basalt 第 1 輪",
-     "status": "wait",
-     "note_en": "Starts about 08:30; the earlier failure (0 of 111 succeeded in the card-stop check) still awaits R&D's cause",
-     "note_zh": "約 08:30 起跑；先前停卡驗證 111 筆 0 成功的原因仍待研發部回覆",
+     "status": "run",
+     "note_en": "Started 08:27:47 · Basalt up and loaded; card-stop check running, result about 08:40 · if it passes, two runs to about 10:00; if not, skipped automatically",
+     "note_zh": "08:27:47 起跑・Basalt 已起來並載入完成；停卡驗證進行中，約 08:40 知道結果・通過則兩輪日測約到 10:00，不通過自動跳過",
      "plan": [
-      "08:30",
-      "09:25"
+      "08:27",
+      "10:00"
      ]
     },
     {
