@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-16 18:10",
+ "as_of": "2026-12-16 18:20",
  "sections": [
   {
    "key": "done",
@@ -258,32 +258,32 @@
     {
      "en": "Colibri",
      "zh": "Colibri",
-     "what_en": "Part 3 at 90%; waiting on the decision to download a model larger than video memory",
-     "what_zh": "第 3 部分 90%；等超出顯存大模型的下載決定",
-     "time_en": "After the capability test; time from the test team",
-     "time_zh": "能力測試之後；時間待測試部回報",
+     "what_en": "Qwen3.6, real prompts + IFEval; only what fits",
+     "what_zh": "Qwen3.6 真實提示＋IFEval，只跑放得下的",
+     "time_en": "About 23:35–01:00 (estimate) · GPU 2 · awaiting approval",
+     "time_zh": "約 23:35～01:00（推估）・GPU 2・待決策者同意",
      "href": "colibri-report.html",
      "cat": "memory",
-     "queue": 4
+     "queue": 5
     },
     {
      "en": "Prefix reuse",
      "zh": "前綴重用",
-     "what_en": "First word 50–69% faster; two-card test waits for VIS's answer",
-     "what_zh": "首字加速 50～69%；兩卡測試等 VIS 回覆",
-     "time_en": "After the capability test; time from the test team",
-     "time_zh": "能力測試之後；時間待測試部回報",
+     "what_en": "Gemma Basalt, two-card day scenario, assuming a shared system prompt",
+     "what_zh": "Gemma Basalt 兩卡一天情境，假設共用系統提示",
+     "time_en": "About 22:45–23:35 (estimate) · GPU 2 + 3 · awaiting approval",
+     "time_zh": "約 22:45～23:35（推估）・GPU 2＋3・待決策者同意",
      "href": "reuse-report.html",
      "cat": "speedup",
-     "queue": 2
+     "queue": 4
     },
     {
      "en": "EAGLE-4",
      "zh": "EAGLE-4",
-     "what_en": "3.1× faster for one user; Qwen3.8 runs tonight",
-     "what_zh": "單人快 3.1 倍；今晚測 Qwen3.8",
-     "time_en": "After the capability test; time from the test team",
-     "time_zh": "能力測試之後；時間待測試部回報",
+     "what_en": "Qwen3.8 SGLang, draft off / on",
+     "what_zh": "Qwen3.8 SGLang 不開／開草稿",
+     "time_en": "About 20:30–21:45 (estimate) · GPU 2 · awaiting approval",
+     "time_zh": "約 20:30～21:45（推估）・GPU 2・待決策者同意",
      "href": "eagle4-report.html",
      "cat": "speedup",
      "queue": 1
@@ -291,13 +291,13 @@
     {
      "en": "LMCache",
      "zh": "LMCache",
-     "what_en": "First word 67% faster on GPT-OSS-20B; same-model check (G6) to come",
-     "what_zh": "GPT-OSS-20B 首字加速 67%；待同模型驗證（G6）",
-     "time_en": "After the capability test; time from the test team",
-     "time_zh": "能力測試之後；時間待測試部回報",
+     "what_en": "Gemma vLLM; then Magnitude on the same card",
+     "what_zh": "Gemma vLLM；接著同卡跑 Magnitude",
+     "time_en": "About 20:30–22:30 (estimate) · GPU 3 · awaiting approval",
+     "time_zh": "約 20:30～22:30（推估）・GPU 3・待決策者同意",
      "href": "lmcache-report.html",
      "cat": "speedup",
-     "queue": 3
+     "queue": 2
     }
    ]
   },
@@ -309,21 +309,21 @@
     {
      "en": "Magnitude (G13)",
      "zh": "Magnitude（G13）",
-     "what_en": "Deferred: Gemma and Inkling already use Basalt, so these do not change the answer",
-     "what_zh": "延後：Gemma、Inkling 已定 Basalt，不改變結論",
-     "time_en": "After the capability test; time from the test team",
-     "time_zh": "能力測試之後；時間待測試部回報",
+     "what_en": "Gemma and Inkling",
+     "what_zh": "Gemma、Inkling",
+     "time_en": "By about 22:30 (estimate) · GPU 3, after LMCache · awaiting approval",
+     "time_zh": "約 22:30 前（推估）・GPU 3，接在 LMCache 後・待決策者同意",
      "href": "",
      "cat": "inf",
-     "queue": 5
+     "queue": 3
     },
     {
      "en": "Maya (I5)",
      "zh": "Maya（I5）",
-     "what_en": "Deferred: Gemma and Inkling already use Basalt, so these do not change the answer",
-     "what_zh": "延後：Gemma、Inkling 已定 Basalt，不改變結論",
-     "time_en": "After the capability test; time from the test team",
-     "time_zh": "能力測試之後；時間待測試部回報",
+     "what_en": "Inkling",
+     "what_zh": "Inkling",
+     "time_en": "About 23:35–01:00 (estimate) · GPU 3 · awaiting approval",
+     "time_zh": "約 23:35～01:00（推估）・GPU 3・待決策者同意",
      "href": "",
      "cat": "inf",
      "queue": 6
