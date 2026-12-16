@@ -152,3 +152,4 @@ body .br-go .zhs,body .br-go .zh,body .br-go .zh-i,body .br-go small,body .prima
 @media(max-width:700px){.site-nav .nd-sub .nd-fly .nd-fly{display:block}.site-nav .nd-sub2 .nd-arrow{display:none}}
 /* R&D 2026-12-16: at 1024px and below-wide screens the hidden Research menu stuck out past the right edge and made the page scroll sideways; open it leftwards instead */
 @media(max-width:1280px){.nav-dropdown.nav-research{left:auto;right:0}.nav-research .nd-fly{left:auto;right:100%}}
+/* 1025–1320px: the read-only badge did not fit beside the menu (overflow ~50px at 1180); give it its own row */@media(min-width:1025px) and (max-width:1320px){.site-header{grid-template-columns:auto minmax(0,1fr)}.site-header .bm-auth{grid-column:1/-1;justify-self:end}}
