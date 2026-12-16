@@ -98,6 +98,7 @@ const out={};for(const e of document.body.querySelectorAll('*')){if(e.closest('[
 - Bilingual: wrap every sentence as `<span class="lg-en">…</span><small class="zhs" data-lg="1">…</small>` with numbers inside both. Never leave English bare next to `.zhs` (it shows "total output總輸出" side by side and can drop numbers).
 - The global `.zhs` white-space rule beats page CSS; for one element use an inline `style="white-space:normal!important"` (or `nowrap`).
 - Category names in overview tables are gold `#f2b441`, brighter on hover.
+- Baselines are concrete, per item: "(vs llama.cpp standard settings, Gemma 4 26B)". Never a generic "baseline: the same engine without the technique" — David: 「看不懂」.
 - Before pushing, look at the changed block in BOTH languages: side-by-side text, missing numbers, glued tokens ("+16%5 人"), horizontal overflow. If any, it does not ship.
 
 ## Before saying "done"
