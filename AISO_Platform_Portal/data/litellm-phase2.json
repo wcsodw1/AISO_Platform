@@ -297,8 +297,8 @@
      "note_zh": "需要第三台機器；HPE 主機已停用，尚未指派替代機器。"
     }
    ],
-   "mean_en": "Two machines behind LiteLLM do up to 1.8x the work of one.",
-   "mean_zh": "兩台機器接在 LiteLLM 後面，最多做到一台的 1.8 倍。",
+   "mean_en": "Two cards behind LiteLLM do up to 1.8x the work of one.",
+   "mean_zh": "兩張卡接在 LiteLLM 後面，最多做到一張卡的 1.8 倍。",
    "big": "1.8x",
    "big_en": "more work",
    "big_zh": "處理量",
@@ -428,16 +428,16 @@
      "result_zh": " 真機：GPU 2 上 vLLM Gemma 4 26B（最長 140,000），直連對經 LiteLLM。64K：9.3–10.6 對 9.4–9.8 秒；128K：25.3–25.4 對 25.4–25.5 秒；4 筆同時 64K 中位 29.6 對 29.8 秒。全部成功、輸入 token 數一致（沒截斷、沒逾時，預設逾時設定）。"
     }
    ],
-   "mean_en": "When a machine breaks, no request fails and users do not notice.",
-   "mean_zh": "一台機器壞掉，0 個請求失敗，使用者不會發現。",
+   "mean_en": "One model server stops: 0 requests fail and users do not notice.",
+   "mean_zh": "一個模型服務停掉，0 個請求失敗，使用者不會發現。",
    "big": "0",
    "big_en": "requests failed",
    "big_zh": "個請求失敗",
    "tone": "good",
    "label_en": "The benefit",
    "label_zh": "效益",
-   "sum_en": "728 requests ran while one machine was switched off.",
-   "sum_zh": "一台機器關掉的期間跑了 728 個請求。"
+   "sum_en": "728 requests ran while one model server was switched off.",
+   "sum_zh": "一個模型服務關掉的期間跑了 728 個請求。"
   },
   {
    "key": "3",
