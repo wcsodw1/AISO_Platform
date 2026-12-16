@@ -184,8 +184,8 @@
      "12/08 調校（32 人共用開頭之首字）：預設 809 ms、lpm 759 ms、加大預讀區塊 1115 ms、混合區塊 1051 ms"
     ],
     [
-     "Quality, same 100 questions: vLLM 94, SGLang 93 (HumanEval+ 49/49, MBPP+ 25/24, bug fix 12/12, long document 8/8)",
-     "品質（相同 100 題）：vLLM 94、SGLang 93（HumanEval+ 49/49、MBPP+ 25/24、除錯 12/12、長文件 8/8）"
+     "Quality, same 100 questions: vLLM 94, SGLang 93 (HumanEval+ 49/49, MBPP+ 25/24, bug fix 12/12, long document 8/8). 12/08 after tuning; for the baseline comparison see 12/14: SGLang 92, vLLM 93, llama.cpp 90",
+     "品質（相同 100 題）：vLLM 94、SGLang 93（HumanEval+ 49/49、MBPP+ 25/24、除錯 12/12、長文件 8/8）。12/08 調校後；與基準比較請見 12/14：SGLang 92、vLLM 93、llama.cpp 90"
     ]
    ],
    "report": {

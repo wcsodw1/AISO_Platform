@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-16 16:58",
+ "as_of": "2026-12-16 17:05",
  "sections": [
   {
    "key": "done",
@@ -262,8 +262,17 @@
    "zh": "下一步（規劃）",
    "rows": [
     {
-     "en": "1. Q3: Qwen3.8 on two cards, SGLang",
-     "zh": "1. Q3：Qwen3.8 兩卡 SGLang",
+     "en": "Capability test: Inkling 2 Mini / Gemma 4 26B (first priority)",
+     "zh": "能力測試：Inkling 2 Mini／Gemma 4 26B（第一優先）",
+     "what_en": "llama.cpp b12887; TMMLU+, IFEval, BFCL, HumanEval 164, RULER, coding 100",
+     "what_zh": "llama.cpp b12887；TMMLU+、IFEval、BFCL、HumanEval 164、RULER、程式 100 題",
+     "time_en": "Next, waiting for the download",
+     "time_zh": "下一項，等下載完成",
+     "href": "research.html#cat-models"
+    },
+    {
+     "en": "Q3: Qwen3.8 on two cards, SGLang",
+     "zh": "Q3：Qwen3.8 兩卡 SGLang",
      "what_en": "One-day scenario without EAGLE-4: can Qwen3.8 leave llama.cpp?",
      "what_zh": "一天情境、不開 EAGLE-4：Qwen3.8 能否脫離 llama.cpp",
      "time_en": "Paused (as instructed)",
@@ -271,17 +280,8 @@
      "href": ""
     },
     {
-     "en": "2. Capability test: Inkling 2 Mini / Gemma 4 26B",
-     "zh": "2. 能力測試：Inkling 2 Mini／Gemma 4 26B",
-     "what_en": "llama.cpp b12887; TMMLU+, IFEval, BFCL, HumanEval 164, RULER, coding 100",
-     "what_zh": "llama.cpp b12887；TMMLU+、IFEval、BFCL、HumanEval 164、RULER、程式 100 題",
-     "time_en": "Paused (as instructed)",
-     "time_zh": "暫停（依指示）",
-     "href": "research.html#cat-models"
-    },
-    {
-     "en": "3. Q2: Qwen3.8 SGLang + EAGLE-4",
-     "zh": "3. Q2：Qwen3.8 SGLang＋EAGLE-4",
+     "en": "Q2: Qwen3.8 SGLang + EAGLE-4",
+     "zh": "Q2：Qwen3.8 SGLang＋EAGLE-4",
      "what_en": "Only if Q3 peak is 10 s or less",
      "what_zh": "只在 Q3 尖峰 ≤10 秒時執行",
      "time_en": "Paused (as instructed)",
@@ -289,8 +289,8 @@
      "href": ""
     },
     {
-     "en": "4. T7 variant: stop card A",
-     "zh": "4. T7 變體：停卡 A",
+     "en": "T7 variant: stop card A",
+     "zh": "T7 變體：停卡 A",
      "what_en": "Stop the 4K/8K card instead; needs approval, skipped otherwise",
      "what_zh": "改停 4K／8K 那張卡；需同意，否則跳過",
      "time_en": "Paused (as instructed)",

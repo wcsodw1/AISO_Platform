@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "16:58",
+ "updated": "17:05",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -619,9 +619,9 @@
      "key": "cap_ink_gemma",
      "name_en": "Capability test: Inkling 2 Mini / Gemma 4 26B (llama.cpp b12887)",
      "name_zh": "能力測試：Inkling 2 Mini／Gemma 4 26B（llama.cpp b12887）",
-     "status": "stop",
-     "note_en": "Paused (as instructed)",
-     "note_zh": "暫停（依指示）",
+     "status": "wait",
+     "note_en": "Next, first priority; waiting for the download",
+     "note_zh": "下一項（第一優先），等下載完成",
      "blk_en": "Capability",
      "blk_zh": "能力測試"
     },
@@ -1284,9 +1284,9 @@
      "key": "cap_ink_gemma",
      "name_en": "Capability test: Inkling 2 Mini / Gemma 4 26B (llama.cpp b12887)",
      "name_zh": "能力測試：Inkling 2 Mini／Gemma 4 26B（llama.cpp b12887）",
-     "status": "stop",
-     "note_en": "Paused (as instructed)",
-     "note_zh": "暫停（依指示）",
+     "status": "wait",
+     "note_en": "Next, first priority; waiting for the download",
+     "note_zh": "下一項（第一優先），等下載完成",
      "blk_en": "Capability",
      "blk_zh": "能力測試"
     },
