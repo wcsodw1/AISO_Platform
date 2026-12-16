@@ -908,3 +908,4 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-v5t td{white-space:normal}
 .cz .cz-v5t{table-layout:fixed}.cz .cz-v5t th:first-child{width:2em}.cz .cz-v5t th:nth-child(2){width:50%}.cz .cz-v5t td *,.cz .cz-v5t th *{white-space:normal!important;overflow-wrap:anywhere}
 @media(max-width:760px){.cz .cz-v5t{table-layout:auto}.cz .cz-v5t th:nth-child(2){width:auto}}
+.cz .cz-v5t th:nth-child(2){width:34%}.cz .cz-v5t tr:first-child td:nth-child(5){color:#f2b441;font-weight:700}
