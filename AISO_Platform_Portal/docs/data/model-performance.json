@@ -143,8 +143,10 @@
      "71.5%（479／670）"
     ],
     [
-     "Testing (from 07:43)",
-     "測試中（07:43 起）"
+     "76.5% (289/378)",
+     "76.5%（289／378）",
+     "Official EvalPlus v0.2.0, all 378 questions, plus tests; base tests only 340/378 = 89.9%; cap 4,096, 2 hit the cap; avg output 418 tokens; 1,318 s of requests; graded offline in a sandbox",
+     "EvalPlus v0.2.0 官方完整 378 題（含加強測試）；只用基本測試 340／378 = 89.9%；上限 4,096，2 題撞上限；平均輸出 418 token；請求合計 1,318 秒；離線沙盒評分"
     ],
     [
      "43.0% (43/100)",

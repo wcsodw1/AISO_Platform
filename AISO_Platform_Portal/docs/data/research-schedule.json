@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-17 07:43",
+ "as_of": "2026-12-17 07:52",
  "sections": [
   {
    "key": "done",
@@ -246,8 +246,8 @@
    "zh": "進行中",
    "rows": [
     {
-     "en": "MBPP+ capability test: Inkling 2 Mini (GPU 2), Gemma 4 26B (GPU 3)",
-     "zh": "MBPP+ 能力測試：Inkling 2 Mini（GPU 2）、Gemma 4 26B（GPU 3）",
+     "en": "MBPP+ capability test: Inkling 2 Mini (GPU 2); Gemma done 76.5%",
+     "zh": "MBPP+ 能力測試：Inkling 2 Mini（GPU 2）；Gemma 已完成 76.5%",
      "what_en": "Full 378 questions (official v0.2.0), output cap 4,096",
      "what_zh": "完整 378 題（官方 v0.2.0），輸出上限 4,096",
      "time_en": "From 12/17 07:43 · about 30–60 min",
@@ -336,7 +336,7 @@
    "Full capability test: Gemma 4 26B vs Inkling 2 Mini (6 core + 4 extended)",
    "完整能力測試：Gemma 4 26B 對 Inkling 2 Mini（A 層 6 項＋B 層 4 項）"
   ],
-  "as_of": "2026-12-17 07:43",
+  "as_of": "2026-12-17 07:52",
   "models": [
    "Gemma 4 26B",
    "Inkling 2 Mini"
@@ -425,8 +425,8 @@
      [
       "MBPP+",
       [
-       "run",
-       "07:43"
+       "done",
+       "76.5%"
       ],
       [
        "run",
@@ -478,8 +478,8 @@
    }
   ],
   "note": [
-   "Tier A and tier B complete; MBPP+ testing since 07:43 (378 questions, GPU 2 and 3). Otherwise idle; the other 6 items are scheduled for 12/21–12/25.",
-   "A 層、B 層完成；MBPP+ 07:43 起測試中（378 題，GPU 2、3）。其餘 6 項已進入排程，預計 12/21–12/25。"
+   "Tier A and tier B complete; MBPP+: Gemma done (76.5%), Inkling testing (GPU 2). Otherwise idle; the other 6 items are scheduled for 12/21–12/25.",
+   "A 層、B 層完成；MBPP+：Gemma 完成（76.5%），Inkling 測試中（GPU 2）。其餘 6 項已進入排程，預計 12/21–12/25。"
   ]
  }
 }
