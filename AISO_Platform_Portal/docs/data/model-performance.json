@@ -126,20 +126,20 @@
      "71.5%（479／670）"
     ],
     [
-     "run when choosing a model",
-     "選模型時再跑"
+     "Queued: from about 21:30 (estimate)",
+     "排隊：約 21:30 起（推估）"
     ],
     [
-     "run when choosing a model",
-     "選模型時再跑"
+     "Queued: from about 21:30 (estimate)",
+     "排隊：約 21:30 起（推估）"
     ],
     [
-     "run when choosing a model",
-     "選模型時再跑"
+     "Queued: from about 21:30 (estimate)",
+     "排隊：約 21:30 起（推估）"
     ],
     [
-     "run when choosing a model",
-     "選模型時再跑"
+     "Queued: from about 21:30 (estimate)",
+     "排隊：約 21:30 起（推估）"
     ]
    ]
   },
@@ -159,12 +159,16 @@
      "EvalPlus 官方評分；base 159／164；3 題撞 16,384 上限"
     ],
     [
-     "Testing",
-     "測試中"
+     "8K 82.3%; 64K testing",
+     "8K 82.3%；64K 測試中",
+     "Of 130 questions, 18 gave no answer within the 4,096 cap (10 loops, 8 too long), about 13.8 points on their own; weakest: cwe and fwe at 10% each. 64K: 13 questions first (one per category)",
+     "130 題中 18 題在上限 4,096 內沒寫出答案（迴圈 10、太長 8），單這 18 題就佔約 13.8 分；弱項 cwe、fwe 各 10%。64K 先跑每類 1 題（13 題）"
     ],
     [
-     "Testing",
-     "測試中"
+     "87.6% (474/541)",
+     "87.6%（474／541）",
+     "Strict; loose 482. Hit the cap on 35 (30 reasoning loops, 5 too long)",
+     "嚴格；寬鬆 482。撞上限 35 題（迴圈 30、太長 5）"
     ],
     [
      "Testing",
@@ -173,20 +177,20 @@
      "17:53 起 IFEval、RULER、TMMLU+ 上限 4,096（只有 BFCL、HumanEval+ 是 16,384），撞上限算答錯，另列撞上限題數"
     ],
     [
-     "run when choosing a model",
-     "選模型時再跑"
+     "Queued: from about 21:30 (estimate)",
+     "排隊：約 21:30 起（推估）"
     ],
     [
-     "run when choosing a model",
-     "選模型時再跑"
+     "Queued: from about 21:30 (estimate)",
+     "排隊：約 21:30 起（推估）"
     ],
     [
-     "run when choosing a model",
-     "選模型時再跑"
+     "Queued: from about 21:30 (estimate)",
+     "排隊：約 21:30 起（推估）"
     ],
     [
-     "run when choosing a model",
-     "選模型時再跑"
+     "Queued: from about 21:30 (estimate)",
+     "排隊：約 21:30 起（推估）"
     ]
    ]
   },
@@ -379,6 +383,16 @@
    "col": 1,
    "en": "Coding: identical (151 vs 151)",
    "zh": "寫程式：相同（151 對 151）"
+  },
+  {
+   "col": 2,
+   "en": "Long documents 8K: clearly weaker (−15.4)",
+   "zh": "長文件 8K：明顯較弱（−15.4）"
+  },
+  {
+   "col": 3,
+   "en": "Following instructions: on par (−1.3)",
+   "zh": "照指示回答：相當（−1.3）"
   }
  ],
  "stars_note": [
@@ -431,5 +445,9 @@
     8
    ]
   }
+ ],
+ "verdict": [
+  "Inkling matches Gemma on following instructions; it is clearly weaker on long documents, mainly because its reasoning does not stop and the answer never gets written within the cap",
+  "Inkling 照指示回答與 Gemma 相當；長文件明顯較弱，主因是思考停不下來，在上限內沒寫出答案"
  ]
 }

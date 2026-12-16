@@ -336,7 +336,7 @@
    "Full capability test: Gemma 4 26B vs Inkling 2 Mini (6 core + 4 extended)",
    "完整能力測試：Gemma 4 26B 對 Inkling 2 Mini（A 層 6 項＋B 層 4 項）"
   ],
-  "as_of": "18:25",
+  "as_of": "18:40",
   "models": [
    "Gemma 4 26B",
    "Inkling 2 Mini"
@@ -375,8 +375,8 @@
        "97.7%"
       ],
       [
-       "grade",
-       ""
+       "done",
+       "82.3%"
       ]
      ],
      [
@@ -387,7 +387,11 @@
       ],
       [
        "run",
-       "GPU 3"
+       "GPU 3 · 13 questions, result about 18:50"
+      ],
+      [
+       "One question per category first (13); if most stop thinking before writing an answer, switch to TMMLU+",
+       "先每類 1 題（13 題）；若多數思考未寫完答案就停，改接 TMMLU+"
       ]
      ],
      [
@@ -397,8 +401,8 @@
        "88.9%"
       ],
       [
-       "run",
-       "GPU 2 · ~398/541"
+       "done",
+       "87.6%"
       ]
      ],
      [
@@ -432,11 +436,11 @@
      [
       "LongBench v2",
       [
-       "dl",
+       "dling",
        ""
       ],
       [
-       "dl",
+       "dling",
        ""
       ],
       [
@@ -447,31 +451,31 @@
      [
       "MMLU-Pro",
       [
-       "dl",
+       "dling",
        ""
       ],
       [
-       "dl",
+       "dling",
        ""
       ]
      ],
      [
       "KL divergence",
       [
-       "conv",
+       "conving",
        "original weights on host"
       ],
       [
-       "dl",
-       "BF16 GGUF 52 GB"
+       "dling",
+       "BF16 52 GB"
       ]
      ]
     ]
    }
   ],
   "note": [
-   "Tier A done about 20:30; tier B then runs on both cards and ends about 00:00 (Gemma ~1.5 h, Inkling ~3.5 h); the six up-next items follow and finish about 04:30 (estimates).",
-   "A 層約 20:30 完成；B 層接著兩卡同時跑，約 00:00 完成（Gemma 約 1.5 小時、Inkling 約 3.5 小時）；之後「接著跑」6 項，約 04:30 全部完成（皆為推估）。"
+   "Extended tier runs after the core tier; download approved, starting around 21:30",
+   "B 層排在 A 層之後，已同意下載，約 21:30 起跑"
   ]
  }
 }
