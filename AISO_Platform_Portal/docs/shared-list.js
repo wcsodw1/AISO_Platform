@@ -34,7 +34,7 @@
      The names stand open; hovering (or tapping) one shows what it does and brings, its test conditions and its reports below.
      The names stay above the panel, so switching never moves the pointer off them. */
   function fold(sec) {
-    var panel = sec.querySelector(".al-cm, .al-q"), n = panel && panel.nextSibling; if (!n) return;
+    var panels = sec.querySelectorAll(":scope>.al-cm, :scope>.al-q"), panel = panels[panels.length - 1], n = panel && panel.nextSibling; if (!n) return;
     var d = document.createElement("div"); d.className = "al-md"; d.innerHTML = "<h3>" + bi("Test conditions and research reports", "各項測試條件與研究報告") + "</h3><p>" + bi("Point at or tap a name for benefits and test conditions", "滑到或點一下名稱，看功能效益與測試條件") + '</p><div class="al-names"></div>';
     while (n) { var next = n.nextSibling; d.appendChild(n); n = next; }
     sec.appendChild(d);
@@ -106,7 +106,7 @@
     "@media(max-width:700px){.al-r{grid-template-columns:minmax(0,1fr) 1.5em}.al-r>b{grid-column:1}.al-r>span{grid-column:1/-1}.al-r>i{grid-column:2;grid-row:1}}" +
     ".al-md{margin-top:34px}.al-md>h3{margin:0;font-size:30px;line-height:1.3;color:var(--gold,#d6b26b)}.al-md>p{margin:6px 0 14px;font-size:16px;color:#a3a9b5}"+
     ".al-names{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}.al-names>button{min-height:48px;padding:10px 18px;border:1px solid rgba(216,199,121,.55);border-radius:8px!important;background:transparent;color:#f3efe5;font:inherit;font-size:20px;font-weight:800;line-height:1.3;cursor:pointer}.al-names>button[aria-pressed=true]{background:#d4bb6a;border-color:#d4bb6a;color:#14171c}.al-names>button[aria-pressed=true] *{color:#14171c!important}"+
-    ".al-qgh{margin:30px 0 12px;font-size:30px;line-height:1.3;color:var(--gold,#d6b26b)}@media(max-width:700px){.al-qgh{font-size:24px}}.al-vp{display:none;border-top:1px solid rgba(216,199,121,.55)}.al-vp.on{display:block}.al-vp .al-vd>h3,.al-vp .al-vx>summary{display:none}.al-vp .al-vd{margin:6px 0 0}.al-vp .al-vx{margin:14px 0}.al-vp .al-vx li{color:#c9ccd3;line-height:1.6}.al-md .al-h3,.al-md .al-r[data-k]:not(.on),.al-md .al-r[data-k]:not(.on)+.al-pick{display:none}.al-md .al-r[data-k].on>b{display:none}.al-md .al-r[data-k].on+.al-pick{display:flex}.al-md .al-r[data-k].on[aria-expanded=false]+.al-pick>.al-why{display:none}"+
+    ".al-part{margin:44px 0 14px!important;padding-top:18px;border-top:2px solid rgba(216,199,121,.6);font-size:30px!important;line-height:1.3;color:var(--gold,#d6b26b)!important}.al-qgh{margin:30px 0 12px;font-size:22px;line-height:1.3;color:#f3efe5}@media(max-width:700px){.al-part{font-size:24px!important}.al-qgh{font-size:21.33px}}.al-vp{display:none;border-top:1px solid rgba(216,199,121,.55)}.al-vp.on{display:block}.al-vp .al-vd>h3,.al-vp .al-vx>summary{display:none}.al-vp .al-vd{margin:6px 0 0}.al-vp .al-vx{margin:14px 0}.al-vp .al-vx li{color:#c9ccd3;line-height:1.6}.al-md .al-h3,.al-md .al-r[data-k]:not(.on),.al-md .al-r[data-k]:not(.on)+.al-pick{display:none}.al-md .al-r[data-k].on>b{display:none}.al-md .al-r[data-k].on+.al-pick{display:flex}.al-md .al-r[data-k].on[aria-expanded=false]+.al-pick>.al-why{display:none}"+
     ".al-md .al-r[data-k].on{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 1.5em;align-items:start;border-top:1px solid rgba(216,199,121,.55)}"+
     "@media(max-width:700px){.al-md>h3{font-size:24px}.al-names>button{font-size:17px;padding:8px 12px}.al-md .al-r[data-k].on{grid-template-columns:minmax(0,1fr) 1.5em}}";
   /* David 2026-12-16: engines read as name | benefit | result | notes (three short lines: models and framework, precision, caveat) */
@@ -230,10 +230,17 @@
   }
   /* David 2026-12-14 (reader feedback): which problem -> what to try. R&D content; measured against llama.cpp Q4_K_M on the same card unless stated */
   var PS = [["cat-models", ["Inference capability", "推論能力"], ["Compare each model's speed and answers", "比較各模型速度與答題能力"], [["Gemma 4 26B", "Gemma 4 26B", "coding 90–91 of 100", "程式 100 題答對 90～91"], ["Inkling 2 Mini", "Inkling 2 Mini", "coding 80 of 100 (17 cut off by the output cap)", "程式 100 題答對 80（17 題被輸出上限截斷）"], ["Muse Glimmer 30B", "Muse Glimmer 30B", "89 of 100 correct", "答對 89／100"]], ["Baseline: Gemma 4 26B", "基準：Gemma 4 26B"]], ["cat-inference", ["Inference engines", "推論引擎"], ["Change the software that runs the model", "換一套執行模型的軟體"], [["Basalt", "Basalt", "first word 97% faster (50.6 → 1.5 s; NVFP4, precision differs; adopted)", "首字加速 97%（50.6 → 1.5 秒；NVFP4，精度不同；採用）"], ["vLLM", "vLLM", "first word 94% faster (50.6 → 3.1 s; BF16; second choice)", "首字加速 94%（50.6 → 3.1 秒；BF16；第二選擇）"], ["SGLang", "SGLang", "first word 58% faster (50.6 → 21.1 s; BF16; not adopted for now)", "首字加速 58%（50.6 → 21.1 秒；BF16；暫不採用）"]], ["Baseline: llama.cpp", "基準：llama.cpp"]], ["cat-speedup", ["Speed-up techniques", "加速技術"], ["Same model, add draft, batching or cache", "同一模型，加上草稿、批次或快取"], [["Acceleration combo", "加速組合", "output 68% faster (1 user, 4K; 79% on average over 8 cases; vs llama.cpp b11561 standard settings, Gemma 4 26B)", "輸出加速 68%（單人 4K；8 個情境平均 79%；對照 llama.cpp b11561 原始設定，Gemma 4 26B）"], ["EAGLE-4", "EAGLE-4", "total output 79% higher (10 users; vs SGLang without a draft model, Qwen3.8 27B)", "總輸出增加 79%（10 人；對照 SGLang 未用草稿模型，Qwen3.8 27B）"], ["LMCache", "LMCache", "first word 67% faster (0.42 → 0.14 s; vs vLLM without cache, GPT-OSS-20B)", "首字加速 67%（0.42 → 0.14 秒；對照 vLLM 無快取，GPT-OSS-20B）"], ["Prefix reuse", "前綴重用", "first word 50–69% faster (vs the same engine with reuse off, Gemma 4 26B)", "首字加速 50～69%（對照同一引擎關閉重用，Gemma 4 26B）"]], ["Baseline: same engine, feature off", "基準：同一引擎關掉該功能"]], ["cat-deploy", ["Deployment", "部署"], ["Spread requests over cards and services", "請求分派到多張卡、多個服務"], [["Dynamo", "Dynamo", "total output 33% higher (vs vLLM taking turns over 2 cards)", "總輸出增加 33%（對照 vLLM 兩張卡輪流分派）"], ["Ray Serve", "Ray Serve", "GPU time 16% lower (vs 2 vLLM copies always on)", "GPU 占用減少 16%（對照固定開 2 份 vLLM）"], ["LiteLLM", "LiteLLM", "one service stops, others answer (vs a single llama.cpp server)", "停一個服務仍可回應（對照只有單一 llama.cpp 服務）"]], ["Baseline: same cards, no routing", "基準：同樣卡數、不分流"]], ["cat-memory", ["Memory & MoE", "記憶體與 MoE"], ["Model partly outside video memory", "模型部分放到顯存外"], [["Colibri", "Colibri", "output 26–38% faster (enough memory; 136–462% with memory capped)", "輸出加速 26～38%（顯存足夠；限顯存時 136～462%）"]], ["Baseline: llama.cpp, same model file", "基準：llama.cpp、同一模型檔"]]];
+  /* David 2026-12-16 「我是想整合這兩個還有推論引擎進入 推論優化」: one tab and one overview row for engines, speed-ups and memory; capability stays last */
+  function optRows() {
+    var by = {}; PS.forEach(function (p) { by[p[0]] = p; });
+    var opt = ["cat-inference", ["Inference optimization", "推論優化"], ["Change the engine, add speed-ups, place memory", "換引擎、加速技術、記憶體配置"], by["cat-inference"][3].concat(by["cat-speedup"][3], by["cat-memory"][3]),
+      ["Baseline: engines against llama.cpp; speed-ups against the same engine with the feature off; Colibri against llama.cpp, same file", "基準：引擎對 llama.cpp；加速對同引擎關閉該功能；Colibri 對 llama.cpp 同一模型檔"]];
+    return [opt, by["cat-deploy"], by["cat-models"]];
+  }
   function problems() {
     /* David 2026-12-16 「這邊意義是什麼」: the first tab is the map of the five categories - what each changes and what it brought; a row opens that category. No item list here, the categories hold them. */
     var row = function (p) { return '<a class="al-go" href="#' + p[0] + '"><b>' + bi(p[1][0], p[1][1]) + "</b><span>" + bi(p[2][0], p[2][1]) + '</span><span' + (p[0] === "cat-quality" ? "" : ' class="al-pm"') + '>' + '<ul class="al-ul">' + p[3].map(function (t) { var sp = function (s, k) { var i = s.indexOf(k); return i < 0 ? '<b class="al-gn">' + s + '</b>' : '<b class="al-gn">' + s.slice(0, i) + '</b>'; }; /* David 2026-12-16: green = the gain only; 「細節拿掉 再點進去的項目提到就好」「總攬不要太多細節」: no brackets here */ return "<li>" + bi(t[0] + ": " + sp(t[2], " ("), t[1] + "：" + sp(t[3], "（")) + "</li>"; }).join("") + '</ul><span class="al-base">' + bi(p[4][0], p[4][1]) + '</span></span><i aria-hidden="true">→</i></a>'; };
-    return '<section class="al-ps"><h2 class="al-cat">' + bi("Each kind of technique and what it brought", "各類技術與帶來的改善") + '</h2><div class="al-go al-hd5"><span>' + bi("Category", "類別") + "</span><span>" + bi("What it changes", "做什麼") + "</span><span>" + bi("Measured result", "實測結果") + "</span><i></i></div>" + PS.slice(1).concat([PS[0]]).map(row).join("") + "</section>";
+    return '<section class="al-ps"><h2 class="al-cat">' + bi("Each kind of technique and what it brought", "各類技術與帶來的改善") + '</h2><div class="al-go al-hd5"><span>' + bi("Category", "類別") + "</span><span>" + bi("What it changes", "做什麼") + "</span><span>" + bi("Measured result", "實測結果") + "</span><i></i></div>" + optRows().map(row).join("") + "</section>";
   }
   /* David 2026-12-16 「能力的部分我說過全部都要提到測試集」: the overview names every test set, measured or not.
      Read from data/model-performance.json (the Model Performance tab), so new results show up here by themselves. */
@@ -255,6 +262,25 @@
           zh + '：<b class="al-gn">' + pair.map(function (r) { return r.zh + " " + val(r, 1); }).join("・") + "</b>") + "</li>";
       }).join("");
     }).catch(function () {});
+  }
+  /* Research only: speed-ups (al-1) and memory (al-3) join the engines (al-0): charts one after another, then one list of names */
+  function optimize(box) {
+    var s0 = box.querySelector("#al-0"), last = s0 && s0.querySelector(":scope>.al-q"); if (!last) return;
+    var desc = s0.querySelector(":scope>.al-desc");
+    /* David 2026-12-16 「這一類裡面有三塊 框架引擎 加速技術 記憶體」 */
+    last.insertAdjacentHTML("beforebegin", '<h3 class="al-part">' + bi("1. Engines", "一、框架引擎") + "</h3>");
+    [["al-1", ["2. Speed-up techniques", "二、加速技術"]], ["al-3", ["3. Memory (part of the model outside VRAM)", "三、記憶體（模型部分放到顯存外）"]]].forEach(function (part) {
+      var sec = box.querySelector("#" + part[0]); if (!sec) return;
+      var panel = sec.querySelector(":scope>.al-cm");
+      if (panel) {
+        if (part[0] === "al-3") { var note = panel.querySelector(".al-qs"); if (note) note.remove(); }
+        panel.insertAdjacentHTML("afterbegin", '<h3 class="al-part">' + bi(part[1][0], part[1][1]) + "</h3>");
+        s0.insertBefore(panel, last.nextSibling); last = panel;
+      }
+      [].slice.call(sec.querySelectorAll(":scope>.al-r[data-k], :scope>.al-pick")).forEach(function (c) { s0.insertBefore(c, desc); });
+      sec.remove();
+    });
+    s0.querySelector(".al-cat").innerHTML = bi("Inference optimization", "推論優化") + " <b>" + s0.querySelectorAll(":scope>.al-r[data-k]").length + "</b>";
   }
   /* put the list into a host element; the same element is reused when the page redraws itself */
   window.aisoList = function (host) {
@@ -350,7 +376,7 @@
       });
       /* David 2026-12-16 「一樣的就該合併」: the engine comparison sits with the engines */
       if (box.querySelector("#al-0") && (!MF || MF === "pro6000")) quality(box.querySelector("#al-0"), !!MF);
-      if (!MF) { ["al-1", "al-2", "al-3"].forEach(function (id) { var sec = box.querySelector("#" + id); if (sec) { combos(sec, CMP[id]); fold(sec); } }); var e0s = box.querySelector("#al-0"); if (e0s) fold(e0s); }
+      if (!MF) { ["al-1", "al-2", "al-3"].forEach(function (id) { var sec = box.querySelector("#" + id); if (sec) combos(sec, CMP[id]); }); if (!host.classList.contains("br-list")) optimize(box); ["al-1", "al-2", "al-3"].forEach(function (id) { var sec = box.querySelector("#" + id); if (sec) fold(sec); }); var e0s = box.querySelector("#al-0"); if (e0s) fold(e0s); }
     }).catch(function () { box.innerHTML = "<p>" + bi("Could not load the list", "清單載入失敗") + "</p>"; });
   };
 })();
