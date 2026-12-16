@@ -622,14 +622,14 @@
      "name_en": "Capability test: Inkling 2 Mini / Gemma 4 26B (llama.cpp b12887)",
      "name_zh": "能力測試：Inkling 2 Mini／Gemma 4 26B（llama.cpp b12887）",
      "status": "run",
-     "note_en": "From 16:59: Gemma 4 26B done 17:35; Inkling around 20:00; results on Research → Inference capability",
-     "note_zh": "16:59 起：Gemma 4 26B 17:35 完成；Inkling 約 20:00；結果放 Research 推論能力",
+     "note_en": "From 16:59: Gemma 4 26B done 17:35; Inkling other six sets about 19:00, TMMLU+ late tonight (estimate)",
+     "note_zh": "16:59 起：Gemma 4 26B 17:35 完成；Inkling 其餘六套約 19:00，繁中知識到深夜（推估）",
      "blk_en": "Capability",
      "blk_zh": "能力測試",
      "start": "16:59",
      "plan": [
       "16:59",
-      "20:00"
+      "23:59"
      ],
      "result": "research.html#cat-models"
     },
@@ -1293,14 +1293,14 @@
      "name_en": "Capability test: Inkling 2 Mini / Gemma 4 26B (llama.cpp b12887)",
      "name_zh": "能力測試：Inkling 2 Mini／Gemma 4 26B（llama.cpp b12887）",
      "status": "run",
-     "note_en": "From 16:59: Gemma 4 26B done 17:35; Inkling around 20:00; results on Research → Inference capability",
-     "note_zh": "16:59 起：Gemma 4 26B 17:35 完成；Inkling 約 20:00；結果放 Research 推論能力",
+     "note_en": "From 16:59: Gemma 4 26B done 17:35; Inkling other six sets about 19:00, TMMLU+ late tonight (estimate)",
+     "note_zh": "16:59 起：Gemma 4 26B 17:35 完成；Inkling 其餘六套約 19:00，繁中知識到深夜（推估）",
      "blk_en": "Capability",
      "blk_zh": "能力測試",
      "start": "16:59",
      "plan": [
       "16:59",
-      "20:00"
+      "23:59"
      ],
      "result": "research.html#cat-models"
     },
