@@ -7,6 +7,15 @@
    "zh": "完成",
    "rows": [
     {
+     "en": "Qwen3.8 single card (GPU 2)",
+     "zh": "Qwen3.8 單卡（GPU 2）",
+     "what_en": "llama.cpp, 1/5/10/20 users × 4K/8K/16K; results to be graded",
+     "what_zh": "llama.cpp，1／5／10／20 人 × 4K／8K／16K；結果待評",
+     "time_en": "12/16 16:12 – 16:45",
+     "time_zh": "12/16 16:12～16:45",
+     "href": ""
+    },
+    {
      "en": "Inkling 2 Mini vLLM (single card)",
      "zh": "Inkling 2 Mini vLLM（單卡）",
      "what_en": "vs llama.cpp: first word 84–90% sooner, output +73% to +311%; still behind Basalt",
@@ -210,13 +219,22 @@
    "zh": "進行中",
    "rows": [
     {
-     "en": "Qwen3.8 single card (GPU 2)",
-     "zh": "Qwen3.8 單卡（GPU 2）",
-     "what_en": "llama.cpp, 1/5/10/20 users × 4K/8K/16K; sets the Qwen3.8 baseline",
-     "what_zh": "llama.cpp，1／5／10／20 人 × 4K／8K／16K；建立 Qwen3.8 基準",
-     "time_en": "Running since 16:12",
-     "time_zh": "16:12 起執行中",
-     "href": ""
+     "what_en": "llama.cpp b12887, output cap 4,096; TMMLU+, IFEval, BFCL, HumanEval+, RULER, coding 100 and tier B",
+     "what_zh": "llama.cpp b12887、輸出上限 4,096；TMMLU+、IFEval、BFCL、HumanEval+、RULER、程式 100 題與 B 層",
+     "href": "research.html#cat-models",
+     "en": "Capability test: Gemma 4 26B (GPU 3)",
+     "zh": "能力測試：Gemma 4 26B（GPU 3）",
+     "time_en": "16:59 – about 17:30 (estimate)",
+     "time_zh": "16:59～約 17:30（推估）"
+    },
+    {
+     "what_en": "llama.cpp b12887, output cap 4,096; TMMLU+, IFEval, BFCL, HumanEval+, RULER, coding 100 and tier B",
+     "what_zh": "llama.cpp b12887、輸出上限 4,096；TMMLU+、IFEval、BFCL、HumanEval+、RULER、程式 100 題與 B 層",
+     "href": "research.html#cat-models",
+     "en": "Capability test: Inkling 2 Mini (GPU 2)",
+     "zh": "能力測試：Inkling 2 Mini（GPU 2）",
+     "time_en": "From 16:59, about 3–4 hours (estimate)",
+     "time_zh": "16:59 起，約 3～4 小時（推估）"
     },
     {
      "en": "Colibri",
@@ -261,15 +279,6 @@
    "en": "Next steps (plan)",
    "zh": "下一步（規劃）",
    "rows": [
-    {
-     "en": "Capability test: Inkling 2 Mini / Gemma 4 26B (first priority)",
-     "zh": "能力測試：Inkling 2 Mini／Gemma 4 26B（第一優先）",
-     "what_en": "llama.cpp b12887; TMMLU+, IFEval, BFCL, HumanEval 164, RULER, coding 100",
-     "what_zh": "llama.cpp b12887；TMMLU+、IFEval、BFCL、HumanEval 164、RULER、程式 100 題",
-     "time_en": "Next, waiting for the download",
-     "time_zh": "下一項，等下載完成",
-     "href": "research.html#cat-models"
-    },
     {
      "en": "Q3: Qwen3.8 on two cards, SGLang",
      "zh": "Q3：Qwen3.8 兩卡 SGLang",

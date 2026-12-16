@@ -593,16 +593,17 @@
      "key": "q38_single",
      "name_en": "Qwen3.8 27B on one card, llama.cpp, 12 cells (1/5/10/20 users × 4K/8K/16K)",
      "name_zh": "Qwen3.8 27B 單卡 llama.cpp 12 格（1／5／10／20 人 × 4K／8K／16K）",
-     "status": "run",
+     "status": "done",
      "plan": [
       "16:12",
-      "17:05"
+      "16:45"
      ],
-     "note_en": "Running since 16:12",
-     "note_zh": "16:12 起執行中",
+     "note_en": "Done 16:12–16:45",
+     "note_zh": "16:12～16:45 完成",
      "blk_en": "Qwen3.8 single",
      "blk_zh": "Qwen3.8 單卡",
-     "start": "16:12"
+     "start": "16:12",
+     "end": "16:45"
     },
     {
      "key": "tc_q3",
@@ -619,11 +620,17 @@
      "key": "cap_ink_gemma",
      "name_en": "Capability test: Inkling 2 Mini / Gemma 4 26B (llama.cpp b12887)",
      "name_zh": "能力測試：Inkling 2 Mini／Gemma 4 26B（llama.cpp b12887）",
-     "status": "wait",
-     "note_en": "Next, first priority; waiting for the download",
-     "note_zh": "下一項（第一優先），等下載完成",
+     "status": "run",
+     "note_en": "From 16:59: GPU 3 Gemma 4 26B (to about 17:30), GPU 2 Inkling (about 3–4 hours); results on Research → Inference capability",
+     "note_zh": "16:59 起：GPU 3 Gemma 4 26B（約 17:30 完）、GPU 2 Inkling（約 3～4 小時）；結果放 Research 推論能力",
      "blk_en": "Capability",
-     "blk_zh": "能力測試"
+     "blk_zh": "能力測試",
+     "start": "16:59",
+     "plan": [
+      "16:59",
+      "20:30"
+     ],
+     "result": "research.html#cat-models"
     },
     {
      "key": "tc_q2",
@@ -1284,11 +1291,17 @@
      "key": "cap_ink_gemma",
      "name_en": "Capability test: Inkling 2 Mini / Gemma 4 26B (llama.cpp b12887)",
      "name_zh": "能力測試：Inkling 2 Mini／Gemma 4 26B（llama.cpp b12887）",
-     "status": "wait",
-     "note_en": "Next, first priority; waiting for the download",
-     "note_zh": "下一項（第一優先），等下載完成",
+     "status": "run",
+     "note_en": "From 16:59: GPU 3 Gemma 4 26B (to about 17:30), GPU 2 Inkling (about 3–4 hours); results on Research → Inference capability",
+     "note_zh": "16:59 起：GPU 3 Gemma 4 26B（約 17:30 完）、GPU 2 Inkling（約 3～4 小時）；結果放 Research 推論能力",
      "blk_en": "Capability",
-     "blk_zh": "能力測試"
+     "blk_zh": "能力測試",
+     "start": "16:59",
+     "plan": [
+      "16:59",
+      "20:30"
+     ],
+     "result": "research.html#cat-models"
     },
     {
      "key": "tc_q2",

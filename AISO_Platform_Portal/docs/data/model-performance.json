@@ -4,12 +4,12 @@
   "同一張 RTX PRO 6000、同一引擎（llama.cpp Q4_K_M），比較各模型答題能力。"
  ],
  "first": [
-  "First pair: Inkling 2 Mini vs Gemma 4 26B — benchmarks downloaded, test being prepared",
-  "第一組比較：Inkling 2 Mini 對 Gemma 4 26B，題庫已下載，測試準備中"
+  "First pair: Inkling 2 Mini vs Gemma 4 26B — running since 16:59",
+  "第一組比較：Inkling 2 Mini 對 Gemma 4 26B，16:59 起測試中"
  ],
  "foot": [
-  "Coding 100 figures are older runs (different builds; Inkling had 17 answers cut off) and will be replaced. Inkling 2 Mini and Gemma 4 26B are rerun first on the same build (llama.cpp b12887), output cap 4,096, with every benchmark (downloaded; test being prepared). Tier A runs every time (about 1 hour per model); tier B when choosing a model.",
-  "程式 100 題為舊數據（版本不同，Inkling 17 題被截斷），將由重跑結果取代。先以同版本（llama.cpp b12887）、輸出上限 4,096 重跑 Inkling 2 Mini 與 Gemma 4 26B，全部題庫一起測（題庫已下載，測試準備中）。A 層每次都跑（每模型約 1 小時），B 層於選模型時跑。"
+  "Coding 100 figures are older runs (different builds; Inkling had 17 answers cut off) and will be replaced. Inkling 2 Mini and Gemma 4 26B are rerun first on the same build (llama.cpp b12887), output cap 4,096, with every benchmark (running since 16:59). Tier A runs every time (about 1 hour per model); tier B when choosing a model.",
+  "程式 100 題為舊數據（版本不同，Inkling 17 題被截斷），將由重跑結果取代。先以同版本（llama.cpp b12887）、輸出上限 4,096 重跑 Inkling 2 Mini 與 Gemma 4 26B，全部題庫一起測（16:59 起測試中）。A 層每次都跑（每模型約 1 小時），B 層於選模型時跑。"
  ],
  "cmp": [
   "for comparison",
