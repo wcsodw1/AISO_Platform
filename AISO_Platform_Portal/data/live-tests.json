@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "09:58",
+ "updated": "10:02",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -432,8 +432,8 @@
       "09:51",
       "10:50"
      ],
-     "note_en": "Started 09:51:38 · card-stop check running, result about 10:10 · if it passes, done about 10:50",
-     "note_zh": "09:51:38 起跑・停卡驗證中，約 10:10 知道結果・通過則約 10:50 完成",
+     "note_en": "Card-stop check passed 09:58 (158 of 160 succeeded; Basalt outputs Inkling correctly) · day script from 09:59, to about 10:50",
+     "note_zh": "09:58 停卡驗證通過（160 筆成功 158；Basalt 輸出 Inkling 正常）・09:59 起日測，約到 10:50",
      "blk_en": "T3bi",
      "blk_zh": "T3bi"
     },
@@ -444,11 +444,11 @@
      "name_zh": "兩卡一起跑一天劇本・T3・Gemma vLLM 第 1 輪（重跑）",
      "status": "wait",
      "plan": [
-      "11:00",
-      "11:55"
+      "10:50",
+      "11:45"
      ],
-     "note_en": "About 11:00–11:55",
-     "note_zh": "約 11:00～11:55",
+     "note_en": "About 10:50–11:45",
+     "note_zh": "約 10:50～11:45",
      "blk_en": "T3",
      "blk_zh": "T3"
     },
@@ -459,11 +459,11 @@
      "name_zh": "兩卡一起跑一天劇本・T3c・SGLang 第 1 輪",
      "status": "wait",
      "plan": [
-      "11:55",
-      "12:50"
+      "11:45",
+      "12:40"
      ],
-     "note_en": "To about 12:50",
-     "note_zh": "約到 12:50",
+     "note_en": "About 11:45–12:40",
+     "note_zh": "約 11:45～12:40",
      "blk_en": "T3c",
      "blk_zh": "T3c"
     },
@@ -474,11 +474,11 @@
      "name_zh": "兩卡一起跑一天劇本・T3di・Inkling llama.cpp 第 1 輪",
      "status": "wait",
      "plan": [
-      "12:50",
-      "13:45"
+      "12:40",
+      "13:35"
      ],
-     "note_en": "To about 13:45",
-     "note_zh": "約到 13:45",
+     "note_en": "About 12:40–13:35",
+     "note_zh": "約 12:40～13:35",
      "blk_en": "T3di",
      "blk_zh": "T3di"
     },
@@ -489,11 +489,11 @@
      "name_zh": "兩卡一起跑一天劇本・T8・Qwen3.6 第 1 輪",
      "status": "wait",
      "plan": [
-      "13:45",
-      "14:40"
+      "13:35",
+      "14:30"
      ],
-     "note_en": "To about 14:40",
-     "note_zh": "約到 14:40",
+     "note_en": "About 13:35–14:30",
+     "note_zh": "約 13:35～14:30",
      "blk_en": "T8",
      "blk_zh": "T8"
     },
@@ -504,11 +504,11 @@
      "name_zh": "兩卡一起跑一天劇本・T7／T7i 最佳引擎",
      "status": "wait",
      "plan": [
-      "14:40",
-      "16:30"
+      "14:30",
+      "16:20"
      ],
-     "note_en": "To about 16:30 · needs the engine choice from R&D (best_engine.txt)",
-     "note_zh": "約到 16:30・需研發部給引擎（best_engine.txt）",
+     "note_en": "About 14:30–16:20 · on the best engine chosen by R&D",
+     "note_zh": "約 14:30～16:20・用研發部選的最佳引擎",
      "blk_en": "T7 / T7i",
      "blk_zh": "T7／T7i"
     },
@@ -518,11 +518,11 @@
      "name_zh": "三卡・V6b（V6 改送條件修正後重跑）",
      "status": "wait",
      "plan": [
-      "16:30",
-      "17:15"
+      "16:20",
+      "17:05"
      ],
-     "note_en": "About 16:30–17:15, last in the queue",
-     "note_zh": "約 16:30～17:15，排在最後",
+     "note_en": "About 16:20–17:05, last in the queue",
+     "note_zh": "約 16:20～17:05，排在最後",
      "blk_en": "V6b",
      "blk_zh": "V6b"
     }
@@ -942,8 +942,8 @@
       "09:51",
       "10:50"
      ],
-     "note_en": "Started 09:51:38 · card-stop check running, result about 10:10 · if it passes, done about 10:50",
-     "note_zh": "09:51:38 起跑・停卡驗證中，約 10:10 知道結果・通過則約 10:50 完成",
+     "note_en": "Card-stop check passed 09:58 (158 of 160 succeeded; Basalt outputs Inkling correctly) · day script from 09:59, to about 10:50",
+     "note_zh": "09:58 停卡驗證通過（160 筆成功 158；Basalt 輸出 Inkling 正常）・09:59 起日測，約到 10:50",
      "blk_en": "T3bi",
      "blk_zh": "T3bi"
     },
@@ -954,11 +954,11 @@
      "name_zh": "兩卡一起跑一天劇本・T3・Gemma vLLM 第 1 輪（重跑）",
      "status": "wait",
      "plan": [
-      "11:00",
-      "11:55"
+      "10:50",
+      "11:45"
      ],
-     "note_en": "About 11:00–11:55",
-     "note_zh": "約 11:00～11:55",
+     "note_en": "About 10:50–11:45",
+     "note_zh": "約 10:50～11:45",
      "blk_en": "T3",
      "blk_zh": "T3"
     },
@@ -969,11 +969,11 @@
      "name_zh": "兩卡一起跑一天劇本・T3c・SGLang 第 1 輪",
      "status": "wait",
      "plan": [
-      "11:55",
-      "12:50"
+      "11:45",
+      "12:40"
      ],
-     "note_en": "To about 12:50",
-     "note_zh": "約到 12:50",
+     "note_en": "About 11:45–12:40",
+     "note_zh": "約 11:45～12:40",
      "blk_en": "T3c",
      "blk_zh": "T3c"
     },
@@ -984,11 +984,11 @@
      "name_zh": "兩卡一起跑一天劇本・T3di・Inkling llama.cpp 第 1 輪",
      "status": "wait",
      "plan": [
-      "12:50",
-      "13:45"
+      "12:40",
+      "13:35"
      ],
-     "note_en": "To about 13:45",
-     "note_zh": "約到 13:45",
+     "note_en": "About 12:40–13:35",
+     "note_zh": "約 12:40～13:35",
      "blk_en": "T3di",
      "blk_zh": "T3di"
     },
@@ -999,11 +999,11 @@
      "name_zh": "兩卡一起跑一天劇本・T8・Qwen3.6 第 1 輪",
      "status": "wait",
      "plan": [
-      "13:45",
-      "14:40"
+      "13:35",
+      "14:30"
      ],
-     "note_en": "To about 14:40",
-     "note_zh": "約到 14:40",
+     "note_en": "About 13:35–14:30",
+     "note_zh": "約 13:35～14:30",
      "blk_en": "T8",
      "blk_zh": "T8"
     },
@@ -1014,11 +1014,11 @@
      "name_zh": "兩卡一起跑一天劇本・T7／T7i 最佳引擎",
      "status": "wait",
      "plan": [
-      "14:40",
-      "16:30"
+      "14:30",
+      "16:20"
      ],
-     "note_en": "To about 16:30 · needs the engine choice from R&D (best_engine.txt)",
-     "note_zh": "約到 16:30・需研發部給引擎（best_engine.txt）",
+     "note_en": "About 14:30–16:20 · on the best engine chosen by R&D",
+     "note_zh": "約 14:30～16:20・用研發部選的最佳引擎",
      "blk_en": "T7 / T7i",
      "blk_zh": "T7／T7i"
     },
@@ -1028,11 +1028,11 @@
      "name_zh": "三卡・V6b（V6 改送條件修正後重跑）",
      "status": "wait",
      "plan": [
-      "16:30",
-      "17:15"
+      "16:20",
+      "17:05"
      ],
-     "note_en": "About 16:30–17:15, last in the queue",
-     "note_zh": "約 16:30～17:15，排在最後",
+     "note_en": "About 16:20–17:05, last in the queue",
+     "note_zh": "約 16:20～17:05，排在最後",
      "blk_en": "V6b",
      "blk_zh": "V6b"
     }
@@ -1173,11 +1173,11 @@
      "name_zh": "三卡・V6b（V6 改送條件修正後重跑）",
      "status": "wait",
      "plan": [
-      "16:30",
-      "17:15"
+      "16:20",
+      "17:05"
      ],
-     "note_en": "About 16:30–17:15, last in the queue",
-     "note_zh": "約 16:30～17:15，排在最後",
+     "note_en": "About 16:20–17:05, last in the queue",
+     "note_zh": "約 16:20～17:05，排在最後",
      "blk_en": "V6b",
      "blk_zh": "V6b"
     }
@@ -1185,6 +1185,16 @@
   }
  ],
  "later": [
+  {
+   "name_en": "V7 and V8: waiting for David to confirm in the Test team's session",
+   "name_zh": "V7、V8：等 David 在測試部確認",
+   "note_en": "V7 (Gemma batch 4096 + QAT + MTP on b12887, about 45 min) would go after T3bi; V8 (three cards, each on its best engine, about 45 min) after T3c. Each moves later items back 45 min",
+   "note_zh": "V7（Gemma 在 b12887 上同時加大 batch＋QAT＋MTP，約 45 分）同意後排在 T3bi 之後；V8（三卡各用最佳引擎，約 45 分）同意後排在 T3c 之後。各讓後面順延 45 分鐘",
+   "tag": [
+    "Waiting",
+    "待確認"
+   ]
+  },
   {
    "name_en": "Cancelled: run 2 (switching) of T3b, T3, T3c, T3di and T8",
    "name_zh": "取消：T3b、T3、T3c、T3di、T8 的第 2 輪（轉卡）",
@@ -1203,16 +1213,6 @@
    "tag": [
     "Not scheduled",
     "未排"
-   ]
-  },
-  {
-   "name_en": "V7 (extra test): waiting for David to confirm in the Test team's session",
-   "name_zh": "V7（補測）：等 David 在測試部確認",
-   "note_en": "Once confirmed: about 11:00–11:45, between T3bi and T3; later items move back 45 min (V6b about 18:00)",
-   "note_zh": "確認後約 11:00～11:45，排在 T3bi 與 T3 之間；後面各順延 45 分鐘（V6b 約 18:00）",
-   "tag": [
-    "Waiting",
-    "待確認"
    ]
   }
  ],
