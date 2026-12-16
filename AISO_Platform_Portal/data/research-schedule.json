@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-17 07:38",
+ "as_of": "2026-12-17 07:43",
  "sections": [
   {
    "key": "done",
@@ -9,8 +9,8 @@
     {
      "en": "Capability test: Inkling 2 Mini vs Gemma 4 26B (tiers A and B)",
      "zh": "能力測試：Inkling 2 Mini 對 Gemma 4 26B（A、B 層）",
-     "what_en": "Tool calling, coding and instructions on par; knowledge better (TMMLU+ +4.9, MMLU-Pro +8.5); long documents weaker (RULER 8K −15.4, 64K −7.3, LongBench v2 −12); MBPP+ preparing",
-     "what_zh": "呼叫工具、寫程式、照指示回答相當；知識較好（TMMLU+ +4.9、MMLU-Pro +8.5）；長文件較弱（RULER 8K −15.4、64K −7.3、LongBench v2 −12）；MBPP+ 準備中",
+     "what_en": "Tool calling, coding and instructions on par; knowledge better (TMMLU+ +4.9, MMLU-Pro +8.5); long documents weaker (RULER 8K −15.4, 64K −7.3, LongBench v2 −12); MBPP+ testing (from 07:43)",
+     "what_zh": "呼叫工具、寫程式、照指示回答相當；知識較好（TMMLU+ +4.9、MMLU-Pro +8.5）；長文件較弱（RULER 8K −15.4、64K −7.3、LongBench v2 −12）；MBPP+ 測試中（07:43 起）",
      "time_en": "12/16 16:59 – 12/17 01:09",
      "time_zh": "12/16 16:59～12/17 01:09",
      "href": "research.html#cat-models",
@@ -246,6 +246,16 @@
    "zh": "進行中",
    "rows": [
     {
+     "en": "MBPP+ capability test: Inkling 2 Mini (GPU 2), Gemma 4 26B (GPU 3)",
+     "zh": "MBPP+ 能力測試：Inkling 2 Mini（GPU 2）、Gemma 4 26B（GPU 3）",
+     "what_en": "Full 378 questions (official v0.2.0), output cap 4,096",
+     "what_zh": "完整 378 題（官方 v0.2.0），輸出上限 4,096",
+     "time_en": "From 12/17 07:43 · about 30–60 min",
+     "time_zh": "12/17 07:43 起・約 30～60 分",
+     "href": "research.html#cat-models",
+     "cat": "models"
+    },
+    {
      "en": "Colibri",
      "zh": "Colibri",
      "what_en": "Qwen3.6, real prompts + IFEval; only what fits",
@@ -326,7 +336,7 @@
    "Full capability test: Gemma 4 26B vs Inkling 2 Mini (6 core + 4 extended)",
    "完整能力測試：Gemma 4 26B 對 Inkling 2 Mini（A 層 6 項＋B 層 4 項）"
   ],
-  "as_of": "2026-12-17 07:38",
+  "as_of": "2026-12-17 07:43",
   "models": [
    "Gemma 4 26B",
    "Inkling 2 Mini"
@@ -409,18 +419,18 @@
     ]
    },
    {
-    "en": "Tier B (extended) · MBPP+ preparing, rest complete",
-    "zh": "B 層・MBPP+ 準備中，其餘完成",
+    "en": "Tier B (extended) · MBPP+ testing, rest complete",
+    "zh": "B 層・MBPP+ 測試中，其餘完成",
     "rows": [
      [
       "MBPP+",
       [
-       "queue",
-       "1 MB"
+       "run",
+       "07:43"
       ],
       [
-       "queue",
-       "1 MB"
+       "run",
+       "07:43"
       ]
      ],
      [
@@ -468,8 +478,8 @@
    }
   ],
   "note": [
-   "Tier A and tier B complete; MBPP+ approved; waiting for the test team to start. GPU 2 and 3 are idle; the up-next items await approval.",
-   "A 層、B 層完成；MBPP+ 已同意，待測試部開始。GPU 2、3 目前空著；「接著跑」各項待決策者同意。"
+   "Tier A and tier B complete; MBPP+ testing since 07:43 (378 questions, GPU 2 and 3). Otherwise idle; the up-next items await approval.",
+   "A 層、B 層完成；MBPP+ 07:43 起測試中（378 題，GPU 2、3）。「接著跑」各項待決策者同意。"
   ]
  }
 }
