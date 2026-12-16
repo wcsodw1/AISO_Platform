@@ -166,12 +166,14 @@
   else{
    /* Slot belongs to Customize, so it is in neither table */
    var inf=goal.filter(function(x){return x.task!=="Slot Benchmark"}),dep=mine.filter(function(x){return x.cat==="部署與服務管理"&&x.stages});
-   document.head.insertAdjacentHTML("beforeend","<style>.rd-sw{display:flex;gap:8px;margin:0 0 22px}.rd-sw a{padding:8px 18px;border:1px solid rgba(243,239,229,.25);border-radius:8px!important;color:#f3efe5;text-decoration:none;font-weight:700}.rd-sw a[aria-current]{background:#f3efe5;color:#14171c}.rd-more a{margin-left:12px;color:var(--gold,#c8b875)}</style>");
+   /* David 2026-12-16 「改成選項類 推論引擎 加速技術」: one option per category instead of By category / By status */
+   var TABS=[["problems","Problems","遇到的問題","ps"],["cat-inference","Inference engines","推論引擎","al-0"],["cat-speedup","Speed-up techniques","加速技術","al-1"],["cat-deploy","Deployment","部署","al-2"],["cat-memory","Memory & MoE","記憶體與 MoE","al-3"],["cat-quality","Inference quality","推論能力","al-4"],["status","By status","依狀態",""]];
+   document.head.insertAdjacentHTML("beforeend","<style>.rd-sw{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;grid-column:1/-1}.rd-sw a{padding:8px 18px;border:1px solid rgba(243,239,229,.25);border-radius:0!important;color:#f3efe5;text-decoration:none;font-weight:700}.rd-sw a[aria-current]{background:#f3efe5;color:#14171c}.rd-sw a[aria-current] small{color:#14171c!important}.rd-more a{margin-left:12px;color:var(--gold,#c8b875)}#rdCat[data-view] .al{margin-top:0}#rdCat[data-view] .al>section{display:none}#rdCat[data-view] .al-cat{margin-top:0}"+TABS.filter(function(t){return t[3]}).map(function(t){return '#rdCat[data-view="'+t[3]+'"] .al>'+(t[3]==="ps"?".al-ps":"#"+t[3])+"{display:block}"}).join("")+"</style>");
    var show=function(){
-    var st=/^#(status|zone-)/.test(location.hash),on=' aria-current="page"';
-    box.innerHTML='<nav class="rd-sw"><a href="#cat-inference"'+(st?"":on)+'><span>By category</span><small class="zhs">依類別</small></a><a href="#status"'+(st?on:"")+'><span>By status</span><small class="zhs">依狀態</small></a></nav>'+
-     (st?zones(mine):'<div id="cat-inference"></div>')+asof;
-    if(!st&&window.aisoList)aisoList(document.getElementById("cat-inference"));
+    var h=location.hash.slice(1),st=/^(status|zone-)/.test(h),cur=st?"status":(TABS.filter(function(t){return t[0]===h})[0]||TABS[0])[0];
+    box.innerHTML='<nav class="rd-sw" aria-label="Research categories">'+TABS.map(function(t){return '<a href="#'+t[0]+'"'+(t[0]===cur?' aria-current="page"':"")+'><span>'+t[1]+'</span><small class="zhs">'+t[2]+'</small></a>'}).join("")+'</nav>'+
+     (st?zones(mine):'<div id="rdCat" data-view="'+TABS.filter(function(t){return t[0]===cur})[0][3]+'"></div>')+asof;
+    if(!st&&window.aisoList)aisoList(document.getElementById("rdCat"));
     fetch("data/install/index.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():[]}).then(function(keys){box.querySelectorAll("[data-inst]").forEach(function(e){if(keys.indexOf(e.dataset.inst)<0)return;var a=document.createElement("a");a.className="gl-b";a.href="install.html?k="+e.dataset.inst;a.innerHTML='Install doc →<small class="zhs">安裝文件 →</small>';e.replaceWith(a)})}).catch(function(){});
    };
    document.head.insertAdjacentHTML("beforeend",'<style>.gl-b.gl-off{opacity:.45;border-style:dashed}.gl-b.gl-off:hover{background:none}</style>');
@@ -181,7 +183,7 @@
  }).catch(function(){document.getElementById("rdAll").innerHTML='<div class="sp-model soon"><span class="sp-name">Could not load the list</span></div>'});
 })();
 </script>
-<script src="shared-list.js?v=18"></script>
+<script src="shared-list.js?v=19"></script>
 <script src="debug-notes.js?v=3"></script>
 <script src="lang-switch.js?v=12" defer></script>
 <script src="research-menu.js?v=34" defer></script>
