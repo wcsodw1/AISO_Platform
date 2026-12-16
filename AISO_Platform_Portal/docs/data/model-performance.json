@@ -4,8 +4,8 @@
   "同一張 RTX PRO 6000、同一引擎（llama.cpp Q4_K_M），比較各模型答題能力。"
  ],
  "first": [
-  "First pair: Inkling 2 Mini vs Gemma 4 26B — Gemma done; Inkling tier A about 21:00–22:30, depending on the RULER 64K trial",
-  "第一組比較：Inkling 2 Mini 對 Gemma 4 26B，Gemma 完成；Inkling A 層約 21:00～22:30（看 RULER 64K 試跑結果）"
+  "First pair: Inkling 2 Mini vs Gemma 4 26B — Gemma done; Inkling has only TMMLU+ left, about 20:30 (estimate)",
+  "第一組比較：Inkling 2 Mini 對 Gemma 4 26B，Gemma 完成；Inkling 只剩 TMMLU+，約 20:30 完成（推估）"
  ],
  "foot": [
   "Retested from 12/16 on llama.cpp b12887 with standard test sets only. Gemma without thinking, cap 4,096. Inkling cannot turn thinking off, so minimum thinking; BFCL and HumanEval+ capped at 16,384, the rest at 4,096 (same as Gemma); hitting the cap counts as wrong, with the cut count listed.",
@@ -37,10 +37,18 @@
    "stars_zh": "★3.4K"
   },
   {
-   "en": "RULER 8K/64K",
-   "zh": "RULER 8K／64K",
+   "en": "RULER 8K",
+   "zh": "RULER 8K",
    "tip_en": "Long documents: 13 task types × 10 at 8K and 64K; tier A",
    "tip_zh": "長文件：8K 與 64K 各 13 類 × 10 題；A 層",
+   "stars_en": "★1.7K",
+   "stars_zh": "★1.7K"
+  },
+  {
+   "en": "RULER 64K",
+   "zh": "RULER 64K",
+   "tip_en": "Long documents: 13 task types × 10 at 8K and 64K; tier A 64K: 13 categories × 5 questions (Inkling takes about 4 min per 64K question on llama.cpp).",
+   "tip_zh": "長文件：8K 與 64K 各 13 類 × 10 題；A 層 64K 取 13 類 × 5 題（Inkling 在 llama.cpp 上 64K 一題約 4 分鐘）。",
    "stars_en": "★1.7K",
    "stars_zh": "★1.7K"
   },
@@ -110,10 +118,16 @@
      "EvalPlus 官方評分，12/16"
     ],
     [
-     "8K 97.7%; 64K 93.5%",
-     "8K 97.7%；64K 93.5%",
-     "130 questions each. 64K: needle-in-haystack tasks 95–100%, the two document-QA tasks 60% each",
-     "各 130 題。64K：大海撈針類 95～100%，文件問答 2 類各 60%"
+     "97.7%",
+     "97.7%",
+     "Out of 130; needle-in-haystack 95–100%, two document-QA types 60% each",
+     "各 130 題，大海撈針 95～100%，文件問答 2 類各 60%"
+    ],
+    [
+     "95.0% (same 65)",
+     "95.0%（同 65 題）",
+     "Same 65 questions as Inkling (13 categories × 5); all 130: 93.5%",
+     "與 Inkling 同一批 65 題（13 類 × 5）；全 130 題為 93.5%"
     ],
     [
      "88.9% (481/541)",
@@ -159,10 +173,16 @@
      "EvalPlus 官方評分；base 159／164；3 題撞 16,384 上限"
     ],
     [
-     "8K 82.3%; 64K testing",
-     "8K 82.3%；64K 測試中",
-     "Of 130 questions, 18 gave no answer within the 4,096 cap (10 loops, 8 too long), about 13.8 points on their own; weakest: cwe and fwe at 10% each. 64K: 13 questions first (one per category)",
-     "130 題中 18 題在上限 4,096 內沒寫出答案（迴圈 10、太長 8），單這 18 題就佔約 13.8 分；弱項 cwe、fwe 各 10%。64K 先跑每類 1 題（13 題）"
+     "82.3%",
+     "82.3%",
+     "Of 130 questions, 18 gave no answer within the 4,096 cap (10 loops, 8 too long), about 13.8 points on their own; weakest: cwe and fwe at 10% each",
+     "130 題中 18 題在上限 4,096 內沒寫出答案（迴圈 10、太長 8），單這 18 題就佔約 13.8 分；弱項 cwe、fwe 各 10%"
+    ],
+    [
+     "87.7% (65)",
+     "87.7%（65 題）",
+     "13 categories × 5; 7 hit the 4,096 cap; cwe 0%, fwe 60%",
+     "13 類 × 5 題；7 題撞 4,096 上限；cwe 0%、fwe 60%"
     ],
     [
      "87.6% (474/541)",
@@ -199,6 +219,10 @@
    "zh": "Qwen3.6 35B",
    "cmp": false,
    "cells": [
+    [
+     "After the first pair",
+     "排在第一組之後"
+    ],
     [
      "After the first pair",
      "排在第一組之後"
@@ -277,6 +301,10 @@
     [
      "After the first pair",
      "排在第一組之後"
+    ],
+    [
+     "After the first pair",
+     "排在第一組之後"
     ]
    ]
   },
@@ -285,6 +313,10 @@
    "zh": "Gemma 4 31B",
    "cmp": true,
    "cells": [
+    [
+     "After the first pair",
+     "排在第一組之後"
+    ],
     [
      "After the first pair",
      "排在第一組之後"
@@ -364,11 +396,15 @@
     [
      "After the first pair",
      "排在第一組之後"
+    ],
+    [
+     "After the first pair",
+     "排在第一組之後"
     ]
    ]
   }
  ],
- "main_n": 5,
+ "main_n": 6,
  "speed_note": [
   "Speed is on the engine-speed page: the same model runs 2–4× faster on a better engine, so pick the model by capability and get speed from the engine.",
   "速度另見引擎速度頁：同一模型換引擎可快 2～4 倍，所以選模型看能力，速度靠引擎解決。"
@@ -391,6 +427,11 @@
   },
   {
    "col": 3,
+   "en": "Long documents 64K: weaker (−7.3)",
+   "zh": "長文件 64K：較弱（−7.3）"
+  },
+  {
+   "col": 4,
    "en": "Following instructions: on par (−1.3)",
    "zh": "照指示回答：相當（−1.3）"
   }
@@ -412,7 +453,7 @@
    "zh": "寫程式",
    "cols": [
     1,
-    5
+    6
    ]
   },
   {
@@ -420,29 +461,30 @@
    "zh": "長文件",
    "cols": [
     2,
-    6
+    3,
+    7
    ]
   },
   {
    "en": "Following instructions",
    "zh": "照指示回答",
    "cols": [
-    3
+    4
    ]
   },
   {
    "en": "Knowledge",
    "zh": "知識",
    "cols": [
-    4,
-    7
+    5,
+    8
    ]
   },
   {
    "en": "Quantization quality",
    "zh": "量化品質",
    "cols": [
-    8
+    9
    ]
   }
  ],

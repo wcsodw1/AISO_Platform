@@ -238,8 +238,8 @@
     {
      "en": "Capability test: Inkling 2 Mini (GPU 2)",
      "zh": "能力測試：Inkling 2 Mini（GPU 2）",
-     "what_en": "IFEval → RULER 64K → half of TMMLU+. From From 16:59; Gemma done 17:35; tier A about 21:00–22:30 (depends on the 64K trial)",
-     "what_zh": "IFEval → RULER 64K → TMMLU+ 一半。16:59 起；Gemma 17:35 完成；A 層約 21:00～22:30（看 64K 試跑結果）",
+     "what_en": "IFEval → RULER 64K → half of TMMLU+. From From 16:59; Gemma done 17:35; Inkling has only TMMLU+ left, about 20:30 (estimate)",
+     "what_zh": "IFEval → RULER 64K → TMMLU+ 一半。16:59 起；Gemma 17:35 完成；Inkling 只剩 TMMLU+，約 20:30（推估）",
      "time_en": "From 16:59",
      "time_zh": "16:59 起",
      "href": "research.html#cat-models",
@@ -248,8 +248,8 @@
     {
      "en": "Capability test: Inkling 2 Mini (GPU 3)",
      "zh": "能力測試：Inkling 2 Mini（GPU 3）",
-     "what_en": "RULER 8K → other half of TMMLU+. From From 16:59; Gemma done 17:35; tier A about 21:00–22:30 (depends on the 64K trial)",
-     "what_zh": "RULER 8K → TMMLU+ 另一半。16:59 起；Gemma 17:35 完成；A 層約 21:00～22:30（看 64K 試跑結果）",
+     "what_en": "RULER 8K → other half of TMMLU+. From From 16:59; Gemma done 17:35; Inkling has only TMMLU+ left, about 20:30 (estimate)",
+     "what_zh": "RULER 8K → TMMLU+ 另一半。16:59 起；Gemma 17:35 完成；Inkling 只剩 TMMLU+，約 20:30（推估）",
      "time_en": "From 16:59",
      "time_zh": "16:59 起",
      "href": "research.html#cat-models",
@@ -336,15 +336,15 @@
    "Full capability test: Gemma 4 26B vs Inkling 2 Mini (6 core + 4 extended)",
    "完整能力測試：Gemma 4 26B 對 Inkling 2 Mini（A 層 6 項＋B 層 4 項）"
   ],
-  "as_of": "18:50",
+  "as_of": "19:17",
   "models": [
    "Gemma 4 26B",
    "Inkling 2 Mini"
   ],
   "tiers": [
    {
-    "en": "Tier A (core) · about 21:00–22:30, depending on the 64K trial",
-    "zh": "A 層・約 21:00～22:30（看 64K 試跑結果）",
+    "en": "Tier A (core) · Inkling has only TMMLU+ left, about 20:30 (estimate)",
+    "zh": "A 層・Inkling 只剩 TMMLU+，約 20:30 完成（推估）",
     "rows": [
      [
       "BFCL",
@@ -383,15 +383,15 @@
       "RULER 64K",
       [
        "done",
-       "93.5%"
+       "95.0%"
       ],
       [
-       "run",
-       "GPU 3 · 13-question trial from 18:23"
+       "done",
+       "87.7%"
       ],
       [
-       "One question per category first (13); if most stop thinking before writing an answer, switch to TMMLU+",
-       "先每類 1 題（13 題）；若多數思考未寫完答案就停，改接 TMMLU+"
+       "13 categories × 5, same 65 for both (about 4 min per question for Inkling on llama.cpp); Gemma on all 130: 93.5%",
+       "13 類 × 5 題，兩模型同一批 65 題（Inkling 在 llama.cpp 上一題約 4 分鐘）；Gemma 全 130 題為 93.5%"
       ]
      ],
      [
@@ -412,8 +412,8 @@
        "71.5%"
       ],
       [
-       "queue",
-       "GPU 2, 3 half each"
+       "run",
+       "GPU 2, 3 half each · about 20:30"
       ]
      ]
     ]
@@ -466,16 +466,16 @@
        ""
       ],
       [
-       "dling",
-       "done about 18:55"
+       "dlq",
+       ""
       ]
      ]
     ]
    }
   ],
   "note": [
-   "Tier A about 21:00–22:30 (depends on the RULER 64K trial); tier B after it, about 3.5 h (downloads approved 18:30). Exact times follow once the trial result is in.",
-   "A 層約 21:00～22:30（看 64K 試跑結果）；B 層在 A 層之後，約 3.5 小時（18:30 已同意下載）。試跑結果出來後再填確定時間。"
+   "Tier A about 20:30 (estimate); tier B after it, about 3.5 h (downloads approved 18:30, all files ready).",
+   "A 層約 20:30 完成（推估）；B 層在 A 層之後，約 3.5 小時（18:30 已同意下載，檔案都已備妥）。"
   ]
  }
 }
