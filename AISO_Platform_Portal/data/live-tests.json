@@ -1204,10 +1204,14 @@
    ]
   },
   {
-   "name_en": "V7 (extra test): approved by David; slot and time from the Test team",
-   "name_zh": "V7（補測）：David 已同意；排在哪一格、時間待測試部給",
-   "note_en": "Approved 12/16",
-   "note_zh": "12/16 同意"
+   "name_en": "V7 (extra test): waiting for David to confirm in the Test team's session",
+   "name_zh": "V7（補測）：等 David 在測試部確認",
+   "note_en": "Once confirmed: about 11:00–11:45, between T3bi and T3; later items move back 45 min (V6b about 18:00)",
+   "note_zh": "確認後約 11:00～11:45，排在 T3bi 與 T3 之間；後面各順延 45 分鐘（V6b 約 18:00）",
+   "tag": [
+    "Waiting",
+    "待確認"
+   ]
   }
  ],
  "week": [
