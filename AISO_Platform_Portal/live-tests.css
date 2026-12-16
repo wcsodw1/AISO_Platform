@@ -71,3 +71,13 @@ main.lt .lt-btn{font:inherit;font-size:16px;color:#f2b441;background:transparent
 .st-key{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:16px;color:#e9e2d2;margin:6px 0}.st-key i{display:inline-block;width:22px;height:12px;margin-right:6px;vertical-align:middle}.st-key span{color:#cfc7b4}
 .st-cfg,.st-ax{font-size:16px;color:#cfc7b4;margin:4px 0}.st-tabs{display:flex;flex-wrap:wrap;gap:6px}.st-tabs button{font:inherit;font-size:16px;padding:6px 10px;background:none;border:1px solid #3a3f47;color:#e9e2d2;cursor:pointer}.st-tabs button[aria-pressed=true]{border-color:#e8d98a;color:#e8d98a}
 .lt-link{font-size:16px;margin:8px 0}.lt-link a{color:#e8d98a}
+/* current plan and the folded history (David 2026-12-16) */
+main.lt .lt-plan{width:100%;border-collapse:collapse;table-layout:fixed}
+main.lt .lt-plan th,main.lt .lt-plan td{padding:12px 10px;text-align:left;vertical-align:top;font-size:18px;line-height:1.6;border-bottom:1px solid rgba(243,239,229,.12);overflow-wrap:anywhere;color:#e9e2d2}
+main.lt .lt-plan th{font-size:16px;color:#a3a9b5;font-weight:600}
+main.lt .lt-plan td:first-child,main.lt .lt-plan th:first-child{width:22%}
+main.lt .lt-plan td:nth-child(2){width:36%;font-weight:700}
+main.lt .lt-plan td.fail{color:#ef8f78}main.lt .lt-plan td.done{color:#6fdc9a}main.lt .lt-plan a{color:#f2b441}
+main.lt .lt-plan small.zhs,main.lt .lt-plan .lg-en{white-space:normal!important}
+main.lt details.lt-method{margin:18px 0}
+@media(max-width:600px){main.lt .lt-plan th,main.lt .lt-plan td{font-size:16px;padding:10px 6px}main.lt .lt-plan td:first-child,main.lt .lt-plan th:first-child{width:28%}}

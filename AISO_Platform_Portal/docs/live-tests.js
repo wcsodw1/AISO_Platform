@@ -1,5 +1,6 @@
 /* Live tests board: reads data/live-tests.json (snapshot of the PRO6000 test queues, refreshed every 10 min) and draws
-   one timeline per GPU: what is running and what is next. Finished results are on Research and Benchmark Result. */
+   the current plan comes from data/research-schedule.json;
+   earlier tests sit in one folded table. Finished results are on Research and Benchmark Result. */
 (() => {
   const $ = id => document.getElementById(id);
   const bi = (en, zh) => `${en}<small class="zhs">${zh}</small>`;
@@ -32,68 +33,44 @@
         return c ? `<td><b>${c.tok_s} tok/s</b><small>${bi(`first word ${c.ttft_s} s`, `首字 ${c.ttft_s} 秒`)}</small></td>` : `<td class="no">${bi("not yet", "尚未完成")}</td>`; }).join("")}</tr>`).join("") + "</tbody></table>";
     return `<div class="lt-view"><h3><span>${bi(`PRO 6000 · GPU ${g}`, `PRO 6000・第 ${g} 張卡`)}</span><i>｜</i>${esc(m)}（${esc(e)}）<i>｜</i><span>${bi("Speed test", "速度測試")}</span></h3>${table}</div>`;
   }
-  function lane(all, t0, t1, now) {
-    const g = { gpu: all.gpu, items: all.items.filter(i => i.status !== "done") };
-    const W = t1 - t0, pos = t => Math.max(0, Math.min(100, (min(t) - t0) / W * 100));
-    /* queued items without times (waiting for David's go) appear in the list only, not on the time line */
-    const blks = g.items.filter(it => it.plan && !it.prev).map(it => {
-      const a = it.start || it.plan[0], b = it.end || it.plan[1];
-      const l = pos(a), w = Math.max(1.5, pos(b) - l);
-      return `<div class="lt-blk ${it.status}" style="left:${l}%;width:${w}%" title="${esc(it.name_zh)} · ${a}–${b}${it.note_zh ? " · " + esc(it.note_zh) : ""}">${bi(esc(it.blk_en || it.name_en.replace(/ · .*$/, "").replace(/ \(.*\)$/, "")), esc(it.blk_zh || it.name_zh.replace(/・.*$/, "").replace(/（.*）$/, "")))}</div>`;
-    }).join("");
-    const ticks = []; for (let h = Math.ceil(t0 / 60); h * 60 <= t1; h++) ticks.push(`<span class="${h % 2 ? "odd" : ""}" style="left:${(h * 60 - t0) / W * 100}%">${h % 24}:00</span>`);
-    const nowM = min(now), mark = nowM >= t0 && nowM <= t1 ? `<div class="lt-now" style="left:${(nowM - t0) / W * 100}%"></div>` : "";
-    const list = g.items.map(it => {
-      const link = it.status === "done" && RESULT[it.key] ? ` · <a href="${RESULT[it.key]}">${bi("Result", "看結果")}</a>` : "";
-      const n = (it.cells || []).length ? ` · ${it.cells.length} cells` : "";
-      const note = it.note_en || it.note_zh ? `<p class="lt-note">${bi(esc(it.note_en || it.note_zh), esc(it.note_zh || it.note_en))}</p>` : "";
-      return `<div class="lt-li ${it.status}" title="${esc(it.note_zh || it.note_en || "")}">${bi(esc(it.name_en), esc(it.name_zh))} <em>${bi(`${ST[it.status][0]}${it.plan ? ` · ${it.start || it.plan[0]}–${it.end || it.plan[1]}` : ""}${n}`, ST[it.status][1] + (it.status === "run" && (it.cells || []).length ? `・已完成 ${it.cells.length} 組` : ""))}</em>${link}${note}${jump(all.gpu, it)}</div>`;
-    }).join("");
-    return `<section class="lt-lane"><h2>${bi("GPU " + g.gpu, "第 " + g.gpu + " 張卡")}</h2><div class="lt-track">${blks || `<p class="lt-idle">${g.items.some(i => i.status === "run") ? bi("Running; end time not given", "執行中；結束時間未提供") : g.items.length ? bi("Queued; starts when David gives the go", "已排，待 David 核准起跑") : bi("No test scheduled", "目前無排程")}</p>`}${mark}</div><div class="lt-axis">${ticks.join("")}</div><div class="lt-list">${list}</div></section>`;
+  /* David 2026-12-16 「這邊也太亂了 先更新成目前的安排 … 之前測的不用呈現 在最下面一個表格可以點擊展開即可」:
+     the top is only the current plan (data/research-schedule.json, kept by the platform / test teams); everything already tested sits in one folded table. */
+  const timed = r => /\d{1,2}:\d\d/.test(r.time_zh || "");
+  const table = (title, rows) => rows.length ? `<section class="lt-lane"><h2>${title}</h2><table class="lt-plan"><thead><tr><th>${bi("Time", "時間")}</th><th>${bi("Test", "測試")}</th><th>${bi("Purpose", "目的")}</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td>${bi(esc(r.time_en), esc(r.time_zh))}</td><td>${bi(esc(r.en), esc(r.zh))}</td><td>${bi(esc(r.what_en), esc(r.what_zh))}</td></tr>`).join("") + "</tbody></table></section>" : "";
+  function plan(S) {
+    const sec = k => ((S.sections || []).find(s => s.key === k) || {}).rows || [];
+    const run = sec("run").filter(timed), next = sec("next").filter(timed), hold = [...sec("run"), ...sec("next")].filter(r => !timed(r));
+    const cards = new Set(run.map(r => (/GPU\s*(\d+)/.exec(r.en) || [])[1]).filter(Boolean)).size || run.length;
+    $("ltHead").innerHTML = `<b>${bi(`${cards} ${cards === 1 ? "card" : "cards"} running`, `${cards} 張 GPU 執行中`)}</b><span>${bi(`PRO6000 · plan updated ${esc(S.as_of)}`, `PRO6000・安排更新 ${esc(S.as_of)}`)}</span>`;
+    $("ltLanes").innerHTML = table(bi("Now", "執行中"), run) + table(bi("Next", "接下來"), next) +
+      (hold.length ? `<details class="lt-method"><summary>${bi(`Waiting or paused (${hold.length})`, `等決定／暫停（${hold.length}）`)}</summary>${table("", hold)}</details>` : "");
   }
-  /* David 2026-12-14: 「重點是目前測試狀況跟安排 完成的結果還是要到 research 以及 benchmark result」. Finished items are one line each with links, no figures here. */
-  let scrolled = false;
-  function finished(D) {
-    const m = new Map();
-    D.gpus.forEach(g => g.items.filter(i => i.status === "done").forEach(i => { if (!m.has(i.key)) m.set(i.key, i); }));
-    if (!m.size) return "";
-    const go = (href, en, zh) => (href ? `<a class="lt-btn" href="${esc(href)}">${bi(en, zh)}</a>` : "");
-    const rows = [...m.values()].sort((a, b) => min(b.end || "0:00") - min(a.end || "0:00")).map(it =>
-      `<div class="lt-done" id="${esc(it.key)}"><div class="lt-dhead"><h3>${bi(esc(it.name_en), esc(it.name_zh))}</h3><div class="lt-btns">${go(it.result || RESULT[it.key], "Benchmark Result →", "測試結果 →")}${go(it.report, "Research report →", "研究報告 →")}</div></div></div>`).join("");
-    return `<section class="lt-lane"><h2>${bi("Finished today", "本日完成")}</h2>${rows}</section>`;
+  function history(D) {
+    const seen = new Set(), rows = [];
+    const add = (date, it) => { const k = date + it.name_zh + it.status; if (!["done", "fail", "stop"].includes(it.status) || seen.has(k)) return; seen.add(k); rows.push({ date, it }); };
+    D.gpus.forEach(g => g.items.forEach(i => add(D.date, i)));
+    (D.week || []).forEach(d => (d.items || []).forEach(i => add(d.date, { status: "done", ...i })));
+    rows.sort((a, b) => b.date.localeCompare(a.date) || min(b.it.end || "0:00") - min(a.it.end || "0:00"));
+    const go = (href, en, zh) => (href ? `<a href="${esc(href)}">${bi(en, zh)}</a>` : "");
+    const mt = D.method ? `<h3 class="lt-day">${bi(esc(D.method.title[0]), esc(D.method.title[1]))}</h3><table class="lt-plan">${D.method.rows.map(r => `<tr><th>${bi(esc(r[0][0]), esc(r[0][1]))}</th><td>${bi(esc(r[1][0]), esc(r[1][1]))}</td></tr>`).join("")}</table>` : "";
+    $("ltRun").innerHTML = D.gpus.flatMap(g => g.items.filter(i => i.status === "run" && (i.arms || []).length).map(i => `<div class="lt-li run">${bi(esc(i.name_en), esc(i.name_zh))}${jump(g.gpu, i)}</div>`)).join("") +
+      `<details class="lt-method" id="ltPast"><summary>${bi(`Earlier tests (${rows.length})`, `先前測過的紀錄（${rows.length}）`)}</summary><table class="lt-plan"><thead><tr><th>${bi("Date", "日期")}</th><th>${bi("Test", "測試")}</th><th>${bi("Status", "狀態")}</th></tr></thead><tbody>` +
+      rows.map(({ date, it }) => `<tr id="${esc(it.key || "")}" title="${esc(it.note_zh || "")}"><td>${esc(date.slice(5).replace("-", "/"))}</td><td>${bi(esc(it.name_en), esc(it.name_zh))}</td><td class="${it.status}">${bi(...ST[it.status])} ${it.status === "done" ? go(it.result || RESULT[it.key], "Result →", "結果 →") + " " + go(it.report, "Report →", "報告 →") : ""}</td></tr>`).join("") +
+      `</tbody></table><p class="lt-link">${go("two-card-sim.html", "Multi-card Slot simulation: script, setups and pass levels →", "多卡 Slot 模擬測試：劇本、配置與判定標準 →")}</p>${mt}</details>`;
   }
-  /* David 2026-12-15 「加上本週」: earlier days of this week, from D.week (one entry per day, newest first) */
-  function week(D) {
-    const days = (D.week || []).filter(d => d.date !== D.date && (d.items || []).length);
-    if (!days.length) return "";
-    const go = (href, en, zh) => (href ? `<a class="lt-btn" href="${esc(href)}">${bi(en, zh)}</a>` : "");
-    const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], WZ = "日一二三四五六";
-    return `<section class="lt-lane"><h2>${bi("Earlier this week", "本週完成")}</h2>` + days.map(d => {
-      const w = new Date(d.date + "T12:00").getDay(), md = d.date.slice(5).replace("-", "/");
-      return `<h3 class="lt-day">${bi(`${WD[w]} ${md}`, `${md}（${WZ[w]}）`)}</h3>` + d.items.map(it =>
-        `<div class="lt-done${it.status === "fail" ? " fail" : ""}"><div class="lt-dhead"><h3>${bi(esc(it.name_en), esc(it.name_zh))}${it.status === "fail" ? ` <em class="lt-fail">${bi("Failed", "失敗")}</em>` : ""}</h3><div class="lt-btns">${go(it.result, "Benchmark Result →", "測試結果 →")}${go(it.report, "Research report →", "研究報告 →")}</div></div></div>`).join("");
-    }).join("") + "</section>";
-  }
-  let last = null;
+  let last = null, scrolled = false;
   function draw(D) {
     last = D;
-    const items = D.gpus.flatMap(g => g.items.filter(i => (i.key !== "dynamo" && !i.pair) || g.gpu === D.gpus[0].gpu));
-    const run = D.gpus.filter(g => g.items.some(i => i.status === "run")).length, done = items.filter(i => i.status === "done").length;
-    const nowStr = new Date().toTimeString().slice(0, 5), today = new Date().toLocaleDateString("sv-SE");
     CUT = D.cut ?? 12;
-    const stale = D.date !== today || min(nowStr) - min(D.updated) > 30;
-    $("ltHead").innerHTML = `<b>${bi(`${run} ${run === 1 ? "card" : "cards"} running`, `${run} 張 GPU 執行中`)}</b><span>${bi(`${items.length} items today · ${done} done`, `本日 ${items.length} 項・已完成 ${done}`)}</span><span class="${stale ? "lt-stale" : ""}">${bi(`${esc(D.machine)} · data updated ${esc(D.date)} ${esc(D.updated)}${stale ? " · not live" : ""}`, `${esc(D.machine)}・資料更新 ${esc(D.date)} ${esc(D.updated)}${stale ? "・非即時" : ""}`)}</span>`;
-    const shown = D.gpus.map(g => ({ items: g.items.filter(i => i.status !== "done") })).some(g => g.items.length) ? D.gpus.map(g => ({ items: g.items.filter(i => i.status !== "done") })) : D.gpus;
-    const timed = shown.flatMap(g => g.items.filter(i => i.plan && !i.prev)), nowMin = min(D.updated);
-    const starts = timed.map(i => min(i.start || i.plan[0])), ends = timed.map(i => min(i.end || i.plan[1]));
-    const t0 = timed.length ? Math.floor(Math.min(...starts) / 60) * 60 : Math.floor(nowMin / 60) * 60, t1 = timed.length ? Math.ceil(Math.max(...ends) / 60) * 60 : t0 + 360;
-    const mt = D.method ? `<details class="lt-method"><summary>${bi(esc(D.method.title[0]), esc(D.method.title[1]))}</summary><table>${D.method.rows.map(r => `<tr><th>${bi(esc(r[0][0]), esc(r[0][1]))}</th><td>${bi(esc(r[1][0]), esc(r[1][1]))}</td></tr>`).join("")}</table></details>` : "";
-    $("ltLanes").innerHTML = mt + D.gpus.map(g => lane(g, t0, t1, D.updated)).join("");
-    $("ltRun").innerHTML = ((D.later || []).length ? `<section class="lt-lane"><h2>${bi(...(D.later_title || ["Queued after these", "後續排隊"]))}</h2><div class="lt-list">${D.later.map(it => `<div class="lt-li ${it.tag ? "stop" : "wait"}">${bi(esc(it.name_en), esc(it.name_zh))} <em>${bi(...(it.tag || ["Queued", "待執行"]))}</em>${it.note_en || it.note_zh ? `<p class="lt-note">${bi(esc(it.note_en || it.note_zh), esc(it.note_zh || it.note_en))}</p>` : ""}</div>`).join("")}</div></section>` : "") + finished(D) + week(D);
+    const open = $("ltPast") && $("ltPast").open;
+    history(D);
     const hit = location.hash && document.getElementById(location.hash.slice(1));
+    if (open || (hit && !scrolled)) $("ltPast").open = true;
     if (hit && !scrolled) { scrolled = true; setTimeout(() => hit.scrollIntoView(), 300); }
   }
-  const load = () => fetch("data/live-tests.json?t=" + Date.now(), { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(D => { if (D) draw(D); }).catch(() => {});
+  const get = f => fetch(`data/${f}?t=` + Date.now(), { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+  const load = () => { get("research-schedule.json").then(S => { if (S) plan(S); }); get("live-tests.json").then(D => { if (D) draw(D); }); };
   addEventListener("hashchange", () => { if (last) { const y = scrollY; draw(last); scrollTo(0, y); } });
   load(); setInterval(load, 60000);
 })();

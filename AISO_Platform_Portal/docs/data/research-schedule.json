@@ -13,7 +13,9 @@
      "what_zh": "兩卡一天情境第 1 輪完成；待研發部評定",
      "time_en": "12/16 15:26 – 16:11",
      "time_zh": "12/16 15:26～16:11",
-     "href": "two-card-sim.html"
+     "href": "two-card-sim.html",
+     "does_en": "One card kept for long documents (Inkling)",
+     "does_zh": "長文件單獨用一張卡（Inkling）"
     },
     {
      "en": "Basalt",
@@ -22,7 +24,15 @@
      "what_zh": "採用（NVFP4 精度需客戶接受）：兩卡尖峰 1～2 秒出字，目前最佳",
      "time_en": "12/16",
      "time_zh": "12/16",
-     "href": "basalt-report.html"
+     "href": "basalt-report.html",
+     "does_en": "Change the software that runs the model",
+     "does_zh": "換一套執行模型的軟體",
+     "gain_en": "First word 97% faster (50.6 → 1.5 s)",
+     "gain_zh": "首字加速 97%（50.6 → 1.5 秒）",
+     "base_en": "Baseline: llama.cpp, two cards, 38 users at peak, Gemma 4 26B",
+     "base_zh": "基準：llama.cpp，兩卡尖峰 38 人，Gemma 4 26B",
+     "verdict_en": "Adopt (customer must accept NVFP4 precision)",
+     "verdict_zh": "採用（NVFP4 精度需客戶接受）"
     },
     {
      "en": "vLLM",
@@ -31,7 +41,15 @@
      "what_zh": "有條件採用：尖峰 2～3 秒，第二選擇",
      "time_en": "12/16",
      "time_zh": "12/16",
-     "href": "research.html#cat-inference"
+     "href": "research.html#cat-inference",
+     "does_en": "Change the software that runs the model",
+     "does_zh": "換一套執行模型的軟體",
+     "gain_en": "First word 94% faster (50.6 → 3.1 s)",
+     "gain_zh": "首字加速 94%（50.6 → 3.1 秒）",
+     "base_en": "Baseline: llama.cpp, two cards, 38 users at peak, Gemma 4 26B",
+     "base_zh": "基準：llama.cpp，兩卡尖峰 38 人，Gemma 4 26B",
+     "verdict_en": "Adopt with conditions: second choice",
+     "verdict_zh": "有條件採用：第二選擇"
     },
     {
      "en": "Slot routing",
@@ -40,7 +58,9 @@
      "what_zh": "採用入口排隊；轉卡無效益；T7 長文件專用卡完成（R1）",
      "time_en": "12/16 15:26",
      "time_zh": "12/16 15:26",
-     "href": "two-card-sim.html"
+     "href": "two-card-sim.html",
+     "does_en": "Decides which card takes a request; queues when full",
+     "does_zh": "決定請求送哪張卡、滿了排隊"
     },
     {
      "en": "SGLang",
@@ -49,7 +69,15 @@
      "what_zh": "暫不採用：尖峰 21 秒，不如 Basalt（1.5 秒）、vLLM（3.1 秒）",
      "time_en": "12/16 14:41",
      "time_zh": "12/16 14:41",
-     "href": "sglang-report.html"
+     "href": "sglang-report.html",
+     "does_en": "Change the software that runs the model",
+     "does_zh": "換一套執行模型的軟體",
+     "gain_en": "First word 58% faster (50.6 → 21.1 s)",
+     "gain_zh": "首字加速 58%（50.6 → 21.1 秒）",
+     "base_en": "Baseline: llama.cpp, two cards, 38 users at peak, Gemma 4 26B",
+     "base_zh": "基準：llama.cpp，兩卡尖峰 38 人，Gemma 4 26B",
+     "verdict_en": "Not adopted for now: behind Basalt and vLLM",
+     "verdict_zh": "暫不採用：不如 Basalt、vLLM"
     },
     {
      "en": "Acceleration combo",
@@ -58,7 +86,15 @@
      "what_zh": "有條件採用：b12887 上 Gemma 快 12～14%",
      "time_en": "12/16",
      "time_zh": "12/16",
-     "href": "optimize-report.html"
+     "href": "optimize-report.html",
+     "does_en": "Same model, better file, draft layer and larger batch",
+     "does_zh": "同一模型，加上草稿層與較大批次",
+     "gain_en": "Output 12–14% faster",
+     "gain_zh": "輸出加速 12～14%",
+     "base_en": "Baseline: llama.cpp b12887 standard settings, Gemma 4 26B",
+     "base_zh": "基準：llama.cpp b12887 原始設定，Gemma 4 26B",
+     "verdict_en": "Adopt with conditions",
+     "verdict_zh": "有條件採用"
     },
     {
      "en": "gufo",
@@ -67,7 +103,9 @@
      "what_zh": "結案：無法同基準（另一引擎）",
      "time_en": "12/14",
      "time_zh": "12/14",
-     "href": "gufo-report.html"
+     "href": "gufo-report.html",
+     "does_en": "Another engine, for the AMD AISO1 machine",
+     "does_zh": "AMD AISO1 專用的另一套引擎"
     },
     {
      "en": "Kyojin (EXL3)",
@@ -76,7 +114,9 @@
      "what_zh": "不採用：快 28～38%，但答案錯亂",
      "time_en": "12/14",
      "time_zh": "12/14",
-     "href": "kyojin-report.html"
+     "href": "kyojin-report.html",
+     "does_en": "EXL3 engine",
+     "does_zh": "EXL3 格式的引擎"
     },
     {
      "en": "TensorFold",
@@ -85,7 +125,9 @@
      "what_zh": "不採用：只在多人長文件勝出",
      "time_en": "12/14",
      "time_zh": "12/14",
-     "href": "tensorfold-report.html"
+     "href": "tensorfold-report.html",
+     "does_en": "NVFP4 engine for long input",
+     "does_zh": "長輸入用的 NVFP4 引擎"
     },
     {
      "en": "Glimmer",
@@ -94,7 +136,9 @@
      "what_zh": "不採用：品質相當、速度較低",
      "time_en": "12/14",
      "time_zh": "12/14",
-     "href": "glimmer-report.html"
+     "href": "glimmer-report.html",
+     "does_en": "A 30B model in place of Gemma 4 26B",
+     "does_zh": "30B 模型能否取代 Gemma 4 26B"
     },
     {
      "en": "ROCm",
@@ -103,7 +147,9 @@
      "what_zh": "不採用：比 Vulkan 慢 4～70%",
      "time_en": "12/14",
      "time_zh": "12/14",
-     "href": "rocm-report.html"
+     "href": "rocm-report.html",
+     "does_en": "AMD GPU compute platform",
+     "does_zh": "AMD GPU 運算平台"
     },
     {
      "en": "Dynamo",
@@ -112,7 +158,15 @@
      "what_zh": "暫停：單機足夠；VIS 需多機時再評估",
      "time_en": "12/14",
      "time_zh": "12/14",
-     "href": "dynamo-report.html"
+     "href": "dynamo-report.html",
+     "does_en": "Routes requests to where the cache already is",
+     "does_zh": "依快取位置分派請求",
+     "gain_en": "Total output 33% higher",
+     "gain_zh": "總輸出增加 33%",
+     "base_en": "Baseline: vLLM taking turns over 2 cards",
+     "base_zh": "基準：vLLM 兩張卡輪流分派",
+     "verdict_en": "Paused: one machine is enough",
+     "verdict_zh": "暫停：單機足夠"
     }
    ]
   },
