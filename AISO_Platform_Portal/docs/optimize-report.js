@@ -34,7 +34,7 @@
       line(290, 221, 310, 221, "#5fd0c4") + rect(310, 176, 90, 90, "rgba(95,208,196,.14)", "#5fd0c4", 2) + txt(355, 206, "Big model", { c: "#5fd0c4", s: 16, w: 800 }) + txt(355, 230, "checks them", { c: "#5fd0c4", s: 14, w: 500 }) + txt(355, 248, "in one step", { c: "#5fd0c4", s: 14, w: 500 });
     var svg = function (inner, label) { return '<svg class="lr-svg" viewBox="0 0 560 330" role="img" aria-label="' + label + '">' + inner + "</svg>"; };
     $("opArch").innerHTML = '<div class="lr-vs">' +
-      '<div class="lr-side lr-no"><h3>Without<small class="zhs">原始設定</small></h3>' + svg(svgNo, "Plain model: the big model writes one word per step") +
+      '<div class="lr-side lr-no"><h3>llama.cpp standard settings (baseline)<small class="zhs">llama.cpp 原始設定（基準）</small></h3>' + svg(svgNo, "Plain model: the big model writes one word per step") +
       '<p class="lr-pt">The big model writes <b>one word per step</b>.<small class="zhs">主模型每步生成一個詞</small></p></div>' +
       '<div class="lr-side lr-yes"><h3>With<small class="zhs">最佳化後</small></h3>' + svg(svgYes, "Optimised: a helper guesses the next words and the big model checks them in one step") +
       '<p class="lr-pt">A small helper <b>guesses the next words</b>; the big model <b>checks them in one step</b>.<small class="zhs">草稿模型預測多個詞，主模型單步驗證</small></p></div></div>';

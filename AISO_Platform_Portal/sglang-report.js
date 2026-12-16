@@ -30,7 +30,7 @@
     var svgYes = users + line(128, 165, 170, 143, "#a89c88") + gpu("reuse switched on") + rect(190, 196, 190, 56, "rgba(122,167,255,.14)", "#7aa7ff", 2) + txt(285, 220, "Reads it once", { c: "#9fc0ff", s: 17, w: 800 }) + txt(285, 241, "then reuses it", { c: "#9fc0ff", s: 15, w: 500 });
     var svg = function (inner, label) { return '<svg class="lr-svg" viewBox="0 0 420 330" role="img" aria-label="' + label + '">' + inner + "</svg>"; };
     $("lmArch").innerHTML = '<div class="lr-vs">' +
-      '<div class="lr-side lr-no"><h3>Without reuse<small class="zhs">不重用</small></h3>' + svg(svgNo, "Without reuse the shared text is read again") + '<p class="lr-pt">Every request <b>reads the shared text again</b>.<small class="zhs">各請求均重新讀取共用文字</small></p></div>' +
+      '<div class="lr-side lr-no"><h3>SGLang, prefix cache off (baseline)<small class="zhs">SGLang 關閉前綴快取（基準）</small></h3>' + svg(svgNo, "Without reuse the shared text is read again") + '<p class="lr-pt">Every request <b>reads the shared text again</b>.<small class="zhs">各請求均重新讀取共用文字</small></p></div>' +
       '<div class="lr-side lr-yes"><h3>With reuse<small class="zhs">重用</small></h3>' + svg(svgYes, "With reuse the shared text is read once") + '<p class="lr-pt">The shared text is read <b>once</b> and reused; requests are processed <b>together</b>.<small class="zhs">共用文字僅讀取一次並重用；請求合併批次處理</small></p></div></div>';
   })();
   var tabs = [["1", $("lrTab1"), $("lmPh1")], ["2", $("lrTab2"), $("lmPh2")], ["3", $("lrTab3"), $("lmPh3")]];

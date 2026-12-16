@@ -31,7 +31,7 @@
     var svg = function (inner, label) { return '<svg class="lr-svg" viewBox="0 0 430 330" role="img" aria-label="' + label + '">' + inner + "</svg>"; };
     var cap = function (c) { return '<p class="lr-pt">' + c[0] + '<small class="zhs">' + esc(c[1]) + "</small></p>"; };
     $("opArch").innerHTML = '<div class="lr-vs">' +
-      '<div class="lr-side lr-no"><h3>Without Colibri<small class="zhs">未採用 Colibri</small></h3>' + svg(svgNo, "Without Colibri: the whole model must sit on the graphics card") + cap(A.without_cap) + "</div>" +
+      '<div class="lr-side lr-no"><h3>llama.cpp (baseline)<small class="zhs">llama.cpp（基準）</small></h3>' + svg(svgNo, "Without Colibri: the whole model must sit on the graphics card") + cap(A.without_cap) + "</div>" +
       '<div class="lr-side lr-yes"><h3>With Colibri<small class="zhs">採用 Colibri</small></h3>' + svg(svgYes, "With Colibri: busy parts on the graphics card, the rest in main memory") + cap(A.with_cap) + "</div></div>";
   }
   var tabs = [["1", $("lrTab1"), $("opPh1")], ["2", $("lrTab2"), $("opPh2")], ["3", $("lrTab3"), $("opPh3")]];

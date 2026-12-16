@@ -32,7 +32,7 @@
     var svg = function (inner, label) { return '<svg class="lr-svg" viewBox="0 0 430 330" role="img" aria-label="' + label + '">' + inner + "</svg>"; };
     var cap = function (c) { return '<p class="lr-pt">' + c[0] + '<small class="zhs">' + esc(c[1]) + "</small></p>"; };
     $("opArch").innerHTML = '<div class="lr-vs">' +
-      '<div class="lr-side lr-no"><h3>Without EAGLE-4<small class="zhs">未使用草稿模型</small></h3>' + svg(svgNo, "Without EAGLE-4: the big model writes one word per step") + cap(A.without_cap) + "</div>" +
+      '<div class="lr-side lr-no"><h3>SGLang without a draft model (baseline)<small class="zhs">SGLang 未用草稿模型（基準）</small></h3>' + svg(svgNo, "Without EAGLE-4: the big model writes one word per step") + cap(A.without_cap) + "</div>" +
       '<div class="lr-side lr-yes"><h3>With EAGLE-4<small class="zhs">使用草稿模型</small></h3>' + svg(svgYes, "With EAGLE-4: a draft model guesses ahead and the big model checks in one step") + cap(A.with_cap) + "</div></div>";
   }
   var tabs = [["1", $("lrTab1"), $("opPh1")], ["2", $("lrTab2"), $("opPh2")], ["3", $("lrTab3"), $("opPh3")]];

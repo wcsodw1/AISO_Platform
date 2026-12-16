@@ -218,7 +218,7 @@
       badge(262, 127, 3, "#7aa7ff") + badge(536, 92, 1, "#c8b875") + anim + badge(410, 190, 2, "#5fd0c4");
     var svg = function (inner, label) { return '<svg class="lr-svg" viewBox="0 0 560 330" role="img" aria-label="' + label + '">' + inner + "</svg>"; };
     $("rsArch").innerHTML = '<div class="lr-vs">' +
-      '<div class="lr-side lr-no"><h3>Without<small class="zhs">未導入 Ray Serve</small></h3>' + svg(svgNo, "Each GPU runs one fixed copy of the model") +
+      '<div class="lr-side lr-no"><h3>vLLM, 2 copies always on (baseline)<small class="zhs">vLLM 固定 2 份（基準）</small></h3>' + svg(svgNo, "Each GPU runs one fixed copy of the model") +
       '<ul class="rs-pm"><li class="neg"><b>1,248 s</b> GPU time (10 min)<small class="zhs"><b>1,248 秒</b>GPU 使用時間（10 分鐘實測）</small></li></ul></div>' +
       '<div class="lr-side lr-yes"><h3>With<small class="zhs">導入 Ray Serve</small></h3>' + svg(svgYes, "Ray Serve adds or removes the second copy by itself") +
       '<ul class="rs-pm"><li class="pos"><b>1,047 s</b> GPU time, 16% less<small class="zhs"><b>1,047 秒</b>GPU 使用時間，減少 16%</small></li><li class="pos"><b>+42%</b> output with 2 copies<small class="zhs"><b>+42%</b>2 個副本時每秒輸出</small></li><li class="pos"><b>0</b> failed of 8,385<small class="zhs"><b>0 筆</b>失敗（共 8,385 筆）</small></li><li class="neg cost"><b>106 s</b> wait for copy 2<small class="zhs"><b>106 秒</b>第 2 副本啟動時間</small></li><li class="neg"><b>−1.3%</b> output, +34 ms first token<small class="zhs"><b>−1.3%</b>額外服務層之代價：首字 +34 ms</small></li></ul></div></div>';

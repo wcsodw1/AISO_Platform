@@ -163,7 +163,7 @@
     line(272, 150, MX, MA.y + 60, "#d6b26b") + line(272, 186, MX, MB.y + 60, "#d6b26b") + machine(MA, MX, MW) + machine(MB, MX, MW);
   var svg = function (inner, label) { return '<svg class="lr-svg" viewBox="0 0 ' + W + ' 330" role="img" aria-label="' + label + '">' + inner + "</svg>"; };
   $("lrFlow").innerHTML = '<div class="lr-vs">' +
-    '<div class="lr-side lr-no"><h3>Without<small class="zhs">未導入 LiteLLM</small></h3>' + svg(svgWithout, "Three clients each connect to both machines: six links") +
+    '<div class="lr-side lr-no"><h3>One llama.cpp server (baseline)<small class="zhs">單一 llama.cpp 服務（基準）</small></h3>' + svg(svgWithout, "Three clients each connect to both machines: six links") +
     '<p class="lr-pt">Requests are distributed <b>manually</b>, and every application must add an endpoint for each machine (<b>6 links</b>)<small class="zhs">手動分配請求，並在每個應用程式增設各機器的 endpoint（共 6 條連線）</small></p></div>' +
     '<div class="lr-side lr-yes"><h3>With<small class="zhs">導入 LiteLLM</small></h3>' + svg(svgWith, "Three clients connect to one gateway, which connects to both machines") +
     '<p class="lr-pt">Requests are distributed <b>automatically</b>, with automatic failover; applications use <b>one endpoint</b> and stay unchanged<small class="zhs">自動分配請求並自動備援，應用程式只需一個 endpoint，無須更動</small></p></div></div>';
