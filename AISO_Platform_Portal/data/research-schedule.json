@@ -441,7 +441,7 @@
       ],
       [
        "run",
-       "GPU 2 + 3 · from 23:58"
+       "GPU 2, 3 · 50 each"
       ],
       [
        "Documents over 86K are cut from the middle to 64K, as the official script does",
@@ -462,8 +462,8 @@
      [
       "KL divergence",
       [
-       "chk",
-       ""
+       "rerun",
+       "with chat-format text"
       ],
       [
        "queue",

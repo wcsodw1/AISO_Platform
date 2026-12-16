@@ -156,8 +156,8 @@
      "撞上限 7 題；只算有作答 69.7%；最弱 business、other 各 14／30；取 420 題（每類 30），抓回答開頭或結尾的選項字母評分"
     ],
     [
-     "Checking: baseline result looks wrong, not published",
-     "排查中：基準結果異常，暫不公布",
+     "Retesting (with chat-format text)",
+     "重測中（改用對話格式文字）",
      "BF16 vs Q4_K_M, 100 passages × 2,048 tokens of English text",
      "BF16 對 Q4_K_M，100 段 × 2,048 token 英文文章"
     ]
@@ -207,14 +207,14 @@
      "準備中：待下載同意（1 MB）"
     ],
     [
-     "Testing (GPU 2 + 3, from 23:58)",
-     "測試中（GPU 2＋3，23:58 起）"
+     "Testing (GPU 2 and 3, 50 each)",
+     "測試中（GPU 2、3 各 50 題）"
     ],
     [
      "77.1% (324/420)",
      "77.1%（324／420）",
-     "38 hit the 4,096 cap; answered only: 84.8%; math 30/30",
-     "38 題撞 4,096 上限；只算有作答 84.8%；數學 30／30"
+     "38 hit the cap and count as wrong; answered only: 84.8%; math 30/30, engineering 17/30; 924 output tokens on average (Gemma 236)",
+     "撞上限 38 題算錯；只算有作答 84.8%；數學 30／30、工程 17／30；平均輸出 924 token（Gemma 236）"
     ],
     [
      "Preparing: runs on each card after its question sets",
