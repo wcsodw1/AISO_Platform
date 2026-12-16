@@ -95,10 +95,11 @@
   {
    "en": "KL divergence",
    "zh": "KL divergence",
-   "tip_en": "Quantisation loss: Against full precision, 100 fixed passages; tier A BF16 vs Q4_K_M, 100 passages × 2,048 tokens of English text.",
-   "tip_zh": "量化／引擎品質損失：對原始精度，固定 100 段文字；A 層 BF16 對 Q4_K_M，100 段 × 2,048 token 英文文章。",
+   "tip_en": "Quantisation loss: Against full precision, 100 fixed passages; tier A BF16 vs Q4_K_M; lower KLD and a higher same-token rate mean less quality lost to quantization.",
+   "tip_zh": "量化／引擎品質損失：對原始精度，固定 100 段文字；A 層 BF16 對 Q4_K_M；KLD 越低、選同一個字的比例越高，代表量化損失越小。",
    "stars_en": "llama.cpp tool",
-   "stars_zh": "llama.cpp 內建工具"
+   "stars_zh": "llama.cpp 內建工具",
+   "raw": true
   }
  ],
  "rows": [
@@ -156,10 +157,10 @@
      "撞上限 7 題；只算有作答 69.7%；最弱 business、other 各 14／30；取 420 題（每類 30），抓回答開頭或結尾的選項字母評分"
     ],
     [
-     "Retesting (with chat-format text)",
-     "重測中（改用對話格式文字）",
-     "BF16 vs Q4_K_M, 100 passages × 2,048 tokens of English text",
-     "BF16 對 Q4_K_M，100 段 × 2,048 token 英文文章"
+     "KLD 0.093 · 92.7%",
+     "KLD 0.093 · 92.7%",
+     "92.7% = share of tokens where the quantized model picks the same top token as BF16. Gemma's own answers in chat format, 100 passages × 2,048 tokens; llama-perplexity tokenizer set to parse special tokens (one-line change, KL-only build); BF16 perplexity 3.50",
+     "92.7%＝量化版與原始精度選同一個字的比例。用 Gemma 自己的回答套聊天格式，100 段 × 2,048 token；llama-perplexity 斷詞改為解析特殊符號（單行修改，僅 KL 專用建置）；原始精度困惑度 3.50"
     ]
    ]
   },
@@ -207,8 +208,10 @@
      "準備中：待下載同意（1 MB）"
     ],
     [
-     "Testing (GPU 2 and 3, 50 each)",
-     "測試中（GPU 2、3 各 50 題）"
+     "31.0% (31/100)",
+     "31.0%（31／100）",
+     "43 hit the 4,096 cap (reasoning not finished, no answer); answered only: 54.4%; short 18/41, medium 9/43, long 4/16",
+     "43 題撞 4,096 上限（思考未寫完答案）；只算有作答 54.4%；短 18／41、中 9／43、長 4／16"
     ],
     [
      "77.1% (324/420)",
@@ -217,8 +220,8 @@
      "撞上限 38 題算錯；只算有作答 84.8%；數學 30／30、工程 17／30；平均輸出 924 token（Gemma 236）"
     ],
     [
-     "Preparing: runs on each card after its question sets",
-     "準備中：各卡跑完題庫後自動接著跑",
+     "Testing (GPU 2, from 01:02)",
+     "測試中（GPU 2，01:02 起）",
      "BF16 vs Q4_K_M, 100 passages × 2,048 tokens of English text",
      "BF16 對 Q4_K_M，100 段 × 2,048 token 英文文章"
     ]
@@ -449,6 +452,11 @@
    "col": 5,
    "en": "Traditional-Chinese knowledge: better (+4.9)",
    "zh": "繁中知識：較好（+4.9）"
+  },
+  {
+   "col": 7,
+   "en": "Long documents (LongBench v2): clearly weaker (−12.0)",
+   "zh": "長文件 LongBench v2：明顯較弱（−12.0）"
   },
   {
    "col": 8,
