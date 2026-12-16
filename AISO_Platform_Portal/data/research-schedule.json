@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-16 16:10",
+ "as_of": "2026-12-16 16:20",
  "sections": [
   {
    "key": "done",
@@ -117,8 +117,8 @@
      "zh": "T7i（Inkling、Basalt、長文件專用卡）",
      "what_en": "Two-card one-day test, round 1",
      "what_zh": "兩卡一天情境第 1 輪",
-     "time_en": "15:26 – about 16:10",
-     "time_zh": "15:26～約 16:10",
+     "time_en": "15:26 – about 16:12",
+     "time_zh": "15:26～約 16:12",
      "href": "two-card-sim.html"
     },
     {
@@ -169,8 +169,8 @@
      "zh": "1. Qwen3.8 單卡（GPU 2）",
      "what_en": "llama.cpp, 1/5/10/20 users × 4K/8K/16K; sets the Qwen3.8 baseline",
      "what_zh": "llama.cpp，1／5／10／20 人 × 4K／8K／16K；建立 Qwen3.8 基準",
-     "time_en": "Tonight, time to be set by the test team",
-     "time_zh": "今晚，時間待測試部排定",
+     "time_en": "about 16:15 – 17:05",
+     "time_zh": "約 16:15～17:05",
      "href": ""
     },
     {
@@ -178,8 +178,8 @@
      "zh": "2. Gemma、Inkling vLLM（GPU 3）",
      "what_en": "Gemma calibration 2 cells, then Gemma vLLM 6 cells and Inkling vLLM 6 cells",
      "what_zh": "Gemma 校正 2 格，接 Gemma vLLM 6 格、Inkling vLLM 6 格",
-     "time_en": "Tonight, time to be set by the test team",
-     "time_zh": "今晚，時間待測試部排定",
+     "time_en": "about 16:15 – 16:40",
+     "time_zh": "約 16:15～16:40",
      "href": ""
     },
     {
@@ -187,26 +187,26 @@
      "zh": "3. Q3：Qwen3.8 兩卡 SGLang",
      "what_en": "One-day scenario without EAGLE-4: can Qwen3.8 leave llama.cpp?",
      "what_zh": "一天情境、不開 EAGLE-4：Qwen3.8 能否脫離 llama.cpp",
-     "time_en": "Tonight, time to be set by the test team",
-     "time_zh": "今晚，時間待測試部排定",
+     "time_en": "about 17:30 – 18:30 (script not ready yet, may start later)",
+     "time_zh": "約 17:30～18:30（腳本尚未完成，可能延後）",
      "href": ""
     },
     {
-     "en": "4. T7 variant: stop card A",
-     "zh": "4. T7 變體：停卡 A",
-     "what_en": "Stop the 4K/8K card instead; needs David's approval, skipped otherwise",
-     "what_zh": "改停 4K／8K 那張卡；需 David 同意，否則跳過",
-     "time_en": "Tonight, time to be set by the test team",
-     "time_zh": "今晚，時間待測試部排定",
-     "href": ""
-    },
-    {
-     "en": "5. Q2: Qwen3.8 SGLang + EAGLE-4",
-     "zh": "5. Q2：Qwen3.8 SGLang＋EAGLE-4",
+     "en": "4. Q2: Qwen3.8 SGLang + EAGLE-4",
+     "zh": "4. Q2：Qwen3.8 SGLang＋EAGLE-4",
      "what_en": "Only if Q3 peak is 10 s or less",
      "what_zh": "只在 Q3 尖峰 ≤10 秒時執行",
-     "time_en": "Tonight, time to be set by the test team",
-     "time_zh": "今晚，時間待測試部排定",
+     "time_en": "about 18:30 – 19:30, only if Q3 peak ≤10 s",
+     "time_zh": "約 18:30～19:30（Q3 尖峰 ≤10 秒才執行）",
+     "href": ""
+    },
+    {
+     "en": "5. T7 variant: stop card A",
+     "zh": "5. T7 變體：停卡 A",
+     "what_en": "Stop the 4K/8K card instead; needs David's approval, skipped otherwise",
+     "what_zh": "改停 4K／8K 那張卡；需 David 同意，否則跳過",
+     "time_en": "about 19:30 – 20:20, awaiting David's approval",
+     "time_zh": "約 19:30～20:20（待同意）",
      "href": ""
     },
     {
