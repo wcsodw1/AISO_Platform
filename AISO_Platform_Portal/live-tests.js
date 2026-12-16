@@ -51,7 +51,7 @@
     const capTbl = C ? `<section class="lt-lane"><h2>${bi(esc(C.title[0]), esc(C.title[1]))} <small class="lt-cap-at">${esc(C.as_of)}</small></h2><table class="lt-plan lt-cap"><thead><tr><th>${bi("Test set", "測試集")}</th>${C.models.map(m => `<th>${esc(m)}</th>`).join("")}</tr></thead><tbody>` +
       C.tiers.map(t => `<tr class="lt-tier"><td colspan="${C.models.length + 1}">${bi(esc(t.en), esc(t.zh))}</td></tr>` + t.rows.map(r => `<tr><td>${esc(r[0])}${r[3] ? `<small class="lt-cap-rn">${bi(esc(r[3][0]), esc(r[3][1]))}</small>` : ""}</td>${r.slice(1, 3).map(capCell).join("")}</tr>`).join("")).join("") +
       `</tbody></table>${C.note ? `<p class="lt-cap-n">${bi(esc(C.note[0]), esc(C.note[1]))}</p>` : ""}</section>` : "";
-    $("ltLanes").innerHTML = capTbl + table(bi("Now", "執行中"), run) + table(bi("Next", "接下來"), next) + table(bi("Up next, in order", "接著跑（依序）"), queue) +
+    $("ltLanes").innerHTML = capTbl + table(bi("Now", "執行中"), run) + table(bi("Next", "接下來"), next) + table(bi("Scheduled", "已進入排程"), queue) +
       (hold.length ? `<details class="lt-method"><summary>${bi(`Waiting or paused (${hold.length})`, `等決定／暫停（${hold.length}）`)}</summary>${table("", hold)}</details>` : "");
   }
   function history(D) {
