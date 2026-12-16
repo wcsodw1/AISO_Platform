@@ -249,7 +249,7 @@
   function problems() {
     /* David 2026-12-16 「這邊意義是什麼」: the first tab is the map of the five categories - what each changes and what it brought; a row opens that category. No item list here, the categories hold them. */
     /* David 2026-12-16: one colour per category, shared with the research schedule (CC in research.html) */
-    var CAT = { "cat-inference": "#6aa8ff", "cat-speedup": "#6fdc9a", "cat-deploy": "#b48cff", "cat-memory": "#ff9f5a", "cat-models": "#f2b441" };
+    var CAT = { "cat-inference": "#8fa6c1", "cat-speedup": "#9fb89a", "cat-deploy": "#b0a2c4", "cat-memory": "#c9a27e", "cat-models": "#d6b26b" };
     var row = function (p) { return '<a class="al-go" href="#' + p[0] + '" style="border-left:4px solid ' + (CAT[p[0]] || "transparent") + '"><b>' + bi(p[1][0], p[1][1]) + "</b><span>" + bi(p[2][0], p[2][1]) + '</span><span' + (p[0] === "cat-quality" ? "" : ' class="al-pm"') + '>' + '<ul class="al-ul">' + p[3].map(function (t) { var sp = function (s, k) { var i = s.indexOf(k); return i < 0 ? '<b class="al-gn">' + s + '</b>' : '<b class="al-gn">' + s.slice(0, i) + '</b>'; }; /* David 2026-12-16: green = the gain only; 「細節拿掉 再點進去的項目提到就好」「總攬不要太多細節」: no brackets here */ return "<li>" + bi(t[0] + ": " + sp(t[2], " ("), t[1] + "：" + sp(t[3], "（")) + "</li>"; }).join("") + '</ul><span class="al-base">' + bi(p[4][0], p[4][1]) + '</span></span><i aria-hidden="true">→</i></a>'; };
     return '<section class="al-ps"><h2 class="al-cat">' + bi("Each kind of technique and what it brought", "各類技術與帶來的改善") + '</h2><div class="al-go al-hd5"><span>' + bi("Category", "類別") + "</span><span>" + bi("What it changes", "做什麼") + "</span><span>" + bi("Measured result", "實測結果") + "</span><i></i></div>" + optRows().map(row).join("") + "</section>";
   }
@@ -316,7 +316,7 @@
     var head = function (o, nm, tag, withFirst, n) {
       var sp = o.sp.slice(0, n), full = /100/.test(o.q[1]), qs = full ? ["100 coding questions", "程式 100 題"] : o.q;
       return '<' + tag + ' class="al-cn al-hn">' + nm + "</" + tag + '><div class="al-hf"><span class="al-wd">' + o.what + "</span>" + (withFirst && o.first ? '<span class="al-fw">' + o.first + "</span>" : "") + (o.rec ? '<span class="al-rc">' + bi("Recommendation: " + o.rec[0], "建議：" + o.rec[1]) + "</span>" : "") + "</div>" +
-        '<div class="al-hp"><span><span class="al-k">' + bi("Speed test", "速度測試") + "</span>" + bi(sp.map(function (x) { return x[0]; }).join(" · "), sp.map(function (x) { return x[1]; }).join("・")) + "</span><span" + (full ? ' title="' + (o.q[0] + " / " + o.q[1]).replace(/"/g, "&quot;") + '"' : "") + '><span class="al-k">' + bi("Questions", "品質題庫") + "</span>" + bi(qs[0], qs[1]) + "</span></div>";
+        '<div class="al-hp"><span><span class="al-k">' + bi("Speed test", "速度測試") + "</span>" + bi(sp.map(function (x) { return x[0]; }).join(" · "), sp.map(function (x) { return x[1]; }).join("・")) + "</span><span" + (full ? ' title="' + (o.q[0] + " / " + o.q[1]).replace(/"/g, "&quot;") + '"' : "") + '><span class="al-k">' + bi("Questions", "品質測試集") + "</span>" + bi(qs[0], qs[1]) + "</span></div>";
     };
     var line = function (o) { return '<div class="al-lk">' + o.links + "</div>"; };
     [].forEach.call(sec.querySelectorAll(".al-qr[data-k]"), function (card) {
@@ -482,7 +482,7 @@
             var k2 = r.dataset.k;
             if (SP[k2]) items += li("Speed detail", "速度細節", full);
             if (c[4]) items += li("Baseline detail", "基準說明", bi(c[4][0], c[4][1]));
-            if (QA[k2] && !/^Not tested/.test(QA[k2][0])) items += li("Question set", "題庫內容", bi("100 coding questions: HumanEval+ 50 (functions), MBPP+ 30 (programs), bug fix 12, long document 8; right answers counted", "100 題程式能力題：HumanEval+ 寫函式 50、MBPP+ 寫程式 30、除錯 12、長文件 8，計算答對題數"));
+            if (QA[k2] && !/^Not tested/.test(QA[k2][0])) items += li("Question set", "測試集內容", bi("100 coding questions: HumanEval+ 50 (functions), MBPP+ 30 (programs), bug fix 12, long document 8; right answers counted", "100 題程式能力題：HumanEval+ 寫函式 50、MBPP+ 寫程式 30、除錯 12、長文件 8，計算答對題數"));
             if (["sglang", "maya", "tensorfold", "gufo", "kyojin", "basalt", "magnitude", "optimize"].indexOf(k2) >= 0) items += li("Baseline scores", "基準分數", bi("llama.cpp Q4_K_M: Inkling 80 (12/14, b12887; 17 answers cut at the 2,048-token cap), Gemma 90–91 (12/08, 12/14, b11561; b12887 pending)", "llama.cpp Q4_K_M：Inkling 80 分（12/14，b12887；17 題因 2,048 token 上限未寫完記 0 分）；Gemma 90～91 分（12/08、12/14，b11561；b12887 待補）"));
             if (nt) nt.remove();
             why.insertAdjacentHTML("beforeend", '<ul class="al-env al-dl">' + items + "</ul>");
@@ -490,7 +490,7 @@
           var kv = function (x, sep) { var i = x.indexOf(sep); return '<span class="al-k">' + x.slice(0, i + 1) + "</span>" + (sep === ":" ? " " : "") + x.slice(i + 1).trim(); };
           var li2 = function (t) { return "<li>" + bi(kv(t[0], ":"), kv(t[1], "：")) + "</li>"; };
           /* David 2026-12-16 「速度要有推論框架 模型跟精度，品質要提到測什麼題庫」 */
-          var qk = r.dataset.k, qs = QA[qk] && !/^Not tested/.test(QA[qk][0]) ? [["Questions: HumanEval+ 50, MBPP+ 30, debugging 12, long-document 8 (100, coding)", "題庫：HumanEval+ 50、MBPP+ 30、除錯 12、長文件 8，共 100 題（程式能力）"]] : [["Test set: not tested", "題庫：未測"]];
+          var qk = r.dataset.k, qs = QA[qk] && !/^Not tested/.test(QA[qk][0]) ? [["Questions: HumanEval+ 50, MBPP+ 30, debugging 12, long-document 8 (100, coding)", "測試集：HumanEval+ 50、MBPP+ 30、除錯 12、長文件 8，共 100 題（程式能力）"]] : [["Test set: not tested", "測試集：未測"]];
           if (qk === "basalt") qs.push(["Models: Inkling 2 Mini / Gemma 4 26B", "模型：Inkling 2 Mini／Gemma 4 26B"]);
           old.innerHTML = '<b class="al-th">' + bi("Speed test", "速度測試") + '</b><ul class="al-ul al-env">' + c[3].map(li2).join("") + '</ul><b class="al-th">' + bi("Quality test", "品質測試") + '</b><ul class="al-ul al-env">' + qs.map(li2).join("") + "</ul>";
         });

@@ -8,8 +8,8 @@
   "第一組比較：Inkling 2 Mini 對 Gemma 4 26B，Gemma 完成；Inkling 其餘六套約 19:00，繁中知識因思考太長會到深夜（推估）"
  ],
  "foot": [
-  "Retested from 12/16 on llama.cpp b12887. Gemma without thinking, cap 4,096; Inkling cannot turn thinking off, so minimum thinking with cap 16,384 so cut-off answers are not counted wrong. Old 100-question scores (other dates and builds) will be replaced.",
-  "12/16 起以 llama.cpp b12887 重測。Gemma 不思考、上限 4,096；Inkling 思考無法關閉，用最少思考、上限 16,384，避免截斷算錯。程式 100 題舊分數（日期、版本不同）將由重測取代。"
+  "Retested from 12/16 on llama.cpp b12887 with standard test sets only. Gemma without thinking, cap 4,096; Inkling cannot turn thinking off, so minimum thinking with cap 16,384 so cut-off answers are not counted wrong.",
+  "12/16 起以 llama.cpp b12887 重測，只用標準測試集。Gemma 不思考、上限 4,096；Inkling 思考無法關閉，用最少思考、上限 16,384，避免截斷算錯。"
  ],
  "cmp": [
   "for comparison",
@@ -20,12 +20,6 @@
   "VIS 正式"
  ],
  "cols": [
-  {
-   "en": "Coding, 100 questions",
-   "zh": "程式 100 題",
-   "tip_en": "Our quick screen: HumanEval+ 50, MBPP+ 30, debugging 12, long-document 8; count of correct answers",
-   "tip_zh": "自製快篩：HumanEval+ 50、MBPP+ 30、除錯 12、長文件 8；計答對題數"
-  },
   {
    "en": "Traditional Chinese knowledge · TMMLU+",
    "zh": "繁中知識 TMMLU+",
@@ -88,12 +82,6 @@
    "cmp": false,
    "cells": [
     [
-     "92",
-     "92",
-     "12/16, b12887, cap 4,096. Old: 90–91 on b11561 (12/08, 12/14)",
-     "12/16，b12887，上限 4,096。舊：b11561 的 90～91（12/08、12/14）"
-    ],
-    [
      "71.5% (479/670)",
      "71.5%（479／670）"
     ],
@@ -143,14 +131,10 @@
    "cmp": true,
    "cells": [
     [
-     "Grading",
-     "評分中",
-     "Old score 80* (12/14, b12887; 17 cut off at the 2,048-token cap, so low)",
-     "舊分數 80*（12/14，b12887；17 題被 2,048 token 上限截斷，偏低）"
-    ],
-    [
      "Testing",
-     "測試中"
+     "測試中",
+     "TMMLU+ cap 4,096 (other sets 16,384); hitting the cap counts as wrong, and the count of capped answers is listed",
+     "TMMLU+ 上限 4,096（其他套 16,384），撞上限算答錯，另列撞上限題數"
     ],
     [
      "Testing",
@@ -163,8 +147,8 @@
     [
      "92.1% (151/164)",
      "92.1%（151／164）",
-     "EvalPlus official grader, 12/16; 3 answers hit the 16,384 cap",
-     "EvalPlus 官方評分，12/16；3 題撞 16,384 上限"
+     "EvalPlus official grader; base 159/164; 3 answers hit the 16,384 cap",
+     "EvalPlus 官方評分；base 159／164；3 題撞 16,384 上限"
     ],
     [
      "Testing",
@@ -193,10 +177,6 @@
    "zh": "Qwen3.6 35B",
    "cmp": false,
    "cells": [
-    [
-     "After the first pair",
-     "排在第一組之後"
-    ],
     [
      "After the first pair",
      "排在第一組之後"
@@ -275,10 +255,6 @@
     [
      "After the first pair",
      "排在第一組之後"
-    ],
-    [
-     "After the first pair",
-     "排在第一組之後"
     ]
    ]
   },
@@ -287,12 +263,6 @@
    "zh": "Gemma 4 31B",
    "cmp": true,
    "cells": [
-    [
-     "92",
-     "92",
-     "12/08, b11561, standard settings in the Optimize report",
-     "12/08，b11561，Optimize 報告原始設定"
-    ],
     [
      "After the first pair",
      "排在第一組之後"
@@ -338,12 +308,6 @@
    "cmp": true,
    "cells": [
     [
-     "89",
-     "89",
-     "Glimmer report",
-     "Glimmer 報告"
-    ],
-    [
      "After the first pair",
      "排在第一組之後"
     ],
@@ -382,14 +346,21 @@
    ]
   }
  ],
- "main_n": 6,
+ "main_n": 5,
  "speed_note": [
   "Speed is on the engine-speed page: the same model runs 2–4× faster on a better engine, so pick the model by capability and get speed from the engine.",
   "速度另見引擎速度頁：同一模型換引擎可快 2～4 倍，所以選模型看能力，速度靠引擎解決。"
  ],
- "first_note": {
-  "col": 3,
-  "en": "Tool calling: on par (1 question apart)",
-  "zh": "呼叫工具：相當（差 1 題）"
- }
+ "first_notes": [
+  {
+   "col": 2,
+   "en": "Tool calling: on par (1 question apart)",
+   "zh": "呼叫工具：相當（差 1 題）"
+  },
+  {
+   "col": 3,
+   "en": "Coding: identical (151 vs 151)",
+   "zh": "寫程式：相同（151 對 151）"
+  }
+ ]
 }
