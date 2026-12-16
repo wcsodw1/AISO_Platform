@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "10:02",
+ "updated": "10:46",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -427,28 +427,29 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T3bi Inkling Basalt, run 1 (re-run)",
      "name_zh": "兩卡一起跑一天劇本・T3bi・Inkling Basalt 第 1 輪（重跑）",
-     "status": "run",
+     "status": "done",
      "plan": [
       "09:51",
-      "10:50"
+      "10:44"
      ],
-     "note_en": "Card-stop check passed 09:58 (158 of 160 succeeded; Basalt outputs Inkling correctly) · day script from 09:59, to about 10:50",
-     "note_zh": "09:58 停卡驗證通過（160 筆成功 158；Basalt 輸出 Inkling 正常）・09:59 起日測，約到 10:50",
+     "note_en": "Done 09:51:38–10:44 (card-stop check passed 09:58) · Basalt 0.7.3, NVFP4 (different precision from Q4_K_M / BF16) · animation up; R&D grading pending",
+     "note_zh": "09:51:38～10:44 完成（09:58 停卡驗證通過）・Basalt 0.7.3、NVFP4（精度與 Q4_K_M／BF16 不同）・動畫已上，研發部評定待補",
      "blk_en": "T3bi",
-     "blk_zh": "T3bi"
+     "blk_zh": "T3bi",
+     "result": "two-card-sim.html"
     },
     {
      "key": "tc_t3_r1c",
      "pair": true,
-     "name_en": "Two cards, one-day script · T3 Gemma vLLM, run 1 (re-run)",
-     "name_zh": "兩卡一起跑一天劇本・T3・Gemma vLLM 第 1 輪（重跑）",
-     "status": "wait",
+     "name_en": "Two cards, one-day script · T3 Gemma vLLM nightly 0.34.0rc1, run 1 (re-run)",
+     "name_zh": "兩卡一起跑一天劇本・T3・Gemma vLLM nightly 0.34.0rc1 第 1 輪（重跑）",
+     "status": "run",
      "plan": [
-      "10:50",
-      "11:45"
+      "10:44",
+      "11:40"
      ],
-     "note_en": "About 10:50–11:45",
-     "note_zh": "約 10:50～11:45",
+     "note_en": "Started 10:44:02 · to about 11:40",
+     "note_zh": "10:44:02 起跑・約到 11:40",
      "blk_en": "T3",
      "blk_zh": "T3"
     },
@@ -937,28 +938,29 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T3bi Inkling Basalt, run 1 (re-run)",
      "name_zh": "兩卡一起跑一天劇本・T3bi・Inkling Basalt 第 1 輪（重跑）",
-     "status": "run",
+     "status": "done",
      "plan": [
       "09:51",
-      "10:50"
+      "10:44"
      ],
-     "note_en": "Card-stop check passed 09:58 (158 of 160 succeeded; Basalt outputs Inkling correctly) · day script from 09:59, to about 10:50",
-     "note_zh": "09:58 停卡驗證通過（160 筆成功 158；Basalt 輸出 Inkling 正常）・09:59 起日測，約到 10:50",
+     "note_en": "Done 09:51:38–10:44 (card-stop check passed 09:58) · Basalt 0.7.3, NVFP4 (different precision from Q4_K_M / BF16) · animation up; R&D grading pending",
+     "note_zh": "09:51:38～10:44 完成（09:58 停卡驗證通過）・Basalt 0.7.3、NVFP4（精度與 Q4_K_M／BF16 不同）・動畫已上，研發部評定待補",
      "blk_en": "T3bi",
-     "blk_zh": "T3bi"
+     "blk_zh": "T3bi",
+     "result": "two-card-sim.html"
     },
     {
      "key": "tc_t3_r1c",
      "pair": true,
-     "name_en": "Two cards, one-day script · T3 Gemma vLLM, run 1 (re-run)",
-     "name_zh": "兩卡一起跑一天劇本・T3・Gemma vLLM 第 1 輪（重跑）",
-     "status": "wait",
+     "name_en": "Two cards, one-day script · T3 Gemma vLLM nightly 0.34.0rc1, run 1 (re-run)",
+     "name_zh": "兩卡一起跑一天劇本・T3・Gemma vLLM nightly 0.34.0rc1 第 1 輪（重跑）",
+     "status": "run",
      "plan": [
-      "10:50",
-      "11:45"
+      "10:44",
+      "11:40"
      ],
-     "note_en": "About 10:50–11:45",
-     "note_zh": "約 10:50～11:45",
+     "note_en": "Started 10:44:02 · to about 11:40",
+     "note_zh": "10:44:02 起跑・約到 11:40",
      "blk_en": "T3",
      "blk_zh": "T3"
     },
