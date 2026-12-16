@@ -81,3 +81,13 @@ main.lt .lt-plan td.fail{color:#ef8f78}main.lt .lt-plan td.done{color:#6fdc9a}ma
 main.lt .lt-plan small.zhs,main.lt .lt-plan .lg-en{white-space:normal!important}
 main.lt details.lt-method{margin:18px 0}
 @media(max-width:600px){main.lt .lt-plan th,main.lt .lt-plan td{font-size:16px;padding:10px 6px}main.lt .lt-plan td:first-child,main.lt .lt-plan th:first-child{width:28%}}
+/* full capability grid (R&D 2026-12-16) */
+main.lt .lt-cap td:first-child,main.lt .lt-cap th:first-child{width:30%;font-weight:700}
+main.lt .lt-cap td:nth-child(2),main.lt .lt-cap td:nth-child(3){width:35%;font-weight:400}
+main.lt .lt-cap tr.lt-tier td{color:#d6b26b;font-weight:700;font-size:17px;padding-top:16px}
+main.lt .lt-c-done{color:#9cc3a0}
+main.lt .lt-c-run{color:#9fb6cf}
+main.lt .lt-c-grade{color:#d6b26b}
+main.lt .lt-c-queue,main.lt .lt-c-dl{color:#a3a9b5}
+.lt-cap-at{font-size:16px;color:#a3a9b5;font-weight:400}
+.lt-cap-n{font-size:16px;color:#a3a9b5;margin:8px 0 0}

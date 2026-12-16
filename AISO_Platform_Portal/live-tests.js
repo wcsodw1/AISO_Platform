@@ -45,7 +45,13 @@
     const run = sec("run").filter(r => timed(r) && !r.queue), next = sec("next").filter(r => timed(r) && !r.queue), hold = all.filter(r => !timed(r) && !r.queue);
     const cards = new Set(run.flatMap(r => [...(r.en || "").matchAll(/GPU\s*(\d+)/g)].map(m => m[1]))).size || run.length;
     $("ltHead").innerHTML = `<b>${bi(`${cards} ${cards === 1 ? "card" : "cards"} running`, `${cards} 張 GPU 執行中`)}</b><span>${bi(`PRO6000 · plan updated ${esc(S.as_of)}`, `PRO6000・安排更新 ${esc(S.as_of)}`)}</span>`;
-    $("ltLanes").innerHTML = table(bi("Now", "執行中"), run) + table(bi("Next", "接下來"), next) + table(bi("Up next, in order", "接著跑（依序）"), queue) +
+    /* R&D 2026-12-16 (David 「完整的能力測試呢？？？？」): the whole capability test as one grid, one row per test set */
+    const C = S.cap, CS = { done: ["✓", "✓"], grade: ["Grading", "評分中"], run: ["Running", "進行中"], queue: ["Queued", "排隊"], dl: ["Awaiting download approval", "待下載同意"] };
+    const capCell = c => { const k = c[0], t = c[1] || ""; const zh = t.replace("half each", "各一半").replace("GPU 2, 3", "GPU 2、3"); return `<td class="lt-c lt-c-${k}">${k === "done" ? `✓ ${esc(t)}` : bi(CS[k][0] + (t ? " " + esc(t) : ""), CS[k][1] + (zh ? " " + esc(zh) : ""))}</td>`; };
+    const capTbl = C ? `<section class="lt-lane"><h2>${bi(esc(C.title[0]), esc(C.title[1]))} <small class="lt-cap-at">${esc(C.as_of)}</small></h2><table class="lt-plan lt-cap"><thead><tr><th>${bi("Test set", "測試集")}</th>${C.models.map(m => `<th>${esc(m)}</th>`).join("")}</tr></thead><tbody>` +
+      C.tiers.map(t => `<tr class="lt-tier"><td colspan="${C.models.length + 1}">${bi(esc(t.en), esc(t.zh))}</td></tr>` + t.rows.map(r => `<tr><td>${esc(r[0])}</td>${r.slice(1).map(capCell).join("")}</tr>`).join("")).join("") +
+      `</tbody></table>${C.note ? `<p class="lt-cap-n">${bi(esc(C.note[0]), esc(C.note[1]))}</p>` : ""}</section>` : "";
+    $("ltLanes").innerHTML = capTbl + table(bi("Now", "執行中"), run) + table(bi("Next", "接下來"), next) + table(bi("Up next, in order", "接著跑（依序）"), queue) +
       (hold.length ? `<details class="lt-method"><summary>${bi(`Waiting or paused (${hold.length})`, `等決定／暫停（${hold.length}）`)}</summary>${table("", hold)}</details>` : "");
   }
   function history(D) {
