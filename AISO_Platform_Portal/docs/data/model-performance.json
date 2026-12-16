@@ -1,7 +1,7 @@
 {
  "intro": [
-  "Same RTX PRO 6000, same engine (llama.cpp Q4_K_M): how well each model answers.",
-  "同一張 RTX PRO 6000、同一引擎（llama.cpp Q4_K_M），比較各模型答題能力。"
+  "Same RTX PRO 6000, same engine (llama.cpp Q4_K_M): each model's speed and answers.",
+  "同一張 RTX PRO 6000、同一引擎（llama.cpp Q4_K_M），比較各模型速度與答題能力。"
  ],
  "first": [
   "First pair: Inkling 2 Mini vs Gemma 4 26B, starting once the benchmarks are downloaded",
@@ -101,7 +101,7 @@
  ],
  "rows": [
   {
-   "en": "Gemma 4 26B",
+   "en": "Gemma 4 26B", "speed": ["155 tok/s (baseline)", "155 tok/s（基準）"],
    "zh": "Gemma 4 26B",
    "cmp": false,
    "cells": [
@@ -160,7 +160,7 @@
    ]
   },
   {
-   "en": "Inkling 2 Mini",
+   "en": "Inkling 2 Mini", "speed": ["93 tok/s (40% slower)", "93 tok/s（慢 40%）", "dn"],
    "zh": "Inkling 2 Mini",
    "cmp": true,
    "cells": [
@@ -396,7 +396,7 @@
    ]
   },
   {
-   "en": "Muse Glimmer 30B", "href": "glimmer-report.html",
+   "en": "Muse Glimmer 30B", "speed": ["23–53% slower (5 users, 16K)", "慢 23～53%（5 人 16K）", "dn"], "href": "glimmer-report.html",
    "zh": "Muse Glimmer 30B",
    "cmp": true,
    "cells": [
