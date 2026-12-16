@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-06",
  "headline": {
-  "en": "Less video memory · Slower answers",
-  "zh": "顯存用量降低・回應時間增加",
+  "en": "Same model, output per second: +26–38% with enough video memory, +136–462% with memory capped; models larger than the card not yet tested",
+  "zh": "同一模型每秒輸出：顯存足夠時 +26～38%，限顯存時 +136～462%；超出顯存的大模型尚未驗證",
   "items": [
    [
     "The problem: a model normally has to sit in the graphics card's memory; if it is bigger than the card, it does not run well.",
