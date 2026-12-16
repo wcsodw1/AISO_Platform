@@ -4,8 +4,8 @@
   "同一張 RTX PRO 6000、同一引擎（llama.cpp Q4_K_M），比較各模型答題能力。"
  ],
  "first": [
-  "First pair: Inkling 2 Mini vs Gemma 4 26B — Gemma done; Inkling instruction-following and long documents about 19:10, TMMLU+ all done about 20:00–20:30 (estimate)",
-  "第一組比較：Inkling 2 Mini 對 Gemma 4 26B，Gemma 完成；Inkling 照指示回答、長文件約 19:10，TMMLU+ 約 20:00～20:30 全部完成（推估）"
+  "First pair: Inkling 2 Mini vs Gemma 4 26B — Gemma done; Inkling tier A about 21:00–22:30, depending on the RULER 64K trial",
+  "第一組比較：Inkling 2 Mini 對 Gemma 4 26B，Gemma 完成；Inkling A 層約 21:00～22:30（看 RULER 64K 試跑結果）"
  ],
  "foot": [
   "Retested from 12/16 on llama.cpp b12887 with standard test sets only. Gemma without thinking, cap 4,096. Inkling cannot turn thinking off, so minimum thinking; BFCL and HumanEval+ capped at 16,384, the rest at 4,096 (same as Gemma); hitting the cap counts as wrong, with the cut count listed.",
@@ -126,20 +126,20 @@
      "71.5%（479／670）"
     ],
     [
-     "Queued: from about 21:30 (estimate)",
-     "排隊：約 21:30 起（推估）"
+     "Preparing: after tier A",
+     "準備中：A 層之後"
     ],
     [
-     "Queued: from about 21:30 (estimate)",
-     "排隊：約 21:30 起（推估）"
+     "Preparing: after tier A",
+     "準備中：A 層之後"
     ],
     [
-     "Queued: from about 21:30 (estimate)",
-     "排隊：約 21:30 起（推估）"
+     "Preparing: after tier A",
+     "準備中：A 層之後"
     ],
     [
-     "Queued: from about 21:30 (estimate)",
-     "排隊：約 21:30 起（推估）"
+     "Preparing: after tier A",
+     "準備中：A 層之後"
     ]
    ]
   },
@@ -177,20 +177,20 @@
      "17:53 起 IFEval、RULER、TMMLU+ 上限 4,096（只有 BFCL、HumanEval+ 是 16,384），撞上限算答錯，另列撞上限題數"
     ],
     [
-     "Queued: from about 21:30 (estimate)",
-     "排隊：約 21:30 起（推估）"
+     "Preparing: after tier A",
+     "準備中：A 層之後"
     ],
     [
-     "Queued: from about 21:30 (estimate)",
-     "排隊：約 21:30 起（推估）"
+     "Preparing: after tier A",
+     "準備中：A 層之後"
     ],
     [
-     "Queued: from about 21:30 (estimate)",
-     "排隊：約 21:30 起（推估）"
+     "Preparing: after tier A",
+     "準備中：A 層之後"
     ],
     [
-     "Queued: from about 21:30 (estimate)",
-     "排隊：約 21:30 起（推估）"
+     "Preparing: after tier A",
+     "準備中：A 層之後"
     ]
    ]
   },

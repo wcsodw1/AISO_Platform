@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-16 18:25",
+ "as_of": "2026-12-16 18:50",
  "sections": [
   {
    "key": "done",
@@ -238,8 +238,8 @@
     {
      "en": "Capability test: Inkling 2 Mini (GPU 2)",
      "zh": "能力測試：Inkling 2 Mini（GPU 2）",
-     "what_en": "IFEval → RULER 64K → half of TMMLU+. From 16:59; Gemma done 17:35; all about 20:00–20:30 (estimate)",
-     "what_zh": "IFEval → RULER 64K → TMMLU+ 一半。16:59 起；Gemma 17:35 完成；全部約 20:00～20:30（推估）",
+     "what_en": "IFEval → RULER 64K → half of TMMLU+. From From 16:59; Gemma done 17:35; tier A about 21:00–22:30 (depends on the 64K trial)",
+     "what_zh": "IFEval → RULER 64K → TMMLU+ 一半。16:59 起；Gemma 17:35 完成；A 層約 21:00～22:30（看 64K 試跑結果）",
      "time_en": "From 16:59",
      "time_zh": "16:59 起",
      "href": "research.html#cat-models",
@@ -248,8 +248,8 @@
     {
      "en": "Capability test: Inkling 2 Mini (GPU 3)",
      "zh": "能力測試：Inkling 2 Mini（GPU 3）",
-     "what_en": "RULER 8K → other half of TMMLU+. From 16:59; Gemma done 17:35; all about 20:00–20:30 (estimate)",
-     "what_zh": "RULER 8K → TMMLU+ 另一半。16:59 起；Gemma 17:35 完成；全部約 20:00～20:30（推估）",
+     "what_en": "RULER 8K → other half of TMMLU+. From From 16:59; Gemma done 17:35; tier A about 21:00–22:30 (depends on the 64K trial)",
+     "what_zh": "RULER 8K → TMMLU+ 另一半。16:59 起；Gemma 17:35 完成；A 層約 21:00～22:30（看 64K 試跑結果）",
      "time_en": "From 16:59",
      "time_zh": "16:59 起",
      "href": "research.html#cat-models",
@@ -260,8 +260,8 @@
      "zh": "Colibri",
      "what_en": "Qwen3.6, real prompts + IFEval; only what fits",
      "what_zh": "Qwen3.6 真實提示＋IFEval，只跑放得下的",
-     "time_en": "About 03:05–04:30 (estimate) · GPU 2 · awaiting approval",
-     "time_zh": "約 03:05～04:30（推估）・GPU 2・待決策者同意",
+     "time_en": "After tier B, in order · about 90 min · GPU 2 · awaiting approval",
+     "time_zh": "B 層之後，依序・約 90 分・GPU 2・待決策者同意",
      "href": "colibri-report.html",
      "cat": "memory",
      "queue": 5
@@ -271,8 +271,8 @@
      "zh": "前綴重用兩卡（G4、G5）",
      "what_en": "G4: Basalt with reuse on (assuming a shared system prompt); G5 runs after VIS replies",
      "what_zh": "G4 Basalt 開重用（假設共用系統提示）；G5 等 VIS 回覆再跑",
-     "time_en": "About 02:15–03:05 (estimate) · GPU 2 + 3 · awaiting approval",
-     "time_zh": "約 02:15～03:05（推估）・GPU 2＋3・待決策者同意",
+     "time_en": "After tier B, in order · about 50 min · GPU 2 + 3 · awaiting approval",
+     "time_zh": "B 層之後，依序・約 50 分・GPU 2＋3・待決策者同意",
      "href": "reuse-report.html",
      "cat": "speedup",
      "queue": 4
@@ -282,8 +282,8 @@
      "zh": "EAGLE-4",
      "what_en": "Qwen3.8 SGLang, draft off / on",
      "what_zh": "Qwen3.8 SGLang 不開／開草稿",
-     "time_en": "About 00:00–01:15 (estimate) · GPU 2 · awaiting approval",
-     "time_zh": "約 00:00～01:15（推估）・GPU 2・待決策者同意",
+     "time_en": "After tier B, in order · about 75 min · GPU 2 · awaiting approval",
+     "time_zh": "B 層之後，依序・約 75 分・GPU 2・待決策者同意",
      "href": "eagle4-report.html",
      "cat": "speedup",
      "queue": 1
@@ -293,8 +293,8 @@
      "zh": "LMCache",
      "what_en": "Gemma vLLM; then Magnitude on the same card",
      "what_zh": "Gemma vLLM；接著同卡跑 Magnitude",
-     "time_en": "About 00:00–02:00 (estimate) · GPU 3 · awaiting approval",
-     "time_zh": "約 00:00～02:00（推估）・GPU 3・待決策者同意",
+     "time_en": "After tier B, in order · about 60 min · GPU 3 · awaiting approval",
+     "time_zh": "B 層之後，依序・約 60 分・GPU 3・待決策者同意",
      "href": "lmcache-report.html",
      "cat": "speedup",
      "queue": 2
@@ -311,8 +311,8 @@
      "zh": "Magnitude（G13）",
      "what_en": "Gemma and Inkling",
      "what_zh": "Gemma、Inkling",
-     "time_en": "By about 02:00 (estimate) · GPU 3 after LMCache · awaiting approval",
-     "time_zh": "約 02:00 前（推估）・GPU 3，接在 LMCache 後・待決策者同意",
+     "time_en": "After tier B, in order · about 60 min · GPU 3 after LMCache · awaiting approval",
+     "time_zh": "B 層之後，依序・約 60 分・GPU 3，接在 LMCache 後・待決策者同意",
      "href": "",
      "cat": "inf",
      "queue": 3
@@ -322,8 +322,8 @@
      "zh": "Maya（I5）",
      "what_en": "Inkling",
      "what_zh": "Inkling",
-     "time_en": "About 03:05–04:30 (estimate) · GPU 3 · awaiting approval",
-     "time_zh": "約 03:05～04:30（推估）・GPU 3・待決策者同意",
+     "time_en": "After tier B, in order · about 40 min · GPU 3 · awaiting approval",
+     "time_zh": "B 層之後，依序・約 40 分・GPU 3・待決策者同意",
      "href": "",
      "cat": "inf",
      "queue": 6
@@ -336,15 +336,15 @@
    "Full capability test: Gemma 4 26B vs Inkling 2 Mini (6 core + 4 extended)",
    "完整能力測試：Gemma 4 26B 對 Inkling 2 Mini（A 層 6 項＋B 層 4 項）"
   ],
-  "as_of": "18:40",
+  "as_of": "18:50",
   "models": [
    "Gemma 4 26B",
    "Inkling 2 Mini"
   ],
   "tiers": [
    {
-    "en": "Tier A (core)",
-    "zh": "A 層",
+    "en": "Tier A (core) · about 21:00–22:30, depending on the 64K trial",
+    "zh": "A 層・約 21:00～22:30（看 64K 試跑結果）",
     "rows": [
      [
       "BFCL",
@@ -387,7 +387,7 @@
       ],
       [
        "run",
-       "GPU 3 · 13 questions, result about 18:50"
+       "GPU 3 · 13-question trial from 18:23"
       ],
       [
        "One question per category first (13); if most stop thinking before writing an answer, switch to TMMLU+",
@@ -419,8 +419,8 @@
     ]
    },
    {
-    "en": "Tier B (extended)",
-    "zh": "B 層",
+    "en": "Tier B (extended) · after tier A, about 3.5 h",
+    "zh": "B 層・A 層之後，約 3.5 小時",
     "rows": [
      [
       "MBPP+",
@@ -436,11 +436,11 @@
      [
       "LongBench v2",
       [
-       "dling",
+       "dlq",
        ""
       ],
       [
-       "dling",
+       "dlq",
        ""
       ],
       [
@@ -451,31 +451,31 @@
      [
       "MMLU-Pro",
       [
-       "dling",
+       "dlq",
        ""
       ],
       [
-       "dling",
+       "dlq",
        ""
       ]
      ],
      [
       "KL divergence",
       [
-       "conving",
-       "original weights on host"
+       "cvq",
+       ""
       ],
       [
        "dling",
-       "BF16 52 GB"
+       "done about 18:55"
       ]
      ]
     ]
    }
   ],
   "note": [
-   "Extended tier runs after the core tier; download approved, starting around 21:30",
-   "B 層排在 A 層之後，已同意下載，約 21:30 起跑"
+   "Tier A about 21:00–22:30 (depends on the RULER 64K trial); tier B after it, about 3.5 h (downloads approved 18:30). Exact times follow once the trial result is in.",
+   "A 層約 21:00～22:30（看 64K 試跑結果）；B 層在 A 層之後，約 3.5 小時（18:30 已同意下載）。試跑結果出來後再填確定時間。"
   ]
  }
 }
