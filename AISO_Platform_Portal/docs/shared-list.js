@@ -25,6 +25,8 @@
     ".al-s{display:block;font-weight:700}.al-v{display:block;margin-top:2px;color:#a3a9b5}.al-bl{margin:0 0 10px;font-size:16px;color:#c9ccd3}.al-bl summary{cursor:pointer}.al-bl p{margin:6px 0 0}" +
     ".al-r.al-r4{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1.5fr) 1.5em;align-items:start}.al-hd{cursor:default;color:#a3a9b5;font-weight:600;padding-top:6px;padding-bottom:10px}.al-hd>b{font-size:16px}.al-hd:hover{background:none}.al-nt>span{display:block;position:relative;padding-left:14px;color:#c9ccd3;line-height:1.5}.al-nt>span::before{content:\"•\";position:absolute;left:0;color:#98a0ad}" +
     "@media(max-width:700px){.al-hd{display:none}.al-r.al-r4{grid-template-columns:minmax(0,1fr) 1.5em}.al-r4>span{grid-column:1/-1}}" +
+    ".al-desc{margin:28px 0 0}.al-desc>summary{cursor:pointer;color:var(--gold,#d6b26b);font-size:21.33px;font-weight:700;padding:8px 0}.al-desc>*:not(summary){margin-top:14px}" +
+    ".al-pick>.al-why{flex:1 1 100%;max-width:none;border:0;padding:4px 0 0;font-weight:400;font-size:18px}.al-why>b{display:block;margin-bottom:4px;color:var(--gold,#d6b26b)}" +
     ".al-pick{display:none;flex-wrap:wrap;gap:12px;padding:14px 12px 20px;background:rgba(216,199,121,.08);border-bottom:1px solid rgba(243,239,229,.12)}.al-r[aria-expanded=true]+.al-pick{display:flex}" +
     ".al-pick>*{flex:1 1 240px;max-width:360px;padding:14px 18px;border:1px solid rgba(216,199,121,.7);border-radius:8px!important;color:#f3efe5;text-decoration:none;font-size:18px;font-weight:700}.al-pick>a:hover{background:#d4bb6a;color:#14171c}.al-pick>span{border-style:dashed;opacity:.45}" +
     "@media(max-width:700px){.al-r{grid-template-columns:minmax(0,1fr) 1.5em}.al-r>b{grid-column:1}.al-r>span{grid-column:1/-1}.al-r>i{grid-column:2;grid-row:1}}";
@@ -129,6 +131,26 @@
         if (!host.classList.contains("br-list")) c = [c[0], c[1], c[2].filter(function (it) { return !/#(models|tier)$/.test(it[4]); })];
         return '<section id="al-' + i + '"><h2 class="al-cat">' + bi(c[0], c[1]) + " <b>" + c[2].length + "</b></h2>" + (!i && !host.classList.contains("br-list") ? DASH : "") /* DASH_HOOK */ + (i || (MF && MF !== "pro6000") ? "" : '<div class="al-bl"><details><summary>' + bi("Baseline: PRO 6000 · llama.cpp · Inkling 2 Mini / Gemma 4 26B · Q4_K_M ⓘ", "基準：PRO 6000・llama.cpp・Inkling 2 Mini／Gemma 4 26B・Q4_K_M ⓘ") + "</summary><p>" + bi("Baseline = one RTX PRO 6000 (96 GB) · llama.cpp · Inkling 2 Mini and Gemma 4 26B · Q4_K_M (KV f16) · 1 and 5 users × 4K/8K/16K input · 1,024 output · median of 3 · prefix cache off. Every engine in the side-by-side table is compared with this baseline on the same card; each row below names its own.", "基準＝RTX PRO 6000 單卡（96 GB）・llama.cpp・Inkling 2 Mini 與 Gemma 4 26B・Q4_K_M（KV f16）・1 人／5 人 × 輸入 4K／8K／16K・輸出 1024・3 次取中位數・前綴快取關閉。總表各引擎皆與同一張卡上的此基準比較；下列各項另標自己的對照。") + "</p><p>" + bi("llama.cpp (baseline): still competitive for one user with short input. vLLM: clearly faster with long input and more users, slower for one user at 4K; BF16 for Gemma, about 3× the video memory.", "llama.cpp（基準）：1 人、短輸入仍具競爭力。vLLM：長輸入、多人時明顯較快，1 人 4K 較慢；Gemma 用 BF16，顯存約 3 倍。") + "</p></details><p>" + bi("Most people per card at 4K (Gemma 4 26B): vLLM 20, then Basalt and SGLang 10.", "高併發：4K 單卡可服務人數最多為 vLLM 20 人，其次 Basalt、SGLang 10 人（Gemma 4 26B）。") + "</p></div>" + "") + (i || (MF && MF !== "pro6000") ? "" : host.classList.contains("br-list") ? '<a class="al-speed" href="' + B + 'engines">' + bi("Inference engines, side by side", "推論引擎比較") + "<span>" + bi("Speed, first word and answers →", "速度、首字與能力 →") + "</span></a>" : '<div class="al-speed al-two"><span>' + bi("Inference engines, side by side", "推論引擎比較") + '</span><span><a href="' + B + 'engines">' + bi("Summary: people, speed, answers →", "總表：人數、速度、答題 →") + '</a><a href="engine-speed.html">' + bi("Speed only, same conditions →", "同條件速度 →") + "</a></span></div>") + (c[2].some(function (it) { return NOTES[it[0]]; }) ? '<div class="al-r al-r4 al-hd" aria-hidden="true"><b>' + bi("Name", "名稱") + "</b><span>" + bi("Benefit", "效益") + "</span><span>" + bi("Result", "結果") + "</span><span>" + bi("Notes", "補充") + "</span><i></i></div>" : "") + c[2].map(function (it) { return row(E, it); }).join("") + "</section>";
       }).join("");
+      /* David 2026-12-16 「推論引擎為什麼長得跟其他不一樣」「那些描述可以放下面」: on Research the engine list comes first like every other category; the overview, baseline and links sit folded under it. */
+      var s0 = box.querySelector("#al-0");
+      if (s0 && !box.classList.contains("br-list")) {
+        var more = s0.querySelectorAll(":scope>.dh,:scope>.al-bl,:scope>.al-speed");
+        if (more.length) {
+          var d = document.createElement("details"); d.className = "al-desc"; d.innerHTML = "<summary>" + bi("Description", "描述") + "</summary>";
+          [].forEach.call(more, function (el) { d.appendChild(el); });
+          s0.appendChild(d);
+        }
+      }
+      /* same three columns as the other categories: the extra notes show when the row is opened, under 描述 */
+      if (!box.classList.contains("br-list")) {
+        [].forEach.call(box.querySelectorAll(".al-hd"), function (h) { h.remove(); });
+        [].forEach.call(box.querySelectorAll(".al-r4"), function (r) {
+          var nt = r.querySelector(".al-nt"), pick = r.nextElementSibling;
+          if (!nt || !pick || !pick.classList.contains("al-pick")) return;
+          var w = document.createElement("div"); w.className = "al-why"; w.innerHTML = "<b>" + bi("Description", "描述") + "</b>";
+          w.appendChild(nt); pick.appendChild(w); r.classList.remove("al-r4");
+        });
+      }
       if (box.querySelector("#al-4") && (!MF || MF === "pro6000")) quality(box.querySelector("#al-4"));
     }).catch(function () { box.innerHTML = "<p>" + bi("Could not load the list", "清單載入失敗") + "</p>"; });
   };
