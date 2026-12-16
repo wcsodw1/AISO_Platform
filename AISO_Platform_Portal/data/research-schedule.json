@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-16 17:55",
+ "as_of": "2026-12-16 18:10",
  "sections": [
   {
    "key": "done",
@@ -236,10 +236,20 @@
    "zh": "進行中",
    "rows": [
     {
-     "en": "Capability test: Inkling 2 Mini vs Gemma 4 26B (GPU 2, GPU 3)",
-     "zh": "能力測試：Inkling 2 Mini 對 Gemma 4 26B（GPU 2、GPU 3）",
-     "what_en": "llama.cpp b12887. Gemma 4 26B tier A all done 17:35; Inkling 2 Mini instruction-following and long documents about 19:10, TMMLU+ about 20:00–20:30 (estimate)",
-     "what_zh": "llama.cpp b12887。Gemma 4 26B A 層 17:35 全部完成；Inkling 2 Mini 照指示回答、長文件約 19:10，TMMLU+ 約 20:00～20:30（推估）",
+     "en": "Capability test: Inkling 2 Mini (GPU 2)",
+     "zh": "能力測試：Inkling 2 Mini（GPU 2）",
+     "what_en": "IFEval → RULER 64K → half of TMMLU+. From 16:59; Gemma done 17:35; all about 20:00–20:30 (estimate)",
+     "what_zh": "IFEval → RULER 64K → TMMLU+ 一半。16:59 起；Gemma 17:35 完成；全部約 20:00～20:30（推估）",
+     "time_en": "From 16:59",
+     "time_zh": "16:59 起",
+     "href": "research.html#cat-models",
+     "cat": "models"
+    },
+    {
+     "en": "Capability test: Inkling 2 Mini (GPU 3)",
+     "zh": "能力測試：Inkling 2 Mini（GPU 3）",
+     "what_en": "RULER 8K → other half of TMMLU+. From 16:59; Gemma done 17:35; all about 20:00–20:30 (estimate)",
+     "what_zh": "RULER 8K → TMMLU+ 另一半。16:59 起；Gemma 17:35 完成；全部約 20:00～20:30（推估）",
      "time_en": "From 16:59",
      "time_zh": "16:59 起",
      "href": "research.html#cat-models",
@@ -250,40 +260,44 @@
      "zh": "Colibri",
      "what_en": "Part 3 at 90%; waiting on the decision to download a model larger than video memory",
      "what_zh": "第 3 部分 90%；等超出顯存大模型的下載決定",
-     "time_en": "Waiting on decision",
-     "time_zh": "等決定",
+     "time_en": "After the capability test; time from the test team",
+     "time_zh": "能力測試之後；時間待測試部回報",
      "href": "colibri-report.html",
-     "cat": "memory"
+     "cat": "memory",
+     "queue": 4
     },
     {
      "en": "Prefix reuse",
      "zh": "前綴重用",
      "what_en": "First word 50–69% faster; two-card test waits for VIS's answer",
      "what_zh": "首字加速 50～69%；兩卡測試等 VIS 回覆",
-     "time_en": "Waiting on VIS",
-     "time_zh": "等 VIS 回覆",
+     "time_en": "After the capability test; time from the test team",
+     "time_zh": "能力測試之後；時間待測試部回報",
      "href": "reuse-report.html",
-     "cat": "speedup"
+     "cat": "speedup",
+     "queue": 2
     },
     {
      "en": "EAGLE-4",
      "zh": "EAGLE-4",
      "what_en": "3.1× faster for one user; Qwen3.8 runs tonight",
      "what_zh": "單人快 3.1 倍；今晚測 Qwen3.8",
-     "time_en": "Tonight",
-     "time_zh": "今晚",
+     "time_en": "After the capability test; time from the test team",
+     "time_zh": "能力測試之後；時間待測試部回報",
      "href": "eagle4-report.html",
-     "cat": "speedup"
+     "cat": "speedup",
+     "queue": 1
     },
     {
      "en": "LMCache",
      "zh": "LMCache",
      "what_en": "First word 67% faster on GPT-OSS-20B; same-model check (G6) to come",
      "what_zh": "GPT-OSS-20B 首字加速 67%；待同模型驗證（G6）",
-     "time_en": "Not scheduled",
-     "time_zh": "尚未排定",
+     "time_en": "After the capability test; time from the test team",
+     "time_zh": "能力測試之後；時間待測試部回報",
      "href": "lmcache-report.html",
-     "cat": "speedup"
+     "cat": "speedup",
+     "queue": 3
     }
    ]
   },
@@ -293,14 +307,26 @@
    "zh": "下一步（規劃）",
    "rows": [
     {
-     "en": "Magnitude (G13), Maya (I5)",
-     "zh": "Magnitude（G13）、Maya（I5）",
+     "en": "Magnitude (G13)",
+     "zh": "Magnitude（G13）",
      "what_en": "Deferred: Gemma and Inkling already use Basalt, so these do not change the answer",
      "what_zh": "延後：Gemma、Inkling 已定 Basalt，不改變結論",
-     "time_en": "Deferred",
-     "time_zh": "延後",
+     "time_en": "After the capability test; time from the test team",
+     "time_zh": "能力測試之後；時間待測試部回報",
      "href": "",
-     "cat": "inf"
+     "cat": "inf",
+     "queue": 5
+    },
+    {
+     "en": "Maya (I5)",
+     "zh": "Maya（I5）",
+     "what_en": "Deferred: Gemma and Inkling already use Basalt, so these do not change the answer",
+     "what_zh": "延後：Gemma、Inkling 已定 Basalt，不改變結論",
+     "time_en": "After the capability test; time from the test team",
+     "time_zh": "能力測試之後；時間待測試部回報",
+     "href": "",
+     "cat": "inf",
+     "queue": 6
     },
     {
      "en": "Prefix reuse on two cards (G4, G5)",

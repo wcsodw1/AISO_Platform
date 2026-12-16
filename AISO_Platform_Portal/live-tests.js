@@ -40,10 +40,12 @@
     rows.map(r => `<tr><td>${bi(esc(r.time_en), esc(r.time_zh))}</td><td>${bi(esc(r.en), esc(r.zh))}</td><td>${bi(esc(r.what_en), esc(r.what_zh))}</td></tr>`).join("") + "</tbody></table></section>" : "";
   function plan(S) {
     const sec = k => ((S.sections || []).find(s => s.key === k) || {}).rows || [];
-    const run = sec("run").filter(timed), next = sec("next").filter(timed), hold = [...sec("run"), ...sec("next")].filter(r => !timed(r));
-    const cards = new Set(run.map(r => (/GPU\s*(\d+)/.exec(r.en) || [])[1]).filter(Boolean)).size || run.length;
+    /* R&D 2026-12-16 (David 「不是有兩張？？？」): count every GPU named in a running row; rows with "queue" form an ordered 接著跑 block */
+    const all = [...sec("run"), ...sec("next")], queue = all.filter(r => r.queue).sort((a, b) => a.queue - b.queue);
+    const run = sec("run").filter(r => timed(r) && !r.queue), next = sec("next").filter(r => timed(r) && !r.queue), hold = all.filter(r => !timed(r) && !r.queue);
+    const cards = new Set(run.flatMap(r => [...(r.en || "").matchAll(/GPU\s*(\d+)/g)].map(m => m[1]))).size || run.length;
     $("ltHead").innerHTML = `<b>${bi(`${cards} ${cards === 1 ? "card" : "cards"} running`, `${cards} 張 GPU 執行中`)}</b><span>${bi(`PRO6000 · plan updated ${esc(S.as_of)}`, `PRO6000・安排更新 ${esc(S.as_of)}`)}</span>`;
-    $("ltLanes").innerHTML = table(bi("Now", "執行中"), run) + table(bi("Next", "接下來"), next) +
+    $("ltLanes").innerHTML = table(bi("Now", "執行中"), run) + table(bi("Next", "接下來"), next) + table(bi("Up next, in order", "接著跑（依序）"), queue) +
       (hold.length ? `<details class="lt-method"><summary>${bi(`Waiting or paused (${hold.length})`, `等決定／暫停（${hold.length}）`)}</summary>${table("", hold)}</details>` : "");
   }
   function history(D) {
