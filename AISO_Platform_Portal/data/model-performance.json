@@ -140,20 +140,20 @@
      "71.5%（479／670）"
     ],
     [
-     "Preparing: question file awaiting download approval",
-     "準備中：題庫檔待下載同意"
+     "Preparing: awaiting download approval (1 MB)",
+     "準備中：待下載同意（1 MB）"
+    ],
+    [
+     "Preparing: queued",
+     "準備中：排隊"
     ],
     [
      "Testing (from 23:29)",
      "測試中（23:29 起）"
     ],
     [
-     "Testing (from 23:29)",
-     "測試中（23:29 起）"
-    ],
-    [
-     "Preparing: after MMLU-Pro and LongBench v2",
-     "準備中：排在 MMLU-Pro、LongBench v2 之後"
+     "Preparing: queued",
+     "準備中：排隊"
     ]
    ]
   },
@@ -193,24 +193,24 @@
     [
      "76.4% (512/670)",
      "76.4%（512／670）",
-     "91 hit the 4,096 cap (30 reasoning loops); counting only answered questions: 88.4%",
-     "91 題撞 4,096 上限（其中 30 題思考迴圈）；只算有作答的答對率 88.4%"
+     "91 hit the cap and count as wrong (30 loops, 61 too long); counting only answered questions: 88.4%",
+     "撞上限 91 題（迴圈 30、太長 61）算錯；只算有作答 88.4%"
     ],
     [
-     "Preparing: question file awaiting download approval",
-     "準備中：題庫檔待下載同意"
+     "Preparing: awaiting download approval (1 MB)",
+     "準備中：待下載同意（1 MB）"
+    ],
+    [
+     "Preparing: queued",
+     "準備中：排隊"
     ],
     [
      "Testing (from 23:29)",
      "測試中（23:29 起）"
     ],
     [
-     "Testing (from 23:29)",
-     "測試中（23:29 起）"
-    ],
-    [
-     "Preparing: after MMLU-Pro and LongBench v2",
-     "準備中：排在 MMLU-Pro、LongBench v2 之後"
+     "Preparing: queued",
+     "準備中：排隊"
     ]
    ]
   },
@@ -493,8 +493,18 @@
    ]
   }
  ],
- "verdict": [
-  "Inkling matches Gemma on tool calling, coding and following instructions, is better on Traditional-Chinese knowledge (+4.9), and is clearly weaker on long documents (8K −15.4, 64K −7.3), mainly because its reasoning does not stop and the answer never gets written within the cap",
-  "Inkling 呼叫工具、寫程式、照指示回答與 Gemma 相當，繁中知識較好（+4.9）；長文件明顯較弱（8K −15.4、64K −7.3），主因是思考停不下來，在上限內沒寫出答案"
+ "summary": [
+  [
+   "Result: on par with Gemma on tool calling, coding and instruction following; Inkling +4.9 on Traditional Chinese knowledge; clearly weaker on long documents (8K −15.4, 64K −7.3)",
+   "結果：呼叫工具、寫程式、照指示回答三項與 Gemma 相當；繁中知識 Inkling 高 4.9 分；長文件 Inkling 明顯較弱（8K −15.4、64K −7.3）"
+  ],
+  [
+   "Cost: Inkling's reasoning cannot be turned off; it writes 2–14× more per question and takes 5–12× longer, and some answers never get written within the cap",
+   "代價：Inkling 思考無法關閉，每題輸出多 2～14 倍、耗時多 5～12 倍，部分題目在上限內沒寫出答案"
+  ],
+  [
+   "Recommendation: Gemma for long documents and fast replies; Inkling may suit Traditional Chinese knowledge Q&A if the output cap is raised",
+   "建議：長文件與需要快速回應的用途用 Gemma；繁中知識問答可考慮 Inkling，但要放寬輸出上限"
+  ]
  ]
 }
