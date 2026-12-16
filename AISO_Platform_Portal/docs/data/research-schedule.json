@@ -238,8 +238,8 @@
     {
      "en": "Capability test: Inkling 2 Mini vs Gemma 4 26B (GPU 2, GPU 3)",
      "zh": "能力測試：Inkling 2 Mini 對 Gemma 4 26B（GPU 2、GPU 3）",
-     "what_en": "llama.cpp b12887. Gemma 4 26B tier A all done 17:35; Inkling 2 Mini (minimum thinking, cap 16,384): other six sets about 19:00, TMMLU+ late tonight (long thinking; estimate)",
-     "what_zh": "llama.cpp b12887。Gemma 4 26B A 層 17:35 全部完成；Inkling 2 Mini（最少思考、上限 16,384）其餘六套約 19:00，繁中知識因思考太長會到深夜（推估）",
+     "what_en": "llama.cpp b12887. Gemma 4 26B tier A all done 17:35; Inkling 2 Mini instruction-following and long documents about 19:10, TMMLU+ about 20:00–20:30 (estimate)",
+     "what_zh": "llama.cpp b12887。Gemma 4 26B A 層 17:35 全部完成；Inkling 2 Mini 照指示回答、長文件約 19:10，TMMLU+ 約 20:00～20:30（推估）",
      "time_en": "From 16:59",
      "time_zh": "16:59 起",
      "href": "research.html#cat-models",

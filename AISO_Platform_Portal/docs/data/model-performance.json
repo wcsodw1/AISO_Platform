@@ -4,8 +4,8 @@
   "同一張 RTX PRO 6000、同一引擎（llama.cpp Q4_K_M），比較各模型答題能力。"
  ],
  "first": [
-  "First pair: Inkling 2 Mini vs Gemma 4 26B — Gemma done; Inkling's other six sets about 19:00, TMMLU+ late tonight (long thinking; estimate)",
-  "第一組比較：Inkling 2 Mini 對 Gemma 4 26B，Gemma 完成；Inkling 其餘六套約 19:00，繁中知識因思考太長會到深夜（推估）"
+  "First pair: Inkling 2 Mini vs Gemma 4 26B — Gemma done; Inkling instruction-following and long documents about 19:10, TMMLU+ all done about 20:00–20:30 (estimate)",
+  "第一組比較：Inkling 2 Mini 對 Gemma 4 26B，Gemma 完成；Inkling 照指示回答、長文件約 19:10，TMMLU+ 約 20:00～20:30 全部完成（推估）"
  ],
  "foot": [
   "Retested from 12/16 on llama.cpp b12887 with standard test sets only. Gemma without thinking, cap 4,096. Inkling cannot turn thinking off, so minimum thinking; BFCL and HumanEval+ capped at 16,384, the rest at 4,096 (same as Gemma); hitting the cap counts as wrong, with the cut count listed.",
@@ -169,8 +169,8 @@
     [
      "Testing",
      "測試中",
-     "TMMLU+ cap 4,096 (other sets 16,384); hitting the cap counts as wrong, and the count of capped answers is listed",
-     "TMMLU+ 上限 4,096（其他套 16,384），撞上限算答錯，另列撞上限題數"
+     "From 17:53 IFEval, RULER and TMMLU+ capped at 4,096 (only BFCL and HumanEval+ at 16,384); hitting the cap counts as wrong, with the cut count listed",
+     "17:53 起 IFEval、RULER、TMMLU+ 上限 4,096（只有 BFCL、HumanEval+ 是 16,384），撞上限算答錯，另列撞上限題數"
     ],
     [
      "Tier B: run when choosing a model",
