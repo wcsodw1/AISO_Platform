@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "11:00",
+ "updated": "12:00",
  "machine": "PRO6000",
  "gpus": [
   {
@@ -443,28 +443,44 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T3 Gemma vLLM nightly 0.34.0rc1, run 1 (re-run)",
      "name_zh": "兩卡一起跑一天劇本・T3・Gemma vLLM nightly 0.34.0rc1 第 1 輪（重跑）",
-     "status": "run",
+     "status": "done",
      "plan": [
       "10:44",
-      "11:40"
+      "11:34"
      ],
-     "note_en": "Started 10:44:02 · to about 11:40",
-     "note_zh": "10:44:02 起跑・約到 11:40",
+     "note_en": "Done 10:44:02–11:33:46 · BF16 · normal and peak met (0.6 / 3.1 s); behind Basalt; Gemma best = Basalt",
+     "note_zh": "10:44:02～11:33:46 完成・BF16・平時、尖峰達標（0.6／3.1 秒）；不如 Basalt；Gemma 最佳＝Basalt",
      "blk_en": "T3",
-     "blk_zh": "T3"
+     "blk_zh": "T3",
+     "result": "two-card-sim.html"
     },
     {
      "key": "tc_t3c_r1",
      "pair": true,
      "name_en": "Two cards, one-day script · T3c SGLang, run 1",
      "name_zh": "兩卡一起跑一天劇本・T3c・SGLang 第 1 輪",
+     "status": "fail",
+     "plan": [
+      "11:34",
+      "11:35"
+     ],
+     "note_en": "Failed 11:34 after 40 s: SGLang's memory setting could not hold Gemma (KV reserve too small); rerun with memory ratio 0.90 chosen by R&D",
+     "note_zh": "11:34 失敗（40 秒）：SGLang 記憶體配置放不下 Gemma（KV 預留不足）；研發部選記憶體比例 0.90 後重跑",
+     "blk_en": "T3c",
+     "blk_zh": "T3c"
+    },
+    {
+     "key": "tc_t3c_r1b",
+     "pair": true,
+     "name_en": "Two cards, one-day script · T3c SGLang, run 1 (rerun, memory 0.90)",
+     "name_zh": "兩卡一起跑一天劇本・T3c・SGLang 第 1 輪（重跑，記憶體 0.90）",
      "status": "wait",
      "plan": [
-      "11:40",
-      "12:35"
+      "12:30",
+      "13:25"
      ],
-     "note_en": "To about 12:35",
-     "note_zh": "約到 12:35",
+     "note_en": "About 12:30–13:25",
+     "note_zh": "約 12:30～13:25",
      "blk_en": "T3c",
      "blk_zh": "T3c"
     },
@@ -473,13 +489,13 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T3di Inkling llama.cpp, run 1",
      "name_zh": "兩卡一起跑一天劇本・T3di・Inkling llama.cpp 第 1 輪",
-     "status": "wait",
+     "status": "run",
      "plan": [
-      "12:35",
-      "13:30"
+      "11:34",
+      "12:30"
      ],
-     "note_en": "To about 13:30",
-     "note_zh": "約到 13:30",
+     "note_en": "Started 11:34:31 · to about 12:30",
+     "note_zh": "11:34:31 起跑・約到 12:30",
      "blk_en": "T3di",
      "blk_zh": "T3di"
     },
@@ -490,11 +506,11 @@
      "name_zh": "兩卡一起跑一天劇本・T8・Qwen3.6 第 1 輪",
      "status": "wait",
      "plan": [
-      "13:30",
-      "14:25"
+      "13:25",
+      "14:20"
      ],
-     "note_en": "To about 14:25",
-     "note_zh": "約到 14:25",
+     "note_en": "About 13:25–14:20",
+     "note_zh": "約 13:25～14:20",
      "blk_en": "T8",
      "blk_zh": "T8"
     },
@@ -505,11 +521,11 @@
      "name_zh": "兩卡一起跑一天劇本・T7／T7i 最佳引擎",
      "status": "wait",
      "plan": [
-      "14:25",
-      "16:15"
+      "14:20",
+      "16:10"
      ],
-     "note_en": "To about 16:15 · on the best engine chosen by R&D",
-     "note_zh": "約到 16:15・用研發部選的最佳引擎",
+     "note_en": "About 14:20–16:10 · Inkling on Basalt; Gemma on Basalt",
+     "note_zh": "約 14:20～16:10・Inkling 用 Basalt；Gemma 用 Basalt",
      "blk_en": "T7 / T7i",
      "blk_zh": "T7／T7i"
     },
@@ -996,28 +1012,44 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T3 Gemma vLLM nightly 0.34.0rc1, run 1 (re-run)",
      "name_zh": "兩卡一起跑一天劇本・T3・Gemma vLLM nightly 0.34.0rc1 第 1 輪（重跑）",
-     "status": "run",
+     "status": "done",
      "plan": [
       "10:44",
-      "11:40"
+      "11:34"
      ],
-     "note_en": "Started 10:44:02 · to about 11:40",
-     "note_zh": "10:44:02 起跑・約到 11:40",
+     "note_en": "Done 10:44:02–11:33:46 · BF16 · normal and peak met (0.6 / 3.1 s); behind Basalt; Gemma best = Basalt",
+     "note_zh": "10:44:02～11:33:46 完成・BF16・平時、尖峰達標（0.6／3.1 秒）；不如 Basalt；Gemma 最佳＝Basalt",
      "blk_en": "T3",
-     "blk_zh": "T3"
+     "blk_zh": "T3",
+     "result": "two-card-sim.html"
     },
     {
      "key": "tc_t3c_r1",
      "pair": true,
      "name_en": "Two cards, one-day script · T3c SGLang, run 1",
      "name_zh": "兩卡一起跑一天劇本・T3c・SGLang 第 1 輪",
+     "status": "fail",
+     "plan": [
+      "11:34",
+      "11:35"
+     ],
+     "note_en": "Failed 11:34 after 40 s: SGLang's memory setting could not hold Gemma (KV reserve too small); rerun with memory ratio 0.90 chosen by R&D",
+     "note_zh": "11:34 失敗（40 秒）：SGLang 記憶體配置放不下 Gemma（KV 預留不足）；研發部選記憶體比例 0.90 後重跑",
+     "blk_en": "T3c",
+     "blk_zh": "T3c"
+    },
+    {
+     "key": "tc_t3c_r1b",
+     "pair": true,
+     "name_en": "Two cards, one-day script · T3c SGLang, run 1 (rerun, memory 0.90)",
+     "name_zh": "兩卡一起跑一天劇本・T3c・SGLang 第 1 輪（重跑，記憶體 0.90）",
      "status": "wait",
      "plan": [
-      "11:40",
-      "12:35"
+      "12:30",
+      "13:25"
      ],
-     "note_en": "To about 12:35",
-     "note_zh": "約到 12:35",
+     "note_en": "About 12:30–13:25",
+     "note_zh": "約 12:30～13:25",
      "blk_en": "T3c",
      "blk_zh": "T3c"
     },
@@ -1026,13 +1058,13 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T3di Inkling llama.cpp, run 1",
      "name_zh": "兩卡一起跑一天劇本・T3di・Inkling llama.cpp 第 1 輪",
-     "status": "wait",
+     "status": "run",
      "plan": [
-      "12:35",
-      "13:30"
+      "11:34",
+      "12:30"
      ],
-     "note_en": "To about 13:30",
-     "note_zh": "約到 13:30",
+     "note_en": "Started 11:34:31 · to about 12:30",
+     "note_zh": "11:34:31 起跑・約到 12:30",
      "blk_en": "T3di",
      "blk_zh": "T3di"
     },
@@ -1043,11 +1075,11 @@
      "name_zh": "兩卡一起跑一天劇本・T8・Qwen3.6 第 1 輪",
      "status": "wait",
      "plan": [
-      "13:30",
-      "14:25"
+      "13:25",
+      "14:20"
      ],
-     "note_en": "To about 14:25",
-     "note_zh": "約到 14:25",
+     "note_en": "About 13:25–14:20",
+     "note_zh": "約 13:25～14:20",
      "blk_en": "T8",
      "blk_zh": "T8"
     },
@@ -1058,11 +1090,11 @@
      "name_zh": "兩卡一起跑一天劇本・T7／T7i 最佳引擎",
      "status": "wait",
      "plan": [
-      "14:25",
-      "16:15"
+      "14:20",
+      "16:10"
      ],
-     "note_en": "To about 16:15 · on the best engine chosen by R&D",
-     "note_zh": "約到 16:15・用研發部選的最佳引擎",
+     "note_en": "About 14:20–16:10 · Inkling on Basalt; Gemma on Basalt",
+     "note_zh": "約 14:20～16:10・Inkling 用 Basalt；Gemma 用 Basalt",
      "blk_en": "T7 / T7i",
      "blk_zh": "T7／T7i"
     },
@@ -1501,8 +1533,8 @@
      "引擎參數"
     ],
     [
-     "llama.cpp b12887 Q4_K_M, KV f16, flash attention on, batch 1024, prompt cache off. vLLM v0.29.0 BF16, prefix cache off. SGLang BF16, radix cache off. An optimization changes only its own setting.",
-     "llama.cpp b12887 Q4_K_M、KV f16、Flash Attention 開、batch 1024、prompt cache 關。vLLM v0.29.0 BF16、前綴快取關。SGLang BF16、radix cache 關。開優化時只改該項參數。"
+     "llama.cpp b12887 Q4_K_M, KV f16, flash attention on, batch 1024, prompt cache off. vLLM nightly 0.34.0rc1 BF16 (T3, T3i), prefix cache off. SGLang BF16, radix cache off. An optimization changes only its own setting.",
+     "llama.cpp b12887 Q4_K_M、KV f16、Flash Attention 開、batch 1024、prompt cache 關。vLLM nightly 0.34.0rc1 BF16（T3、T3i）、前綴快取關。SGLang BF16、radix cache 關。開優化時只改該項參數。"
     ]
    ]
   ]
