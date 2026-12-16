@@ -1,8 +1,8 @@
 {
  "dynamo": {
   "story": [
-   "16 people ask about the same long document (about 16K tokens); two cards.",
-   "16 個併發請求查詢同一份長文件（約 1.6 萬 token），使用兩張 GPU。"
+   "NVIDIA Dynamo 1.7.1 on vLLM 0.29.0, Gemma 4 26B (BF16), 2 × NVIDIA RTX PRO 6000: with 16 people asking about the same long document (about 16K tokens), cache-aware routing beat taking turns.",
+   "NVIDIA Dynamo 1.7.1 搭配 vLLM 0.29.0、Gemma 4 26B（BF16）、2 張 NVIDIA RTX PRO 6000：16 人同時查詢同一份長文件（約 1.6 萬 token）時，依快取位置分派優於輪流分派。"
   ],
   "a": [
    [
