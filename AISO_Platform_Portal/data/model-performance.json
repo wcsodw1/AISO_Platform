@@ -57,34 +57,16 @@
    "tip_zh": "8K 與 64K 各 13 類 × 10 題；A 層"
   },
   {
-   "en": "Taiwan knowledge · TMLU",
-   "zh": "台灣知識 TMLU",
-   "tip_en": "370 questions (37 subjects × 10); tier B",
-   "tip_zh": "370 題（37 科 × 10）；B 層"
-  },
-  {
    "en": "Knowledge and reasoning · MMLU-Pro",
    "zh": "知識與推理 MMLU-Pro",
    "tip_en": "420 questions (14 subjects × 30); tier B",
    "tip_zh": "420 題（14 科 × 30）；B 層"
   },
   {
-   "en": "Hard reasoning · GPQA Diamond",
-   "zh": "高難度推理 GPQA Diamond",
-   "tip_en": "198 questions; tier B; questions not published",
-   "tip_zh": "198 題；B 層；題目不公開"
-  },
-  {
    "en": "Writing code · MBPP+",
    "zh": "寫程式 MBPP+",
    "tip_en": "378 problems, EvalPlus; tier B",
    "tip_zh": "378 題，EvalPlus；B 層"
-  },
-  {
-   "en": "Code, unseen · LiveCodeBench",
-   "zh": "寫程式（防背題）LiveCodeBench",
-   "tip_en": "About 150 problems from the last 6 months, fixed version; tier B",
-   "tip_zh": "約 150 題，最近 6 個月、版本固定；B 層"
   },
   {
    "en": "Long documents, real · LongBench v2",
@@ -110,18 +92,6 @@
      "90～91",
      "12/08, 12/14, b11561",
      "12/08、12/14，b11561"
-    ],
-    [
-     "Not tested",
-     "未測"
-    ],
-    [
-     "Not tested",
-     "未測"
-    ],
-    [
-     "Not tested",
-     "未測"
     ],
     [
      "Not tested",
@@ -207,18 +177,6 @@
     [
      "Not tested",
      "未測"
-    ],
-    [
-     "Not tested",
-     "未測"
-    ],
-    [
-     "Not tested",
-     "未測"
-    ],
-    [
-     "Not tested",
-     "未測"
     ]
    ]
   },
@@ -266,18 +224,6 @@
     [
      "Not tested",
      "未測"
-    ],
-    [
-     "Not tested",
-     "未測"
-    ],
-    [
-     "Not tested",
-     "未測"
-    ],
-    [
-     "Not tested",
-     "未測"
     ]
    ]
   },
@@ -286,18 +232,6 @@
    "zh": "Qwen3.8 27B",
    "cmp": false,
    "cells": [
-    [
-     "Not tested",
-     "未測"
-    ],
-    [
-     "Not tested",
-     "未測"
-    ],
-    [
-     "Not tested",
-     "未測"
-    ],
     [
      "Not tested",
      "未測"
@@ -386,18 +320,6 @@
     [
      "Not tested",
      "未測"
-    ],
-    [
-     "Not tested",
-     "未測"
-    ],
-    [
-     "Not tested",
-     "未測"
-    ],
-    [
-     "Not tested",
-     "未測"
     ]
    ]
   },
@@ -412,18 +334,6 @@
      "89",
      "Glimmer report",
      "Glimmer 報告"
-    ],
-    [
-     "Not tested",
-     "未測"
-    ],
-    [
-     "Not tested",
-     "未測"
-    ],
-    [
-     "Not tested",
-     "未測"
     ],
     [
      "Not tested",
