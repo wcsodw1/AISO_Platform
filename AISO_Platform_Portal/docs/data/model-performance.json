@@ -510,16 +510,16 @@
  ],
  "summary": [
   [
-   "Result: on par with Gemma on tool calling, coding and instruction following; Inkling +4.9 on Traditional Chinese knowledge; clearly weaker on long documents (8K −15.4, 64K −7.3)",
-   "結果：呼叫工具、寫程式、照指示回答三項與 Gemma 相當；繁中知識 Inkling 高 4.9 分；長文件 Inkling 明顯較弱（8K −15.4、64K −7.3）"
+   "Result: on par with Gemma on tool calling, coding and instruction following; Inkling is better on knowledge and reasoning (Traditional Chinese +4.9, MMLU-Pro +8.5); clearly weaker on long documents (RULER 8K −15.4, 64K −7.3)",
+   "結果：呼叫工具、寫程式、照指示回答與 Gemma 相當；知識與推理 Inkling 較好（繁中知識 +4.9、MMLU-Pro +8.5）；長文件 Inkling 明顯較弱（RULER 8K −15.4、64K −7.3）"
   ],
   [
    "Cost: Inkling's reasoning cannot be turned off; it writes 2–14× more per question and takes 5–12× longer, and some answers never get written within the cap",
    "代價：Inkling 思考無法關閉，每題輸出多 2～14 倍、耗時多 5～12 倍，部分題目在上限內沒寫出答案"
   ],
   [
-   "Recommendation: Gemma for long documents and fast replies; Inkling may suit Traditional Chinese knowledge Q&A if the output cap is raised",
-   "建議：長文件與需要快速回應的用途用 Gemma；繁中知識問答可考慮 Inkling，但要放寬輸出上限"
+   "Recommendation: Gemma for long documents and fast replies; Inkling may suit knowledge and reasoning Q&A if the output cap is raised and slower replies are acceptable",
+   "建議：長文件與需要快速回應的用途用 Gemma；知識與推理類問答可考慮 Inkling，但要放寬輸出上限並接受較慢的回應"
   ]
  ]
 }
