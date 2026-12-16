@@ -34,6 +34,22 @@
       <p class="v2-sub">Compute a Shared Opening Once<span class="zh-i">共用前文只計算一次（KV 重用）</span></p>
     </section>
     <div class="lr-box lr-concl rs-head" id="lmHead"></div>
+    <div class="lr-box" id="rsArch"></div>
+    <script>(function () {
+      function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+      var rect = function (x, y, w, h, fill, stroke, sw, dash) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (sw || 1.5) + '"' + (dash ? ' stroke-dasharray="6 5"' : "") + "/>"; };
+      var txt = function (x, y, t, o) { o = o || {}; return '<text x="' + x + '" y="' + y + '" text-anchor="middle" fill="' + (o.c || "#f3efe5") + '" font-size="' + (o.s || 18) + '" font-weight="' + (o.w || 700) + '">' + esc(t) + "</text>"; };
+      var line = function (x1, y1, x2, y2, c) { return '<path d="M' + x1 + " " + y1 + "L" + x2 + " " + y2 + '" stroke="' + c + '" stroke-width="2" fill="none"/>'; };
+      var users = rect(8, 120, 120, 90, "rgba(255,255,255,.06)", "#a89c88") + txt(68, 160, "Users", { s: 18 }) + txt(68, 186, "same opening", { s: 15, w: 500, c: "#cfc7b4" });
+      var gpu = function (sub) { return rect(170, 60, 230, 210, "rgba(157,184,140,.12)", "#9db88c") + txt(285, 90, "PRO6000 server", { s: 18 }) + rect(190, 112, 190, 62, "rgba(255,255,255,.07)", "rgba(255,255,255,.28)") + txt(285, 138, "Same engine + GPU", { s: 18 }) + txt(285, 161, sub, { s: 15, w: 500, c: "#cfc7b4" }); };
+      var svgNo = users + line(128, 165, 170, 143, "#a89c88") + gpu("reuse switched off") + rect(190, 196, 190, 56, "rgba(217,138,102,.14)", "#d98a66", 2, true) + txt(285, 220, "Reads it again", { c: "#d98a66", s: 17, w: 800 }) + txt(285, 241, "for every request", { c: "#d98a66", s: 15, w: 500 });
+      var svgYes = users + line(128, 165, 170, 143, "#a89c88") + gpu("reuse switched on") + rect(190, 196, 190, 56, "rgba(122,167,255,.14)", "#7aa7ff", 2) + txt(285, 220, "Reads it once", { c: "#9fc0ff", s: 17, w: 800 }) + txt(285, 241, "then reuses it", { c: "#9fc0ff", s: 15, w: 500 });
+      var svg = function (inner, label) { return '<svg class="lr-svg" viewBox="0 0 420 330" role="img" aria-label="' + label + '">' + inner + "</svg>"; };
+      document.getElementById("rsArch").innerHTML = '<div class="lr-vs">' +
+        '<div class="lr-side lr-no"><h3><span class="lg-en">Same engine, reuse off (baseline)</span><small class="zhs">同一引擎、重用關（基準）</small></h3>' + svg(svgNo, "Reuse off: every request reads the shared opening again") + '<p class="lr-pt"><span class="lg-en">Same engine, reuse off: every request reads the shared opening again.</span><small class="zhs">同一引擎、重用關：每個請求都從頭讀相同開頭</small></p></div>' +
+        '<div class="lr-side lr-yes"><h3><span class="lg-en">Reuse on</span><small class="zhs">重用開</small></h3>' + svg(svgYes, "Reuse on: the shared opening is read once") + '<p class="lr-pt"><span class="lg-en">Reuse on: the shared opening is read once and reused by later requests.</span><small class="zhs">重用開：相同開頭只讀一次，後面的請求直接沿用</small></p></div></div>' +
+        '<p class="ru-n"><span class="lg-en" style="white-space:normal!important">vLLM, SGLang and llama.cpp all have this; LMCache extends it across cards and servers.</span><small class="zhs" style="white-space:normal!important">vLLM、SGLang、llama.cpp 都有此功能；LMCache 擴到多卡、多機</small></p>';
+    })();</script>
     <section class="report-section" id="ruData">
       <h2><span class="lg-en">Reuse off → on, same card</span><small class="zhs">關閉 → 啟用重用（同一張卡）</small></h2>
       <div class="tc-w" style="overflow-x:auto"><table class="ru-t">
@@ -54,7 +70,7 @@
 <script src="update-check.js?v=2" defer></script>
 <script src="lang-switch.js?v=12" defer></script>
 <script src="parts-accordion.js?v=2" defer></script>
-  <script src="arch-anim.js?v=8" defer></script>
+  <script src="arch-anim.js?v=9" defer></script>
 <script src="research-examples.js?v=34" defer></script>
 </body>
 </html>
