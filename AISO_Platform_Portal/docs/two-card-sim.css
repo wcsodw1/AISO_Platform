@@ -19,3 +19,5 @@
 .tc-c3 td,.tc-c3 th{white-space:normal;min-width:96px}
 
 .tc-setup td{vertical-align:top}.tc-setup td:nth-child(5){min-width:220px}.tc-setup td:nth-child(6){min-width:260px}
+.tc-chs{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0 6px}.tc-fig{flex:1 1 400px;max-width:520px;margin:0}.tc-fig figcaption{font-size:16px;color:#e8d98a;margin-bottom:4px}.tc-ch{width:100%;height:auto;display:block}.tc-ch .tc-gl{stroke:#ffffff1f}.tc-ch .tc-th{stroke:#ffffff55;stroke-dasharray:3 4}.tc-ch .tc-tht{fill:#ffffffaa;font-size:15px}.tc-ch .tc-ax{fill:#c9cdd4;font-size:17px}
+.tc-leg td{vertical-align:middle}.tc-sw{display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:8px;vertical-align:middle}.tc-raw{margin:6px 0 22px}.tc-raw summary{cursor:pointer;color:#c9cdd4;font-size:16px}.tc-mh{margin:14px 0 2px;font-size:17px}
