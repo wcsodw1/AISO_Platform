@@ -37,7 +37,7 @@ td b{color:#17284a}
 <tr><td class="i">加速技術</td><td class="s ok">部分採用</td><td>加速組合輸出提升 <b>12～14%</b>，有條件採用；ROCm 比 Vulkan 慢 4～70%，不採用。EAGLE-4、LMCache、前綴重用已進入排程。</td></tr>
 <tr><td class="i">記憶體</td><td class="s wait">已進入排程</td><td>Colibri（Qwen3.6 真實提示＋IFEval）預計 12/21–12/25 執行。</td></tr>
 <tr><td class="i">部署</td><td class="s ok">已完成</td><td>Slot 分派採用入口排隊；4K／8K 工作一張卡可服務 <b>38 人</b>（無溢出），長文件改用專用卡。Dynamo 暫停：單機已足夠。</td></tr>
-<tr><td class="i">推論能力</td><td class="s run">測試中</td><td>Inkling 2 Mini 對 Gemma 4 26B：呼叫工具、寫程式、照指示回答相當；知識較好（MMLU-Pro <b>+8.5</b>、繁中 +4.9）；長文件較弱（RULER 8K <b>−15.4</b>）。MBPP+ Gemma 76.5%，Inkling 測試中。Qwen3.8 每卡約 5 人。</td></tr>
+<tr><td class="i">推論能力</td><td class="s ok">已完成</td><td>Inkling 2 Mini 對 Gemma 4 26B：呼叫工具、照指示回答相當；寫程式略好（MBPP+ <b>+3.1</b>）；知識較好（MMLU-Pro <b>+8.5</b>、繁中 +4.9）；長文件較弱（RULER 8K <b>−15.4</b>）；Inkling 回應耗時較長。Qwen3.8 每卡約 5 人。</td></tr>
 <tr><td class="i">下週排程</td><td class="s wait">已進入排程</td><td>6 項預計 12/21–12/25：EAGLE-4、LMCache、Magnitude、前綴重用、Colibri、Maya。</td></tr>
 </tbody>
 </table>

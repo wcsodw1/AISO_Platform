@@ -4,8 +4,8 @@
   "同一張 RTX PRO 6000、同一引擎（llama.cpp Q4_K_M），比較各模型答題能力。"
  ],
  "first": [
-  "First pair: Inkling 2 Mini vs Gemma 4 26B — tier A and tier B complete (MBPP+ testing (from 07:43))",
-  "第一組比較：Inkling 2 Mini 對 Gemma 4 26B，A 層、B 層完成（MBPP+ 測試中，07:43 起）"
+  "First pair: Inkling 2 Mini vs Gemma 4 26B — tier A and tier B complete",
+  "第一組比較：Inkling 2 Mini 對 Gemma 4 26B，A 層、B 層全部完成"
  ],
  "foot": [
   "Retested from 12/16 on llama.cpp b12887 with standard test sets only. Gemma without thinking, cap 4,096. Inkling cannot turn thinking off, so minimum thinking; BFCL and HumanEval+ capped at 16,384, the rest at 4,096 (same as Gemma); hitting the cap counts as wrong, with the cut count listed.",
@@ -208,8 +208,10 @@
      "撞上限 91 題（迴圈 30、太長 61）算錯；只算有作答 88.4%"
     ],
     [
-     "Testing (GPU 2)",
-     "測試中（GPU 2）"
+     "79.6% (301/378)",
+     "79.6%（301／378）",
+     "Official v0.2.0, 378 questions; plus tests 301, base tests 356 (94.2%); 14 hit the 4,096 cap (3 looping); answered-only 82.7%; avg output 664 tokens, 4,126 s of requests (Gemma 418 tokens, 1,318 s)",
+     "官方 v0.2.0 共 378 題；加強測試 301、基本測試 356（94.2%）；14 題撞 4,096 上限（其中 3 題重複迴圈）；只算有作答 82.7%；平均輸出 664 token、請求合計 4,126 秒（Gemma 418 token、1,318 秒）"
     ],
     [
      "31.0% (31/100)",
@@ -458,6 +460,11 @@
    "zh": "繁中知識：較好（+4.9）"
   },
   {
+   "col": 6,
+   "en": "Coding (MBPP+): better (+3.1)",
+   "zh": "寫程式 MBPP+：較好（+3.1）"
+  },
+  {
    "col": 7,
    "en": "Long documents (LongBench v2): clearly weaker (−12.0)",
    "zh": "長文件 LongBench v2：明顯較弱（−12.0）"
@@ -522,12 +529,12 @@
  ],
  "summary": [
   [
-   "Result: on par with Gemma on tool calling, coding and instruction following; Inkling is better on knowledge and reasoning (Traditional Chinese +4.9, MMLU-Pro +8.5); clearly weaker on long documents (RULER 8K −15.4, 64K −7.3, LongBench v2 −12)",
-   "結果：呼叫工具、寫程式、照指示回答與 Gemma 相當；知識與推理 Inkling 較好（繁中知識 +4.9、MMLU-Pro +8.5）；長文件 Inkling 明顯較弱（RULER 8K −15.4、64K −7.3、LongBench v2 −12）"
+   "Result: on par with Gemma on tool calling and instruction following; coding on par to slightly better (HumanEval+ identical, MBPP+ +3.1); Inkling is better on knowledge and reasoning (Traditional Chinese +4.9, MMLU-Pro +8.5); clearly weaker on long documents (RULER 8K −15.4, 64K −7.3, LongBench v2 −12)",
+   "結果：呼叫工具、照指示回答與 Gemma 相當；寫程式相當至略好（HumanEval+ 相同、MBPP+ +3.1）；知識與推理 Inkling 較好（繁中知識 +4.9、MMLU-Pro +8.5）；長文件 Inkling 明顯較弱（RULER 8K −15.4、64K −7.3、LongBench v2 −12）"
   ],
   [
-   "Cost: Inkling's reasoning cannot be turned off; it writes 2–14× more per question and takes 5–12× longer, and some answers never get written within the cap",
-   "代價：Inkling 思考無法關閉，每題輸出多 2～14 倍、耗時多 5～12 倍，部分題目在上限內沒寫出答案"
+   "Cost: Inkling's reasoning cannot be turned off; it writes 1.6–14× more per question and takes 3–12× longer, and some answers never get written within the cap",
+   "代價：Inkling 思考無法關閉，每題輸出多 1.6～14 倍、耗時多 3～12 倍，部分題目在上限內沒寫出答案"
   ],
   [
    "Recommendation: Gemma for long documents and fast replies; Inkling may suit knowledge and reasoning Q&A if the output cap is raised and slower replies are acceptable",
