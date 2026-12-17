@@ -76,7 +76,10 @@
   <main class="v2 st">
     <section class="v2-hero">
       <a class="pg-back" href="./"><span aria-hidden="true">←</span> Home<small class="zhs">返回首頁</small></a>
-      <h1>RESEARCH</h1>
+      <!-- David 2026-12-17 「Research Dashboard」 -->
+      <h1>RESEARCH DASHBOARD</h1>
+      <style>.rd-up{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:16px 0 10px}.rd-up-h{color:#d6b26b;font-weight:800;letter-spacing:.04em;font-size:21.33px;text-decoration:none}.rd-up-h:hover{color:#ffd27a}.rd-up-h span{margin-left:8px;font-size:16px;font-weight:600;letter-spacing:0}.rd-up-d{color:#a3a9b5;font-size:16px}.rd-up ol{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;list-style:none;flex-basis:100%}.rd-up li a{display:inline-flex;gap:8px;align-items:baseline;padding:6px 12px;border:1px solid rgba(243,239,229,.22);color:#f3efe5;text-decoration:none;font-size:17px;line-height:1.4}.rd-up li a:hover{border-color:#d8c779}.rd-up li b{color:#d6b26b;font-size:16px}.rd-up li i{font-style:normal;color:#a3a9b5;font-size:16px}.rd-up small.zhs{font-size:inherit}</style>
+      <div class="rd-up" id="rdUp" aria-label="Upcoming research" hidden></div>
     </section>
     <section class="bh-panel" id="tabSota">
       <div class="sp-col bh-sota-col todo"><div class="spm" id="rdAll" aria-live="polite"></div></div>
@@ -229,6 +232,25 @@
   }
   var h=location.hash,t=/^#zone-|^#cat-deploy/.test(h)?document.getElementById(h.slice(1)):null;if(t)setTimeout(function(){window.scrollTo(0,t.getBoundingClientRect().top+window.scrollY-150)},400);   /* the list is drawn late, so jump here; the header is fixed */
  }).catch(function(){document.getElementById("rdAll").innerHTML='<div class="sp-model soon"><span class="sp-name">Could not load the list</span></div>'});
+})();
+</script>
+<script>
+/* David 2026-12-17 「下面加 Upcoming」: under the title, what runs next, in queue order, from data/research-schedule.json (same rows as the Research schedule tab) */
+(function(){
+ var box=document.getElementById("rdUp");if(!box)return;
+ var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+ var bi=function(en,zh){return en&&en!==zh?esc(en)+'<small class="zhs">'+esc(zh)+"</small>":esc(zh||en)};
+ var cut=function(s){return String(s||"").replace(/\s*[（(].*$/,"")};
+ fetch("data/research-schedule.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(S){
+  var sec=function(k){return((S.sections||[]).filter(function(x){return x.key===k})[0]||{}).rows||[]};
+  var rows=sec("run").concat(sec("next")),now=rows.filter(function(r){return !r.queue}),q=rows.filter(function(r){return r.queue}).sort(function(a,b){return a.queue-b.queue});
+  if(!now.length&&!q.length)return;
+  var when=function(r){return((/預計\s*(.+)$/.exec(r.time_zh||"")||[])[1])||""},ds=q.map(when),one=ds.length&&ds.every(function(d){return d===ds[0]})?ds[0]:"";
+  var li=function(r,tag){return '<li><a href="'+esc(r.href||"#status")+'" title="'+esc((r.what_zh||"")+(r.time_zh?"｜"+r.time_zh:""))+'"><b>'+tag+"</b>"+bi(cut(r.en),cut(r.zh))+(one||!r.queue?"":' <i>'+esc(when(r))+"</i>")+"</a></li>"};
+  box.innerHTML='<a class="rd-up-h" href="#status">Upcoming<span>接下來</span></a>'+(one?'<span class="rd-up-d">'+esc(one)+"</span>":"")+
+   "<ol>"+now.map(function(r){return li(r,"▶")}).join("")+q.map(function(r,i){return li(r,String(i+1))}).join("")+"</ol>";
+  box.hidden=false;
+ }).catch(function(){});
 })();
 </script>
 <script src="shared-list.js?v=84"></script>
