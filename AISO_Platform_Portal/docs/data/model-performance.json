@@ -796,6 +796,10 @@
       77.4,
       "i",
       10.5
+     ],
+     [
+      "Same",
+      "一樣"
      ]
     ],
     [
@@ -815,6 +819,10 @@
       77.0,
       "i",
       5.2
+     ],
+     [
+      "Same",
+      "一樣"
      ]
     ],
     [
@@ -834,6 +842,10 @@
       33,
       "g",
       12
+     ],
+     [
+      "Same",
+      "一樣"
      ]
     ],
     [
@@ -853,6 +865,10 @@
       86.5,
       "eq",
       0
+     ],
+     [
+      "Same (both on par)",
+      "一樣（皆相當）"
      ]
     ],
     [
@@ -872,6 +888,10 @@
       91.3,
       "g",
       4.1
+     ],
+     [
+      "Same direction",
+      "方向一樣"
      ]
     ]
    ],
@@ -882,7 +902,29 @@
    "tip": [
     "BFCL has only 52 questions; 1 question ≈ 1.9 points. Scored with the 12/16 official parsers on all questions.",
     "BFCL 僅 52 題，1 題約等於 1.9 分。以 12/16 官方解析重算，均為全部題數。"
-   ]
+   ],
+   "other": {
+    "HumanEval+": [
+     "checked by answer match",
+     "以答案比對檢查"
+    ],
+    "MBPP+": [
+     "checked by answer match",
+     "以答案比對檢查"
+    ],
+    "RULER 8K": [
+     "questions generated fresh each run",
+     "每次重新出題"
+    ],
+    "RULER 64K": [
+     "questions generated fresh each run",
+     "每次重新出題"
+    ],
+    "KL divergence": [
+     "not a quiz",
+     "非答題"
+    ]
+   }
   },
   "pq": {
    "title": [
@@ -961,8 +1003,8 @@
     "對照：Gemma 同一題原封不動重跑，一致率 MMLU-Pro 95.5%（對→錯 11｜錯→對 8）、TMMLU+ 97.8%（10｜5）。"
    ],
    "note": [
-    "Memorising would show mostly right→wrong after the change. Right→wrong and wrong→right are about equal, so this is not memorisation. Gemma changes more answers when options are shuffled (83–85% same vs 96–98% on a plain re-run), but in both directions equally: it is more sensitive to option order, and the total score is unaffected.",
-    "若靠背題，改題後應多為「對→錯」。實測對→錯與錯→對數量相近，故非背題。Gemma 在打亂選項後改答較多（一致率 83～85%，重跑為 96～98%），但對錯兩方向各半，屬對選項順序較敏感，不影響總分。"
+    "On the 3 shuffled sets, right→wrong and wrong→right are about equal. On IFEval and BFCL the new questions are easier and both models gained more than they lost; Gemma lost only 14, fewer than Inkling's 36, which also does not look like memorisation.",
+    "打亂選項的 3 套：對→錯與錯→對數量相近。IFEval、BFCL 新題較易，兩模型都是錯→對較多。Gemma 對→錯只有 14 題，少於 Inkling 的 36 題，也不像背題。"
    ],
    "csv": "data/contam-per-question-20261217.csv"
   }
