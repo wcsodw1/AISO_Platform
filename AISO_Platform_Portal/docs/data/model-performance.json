@@ -654,8 +654,8 @@
    {
     "sets": "IFEval · BFCL",
     "how": [
-     "Rewritten questions (names and numbers changed, same meaning): if memorised, the score should drop after rewriting, by more than Inkling's",
-     "改寫題目（更改名稱與數字，題意不變）：若背過題目，改寫後分數應下降，且降幅大於 Inkling"
+     "Rewritten questions: if memorised, the score should drop after rewriting, by more than Inkling's; scoring unchanged (official)",
+     "改寫題目：若背過題目，改寫後分數應下降，且降幅大於 Inkling；評分程式不變，均為官方評分"
     ],
     "res": [
      "Neither model dropped after rewriting",
@@ -675,7 +675,17 @@
      "The new IFEval questions were generated separately as similar questions and may be slightly easier, so both models rose. The judgement is whether the two move in the same direction, not the absolute score.",
      "IFEval 新題為另行生成之同類題，難度可能略低，故兩模型皆上升；判斷依據為兩者是否同方向，而非絕對分數。"
     ],
-    "st": "ok"
+    "st": "ok",
+    "hpts": [
+     [
+      "BFCL: function names and numbers changed, same meaning (e.g. radius 5 → 8, calculate_circle_dimensions → computeCircleDimensions)",
+      "BFCL：更改函式名稱與數字，題意不變（例：radius 5 → 8、calculate_circle_dimensions → computeCircleDimensions）"
+     ],
+     [
+      "IFEval: the original 541 format rules kept (e.g. no commas, at least 300 words, mark 3 sections); all topics replaced (e.g. “summarise a Wikipedia page” → “write a pitch for a food-sharing app”)",
+      "IFEval：沿用原 541 條格式規則（例：不得使用逗號、至少 300 字、標出 3 段），題目主題全數更換（例：原題「摘要維基百科某頁」→ 新題「為剩食分享 App 撰寫推銷文」）"
+     ]
+    ]
    },
    {
     "sets": "TMMLU+ · MMLU-Pro · LongBench v2 · IFEval · BFCL",
