@@ -165,10 +165,10 @@
       return { tps: gm(r.cells), tpsBase: gm(b), key: e[0], name: e[1], color: e[2], prec: (QM.filter(function (z) { return z[0] === m; })[0][2][e[0]]) || e[3], x: x, q: q, bad: q != null && q < need };
     }).filter(Boolean);
   }
-  function qPlot(rows, w, plain) {
+  function qPlot(rows, w, plain, xm) {
     var h = 300, l = 46, r = 14, t = 14, bt = 46;
     var pts = rows.filter(function (p) { return p.q != null; });
-    var xmax = Math.ceil(Math.max.apply(null, pts.map(function (p) { return p.x; })) + .4), ymin = Math.floor((Math.min.apply(null, pts.map(function (p) { return p.q; })) - 4) / 10) * 10;
+    var xmax = xm || Math.ceil(Math.max.apply(null, pts.map(function (p) { return p.x; })) + .4), ymin = Math.floor((Math.min.apply(null, pts.map(function (p) { return p.q; })) - 4) / 10) * 10;
     var X = function (v) { return l + v / xmax * (w - l - r); }, Y = function (v) { return t + (100 - v) / (100 - ymin) * (h - t - bt); };
     var s = '<svg viewBox="0 0 ' + w + " " + h + '" width="100%" role="img" aria-label="speed and correct answers">';
     for (var i = 1; i <= xmax; i++) s += '<line x1="' + X(i) + '" y1="' + t + '" x2="' + X(i) + '" y2="' + (h - bt) + '" stroke="rgba(243,239,229,.1)"/><text x="' + X(i) + '" y="' + (h - bt + 18) + '" text-anchor="middle">' + i + "×</text>";
@@ -370,6 +370,99 @@
   }
   /* David 2026-12-16 「推論優化裡面要有三個按鈕區塊」「每一頁都有自己的圖」「他們自己的呈現方式要先一致」:
      three buttons, each block in the same order: headline + scenario, before/after, speed x capability chart and table, item details. */
+  /* David 2026-12-17 「這邊也要有圖」「參考圖二」: every 推論優化 block and the 部署 tab are drawn the same way as the engine
+     comparison - headline + scenario, before/after cards, the speed x capability chart with its ranking table, then the item list.
+     Items whose capability is not tested sit on a 「待測」 lane under the chart at their measured speed, never at a guessed score. */
+  var BCOL = ["#6fdc9a", "#6fb7ff", "#d99bff", "#ff9f6e", "#5fd6d6", "#ef8f78", "#c9ccd3"];   /* fastest first in green, as Basalt in the engine chart; gold stays for 能力最強 */
+  function lane(rows, w, xmax, alone) {
+    /* alone (nothing tested): the axis covers only the measured range so the points do not crowd at 1x; under a scatter it shares the scatter's 0..xmax */
+    var l = 46, r = 14, y = alone ? 62 : 48, h = alone ? 160 : 96, zh = document.documentElement.getAttribute("data-lang") === "zh";
+    var xs = rows.map(function (p) { return p.x; }), lo = 0, hi = xmax, step = 1;
+    if (alone) {
+      var mn = Math.min.apply(null, xs.concat([1])), mx = Math.max.apply(null, xs.concat([1]));
+      step = mx - mn > 1.5 ? .5 : mx - mn > .6 ? .2 : .1;
+      lo = Math.floor((mn - step) / step) * step; hi = Math.ceil((mx + step) / step) * step; if (lo < 0) lo = 0;
+    }
+    var X = function (v) { return l + (v - lo) / (hi - lo) * (w - l - r); };
+    var s = '<svg viewBox="0 0 ' + w + " " + h + '" width="100%" role="img" aria-label="' + (zh ? "答對待測" : "capability not tested") + '">';
+    var gap = X(lo + step) - X(lo), narrow = w < 500, k = 0;   /* phones: label every other tick, short caption */
+    for (var v = alone ? lo : 1; v <= hi + 1e-9; v += step, k++) {
+      var one = Math.abs(v - 1) < 1e-9, tx = X(v), lab = alone && (gap >= 46 || one || (k % 2 === 0 && Math.abs(v - 1) > step * 1.5));
+      s += '<line x1="' + tx + '" y1="' + (y - 46) + '" x2="' + tx + '" y2="' + (y + 46) + '" stroke="rgba(243,239,229,' + (one ? ".4" : ".1") + ')"' + (one ? ' stroke-dasharray="4 4"' : "") + "/>" + (lab ? '<text x="' + tx + '" y="' + (y + 68) + '" text-anchor="middle">' + (+v.toFixed(2)) + "×" + (one && !narrow ? (zh ? "（基準）" : " (baseline)") : "") + "</text>" : "");
+    }
+    s += '<line x1="' + l + '" y1="' + y + '" x2="' + (w - r) + '" y2="' + y + '" stroke="rgba(243,239,229,.25)"/><text x="' + (l - 8) + '" y="' + (y + 5) + '" text-anchor="end">' + (zh ? "待測" : "n/t") + "</text>";
+    if (alone) s += '<text x="' + (l + (w - l - r) / 2) + '" y="' + (h - 4) + '" text-anchor="middle">' + (zh ? (narrow ? "速度倍數（右快）・答對待測" : "速度倍數（右＝快）・答對：待測（測完移到上方圖）") : (narrow ? "speed × · correct: n/t" : "speed × (right) · correct: not tested yet")) + "</text>";
+    var best = rows.filter(function (p) { return p.x > 1.005; }).sort(function (a, b) { return b.x - a.x; })[0];
+    if (best && alone) s += '<circle cx="' + X(best.x) + '" cy="' + y + '" r="20" fill="' + best.color + '" opacity=".28"/>';
+    var placed = [];
+    rows.slice().sort(function (a, b) { return a.x - b.x; }).forEach(function (p) {
+      var px = X(p.x), big = alone && p === best, tw = [].reduce.call(p.name, function (n, c) { return n + (c.charCodeAt(0) > 0x2e80 ? 15 : 8.5); }, 6);
+      var x0 = Math.max(l, Math.min(w - r - tw, px - tw / 2)), ly = null;
+      [-18, 30, -34, 46].some(function (d) { var yy = y + d; if (placed.some(function (q) { return q.y === yy && x0 < q.x1 && x0 + tw > q.x0; })) return false; ly = yy; return true; });
+      if (ly === null) ly = y - 18;
+      placed.push({ x0: x0, x1: x0 + tw, y: ly });
+      s += '<circle cx="' + px + '" cy="' + y + '" r="' + (big ? 11 : 7) + '" fill="' + p.color + '"' + (big ? ' stroke="#fff" stroke-width="2.5"' : "") + "><title>" + p.name + " · " + p.x.toFixed(2) + "× · " + (zh ? "答對待測" : "correct: not tested") + "</title></circle>" +
+        '<text x="' + (x0 + tw / 2) + '" y="' + ly + '" text-anchor="middle" style="fill:' + p.color + ';font-size:15px;font-weight:700">' + p.name + "</text>";
+    });
+    return s + "</svg>";
+  }
+  function bPlot(rows, w) {
+    var t = rows.filter(function (p) { return p.q != null; }), u = rows.filter(function (p) { return p.q == null; });
+    var xmax = Math.max(2, Math.ceil(Math.max.apply(null, rows.map(function (p) { return p.x; })) + .4));
+    return (t.length ? qPlot(t, w, true, xmax) : "") + (u.length ? lane(u, w, xmax, !t.length) : "");
+  }
+  function mkBlock(old, H, list) {
+    var p = document.createElement("div"); p.className = "al-pn";
+    var cards = [].slice.call(old.querySelectorAll(":scope>.al-qr[data-k]"));
+    var wrap = document.createElement("div"); wrap.innerHTML = '<div class="al-qh"><h3>' + bi(H[2][0], H[2][1]) + '</h3><p class="al-qs"><b>' + bi("Scenario: ", "測試情境：") + "</b>" + bi(H[3][0], H[3][1]) + "</p></div>";
+    var qh = wrap.firstChild; p.appendChild(qh);
+    var el = document.createElement("div"); el.className = "al-el"; el.innerHTML = '<h4 class="al-qgh">' + bi(H[5][0], H[5][1]) + "</h4>";
+    cards.forEach(function (c) {
+      var er = document.createElement("div"); er.className = "al-er";
+      [].forEach.call(c.querySelectorAll(":scope>.al-hn, :scope>.al-hf, :scope>.al-hp, :scope>.al-lk"), function (x) {
+        if (x.classList.contains("al-hn")) { var h5 = document.createElement("h5"); h5.className = x.className; h5.innerHTML = x.innerHTML; er.appendChild(h5); x.remove(); }
+        else er.appendChild(x);
+      });
+      el.appendChild(er);
+      var o = list.filter(function (z) { return z.k === c.dataset.k; })[0], qn = c.querySelector(".al-qn");
+      if (o && qn && H[1].indexOf(o.k) > -1) { qn.insertAdjacentHTML("afterbegin", "<span>" + bi(o.name[0], o.name[1]) + "</span>"); qh.appendChild(c); }
+    });
+    var rows = list.map(function (o) {
+      var less = /^(reuse|lmcache|aidaptiv|rayserve|inferssd)$/.test(o.k), pm = /\b(NVFP4\*?|BF16|FP16|FP8|INT8|EXL3|Q\d(?:_[A-Z0-9]+)*(?: QAT)?)(?![\w.])/.exec(o.b.c[0] || "");
+      return { o: o, key: o.k, name: o.name[1], x: less ? o.a.n / o.b.n : o.b.n / o.a.n, q: o.q ? o.q[1] : null, prec: pm ? pm[1] : "—" };
+    }).sort(function (a, b) { return b.x - a.x; });
+    rows.forEach(function (r, i) { r.color = BCOL[i % BCOL.length]; });
+    /* rows run on different models, so correct answers are read against each row's own baseline: combined = speed x (after / before) */
+    var cv = function (r) { return r.q == null ? null : r.x * r.o.q[1] / r.o.q[0]; };
+    var tested = rows.filter(function (r) { return r.q != null; });
+    var vtop = tested.length ? Math.max.apply(null, tested.map(cv)) : 1, xtop = rows.length ? rows[0].x : 0;
+    var tb = rows.map(function (r) {
+      var o = r.o, c = r.x > 1.005 ? "al-up" : r.x < .995 ? "al-dn" : "", v = cv(r);
+      var best = r.x === xtop && r.x > 1.005, worse = r.x < .995;
+      var tag = best ? '<em class="al-tag">' + bi("Biggest gain", "效益最高") + "</em>" : worse ? '<em class="al-tag">' + bi("Slower", "變慢") + "</em>" : "";
+      var cm = v == null ? bi("Pending", "待測") : '<u aria-hidden="true"><i style="width:' + Math.round(v / vtop * 100) + '%"></i></u><b>' + v.toFixed(2) + "</b>";
+      return '<tr class="' + (best ? "al-best" : worse ? "al-worst" : "") + '"><td><i style="background:' + r.color + '"></i>' + bi(o.name[0], o.name[1]) + tag + '<small class="al-ms">' + bi(o.load[0] + ": " + o.a.v[0] + " → " + o.b.v[0], o.load[1] + "：" + o.a.v[1] + " → " + o.b.v[1]) + '</small></td><td class="' + c + '">' + r.x.toFixed(2) + '×</td><td class="' + (o.q ? (o.q[1] > o.q[0] ? "al-up" : o.q[1] < o.q[0] ? "al-dn" : "") : "") + '">' + (o.q ? o.q[0] + " → " + o.q[1] : bi("Not tested", "待測")) + "</td><td>" + r.prec + '</td><td class="al-qm">' + cm + "</td></tr>";
+    }).join("");
+    var g = document.createElement("div"); g.className = "al-qx";
+    g.innerHTML = '<h3 class="al-qgh">' + bi(H[4][0], H[4][1]) + '</h3><div class="al-qp"><div class="al-qc"></div>' +
+      "<table><thead><tr><th>" + bi((H[6] || ["Technique", "技術"])[0], (H[6] || ["Technique", "技術"])[1]) + "</th><th>" + bi("Speed", "速度") + "</th><th>" + '<span class="al-qoh" title="In-house quick check (HumanEval+ 50, MBPP+ 30, debugging 12, long-document 8); to be retested on standard test sets / 自製快篩（HumanEval+ 50、MBPP+ 30、除錯 12、長文件 8），將改以標準測試集重測">' + bi("Correct (old)", "答對（舊）") + " ⓘ</span>" + "</th><th>" + bi("Precision", "精度") + '</th><th title="Speed x correct answers kept (after / before), each against its own baseline / 速度倍數 × 答對保留比例（後／前），各對自己的基準">' + bi("Combined (higher is better)", "綜合（越高越好）") + " ⓘ</th></tr></thead><tbody>" + tb + "</tbody></table></div>";
+    p.appendChild(g); p.appendChild(el);
+    var box = g.querySelector(".al-qc"), lastW = 0;
+    var draw = function () {
+      var w = box.clientWidth; if (!w) return; lastW = w;
+      var zh = document.documentElement.getAttribute("data-lang") === "zh";
+      rows.forEach(function (r) { r.name = zh ? r.o.name[1] : r.o.name[0]; });
+      box.innerHTML = bPlot(rows, Math.max(280, Math.min(720, w)));
+    };
+    new ResizeObserver(function () { if (box.clientWidth && box.clientWidth !== lastW) draw(); }).observe(box);
+    new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
+    return { p: p, draw: draw };
+  }
+  function deployBlock(sec) {
+    var old = sec.querySelector(":scope>.al-cm"); if (!old || sec.querySelector(":scope>.al-pn")) return;
+    var b = mkBlock(old, ["al-2", ["dynamo", "rayserve"], ["Deployment: Dynamo +33% total output, Ray Serve 16% less GPU time; capability not tested", "部署：Dynamo 總輸出多 33%，Ray Serve 省 16% GPU；答題能力待測"], ["Gemma 4 26B on NVIDIA PRO 6000 (1–2 cards); each against its own baseline, so do not compare rows", "Gemma 4 26B・NVIDIA PRO 6000（1～2 張）；各對自己的基準，不可互比"], ["Every deployment: speed and capability (correct answers)", "各部署方式比較：速度與能力（答對題數）"], ["What each does and how it was tested", "各部署方式功能與測試條件"], ["Deployment", "部署方式"]], CMP["al-2"]);
+    old.insertAdjacentElement("beforebegin", b.p); old.remove();
+  }
   function split(s0) {
     var q = s0.querySelector(":scope>.al-q"); if (!q || s0.querySelector(":scope>.al-sub")) return;
     var cms = [].slice.call(s0.querySelectorAll(":scope>.al-cm")); if (cms.length < 2) return;
@@ -386,40 +479,9 @@
       ["al-1", ["eagle4", "optimize"], ["Speed-up techniques: 1.1–3.2× faster", "加速技術：有效的項目快 1.1～3.2 倍"], ["Each against the same engine with the feature off; the measures differ, so do not compare rows", "各對自己的基準（同引擎關閉該功能）；量的項目不同，不可互比"], ["Every technique: speed and capability (correct answers)", "各技術比較：速度與能力（答對題數）"], ["What each does and how it was tested", "各技術功能與測試條件"]],
       ["al-3", ["inferssd", "colibri"], ["Model too big for memory: InferSSD, 63% faster than Colibri; capability not tested", "模型放不下：選 InferSSD，比 Colibri 快 63%；答題能力待測"], ["InferSSD against Colibri (AISO1, model on SSD); Colibri against llama.cpp (PRO 6000, same model file)", "InferSSD 對 Colibri（AISO1，模型放 SSD）；Colibri 對 llama.cpp（PRO 6000，同一模型檔）"], ["Memory: speed and capability (correct answers)", "記憶體比較：速度與能力（答對題數）"], ["What each does and how it was tested", "各技術功能與測試條件"]]
     ];
-    var COL = ["#f2c14e", "#6fb7ff", "#6fdc9a", "#d99bff", "#ff9f6e", "#5fd6d6", "#ef8f78"];
     head.forEach(function (H, n) {
-      var old = cms[n], p = pane(), list = CMP[H[0]];
-      var cards = [].slice.call(old.querySelectorAll(":scope>.al-qr[data-k]"));
-      var top = '<div class="al-qh"><h3>' + bi(H[2][0], H[2][1]) + '</h3><p class="al-qs"><b>' + bi("Scenario: ", "測試情境：") + "</b>" + bi(H[3][0], H[3][1]) + "</p></div>";
-      var wrap = document.createElement("div"); wrap.innerHTML = top; var qh = wrap.firstChild; p.appendChild(qh);
-      var el = document.createElement("div"); el.className = "al-el"; el.innerHTML = '<h4 class="al-qgh">' + bi(H[5][0], H[5][1]) + "</h4>";
-      cards.forEach(function (c) {
-        var er = document.createElement("div"); er.className = "al-er";
-        [].forEach.call(c.querySelectorAll(":scope>.al-hn, :scope>.al-hf, :scope>.al-hp, :scope>.al-lk"), function (x) {
-          if (x.classList.contains("al-hn")) { var h5 = document.createElement("h5"); h5.className = x.className; h5.innerHTML = x.innerHTML; er.appendChild(h5); x.remove(); }
-          else er.appendChild(x);
-        });
-        el.appendChild(er);
-        var o = list.filter(function (z) { return z.k === c.dataset.k; })[0], qn = c.querySelector(".al-qn");
-        if (o && H[1].indexOf(o.k) > -1) { qn.insertAdjacentHTML("afterbegin", "<span>" + bi(o.name[0], o.name[1]) + "</span>"); qh.appendChild(c); }
-      });
-      var rows = list.map(function (o) {
-        var less = /^(reuse|lmcache|aidaptiv|inferssd)$/.test(o.k);
-        return { o: o, key: o.k, name: o.name[1], x: less ? o.a.n / o.b.n : o.b.n / o.a.n, q: o.q ? o.q[1] : null, prec: "" };
-      }).sort(function (a, b) { return b.x - a.x; });
-      rows.forEach(function (r, i) { r.color = COL[i % COL.length]; });
-      var tb = rows.map(function (r) {
-        var o = r.o, c = r.x > 1.005 ? "al-up" : r.x < .995 ? "al-dn" : "";
-        return '<tr><td><i style="background:' + r.color + '"></i>' + bi(o.name[0], o.name[1]) + '<small class="al-ms">' + bi(o.load[0] + ": " + o.a.v[0] + " → " + o.b.v[0], o.load[1] + "：" + o.a.v[1] + " → " + o.b.v[1]) + '</small></td><td class="' + c + '">' + r.x.toFixed(2) + "×</td><td>" + (o.q ? o.q[0] + " → " + o.q[1] : bi("Not tested", "待測")) + "</td></tr>";
-      }).join("");
-      var has = rows.some(function (r) { return r.q != null; });
-      var g = document.createElement("div"); g.className = "al-qx";
-      g.innerHTML = '<h3 class="al-qgh">' + bi(H[4][0], H[4][1]) + '</h3><div class="al-qp">' + (has ? '<div class="al-qc"></div>' : '<p class="al-qs">' + bi("Capability not tested yet, so there is no chart.", "答題能力尚未測，暫無散點圖。") + "</p>") +
-        "<table><thead><tr><th>" + bi("Technique", "技術") + "</th><th>" + bi("Speed", "速度") + "</th><th>" + '<span class="al-qoh" title="In-house quick check (HumanEval+ 50, MBPP+ 30, debugging 12, long-document 8); to be retested on standard test sets / 自製快篩（HumanEval+ 50、MBPP+ 30、除錯 12、長文件 8），將改以標準測試集重測">' + bi("Correct (old)", "答對（舊）") + ' ⓘ</span>' + "</th></tr></thead><tbody>" + tb + "</tbody></table></div>";
-      p.appendChild(g); p.appendChild(el);
-      var box = g.querySelector(".al-qc");
-      draws.push(box ? function () { if (box.clientWidth) box.innerHTML = qPlot(rows, Math.max(280, Math.min(720, box.clientWidth)), true); } : null);
-      panes[panes.length - 1].insertAdjacentElement("afterend", p); panes.push(p); old.remove();
+      var b = mkBlock(cms[n], H, CMP[H[0]]);
+      panes[panes.length - 1].insertAdjacentElement("afterend", b.p); panes.push(b.p); draws.push(b.draw); cms[n].remove();
     });
     /* David 2026-12-16 「這部分每頁都重複出現就移動到最後一塊 四」: the vendor table gets its own fourth button instead of sitting under every block */
     var ves = [].slice.call(s0.querySelectorAll(".al-ve, .al-vd")).filter(function (v) { return !v.closest(".al-ve") || v.classList.contains("al-ve"); }).filter(function (v) { return !panes.some(function (p) { return p.contains(v); }) || v.classList.contains("al-ve"); });
@@ -532,7 +594,7 @@
       });
       /* David 2026-12-16 「一樣的就該合併」: the engine comparison sits with the engines */
       if (box.querySelector("#al-0") && (!MF || MF === "pro6000")) quality(box.querySelector("#al-0"), !!MF);
-      if (!MF) { ["al-1", "al-2", "al-3"].forEach(function (id) { var sec = box.querySelector("#" + id); if (sec) combos(sec, CMP[id]); }); if (!host.classList.contains("br-list")) optimize(box); ["al-1", "al-2", "al-3"].forEach(function (id) { var sec = box.querySelector("#" + id); if (sec) fold(sec); }); var e0s = box.querySelector("#al-0"); if (e0s) fold(e0s); if (!host.classList.contains("br-list")) ["al-0", "al-2"].forEach(function (id) { var sec = box.querySelector("#" + id); if (sec) merge(sec); }); if (!host.classList.contains("br-list")) { var so = box.querySelector("#al-0"); if (so) split(so); } }
+      if (!MF) { ["al-1", "al-2", "al-3"].forEach(function (id) { var sec = box.querySelector("#" + id); if (sec) combos(sec, CMP[id]); }); if (!host.classList.contains("br-list")) optimize(box); ["al-1", "al-2", "al-3"].forEach(function (id) { var sec = box.querySelector("#" + id); if (sec) fold(sec); }); var e0s = box.querySelector("#al-0"); if (e0s) fold(e0s); if (!host.classList.contains("br-list")) ["al-0", "al-2"].forEach(function (id) { var sec = box.querySelector("#" + id); if (sec) merge(sec); }); if (!host.classList.contains("br-list")) { var so = box.querySelector("#al-0"); if (so) split(so); var s2 = box.querySelector("#al-2"); if (s2) deployBlock(s2); } }
     }).catch(function () { box.innerHTML = "<p>" + bi("Could not load the list", "清單載入失敗") + "</p>"; });
   };
 })();
