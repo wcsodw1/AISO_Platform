@@ -364,8 +364,8 @@
      "zh": "背題檢查：4 套新題重測（HumanEval+、MBPP+、RULER 8K／64K）",
      "what_en": "Not scheduled; the test team will queue it after approval",
      "what_zh": "尚未排程；決策者同意後由測試部排入",
-     "time_en": "Awaiting approval",
-     "time_zh": "待決策者同意",
+     "time_en": "Awaiting approval (from about 21:10 tonight after approval, estimate)",
+     "time_zh": "待同意（同意後約今晚 21:10 起，推估）",
      "href": "research.html#cat-models",
      "cat": "models"
     }
