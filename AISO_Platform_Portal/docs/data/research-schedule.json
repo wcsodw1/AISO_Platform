@@ -35,7 +35,7 @@
     {
      "en": "EAGLE-4 reference run (Qwen3.8, two cards, SGLang, EAGLE-4 off)",
      "zh": "EAGLE-4 參考輪（Qwen3.8 兩卡 SGLang、不開 EAGLE-4）",
-     "what_en": "One-day scenario not met: peak first-word p95 3.5 s / 15.0 s (two rounds); slowest about 12 tok/s per user (bar 20). The EAGLE-4 gain is reported after the 'same image, off' and 'on' rounds.",
+     "what_en": "One-day scenario not met: peak first-word p95 3.5 s / 15.0 s (two rounds); slowest about 12 tok/s per user (bar 20). EAGLE-4 gain: see “EAGLE-4 on”.",
      "what_zh": "一天情境未達標：尖峰首字 p95 3.5／15.0 秒（兩輪），每人最慢約 12 tok/s（門檻 20）。EAGLE-4 效益見「EAGLE-4 開」",
      "time_en": "12/17 10:02 – 10:58",
      "time_zh": "12/17 10:02～10:58",
