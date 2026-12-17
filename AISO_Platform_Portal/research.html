@@ -78,8 +78,7 @@
       <a class="pg-back" href="./"><span aria-hidden="true">←</span> Home<small class="zhs">返回首頁</small></a>
       <!-- David 2026-12-17 「Research Dashboard」 -->
       <h1>RESEARCH DASHBOARD</h1>
-      <style>.rd-up{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:16px 0 10px}.rd-up-h{color:#d6b26b;font-weight:800;letter-spacing:.04em;font-size:21.33px;text-decoration:none}.rd-up-h:hover{color:#ffd27a}.rd-up-h span{margin-left:8px;font-size:16px;font-weight:600;letter-spacing:0}.rd-up-d{color:#a3a9b5;font-size:16px}.rd-up ol{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;list-style:none;flex-basis:100%}.rd-up li a{display:inline-flex;gap:8px;align-items:baseline;padding:6px 12px;border:1px solid rgba(243,239,229,.22);color:#f3efe5;text-decoration:none;font-size:17px;line-height:1.4}.rd-up li a:hover{border-color:#d8c779}.rd-up li b{color:#d6b26b;font-size:16px}.rd-up li i{font-style:normal;color:#a3a9b5;font-size:16px}.rd-up small.zhs{font-size:inherit}</style>
-      <div class="rd-up" id="rdUp" aria-label="Upcoming research" hidden></div>
+      <style>.rd-up{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:36px 0 6px}.rd-up-h{color:#d6b26b;font-weight:800;letter-spacing:.02em;font-size:24px;text-decoration:none}.rd-up-h:hover{color:#ffd27a}.rd-up-h span{margin-left:8px;font-size:16px;font-weight:600;letter-spacing:0}.rd-up-d{color:#a3a9b5;font-size:16px}.rd-up ol{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 0;padding:0;list-style:none;flex-basis:100%}.rd-up li a{display:inline-flex;gap:8px;align-items:baseline;padding:6px 12px;border:1px solid rgba(243,239,229,.22);color:#f3efe5;text-decoration:none;font-size:17px;line-height:1.4}.rd-up li a:hover{border-color:#d8c779}.rd-up li b{color:#d6b26b;font-size:16px}.rd-up li i{font-style:normal;color:#a3a9b5;font-size:16px}.rd-up small.zhs{font-size:inherit}</style>
     </section>
     <section class="bh-panel" id="tabSota">
       <div class="sp-col bh-sota-col todo"><div class="spm" id="rdAll" aria-live="polite"></div></div>
@@ -235,9 +234,9 @@
 })();
 </script>
 <script>
-/* David 2026-12-17 「下面加 Upcoming」: under the title, what runs next, in queue order, from data/research-schedule.json (same rows as the Research schedule tab) */
+/* David 2026-12-17 「下面加 Upcoming」「不是這裡是最下面」: at the bottom of the overview, after 推論能力, what runs next in queue order, from data/research-schedule.json (same rows as the Research schedule tab) */
 (function(){
- var box=document.getElementById("rdUp");if(!box)return;
+ var box=document.createElement("div");box.className="rd-up";box.id="rdUp";box.setAttribute("aria-label","Upcoming research");
  var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
  var bi=function(en,zh){return en&&en!==zh?esc(en)+'<small class="zhs">'+esc(zh)+"</small>":esc(zh||en)};
  var cut=function(s){return String(s||"").replace(/\s*[（(].*$/,"")};
@@ -249,7 +248,8 @@
   var li=function(r,tag){return '<li><a href="'+esc(r.href||"#status")+'" title="'+esc((r.what_zh||"")+(r.time_zh?"｜"+r.time_zh:""))+'"><b>'+tag+"</b>"+bi(cut(r.en),cut(r.zh))+(one||!r.queue?"":' <i>'+esc(when(r))+"</i>")+"</a></li>"};
   box.innerHTML='<a class="rd-up-h" href="#status">Upcoming<span>接下來</span></a>'+(one?'<span class="rd-up-d">'+esc(one)+"</span>":"")+
    "<ol>"+now.map(function(r){return li(r,"▶")}).join("")+q.map(function(r,i){return li(r,String(i+1))}).join("")+"</ol>";
-  box.hidden=false;
+  /* the overview is re-drawn on every tab change: put the block back each time the overview section appears */
+  var all=document.getElementById("rdAll"),put=function(){var ps=all&&all.querySelector(".al-ps");if(ps&&!ps.contains(box))ps.appendChild(box)};put();if(all)new MutationObserver(put).observe(all,{childList:true,subtree:true});
  }).catch(function(){});
 })();
 </script>
