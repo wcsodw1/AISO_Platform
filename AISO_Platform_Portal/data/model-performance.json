@@ -563,8 +563,8 @@
  ],
  "show": {
   "title": [
-   "Inkling 2 Mini: stronger on knowledge, weaker on long documents",
-   "Inkling 2 Mini：知識較強，長文件較弱"
+   "Gemma 4 26B vs Inkling 2 Mini: Inkling stronger on knowledge, Gemma on long documents",
+   "Gemma 4 26B 對 Inkling 2 Mini：知識 Inkling 較強，長文件 Gemma 較強"
   ],
   "cost": [
    "3–12×",
