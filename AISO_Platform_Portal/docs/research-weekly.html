@@ -10,12 +10,12 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#e9ebef;font-family:"Noto Sans TC",system-ui,sans-serif;color:#1d2433}
-.slide{width:min(1280px,100%);min-height:calc(min(1280px,100vw)*9/16);margin:24px auto;background:#fff;border-top:10px solid #17284a;box-shadow:0 2px 12px rgba(0,0,0,.12);padding:2.6% 4.2% 2%;display:flex;flex-direction:column}
+.slide{width:min(1280px,100%);min-height:calc(min(1280px,100vw)*9/16);margin:24px auto;background:#fff;border-top:10px solid #17284a;box-shadow:0 2px 12px rgba(0,0,0,.12);padding:1.8% 4.2% 1.2%;display:flex;flex-direction:column}
 .k{color:#1f3c7a;font-size:18px;font-weight:700;margin:0}
-h1{margin:.2em 0 .5em;font-size:clamp(24px,3vw,38px);font-weight:900;color:#17284a}
+h1{margin:0 0 .3em;font-size:clamp(24px,2.6vw,34px);font-weight:900;color:#17284a}
 table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:16px;line-height:1.5;flex:1}
 th{background:#17284a;color:#fff;text-align:left;padding:.55em .8em;font-size:1.15em;border-right:1px solid rgba(255,255,255,.25)}
-td{border:1px solid #d5d9e0;padding:.55em .8em;vertical-align:middle}
+td{border:1px solid #d5d9e0;padding:.35em .8em;vertical-align:middle}
 tr:nth-child(even) td{background:#f5f6f8}
 td.i{font-weight:700;font-size:1.12em;color:#17284a}
 td.s{text-align:center;font-weight:700;font-size:1.1em}
@@ -23,7 +23,7 @@ td.s{text-align:center;font-weight:700;font-size:1.1em}
 td b{color:#17284a}
 .foot{margin:.6em 0 0;font-size:16px;color:#6b7280}
 @media(max-width:760px){.slide{min-height:0;margin:0}th:nth-child(2),td.s{width:6.5em}}
-</style>
+td ul{margin:0;padding:0;list-style:none}td li{display:block;line-height:1.4;padding:.1em 0 .1em 5.2em;text-indent:-5.2em}td li>span{display:inline-block;text-indent:0;width:4.4em;margin-right:.8em;font-size:.82em;font-weight:700;text-align:center;padding:.05em .4em;border-radius:4px;background:#e3f1e8;color:#1d7a46}td li>span.x{background:#fbe6e6;color:#b42b2b}td li>span.w{background:#f6eed9;color:#8a5d00}td li>span.m{background:#e6ecf7;color:#2f4f8f}td.i a{display:block;margin-top:.15em;font-size:.78em;font-weight:500;color:#2457c5;text-decoration:none}td.i a:hover{text-decoration:underline}.foot a{color:#2457c5}</style>
 </head>
 <body>
 <section class="slide">
@@ -32,16 +32,9 @@ td b{color:#17284a}
 <table>
 <colgroup><col style="width:17%"><col style="width:15%"><col></colgroup>
 <thead><tr><th>項目</th><th style="text-align:center">狀態</th><th>本週進度（12/10–12/16）</th></tr></thead>
-<tbody>
-<tr><td class="i">框架引擎</td><td class="s ok">已完成・採用 Basalt</td><td>Basalt 首字等待 50.6 → <b>1.5 秒（−97%）</b>，NVFP4 精度需客戶接受；vLLM 為第二選擇（50.6 → 3.1 秒）。SGLang、TensorFold、Kyojin（答案錯亂）不採用。</td></tr>
-<tr><td class="i">加速技術</td><td class="s ok">部分採用</td><td>加速組合輸出提升 <b>12～14%</b>，有條件採用；ROCm 比 Vulkan 慢 4～70%，不採用。EAGLE-4、LMCache、前綴重用已進入排程。</td></tr>
-<tr><td class="i">記憶體</td><td class="s wait">已進入排程</td><td>Colibri（Qwen3.6 真實提示＋IFEval）預計 12/21–12/25 執行。</td></tr>
-<tr><td class="i">部署</td><td class="s ok">已完成</td><td>Slot 分派採用入口排隊；4K／8K 工作一張卡可服務 <b>38 人</b>（無溢出），長文件改用專用卡。Dynamo 暫停：單機已足夠。</td></tr>
-<tr><td class="i">推論能力</td><td class="s ok">已完成</td><td>Inkling 2 Mini 對 Gemma 4 26B：呼叫工具、照指示回答相當；寫程式略好（MBPP+ <b>+3.1</b>）；知識較好（MMLU-Pro <b>+8.5</b>、繁中 +4.9）；長文件較弱（RULER 8K <b>−15.4</b>）；Inkling 回應耗時較長。Qwen3.8 每卡約 5 人。</td></tr>
-<tr><td class="i">下週排程</td><td class="s wait">已進入排程</td><td>6 項預計 12/21–12/25：EAGLE-4、LMCache、Magnitude、前綴重用、Colibri、Maya。</td></tr>
-</tbody>
+<tbody><tr><td class="i">框架引擎<a href="https://wcsodw1.github.io/AISO_Platform/research.html#cat-inference">查看 →</a></td><td class="s ok">已完成・採用 Basalt</td><td><ul><li><span>採用</span>Basalt：首字等待 50.6 → <b>1.5 秒（−97%）</b>，NVFP4 精度需客戶接受</li><li><span>次選</span>vLLM：50.6 → 3.1 秒（−94%）</li><li><span class=x>不採用</span>SGLang、TensorFold、Kyojin（答案錯亂）</li></ul></td></tr><tr><td class="i">加速技術<a href="https://wcsodw1.github.io/AISO_Platform/research.html#cat-speedup">查看 →</a></td><td class="s ok">部分採用</td><td><ul><li><span>採用</span>加速組合：輸出 <b>+12～14%</b>（有條件）</li><li><span class=x>不採用</span>ROCm：比 Vulkan 慢 4～70%</li><li><span class=w>排程</span>EAGLE-4、LMCache、前綴重用</li></ul></td></tr><tr><td class="i">記憶體<a href="https://wcsodw1.github.io/AISO_Platform/research.html#cat-memory">查看 →</a></td><td class="s wait">已進入排程</td><td><ul><li><span class=w>排程</span>Colibri：預計 12/21–12/25</li></ul></td></tr><tr><td class="i">部署<a href="https://wcsodw1.github.io/AISO_Platform/research.html#cat-deploy">查看 →</a></td><td class="s ok">已完成</td><td><ul><li><span>採用</span>入口排隊：4K／8K 一張卡 <b>38 人</b>（無溢出）</li><li><span>採用</span>長文件改用專用卡</li><li><span class=w>暫停</span>Dynamo：單機已足夠</li></ul></td></tr><tr><td class="i">推論能力<a href="https://wcsodw1.github.io/AISO_Platform/research.html#cat-models">查看 →</a></td><td class="s ok">已完成</td><td><ul><li><span>較好</span>知識 MMLU-Pro <b>+8.5</b>、繁中 +4.9；寫程式 MBPP+ <b>+3.1</b></li><li><span class=m>相當</span>呼叫工具、照指示回答</li><li><span class=x>較弱</span>長文件 RULER 8K <b>−15.4</b>；回應耗時較長</li><li><span class=m>另測</span>Qwen3.8：每卡約 5 人</li></ul></td></tr><tr><td class="i">下週排程<a href="https://wcsodw1.github.io/AISO_Platform/research.html#status">查看 →</a></td><td class="s wait">已進入排程</td><td><ul><li><span class=w>排程</span>12/21–12/25：EAGLE-4、LMCache、Magnitude、前綴重用、Colibri、Maya</li></ul></td></tr></tbody>
 </table>
-<p class="foot">資料來源：PRO 6000 實測（研究排程、推論能力）。詳細數據見 Research 頁。</p>
+<p class="foot">資料來源：PRO 6000 實測。完整數據：<a href="https://wcsodw1.github.io/AISO_Platform/research.html">Research 頁</a>｜<a href="https://wcsodw1.github.io/AISO_Platform/live-tests.html">測試進度</a></p>
 </section>
 </body>
 </html>
