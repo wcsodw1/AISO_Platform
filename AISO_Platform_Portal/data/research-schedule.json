@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-17 08:02",
+ "as_of": "2026-12-17 10:02",
  "sections": [
   {
    "key": "done",
@@ -250,22 +250,21 @@
      "zh": "前綴重用兩卡（G4、G5）",
      "what_en": "G4: Basalt with reuse on (assuming a shared system prompt); G5 runs after VIS replies",
      "what_zh": "G4 Basalt 開重用（假設共用系統提示）；G5 等 VIS 回覆再跑",
-     "time_en": "Scheduled · expected 12/21–12/25",
-     "time_zh": "已進入排程・預計 12/21–12/25",
+     "time_en": "Scheduled · running in order from 12/17",
+     "time_zh": "已進入排程・12/17 起依序執行",
      "href": "reuse-report.html",
      "cat": "speedup",
-     "queue": 3
+     "queue": 2
     },
     {
-     "en": "EAGLE-4",
-     "zh": "EAGLE-4",
-     "what_en": "Qwen3.8 SGLang, draft off / on",
-     "what_zh": "Qwen3.8 SGLang 不開／開草稿",
-     "time_en": "Scheduled · expected 12/21–12/25",
-     "time_zh": "已進入排程・預計 12/21–12/25",
+     "en": "EAGLE-4 (GPU 2, GPU 3)",
+     "zh": "EAGLE-4（GPU 2、3）",
+     "what_en": "Qwen3.8 SGLang: draft off first (until about 11:05), then draft on",
+     "what_zh": "Qwen3.8 SGLang：先不開草稿（約 11:05 完成），再開草稿",
+     "time_en": "Testing (from 12/17 10:02)",
+     "time_zh": "測試中（12/17 10:02 起）",
      "href": "eagle4-report.html",
-     "cat": "speedup",
-     "queue": 1
+     "cat": "speedup"
     }
    ]
   },
@@ -279,22 +278,22 @@
      "zh": "Magnitude（G13）",
      "what_en": "Gemma and Inkling",
      "what_zh": "Gemma、Inkling",
-     "time_en": "Scheduled · expected 12/21–12/25",
-     "time_zh": "已進入排程・預計 12/21–12/25",
+     "time_en": "Scheduled · running in order from 12/17",
+     "time_zh": "已進入排程・12/17 起依序執行",
      "href": "",
      "cat": "inf",
-     "queue": 2
+     "queue": 1
     },
     {
      "en": "Maya (I5)",
      "zh": "Maya（I5）",
      "what_en": "Inkling",
      "what_zh": "Inkling",
-     "time_en": "Scheduled · expected 12/21–12/25",
-     "time_zh": "已進入排程・預計 12/21–12/25",
+     "time_en": "Scheduled · running in order from 12/17",
+     "time_zh": "已進入排程・12/17 起依序執行",
      "href": "",
      "cat": "inf",
-     "queue": 4
+     "queue": 3
     }
    ]
   }
