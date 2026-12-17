@@ -934,45 +934,45 @@
    "pend": {
     "HumanEval+": [
      [
-      "Re-testing",
-      "重測中"
+      "Awaiting approval",
+      "待同意"
      ],
      [
-      "Re-test after renaming, scheduled tonight",
-      "改名稱後重測，今晚排程"
+      "Re-test after renaming; not scheduled, awaiting approval",
+      "改名稱後重測；尚未排程，待決策者同意"
      ],
      null
     ],
     "MBPP+": [
      [
-      "Re-testing",
-      "重測中"
+      "Awaiting approval",
+      "待同意"
      ],
      [
-      "Re-test after renaming, scheduled tonight",
-      "改名稱後重測，今晚排程"
+      "Re-test after renaming; not scheduled, awaiting approval",
+      "改名稱後重測；尚未排程，待決策者同意"
      ],
      null
     ],
     "RULER 8K": [
      [
-      "Re-testing",
-      "重測中"
+      "Awaiting approval",
+      "待同意"
      ],
      [
-      "New seed, new questions, scheduled tonight",
-      "新 seed 重新出題，今晚排程"
+      "New seed, new questions; not scheduled, awaiting approval",
+      "新 seed 重新出題；尚未排程，待決策者同意"
      ],
      null
     ],
     "RULER 64K": [
      [
-      "Re-testing",
-      "重測中"
+      "Awaiting approval",
+      "待同意"
      ],
      [
-      "New seed, new questions, scheduled tonight",
-      "新 seed 重新出題，今晚排程"
+      "New seed, new questions; not scheduled, awaiting approval",
+      "新 seed 重新出題；尚未排程，待決策者同意"
      ],
      null
     ],
