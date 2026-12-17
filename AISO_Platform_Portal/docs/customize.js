@@ -1162,8 +1162,37 @@
       '<span class="cz-r17s">Bar: first word p95 ≤5 s, ≥20 tok/s per user. Normal use: Phase 1 ' + RD17.p1n + ' servers, Phase 2 ' + RD17.p2n + ' servers. Three models one third each (assumed).<small class="zhs">門檻：首字 p95 ≤5 秒、每人 ≥20 tok/s。平時：Phase 1 ' + RD17.p1n + ' 台、Phase 2 ' + RD17.p2n + ' 台。三個模型各占 1／3（假設）。</small></span>' +
       '<span class="cz-r17s">R&D 12/17<small class="zhs">研發部 12/17</small> <span class="cz-r17i" tabindex="0" title="12/15 preliminary (vLLM 50 per GPU, 3 s bar, 1 server), superseded by 12/17. 12/15 初步（vLLM 每卡 50 人、3 秒門檻、1 台），已被 12/17 取代。">ⓘ</span></span>';
   }
-  function rd17Other() {
-    return '<span class="cz-r17u">Not measured; memory-based estimate only, so no server count is given.<small class="zhs">未實測，僅依記憶體估算，不列台數。</small></span>';
+  /* David 2026-12-17 「依照我們的換算比例求出啊 講的專業一點好嗎 memory budget bandwidth與 model以及使用情境 簡單一句提到」:
+     other machines use the page's bandwidth conversion (GPU Methodology): R&D 12/17 users per GPU on PRO 6000 × (memory bandwidth ÷ 1,597 GB/s), rounded down,
+     capped by the requests that fit the GPU's memory budget at the VIS average input (4K 5%, 8K 90%, 64K 5% = 10.6K; Q4 weights, page memory settings).
+     Same three models one third each, same bar; servers = ⌈Σ⌈users ÷ 3 ÷ per GPU⌉ ÷ 8⌉. With PRO 6000 this gives R&D's 3 / 18 (normal 2 / 9). Estimate, not tested. */
+  var RD17_PER = [["gemma4-26b", "Gemma 4 26B", 19], ["qwen36-35b", "Qwen3.6", 10], ["qwen38-27b", "Qwen3.8", 5]], RD17_K = 0.05 * 4 + 0.9 * 8 + 0.05 * 64;
+  function rd17Est(id) {
+    var sys = VIS_SYSTEMS.filter(function (x) { return x.id === id; })[0], gpu = C.GPUS.filter(function (x) { return x.id === id; })[0], models = C.useModels();
+    if (!sys || !gpu) return null;
+    var ratio = sys.bandwidth / VIS_SYSTEMS[0].bandwidth, room = gpu.vram * USABLE / 100 / (1 + HEAD / 100), capped = false;
+    var per = RD17_PER.map(function (x) {
+      var m = models.filter(function (y) { return y.id === x[0]; })[0]; if (!m) return { name: x[1], n: 0, mem: 0 };
+      var b = C.modelBudget(m, { quant: "q4km", context: RD17_K * 1024, concurrent: 1, kvBits: KVB, runtimeGB: RUNTIME, headroomPct: HEAD });
+      var mem = Math.max(0, Math.floor((room - b.weights - b.runtime) / b.perReq)), bw = Math.floor(x[2] * ratio);
+      if (mem < bw) capped = true;
+      return { name: x[1], n: Math.min(bw, mem), mem: mem };
+    });
+    var sv = function (users) { var g = per.reduce(function (a, x) { return a + (x.n ? Math.ceil(users / 3 / x.n) : Infinity); }, 0); return Number.isFinite(g) ? Math.ceil(g / gpu.perServer) : null; };
+    return { ratio: ratio, bw: sys.bandwidth, vram: gpu.vram, per: per, memMin: Math.min.apply(null, per.map(function (x) { return x.mem; })), capped: capped, p1: sv(150), p2: sv(1200), p1n: sv(75), p2n: sv(600) };
+  }
+  function rd17Other(id) {
+    var e = rd17Est(id);
+    if (!e || e.p1 === null || e.p2 === null) return '<span class="cz-r17u">Not measured; the model does not fit this GPU\'s memory budget.<small class="zhs">未實測；模型放不進此卡記憶體預算。</small></span>';
+    var tb = (e.bw / 1000).toFixed(2).replace(/0$/, ""), rx = e.ratio.toFixed(1);
+    var mem = e.capped ? ["memory budget " + e.vram + " GB per GPU sets the users per GPU", "記憶體預算每卡 " + e.vram + " GB 為上限"] :
+      ["memory budget " + e.vram + " GB per GPU is enough (" + e.memMin + "+ users at the 10.6K average input)", "記憶體預算每卡 " + e.vram + " GB 足夠（平均輸入 10.6K 可放 " + e.memMin + " 人以上）"];
+    return '<span class="cz-r17b">Phase 1: ' + e.p1 + ' servers (peak 150 users)<small class="zhs">Phase 1：' + e.p1 + ' 台（巔峰 150 人）</small></span>' +
+      '<span class="cz-r17l">Phase 2: ' + e.p2 + ' servers (peak 1,200 users)<small class="zhs">Phase 2：' + e.p2 + ' 台（巔峰 1,200 人）</small></span>' +
+      '<span class="cz-r17s">Users per GPU: ' + e.per.map(function (x) { return x.name + " " + x.n; }).join(" · ") + '<small class="zhs">每卡人數：' + e.per.map(function (x) { return x.name + " " + x.n + " 人"; }).join("・") + "</small></span>" +
+      '<span class="cz-r17s">Estimate, not tested: memory bandwidth ' + tb + ' TB/s, ' + rx + '× PRO 6000; ' + mem[0] + '; same models (Gemma 4 26B, Qwen3.6, Qwen3.8, one third each) and VIS use case as PRO 6000.' +
+      '<small class="zhs">估算（未實測）：記憶體頻寬 ' + tb + ' TB/s，為 PRO 6000 的 ' + rx + ' 倍；' + mem[1] + '；模型（Gemma 4 26B、Qwen3.6、Qwen3.8 各 1／3）與 VIS 使用情境同 PRO 6000。</small></span>' +
+      '<span class="cz-r17s">Normal use: Phase 1 ' + e.p1n + ', Phase 2 ' + e.p2n + ' servers.<small class="zhs">平時：Phase 1 ' + e.p1n + ' 台、Phase 2 ' + e.p2n + " 台。</small></span>";
   }
   /* David 2026-12-09: keep the original Servers design (big number, GPUs ÷ 8 line, hardware line) but for each machine the customer picked */
   function vmServers(res, people) {
@@ -1172,7 +1201,7 @@
     return '<div class="cz-vkpi cz-vkpi3 cz-vmsv">' + chosen.map(function (id) {
       var m = VIS_MACHINES.filter(function (x) { return x.id === id; })[0]; if (!m) return "";
       var head = '<p style="border-color:' + VMC[id] + '"><span style="color:' + VMC[id] + '">' + VM_SHORT[id] + ' · Servers<small class="zhs">機台數量</small></span>';
-      if (id !== "pro") return head.replace("<p ", '<div class="cz-r17c" ') + rd17Other() + "<em>" + m.en + ": " + m.spec + '<small class="zhs">' + m.zh + "：" + m.specZh + "</small></em></div>";
+      if (id !== "pro") return head.replace("<p ", '<div class="cz-r17c" ') + rd17Other(id) + "<em>" + m.en + ": " + m.spec + '<small class="zhs">' + m.zh + "：" + m.specZh + "</small></em></div>";
       return head.replace("<p ", '<div class="cz-r17c cz-r17p" ') + rd17Pro() + "</div>";
     }).join("") + "</div>";
   }
@@ -1191,7 +1220,7 @@
         "Pro: " + m.pro2[0] + '<small class="zhs">優點：' + m.pro2[1] + "</small>" +
         "Con: " + m.con2[0] + '<small class="zhs">缺點：' + m.con2[1] + "</small>" +
         (m.imgSrc ? "Image: " + (m.imgLink ? '<a href="' + m.imgLink + '">' + m.imgSrc + "</a>" : m.imgSrc) + '<small class="zhs">圖片來源：' + m.imgSrcZh + "</small>" : "") + "</i></span>";
-      var body = '<div class="cz-r17c cz-r17m">' + (m.id === "pro" ? rd17Pro() : rd17Other()) + "</div>";
+      var body = '<div class="cz-r17c cz-r17m">' + (m.id === "pro" ? rd17Pro() : rd17Other(m.id)) + "</div>";
       return '<article class="cz-vsol cz-vmach"><header><b style="color:' + VMC[m.id] + '">' + SHORT[m.id] + vcite([{ pro: 11, h100: 12, h200: 13, b200: 13, b300: 13 }[m.id]]) + more + "</b></header>" +
         (m.img ? '<figure class="cz-vmimg"><img src="' + m.img + '" alt="' + m.en + '" loading="lazy"' + (m.imgScale ? ' style="transform:scale(' + m.imgScale + ')"' : "") + "></figure>" : '<figure class="cz-vmimg cz-noimg">No product image<small class="zhs">無產品圖</small></figure>') +
         body + "</article>";
