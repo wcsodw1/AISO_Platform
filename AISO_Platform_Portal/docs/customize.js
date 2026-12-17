@@ -1187,7 +1187,8 @@
     var tb = (e.bw / 1000).toFixed(2).replace(/0$/, ""), rx = e.ratio.toFixed(1);
     var mem = e.capped ? ["memory budget " + e.vram + " GB per GPU sets the users per GPU", "記憶體預算每卡 " + e.vram + " GB 為上限"] :
       ["memory budget " + e.vram + " GB per GPU is enough (" + e.memMin + "+ users at the 10.6K average input)", "記憶體預算每卡 " + e.vram + " GB 足夠（平均輸入 10.6K 可放 " + e.memMin + " 人以上）"];
-    return '<span class="cz-r17b">Phase 1: ' + e.p1 + ' servers (peak 150 users)<small class="zhs">Phase 1：' + e.p1 + ' 台（巔峰 150 人）</small></span>' +
+    return '<span class="cz-r17e">Estimate · not tested<small class="zhs">估算・未實測</small></span>' +
+      '<span class="cz-r17b">Phase 1: ' + e.p1 + ' servers (peak 150 users)<small class="zhs">Phase 1：' + e.p1 + ' 台（巔峰 150 人）</small></span>' +
       '<span class="cz-r17l">Phase 2: ' + e.p2 + ' servers (peak 1,200 users)<small class="zhs">Phase 2：' + e.p2 + ' 台（巔峰 1,200 人）</small></span>' +
       '<span class="cz-r17s">Users per GPU: ' + e.per.map(function (x) { return x.name + " " + x.n; }).join(" · ") + '<small class="zhs">每卡人數：' + e.per.map(function (x) { return x.name + " " + x.n + " 人"; }).join("・") + "</small></span>" +
       '<span class="cz-r17s">Estimate, not tested: memory bandwidth ' + tb + ' TB/s, ' + rx + '× PRO 6000; ' + mem[0] + '; same models (Gemma 4 26B, Qwen3.6, Qwen3.8, one third each) and VIS use case as PRO 6000.' +
