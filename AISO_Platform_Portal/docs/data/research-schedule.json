@@ -7,6 +7,19 @@
    "zh": "完成",
    "rows": [
     {
+     "en": "Magnitude (Gemma): two-card one-day scenario (G13)",
+     "zh": "Magnitude（Gemma）兩卡一天情境（G13）",
+     "what_en": "Vs llama.cpp Q4_K_M in the same scenario (same output length): median output +32% to +110%, first word median −32% to −44%; but first word p95 +232% (heavy queuing under long-document bursts and with one card down), slowest request −2% (neither reaches 20), successful requests −12%. Preliminary: faster at normal load, worse at peak and with a card down. Interpretation pending from R&D",
+     "what_zh": "對同情境 llama.cpp Q4_K_M（輸出長度相同，可直接比）：每秒輸出中位數 +32%～+110%、首字中位數 −32%～−44%；但首字 p95 +232%（長文件爆量與停一卡時排隊嚴重）、最慢請求 −2%（兩邊皆未達 20）、成功請求 −12%。初步：平時較快，尖峰與停卡時較差。判讀待研發部",
+     "time_en": "Done 12/17 23:15",
+     "time_zh": "12/17 23:15 完成",
+     "href": "magnitude-report.html",
+     "cat": "inf",
+     "study": [
+      "magnitude"
+     ]
+    },
+    {
      "en": "Maya (Inkling): two-card one-day scenario (I5)",
      "zh": "Maya（Inkling）兩卡一天情境（I5）",
      "what_en": "Vs llama.cpp (same model and scenario, same output length): output 48 vs 11–15 tok/s (+234% to +352%), slowest user 22.4 vs 3.5 tok/s (+540%, all ≥20), first word median 20–23 vs 72–99 s (−68% to −80%), requests 318 → 751 (+136%); first word still far above 5 s (peak p95 134–178 s). R&D: adopt with conditions; speed solved, first word needs tuning",
@@ -336,21 +349,7 @@
    "key": "run",
    "en": "In progress",
    "zh": "進行中",
-   "rows": [
-    {
-     "en": "Magnitude (Gemma): two-card one-day scenario (G13)",
-     "zh": "Magnitude（Gemma）兩卡一天情境（G13）",
-     "what_en": "Two cards, one-day scenario",
-     "what_zh": "兩卡一天情境",
-     "time_en": "From 19:22, done about 20:25 (estimate)",
-     "time_zh": "19:22 起・約 20:25 完成（推估）",
-     "href": "magnitude-report.html",
-     "cat": "inf",
-     "study": [
-      "magnitude"
-     ]
-    }
-   ]
+   "rows": []
   },
   {
    "key": "next",
@@ -362,8 +361,8 @@
      "zh": "背題檢查：4 套新題重測（HumanEval+、MBPP+、RULER 8K／64K）",
      "what_en": "Not scheduled; the test team will queue it after approval",
      "what_zh": "尚未排程；決策者同意後由測試部排入",
-     "time_en": "Awaiting approval (after about 20:25 if approved, estimate)",
-     "time_zh": "待同意（同意後約 20:25 之後，推估）",
+     "time_en": "Awaiting approval",
+     "time_zh": "待決策者同意",
      "href": "research.html#cat-models",
      "cat": "models"
     }
@@ -517,8 +516,8 @@
    }
   ],
   "note": [
-   "Tier A and tier B all complete (MBPP+: Gemma 76.5%, Inkling 79.6%). All three EAGLE-4 runs done 12/17 (R&D: adopt with conditions); both prefix-reuse runs done 12/17 (R&D: adopt with conditions). Magnitude / Maya 1-user comparison done 18:21; Maya two-card one-day done 19:22 (R&D: adopt with conditions); running: Magnitude two-card one-day (about 20:25, estimate). The 4 sets on new questions await approval.",
-   "A 層、B 層全部完成（MBPP+：Gemma 76.5%、Inkling 79.6%）。EAGLE-4 三輪 12/17 完成（研發部：有條件採用）；前綴重用兩輪 12/17 完成（研發部：有條件採用）。Magnitude／Maya 1 人速度對照 18:21 完成；Maya 兩卡一天情境 19:22 完成（研發部：有條件採用）；執行中：Magnitude 兩卡一天情境（約 20:25，推估）。4 套新題重測待決策者同意。"
+   "Tier A and tier B all complete (MBPP+: Gemma 76.5%, Inkling 79.6%). All three EAGLE-4 runs done 12/17 (R&D: adopt with conditions); both prefix-reuse runs done 12/17 (R&D: adopt with conditions). Magnitude / Maya 1-user comparison done 18:21; Maya two-card one-day done 19:22 (R&D: adopt with conditions); Magnitude two-card one-day done 23:15 (interpretation pending from R&D); today's queue is complete. The 4 sets on new questions await approval.",
+   "A 層、B 層全部完成（MBPP+：Gemma 76.5%、Inkling 79.6%）。EAGLE-4 三輪 12/17 完成（研發部：有條件採用）；前綴重用兩輪 12/17 完成（研發部：有條件採用）。Magnitude／Maya 1 人速度對照 18:21 完成；Maya 兩卡一天情境 19:22 完成（研發部：有條件採用）；Magnitude 兩卡一天情境 23:15 完成（判讀待研發部）；今日佇列已全部完成。4 套新題重測待決策者同意。"
   ]
  },
  "studies": [
