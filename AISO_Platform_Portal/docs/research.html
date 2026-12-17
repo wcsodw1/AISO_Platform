@@ -174,7 +174,7 @@
    var show=function(){
     if(location.hash==="#problems")history.replaceState(null,"","#research_overview");
     var h=location.hash.slice(1).replace("cat-quality","cat-models").replace(/^cat-(speedup|memory)$/,"cat-inference"),st=/^(status|zone-)/.test(h),cur=st?"status":(TABS.filter(function(t){return t[0]===h})[0]||TABS[0])[0];
-    box.innerHTML='<nav class="rd-sw" aria-label="Research categories">'+TABS.map(function(t){return '<a href="#'+t[0]+'"'+(t[0]===cur?' aria-current="page"':"")+'><span>'+t[1]+'</span><small class="zhs">'+t[2]+'</small></a>'}).join("")+'</nav>'+
+    box.innerHTML='<nav class="rd-sw" aria-label="Research categories">'+TABS.map(function(t){return '<a href="#'+t[0]+'"'+(t[0]===cur?' aria-current="page"':"")+'><span>'+t[1]+'</span><small class="zhs">'+t[2]+'</small></a>'}).join("")+/* David 2026-12-17 「RESEARCH Dashboard」: the one-slide weekly summary opens from the same row */'<a href="research-weekly.html"><span>Dashboard</span><small class="zhs">Dashboard</small></a></nav>'+
      (st?'<div id="rdSched"></div>':cur==="cat-models"?'<div id="rdModels"></div>':'<div id="rdCat" data-view="'+TABS.filter(function(t){return t[0]===cur})[0][3]+'"></div>')+asof;
     if(!st&&cur!=="cat-models"&&window.aisoList)aisoList(document.getElementById("rdCat"));
     /* David 2026-12-16 「research 裡面有一欄是比較多個 model 能力的 Model Performance」「先由 inking v.s Gemma4 26B 開始」 */
