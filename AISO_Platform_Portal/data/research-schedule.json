@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-17 10:59",
+ "as_of": "2026-12-17 17:21",
  "sections": [
   {
    "key": "done",
@@ -7,10 +7,36 @@
    "zh": "完成",
    "rows": [
     {
+     "en": "EAGLE-4: on",
+     "zh": "EAGLE-4 開",
+     "what_en": "Both 10 per card, only the switch differs: 42 vs 19 tok/s output (+122%), slowest request 23.8 vs 8.3 tok/s (+187%, meets the 20 threshold only when on), +42% requests completed in the same time; first-token results differ between the two runs, no %. At memory 0.90 only 10 concurrent per card. Interpretation pending from R&D",
+     "what_zh": "同為每卡 10 人、只差開關：每秒輸出 42 對 19 tok/s（+122%），最慢請求 23.8 對 8.3 tok/s（+187%，開了才達 20 門檻），同時間完成請求 +42%；首字兩輪方向不一致，不給 %。0.90 記憶體下每卡只能同時 10 人。判讀待研發部",
+     "time_en": "Done 12/17",
+     "time_zh": "12/17 完成",
+     "href": "eagle4-report.html",
+     "cat": "speedup",
+     "study": [
+      "eagle4"
+     ]
+    },
+    {
+     "en": "EAGLE-4: same image, off (GPU 2, GPU 3)",
+     "zh": "EAGLE-4 同映像不開（GPU 2、3）",
+     "what_en": "Same image, EAGLE-4 off, 10 per card: 19 tok/s output, slowest request 8.3 tok/s",
+     "what_zh": "同映像、不開 EAGLE-4，每卡 10 人：每秒輸出 19 tok/s，最慢請求 8.3 tok/s",
+     "time_en": "Done 12/17",
+     "time_zh": "12/17 完成",
+     "href": "eagle4-report.html",
+     "cat": "speedup",
+     "study": [
+      "eagle4"
+     ]
+    },
+    {
      "en": "EAGLE-4 reference run (Qwen3.8, two cards, SGLang, EAGLE-4 off)",
      "zh": "EAGLE-4 參考輪（Qwen3.8 兩卡 SGLang、不開 EAGLE-4）",
      "what_en": "One-day scenario not met: peak first-word p95 3.5 s / 15.0 s (two rounds); slowest about 12 tok/s per user (bar 20). The EAGLE-4 gain is reported after the 'same image, off' and 'on' rounds.",
-     "what_zh": "一天情境未達標：尖峰首字 p95 3.5／15.0 秒（兩輪），每人最慢約 12 tok/s（門檻 20）。EAGLE-4 效益待「同映像不開」與「開」兩輪完成後一併呈現",
+     "what_zh": "一天情境未達標：尖峰首字 p95 3.5／15.0 秒（兩輪），每人最慢約 12 tok/s（門檻 20）。EAGLE-4 效益見「EAGLE-4 開」",
      "time_en": "12/17 10:02 – 10:58",
      "time_zh": "12/17 10:02～10:58",
      "href": "eagle4-report.html",
@@ -259,33 +285,6 @@
    "zh": "進行中",
    "rows": [
     {
-     "en": "EAGLE-4: same image, off (GPU 2, GPU 3)",
-     "zh": "EAGLE-4 同映像不開（GPU 2、3）",
-     "what_en": "Same SGLang image as the EAGLE-4 run, EAGLE-4 off",
-     "what_zh": "與 EAGLE-4 同一映像、不開 EAGLE-4",
-     "time_en": "From 10:59 · both EAGLE-4 rounds done about 13:10 (estimate)",
-     "time_zh": "10:59 起・EAGLE-4 兩輪約 13:10 完成（推估）",
-     "href": "eagle4-report.html",
-     "cat": "speedup",
-     "study": [
-      "eagle4"
-     ]
-    },
-    {
-     "en": "EAGLE-4: on",
-     "zh": "EAGLE-4 開",
-     "what_en": "Qwen3.8 SGLang with the EAGLE-4 draft model (8 steps, top-k 4, 12 draft tokens)",
-     "what_zh": "Qwen3.8 SGLang 開 EAGLE-4（8 步、topk 4、12 草稿 token）",
-     "queue": 2,
-     "time_en": "After the off round · done about 13:10 (estimate)",
-     "time_zh": "同映像不開完成後接續・約 13:10 完成（推估）",
-     "href": "eagle4-report.html",
-     "cat": "speedup",
-     "study": [
-      "eagle4"
-     ]
-    },
-    {
      "en": "Prefix reuse off (vLLM)",
      "zh": "前綴重用不開（vLLM）",
      "what_en": "Reuse off. Basalt has no reuse switch, so vLLM is used and only reuse on/off differs. Assumption: VIS has not confirmed how it will be used.",
@@ -513,8 +512,8 @@
    }
   ],
   "note": [
-   "Tier A and tier B all complete (MBPP+: Gemma 76.5%, Inkling 79.6%). EAGLE-4 reference run done at 10:58 (one-day scenario not met); GPU 2 and 3 are running EAGLE-4 same image, off; the other 4 items follow in order, all done about 18:00 (estimate).",
-   "A 層、B 層全部完成（MBPP+：Gemma 76.5%、Inkling 79.6%）。EAGLE-4 參考輪 10:58 完成（一天情境未達標）；GPU 2、3 執行 EAGLE-4 同映像不開；其餘 4 項依序接續，約 18:00 全部完成（推估）。"
+   "Tier A and tier B all complete (MBPP+: Gemma 76.5%, Inkling 79.6%). All three EAGLE-4 runs (reference, same image off, on) done 12/17; interpretation pending from R&D; the other 4 items follow in order, all done about 18:00 (estimate).",
+   "A 層、B 層全部完成（MBPP+：Gemma 76.5%、Inkling 79.6%）。EAGLE-4 三輪（參考、同映像不開、開）12/17 全部完成，判讀待研發部；其餘 4 項依序接續，約 18:00 全部完成（推估）。"
   ]
  },
  "studies": [
