@@ -358,6 +358,17 @@
      "study": [
       "maya"
      ]
+    },
+    {
+     "en": "Contamination check: 4 sets on new questions (HumanEval+, MBPP+, RULER 8K / 64K)",
+     "zh": "背題檢查：4 套新題重測（HumanEval+、MBPP+、RULER 8K／64K）",
+     "what_en": "Approved; queued after tonight's runs. Results will be added when available",
+     "what_zh": "已同意，排在今晚佇列之後，結果出來後更新",
+     "queue": 3,
+     "time_en": "From about 21:00 (estimate)",
+     "time_zh": "約 21:00 起（推估）",
+     "href": "research.html#cat-models",
+     "cat": "models"
     }
    ]
   }
@@ -509,8 +520,8 @@
    }
   ],
   "note": [
-   "Tier A and tier B all complete (MBPP+: Gemma 76.5%, Inkling 79.6%). All three EAGLE-4 runs done 12/17 (R&D: adopt with conditions); both prefix-reuse runs done 12/17 (R&D: adopt with conditions). Running: Magnitude / Maya 1-user speed comparison (done about 19:00); then Magnitude two-card one-day (about 20:05) and Maya two-card one-day (about 21:10, estimate).",
-   "A 層、B 層全部完成（MBPP+：Gemma 76.5%、Inkling 79.6%）。EAGLE-4 三輪 12/17 完成（研發部：有條件採用）；前綴重用兩輪 12/17 完成（研發部：有條件採用）。執行中：Magnitude／Maya 1 人速度對照（約 19:00 完成）；之後依序 Magnitude 兩卡一天情境（約 20:05）、Maya 兩卡一天情境（約 21:10，推估）。"
+   "Tier A and tier B all complete (MBPP+: Gemma 76.5%, Inkling 79.6%). All three EAGLE-4 runs done 12/17 (R&D: adopt with conditions); both prefix-reuse runs done 12/17 (R&D: adopt with conditions). Running: Magnitude / Maya 1-user speed comparison (done about 19:00); then Magnitude two-card one-day (about 20:05) and Maya two-card one-day (about 21:10, estimate); then the 4 sets on new questions (from about 21:00, estimate).",
+   "A 層、B 層全部完成（MBPP+：Gemma 76.5%、Inkling 79.6%）。EAGLE-4 三輪 12/17 完成（研發部：有條件採用）；前綴重用兩輪 12/17 完成（研發部：有條件採用）。執行中：Magnitude／Maya 1 人速度對照（約 19:00 完成）；之後依序 Magnitude 兩卡一天情境（約 20:05）、Maya 兩卡一天情境（約 21:10，推估）；之後 4 套新題重測（約 21:00 起，推估）。"
   ]
  },
  "studies": [
