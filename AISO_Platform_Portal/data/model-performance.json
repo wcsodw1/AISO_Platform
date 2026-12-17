@@ -997,190 +997,612 @@
      "測試方式與百分比算法"
     ],
     "common": [
-     "Same RTX PRO 6000, llama.cpp b12887, Q4_K_M, KV f16, temperature 0 (fixed answers), output cap 4,096 tokens (Inkling 16,384 on HumanEval+ and BFCL). Both models get the same questions; each set is scored with its official scorer.",
-     "共同條件：同一張 RTX PRO 6000、llama.cpp b12887、Q4_K_M、KV f16、temperature 0（每次答案固定）、輸出上限 4,096 token（Inkling 的 HumanEval+、BFCL 為 16,384）。兩個模型用同一批題目，評分都用各測試集的官方程式。"
-    ],
-    "head": [
      [
-      "Set",
-      "測試集"
+      "Both models: same RTX PRO 6000, same questions, same settings: llama.cpp b12887, Q4_K_M, KV f16, temperature 0 (fixed answers).",
+      "兩個模型使用同一張 RTX PRO 6000、同一份題目、相同設定：llama.cpp b12887、Q4_K_M、KV f16，temperature 0，每次答案固定。"
      ],
      [
-      "Questions",
-      "題數"
+      "Scoring always uses each set's official scorer; no human judgement.",
+      "評分一律使用各測試集的官方程式，不經人工判斷。"
      ],
      [
-      "Task",
-      "怎麼考"
+      "Answers cut off at the output cap count as wrong and stay in the denominator. Cap: 4,096 tokens; Inkling 16,384 on HumanEval+ and BFCL.",
+      "輸出若超過上限被截斷，判為錯，該題仍計入分母。輸出上限為 4,096 token；Inkling 在 HumanEval+、BFCL 為 16,384 token。"
      ],
      [
-      "Counted correct when",
-      "怎樣算對"
-     ],
-     [
-      "Percentage",
-      "百分比"
+      "Gap = leading model's score − the other model's, in percentage points. Under 3 = on par, 3–5 = small, over 5 = clear.",
+      "差距＝領先模型分數 − 另一模型分數，單位為百分點。差距小於 3 為相當，3～5 為小差，大於 5 為明顯。"
      ]
     ],
-    "rows": [
-     [
-      "BFCL",
-      "52",
+    "ov": {
+     "title": [
+      "Table 1: Overview",
+      "表 1：總覽"
+     ],
+     "head": [
       [
-       "Function descriptions given; the model must call the function",
-       "給函式說明，請模型呼叫函式"
+       "Method",
+       "測試方式"
       ],
       [
-       "Official syntax-tree match: function name and argument values match one allowed answer",
-       "官方語法樹比對：函式名與參數值都符合標準答案之一"
+       "Sets (questions)",
+       "測試集（題數）"
       ],
       [
-       "correct ÷ 52",
-       "答對題數 ÷ 52"
+       "How right/wrong is decided",
+       "判對錯的方法"
+      ],
+      [
+       "Percentage",
+       "百分比算法"
       ]
      ],
-     [
-      "HumanEval+",
-      "164",
+     "rows": [
       [
-       "Function header and docstring given; the model completes it",
-       "給函式開頭與說明，請模型寫完"
+       [
+        "A. Multiple choice: extract the letter",
+        "A. 選擇題抽答案"
+       ],
+       [
+        "TMMLU+ (670), MMLU-Pro (420), LongBench v2 (100)",
+        "TMMLU+（670）、MMLU-Pro（420）、LongBench v2（100）"
+       ],
+       [
+        "Extract the option letter; correct if it matches",
+        "從回答抽出選項字母，與標準答案相同即為對"
+       ],
+       [
+        "correct ÷ total",
+        "答對題數 ÷ 總題數"
+       ]
       ],
       [
-       "Passes both the official base tests and the extra tests",
-       "執行官方基本測試＋加強測試，兩者都通過"
+       [
+        "B. Run the code",
+        "B. 執行程式測試"
+       ],
+       [
+        "HumanEval+ (164), MBPP+ (378)",
+        "HumanEval+（164）、MBPP+（378）"
+       ],
+       [
+        "Run the model's code; correct only if base and extra tests all pass",
+        "實際執行模型寫的程式，基本測試與加強測試全部通過才算對"
+       ],
+       [
+        "passed ÷ total",
+        "通過題數 ÷ 總題數"
+       ]
       ],
       [
-       "passed ÷ 164",
-       "通過題數 ÷ 164"
+       [
+        "C. Check each rule",
+        "C. 逐條規則檢查"
+       ],
+       [
+        "IFEval (541)",
+        "IFEval（541）"
+       ],
+       [
+        "Check every format rule; correct only if all are followed",
+        "逐條檢查格式規則，一題內所有規則都遵守才算對"
+       ],
+       [
+        "correct ÷ 541",
+        "答對題數 ÷ 541"
+       ]
+      ],
+      [
+       [
+        "D. Match the function call",
+        "D. 函式呼叫比對"
+       ],
+       [
+        "BFCL (52)",
+        "BFCL（52）"
+       ],
+       [
+        "Function name and every argument must match an allowed answer",
+        "比對函式名與每個參數值，皆符合標準答案才算對"
+       ],
+       [
+        "correct ÷ 52",
+        "答對題數 ÷ 52"
+       ]
+      ],
+      [
+       [
+        "E. Find information in long text",
+        "E. 長文找資訊"
+       ],
+       [
+        "RULER 8K (130), 64K (65)",
+        "RULER 8K（130）、64K（65）"
+       ],
+       [
+        "Share of expected strings found in the answer, 0–100 per question",
+        "檢查標準答案的字串有多少出現在回答中，每題給 0～100 分"
+       ],
+       [
+        "average per task type, then average of 13 types",
+        "先求每種任務的平均，再平均 13 種任務"
+       ]
+      ],
+      [
+       [
+        "F. Compare probability distributions",
+        "F. 機率分布比較"
+       ],
+       [
+        "KL divergence (100 × 2,048 tokens)",
+        "KL divergence（100 段 × 2,048 token）"
+       ],
+       [
+        "Not a quiz: next-word probabilities before vs after quantisation",
+        "不是答題：比較量化前後的模型對下一個字的機率分布"
+       ],
+       [
+        "not a %; lower = less quantisation loss",
+        "不換算成百分比；數值越小，量化損失越少"
+       ]
       ]
+     ]
+    },
+    "head2": [
+     [
+      "Step",
+      "步驟"
      ],
      [
-      "MBPP+",
-      "378",
-      [
-       "Problem described in words; the model writes the code",
-       "用文字描述問題，請模型寫程式"
-      ],
-      [
-       "Same: base and extra tests both pass",
-       "同上，基本＋加強測試都通過"
-      ],
-      [
-       "passed ÷ 378",
-       "通過題數 ÷ 378"
-      ]
+      "How",
+      "做法"
      ],
      [
-      "RULER 8K／64K",
-      "130／65",
-      [
-       "Information hidden in an 8K / 64K document (13 task types); the model must find it",
-       "在 8K／64K 長文中藏資訊（13 種任務），請模型找出來"
-      ],
-      [
-       "Official match: share of expected strings found in the answer, 0–100 per question",
-       "官方比對：標準答案中的字串出現在回答裡的比例，每題 0～100 分"
-      ],
-      [
-       "average per task type, then average of the 13 types",
-       "先算每種任務的平均分，再平均 13 種任務"
-      ]
-     ],
-     [
-      "LongBench v2",
-      "100",
-      [
-       "Real long documents with 4-option questions",
-       "真實長文件加 4 選 1 題"
-      ],
-      [
-       "“The correct answer is (X)” extracted; correct if X matches",
-       "從回答抽出「The correct answer is (X)」，X 等於答案就算對"
-      ],
-      [
-       "correct ÷ 100",
-       "答對題數 ÷ 100"
-      ]
-     ],
-     [
-      "IFEval",
-      "541",
-      [
-       "Writing tasks with format rules, e.g. no commas, at least 300 words",
-       "帶格式規則的寫作要求，例如不准用逗號、至少 300 字"
-      ],
-      [
-       "Official rule check (strict): every rule in the question followed",
-       "官方規則檢查（strict）：一題內所有規則都遵守才算對"
-      ],
-      [
-       "correct ÷ 541",
-       "答對題數 ÷ 541"
-      ]
-     ],
-     [
-      "TMMLU+",
-      "670",
-      [
-       "Traditional Chinese 4-option questions (66 subjects)",
-       "繁中 4 選 1 題（66 科）"
-      ],
-      [
-       "Letter A–D extracted and matches; no letter found = wrong",
-       "從回答抽出 A～D，等於答案就算對；沒抽到算錯"
-      ],
-      [
-       "correct ÷ 670",
-       "答對題數 ÷ 670"
-      ]
-     ],
-     [
-      "MMLU-Pro",
-      "420",
-      [
-       "English 10-option questions (14 subjects)",
-       "英文 10 選 1 題（14 科）"
-      ],
-      [
-       "Letter A–J extracted and matches; no letter found = wrong",
-       "從回答抽出 A～J，等於答案就算對；沒抽到算錯"
-      ],
-      [
-       "correct ÷ 420",
-       "答對題數 ÷ 420"
-      ]
-     ],
-     [
-      "KL divergence",
-      "100 × 2,048 tokens",
-      [
-       "Compares the next-word probabilities of the quantised model with the original precision",
-       "比較量化後與原始精度的模型，對下一個字的機率分布"
-      ],
-      [
-       "Not a quiz; lower means less quantisation loss",
-       "不是答題，數值越小代表量化損失越少"
-      ],
-      [
-       "not converted to %",
-       "不換算成百分比"
-      ]
+      "Real example",
+      "實例"
      ]
     ],
-    "notes": [
-     [
-      "Gap = leading model's score − the other model's score, in percentage points. Under 3 = on par, 3–5 = small, over 5 = clear.",
-      "差距＝領先模型分數 − 另一模型分數，單位為百分點。差距小於 3 為「相當」，3～5 為「小差」，大於 5 為「明顯」。"
-     ],
-     [
-      "Answers cut off at the output cap count as wrong and stay in the denominator; this is one reason Inkling scores lower on TMMLU+ and LongBench v2 (91 / 43 truncated).",
-      "超過輸出上限被截斷的題目算錯，且照樣計入分母。這是 Inkling 在 TMMLU+、LongBench v2 分數較低的原因之一（截斷 91／43 題）。"
-     ],
-     [
-      "New versions use the same percentage method and the same number of questions as the originals.",
-      "新題的百分比算法和原題相同，題數也相同。"
-     ]
+    "tabs": [
+     {
+      "title": [
+       "Table A: Multiple choice (TMMLU+, MMLU-Pro, LongBench v2)",
+       "表 A：選擇題抽答案（TMMLU+、MMLU-Pro、LongBench v2）"
+      ],
+      "rows": [
+       [
+        [
+         "1. Question",
+         "1. 出題"
+        ],
+        [
+         "Options given; answer with the letter only. LongBench v2 asks for “The correct answer is (X)”",
+         "題目附選項，要求只回答字母。LongBench v2 要求以「The correct answer is (X)」作答"
+        ],
+        [
+         "MMLU-Pro #2872, options A–J, answer A",
+         "MMLU-Pro 第 2872 題，選項 A～J，標準答案為 A"
+        ]
+       ],
+       [
+        [
+         "2. Extract",
+         "2. 抽答案"
+        ],
+        [
+         "Official rule: the leading letter, or X in “the answer is X”",
+         "官方規則：取回答開頭的字母，或「答案是 X」中的 X"
+        ],
+        [
+         "Gemma answered “D”; D extracted",
+         "Gemma 回答「D」，抽出 D"
+        ]
+       ],
+       [
+        [
+         "3. Judge",
+         "3. 判對錯"
+        ],
+        [
+         "Correct if the letter matches; no letter found = wrong",
+         "抽出的字母與標準答案相同即為對；未抽到字母判為錯"
+        ],
+        [
+         "D ≠ A: wrong",
+         "D ≠ A，判為錯"
+        ]
+       ],
+       [
+        [
+         "4. Truncation",
+         "4. 截斷"
+        ],
+        [
+         "No answer within the output cap = wrong",
+         "模型在輸出上限內未寫出答案，判為錯"
+        ],
+        [
+         "Inkling on TMMLU+ accounting/16 was cut off at 4,096 tokens while thinking: wrong",
+         "Inkling 在 TMMLU+ accounting/16 思考到 4,096 token 時被截斷，未作答，判為錯"
+        ]
+       ],
+       [
+        [
+         "5. Score",
+         "5. 算分"
+        ],
+        [
+         "correct ÷ total",
+         "答對題數 ÷ 總題數"
+        ],
+        [
+         "Gemma MMLU-Pro: 288 ÷ 420 = 68.6%",
+         "Gemma MMLU-Pro：288 ÷ 420 = 68.6%"
+        ]
+       ]
+      ]
+     },
+     {
+      "title": [
+       "Table B: Run the code (HumanEval+, MBPP+)",
+       "表 B：執行程式測試（HumanEval+、MBPP+）"
+      ],
+      "rows": [
+       [
+        [
+         "1. Question",
+         "1. 出題"
+        ],
+        [
+         "Function header and docstring (HumanEval+), or a text description (MBPP+)",
+         "給出函式開頭與說明（HumanEval+），或以文字描述問題（MBPP+）"
+        ],
+        [
+         "HumanEval/39: return the n-th number that is both prime and Fibonacci",
+         "HumanEval/39：寫出第 n 個「既是質數又是費氏數」的數"
+        ]
+       ],
+       [
+        [
+         "2. Extract",
+         "2. 取程式"
+        ],
+        [
+         "Take the code block from the answer",
+         "從回答中取出程式碼區塊"
+        ],
+        [
+         "Inkling's function taken",
+         "取出 Inkling 寫的函式"
+        ]
+       ],
+       [
+        [
+         "3. Run tests",
+         "3. 執行測試"
+        ],
+        [
+         "Run the official base and extra tests in an isolated sandbox (no network)",
+         "在隔離環境（不連網）中執行官方基本測試與加強測試"
+        ],
+        [
+         "Base tests pass; an extra test fails at input 12",
+         "基本測試通過，加強測試在輸入 12 時失敗"
+        ]
+       ],
+       [
+        [
+         "4. Judge",
+         "4. 判對錯"
+        ],
+        [
+         "Correct only if both sets pass",
+         "兩組測試都通過才算對"
+        ],
+        [
+         "Extra test failed: wrong",
+         "加強測試失敗，判為錯"
+        ]
+       ],
+       [
+        [
+         "5. Score",
+         "5. 算分"
+        ],
+        [
+         "passed ÷ total",
+         "通過題數 ÷ 總題數"
+        ],
+        [
+         "Both models on HumanEval+: 151 ÷ 164 = 92.1%",
+         "兩個模型 HumanEval+ 皆為 151 ÷ 164 = 92.1%"
+        ]
+       ]
+      ]
+     },
+     {
+      "title": [
+       "Table C: Check each rule (IFEval)",
+       "表 C：逐條規則檢查（IFEval）"
+      ],
+      "rows": [
+       [
+        [
+         "1. Question",
+         "1. 出題"
+        ],
+        [
+         "A writing task with 1–3 format rules",
+         "寫作題附加 1～3 條格式規則"
+        ],
+        [
+         "#1040 has 3 rules: a limit on all-caps words, start and end with quotes",
+         "第 1040 題共 3 條規則：全大寫的字出現次數限制、以引號開頭與結尾"
+        ]
+       ],
+       [
+        [
+         "2. Check",
+         "2. 逐條檢查"
+        ],
+        [
+         "Official checker, rule by rule (strict)",
+         "以官方程式逐條檢查（strict 模式）"
+        ],
+        [
+         "Gemma: rule 1 failed, rules 2 and 3 passed",
+         "Gemma：第 1 條未通過，第 2、3 條通過"
+        ]
+       ],
+       [
+        [
+         "3. Judge",
+         "3. 判對錯"
+        ],
+        [
+         "Correct only if every rule is followed",
+         "全部規則都遵守才算對"
+        ],
+        [
+         "One rule failed: wrong",
+         "有 1 條未通過，判為錯"
+        ]
+       ],
+       [
+        [
+         "4. Score",
+         "4. 算分"
+        ],
+        [
+         "correct ÷ 541",
+         "答對題數 ÷ 541"
+        ],
+        [
+         "Gemma: 481 ÷ 541 = 88.9%",
+         "Gemma：481 ÷ 541 = 88.9%"
+        ]
+       ]
+      ]
+     },
+     {
+      "title": [
+       "Table D: Match the function call (BFCL)",
+       "表 D：函式呼叫比對（BFCL）"
+      ],
+      "rows": [
+       [
+        [
+         "1. Question",
+         "1. 出題"
+        ],
+        [
+         "Function descriptions given; the model calls a function to fulfil the request",
+         "提供函式說明，請模型呼叫函式完成請求"
+        ],
+        [
+         "simple_98: the angle between clock hands at 6:30",
+         "simple_98：計算 6 點 30 分時鐘指針的夾角"
+        ]
+       ],
+       [
+        [
+         "2. Extract",
+         "2. 取呼叫"
+        ],
+        [
+         "Take the returned function call (not text)",
+         "取出模型回傳的函式呼叫（非文字回答）"
+        ],
+        [
+         "Inkling called calculate_clock_angle(hours=18, minutes=30)",
+         "Inkling 呼叫 calculate_clock_angle(hours=18, minutes=30)"
+        ]
+       ],
+       [
+        [
+         "3. Compare",
+         "3. 比對"
+        ],
+        [
+         "Official syntax-tree match of the name and every argument",
+         "以官方語法樹比對函式名與每個參數值"
+        ],
+        [
+         "Expected hours = 6; Inkling gave 18",
+         "標準答案的 hours 為 6；Inkling 給 18"
+        ]
+       ],
+       [
+        [
+         "4. Judge",
+         "4. 判對錯"
+        ],
+        [
+         "Correct only if the name and all arguments match",
+         "函式名與所有參數皆符合才算對"
+        ],
+        [
+         "Argument mismatch: wrong",
+         "參數不符，判為錯"
+        ]
+       ],
+       [
+        [
+         "5. Score",
+         "5. 算分"
+        ],
+        [
+         "correct ÷ 52",
+         "答對題數 ÷ 52"
+        ],
+        [
+         "Gemma: 44 ÷ 52 = 84.6%; Inkling: 43 ÷ 52 = 82.7%",
+         "Gemma：44 ÷ 52 = 84.6%；Inkling：43 ÷ 52 = 82.7%"
+        ]
+       ]
+      ]
+     },
+     {
+      "title": [
+       "Table E: Find information in long text (RULER 8K, 64K)",
+       "表 E：長文找資訊（RULER 8K、64K）"
+      ],
+      "rows": [
+       [
+        [
+         "1. Question",
+         "1. 出題"
+        ],
+        [
+         "Information hidden in an 8K / 64K text; 13 task types (find a number, several values, QA…)",
+         "在 8K／64K 長文中藏入資訊，共 13 種任務（找數字、找多個值、問答等）"
+        ],
+        [
+         "64K text hides “the magic number for careful-plot is 2626229”",
+         "64K 長文藏入「careful-plot 的神奇數字是 2626229」"
+        ]
+       ],
+       [
+        [
+         "2. Compare",
+         "2. 比對"
+        ],
+        [
+         "Official method: how many expected strings appear in the answer",
+         "官方方法：檢查標準答案字串有多少出現在回答中"
+        ],
+        [
+         "Gemma's answer contains 2626229: 100",
+         "Gemma 回答中有 2626229，得 100 分"
+        ]
+       ],
+       [
+        [
+         "3. Partial credit",
+         "3. 部分給分"
+        ],
+        [
+         "With several values, credit = share found",
+         "答案有多個值時，依找到的比例給分"
+        ],
+        [
+         "(rule illustration, not a measured case) 2 of 4 values found: 50",
+         "（規則說明，非實測）要求找 4 個值只找到 2 個，得 50 分"
+        ]
+       ],
+       [
+        [
+         "4. Literal match",
+         "4. 字面比對的限制"
+        ],
+        [
+         "Literal match only; same meaning in other words is wrong",
+         "只比對字面，意思相同但寫法不同也算錯"
+        ],
+        [
+         "RULER 8K qa_1/5: expected “William the Conqueror”; Inkling answered “Duke William II of Normandy” (same person): 0",
+         "RULER 8K qa_1/5：標準答案「William the Conqueror」，Inkling 回答「Duke William II of Normandy」（同一人），得 0 分"
+        ]
+       ],
+       [
+        [
+         "5. Score",
+         "5. 算分"
+        ],
+        [
+         "average per task type, then average of 13 types",
+         "先求每種任務的平均，再平均 13 種任務"
+        ],
+        [
+         "Gemma 8K: 97.7; Inkling 8K: 82.3",
+         "Gemma 8K：97.7；Inkling 8K：82.3"
+        ]
+       ]
+      ]
+     },
+     {
+      "title": [
+       "Table F: Compare probability distributions (KL divergence)",
+       "表 F：機率分布比較（KL divergence）"
+      ],
+      "rows": [
+       [
+        [
+         "1. Text",
+         "1. 準備文字"
+        ],
+        [
+         "Each model's own chat-format answers, 100 × 2,048 tokens",
+         "使用每個模型自己的對話格式回答，取 100 段 × 2,048 token"
+        ],
+        [
+         "Each model uses its own answers",
+         "兩個模型各用自己的回答"
+        ]
+       ],
+       [
+        [
+         "2. Compare",
+         "2. 比較"
+        ],
+        [
+         "At each position, next-word probabilities at original precision vs Q4_K_M",
+         "對每個位置，比較量化前（原始精度）與量化後（Q4_K_M）對下一個字的機率分布"
+        ],
+        [
+         "—",
+         "—"
+        ]
+       ],
+       [
+        [
+         "3. Values",
+         "3. 數值"
+        ],
+        [
+         "Lower KLD = less loss; “same top choice” = share where the top prediction matches",
+         "KLD 越小，量化損失越少；「同首選」為兩者第一名預測相同的比例"
+        ],
+        [
+         "Gemma KLD 0.093 / same top 92.7%; Inkling 0.037 / 94.6%",
+         "Gemma KLD 0.093／同首選 92.7%；Inkling 0.037／94.6%"
+        ]
+       ],
+       [
+        [
+         "4. Not compared",
+         "4. 不比較兩個模型"
+        ],
+        [
+         "Each model vs its own original precision; not comparable across models",
+         "每個模型與自己的原始精度比較，不同模型之間不可直接比"
+        ],
+        [
+         "Shown as “Not compared” on the page",
+         "頁面標示為「不直接比較」"
+        ]
+       ]
+      ]
+     }
     ]
    }
   },
