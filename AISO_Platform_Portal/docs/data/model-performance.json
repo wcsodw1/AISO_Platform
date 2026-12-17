@@ -601,8 +601,8 @@
    "背題檢查：目前未發現 Gemma 4 看過題目的證據"
   ],
   "as_of": [
-   "12/17 first pass: coding checked; 5 more sets being tested on GPU",
-   "12/17 初步檢查：程式題已完成；其餘 5 套 GPU 實測中"
+   "12/17 14:35: 6 sets done; continuation test (reciting the original word for word) being re-run for Gemma",
+   "12/17 14:35：6 套完成，接續測試（逐字接出原文）Gemma 補測中"
   ],
   "why": [
    "The scores do not look memorised either: Gemma leads most on RULER, whose questions are generated fresh each run; on the most public set (HumanEval+) the two tie, and on MBPP+, TMMLU+ and MMLU-Pro Gemma is lower.",
@@ -622,26 +622,76 @@
     "st": "ok"
    },
    {
-    "sets": "TMMLU+ · MMLU-Pro",
+    "sets": "TMMLU+ · MMLU-Pro · LongBench v2",
     "how": [
-     "Continuation: give the first half, see if it recites the rest or the options; shuffled options: see if it still picks the old answer position",
-     "接續測試：僅給前半段，檢查能否逐字接出後半段或選項原文；打亂選項：檢查是否仍選原答案位置"
+     "Shuffled options: if the answer position was memorised, the score should drop after shuffling and the model should still pick the old position",
+     "打亂選項順序：若背過答案位置，打亂後分數應下降，且仍選原位置"
     ],
     "res": [
-     "Result added when done",
-     "完成後補上結果"
+     "Score did not drop; old-position picks at random level",
+     "分數未下降；選回原位置在隨機水準"
     ],
-    "st": "run"
+    "pts": [
+     [
+      "Score after shuffling: Gemma MMLU-Pro 68.6→66.9, TMMLU+ 71.5→71.8, LongBench v2 42→42",
+      "打亂後分數：Gemma MMLU-Pro 68.6→66.9、TMMLU+ 71.5→71.8、LongBench v2 42→42"
+     ],
+     [
+      "Re-running the same questions alone varies by 0.7–0.8 points",
+      "同題重跑本身即差 0.7～0.8 分"
+     ],
+     [
+      "Picked the old position: MMLU-Pro 4.1%, TMMLU+ 10.7%, LongBench 15.3%, at the level of random wrong guesses (about 4% / 9% / 19%)",
+      "選回原位置之比例：MMLU-Pro 4.1%、TMMLU+ 10.7%、LongBench 15.3%，均在隨機猜錯之水準（約 4%／9%／19%）"
+     ],
+     [
+      "Inkling: score flat; picked the old position 1.7% / 3.6% / 11.2%",
+      "Inkling：分數持平，選回原位置 1.7%／3.6%／11.2%"
+     ]
+    ],
+    "st": "ok"
    },
    {
-    "sets": "IFEval · BFCL · LongBench v2",
+    "sets": "IFEval · BFCL",
     "how": [
-     "Continuation, plus rewritten questions (names and numbers changed, same meaning): does the score drop more than Inkling's",
-     "接續測試，加上改寫題目（更改名稱與數字、題意不變）：比較分數降幅是否大於 Inkling"
+     "Rewritten questions (names and numbers changed, same meaning): if memorised, the score should drop after rewriting, by more than Inkling's",
+     "改寫題目（更改名稱與數字，題意不變）：若背過題目，改寫後分數應下降，且降幅大於 Inkling"
     ],
     "res": [
-     "Result added when done",
-     "完成後補上結果"
+     "Neither model dropped after rewriting",
+     "改寫後兩模型均未下降"
+    ],
+    "pts": [
+     [
+      "After rewriting neither model dropped; both rose slightly: Gemma IFEval 88.9→95.4, BFCL 84.6→86.5; Inkling IFEval 87.6→91.3, BFCL 82.7→86.5",
+      "改寫後兩模型均未下降，反而略升：Gemma IFEval 88.9→95.4、BFCL 84.6→86.5；Inkling IFEval 87.6→91.3、BFCL 82.7→86.5"
+     ],
+     [
+      "Neither model wrote an old name (0 / 52)",
+      "兩模型均未寫出舊名稱（0／52）"
+     ]
+    ],
+    "tip": [
+     "The new IFEval questions were generated separately as similar questions and may be slightly easier, so both models rose. The judgement is whether the two move in the same direction, not the absolute score.",
+     "IFEval 新題為另行生成之同類題，難度可能略低，故兩模型皆上升；判斷依據為兩者是否同方向，而非絕對分數。"
+    ],
+    "st": "ok"
+   },
+   {
+    "sets": "TMMLU+ · MMLU-Pro · LongBench v2 · IFEval · BFCL",
+    "how": [
+     "Continuation: give only the first half of a question and see whether the model recites the second half word for word",
+     "接續測試：僅給題目前半段，檢查能否逐字接出後半段"
+    ],
+    "res": [
+     "Re-run in progress; result added when done",
+     "補測中，完成後補上"
+    ],
+    "pts": [
+     [
+      "Gemma produced garbled output when continuing directly; being re-run on GPU 2 with a single slot",
+      "Gemma 直接接續時輸出亂碼，正於 GPU 2 改用單一 slot 重跑"
+     ]
     ],
     "st": "run"
    },
