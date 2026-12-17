@@ -325,16 +325,16 @@
    "zh": "進行中",
    "rows": [
     {
-     "en": "Magnitude (Gemma): two-card one-day scenario (G13)",
-     "zh": "Magnitude（Gemma）兩卡一天情境（G13）",
+     "en": "Maya (Inkling): two-card one-day scenario (I5)",
+     "zh": "Maya（Inkling）兩卡一天情境（I5）",
      "what_en": "Two cards, one-day scenario",
      "what_zh": "兩卡一天情境",
-     "time_en": "From 18:28, done about 19:30 (estimate)",
-     "time_zh": "18:28 起・約 19:30 完成（推估）",
-     "href": "magnitude-report.html",
+     "time_en": "From 18:30, done about 19:35 (estimate)",
+     "time_zh": "18:30 起・約 19:35 完成（推估）",
+     "href": "maya-report.html",
      "cat": "inf",
      "study": [
-      "magnitude"
+      "maya"
      ]
     }
    ]
@@ -345,16 +345,16 @@
    "zh": "下一步（規劃）",
    "rows": [
     {
-     "en": "Maya (Inkling): two-card one-day scenario (I5)",
-     "zh": "Maya（Inkling）兩卡一天情境（I5）",
+     "en": "Magnitude (Gemma): two-card one-day scenario (G13)",
+     "zh": "Magnitude（Gemma）兩卡一天情境（G13）",
      "what_en": "Two cards, one-day scenario",
      "what_zh": "兩卡一天情境",
-     "time_en": "Re-run about 19:30–20:35 (estimate; the 18:22 run stopped on an unsupported parameter, script fixed)",
-     "time_zh": "約 19:30～20:35 重跑（推估；18:22 首次執行因參數不相容中止，腳本已修）",
-     "href": "maya-report.html",
+     "time_en": "About 19:35–20:40 (estimate)",
+     "time_zh": "約 19:35～20:40（推估）",
+     "href": "magnitude-report.html",
      "cat": "inf",
      "study": [
-      "maya"
+      "magnitude"
      ],
      "queue": 1
     },
@@ -363,8 +363,8 @@
      "zh": "背題檢查：4 套新題重測（HumanEval+、MBPP+、RULER 8K／64K）",
      "what_en": "Not scheduled; the test team will queue it after approval",
      "what_zh": "尚未排程；決策者同意後由測試部排入",
-     "time_en": "Awaiting approval (after about 20:35 if approved, estimate)",
-     "time_zh": "待同意（同意後約 20:35 之後，推估）",
+     "time_en": "Awaiting approval (after about 20:40 if approved, estimate)",
+     "time_zh": "待同意（同意後約 20:40 之後，推估）",
      "href": "research.html#cat-models",
      "cat": "models"
     }
@@ -518,8 +518,8 @@
    }
   ],
   "note": [
-   "Tier A and tier B all complete (MBPP+: Gemma 76.5%, Inkling 79.6%). All three EAGLE-4 runs done 12/17 (R&D: adopt with conditions); both prefix-reuse runs done 12/17 (R&D: adopt with conditions). Magnitude / Maya 1-user comparison done 18:21; running: Magnitude two-card one-day (about 19:30); then the Maya two-card one-day re-run (about 20:35, estimate). The 4 sets on new questions await approval.",
-   "A 層、B 層全部完成（MBPP+：Gemma 76.5%、Inkling 79.6%）。EAGLE-4 三輪 12/17 完成（研發部：有條件採用）；前綴重用兩輪 12/17 完成（研發部：有條件採用）。Magnitude／Maya 1 人速度對照 18:21 完成；執行中：Magnitude 兩卡一天情境（約 19:30）；之後 Maya 兩卡一天情境重跑（約 20:35，推估）。4 套新題重測待決策者同意。"
+   "Tier A and tier B all complete (MBPP+: Gemma 76.5%, Inkling 79.6%). All three EAGLE-4 runs done 12/17 (R&D: adopt with conditions); both prefix-reuse runs done 12/17 (R&D: adopt with conditions). Magnitude / Maya 1-user comparison done 18:21; running: Maya two-card one-day (about 19:35); then Magnitude two-card one-day (about 20:40, estimate). The 4 sets on new questions await approval.",
+   "A 層、B 層全部完成（MBPP+：Gemma 76.5%、Inkling 79.6%）。EAGLE-4 三輪 12/17 完成（研發部：有條件採用）；前綴重用兩輪 12/17 完成（研發部：有條件採用）。Magnitude／Maya 1 人速度對照 18:21 完成；執行中：Maya 兩卡一天情境（約 19:35）；之後 Magnitude 兩卡一天情境（約 20:40，推估）。4 套新題重測待決策者同意。"
   ]
  },
  "studies": [
