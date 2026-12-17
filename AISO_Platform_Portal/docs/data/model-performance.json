@@ -934,45 +934,45 @@
    "pend": {
     "HumanEval+": [
      [
-      "Queued",
-      "已排程"
+      "Awaiting approval",
+      "待同意"
      ],
      [
-      "Re-test after renaming; approved, queued after tonight's runs (from about 21:00); results will be added",
-      "改名稱後重測；已同意，排在今晚佇列之後（約 21:00 起），結果出來後更新"
+      "Re-test after renaming; not scheduled, awaiting approval",
+      "改名稱後重測；尚未排程，待決策者同意"
      ],
      null
     ],
     "MBPP+": [
      [
-      "Queued",
-      "已排程"
+      "Awaiting approval",
+      "待同意"
      ],
      [
-      "Re-test after renaming; approved, queued after tonight's runs (from about 21:00); results will be added",
-      "改名稱後重測；已同意，排在今晚佇列之後（約 21:00 起），結果出來後更新"
+      "Re-test after renaming; not scheduled, awaiting approval",
+      "改名稱後重測；尚未排程，待決策者同意"
      ],
      null
     ],
     "RULER 8K": [
      [
-      "Queued",
-      "已排程"
+      "Awaiting approval",
+      "待同意"
      ],
      [
-      "New seed, new questions; approved, queued after tonight's runs (from about 21:00); results will be added",
-      "新 seed 重新出題；已同意，排在今晚佇列之後（約 21:00 起），結果出來後更新"
+      "New seed, new questions; not scheduled, awaiting approval",
+      "新 seed 重新出題；尚未排程，待決策者同意"
      ],
      null
     ],
     "RULER 64K": [
      [
-      "Queued",
-      "已排程"
+      "Awaiting approval",
+      "待同意"
      ],
      [
-      "New seed, new questions; approved, queued after tonight's runs (from about 21:00); results will be added",
-      "新 seed 重新出題；已同意，排在今晚佇列之後（約 21:00 起），結果出來後更新"
+      "New seed, new questions; not scheduled, awaiting approval",
+      "新 seed 重新出題；尚未排程，待決策者同意"
      ],
      null
     ],
