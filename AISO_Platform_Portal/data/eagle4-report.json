@@ -232,5 +232,127 @@
   ]
  ],
  "attribution": "This project includes or is derived from Eagle 4 technology developed by Eagle AI Corp. It is not an official Eagle AI Corp project unless expressly stated otherwise. Eagle 4 is provided under the Eagle 4 Source-Available License, which is not an OSI-approved open-source license and incorporates the Eagle Trademark Policy. The applicable LICENSE file, NOTICE file, source-file notices, and modification notices accompany this distribution. Downloading, cloning, forking, copying, accessing, modifying, using, hosting, distributing, or otherwise exercising any licensed right constitutes acceptance of that license and policy.",
- "attribution_short": "This project includes or is derived from Eagle 4 technology developed by Eagle AI Corp. It is not an official Eagle AI Corp project unless expressly stated otherwise."
+ "attribution_short": "This project includes or is derived from Eagle 4 technology developed by Eagle AI Corp. It is not an official Eagle AI Corp project unless expressly stated otherwise.",
+ "day2": {
+  "en": "Two cards, one-day scenario (12/17)",
+  "zh": "兩卡一天情境（12/17）",
+  "cond": [
+   "PRO6000 × 2, Qwen3.8 27B BF16, SGLang (EAGLE-4 image), at most 10 users per card; one-day scenario, 20 minutes × 2 rounds. Baseline: same image, same limit, EAGLE draft switched off.",
+   "PRO6000 2 卡，Qwen3.8 27B BF16，SGLang（EAGLE-4 image），每卡上限 10 人；一天情境 20 分鐘 × 2 輪。對照組為同一 image、同樣上限，僅關閉 EAGLE 草稿模型。"
+  ],
+  "head": [
+   [
+    "Metric",
+    "指標"
+   ],
+   [
+    "Off (baseline)",
+    "不開（基準）"
+   ],
+   [
+    "EAGLE-4 on",
+    "開 EAGLE-4"
+   ],
+   [
+    "Change",
+    "變化"
+   ]
+  ],
+  "rows": [
+   [
+    [
+     "Output per user (median)",
+     "每人輸出（中位數）"
+    ],
+    "19.1 tok/s",
+    "42～48 tok/s",
+    [
+     "+120～150%",
+     "+120～150%"
+    ],
+    "g"
+   ],
+   [
+    [
+     "Slowest user",
+     "最慢的人"
+    ],
+    "8.3 tok/s",
+    "23.8 tok/s",
+    [
+     "+187%, all ≥20",
+     "+187%，全部 ≥20"
+    ],
+    "g"
+   ],
+   [
+    [
+     "Requests completed in 20 min",
+     "20 分鐘完成請求"
+    ],
+    "589",
+    "839",
+    [
+     "+42%",
+     "+42%"
+    ],
+    "g"
+   ],
+   [
+    [
+     "First word",
+     "首字"
+    ],
+    [
+     "Set by queueing",
+     "受排隊影響"
+    ],
+    [
+     "Set by queueing",
+     "受排隊影響"
+    ],
+    [
+     "No consistent difference",
+     "無一致差異"
+    ],
+    "n"
+   ]
+  ],
+  "cost": [
+   "Cost: the draft model takes memory, so each card serves at most 10 users at once (128 without EAGLE-4). In the one-day scenario requests queue, and the median first-word wait rises from 0.7–1.4 s to 6–8 s, missing the 5 s threshold.",
+   "代價：開 EAGLE-4 後草稿模型占用記憶體，每卡最多同時 10 人（不開時為 128 人）。一天情境下會排隊，首字中位數由 0.7～1.4 秒變為 6～8 秒，未達 5 秒門檻。"
+  ],
+  "concl": [
+   [
+    [
+     "Result",
+     "結果"
+    ],
+    [
+     "Output per user rises to about 2.2–2.5×, and the slowest user also exceeds 20 tok/s; however, each card serves only 10 users.",
+     "每人速度提升至約 2.2～2.5 倍，最慢的人亦超過 20 tok/s；惟每卡僅能服務 10 人。"
+    ]
+   ],
+   [
+    [
+     "Recommendation",
+     "建議"
+    ],
+    [
+     "Adopt with conditions: suited to few concurrent users who need fast answers.",
+     "有條件採用，適用於同時人數少、要求回答速度的情境。"
+    ]
+   ],
+   [
+    [
+     "Next",
+     "後續工作"
+    ],
+    [
+     "Single card, 1–10 concurrent users, to confirm whether first word is ≤5 s (pending approval).",
+     "單卡測試同時 1～10 人，確認首字是否 ≤5 秒（待決策者同意）。"
+    ]
+   ]
+  ]
+ }
 }

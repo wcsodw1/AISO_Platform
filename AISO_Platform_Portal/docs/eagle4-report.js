@@ -80,7 +80,11 @@
     var U = P.tune;
     var tune = U ? '<section class="e4-tune"><h2>' + bi(U.en, U.zh) + "</h2><p>" + bi(U.sum_en, U.sum_zh) + "</p><table><thead><tr>" + U.head.map(function (c) { return "<th>" + (c[0] === c[1] ? esc(c[0]) : bi(c[0], c[1])) + "</th>"; }).join("") + "</tr></thead><tbody>" +
       U.rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + esc(c) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>" + reportFoot([U.foot_zh], []) + "</section>" : "";
-    $("opLinks").innerHTML = k8 + tune + P.links.map(function (l) { return '<a class="lm-rep" href="' + esc(l[0]) + '">' + bi(l[1], l[2]) + ' <span aria-hidden="true">→</span></a>'; }).join(" ") +
+    var Y = P.day2, B2 = function (c) { return typeof c === "string" || c[0] === c[1] ? esc(typeof c === "string" ? c : c[0]) : bi(c[0], c[1]); };
+    var day2 = Y ? '<section class="e4-tune e4-d2"><h2>' + bi(Y.en, Y.zh) + '</h2><p>' + bi(Y.cond[0], Y.cond[1]) + '</p><table><thead><tr>' + Y.head.map(function (c) { return "<th>" + B2(c) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      Y.rows.map(function (r) { return "<tr><td>" + B2(r[0]) + "</td><td>" + B2(r[1]) + "</td><td>" + B2(r[2]) + '</td><td class="d2-' + r[4] + '">' + B2(r[3]) + "</td></tr>"; }).join("") + '</tbody></table><p class="d2-cost">' + bi(Y.cost[0], Y.cost[1]) + '</p><ul class="d2-c">' +
+      Y.concl.map(function (c) { return "<li>" + bi(c[0][0] + ": " + c[1][0], c[0][1] + "：" + c[1][1]) + "</li>"; }).join("") + "</ul></section>" : "";
+    $("opLinks").innerHTML = day2 + k8 + tune + P.links.map(function (l) { return '<a class="lm-rep" href="' + esc(l[0]) + '">' + bi(l[1], l[2]) + ' <span aria-hidden="true">→</span></a>'; }).join(" ") +
       '<p class="lm-fn" lang="en">' + esc(P.attribution_short) + '</p><details class="e4-lic"><summary>License<small class="zhs">授權全文</small></summary><p class="lm-fn" lang="en">' + esc(P.attribution) + "</p></details>";
     Array.prototype.forEach.call(document.querySelectorAll(".rs-tg"), function (b) { b.onclick = function () { var d = b.nextElementSibling; d.hidden = !d.hidden; }; });
     wrapEn();
