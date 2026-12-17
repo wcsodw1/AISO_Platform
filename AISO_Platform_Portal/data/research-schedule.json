@@ -7,6 +7,20 @@
    "zh": "完成",
    "rows": [
     {
+     "en": "Magnitude / Maya: 1-user speed comparison",
+     "zh": "Magnitude／Maya 1 人速度對照",
+     "what_en": "PRO6000, Q4_K_M, 1 user, vs llama.cpp on the same card (4K / 8K / 16K, 0 failures): Inkling·Maya first word −31% / −24% / −23%, output +68% / +66% / +61%; Inkling·Magnitude first word −47% / −55% / −59%, output +1% / −6% / −19%; Gemma·Magnitude first word −61% / −43% / −31%, output +21% / +21% / +23%. Verified by R&D; multi-user effect awaits the two-card one-day scenario",
+     "what_zh": "PRO6000、Q4_K_M、1 人，對同卡 llama.cpp（4K／8K／16K，0 失敗）：Inkling・Maya 首字 −31%／−24%／−23%、每秒輸出 +68%／+66%／+61%；Inkling・Magnitude 首字 −47%／−55%／−59%、每秒輸出 +1%／−6%／−19%；Gemma・Magnitude 首字 −61%／−43%／−31%、每秒輸出 +21%／+21%／+23%。研發部已驗證；多人效果待兩卡一天情境",
+     "time_en": "Done 12/17 18:21",
+     "time_zh": "12/17 18:21 完成",
+     "href": "",
+     "cat": "inf",
+     "study": [
+      "magnitude",
+      "maya"
+     ]
+    },
+    {
      "en": "Prefix reuse on (vLLM)",
      "zh": "前綴重用開（vLLM）",
      "what_en": "On vs off: first word median 0.52 → 0.12 s (−76%), p95 4.02 → 0.44 s (−89%), 64K documents 6.6 → 0.29 s (−96%), one GPU stopped p95 75 → 2.28 s (−97%); output 48 → 62 tok/s (+28%), slowest request 15.4 → 34.7 tok/s (+126%), +14% requests completed. Assumption: VIS has not confirmed the usage pattern. R&D: adopt with conditions, for many users repeatedly querying the same documents",
@@ -311,16 +325,15 @@
    "zh": "進行中",
    "rows": [
     {
-     "en": "Magnitude / Maya: 1-user speed comparison",
-     "zh": "Magnitude／Maya 1 人速度對照",
-     "what_en": "GPU 2 Inkling, GPU 3 Gemma; 1 user × 4K / 8K / 16K",
-     "what_zh": "GPU 2 Inkling、GPU 3 Gemma；1 人 × 4K／8K／16K",
-     "time_en": "From 18:10, done about 19:00 (estimate)",
-     "time_zh": "18:10 起・約 19:00 完成（推估）",
-     "href": "",
+     "en": "Maya (Inkling): two-card one-day scenario (I5)",
+     "zh": "Maya（Inkling）兩卡一天情境（I5）",
+     "what_en": "Two cards, one-day scenario",
+     "what_zh": "兩卡一天情境",
+     "time_en": "From 18:22, done about 19:25 (estimate)",
+     "time_zh": "18:22 起・約 19:25 完成（推估）",
+     "href": "maya-report.html",
      "cat": "inf",
      "study": [
-      "magnitude",
       "maya"
      ]
     }
@@ -337,26 +350,12 @@
      "what_en": "Two cards, one-day scenario",
      "what_zh": "兩卡一天情境",
      "queue": 1,
-     "time_en": "About 19:00–20:05 (estimate)",
-     "time_zh": "約 19:00～20:05（推估）",
+     "time_en": "About 19:25–20:30 (estimate; first start failed, script fixed)",
+     "time_zh": "約 19:25～20:30（推估；首次啟動失敗，腳本已修）",
      "href": "magnitude-report.html",
      "cat": "inf",
      "study": [
       "magnitude"
-     ]
-    },
-    {
-     "en": "Maya (Inkling): two-card one-day scenario (I5)",
-     "zh": "Maya（Inkling）兩卡一天情境（I5）",
-     "what_en": "Two cards, one-day scenario",
-     "what_zh": "兩卡一天情境",
-     "queue": 2,
-     "time_en": "About 20:05–21:10 (estimate)",
-     "time_zh": "約 20:05～21:10（推估）",
-     "href": "maya-report.html",
-     "cat": "inf",
-     "study": [
-      "maya"
      ]
     },
     {
@@ -519,8 +518,8 @@
    }
   ],
   "note": [
-   "Tier A and tier B all complete (MBPP+: Gemma 76.5%, Inkling 79.6%). All three EAGLE-4 runs done 12/17 (R&D: adopt with conditions); both prefix-reuse runs done 12/17 (R&D: adopt with conditions). Running: Magnitude / Maya 1-user speed comparison (done about 19:00); then Magnitude two-card one-day (about 20:05) and Maya two-card one-day (about 21:10, estimate). The 4 sets on new questions await approval.",
-   "A 層、B 層全部完成（MBPP+：Gemma 76.5%、Inkling 79.6%）。EAGLE-4 三輪 12/17 完成（研發部：有條件採用）；前綴重用兩輪 12/17 完成（研發部：有條件採用）。執行中：Magnitude／Maya 1 人速度對照（約 19:00 完成）；之後依序 Magnitude 兩卡一天情境（約 20:05）、Maya 兩卡一天情境（約 21:10，推估）。4 套新題重測待決策者同意。"
+   "Tier A and tier B all complete (MBPP+: Gemma 76.5%, Inkling 79.6%). All three EAGLE-4 runs done 12/17 (R&D: adopt with conditions); both prefix-reuse runs done 12/17 (R&D: adopt with conditions). Magnitude / Maya 1-user comparison done 18:21; running: Maya two-card one-day (about 19:25); then Magnitude two-card one-day (about 20:30, estimate). The 4 sets on new questions await approval.",
+   "A 層、B 層全部完成（MBPP+：Gemma 76.5%、Inkling 79.6%）。EAGLE-4 三輪 12/17 完成（研發部：有條件採用）；前綴重用兩輪 12/17 完成（研發部：有條件採用）。Magnitude／Maya 1 人速度對照 18:21 完成；執行中：Maya 兩卡一天情境（約 19:25）；之後 Magnitude 兩卡一天情境（約 20:30，推估）。4 套新題重測待決策者同意。"
   ]
  },
  "studies": [
