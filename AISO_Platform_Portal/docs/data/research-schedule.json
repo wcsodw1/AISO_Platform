@@ -253,7 +253,10 @@
      "time_en": "From 10:02 · about 11:05 done (estimate)",
      "time_zh": "10:02 起・約 11:05 完成（推估）",
      "href": "eagle4-report.html",
-     "cat": "speedup"
+     "cat": "speedup",
+     "study": [
+      "eagle4"
+     ]
     },
     {
      "en": "EAGLE-4: same image, off",
@@ -264,7 +267,10 @@
      "time_en": "Starts about 11:05 (estimate)",
      "time_zh": "約 11:05 開始（推估）",
      "href": "eagle4-report.html",
-     "cat": "speedup"
+     "cat": "speedup",
+     "study": [
+      "eagle4"
+     ]
     },
     {
      "en": "EAGLE-4: on",
@@ -275,7 +281,10 @@
      "time_en": "Starts about 12:10 (estimate)",
      "time_zh": "約 12:10 開始（推估）",
      "href": "eagle4-report.html",
-     "cat": "speedup"
+     "cat": "speedup",
+     "study": [
+      "eagle4"
+     ]
     },
     {
      "en": "Prefix reuse off (vLLM)",
@@ -286,7 +295,10 @@
      "time_en": "Starts about 13:15 (estimate)",
      "time_zh": "約 13:15 開始（推估）",
      "href": "reuse-report.html",
-     "cat": "speedup"
+     "cat": "speedup",
+     "study": [
+      "reuse"
+     ]
     },
     {
      "en": "Prefix reuse on (vLLM)",
@@ -297,7 +309,10 @@
      "time_en": "Starts about 14:15 (estimate)",
      "time_zh": "約 14:15 開始（推估）",
      "href": "reuse-report.html",
-     "cat": "speedup"
+     "cat": "speedup",
+     "study": [
+      "reuse"
+     ]
     }
    ]
   },
@@ -315,7 +330,11 @@
      "time_en": "Starts about 15:15 (estimate)",
      "time_zh": "約 15:15 開始（推估）",
      "href": "",
-     "cat": "inf"
+     "cat": "inf",
+     "study": [
+      "magnitude",
+      "maya"
+     ]
     },
     {
      "en": "Magnitude (Gemma): two-card one-day scenario (G13)",
@@ -326,7 +345,10 @@
      "time_en": "Starts about 16:00 (estimate)",
      "time_zh": "約 16:00 開始（推估）",
      "href": "",
-     "cat": "inf"
+     "cat": "inf",
+     "study": [
+      "magnitude"
+     ]
     },
     {
      "en": "Maya (Inkling): two-card one-day scenario (I5)",
@@ -337,7 +359,10 @@
      "time_en": "Starts about 17:00 (estimate)",
      "time_zh": "約 17:00 開始（推估）",
      "href": "",
-     "cat": "inf"
+     "cat": "inf",
+     "study": [
+      "maya"
+     ]
     }
    ]
   }
@@ -492,5 +517,35 @@
    "Tier A and tier B all complete (MBPP+: Gemma 76.5%, Inkling 79.6%). GPU 2 and 3 are running the EAGLE-4 control; the other 4 items follow in order, all done about 18:00 (estimate).",
    "A 層、B 層全部完成（MBPP+：Gemma 76.5%、Inkling 79.6%）。GPU 2、3 執行 EAGLE-4 對照組；其餘 4 項依序接續，約 18:00 全部完成（推估）。"
   ]
- }
+ },
+ "studies": [
+  {
+   "k": "eagle4",
+   "en": "EAGLE-4 (Qwen3.8)",
+   "zh": "EAGLE-4（Qwen3.8）",
+   "href": "eagle4-report.html",
+   "cat": "speedup"
+  },
+  {
+   "k": "reuse",
+   "en": "Prefix reuse (Gemma)",
+   "zh": "前綴重用（Gemma）",
+   "href": "reuse-report.html",
+   "cat": "speedup"
+  },
+  {
+   "k": "magnitude",
+   "en": "Magnitude (Gemma, Inkling)",
+   "zh": "Magnitude（Gemma、Inkling）",
+   "href": "",
+   "cat": "inf"
+  },
+  {
+   "k": "maya",
+   "en": "Maya (Inkling)",
+   "zh": "Maya（Inkling）",
+   "href": "",
+   "cat": "inf"
+  }
+ ]
 }
