@@ -633,20 +633,20 @@
     ],
     "pts": [
      [
-      "Score after shuffling: Gemma MMLU-Pro 68.6→66.9, TMMLU+ 71.5→71.8, LongBench v2 42→42",
-      "打亂後分數：Gemma MMLU-Pro 68.6→66.9、TMMLU+ 71.5→71.8、LongBench v2 42→42"
+      "Gemma score after shuffling: MMLU-Pro 68.6→66.9 (p=0.47, 411 questions), TMMLU+ 71.5→71.8 (646), LongBench v2 42.9%→43.9% (98 comparable questions)",
+      "Gemma 打亂後分數：MMLU-Pro 68.6→66.9（p=0.47，411 題）、TMMLU+ 71.5→71.8（646 題）、LongBench v2 42.9%→43.9%（可比較之 98 題）"
      ],
      [
       "Re-running the same questions alone varies by 0.7–0.8 points",
       "同題重跑本身即差 0.7～0.8 分"
      ],
      [
-      "Picked the old position: MMLU-Pro 4.1%, TMMLU+ 10.7%, LongBench 15.3%, at the level of random wrong guesses (about 4% / 9% / 19%)",
-      "選回原位置之比例：MMLU-Pro 4.1%、TMMLU+ 10.7%、LongBench 15.3%，均在隨機猜錯之水準（約 4%／9%／19%）"
+      "Gemma, wrong answers that picked the old position: MMLU-Pro 17/131 (random ≈16.1), TMMLU+ 69/181 (expected ≈61 after letter-preference correction, not significant), LongBench v2 15/49 (random ≈16.3): at random level",
+      "Gemma 答錯時選回原位置：MMLU-Pro 17／131（隨機約 16.1）、TMMLU+ 69／181（依字母偏好校正後期望約 61，不顯著）、LongBench v2 15／49（隨機約 16.3），均在隨機水準"
      ],
      [
-      "Inkling: score flat; picked the old position 1.7% / 3.6% / 11.2%",
-      "Inkling：分數持平，選回原位置 1.7%／3.6%／11.2%"
+      "Inkling: score MMLU-Pro 77.4→77.4, TMMLU+ 76.0→76.9, LongBench v2 31.6→33.7; wrong answers at the old position 7/57, 23/64, 11/24 (random ≈7.3 / 21.3 / 8.0, p=0.14): at random level",
+      "Inkling：分數 MMLU-Pro 77.4→77.4、TMMLU+ 76.0→76.9、LongBench v2 31.6→33.7；答錯時選回原位置 7／57、23／64、11／24（隨機約 7.3／21.3／8.0，p=0.14），均在隨機水準"
      ]
     ],
     "st": "ok"
