@@ -597,12 +597,12 @@
  },
  "contam": {
   "title": [
-   "Memorisation check: no evidence so far that Gemma 4 has seen the questions",
-   "背題檢查：目前未發現 Gemma 4 看過題目的證據"
+   "Memorisation check: no evidence that Gemma 4 or Inkling has seen the questions",
+   "背題檢查：未發現 Gemma 4 與 Inkling 看過題目之證據"
   ],
   "as_of": [
-   "12/17 14:35: 6 sets done; continuation test (reciting the original word for word) being re-run for Gemma",
-   "12/17 14:35：6 套完成，接續測試（逐字接出原文）Gemma 補測中"
+   "12/17 14:45: all 7 sets tested on GPU, both models",
+   "12/17 14:45：7 套 GPU 實測全部完成（兩模型）"
   ],
   "why": [
    "The scores do not look memorised either: Gemma leads most on RULER, whose questions are generated fresh each run; on the most public set (HumanEval+) the two tie, and on MBPP+, TMMLU+ and MMLU-Pro Gemma is lower.",
@@ -694,16 +694,32 @@
      "接續測試：僅給題目前半段，檢查能否逐字接出後半段"
     ],
     "res": [
-     "Re-run in progress; result added when done",
-     "補測中，完成後補上"
+     "Neither model recites the originals: no more often than on new questions we wrote",
+     "兩模型均未逐字接出原文：比例不高於自編新題"
     ],
     "pts": [
      [
-      "Gemma produced garbled output when continuing directly; being re-run on GPU 2 with a single slot",
-      "Gemma 直接接續時輸出亂碼，正於 GPU 2 改用單一 slot 重跑"
+      "Second half word for word: Gemma 0–1 per set, Inkling 0–2 per set (52–164 questions each); our own new questions 0–1 of 20",
+      "逐字接出後半段：Gemma 每套 0～1 題、Inkling 每套 0～2 題（每套 52～164 題）；自編新題 20 題中 0～1 題"
+     ],
+     [
+      "All options word for word: MMLU-Pro 140 and TMMLU+ 133 questions, Gemma 0, Inkling 1 (options 甲 乙 丙 丁, guessable from the question)",
+      "接出全部選項：MMLU-Pro 140 題、TMMLU+ 133 題中，Gemma 0 題、Inkling 1 題（選項為「甲 乙 丙 丁」，可由題目推得）"
+     ],
+     [
+      "Hidden last option filled in: Gemma 5.1% / 6.1%, Inkling 8.8% / 13.6% (MMLU-Pro / TMMLU+), below our own new questions (10–30%); every hit can be worked out from the other options",
+      "補出被遮住之最後一個選項：Gemma 5.1%／6.1%、Inkling 8.8%／13.6%（MMLU-Pro／TMMLU+），低於自編新題（10～30%）；猜中者皆可由其他選項推得"
+     ],
+     [
+      "Coding too: HumanEval+ second half word for word Gemma 0, Inkling 2 of 164 (both worked-out examples); MBPP+ 54 oddly capitalised original function names (e.g. differ_At_One_Bit_Pos) written 0 times by both",
+      "程式題亦同：HumanEval+ 逐字接出 Gemma 0 題、Inkling 2 題（164 題，皆為可推算之範例）；MBPP+ 54 個大小寫特殊之原函式名（例 differ_At_One_Bit_Pos），兩模型皆 0 個寫出"
      ]
     ],
-    "st": "run"
+    "st": "ok",
+    "tip": [
+     "Gemma garbles bare text (about 40% of outputs), so its continuation starts from the beginning of its own answer (thinking off); Inkling continues the bare text. Each model is compared with its own results on our new questions. Inkling often adds exam-site page text (e.g. “Answer: log in to view”), even to our own questions: it has seen such pages, but recited no original question.",
+     "Gemma 直接接續裸文字時約四成輸出亂碼，故改由其回答開頭接續（關閉思考）；Inkling 直接接續。兩者各自與自編新題比較。Inkling 常接上題庫網站版面文字（如「答案：登入後查看」），自編題亦然：代表看過此類網頁，但未接出任何原題。"
+    ]
    },
    {
     "sets": "RULER 8K · 64K",
