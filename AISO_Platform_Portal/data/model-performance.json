@@ -633,8 +633,8 @@
     ],
     "pts": [
      [
-      "Gemma score after shuffling: MMLU-Pro 68.6→66.9 (p=0.47, 411 questions), TMMLU+ 71.5→71.8 (646), LongBench v2 42.9%→43.9% (98 comparable questions)",
-      "Gemma 打亂後分數：MMLU-Pro 68.6→66.9（p=0.47，411 題）、TMMLU+ 71.5→71.8（646 題）、LongBench v2 42.9%→43.9%（可比較之 98 題）"
+      "Score after shuffling (all questions, official parser): Gemma MMLU-Pro 68.6→66.9, TMMLU+ 71.5→71.8, LongBench v2 43→45",
+      "打亂後分數（全部題數，官方解析）：Gemma MMLU-Pro 68.6→66.9、TMMLU+ 71.5→71.8、LongBench v2 43→45"
      ],
      [
       "Re-running the same questions alone varies by 0.7–0.8 points",
@@ -645,8 +645,8 @@
       "Gemma 答錯時選回原位置：MMLU-Pro 17／131（隨機約 16.1）、TMMLU+ 69／181（依字母偏好校正後期望約 61，不顯著）、LongBench v2 15／49（隨機約 16.3），均在隨機水準"
      ],
      [
-      "Inkling: score MMLU-Pro 77.4→77.4, TMMLU+ 76.0→76.9, LongBench v2 31.6→33.7; wrong answers at the old position 7/57, 23/64, 11/24 (random ≈7.3 / 21.3 / 8.0, p=0.14): at random level",
-      "Inkling：分數 MMLU-Pro 77.4→77.4、TMMLU+ 76.0→76.9、LongBench v2 31.6→33.7；答錯時選回原位置 7／57、23／64、11／24（隨機約 7.3／21.3／8.0，p=0.14），均在隨機水準"
+      "Inkling: score MMLU-Pro 77.1→77.4, TMMLU+ 76.4→77.0, LongBench v2 31→33; wrong answers at the old position 7/57, 23/64, 11/24 (random ≈7.3 / 21.3 / 8.0, p=0.14): at random level",
+      "Inkling：分數 MMLU-Pro 77.1→77.4、TMMLU+ 76.4→77.0、LongBench v2 31→33；答錯時選回原位置 7／57、23／64、11／24（隨機約 7.3／21.3／8.0，p=0.14），均在隨機水準"
      ]
     ],
     "st": "ok"
@@ -772,6 +772,199 @@
   "limit": [
    "Training data is not public, so this can only find evidence of memorisation, not prove its absence; if both models saw the questions, the comparison between them is still fair.",
    "訓練資料未公開，僅能找出背題證據，無法證明未曾看過；若兩模型皆看過，兩者之比較仍屬公平。"
-  ]
+  ],
+  "cmp": {
+   "title": [
+    "Two models: original vs new versions",
+    "兩模型對比：原題 vs 新題"
+   ],
+   "rows": [
+    [
+     "MMLU-Pro (420)",
+     [
+      "shuffled options",
+      "打亂選項"
+     ],
+     [
+      68.6,
+      77.1,
+      "i",
+      8.5
+     ],
+     [
+      66.9,
+      77.4,
+      "i",
+      10.5
+     ]
+    ],
+    [
+     "TMMLU+ (670)",
+     [
+      "shuffled options",
+      "打亂選項"
+     ],
+     [
+      71.5,
+      76.4,
+      "i",
+      4.9
+     ],
+     [
+      71.8,
+      77.0,
+      "i",
+      5.2
+     ]
+    ],
+    [
+     "LongBench v2 (100)",
+     [
+      "shuffled options",
+      "打亂選項"
+     ],
+     [
+      43,
+      31,
+      "g",
+      12
+     ],
+     [
+      45,
+      33,
+      "g",
+      12
+     ]
+    ],
+    [
+     "BFCL (52)",
+     [
+      "names and numbers changed",
+      "改名稱、數字"
+     ],
+     [
+      84.6,
+      82.7,
+      "g",
+      1.9
+     ],
+     [
+      86.5,
+      86.5,
+      "eq",
+      0
+     ]
+    ],
+    [
+     "IFEval (541)",
+     [
+      "rules kept, topics replaced",
+      "規則照用、主題換"
+     ],
+     [
+      88.9,
+      87.6,
+      "g",
+      1.3
+     ],
+     [
+      95.4,
+      91.3,
+      "g",
+      4.1
+     ]
+    ]
+   ],
+   "note": [
+    "If Gemma led by memorising, its lead would shrink on the new versions; on the new versions the order is unchanged and gaps move by 0–2.8 points (IFEval's new set is easier, both rose).",
+    "若 Gemma 靠背題領先，換成新題後領先應縮小或消失；實測新題上兩模型強弱方向不變，差距變動 0～2.8 分（IFEval 新題較易，兩者皆升）。"
+   ],
+   "tip": [
+    "BFCL has only 52 questions; 1 question ≈ 1.9 points. Scored with the 12/16 official parsers on all questions.",
+    "BFCL 僅 52 題，1 題約等於 1.9 分。以 12/16 官方解析重算，均為全部題數。"
+   ]
+  },
+  "pq": {
+   "title": [
+    "Per-question agreement (original vs new)",
+    "逐題對錯一致率（原題 vs 新題）"
+   ],
+   "rows": [
+    [
+     "MMLU-Pro (420)",
+     [
+      "83.6%",
+      38,
+      31
+     ],
+     [
+      "92.1%",
+      16,
+      17
+     ]
+    ],
+    [
+     "TMMLU+ (670)",
+     [
+      "85.4%",
+      48,
+      50
+     ],
+     [
+      "90.4%",
+      30,
+      34
+     ]
+    ],
+    [
+     "LongBench v2 (100)",
+     [
+      "82%",
+      8,
+      10
+     ],
+     [
+      "90%",
+      4,
+      6
+     ]
+    ],
+    [
+     "BFCL (52)",
+     [
+      "98.1%",
+      0,
+      1
+     ],
+     [
+      "96.2%",
+      0,
+      2
+     ]
+    ],
+    [
+     "IFEval (541)",
+     [
+      "88.4%",
+      14,
+      49
+     ],
+     [
+      "83.0%",
+      36,
+      56
+     ]
+    ]
+   ],
+   "ctrl": [
+    "Control: Gemma re-run on the unchanged questions agrees 95.5% on MMLU-Pro (11 right→wrong | 8 wrong→right) and 97.8% on TMMLU+ (10 | 5).",
+    "對照：Gemma 同一題原封不動重跑，一致率 MMLU-Pro 95.5%（對→錯 11｜錯→對 8）、TMMLU+ 97.8%（10｜5）。"
+   ],
+   "note": [
+    "Memorising would show mostly right→wrong after the change. Right→wrong and wrong→right are about equal, so this is not memorisation. Gemma changes more answers when options are shuffled (83–85% same vs 96–98% on a plain re-run), but in both directions equally: it is more sensitive to option order, and the total score is unaffected.",
+    "若靠背題，改題後應多為「對→錯」。實測對→錯與錯→對數量相近，故非背題。Gemma 在打亂選項後改答較多（一致率 83～85%，重跑為 96～98%），但對錯兩方向各半，屬對選項順序較敏感，不影響總分。"
+   ],
+   "csv": "data/contam-per-question-20261217.csv"
+  }
  }
 }
