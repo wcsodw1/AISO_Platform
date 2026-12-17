@@ -1,11 +1,24 @@
 {
- "as_of": "2026-12-17 10:02",
+ "as_of": "2026-12-17 10:59",
  "sections": [
   {
    "key": "done",
    "en": "Done",
    "zh": "完成",
    "rows": [
+    {
+     "en": "EAGLE-4 reference run (Qwen3.8, two cards, SGLang, EAGLE-4 off)",
+     "zh": "EAGLE-4 參考輪（Qwen3.8 兩卡 SGLang、不開 EAGLE-4）",
+     "what_en": "One-day scenario not met: peak first-word p95 3.5 s / 15.0 s (two rounds); slowest about 12 tok/s per user (bar 20). The EAGLE-4 gain is reported after the 'same image, off' and 'on' rounds.",
+     "what_zh": "一天情境未達標：尖峰首字 p95 3.5／15.0 秒（兩輪），每人最慢約 12 tok/s（門檻 20）。EAGLE-4 效益待「同映像不開」與「開」兩輪完成後一併呈現",
+     "time_en": "12/17 10:02 – 10:58",
+     "time_zh": "12/17 10:02～10:58",
+     "href": "eagle4-report.html",
+     "cat": "speedup",
+     "study": [
+      "eagle4"
+     ]
+    },
     {
      "en": "Capability test: Inkling 2 Mini vs Gemma 4 26B (tiers A and B, all done)",
      "zh": "能力測試：Inkling 2 Mini 對 Gemma 4 26B（A、B 層全部完成）",
@@ -246,26 +259,12 @@
    "zh": "進行中",
    "rows": [
     {
-     "en": "EAGLE-4 control (GPU 2, GPU 3)",
-     "zh": "EAGLE-4 對照組（GPU 2、3）",
-     "what_en": "Qwen3.8 on two cards, SGLang, EAGLE-4 off, one-day scenario. Only Qwen3.8 has a ready-made EAGLE-4 draft model; Gemma and Inkling do not yet.",
-     "what_zh": "Qwen3.8 兩卡 SGLang、不開 EAGLE-4、一天情境。只有 Qwen3.8 有現成的 EAGLE-4 草稿模型；Gemma、Inkling 目前沒有",
-     "time_en": "From 10:02 · about 11:05 done (estimate)",
-     "time_zh": "10:02 起・約 11:05 完成（推估）",
-     "href": "eagle4-report.html",
-     "cat": "speedup",
-     "study": [
-      "eagle4"
-     ]
-    },
-    {
-     "en": "EAGLE-4: same image, off",
-     "zh": "EAGLE-4 同映像不開",
+     "en": "EAGLE-4: same image, off (GPU 2, GPU 3)",
+     "zh": "EAGLE-4 同映像不開（GPU 2、3）",
      "what_en": "Same SGLang image as the EAGLE-4 run, EAGLE-4 off",
      "what_zh": "與 EAGLE-4 同一映像、不開 EAGLE-4",
-     "queue": 1,
-     "time_en": "Starts about 11:05 (estimate)",
-     "time_zh": "約 11:05 開始（推估）",
+     "time_en": "From 10:59 · both EAGLE-4 rounds done about 13:10 (estimate)",
+     "time_zh": "10:59 起・EAGLE-4 兩輪約 13:10 完成（推估）",
      "href": "eagle4-report.html",
      "cat": "speedup",
      "study": [
@@ -278,8 +277,8 @@
      "what_en": "Qwen3.8 SGLang with the EAGLE-4 draft model (8 steps, top-k 4, 12 draft tokens)",
      "what_zh": "Qwen3.8 SGLang 開 EAGLE-4（8 步、topk 4、12 草稿 token）",
      "queue": 2,
-     "time_en": "Starts about 12:10 (estimate)",
-     "time_zh": "約 12:10 開始（推估）",
+     "time_en": "After the off round · done about 13:10 (estimate)",
+     "time_zh": "同映像不開完成後接續・約 13:10 完成（推估）",
      "href": "eagle4-report.html",
      "cat": "speedup",
      "study": [
@@ -514,8 +513,8 @@
    }
   ],
   "note": [
-   "Tier A and tier B all complete (MBPP+: Gemma 76.5%, Inkling 79.6%). GPU 2 and 3 are running the EAGLE-4 control; the other 4 items follow in order, all done about 18:00 (estimate).",
-   "A 層、B 層全部完成（MBPP+：Gemma 76.5%、Inkling 79.6%）。GPU 2、3 執行 EAGLE-4 對照組；其餘 4 項依序接續，約 18:00 全部完成（推估）。"
+   "Tier A and tier B all complete (MBPP+: Gemma 76.5%, Inkling 79.6%). EAGLE-4 reference run done at 10:58 (one-day scenario not met); GPU 2 and 3 are running EAGLE-4 same image, off; the other 4 items follow in order, all done about 18:00 (estimate).",
+   "A 層、B 層全部完成（MBPP+：Gemma 76.5%、Inkling 79.6%）。EAGLE-4 參考輪 10:58 完成（一天情境未達標）；GPU 2、3 執行 EAGLE-4 同映像不開；其餘 4 項依序接續，約 18:00 全部完成（推估）。"
   ]
  },
  "studies": [
