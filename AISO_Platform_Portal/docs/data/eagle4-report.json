@@ -264,11 +264,11 @@
      "Output per user (median)",
      "每人輸出（中位數）"
     ],
-    "19.1 tok/s",
-    "42～48 tok/s",
+    "19 tok/s",
+    "42 tok/s",
     [
-     "+120～150%",
-     "+120～150%"
+     "about +122%",
+     "約 +122%"
     ],
     "g"
    ],
@@ -319,8 +319,8 @@
    ]
   ],
   "cost": [
-   "Cost: the draft model takes memory, so each card serves at most 10 users at once (128 without EAGLE-4). In the one-day scenario requests queue, and the median first-word wait rises from 0.7–1.4 s to 6–8 s, missing the 5 s threshold.",
-   "代價：開 EAGLE-4 後草稿模型占用記憶體，每卡最多同時 10 人（不開時為 128 人）。一天情境下會排隊，首字中位數由 0.7～1.4 秒變為 6～8 秒，未達 5 秒門檻。"
+   "Cost: the draft model takes memory, so each card serves at most 10 users at once (128 without EAGLE-4). In the one-day scenario requests queue; against the unlimited version, the median first-word wait rises from 1.4 s to 6.7–10.8 s (two rounds), missing the 5 s threshold.",
+   "代價：開 EAGLE-4 後草稿模型占用記憶體，每卡最多同時 10 人（不開時為 128 人）。一天情境下會排隊；與不限人數的版本相比，首字中位數由 1.4 秒變為 6.7～10.8 秒（兩輪），未達 5 秒門檻。"
   ],
   "concl": [
    [
@@ -329,8 +329,8 @@
      "結果"
     ],
     [
-     "Output per user rises to about 2.2–2.5×, and the slowest user also exceeds 20 tok/s; however, each card serves only 10 users.",
-     "每人速度提升至約 2.2～2.5 倍，最慢的人亦超過 20 tok/s；惟每卡僅能服務 10 人。"
+     "Output per user rises to about 2.2×, and the slowest user also exceeds 20 tok/s; however, each card serves only 10 users.",
+     "每人速度提升至約 2.2 倍，最慢的人亦超過 20 tok/s；惟每卡僅能服務 10 人。"
     ]
    ],
    [

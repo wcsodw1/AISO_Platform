@@ -9,8 +9,8 @@
     {
      "en": "EAGLE-4: on",
      "zh": "EAGLE-4 開",
-     "what_en": "Both 10 per card, only the switch differs: 42 vs 19 tok/s output (+122%), slowest request 23.8 vs 8.3 tok/s (+187%, meets the 20 threshold only when on), +42% requests completed in the same time; first-token results differ between the two runs, no %. At memory 0.90 only 10 concurrent per card. Interpretation pending from R&D",
-     "what_zh": "同為每卡 10 人、只差開關：每秒輸出 42 對 19 tok/s（+122%），最慢請求 23.8 對 8.3 tok/s（+187%，開了才達 20 門檻），同時間完成請求 +42%；首字兩輪方向不一致，不給 %。0.90 記憶體下每卡只能同時 10 人。判讀待研發部",
+     "what_en": "Both 10 per card, only the switch differs: 42 vs 19 tok/s output (about +122%), slowest request 23.8 vs 8.3 tok/s (+187%, meets the 20 threshold only when on), +42% requests completed in the same time; first-token results differ between the two runs, no %. At memory 0.90 only 10 concurrent per card. Interpretation pending from R&D",
+     "what_zh": "同為每卡 10 人、只差開關：每秒輸出 42 對 19 tok/s（約 +122%），最慢請求 23.8 對 8.3 tok/s（+187%，開了才達 20 門檻），同時間完成請求 +42%；首字兩輪方向不一致，不給 %。0.90 記憶體下每卡只能同時 10 人。判讀待研發部",
      "time_en": "Done 12/17",
      "time_zh": "12/17 完成",
      "href": "eagle4-report.html",
