@@ -26,7 +26,9 @@
    "tip_en": "Calling tools: 52 cases (single, multiple, parallel calls), AST match; tier A",
    "tip_zh": "呼叫工具：52 題（單一／多個／平行呼叫），AST 比對；A 層",
    "stars_en": "★13.1K",
-   "stars_zh": "★13.1K"
+   "stars_zh": "★13.1K",
+   "how_en": "Given tool descriptions and a request, the model must pick the tool and fill in the arguments. 52 cases (single, multiple and parallel calls); the call is parsed and checked field by field (AST), right only if the tool name and every argument match. Score = share right.",
+   "how_zh": "給模型一組工具說明和一個需求，看它選的工具、填的參數對不對。52 題（單一、多個、平行呼叫）；把回答拆成結構逐項比對（AST），工具名和每個參數都對才算對。分數＝答對比例。"
   },
   {
    "en": "HumanEval+",
@@ -34,7 +36,9 @@
    "tip_en": "Writing code: 164 problems, EvalPlus; tier A",
    "tip_zh": "寫程式：164 題，EvalPlus；A 層",
    "stars_en": "★3.4K",
-   "stars_zh": "★3.4K"
+   "stars_zh": "★3.4K",
+   "how_en": "164 Python function problems. The model's code is actually run and must pass every test case of the extended EvalPlus set. Score = share passed on the first try (pass@1).",
+   "how_zh": "164 題 Python 函式題。模型寫出的程式實際執行，要通過 EvalPlus 加強版的全部測試案例才算對。分數＝一次就通過的比例（pass@1）。"
   },
   {
    "en": "RULER 8K",
@@ -42,7 +46,9 @@
    "tip_en": "Long documents: 13 task types × 10 at 8K and 64K; tier A",
    "tip_zh": "長文件：8K 與 64K 各 13 類 × 10 題；A 層",
    "stars_en": "★1.7K",
-   "stars_zh": "★1.7K"
+   "stars_zh": "★1.7K",
+   "how_en": "Facts hidden in an 8K-token text: find one or several key sentences, trace variables, count common words, answer from the text (13 task types × 10). A script checks the answer. Score = share right.",
+   "how_zh": "把要找的資訊藏在 8K token 的長文裡：找出一句或多句關鍵句、追蹤變數、統計常見詞、依文回答（13 類 × 10 題）。程式比對答案。分數＝答對比例。"
   },
   {
    "en": "RULER 64K",
@@ -50,7 +56,9 @@
    "tip_en": "Long documents: 13 task types × 10 at 8K and 64K; tier A 64K: both models on the same 13 categories × 5 (Inkling takes about 4 min per question on llama.cpp).",
    "tip_zh": "長文件：8K 與 64K 各 13 類 × 10 題；A 層 64K 兩模型同取 13 類 × 5 題（Inkling 在 llama.cpp 上一題約 4 分鐘）。",
    "stars_en": "★1.7K",
-   "stars_zh": "★1.7K"
+   "stars_zh": "★1.7K",
+   "how_en": "Same tasks as RULER 8K with a 64K-token text; both models on 13 task types × 5 (Inkling takes about 4 minutes per question). Score = share right.",
+   "how_zh": "和 RULER 8K 同樣的題型，長文拉到 64K token；兩模型各 13 類 × 5 題（Inkling 一題約 4 分鐘）。分數＝答對比例。"
   },
   {
    "en": "IFEval",
@@ -58,7 +66,9 @@
    "tip_en": "Following instructions: 541 prompts: does the answer follow format and length instructions; tier A",
    "tip_zh": "照指示：541 題：回答是否照格式、長度等指示；A 層",
    "stars_en": "★— (HF 214K downloads/month)",
-   "stars_zh": "★—（HF 月下載 214K）"
+   "stars_zh": "★—（HF 月下載 214K）",
+   "how_en": "541 prompts with instructions a script can check: word limits, number of paragraphs, all lower case, a word that must appear. Each instruction is checked automatically. Score = share of instructions followed.",
+   "how_zh": "541 個帶明確要求的指令，例如字數上限、分幾段、全部小寫、必須出現某個詞。程式逐條自動檢查有沒有照做。分數＝照做的比例。"
   },
   {
    "en": "TMMLU+",
@@ -66,7 +76,9 @@
    "tip_en": "Traditional Chinese knowledge: 660 questions (66 subjects × 10); tier A",
    "tip_zh": "繁中知識：660 題（66 科 × 10）；A 層",
    "stars_en": "★50",
-   "stars_zh": "★50"
+   "stars_zh": "★50",
+   "how_en": "Taiwanese Traditional Chinese multiple choice (4 options): 66 subjects such as law, medicine, accounting and school subjects, 10 each, 660 in all. Score = share right.",
+   "how_zh": "台灣繁體中文四選一題：法律、醫學、會計、國高中各科等 66 科，各 10 題、共 660 題。分數＝答對比例。"
   },
   {
    "en": "MBPP+",
@@ -74,7 +86,9 @@
    "tip_en": "Writing code: 378 problems, EvalPlus; tier B",
    "tip_zh": "寫程式：378 題，EvalPlus；B 層",
    "stars_en": "★1.9K",
-   "stars_zh": "★1.9K"
+   "stars_zh": "★1.9K",
+   "how_en": "378 entry- to mid-level Python problems. The model's code is run against the extended EvalPlus test cases and must pass all of them. Score = share passed on the first try.",
+   "how_zh": "378 題入門到中級的 Python 題。模型寫出的程式實際執行，要通過 EvalPlus 加強版的全部測試案例才算對。分數＝一次就通過的比例。"
   },
   {
    "en": "LongBench v2",
@@ -82,7 +96,9 @@
    "tip_en": "Long documents, real: 100 sampled, over 128K removed; tier B",
    "tip_zh": "長文件（真實）：抽 100 題、去掉超過 128K；B 層",
    "stars_en": "★1.3K",
-   "stars_zh": "★1.3K"
+   "stars_zh": "★1.3K",
+   "how_en": "Multiple choice (4 options) on real long documents: reports, papers, legal texts, novels, code repositories, long chat logs. 100 sampled, those over 128K left out. Closer to real use than RULER. Score = share right.",
+   "how_zh": "真實長文件的四選一題：報告、論文、法律文件、小說、程式碼庫、長對話紀錄等。抽 100 題，去掉超過 128K 的。比 RULER 更接近實際用法。分數＝答對比例。"
   },
   {
    "en": "MMLU-Pro",
@@ -90,7 +106,9 @@
    "tip_en": "Knowledge and reasoning: 420 questions (14 subjects × 30); tier B",
    "tip_zh": "知識與推理：420 題（14 科 × 30）；B 層",
    "stars_en": "★440",
-   "stars_zh": "★440"
+   "stars_zh": "★440",
+   "how_en": "Multiple choice with 10 options that needs reasoning: 14 subjects such as maths, physics, law and business, 30 each, 420 in all. Score = share right.",
+   "how_zh": "需要推理的十選一題：數學、物理、法律、商業等 14 科，各 30 題、共 420 題。分數＝答對比例。"
   },
   {
    "en": "KL divergence",
@@ -101,7 +119,9 @@
    "stars_zh": "llama.cpp 內建工具",
    "raw": true,
    "note_en": "Quantization loss is small for both: about 93–95% of tokens match the full-precision top choice. The texts differ, so read each on its own rather than comparing them",
-   "note_zh": "兩個模型的 Q4_K_M 量化損失都小：約 93～95% 的字和原始精度選的一樣。兩者用的文字不同，只能看各自損失，不直接比高低"
+   "note_zh": "兩個模型的 Q4_K_M 量化損失都小：約 93～95% 的字和原始精度選的一樣。兩者用的文字不同，只能看各自損失，不直接比高低",
+   "how_en": "Not a quiz. On the same 100 fixed passages, the Q4_K_M model's word probabilities are compared with full precision (BF16): KLD is the gap (lower is better), same top choice is how often both pick the same next word (higher is better).",
+   "how_zh": "不是答題。用同一組 100 段固定文字，比較 Q4_K_M 和原始精度（BF16）對每個字的機率分布：KLD＝差距（越低越好）；同首選＝兩者選中同一個下一字的比例（越高越好）。"
   }
  ],
  "rows": [
