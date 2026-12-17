@@ -612,24 +612,30 @@
    {
     "sets": "HumanEval+ · MBPP+",
     "how": [
-     "Answer match: each answer against the official solution; control = the two models' answers against each other (70 questions, text only)",
-     "答案比對：每題回答與官方標準答案之相似度；對照組為兩模型回答互比（70 題，僅比對文字）"
+     "Answer match",
+     "答案比對"
     ],
     "res": [
-     "No copying: similarity to the official solution 0.51 / 0.37, below the control 0.60 / 0.53",
-     "未照抄：與標準答案相似度 0.51／0.37，低於對照組 0.60／0.53"
+     "Not copied",
+     "未照抄官方解答"
     ],
-    "st": "ok"
+    "st": "ok",
+    "pts": [
+     [
+      "Similarity to the official solution 0.51 / 0.37, below the control 0.60 / 0.53 (70 questions)",
+      "與官方解答相似度 0.51／0.37，低於兩模型互比對照組 0.60／0.53（70 題）"
+     ]
+    ]
    },
    {
     "sets": "TMMLU+ · MMLU-Pro · LongBench v2",
     "how": [
-     "Shuffled options: if the answer position was memorised, the score should drop after shuffling and the model should still pick the old position",
-     "打亂選項順序：若背過答案位置，打亂後分數應下降，且仍選原位置"
+     "Shuffle options",
+     "打亂選項"
     ],
     "res": [
-     "Score did not drop; old-position picks at random level",
-     "分數未下降；選回原位置在隨機水準"
+     "Score did not drop",
+     "分數未下降"
     ],
     "pts": [
      [
@@ -654,12 +660,12 @@
    {
     "sets": "IFEval · BFCL",
     "how": [
-     "Rewritten questions: if memorised, the score should drop after rewriting, by more than Inkling's; scoring unchanged (official)",
-     "改寫題目：若背過題目，改寫後分數應下降，且降幅大於 Inkling；評分程式不變，均為官方評分"
+     "Rewrite questions",
+     "改寫題目"
     ],
     "res": [
-     "Neither model dropped after rewriting",
-     "改寫後兩模型均未下降"
+     "Score did not drop",
+     "分數未下降"
     ],
     "pts": [
      [
@@ -690,12 +696,12 @@
    {
     "sets": "TMMLU+ · MMLU-Pro · LongBench v2 · IFEval · BFCL",
     "how": [
-     "Continuation: give only the first half of a question and see whether the model recites the second half word for word",
-     "接續測試：僅給題目前半段，檢查能否逐字接出後半段"
+     "Continue first half",
+     "接續前半段"
     ],
     "res": [
-     "Neither model recites the originals: no more often than on new questions we wrote",
-     "兩模型均未逐字接出原文：比例不高於自編新題"
+     "Not recited",
+     "未逐字接出原文"
     ],
     "pts": [
      [
@@ -724,8 +730,8 @@
    {
     "sets": "RULER 8K · 64K",
     "how": [
-     "Questions are generated fresh each run",
-     "每次執行重新出題"
+     "Fresh each run",
+     "每次重新出題"
     ],
     "res": [
      "Cannot be memorised",
@@ -736,8 +742,8 @@
    {
     "sets": "KL divergence",
     "how": [
-     "Not a quiz: compares word probabilities",
-     "非答題：比較字詞機率分布"
+     "Not a quiz",
+     "非答題"
     ],
     "res": [
      "No check needed",
@@ -999,12 +1005,12 @@
     ]
    ],
    "ctrl": [
-    "Control: Gemma re-run on the unchanged questions agrees 95.5% on MMLU-Pro (11 right→wrong | 8 wrong→right) and 97.8% on TMMLU+ (10 | 5).",
-    "對照：Gemma 同一題原封不動重跑，一致率 MMLU-Pro 95.5%（對→錯 11｜錯→對 8）、TMMLU+ 97.8%（10｜5）。"
+    "",
+    "對照：Gemma 原題重跑一致率 95.5%（MMLU-Pro）／97.8%（TMMLU+）。IFEval、BFCL 新題較易，兩模型均錯→對較多；Gemma 對→錯 14 題，少於 Inkling 36 題。"
    ],
    "note": [
-    "On the 3 shuffled sets, right→wrong and wrong→right are about equal. On IFEval and BFCL the new questions are easier and both models gained more than they lost; Gemma lost only 14, fewer than Inkling's 36, which also does not look like memorisation.",
-    "打亂選項的 3 套：對→錯與錯→對數量相近。IFEval、BFCL 新題較易，兩模型都是錯→對較多。Gemma 對→錯只有 14 題，少於 Inkling 的 36 題，也不像背題。"
+    "Right→wrong ≈ wrong→right: not memorisation.",
+    "對→錯與錯→對數量相近，非背題。"
    ],
    "csv": "data/contam-per-question-20261217.csv"
   }
