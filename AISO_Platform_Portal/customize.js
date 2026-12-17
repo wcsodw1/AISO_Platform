@@ -1152,6 +1152,19 @@
     var sel = vmSelected(people);
     return '<div class="cz-vmsel"><p class="cz-vmsl">Machines to compare<small class="zhs">要比較的機器</small></p><div class="cz-vmchips">' + vmIds(people).map(function (id) { var on = sel.indexOf(id) >= 0; return '<button type="button" data-people="' + people + '" data-vm="' + id + '" aria-pressed="' + on + '" style="' + (on ? "border-color:" + VMC[id] + ";color:" + VMC[id] : "") + '">' + (on ? "✓ " : "") + VM_SHORT[id] + "</button>"; }).join("") + '</div><p class="cz-fine">Pick one or more; section 3 and the summary show only these.<small class="zhs">可複選；第 3 節與摘要只顯示選到的機器。</small></p></div>';
   }
+  /* R&D 2026-12-17 (tpi-daily/shared/vis-confirm-rd-20261217.md §1–2): one model per GPU; bar first word p95 ≤5 s and ≥20 tok/s per user.
+     Replaces the 12/15 preliminary sizing (vLLM 50 per GPU, 3 s bar) on the machine cards. */
+  var RD17 = { p1: 3, p1n: 2, p2: 18, p2n: 9, p2s: 20 };
+  function rd17Pro() {
+    return '<span class="cz-r17b">Phase 1: ' + RD17.p1 + ' servers (peak 150 users)<small class="zhs">Phase 1：' + RD17.p1 + ' 台（巔峰 150 人）</small></span>' +
+      '<span class="cz-r17l">Phase 2: ' + RD17.p2 + ' servers (peak 1,200 users; about ' + RD17.p2s + ' with spares)<small class="zhs">Phase 2：' + RD17.p2 + ' 台（巔峰 1,200 人，含備援約 ' + RD17.p2s + ' 台）</small></span>' +
+      '<span class="cz-r17s">Users per GPU: Gemma 4 26B Basalt ≥19 · Qwen3.6 llama.cpp about 10 · Qwen3.8 llama.cpp about 5<small class="zhs">每卡人數：Gemma 4 26B Basalt ≥19 人・Qwen3.6 llama.cpp 約 10 人・Qwen3.8 llama.cpp 約 5 人</small></span>' +
+      '<span class="cz-r17s">Bar: first word p95 ≤5 s, ≥20 tok/s per user. Normal use: Phase 1 ' + RD17.p1n + ' servers, Phase 2 ' + RD17.p2n + ' servers. Three models one third each (assumed).<small class="zhs">門檻：首字 p95 ≤5 秒、每人 ≥20 tok/s。平時：Phase 1 ' + RD17.p1n + ' 台、Phase 2 ' + RD17.p2n + ' 台。三個模型各占 1／3（假設）。</small></span>' +
+      '<span class="cz-r17s">R&D 12/17<small class="zhs">研發部 12/17</small> <span class="cz-r17i" tabindex="0" title="12/15 preliminary (vLLM 50 per GPU, 3 s bar, 1 server), superseded by 12/17. 12/15 初步（vLLM 每卡 50 人、3 秒門檻、1 台），已被 12/17 取代。">ⓘ</span></span>';
+  }
+  function rd17Other() {
+    return '<span class="cz-r17u">Not measured; memory-based estimate only, so no server count is given.<small class="zhs">未實測，僅依記憶體估算，不列台數。</small></span>';
+  }
   /* David 2026-12-09: keep the original Servers design (big number, GPUs ÷ 8 line, hardware line) but for each machine the customer picked */
   function vmServers(res, people) {
     var chosen = vmSelected(people); if (!chosen.length) return "";
@@ -1159,10 +1172,8 @@
     return '<div class="cz-vkpi cz-vkpi3 cz-vmsv">' + chosen.map(function (id) {
       var m = VIS_MACHINES.filter(function (x) { return x.id === id; })[0]; if (!m) return "";
       var head = '<p style="border-color:' + VMC[id] + '"><span style="color:' + VMC[id] + '">' + VM_SHORT[id] + ' · Servers<small class="zhs">機台數量</small></span>';
-      if (id !== "pro") return head + "<b>" + V3_UNT[0] + '<small class="zhs">' + V3_UNT[1] + "</small></b><em>" + m.en + ": " + m.spec + '<small class="zhs">' + m.zh + "：" + m.specZh + "</small></em></p>";
-      return head + "<b>" + r.sv + ' <small class="cz-unit">台</small></b>' +
-        "<em>" + r.at.toLocaleString("en-US") + " at once ÷ " + V3_PER + " per GPU (random arrival, preliminary) = " + r.cards + " GPUs ÷ " + GPU_PER + " per server, rounded up; normal use " + n.cards + " GPUs, " + n.sv + " servers" + '<small class="zhs">巔峰同時 ' + r.at.toLocaleString("en-US") + " 人 ÷ 每卡 " + V3_PER + " 人（陸續到達，初步）= " + r.cards + " 張 ÷ 每台 " + GPU_PER + " 張，進位；一般使用 " + n.cards + " 張・" + n.sv + " 台</small></em>" +
-        '<em>Gemma 4 26B · vLLM · 8K · 3 s bar (R&D 12/15)<small class="zhs">Gemma 4 26B・vLLM・8K・3 秒門檻（研發部 12/15 實測）</small></em>' + v3star(people) + "</p>";
+      if (id !== "pro") return head.replace("<p ", '<div class="cz-r17c" ') + rd17Other() + "<em>" + m.en + ": " + m.spec + '<small class="zhs">' + m.zh + "：" + m.specZh + "</small></em></div>";
+      return head.replace("<p ", '<div class="cz-r17c cz-r17p" ') + rd17Pro() + "</div>";
     }).join("") + "</div>";
   }
   /* at once per server, same idea as the people rule: a span wider than 20 shows its midpoint (to 10) +-10 */
@@ -1180,20 +1191,15 @@
         "Pro: " + m.pro2[0] + '<small class="zhs">優點：' + m.pro2[1] + "</small>" +
         "Con: " + m.con2[0] + '<small class="zhs">缺點：' + m.con2[1] + "</small>" +
         (m.imgSrc ? "Image: " + (m.imgLink ? '<a href="' + m.imgLink + '">' + m.imgSrc + "</a>" : m.imgSrc) + '<small class="zhs">圖片來源：' + m.imgSrcZh + "</small>" : "") + "</i></span>";
-      var body = m.id === "pro" ?
-        '<p class="cz-vbig cz-vsv"><b>' + r.sv + "</b> servers" + '<small class="zhs">' + r.sv + " 台</small></p>" +
-        '<p class="cz-vnorm">' + r.cards + " GPUs · " + V3_PER + " per GPU, random arrival (preliminary)" + '<small class="zhs">' + r.cards + " 張・每卡 " + V3_PER + " 人（陸續到達，初步）</small></p>" +
-        '<p class="cz-vnorm">Normal use ' + n.sv + " servers (" + n.cards + " GPUs)" + '<small class="zhs">一般使用 ' + n.sv + " 台（" + n.cards + " 張）</small></p>" +
-        '<p class="cz-vnorm">Gemma 4 26B · vLLM · 8K</p>' + v3star(people) :
-        '<p class="cz-vbig cz-vsv">' + V3_UNT[0] + '<small class="zhs">' + V3_UNT[1] + "</small></p>";
-      return '<article class="cz-vsol cz-vmach"><header><b style="color:' + VMC[m.id] + '">' + SHORT[m.id] + vcite([{ pro: 11, h100: 12, h200: 13, b200: 13, b300: 13 }[m.id]]) + more + "</b></header>" +
+      var body = '<div class="cz-r17c cz-r17m">' + (m.id === "pro" ? rd17Pro() : rd17Other()) + "</div>";
+      return '<article class="cz-vsol cz-vmach' + (m.id === "pro" ? " cz-r17p" : "") + '"><header><b style="color:' + VMC[m.id] + '">' + SHORT[m.id] + vcite([{ pro: 11, h100: 12, h200: 13, b200: 13, b300: 13 }[m.id]]) + more + "</b></header>" +
         (m.img ? '<figure class="cz-vmimg"><img src="' + m.img + '" alt="' + m.en + '" loading="lazy"' + (m.imgScale ? ' style="transform:scale(' + m.imgScale + ')"' : "") + "></figure>" : '<figure class="cz-vmimg cz-noimg">No product image<small class="zhs">無產品圖</small></figure>') +
         body + "</article>";
     }).join("");
     if (!cards) return "";
     return '<div class="cz-vsols cz-vsols4">' + cards + "</div>" +
       '<ul class="cz-vfine cz-vnotes">' +
-      '<li><b class="cz-tag n">Note<small class="zhs">提醒</small></b>Bar: first word p95 within 3 s, slowest user ≥20 tok/s, no failures; one RTX PRO 6000 card, 12/14–12/15. Sized for peak use ' + VIS_AT_ONCE + "% (" + r.at.toLocaleString("en-US") + " at once, assumed) by random arrival; vLLM 50 per GPU is preliminary (just passes, not tested above 50, 3-minute run). Only Gemma 4 26B at 8K is tested; Qwen3.6 / Qwen3.8, 64K and Q8 are untested.<small class=\"zhs\">門檻：首字 p95 3 秒內、最慢使用者 ≥20 tok/s、0 失敗；RTX PRO 6000 單卡，12/14～12/15。以巔峰同時 " + VIS_AT_ONCE + "%（" + r.at.toLocaleString("en-US") + " 人）規劃，假設全部使用 Gemma 4 26B、8K；三模型比例待定，Qwen3.6／Qwen3.8 與 64K 待測。</small></li>" +
+      '<li><b class="cz-tag n">Note<small class="zhs">提醒</small></b>Bar: first word p95 ≤5 s and ≥20 tok/s per user; RTX PRO 6000, one model per GPU, LiteLLM in front (R&D 12/17). Three models one third each (assumed); the share is to be confirmed by VIS. The 12/15 preliminary figures (vLLM 50 per GPU, 3 s bar) are superseded.<small class="zhs">門檻：首字 p95 ≤5 秒、每人 ≥20 tok/s；RTX PRO 6000，一張卡一個模型，前面以 LiteLLM 分流（研發部 12/17）。三個模型各占 1／3（假設），比例待 VIS 確認。12/15 初步數字（vLLM 每卡 50 人、3 秒門檻）已被取代。</small></li>' +
       '<li><b class="cz-tag n">Note<small class="zhs">提醒</small></b>Earlier server counts (Slot test of 12/10, memory) are no longer used; they remain only in the Summary notes.<small class="zhs">先前台數（12/10 Slot 測試、記憶體換算）已不採用，只留在摘要備註。</small></li></ul>';
   }
   /* R&D 2026-12-15: one set of numbers for the summary, section 2, section 3 and the routing view.
@@ -1388,7 +1394,7 @@
     var evOne = '<p class="cz-rlead">LiteLLM routing was tested on two PRO6000 GPUs only, not on this cluster. <a href="litellm-report.html">Source</a><small class="zhs">LiteLLM 分流只在兩張 PRO6000 實測，非本機群。</small></p>';
     var routeOpen = Boolean(document.querySelector("#czVisRoute[open]"));
     return '<div class="cz-route cz-vroute" id="plan-routing">' +
-      '<p class="cz-rlead">At peak, LiteLLM spreads ' + fmt(r.at) + " users at once over " + used + " PRO6000 GPUs in " + servers + " servers, " + V3_PER + " per GPU (random arrival, preliminary); a busy GPU is skipped." + est("Not tested on this cluster", "尚未在此機群實測") + '<small class="zhs">尖峰時 LiteLLM 把同時 ' + fmt(r.at) + " 人分到 " + servers + " 台 PRO6000 的 " + used + " 張卡，每卡 " + V3_PER + " 人（陸續到達，初步）；忙碌的卡略過。</small></p>" +
+      (function () { var p2 = r.at > 150, sv = p2 ? RD17.p2 : RD17.p1, gp = p2 ? 142 : 18; return '<p class="cz-rlead">At peak, LiteLLM spreads ' + fmt(r.at) + " users at once over " + gp + " PRO6000 GPUs in " + sv + " servers, one model per GPU (R&D 12/17); a busy GPU is skipped. The routing details below still use the 12/15 preliminary figures." + est("Not tested on this cluster", "尚未在此機群實測") + '<small class="zhs">尖峰時 LiteLLM 把同時 ' + fmt(r.at) + " 人分到 " + sv + " 台 PRO6000 的 " + gp + " 張卡，一張卡一個模型（研發部 12/17）；忙碌的卡略過。下方分流細節仍為 12/15 初步數字。</small></p>"; })() +
       '<details class="cz-vis-method" id="czVisRoute"' + (routeOpen ? " open" : "") + '><summary class="cz-vcalc"><i class="cz-vcarr" aria-hidden="true">▶</i><span class="cz-vct"><span class="cz-vshow">View Routing<small class="zhs">看分流細節</small></span><span class="cz-vhide">Hide<small class="zhs">收起</small></span></span></summary>' +
       svg + '<p class="cz-sub">Per GPU at peak<small class="zhs">尖峰時每卡</small></p>' +
       tbl(['Pool<small class="zhs">模型池</small>', 'Share<small class="zhs">分配比例</small>', 'GPUs<small class="zhs">張</small>', 'Per GPU<small class="zhs">每卡</small>'], rowsT) +

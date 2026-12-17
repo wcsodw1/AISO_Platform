@@ -909,3 +909,8 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-v5t{table-layout:fixed}.cz .cz-v5t th:first-child{width:2em}.cz .cz-v5t th:nth-child(2){width:50%}.cz .cz-v5t td *,.cz .cz-v5t th *{white-space:normal!important;overflow-wrap:anywhere}
 @media(max-width:760px){.cz .cz-v5t{table-layout:auto}.cz .cz-v5t th:nth-child(2){width:auto}}
 .cz .cz-v5t th:nth-child(2){width:34%}.cz .cz-v5t tr:first-child td:nth-child(5){color:#f2b441;font-weight:700}
+
+/* R&D 12/17 machine cards */
+.cz-r17c{margin:0;padding:12px 14px;border:1px solid var(--ln);display:grid;gap:6px;align-content:start}.cz-r17c.cz-r17m{border:0;padding:0}.cz .cz-r17c span.cz-r17b{font-size:28px;font-weight:800;color:var(--iv);line-height:1.25}.cz .cz-r17c span.cz-r17l{font-size:18px;font-weight:700;color:var(--s2);line-height:1.4}.cz .cz-r17c span.cz-r17s,.cz .cz-r17c span.cz-r17u{font-size:16px;font-weight:400;color:var(--mut);line-height:1.5}.cz .cz-r17c span.cz-r17u{font-size:17px;color:var(--iv)}.cz .cz-r17c span.cz-r17i{font-size:16px;cursor:help;color:var(--s2);font-weight:700}.cz .cz-r17c em{font-style:normal;font-size:16px;color:var(--mut)}.cz .cz-r17c small.zhs{white-space:normal}
+.cz .cz-vkpi.cz-vmsv,.cz .cz-vsols.cz-vsols4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.cz .cz-vmsv>.cz-r17p,.cz .cz-vsols4>.cz-r17p{grid-column:1/-1}
+.cz .cz-vkpi.cz-vmsv,.cz .cz-vsols.cz-vsols4{grid-template-columns:repeat(3,minmax(0,1fr))}.cz .cz-r17c small.zhs{display:inline}@media(max-width:760px){.cz .cz-vkpi.cz-vmsv,.cz .cz-vsols.cz-vsols4{grid-template-columns:1fr}}
