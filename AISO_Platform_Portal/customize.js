@@ -1192,12 +1192,13 @@
         "Con: " + m.con2[0] + '<small class="zhs">缺點：' + m.con2[1] + "</small>" +
         (m.imgSrc ? "Image: " + (m.imgLink ? '<a href="' + m.imgLink + '">' + m.imgSrc + "</a>" : m.imgSrc) + '<small class="zhs">圖片來源：' + m.imgSrcZh + "</small>" : "") + "</i></span>";
       var body = '<div class="cz-r17c cz-r17m">' + (m.id === "pro" ? rd17Pro() : rd17Other()) + "</div>";
-      return '<article class="cz-vsol cz-vmach' + (m.id === "pro" ? " cz-r17p" : "") + '"><header><b style="color:' + VMC[m.id] + '">' + SHORT[m.id] + vcite([{ pro: 11, h100: 12, h200: 13, b200: 13, b300: 13 }[m.id]]) + more + "</b></header>" +
+      return '<article class="cz-vsol cz-vmach"><header><b style="color:' + VMC[m.id] + '">' + SHORT[m.id] + vcite([{ pro: 11, h100: 12, h200: 13, b200: 13, b300: 13 }[m.id]]) + more + "</b></header>" +
         (m.img ? '<figure class="cz-vmimg"><img src="' + m.img + '" alt="' + m.en + '" loading="lazy"' + (m.imgScale ? ' style="transform:scale(' + m.imgScale + ')"' : "") + "></figure>" : '<figure class="cz-vmimg cz-noimg">No product image<small class="zhs">無產品圖</small></figure>') +
         body + "</article>";
     }).join("");
     if (!cards) return "";
-    return '<div class="cz-vsols cz-vsols4">' + cards + "</div>" +
+    var nSel = Math.min(VIS_MACHINES.filter(function (m) { return chosen.indexOf(m.id) >= 0; }).length, 4);
+    return '<div class="cz-vsols cz-vsols4 cz-vn' + nSel + '" style="--vn:' + nSel + '">' + cards + "</div>" +
       '<ul class="cz-vfine cz-vnotes">' +
       '<li><b class="cz-tag n">Note<small class="zhs">提醒</small></b>Bar: first word p95 ≤5 s and ≥20 tok/s per user; RTX PRO 6000, one model per GPU, LiteLLM in front (R&D 12/17). Three models one third each (assumed); the share is to be confirmed by VIS. The 12/15 preliminary figures (vLLM 50 per GPU, 3 s bar) are superseded.<small class="zhs">門檻：首字 p95 ≤5 秒、每人 ≥20 tok/s；RTX PRO 6000，一張卡一個模型，前面以 LiteLLM 分流（研發部 12/17）。三個模型各占 1／3（假設），比例待 VIS 確認。12/15 初步數字（vLLM 每卡 50 人、3 秒門檻）已被取代。</small></li>' +
       '<li><b class="cz-tag n">Note<small class="zhs">提醒</small></b>Earlier server counts (Slot test of 12/10, memory) are no longer used; they remain only in the Summary notes.<small class="zhs">先前台數（12/10 Slot 測試、記憶體換算）已不採用，只留在摘要備註。</small></li></ul>';
@@ -1362,7 +1363,10 @@
         '<li><a href="https://lenovopress.lenovo.com/lp2130-lenovo-llm-sizing-guide" target="_blank" rel="noopener">Lenovo LLM sizing guide</a><small class="zhs">以尖峰規劃</small></li></ul>');
     var p3 = part(3, "Hardware to buy", "需購買的硬體",
       "", "",
-      vis3s() + '<details class="cz-v3old"><summary>Notes<small class="zhs">備註</small></summary><p class="cz-fine">Earlier estimate, without the 3 s first-word bar; no longer used. PRO6000 from the 12/10 Slot test; other machines from memory only.<small class="zhs">先前估算，未套 3 秒首字門檻，已不採用。PRO6000 依 12/10 Slot 測試推算；其他機型僅依記憶體換算。</small></p>' + visSumHw(rs, phase) + "</details>");
+      '<p class="cz-s17b">Phase 1 (peak 150 users): ' + RD17.p1 + ' servers<small class="zhs">Phase 1（巔峰 150 人）：' + RD17.p1 + ' 台</small></p>' +
+      '<p class="cz-s17b">Phase 2 (peak 1,200 users): ' + RD17.p2 + ' servers (about ' + RD17.p2s + ' with spares)<small class="zhs">Phase 2（巔峰 1,200 人）：' + RD17.p2 + ' 台（含備援約 ' + RD17.p2s + ' 台）</small></p>' +
+      '<p class="cz-fine">Gemma 4 26B ≥19 per GPU, Qwen3.6 about 10, Qwen3.8 about 5; bar: first word p95 ≤5 s, ≥20 tok/s per user (R&D 12/17).<small class="zhs">Gemma 4 26B ≥19 人／卡、Qwen3.6 約 10、Qwen3.8 約 5；門檻首字 p95 ≤5 秒、每人 ≥20 tok/s（研發部 12/17）。</small></p>' +
+      '<details class="cz-v3old"><summary>ⓘ 12/15 preliminary figures (superseded by 12/17)<small class="zhs">ⓘ 12/15 初步數字（已被 12/17 取代）</small></summary>' + vis3s() + '<p class="cz-fine">Earlier estimate, without the 3 s first-word bar; no longer used. PRO6000 from the 12/10 Slot test; other machines from memory only.<small class="zhs">先前估算，未套 3 秒首字門檻，已不採用。PRO6000 依 12/10 Slot 測試推算；其他機型僅依記憶體換算。</small></p>' + visSumHw(rs, phase) + "</details>");
     return '<section class="cz-vsumm"><header class="cz-vsh">' + vh("Σ", "Summary", "摘要") + '<p class="cz-vnote">All figures are estimates until tested<small class="zhs">實測前皆為預估</small></p></header>' +
       '<div class="cz-vparts">' + p1 + p2 + p3 + "</div></section>";
   }
