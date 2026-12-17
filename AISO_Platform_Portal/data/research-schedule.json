@@ -9,8 +9,8 @@
     {
      "en": "Magnitude (Gemma): two-card one-day scenario (G13)",
      "zh": "Magnitude（Gemma）兩卡一天情境（G13）",
-     "what_en": "Vs llama.cpp Q4_K_M in the same scenario (same output length): median output +32% to +110%, first word median −32% to −44%; but first word p95 +232% (heavy queuing under long-document bursts and with one card down), slowest request −2% (neither reaches 20), successful requests −12%. Preliminary: faster at normal load, worse at peak and with a card down. Interpretation pending from R&D",
-     "what_zh": "對同情境 llama.cpp Q4_K_M（輸出長度相同，可直接比）：每秒輸出中位數 +32%～+110%、首字中位數 −32%～−44%；但首字 p95 +232%（長文件爆量與停一卡時排隊嚴重）、最慢請求 −2%（兩邊皆未達 20）、成功請求 −12%。初步：平時較快，尖峰與停卡時較差。判讀待研發部",
+     "what_en": "Vs llama.cpp (8 slots per card, same output length): median output +32% / +110% (rounds differ widely), first word median −32% / −44%; but first word p95 204 vs 53 s (+281%), 64K documents first word 70–89 vs 20–23 s, requests 879 vs 1,002 (−12%), slowest user 14.5 vs 14.8 tok/s (neither reaches 20). R&D: not adopted for the one-day scenario; advantage only for single users",
+     "what_zh": "對 llama.cpp（每卡 8 slots，輸出長度相同）：每人輸出中位數 +32%／+110%（兩輪差異大）、首字中位數 −32%／−44%；但首字 p95 204 對 53 秒（+281%）、64K 長文件首字 70～89 對 20～23 秒、成功請求 879 對 1,002（−12%）、最慢一位 14.5 對 14.8 tok/s（皆未達 20）。研發部：一天情境暫不採用，僅單人使用具優勢",
      "time_en": "Done 12/17 23:15",
      "time_zh": "12/17 23:15 完成",
      "href": "magnitude-report.html",
@@ -49,8 +49,8 @@
     {
      "en": "Prefix reuse on (vLLM)",
      "zh": "前綴重用開（vLLM）",
-     "what_en": "On vs off: first word median 0.52 → 0.12 s (−76%), p95 4.02 → 0.44 s (−89%), 64K documents 6.6 → 0.29 s (−96%), one GPU stopped p95 75 → 2.28 s (−97%); output 48 → 62 tok/s (+28%), slowest request 15.4 → 34.7 tok/s (+126%), +14% requests completed. Assumption: VIS has not confirmed the usage pattern. R&D: adopt with conditions, for many users repeatedly querying the same documents",
-     "what_zh": "開對關：首字中位數 0.52 → 0.12 秒（−76%）、p95 4.02 → 0.44 秒（−89%）、64K 長文件首字 6.6 → 0.29 秒（−96%）、停一卡首字 p95 75 → 2.28 秒（−97%）；每秒輸出 48 → 62 tok/s（+28%）、最慢請求 15.4 → 34.7 tok/s（+126%）、完成請求 +14%。假設：VIS 尚未確認使用方式。研發部：有條件採用，適合多人反覆查詢同一批文件",
+     "what_en": "On vs off: first word median 0.52 → 0.12 s (−76%), p95 4.15 → 0.44 s (−89%), 64K documents 6.6 → 0.29 s (−96%), one GPU stopped p95 75 → 2.28 s (−97%); output 48 → 62 tok/s (+28%), slowest request 15.4 → 34.7 tok/s (+126%), +14% requests completed. Assumption: VIS has not confirmed the usage pattern. R&D: adopt with conditions, for many users repeatedly querying the same documents",
+     "what_zh": "開對關：首字中位數 0.52 → 0.12 秒（−76%）、p95 4.15 → 0.44 秒（−89%）、64K 長文件首字 6.6 → 0.29 秒（−96%）、停一卡首字 p95 75 → 2.28 秒（−97%）；每秒輸出 48 → 62 tok/s（+28%）、最慢請求 15.4 → 34.7 tok/s（+126%）、完成請求 +14%。假設：VIS 尚未確認使用方式。研發部：有條件採用，適合多人反覆查詢同一批文件",
      "time_en": "Done 12/17",
      "time_zh": "12/17 完成",
      "href": "reuse-report.html",
@@ -62,8 +62,8 @@
     {
      "en": "Prefix reuse off (vLLM)",
      "zh": "前綴重用不開（vLLM）",
-     "what_en": "Same documents asked repeatedly, prefix cache off (baseline): first word median 0.52 s, p95 4.02 s; 48 tok/s output",
-     "what_zh": "同一批文件反覆問、prefix-cache 關閉（對照組）：首字中位數 0.52 秒、p95 4.02 秒，每秒輸出 48 tok/s",
+     "what_en": "Same documents asked repeatedly, prefix cache off (baseline): first word median 0.52 s, p95 4.15 s; 48 tok/s output",
+     "what_zh": "同一批文件反覆問、prefix-cache 關閉（對照組）：首字中位數 0.52 秒、p95 4.15 秒，每秒輸出 48 tok/s",
      "time_en": "Done 12/17",
      "time_zh": "12/17 完成",
      "href": "reuse-report.html",
@@ -516,8 +516,8 @@
    }
   ],
   "note": [
-   "Tier A and tier B all complete (MBPP+: Gemma 76.5%, Inkling 79.6%). All three EAGLE-4 runs done 12/17 (R&D: adopt with conditions); both prefix-reuse runs done 12/17 (R&D: adopt with conditions). Magnitude / Maya 1-user comparison done 18:21; Maya two-card one-day done 19:22 (R&D: adopt with conditions); Magnitude two-card one-day done 23:15 (interpretation pending from R&D); today's queue is complete. The 4 sets on new questions await approval.",
-   "A 層、B 層全部完成（MBPP+：Gemma 76.5%、Inkling 79.6%）。EAGLE-4 三輪 12/17 完成（研發部：有條件採用）；前綴重用兩輪 12/17 完成（研發部：有條件採用）。Magnitude／Maya 1 人速度對照 18:21 完成；Maya 兩卡一天情境 19:22 完成（研發部：有條件採用）；Magnitude 兩卡一天情境 23:15 完成（判讀待研發部）；今日佇列已全部完成。4 套新題重測待決策者同意。"
+   "Tier A and tier B all complete (MBPP+: Gemma 76.5%, Inkling 79.6%). All three EAGLE-4 runs done 12/17 (R&D: adopt with conditions); both prefix-reuse runs done 12/17 (R&D: adopt with conditions). Magnitude / Maya 1-user comparison done 18:21; Maya two-card one-day done 19:22 (R&D: adopt with conditions); Magnitude two-card one-day done 23:15 (R&D: not adopted for now); today's queue is complete. The 4 sets on new questions await approval.",
+   "A 層、B 層全部完成（MBPP+：Gemma 76.5%、Inkling 79.6%）。EAGLE-4 三輪 12/17 完成（研發部：有條件採用）；前綴重用兩輪 12/17 完成（研發部：有條件採用）。Magnitude／Maya 1 人速度對照 18:21 完成；Maya 兩卡一天情境 19:22 完成（研發部：有條件採用）；Magnitude 兩卡一天情境 23:15 完成（研發部：暫不採用）；今日佇列已全部完成。4 套新題重測待決策者同意。"
   ]
  },
  "studies": [
