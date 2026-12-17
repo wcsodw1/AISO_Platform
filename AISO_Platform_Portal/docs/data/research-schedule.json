@@ -344,7 +344,7 @@
      "queue": 6,
      "time_en": "Starts about 16:00 (estimate)",
      "time_zh": "約 16:00 開始（推估）",
-     "href": "",
+     "href": "magnitude-report.html",
      "cat": "inf",
      "study": [
       "magnitude"
@@ -358,7 +358,7 @@
      "queue": 7,
      "time_en": "Starts about 17:00 (estimate)",
      "time_zh": "約 17:00 開始（推估）",
-     "href": "",
+     "href": "maya-report.html",
      "cat": "inf",
      "study": [
       "maya"
@@ -537,14 +537,14 @@
    "k": "magnitude",
    "en": "Magnitude (Gemma, Inkling)",
    "zh": "Magnitude（Gemma、Inkling）",
-   "href": "",
+   "href": "magnitude-report.html",
    "cat": "inf"
   },
   {
    "k": "maya",
    "en": "Maya (Inkling)",
    "zh": "Maya（Inkling）",
-   "href": "",
+   "href": "maya-report.html",
    "cat": "inf"
   }
  ]
