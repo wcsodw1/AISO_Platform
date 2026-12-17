@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-17 17:21",
+ "as_of": "2026-12-17 18:12",
  "sections": [
   {
    "key": "done",
@@ -7,10 +7,36 @@
    "zh": "完成",
    "rows": [
     {
+     "en": "Prefix reuse on (vLLM)",
+     "zh": "前綴重用開（vLLM）",
+     "what_en": "On vs off: first word median 0.52 → 0.125 s (−76%), p95 4.02 → 0.44 s (−89%), 64K documents 6.6 → 0.29 s (−96%), one GPU stopped p95 75 → 2.3 s (−97%); output 48 → 62 tok/s (+28%), slowest request 15.4 → 34.7 tok/s (+126%), +14% requests completed. Assumption: VIS has not confirmed the usage pattern. Interpretation pending from R&D",
+     "what_zh": "開對關：首字中位數 0.52 → 0.125 秒（−76%）、p95 4.02 → 0.44 秒（−89%）、64K 長文件首字 6.6 → 0.29 秒（−96%）、停一卡首字 p95 75 → 2.3 秒（−97%）；每秒輸出 48 → 62 tok/s（+28%）、最慢請求 15.4 → 34.7 tok/s（+126%）、完成請求 +14%。假設：VIS 尚未確認使用方式。判讀待研發部",
+     "time_en": "Done 12/17",
+     "time_zh": "12/17 完成",
+     "href": "reuse-report.html",
+     "cat": "speedup",
+     "study": [
+      "reuse"
+     ]
+    },
+    {
+     "en": "Prefix reuse off (vLLM)",
+     "zh": "前綴重用不開（vLLM）",
+     "what_en": "Same documents asked repeatedly, prefix cache off (baseline): first word median 0.52 s, p95 4.02 s; 48 tok/s output",
+     "what_zh": "同一批文件反覆問、prefix-cache 關閉（對照組）：首字中位數 0.52 秒、p95 4.02 秒，每秒輸出 48 tok/s",
+     "time_en": "Done 12/17",
+     "time_zh": "12/17 完成",
+     "href": "reuse-report.html",
+     "cat": "speedup",
+     "study": [
+      "reuse"
+     ]
+    },
+    {
      "en": "EAGLE-4: on",
      "zh": "EAGLE-4 開",
-     "what_en": "Both 10 per card, only the switch differs: 42 vs 19 tok/s output (about +122%), slowest request 23.8 vs 8.3 tok/s (+187%, meets the 20 threshold only when on), +42% requests completed in the same time; first-token results differ between the two runs, no %. At memory 0.90 only 10 concurrent per card. Interpretation pending from R&D",
-     "what_zh": "同為每卡 10 人、只差開關：每秒輸出 42 對 19 tok/s（約 +122%），最慢請求 23.8 對 8.3 tok/s（+187%，開了才達 20 門檻），同時間完成請求 +42%；首字兩輪方向不一致，不給 %。0.90 記憶體下每卡只能同時 10 人。判讀待研發部",
+     "what_en": "Both 10 per card, only the switch differs: 42 vs 19 tok/s output (about +122%), slowest request 23.8 vs 8.3 tok/s (+187%, meets the 20 threshold only when on), +42% requests completed in the same time; first-token results differ between the two runs, no %. At memory 0.90 only 10 concurrent per card. R&D: adopt with conditions, for few concurrent users who need fast answers",
+     "what_zh": "同為每卡 10 人、只差開關：每秒輸出 42 對 19 tok/s（約 +122%），最慢請求 23.8 對 8.3 tok/s（+187%，開了才達 20 門檻），同時間完成請求 +42%；首字兩輪方向不一致，不給 %。0.90 記憶體下每卡只能同時 10 人。研發部：有條件採用，適合同時人數少、要求回答速度的情境",
      "time_en": "Done 12/17",
      "time_zh": "12/17 完成",
      "href": "eagle4-report.html",
@@ -283,36 +309,7 @@
    "key": "run",
    "en": "In progress",
    "zh": "進行中",
-   "rows": [
-    {
-     "en": "Prefix reuse off (vLLM)",
-     "zh": "前綴重用不開（vLLM）",
-     "what_en": "Reuse off. Basalt has no reuse switch, so vLLM is used and only reuse on/off differs. Assumption: VIS has not confirmed how it will be used.",
-     "what_zh": "重用關閉。Basalt 沒有重用開關，改用 vLLM，只差重用開／關；假設：VIS 尚未確認使用方式",
-     "queue": 3,
-     "time_en": "Starts about 13:15 (estimate)",
-     "time_zh": "約 13:15 開始（推估）",
-     "href": "reuse-report.html",
-     "cat": "speedup",
-     "study": [
-      "reuse"
-     ]
-    },
-    {
-     "en": "Prefix reuse on (vLLM)",
-     "zh": "前綴重用開（vLLM）",
-     "what_en": "Reuse on. Basalt has no reuse switch, so vLLM is used and only reuse on/off differs. Assumption: VIS has not confirmed how it will be used.",
-     "what_zh": "重用開啟。Basalt 沒有重用開關，改用 vLLM，只差重用開／關；假設：VIS 尚未確認使用方式",
-     "queue": 4,
-     "time_en": "Starts about 14:15 (estimate)",
-     "time_zh": "約 14:15 開始（推估）",
-     "href": "reuse-report.html",
-     "cat": "speedup",
-     "study": [
-      "reuse"
-     ]
-    }
-   ]
+   "rows": []
   },
   {
    "key": "next",
@@ -512,8 +509,8 @@
    }
   ],
   "note": [
-   "Tier A and tier B all complete (MBPP+: Gemma 76.5%, Inkling 79.6%). All three EAGLE-4 runs (reference, same image off, on) done 12/17; interpretation pending from R&D; the other 4 items follow in order, all done about 18:00 (estimate).",
-   "A 層、B 層全部完成（MBPP+：Gemma 76.5%、Inkling 79.6%）。EAGLE-4 三輪（參考、同映像不開、開）12/17 全部完成，判讀待研發部；其餘 4 項依序接續，約 18:00 全部完成（推估）。"
+   "Tier A and tier B all complete (MBPP+: Gemma 76.5%, Inkling 79.6%). All three EAGLE-4 runs done 12/17 (R&D: adopt with conditions); both prefix-reuse runs done 12/17, interpretation pending from R&D. All scheduled items are done.",
+   "A 層、B 層全部完成（MBPP+：Gemma 76.5%、Inkling 79.6%）。EAGLE-4 三輪 12/17 完成（研發部：有條件採用）；前綴重用兩輪 12/17 完成，判讀待研發部。排程內項目已全部完成。"
   ]
  },
  "studies": [
