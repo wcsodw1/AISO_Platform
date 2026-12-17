@@ -930,6 +930,66 @@
      "not a quiz",
      "非答題"
     ]
+   },
+   "pend": {
+    "HumanEval+": [
+     [
+      "Re-testing",
+      "重測中"
+     ],
+     [
+      "Re-test after renaming, scheduled tonight",
+      "改名稱後重測，今晚排程"
+     ],
+     null
+    ],
+    "MBPP+": [
+     [
+      "Re-testing",
+      "重測中"
+     ],
+     [
+      "Re-test after renaming, scheduled tonight",
+      "改名稱後重測，今晚排程"
+     ],
+     null
+    ],
+    "RULER 8K": [
+     [
+      "Re-testing",
+      "重測中"
+     ],
+     [
+      "New seed, new questions, scheduled tonight",
+      "新 seed 重新出題，今晚排程"
+     ],
+     null
+    ],
+    "RULER 64K": [
+     [
+      "Re-testing",
+      "重測中"
+     ],
+     [
+      "New seed, new questions, scheduled tonight",
+      "新 seed 重新出題，今晚排程"
+     ],
+     null
+    ],
+    "KL divergence": [
+     [
+      "N/A",
+      "不適用"
+     ],
+     [
+      "—",
+      "—"
+     ],
+     [
+      "Not a quiz: measures the probability difference before and after quantisation; there are no questions to memorise",
+      "非答題，量的是量化前後機率差異，沒有題目可背"
+     ]
+    ]
    }
   },
   "pq": {
