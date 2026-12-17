@@ -38,7 +38,9 @@
   const timed = r => /\d{1,2}:\d\d/.test(r.time_zh || "");
   const table = (title, rows) => rows.length ? `<section class="lt-lane"><h2>${title}</h2><table class="lt-plan"><thead><tr><th>${bi("Time", "時間")}</th><th>${bi("Test", "測試")}</th><th>${bi("Purpose", "目的")}</th></tr></thead><tbody>` +
     rows.map(r => `<tr><td>${bi(esc(r.time_en), esc(r.time_zh))}</td><td>${bi(esc(r.en), esc(r.zh))}</td><td>${bi(esc(r.what_en), esc(r.what_zh))}</td></tr>`).join("") + "</tbody></table></section>" : "";
-  function plan(S) {
+  function plan(S, M) {
+    /* David 2026-12-17 「要描述下這些測試是測什麼類型」: each test set names what it tests (from the Model Performance column notes, data/model-performance.json); the full note on hover */
+    const ty = n => { const c = M && (M.cols || []).find(x => x.en === n); if (!c) return ""; const a = (c.tip_en || "").split(":")[0], b = (c.tip_zh || "").split("：")[0]; return a || b ? `<span class="lt-cap-ty" title="${esc(c.tip_zh || c.tip_en || "")}">${bi(esc(a || b), esc(b || a))}</span>` : ""; };
     const sec = k => ((S.sections || []).find(s => s.key === k) || {}).rows || [];
     /* R&D 2026-12-16 (David 「不是有兩張？？？」): count every GPU named in a running row; rows with "queue" form an ordered 接著跑 block */
     const all = [...sec("run"), ...sec("next")], queue = all.filter(r => r.queue).sort((a, b) => a.queue - b.queue);
@@ -49,7 +51,7 @@
     const C = S.cap, CS = { done: ["✓", "✓"], grade: ["Grading", "評分中"], run: ["Running", "進行中"], queue: ["Queued", "排隊"], dl: ["Awaiting download approval", "待下載同意"], conv: ["Convert, then run", "轉檔後跑"], dling: ["Downloading", "下載中"], conving: ["Converting", "轉檔中"], dlq: ["Downloaded · queued", "已下載・排隊"], cvq: ["Converted · queued", "已轉檔・排隊"], chk: ["Checking an unusual result", "結果異常，排查中"], rerun: ["Retesting", "重測中"] };
     const capCell = c => { const k = c[0], t = c[1] || ""; const zh = t.replace("half each", "各一半").replace("GPU 2, 3", "GPU 2、3").replace("no download needed", "不用下載").replace("original weights on host", "主機原始權重").replace("13 questions, result about 18:50", "13 題，約 18:50 出結果").replace("13-question trial from 18:23", "18:23 起試跑 13 題").replace("done about 18:55", "約 18:55 完成").replace("half each · about 20:30", "各一半・約 20:30").replace("420 questions", "420 題").replace("from 23:29", "23:29 起").replace("from 23:53", "23:53 起").replace("GPU 2 + 3 · from 23:58", "GPU 2＋3・23:58 起").replace("GPU 2, 3 · 50 each", "GPU 2、3 各 50 題").replace("with chat-format text", "改用對話格式文字").replace("GPU 2 · from 01:02", "GPU 2・01:02 起").replace("after the question sets", "跑完題庫後自動接著跑").replace("100 questions", "100 題").replace("question file, 1 MB", "題庫檔 1 MB").replace("after MMLU-Pro and LongBench v2", "排在 MMLU-Pro、LongBench v2 之後"); return `<td class="lt-c lt-c-${k}">${k === "done" ? `✓ ${esc(t)}` : bi(CS[k][0] + (t ? " (" + esc(t) + ")" : ""), CS[k][1] + (zh ? "（" + esc(zh) + "）" : ""))}</td>`; };
     const capTbl = C ? `<section class="lt-lane"><h2>${bi(esc(C.title[0]), esc(C.title[1]))} <small class="lt-cap-at">${esc(C.as_of)}</small></h2><table class="lt-plan lt-cap"><thead><tr><th>${bi("Test set", "測試集")}</th>${C.models.map(m => `<th>${esc(m)}</th>`).join("")}</tr></thead><tbody>` +
-      C.tiers.map(t => `<tr class="lt-tier"><td colspan="${C.models.length + 1}">${bi(esc(t.en), esc(t.zh))}</td></tr>` + t.rows.map(r => `<tr><td>${esc(r[0])}${r[3] ? `<small class="lt-cap-rn">${bi(esc(r[3][0]), esc(r[3][1]))}</small>` : ""}</td>${r.slice(1, 3).map(capCell).join("")}</tr>`).join("")).join("") +
+      C.tiers.map(t => `<tr class="lt-tier"><td colspan="${C.models.length + 1}">${bi(esc(t.en), esc(t.zh))}</td></tr>` + t.rows.map(r => `<tr><td><span class="lt-cap-nm">${esc(r[0])}</span>${ty(r[0])}${r[3] ? `<small class="lt-cap-rn">${bi(esc(r[3][0]), esc(r[3][1]))}</small>` : ""}</td>${r.slice(1, 3).map(capCell).join("")}</tr>`).join("")).join("") +
       `</tbody></table>${C.note ? `<p class="lt-cap-n">${bi(esc(C.note[0]), esc(C.note[1]))}</p>` : ""}</section>` : "";
     $("ltLanes").innerHTML = capTbl + table(bi("Now", "執行中"), run) + table(bi("Next", "接下來"), next) + table(bi("Scheduled", "已進入排程"), queue) +
       (hold.length ? `<details class="lt-method"><summary>${bi(`Waiting or paused (${hold.length})`, `等決定／暫停（${hold.length}）`)}</summary>${table("", hold)}</details>` : "");
@@ -78,7 +80,7 @@
     if (hit && !scrolled) { scrolled = true; setTimeout(() => hit.scrollIntoView(), 300); }
   }
   const get = f => fetch(`data/${f}?t=` + Date.now(), { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).catch(() => null);
-  const load = () => { get("research-schedule.json").then(S => { if (S) plan(S); }); get("live-tests.json").then(D => { if (D) draw(D); }); };
+  const load = () => { Promise.all([get("research-schedule.json"), get("model-performance.json")]).then(([S, M]) => { if (S) plan(S, M); }); get("live-tests.json").then(D => { if (D) draw(D); }); };
   addEventListener("hashchange", () => { if (last) { const y = scrollY; draw(last); scrollTo(0, y); } });
   load(); setInterval(load, 60000);
 })();
