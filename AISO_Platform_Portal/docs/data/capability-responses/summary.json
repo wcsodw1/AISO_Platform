@@ -1,0 +1,56 @@
+{
+ "mmlupro": {
+  "gemma26_orig": 68.6,
+  "gemma26_new": 66.9,
+  "inkling_orig": 77.1,
+  "inkling_new": 77.4
+ },
+ "tmmluplus": {
+  "gemma26_orig": 71.5,
+  "gemma26_new": 71.8,
+  "inkling_orig": 76.4,
+  "inkling_new": 77.0
+ },
+ "longbench2": {
+  "gemma26_orig": 43.0,
+  "gemma26_new": 45.0,
+  "inkling_orig": 31.0,
+  "inkling_new": 33.0
+ },
+ "ifeval": {
+  "gemma26_orig": 88.9,
+  "gemma26_new": 95.4,
+  "inkling_orig": 87.6,
+  "inkling_new": 91.3
+ },
+ "bfcl": {
+  "gemma26_orig": 84.6,
+  "gemma26_new": 86.5,
+  "inkling_orig": 82.7,
+  "inkling_new": 86.5
+ },
+ "ruler8k": {
+  "gemma26_orig": 97.7,
+  "gemma26_new": null,
+  "inkling_orig": 82.3,
+  "inkling_new": null
+ },
+ "ruler64k": {
+  "gemma26_orig": 95.0,
+  "gemma26_new": null,
+  "inkling_orig": 87.7,
+  "inkling_new": null
+ },
+ "humaneval": {
+  "gemma26_orig": null,
+  "gemma26_new": null,
+  "inkling_orig": null,
+  "inkling_new": null
+ },
+ "mbppplus": {
+  "gemma26_orig": null,
+  "gemma26_new": null,
+  "inkling_orig": null,
+  "inkling_new": null
+ }
+}
