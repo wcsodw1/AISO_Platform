@@ -246,17 +246,6 @@
    "zh": "進行中",
    "rows": [
     {
-     "en": "Colibri",
-     "zh": "Colibri",
-     "what_en": "Qwen3.6, real prompts + IFEval; only what fits",
-     "what_zh": "Qwen3.6 真實提示＋IFEval，只跑放得下的",
-     "time_en": "Scheduled · expected 12/21–12/25",
-     "time_zh": "已進入排程・預計 12/21–12/25",
-     "href": "colibri-report.html",
-     "cat": "memory",
-     "queue": 5
-    },
-    {
      "en": "Prefix reuse on two cards (G4, G5)",
      "zh": "前綴重用兩卡（G4、G5）",
      "what_en": "G4: Basalt with reuse on (assuming a shared system prompt); G5 runs after VIS replies",
@@ -265,7 +254,7 @@
      "time_zh": "已進入排程・預計 12/21–12/25",
      "href": "reuse-report.html",
      "cat": "speedup",
-     "queue": 4
+     "queue": 3
     },
     {
      "en": "EAGLE-4",
@@ -277,17 +266,6 @@
      "href": "eagle4-report.html",
      "cat": "speedup",
      "queue": 1
-    },
-    {
-     "en": "LMCache",
-     "zh": "LMCache",
-     "what_en": "Gemma vLLM; then Magnitude on the same card",
-     "what_zh": "Gemma vLLM；接著同卡跑 Magnitude",
-     "time_en": "Scheduled · expected 12/21–12/25",
-     "time_zh": "已進入排程・預計 12/21–12/25",
-     "href": "lmcache-report.html",
-     "cat": "speedup",
-     "queue": 2
     }
    ]
   },
@@ -305,7 +283,7 @@
      "time_zh": "已進入排程・預計 12/21–12/25",
      "href": "",
      "cat": "inf",
-     "queue": 3
+     "queue": 2
     },
     {
      "en": "Maya (I5)",
@@ -316,7 +294,7 @@
      "time_zh": "已進入排程・預計 12/21–12/25",
      "href": "",
      "cat": "inf",
-     "queue": 6
+     "queue": 4
     }
    ]
   }

@@ -540,5 +540,39 @@
    "Recommendation: Gemma for long documents and fast replies; Inkling may suit knowledge and reasoning Q&A if the output cap is raised and slower replies are acceptable",
    "建議：長文件與需要快速回應的用途用 Gemma；知識與推理類問答可考慮 Inkling，但要放寬輸出上限並接受較慢的回應"
   ]
- ]
+ ],
+ "show": {
+  "title": [
+   "Inkling 2 Mini: stronger on knowledge, weaker on long documents",
+   "Inkling 2 Mini：知識較強，長文件較弱"
+  ],
+  "cost": [
+   "3–12×",
+   "Time per question",
+   "每題耗時"
+  ],
+  "cells": [
+   [
+    "Suits Inkling",
+    "適合 Inkling",
+    "Knowledge and reasoning Q&A",
+    "知識與推理問答",
+    "up"
+   ],
+   [
+    "Suits Gemma",
+    "適合 Gemma",
+    "Long documents, fast replies",
+    "長文件、需要快速回應",
+    "eq"
+   ],
+   [
+    "Cost",
+    "代價",
+    "Reasoning cannot be turned off; slower replies",
+    "思考無法關閉，回應較慢",
+    "dn"
+   ]
+  ]
+ }
 }
