@@ -255,7 +255,7 @@
     /* David 2026-12-16: one colour per category, shared with the research schedule (CC in research.html) */
     var CAT = { "cat-inference": "#8fa6c1", "cat-speedup": "#9fb89a", "cat-deploy": "#b0a2c4", "cat-memory": "#c9a27e", "cat-models": "#d6b26b" };
     var row = function (p) { return '<a class="al-go" href="#' + p[0] + '" style="border-left:4px solid ' + (CAT[p[0]] || "transparent") + '"><b>' + bi(p[1][0], p[1][1]) + "</b><span>" + bi(p[2][0], p[2][1]) + '</span><span' + (p[0] === "cat-quality" ? "" : ' class="al-pm"') + '>' + '<ul class="al-ul">' + p[3].map(function (t) { var sp = function (s, k) { var i = s.indexOf(k); return i < 0 ? '<b class="al-gn">' + s + '</b>' : '<b class="al-gn">' + s.slice(0, i) + '</b>'; }; /* David 2026-12-16: green = the gain only; 「細節拿掉 再點進去的項目提到就好」「總攬不要太多細節」: no brackets here */ return "<li>" + bi(t[0] + ": " + sp(t[2], " ("), t[1] + "：" + sp(t[3], "（")) + "</li>"; }).join("") + '</ul><span class="al-base">' + bi(p[4][0], p[4][1]) + '</span></span><i aria-hidden="true">→</i></a>'; };
-    return '<section class="al-ps"><h2 class="al-cat">' + bi("Each kind of technique and what it brought", "各類技術與帶來的改善") + '</h2><div class="al-go al-hd5"><span>' + bi("Category", "類別") + "</span><span>" + bi("What it changes", "做什麼") + "</span><span>" + bi("Measured result", "實測結果") + "</span><i></i></div>" + optRows().map(row).join("") + "</section>";
+    return '<section class="al-ps"><h2 class="al-cat">' + bi("Each kind of technique and what it brought", "各類技術與帶來的改善") + '</h2><div class="al-go al-hd5"><span>' + bi("Category", "類別") + "</span><span>" + bi("What it changes", "技術概述") + "</span><span>" + bi("Measured result", "實測結果") + "</span><i></i></div>" + optRows().map(row).join("") + "</section>";
   }
   /* David 2026-12-16 「能力的部分我說過全部都要提到測試集」: the overview names every test set, measured or not.
      Read from data/model-performance.json (the Model Performance tab), so new results show up here by themselves. */
@@ -291,7 +291,7 @@
         }).join("") + "</tr>";
       }).join("");
       var base = ul.nextElementSibling; if (base && base.classList.contains("al-base")) base.remove();
-      ul.outerHTML = '<table class="al-ct"><thead><tr><th>' + bi("Test set", "測試集") + '</th><th class="al-ctt">' + bi("What it tests", "測什麼") + '</th><th class="al-ctw">' + bi("How it is tested", "如何測") + "</th>" + pair.map(function (r) { return "<th>" + r.en + "</th>"; }).join("") + "</tr></thead><tbody>" + tr + "</tbody></table>";
+      ul.outerHTML = '<table class="al-ct"><thead><tr><th>' + bi("Test set", "測試集") + '</th><th class="al-ctt">' + bi("What it tests", "測試類型") + '</th><th class="al-ctw">' + bi("How it is tested", "測試方法") + "</th>" + pair.map(function (r) { return "<th>" + r.en + "</th>"; }).join("") + "</tr></thead><tbody>" + tr + "</tbody></table>";
     }).catch(function () {});
   }
   /* Research only: speed-ups (al-1) and memory (al-3) join the engines (al-0): charts one after another, then one list of names */

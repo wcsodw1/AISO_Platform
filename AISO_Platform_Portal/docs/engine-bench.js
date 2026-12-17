@@ -128,8 +128,8 @@
     const x = B[cur];
     if (NEED[cur].some(k => !D[k])) return `<p class="kv-fine">${bi("Data loading.", "資料載入中")}</p>`;
     const r = x.res();
-    return `<h3>${bi("a. What is tested", "a. 測什麼")}</h3><p class="kv-big">${esc(x.what[0])}<small>${esc(x.what[1])}</small></p><p class="kv-fine"><span class="kv-pill">${bi(x.grade[0], x.grade[1])}</span></p>`
-      + `<h3>${bi("b. How it is tested", "b. 怎麼測")}</h3><div class="table-wrap"><table class="v2-table en-tab eb-how"><thead><tr>${HEAD.map(h => `<th>${bi(h[0], h[1])}</th>`).join("")}</tr></thead><tbody>${x.how.map(h => `<tr>${h.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
+    return `<h3>${bi("a. What is tested", "a. 測試類型")}</h3><p class="kv-big">${esc(x.what[0])}<small>${esc(x.what[1])}</small></p><p class="kv-fine"><span class="kv-pill">${bi(x.grade[0], x.grade[1])}</span></p>`
+      + `<h3>${bi("b. How it is tested", "b. 測試方法")}</h3><div class="table-wrap"><table class="v2-table en-tab eb-how"><thead><tr>${HEAD.map(h => `<th>${bi(h[0], h[1])}</th>`).join("")}</tr></thead><tbody>${x.how.map(h => `<tr>${h.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
       + `<h3>${bi("c. Result", "c. 結果")}</h3><p class="kv-big">${esc(r.say[0])}<small>${esc(r.say[1])}</small></p>${extra()}${r.top || ""}${r.pages ? chartsOf(r.pages) : ""}`;
   }
   const inner = () => body();   /* the method buttons are a row at the top of the page now (David 2026-12-10) */

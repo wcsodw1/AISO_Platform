@@ -154,7 +154,7 @@ const ENG = [
     const colr = k => k === "up" ? "#6fdc9a" : k === "flat" ? "#d8c779" : "#98a0ad";
     const trs = ENG.map(r => `<tr><td>${r[8] ? `<a href="${r[8]}" style="color:inherit;text-decoration:underline"><b>${esc(r[0])}</b></a>` : `<b>${esc(r[0])}</b>`}</td><td>${esc(r[2])}<small class="zhs">${esc(r[3])}</small></td><td style="color:${colr(r[9])}"><b>${esc(r[4])}</b><small class="zhs">${esc(r[5])}</small></td><td>${esc(r[6])}<small class="zhs">${esc(r[7])}</small></td><td>${esc((ENGC[r[0]] || ["—", "—"])[0])}<small class="zhs">${esc((ENGC[r[0]] || ["—", "—"])[1])}</small></td><td>${(ENGL[r[8]] || []).map(x => `<a href="${x[1]}" style="color:var(--gold,#d8c779);display:block;margin:2px 0">${x[0]} →</a>`).join("") || "—"}</td></tr>`).join("");
     /* David 2026-12-10: the chosen method's result sits right under the method buttons; the all-methods table follows it */
-    return (window.engineBench ? S("Each engine: what, how, result", "各引擎：測什麼、怎麼測、結果", window.engineBench()) : "") + S("Inference engines · against llama.cpp", "推論引擎 · 對照 llama.cpp", `<p class="kv-fine">Each engine against its own plain baseline (numbers from each research report; the machines and models differ, so compare the direction, not the size).<small class="zhs">每個引擎對照自己的原本基準（數字來自各研究報告；機器和模型不同，看方向，不要比大小）。</small></p><p class="v2-hint">← 左右滑動 →</p><div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead><tr><th>Engine</th><th>Machine</th><th>Words per second</th><th>Answer quality</th><th>Test condition<small class="zhs">測試條件（Standard＝Q4_K_M、輸出 1024）</small></th><th>All test reports<small class="zhs">所有測試報告</small></th></tr></thead><tbody>${trs}</tbody></table></div>`);
+    return (window.engineBench ? S("Each engine: what, how, result", "各引擎：測試類型、測試方法、實測結果", window.engineBench()) : "") + S("Inference engines · against llama.cpp", "推論引擎 · 對照 llama.cpp", `<p class="kv-fine">Each engine against its own plain baseline (numbers from each research report; the machines and models differ, so compare the direction, not the size).<small class="zhs">每個引擎對照自己的原本基準（數字來自各研究報告；機器和模型不同，看方向，不要比大小）。</small></p><p class="v2-hint">← 左右滑動 →</p><div class="table-wrap"><table class="v2-table v2-sc wq-tab"><thead><tr><th>Engine</th><th>Machine</th><th>Words per second</th><th>Answer quality</th><th>Test condition<small class="zhs">測試條件（Standard＝Q4_K_M、輸出 1024）</small></th><th>All test reports<small class="zhs">所有測試報告</small></th></tr></thead><tbody>${trs}</tbody></table></div>`);
   }
   let INKO = null;
   function inkOpt() {
@@ -615,7 +615,7 @@ const ENG = [
     const w = $("qWhat"); if (!w) return;
     const ms = MODS().map(m => m[1]); if (VER === "new" && INK && inkRows("inkling_m").length) ms.push(INKS[0][1]);
     w.hidden = view === "ot" || VER !== "new";
-    w.innerHTML = `<b>What we test<small class="zhs">測什麼</small></b> ${esc(ms.join(" · "))} · llama.cpp · Q4_K_M · NP ${nps().join(" / ")} · Input ${inputs().map(kn).join(" / ")}<small class="zhs">每個模型在不同並發與輸入長度下，測首字延遲、每字延遲與吞吐</small>`;
+    w.innerHTML = `<b>What we test<small class="zhs">測試類型</small></b> ${esc(ms.join(" · "))} · llama.cpp · Q4_K_M · NP ${nps().join(" / ")} · Input ${inputs().map(kn).join(" / ")}<small class="zhs">每個模型在不同並發與輸入長度下，測首字延遲、每字延遲與吞吐</small>`;
   }
   function render() {
     if (top === "sum") view = "sum"; else if (view === "sum") view = "std";
