@@ -260,33 +260,44 @@
      "zh": "EAGLE-4 同映像不開",
      "what_en": "Same SGLang image as the EAGLE-4 run, EAGLE-4 off",
      "what_zh": "與 EAGLE-4 同一映像、不開 EAGLE-4",
-     "time_en": "In order · about 60 min",
-     "time_zh": "依序・約 60 分",
      "queue": 1,
+     "time_en": "Starts about 11:05 (estimate)",
+     "time_zh": "約 11:05 開始（推估）",
      "href": "eagle4-report.html",
      "cat": "speedup"
     },
     {
      "en": "EAGLE-4: on",
      "zh": "EAGLE-4 開",
-     "what_en": "Qwen3.8 SGLang with the EAGLE-4 draft model",
-     "what_zh": "Qwen3.8 SGLang 開 EAGLE-4 草稿模型",
-     "time_en": "In order · about 60 min",
-     "time_zh": "依序・約 60 分",
+     "what_en": "Qwen3.8 SGLang with the EAGLE-4 draft model (8 steps, top-k 4, 12 draft tokens)",
+     "what_zh": "Qwen3.8 SGLang 開 EAGLE-4（8 步、topk 4、12 草稿 token）",
      "queue": 2,
+     "time_en": "Starts about 12:10 (estimate)",
+     "time_zh": "約 12:10 開始（推估）",
      "href": "eagle4-report.html",
      "cat": "speedup"
     },
     {
-     "en": "Prefix reuse on two cards (G4)",
-     "zh": "前綴重用兩卡（G4）",
-     "what_en": "G4: assumes a shared system prompt; G5 waits for VIS",
-     "what_zh": "G4 假設共用系統提示；G5 等 VIS",
-     "time_en": "In order · runs automatically after the previous one",
-     "time_zh": "依序・自動接續",
+     "en": "Prefix reuse off (vLLM)",
+     "zh": "前綴重用不開（vLLM）",
+     "what_en": "Reuse off. Basalt has no reuse switch, so vLLM is used and only reuse on/off differs. Assumption: VIS has not confirmed how it will be used.",
+     "what_zh": "重用關閉。Basalt 沒有重用開關，改用 vLLM，只差重用開／關；假設：VIS 尚未確認使用方式",
+     "queue": 3,
+     "time_en": "Starts about 13:15 (estimate)",
+     "time_zh": "約 13:15 開始（推估）",
      "href": "reuse-report.html",
-     "cat": "speedup",
-     "queue": 3
+     "cat": "speedup"
+    },
+    {
+     "en": "Prefix reuse on (vLLM)",
+     "zh": "前綴重用開（vLLM）",
+     "what_en": "Reuse on. Basalt has no reuse switch, so vLLM is used and only reuse on/off differs. Assumption: VIS has not confirmed how it will be used.",
+     "what_zh": "重用開啟。Basalt 沒有重用開關，改用 vLLM，只差重用開／關；假設：VIS 尚未確認使用方式",
+     "queue": 4,
+     "time_en": "Starts about 14:15 (estimate)",
+     "time_zh": "約 14:15 開始（推估）",
+     "href": "reuse-report.html",
+     "cat": "speedup"
     }
    ]
   },
@@ -296,26 +307,37 @@
    "zh": "下一步（規劃）",
    "rows": [
     {
-     "en": "Magnitude (G13)",
-     "zh": "Magnitude（G13）",
-     "what_en": "NP 1 × 3 lengths first, then the two-card one-day scenario (G13)",
-     "what_zh": "先跑 NP 1 × 3 長度，再跑兩卡一天情境（G13）",
-     "time_en": "In order · runs automatically after the previous one",
-     "time_zh": "依序・自動接續",
+     "en": "Magnitude / Maya: 1-user speed comparison",
+     "zh": "Magnitude／Maya 1 人速度對照",
+     "what_en": "6 cells",
+     "what_zh": "6 格",
+     "queue": 5,
+     "time_en": "Starts about 15:15 (estimate)",
+     "time_zh": "約 15:15 開始（推估）",
      "href": "",
-     "cat": "inf",
-     "queue": 4
+     "cat": "inf"
     },
     {
-     "en": "Maya (I5)",
-     "zh": "Maya（I5）",
-     "what_en": "NP 1 × 3 lengths first, then the two-card one-day scenario (I5)",
-     "what_zh": "先跑 NP 1 × 3 長度，再跑兩卡一天情境（I5）",
-     "time_en": "In order · runs automatically after the previous one",
-     "time_zh": "依序・自動接續",
+     "en": "Magnitude (Gemma): two-card one-day scenario (G13)",
+     "zh": "Magnitude（Gemma）兩卡一天情境（G13）",
+     "what_en": "Two cards, one-day scenario",
+     "what_zh": "兩卡一天情境",
+     "queue": 6,
+     "time_en": "Starts about 16:00 (estimate)",
+     "time_zh": "約 16:00 開始（推估）",
      "href": "",
-     "cat": "inf",
-     "queue": 5
+     "cat": "inf"
+    },
+    {
+     "en": "Maya (Inkling): two-card one-day scenario (I5)",
+     "zh": "Maya（Inkling）兩卡一天情境（I5）",
+     "what_en": "Two cards, one-day scenario; everything done about 18:00 (estimate)",
+     "what_zh": "兩卡一天情境；約 18:00 全部完成（推估）",
+     "queue": 7,
+     "time_en": "Starts about 17:00 (estimate)",
+     "time_zh": "約 17:00 開始（推估）",
+     "href": "",
+     "cat": "inf"
     }
    ]
   }
@@ -467,8 +489,8 @@
    }
   ],
   "note": [
-   "Tier A and tier B all complete (MBPP+: Gemma 76.5%, Inkling 79.6%). GPU 2 and 3 are running the EAGLE-4 control; the other 4 items follow in order automatically.",
-   "A 層、B 層全部完成（MBPP+：Gemma 76.5%、Inkling 79.6%）。GPU 2、3 執行 EAGLE-4 對照組；其餘 4 項依序自動接續。"
+   "Tier A and tier B all complete (MBPP+: Gemma 76.5%, Inkling 79.6%). GPU 2 and 3 are running the EAGLE-4 control; the other 4 items follow in order, all done about 18:00 (estimate).",
+   "A 層、B 層全部完成（MBPP+：Gemma 76.5%、Inkling 79.6%）。GPU 2、3 執行 EAGLE-4 對照組；其餘 4 項依序接續，約 18:00 全部完成（推估）。"
   ]
  }
 }
