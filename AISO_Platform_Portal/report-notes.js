@@ -10,7 +10,7 @@
     var label = function (l) { return esc(l[1]) + '<small class="zhs">' + esc(l[2]) + '</small> <span aria-hidden="true">→</span>'; };
     var main = (links || []).filter(function (l) { return !ext(l); }).map(function (l) { return '<a class="lm-rep" href="' + esc(l[0]) + '">' + label(l) + "</a>"; }).join(" ");
     var more = (links || []).filter(ext).map(function (l) { return '<a href="' + esc(l[0]) + '"' + (/^https?:/.test(l[0]) ? ' target="_blank" rel="noopener"' : "") + ">" + label(l) + "</a>"; }).join("");
-    var list = (notes || []).map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("");
+    var list = (notes || []).map(function (n) { return "<li>" + (Array.isArray(n) ? '<span class="lg-en">' + esc(n[0]) + '</span><small class="zhs" data-lg="1">' + esc(n[1]) + "</small>" : esc(n)) + "</li>"; }).join("");
     if (!list && !more) return main;
     return '<div class="rn-wrap"><div>' + main + '</div><div class="rn" tabindex="0"><span class="rn-b">Notes<small>備註</small></span><div class="rn-p">' + (list ? "<ul>" + list + "</ul>" : "") + more + "</div></div></div>";
   };

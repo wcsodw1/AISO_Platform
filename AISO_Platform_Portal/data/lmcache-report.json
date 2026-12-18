@@ -295,7 +295,11 @@
    "每份文件約 8K tokens；顯示卡的快取約放得下 105K tokens，LMCache 另用主記憶體 80 GB",
    "64 份（約 51 萬 tokens）超出 80 GB 配額：依序重送時已全數被移出快取，無任何效益——記憶體配額需大於重複存取的文件量",
    "同一張 PRO6000、vLLM 0.31.0、LMCache 0.5.6；每份文件內嵌一組代碼，三種做法均全數答對",
-   "回答品質 100 題：不重用 93、94（兩輪），加 LMCache 92（第二輪）"
+   "回答品質 100 題：不重用 93、94（兩輪），加 LMCache 92（第二輪）",
+   [
+    "To check (no test scheduled): on vLLM 0.34 (NVFP4 / MXFP8 files), Inkling 2 Mini takes about 4.4–4.7 s to the first word the first time a given content is sent, even with prefix caching off, and about 0.41 s when it is sent again; Gemma 4 26B takes about 0.37 s every time. This may be Inkling's own reuse mechanism or a compile cost the first time a length is seen; the two have not been separated. It is unrelated to the llama.cpp Q4_K_M baseline.",
+    "待查（未排測試）：Inkling 2 Mini 在 vLLM 0.34（NVFP4／MXFP8 檔）上，即使關閉前綴快取，同一份內容第一次送出首字約 4.4～4.7 秒，再送一次約 0.41 秒；Gemma 4 26B 每次約 0.37 秒。可能是 Inkling 自身的重用機制，或第一次遇到該長度時的編譯成本，尚未區分。此現象與 llama.cpp Q4_K_M 基準無關。"
+   ]
   ]
  }
 }
