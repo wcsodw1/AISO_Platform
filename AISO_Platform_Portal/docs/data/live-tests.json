@@ -1723,5 +1723,72 @@
  "later_title": [
   "Cancelled, not scheduled or skipped",
   "取消、未排與略過"
- ]
+ ],
+ "today": {
+  "date": "2026-12-18",
+  "updated": "10:25",
+  "machine": "PRO6000",
+  "rows": [
+   {
+    "n": 1,
+    "gpu": 2,
+    "en": "CacheBlend · Gemma 4 26B (vLLM 0.31.0 + LMCache 0.5.6)",
+    "zh": "CacheBlend・Gemma 4 26B（vLLM 0.31.0＋LMCache 0.5.6）",
+    "status": "run",
+    "start": "09:52",
+    "end": "10:20",
+    "note_en": "plain done 10:07; blend running",
+    "note_zh": "plain 10:07 完成；blend 執行中"
+   },
+   {
+    "n": 2,
+    "gpu": 2,
+    "en": "CacheBlend · Inkling 2 Mini (vLLM 0.34.0rc1 + LMCache 0.5.7)",
+    "zh": "CacheBlend・Inkling 2 Mini（vLLM 0.34.0rc1＋LMCache 0.5.7）",
+    "status": "queue",
+    "start": "10:20",
+    "end": "10:55"
+   },
+   {
+    "n": 3,
+    "gpu": 2,
+    "en": "CacheBlend · Gemma 4 26B on the newer versions (same as item 2)",
+    "zh": "CacheBlend・Gemma 4 26B 新版本對照（同第 2 項版本）",
+    "status": "queue",
+    "start": "10:55",
+    "end": "11:30"
+   },
+   {
+    "n": 4,
+    "gpu": 2,
+    "en": "New questions, 4 sets · Inkling 2 Mini, half A",
+    "zh": "新題 4 套・Inkling 2 Mini A 半",
+    "status": "queue",
+    "start": "11:30",
+    "end": "14:00",
+    "note_en": "64K is the least certain estimate",
+    "note_zh": "64K 的推估最不準"
+   },
+   {
+    "n": 5,
+    "gpu": 3,
+    "en": "New questions, 4 sets · Gemma 4 26B",
+    "zh": "新題 4 套・Gemma 4 26B",
+    "status": "run",
+    "start": "10:05",
+    "end": "10:30",
+    "note_en": "HumanEval+ rewritten done 10:07; MBPP+ rewritten about 10:13; RULER 8K new about 10:16; RULER 64K new about 10:30",
+    "note_zh": "HumanEval+ 改寫 10:07 完成；MBPP+ 改寫約 10:13；RULER 8K 新題約 10:16；RULER 64K 新題約 10:30"
+   },
+   {
+    "n": 6,
+    "gpu": 3,
+    "en": "New questions, 4 sets · Inkling 2 Mini, half B",
+    "zh": "新題 4 套・Inkling 2 Mini B 半",
+    "status": "queue",
+    "start": "10:30",
+    "end": "13:00"
+   }
+  ]
+ }
 }

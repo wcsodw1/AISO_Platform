@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-17 18:12",
+ "as_of": "2026-12-18 10:15",
  "sections": [
   {
    "key": "done",
@@ -351,23 +351,22 @@
    "zh": "進行中",
    "rows": [
     {
-     "en": "Contamination check: 4 sets on new questions (HumanEval+, MBPP+, RULER 8K / 64K)",
-     "zh": "背題檢查：4 套新題重測（HumanEval+、MBPP+、RULER 8K／64K）",
-     "what_en": "Gemma 4 26B and Inkling 2 Mini; GPU 3 first, GPU 2 joins after the CacheBlend re-test",
-     "what_zh": "Gemma 4 26B 與 Inkling 2 Mini；GPU 3 先跑，GPU 2 於 CacheBlend 補測後接手",
-     "time_en": "From 12/18 10:05, about 5 hours (estimate)",
-     "time_zh": "12/18 10:05 起・約 5 小時（推估）",
-     "href": "research.html#cat-models",
-     "cat": "models"
+     "cat": "cache",
+     "zh": "GPU 2・LMCache CacheBlend 補測（Gemma 4 26B，vLLM 0.31.0＋LMCache 0.5.6）",
+     "en": "GPU 2 · LMCache CacheBlend re-test (Gemma 4 26B, vLLM 0.31.0 + LMCache 0.5.6)",
+     "time_zh": "09:52 起・最晚 10:52 完成",
+     "time_en": "From 09:52, done by 10:52 at the latest",
+     "what_zh": "plain：A、B 完成，C 進行中；接著 blend。查明 12/06「換順序第一次命中 0%」的原因。下一項：Inkling 2 Mini 新題 A 半",
+     "what_en": "plain: A and B done, C running; blend next. Finds why the first reordered request hit 0% on 12/06. Next: Inkling 2 Mini new questions, half A"
     },
     {
-     "cat": "cache",
-     "zh": "LMCache CacheBlend 補測",
-     "en": "LMCache CacheBlend re-test",
-     "time_zh": "12/18 09:52 起・約 1 小時（推估）",
-     "time_en": "From 12/18 09:52, about 1 hour (estimate)",
-     "what_zh": "GPU 2；查明 12/06「換順序第一次命中 0%」的原因",
-     "what_en": "GPU 2; finds why the first reordered request hit 0% on 12/06"
+     "cat": "models",
+     "zh": "GPU 3・背題檢查新題重測：Gemma 4 26B 4 套",
+     "en": "GPU 3 · Memorization check on new questions: Gemma 4 26B, 4 sets",
+     "time_zh": "10:05 起・約 11:00 完成（推估）",
+     "time_en": "From 10:05, done about 11:00 (estimate)",
+     "what_zh": "HumanEval+ 改寫 164 題：10:07 完成；MBPP+ 改寫 378 題：進行中；RULER 8K 新種子 130 題、64K 65 題：待跑。下一項：Inkling 2 Mini 新題 B 半",
+     "what_en": "HumanEval+ rewritten, 164: done 10:07; MBPP+ rewritten, 378: running; RULER 8K new seed 130 and 64K 65: waiting. Next: Inkling 2 Mini new questions, half B"
     }
    ]
   },
@@ -375,7 +374,28 @@
    "key": "next",
    "en": "Next steps (plan)",
    "zh": "下一步（規劃）",
-   "rows": []
+   "rows": [
+    {
+     "cat": "models",
+     "queue": 1,
+     "zh": "GPU 2・Inkling 2 Mini 新題 A 半",
+     "en": "GPU 2 · Inkling 2 Mini new questions, half A",
+     "time_zh": "CacheBlend 完成後（最晚 10:52 起），約 15:00 完成（推估）",
+     "time_en": "After CacheBlend (from 10:52 at the latest), done about 15:00 (estimate)",
+     "what_zh": "背題檢查：4 套新題由兩張卡各跑一半",
+     "what_en": "Memorization check: the 4 new-question sets, split over two cards"
+    },
+    {
+     "cat": "models",
+     "queue": 2,
+     "zh": "GPU 3・Inkling 2 Mini 新題 B 半",
+     "en": "GPU 3 · Inkling 2 Mini new questions, half B",
+     "time_zh": "Gemma 4 套完成後（約 11:00 起），約 15:00 完成（推估）",
+     "time_en": "After the Gemma 4 sets (from about 11:00), done about 15:00 (estimate)",
+     "what_zh": "背題檢查：4 套新題由兩張卡各跑一半",
+     "what_en": "Memorization check: the 4 new-question sets, split over two cards"
+    }
+   ]
   }
  ],
  "cap": {
