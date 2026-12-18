@@ -899,83 +899,115 @@
       "Same direction",
       "方向一樣"
      ]
+    ],
+    [
+     "HumanEval+ (164)",
+     [
+      "function names and numbers rewritten",
+      "改函式名稱與數字"
+     ],
+     [
+      92.1,
+      92.1,
+      "eq",
+      0
+     ],
+     [
+      92.7,
+      92.1,
+      "g",
+      0.6
+     ],
+     [
+      "Same (both on par)",
+      "一樣（皆相當）"
+     ]
+    ],
+    [
+     "MBPP+ (378)",
+     [
+      "function names and numbers rewritten",
+      "改函式名稱與數字"
+     ],
+     [
+      76.5,
+      79.6,
+      "i",
+      3.1
+     ],
+     [
+      78.0,
+      79.1,
+      "i",
+      1.1
+     ],
+     [
+      "Same direction",
+      "方向一樣"
+     ]
+    ],
+    [
+     "RULER 8K (130)",
+     [
+      "new seed, new questions",
+      "新種子重新出題"
+     ],
+     [
+      97.7,
+      82.3,
+      "g",
+      15.4
+     ],
+     [
+      98.5,
+      80.8,
+      "g",
+      17.7
+     ],
+     [
+      "Same",
+      "一樣"
+     ]
+    ],
+    [
+     "RULER 64K (65)",
+     [
+      "new seed, new questions",
+      "新種子重新出題"
+     ],
+     [
+      95.0,
+      87.7,
+      "g",
+      7.3
+     ],
+     [
+      96.5,
+      87.2,
+      "g",
+      9.3
+     ],
+     [
+      "Same",
+      "一樣"
+     ]
     ]
    ],
    "note": [
-    "If Gemma led by memorising, its lead would shrink on the new versions; on the new versions the order is unchanged and gaps move by 0–2.8 points (IFEval's new set is easier, both rose).",
-    "若 Gemma 靠背題領先，換成新題後領先應縮小或消失；實測新題上兩模型強弱方向不變，差距變動 0～2.8 分（IFEval 新題較易，兩者皆升）。"
+    "New = the same set re-tested with shuffled options / renamed functions and numbers / new topics / RULER regenerated with a new seed; in all 9 sets the leading model is unchanged, gaps move by 0–2.8 points, and 0 answers wrote an old function name, so the scores do not come from memorised questions.",
+    "新題＝同一套題目打亂選項／改函式名稱與數字／換主題／RULER 以新種子重新出題後重測；9 套領先方向全部不變，差距變動 0～2.8 分，寫出舊函式名 0 題，代表分數不是靠背題。"
    ],
    "tip": [
-    "BFCL has only 52 questions; 1 question ≈ 1.9 points. Scored with the 12/16 official parsers on all questions.",
-    "BFCL 僅 52 題，1 題約等於 1.9 分。以 12/16 官方解析重算，均為全部題數。"
+    "BFCL has only 52 questions; 1 question ≈ 1.9 points. Scored with the 12/16 official parsers on all questions. RULER 8K / 64K new: Inkling had 20 / 8 answers in cwe and fwe cut off at the 4,096-token limit, the same as on the original questions. MBPP+: Gemma wrote 12 new function names in snake_case and they were scored wrong by the rule.",
+    "BFCL 僅 52 題，1 題約等於 1.9 分。以 12/16 官方解析重算，均為全部題數。RULER 8K／64K 新題 Inkling 有 20／8 題在 cwe、fwe 寫到 4,096 上限被截斷，和原題相同情形；MBPP+ Gemma 有 12 題把新函式名改成 snake_case，照規則算錯。"
    ],
    "other": {
-    "HumanEval+": [
-     "checked by answer match",
-     "以答案比對檢查"
-    ],
-    "MBPP+": [
-     "checked by answer match",
-     "以答案比對檢查"
-    ],
-    "RULER 8K": [
-     "questions generated fresh each run",
-     "每次重新出題"
-    ],
-    "RULER 64K": [
-     "questions generated fresh each run",
-     "每次重新出題"
-    ],
     "KL divergence": [
      "not a quiz",
      "非答題"
     ]
    },
    "pend": {
-    "HumanEval+": [
-     [
-      "Awaiting approval",
-      "待同意"
-     ],
-     [
-      "Re-test after renaming; re-test done 12/18 12:13; scores pending R&D confirmation",
-      "改名稱後重測；12/18 12:13 重測完成，分數待研發部確認"
-     ],
-     null
-    ],
-    "MBPP+": [
-     [
-      "Awaiting approval",
-      "待同意"
-     ],
-     [
-      "Re-test after renaming; re-test done 12/18 12:13; scores pending R&D confirmation",
-      "改名稱後重測；12/18 12:13 重測完成，分數待研發部確認"
-     ],
-     null
-    ],
-    "RULER 8K": [
-     [
-      "Awaiting approval",
-      "待同意"
-     ],
-     [
-      "New seed, new questions; re-test done 12/18 12:13; scores pending R&D confirmation",
-      "新 seed 重新出題；12/18 12:13 重測完成，分數待研發部確認"
-     ],
-     null
-    ],
-    "RULER 64K": [
-     [
-      "Awaiting approval",
-      "待同意"
-     ],
-     [
-      "New seed, new questions; re-test done 12/18 12:13; scores pending R&D confirmation",
-      "新 seed 重新出題；12/18 12:13 重測完成，分數待研發部確認"
-     ],
-     null
-    ],
     "KL divergence": [
      [
       "N/A",
