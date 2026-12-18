@@ -140,7 +140,7 @@
   function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function write(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, String(v)); } catch (e) {} }
   function f1(n, d) { d = d == null ? 1 : d; return Number(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }); }
-  function peak() { var p = Number(pk.value); return p > 0 && p <= 100 ? p : caseOn() ? CASE.peak : DEF_PEAK; }   /* VIS case: peak 30% (David 2026-12-09: normal 15%, peak 30%, size for the peak); other customers keep 10% */
+  function peak() { var p = Number(pk.value); return p > 0 && p <= 100 ? p : caseOn() ? CASE.peak : DEF_PEAK; }   /* VIS case: peak 20% (David 2026-12-18: normal 10%, peak 20%, size for the peak; was 15% / 30%); other customers keep 10% */
   function np() { var n = people(); return n >= 1 ? Math.max(1, Math.ceil(n * peak() / 100)) : 0; }
   function scn() { var id = read(S) || "longdoc"; for (var i = 0; i < SCN.length; i++) if (SCN[i].id === id) return SCN[i]; return SCN[2]; }
   function mode() { return read(MM) === "single" ? "single" : "multi"; }      /* default: multiple models (VIS example) */
@@ -439,6 +439,7 @@
 
   /* the result panel beside the choices: conclusion first, assumptions in Notes */
   var NOTES = '<div class="cz-notes" tabindex="0"><span class="cz-nb">Notes<small class="zhs">備註</small></span><div class="cz-nf"><ul>' +
+    "<li>12/18 David: normal use 10%, peak 20% at once (was 15% / 30%)<small class=\"zhs\">12/18 David 改為一般 10%、巔峰 20%（原為 15%／30%）</small></li>" +
     "<li>At once: " + DEF_PEAK + "% when not given, assumed, to confirm<small class=\"zhs\">未填時同時比例 " + DEF_PEAK + "%（假設，待確認）</small></li>" +
     "<li>Speed is measured only at the tested input lengths shown on each model (Gemma, Laguna, Nemotron: 4K / 8K / 16K; Qwen3.6 / Qwen3.8: 4K / 16K), not at each category's real length; a category uses the nearest tested length that is not shorter (above 16K: ⚠)<small class=\"zhs\">速度只在各模型標示的實測長度量測（Gemma、Laguna、Nemotron：4K／8K／16K；Qwen：4K／16K），不是各情境的實際長度；情境取不短於它的最接近實測長度（超過 16K 標 ⚠）</small></li>" +
     "<li>Level thresholds, machine per level, price and machine limits: assumed, to confirm<small class=\"zhs\">等級門檻、各等級機型、價格與台數上限：假設，待確認</small></li>" +
@@ -556,7 +557,7 @@
   }
   /* Real case (David 2026-12-07): one click loads a real customer example into step 1. The customer is not named on the public page.
      Given: 500 people, 3 models. Not given yet, so assumed and marked "to confirm": 10% at once, Long documents 8K (default category), even usage share. */
-  var CASE = { people: 500, ids: ["gemma4-26b", "qwen36-35b", "qwen38-27b"], peak: 30, normal: 15 };
+  var CASE = { people: 500, ids: ["gemma4-26b", "qwen36-35b", "qwen38-27b"], peak: 20, normal: 10 };   /* David 2026-12-18: normal 10%, peak 20% (was 15% / 30%) */
   function caseOn() {
     var ids = picked(), sh = shareMap();
     return mode() === "multi" && Number(pe.value) === CASE.people && ids.length === CASE.ids.length && CASE.ids.every(function (id) { return ids.indexOf(id) >= 0; }) && !Object.keys(sh).length;
@@ -829,7 +830,8 @@
      Everything is computed from the step before: department mix -> requests per input length -> per model / per input memory -> GPUs -> machines.
      Department shares = Taiwan Ministry of Labor 2025 electronic component manufacturing occupation counts (David 2026-12-09) (not the customer's real headcount), adjustable, normalised to 100%.
      Speed per GPU (NP 30 expected, NP 20 conservative) is NOT measured: shown as an estimate. Prices are not given: "to be provided". */
-  var VIS_AT_ONCE = 30, VIS_NORMAL = 15, VMIX = "aiso.visMix";   /* David 2026-12-09: two scenarios, normal use 15% and peak use 30% at once; machines are sized for the peak one */
+  var VIS_AT_ONCE = 20, VIS_NORMAL = 10, VMIX = "aiso.visMix";   /* David 2026-12-09: two scenarios, normal and peak at once, sized for the peak; David 2026-12-18 「10% 20%」: normal 15% → 10%, peak 30% → 20% */
+  var PK1 = Math.ceil(500 * VIS_AT_ONCE / 100).toLocaleString("en-US"), PK2 = Math.ceil(4000 * VIS_AT_ONCE / 100).toLocaleString("en-US");
   /* NP per GPU for the other machines: [conservative, baseline, tight]. ASSUMPTIONS, not measured on AISO (Q4, llama.cpp, 4K/8K/64K mix at 20 tok/s):
      H100 baseline 16 = PRO6000 NP 13 x 1.23 (quote assumption); H200 about 1.23x H100 and B300 about 1.45x H100 (public same-model short-input tests). David 2026-12-09. */
   var VIS_GPU_NP = {
@@ -1154,10 +1156,10 @@
   }
   /* R&D 2026-12-17 (tpi-daily/shared/vis-confirm-rd-20261217.md §1–2): one model per GPU; bar first word p95 ≤5 s and ≥20 tok/s per user.
      Replaces the 12/15 preliminary sizing (vLLM 50 per GPU, 3 s bar) on the machine cards. */
-  var RD17 = { p1: 3, p1n: 2, p2: 18, p2n: 9, p2s: 20 };
+  var RD17 = { p1: 2, p1n: 1, p2: 12, p2n: 7, p2s: 14 };   /* R&D 12/18 at peak 20% / normal 10%: GPUs 13 / 7 and 96 / 49; spares ≈ +10% (96 → about 106 = 14 servers) */
   function rd17Pro() {
-    return '<span class="cz-r17b">Phase 1: ' + RD17.p1 + ' servers (peak 150 users)<small class="zhs">Phase 1：' + RD17.p1 + ' 台（巔峰 150 人）</small></span>' +
-      '<span class="cz-r17l">Phase 2: ' + RD17.p2 + ' servers (peak 1,200 users; about ' + RD17.p2s + ' with spares)<small class="zhs">Phase 2：' + RD17.p2 + ' 台（巔峰 1,200 人，含備援約 ' + RD17.p2s + ' 台）</small></span>' +
+    return '<span class="cz-r17b">Phase 1: ' + RD17.p1 + ' servers (peak ' + PK1 + ' users)<small class="zhs">Phase 1：' + RD17.p1 + ' 台（巔峰 ' + PK1 + ' 人）</small></span>' +
+      '<span class="cz-r17l">Phase 2: ' + RD17.p2 + ' servers (peak ' + PK2 + ' users; about ' + RD17.p2s + ' with spares)<small class="zhs">Phase 2：' + RD17.p2 + ' 台（巔峰 ' + PK2 + ' 人，含備援約 ' + RD17.p2s + ' 台）</small></span>' +
       '<span class="cz-r17s">Users per GPU: Gemma 4 26B Basalt ≥19 · Qwen3.6 llama.cpp about 10 · Qwen3.8 llama.cpp about 5<small class="zhs">每卡人數：Gemma 4 26B Basalt ≥19 人・Qwen3.6 llama.cpp 約 10 人・Qwen3.8 llama.cpp 約 5 人</small></span>' +
       '<span class="cz-r17s">Bar: first word p95 ≤5 s, ≥20 tok/s per user. Normal use: Phase 1 ' + RD17.p1n + ' servers, Phase 2 ' + RD17.p2n + ' servers. Three models one third each (assumed).<small class="zhs">門檻：首字 p95 ≤5 秒、每人 ≥20 tok/s。平時：Phase 1 ' + RD17.p1n + ' 台、Phase 2 ' + RD17.p2n + ' 台。三個模型各占 1／3（假設）。</small></span>' +
       '<span class="cz-r17s">R&D 12/17<small class="zhs">研發部 12/17</small> <span class="cz-r17i" tabindex="0" title="12/15 preliminary (vLLM 50 per GPU, 3 s bar, 1 server), superseded by 12/17. 12/15 初步（vLLM 每卡 50 人、3 秒門檻、1 台），已被 12/17 取代。">ⓘ</span></span>';
@@ -1165,7 +1167,7 @@
   /* David 2026-12-17 「依照我們的換算比例求出啊 講的專業一點好嗎 memory budget bandwidth與 model以及使用情境 簡單一句提到」:
      other machines use the page's bandwidth conversion (GPU Methodology): R&D 12/17 users per GPU on PRO 6000 × (memory bandwidth ÷ 1,597 GB/s), rounded down,
      capped by the requests that fit the GPU's memory budget at the VIS average input (4K 5%, 8K 90%, 64K 5% = 10.6K; Q4 weights, page memory settings).
-     Same three models one third each, same bar; servers = ⌈Σ⌈users ÷ 3 ÷ per GPU⌉ ÷ 8⌉. With PRO 6000 this gives R&D's 3 / 18 (normal 2 / 9). Estimate, not tested. */
+     Same three models one third each, same bar; servers = ⌈Σ⌈users ÷ 3 ÷ per GPU⌉ ÷ 8⌉. With PRO 6000 this gives R&D's 2 / 12 (normal 1 / 7) at peak 20% / normal 10% (12/18; was 3 / 18 and 2 / 9 at 30% / 15%). Estimate, not tested. */
   var RD17_PER = [["gemma4-26b", "Gemma 4 26B", 19], ["qwen36-35b", "Qwen3.6", 10], ["qwen38-27b", "Qwen3.8", 5]], RD17_K = 0.05 * 4 + 0.9 * 8 + 0.05 * 64;
   function rd17Est(id) {
     var sys = VIS_SYSTEMS.filter(function (x) { return x.id === id; })[0], gpu = C.GPUS.filter(function (x) { return x.id === id; })[0], models = C.useModels();
@@ -1188,8 +1190,8 @@
     var mem = e.capped ? ["memory budget " + e.vram + " GB per GPU sets the users per GPU", "記憶體預算每卡 " + e.vram + " GB 為上限"] :
       ["memory budget " + e.vram + " GB per GPU is enough (" + e.memMin + "+ users at the 10.6K average input)", "記憶體預算每卡 " + e.vram + " GB 足夠（平均輸入 10.6K 可放 " + e.memMin + " 人以上）"];
     return '<span class="cz-r17e">Estimate · not tested<small class="zhs">估算・未實測</small></span>' +
-      '<span class="cz-r17b">Phase 1: ' + e.p1 + ' servers (peak 150 users)<small class="zhs">Phase 1：' + e.p1 + ' 台（巔峰 150 人）</small></span>' +
-      '<span class="cz-r17l">Phase 2: ' + e.p2 + ' servers (peak 1,200 users)<small class="zhs">Phase 2：' + e.p2 + ' 台（巔峰 1,200 人）</small></span>' +
+      '<span class="cz-r17b">Phase 1: ' + e.p1 + ' servers (peak ' + PK1 + ' users)<small class="zhs">Phase 1：' + e.p1 + ' 台（巔峰 ' + PK1 + ' 人）</small></span>' +
+      '<span class="cz-r17l">Phase 2: ' + e.p2 + ' servers (peak ' + PK2 + ' users)<small class="zhs">Phase 2：' + e.p2 + ' 台（巔峰 ' + PK2 + ' 人）</small></span>' +
       '<span class="cz-r17s">Users per GPU: ' + e.per.map(function (x) { return x.name + " " + x.n; }).join(" · ") + '<small class="zhs">每卡人數：' + e.per.map(function (x) { return x.name + " " + x.n + " 人"; }).join("・") + "</small></span>" +
       '<span class="cz-r17s">Estimate, not tested: memory bandwidth ' + tb + ' TB/s, ' + rx + '× PRO 6000; ' + mem[0] + '; same models (Gemma 4 26B, Qwen3.6, Qwen3.8, one third each) and VIS use case as PRO 6000.' +
       '<small class="zhs">估算（未實測）：記憶體頻寬 ' + tb + ' TB/s，為 PRO 6000 的 ' + rx + ' 倍；' + mem[1] + '；模型（Gemma 4 26B、Qwen3.6、Qwen3.8 各 1／3）與 VIS 使用情境同 PRO 6000。</small></span>' +
@@ -1393,8 +1395,8 @@
         '<li><a href="https://lenovopress.lenovo.com/lp2130-lenovo-llm-sizing-guide" target="_blank" rel="noopener">Lenovo LLM sizing guide</a><small class="zhs">以尖峰規劃</small></li></ul>');
     var p3 = part(3, "Hardware to buy", "需購買的硬體",
       "", "",
-      '<p class="cz-s17b">Phase 1 (peak 150 users): ' + RD17.p1 + ' servers<small class="zhs">Phase 1（巔峰 150 人）：' + RD17.p1 + ' 台</small></p>' +
-      '<p class="cz-s17b">Phase 2 (peak 1,200 users): ' + RD17.p2 + ' servers (about ' + RD17.p2s + ' with spares)<small class="zhs">Phase 2（巔峰 1,200 人）：' + RD17.p2 + ' 台（含備援約 ' + RD17.p2s + ' 台）</small></p>' +
+      '<p class="cz-s17b">Phase 1 (peak ' + PK1 + ' users): ' + RD17.p1 + ' servers<small class="zhs">Phase 1（巔峰 ' + PK1 + ' 人）：' + RD17.p1 + ' 台</small></p>' +
+      '<p class="cz-s17b">Phase 2 (peak ' + PK2 + ' users): ' + RD17.p2 + ' servers (about ' + RD17.p2s + ' with spares)<small class="zhs">Phase 2（巔峰 ' + PK2 + ' 人）：' + RD17.p2 + ' 台（含備援約 ' + RD17.p2s + ' 台）</small></p>' +
       '<p class="cz-fine">Gemma 4 26B ≥19 per GPU, Qwen3.6 about 10, Qwen3.8 about 5; bar: first word p95 ≤5 s, ≥20 tok/s per user (R&D 12/17).<small class="zhs">Gemma 4 26B ≥19 人／卡、Qwen3.6 約 10、Qwen3.8 約 5；門檻首字 p95 ≤5 秒、每人 ≥20 tok/s（研發部 12/17）。</small></p>' +
       '<details class="cz-v3old"><summary>ⓘ 12/15 preliminary figures (superseded by 12/17)<small class="zhs">ⓘ 12/15 初步數字（已被 12/17 取代）</small></summary>' + vis3s() + '<p class="cz-fine">Earlier estimate, without the 3 s first-word bar; no longer used. PRO6000 from the 12/10 Slot test; other machines from memory only.<small class="zhs">先前估算，未套 3 秒首字門檻，已不採用。PRO6000 依 12/10 Slot 測試推算；其他機型僅依記憶體換算。</small></p>' + visSumHw(rs, phase) + "</details>");
     return '<section class="cz-vsumm"><header class="cz-vsh">' + vh("Σ", "Summary", "摘要") + '<p class="cz-vnote">All figures are estimates until tested<small class="zhs">實測前皆為預估</small></p></header>' +
@@ -1428,7 +1430,7 @@
     var evOne = '<p class="cz-rlead">LiteLLM routing was tested on two PRO6000 GPUs only, not on this cluster. <a href="litellm-report.html">Source</a><small class="zhs">LiteLLM 分流只在兩張 PRO6000 實測，非本機群。</small></p>';
     var routeOpen = Boolean(document.querySelector("#czVisRoute[open]"));
     return '<div class="cz-route cz-vroute" id="plan-routing">' +
-      (function () { var p2 = r.at > 150, sv = p2 ? RD17.p2 : RD17.p1, gp = p2 ? 142 : 18; return '<p class="cz-rlead">At peak, LiteLLM spreads ' + fmt(r.at) + " users at once over " + gp + " PRO6000 GPUs in " + sv + " servers, one model per GPU (R&D 12/17); a busy GPU is skipped. The routing details below still use the 12/15 preliminary figures." + est("Not tested on this cluster", "尚未在此機群實測") + '<small class="zhs">尖峰時 LiteLLM 把同時 ' + fmt(r.at) + " 人分到 " + sv + " 台 PRO6000 的 " + gp + " 張卡，一張卡一個模型（研發部 12/17）；忙碌的卡略過。下方分流細節仍為 12/15 初步數字。</small></p>"; })() +
+      (function () { var p2 = r.at > 100, sv = p2 ? RD17.p2 : RD17.p1, gp = p2 ? 96 : 13; return '<p class="cz-rlead">At peak, LiteLLM spreads ' + fmt(r.at) + " users at once over " + gp + " PRO6000 GPUs in " + sv + " servers, one model per GPU (R&D 12/17); a busy GPU is skipped. The routing details below still use the 12/15 preliminary figures." + est("Not tested on this cluster", "尚未在此機群實測") + '<small class="zhs">尖峰時 LiteLLM 把同時 ' + fmt(r.at) + " 人分到 " + sv + " 台 PRO6000 的 " + gp + " 張卡，一張卡一個模型（研發部 12/17）；忙碌的卡略過。下方分流細節仍為 12/15 初步數字。</small></p>"; })() +
       '<details class="cz-vis-method" id="czVisRoute"' + (routeOpen ? " open" : "") + '><summary class="cz-vcalc"><i class="cz-vcarr" aria-hidden="true">▶</i><span class="cz-vct"><span class="cz-vshow">View Routing (12/15 preliminary)<small class="zhs">看分流細節（12/15 初步）</small></span><span class="cz-vhide">Hide<small class="zhs">收起</small></span></span></summary>' +
       svg + '<p class="cz-sub">Per GPU at peak<small class="zhs">尖峰時每卡</small></p>' +
       tbl(['Pool<small class="zhs">模型池</small>', 'Share<small class="zhs">分配比例</small>', 'GPUs<small class="zhs">張</small>', 'Per GPU<small class="zhs">每卡</small>'], rowsT) +
