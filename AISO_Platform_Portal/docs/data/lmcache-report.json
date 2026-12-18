@@ -42,34 +42,42 @@
    "en": "Does the cache work?",
    "zh": "快取效益驗證",
    "status": "done",
-   "mean_en": "Prove on a small model that a repeated prompt is loaded, not recomputed.",
-   "mean_zh": "先以小型模型驗證：重複提示係由快取讀回，而非重新計算。",
-   "big": "-29%",
-   "big_en": "first-word wait, CPU cache, 10 users",
-   "big_zh": "CPU 快取、10 人同時，第一個字等待時間",
+   "mean_en": "Checks that a repeated prompt is read back from the cache instead of computed again.",
+   "mean_zh": "驗證重複提示係由快取讀回，而非重新計算。",
+   "big": "−67%",
+   "big_en": "first word, same request sent again (Gemma 4 26B)",
+   "big_zh": "同一請求再次傳送之首字（Gemma 4 26B）",
    "tone": "good",
    "label_en": "The price",
    "label_zh": "代價",
-   "sum_en": "SSD cache was slower than no cache here (+101% wait at 10 users) on this small model.",
-   "sum_zh": "此小型模型上，SSD 快取反而較不使用快取慢（10 人時等待時間 +101%）。",
+   "sum_en": "On Gemma 4 26B the same request sent again is read back from the cache: first word 0.37 → 0.12 s (12/18, 5 runs per group, all answers right).",
+   "sum_zh": "Gemma 4 26B 同一請求再次傳送時直接讀回快取：首字 0.37 → 0.12 秒（12/18，每組 5 次，答案皆正確）。",
    "data": [
     [
-     "Qwen3-0.6B, RTX PRO6000 GPU 4, 10/28",
-     "Qwen3-0.6B，RTX PRO6000 GPU 4，10/28"
+     "Gemma 4 26B, vLLM 0.31.0 + LMCache 0.5.6, one RTX PRO6000, 12/18",
+     "Gemma 4 26B，vLLM 0.31.0＋LMCache 0.5.6，單張 RTX PRO6000，12/18"
     ],
     [
-     "Input about 2.5K / 5K tokens, 1 / 5 / 10 users, 3 repeats",
-     "輸入約 2.5K / 5K tokens，1 / 5 / 10 人，各 3 次"
+     "Early smoke test (10/28, small model, no longer used): Qwen3-0.6B, RTX PRO6000 GPU 4, 10/28",
+     "早期冒煙測試（10/28，小模型，已不採用）：Qwen3-0.6B，RTX PRO6000 GPU 4，10/28"
     ],
     [
-     "Warm, 5K input, 10 users: first word 219.9 → 155.6 ms (CPU), 219.9 → 441.0 ms (SSD)",
-     "Warm、5K 輸入、10 人：第一個字 219.9 → 155.6 ms（CPU）、219.9 → 441.0 ms（SSD）"
+     "Early smoke test (10/28, small model, no longer used): Input about 2.5K / 5K tokens, 1 / 5 / 10 users, 3 repeats",
+     "早期冒煙測試（10/28，小模型，已不採用）：輸入約 2.5K / 5K tokens，1 / 5 / 10 人，各 3 次"
+    ],
+    [
+     "Early smoke test (10/28, small model, no longer used): Warm, 5K input, 10 users: first word 219.9 → 155.6 ms (CPU), 219.9 → 441.0 ms (SSD)",
+     "早期冒煙測試（10/28，小模型，已不採用）：Warm、5K 輸入、10 人：第一個字 219.9 → 155.6 ms（CPU）、219.9 → 441.0 ms（SSD）"
+    ],
+    [
+     "Early smoke test (10/28, small model, no longer used): SSD cache was slower than no cache (+101% wait at 10 users)",
+     "早期冒煙測試（10/28，小模型，已不採用）：SSD 快取反而較不使用快取慢（10 人時等待時間 +101%）"
     ]
    ],
    "report": {
     "href": "lmcache.html",
-    "en": "Full report: Smoke test charts",
-    "zh": "完整報告：冒煙測試圖表"
+    "en": "Early smoke test charts (10/28, small model, no longer used)",
+    "zh": "早期冒煙測試圖表（10/28，小模型，已不採用）"
    }
   },
   {

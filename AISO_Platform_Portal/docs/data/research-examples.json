@@ -198,38 +198,38 @@
  },
  "lmcache": {
   "story": [
-   "vLLM + LMCache, 1 × PRO 6000; the same text sent again, against vLLM with no extra cache.",
-   "vLLM＋LMCache、1 張 PRO 6000；同一段文字重送，對照無額外快取的 vLLM。"
+   "vLLM + LMCache, 1 × PRO 6000, Gemma 4 26B; the same request sent again, against no reuse.",
+   "vLLM＋LMCache、1 張 PRO 6000、Gemma 4 26B；同一請求再次傳送，對照未重用。"
   ],
   "a": [
    [
-    "No cache",
-    "無額外快取"
+    "No reuse",
+    "未重用"
    ],
    [
     [
-     "first word 220 ms",
-     "首字 220 毫秒"
+     "first word 0.37 s",
+     "首字 0.37 秒"
     ]
    ]
   ],
   "b": [
    [
-    "LMCache (CPU memory)",
-    "LMCache（使用主記憶體）"
+    "LMCache reuse",
+    "LMCache 重用"
    ],
    [
     [
-     "first word 156 ms",
-     "首字 156 毫秒"
+     "first word 0.12 s",
+     "首字 0.12 秒"
     ]
    ]
   ],
   "chips": [
    {
-    "v": "−29%",
-    "en": "first-word wait",
-    "zh": "首字等待",
+    "v": "−67%",
+    "en": "first word, same request again (Gemma 4 26B)",
+    "zh": "同一請求重送首字（Gemma 4 26B）",
     "good": true
    },
    {
@@ -240,8 +240,8 @@
    }
   ],
   "note": [
-   "First figure: Qwen3-0.6B, 10/28. +64%: GPT-OSS-20B average of 8 cases, 10/29; runtimes differ. Qwen3-0.6B: 10 people, 5K tokens.",
-   "首項數據：Qwen3-0.6B（10/28）。+64%：GPT-OSS-20B 8 情境平均（10/29）；兩者執行環境不同。Qwen3-0.6B 測試為 10 人、5 千 token。"
+   "First figure: Gemma 4 26B, same request sent again (12/18, 5 runs per group). +64%: GPT-OSS-20B average of 8 cases, 10/29; runtimes differ.",
+   "首項數據：Gemma 4 26B 同一請求再次傳送（12/18，每組 5 次）。+64%：GPT-OSS-20B 8 情境平均（10/29）；兩者執行環境不同。"
   ],
   "title": [
    "LMCache: stores already-read document content for reuse — faster first word and more output when documents are shared",
@@ -319,8 +319,8 @@
   ],
   "out": {
    "kind": "wait",
-   "a": 0.22,
-   "b": 0.156
+   "a": 0.37,
+   "b": 0.12
   },
   "why": {
    "h": [
