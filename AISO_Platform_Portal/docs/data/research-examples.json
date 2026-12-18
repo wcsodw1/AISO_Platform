@@ -51,8 +51,8 @@
    }
   ],
   "title": [
-   "Send it to the right card · More output",
-   "導向正確 GPU・總輸出提升"
+   "Dynamo: sends each request to the GPU that already holds its cache — more total output, faster first word",
+   "Dynamo：依快取位置把請求分派到正確 GPU，總輸出更多、首字更快"
   ],
   "points": [
    [
@@ -244,8 +244,8 @@
    "首項數據：Qwen3-0.6B（10/28）。+64%：GPT-OSS-20B 8 情境平均（10/29）；兩者執行環境不同。Qwen3-0.6B 測試為 10 人、5 千 token。"
   ],
   "title": [
-   "Shared documents: reusing what was read takes one card from 20 users to 50 or more at 4K; use the built-in cache first",
-   "共用文件時重用已讀內容：一張卡 4K 由 20 人增至 50 人以上；建議先用內建快取"
+   "LMCache: stores already-read document content for reuse — faster first word and more output when documents are shared",
+   "LMCache：把已讀過的文件內容存起來重用，共用文件時首字更快、輸出更多"
   ],
   "points": [
    [
@@ -490,8 +490,8 @@
    "Gemma 4 26B、單張 RTX PRO 6000、llama.cpp b11561。生成時間＝1,000 ÷ 輸出速度（換算值，未含首字等待）。新版 b12887 在三卡 V5 只快 12～14%；本項 +68%（1 人、4K）與平均 +79%（8 個情境 +31～+159%）都是舊版 b11561 上的結果，兩者不能直接比較。"
   ],
   "title": [
-   "Speed-up set: one user faster, but one card serves no more people (±0)",
-   "加速組合：單一請求加速，惟一張卡沒有多服務任何人（±0 人）"
+   "Speed-up combination (QAT + MTP + larger batch): one request runs faster, but one card serves no more users",
+   "加速組合（QAT＋MTP＋大批次）：單一請求生成更快，但一張卡服務人數不變"
   ],
   "points": [
    [
@@ -743,8 +743,8 @@
    "兩卡一天情境（T3c）的 SGLang 關閉前綴重用（--disable-radix-cache），21 秒未計入重用效益，比較較公平。比較：vLLM 3.1 秒（−94%）、Basalt 1.5 秒（−97%）。平時 5.6 → 1.2 秒（−79%）；爆量 103.7 → 104.8 秒。合計每秒輸出 1／8／32／64 人：121／490／1078／1510，vLLM 為 129／509／1089／1580 tok/s（無同條件基準）。基準版本 llama.cpp b12887（T3d R1）。"
   ],
   "title": [
-   "SGLang: peak first word −58%, still behind vLLM and Basalt; not adopted",
-   "SGLang：尖峰首字快 58%，仍不如 vLLM、Basalt，暫不採用"
+   "SGLang: an alternative inference engine — faster first word at peak than llama.cpp, but behind vLLM and Basalt",
+   "SGLang：另一套推論引擎，尖峰首字較 llama.cpp 快，但不如 vLLM 與 Basalt"
   ],
   "points": [
    [
@@ -934,8 +934,8 @@
    "前後對照：單一請求，依 12/06 實測比例換算；單張 GPU。"
   ],
   "title": [
-   "EAGLE-4: each user is faster, but one card serves no more people within 3 s (±0); 8K serves 5 more on speed alone",
-   "EAGLE-4：每人生成更快，惟一張卡未多服務任何人（±0 人）；僅看速度時 8K 多 5 人"
+   "EAGLE-4: a small draft model predicts the next words — faster generation per user, same first-word wait",
+   "EAGLE-4：以小型草稿模型預測後續文字，每人生成更快、首字等待不變"
   ],
   "points": [
    [
@@ -1164,8 +1164,8 @@
    "相同模型檔、單一請求；測試平台為 AMD AISO1（Ryzen AI Max+ 395），非 PRO 6000。"
   ],
   "title": [
-   "Long documents are read faster",
-   "長文件讀取速度提升"
+   "gufo: an inference engine for AMD mini PCs — shorter first-word wait on long documents",
+   "gufo：AMD 迷你電腦用的推論引擎，長文件首字等待更短"
   ],
   "points": [
    [
@@ -1578,8 +1578,8 @@
    "PRO 6000（GPU 3）、Inkling 2 Mini、TensorFold 1.3.10 使用 ModelOpt NVFP4，關閉草稿與提示快取；基準為同卡 llama.cpp Q4_K_M；輸出 1,024、3 次取中位數（12/14）。精度不同。先前 12/06 測試（Qwen3.6 35B，MLX 4-bit）保留於下方完整數據。"
   ],
   "title": [
-   "TensorFold: one card serves fewer than 10 users at 4K; sooner first word, do not adopt yet",
-   "TensorFold：一張卡 4K 服務不到 10 人；首字較快，暫不導入"
+   "TensorFold: an NVFP4 inference engine — faster first word, total output varies by case",
+   "TensorFold：NVFP4 精度的推論引擎，首字更快，總輸出依情境有增有減"
   ],
   "points": [
    [
@@ -1897,8 +1897,8 @@
    "Gemma 4 26B、單一 GPU（12/11）。超長文件請求插入時，其他請求之等待時間增至數分鐘。"
   ],
   "title": [
-   "Two cards: 12 people on a mixed load keep their speed, but the first word misses 3 s (<12)",
-   "兩卡 12 人混合：速度達標、首字超過 3 秒（不到 12 人）"
+   "Conversation cache (slot): keeps earlier turns — follow-up questions get a faster first word",
+   "對話快取（slot）：多輪對話保留前文，後續提問首字更快"
   ],
   "points": [
    [
@@ -2037,8 +2037,8 @@
  },
  "basalt": {
   "title": [
-   "Basalt: one card at 4K goes from fewer than 5 users to 10; precision differs, adopt with conditions",
-   "Basalt：一張卡 4K 由不到 5 人增至 10 人；精度不同，有條件導入"
+   "Basalt: an NVFP4 inference engine — far more total output on the same card (different precision)",
+   "Basalt：NVFP4 精度的推論引擎，同一張卡總輸出大幅增加（精度不同）"
   ],
   "chips": [
    {
@@ -2417,8 +2417,8 @@
    "依實測比例換算；22.1 GB 模型於 102.6 GB GPU 上執行。"
   ],
   "title": [
-   "Dynamic video-memory use: busy experts stay on the GPU, the rest move to memory",
-   "動態調配顯存：常用專家留在 GPU，其餘移到記憶體"
+   "colibri: keeps frequently used experts on the GPU and moves the rest to memory — faster output",
+   "colibri：常用專家留在 GPU、其餘移到記憶體，輸出更快"
   ],
   "points": [
    [
@@ -2572,8 +2572,8 @@
    "相同機器與模型檔，重複 3 次。建議維持 Vulkan，以避免速度下降。"
   ],
   "title": [
-   "Stay on Vulkan",
-   "維持 Vulkan"
+   "ROCm: AMD's GPU compute layer — slower than Vulkan after switching, so Vulkan stays",
+   "ROCm：AMD 的 GPU 運算層，改用後速度下降，維持 Vulkan"
   ],
   "points": [
    [
@@ -2732,8 +2732,8 @@
    "速度：兩張卡，12/15。停機：同一張卡上兩個服務，12/14。「單一服務中斷」為推論值而非實測。"
   ],
   "title": [
-   "Two cards cut the first-word wait, but serve no more people at 4K (±0)",
-   "兩卡讓首字更快，但 4K 服務人數不增（±0 人）"
+   "LiteLLM: a gateway that spreads requests over several cards — faster first word, service continues when one stops",
+   "LiteLLM：把請求分給多張卡的閘道，首字更快、單一服務停機時仍可運作"
   ],
   "points": [
    [
@@ -2973,8 +2973,8 @@
    "單一短樣本；節省量隨閒置時間增加（PRO 6000、Gemma 4 26B）。"
   ],
   "title": [
-   "Two cards serve 32 people at 4K; at 8K, 8 with Ray Serve",
-   "兩卡：4K 服務 32 人；8K 以 Ray Serve 服務 8 人"
+   "Ray Serve: adds and removes service copies with load — less GPU time, no failures while scaling",
+   "Ray Serve：依負載自動增減服務副本，GPU 占用時間更少、擴縮期間零失敗"
   ],
   "points": [
    [
@@ -3138,8 +3138,8 @@
  },
  "kyojin": {
   "title": [
-   "Kyojin (EXL3): 28–38% faster in 5 of 6 cases, but the answers are garbled; do not adopt yet",
-   "Kyojin（EXL3）：6 組中 5 組速度提升 28%～38%，惟答案錯亂，暫不導入"
+   "Kyojin (EXL3): an inference engine with another quantization format — faster, but answers are garbled",
+   "Kyojin（EXL3）：另一種量化格式的推論引擎，速度較快但答案錯亂"
   ],
   "story": [
    "Kyojin (EXL3 4.1 bit) against llama.cpp (Q4_K_M), Gemma 4 26B, 1 × NVIDIA RTX PRO 6000. 1 and 5 people, 4K to 16K input; the picture shows 5 people at 16K.",
@@ -3326,8 +3326,8 @@
  },
  "magnitude": {
   "title": [
-   "Magnitude: one card serves 5 users at 4K with Gemma 4 (llama.cpp fewer than 5); adopt with conditions",
-   "Magnitude：Gemma 4 一張卡 4K 服務 5 人（llama.cpp 不到 5 人）；有條件導入"
+   "Magnitude: an inference engine that runs expert layers in NVFP4 — same model file, more output and a faster first word",
+   "Magnitude：專家層以 NVFP4 運算的推論引擎，同一模型檔，輸出更多、首字更快"
   ],
   "chips": [
    {
@@ -3660,8 +3660,8 @@
  },
  "glimmer": {
   "title": [
-   "Muse Glimmer 30B: same quality as Gemma 4 26B, lower speed; do not adopt yet",
-   "Muse Glimmer 30B：品質與 Gemma 4 26B 相當、速度較低，暫不導入"
+   "Muse Glimmer 30B: another 30B model — quality on par with Gemma 4 26B, lower speed",
+   "Muse Glimmer 30B：另一個 30B 模型，品質與 Gemma 4 26B 相當、速度較低"
   ],
   "chips": [
    {
@@ -3896,8 +3896,8 @@
  },
  "reuse": {
   "title": [
-   "Prefix reuse: first word 50–69% sooner; vLLM and SGLang both have it",
-   "前綴重用：首字快 50～69%；vLLM、SGLang 都有，不必為此換引擎"
+   "Prefix reuse: requests sharing an opening skip recomputing it — faster first word, more output",
+   "前綴重用：開頭相同的請求不重算前文，首字更快、輸出更多"
   ],
   "chips": [
    {
