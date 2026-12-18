@@ -1181,7 +1181,7 @@
       return { name: x[1], n: Math.min(bw, mem), mem: mem };
     });
     var sv = function (users) { var g = per.reduce(function (a, x) { return a + (x.n ? Math.ceil(users / 3 / x.n) : Infinity); }, 0); return Number.isFinite(g) ? Math.ceil(g / gpu.perServer) : null; };
-    return { ratio: ratio, bw: sys.bandwidth, vram: gpu.vram, per: per, memMin: Math.min.apply(null, per.map(function (x) { return x.mem; })), capped: capped, p1: sv(150), p2: sv(1200), p1n: sv(75), p2n: sv(600) };
+    return { ratio: ratio, bw: sys.bandwidth, vram: gpu.vram, per: per, memMin: Math.min.apply(null, per.map(function (x) { return x.mem; })), capped: capped, p1: sv(Math.ceil(500 * VIS_AT_ONCE / 100)), p2: sv(Math.ceil(4000 * VIS_AT_ONCE / 100)), p1n: sv(Math.ceil(500 * VIS_NORMAL / 100)), p2n: sv(Math.ceil(4000 * VIS_NORMAL / 100)) };   /* R&D 12/18: follows the page peak / normal % (was fixed 150 / 1,200 / 75 / 600) */
   }
   function rd17Other(id) {
     var e = rd17Est(id);
