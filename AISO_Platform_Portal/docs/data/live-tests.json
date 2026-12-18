@@ -1726,7 +1726,7 @@
  ],
  "today": {
   "date": "2026-12-18",
-  "updated": "10:25",
+  "updated": "10:16",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1777,8 +1777,8 @@
     "status": "run",
     "start": "10:05",
     "end": "10:30",
-    "note_en": "HumanEval+ rewritten done 10:07; MBPP+ rewritten about 10:13; RULER 8K new about 10:16; RULER 64K new about 10:30",
-    "note_zh": "HumanEval+ 改寫 10:07 完成；MBPP+ 改寫約 10:13；RULER 8K 新題約 10:16；RULER 64K 新題約 10:30"
+    "note_en": "HumanEval+ rewritten done 10:07; MBPP+ rewritten done 10:14; RULER 8K new running; RULER 64K new about 10:30",
+    "note_zh": "HumanEval+ 改寫 10:07 完成；MBPP+ 改寫 10:14 完成；RULER 8K 新題進行中；RULER 64K 新題約 10:30"
    },
    {
     "n": 6,
