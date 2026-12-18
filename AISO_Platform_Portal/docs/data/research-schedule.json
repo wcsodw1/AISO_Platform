@@ -349,24 +349,33 @@
    "key": "run",
    "en": "In progress",
    "zh": "進行中",
-   "rows": []
+   "rows": [
+    {
+     "en": "Contamination check: 4 sets on new questions (HumanEval+, MBPP+, RULER 8K / 64K)",
+     "zh": "背題檢查：4 套新題重測（HumanEval+、MBPP+、RULER 8K／64K）",
+     "what_en": "Gemma 4 26B and Inkling 2 Mini; GPU 3 first, GPU 2 joins after the CacheBlend re-test",
+     "what_zh": "Gemma 4 26B 與 Inkling 2 Mini；GPU 3 先跑，GPU 2 於 CacheBlend 補測後接手",
+     "time_en": "From 12/18 10:05, about 5 hours (estimate)",
+     "time_zh": "12/18 10:05 起・約 5 小時（推估）",
+     "href": "research.html#cat-models",
+     "cat": "models"
+    },
+    {
+     "cat": "cache",
+     "zh": "LMCache CacheBlend 補測",
+     "en": "LMCache CacheBlend re-test",
+     "time_zh": "12/18 09:52 起・約 1 小時（推估）",
+     "time_en": "From 12/18 09:52, about 1 hour (estimate)",
+     "what_zh": "GPU 2；查明 12/06「換順序第一次命中 0%」的原因",
+     "what_en": "GPU 2; finds why the first reordered request hit 0% on 12/06"
+    }
+   ]
   },
   {
    "key": "next",
    "en": "Next steps (plan)",
    "zh": "下一步（規劃）",
-   "rows": [
-    {
-     "en": "Contamination check: 4 sets on new questions (HumanEval+, MBPP+, RULER 8K / 64K)",
-     "zh": "背題檢查：4 套新題重測（HumanEval+、MBPP+、RULER 8K／64K）",
-     "what_en": "Not scheduled; the test team will queue it after approval",
-     "what_zh": "尚未排程；決策者同意後由測試部排入",
-     "time_en": "Awaiting approval",
-     "time_zh": "待決策者同意",
-     "href": "research.html#cat-models",
-     "cat": "models"
-    }
-   ]
+   "rows": []
   }
  ],
  "cap": {
@@ -516,8 +525,8 @@
    }
   ],
   "note": [
-   "Tier A and tier B all complete (MBPP+: Gemma 76.5%, Inkling 79.6%). All three EAGLE-4 runs done 12/17 (R&D: adopt with conditions); both prefix-reuse runs done 12/17 (R&D: adopt with conditions). Magnitude / Maya 1-user comparison done 18:21; Maya two-card one-day done 19:22 (R&D: adopt with conditions); Magnitude two-card one-day done 23:15 (R&D: not adopted for now); today's queue is complete. The 4 sets on new questions await approval.",
-   "A 層、B 層全部完成（MBPP+：Gemma 76.5%、Inkling 79.6%）。EAGLE-4 三輪 12/17 完成（研發部：有條件採用）；前綴重用兩輪 12/17 完成（研發部：有條件採用）。Magnitude／Maya 1 人速度對照 18:21 完成；Maya 兩卡一天情境 19:22 完成（研發部：有條件採用）；Magnitude 兩卡一天情境 23:15 完成（研發部：暫不採用）；今日佇列已全部完成。4 套新題重測待決策者同意。"
+   "Tier A and tier B all complete (MBPP+: Gemma 76.5%, Inkling 79.6%). All three EAGLE-4 runs done 12/17 (R&D: adopt with conditions); both prefix-reuse runs done 12/17 (R&D: adopt with conditions). Magnitude / Maya 1-user comparison done 18:21; Maya two-card one-day done 19:22 (R&D: adopt with conditions); Magnitude two-card one-day done 23:15 (R&D: not adopted for now); the 12/17 queue is complete. Running 12/18: LMCache CacheBlend re-test (from 09:52, about 1 hour) and the 4 new-question sets (from 10:05, about 5 hours, estimate).",
+   "A 層、B 層全部完成（MBPP+：Gemma 76.5%、Inkling 79.6%）。EAGLE-4 三輪 12/17 完成（研發部：有條件採用）；前綴重用兩輪 12/17 完成（研發部：有條件採用）。Magnitude／Maya 1 人速度對照 18:21 完成；Maya 兩卡一天情境 19:22 完成（研發部：有條件採用）；Magnitude 兩卡一天情境 23:15 完成（研發部：暫不採用）；12/17 佇列已全部完成。12/18 執行中：LMCache CacheBlend 補測（09:52 起，約 1 小時）、4 套新題重測（10:05 起，約 5 小時，推估）。"
   ]
  },
  "studies": [
