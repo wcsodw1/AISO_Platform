@@ -517,12 +517,16 @@
   "charts": [
    {
     "t": [
-     "Better than no cache",
-     "相較無快取之改善幅度"
+     "First-word wait vs baseline",
+     "首字等待時間（相對 Baseline）"
     ],
-    "unit": "%",
+    "unit": "ms",
     "digits": 1,
     "series": [
+     [
+      "Baseline · no cache",
+      "Baseline · 無快取"
+     ],
      [
       "aiDAPTIV",
       "aiDAPTIV"
@@ -535,28 +539,82 @@
     "groups": [
      {
       "l": [
-       "First word",
-       "首字"
+       "Average of 8 scenarios",
+       "8 個情境平均"
       ],
       "v": [
-       70.7,
-       72.3
-      ]
-     },
-     {
-      "l": [
-       "Words per second",
-       "每秒輸出"
+       519.7,
+       132.7,
+       125.0
       ],
-      "v": [
-       29.2,
-       64.1
+      "dv": [
+       "",
+       "−70.7%",
+       "−72.3%"
+      ],
+      "dg": [
+       0,
+       1,
+       1
       ]
      }
     ],
     "note": [
-     "Higher is better · GPT-OSS-20B",
-     "越高越好 · GPT-OSS-20B"
+     "Lower is better · green = better than baseline",
+     "越低越好 · 綠色＝優於 Baseline"
+    ]
+   },
+   {
+    "t": [
+     "Words per second vs baseline",
+     "每秒輸出（相對 Baseline）"
+    ],
+    "unit": "tok/s",
+    "digits": 1,
+    "series": [
+     [
+      "Baseline · no cache",
+      "Baseline · 無快取"
+     ],
+     [
+      "aiDAPTIV",
+      "aiDAPTIV"
+     ],
+     [
+      "LMCache",
+      "LMCache"
+     ]
+    ],
+    "groups": [
+     {
+      "l": [
+       "Average of 8 scenarios",
+       "8 個情境平均"
+      ],
+      "v": [
+       220.6,
+       283.4,
+       358.4
+      ],
+      "dv": [
+       "",
+       "+29.2%",
+       "+64.1%"
+      ],
+      "dg": [
+       0,
+       1,
+       1
+      ]
+     }
+    ],
+    "note": [
+     "Higher is better · green = better than baseline",
+     "越高越好 · 綠色＝優於 Baseline"
+    ],
+    "foot": [
+     "Baseline: KV offload and GPU prefix cache both off, aiDAPTIV runtime (vNXUN 3.03), GPT-OSS-20B, 1 RTX PRO 6000, 10/29. Same baseline run for both: aiDAPTIV uses the same runtime and GPU memory share (0.85), a controlled pair; LMCache uses the same model, inputs (3,950 / 7,950 / 15,950 tokens), users (1 / 2 / 5) and 200-token output, but a different runtime (vLLM + LMCache, GPU memory share 0.65), so its words-per-second gain is not all from the cache. Reuse (repeat) runs; change = mean of each scenario's change, so it differs slightly from dividing the averages.",
+     "Baseline：停用 KV 卸載與 GPU 前綴快取，aiDAPTIV 執行環境（vNXUN 3.03），GPT-OSS-20B，單張 RTX PRO 6000，10/29。兩者對照同一次 Baseline：aiDAPTIV 與 Baseline 執行環境及 GPU 記憶體比例（0.85）相同，屬對照組；LMCache 之模型、輸入長度（3,950／7,950／15,950 tokens）、人數（1／2／5）與輸出長度（200 tokens）相同，惟執行環境不同（vLLM＋LMCache，GPU 記憶體比例 0.65），每秒輸出之增幅不可全歸因於快取。數據為重複送入（Reuse）；差別為 8 個情境各自變化之平均，故與平均值直接相除略有出入。"
     ]
    }
   ]
