@@ -931,3 +931,12 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 
 /* Platform head 2026-12-17: estimated server counts must be labelled as clearly as the big number (R&D: other machines must not read as measured) */
 .cz .cz-r17c span.cz-r17e{justify-self:start;font-size:16px;font-weight:800;color:#f2b441;border:2px solid #f2b441;border-radius:4px;padding:1px 10px;line-height:1.5}
+/* VIS plan table: each plan opens its methodology (David 12/18 「點進去要有每個的methodology」) */
+.cz .cz-v5c tr.cz-v5xr td{font-size:16px;font-weight:400;padding:0 10px 14px;color:var(--ink,#e8e4d8)}.cz .cz-v5c tr.cz-v5xr .zhs{font-size:16px}.cz .cz-v5c tr.cz-v5xr+tr th,.cz .cz-v5c tbody tr:not(.cz-v5xr) th,.cz .cz-v5c tbody tr:not(.cz-v5xr) td{border-bottom:0}
+.cz .cz-v5x>summary{cursor:pointer;font-size:16px;font-weight:700;color:var(--gold,#d8c779);padding:4px 0}.cz .cz-v5x[open]>summary{margin-bottom:6px}
+.cz .cz-v5x .cz-v5m{margin:6px 0 10px;padding-left:22px}.cz .cz-v5x .cz-v5m li{margin:4px 0;font-size:16px;line-height:1.55}
+.cz .cz-v5mw{overflow-x:auto;margin:6px 0}.cz .cz-v5c .cz-v5mt{width:100%;min-width:640px;table-layout:auto;border-collapse:collapse}
+.cz .cz-v5c .cz-v5mt th,.cz .cz-v5c .cz-v5mt td{font-size:16px!important;font-weight:400;padding:8px;border:1px solid var(--ln,rgba(255,255,255,.16));vertical-align:top;color:var(--ink,#e8e4d8)!important;white-space:normal}
+.cz .cz-v5c .cz-v5mt thead th{font-weight:700;color:var(--mut)!important}.cz .cz-v5c .cz-v5mt tbody th{font-weight:700;width:9em}.cz .cz-v5mt .cz-v5e{display:block;font-size:16px;color:#98a0ad;font-weight:400}
+.cz .cz-v5mt a{color:var(--gold,#d8c779)}.cz .cz-v5x .cz-v5why{color:#f2b441}
+.cz .cz-v5c tr.cz-v5xr b{display:inline}.cz .cz-v5c .cz-v5mt th,.cz .cz-v5c .cz-v5mt td{width:auto}.cz .cz-v5c .cz-v5mt{table-layout:fixed}.cz .cz-v5c .cz-v5mt th:nth-child(1){width:18%}.cz .cz-v5c .cz-v5mt th:nth-child(2){width:22%}.cz .cz-v5c .cz-v5mt th:nth-child(3){width:20%}.cz .cz-v5c .cz-v5mt th:nth-child(4){width:40%}.cz .cz-v5c .cz-v5mt tbody th{width:auto}
