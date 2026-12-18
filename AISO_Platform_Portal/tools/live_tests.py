@@ -12,7 +12,7 @@ live-tests.html 最上面的「今日排程」只讀 data/live-tests.json 的 to
   python3 tools/live_tests.py set 4 --end 14:30 --note "64K 較慢" --push
   python3 tools/live_tests.py add --gpu 3 --zh "項目" --en "Item" --start 13:00 --end 15:00 --push
   python3 tools/live_tests.py new-day --push                    # 清空今日排程（換日）
-狀態：done 完成（--end 為實際時間）／run 執行中／queue 排隊／skip 跳過（移到已完成並標「跳過」）；--end 在非完成狀態代表預計完成。
+狀態：done 完成（--end 為實際時間）／run 執行中／queue 排隊／hold 待決定（未核准）／skip 跳過（移到已完成並標「跳過」）；--end 在非完成狀態代表預計完成。
 """
 import argparse, datetime, json, os, subprocess, sys
 
@@ -63,7 +63,7 @@ def push(msg):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["show", "done", "run", "queue", "skip", "set", "add", "new-day"])
+    ap.add_argument("cmd", choices=["show", "done", "run", "queue", "skip", "hold", "set", "add", "new-day"])
     ap.add_argument("n", nargs="?", type=int)
     for a in ("--start", "--end", "--zh", "--en", "--note", "--note-en"):
         ap.add_argument(a)
@@ -88,7 +88,7 @@ def main():
         if a.n is None:
             sys.exit("請給項目編號，例如 done 1 --end 10:20")
         r = row(t, a.n)
-        if a.cmd in ("done", "run", "queue", "skip"):
+        if a.cmd in ("done", "run", "queue", "skip", "hold"):
             r["status"] = a.cmd
         msg = f"第 {a.n} 項 {r['zh']} → {r['status']}"
     if a.cmd not in ("new-day",):

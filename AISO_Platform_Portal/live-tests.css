@@ -111,3 +111,4 @@ main.lt .lt-done td{font-size:16px}
 main.lt .lt-capd summary{cursor:pointer;color:#f2b441;font-size:16px;font-weight:400}
 @media(max-width:600px){main.lt .lt-done thead{display:none}main.lt .lt-done tr{display:block;border-bottom:1px solid rgba(243,239,229,.12);padding:6px 0}main.lt .lt-done td{display:block;width:auto!important;border:0;padding:3px 4px}
 main.lt .lt-today td,main.lt .lt-today th{padding:8px 4px;font-size:16px}}
+main.lt .lt-s-hold{color:#ef8f78!important}

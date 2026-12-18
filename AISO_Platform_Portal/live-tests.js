@@ -44,7 +44,7 @@
     return `<table class="lt-plan lt-cap"><thead><tr><th>${bi("Test set", "測試集")}</th>${C.models.map(m => `<th>${esc(m)}</th>`).join("")}</tr></thead><tbody>` +
       C.tiers.map(t => t.rows.map(r => `<tr><td><span class="lt-cap-nm">${esc(r[0])}</span>${ty(r[0])}${r[3] ? `<small class="lt-cap-rn">${bi(esc(r[3][0]), esc(r[3][1]))}</small>` : ""}</td>${r.slice(1, 3).map(cell).join("")}</tr>`).join("")).join("") + "</tbody></table>";
   };
-  const TS = { done: ["Done", "完成"], run: ["Running", "執行中"], queue: ["Queued", "排隊"] };
+  const TS = { done: ["Done", "完成"], run: ["Running", "執行中"], queue: ["Queued", "排隊"], hold: ["Awaiting decision", "待決定"] };
   const now = () => new Date();
   const at = (d, t) => new Date(`${d}T${(t || "00:00").padStart(5, "0")}:00+08:00`);
   function today(D) {
