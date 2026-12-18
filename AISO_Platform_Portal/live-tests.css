@@ -106,7 +106,7 @@ main.lt .lt-wtab{font:inherit;font-size:16px;padding:6px 12px;border:1px solid r
 main.lt .lt-wtab.on{background:#f2b441;color:#141821;border-color:#f2b441;font-weight:700}
 main.lt .lt-wsum{font-size:16px;color:#e9e2d2;line-height:1.6;margin:4px 0 8px}
 main.lt .lt-done td:first-child,main.lt .lt-done th:first-child{width:14%}
-main.lt .lt-done td:nth-child(2){width:28%}main.lt .lt-done td:nth-child(3){width:10%}main.lt .lt-done td:nth-child(5){width:9%}
+main.lt .lt-done th:nth-child(2){width:26%}main.lt .lt-done th:nth-child(3){width:9%}main.lt .lt-done th:nth-child(5){width:8%}main.lt .lt-today th:nth-child(2){width:16%}
 main.lt .lt-done td{font-size:16px}
 main.lt .lt-capd summary{cursor:pointer;color:#f2b441;font-size:16px;font-weight:400}
 @media(max-width:600px){main.lt .lt-done thead{display:none}main.lt .lt-done tr{display:block;border-bottom:1px solid rgba(243,239,229,.12);padding:6px 0}main.lt .lt-done td{display:block;width:auto!important;border:0;padding:3px 4px}
