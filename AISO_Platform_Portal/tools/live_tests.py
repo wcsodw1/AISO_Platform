@@ -94,8 +94,8 @@ def main():
             r["status"] = a.cmd
         msg = f"第 {a.n} 項 {r['zh']} → {r['status']}"
     if a.cmd not in ("new-day",):
-        if a.start: r["start"] = a.start
-        if a.end: r["end"] = a.end
+        if a.start is not None: r["start"] = a.start
+        if a.end is not None: r["end"] = a.end
         if a.zh and a.cmd != "add": r["zh"] = a.zh
         if a.en and a.cmd != "add": r["en"] = a.en
         if a.note is not None: r["note_zh"] = a.note
