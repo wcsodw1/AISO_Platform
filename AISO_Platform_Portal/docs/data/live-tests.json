@@ -1726,7 +1726,7 @@
  ],
  "today": {
   "date": "2026-12-18",
-  "updated": "11:30",
+  "updated": "12:04",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1767,11 +1767,11 @@
     "gpu": 2,
     "en": "New questions, 4 sets · Inkling 2 Mini, half A",
     "zh": "新題 4 套・Inkling 2 Mini A 半",
-    "status": "run",
+    "status": "done",
     "start": "10:40",
-    "end": "13:30",
-    "note_en": "Coding sets graded; RULER 64K left",
-    "note_zh": "程式題評完；剩 RULER 64K"
+    "end": "12:03",
+    "note_en": "All 4 sets done; scores pending R&D",
+    "note_zh": "4 套全部跑完；分數待研發部確認"
    },
    {
     "n": 5,
