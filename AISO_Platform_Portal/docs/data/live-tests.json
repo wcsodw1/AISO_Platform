@@ -1726,7 +1726,7 @@
  ],
  "today": {
   "date": "2026-12-18",
-  "updated": "10:19",
+  "updated": "10:20",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1755,8 +1755,8 @@
     "en": "CacheBlend · Gemma 4 26B on the newer versions (only if Inkling shows blend matching; otherwise skipped)",
     "zh": "CacheBlend・Gemma 4 26B 新版本對照（條件式：Inkling 出現 blend 比對才跑，否則跳過）",
     "status": "queue",
-    "start": "10:55",
-    "end": "11:30"
+    "start": "",
+    "end": ""
    },
    {
     "n": 4,
