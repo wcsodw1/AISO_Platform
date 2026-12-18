@@ -31,26 +31,26 @@
  },
  "ruler8k": {
   "gemma26_orig": 97.7,
-  "gemma26_new": null,
+  "gemma26_new": 98.5,
   "inkling_orig": 82.3,
-  "inkling_new": null
+  "inkling_new": 80.8
  },
  "ruler64k": {
   "gemma26_orig": 95.0,
-  "gemma26_new": null,
+  "gemma26_new": 96.5,
   "inkling_orig": 87.7,
-  "inkling_new": null
+  "inkling_new": 87.2
  },
  "humaneval": {
   "gemma26_orig": null,
-  "gemma26_new": null,
+  "gemma26_new": 92.7,
   "inkling_orig": null,
-  "inkling_new": null
+  "inkling_new": 92.1
  },
  "mbppplus": {
   "gemma26_orig": null,
-  "gemma26_new": null,
+  "gemma26_new": 78.0,
   "inkling_orig": null,
-  "inkling_new": null
+  "inkling_new": 78.8
  }
 }

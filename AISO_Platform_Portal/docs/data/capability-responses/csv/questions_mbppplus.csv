@@ -3023,3 +3023,3027 @@ Write a function to check if each element of second tuple is smaller than its co
 assert check_smaller((1, 2, 3), (2, 3, 4)) == False
 """"""
 ```",,,,,,
+mbppplus,Mbpp/2,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the shared elements from the given two lists.
+assert set(similarItems((4, 5, 6, 7), (6, 8, 5, 11))) == set((5, 6))
+""""""
+```",,,,,"{""similar_elements"": ""similarItems""}",
+mbppplus,Mbpp/3,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to identify non-prime numbers.
+assert computeIsNotPrime(4) == True
+""""""
+```",,,,,"{""is_not_prime"": ""computeIsNotPrime""}",
+mbppplus,Mbpp/4,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the n largest integers from a given list of numbers, returned in descending order.
+assert heapQueueBiggest([26, 36, 23, 86, 15, 66, 76, 23, 59], 4) == [86, 76, 66, 59]
+""""""
+```",,,,,"{""heap_queue_largest"": ""heapQueueBiggest""}",
+mbppplus,Mbpp/6,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to check whether the two numbers differ at one bit position only or not.
+assert computeDifferAtOneBitPos(16, 12) == False
+""""""
+```",,,,,"{""differ_At_One_Bit_Pos"": ""computeDifferAtOneBitPos""}",
+mbppplus,Mbpp/7,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find all words which are at least 4 characters long in a string.
+assert set(locateSymbolLong('Please move back to stream')) == set(['Please', 'move', 'back', 'stream'])
+""""""
+```",,,,,"{""find_char_long"": ""locateSymbolLong""}",
+mbppplus,Mbpp/8,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find squares of individual elements in a list.
+assert sqVals([1, 3, 4, 5, 6, 7, 8, 9, 10, 11]) == [1, 9, 16, 25, 36, 49, 64, 81, 100, 121]
+""""""
+```",,,,,"{""square_nums"": ""sqVals""}",
+mbppplus,Mbpp/9,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the minimum number of rotations (greater than 0) required to get the same string.
+assert locateRotations('aaaa') == 1
+""""""
+```",,,,,"{""find_Rotations"": ""locateRotations""}",
+mbppplus,Mbpp/11,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to remove first and last occurrence of a given character from the string.
+assert dropOcc('hello', 'l') == 'heo'
+""""""
+```",,,,,"{""remove_Occ"": ""dropOcc""}",
+mbppplus,Mbpp/12,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to sort a given matrix in ascending order according to the sum of its rows.
+assert orderGrid([[1, 3, 4], [3, 5, 6], [1, 1, 1]]) == [[1, 1, 1], [1, 3, 4], [3, 5, 6]]
+""""""
+```",,,,,"{""sort_matrix"": ""orderGrid""}",
+mbppplus,Mbpp/14,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the volume of a triangular prism.
+assert locateVol(11, 9, 7) == 346.5
+""""""
+```",,,,,"{""find_Volume"": ""locateVol""}",
+mbppplus,Mbpp/16,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to that returns true if the input string contains sequences of lowercase letters joined with an underscore and false otherwise.
+assert txtLowercaseUnderscore('aab_cbbbc') == True
+""""""
+```",,,,,"{""text_lowercase_underscore"": ""txtLowercaseUnderscore""}",
+mbppplus,Mbpp/17,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that returns the perimeter of a square given its side length as input.
+assert sqPerimeter(11) == 44
+""""""
+```",,,,,"{""square_perimeter"": ""sqPerimeter""}",
+mbppplus,Mbpp/18,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to remove characters from the first string which are present in the second string.
+assert dropDirtySymbols('probasscurve', 'pros') == 'bacuve'
+""""""
+```",,,,,"{""remove_dirty_chars"": ""dropDirtySymbols""}",
+mbppplus,Mbpp/19,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find whether a given array of integers contains any duplicate element.
+assert probeDuplicate([1, 2, 3, 4, 5]) == False
+""""""
+```",,,,,"{""test_duplicate"": ""probeDuplicate""}",
+mbppplus,Mbpp/20,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to check if the given number is woodball or not.
+assert computeIsWoodall(384) == False
+""""""
+```",,,,,"{""is_woodall"": ""computeIsWoodall""}",
+mbppplus,Mbpp/56,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to verify if a given number is one less than twice its reverse.
+assert verify(73) == True
+""""""
+```",,,,,"{""check"": ""verify""}",
+mbppplus,Mbpp/57,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the largest number that can be formed with the given list of digits.
+assert locateLargestVal([1, 3, 4]) == 431
+""""""
+```",,,,,"{""find_Max_Num"": ""locateLargestVal""}",
+mbppplus,Mbpp/58,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to check whether the given two integers have opposite sign or not.
+assert computeOppositeSigns(1, -2) == True
+""""""
+```",,,,,"{""opposite_Signs"": ""computeOppositeSigns""}",
+mbppplus,Mbpp/59,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the nth octagonal number.
+assert computeIsOctagonal(6) == 96
+""""""
+```",,,,,"{""is_octagonal"": ""computeIsOctagonal""}",
+mbppplus,Mbpp/61,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to count the number of substrings with the sum of digits equal to their length.
+assert tallySubstrings('112112') == 6
+""""""
+```",,,,,"{""count_Substrings"": ""tallySubstrings""}",
+mbppplus,Mbpp/62,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find smallest number in a list.
+assert tiniestVal([10, 20, 1, 45, 99]) == 1
+""""""
+```",,,,,"{""smallest_num"": ""tiniestVal""}",
+mbppplus,Mbpp/63,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the maximum difference between available pairs in the given tuple list.
+assert largestGap([(5, 7), (1, 9), (12, 5), (1, 4)]) == 8
+""""""
+```",,,,,"{""max_difference"": ""largestGap""}",
+mbppplus,Mbpp/64,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to sort a list of tuples using the second value of each tuple.
+assert computeSubjectMarks([('English', 89), ('Science', 91), ('Maths', 98), ('Social sciences', 83)]) == [('Social sciences', 83), ('English', 89), ('Science', 91), ('Maths', 98)]
+""""""
+```",,,,,"{""subject_marks"": ""computeSubjectMarks""}",
+mbppplus,Mbpp/65,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to flatten a list and sum all of its elements.
+assert recursiveSeqTotal([1, 3, [4, 5], [6, 7]]) == 26
+""""""
+```",,,,,"{""recursive_list_sum"": ""recursiveSeqTotal""}",
+mbppplus,Mbpp/66,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to count the number of positive numbers in a list.
+assert posTally([1, -2, 3, -4]) == 2
+""""""
+```",,,,,"{""pos_count"": ""posTally""}",
+mbppplus,Mbpp/67,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the number of ways to partition a set of Bell numbers.
+assert bellValue(3) == 5
+""""""
+```",,,,,"{""bell_number"": ""bellValue""}",
+mbppplus,Mbpp/68,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to check whether the given array is monotonic or not.
+assert computeIsMonotonic([6, 5, 4, 4]) == True
+""""""
+```",,,,,"{""is_Monotonic"": ""computeIsMonotonic""}",
+mbppplus,Mbpp/69,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to check whether a list contains the given sublist or not.
+assert computeIsSublist([2, 4, 3, 5, 7], [3, 7]) == False
+""""""
+```",,,,,"{""is_sublist"": ""computeIsSublist""}",
+mbppplus,Mbpp/70,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find whether all the given tuples have equal length or not.
+assert fetchEqual([(11, 22, 33), (44, 55, 66)]) == True
+""""""
+```",,,,,"{""get_equal"": ""fetchEqual""}",
+mbppplus,Mbpp/71,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to sort a list of elements.
+assert combOrder([6, 16, 38, 26, 80]) == [6, 16, 26, 38, 80]
+""""""
+```",,,,,"{""comb_sort"": ""combOrder""}",
+mbppplus,Mbpp/72,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to check whether the given number can be represented as the difference of two squares or not.
+assert difSq(6) == False
+""""""
+```",,,,,"{""dif_Square"": ""difSq""}",
+mbppplus,Mbpp/74,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to check whether it follows the sequence given in the patterns array.
+assert computeIsSamepatterns(['red', 'green', 'green'], ['a', 'b', 'b']) == True
+""""""
+```",,,,,"{""is_samepatterns"": ""computeIsSamepatterns""}",
+mbppplus,Mbpp/75,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find tuples which have all elements divisible by k from the given list of tuples.
+assert locateTups([(7, 25, 13), (8, 10, 7), (13, 19, 22)], 7) == []
+""""""
+```",,,,,"{""find_tuples"": ""locateTups""}",
+mbppplus,Mbpp/77,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find whether a number is divisible by 11.
+assert isGap(12353) == True
+""""""
+```",,,,,"{""is_Diff"": ""isGap""}",
+mbppplus,Mbpp/79,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to check whether the length of the word is odd or not.
+assert tokenSize('Hadoop') == False
+""""""
+```",,,,,"{""word_len"": ""tokenSize""}",
+mbppplus,Mbpp/80,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the nth tetrahedral number.
+assert tetrahedralValue(6) == 56.0
+""""""
+```",,,,,"{""tetrahedral_number"": ""tetrahedralValue""}",
+mbppplus,Mbpp/82,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the volume of a sphere.
+assert math.isclose(volSphere(11), 5575.279762570686, rel_tol=0.001)
+""""""
+```",,,,,"{""volume_sphere"": ""volSphere""}",
+mbppplus,Mbpp/84,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the nth number in the newman conway series.
+assert series(11) == 7
+""""""
+```",,,,,"{""sequence"": ""series""}",
+mbppplus,Mbpp/85,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the surface area of a sphere.
+assert math.isclose(computeSurfaceareaSphere(11), 1520.53084433746, rel_tol=0.001)
+""""""
+```",,,,,"{""surfacearea_sphere"": ""computeSurfaceareaSphere""}",
+mbppplus,Mbpp/86,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find nth centered hexagonal number.
+assert centeredHexagonalValue(11) == 331
+""""""
+```",,,,,"{""centered_hexagonal_number"": ""centeredHexagonalValue""}",
+mbppplus,Mbpp/87,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to merge three dictionaries into a single dictionary.
+assert computeMergeDictionariesThree({'R': 'Red', 'B': 'Black', 'P': 'Pink'}, {'G': 'Green', 'W': 'White'}, {'O': 'Orange', 'W': 'White', 'B': 'Black'}) == {'B': 'Black', 'R': 'Red', 'P': 'Pink', 'G': 'Green', 'W': 'White', 'O': 'Orange'}
+""""""
+```",,,,,"{""merge_dictionaries_three"": ""computeMergeDictionariesThree""}",
+mbppplus,Mbpp/88,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to get the frequency of all the elements in a list, returned as a dictionary.
+assert freqTally([10, 10, 10, 10, 20, 20, 20, 20, 40, 40, 50, 50, 30]) == {10: 4, 20: 4, 40: 2, 50: 2, 30: 1}
+""""""
+```",,,,,"{""freq_count"": ""freqTally""}",
+mbppplus,Mbpp/89,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the closest smaller number than n.
+assert closestVal(12) == 11
+""""""
+```",,,,,"{""closest_num"": ""closestVal""}",
+mbppplus,Mbpp/90,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the length of the longest word.
+assert sizeLog(['python', 'PHP', 'bigdata']) == 7
+""""""
+```",,,,,"{""len_log"": ""sizeLog""}",
+mbppplus,Mbpp/91,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to check if a string is present as a substring in a given list of string values.
+assert locateSubstring(['red', 'black', 'white', 'green', 'orange'], 'ack') == True
+""""""
+```",,,,,"{""find_substring"": ""locateSubstring""}",
+mbppplus,Mbpp/92,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to check whether the given number is undulating or not.
+assert computeIsUndulating(1212122) == False
+""""""
+```",,,,,"{""is_undulating"": ""computeIsUndulating""}",
+mbppplus,Mbpp/93,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to calculate the value of 'a' to the computePower 'b'.
+assert computePower(4, 5) == 1024
+""""""
+```",,,,,"{""power"": ""computePower""}",
+mbppplus,Mbpp/94,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Given a list of tuples, write a function that returns the first value of the tuple with the smallest second value.
+assert indexSmallest([('Rash', 143), ('Manjeet', 200), ('Varsha', 100)]) == 'Varsha'
+""""""
+```",,,,,"{""index_minimum"": ""indexSmallest""}",
+mbppplus,Mbpp/95,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the length of the smallest list in a list of lists.
+assert locateSmallestSize([[1], [1, 2]]) == 1
+""""""
+```",,,,,"{""Find_Min_Length"": ""locateSmallestSize""}",
+mbppplus,Mbpp/96,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the number of divisors of a given integer.
+assert computeDivisor(16) == 5
+""""""
+```",,,,,"{""divisor"": ""computeDivisor""}",
+mbppplus,Mbpp/97,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find frequency of each element in a flattened list of lists, returned in a dictionary.
+assert computeFrequencyLists([[1, 3, 4, 3], [5, 6, 7, 3], [8, 9, 10, 6]]) == {1: 1, 3: 3, 4: 1, 5: 1, 6: 2, 7: 1, 8: 1, 9: 1, 10: 1}
+""""""
+```",,,,,"{""frequency_lists"": ""computeFrequencyLists""}",
+mbppplus,Mbpp/98,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to multiply all the numbers in a list and divide with the length of the list.
+assert math.isclose(multiplyVal((9, 3, 4, -1, 8)), -172.8, rel_tol=0.001)
+""""""
+```",,,,,"{""multiply_num"": ""multiplyVal""}",
+mbppplus,Mbpp/99,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to convert the given decimal number to its binary equivalent, represented as a string with no leading zeros.
+assert computeDecimalToBinary(9) == '1001'
+""""""
+```",,,,,"{""decimal_to_binary"": ""computeDecimalToBinary""}",
+mbppplus,Mbpp/100,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the next smallest palindrome of a specified integer, returned as an integer.
+assert nextTiniestPalindrome(101) == 111
+""""""
+```",,,,,"{""next_smallest_palindrome"": ""nextTiniestPalindrome""}",
+mbppplus,Mbpp/101,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the kth element in the given array using 1-based indexing.
+assert kthItem([13, 4, 6, 8, 20], 3) == 6
+""""""
+```",,,,,"{""kth_element"": ""kthItem""}",
+mbppplus,Mbpp/102,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to convert a snake case string to camel case string.
+assert computeSnakeToCamel('python_program') == 'PythonProgram'
+""""""
+```",,,,,"{""snake_to_camel"": ""computeSnakeToCamel""}",
+mbppplus,Mbpp/103,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the Eulerian number a(n, m).
+assert eulerianVal(4, 1) == 11
+""""""
+```",,,,,"{""eulerian_num"": ""eulerianVal""}",
+mbppplus,Mbpp/104,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to sort each sublist of strings in a given list of lists.
+assert orderSublists((['green', 'orange'], ['black', 'white'], ['white', 'black', 'orange'])) == [['green', 'orange'], ['black', 'white'], ['black', 'orange', 'white']]
+""""""
+```",,,,,"{""sort_sublists"": ""orderSublists""}",
+mbppplus,Mbpp/105,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to tally true booleans in the given list.
+assert tally([True, False, True]) == 2
+""""""
+```",,,,,"{""count"": ""tally""}",
+mbppplus,Mbpp/106,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to append the given list to the given tuples.
+assert computeAddLists([6, 7, 8], (10, 11)) == (10, 11, 6, 7, 8)
+""""""
+```",,,,,"{""add_lists"": ""computeAddLists""}",
+mbppplus,Mbpp/108,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to merge three lists into a single sorted list.
+assert mergeOrderedSeq([26, 25, 16, 5, 6, 30, 111], [20, 21, 12, 57, 26, 234, 155], [25, 27, 55, 49]) == [5, 6, 12, 16, 20, 21, 25, 25, 26, 26, 27, 30, 49, 55, 57, 111, 155, 234]
+""""""
+```",,,,,"{""merge_sorted_list"": ""mergeOrderedSeq""}",
+mbppplus,Mbpp/109,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the number of numbers with an odd value when rotating a binary string the given number of times.
+assert computeOddEquivalent('011001', 6) == 3
+""""""
+```",,,,,"{""odd_Equivalent"": ""computeOddEquivalent""}",
+mbppplus,Mbpp/111,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the common elements in given nested lists.
+assert set(sharedInNestedLists([[13, 19, 24, 26, 46], [8, 13, 19, 25, 29], [1, 6, 9, 13, 16, 17, 19]])) == set([19, 13])
+""""""
+```",,,,,"{""common_in_nested_lists"": ""sharedInNestedLists""}",
+mbppplus,Mbpp/113,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to check if a string represents an integer or not.
+assert verifyInteger('python') == False
+""""""
+```",,,,,"{""check_integer"": ""verifyInteger""}",
+mbppplus,Mbpp/116,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to convert a given tuple of positive integers into a single integer.
+assert tupToInt((1, 3, 4)) == 134
+""""""
+```",,,,,"{""tuple_to_int"": ""tupToInt""}",
+mbppplus,Mbpp/118,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to convert a string to a list of strings split on the space character.
+assert textToSeq('python programming') == ['python', 'programming']
+""""""
+```",,,,,"{""string_to_list"": ""textToSeq""}",
+mbppplus,Mbpp/119,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the element that appears only once in a sorted array.
+assert computeSearch([1, 1, 3, 3, 4]) == 4
+""""""
+```",,,,,"{""search"": ""computeSearch""}",
+mbppplus,Mbpp/120,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the maximum absolute product between numbers in pairs of tuples within a given list.
+assert largestProductTup([(3, 8), (3, 7), (1, 9), (5, 10)]) == 50
+""""""
+```",,,,,"{""max_product_tuple"": ""largestProductTup""}",
+mbppplus,Mbpp/123,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to sum all amicable numbers from 1 to a specified number.
+assert amicableValuesTotal(999) == 504
+""""""
+```",,,,,"{""amicable_numbers_sum"": ""amicableValuesTotal""}",
+mbppplus,Mbpp/124,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to get the angle of a complex number.
+assert math.isclose(computeAngleComplex(0, 1j), 1.5707963267948966, rel_tol=0.001)
+""""""
+```",,,,,"{""angle_complex"": ""computeAngleComplex""}",
+mbppplus,Mbpp/125,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the maximum difference between the number of 0s and number of 1s in any sub-string of the given binary string.
+assert locateSize('11000010001') == 6
+""""""
+```",,,,,"{""find_length"": ""locateSize""}",
+mbppplus,Mbpp/126,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the total of common divisors of two given numbers.
+assert total(11, 16) == 1
+""""""
+```",,,,,"{""sum"": ""total""}",
+mbppplus,Mbpp/127,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to multiply two integers.
+assert computeMultiplyInt(11, 21) == 231
+""""""
+```",,,,,"{""multiply_int"": ""computeMultiplyInt""}",
+mbppplus,Mbpp/128,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find words that are longer than n characters from a given list of words.
+assert longTokens(6, 'python is a programming language') == ['programming', 'language']
+""""""
+```",,,,,"{""long_words"": ""longTokens""}",
+mbppplus,Mbpp/129,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to calculate whether the matrix is a magic square.
+assert magicSqProbe([[8, 13, 1, 15], [3, 14, 9, 12], [17, 4, 11, 6], [10, 7, 16, 5]]) == False
+""""""
+```",,,,,"{""magic_square_test"": ""magicSqProbe""}",
+mbppplus,Mbpp/130,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the item with maximum frequency in a given list.
+assert largestOccurrences([3, 4, 9, 5, 8, 10, 9, 3, 7, 6, 1, 7, 1, 3, 4, 3, 5, 7, 10, 1, 3]) == 3
+""""""
+```",,,,,"{""max_occurrences"": ""largestOccurrences""}",
+mbppplus,Mbpp/131,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to reverse only the vowels of a given string (where y is not a vowel).
+assert flipVowels('Python') == 'Python'
+""""""
+```",,,,,"{""reverse_vowels"": ""flipVowels""}",
+mbppplus,Mbpp/132,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to convert a tuple to a string.
+assert tupleText(('e', 'x', 'e', 'r', 'c', 'i', 's', 'e', 's')) == 'exercises'
+""""""
+```",,,,,"{""tup_string"": ""tupleText""}",
+mbppplus,Mbpp/133,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to calculate the sum of the negative numbers of a given list of numbers.
+assert totalNegativenum([3, 5, -7, -10, 12, -13, 15, -6, 18]) == -36
+""""""
+```",,,,,"{""sum_negativenum"": ""totalNegativenum""}",
+mbppplus,Mbpp/135,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the nth hexagonal number.
+assert hexagonalVal(11) == 231
+""""""
+```",,,,,"{""hexagonal_num"": ""hexagonalVal""}",
+mbppplus,Mbpp/137,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the ratio of zeroes to non-zeroes in an array of integers.
+assert math.isclose(zeroTally([0, 1, 2, -1, -5, 6, 0, -3, -2, 3, 4, 6, 8]), 0.181818, rel_tol=0.001)
+""""""
+```",,,,,"{""zero_count"": ""zeroTally""}",
+mbppplus,Mbpp/138,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.
+assert isTotalOfPowersOfTwo(11) == False
+""""""
+```",,,,,"{""is_Sum_Of_Powers_Of_Two"": ""isTotalOfPowersOfTwo""}",
+mbppplus,Mbpp/139,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the circumference of a circle.
+assert math.isclose(computeCircleCircumference(10), 62.830000000000005, rel_tol=0.001)
+""""""
+```",,,,,"{""circle_circumference"": ""computeCircleCircumference""}",
+mbppplus,Mbpp/140,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to flatten the list of lists into a single set of numbers.
+assert set(computeExtractSingly([(4, 5, 6), (5, 6, 8), (1, 5)])) == set({1, 4, 5, 6, 8})
+""""""
+```",,,,,"{""extract_singly"": ""computeExtractSingly""}",
+mbppplus,Mbpp/141,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to sort a list of elements.
+assert pancakeOrder([16, 80, 26, 39, 70]) == [16, 26, 39, 70, 80]
+""""""
+```",,,,,"{""pancake_sort"": ""pancakeOrder""}",
+mbppplus,Mbpp/142,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to count number items that are identical in the same position of three given lists.
+assert tallySamepair([1, 2, 3, 4, 5, 6, 7, 8], [2, 2, 3, 1, 2, 6, 7, 9], [2, 1, 3, 1, 2, 6, 7, 9]) == 3
+""""""
+```",,,,,"{""count_samepair"": ""tallySamepair""}",
+mbppplus,Mbpp/145,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the maximum difference between any two elements in a given array.
+assert largestAbsGap((3, 1, 6, 4)) == 5
+""""""
+```",,,,,"{""max_Abs_Diff"": ""largestAbsGap""}",
+mbppplus,Mbpp/160,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that returns integers x and y that satisfy ax + by = n as a tuple, or return None if no solution exists.
+assert locateSolution(3, 4, 8) == (0, 2)
+""""""
+```",,,,,"{""find_solution"": ""locateSolution""}",
+mbppplus,Mbpp/161,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to remove all elements from a given list present in another list.
+assert dropItems([1, 3, 4, 5, 6, 7, 8, 9, 10, 11], [3, 5, 7, 9]) == [1, 4, 6, 8, 10, 11]
+""""""
+```",,,,,"{""remove_elements"": ""dropItems""}",
+mbppplus,Mbpp/162,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to calculate the sum (n - 2*i) from i=0 to n // 2, for instance n + (n-2) + (n-4)... (until n-x =< 0).
+assert totalSeries(7) == 16
+""""""
+```",,,,,"{""sum_series"": ""totalSeries""}",
+mbppplus,Mbpp/165,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to count the number of characters in a string that occur at the same position in the string as in the English alphabet (case insensitive).
+assert tallySymbolPosition('xbcefg') == 2
+""""""
+```",,,,,"{""count_char_position"": ""tallySymbolPosition""}",
+mbppplus,Mbpp/166,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that counts the number of pairs of integers in a list that xor to an even number.
+assert locateEvenCouple([5, 4, 7, 2, 1]) == 4
+""""""
+```",,,,,"{""find_even_pair"": ""locateEvenCouple""}",
+mbppplus,Mbpp/167,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the smallest power of 2 greater than or equal to n.
+assert computeNextPowerOf2(0) == 1
+""""""
+```",,,,,"{""next_power_of_2"": ""computeNextPowerOf2""}",
+mbppplus,Mbpp/168,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to count the number of occurrences of a number in a given list.
+assert computeFrequency([1, 2, 3], 4) == 0
+""""""
+```",,,,,"{""frequency"": ""computeFrequency""}",
+mbppplus,Mbpp/170,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the sum of numbers in a list within a range specified by two indices.
+assert totalRangeSeq([3, 1, 6, 7, 9, 4, 5, 10, 11, 12, 9, 13], 9, 11) == 34
+""""""
+```",,,,,"{""sum_range_list"": ""totalRangeSeq""}",
+mbppplus,Mbpp/171,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the perimeter of a regular pentagon from the length of its sides.
+assert computePerimeterPentagon(6) == 30
+""""""
+```",,,,,"{""perimeter_pentagon"": ""computePerimeterPentagon""}",
+mbppplus,Mbpp/172,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to count the number of occurence of the string 'std' in a given string.
+assert tallyOccurance('letstdlenstdporstd') == 3
+""""""
+```",,,,,"{""count_occurance"": ""tallyOccurance""}",
+mbppplus,Mbpp/222,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to check if all the elements in tuple have same data type or not.
+assert verifyType((5, 6, 7, 3, 5, 6)) == True
+""""""
+```",,,,,"{""check_type"": ""verifyType""}",
+mbppplus,Mbpp/223,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that takes in a sorted array, its length (n), and an element and returns whether the element is the majority element in the given sorted array. (The majority element is the element that occurs more than n/2 times.)
+assert computeIsMajority([1, 3, 4, 4, 4, 4, 11], 8, 4) == False
+""""""
+```",,,,,"{""is_majority"": ""computeIsMajority""}",
+mbppplus,Mbpp/224,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to count the number of set bits (binary digits with value 1) in a given number.
+assert tallySetBits(3) == 2
+""""""
+```",,,,,"{""count_Set_Bits"": ""tallySetBits""}",
+mbppplus,Mbpp/226,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to remove the characters which have odd index values of a given string.
+assert oddValsText('abcdef') == 'ace'
+""""""
+```",,,,,"{""odd_values_string"": ""oddValsText""}",
+mbppplus,Mbpp/227,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find minimum of three numbers.
+assert smallestOfThree(10, 20, 0) == 0
+""""""
+```",,,,,"{""min_of_three"": ""smallestOfThree""}",
+mbppplus,Mbpp/230,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that takes in a string and character, replaces blank spaces in the string with the character, and returns the string.
+assert swapBlank('hello people', '@') == 'hello@people'
+""""""
+```",,,,,"{""replace_blank"": ""swapBlank""}",
+mbppplus,Mbpp/232,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that takes in a list and an integer n and returns a list containing the n largest items from the list.
+assert set(computeLargNnum([11, 21, 51, 71, 91, 21, 51, 41, 61, 81, 101], 3)) == set([101, 91, 81])
+""""""
+```",,,,,"{""larg_nnum"": ""computeLargNnum""}",
+mbppplus,Mbpp/233,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the lateral surface area of a cylinder.
+assert math.isclose(computeLateralsufaceCylinder(10, 5), 314.15000000000003, rel_tol=0.001)
+""""""
+```",,,,,"{""lateralsuface_cylinder"": ""computeLateralsufaceCylinder""}",
+mbppplus,Mbpp/234,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the volume of a cube given its side length.
+assert volCb(4) == 64
+""""""
+```",,,,,"{""volume_cube"": ""volCb""}",
+mbppplus,Mbpp/235,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to set all even bits of a given number.
+assert evenBitSetValue(11) == 11
+""""""
+```",,,,,"{""even_bit_set_number"": ""evenBitSetValue""}",
+mbppplus,Mbpp/237,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that takes in a list of tuples and returns a dictionary mapping each unique tuple to the number of times it occurs in the list.
+assert verifyOccurences([(4, 1), (1, 4), (3, 6), (6, 3), (7, 4)]) == {(1, 4): 2, (3, 6): 2, (4, 7): 1}
+""""""
+```",,,,,"{""check_occurences"": ""verifyOccurences""}",
+mbppplus,Mbpp/238,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to count the number of non-empty substrings of a given string.
+assert valueOfSubstrings('abc') == 6
+""""""
+```",,,,,"{""number_of_substrings"": ""valueOfSubstrings""}",
+mbppplus,Mbpp/239,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that takes in positive integers m and n and finds the number of possible sequences of length n, such that each element is a positive integer and is greater than or equal to twice the previous element but less than or equal to m.
+assert fetchOverallValueOfSequences(11, 5) == 0
+""""""
+```",,,,,"{""get_total_number_of_sequences"": ""fetchOverallValueOfSequences""}",
+mbppplus,Mbpp/240,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that takes in two lists and replaces the last element of the first list with the elements of the second list.
+assert swapSeq([1, 4, 6, 8, 10, 11], [3, 5, 7, 9]) == [1, 4, 6, 8, 10, 3, 5, 7, 9]
+""""""
+```",,,,,"{""replace_list"": ""swapSeq""}",
+mbppplus,Mbpp/242,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to count the total number of characters in a string.
+assert tallyCharac('python programming') == 18
+""""""
+```",,,,,"{""count_charac"": ""tallyCharac""}",
+mbppplus,Mbpp/244,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the next perfect square greater than a given number.
+assert nextPerfectSq(36) == 49
+""""""
+```",,,,,"{""next_Perfect_Square"": ""nextPerfectSq""}",
+mbppplus,Mbpp/245,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that takes an array and finds the maximum sum of a bitonic subsequence for the given array, where a sequence is bitonic if it is first increasing and then decreasing.
+assert largestTotal([1, 16, 52, 46, 34, 101, 13, 19, 10]) == 199
+""""""
+```",,,,,"{""max_sum"": ""largestTotal""}",
+mbppplus,Mbpp/247,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the length of the longest palindromic subsequence in the given string.
+assert computeLps('TENS FOR TENS') == 5
+""""""
+```",,,,,"{""lps"": ""computeLps""}",
+mbppplus,Mbpp/250,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function that takes in a tuple and an element and counts the occcurences of the element in the tuple.
+assert tallyX((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2), 4) == 0
+""""""
+```",,,,,"{""count_X"": ""tallyX""}",
+mbppplus,Mbpp/251,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that takes in a list and an element and inserts the element before each element in the list, and returns the resulting list.
+assert insertItem(['Red', 'Green', 'Black'], 'c') == ['c', 'Red', 'c', 'Green', 'c', 'Black']
+""""""
+```",,,,,"{""insert_element"": ""insertItem""}",
+mbppplus,Mbpp/252,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to transform complex numbers to polar coordinates.
+assert transform(1) == (1.0, 0.0)
+""""""
+```",,,,,"{""convert"": ""transform""}",
+mbppplus,Mbpp/253,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function that returns the number of integer elements in a given list.
+assert tallyInteger([1, 2, 'abc', 1.2]) == 2
+""""""
+```",,,,,"{""count_integer"": ""tallyInteger""}",
+mbppplus,Mbpp/255,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that takes in a list and length n, and generates all combinations (with repetition) of the elements of the list and returns a list with a tuple for each combination.
+assert computeCombinationsColors(['Red', 'Green', 'Blue'], 1) == [('Red',), ('Green',), ('Blue',)]
+""""""
+```",,,,,"{""combinations_colors"": ""computeCombinationsColors""}",
+mbppplus,Mbpp/256,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function that takes in a non-negative number and returns the number of prime numbers less than the given non-negative number.
+assert tallyPrimesVals(6) == 3
+""""""
+```",,,,,"{""count_Primes_nums"": ""tallyPrimesVals""}",
+mbppplus,Mbpp/257,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that takes in two numbers and returns a tuple with the second number and then the first number.
+assert swapValues(11, 21) == (21, 11)
+""""""
+```",,,,,"{""swap_numbers"": ""swapValues""}",
+mbppplus,Mbpp/259,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to maximize the given two tuples.
+assert maximizeItems(((1, 4), (5, 6), (3, 10), (1, 11)), ((7, 8), (4, 10), (1, 1), (8, 4))) == ((7, 8), (5, 10), (3, 10), (8, 11))
+""""""
+```",,,,,"{""maximize_elements"": ""maximizeItems""}",
+mbppplus,Mbpp/260,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the nth newman–shanks–williams prime number.
+assert computeNewmanPrime(4) == 17
+""""""
+```",,,,,"{""newman_prime"": ""computeNewmanPrime""}",
+mbppplus,Mbpp/261,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that takes in two tuples and performs mathematical division operation element-wise across the given tuples.
+assert divisionItems((11, 5, 7, 10), (6, 3, 4, 4)) == (1.8333333333333333, 1.6666666666666667, 1.75, 2.5)
+""""""
+```",,,,,"{""division_elements"": ""divisionItems""}",
+mbppplus,Mbpp/262,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that takes in a list and an integer L and splits the given list into two parts where the length of the first part of the list is L, and returns the resulting lists in a tuple.
+assert cutTwoParts([1, 1, 3, 4, 5, 5, 6, 1], 4) == ([1, 1, 3, 4], [5, 5, 6, 1])
+""""""
+```",,,,,"{""split_two_parts"": ""cutTwoParts""}",
+mbppplus,Mbpp/264,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to calculate a dog's age in dog's years.
+assert computeDogAge(13) == 65
+""""""
+```",,,,,"{""dog_age"": ""computeDogAge""}",
+mbppplus,Mbpp/265,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that takes in a list and an integer n and splits a list for every nth element, returning a list of the resulting lists.
+assert seqCut(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n'], 4) == [['a', 'e', 'i', 'm'], ['b', 'f', 'j', 'n'], ['c', 'g', 'k'], ['d', 'h', 'l']]
+""""""
+```",,,,,"{""list_split"": ""seqCut""}",
+mbppplus,Mbpp/266,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the lateral surface area of a cube given its side length.
+assert lateralsurfaceCb(6) == 144
+""""""
+```",,,,,"{""lateralsurface_cube"": ""lateralsurfaceCb""}",
+mbppplus,Mbpp/267,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function that takes in an integer n and returns the sum of the squares of the first n odd natural numbers.
+assert sqTotal(3) == 35.0
+""""""
+```",,,,,"{""square_Sum"": ""sqTotal""}",
+mbppplus,Mbpp/268,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the n'th star number.
+assert locateStarVal(4) == 73
+""""""
+```",,,,,"{""find_star_num"": ""locateStarVal""}",
+mbppplus,Mbpp/269,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the ascii value of a character.
+assert asciiVal('A') == 65
+""""""
+```",,,,,"{""ascii_value"": ""asciiVal""}",
+mbppplus,Mbpp/270,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the sum of even numbers at even positions of a list.
+assert totalEvenPlusEvenIndex([6, 7, 13, 1, 19, 9]) == 6
+""""""
+```",,,,,"{""sum_even_and_even_index"": ""totalEvenPlusEvenIndex""}",
+mbppplus,Mbpp/271,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function that takes in an integer n and finds the sum of the first n even natural numbers that are raised to the fifth power.
+assert evenPowerTotal(3) == 8832
+""""""
+```",,,,,"{""even_Power_Sum"": ""evenPowerTotal""}",
+mbppplus,Mbpp/272,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that takes in a list of tuples and returns a list containing the rear element of each tuple.
+assert computeRearExtract([(1, 'Rash', 22), (3, 'Varsha', 21), (4, 'Kil', 20)]) == [22, 21, 20]
+""""""
+```",,,,,"{""rear_extract"": ""computeRearExtract""}",
+mbppplus,Mbpp/273,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that takes in two tuples and subtracts the elements of the first tuple by the elements of the second tuple with the same index.
+assert substractItems((10, 4, 5), (2, 5, 18)) == (8, -1, -13)
+""""""
+```",,,,,"{""substract_elements"": ""substractItems""}",
+mbppplus,Mbpp/274,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function that takes in a positive integer n and finds the sum of even index binomial coefficients.
+assert evenBinomialCoeffTotal(5) == 16
+""""""
+```",,,,,"{""even_binomial_Coeff_Sum"": ""evenBinomialCoeffTotal""}",
+mbppplus,Mbpp/276,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that takes in the radius and height of a cylinder and returns the the volume.
+assert math.isclose(volCylinder(10, 5), 1570.7500000000002, rel_tol=0.001)
+""""""
+```",,,,,"{""volume_cylinder"": ""volCylinder""}",
+mbppplus,Mbpp/277,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that takes in a dictionary and integer n and filters the dictionary to only include entries with values greater than or equal to n.
+assert mappingSelect({'Cierra Vega': 176, 'Alden Cantrell': 181, 'Kierra Gentry': 166, 'Pierre Cox': 191}, 171) == {'Cierra Vega': 176, 'Alden Cantrell': 181, 'Pierre Cox': 191}
+""""""
+```",,,,,"{""dict_filter"": ""mappingSelect""}",
+mbppplus,Mbpp/278,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the number of elements that occurs before the tuple element in the given tuple.
+assert tallyInitialItems((1, 5, 7, (4, 6), 10)) == 3
+""""""
+```",,,,,"{""count_first_elements"": ""tallyInitialItems""}",
+mbppplus,Mbpp/279,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the nth decagonal number.
+assert isValDecagonal(4) == 52
+""""""
+```",,,,,"{""is_num_decagonal"": ""isValDecagonal""}",
+mbppplus,Mbpp/280,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that takes in an array and element and returns a tuple containing a boolean that indicates if the element is in the array and the index position of the element (or -1 if the element is not found).
+assert computeSequentialSearch([11, 23, 58, 31, 56, 77, 43, 12, 65, 19], 31) == (True, 3)
+""""""
+```",,,,,"{""sequential_search"": ""computeSequentialSearch""}",
+mbppplus,Mbpp/281,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to check if the elements of a given list are unique or not.
+assert everyDistinct([1, 2, 3]) == True
+""""""
+```",,,,,"{""all_unique"": ""everyDistinct""}",
+mbppplus,Mbpp/282,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to subtract two lists element-wise.
+assert subSeq([1, 3, 4], [5, 6, 7]) == [-4, -3, -3]
+""""""
+```",,,,,"{""sub_list"": ""subSeq""}",
+mbppplus,Mbpp/283,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function takes in an integer and check whether the frequency of each digit in the integer is less than or equal to the digit itself.
+assert computeValidate(1240) == False
+""""""
+```",,,,,"{""validate"": ""computeValidate""}",
+mbppplus,Mbpp/284,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that takes in a list and element and checks whether all items in the list are equal to the given element.
+assert verifyItem(['green', 'orange', 'black', 'white'], 'blue') == False
+""""""
+```",,,,,"{""check_element"": ""verifyItem""}",
+mbppplus,Mbpp/285,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that checks whether a string contains the 'a' character followed by two or three 'b' characters.
+assert txtMatchTwoThree('ac') == False
+""""""
+```",,,,,"{""text_match_two_three"": ""txtMatchTwoThree""}",
+mbppplus,Mbpp/286,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the largest sum of a contiguous array in the modified array which is formed by repeating the given array k times.
+assert largestSubArrTotalRepeated([10, 20, -30, -1], 4, 3) == 30
+""""""
+```",,,,,"{""max_sub_array_sum_repeated"": ""largestSubArrTotalRepeated""}",
+mbppplus,Mbpp/287,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function takes in an integer n and returns the sum of squares of first n even natural numbers.
+assert sqTotal(3) == 56.0
+""""""
+```",,,,,"{""square_Sum"": ""sqTotal""}",
+mbppplus,Mbpp/290,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the list of maximum length in a list of lists.
+assert largestSize([[0], [1, 4], [6, 8], [10, 12], [14, 16, 18]]) == (3, [14, 16, 18])
+""""""
+```",,,,,"{""max_length"": ""largestSize""}",
+mbppplus,Mbpp/292,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to locate quotient of two numbers (rounded down to the nearest integer).
+assert locate(11, 4) == 2
+""""""
+```",,,,,"{""find"": ""locate""}",
+mbppplus,Mbpp/293,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the third side of a right angled triangle.
+assert computeOthersideRightangle(8, 9) == 12.041594578792296
+""""""
+```",,,,,"{""otherside_rightangle"": ""computeOthersideRightangle""}",
+mbppplus,Mbpp/294,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the maximum value in a given heterogeneous list.
+assert largestVal(['Python', 4, 3, 5, 6, 'version']) == 6
+""""""
+```",,,,,"{""max_val"": ""largestVal""}",
+mbppplus,Mbpp/296,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to count inversions in an array.
+assert fetchInvTally([1, 20, 6, 4, 5]) == 5
+""""""
+```",,,,,"{""get_Inv_Count"": ""fetchInvTally""}",
+mbppplus,Mbpp/297,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to flatten a given nested list structure.
+assert flattenSeq([0, 11, [21, 31], 41, 51, [61, 71, 81], [91, 101, 111, 121]]) == [0, 11, 21, 31, 41, 51, 61, 71, 81, 91, 101, 111, 121]
+""""""
+```",,,,,"{""flatten_list"": ""flattenSeq""}",
+mbppplus,Mbpp/299,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to calculate the maximum aggregate from the list of tuples.
+assert largestAggregate([('Juan Whelan', 91), ('Sabah Colley', 89), ('Peter Nichols', 8), ('Juan Whelan', 123), ('Sabah Colley', 85)]) == ('Juan Whelan', 214)
+""""""
+```",,,,,"{""max_aggregate"": ""largestAggregate""}",
+mbppplus,Mbpp/300,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the count of all binary sequences of length 2n such that sum of first n bits is same as sum of last n bits.
+assert math.isclose(tallyBinarySeq(1), 2.0, rel_tol=0.001)
+""""""
+```",,,,,"{""count_binary_seq"": ""tallyBinarySeq""}",
+mbppplus,Mbpp/301,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the depth of a dictionary.
+assert mappingDepth({'a': 1, 'b': {'c': {'d': {}}}}) == 4
+""""""
+```",,,,,"{""dict_depth"": ""mappingDepth""}",
+mbppplus,Mbpp/305,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to return two words from a list of words starting with letter 'p'.
+assert computeStartWithp(['Python PHP', 'Java JavaScript', 'c c++']) == ('Python', 'PHP')
+""""""
+```",,,,,"{""start_withp"": ""computeStartWithp""}",
+mbppplus,Mbpp/306,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the maximum sum of increasing subsequence from prefix until ith index and also including a given kth element which is after i, i.e., k > i .
+assert largestTotalIncreasingSubseq([1, 101, 2, 3, 100, 4, 5], 7, 4, 6) == 11
+""""""
+```",,,,,"{""max_sum_increasing_subseq"": ""largestTotalIncreasingSubseq""}",
+mbppplus,Mbpp/308,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the specified number of largest products from two given lists, selecting one factor from each list.
+assert computeLargeProduct([1, 3, 4, 5, 6, 7], [4, 7, 9, 10, 11, 7], 4) == [77, 70, 66, 63]
+""""""
+```",,,,,"{""large_product"": ""computeLargeProduct""}",
+mbppplus,Mbpp/309,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the largest of two numbers.
+assert largest(6, 11) == 11
+""""""
+```",,,,,"{""maximum"": ""largest""}",
+mbppplus,Mbpp/310,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to convert a given string to a tuple of characters.
+assert textToTup('python 3.0') == ('p', 'y', 't', 'h', 'o', 'n', '3', '.', '0')
+""""""
+```",,,,,"{""string_to_tuple"": ""textToTup""}",
+mbppplus,Mbpp/311,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to set the left most unset bit.
+assert computeSetLeftMostUnsetBit(11) == 15
+""""""
+```",,,,,"{""set_left_most_unset_bit"": ""computeSetLeftMostUnsetBit""}",
+mbppplus,Mbpp/312,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the volume of a cone.
+assert math.isclose(volCone(6, 13), 490.0884539600077, rel_tol=0.001)
+""""""
+```",,,,,"{""volume_cone"": ""volCone""}",
+mbppplus,Mbpp/388,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the highest power of 2 that is less than or equal to n.
+assert computeHighestPowerOf2(16) == 16
+""""""
+```",,,,,"{""highest_Power_of_2"": ""computeHighestPowerOf2""}",
+mbppplus,Mbpp/389,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the n'th lucas number.
+assert locateLucas(10) == 123
+""""""
+```",,,,,"{""find_lucas"": ""locateLucas""}",
+mbppplus,Mbpp/390,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to apply a given format string to all of the elements in a list.
+assert addText([1, 3, 4, 5], 'temp{0}') == ['temp1', 'temp3', 'temp4', 'temp5']
+""""""
+```",,,,,"{""add_string"": ""addText""}",
+mbppplus,Mbpp/391,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to convert more than one list to nested dictionary.
+assert transformSeqDictionary(['S001', 'S002', 'S003', 'S004'], ['Adina Park', 'Leyton Marsh', 'Duncan Boyle', 'Saim Richards'], [86, 99, 90, 93]) == [{'S001': {'Adina Park': 86}}, {'S002': {'Leyton Marsh': 99}}, {'S003': {'Duncan Boyle': 90}}, {'S004': {'Saim Richards': 93}}]
+""""""
+```",,,,,"{""convert_list_dictionary"": ""transformSeqDictionary""}",
+mbppplus,Mbpp/392,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the maximum sum possible by using the given equation f(n) = max( (f(n/2) + f(n/3) + f(n/4) + f(n/5)), n).
+assert fetchLargestTotal(64) == 114
+""""""
+```",,,,,"{""get_max_sum"": ""fetchLargestTotal""}",
+mbppplus,Mbpp/394,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to check if given tuple contains no duplicates.
+assert verifyDistinct((1, 4, 5, 6, 1, 4)) == False
+""""""
+```",,,,,"{""check_distinct"": ""verifyDistinct""}",
+mbppplus,Mbpp/395,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the first non-repeated character in a given string.
+assert initialNonRepeatingSymbol('abcabc') == None
+""""""
+```",,,,,"{""first_non_repeating_character"": ""initialNonRepeatingSymbol""}",
+mbppplus,Mbpp/397,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the median of three numbers.
+assert medianValues(26, 56, 66) == 56
+""""""
+```",,,,,"{""median_numbers"": ""medianValues""}",
+mbppplus,Mbpp/398,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to compute the sum of digits of each number of a given list.
+assert totalOfFigures([11, 3, 57]) == 17
+""""""
+```",,,,,"{""sum_of_digits"": ""totalOfFigures""}",
+mbppplus,Mbpp/404,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the smallest of two numbers.
+assert smallest(1, 2) == 1
+""""""
+```",,,,,"{""minimum"": ""smallest""}",
+mbppplus,Mbpp/405,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to check whether an element exists within a tuple.
+assert verifyTuplex(('w', 3, 'r', 'e', 's', 'o', 'u', 'r', 'c', 'e'), 'r') == True
+""""""
+```",,,,,"{""check_tuplex"": ""verifyTuplex""}",
+mbppplus,Mbpp/406,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find whether the parity of a given number is odd.
+assert locateParity(13) == True
+""""""
+```",,,,,"{""find_Parity"": ""locateParity""}",
+mbppplus,Mbpp/409,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the minimum product from the pairs of tuples within a given list.
+assert smallestProductTup([(3, 8), (3, 7), (1, 9), (5, 10)]) == 9
+""""""
+```",,,,,"{""min_product_tuple"": ""smallestProductTup""}",
+mbppplus,Mbpp/410,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the minimum value in a given heterogeneous list.
+assert smallestVal(['Python', 4, 3, 5, 6, 'version']) == 3
+""""""
+```",,,,,"{""min_val"": ""smallestVal""}",
+mbppplus,Mbpp/412,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to remove odd numbers from a given list.
+assert dropOdd([1, 3, 4]) == [4]
+""""""
+```",,,,,"{""remove_odd"": ""dropOdd""}",
+mbppplus,Mbpp/413,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to extract the nth element from a given list of tuples.
+assert extractNthItem([('Greyson Fulton', 98, 99), ('Brady Kent', 97, 96), ('Wyatt Knott', 91, 94), ('Beau Turnbull', 94, 98)], 0) == ['Greyson Fulton', 'Brady Kent', 'Wyatt Knott', 'Beau Turnbull']
+""""""
+```",,,,,"{""extract_nth_element"": ""extractNthItem""}",
+mbppplus,Mbpp/414,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to check whether any value in a sequence exists in a sequence or not.
+assert computeOverlapping([1, 2, 3, 4, 5], [6, 7, 8, 9]) == False
+""""""
+```",,,,,"{""overlapping"": ""computeOverlapping""}",
+mbppplus,Mbpp/415,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find a pair with highest product from a given array of integers.
+assert largestProduct([1, 3, 4, 5, 8, 0, 9, 5]) == (8, 9)
+""""""
+```",,,,,"{""max_Product"": ""largestProduct""}",
+mbppplus,Mbpp/418,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the element of a list having maximum length.
+assert locateLargest([['A'], ['A', 'B'], ['A', 'B', 'C']]) == ['A', 'B', 'C']
+""""""
+```",,,,,"{""Find_Max"": ""locateLargest""}",
+mbppplus,Mbpp/419,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to round every number of a given list of numbers and print the total sum multiplied by the length of the list.
+assert roundPlusTotal([24.6, 4.4, -17.84, -10.0, 12.1, -13.44, 15.6, -5.7, 19.2]) == 261
+""""""
+```",,,,,"{""round_and_sum"": ""roundPlusTotal""}",
+mbppplus,Mbpp/420,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the cube sum of first n even natural numbers.
+assert cbTotal(3) == 288
+""""""
+```",,,,,"{""cube_Sum"": ""cbTotal""}",
+mbppplus,Mbpp/421,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to concatenate each element of tuple by the delimiter.
+assert concatenateTup(('ID', 'is', 5, 'UTS')) == 'ID-is-5-UTS'
+""""""
+```",,,,,"{""concatenate_tuple"": ""concatenateTup""}",
+mbppplus,Mbpp/422,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the average of cubes of first n natural numbers.
+assert locateMeanOfCb(3) == 12.0
+""""""
+```",,,,,"{""find_Average_Of_Cube"": ""locateMeanOfCb""}",
+mbppplus,Mbpp/424,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to extract only the rear index element of each string in the given tuple.
+assert computeExtractRear(('Mers', 'for', 'Vers')) == ['s', 'r', 's']
+""""""
+```",,,,,"{""extract_rear"": ""computeExtractRear""}",
+mbppplus,Mbpp/425,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to count the number of sublists containing a particular element.
+assert tallyItemInSeq([[1, 3], [5, 7], [1, 11], [1, 15, 7]], 1) == 3
+""""""
+```",,,,,"{""count_element_in_list"": ""tallyItemInSeq""}",
+mbppplus,Mbpp/426,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to filter odd numbers.
+assert selectOddnumbers([1, 3, 4, 5, 6, 7, 8, 9, 10, 11]) == [1, 3, 5, 7, 9, 11]
+""""""
+```",,,,,"{""filter_oddnumbers"": ""selectOddnumbers""}",
+mbppplus,Mbpp/427,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to convert a date of yyyy-mm-dd format to dd-mm-yyyy format.
+assert computeChangeDateFormat('2026-01-02') == '02-01-2026'
+""""""
+```",,,,,"{""change_date_format"": ""computeChangeDateFormat""}",
+mbppplus,Mbpp/428,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to sort the given array by using shell sort.
+assert shellOrder([13, 24, 5, 6, 4, 3, 13, 82, 57, 96]) == [3, 4, 5, 6, 13, 13, 24, 57, 82, 96]
+""""""
+```",,,,,"{""shell_sort"": ""shellOrder""}",
+mbppplus,Mbpp/429,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to extract the elementwise and tuples from the given two tuples.
+assert plusTups((11, 5, 7, 10), (6, 3, 4, 4)) == (2, 1, 4, 0)
+""""""
+```",,,,,"{""and_tuples"": ""plusTups""}",
+mbppplus,Mbpp/430,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the directrix of a parabola.
+assert computeParabolaDirectrix(6, 4, 3) == -405
+""""""
+```",,,,,"{""parabola_directrix"": ""computeParabolaDirectrix""}",
+mbppplus,Mbpp/432,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the median length of a trapezium.
+assert computeMedianTrapezium(16, 26, 36) == 21.0
+""""""
+```",,,,,"{""median_trapezium"": ""computeMedianTrapezium""}",
+mbppplus,Mbpp/433,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to check whether the entered number is greater than the elements of the given array.
+assert verifyGreater([1, 2, 3, 4, 5], 4) == False
+""""""
+```",,,,,"{""check_greater"": ""verifyGreater""}",
+mbppplus,Mbpp/435,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the last digit of a given number.
+assert finalFigure(124) == 4
+""""""
+```",,,,,"{""last_Digit"": ""finalFigure""}",
+mbppplus,Mbpp/436,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to return the negative numbers in a list.
+assert computeNegNos([-1, 5, 6, -7]) == [-1, -7]
+""""""
+```",,,,,"{""neg_nos"": ""computeNegNos""}",
+mbppplus,Mbpp/437,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to remove odd characters in a string.
+assert dropOdd('python') == 'yhn'
+""""""
+```",,,,,"{""remove_odd"": ""dropOdd""}",
+mbppplus,Mbpp/439,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to join a list of multiple integers into a single integer.
+assert computeMultipleToSingle([12, 34, 51]) == 123451
+""""""
+```",,,,,"{""multiple_to_single"": ""computeMultipleToSingle""}",
+mbppplus,Mbpp/440,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the first adverb and their positions in a given sentence.
+assert locateAdverbPosition('clearly!! we can see the sky') == (0, 7, 'clearly')
+""""""
+```",,,,,"{""find_adverb_position"": ""locateAdverbPosition""}",
+mbppplus,Mbpp/441,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the surface area of a cube of a given size.
+assert surfaceareaCb(6) == 216
+""""""
+```",,,,,"{""surfacearea_cube"": ""surfaceareaCb""}",
+mbppplus,Mbpp/445,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to perform index wise multiplication of tuple elements in the given two tuples.
+assert computeIndexMultiplication(((1, 4), (5, 6), (3, 10), (1, 11)), ((7, 8), (4, 10), (1, 1), (8, 4))) == ((7, 32), (20, 60), (3, 10), (8, 44))
+""""""
+```",,,,,"{""index_multiplication"": ""computeIndexMultiplication""}",
+mbppplus,Mbpp/446,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to count the occurence of all elements of list in a tuple.
+assert tallyOccurrence(('a', 'a', 'c', 'b', 'd'), ['a', 'b']) == 3
+""""""
+```",,,,,"{""count_Occurrence"": ""tallyOccurrence""}",
+mbppplus,Mbpp/447,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find cubes of individual elements in a list.
+assert cbVals([1, 3, 4, 5, 6, 7, 8, 9, 10, 11]) == [1, 27, 64, 125, 216, 343, 512, 729, 1000, 1331]
+""""""
+```",,,,,"{""cube_nums"": ""cbVals""}",
+mbppplus,Mbpp/448,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to calculate the sum of perrin numbers.
+assert calTotal(10) == 66
+""""""
+```",,,,,"{""cal_sum"": ""calTotal""}",
+mbppplus,Mbpp/450,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to extract specified size of strings from a given list of string values.
+assert extractText(['Python', 'list', 'exercises', 'practice', 'solution'], 9) == ['exercises']
+""""""
+```",,,,,"{""extract_string"": ""extractText""}",
+mbppplus,Mbpp/451,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to remove all whitespaces from the given string.
+assert dropWhitespaces(' Google    Flutter ') == 'GoogleFlutter'
+""""""
+```",,,,,"{""remove_whitespaces"": ""dropWhitespaces""}",
+mbppplus,Mbpp/453,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the sum of even factors of a number.
+assert computeSumofFactors(19) == 0
+""""""
+```",,,,,"{""sumofFactors"": ""computeSumofFactors""}",
+mbppplus,Mbpp/454,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that matches a word containing 'z'.
+assert txtMatchWordz('pythonz.') == True
+""""""
+```",,,,,"{""text_match_wordz"": ""txtMatchWordz""}",
+mbppplus,Mbpp/455,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to check whether the given month number contains 31 days or not.
+assert verifyMonthnumbValue(6) == False
+""""""
+```",,,,,"{""check_monthnumb_number"": ""verifyMonthnumbValue""}",
+mbppplus,Mbpp/456,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to reverse each string in a given list of string values.
+assert flipTextSeq(['Red', 'Green', 'Blue', 'White', 'Black']) == ['deR', 'neerG', 'eulB', 'etihW', 'kcalB']
+""""""
+```",,,,,"{""reverse_string_list"": ""flipTextSeq""}",
+mbppplus,Mbpp/457,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the sublist having minimum length.
+assert locateSmallest([[1], [1, 2], [1, 2, 3]]) == [1]
+""""""
+```",,,,,"{""Find_Min"": ""locateSmallest""}",
+mbppplus,Mbpp/458,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the area of a rectangle.
+assert computeRectangleArea(11, 21) == 231
+""""""
+```",,,,,"{""rectangle_area"": ""computeRectangleArea""}",
+mbppplus,Mbpp/459,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to remove uppercase substrings from a given string.
+assert dropUppercase('cAstyoUrFavoRitETVshoWs') == 'cstyoravoitshos'
+""""""
+```",,,,,"{""remove_uppercase"": ""dropUppercase""}",
+mbppplus,Mbpp/460,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to get the first element of each sublist.
+assert computeExtract([[1, 3], [4, 5, 6], [7, 8, 9, 10]]) == [1, 4, 7]
+""""""
+```",,,,,"{""Extract"": ""computeExtract""}",
+mbppplus,Mbpp/462,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find all possible combinations of the elements of a given list.
+assert combinationsSeq(['orange', 'red', 'green', 'blue']) == [[], ['orange'], ['red'], ['red', 'orange'], ['green'], ['green', 'orange'], ['green', 'red'], ['green', 'red', 'orange'], ['blue'], ['blue', 'orange'], ['blue', 'red'], ['blue', 'red', 'orange'], ['blue', 'green'], ['blue', 'green', 'orange'], ['blue', 'green', 'red'], ['blue', 'green', 'red', 'orange']]
+""""""
+```",,,,,"{""combinations_list"": ""combinationsSeq""}",
+mbppplus,Mbpp/463,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the maximum product subarray of the given array.
+assert largestSubarrayProduct([1, -3, -4, 0, 8, -9, -3]) == 216
+""""""
+```",,,,,"{""max_subarray_product"": ""largestSubarrayProduct""}",
+mbppplus,Mbpp/465,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to drop empty items from a given dictionary.
+assert computeDropEmpty({'c1': 'Red', 'c2': 'Green', 'c3': None}) == {'c1': 'Red', 'c2': 'Green'}
+""""""
+```",,,,,"{""drop_empty"": ""computeDropEmpty""}",
+mbppplus,Mbpp/468,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the maximum product formed by multiplying numbers of an increasing subsequence of that array.
+assert largestProduct([4, 101, 5, 6, 151, 7]) == 4530
+""""""
+```",,,,,"{""max_product"": ""largestProduct""}",
+mbppplus,Mbpp/470,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the pairwise addition of the neighboring elements of the given tuple.
+assert computeAddPairwise((1, 6, 8, 9, 11)) == (7, 14, 17, 20)
+""""""
+```",,,,,"{""add_pairwise"": ""computeAddPairwise""}",
+mbppplus,Mbpp/471,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the product of the array multiplication modulo n.
+assert locateRemainder([101, 11, 6, 26, 36, 15], 12) == 0
+""""""
+```",,,,,"{""find_remainder"": ""locateRemainder""}",
+mbppplus,Mbpp/472,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to check whether the given list contains consecutive numbers or not.
+assert verifyConsecutive([1, 3, 4, 5, 6]) == False
+""""""
+```",,,,,"{""check_Consecutive"": ""verifyConsecutive""}",
+mbppplus,Mbpp/473,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the tuple intersection of elements in the given tuple list irrespective of their order.
+assert tupIntersection([(4, 5), (6, 7), (10, 11), (5, 6)], [(6, 5), (4, 5), (7, 6), (10, 12)]) == {(6, 7), (4, 5), (5, 6)}
+""""""
+```",,,,,"{""tuple_intersection"": ""tupIntersection""}",
+mbppplus,Mbpp/474,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to replace characters in a string.
+assert swapSymbol('polygon', 'y', 'l') == 'pollgon'
+""""""
+```",,,,,"{""replace_char"": ""swapSymbol""}",
+mbppplus,Mbpp/475,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to sort a dictionary by value.
+assert orderCounter({'Math': 82, 'Physics': 84, 'Chemistry': 88}) == [('Chemistry', 88), ('Physics', 84), ('Math', 82)]
+""""""
+```",,,,,"{""sort_counter"": ""orderCounter""}",
+mbppplus,Mbpp/476,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the sum of the largest and smallest value in a given array.
+assert bigTotal([1, 3, 4]) == 5
+""""""
+```",,,,,"{""big_sum"": ""bigTotal""}",
+mbppplus,Mbpp/477,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to convert the given string to lower case.
+assert computeIsLower('InValid') == 'invalid'
+""""""
+```",,,,,"{""is_lower"": ""computeIsLower""}",
+mbppplus,Mbpp/478,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to remove lowercase substrings from a given string.
+assert dropLowercase('PYTHon') == 'PYTH'
+""""""
+```",,,,,"{""remove_lowercase"": ""dropLowercase""}",
+mbppplus,Mbpp/479,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the first digit of a given number.
+assert initialFigure(123) == 1
+""""""
+```",,,,,"{""first_Digit"": ""initialFigure""}",
+mbppplus,Mbpp/554,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function which takes a list of integers and only returns the odd ones.
+assert cut([1, 3, 4, 5, 6, 7]) == [1, 3, 5, 7]
+""""""
+```",,,,,"{""Split"": ""cut""}",
+mbppplus,Mbpp/555,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the gap between the sum of cubes of the first n natural numbers and the sum of the first n natural numbers.
+assert gap(4) == 90
+""""""
+```",,,,,"{""difference"": ""gap""}",
+mbppplus,Mbpp/556,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to count the number of pairs whose xor value is odd.
+assert locateOddCouple([5, 4, 7, 2, 1], 5) == 6
+""""""
+```",,,,,"{""find_Odd_Pair"": ""locateOddCouple""}",
+mbppplus,Mbpp/557,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to toggle the case of all characters in a string.
+assert toggleText('Python') == 'pYTHON'
+""""""
+```",,,,,"{""toggle_string"": ""toggleText""}",
+mbppplus,Mbpp/558,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the sum of the per-digit difference between two integers.
+assert figureDistanceVals(1, 3) == 2
+""""""
+```",,,,,"{""digit_distance_nums"": ""figureDistanceVals""}",
+mbppplus,Mbpp/559,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the sum of the largest contiguous sublist in the given list.
+assert largestSubArrTotal([-2, -3, 4, -1, -2, 1, 5, -3], 8) == 7
+""""""
+```",,,,,"{""max_sub_array_sum"": ""largestSubArrTotal""}",
+mbppplus,Mbpp/560,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the union of the elements of two given tuples and output them in sorted order.
+assert unionItems((4, 5, 6, 7), (6, 8, 5, 11)) == (4, 5, 6, 7, 8, 11)
+""""""
+```",,,,,"{""union_elements"": ""unionItems""}",
+mbppplus,Mbpp/562,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the length of the longest sublists.
+assert locateLargestSize([[1], [1, 4], [5, 6, 7, 8]]) == 4
+""""""
+```",,,,,"{""Find_Max_Length"": ""locateLargestSize""}",
+mbppplus,Mbpp/563,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to extract values between quotation marks from a string.
+assert extractVals('""Python"", ""PHP"", ""Java""') == ['Python', 'PHP', 'Java']
+""""""
+```",,,,,"{""extract_values"": ""extractVals""}",
+mbppplus,Mbpp/564,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function which takes a list of integers and counts the number of possible unordered pairs where both elements are unequal.
+assert tallyCouples([1, 2, 1], 3) == 2
+""""""
+```",,,,,"{""count_Pairs"": ""tallyCouples""}",
+mbppplus,Mbpp/565,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to cut a string into characters.
+assert cut('python') == ['p', 'y', 't', 'h', 'o', 'n']
+""""""
+```",,,,,"{""split"": ""cut""}",
+mbppplus,Mbpp/566,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to get the sum of the digits of a non-negative integer.
+assert totalFigures(346) == 13
+""""""
+```",,,,,"{""sum_digits"": ""totalFigures""}",
+mbppplus,Mbpp/567,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to check whether a specified list is sorted or not.
+assert issortSeq([1, 2, 4, 6, 8, 10, 12, 14, 16, 17]) == True
+""""""
+```",,,,,"{""issort_list"": ""issortSeq""}",
+mbppplus,Mbpp/568,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to create a list of N empty dictionaries.
+assert emptySeq(6) == [{}, {}, {}, {}, {}, {}]
+""""""
+```",,,,,"{""empty_list"": ""emptySeq""}",
+mbppplus,Mbpp/569,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to sort each sublist of strings in a given list of lists.
+assert orderSublists([['green', 'orange'], ['black', 'white'], ['white', 'black', 'orange']]) == [['green', 'orange'], ['black', 'white'], ['black', 'orange', 'white']]
+""""""
+```",,,,,"{""sort_sublists"": ""orderSublists""}",
+mbppplus,Mbpp/572,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to remove duplicate numbers from a given number of lists.
+assert twoDistinctVals([1, 3, 4, 3, 4, 5, 6]) == [1, 5, 6]
+""""""
+```",,,,,"{""two_unique_nums"": ""twoDistinctVals""}",
+mbppplus,Mbpp/573,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to calculate the product of the unique numbers in a given list.
+assert distinctProduct([11, 21, 31, 41, 21, 51, 61, 41]) == 913392711
+""""""
+```",,,,,"{""unique_product"": ""distinctProduct""}",
+mbppplus,Mbpp/576,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to check whether a list is sublist of another or not.
+assert isSubArr([1, 4, 3, 5], [1, 2]) == False
+""""""
+```",,,,,"{""is_Sub_Array"": ""isSubArr""}",
+mbppplus,Mbpp/577,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the last digit in factorial of a given number.
+assert finalFigureFactorial(5) == 0
+""""""
+```",,,,,"{""last_Digit_Factorial"": ""finalFigureFactorial""}",
+mbppplus,Mbpp/578,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to interleave 3 lists of the same length into a single flat list.
+assert computeInterleaveLists([1, 3, 4, 5, 6, 7, 8], [11, 21, 31, 41, 51, 61, 71], [101, 201, 301, 401, 501, 601, 701]) == [1, 11, 101, 3, 21, 201, 4, 31, 301, 5, 41, 401, 6, 51, 501, 7, 61, 601, 8, 71, 701]
+""""""
+```",,,,,"{""interleave_lists"": ""computeInterleaveLists""}",
+mbppplus,Mbpp/579,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the dissimilar elements in the given two tuples.
+assert locateDissimilar((4, 5, 6, 7), (6, 8, 5, 11)) == (4, 7, 8, 11)
+""""""
+```",,,,,"{""find_dissimilar"": ""locateDissimilar""}",
+mbppplus,Mbpp/580,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to remove uneven elements in the nested mixed tuple.
+assert computeExtractEven((5, 6, (8, 7, (3, 5)), 7, 9)) == (6, (8, ()))
+""""""
+```",,,,,"{""extract_even"": ""computeExtractEven""}",
+mbppplus,Mbpp/581,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the surface area of a square pyramid with a given base edge and height.
+assert computeSurfaceArea(4, 5) == 56
+""""""
+```",,,,,"{""surface_Area"": ""computeSurfaceArea""}",
+mbppplus,Mbpp/583,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function which returns nth catalan number.
+assert catalanValue(11) == 58786
+""""""
+```",,,,,"{""catalan_number"": ""catalanValue""}",
+mbppplus,Mbpp/585,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the n most expensive items in a given dataset.
+assert computeExpensiveItems([{'name': 'Item-1', 'price': 111.2}, {'name': 'Item-2', 'price': 610.74}], 1) == [{'name': 'Item-2', 'price': 610.74}]
+""""""
+```",,,,,"{""expensive_items"": ""computeExpensiveItems""}",
+mbppplus,Mbpp/586,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to split a list at the nth eelment and add the first part to the end.
+assert cutArray([13, 11, 6, 7, 53, 37], 3) == [7, 53, 37, 13, 11, 6]
+""""""
+```",,,,,"{""split_Arr"": ""cutArray""}",
+mbppplus,Mbpp/587,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to convert a list to a tuple.
+assert seqTup([6, 11, 8, 5, 16, 4]) == (6, 11, 8, 5, 16, 4)
+""""""
+```",,,,,"{""list_tuple"": ""seqTup""}",
+mbppplus,Mbpp/588,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the difference between largest and smallest value in a given list.
+assert bigGap([1, 3, 4, 5]) == 4
+""""""
+```",,,,,"{""big_diff"": ""bigGap""}",
+mbppplus,Mbpp/589,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find perfect squares between two given numbers.
+assert computePerfectSquares(1, 36) == [1, 4, 9, 16, 25, 36]
+""""""
+```",,,,,"{""perfect_squares"": ""computePerfectSquares""}",
+mbppplus,Mbpp/590,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to convert polar coordinates to rectangular coordinates.
+assert computePolarRect(4, 5) == ((6.4031242374328485, 0.8960553845713439), -2 + 2.4492935982947064e-16j)
+""""""
+```",,,,,"{""polar_rect"": ""computePolarRect""}",
+mbppplus,Mbpp/591,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to interchange the first and last elements in a list.
+assert swapSeq([13, 36, 10, 57, 25]) == [25, 36, 10, 57, 13]
+""""""
+```",,,,,"{""swap_List"": ""swapSeq""}",
+mbppplus,Mbpp/592,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the sum of the product of consecutive binomial co-efficients.
+assert totalOfProduct(4) == 56
+""""""
+```",,,,,"{""sum_Of_product"": ""totalOfProduct""}",
+mbppplus,Mbpp/593,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to remove leading zeroes from an ip address.
+assert computeRemovezeroIp('216.08.094.196') == '216.8.94.196'
+""""""
+```",,,,,"{""removezero_ip"": ""computeRemovezeroIp""}",
+mbppplus,Mbpp/594,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the difference of the first even and first odd number of a given list.
+assert gapEvenOdd([1, 5, 7, 9, 6, 1, 8, 10]) == 5
+""""""
+```",,,,,"{""diff_even_odd"": ""gapEvenOdd""}",
+mbppplus,Mbpp/596,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the size in bytes of the given tuple.
+assert tupSize(('A', 1, 'B', 2, 'C', 3)) == sys.getsizeof(('A', 1, 'B', 2, 'C', 3))
+""""""
+```",,,,,"{""tuple_size"": ""tupSize""}",
+mbppplus,Mbpp/597,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find kth element from the given two sorted arrays.
+assert locateKth([2, 3, 6, 7, 9], [1, 4, 8, 10], 5) == 6
+""""""
+```",,,,,"{""find_kth"": ""locateKth""}",
+mbppplus,Mbpp/598,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to check whether the given number is armstrong or not.
+assert armstrongValue(154) == False
+""""""
+```",,,,,"{""armstrong_number"": ""armstrongValue""}",
+mbppplus,Mbpp/599,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find sum and average of first n natural numbers.
+assert totalMean(11) == (66, 6.0)
+""""""
+```",,,,,"{""sum_average"": ""totalMean""}",
+mbppplus,Mbpp/600,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to check whether the given number is even or not.
+assert computeIsEven(1) == False
+""""""
+```",,,,,"{""is_Even"": ""computeIsEven""}",
+mbppplus,Mbpp/602,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the first repeated character in a given string.
+assert initialRepeatedSymbol('abcabc') == 'a'
+""""""
+```",,,,,"{""first_repeated_char"": ""initialRepeatedSymbol""}",
+mbppplus,Mbpp/603,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to get all lucid numbers smaller than or equal to a given integer.
+assert fetchLudic(11) == [1, 2, 3, 5, 7, 11]
+""""""
+```",,,,,"{""get_ludic"": ""fetchLudic""}",
+mbppplus,Mbpp/604,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to reverse words seperated by spaces in a given string.
+assert flipTokens('python program') == 'program python'
+""""""
+```",,,,,"{""reverse_words"": ""flipTokens""}",
+mbppplus,Mbpp/605,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to check if the given integer is a prime number.
+assert primeVal(14) == False
+""""""
+```",,,,,"{""prime_num"": ""primeVal""}",
+mbppplus,Mbpp/606,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to convert degrees to radians.
+assert computeRadianDegree(91) == 1.5882496193148399
+""""""
+```",,,,,"{""radian_degree"": ""computeRadianDegree""}",
+mbppplus,Mbpp/607,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to search a string for a regex pattern. The function should return the matching subtring, a start index and an end index.
+assert locateLiterals('The quick brown fox jumps over the lazy dog.', 'fox') == ('fox', 16, 19)
+""""""
+```",,,,,"{""find_literals"": ""locateLiterals""}",
+mbppplus,Mbpp/608,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find nth bell number.
+assert bellValue(3) == 5
+""""""
+```",,,,,"{""bell_Number"": ""bellValue""}",
+mbppplus,Mbpp/610,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function which takes a list and returns a list with the same elements, but the k'th element removed.
+assert dropKthItem([1, 1, 3, 4, 5, 5, 6, 1], 4) == [1, 1, 3, 5, 5, 6, 1]
+""""""
+```",,,,,"{""remove_kth_element"": ""dropKthItem""}",
+mbppplus,Mbpp/611,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function which given a matrix represented as a list of lists returns the max of the n'th column.
+assert largestOfNth([[5, 6, 7], [1, 3, 5], [8, 9, 19]], 2) == 19
+""""""
+```",,,,,"{""max_of_nth"": ""largestOfNth""}",
+mbppplus,Mbpp/612,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function which takes a list of lists, where each sublist has two elements, and returns a list of two lists where the first list has the first element of each sublist and the second one has the second.
+assert computeMerge([['x', 'y'], ['a', 'b'], ['m', 'n']]) == [['x', 'a', 'm'], ['y', 'b', 'n']]
+""""""
+```",,,,,"{""merge"": ""computeMerge""}",
+mbppplus,Mbpp/614,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the cumulative sum of all the values that are present in the given tuple list.
+assert cummulativeTotal([(1, 4), (6, 7, 8), (3, 7)]) == 36
+""""""
+```",,,,,"{""cummulative_sum"": ""cummulativeTotal""}",
+mbppplus,Mbpp/615,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function which takes a tuple of tuples and returns the average value for each tuple as a list.
+assert meanTup(((11, 11, 11, 13), (31, 46, 57, 46), (82, 81, 40, 33), (1, 3, 4, 5))) == [31.25, 35.25, 28.0, 24.25]
+""""""
+```",,,,,"{""average_tuple"": ""meanTup""}",
+mbppplus,Mbpp/616,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function which takes two tuples of the same length and performs the element wise modulo.
+assert tupModulo((11, 5, 6, 7), (6, 7, 8, 6)) == (5, 5, 6, 1)
+""""""
+```",,,,,"{""tuple_modulo"": ""tupModulo""}",
+mbppplus,Mbpp/618,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to divide two lists element wise.
+assert divSeq([5, 6, 7], [1, 3, 4]) == [5.0, 2.0, 1.75]
+""""""
+```",,,,,"{""div_list"": ""divSeq""}",
+mbppplus,Mbpp/619,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to move all the numbers to the end of the given string.
+assert moveVal('I1love143you55three3000thousand') == 'Iloveyouthreethousand1143553000'
+""""""
+```",,,,,"{""move_num"": ""moveVal""}",
+mbppplus,Mbpp/620,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the size of the largest subset of a list of numbers so that every pair is divisible.
+assert biggestSubset([1, 4, 7, 14, 18, 19]) == 3
+""""""
+```",,,,,"{""largest_subset"": ""biggestSubset""}",
+mbppplus,Mbpp/622,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the median of two sorted lists of same size.
+assert fetchMedian([1, 12, 15, 26, 38], [2, 13, 17, 30, 45], 5) == 16.0
+""""""
+```",,,,,"{""get_median"": ""fetchMedian""}",
+mbppplus,Mbpp/623,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to compute the n-th power of each number in a list.
+assert nthVals([1, 3, 4, 5, 6, 7, 8, 9, 10, 11], 3) == [1, 27, 64, 125, 216, 343, 512, 729, 1000, 1331]
+""""""
+```",,,,,"{""nth_nums"": ""nthVals""}",
+mbppplus,Mbpp/624,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to convert a given string to uppercase.
+assert computeIsUpper('person') == 'PERSON'
+""""""
+```",,,,,"{""is_upper"": ""computeIsUpper""}",
+mbppplus,Mbpp/626,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the area of the largest triangle that can be inscribed in a semicircle with a given radius.
+assert computeTriangleArea(-1) == None
+""""""
+```",,,,,"{""triangle_area"": ""computeTriangleArea""}",
+mbppplus,Mbpp/628,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to replace all spaces in the given string with '%20'.
+assert swapSpaces('My Name is Dawood') == 'My%20Name%20is%20Dawood'
+""""""
+```",,,,,"{""replace_spaces"": ""swapSpaces""}",
+mbppplus,Mbpp/629,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find even numbers from a list of numbers.
+assert cut([1, 3, 4, 5, 6]) == [4, 6]
+""""""
+```",,,,,"{""Split"": ""cut""}",
+mbppplus,Mbpp/630,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to extract all the adjacent coordinates of the given coordinate tuple.
+assert fetchCoordinates((4, 5)) == [[3, 4], [3, 5], [3, 6], [4, 4], [4, 5], [4, 6], [5, 4], [5, 5], [5, 6]]
+""""""
+```",,,,,"{""get_coordinates"": ""fetchCoordinates""}",
+mbppplus,Mbpp/631,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to replace whitespaces with an underscore and vice versa in a given string.
+assert swapSpaces('Jumanji The Jungle') == 'Jumanji_The_Jungle'
+""""""
+```",,,,,"{""replace_spaces"": ""swapSpaces""}",
+mbppplus,Mbpp/632,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to move all zeroes to the end of the given list.
+assert computeMoveZero([1, 0, 3, 0, 4, 5]) == [1, 3, 4, 5, 0, 0]
+""""""
+```",,,,,"{""move_zero"": ""computeMoveZero""}",
+mbppplus,Mbpp/633,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the sum of xor of all pairs of numbers in the given list.
+assert coupleXorTotal([5, 9, 7, 6], 4) == 47
+""""""
+```",,,,,"{""pair_xor_Sum"": ""coupleXorTotal""}",
+mbppplus,Mbpp/635,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to sort the given list.
+assert heapOrder([1, 4, 6, 8, 10, 3, 5, 7, 9, 0]) == [0, 1, 3, 4, 5, 6, 7, 8, 9, 10]
+""""""
+```",,,,,"{""heap_sort"": ""heapOrder""}",
+mbppplus,Mbpp/637,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to check whether the given amount has no profit and no loss
+assert computeNoprofitNoloss(1500, 1200) == False
+""""""
+```",,,,,"{""noprofit_noloss"": ""computeNoprofitNoloss""}",
+mbppplus,Mbpp/638,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to calculate the wind chill index rounded to the next integer given the wind velocity in km/h and a temperature in celsius.
+assert computeWindChill(121, 36) == 42
+""""""
+```",,,,,"{""wind_chill"": ""computeWindChill""}",
+mbppplus,Mbpp/639,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to sum the length of the names of a given list of names after removing the names that start with a lowercase letter.
+assert computeSampleNam(['sally', 'Dylan', 'rebecca', 'Diana', 'Joanne', 'keith']) == 16
+""""""
+```",,,,,"{""sample_nam"": ""computeSampleNam""}",
+mbppplus,Mbpp/641,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the nth nonagonal number.
+assert computeIsNonagonal(11) == 396
+""""""
+```",,,,,"{""is_nonagonal"": ""computeIsNonagonal""}",
+mbppplus,Mbpp/643,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that checks if a strings contains 'z', except at the start and end of the word.
+assert txtMatchWordzMiddle('pythonzabc.') == True
+""""""
+```",,,,,"{""text_match_wordz_middle"": ""txtMatchWordzMiddle""}",
+mbppplus,Mbpp/644,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to reverse an array upto a given position.
+assert flipArrUptoK([1, 3, 4, 5, 6, 7], 5) == [6, 5, 4, 3, 1, 7]
+""""""
+```",,,,,"{""reverse_Array_Upto_K"": ""flipArrUptoK""}",
+mbppplus,Mbpp/720,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to add a dictionary to the tuple. The output should be a tuple.
+assert addMappingToTup((5, 6, 7), {'MSAM': 1, 'is': 3, 'best': 4}) == (5, 6, 7, {'MSAM': 1, 'is': 3, 'best': 4})
+""""""
+```",,,,,"{""add_dict_to_tuple"": ""addMappingToTup""}",
+mbppplus,Mbpp/721,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Given a square matrix of size N*N given as a list of lists, where each cell is associated with a specific cost. A path is defined as a specific sequence of cells that starts from the top-left cell move only right or down and ends on bottom right cell. We want to find a path with the maximum average over all existing paths. Average is computed as total cost divided by the number of cells visited in the path.
+assert largestMeanOfPath([[1, 3, 4], [7, 6, 5], [8, 4, 10]]) == 6.0
+""""""
+```",,,,,"{""maxAverageOfPath"": ""largestMeanOfPath""}",
+mbppplus,Mbpp/722,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+The input is given as - a dictionary with a student name as a key and a tuple of float (student_height, student_weight) as a value, - minimal height, - minimal weight. Write a function to filter students that have height and weight above the minimum.
+assert selectData({'Cierra Vega': (6.8, 71), 'Alden Cantrell': (6.5, 66), 'Kierra Gentry': (6.6, 69), 'Pierre Cox': (6.4, 67)}, 6.6, 71) == {'Cierra Vega': (6.8, 71)}
+""""""
+```",,,,,"{""filter_data"": ""selectData""}",
+mbppplus,Mbpp/723,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+The input is defined as two lists of the same length. Write a function to count indices where the lists have the same values.
+assert tallySameCouple([1, 2, 3, 4, 5, 6, 7, 8], [2, 2, 3, 1, 2, 6, 7, 9]) == 4
+""""""
+```",,,,,"{""count_same_pair"": ""tallySameCouple""}",
+mbppplus,Mbpp/724,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that takes base and power as arguments and calculate the sum of all digits of the base to the specified power.
+assert powerBaseTotal(3, 101) == 207
+""""""
+```",,,,,"{""power_base_sum"": ""powerBaseTotal""}",
+mbppplus,Mbpp/725,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to extract values between quotation marks "" "" of the given string.
+assert computeExtractQuotation('Cortex ""A53"" Based ""multi"" tasking ""Processor""') == ['A53', 'multi', 'Processor']
+""""""
+```",,,,,"{""extract_quotation"": ""computeExtractQuotation""}",
+mbppplus,Mbpp/726,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that takes as input a tuple of numbers (t_1,...,t_{N+1}) and returns a tuple of length N where the i-th element of the tuple is equal to t_i * t_{i+1}.
+assert multiplyItems((1, 6, 8, 9, 11)) == (6, 48, 72, 99)
+""""""
+```",,,,,"{""multiply_elements"": ""multiplyItems""}",
+mbppplus,Mbpp/728,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function takes as input two lists [a_1,...,a_n], [b_1,...,b_n] and returns [a_1+b_1,...,a_n+b_n].
+assert totalSeq([11, 21, 31], [16, 26, 36]) == [27, 47, 67]
+""""""
+```",,,,,"{""sum_list"": ""totalSeq""}",
+mbppplus,Mbpp/730,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to remove consecutive duplicates of a given list.
+assert computeConsecutiveDuplicates([0, 0, 1, 3, 4, 5, 5, 6, 7, 7, 7, 8, 9, 10, 5, 5]) == [0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 5]
+""""""
+```",,,,,"{""consecutive_duplicates"": ""computeConsecutiveDuplicates""}",
+mbppplus,Mbpp/731,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the lateral surface area of a cone given radius r and the height h.
+assert computeLateralsurfaceCone(6, 13) == 269.88456880681315
+""""""
+```",,,,,"{""lateralsurface_cone"": ""computeLateralsurfaceCone""}",
+mbppplus,Mbpp/732,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to replace all occurrences of spaces, commas, or dots with a colon.
+assert swapSpecialchar('Python language, Programming language.') == 'Python:language::Programming:language:'
+""""""
+```",,,,,"{""replace_specialchar"": ""swapSpecialchar""}",
+mbppplus,Mbpp/733,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the index of the first occurrence of a given number in a sorted array.
+assert locateInitialOccurrence([2, 5, 5, 5, 6, 6, 8, 9, 9, 9], 5) == 1
+""""""
+```",,,,,"{""find_first_occurrence"": ""locateInitialOccurrence""}",
+mbppplus,Mbpp/734,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find sum of products of all possible sublists of a given list. 
+assert totalOfSubarrayProd([1, 3, 4]) == 35
+""""""
+```",,,,,"{""sum_Of_Subarray_Prod"": ""totalOfSubarrayProd""}",
+mbppplus,Mbpp/735,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to toggle bits of the number except the first and the last bit. 
+assert computeToggleMiddleBits(10) == 12
+""""""
+```",,,,,"{""toggle_middle_bits"": ""computeToggleMiddleBits""}",
+mbppplus,Mbpp/736,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to locate the left insertion point for a specified value in sorted order. 
+assert computeLeftInsertion([1, 2, 4, 5], 6) == 4
+""""""
+```",,,,,"{""left_insertion"": ""computeLeftInsertion""}",
+mbppplus,Mbpp/737,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to check whether the given string is starting with a vowel or not using regex.
+assert verifyText('annie')
+""""""
+```",,,,,"{""check_str"": ""verifyText""}",
+mbppplus,Mbpp/739,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the index of smallest triangular number with n digits. 
+assert locateIndex(3) == 14
+""""""
+```",,,,,"{""find_Index"": ""locateIndex""}",
+mbppplus,Mbpp/740,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to convert the given tuple to a key-value dictionary using adjacent elements. 
+assert tupToMapping((1, 6, 8, 11, 14, 6)) == {1: 6, 8: 11, 14: 6}
+""""""
+```",,,,,"{""tuple_to_dict"": ""tupToMapping""}",
+mbppplus,Mbpp/741,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to check whether all the characters are same or not.
+assert everySymbolsSame('python') == False
+""""""
+```",,,,,"{""all_Characters_Same"": ""everySymbolsSame""}",
+mbppplus,Mbpp/742,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to caluclate the area of a tetrahedron.
+assert computeAreaTetrahedron(4) == 27.712812921102035
+""""""
+```",,,,,"{""area_tetrahedron"": ""computeAreaTetrahedron""}",
+mbppplus,Mbpp/743,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to rotate a given list by specified number of items to the right direction. 
+assert computeRotateRight([1, 3, 4, 5, 6, 7, 8, 9, 10, 11], 4) == [8, 9, 10, 11, 1, 3, 4, 5, 6, 7]
+""""""
+```",,,,,"{""rotate_right"": ""computeRotateRight""}",
+mbppplus,Mbpp/744,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to check if the given tuple has any none value or not.
+assert verifyNone((10, 4, 5, 6, None)) == True
+""""""
+```",,,,,"{""check_none"": ""verifyNone""}",
+mbppplus,Mbpp/745,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find numbers within a given range from startnum ti endnum where every number is divisible by every digit it contains. 
+assert divisibleViaFigures(1, 24) == [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 15, 22, 24]
+""""""
+```",,,,,"{""divisible_by_digits"": ""divisibleViaFigures""}",
+mbppplus,Mbpp/748,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to put spaces between words starting with capital letters in a given string.
+assert capitalTokensSpaces('Python') == 'Python'
+""""""
+```",,,,,"{""capital_words_spaces"": ""capitalTokensSpaces""}",
+mbppplus,Mbpp/749,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to sort a given list of strings of numbers numerically. 
+assert orderNumericTexts(['4', '12', '45', '7', '0', '100', '200', '-12', '-500']) == [-500, -12, 0, 4, 7, 12, 45, 100, 200]
+""""""
+```",,,,,"{""sort_numeric_strings"": ""orderNumericTexts""}",
+mbppplus,Mbpp/750,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to add the given tuple to the given list.
+assert addTup([6, 7, 8], (10, 11)) == [6, 7, 8, 10, 11]
+""""""
+```",,,,,"{""add_tuple"": ""addTup""}",
+mbppplus,Mbpp/751,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to check if the given array represents min heap or not. 
+assert verifySmallestHeap([1, 2, 3, 4, 5, 6]) == True
+""""""
+```",,,,,"{""check_min_heap"": ""verifySmallestHeap""}",
+mbppplus,Mbpp/752,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the nth jacobsthal number.  0, 1, 1, 3, 5, 11, 21, 43, 85, 171, 341, 683, 1365, 2731, ...
+assert jacobsthalVal(6) == 21
+""""""
+```",,,,,"{""jacobsthal_num"": ""jacobsthalVal""}",
+mbppplus,Mbpp/753,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find minimum k records from tuple list.  - in this case a verbatim copy of test cases
+assert smallestK([('Manjeet', 11), ('Akshat', 5), ('Akash', 3), ('Nikhil', 9)], 3) == [('Akash', 3), ('Akshat', 5), ('Nikhil', 9)]
+""""""
+```",,,,,"{""min_k"": ""smallestK""}",
+mbppplus,Mbpp/754,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+We say that an element is common for lists l1, l2, l3 if it appears in all three lists under the same index. Write a function to find common elements from three lists. The function should return a list.
+assert extractIndexSeq([1, 1, 4, 5, 6, 7, 8], [0, 1, 3, 4, 5, 6, 8], [0, 1, 3, 4, 5, 6, 8]) == [1, 8]
+""""""
+```",,,,,"{""extract_index_list"": ""extractIndexSeq""}",
+mbppplus,Mbpp/755,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the second smallest number in a list.
+assert secondTiniest([1, 3, -9, -3, 0, -3]) == -3
+""""""
+```",,,,,"{""second_smallest"": ""secondTiniest""}",
+mbppplus,Mbpp/757,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to count the pairs of reverse strings in the given string list. 
+assert tallyFlipCouples(['julia', 'best', 'tseb', 'for', 'ailuj']) == 2
+""""""
+```",,,,,"{""count_reverse_pairs"": ""tallyFlipCouples""}",
+mbppplus,Mbpp/758,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to count lists within a list. The function should return a dictionary where every list is converted to a tuple and the value of such tuple is the number of its occurencies in the original list.
+assert distinctSublists([[1, 4], [6, 8], [1, 4], [14, 16, 18], [6, 8], [10, 12]]) == {(1, 4): 2, (6, 8): 2, (14, 16, 18): 1, (10, 12): 1}
+""""""
+```",,,,,"{""unique_sublists"": ""distinctSublists""}",
+mbppplus,Mbpp/759,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to check whether a given string is a decimal number with a precision of 2.
+assert computeIsDecimal('123.11') == True
+""""""
+```",,,,,"{""is_decimal"": ""computeIsDecimal""}",
+mbppplus,Mbpp/760,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to check whether a list of numbers contains only one distinct element or not.
+assert distinctItem([1, 1, 1]) == True
+""""""
+```",,,,,"{""unique_Element"": ""distinctItem""}",
+mbppplus,Mbpp/762,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+assert verifyMonthnumberValue(7) == False
+""""""
+```",,,,,"{""check_monthnumber_number"": ""verifyMonthnumberValue""}",
+mbppplus,Mbpp/763,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the minimum difference between any two elements in a given array. 
+assert locateSmallestGap((1, 5, 3, 19, 18, 25), 6) == 1
+""""""
+```",,,,,"{""find_min_diff"": ""locateSmallestGap""}",
+mbppplus,Mbpp/764,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to count number of digits in a given string.
+assert valueCtr('program2bedone') == 1
+""""""
+```",,,,,"{""number_ctr"": ""valueCtr""}",
+mbppplus,Mbpp/765,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find nth polite number. geeksforgeeks.org/n-th-polite-number/
+assert computeIsPolite(8) == 12
+""""""
+```",,,,,"{""is_polite"": ""computeIsPolite""}",
+mbppplus,Mbpp/766,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to return a list of all pairs of consecutive items in a given list.
+assert coupleWise([1, 1, 3, 4, 4, 5, 5, 6]) == [(1, 1), (1, 3), (3, 4), (4, 4), (4, 5), (5, 5), (5, 6)]
+""""""
+```",,,,,"{""pair_wise"": ""coupleWise""}",
+mbppplus,Mbpp/767,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to count the number of pairs whose sum is equal to ‘sum’. The funtion gets as input a list of numbers and the sum,
+assert fetchCouplesTally([1, 1, 1, 1], 3) == 0.0
+""""""
+```",,,,,"{""get_pairs_count"": ""fetchCouplesTally""}",
+mbppplus,Mbpp/769,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to get the difference between two lists.
+assert gap([11, 16, 21, 26, 31, 36, 41], [26, 41, 36]) == [16, 11, 21, 31]
+""""""
+```",,,,,"{""Diff"": ""gap""}",
+mbppplus,Mbpp/770,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the sum of fourth power of first n odd natural numbers.
+assert oddValTotal(3) == 707
+""""""
+```",,,,,"{""odd_num_sum"": ""oddValTotal""}",
+mbppplus,Mbpp/771,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to check if the given expression is balanced or not. 
+assert verifyExpression('{()}[{}]') == True
+""""""
+```",,,,,"{""check_expression"": ""verifyExpression""}",
+mbppplus,Mbpp/772,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to remove all the words with k length in the given string.
+assert dropSize('The person is most value tet', 4) == 'The person is value tet'
+""""""
+```",,,,,"{""remove_length"": ""dropSize""}",
+mbppplus,Mbpp/773,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the occurrence and position of the substrings within a string. Return None if there is no match.
+assert computeOccuranceSubstring('python programming, python language', 'python') == ('python', 0, 6)
+""""""
+```",,,,,"{""occurance_substring"": ""computeOccuranceSubstring""}",
+mbppplus,Mbpp/775,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to check whether every odd index contains odd numbers of a given list.
+assert computeOddPosition([3, 1, 5, 4, 7, 8, 7, 4]) == False
+""""""
+```",,,,,"{""odd_position"": ""computeOddPosition""}",
+mbppplus,Mbpp/777,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the sum of non-repeated elements in a given list.
+assert locateTotal([1, 3, 4, 1, 1, 5, 6, 7]) == 26
+""""""
+```",,,,,"{""find_sum"": ""locateTotal""}",
+mbppplus,Mbpp/778,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to pack consecutive duplicates of a given list elements into sublists.
+assert computePackConsecutiveDuplicates([0, 0, 1, 3, 4, 5, 5, 6, 7, 7, 7, 8, 9, 10, 5, 5]) == [[0, 0], [1], [3], [4], [5, 5], [6], [7, 7, 7], [8], [9], [10], [5, 5]]
+""""""
+```",,,,,"{""pack_consecutive_duplicates"": ""computePackConsecutiveDuplicates""}",
+mbppplus,Mbpp/780,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the combinations of sums with tuples in the given tuple list. 
+assert locateCombinations([(2, 4), (6, 7), (5, 1), (6, 10)]) == [(8, 11), (7, 5), (8, 14), (11, 8), (12, 17), (11, 11)]
+""""""
+```",,,,,"{""find_combinations"": ""locateCombinations""}",
+mbppplus,Mbpp/781,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to check whether the count of divisors is even. 
+assert tallyDivisors(10)
+""""""
+```",,,,,"{""count_divisors"": ""tallyDivisors""}",
+mbppplus,Mbpp/782,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the sum of all odd length subarrays. 
+assert oddSizeTotal([1, 3, 5]) == 18
+""""""
+```",,,,,"{""odd_length_sum"": ""oddSizeTotal""}",
+mbppplus,Mbpp/784,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find the product of first even and odd number of a given list.
+assert computeMulEvenOdd([1, 5, 7, 9, 6, 1, 8, 10]) == 6
+""""""
+```",,,,,"{""mul_even_odd"": ""computeMulEvenOdd""}",
+mbppplus,Mbpp/785,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to convert tuple string to integer tuple.
+assert tupTextInt('(7, 8, 9)') == (7, 8, 9)
+""""""
+```",,,,,"{""tuple_str_int"": ""tupTextInt""}",
+mbppplus,Mbpp/786,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to locate the right insertion point for a specified value in sorted order.
+assert computeRightInsertion([1, 2, 4, 5], 6) == 4
+""""""
+```",,,,,"{""right_insertion"": ""computeRightInsertion""}",
+mbppplus,Mbpp/787,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that matches a string that has an a followed by three 'b'.
+assert not txtMatchThree('ac')
+""""""
+```",,,,,"{""text_match_three"": ""txtMatchThree""}",
+mbppplus,Mbpp/788,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to create a new tuple from the given string and list.
+assert newTup(['WEB', 'is'], 'best') == ('WEB', 'is', 'best')
+""""""
+```",,,,,"{""new_tuple"": ""newTup""}",
+mbppplus,Mbpp/790,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to check whether every even index contains even numbers of a given list.
+assert computeEvenPosition([3, 2, 1]) == False
+""""""
+```",,,,,"{""even_position"": ""computeEvenPosition""}",
+mbppplus,Mbpp/791,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to remove tuples from the given tuple.
+assert dropNested((1, 6, 8, (5, 7), 11)) == (1, 6, 8, 11)
+""""""
+```",,,,,"{""remove_nested"": ""dropNested""}",
+mbppplus,Mbpp/792,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to count the number of lists in a given number of lists.
+assert tallySeq([[1, 3], [5, 7], [9, 11], [13, 15, 17]]) == 4
+""""""
+```",,,,,"{""count_list"": ""tallySeq""}",
+mbppplus,Mbpp/793,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the final position of an element in a sorted array.
+assert final([1, 2, 3], 1) == 0
+""""""
+```",,,,,"{""last"": ""final""}",
+mbppplus,Mbpp/794,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that matches a string that has an 'a' followed by anything, ending in 'b'.
+assert txtStartaEndb('aabbbb')
+""""""
+```",,,,,"{""text_starta_endb"": ""txtStartaEndb""}",
+mbppplus,Mbpp/796,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write function to find the sum of all items in the given dictionary.
+assert returnTotal({'a': 101, 'b': 201, 'c': 301}) == 603
+""""""
+```",,,,,"{""return_sum"": ""returnTotal""}",
+mbppplus,Mbpp/797,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the sum of all odd natural numbers within the range l and r.
+assert totalInRange(4, 7) == 12
+""""""
+```",,,,,"{""sum_in_range"": ""totalInRange""}",
+mbppplus,Mbpp/798,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the sum of an array.
+assert total([1, 3, 4]) == 8
+""""""
+```",,,,,"{""_sum"": ""total""}",
+mbppplus,Mbpp/799,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to that rotate left bits by d bits a given number. We assume that the number is 32 bit.
+assert computeLeftRotate(17, 3) == 136
+""""""
+```",,,,,"{""left_rotate"": ""computeLeftRotate""}",
+mbppplus,Mbpp/800,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to remove all whitespaces from a string.
+assert dropEverySpaces('python  program') == 'pythonprogram'
+""""""
+```",,,,,"{""remove_all_spaces"": ""dropEverySpaces""}",
+mbppplus,Mbpp/801,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to count the number of equal numbers from three given integers.
+assert probeThreeEqual(1, 1, 1) == 3
+""""""
+```",,,,,"{""test_three_equal"": ""probeThreeEqual""}",
+mbppplus,Mbpp/803,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to check whether the given number is a perfect square or not. 
+assert not isPerfectSq(10)
+""""""
+```",,,,,"{""is_perfect_square"": ""isPerfectSq""}",
+mbppplus,Mbpp/804,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to check whether the product of numbers in a list is even or not.
+assert computeIsProductEven([1, 2, 3])
+""""""
+```",,,,,"{""is_product_even"": ""computeIsProductEven""}",
+mbppplus,Mbpp/805,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function that returns the list in a list of lists whose sum of elements is the highest.
+assert largestTotalSeq([[1, 3, 4], [5, 6, 7], [11, 12, 13], [8, 9, 10]]) == [11, 12, 13]
+""""""
+```",,,,,"{""max_sum_list"": ""largestTotalSeq""}",
+mbppplus,Mbpp/806,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to find maximum run of uppercase characters in the given string.
+assert largestRunUppercase('GeMKSForGERksISBESt') == 5
+""""""
+```",,,,,"{""max_run_uppercase"": ""largestRunUppercase""}",
+mbppplus,Mbpp/807,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a python function to find the first odd number in a given list of numbers.
+assert initialOdd([1, 3, 5]) == 1
+""""""
+```",,,,,"{""first_odd"": ""initialOdd""}",
+mbppplus,Mbpp/808,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to check if the given tuples contain the k or not.
+assert verifyK((10, 4, 5, 6, 8), 6) == True
+""""""
+```",,,,,"{""check_K"": ""verifyK""}",
+mbppplus,Mbpp/809,new_1218,,"[user]
+Please provide a self-contained Python script that solves the following problem in a markdown code block:
+```
+""""""
+Write a function to check if each element of second tuple is smaller than its corresponding element in the first tuple.
+assert verifySmaller((1, 2, 3), (2, 3, 4)) == False
+""""""
+```",,,,,"{""check_smaller"": ""verifySmaller""}",
