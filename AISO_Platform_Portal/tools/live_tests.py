@@ -54,11 +54,9 @@ def push(msg):
     rel = [os.path.relpath(p, ROOT) for p in FILES]
     env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
     run = lambda *a: subprocess.run(["git", "-C", ROOT, *a], check=True, env=env)
-    run("stash", "push", "-q", "--", *rel)
-    run("pull", "-q", "--rebase", "origin", "main")
-    run("stash", "pop", "-q")
     run("add", *rel)
     run("commit", "-q", "-m", f"Live Tests：{msg}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>")
+    run("pull", "-q", "--rebase", "--autostash", "origin", "main")
     run("push", "-q", "origin", "HEAD:main")
     print("已推上線；GitHub Pages 約 1～2 分鐘後生效：https://wcsodw1.github.io/AISO_Platform/live-tests.html")
 
