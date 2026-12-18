@@ -1275,8 +1275,8 @@
  },
  "maya": {
   "title": [
-   "Project Maya: one card serves fewer than 5 users at 4K; speed holds, first-word wait is the limit",
-   "Project Maya：一張卡 4K 服務不到 5 人；速度足夠，瓶頸在首字等待"
+   "Project Maya: an inference engine made for the model — same card, same model file, more output and a shorter wait",
+   "Project Maya：模型專用推論引擎，同一張卡、同一模型檔，輸出更多、等待更短"
   ],
   "chips": [
    {
