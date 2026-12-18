@@ -1726,7 +1726,7 @@
  ],
  "today": {
   "date": "2026-12-18",
-  "updated": "10:28",
+  "updated": "10:34",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1746,8 +1746,10 @@
     "en": "CacheBlend · Inkling 2 Mini (vLLM 0.34.0rc1 + LMCache 0.5.7)",
     "zh": "CacheBlend・Inkling 2 Mini（vLLM 0.34.0rc1＋LMCache 0.5.7）",
     "status": "run",
-    "start": "10:17",
-    "end": "10:55"
+    "start": "10:34",
+    "end": "10:55",
+    "note_zh": "第一次 blend 啟動失敗（版本相容問題），10:34 重跑 blend 段",
+    "note_en": "First blend start failed (version compatibility); blend part re-run from 10:34"
    },
    {
     "n": 3,
@@ -1756,7 +1758,9 @@
     "zh": "CacheBlend・Gemma 4 26B 新版本對照（條件式：Inkling 出現 blend 比對才跑，否則跳過）",
     "status": "queue",
     "start": "",
-    "end": ""
+    "end": "",
+    "note_zh": "第 2 項跑完再決定跑或跳過",
+    "note_en": "Run or skip decided after item 2"
    },
    {
     "n": 4,
@@ -1765,7 +1769,7 @@
     "zh": "新題 4 套・Inkling 2 Mini A 半",
     "status": "queue",
     "start": "10:55",
-    "end": "14:00",
+    "end": "13:30",
     "note_en": "64K is the least certain estimate",
     "note_zh": "64K 的推估最不準"
    },
