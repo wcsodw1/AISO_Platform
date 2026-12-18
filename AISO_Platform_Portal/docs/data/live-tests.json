@@ -1726,7 +1726,7 @@
  ],
  "today": {
   "date": "2026-12-18",
-  "updated": "10:20",
+  "updated": "10:28",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1774,19 +1774,19 @@
     "gpu": 3,
     "en": "New questions, 4 sets · Gemma 4 26B",
     "zh": "新題 4 套・Gemma 4 26B",
-    "status": "run",
+    "status": "done",
     "start": "10:05",
-    "end": "10:30",
-    "note_en": "HumanEval+ rewritten done 10:07; MBPP+ rewritten done 10:14; RULER 8K new running; RULER 64K new about 10:30",
-    "note_zh": "HumanEval+ 改寫 10:07 完成；MBPP+ 改寫 10:14 完成；RULER 8K 新題執行中；RULER 64K 新題約 10:30"
+    "end": "10:27",
+    "note_en": "All 4 sets done (HumanEval+, MBPP+ rewritten; RULER 8K / 64K new); scores pending R&D",
+    "note_zh": "4 套全部跑完（HumanEval+、MBPP+ 改寫，RULER 8K／64K 新題）；分數待研發部判讀"
    },
    {
     "n": 6,
     "gpu": 3,
     "en": "New questions, 4 sets · Inkling 2 Mini, half B",
     "zh": "新題 4 套・Inkling 2 Mini B 半",
-    "status": "queue",
-    "start": "10:30",
+    "status": "run",
+    "start": "10:27",
     "end": "13:00"
    }
   ]
