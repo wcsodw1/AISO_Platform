@@ -1726,7 +1726,7 @@
  ],
  "today": {
   "date": "2026-12-18",
-  "updated": "10:42",
+  "updated": "11:30",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1770,8 +1770,8 @@
     "status": "run",
     "start": "10:40",
     "end": "13:30",
-    "note_en": "64K is the least certain estimate",
-    "note_zh": "64K 的推估最不準"
+    "note_en": "Coding sets graded; RULER 64K left",
+    "note_zh": "程式題評完；剩 RULER 64K"
    },
    {
     "n": 5,
@@ -1791,7 +1791,9 @@
     "zh": "新題 4 套・Inkling 2 Mini B 半",
     "status": "run",
     "start": "10:27",
-    "end": "13:00"
+    "end": "13:00",
+    "note_zh": "程式題評完；剩 RULER 64K",
+    "note_en": "Coding sets graded; RULER 64K left"
    }
   ]
  }
