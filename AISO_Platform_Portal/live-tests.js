@@ -49,7 +49,7 @@
   const at = (d, t) => new Date(`${d}T${(t || "00:00").padStart(5, "0")}:00+08:00`);
   function today(D) {
     const T = D.today; if (!T) return;
-    const rows = (T.rows || []).filter(r => r.status !== "done"), running = rows.filter(r => r.status === "run");
+    const rows = (T.rows || []).filter(r => r.status !== "done" && r.status !== "skip"), running = rows.filter(r => r.status === "run");
     const cards = new Set(running.map(r => r.gpu)).size;
     const old = running.length && now() - at(T.date, T.updated) > 3600e3;
     $("ltHead").innerHTML = `<b>${running.length ? bi(`${cards} ${cards === 1 ? "card" : "cards"} running`, `${cards} 張 GPU 執行中`) : bi("No GPU running now", "目前沒有 GPU 在跑")}</b>` +
@@ -65,7 +65,7 @@
   function finished(D, S, M) {
     const out = [], seen = new Set(), put = o => { const k = o.d + (o.zh || "").slice(0, 24); if (seen.has(k)) return; seen.add(k); out.push(o); };
     const T = D.today || {};
-    (T.rows || []).filter(r => r.status === "done").forEach(r => put({ d: T.date, t: r.end, zh: r.zh, en: r.en, gpu: r.gpu, res: [r.note_en || "", r.note_zh || ""], href: r.href }));
+    (T.rows || []).filter(r => r.status === "done" || r.status === "skip").forEach(r => put({ d: T.date, t: r.end, zh: r.zh, en: r.en, gpu: r.gpu, res: r.status === "skip" ? ["Skipped" + (r.note_en ? ": " + r.note_en : ""), "跳過" + (r.note_zh ? "：" + r.note_zh : "")] : [r.note_en || "", r.note_zh || ""], href: r.href }));
     const sec = k => ((S && S.sections || []).find(s => s.key === k) || {}).rows || [];
     sec("done").forEach(r => { const m = (r.time_zh || "").match(/(\d{1,2})\/(\d{1,2})(?:\s+(\d{1,2}:\d\d))?/); if (!m) return;
       put({ d: `2026-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}`, t: m[3] || "", zh: r.zh, en: r.en, gpu: "", res: [r.what_en || "", r.what_zh || ""], href: r.href }); });
