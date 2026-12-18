@@ -166,8 +166,8 @@
    "tone": "bad",
    "label_en": "Conclusion",
    "label_zh": "結論",
-   "sum_en": "Not adopted for reordered documents for now; sending the same request again is 67% faster to the first word. Next: follow when LMCache connects CacheBlend to vLLM, then re-test on Gemma 4 26B and Inkling 2 Mini. Inkling 2 Mini results about 10:55 (12/18).",
-   "sum_zh": "換順序情境暫不採用；同一請求重送首字可快 67%。後續工作：追蹤 LMCache 何時把 CacheBlend 接入 vLLM，接上後以 Gemma 4 26B、Inkling 2 Mini 重測。Inkling 2 Mini 結果約 12/18 10:55 補上。",
+   "sum_en": "Not adopted for reordered documents for now; sending the same request again is 67% faster to the first word. Next: follow when LMCache connects CacheBlend to vLLM, then re-test on Gemma 4 26B and Inkling 2 Mini.",
+   "sum_zh": "換順序情境暫不採用；同一請求重送首字可快 67%。後續工作：追蹤 LMCache 何時把 CacheBlend 接入 vLLM，接上後以 Gemma 4 26B、Inkling 2 Mini 重測。",
    "data": [
     [
      "Gemma 4 26B, vLLM 0.31.0 + LMCache 0.5.6, one RTX PRO6000, re-test 12/18",
@@ -233,7 +233,11 @@
       }
      ]
     ]
-   }
+   },
+   "after": [
+    "Inkling 2 Mini: cannot be measured with the current versions. The vLLM 0.34 that loads Inkling and LMCache 0.5.7 have incompatible interfaces; with CacheBlend on, startup fails or the first request errors. After one adapter fix a second incompatibility remains; changing more would mean modifying the engine and the result would not be trustworthy, so the test was stopped. From the code, this version also does not call CacheBlend's matching, so once connected it is expected to behave like Gemma — reuse only when the beginning is identical. Gemma 4 26B and Inkling will be re-tested together once LMCache connects CacheBlend to vLLM.",
+    "Inkling 2 Mini：現有版本無法實測。能載入 Inkling 的 vLLM 0.34 與 LMCache 0.5.7 介面不相容，開 CacheBlend 時啟動失敗或第一個請求就出錯；補一處轉接後仍有第二處不相容，再改等於修改引擎，結果不可信，因此停止。依程式碼，此版本同樣不會呼叫 CacheBlend 的比對功能，接上後預期也與 Gemma 相同，只有開頭相同時能重用。待 LMCache 把 CacheBlend 接進 vLLM 後，Gemma 4 26B 與 Inkling 一起重測。"
+   ]
   }
  ],
  "full": {

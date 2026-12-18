@@ -1726,7 +1726,7 @@
  ],
  "today": {
   "date": "2026-12-18",
-  "updated": "10:41",
+  "updated": "10:42",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1748,8 +1748,8 @@
     "status": "done",
     "start": "10:34",
     "end": "10:40",
-    "note_zh": "Inkling 的 blend 段因 vLLM／LMCache 版本不相容無法執行，只有對照組數字；說明待研發部判讀",
-    "note_en": "Inkling's blend part could not run (vLLM / LMCache versions incompatible); baseline numbers only; explanation pending R&D"
+    "note_zh": "結果：無法實測（vLLM 0.34 與 LMCache 0.5.7 介面不相容）",
+    "note_en": "Result: could not be measured (vLLM 0.34 and LMCache 0.5.7 interfaces incompatible)"
    },
    {
     "n": 3,
