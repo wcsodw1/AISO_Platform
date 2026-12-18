@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-18",
  "headline": {
   "en": "Performance: first word 72% sooner, 64% more words per second (GPT-OSS-20B)",
   "zh": "效能提升：首字提早 72%、每秒輸出增加 64%（GPT-OSS-20B）",
@@ -13,8 +13,8 @@
     "價值：於 GPT-OSS-20B 上，首字提早 72%，每秒輸出增加 64%。"
    ],
    [
-    "Different document order (CacheBlend): tried on Gemma 4 26B and paused — a repeat is 2.8x faster, a new order reuses nothing yet.",
-    "文件順序變更（CacheBlend）：以 Gemma 4 26B 試驗後暫停——原序重送快 2.8 倍，順序變更目前仍無法重用。"
+    "Different document order (CacheBlend): re-tested 12/18 on Gemma 4 26B — a new order still reuses nothing; the same request sent again is 67% faster to the first word.",
+    "文件順序變更（CacheBlend）：12/18 以 Gemma 4 26B 補測——換順序後仍無法重用；同一請求再次傳送首字快 67%。"
    ],
    [
     "Conclusion: worth using when documents come back after the graphics card has dropped them. Against vLLM's own reuse the first word came 3 to 4 times sooner; answers were as good.",
@@ -150,73 +150,79 @@
    "en": "Does a different order work?",
    "zh": "文件順序變更之相容性",
    "status": "done",
-   "mean_en": "RAG sends the same documents in a new order; CacheBlend aims to reuse them anyway.",
-   "mean_zh": "RAG 常以不同順序重送相同文件；CacheBlend 的目標是於此情境仍可重用快取。",
+   "mean_en": "Tests whether, after the documents come in a new order, the KV already computed for them can be reused (CacheBlend).",
+   "mean_zh": "測試文件換順序後，能否重用先前已計算的 KV（CacheBlend）。",
    "big": "No",
-   "big_en": "a new order reuses nothing yet",
-   "big_zh": "文件順序變更時目前無法重用",
+   "big_en": "a new order still reuses nothing",
+   "big_zh": "換順序後仍無法重用",
    "tone": "bad",
    "label_en": "Conclusion",
    "label_zh": "結論",
-   "sum_en": "On Gemma 4 26B CacheBlend mode runs and answers are right. Sending the same prompt again is 2.8x faster to the first word, but the first time the documents come in a new order nothing is reused. Paused until the vLLM connector supports it.",
-   "sum_zh": "Gemma 4 26B 啟用 CacheBlend 可執行且答案正確。相同提示重送時首字快 2.8 倍；文件順序變更後首次送出則無重用。暫停，待 vLLM 端支援後再測。",
+   "sum_en": "Not adopted for reordered documents for now; sending the same request again is 67% faster to the first word. Next: follow when LMCache connects CacheBlend to vLLM, then re-test on Gemma 4 26B and Inkling 2 Mini. Inkling 2 Mini results about 10:55 (12/18).",
+   "sum_zh": "換順序情境暫不採用；同一請求重送首字可快 67%。後續工作：追蹤 LMCache 何時把 CacheBlend 接入 vLLM，接上後以 Gemma 4 26B、Inkling 2 Mini 重測。Inkling 2 Mini 結果約 12/18 10:55 補上。",
    "data": [
     [
-     "Gemma 4 26B BF16, vLLM 0.31.0 + LMCache 0.5.6 server in blend mode, one RTX PRO6000, 12/06",
-     "Gemma 4 26B BF16，vLLM 0.31.0＋LMCache 0.5.6 server（blend 模式），一張 RTX PRO6000，12/06"
+     "Gemma 4 26B, vLLM 0.31.0 + LMCache 0.5.6, one RTX PRO6000, re-test 12/18",
+     "Gemma 4 26B，vLLM 0.31.0＋LMCache 0.5.6，單張 RTX PRO6000，12/18 補測"
     ],
     [
-     "5 trials, 4 documents each, about 7.9K input tokens, one request at a time; right answer in 15 of 15 requests, with and without the cache",
-     "5 組、每組 4 份文件、輸入約 7.9K tokens、一次一個請求；有無快取各 15 個請求答案皆正確"
+     "5 runs per group; right answer in 5 of 5 for every group",
+     "每組 5 次；各組答案皆 5/5 正確"
     ],
     [
-     "Likely cause (read from the installed code, not confirmed by the authors): this vLLM connector never calls the blend lookup, so only an exact repeated beginning is reused",
-     "可能原因（依安裝程式推斷，未向作者確認）：此版 vLLM 連接器未呼叫 blend 查找介面，故僅重用開頭完全相同的部分"
+     "Cause: vLLM's LMCache connector does not call CacheBlend's matching, so only an identical beginning is reused; the older CacheBlend path supported only small dense Llama / Qwen2 / Qwen3 models and has been removed in the new version",
+     "原因：vLLM 的 LMCache 連接器未呼叫 CacheBlend 的比對功能，故僅能重用開頭相同的部分；舊版 CacheBlend 路徑僅支援 Llama／Qwen2／Qwen3 小型密集模型，新版已移除"
     ],
     [
-     "Earlier legacy mode on Qwen3-0.6B did hit on a new order after patches, but was not faster (0.18 s with cache vs 0.13 s recompute)",
-     "舊版模式於 Qwen3-0.6B 修補後，順序變更時可命中快取，但速度未提升（使用快取 0.18 秒、重新計算 0.13 秒）"
-    ],
-    [
-     "Not comparable with the llama.cpp baseline; single run",
-     "不可與 llama.cpp 基準比較；僅執行一輪"
+     "Not comparable with the llama.cpp baseline",
+     "不可與 llama.cpp 基準比較"
     ]
    ],
    "matrix": {
     "plain": true,
     "cols_en": [
      "First word (median)",
-     "No cache",
-     "LMCache blend",
-     "Reused"
+     "CacheBlend off",
+     "CacheBlend on",
+     "Change (reused)"
     ],
     "cols_zh": [
-     "第一個字（中位數）",
-     "無快取",
-     "LMCache blend",
-     "重用比例"
+     "首字（中位數）",
+     "未開 CacheBlend",
+     "開 CacheBlend",
+     "變化（重用比例）"
     ],
     "rows": [
      [
-      "First time",
-      "首次傳送",
-      "0.37 s",
-      "0.39 s",
-      "0%"
-     ],
-     [
       "New order, first time",
-      "順序變更後首次",
+      "換順序後第一次",
       "0.37 s",
-      "0.37 s",
-      "0%"
+      "0.38 s",
+      {
+       "en": "on par (0% reused)",
+       "zh": "相當（重用 0%）"
+      }
      ],
      [
-      "That order again",
-      "同一新順序再次傳送",
+      "Each document sent once, then a new order",
+      "每份文件先各送一次，再換順序",
       "0.37 s",
-      "0.14 s",
-      "98%"
+      "0.35 s",
+      {
+       "en": "−7% (only the first document reused, about 23%)",
+       "zh": "−7%（僅重用第一份文件，約 23%）"
+      }
+     ],
+     [
+      "Same request sent again",
+      "同一請求再次傳送",
+      "0.37 s",
+      "0.12 s",
+      {
+       "en": "−67%",
+       "zh": "−67%",
+       "good": true
+      }
      ]
     ]
    }
