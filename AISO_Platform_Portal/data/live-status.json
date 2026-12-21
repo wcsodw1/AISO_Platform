@@ -1,6 +1,6 @@
 {
  "machine": "PRO6000 · 8 × RTX PRO 6000 Blackwell 96 GB",
- "checked_at": "2026-12-21 19:47",
+ "checked_at": "2026-12-21 19:52",
  "stale_min": 15,
  "ok": true,
  "gpus": [
@@ -9,7 +9,7 @@
    "util": 0,
    "mem_gb": 42.4,
    "mem_total_gb": 95.6,
-   "temp": 36,
+   "temp": 35,
    "state": "other"
   },
   {
@@ -17,7 +17,7 @@
    "util": 0,
    "mem_gb": 66.2,
    "mem_total_gb": 95.6,
-   "temp": 36,
+   "temp": 35,
    "state": "other"
   },
   {
@@ -25,7 +25,7 @@
    "util": 0,
    "mem_gb": 19.6,
    "mem_total_gb": 95.6,
-   "temp": 35,
+   "temp": 34,
    "state": "other"
   },
   {
@@ -33,7 +33,7 @@
    "util": 0,
    "mem_gb": 19.5,
    "mem_total_gb": 95.6,
-   "temp": 35,
+   "temp": 34,
    "state": "other"
   },
   {
@@ -53,7 +53,7 @@
    "util": 0,
    "mem_gb": 73.6,
    "mem_total_gb": 95.6,
-   "temp": 34,
+   "temp": 33,
    "state": "other"
   },
   {
@@ -66,17 +66,17 @@
   },
   {
    "index": 7,
-   "util": 97,
+   "util": 100,
    "mem_gb": 28.0,
    "mem_total_gb": 95.6,
-   "temp": 66,
+   "temp": 72,
    "state": "test",
    "test": "Maya",
-   "segment": "Maya 83/72",
+   "segment": "Maya 86/72",
    "progress": {
-    "seg": 83,
+    "seg": 86,
     "of": 72,
-    "pct": 115
+    "pct": 119
    },
    "eta": null,
    "done": false,
