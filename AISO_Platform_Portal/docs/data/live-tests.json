@@ -1789,7 +1789,7 @@
  ],
  "today": {
   "date": "2026-12-21",
-  "updated": "16:23",
+  "updated": "17:03",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1862,18 +1862,18 @@
     "gpu": 7,
     "zh": "前綴重用・單卡 1～10 人（Gemma vLLM BF16、Inkling vLLM NVFP4；快取關／開）",
     "en": "Prefix reuse · single card 1–10 users (Gemma vLLM BF16, Inkling vLLM NVFP4; cache off/on)",
-    "status": "run",
+    "status": "done",
     "start": "16:23",
-    "end": "17:40"
+    "end": "17:02"
    },
    {
     "n": 8,
     "gpu": 7,
     "zh": "Magnitude・1/2/3/5 人（Gemma、Inkling；llama.cpp Q4_K_M 對照）",
     "en": "Magnitude · 1/2/3/5 users (Gemma, Inkling; vs llama.cpp Q4_K_M)",
-    "status": "queue",
-    "start": "17:40",
-    "end": "18:40"
+    "status": "run",
+    "start": "17:03",
+    "end": "18:05"
    },
    {
     "n": 9,
