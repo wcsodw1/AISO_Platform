@@ -54,8 +54,11 @@ def remote():
         path = '"$HOME/' + path[2:] + '"' if path.startswith("~/") else "'" + path.replace("'", "") + "'"
         if name.strip().startswith("chain:"):   # a test chain: <dir>/chain.log has "<date> <time> START <key>", <dir>/out/<key>/speed.jsonl gets one line per finished cell
             d = path
-            out += ('if [ -f %s/chain.log ]; then L=$(grep -a " START " %s/chain.log | tail -1); k=${L##* }; f=%s/out/$k/speed.jsonl; '
-                    'n=$(cat "$f" 2>/dev/null | wc -l); echo "#K %s|%s|$(date +%%s)|$(date -d "${L%% START *}" +%%s 2>/dev/null)|$k|$n|$(stat -c %%Y "$f" 2>/dev/null)"; fi\n') % (d, d, d, gpu.strip(), name.strip()[6:].replace('"', ""))
+            spec = name.strip()[6:].replace('"', "")      # key=Name/cells[@file], file defaults to speed.jsonl
+            files = {k: v.partition("@")[2] for k, _, v in (x.partition("=") for x in spec.split(",")) if k and "@" in v and re.fullmatch(r"[\w.-]+", v.partition("@")[2])}
+            case = "".join('%s) b=%s;; ' % (k, f) for k, f in files.items() if re.fullmatch(r"\w+", k))
+            out += ('if [ -f %s/chain.log ]; then L=$(grep -a " START " %s/chain.log | tail -1); k=${L##* }; b=speed.jsonl; case "$k" in %s*) ;; esac; f=%s/out/$k/$b; '
+                    'n=$(cat "$f" 2>/dev/null | wc -l); echo "#K %s|%s|$(date +%%s)|$(date -d "${L%% START *}" +%%s 2>/dev/null)|$k|$n|$(stat -c %%Y "$f" 2>/dev/null)"; fi\n') % (d, d, case, d, gpu.strip(), spec)
             continue
         out += 'if [ -f %s ]; then echo "#F %s|%s|$(stat -c %%Y %s)"; grep -aE \'^[0-9]{2}:[0-9]{2}:[0-9]{2} |^TOTAL\' %s | tail -40 | sed \'s/^/#L /\'; fi\n' % (path, gpu.strip(), name.strip().replace('"', ""), path, path)
     return out + 'echo "##END"\n'
@@ -99,7 +102,7 @@ def parse(out, now):
             tests.append(cur)
         elif sec == "AISO" and line.startswith("#K "):
             f = (line[3:].split("|") + [""] * 7)[:7]
-            spec = dict((k, v.rpartition("/")) for k, _, v in (x.partition("=") for x in f[1].split(",")) if k)
+            spec = dict((k, v.partition("@")[0].rpartition("/")) for k, _, v in (x.partition("=") for x in f[1].split(",")) if k)
             name, _, of = spec.get(f[4], (f[4], "", ""))
             hn, st, n, mt = [int(x) if x.strip().isdigit() else None for x in (f[2], f[3], f[5], f[6])]
             of = int(of) if of.isdigit() else None
