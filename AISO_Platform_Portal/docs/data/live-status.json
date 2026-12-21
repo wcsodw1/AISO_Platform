@@ -1,15 +1,15 @@
 {
  "machine": "PRO6000 · 8 × RTX PRO 6000 Blackwell 96 GB",
- "checked_at": "2026-12-21 16:01",
+ "checked_at": "2026-12-21 16:06",
  "stale_min": 15,
  "ok": true,
  "gpus": [
   {
    "index": 0,
-   "util": 100,
+   "util": 99,
    "mem_gb": 40.7,
    "mem_total_gb": 95.6,
-   "temp": 59,
+   "temp": 60,
    "state": "other"
   },
   {
@@ -25,7 +25,7 @@
    "util": 0,
    "mem_gb": 19.3,
    "mem_total_gb": 95.6,
-   "temp": 34,
+   "temp": 35,
    "state": "other"
   },
   {
@@ -33,7 +33,7 @@
    "util": 0,
    "mem_gb": 19.3,
    "mem_total_gb": 95.6,
-   "temp": 34,
+   "temp": 35,
    "state": "other"
   },
   {
@@ -41,7 +41,7 @@
    "util": 0,
    "mem_gb": 53.1,
    "mem_total_gb": 95.6,
-   "temp": 35,
+   "temp": 45,
    "state": "other",
    "note": [
     "Possibly replaced; awaiting vendor confirmation",
@@ -53,7 +53,7 @@
    "util": 0,
    "mem_gb": 73.1,
    "mem_total_gb": 95.6,
-   "temp": 41,
+   "temp": 34,
    "state": "other"
   },
   {
@@ -61,24 +61,24 @@
    "util": 0,
    "mem_gb": 54.5,
    "mem_total_gb": 95.6,
-   "temp": 37,
+   "temp": 35,
    "state": "other"
   },
   {
    "index": 7,
-   "util": 99,
-   "mem_gb": 29.3,
+   "util": 74,
+   "mem_gb": 29.1,
    "mem_total_gb": 95.6,
-   "temp": 65,
+   "temp": 52,
    "state": "test",
    "test": "Basalt 單卡階梯",
-   "segment": "Basalt 單卡階梯 27/88",
+   "segment": "Basalt 單卡階梯 37/88",
    "progress": {
-    "seg": 27,
+    "seg": 37,
     "of": 88,
-    "pct": 31
+    "pct": 42
    },
-   "eta": "16:13",
+   "eta": "16:21",
    "done": false,
    "note": [
     "New card 12/21, verified",
