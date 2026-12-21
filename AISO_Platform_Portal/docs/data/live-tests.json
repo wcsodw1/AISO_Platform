@@ -1789,7 +1789,7 @@
  ],
  "today": {
   "date": "2026-12-21",
-  "updated": "11:33",
+  "updated": "13:45",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1820,6 +1820,51 @@
     "status": "hold",
     "start": "",
     "end": ""
+   },
+   {
+    "n": 4,
+    "gpu": 7,
+    "zh": "EAGLE-4・Qwen3.8 27B 單卡 1～10 人（4K／8K；llama.cpp Q4_K_M 對照）",
+    "en": "EAGLE-4 · Qwen3.8 27B single card, 1–10 users (4K/8K; vs llama.cpp Q4_K_M)",
+    "status": "run",
+    "start": "13:44",
+    "end": "15:00"
+   },
+   {
+    "n": 5,
+    "gpu": 7,
+    "zh": "CacheBlend 補 llama.cpp Q4_K_M 對照（Gemma、Inkling）",
+    "en": "CacheBlend: llama.cpp Q4_K_M baseline (Gemma, Inkling)",
+    "status": "queue",
+    "start": "",
+    "end": ""
+   },
+   {
+    "n": 6,
+    "gpu": 7,
+    "zh": "Maya --parallel 8／16・Inkling 2 Mini（4/8/16 人 × 4K/8K/16K）",
+    "en": "Maya --parallel 8/16 · Inkling 2 Mini (4/8/16 users × 4K/8K/16K)",
+    "status": "queue",
+    "start": "",
+    "end": ""
+   },
+   {
+    "n": 7,
+    "gpu": 7,
+    "zh": "前綴重用・單卡 1～10 人（Gemma vLLM BF16、Inkling vLLM NVFP4；快取關／開）",
+    "en": "Prefix reuse · single card 1–10 users (Gemma vLLM BF16, Inkling vLLM NVFP4; cache off/on)",
+    "status": "queue",
+    "start": "",
+    "end": ""
+   },
+   {
+    "n": 8,
+    "gpu": 7,
+    "zh": "Magnitude・1/2/3/5 人（Gemma、Inkling；llama.cpp Q4_K_M 對照）",
+    "en": "Magnitude · 1/2/3/5 users (Gemma, Inkling; vs llama.cpp Q4_K_M)",
+    "status": "queue",
+    "start": "",
+    "end": "20:30"
    }
   ]
  }
