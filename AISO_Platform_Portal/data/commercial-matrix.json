@@ -341,36 +341,12 @@
    "pm": [
     "Scheduled: discuss with PMs Ryan, Diana and Michael how to add it to the current business model",
     "已安排與 PM（Ryan、Diana、Michael）討論加入現有商業模式細節"
-   ],
-   "cmp": {
-    "vs": [
-     "",
-     ""
-    ],
-    "items": [
-     {
-      "v": "4/4",
-      "good": true,
-      "zh": "品質",
-      "en": "Quality",
-      "tip_zh": "程式、程式碼專項、簡報、合約四項皆較高；同題重跑 5 輪 40/40 對 38/40；AISO 事業部 Inkling 模型比較簡報",
-      "tip": "Higher on code, code tests, slides and contracts; 5 reruns 40/40 vs 38/40; AISO BU model comparison deck"
-     },
-     {
-      "v": "50 vs 24 分",
-      "good": false,
-      "zh": "時間",
-      "en": "Time",
-      "tip_zh": "程式＋簡報＋合約 9 題；輸出較快（124 對 104 tok/s），但會反覆檢查、修改，總時間約多一倍",
-      "tip": "9 tasks; faster output (124 vs 104 tok/s) but it rechecks and revises, so about twice the total time"
-     }
-    ]
-   }
+   ]
   }
  ],
  "foot": [
-  "Intel, GB10 and ASRock: no data yet, hidden. Numbers under a model name compare it with Gemma 4 26B. Hover a best-combination name for what is tested and what is next.",
-  "Intel、GB10、ASRock 尚無資料，先隱藏。模型名稱下方的數字以 Gemma 4 26B 為基準。最佳組合滑過可看已測與待測項目。"
+  "Intel, GB10 and ASRock: no data yet, hidden. Hover a best-combination name for what is tested and what is next.",
+  "Intel、GB10、ASRock 尚無資料，先隱藏。最佳組合滑過可看已測與待測項目。"
  ],
  "pm_head": [
   "Next Step",
