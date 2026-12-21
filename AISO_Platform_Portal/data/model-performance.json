@@ -8,8 +8,8 @@
   "第一組比較：Inkling 2 Mini 對 Gemma 4 26B，A 層、B 層全部完成"
  ],
  "foot": [
-  "Retested from 12/16 on llama.cpp b12887 with standard test sets only. Gemma without thinking, cap 4,096. Inkling cannot turn thinking off, so minimum thinking; BFCL and HumanEval+ capped at 16,384, the rest at 4,096 (same as Gemma); hitting the cap counts as wrong, with the cut count listed.",
-  "12/16 起以 llama.cpp b12887 重測，只用標準測試集。Gemma 不思考、上限 4,096。Inkling 思考無法關閉，用最少思考；BFCL、HumanEval+ 上限 16,384，其餘 4,096（與 Gemma 相同），撞上限算錯，另列截斷題數。"
+  "Retested from 12/16 on llama.cpp b12887 with standard test sets only. Gemma without thinking, cap 4,096. Inkling cannot turn thinking off, so minimum thinking; BFCL and HumanEval+ capped at 16,384, the rest at 4,096 (same as Gemma); hitting the cap counts as wrong, with the cut count listed. Muse Glimmer 1.5 cannot turn thinking off, so thinking low; BFCL and HumanEval+ capped at 16,384, 0 hit the cap. Time per question: HumanEval+ Muse 5.9 s, Gemma 2.9; BFCL Muse 4.4 s, Gemma 0.8.",
+  "12/16 起以 llama.cpp b12887 重測，只用標準測試集。Gemma 不思考、上限 4,096。Inkling 思考無法關閉，用最少思考；BFCL、HumanEval+ 上限 16,384，其餘 4,096（與 Gemma 相同），撞上限算錯，另列截斷題數。Muse Glimmer 1.5 思考無法關閉，用 low；BFCL、HumanEval+ 上限 16,384，撞上限 0 題。每題耗時：HumanEval+ Muse 5.9 秒、Gemma 2.9；BFCL Muse 4.4 秒、Gemma 0.8。"
  ],
  "cmp": [
   "for comparison",
@@ -251,6 +251,10 @@
      "BF16 vs Q4_K_M; Inkling's own chat answers, 100 passages × 2,048 tokens; median 0.004, 99th percentile 0.53; BF16 perplexity 3.54",
      "原始精度 BF16 對 Q4_K_M；用 Inkling 自己的對話回答 100 段 × 2,048 token；中位數 0.004、第 99 百分位 0.53；BF16 困惑度 3.54"
     ]
+   ],
+   "note": [
+    "minimum thinking (cannot be turned off)",
+    "最少思考（關不掉）"
    ]
   },
   {
@@ -260,12 +264,16 @@
    "cmp": true,
    "cells": [
     [
-     "Testing (tonight)",
-     "測試中（今晚）"
+     "94.2% (49/52)",
+     "94.2%（49／52）",
+     "Thinking low (cannot be turned off), cap 16,384, 0 hit the cap; 4.4 s per question (Gemma 0.8)",
+     "思考 low（關不掉）、上限 16,384、撞上限 0 題；每題 4.4 秒（Gemma 0.8）"
     ],
     [
-     "Testing (tonight)",
-     "測試中（今晚）"
+     "93.3% (153/164)",
+     "93.3%（153／164）",
+     "EvalPlus official grader in an isolated container; thinking low, cap 16,384, 0 hit the cap; 5.9 s per question (Gemma 2.9)",
+     "EvalPlus 官方評分（隔離容器）；思考 low、上限 16,384、撞上限 0 題；每題 5.9 秒（Gemma 2.9）"
     ],
     [
      "Testing (tonight)",
@@ -299,6 +307,10 @@
      "Pending (needs the BF16 file)",
      "待定（需 BF16 原檔）"
     ]
+   ],
+   "note": [
+    "thinking low (cannot be turned off)",
+    "思考 low（關不掉）"
    ]
   },
   {

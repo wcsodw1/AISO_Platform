@@ -767,11 +767,11 @@
    "goal_en": "Third model for the capability comparison: speed first (llama.cpp Q4_K_M, 1–10 users × 4K / 8K), then capability (same questions and scoring as Gemma and Inkling)",
    "status": "run",
    "time": "19:30",
-   "status_zh": "速度完成；能力測試中",
-   "status_en": "Speed done; capability running",
+   "status_zh": "速度、能力第一批完成；其餘 7 套今晚測試",
+   "status_en": "Speed and first capability batch done; other 7 sets tonight",
    "page": "glimmer-report.html",
-   "data_zh": "同卡 llama.cpp Q4_K_M、-parallel 10、4K＋8K 同時送出、輸出 1024。首字 p95（秒）1／2／4／6／8／10 人：Muse 2.03／4.04／8.13／12.55／17.30／22.41；Gemma 0.87／1.72／3.61／5.75／8.19／10.77；Inkling 4.54／10.92／25.02／38.53／52.56／49.32。單卡上限（首字 p95 ≤5 秒）：Muse 2 人、Gemma 4 人、Inkling 1 人。單人生成：Muse 67、Gemma 167、Inkling 79 tok/s",
-   "data_en": "Same card, llama.cpp Q4_K_M, -parallel 10, 4K + 8K at once, 1024 output. First word p95 (s) at 1 / 2 / 4 / 6 / 8 / 10 users: Muse 2.03 / 4.04 / 8.13 / 12.55 / 17.30 / 22.41; Gemma 0.87 / 1.72 / 3.61 / 5.75 / 8.19 / 10.77; Inkling 4.54 / 10.92 / 25.02 / 38.53 / 52.56 / 49.32. Per-card limit (first word p95 ≤5 s): Muse 2, Gemma 4, Inkling 1. One user writes: Muse 67, Gemma 167, Inkling 79 tok/s",
+   "data_zh": "同卡 llama.cpp Q4_K_M、-parallel 10、4K＋8K 同時送出、輸出 1024。首字 p95（秒）1／2／4／6／8／10 人：Muse 2.03／4.04／8.13／12.55／17.30／22.41；Gemma 0.87／1.72／3.61／5.75／8.19／10.77；Inkling 4.54／10.92／25.02／38.53／52.56／49.32。單卡上限（首字 p95 ≤5 秒）：Muse 2 人、Gemma 4 人、Inkling 1 人。單人生成：Muse 67、Gemma 167、Inkling 79 tok/s。能力（同題、temperature 0；Muse 思考 low 關不掉、Gemma 不思考）：HumanEval＋ 164 題 Muse 93.3%／Gemma 92.1%／Inkling 92.1%；BFCL 52 題 Muse 94.2%／Gemma 84.6%／Inkling 82.7%；撞上限 0 題",
+   "data_en": "Same card, llama.cpp Q4_K_M, -parallel 10, 4K + 8K at once, 1024 output. First word p95 (s) at 1 / 2 / 4 / 6 / 8 / 10 users: Muse 2.03 / 4.04 / 8.13 / 12.55 / 17.30 / 22.41; Gemma 0.87 / 1.72 / 3.61 / 5.75 / 8.19 / 10.77; Inkling 4.54 / 10.92 / 25.02 / 38.53 / 52.56 / 49.32. Per-card limit (first word p95 ≤5 s): Muse 2, Gemma 4, Inkling 1. One user writes: Muse 67, Gemma 167, Inkling 79 tok/s. Capability (same questions, temperature 0; Muse thinking low, cannot be turned off; Gemma no thinking): HumanEval+ 164 Muse 93.3% / Gemma 92.1% / Inkling 92.1%; BFCL 52 Muse 94.2% / Gemma 84.6% / Inkling 82.7%; 0 hit the cap",
    "gain": {
     "lines": [
      {
@@ -805,6 +805,32 @@
       ],
       "note_zh": "Muse 是 30B 密集模型，每個字都要算全部參數；Gemma 是 MoE，每個字只算約 4B。這是模型比較，不是技術優化的比較",
       "note_en": "Muse is a 30B dense model and uses every parameter for each word; Gemma is MoE and uses about 4B per word. A model comparison, not a technique comparison"
+     },
+     {
+      "lab_zh": "能力：Muse 1.5 對 Gemma 4 26B",
+      "lab_en": "Capability: Muse 1.5 vs Gemma 4 26B",
+      "items": [
+       {
+        "zh": "寫程式 HumanEval＋（相當）",
+        "en": "Coding HumanEval+ (on par)",
+        "v": "+1.2 分",
+        "good": true
+       },
+       {
+        "zh": "呼叫工具 BFCL",
+        "en": "Tool calling BFCL",
+        "v": "+9.6 分",
+        "good": true
+       },
+       {
+        "zh": "每題耗時",
+        "en": "Time per question",
+        "v": "2–5 倍",
+        "good": false
+       }
+      ],
+      "note_zh": "每題耗時：HumanEval＋ 2.9 → 5.9 秒、BFCL 0.8 → 4.4 秒。其餘 7 套待出",
+      "note_en": "Time per question: HumanEval+ 2.9 → 5.9 s, BFCL 0.8 → 4.4 s. Other 7 sets pending"
      }
     ]
    },
