@@ -20,7 +20,7 @@
         var hh = '<tr class="cm-h"><th>' + bi("Model", "模型") + "</th><th>" + bi("Techniques that apply", "適用技術") + "</th>" + ms.map(function (m) { return "<th>" + bi(m.en + ": vs original benchmark", m.zh + "：相對原本 Benchmark") + "</th>"; }).join("") + (pad ? '<th colspan="' + pad + '"></th>' : "") + "</tr>";
         return hv + hh + D.rows.map(function (r) {
           var t = r.tech[v.id] || [];
-          return '<tr><th class="' + r.cls + '">' + esc(r.model) + "</th><td>" + (t.length ? "<ul>" + t.map(function (x) { return '<li><a href="' + esc(x[2]) + '">' + bi(x[0], x[1]) + "</a></li>"; }).join("") + "</ul>" : '<span class="cm-na">' + bi("Not tested yet", "尚未測試") + "</span>") + "</td>" +
+          return '<tr><th class="' + r.cls + '">' + esc(r.model) + "</th><td>" + (t.length ? "<ul>" + t.map(function (x) { return '<li><a href="' + esc(x[2]) + '">' + bi(x[0], x[1]) + "</a></li>"; }).join("") + "</ul>" : '<span class="cm-na">' + bi("None yet", "尚無適用技術") + "</span>") + "</td>" +
             ms.map(function (m) { return "<td>" + cell(r.cells[m.id]) + "</td>"; }).join("") + (pad ? '<td colspan="' + pad + '"></td>' : "") + "</tr>";
         }).join("");
       }).join("");

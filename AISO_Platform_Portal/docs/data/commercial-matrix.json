@@ -1,8 +1,8 @@
 {
  "as_of": "2026-12-21",
  "intro": [
-  "Each model on each vendor and machine: which techniques apply, and how much they improve on our original benchmark (llama.cpp Q4_K_M unless noted). Green = better, red = worse.",
-  "每個模型在各廠商、各機器上適用哪些技術，以及相對原本 Benchmark（除另註外為 llama.cpp Q4_K_M）改善多少。綠＝較佳、紅＝較差。"
+  "Each model on each vendor and machine: which techniques apply, and how much they improve on our original benchmark (llama.cpp Q4_K_M unless noted). Only gains are listed.",
+  "每個模型在各廠商、各機器上適用哪些技術，以及相對原本 Benchmark（除另註外為 llama.cpp Q4_K_M）改善多少。只列有改善的技術。"
  ],
  "vendors": [
   {
@@ -84,11 +84,6 @@
       "gufo",
       "gufo",
       "gufo-report.html"
-     ],
-     [
-      "llama.cpp Vulkan (ROCm slower, not used)",
-      "llama.cpp Vulkan（ROCm 較慢，不採用）",
-      "rocm-report.html"
      ]
     ]
    },
@@ -147,15 +142,6 @@
       "tip": "21.3 → 7.5 s; same Q4_K_M file; vs llama.cpp Vulkan",
       "tip_zh": "21.3 → 7.5 秒；同一 Q4_K_M 檔；對 llama.cpp Vulkan",
       "href": "gufo-report.html"
-     },
-     {
-      "v": "−15%",
-      "good": false,
-      "en": "Output speed (ROCm vs Vulkan)",
-      "zh": "輸出速度（ROCm 對 Vulkan）",
-      "tip": "40.4 → 34.5 tok/s, 1 user 4K; ROCm not used",
-      "tip_zh": "40.4 → 34.5 tok/s，單人 4K；不採用 ROCm",
-      "href": "rocm-report.html"
      }
     ],
     "asrock": [
@@ -193,13 +179,7 @@
       "maya-report.html"
      ]
     ],
-    "amd": [
-     [
-      "llama.cpp Vulkan (ROCm slower, not used)",
-      "llama.cpp Vulkan（ROCm 較慢，不採用）",
-      "rocm-report.html"
-     ]
-    ]
+    "amd": []
    },
    "cells": {
     "pro6000": [
@@ -250,13 +230,9 @@
     ],
     "aiso1": [
      {
-      "v": "−21%",
-      "good": false,
-      "en": "Output speed (ROCm vs Vulkan)",
-      "zh": "輸出速度（ROCm 對 Vulkan）",
-      "tip": "30.3 → 23.8 tok/s, 1 user 4K; ROCm not used; no speed-up found yet",
-      "tip_zh": "30.3 → 23.8 tok/s，單人 4K；不採用 ROCm，尚未找到加速方案",
-      "href": "rocm-report.html"
+      "na": true,
+      "en": "No speed-up found yet",
+      "zh": "尚無加速結果"
      }
     ],
     "asrock": [
