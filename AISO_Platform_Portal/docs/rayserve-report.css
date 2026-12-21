@@ -132,3 +132,6 @@ main.lr .lr-vs .rs-pm li small.zhs{margin-left:0}
 /* one caption language at a time under the animation */
 html[data-lang="zh"] main.lr .lab-en,html:not([data-lang="zh"]):not([data-lang="both"]) main.lr .lab-zh{display:none}
 html:not([data-lang="zh"]):not([data-lang="both"]) main.lr .lab-en{transform:translateY(18px)}
+
+/* long Chinese highlight lines wrap (global .zhs is nowrap) */
+.rs-hl .zhs{white-space:normal}

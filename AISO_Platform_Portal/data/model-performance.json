@@ -300,8 +300,10 @@
      "明顯較好：比 Gemma 多 13.0 分、比 Inkling 多 8.1 分；撞上限 0 題。作答方式不同：Muse 先簡短思考（平均 228 token、每題 4.2 秒）；Gemma 不思考、直接答字母（0.1 秒）；Inkling 有思考，其中 91 題撞上限算錯。分數差距有一部分來自是否先思考"
     ],
     [
-     "Testing (tonight)",
-     "測試中（今晚）"
+     "79.4% (300/378)",
+     "79.4%（300／378）",
+     "Each question graded in its own isolated docker (evalplus 0.3.1, no network); base tests 361 (95.5%). Hit the cap: Muse 3, Gemma 2, Inkling 14. Time per question: Muse 6.9 s, Gemma 3.5 s. Mbpp/255 was killed for both Muse and Gemma and counts as wrong",
+     "每題各開一個隔離 docker 判分（evalplus 0.3.1，不連網）；基本測試 361（95.5%）。撞上限：Muse 3、Gemma 2、Inkling 14。每題耗時：Muse 6.9 秒、Gemma 3.5 秒。Mbpp/255 兩邊都被中止，算錯"
     ],
     [
      "53.0% (53/100)",
