@@ -1,8 +1,8 @@
 {
  "as_of": "2026-12-21",
  "intro": [
-  "Gain of each technique vs our original benchmark (llama.cpp Q4_K_M). Click a number for details.",
-  "各技術相對原本 Benchmark（llama.cpp Q4_K_M）的改善。點數字看細節。"
+  "Gain of each technique vs our original llama.cpp Q4_K_M benchmark. Click a number for details.",
+  "各技術相對原本 llama.cpp Q4_K_M Benchmark 的改善。點數字看細節。"
  ],
  "vendors": [
   {
@@ -50,8 +50,8 @@
    "tech": {
     "nv": [
      {
-      "en": "Basalt (NVFP4 + MTP draft)",
-      "zh": "Basalt（NVFP4＋MTP 草稿）",
+      "en": "Basalt",
+      "zh": "Basalt",
       "cells": {
        "pro6000": [
         {
@@ -84,8 +84,8 @@
       }
      },
      {
-      "en": "Dynamo (2 cards)",
-      "zh": "Dynamo（兩卡）",
+      "en": "Dynamo",
+      "zh": "Dynamo",
       "cells": {
        "pro6000": [
         {
@@ -101,8 +101,8 @@
       }
      },
      {
-      "en": "Ray Serve autoscaling",
-      "zh": "Ray Serve 自動擴縮",
+      "en": "Ray Serve",
+      "zh": "Ray Serve",
       "cells": {
        "pro6000": [
         {
@@ -118,15 +118,15 @@
       }
      },
      {
-      "en": "LiteLLM routing (2 servers)",
-      "zh": "LiteLLM 分流（兩服務）",
+      "en": "LiteLLM",
+      "zh": "LiteLLM",
       "cells": {
        "pro6000": [
         {
          "v": "−37～−48%",
          "good": true,
-         "zh": "首字（4K、16K）",
-         "en": "First word (4K, 16K)",
+         "zh": "首字",
+         "en": "First word",
          "tip_zh": "兩張卡對一張卡；停一個服務時 845 個請求完成 99.5%",
          "tip": "Two cards vs one; with one server stopped, 99.5% of 845 requests completed",
          "href": "litellm-report.html"
@@ -180,11 +180,11 @@
    },
    "pm": [
     "Ryan, Diana, Michael",
-    "Ryan、Diana、Michael（小麥）"
+    "Ryan、Diana、Michael"
    ],
    "use": [
-    "OrientAI (evaluating)",
-    "OrientAI（評估中）"
+    "OrientAI, evaluating",
+    "OrientAI 評估中"
    ]
   },
   {
@@ -193,8 +193,8 @@
    "tech": {
     "nv": [
      {
-      "en": "Basalt (NVFP4 + MTP draft)",
-      "zh": "Basalt（NVFP4＋MTP 草稿）",
+      "en": "Basalt",
+      "zh": "Basalt",
       "cells": {
        "pro6000": [
         {
@@ -220,15 +220,15 @@
       }
      },
      {
-      "en": "vLLM (NVFP4) + prefix reuse",
-      "zh": "vLLM（NVFP4）＋前綴重用",
+      "en": "vLLM + prefix reuse",
+      "zh": "vLLM＋前綴重用",
       "cells": {
        "pro6000": [
         {
          "v": "−93%",
          "good": true,
-         "zh": "10 人首字（開對關）",
-         "en": "First word, 10 users (on vs off)",
+         "zh": "10 人首字",
+         "en": "First word, 10 users",
          "tip_zh": "3.40 → 0.23 秒，vLLM，第 2 輪，12/21；同引擎",
          "tip": "3.40 → 0.23 s, vLLM, round 2, 12/21; same engine",
          "href": "reuse-report.html"
@@ -237,8 +237,8 @@
       }
      },
      {
-      "en": "TensorFold (NVFP4)",
-      "zh": "TensorFold（NVFP4）",
+      "en": "TensorFold",
+      "zh": "TensorFold",
       "cells": {
        "pro6000": [
         {
@@ -299,11 +299,11 @@
    },
    "pm": [
     "Ryan, Diana, Michael",
-    "Ryan、Diana、Michael（小麥）"
+    "Ryan、Diana、Michael"
    ],
    "use": [
-    "OrientAI (evaluating)",
-    "OrientAI（評估中）"
+    "OrientAI, evaluating",
+    "OrientAI 評估中"
    ]
   }
  ],
@@ -312,8 +312,8 @@
   "Intel、GB10、ASRock 尚無資料，先隱藏。"
  ],
  "pm_head": [
-  "Contacts to discuss (PM)",
-  "待討論對象（PM）"
+  "PM to discuss",
+  "待討論 PM"
  ],
  "use_head": [
   "Use case",
