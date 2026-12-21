@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "updated": "18:00",
+ "updated": "18:15",
  "machine_zh": "PRO6000，全部在 GPU 7（新卡）",
  "machine_en": "PRO6000, all on GPU 7 (new card)",
  "eta_zh": "全部預計約 20:50（含 Basalt Inkling llama.cpp 對照補驗 20:35–20:50）",
@@ -244,8 +244,8 @@
    "status": "done",
    "page": "reuse-report.html",
    "time": "17:02",
-   "status_zh": "完成 17:02（72 格，0 失敗，ECC 0）",
-   "status_en": "Done 17:02 (72 cells, 0 failures, ECC 0)",
+   "status_zh": "完成",
+   "status_en": "Done",
    "data_zh": "Gemma 4 26B（8K）10 人時首字 p95：llama.cpp 10.90 秒／vLLM 快取關 2.95 秒／vLLM 快取開 0.187 秒；最慢使用者 31.6／48.0／56.4 tok/s。單卡上限：llama.cpp 4 人，vLLM 快取開或關都到 10 人（本次最高人數，上限尚未測到）。Inkling 2 Mini（第 2 輪，穩定狀態）10 人時首字 p95：llama.cpp 59.6 秒／vLLM 快取關 3.40 秒／vLLM 快取開 0.23 秒；最慢使用者 10.9／57.3／67.0 tok/s。單卡上限：llama.cpp 1 人，vLLM 快取開或關都 ≥10 人",
    "data_en": "Gemma 4 26B (8K) first word p95 at 10 users: llama.cpp 10.90 s / vLLM cache off 2.95 s / vLLM cache on 0.187 s; slowest user 31.6 / 48.0 / 56.4 tok/s. Per-card limit: llama.cpp 4 users; vLLM reaches 10 with cache on or off (the most tested; the real limit is not reached yet). Inkling 2 Mini (round 2, steady state) first word p95 at 10 users: llama.cpp 59.6 s / vLLM cache off 3.40 s / vLLM cache on 0.23 s; slowest user 10.9 / 57.3 / 67.0 tok/s. Per-card limit: llama.cpp 1 user; vLLM ≥10 with cache on or off",
    "gain": {
@@ -451,9 +451,153 @@
    "goal_en": "Fast first word and output for one user; does the advantage hold at 2 / 3 / 5 users? (Gemma, Inkling)",
    "status": "done",
    "page": "magnitude-report.html",
-   "status_zh": "完成 17:50（96 格，0 失敗）；研發部驗證中",
-   "status_en": "Done 17:50 (96 cells, 0 failures); R&D verifying",
-   "time": "17:50"
+   "status_zh": "完成",
+   "status_en": "Done",
+   "time": "17:50",
+   "data_zh": "同一個 Q4_K_M 檔、同卡，兩邊都不帶 ignore_eos。4K＋8K 混合首字 p95（秒），1／2／3／5 人：Gemma llama.cpp 0.85／1.66／2.56／4.53，Magnitude 0.57／1.46／3.10／5.35；Inkling llama.cpp 3.10／7.30／11.56／18.91，Magnitude 0.89／2.00／3.41／6.09。單卡上限（首字 p95 ≤5 秒，只測到 5 人）：Gemma llama.cpp ≥5、Magnitude 3；Inkling llama.cpp 1、Magnitude 3",
+   "data_en": "Same Q4_K_M file, same card, no ignore_eos on either side. First word p95 (s), 4K + 8K mixed, at 1 / 2 / 3 / 5 users: Gemma llama.cpp 0.85 / 1.66 / 2.56 / 4.53, Magnitude 0.57 / 1.46 / 3.10 / 5.35; Inkling llama.cpp 3.10 / 7.30 / 11.56 / 18.91, Magnitude 0.89 / 2.00 / 3.41 / 6.09. Per-card limit (first word p95 ≤5 s, tested up to 5 users): Gemma llama.cpp ≥5, Magnitude 3; Inkling llama.cpp 1, Magnitude 3",
+   "gain": {
+    "lines": [
+     {
+      "lab_zh": "Inkling：Magnitude 對 llama.cpp（同檔、同基準）",
+      "lab_en": "Inkling: Magnitude vs llama.cpp (same file, same baseline)",
+      "items": [
+       {
+        "zh": "單卡上限 1 → 3 人",
+        "en": "Per-card limit 1 → 3 users",
+        "v": "+2 人",
+        "good": true
+       },
+       {
+        "zh": "首字（1 人）",
+        "en": "First word (1 user)",
+        "v": "−71%",
+        "good": true
+       },
+       {
+        "zh": "最慢使用者（5 人）",
+        "en": "Slowest user (5 users)",
+        "v": "+45%",
+        "good": true
+       },
+       {
+        "zh": "合計（5 人，4K）",
+        "en": "Total (5 users, 4K)",
+        "v": "+15%",
+        "good": true
+       }
+      ]
+     },
+     {
+      "lab_zh": "Gemma：Magnitude 對 llama.cpp（同檔、同基準）",
+      "lab_en": "Gemma: Magnitude vs llama.cpp (same file, same baseline)",
+      "items": [
+       {
+        "zh": "單卡上限 ≥5 → 3 人",
+        "en": "Per-card limit ≥5 → 3 users",
+        "v": "−2 人",
+        "good": false
+       },
+       {
+        "zh": "首字 p95（5 人）",
+        "en": "First word p95 (5 users)",
+        "v": "+18%",
+        "good": false
+       },
+       {
+        "zh": "最慢使用者（5 人）",
+        "en": "Slowest user (5 users)",
+        "v": "+34%",
+        "good": true
+       },
+       {
+        "zh": "合計（5 人，4K）",
+        "en": "Total (5 users, 4K)",
+        "v": "+7%",
+        "good": true
+       },
+       {
+        "zh": "首字（1 人）",
+        "en": "First word (1 user)",
+        "v": "−33%",
+        "good": true
+       }
+      ],
+      "note_zh": "Gemma 生成較快，但人多時首字較慢，上限反而下降",
+      "note_en": "Gemma writes faster, but first word is slower with more users, so the limit drops"
+     }
+    ]
+   },
+   "charts": [
+    {
+     "t_zh": "Gemma 4 26B：首字 p95（秒）對人數",
+     "t_en": "Gemma 4 26B: first word p95 (s) by users",
+     "x": [
+      1,
+      2,
+      3,
+      5
+     ],
+     "thr": 5,
+     "thrl": "5 s",
+     "series": [
+      {
+       "name": "llama.cpp Q4_K_M",
+       "v": [
+        0.85,
+        1.66,
+        2.56,
+        4.53
+       ]
+      },
+      {
+       "name": "Magnitude",
+       "v": [
+        0.57,
+        1.46,
+        3.1,
+        5.35
+       ]
+      }
+     ]
+    },
+    {
+     "t_zh": "Inkling 2 Mini：首字 p95（秒）對人數",
+     "t_en": "Inkling 2 Mini: first word p95 (s) by users",
+     "x": [
+      1,
+      2,
+      3,
+      5
+     ],
+     "thr": 5,
+     "thrl": "5 s",
+     "series": [
+      {
+       "name": "llama.cpp Q4_K_M",
+       "v": [
+        3.1,
+        7.3,
+        11.56,
+        18.91
+       ]
+      },
+      {
+       "name": "Magnitude",
+       "v": [
+        0.89,
+        2.0,
+        3.41,
+        6.09
+       ]
+      }
+     ]
+    }
+   ],
+   "charts_note_zh": "首字 p95：每輪 4K＋8K 合併，取較差一輪（inclusive 內插）。同一個 Q4_K_M 檔、同基準。",
+   "charts_note_en": "First word p95: 4K + 8K merged per round, worse round (inclusive interpolation). Same Q4_K_M file, same baseline.",
+   "time_note_zh": "96 格，0 失敗，ECC 0",
+   "time_note_en": "96 cells, 0 failures, ECC 0"
   },
   {
    "n": 8,
@@ -638,7 +782,8 @@
   "EAGLE-4：10 人 8K 時 KV 只夠 9 人（90K token），第 10 人排隊，所以合計反而下降（244 對 8 人時 288 tok/s）；草稿接受長度穩定約 3.9，不是接受率下降。",
   "CacheBlend：vLLM 比 llama.cpp 快約 56%，是引擎與權重不同（BF16 對 Q4_K_M，非同基準），不是重用效果。300 次裡有 160 次是只輸出 1 token 的預熱請求，不計對錯。",
   "CacheBlend：12/18 用的是 LMCache MP 伺服器模式，這個模式不會做 blend 比對，所以換順序的重用是 0%。另一種接法是 vLLM 內嵌模式，它會做 blend，但碰到不支援的架構就直接報錯。",
-  "Basalt 的加速包含 MTP 推測解碼（Basalt 預設：Gemma spec=7、Inkling spec=16，草稿接受率約 60–70%；llama.cpp 對照組未開）；與 llama.cpp 的差距不全來自量化格式。Basalt 用預設 temperature 1.0（12/14 與 12/21 相同）。"
+  "Basalt 的加速包含 MTP 推測解碼（Basalt 預設：Gemma spec=7、Inkling spec=16，草稿接受率約 60–70%；llama.cpp 對照組未開）；與 llama.cpp 的差距不全來自量化格式。Basalt 用預設 temperature 1.0（12/14 與 12/21 相同）。",
+  "Magnitude 最慢使用者與上限只計 4K＋8K（容量規則）。16K（5 人）另列：Gemma 最慢使用者 52.8 → 84.4 tok/s（+60%）、最慢首字 10.46 → 13.89 秒；Inkling 最慢使用者 15.4 → 35.9 tok/s、最慢首字 56.6 → 11.4 秒。"
  ],
  "notes_en": [
   "Definitions: total tok/s = higher of the two rounds; slowest user = lower of the two rounds; first word p95 = worse round (inclusive interpolation). Per round: items 3 and 8 merge 4K + 8K; item 6 has 8K only and uses all requests in the round.",
@@ -650,7 +795,8 @@
   "EAGLE-4: at 10 users with 8K, the KV cache fits only 9 users (90K tokens) and the 10th waits, so the total drops (244 vs 288 tok/s at 8 users); the draft acceptance length stays about 3.9, so this is not a drop in acceptance.",
   "CacheBlend: vLLM is about 56% faster than llama.cpp because the engine and weights differ (BF16 vs Q4_K_M, not the same baseline), not because of reuse. 160 of the 300 requests are 1-token warm-up requests and are not scored.",
   "CacheBlend: the 12/18 test used LMCache's MP server mode, which does not run blend matching, so reuse with reordered documents was 0%. The other option, vLLM embedded mode, does run blend but fails outright on unsupported architectures.",
-  "Basalt's speed-up includes MTP speculative decoding (Basalt default: Gemma spec=7, Inkling spec=16, about 60–70% of drafts accepted; the llama.cpp baseline had it off), so the gap to llama.cpp is not all from the quantization format. Basalt runs at its default temperature 1.0 (same on 12/14 and 12/21)."
+  "Basalt's speed-up includes MTP speculative decoding (Basalt default: Gemma spec=7, Inkling spec=16, about 60–70% of drafts accepted; the llama.cpp baseline had it off), so the gap to llama.cpp is not all from the quantization format. Basalt runs at its default temperature 1.0 (same on 12/14 and 12/21).",
+  "For Magnitude, slowest user and the limit count 4K + 8K only (capacity rule). 16K at 5 users, separately: Gemma slowest user 52.8 → 84.4 tok/s (+60%), slowest first word 10.46 → 13.89 s; Inkling slowest user 15.4 → 35.9 tok/s, slowest first word 56.6 → 11.4 s."
  ],
  "gain_head_zh": "優化效益（相較 llama.cpp Q4_K_M 同卡）",
  "gain_head_en": "Gain (vs llama.cpp Q4_K_M, same card)"
