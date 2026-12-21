@@ -279,8 +279,8 @@
        "aiso1": [
         {
          "na": true,
-         "en": "Not tested yet (only Gemma tested)",
-         "zh": "尚未測試（目前只測 Gemma）"
+         "en": "Awaiting test data from H＊",
+         "zh": "待 H＊ 測試資料"
         }
        ]
       }
