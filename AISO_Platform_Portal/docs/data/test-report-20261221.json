@@ -3,8 +3,8 @@
  "updated": "18:40",
  "machine_zh": "PRO6000，全部在 GPU 7（新卡）",
  "machine_en": "PRO6000, all on GPU 7 (new card)",
- "eta_zh": "Muse 能力其餘 5 套整夜測試，預計明早 07:00 完成",
- "eta_en": "Muse other 5 capability sets overnight, expected done 07:00 tomorrow",
+ "eta_zh": "Muse 能力其餘 4 套整夜測試，預計明早 07:00 完成",
+ "eta_en": "Muse other 4 capability sets overnight, expected done 07:00 tomorrow",
  "rows": [
   {
    "n": 1,
@@ -879,11 +879,11 @@
    "goal_en": "Third model for the capability comparison: speed first (llama.cpp Q4_K_M, 1–10 users × 4K / 8K), then capability (same questions and scoring as Gemma and Inkling)",
    "status": "run",
    "time": "19:30",
-   "status_zh": "速度、HumanEval＋、BFCL、IFEval、RULER 8K 完成；其餘 5 套整夜測試，預計明早 07:00",
-   "status_en": "Speed, HumanEval+, BFCL, IFEval and RULER 8K done; other 5 sets overnight, expected 07:00 tomorrow",
+   "status_zh": "速度、HumanEval＋、BFCL、IFEval、RULER 8K／64K 完成；其餘 4 套整夜測試，預計明早 07:00",
+   "status_en": "Speed, HumanEval+, BFCL, IFEval, RULER 8K / 64K done; other 4 sets overnight, expected 07:00 tomorrow",
    "page": "glimmer-report.html",
-   "data_zh": "同卡 llama.cpp Q4_K_M、-parallel 10、4K＋8K 同時送出、輸出 1024。首字 p95（秒）1／2／4／6／8／10 人：Muse 2.03／4.04／8.13／12.55／17.30／22.41；Gemma 0.87／1.72／3.61／5.75／8.19／10.77；Inkling 4.54／10.92／25.02／38.53／52.56／49.32。單卡上限（首字 p95 ≤5 秒）：Muse 2 人、Gemma 4 人、Inkling 1 人。單人生成：Muse 67、Gemma 167、Inkling 79 tok/s。能力（同題、temperature 0；Muse 思考 low 關不掉、Gemma 不思考）：HumanEval＋ 164 題 Muse 93.3%／Gemma 92.1%／Inkling 92.1%；BFCL 52 題 Muse 94.2%／Gemma 84.6%／Inkling 82.7%；撞上限 0 題；IFEval 541 題（嚴格）Muse 89.3%／Gemma 88.9%／Inkling 87.6%，撞上限 4 題（Gemma 3、Inkling 35），每題 9.3 秒（Gemma 3.4）；RULER 8K（13 類 × 10）Muse 96.2／Gemma 97.7／Inkling 82.3，撞上限 0，只輸在 qa_2（Muse 70、Gemma 90）",
-   "data_en": "Same card, llama.cpp Q4_K_M, -parallel 10, 4K + 8K at once, 1024 output. First word p95 (s) at 1 / 2 / 4 / 6 / 8 / 10 users: Muse 2.03 / 4.04 / 8.13 / 12.55 / 17.30 / 22.41; Gemma 0.87 / 1.72 / 3.61 / 5.75 / 8.19 / 10.77; Inkling 4.54 / 10.92 / 25.02 / 38.53 / 52.56 / 49.32. Per-card limit (first word p95 ≤5 s): Muse 2, Gemma 4, Inkling 1. One user writes: Muse 67, Gemma 167, Inkling 79 tok/s. Capability (same questions, temperature 0; Muse thinking low, cannot be turned off; Gemma no thinking): HumanEval+ 164 Muse 93.3% / Gemma 92.1% / Inkling 92.1%; BFCL 52 Muse 94.2% / Gemma 84.6% / Inkling 82.7%; 0 hit the cap; IFEval 541 (strict) Muse 89.3% / Gemma 88.9% / Inkling 87.6%, 4 hit the cap (Gemma 3, Inkling 35), 9.3 s per question (Gemma 3.4); RULER 8K (13 types × 10) Muse 96.2 / Gemma 97.7 / Inkling 82.3, 0 hit the cap, only loses on qa_2 (Muse 70, Gemma 90)",
+   "data_zh": "同卡 llama.cpp Q4_K_M、-parallel 10、4K＋8K 同時送出、輸出 1024。首字 p95（秒）1／2／4／6／8／10 人：Muse 2.03／4.04／8.13／12.55／17.30／22.41；Gemma 0.87／1.72／3.61／5.75／8.19／10.77；Inkling 4.54／10.92／25.02／38.53／52.56／49.32。單卡上限（首字 p95 ≤5 秒）：Muse 2 人、Gemma 4 人、Inkling 1 人。單人生成：Muse 67、Gemma 167、Inkling 79 tok/s。能力（同題、temperature 0；Muse 思考 low 關不掉、Gemma 不思考）：HumanEval＋ 164 題 Muse 93.3%／Gemma 92.1%／Inkling 92.1%；BFCL 52 題 Muse 94.2%／Gemma 84.6%／Inkling 82.7%；撞上限 0 題；IFEval 541 題（嚴格）Muse 89.3%／Gemma 88.9%／Inkling 87.6%，撞上限 4 題（Gemma 3、Inkling 35），每題 9.3 秒（Gemma 3.4）；RULER 8K（13 類 × 10）Muse 96.2／Gemma 97.7／Inkling 82.3，撞上限 0，只輸在 qa_2（Muse 70、Gemma 90）；RULER 64K（13 類 × 5）Muse 96.9／Gemma 95.0／Inkling 87.7，撞上限 0，每題 72.4 秒，只有 qa_2 未滿分（60）",
+   "data_en": "Same card, llama.cpp Q4_K_M, -parallel 10, 4K + 8K at once, 1024 output. First word p95 (s) at 1 / 2 / 4 / 6 / 8 / 10 users: Muse 2.03 / 4.04 / 8.13 / 12.55 / 17.30 / 22.41; Gemma 0.87 / 1.72 / 3.61 / 5.75 / 8.19 / 10.77; Inkling 4.54 / 10.92 / 25.02 / 38.53 / 52.56 / 49.32. Per-card limit (first word p95 ≤5 s): Muse 2, Gemma 4, Inkling 1. One user writes: Muse 67, Gemma 167, Inkling 79 tok/s. Capability (same questions, temperature 0; Muse thinking low, cannot be turned off; Gemma no thinking): HumanEval+ 164 Muse 93.3% / Gemma 92.1% / Inkling 92.1%; BFCL 52 Muse 94.2% / Gemma 84.6% / Inkling 82.7%; 0 hit the cap; IFEval 541 (strict) Muse 89.3% / Gemma 88.9% / Inkling 87.6%, 4 hit the cap (Gemma 3, Inkling 35), 9.3 s per question (Gemma 3.4); RULER 8K (13 types × 10) Muse 96.2 / Gemma 97.7 / Inkling 82.3, 0 hit the cap, only loses on qa_2 (Muse 70, Gemma 90); RULER 64K (13 types × 5) Muse 96.9 / Gemma 95.0 / Inkling 87.7, 0 hit the cap, 72.4 s per question, only qa_2 below full marks (60)",
    "gain": {
     "lines": [
      {
@@ -947,14 +947,20 @@
         "good": false
        },
        {
+        "zh": "長文件 RULER 64K（相當）",
+        "en": "Long documents RULER 64K (on par)",
+        "v": "+1.9 分",
+        "good": true
+       },
+       {
         "zh": "每題耗時",
         "en": "Time per question",
         "v": "2–5 倍",
         "good": false
        }
       ],
-      "note_zh": "每題耗時：HumanEval＋ 2.9 → 5.9 秒、BFCL 0.8 → 4.4 秒、IFEval 3.4 → 9.3 秒。其餘 5 套待出",
-      "note_en": "Time per question: HumanEval+ 2.9 → 5.9 s, BFCL 0.8 → 4.4 s, IFEval 3.4 → 9.3 s. Other 5 sets pending"
+      "note_zh": "每題耗時：HumanEval＋ 2.9 → 5.9 秒、BFCL 0.8 → 4.4 秒、IFEval 3.4 → 9.3 秒。其餘 4 套待出",
+      "note_en": "Time per question: HumanEval+ 2.9 → 5.9 s, BFCL 0.8 → 4.4 s, IFEval 3.4 → 9.3 s. Other 4 sets pending"
      }
     ]
    },

@@ -282,8 +282,10 @@
      "各 130 題（13 類 × 10）；與 Gemma 相當（少 1.5 分）。撞上限 0 題、平均輸出 126 token；只輸在 qa_2：Muse 70、Gemma 90"
     ],
     [
-     "Testing (tonight)",
-     "測試中（今晚）"
+     "96.9% (65)",
+     "96.9%（65 題）",
+     "13 types × 5; on par with Gemma (+1.9 points). Only qa_2 below full marks (Muse 60, Gemma 40, Inkling 80); 0 hit the cap; 72.4 s per question (4 questions reading 64K at once); higher than at 8K, so no drop on long input",
+     "13 類 × 5 題；與 Gemma 相當（多 1.9 分）。只有 qa_2 未滿分（Muse 60、Gemma 40、Inkling 80）；撞上限 0 題；每題 72.4 秒（4 題同時讀 64K）；64K 比 8K 還高，長文沒有退步"
     ],
     [
      "89.3% (483/541)",
