@@ -1,10 +1,10 @@
 {
  "date": "2026-12-21",
- "updated": "16:20",
+ "updated": "16:30",
  "machine_zh": "PRO6000，全部在 GPU 7（新卡）",
  "machine_en": "PRO6000, all on GPU 7 (new card)",
- "eta_zh": "全部預計約 22:45 完成",
- "eta_en": "All expected to finish about 22:45",
+ "eta_zh": "全部預計約 21:10 完成",
+ "eta_en": "All expected to finish about 21:10",
  "rows": [
   {
    "n": 1,
@@ -231,8 +231,8 @@
    "goal_zh": "Inkling 在 Maya 開到 8／16 並行，首字能不能壓到 5 秒內、每人仍 ≥20 tok/s（Maya 不支援 Gemma 4，只測 Inkling）",
    "goal_en": "With Maya at 8 / 16 parallel, can Inkling keep the first word within 5 s and each user at ≥20 tok/s? (Maya does not support Gemma 4; Inkling only)",
    "status": "queue",
-   "status_zh": "暫停排隊（已完成 35 格，Basalt 之後續跑）",
-   "status_en": "Paused, queued (35 cells done; resumes after Basalt)",
+   "status_zh": "暫停排隊（已完成 35 格），補跑含同條件對照，約 18:40–21:10",
+   "status_en": "Paused, queued (35 cells done); rerun with same-condition comparison about 18:40–21:10",
    "page": "maya-report.html"
   },
   {
@@ -241,8 +241,10 @@
    "name_en": "Prefix reuse (prefix cache)",
    "goal_zh": "多人反覆問同一批文件時重用快取；一張卡開快取最多幾人首字還在 5 秒內（Gemma、Inkling）",
    "goal_en": "Reuse the cache when many users ask about the same documents; with caching on, how many users per card keep the first word within 5 s? (Gemma, Inkling)",
-   "status": "queue",
-   "page": "reuse-report.html"
+   "status": "run",
+   "page": "reuse-report.html",
+   "start": "16:23",
+   "time": "17:40"
   },
   {
    "n": 7,
@@ -251,7 +253,9 @@
    "goal_zh": "單人時首字快、輸出快；2／3／5 人時優勢還在不在（Gemma、Inkling）",
    "goal_en": "Fast first word and output for one user; does the advantage hold at 2 / 3 / 5 users? (Gemma, Inkling)",
    "status": "queue",
-   "page": "magnitude-report.html"
+   "page": "magnitude-report.html",
+   "status_zh": "排隊，約 17:40–18:40",
+   "status_en": "Queued, about 17:40–18:40"
   },
   {
    "n": 8,
@@ -259,18 +263,18 @@
    "name_en": "Basalt single-card ladder",
    "goal_zh": "Basalt（NVFP4）一張卡最多撐幾人（以前一天情境推估 19–38 人），比 llama.cpp 多幾人（Gemma、Inkling）",
    "goal_en": "How many users can one card serve with Basalt (NVFP4)? (19–38 estimated from the one-day scenario) How many more than llama.cpp? (Gemma, Inkling)",
-   "status": "run",
-   "time": "17:50",
+   "status": "done",
+   "time": "16:22",
    "page": "basalt-report.html",
-   "status_zh": "Gemma 完成 16:11（48 格，0 失敗，ECC 0）；Inkling 執行中",
-   "status_en": "Gemma done 16:11 (48 cells, 0 failures, ECC 0); Inkling running",
-   "data_zh": "Gemma 4 26B（4K＋8K 混合、同時送出、首字 p95 ≤5 秒且最慢 ≥20 tok/s）：單卡上限 Basalt 8 人、llama.cpp 4 人。8 人時首字 p95 3.20 對 8.29 秒；最慢使用者 72.7 對 46.6 tok/s；合計最高 Basalt 894 tok/s（32 人）。Inkling 待補",
-   "data_en": "Gemma 4 26B (4K + 8K mixed, all sent at once, first word p95 ≤5 s and slowest ≥20 tok/s): per-card limit Basalt 8 users, llama.cpp 4. At 8 users first word p95 3.20 vs 8.29 s; slowest user 72.7 vs 46.6 tok/s; highest total Basalt 894 tok/s (32 users). Inkling to follow",
+   "status_zh": "完成",
+   "status_en": "Done",
+   "data_zh": "4K＋8K 混合、同時送出、首字 p95 ≤5 秒且最慢 ≥20 tok/s。Gemma 4 26B：單卡上限 Basalt 8 人、llama.cpp 4 人；8 人時首字 p95 3.20 對 8.29 秒；最慢使用者 72.7 對 46.6 tok/s；合計最高 Basalt 894 tok/s（32 人）。Inkling 2 Mini：Basalt 8 人（8 人首字 p95 3.25 秒，最慢 83.1 tok/s；只算 4K 為 16 人）；llama.cpp 1 人即不達標",
+   "data_en": "4K + 8K mixed, all sent at once, first word p95 ≤5 s and slowest ≥20 tok/s. Gemma 4 26B: per-card limit Basalt 8 users, llama.cpp 4; at 8 users first word p95 3.20 vs 8.29 s; slowest user 72.7 vs 46.6 tok/s; highest total Basalt 894 tok/s (32 users). Inkling 2 Mini: Basalt 8 users (at 8 users first word p95 3.25 s, slowest 83.1 tok/s; 16 users with 4K only); llama.cpp fails the bar at 1 user",
    "gain": {
     "lines": [
      {
-      "lab_zh": "Gemma 4 26B：Basalt 對 llama.cpp",
-      "lab_en": "Gemma 4 26B: Basalt vs llama.cpp",
+      "lab_zh": "Gemma 4 26B",
+      "lab_en": "Gemma 4 26B",
       "items": [
        {
         "zh": "單卡上限 4 → 8 人",
@@ -293,11 +297,39 @@
       ],
       "note_zh": "NVFP4＋KV fp8 對 Q4_K_M＋KV f16，非同基準",
       "note_en": "NVFP4 + KV fp8 vs Q4_K_M + KV f16, not the same baseline"
+     },
+     {
+      "lab_zh": "Inkling 2 Mini",
+      "lab_en": "Inkling 2 Mini",
+      "pre_zh": "初步",
+      "pre_en": "Preliminary",
+      "items": [
+       {
+        "zh": "單卡上限 0 → 8 人",
+        "en": "Per-card limit 0 → 8 users"
+       },
+       {
+        "zh": "首字 p95（1 人）",
+        "en": "First word p95 (1 user)",
+        "v": "−93%",
+        "good": true
+       },
+       {
+        "zh": "最慢使用者（1 人）",
+        "en": "Slowest user (1 user)",
+        "v": "+297%",
+        "good": true
+       }
+      ],
+      "note_zh": "NVFP4＋KV fp8 對 Q4_K_M＋KV f16，非同基準；llama.cpp 對照異常偏慢（可能為 32 slot 設定），測試部以 8 slot 補跑確認",
+      "note_en": "NVFP4 + KV fp8 vs Q4_K_M + KV f16, not the same baseline; the llama.cpp comparison is unusually slow (possibly the 32-slot setting); the testing team reruns with 8 slots"
      }
     ],
-    "tail_zh": "全部同時送出的最壞情況，比 12/14 一天情境（陸續到達）推估的 19–38 人保守。只算 4K：Basalt 16 人、llama.cpp 8 人。Inkling 待補。",
-    "tail_en": "Worst case with everyone sending at once, more conservative than the 19–38 estimated from the 12/14 one-day scenario (staggered arrivals). 4K only: Basalt 16 users, llama.cpp 8. Inkling to follow."
-   }
+    "tail_zh": "全部同時送出的最壞情況，比 12/14 一天情境（陸續到達）推估的 19–38 人保守。只算 4K：Gemma Basalt 16 人、llama.cpp 8 人；Inkling Basalt 16 人。",
+    "tail_en": "Worst case with everyone sending at once, more conservative than the 19–38 estimated from the 12/14 one-day scenario (staggered arrivals). 4K only: Gemma Basalt 16 users, llama.cpp 8; Inkling Basalt 16."
+   },
+   "time_note_zh": "84 格，0 失敗，ECC 0",
+   "time_note_en": "84 cells, 0 failures, ECC 0"
   }
  ],
  "notes_zh": [

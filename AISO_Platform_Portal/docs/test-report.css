@@ -26,3 +26,4 @@
 .tr th small.zhs,.tr h2 small.zhs,.tr .tr-sub small.zhs,.tr-lead small.zhs,.tr-gl small.zhs,.tr-gi small.zhs,.tr-notes small.zhs{display:inline;font-size:16px;margin:0}.tr h2 small.zhs{font-size:24px}
 .tr .tr-t th,.tr .tr-t td{font-size:16px!important}
 .tr-mt{width:100%;border-collapse:collapse;margin:0 0 12px;font-size:16px}.tr .tr-mt th,.tr .tr-mt td{padding:4px 6px!important;border-bottom:1px solid rgba(255,255,255,.1);text-align:left;font-size:16px!important;width:auto!important}.tr-mt th{color:#cfc7b4}.tr-x{text-align:center!important}
+.tr-pre{display:inline-block;margin-left:6px;padding:0 6px;border:1px solid #e8c95a;color:#e8c95a;font-style:normal;font-size:16px;font-weight:600}.tr-pre small.zhs{display:inline;margin:0;font-size:inherit;color:inherit}
