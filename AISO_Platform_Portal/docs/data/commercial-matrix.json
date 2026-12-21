@@ -253,12 +253,12 @@
       "cells": {
        "pro6000": [
         {
-         "v": "−93%",
+         "v": "−30%",
          "good": true,
          "zh": "10 人首字",
          "en": "First word, 10 users",
-         "tip_zh": "3.40 → 0.23 秒，vLLM，第 2 輪，12/21；同引擎",
-         "tip": "3.40 → 0.23 s, vLLM, round 2, 12/21; same engine",
+         "tip_zh": "3.41 → 2.40 秒（取較差輪）；扣掉一次性停頓的典型值 0.22 秒（−94%）；vLLM 快取開對關，暖機後，12/21；同引擎",
+         "tip": "3.41 → 2.40 s (worse round); −94% typical (0.22 s) excluding the one-off stall; vLLM cache on vs off, after warm-up, 12/21; same engine",
          "href": "reuse-report.html"
         }
        ]
