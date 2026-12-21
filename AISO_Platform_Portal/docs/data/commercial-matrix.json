@@ -179,12 +179,8 @@
     }
    },
    "pm": [
-    "Ryan, Diana, Michael",
-    "Ryan、Diana、Michael"
-   ],
-   "use": [
-    "OrientAI, evaluating",
-    "OrientAI 評估中"
+    "Discuss with PMs Ryan, Diana and Michael how to fold it into current services, e.g. OrientAI",
+    "待與 PM Ryan、Diana、Michael 討論融入現有服務，例如 OrientAI"
    ]
   },
   {
@@ -298,12 +294,8 @@
     }
    },
    "pm": [
-    "Ryan, Diana, Michael",
-    "Ryan、Diana、Michael"
-   ],
-   "use": [
-    "OrientAI, evaluating",
-    "OrientAI 評估中"
+    "Discuss with PMs Ryan, Diana and Michael how to fold it into current services, e.g. OrientAI",
+    "待與 PM Ryan、Diana、Michael 討論融入現有服務，例如 OrientAI"
    ]
   }
  ],
@@ -312,11 +304,7 @@
   "Intel、GB10、ASRock 尚無資料，先隱藏。"
  ],
  "pm_head": [
-  "PM to discuss",
-  "待討論 PM"
- ],
- "use_head": [
-  "Use case",
-  "使用情境"
+  "Next Step",
+  "Next Step"
  ]
 }
