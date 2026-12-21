@@ -1,10 +1,10 @@
 {
  "date": "2026-12-21",
- "updated": "18:15",
+ "updated": "18:35",
  "machine_zh": "PRO6000，全部在 GPU 7（新卡）",
  "machine_en": "PRO6000, all on GPU 7 (new card)",
- "eta_zh": "全部預計約 20:50（含 Basalt Inkling llama.cpp 對照補驗 20:35–20:50）",
- "eta_en": "All expected by about 20:50 (incl. Basalt Inkling llama.cpp baseline recheck 20:35–20:50)",
+ "eta_zh": "全部預計約 22:00",
+ "eta_en": "All expected around 22:00",
  "rows": [
   {
    "n": 1,
@@ -231,8 +231,8 @@
    "goal_zh": "Inkling 在 Maya 開到 8／16 並行，首字能不能壓到 5 秒內、每人仍 ≥20 tok/s（Maya 不支援 Gemma 4，只測 Inkling）",
    "goal_en": "With Maya at 8 / 16 parallel, can Inkling keep the first word within 5 s and each user at ≥20 tok/s? (Maya does not support Gemma 4; Inkling only)",
    "status": "queue",
-   "status_zh": "暫停排隊（已完成 35 格），補跑含同條件對照，約 18:05–20:35",
-   "status_en": "Paused in queue (35 cells done); rerun with a same-condition baseline, about 18:05–20:35",
+   "status_zh": "暫停排隊（已完成 35 格），補跑含同條件對照，約 19:30–22:00",
+   "status_en": "Paused in queue (35 cells done); rerun with a same-condition baseline, about 19:30–22:00",
    "page": "maya-report.html"
   },
   {
@@ -767,8 +767,8 @@
    "goal_en": "Third model for the capability comparison: speed first (llama.cpp Q4_K_M, 1–10 users × 4K / 8K), then capability (same questions and scoring as Gemma and Inkling)",
    "status": "run",
    "time": "19:30",
-   "status_zh": "速度 17:51 開始（約 18:50 完成），接著能力 HumanEval＋／BFCL",
-   "status_en": "Speed started 17:51 (done about 18:50), then capability HumanEval+ / BFCL",
+   "status_zh": "速度完成 18:30（72 格，0 失敗，研發部驗證中）；能力 HumanEval＋／BFCL 18:30 開始",
+   "status_en": "Speed done 18:30 (72 cells, 0 failures, R&D verifying); capability HumanEval+ / BFCL started 18:30",
    "page": "glimmer-report.html"
   }
  ],
