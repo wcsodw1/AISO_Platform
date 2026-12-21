@@ -59,8 +59,7 @@ main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
 .rt-detail{padding:26px 36px;margin:0 0 24px}.rt-detail h3{margin-bottom:16px}.rt-detail dl{gap:14px 24px}.rt-detail dd{line-height:1.8;max-width:52em}
 .rt-more small.zhs,.rt-more .lg-en,.rt-more span.en{white-space:normal!important}.rt-more p{overflow-wrap:anywhere}
 .rt-serve .rt-sv-c,.rt-serve .rt-sv-c *{font-size:19px!important;font-weight:700!important;color:#f3efe5!important}.rt-serve .rt-sv-c{margin:0 0 12px}
-.rt-sv-d{margin:12px 0 0;border:1px solid rgba(243,239,229,.14);padding:8px 12px}.rt-sv-d>summary{cursor:pointer;color:var(--gold,#d6b26b);font-size:16px}.rt-sv-d>summary small.zhs{display:inline;margin:0;font-size:inherit;color:inherit}.rt-sv-d p{font-size:16px}
-.rt-basis{width:100%;margin:10px 0 0;padding:6px 10px;border-left:3px solid #e8d98a;font-size:16px;color:#e9e2d2;background:rgba(232,217,138,.06)}.rt-basis small.zhs{white-space:normal!important}
+.rt-sv-l{margin:12px 0 0;padding-left:1.2em;max-width:46em}.rt-sv-l li{margin:4px 0;font-size:16px;line-height:1.6;color:#e9e2d2}.rt-sv-l li::marker{color:var(--gold,#d6b26b)}
 @media(max-width:600px){.rt-sol{padding:20px 16px 24px}.rt-sol>h2{font-size:23px}.rt-top{margin-top:22px;padding-top:20px}.rt-detail{padding:18px 16px}.rt-detail dl{grid-template-columns:minmax(0,1fr);gap:4px}.rt-detail dd{margin-bottom:10px}.rt-cond>p{right:auto;left:0}}
 `;
   fetch("data/research-examples.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(D => {
@@ -73,14 +72,13 @@ main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
     /* how many people one card serves, first under the title (R&D 2026-12-15, NP sweep 12/14) */
     const cellv = v => `<td><b>${v[0] === "待測" ? bi("Retest", "待測") : v[0] === "未測" ? `<i>${bi("Not tested", "未測")}</i>` : esc(v[0])}</b>${v[1] ? ` <span>(${esc(v[1])})</span>` : ""}</td>`;
     const serve = S => `<div class="rt-serve"><h3>${S.head ? two(S.head) : bi("Users one card serves", "一張卡能服務幾人")}</h3>${S.concl ? `<p class="rt-sv-c">${two(S.concl)}</p>` : ""}<table><thead><tr><th>${bi("Input", "輸入")}</th>${(S.cols || [["4K", "4K"], ["8K", "8K"], ["16K", "16K"]]).map(c => `<th>${two(c)}</th>`).join("")}</tr></thead><tbody>${S.rows.map(r => `<tr><th>${two(r.m)}</th>${r.v.map(cellv).join("")}</tr>`).join("")}</tbody></table>` +
-      /* with a one-line conclusion, the bar, notes and guesses fold away (TPI-Admin 2026-12-21, LMCache) */
-      (S.concl ? `<details class="rt-sv-d"><summary>${bi("Details: bar, conditions and notes", "細節：門檻、條件與說明")}</summary>` : "") +
-      [S.bar, S.note, S.common, S.guess].filter(Boolean).map(t => `<p>${two(t)}</p>`).join("") + (S.concl ? "</details>" : "") + (S.link === false ? "" : `<a href="benchmark-result.html#engines">${bi("Every cell →", "全部數據 →")}</a>`) + "</div>";
+      /* conclusion first, then one fact per line (PF_UI lists; TPI-Admin 2026-12-21, LMCache) */
+      (S.list ? `<ul class="rt-sv-l">${S.list.map(t => `<li>${two(t)}</li>`).join("")}</ul>` : [S.bar, S.note, S.common, S.guess].filter(Boolean).map(t => `<p>${two(t)}</p>`).join("")) + (S.link === false ? "" : `<a href="benchmark-result.html#engines">${bi("Every cell →", "全部數據 →")}</a>`) + "</div>";
     const sol = document.createElement("section");
     sol.id = "rsExample"; sol.className = "rt-sol";
     sol.innerHTML = (x.title ? `<h2>${two(x.title)}</h2>` : "") +
       (x.story ? `<div class="rt-lead"><p class="rt-story"><b class="rt-scn">${bi("Test scenario: ", "測試情境配置（Scenario）：")}</b>${two(x.story)}</p></div>` : "") +
-      (x.chips ? `<div class="rt-top"><div class="rt-figs">${x.chips.map(fig).join("")}</div>${x.basis ? `<p class="rt-basis">${two(x.basis)}</p>` : ""}${x.a ? `<div class="rt-cmp">${side(x.a)}<i aria-hidden="true">→</i>${side(x.b, true)}</div>` : ""}</div>` : "") +
+      (x.chips ? `<div class="rt-top"><div class="rt-figs">${x.chips.map(fig).join("")}</div>${x.a ? `<div class="rt-cmp">${side(x.a)}<i aria-hidden="true">→</i>${side(x.b, true)}</div>` : ""}</div>` : "") +
       '<div class="rt-arch"></div><div class="rt-charts"></div>' + (x.points ? `<div class="rt-c">${x.points.map(box).join("")}</div>` : "") +
       /* why it is faster or slower: R&D points; sources folded (David 2026-12-14, reader feedback) */
       (x.why ? `<div class="rt-why"><h3>${two(x.why.h)}</h3><ul>${x.why.p.map(t => `<li>${two(t)}</li>`).join("")}</ul><details><summary>${bi("Sources", "依據")}</summary><p>${bi("Our measurements", "本團隊量測")}${x.why.src.map(u => ` · <a href="${esc(u[1])}" target="_blank" rel="noopener">${esc(u[0])}</a>`).join("")}</p></details></div>` : "") +
@@ -195,6 +193,8 @@ main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
       /* everything else: one closed fold, filled once the accordion has built its headers */
       if (placed && main.querySelector(".pa-h")) {
         const bodies = [...main.querySelectorAll(".pa-b")].filter(el => !el.closest(".rt-more"));
+        /* page extras marked data-more (dated re-tests, full tables) join the same fold */
+        const extra = [...main.querySelectorAll("[data-more]")].filter(el => !el.closest(".rt-more") && el.firstElementChild);
         if (bodies.length) {
           if (!more) {
             more = document.createElement("details"); more.className = "rt-more";
@@ -202,6 +202,9 @@ main .pa-h{display:none}main .rt-more .pa-b{display:block!important}
             (detail || sol).after(more);
           }
           bodies.forEach(el => more.lastElementChild.appendChild(el));
+        }
+        if (more && extra.length) {
+          extra.forEach(el => el.dataset.more === "first" ? more.lastElementChild.prepend(el) : more.lastElementChild.appendChild(el));
         }
       }
     };

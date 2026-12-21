@@ -68,7 +68,7 @@
     });
     var F = P.full;
     if (F && !$("lmFull")) {
-      var sec = document.createElement("div"); sec.id = "lmFull";
+      var sec = document.createElement("div"); sec.id = "lmFull"; sec.dataset.more = "last";
       sec.innerHTML = "<h2>" + bi(F.en, F.zh) + "</h2><table><thead><tr>" + F.head.map(function (c) { return "<th>" + bi(c[0], c[1]) + "</th>"; }).join("") + "</tr></thead><tbody>" +
         F.rows.map(function (r) { return "<tr><td>" + bi(r[0], r[1]) + "</td>" + r.slice(2).map(function (v) { return "<td>" + esc(v) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>" + reportFoot(F.notes, []);
       $("lmUpd").parentNode.insertBefore(sec, $("lmUpd"));

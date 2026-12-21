@@ -198,8 +198,8 @@
  },
  "lmcache": {
   "story": [
-   "vLLM + LMCache, 1 × PRO 6000, Gemma 4 26B; the same request sent again, against no reuse.",
-   "vLLM＋LMCache、1 張 PRO 6000、Gemma 4 26B；同一請求再次傳送，對照未重用。"
+   "vLLM + LMCache, 1 × PRO 6000, Gemma 4 26B; the same request sent again (12/18, 5 runs per group). Baseline: same card, vLLM without reuse. +64% is GPT-OSS-20B (10/29, a different runtime).",
+   "vLLM＋LMCache、1 張 PRO 6000、Gemma 4 26B；同一請求再次傳送（12/18，每組 5 次）。基準：同卡 vLLM 未重用。+64% 取自 GPT-OSS-20B（10/29，執行環境不同）。"
   ],
   "a": [
    [
@@ -228,20 +228,16 @@
   "chips": [
    {
     "v": "−67%",
-    "en": "first word, same request again (Gemma 4 26B)",
-    "zh": "同一請求重送首字（Gemma 4 26B）",
+    "en": "first word, same request again (vs no cache)",
+    "zh": "同一請求重送首字（相對無快取）",
     "good": true
    },
    {
     "v": "+64%",
-    "en": "words per second, GPT-OSS-20B",
-    "zh": "每秒輸出（GPT-OSS-20B）",
+    "en": "words per second (vs no cache, GPT-OSS-20B)",
+    "zh": "每秒輸出（相對無快取，GPT-OSS-20B）",
     "good": true
    }
-  ],
-  "note": [
-   "First figure: Gemma 4 26B, same request sent again (12/18, 5 runs per group). +64%: GPT-OSS-20B average of 8 cases, 10/29; runtimes differ.",
-   "首項數據：Gemma 4 26B 同一請求再次傳送（12/18，每組 5 次）。+64%：GPT-OSS-20B 8 情境平均（10/29）；兩者執行環境不同。"
   ],
   "title": [
    "LMCache: stores already-read document content for reuse — faster first word and more output when documents are shared",
@@ -251,24 +247,28 @@
    [
     "Use when",
     "採用",
-    "Documents are requested again after leaving the GPU cache",
-    "文件移出 GPU 快取後再次請求",
+    "Many cards or machines share one cache",
+    "跨卡、跨機共享快取",
     [
      [
-      "Adopt with conditions",
-      "有條件採用"
+      "One card: the built-in prefix cache is enough",
+      "單卡：內建前綴快取即可"
+     ],
+     [
+      "Sharing across cards or machines: not tested yet",
+      "跨卡、跨機共享：尚未測試"
      ]
     ]
    ],
    [
     "Benefit",
     "效益",
-    "First word sooner, more output",
-    "首字等待縮短、輸出提升",
+    "First word sooner when a document returns",
+    "文件重複請求時首字縮短",
     [
      [
-      "The two figures come from different models",
-      "兩組數字來自不同模型"
+      "Users per card did not rise",
+      "單卡服務人數未增加"
      ]
     ]
    ],
@@ -287,12 +287,20 @@
    [
     "Limits",
     "限制",
-    "Runtimes differ in one comparison",
-    "其中一組比較的執行環境不同",
+    "Reordered reuse needs a supported model",
+    "換順序重用僅支援特定架構",
     [
      [
-      "The +64% compares different runtimes",
-      "+64% 兩邊執行環境不同"
+      "CacheBlend supports Llama, Qwen2 and Qwen3 dense models",
+      "CacheBlend 僅支援 Llama、Qwen2、Qwen3 密集架構"
+     ],
+     [
+      "None of our five models is supported (Gemma 4 26B, Inkling 2 Mini, Qwen3.6 35B, Qwen3.8 27B, Qwen4 35B)",
+      "本團隊五個模型均不支援（Gemma 4 26B、Inkling 2 Mini、Qwen3.6 35B、Qwen3.8 27B、Qwen4 35B）"
+     ],
+     [
+      "Source: LMCache 0.5.6 + vLLM 0.31.0, 12/21",
+      "依據：LMCache 0.5.6＋vLLM 0.31.0，12/21"
      ]
     ]
    ]
@@ -313,8 +321,8 @@
    [
     "Future work",
     "後續工作",
-    "Adopt only for that usage pattern.",
-    "僅建議於上述使用型態採用。"
+    "Check reordered reuse on a supported model (Qwen2.5 1.5B); test cache sharing across cards and machines; recheck the built-in cache with the new bar (first word p95 ≤5 s, 12/21).",
+    "以支援之架構（Qwen2.5 1.5B）驗證換順序重用；測試跨卡、跨機共享快取；以新門檻（首字 p95 ≤5 秒，12/21）重測內建快取。"
    ]
   ],
   "out": {
@@ -335,10 +343,6 @@
     [
      "CacheBlend can reuse parts not at the start, but changing the document order gave no reuse here.",
      "CacheBlend 可重用非開頭片段，惟本測試中，文件順序一經變更即無法重用。"
-    ],
-    [
-     "The two setups differ in runtime, so not all of the gain is from the cache.",
-     "兩組執行環境不同，效益不能全部歸因於快取。"
     ]
    ],
    "src": [
@@ -353,10 +357,6 @@
    ]
   },
   "serve": {
-   "bar": [
-    "Counts if: slowest user ≥20 tok/s, first word p95 ≤3 s, no failures, all sent at once (worst case). Brackets: speed only (≥20 tok/s per user).",
-    "門檻：每人最慢 ≥20 tok/s、首字 p95 ≤3 秒、0 失敗，同時送出（最壞情況）。括號＝只看每人 20 tok/s 的人數。"
-   ],
    "link": false,
    "rows": [
     {
@@ -420,27 +420,45 @@
      ]
     }
    ],
-   "note": [
-    "Total output with 30 users: 4K built-in +10%, LMCache +9%; 16K built-in +38%, LMCache +33%. First round (document not read yet): LMCache is about the same as no reuse; the built-in cache was already faster. Likely (not verified): requests in one round share the document, so the built-in cache reuses what earlier ones have read; LMCache by default helps only from the second read. At 16K with 10 users each setup had 1 failed request in the first round.",
-    "30 人總輸出：4K 內建 +10%、LMCache +9%；16K 內建 +38%、LMCache +33%。第一輪（文件未讀過）：LMCache 與不重用相近；內建快取第一輪即較快。推測（未驗證）：同一輪的請求共用同一份文件，內建前綴快取在同一輪內就能重用先到請求讀過的部分；LMCache 預設只在第二次讀取時才發揮作用。16K、10 人第一輪三組各有 1 筆失敗。"
-   ],
-   "common": [
-    "Shared-document case only: 75% of every request is the same document; figures from the second round (document read, new questions). Without shared content there is no gain. Gemma 4 26B BF16, vLLM, one PRO6000 card, 1 run, 12/15.",
-    "僅測共用文件情境：每個請求前 75% 為同一文件，數字取第二輪（文件已讀、問題換新）。無共用內容時沒有此增益。Gemma 4 26B BF16、vLLM、PRO6000 單卡、1 次、12/15。"
-   ],
-   "guess": [
-    "Recommendation: on one card use the built-in prefix cache first; keep LMCache for sharing the cache across cards or machines (not tested yet).",
-    "建議：單卡先用內建前綴快取；LMCache 留給跨卡、跨機共享快取（尚未測）。"
-   ],
    "concl": [
-    "On one card, vLLM's built-in prefix cache is enough; LMCache did not serve more users (16K: built-in 10, LMCache 5).",
-    "單卡用 vLLM 內建前綴快取即可，LMCache 沒有多撐人（16K：內建 10 人、LMCache 5 人）。"
+    "On one card the built-in vLLM prefix cache is enough; LMCache served no more users, and fewer at 16K (built-in 10, LMCache 5; 12/15, 1 run each, bar: first word p95 ≤3 s).",
+    "單卡用 vLLM 內建前綴快取即可；LMCache 沒有多撐人，16K 時反而較少（內建 10 人、LMCache 5 人；12/15 各跑 1 次，門檻首字 p95 ≤3 秒）。"
+   ],
+   "list": [
+    [
+     "Recommendation: on one card use the built-in prefix cache; keep LMCache for sharing the cache across cards or machines (not tested yet).",
+     "建議：單卡先用內建前綴快取；LMCache 留給跨卡、跨機共享快取（尚未測試）。"
+    ],
+    [
+     "Bar: slowest user ≥20 tok/s, first word p95 ≤3 s, no failures, all sent at once (worst case); brackets = users at ≥20 tok/s only.",
+     "門檻：每人最慢 ≥20 tok/s、首字 p95 ≤3 秒、0 失敗，同時送出（最壞情況）；括號＝只看每人 20 tok/s 的人數。"
+    ],
+    [
+     "Case: 75% of every request is the same document; figures from the second round (document read, new questions); no gain without shared content.",
+     "情境：每個請求前 75% 為同一文件，數字取第二輪（文件已讀、問題換新）；無共用內容時沒有此增益。"
+    ],
+    [
+     "Conditions: Gemma 4 26B BF16, vLLM, one PRO6000 card, 1 run, 12/15.",
+     "條件：Gemma 4 26B BF16、vLLM、PRO6000 單卡、1 次、12/15。"
+    ],
+    [
+     "Total output, 30 users: 4K built-in +10%, LMCache +9%; 16K built-in +38%, LMCache +33%.",
+     "30 人總輸出：4K 內建 +10%、LMCache +9%；16K 內建 +38%、LMCache +33%。"
+    ],
+    [
+     "First round (document not read yet): LMCache about the same as no reuse; the built-in cache already faster.",
+     "第一輪（文件未讀過）：LMCache 與不重用相近；內建快取第一輪即較快。"
+    ],
+    [
+     "Likely (not verified): requests in one round share the document, so the built-in cache reuses it within the round; LMCache helps only from the second read by default.",
+     "推測（未驗證）：同一輪請求共用同一文件，內建快取於同一輪內即可重用；LMCache 預設於第二次讀取才發揮作用。"
+    ],
+    [
+     "Failures: at 16K with 10 users each setup had 1 failed request in the first round.",
+     "失敗：16K、10 人第一輪三組各有 1 筆失敗。"
+    ]
    ]
-  },
-  "basis": [
-   "Both figures are against no cache, and they come from different runtimes (Gemma 4 26B, 12/18; GPT-OSS-20B, 10/29).",
-   "兩項數字都是相對「無快取」，且來自不同執行環境（Gemma 4 26B，12/18；GPT-OSS-20B，10/29）。"
-  ]
+  }
  },
  "optimize": {
   "story": [
