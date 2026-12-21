@@ -1789,7 +1789,7 @@
  ],
  "today": {
   "date": "2026-12-21",
-  "updated": "15:54",
+  "updated": "16:23",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1852,8 +1852,8 @@
     "zh": "Maya --parallel 8／16・Inkling 2 Mini（4/8/16 人 × 4K/8K/16K）",
     "en": "Maya --parallel 8/16 · Inkling 2 Mini (4/8/16 users × 4K/8K/16K)",
     "status": "queue",
-    "start": "20:05",
-    "end": "22:45",
+    "start": "18:40",
+    "end": "21:20",
     "note_zh": "15:10 Maya 請求被拒已修正；16:00 讓 Basalt 插隊（對照組已完成 33 格保留），Maya 與同條件對照 20:15–22:45 補跑",
     "note_en": "15:10 Maya request error fixed; paused at 16:00 for Basalt (33 baseline cells kept); Maya + same-condition baseline 20:15–22:45"
    },
@@ -1862,9 +1862,9 @@
     "gpu": 7,
     "zh": "前綴重用・單卡 1～10 人（Gemma vLLM BF16、Inkling vLLM NVFP4；快取關／開）",
     "en": "Prefix reuse · single card 1–10 users (Gemma vLLM BF16, Inkling vLLM NVFP4; cache off/on)",
-    "status": "queue",
-    "start": "17:50",
-    "end": "19:05"
+    "status": "run",
+    "start": "16:23",
+    "end": "17:40"
    },
    {
     "n": 8,
@@ -1872,17 +1872,17 @@
     "zh": "Magnitude・1/2/3/5 人（Gemma、Inkling；llama.cpp Q4_K_M 對照）",
     "en": "Magnitude · 1/2/3/5 users (Gemma, Inkling; vs llama.cpp Q4_K_M)",
     "status": "queue",
-    "start": "19:05",
-    "end": "20:05"
+    "start": "17:40",
+    "end": "18:40"
    },
    {
     "n": 9,
     "gpu": 7,
     "zh": "Basalt 單卡階梯・Gemma 4 26B、Inkling 2 Mini（1～32 人 × 4K/8K；llama.cpp Q4_K_M 對照）",
     "en": "Basalt single-card ladder · Gemma 4 26B, Inkling 2 Mini (1–32 users × 4K/8K; vs llama.cpp Q4_K_M)",
-    "status": "run",
+    "status": "done",
     "start": "15:54",
-    "end": "17:50"
+    "end": "16:22"
    }
   ]
  }
