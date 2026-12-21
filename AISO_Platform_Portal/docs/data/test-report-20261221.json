@@ -3,8 +3,8 @@
  "updated": "18:40",
  "machine_zh": "PRO6000，全部在 GPU 7（新卡）",
  "machine_en": "PRO6000, all on GPU 7 (new card)",
- "eta_zh": "Inkling llama.cpp 補驗 20:34–20:50；前綴重用暖機重測 20:50–21:10；Muse 能力其餘 7 套 21:10 起整夜",
- "eta_en": "Inkling llama.cpp recheck 20:34–20:50; warm prefix-reuse rerun 20:50–21:10; Muse other 7 capability sets from 21:10 overnight",
+ "eta_zh": "Inkling llama.cpp 補驗 20:45 完成，研發部驗證中；前綴重用暖機重測 20:45–21:05；Muse 能力其餘 7 套 21:05 起整夜",
+ "eta_en": "Inkling llama.cpp recheck done 20:45, R&D verifying; warm prefix-reuse rerun 20:45–21:05; Muse other 7 capability sets from 21:05 overnight",
  "rows": [
   {
    "n": 1,
