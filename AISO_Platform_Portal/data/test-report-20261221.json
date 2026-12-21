@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "updated": "14:35",
+ "updated": "14:50",
  "machine_zh": "PRO6000，全部在 GPU 7（新卡）",
  "machine_en": "PRO6000, all on GPU 7 (new card)",
  "eta_zh": "全部預計 19:30–20:30 完成",
@@ -44,78 +44,84 @@
    "n": 3,
    "name_zh": "EAGLE-4（推測解碼）",
    "name_en": "EAGLE-4 (speculative decoding)",
-   "goal_zh": "讓小草稿模型先猜字、大模型驗證，加快輸出；Qwen3.8 27B 每張卡能不能撐到約 10 人（影響 VIS 要幾台）",
-   "goal_en": "A small draft model proposes tokens and the large model verifies them to speed up output; can one card serve about 10 Qwen3.8 27B users (sets how many machines VIS needs)?",
-   "status": "run",
-   "progress": [
-    60,
-    72
-   ],
-   "data_zh": "4K、同時 10 人：總輸出 EAGLE-4 392.5／不開草稿 211.6／llama.cpp 277.4 tok/s；首字 p95 5.84／6.02／11.69 秒；最慢使用者 40.8／21.4／29.4 tok/s。達標人數（首字 p95 ≤5 秒且每人 ≥20 tok/s）：EAGLE-4 8 人、不開草稿 8 人、llama.cpp 4 人",
-   "data_en": "4K, 10 concurrent users: total output EAGLE-4 392.5 / no draft 211.6 / llama.cpp 277.4 tok/s; first word p95 5.84 / 6.02 / 11.69 s; slowest user 40.8 / 21.4 / 29.4 tok/s. Users meeting the bar (first word p95 ≤5 s and ≥20 tok/s each): EAGLE-4 8, no draft 8, llama.cpp 4",
-   "approx": true,
-   "status_zh": "4K 完成、8K 執行中",
-   "status_en": "4K done, 8K running",
+   "goal_zh": "讓小草稿模型先猜字、大模型一次驗證，加快輸出；Qwen3.8 27B 每張卡能撐幾人（影響 VIS 要幾台）",
+   "goal_en": "A small draft model proposes tokens and the large model verifies them in one pass to speed up output; how many Qwen3.8 27B users can one card serve? (sets how many machines VIS needs)",
+   "status": "done",
+   "data_zh": "4K＋8K 混合、首字 p95 ≤5 秒且每人 ≥20 tok/s：單卡上限 llama.cpp 2 人、SGLang 不開草稿 4 人、SGLang＋EAGLE-4 4 人。4 人時：首字 p95 8.04／4.51／4.56 秒；最慢使用者 41.8／23.3／54.8 tok/s；每人中位 51／25／69；合計 167／94／224 tok/s",
+   "data_en": "4K + 8K mixed, first word p95 ≤5 s and ≥20 tok/s per user: per-card limit llama.cpp 2 users, SGLang without draft 4, SGLang + EAGLE-4 4. At 4 users: first word p95 8.04 / 4.51 / 4.56 s; slowest user 41.8 / 23.3 / 54.8 tok/s; median per user 51 / 25 / 69; total 167 / 94 / 224 tok/s",
    "gain": {
     "lines": [
      {
-      "lab_zh": "EAGLE-4 本身（同引擎、同權重，開對關）",
-      "lab_en": "EAGLE-4 itself (same engine and weights, on vs off)",
+      "lab_zh": "EAGLE-4 本身（同引擎、同權重，開對關，4 人）",
+      "lab_en": "EAGLE-4 itself (same engine and weights, on vs off, 4 users)",
       "items": [
        {
-        "zh": "總輸出",
-        "en": "Total output",
-        "v": "+85%",
+        "zh": "每人速度（最慢）",
+        "en": "Per-user speed (slowest)",
+        "v": "+135%",
         "good": true
        },
        {
-        "zh": "最慢使用者",
-        "en": "Slowest user",
-        "v": "+91%",
+        "zh": "每人速度（中位）",
+        "en": "Per-user speed (median)",
+        "v": "+176%",
+        "good": true
+       },
+       {
+        "zh": "合計",
+        "en": "Total",
+        "v": "+139%",
         "good": true
        },
        {
         "zh": "首字",
         "en": "First word",
-        "v": "−3%",
-        "good": true
+        "v": "+1%",
+        "good": false
        },
        {
-        "zh": "達標人數不變（8 人，卡在首字）",
-        "en": "Users meeting the bar unchanged (8, limited by first word)"
+        "zh": "上限不變（4 人，卡在首字）",
+        "en": "Limit unchanged (4 users, limited by first word)"
        }
       ]
      },
      {
-      "lab_zh": "整套 SGLang＋EAGLE-4 對 llama.cpp Q4_K_M",
-      "lab_en": "Full SGLang + EAGLE-4 stack vs llama.cpp Q4_K_M",
+      "lab_zh": "整套對 llama.cpp Q4_K_M",
+      "lab_en": "Full stack vs llama.cpp Q4_K_M",
       "items": [
        {
-        "zh": "總輸出",
-        "en": "Total output",
-        "v": "+41%",
-        "good": true
-       },
-       {
-        "zh": "首字 p95",
-        "en": "First word p95",
-        "v": "−50%",
-        "good": true
-       },
-       {
-        "zh": "達標人數 4 → 8 人",
-        "en": "Users meeting the bar 4 → 8",
+        "zh": "單卡上限 2 → 4 人",
+        "en": "Per-card limit 2 → 4 users",
         "v": "+100%",
+        "good": true
+       },
+       {
+        "zh": "首字 p95（4 人）",
+        "en": "First word p95 (4 users)",
+        "v": "−43%",
+        "good": true
+       },
+       {
+        "zh": "合計（4 人）",
+        "en": "Total (4 users)",
+        "v": "+34%",
+        "good": true
+       },
+       {
+        "zh": "最慢使用者（4 人）",
+        "en": "Slowest user (4 users)",
+        "v": "+31%",
         "good": true
        }
       ],
-      "note_zh": "BF16 對 Q4_K_M，非同基準；人數增加主要來自 SGLang 首字較快，不是 EAGLE-4",
-      "note_en": "BF16 vs Q4_K_M, not the same baseline; the extra users come mainly from SGLang's faster first word, not EAGLE-4"
+      "note_zh": "BF16 對 Q4_K_M，非同基準",
+      "note_en": "BF16 vs Q4_K_M, not the same baseline"
      }
-    ],
-    "tail_zh": "8K 待補",
-    "tail_en": "8K to follow"
-   }
+    ]
+   },
+   "time": "14:32",
+   "time_note_zh": "72/72，0 失敗，ECC 0",
+   "time_note_en": "72/72, 0 failures, ECC 0"
   },
   {
    "n": 4,
@@ -123,7 +129,8 @@
    "name_en": "CacheBlend baseline",
    "goal_zh": "12/18 CacheBlend 只比了 vLLM；補上 llama.cpp Q4_K_M 的同題對照（Gemma、Inkling）",
    "goal_en": "The 12/18 CacheBlend test compared vLLM only; add the same questions on llama.cpp Q4_K_M (Gemma, Inkling)",
-   "status": "queue"
+   "status": "run",
+   "start": "14:32"
   },
   {
    "n": 5,
@@ -154,13 +161,15 @@
   "門檻：首字 p95 ≤5 秒、每人 ≥20 tok/s、0 失敗；每格 2 輪；輸出 1,024 token（第 3–7 項）。",
   "對照組：同一張卡 llama.cpp Q4_K_M、KV f16。權重不同的比較（BF16／NVFP4 對 Q4_K_M）標「非同基準」。",
   "模型只用 Gemma 4 26B、Inkling 2 Mini（EAGLE-4 用 Qwen3.8 27B，依原排程）。",
-  "第 3–7 項由測試部執行，研發部從原始數據驗證後填入。"
+  "第 3–7 項由測試部執行，研發部從原始數據驗證後填入。",
+  "EAGLE-4：10 人 8K 時 KV 只夠 9 人（90K token），第 10 人排隊，所以合計反而下降（244 對 8 人時 288 tok/s）；草稿接受長度穩定約 3.9，不是接受率下降。"
  ],
  "notes_en": [
   "Thresholds: first word p95 ≤5 s, ≥20 tok/s per user, 0 failures; 2 rounds per cell; 1,024 output tokens (items 3–7).",
   "Baseline: llama.cpp Q4_K_M, KV f16, on the same card. Comparisons across weight formats (BF16 / NVFP4 vs Q4_K_M) are marked \"not the same baseline\".",
   "Models: Gemma 4 26B and Inkling 2 Mini only (EAGLE-4 uses Qwen3.8 27B, as originally scheduled).",
-  "Items 3–7 are run by the test team; R&D verifies them from the raw data before they are filled in."
+  "Items 3–7 are run by the test team; R&D verifies them from the raw data before they are filled in.",
+  "EAGLE-4: at 10 users with 8K, the KV cache fits only 9 users (90K tokens) and the 10th waits, so the total drops (244 vs 288 tok/s at 8 users); the draft acceptance length stays about 3.9, so this is not a drop in acceptance."
  ],
  "gain_head_zh": "優化效益（相較 llama.cpp Q4_K_M 同卡）",
  "gain_head_en": "Gain (vs llama.cpp Q4_K_M, same card)"
