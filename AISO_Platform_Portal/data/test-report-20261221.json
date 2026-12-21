@@ -230,11 +230,122 @@
    "name_en": "Maya concurrency",
    "goal_zh": "Inkling 在 Maya 開到 8／16 並行，首字能不能壓到 5 秒內、每人仍 ≥20 tok/s（Maya 不支援 Gemma 4，只測 Inkling）",
    "goal_en": "With Maya at 8 / 16 parallel, can Inkling keep the first word within 5 s and each user at ≥20 tok/s? (Maya does not support Gemma 4; Inkling only)",
-   "status": "run",
-   "status_zh": "測試完成（108 格，0 失敗），研發部驗證中",
-   "status_en": "Test done (108 cells, 0 failures); R&D verifying",
+   "status": "done",
+   "status_zh": "完成",
+   "status_en": "Done",
    "page": "maya-report.html",
-   "time": "20:33"
+   "time": "20:33",
+   "data_zh": "結論：兩邊 4 人就都超過 5 秒，單卡上限都 <4 人。同一個 Inkling 2 Mini UD-Q4_K_M 檔、KV f16、同卡，兩邊都不帶 ignore_eos。4K＋8K 首字 p95（秒），4／8／16 人：Maya 6.17／12.67／51.72（p16 幾乎相同）；llama.cpp p8 19.87／35.56／110.54、p16 29.52／75.13／141.12。最慢使用者（4 人）：Maya 50.3、llama.cpp 30.7 tok/s。16K 最慢首字（4 人）：12.9 對 60.1 秒",
+   "data_en": "Bottom line: both sides exceed 5 s at 4 users, so the per-card limit is <4 users for both. Same Inkling 2 Mini UD-Q4_K_M file, KV f16, same card, no ignore_eos on either side. First word p95 (s), 4K + 8K, at 4 / 8 / 16 users: Maya 6.17 / 12.67 / 51.72 (p16 nearly identical); llama.cpp p8 19.87 / 35.56 / 110.54, p16 29.52 / 75.13 / 141.12. Slowest user (4 users): Maya 50.3, llama.cpp 30.7 tok/s. Slowest 16K first word (4 users): 12.9 vs 60.1 s",
+   "gain": {
+    "lines": [
+     {
+      "lab_zh": "Maya 對 llama.cpp p8（同檔、同基準）",
+      "lab_en": "Maya vs llama.cpp p8 (same file, same baseline)",
+      "items": [
+       {
+        "zh": "首字 p95（4 人）",
+        "en": "First word p95 (4 users)",
+        "v": "−69%",
+        "good": true
+       },
+       {
+        "zh": "最慢使用者（4 人）",
+        "en": "Slowest user (4 users)",
+        "v": "+64%",
+        "good": true
+       },
+       {
+        "zh": "合計（4 人，4K）",
+        "en": "Total (4 users, 4K)",
+        "v": "+25%",
+        "good": true
+       },
+       {
+        "zh": "首字 p95（16 人）",
+        "en": "First word p95 (16 users)",
+        "v": "−53%",
+        "good": true
+       },
+       {
+        "zh": "合計（16 人，4K）",
+        "en": "Total (16 users, 4K)",
+        "v": "+30%",
+        "good": true
+       },
+       {
+        "zh": "16K 首字（4 人）",
+        "en": "16K first word (4 users)",
+        "v": "−79%",
+        "good": true
+       }
+      ]
+     },
+     {
+      "lab_zh": "門檻（首字 p95 ≤5 秒）",
+      "lab_en": "Threshold (first word p95 ≤5 s)",
+      "items": [
+       {
+        "zh": "單卡上限：兩邊都 <4 人",
+        "en": "Per-card limit: <4 users on both",
+        "v": "未達標",
+        "good": false
+       },
+       {
+        "zh": "開 8／16 並行能撐更多人",
+        "en": "More users with 8 / 16 parallel",
+        "v": "否",
+        "good": false
+       }
+      ],
+      "note_zh": "Maya p8 與 p16 結果相同（Maya 有自身並行上限）。Maya 部分回答較早結束（4K＋8K 最短 543 字、16K 最短 172），每人 tok/s 略偏高。Inkling llama.cpp 本身偏慢，待 inkfix 說明",
+      "note_en": "Maya p8 and p16 give the same result (Maya has its own concurrency cap). Some Maya answers end early (shortest 543 tokens at 4K + 8K, 172 at 16K), so per-user tok/s reads slightly high. Inkling on llama.cpp is slow on its own; inkfix will explain"
+     }
+    ]
+   },
+   "charts": [
+    {
+     "t_zh": "Inkling 2 Mini：首字 p95（秒）對人數",
+     "t_en": "Inkling 2 Mini: first word p95 (s) by users",
+     "x": [
+      4,
+      8,
+      16
+     ],
+     "thr": 5,
+     "thrl": "5 s",
+     "series": [
+      {
+       "name": "llama.cpp p8",
+       "v": [
+        19.87,
+        35.56,
+        110.54
+       ]
+      },
+      {
+       "name": "llama.cpp p16",
+       "v": [
+        29.52,
+        75.13,
+        141.12
+       ]
+      },
+      {
+       "name": "Maya",
+       "v": [
+        6.17,
+        12.67,
+        51.72
+       ]
+      }
+     ]
+    }
+   ],
+   "charts_note_zh": "首字 p95：每輪 4K＋8K 合併，取較差一輪（inclusive 內插）。帶 ignore_eos 的 llama.cpp 只做參考，未列入。",
+   "charts_note_en": "First word p95: 4K + 8K merged per round, worse round (inclusive interpolation). The llama.cpp run with ignore_eos is reference only and not shown.",
+   "time_note_zh": "108 格，0 失敗，ECC 0",
+   "time_note_en": "108 cells, 0 failures, ECC 0"
   },
   {
    "n": 6,

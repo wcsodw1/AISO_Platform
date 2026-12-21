@@ -288,12 +288,12 @@
       "cells": {
        "pro6000": [
         {
-         "v": "+98%",
+         "v": "−69%",
          "good": true,
-         "zh": "5 人 16K 總輸出",
-         "en": "Total output, 5 users 16K",
-         "tip_zh": "70.5 → 139.9 tok/s；同一檔案；含同條件對照的補跑進行中",
-         "tip": "70.5 → 139.9 tok/s; same file; rerun with a same-condition baseline in progress",
+         "zh": "4 人首字",
+         "en": "First word, 4 users",
+         "tip_zh": "4K＋8K 首字 p95 19.87 → 6.17 秒；合計 +25%、最慢使用者 +64%；同檔同基準；兩邊 4 人都超過 5 秒門檻",
+         "tip": "4K + 8K first word p95 19.87 → 6.17 s; total +25%, slowest user +64%; same file, same baseline; both exceed the 5 s bar at 4 users",
          "href": "maya-report.html"
         }
        ]
