@@ -284,8 +284,10 @@
      "測試中（今晚）"
     ],
     [
-     "Testing (tonight)",
-     "測試中（今晚）"
+     "89.3% (483/541)",
+     "89.3%（483／541）",
+     "Strict; on par with Gemma (+0.4 points). Thinking low, 4 hit the cap (Gemma 3, Inkling 35); 9.3 s per question (Gemma 3.4)",
+     "嚴格；與 Gemma 相當（多 0.4 分）。思考 low、撞上限 4 題（Gemma 3、Inkling 35）；每題 9.3 秒（Gemma 3.4）"
     ],
     [
      "Testing (tonight)",
