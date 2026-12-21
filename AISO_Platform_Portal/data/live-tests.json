@@ -157,9 +157,9 @@
      "pair": true,
      "name_en": "Two cards run one day's script · T3d entrance queue",
      "name_zh": "兩卡一起跑一天劇本・T3d 入口排隊",
-     "status": "stop",
-     "note_en": "Card-stop check passed 23:15; run 1 was stopped at about 400 s at 23:22 for the reboot, no usable result; re-run after the reboot (12/15)",
-     "note_zh": "23:15 停卡驗證通過；23:22 中斷（重開機），第 1 輪跑到約 400 秒，沒有可用結果；重開後重跑（12/15）",
+     "status": "rerun",
+     "note_en": "Re-run and finished (see \"T3d (re-run)\"); original: Card-stop check passed 23:15; run 1 was stopped at about 400 s at 23:22 for the reboot, no usable result; re-run after the reboot (12/15)",
+     "note_zh": "已重跑並完成（見「T3d（重跑）」）；原紀錄：23:15 停卡驗證通過；23:22 中斷（重開機），第 1 輪跑到約 400 秒，沒有可用結果；重開後重跑（12/15）",
      "result": "two-card-sim.html",
      "blk_en": "T3d entrance queue",
      "blk_zh": "T3d 入口排隊",
@@ -351,9 +351,9 @@
      "key": "tc_t3bi_r1",
      "name_en": "Two cards, one-day script · T3bi Inkling Basalt, run 1",
      "name_zh": "兩卡一起跑一天劇本・T3bi・Inkling Basalt 第 1 輪",
-     "status": "fail",
-     "note_en": "Card-stop check failed at 08:35. Cause found: Basalt's host-name protection (DNS rebinding) rejected requests that the entry sent by container name; the earlier 0-of-111 result had the same cause, not Inkling producing nothing. Fixed (Basalt now starts with --allowed-host); re-runs about 10:00",
-     "note_zh": "08:35 停卡驗證失敗。原因已查明：Basalt 的主機名保護（DNS rebinding）擋掉入口用容器名送來的請求；先前 111 筆 0 成功也是同原因，不是 Inkling 沒輸出。已修（Basalt 啟動加 --allowed-host），約 10:00 重跑",
+     "status": "rerun",
+     "note_en": "Re-run and finished (see \"T3bi (re-run)\"); original: Card-stop check failed at 08:35. Cause found: Basalt's host-name protection (DNS rebinding) rejected requests that the entry sent by container name; the earlier 0-of-111 result had the same cause, not Inkling producing nothing. Fixed (Basalt now starts with --allowed-host); re-runs about 10:00",
+     "note_zh": "已重跑並完成（見「T3bi（重跑）」）；原紀錄：08:35 停卡驗證失敗。原因已查明：Basalt 的主機名保護（DNS rebinding）擋掉入口用容器名送來的請求；先前 111 筆 0 成功也是同原因，不是 Inkling 沒輸出。已修（Basalt 啟動加 --allowed-host），約 10:00 重跑",
      "plan": [
       "08:27",
       "08:35"
@@ -368,26 +368,26 @@
      "name_zh": "兩卡一起跑一天劇本・T3・Gemma vLLM 第 1 輪",
      "blk_en": "T3",
      "blk_zh": "T3",
-     "status": "stop",
+     "status": "rerun",
      "plan": [
       "06:19",
       "06:29"
      ],
-     "note_en": "Stopped at 06:29:46 after about 10.5 min, no result: the queue was reordered to re-run T3i (Inkling image corrected). T3 runs 1–2 re-run after T3bi",
-     "note_zh": "06:29:46 停止（跑約 10 分半，無結果）：為重跑 T3i（Inkling 映像更正）重排佇列而停止。T3 第 1、2 輪排在 T3bi 之後重跑"
+     "note_en": "Re-run and finished (see \"T3 (re-run)\"); original: Stopped at 06:29:46 after about 10.5 min, no result: the queue was reordered to re-run T3i (Inkling image corrected). T3 runs 1–2 re-run after T3bi",
+     "note_zh": "已重跑並完成（見「T3（重跑）」）；原紀錄：06:29:46 停止（跑約 10 分半，無結果）：為重跑 T3i（Inkling 映像更正）重排佇列而停止。T3 第 1、2 輪排在 T3bi 之後重跑"
     },
     {
      "key": "tc_t3_r1b",
      "pair": true,
      "name_en": "Two cards, one-day script · T3 Gemma vLLM, run 1 (2nd try)",
      "name_zh": "兩卡一起跑一天劇本・T3・Gemma vLLM 第 1 輪（第二次）",
-     "status": "stop",
+     "status": "rerun",
      "plan": [
       "08:35",
       "08:59"
      ],
-     "note_en": "Card-stop check passed 08:50; stopped 08:59:14 after about 9 min of the day script, no usable result: a bug in the queue-switch script let the wait condition pass early. T3 run 1 re-runs about 11:00",
-     "note_zh": "08:50 停卡驗證通過；08:59:14 停止（日測跑約 9 分，無可用結果）：佇列切換腳本出錯，等待條件提早成立。T3 第 1 輪約 11:00 重跑",
+     "note_en": "Re-run and finished (see \"T3 (re-run)\"); original: Card-stop check passed 08:50; stopped 08:59:14 after about 9 min of the day script, no usable result: a bug in the queue-switch script let the wait condition pass early. T3 run 1 re-runs about 11:00",
+     "note_zh": "已重跑並完成（見「T3（重跑）」）；原紀錄：08:50 停卡驗證通過；08:59:14 停止（日測跑約 9 分，無可用結果）：佇列切換腳本出錯，等待條件提早成立。T3 第 1 輪約 11:00 重跑",
      "blk_en": "T3",
      "blk_zh": "T3"
     },
@@ -396,9 +396,9 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T3b Gemma Basalt, run 1",
      "name_zh": "兩卡一起跑一天劇本・T3b・Gemma Basalt 第 1 輪",
-     "status": "stop",
-     "note_en": "Started 08:59:14 and stopped by mistake at 09:00 (about 1 min, no result); restarted 09:00:56",
-     "note_zh": "08:59:14 起跑、09:00 誤停（約 1 分鐘，無結果）；09:00:56 重新起跑",
+     "status": "rerun",
+     "note_en": "Re-run and finished (see \"T3b (re-run)\"); original: Started 08:59:14 and stopped by mistake at 09:00 (about 1 min, no result); restarted 09:00:56",
+     "note_zh": "已重跑並完成（見「T3b（重跑）」）；原紀錄：08:59:14 起跑、09:00 誤停（約 1 分鐘，無結果）；09:00:56 重新起跑",
      "plan": [
       "08:59",
       "09:00"
@@ -459,13 +459,13 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T3c SGLang, run 1",
      "name_zh": "兩卡一起跑一天劇本・T3c・SGLang 第 1 輪",
-     "status": "fail",
+     "status": "rerun",
      "plan": [
       "11:34",
       "11:35"
      ],
-     "note_en": "Failed 11:34 after 40 s: SGLang's memory setting could not hold Gemma (KV reserve too small); rerun with memory ratio 0.90 chosen by R&D",
-     "note_zh": "11:34 失敗（40 秒）：SGLang 記憶體配置放不下 Gemma（KV 預留不足）；研發部選記憶體比例 0.90 後重跑",
+     "note_en": "Re-run and finished (see \"T3c (re-run)\"); original: Failed 11:34 after 40 s: SGLang's memory setting could not hold Gemma (KV reserve too small); rerun with memory ratio 0.90 chosen by R&D",
+     "note_zh": "已重跑並完成（見「T3c（重跑）」）；原紀錄：11:34 失敗（40 秒）：SGLang 記憶體配置放不下 Gemma（KV 預留不足）；研發部選記憶體比例 0.90 後重跑",
      "blk_en": "T3c",
      "blk_zh": "T3c"
     },
@@ -474,13 +474,13 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T3c SGLang, run 1 (rerun, memory 0.90)",
      "name_zh": "兩卡一起跑一天劇本・T3c・SGLang 第 1 輪（重跑，記憶體 0.90）",
-     "status": "fail",
+     "status": "rerun",
      "plan": [
       "11:46",
       "11:57"
      ],
-     "note_en": "Failed 11:57: the card-stop pre-check threshold was too strict (not an engine problem); fixed, re-run after T3di",
-     "note_zh": "11:57 失敗：停卡預檢門檻太嚴（非引擎問題），已修正，排在 T3di 後重跑",
+     "note_en": "Re-run and finished (see \"T3c (re-run)\"); original: Failed 11:57: the card-stop pre-check threshold was too strict (not an engine problem); fixed, re-run after T3di",
+     "note_zh": "已重跑並完成（見「T3c（重跑）」）；原紀錄：11:57 失敗：停卡預檢門檻太嚴（非引擎問題），已修正，排在 T3di 後重跑",
      "blk_en": "T3c",
      "blk_zh": "T3c"
     },
@@ -489,13 +489,13 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T3di Inkling llama.cpp, run 1",
      "name_zh": "兩卡一起跑一天劇本・T3di・Inkling llama.cpp 第 1 輪",
-     "status": "fail",
+     "status": "rerun",
      "plan": [
       "11:34",
       "11:46"
      ],
-     "note_en": "Failed 11:46: the card-stop pre-check threshold was too strict (not an engine problem); fixed, re-run after T8",
-     "note_zh": "11:46 失敗：停卡預檢門檻太嚴（非引擎問題），已修正，排在 T8 後重跑",
+     "note_en": "Re-run and finished (see \"T3di (re-run)\"); original: Failed 11:46: the card-stop pre-check threshold was too strict (not an engine problem); fixed, re-run after T8",
+     "note_zh": "已重跑並完成（見「T3di（重跑）」）；原紀錄：11:46 失敗：停卡預檢門檻太嚴（非引擎問題），已修正，排在 T8 後重跑",
      "blk_en": "T3di",
      "blk_zh": "T3di"
     },
@@ -563,9 +563,9 @@
      "key": "c3_v6b",
      "name_en": "Three cards · V6b (V6 re-run with the fixed re-send rule)",
      "name_zh": "三卡・V6b（V6 改送條件修正後重跑）",
-     "status": "stop",
-     "note_en": "Paused (hardware): GPU 7 disabled",
-     "note_zh": "暫停（硬體）：GPU 7 已停用",
+     "status": "queue",
+     "note_en": "To schedule: GPU 7 replaced (passed 12/21); also needs GPU 2 and 3, used by another group since 12/21 10:13",
+     "note_zh": "待排：GPU 7 已換新卡（12/21 通過）；另需 GPU 2、3，12/21 10:13 起由其他組服務使用",
      "blk_en": "V6b",
      "blk_zh": "V6b"
     },
@@ -573,9 +573,9 @@
      "key": "c3_v7",
      "name_en": "Three cards · V7 (Gemma batch 4096 + QAT + MTP on b12887)",
      "name_zh": "三卡・V7（Gemma 在 b12887 上同時加大 batch＋QAT＋MTP）",
-     "status": "stop",
-     "note_en": "Paused (hardware): GPU 7 disabled",
-     "note_zh": "暫停（硬體）：GPU 7 已停用",
+     "status": "queue",
+     "note_en": "To schedule: GPU 7 replaced (passed 12/21); also needs GPU 2 and 3, used by another group since 12/21 10:13",
+     "note_zh": "待排：GPU 7 已換新卡（12/21 通過）；另需 GPU 2、3，12/21 10:13 起由其他組服務使用",
      "blk_en": "V7",
      "blk_zh": "V7"
     },
@@ -583,9 +583,9 @@
      "key": "c3_v8",
      "name_en": "Three cards · V8 (each card on its best engine)",
      "name_zh": "三卡・V8（三卡各用最佳引擎）",
-     "status": "stop",
-     "note_en": "Paused (hardware): GPU 7 disabled",
-     "note_zh": "暫停（硬體）：GPU 7 已停用",
+     "status": "queue",
+     "note_en": "To schedule: GPU 7 replaced (passed 12/21); also needs GPU 2 and 3, used by another group since 12/21 10:13",
+     "note_zh": "待排：GPU 7 已換新卡（12/21 通過）；另需 GPU 2、3，12/21 10:13 起由其他組服務使用",
      "blk_en": "V8",
      "blk_zh": "V8"
     },
@@ -621,16 +621,12 @@
      "key": "cap_ink_gemma",
      "name_en": "Capability test: Inkling 2 Mini / Gemma 4 26B (llama.cpp b12887)",
      "name_zh": "能力測試：Inkling 2 Mini／Gemma 4 26B（llama.cpp b12887）",
-     "status": "run",
-     "note_en": "From 16:59: Gemma 4 26B done 17:35; Inkling other six sets about 19:00, TMMLU+ late tonight (estimate)",
-     "note_zh": "16:59 起：Gemma 4 26B 17:35 完成；Inkling 其餘六套約 19:00，繁中知識到深夜（推估）",
+     "status": "done",
+     "note_en": "Started 12/16 16:59, finished (confirmed by the test department 12/21); scores on Research model capability",
+     "note_zh": "12/16 16:59 起跑，已完成（測試部 12/21 確認）；分數見 Research 模型能力",
      "blk_en": "Capability",
      "blk_zh": "能力測試",
      "start": "16:59",
-     "plan": [
-      "16:59",
-      "23:59"
-     ],
      "result": "research.html#cat-models"
     },
     {
@@ -796,9 +792,9 @@
      "pair": true,
      "name_en": "Two cards run one day's script · T3d entrance queue",
      "name_zh": "兩卡一起跑一天劇本・T3d 入口排隊",
-     "status": "stop",
-     "note_en": "Card-stop check passed 23:15; run 1 was stopped at about 400 s at 23:22 for the reboot, no usable result; re-run after the reboot (12/15)",
-     "note_zh": "23:15 停卡驗證通過；23:22 中斷（重開機），第 1 輪跑到約 400 秒，沒有可用結果；重開後重跑（12/15）",
+     "status": "rerun",
+     "note_en": "Re-run and finished (see \"T3d (re-run)\"); original: Card-stop check passed 23:15; run 1 was stopped at about 400 s at 23:22 for the reboot, no usable result; re-run after the reboot (12/15)",
+     "note_zh": "已重跑並完成（見「T3d（重跑）」）；原紀錄：23:15 停卡驗證通過；23:22 中斷（重開機），第 1 輪跑到約 400 秒，沒有可用結果；重開後重跑（12/15）",
      "result": "two-card-sim.html",
      "blk_en": "T3d entrance queue",
      "blk_zh": "T3d 入口排隊",
@@ -990,9 +986,9 @@
      "key": "tc_t3bi_r1",
      "name_en": "Two cards, one-day script · T3bi Inkling Basalt, run 1",
      "name_zh": "兩卡一起跑一天劇本・T3bi・Inkling Basalt 第 1 輪",
-     "status": "fail",
-     "note_en": "Card-stop check failed at 08:35. Cause found: Basalt's host-name protection (DNS rebinding) rejected requests that the entry sent by container name; the earlier 0-of-111 result had the same cause, not Inkling producing nothing. Fixed (Basalt now starts with --allowed-host); re-runs about 10:00",
-     "note_zh": "08:35 停卡驗證失敗。原因已查明：Basalt 的主機名保護（DNS rebinding）擋掉入口用容器名送來的請求；先前 111 筆 0 成功也是同原因，不是 Inkling 沒輸出。已修（Basalt 啟動加 --allowed-host），約 10:00 重跑",
+     "status": "rerun",
+     "note_en": "Re-run and finished (see \"T3bi (re-run)\"); original: Card-stop check failed at 08:35. Cause found: Basalt's host-name protection (DNS rebinding) rejected requests that the entry sent by container name; the earlier 0-of-111 result had the same cause, not Inkling producing nothing. Fixed (Basalt now starts with --allowed-host); re-runs about 10:00",
+     "note_zh": "已重跑並完成（見「T3bi（重跑）」）；原紀錄：08:35 停卡驗證失敗。原因已查明：Basalt 的主機名保護（DNS rebinding）擋掉入口用容器名送來的請求；先前 111 筆 0 成功也是同原因，不是 Inkling 沒輸出。已修（Basalt 啟動加 --allowed-host），約 10:00 重跑",
      "plan": [
       "08:27",
       "08:35"
@@ -1007,26 +1003,26 @@
      "name_zh": "兩卡一起跑一天劇本・T3・Gemma vLLM 第 1 輪",
      "blk_en": "T3",
      "blk_zh": "T3",
-     "status": "stop",
+     "status": "rerun",
      "plan": [
       "06:19",
       "06:29"
      ],
-     "note_en": "Stopped at 06:29:46 after about 10.5 min, no result: the queue was reordered to re-run T3i (Inkling image corrected). T3 runs 1–2 re-run after T3bi",
-     "note_zh": "06:29:46 停止（跑約 10 分半，無結果）：為重跑 T3i（Inkling 映像更正）重排佇列而停止。T3 第 1、2 輪排在 T3bi 之後重跑"
+     "note_en": "Re-run and finished (see \"T3 (re-run)\"); original: Stopped at 06:29:46 after about 10.5 min, no result: the queue was reordered to re-run T3i (Inkling image corrected). T3 runs 1–2 re-run after T3bi",
+     "note_zh": "已重跑並完成（見「T3（重跑）」）；原紀錄：06:29:46 停止（跑約 10 分半，無結果）：為重跑 T3i（Inkling 映像更正）重排佇列而停止。T3 第 1、2 輪排在 T3bi 之後重跑"
     },
     {
      "key": "tc_t3_r1b",
      "pair": true,
      "name_en": "Two cards, one-day script · T3 Gemma vLLM, run 1 (2nd try)",
      "name_zh": "兩卡一起跑一天劇本・T3・Gemma vLLM 第 1 輪（第二次）",
-     "status": "stop",
+     "status": "rerun",
      "plan": [
       "08:35",
       "08:59"
      ],
-     "note_en": "Card-stop check passed 08:50; stopped 08:59:14 after about 9 min of the day script, no usable result: a bug in the queue-switch script let the wait condition pass early. T3 run 1 re-runs about 11:00",
-     "note_zh": "08:50 停卡驗證通過；08:59:14 停止（日測跑約 9 分，無可用結果）：佇列切換腳本出錯，等待條件提早成立。T3 第 1 輪約 11:00 重跑",
+     "note_en": "Re-run and finished (see \"T3 (re-run)\"); original: Card-stop check passed 08:50; stopped 08:59:14 after about 9 min of the day script, no usable result: a bug in the queue-switch script let the wait condition pass early. T3 run 1 re-runs about 11:00",
+     "note_zh": "已重跑並完成（見「T3（重跑）」）；原紀錄：08:50 停卡驗證通過；08:59:14 停止（日測跑約 9 分，無可用結果）：佇列切換腳本出錯，等待條件提早成立。T3 第 1 輪約 11:00 重跑",
      "blk_en": "T3",
      "blk_zh": "T3"
     },
@@ -1035,9 +1031,9 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T3b Gemma Basalt, run 1",
      "name_zh": "兩卡一起跑一天劇本・T3b・Gemma Basalt 第 1 輪",
-     "status": "stop",
-     "note_en": "Started 08:59:14 and stopped by mistake at 09:00 (about 1 min, no result); restarted 09:00:56",
-     "note_zh": "08:59:14 起跑、09:00 誤停（約 1 分鐘，無結果）；09:00:56 重新起跑",
+     "status": "rerun",
+     "note_en": "Re-run and finished (see \"T3b (re-run)\"); original: Started 08:59:14 and stopped by mistake at 09:00 (about 1 min, no result); restarted 09:00:56",
+     "note_zh": "已重跑並完成（見「T3b（重跑）」）；原紀錄：08:59:14 起跑、09:00 誤停（約 1 分鐘，無結果）；09:00:56 重新起跑",
      "plan": [
       "08:59",
       "09:00"
@@ -1098,13 +1094,13 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T3c SGLang, run 1",
      "name_zh": "兩卡一起跑一天劇本・T3c・SGLang 第 1 輪",
-     "status": "fail",
+     "status": "rerun",
      "plan": [
       "11:34",
       "11:35"
      ],
-     "note_en": "Failed 11:34 after 40 s: SGLang's memory setting could not hold Gemma (KV reserve too small); rerun with memory ratio 0.90 chosen by R&D",
-     "note_zh": "11:34 失敗（40 秒）：SGLang 記憶體配置放不下 Gemma（KV 預留不足）；研發部選記憶體比例 0.90 後重跑",
+     "note_en": "Re-run and finished (see \"T3c (re-run)\"); original: Failed 11:34 after 40 s: SGLang's memory setting could not hold Gemma (KV reserve too small); rerun with memory ratio 0.90 chosen by R&D",
+     "note_zh": "已重跑並完成（見「T3c（重跑）」）；原紀錄：11:34 失敗（40 秒）：SGLang 記憶體配置放不下 Gemma（KV 預留不足）；研發部選記憶體比例 0.90 後重跑",
      "blk_en": "T3c",
      "blk_zh": "T3c"
     },
@@ -1113,13 +1109,13 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T3c SGLang, run 1 (rerun, memory 0.90)",
      "name_zh": "兩卡一起跑一天劇本・T3c・SGLang 第 1 輪（重跑，記憶體 0.90）",
-     "status": "fail",
+     "status": "rerun",
      "plan": [
       "11:46",
       "11:57"
      ],
-     "note_en": "Failed 11:57: the card-stop pre-check threshold was too strict (not an engine problem); fixed, re-run after T3di",
-     "note_zh": "11:57 失敗：停卡預檢門檻太嚴（非引擎問題），已修正，排在 T3di 後重跑",
+     "note_en": "Re-run and finished (see \"T3c (re-run)\"); original: Failed 11:57: the card-stop pre-check threshold was too strict (not an engine problem); fixed, re-run after T3di",
+     "note_zh": "已重跑並完成（見「T3c（重跑）」）；原紀錄：11:57 失敗：停卡預檢門檻太嚴（非引擎問題），已修正，排在 T3di 後重跑",
      "blk_en": "T3c",
      "blk_zh": "T3c"
     },
@@ -1128,13 +1124,13 @@
      "pair": true,
      "name_en": "Two cards, one-day script · T3di Inkling llama.cpp, run 1",
      "name_zh": "兩卡一起跑一天劇本・T3di・Inkling llama.cpp 第 1 輪",
-     "status": "fail",
+     "status": "rerun",
      "plan": [
       "11:34",
       "11:46"
      ],
-     "note_en": "Failed 11:46: the card-stop pre-check threshold was too strict (not an engine problem); fixed, re-run after T8",
-     "note_zh": "11:46 失敗：停卡預檢門檻太嚴（非引擎問題），已修正，排在 T8 後重跑",
+     "note_en": "Re-run and finished (see \"T3di (re-run)\"); original: Failed 11:46: the card-stop pre-check threshold was too strict (not an engine problem); fixed, re-run after T8",
+     "note_zh": "已重跑並完成（見「T3di（重跑）」）；原紀錄：11:46 失敗：停卡預檢門檻太嚴（非引擎問題），已修正，排在 T8 後重跑",
      "blk_en": "T3di",
      "blk_zh": "T3di"
     },
@@ -1202,9 +1198,9 @@
      "key": "c3_v6b",
      "name_en": "Three cards · V6b (V6 re-run with the fixed re-send rule)",
      "name_zh": "三卡・V6b（V6 改送條件修正後重跑）",
-     "status": "stop",
-     "note_en": "Paused (hardware): GPU 7 disabled",
-     "note_zh": "暫停（硬體）：GPU 7 已停用",
+     "status": "queue",
+     "note_en": "To schedule: GPU 7 replaced (passed 12/21); also needs GPU 2 and 3, used by another group since 12/21 10:13",
+     "note_zh": "待排：GPU 7 已換新卡（12/21 通過）；另需 GPU 2、3，12/21 10:13 起由其他組服務使用",
      "blk_en": "V6b",
      "blk_zh": "V6b"
     },
@@ -1212,9 +1208,9 @@
      "key": "c3_v7",
      "name_en": "Three cards · V7 (Gemma batch 4096 + QAT + MTP on b12887)",
      "name_zh": "三卡・V7（Gemma 在 b12887 上同時加大 batch＋QAT＋MTP）",
-     "status": "stop",
-     "note_en": "Paused (hardware): GPU 7 disabled",
-     "note_zh": "暫停（硬體）：GPU 7 已停用",
+     "status": "queue",
+     "note_en": "To schedule: GPU 7 replaced (passed 12/21); also needs GPU 2 and 3, used by another group since 12/21 10:13",
+     "note_zh": "待排：GPU 7 已換新卡（12/21 通過）；另需 GPU 2、3，12/21 10:13 起由其他組服務使用",
      "blk_en": "V7",
      "blk_zh": "V7"
     },
@@ -1222,9 +1218,9 @@
      "key": "c3_v8",
      "name_en": "Three cards · V8 (each card on its best engine)",
      "name_zh": "三卡・V8（三卡各用最佳引擎）",
-     "status": "stop",
-     "note_en": "Paused (hardware): GPU 7 disabled",
-     "note_zh": "暫停（硬體）：GPU 7 已停用",
+     "status": "queue",
+     "note_en": "To schedule: GPU 7 replaced (passed 12/21); also needs GPU 2 and 3, used by another group since 12/21 10:13",
+     "note_zh": "待排：GPU 7 已換新卡（12/21 通過）；另需 GPU 2、3，12/21 10:13 起由其他組服務使用",
      "blk_en": "V8",
      "blk_zh": "V8"
     },
@@ -1292,16 +1288,12 @@
      "key": "cap_ink_gemma",
      "name_en": "Capability test: Inkling 2 Mini / Gemma 4 26B (llama.cpp b12887)",
      "name_zh": "能力測試：Inkling 2 Mini／Gemma 4 26B（llama.cpp b12887）",
-     "status": "run",
-     "note_en": "From 16:59: Gemma 4 26B done 17:35; Inkling other six sets about 19:00, TMMLU+ late tonight (estimate)",
-     "note_zh": "16:59 起：Gemma 4 26B 17:35 完成；Inkling 其餘六套約 19:00，繁中知識到深夜（推估）",
+     "status": "done",
+     "note_en": "Started 12/16 16:59, finished (confirmed by the test department 12/21); scores on Research model capability",
+     "note_zh": "12/16 16:59 起跑，已完成（測試部 12/21 確認）；分數見 Research 模型能力",
      "blk_en": "Capability",
      "blk_zh": "能力測試",
      "start": "16:59",
-     "plan": [
-      "16:59",
-      "23:59"
-     ],
      "result": "research.html#cat-models"
     },
     {
@@ -1461,9 +1453,9 @@
      "key": "c3_v6b",
      "name_en": "Three cards · V6b (V6 re-run with the fixed re-send rule)",
      "name_zh": "三卡・V6b（V6 改送條件修正後重跑）",
-     "status": "stop",
-     "note_en": "Paused (hardware): GPU 7 disabled",
-     "note_zh": "暫停（硬體）：GPU 7 已停用",
+     "status": "queue",
+     "note_en": "To schedule: GPU 7 replaced (passed 12/21); also needs GPU 2 and 3, used by another group since 12/21 10:13",
+     "note_zh": "待排：GPU 7 已換新卡（12/21 通過）；另需 GPU 2、3，12/21 10:13 起由其他組服務使用",
      "blk_en": "V6b",
      "blk_zh": "V6b"
     },
@@ -1471,9 +1463,9 @@
      "key": "c3_v7",
      "name_en": "Three cards · V7 (Gemma batch 4096 + QAT + MTP on b12887)",
      "name_zh": "三卡・V7（Gemma 在 b12887 上同時加大 batch＋QAT＋MTP）",
-     "status": "stop",
-     "note_en": "Paused (hardware): GPU 7 disabled",
-     "note_zh": "暫停（硬體）：GPU 7 已停用",
+     "status": "queue",
+     "note_en": "To schedule: GPU 7 replaced (passed 12/21); also needs GPU 2 and 3, used by another group since 12/21 10:13",
+     "note_zh": "待排：GPU 7 已換新卡（12/21 通過）；另需 GPU 2、3，12/21 10:13 起由其他組服務使用",
      "blk_en": "V7",
      "blk_zh": "V7"
     },
@@ -1481,17 +1473,17 @@
      "key": "c3_v8",
      "name_en": "Three cards · V8 (each card on its best engine)",
      "name_zh": "三卡・V8（三卡各用最佳引擎）",
-     "status": "stop",
-     "note_en": "Paused (hardware): GPU 7 disabled",
-     "note_zh": "暫停（硬體）：GPU 7 已停用",
+     "status": "queue",
+     "note_en": "To schedule: GPU 7 replaced (passed 12/21); also needs GPU 2 and 3, used by another group since 12/21 10:13",
+     "note_zh": "待排：GPU 7 已換新卡（12/21 通過）；另需 GPU 2、3，12/21 10:13 起由其他組服務使用",
      "blk_en": "V8",
      "blk_zh": "V8"
     },
     {
      "key": "g7_hw",
-     "status": "stop",
-     "note_en": "Paused (hardware): GPU 7 disabled",
-     "note_zh": "暫停（硬體）：GPU 7 已停用",
+     "status": "queue",
+     "note_en": "To schedule: GPU 7 replaced (passed 12/21)",
+     "note_zh": "待排：GPU 7 已換新卡（12/21 通過）",
      "name_en": "GPU 7 single-card supplementary tests",
      "name_zh": "GPU 7 單卡補測",
      "blk_en": "GPU 7",
