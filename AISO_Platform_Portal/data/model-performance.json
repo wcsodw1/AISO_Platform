@@ -276,8 +276,10 @@
      "EvalPlus 官方評分（隔離容器）；思考 low、上限 16,384、撞上限 0 題；每題 5.9 秒（Gemma 2.9）"
     ],
     [
-     "Testing (tonight)",
-     "測試中（今晚）"
+     "96.2%",
+     "96.2%",
+     "Out of 130 (13 types × 10); on par with Gemma (−1.5 points). 0 hit the cap, 126 output tokens on average; only loses on qa_2: Muse 70, Gemma 90",
+     "各 130 題（13 類 × 10）；與 Gemma 相當（少 1.5 分）。撞上限 0 題、平均輸出 126 token；只輸在 qa_2：Muse 70、Gemma 90"
     ],
     [
      "Testing (tonight)",
