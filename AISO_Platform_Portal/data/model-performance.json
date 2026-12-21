@@ -304,8 +304,10 @@
      "測試中（今晚）"
     ],
     [
-     "Testing (tonight)",
-     "測試中（今晚）"
+     "53.0% (53/100)",
+     "53.0%（53／100）",
+     "Clearly better: +10 points over Gemma, +22 over Inkling. Hit the cap: Muse 0, Gemma 2, Inkling 43; no question over the context; 49.5 s per question (Gemma 45.2, Inkling 297.6)",
+     "明顯較好：比 Gemma 多 10 分、比 Inkling 多 22 分。撞上限：Muse 0、Gemma 2、Inkling 43；沒有題目超出上下文；每題 49.5 秒（Gemma 45.2、Inkling 297.6）"
     ],
     [
      "83.1% (349/420)",
