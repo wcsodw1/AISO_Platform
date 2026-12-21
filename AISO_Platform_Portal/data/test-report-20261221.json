@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "updated": "15:15",
+ "updated": "16:10",
  "machine_zh": "PRO6000，全部在 GPU 7（新卡）",
  "machine_en": "PRO6000, all on GPU 7 (new card)",
  "eta_zh": "全部預計 20:30 完成",
@@ -128,8 +128,8 @@
    "n": 4,
    "name_zh": "CacheBlend 補對照",
    "name_en": "CacheBlend baseline",
-   "goal_zh": "12/18 CacheBlend 只比了 vLLM；補上 llama.cpp Q4_K_M 的同題對照（Gemma、Inkling），看重用效果是 CacheBlend 帶來的，還是一般快取就有",
-   "goal_en": "The 12/18 CacheBlend test compared vLLM only; add the same questions on llama.cpp Q4_K_M (Gemma, Inkling) to see whether the reuse gain comes from CacheBlend or from an ordinary cache",
+   "goal_zh": "核心問題：文件換順序或混搭時，CacheBlend 能不能重用（其他部分 12/18 前已測過）；這次補上 llama.cpp 同題對照",
+   "goal_en": "Core question: can CacheBlend reuse the cache when documents are reordered or mixed? (The rest was tested before 12/18.) This run adds a same-question llama.cpp baseline",
    "status": "done",
    "time": "14:39",
    "time_note_zh": "300 次，0 失敗，140 題全答對，ECC 0",
@@ -137,8 +137,8 @@
    "data_zh": "約 7.8K token 文件題，首字中位數（秒）。Gemma：快取關 0.83–0.88；快取開，換順序／混搭 0.84、原樣再送 0.109。Inkling：快取關約 1.95；快取開，原樣再送 0.143。12/18 vLLM＋CacheBlend 原樣再送 0.122",
    "data_en": "About 7.8K-token document questions, median first word (s). Gemma: cache off 0.83–0.88; cache on, reordered / mixed 0.84, resent unchanged 0.109. Inkling: cache off about 1.95; cache on, resent unchanged 0.143. 12/18 vLLM + CacheBlend resent unchanged 0.122",
    "gain": {
-    "lead_zh": "CacheBlend 的核心功能（文件換順序也能重用）目前無法用在我們的模型上：現行 LMCache 版本的 vLLM 連接器沒有啟用 blend 比對，舊的 blend 路徑也只支援 Llama／Qwen2／Qwen3 密集模型，不支援 Gemma 4 和 Inkling。實測換順序的重用是 0%。",
-    "lead_en": "CacheBlend's core feature (reuse even when documents come in a different order) cannot be used with our models yet: the vLLM connector in the current LMCache release does not enable blend matching, and the old blend path supports only dense Llama / Qwen2 / Qwen3 models, not Gemma 4 or Inkling. Measured reuse with reordered documents: 0%.",
+    "lead_zh": "CacheBlend 只支援 Llama、Qwen2、Qwen3 三種密集架構，我們的五個模型都不在名單內。實測換順序的重用是 0%。",
+    "lead_en": "CacheBlend supports only three dense architectures (Llama, Qwen2, Qwen3); none of our five models is on the list. Measured reuse with reordered documents: 0%.",
     "lines": [
      {
       "lab_zh": "換順序／混搭（核心功能）",
@@ -175,8 +175,52 @@
       "note_en": "The llama.cpp built-in cache alone makes the first word 87–93% faster; LMCache is not needed"
      }
     ],
-    "tail_zh": "狀態：暫不採用，等 LMCache 上游把 blend 接進 vLLM 後再重測",
-    "tail_en": "Status: not adopted for now; re-test once LMCache upstream wires blend into vLLM"
+    "tail_zh": "狀態：暫不採用。下一步：用主機上已有的 Qwen2.5 1.5B（支援的架構）驗證功能本身，不必下載，最快 12/22",
+    "tail_en": "Status: not adopted for now. Next: verify the feature itself with Qwen2.5 1.5B (a supported architecture) already on the host, no download needed; 12/22 at the earliest",
+    "table": {
+     "head_zh": [
+      "模型",
+      "架構",
+      "CacheBlend"
+     ],
+     "head_en": [
+      "Model",
+      "Architecture",
+      "CacheBlend"
+     ],
+     "rows": [
+      [
+       "Gemma 4 26B",
+       "Gemma 4 MoE",
+       "Gemma 4 MoE",
+       "❌"
+      ],
+      [
+       "Inkling 2 Mini",
+       "Inkling",
+       "Inkling",
+       "❌"
+      ],
+      [
+       "Qwen3.6 35B",
+       "Qwen3 MoE",
+       "Qwen3 MoE",
+       "❌"
+      ],
+      [
+       "Qwen3.8 27B",
+       "Qwen3.5 混合架構（含 mamba 層）",
+       "Qwen3.5 hybrid (with mamba layers)",
+       "❌"
+      ],
+      [
+       "Qwen4 35B",
+       "Qwen4",
+       "Qwen4",
+       "❌"
+      ]
+     ]
+    }
    },
    "page": "lmcache-report.html"
   },
@@ -217,7 +261,8 @@
   "模型只用 Gemma 4 26B、Inkling 2 Mini（EAGLE-4 用 Qwen3.8 27B，依原排程）。",
   "第 3–7 項由測試部執行，研發部從原始數據驗證後填入。",
   "EAGLE-4：10 人 8K 時 KV 只夠 9 人（90K token），第 10 人排隊，所以合計反而下降（244 對 8 人時 288 tok/s）；草稿接受長度穩定約 3.9，不是接受率下降。",
-  "CacheBlend：vLLM 比 llama.cpp 快約 56%，是引擎與權重不同（BF16 對 Q4_K_M，非同基準），不是重用效果。300 次裡有 160 次是只輸出 1 token 的預熱請求，不計對錯。"
+  "CacheBlend：vLLM 比 llama.cpp 快約 56%，是引擎與權重不同（BF16 對 Q4_K_M，非同基準），不是重用效果。300 次裡有 160 次是只輸出 1 token 的預熱請求，不計對錯。",
+  "CacheBlend：12/18 用的是 LMCache MP 伺服器模式，這個模式不會做 blend 比對，所以換順序的重用是 0%。另一種接法是 vLLM 內嵌模式，它會做 blend，但碰到不支援的架構就直接報錯。"
  ],
  "notes_en": [
   "Thresholds: first word p95 ≤5 s, ≥20 tok/s per user, 0 failures; 2 rounds per cell; 1,024 output tokens (items 3–7).",
@@ -225,7 +270,8 @@
   "Models: Gemma 4 26B and Inkling 2 Mini only (EAGLE-4 uses Qwen3.8 27B, as originally scheduled).",
   "Items 3–7 are run by the test team; R&D verifies them from the raw data before they are filled in.",
   "EAGLE-4: at 10 users with 8K, the KV cache fits only 9 users (90K tokens) and the 10th waits, so the total drops (244 vs 288 tok/s at 8 users); the draft acceptance length stays about 3.9, so this is not a drop in acceptance.",
-  "CacheBlend: vLLM is about 56% faster than llama.cpp because the engine and weights differ (BF16 vs Q4_K_M, not the same baseline), not because of reuse. 160 of the 300 requests are 1-token warm-up requests and are not scored."
+  "CacheBlend: vLLM is about 56% faster than llama.cpp because the engine and weights differ (BF16 vs Q4_K_M, not the same baseline), not because of reuse. 160 of the 300 requests are 1-token warm-up requests and are not scored.",
+  "CacheBlend: the 12/18 test used LMCache's MP server mode, which does not run blend matching, so reuse with reordered documents was 0%. The other option, vLLM embedded mode, does run blend but fails outright on unsupported architectures."
  ],
  "gain_head_zh": "優化效益（相較 llama.cpp Q4_K_M 同卡）",
  "gain_head_en": "Gain (vs llama.cpp Q4_K_M, same card)"

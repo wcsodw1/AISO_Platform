@@ -19,7 +19,8 @@
   const data = r => r.data_zh ? t(r, "data") : "—";
   const gain = r => {
     const g = r.gain; if (!g) return "—"; if (g.na_zh) return `<span class="tr-na">${t(g, "na")}</span>`;
-    return (g.lead_zh ? `<p class="tr-lead">${t(g, "lead")}</p>` : "") + (g.lines || []).map(l => `<div class="tr-gl"><b>${t(l, "lab")}</b>${(l.items || []).map(i => `<span class="tr-gi">${bi(esc(i.en || i.zh), esc(i.zh))}${i.v ? ` <em class="tr-v ${i.good === true ? "up" : i.good === false ? "down" : "flat"}">${esc(i.v)}</em>` : ""}</span>`).join("")}${l.note_zh ? `<small class="tr-gn">${t(l, "note")}</small>` : ""}</div>`).join("") + (g.tail_zh ? `<small class="tr-gn">${t(g, "tail")}</small>` : "");
+    const tb = g.table ? `<table class="tr-mt"><thead><tr>${g.table.head_zh.map((z, i) => `<th>${bi(esc(g.table.head_en[i] || z), esc(z))}</th>`).join("")}</tr></thead><tbody>${g.table.rows.map(x => `<tr><td>${esc(x[0])}</td><td>${bi(esc(x[2]), esc(x[1]))}</td><td class="tr-x">${esc(x[3])}</td></tr>`).join("")}</tbody></table>` : "";
+    return (g.lead_zh ? `<p class="tr-lead">${t(g, "lead")}</p>` : "") + tb + (g.lines || []).map(l => `<div class="tr-gl"><b>${t(l, "lab")}</b>${(l.items || []).map(i => `<span class="tr-gi">${bi(esc(i.en || i.zh), esc(i.zh))}${i.v ? ` <em class="tr-v ${i.good === true ? "up" : i.good === false ? "down" : "flat"}">${esc(i.v)}</em>` : ""}</span>`).join("")}${l.note_zh ? `<small class="tr-gn">${t(l, "note")}</small>` : ""}</div>`).join("") + (g.tail_zh ? `<small class="tr-gn">${t(g, "tail")}</small>` : "");
   };
   const lang = el => { if (window.AISOLang && AISOLang.apply) AISOLang.apply(el); };
 

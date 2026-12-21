@@ -25,3 +25,4 @@
 .tr-lead{margin:0 0 10px;color:#f3efe5;font-weight:700;font-size:16px}
 .tr th small.zhs,.tr h2 small.zhs,.tr .tr-sub small.zhs,.tr-lead small.zhs,.tr-gl small.zhs,.tr-gi small.zhs,.tr-notes small.zhs{display:inline;font-size:16px;margin:0}.tr h2 small.zhs{font-size:24px}
 .tr .tr-t th,.tr .tr-t td{font-size:16px!important}
+.tr-mt{width:100%;border-collapse:collapse;margin:0 0 12px;font-size:16px}.tr .tr-mt th,.tr .tr-mt td{padding:4px 6px!important;border-bottom:1px solid rgba(255,255,255,.1);text-align:left;font-size:16px!important;width:auto!important}.tr-mt th{color:#cfc7b4}.tr-x{text-align:center!important}

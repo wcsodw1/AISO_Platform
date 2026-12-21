@@ -617,7 +617,78 @@
      "Baseline：停用 KV 卸載與 GPU 前綴快取，aiDAPTIV 執行環境（vNXUN 3.03），GPT-OSS-20B，單張 RTX PRO 6000，10/29。兩者對照同一次 Baseline：aiDAPTIV 與 Baseline 執行環境及 GPU 記憶體比例（0.85）相同，屬對照組；LMCache 之模型、輸入長度（3,950／7,950／15,950 tokens）、人數（1／2／5）與輸出長度（200 tokens）相同，惟執行環境不同（vLLM＋LMCache，GPU 記憶體比例 0.65），每秒輸出之增幅不可全歸因於快取。數據為重複送入（Reuse）；差別為 8 個情境各自變化之平均，故與平均值直接相除略有出入。"
     ]
    }
-  ]
+  ],
+  "limit": {
+   "t": [
+    "Limit: CacheBlend supports only dense Llama, Qwen2 and Qwen3 architectures; none of our five models (Gemma 4 26B, Inkling 2 Mini, Qwen3.6 35B, Qwen3.8 27B, Qwen4 35B) is supported.",
+    "限制：CacheBlend 只支援 Llama、Qwen2、Qwen3 密集架構；我們的五個模型（Gemma 4 26B、Inkling 2 Mini、Qwen3.6 35B、Qwen3.8 27B、Qwen4 35B）都不支援。"
+   ],
+   "head": [
+    [
+     "Model",
+     "模型"
+    ],
+    [
+     "Architecture",
+     "架構"
+    ],
+    [
+     "CacheBlend",
+     "CacheBlend"
+    ]
+   ],
+   "rows": [
+    [
+     "Gemma 4 26B",
+     [
+      "Gemma 4 MoE",
+      "Gemma 4 MoE"
+     ]
+    ],
+    [
+     "Inkling 2 Mini",
+     [
+      "Inkling",
+      "Inkling"
+     ]
+    ],
+    [
+     "Qwen3.6 35B",
+     [
+      "Qwen3 MoE",
+      "Qwen3 MoE"
+     ]
+    ],
+    [
+     "Qwen3.8 27B",
+     [
+      "Qwen3.5 hybrid (with mamba layers)",
+      "Qwen3.5 混合架構（含 mamba 層）"
+     ]
+    ],
+    [
+     "Qwen4 35B",
+     [
+      "Qwen4",
+      "Qwen4"
+     ]
+    ]
+   ],
+   "why": [
+    [
+     "The 12/18 test used LMCache's MP server mode, which does not run blend matching, so reuse with reordered documents was 0%.",
+     "12/18 用的是 LMCache MP 伺服器模式，這個模式不會做 blend 比對，所以換順序的重用是 0%。"
+    ],
+    [
+     "The other option, vLLM embedded mode, does run blend, but fails outright on an unsupported architecture.",
+     "另一種接法是 vLLM 內嵌模式，它會做 blend，但碰到不支援的架構就直接報錯。"
+    ],
+    [
+     "Checked in the source of LMCache 0.5.6 + vLLM 0.31.0 on the host (R&D, 12/21).",
+     "依據：研發部 12/21 查主機上 LMCache 0.5.6＋vLLM 0.31.0 的原始碼。"
+    ]
+   ]
+  }
  },
  "optimize": {
   "intro": [
