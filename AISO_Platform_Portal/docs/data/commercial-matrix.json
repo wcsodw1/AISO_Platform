@@ -170,12 +170,12 @@
        }
       ]
      },
-     "zh": "已測：llama.cpp 參數組合（QAT 模型檔＋MTP 草稿＋批次 4096）。待測：Basalt＋前綴快取；vLLM＋前綴快取加測到 32 人（今晚排程，待 David 確認開跑）",
-     "en": "Tested: llama.cpp settings (QAT weights + MTP draft + batch 4096). To test: Basalt + prefix cache; vLLM + prefix cache up to 32 users (scheduled tonight, waiting for David to confirm)"
+     "zh": "已測：llama.cpp 參數組合｜待測：Basalt＋前綴快取",
+     "en": "Tested: llama.cpp settings | To test: Basalt + prefix cache"
     },
     "amd": {
-     "zh": "尚無已測組合。待測：AISO1 llama.cpp 參數組合（規劃中）",
-     "en": "No combination tested yet. To test: AISO1 llama.cpp settings combination (planned)"
+     "zh": "待測：llama.cpp 參數組合",
+     "en": "To test: llama.cpp settings"
     }
    },
    "pm": [
@@ -289,12 +289,12 @@
    },
    "combo": {
     "nv": {
-     "zh": "尚無已測組合。待測：Basalt＋前綴快取（今晚排程，待 David 確認開跑）",
-     "en": "No combination tested yet. To test: Basalt + prefix cache (scheduled tonight, waiting for David to confirm)"
+     "zh": "待測：Basalt＋前綴快取",
+     "en": "To test: Basalt + prefix cache"
     },
     "amd": {
-     "zh": "尚無已測組合。待測：AISO1 llama.cpp 參數組合（規劃中）",
-     "en": "No combination tested yet. To test: AISO1 llama.cpp settings combination (planned)"
+     "zh": "待測：llama.cpp 參數組合",
+     "en": "To test: llama.cpp settings"
     }
    },
    "pm": [
