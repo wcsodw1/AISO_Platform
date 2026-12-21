@@ -1,10 +1,10 @@
 {
  "date": "2026-12-21",
- "updated": "17:20",
+ "updated": "17:25",
  "machine_zh": "PRO6000，全部在 GPU 7（新卡）",
  "machine_en": "PRO6000, all on GPU 7 (new card)",
- "eta_zh": "全部預計約 21:10 完成",
- "eta_en": "All expected to finish about 21:10",
+ "eta_zh": "全部預計約 20:50（含 Basalt Inkling llama.cpp 對照補驗 20:35–20:50）",
+ "eta_en": "All expected by about 20:50 (incl. Basalt Inkling llama.cpp baseline recheck 20:35–20:50)",
  "rows": [
   {
    "n": 1,
@@ -231,8 +231,8 @@
    "goal_zh": "Inkling 在 Maya 開到 8／16 並行，首字能不能壓到 5 秒內、每人仍 ≥20 tok/s（Maya 不支援 Gemma 4，只測 Inkling）",
    "goal_en": "With Maya at 8 / 16 parallel, can Inkling keep the first word within 5 s and each user at ≥20 tok/s? (Maya does not support Gemma 4; Inkling only)",
    "status": "queue",
-   "status_zh": "暫停排隊（已完成 35 格），補跑含同條件對照，約 18:40–21:10",
-   "status_en": "Paused, queued (35 cells done); rerun with same-condition comparison about 18:40–21:10",
+   "status_zh": "暫停排隊（已完成 35 格），補跑含同條件對照，約 18:05–20:35",
+   "status_en": "Paused in queue (35 cells done); rerun with a same-condition baseline, about 18:05–20:35",
    "page": "maya-report.html"
   },
   {
@@ -449,10 +449,11 @@
    "name_en": "Magnitude",
    "goal_zh": "單人時首字快、輸出快；2／3／5 人時優勢還在不在（Gemma、Inkling）",
    "goal_en": "Fast first word and output for one user; does the advantage hold at 2 / 3 / 5 users? (Gemma, Inkling)",
-   "status": "queue",
+   "status": "run",
    "page": "magnitude-report.html",
-   "status_zh": "排隊，約 17:40–18:40",
-   "status_en": "Queued, about 17:40–18:40"
+   "status_zh": "開始 17:03",
+   "status_en": "Started 17:03",
+   "time": "18:05"
   },
   {
    "n": 8,
