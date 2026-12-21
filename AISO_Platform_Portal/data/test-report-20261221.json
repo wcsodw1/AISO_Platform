@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "updated": "16:05",
+ "updated": "16:20",
  "machine_zh": "PRO6000，全部在 GPU 7（新卡）",
  "machine_en": "PRO6000, all on GPU 7 (new card)",
  "eta_zh": "全部預計約 22:45 完成",
@@ -260,9 +260,44 @@
    "goal_zh": "Basalt（NVFP4）一張卡最多撐幾人（以前一天情境推估 19–38 人），比 llama.cpp 多幾人（Gemma、Inkling）",
    "goal_en": "How many users can one card serve with Basalt (NVFP4)? (19–38 estimated from the one-day scenario) How many more than llama.cpp? (Gemma, Inkling)",
    "status": "run",
-   "start": "15:54",
    "time": "17:50",
-   "page": "basalt-report.html"
+   "page": "basalt-report.html",
+   "status_zh": "Gemma 完成 16:11（48 格，0 失敗，ECC 0）；Inkling 執行中",
+   "status_en": "Gemma done 16:11 (48 cells, 0 failures, ECC 0); Inkling running",
+   "data_zh": "Gemma 4 26B（4K＋8K 混合、同時送出、首字 p95 ≤5 秒且最慢 ≥20 tok/s）：單卡上限 Basalt 8 人、llama.cpp 4 人。8 人時首字 p95 3.20 對 8.29 秒；最慢使用者 72.7 對 46.6 tok/s；合計最高 Basalt 894 tok/s（32 人）。Inkling 待補",
+   "data_en": "Gemma 4 26B (4K + 8K mixed, all sent at once, first word p95 ≤5 s and slowest ≥20 tok/s): per-card limit Basalt 8 users, llama.cpp 4. At 8 users first word p95 3.20 vs 8.29 s; slowest user 72.7 vs 46.6 tok/s; highest total Basalt 894 tok/s (32 users). Inkling to follow",
+   "gain": {
+    "lines": [
+     {
+      "lab_zh": "Gemma 4 26B：Basalt 對 llama.cpp",
+      "lab_en": "Gemma 4 26B: Basalt vs llama.cpp",
+      "items": [
+       {
+        "zh": "單卡上限 4 → 8 人",
+        "en": "Per-card limit 4 → 8 users",
+        "v": "+100%",
+        "good": true
+       },
+       {
+        "zh": "首字 p95（8 人）",
+        "en": "First word p95 (8 users)",
+        "v": "−61%",
+        "good": true
+       },
+       {
+        "zh": "最慢使用者（8 人）",
+        "en": "Slowest user (8 users)",
+        "v": "+56%",
+        "good": true
+       }
+      ],
+      "note_zh": "NVFP4＋KV fp8 對 Q4_K_M＋KV f16，非同基準",
+      "note_en": "NVFP4 + KV fp8 vs Q4_K_M + KV f16, not the same baseline"
+     }
+    ],
+    "tail_zh": "全部同時送出的最壞情況，比 12/14 一天情境（陸續到達）推估的 19–38 人保守。只算 4K：Basalt 16 人、llama.cpp 8 人。Inkling 待補。",
+    "tail_en": "Worst case with everyone sending at once, more conservative than the 19–38 estimated from the 12/14 one-day scenario (staggered arrivals). 4K only: Basalt 16 users, llama.cpp 8. Inkling to follow."
+   }
   }
  ],
  "notes_zh": [
