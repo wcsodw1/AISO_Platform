@@ -1,6 +1,6 @@
 {
  "machine": "PRO6000 · 8 × RTX PRO 6000 Blackwell 96 GB",
- "checked_at": "2026-12-21 19:27",
+ "checked_at": "2026-12-21 19:32",
  "stale_min": 15,
  "ok": true,
  "gpus": [
@@ -9,7 +9,7 @@
    "util": 0,
    "mem_gb": 42.4,
    "mem_total_gb": 95.6,
-   "temp": 36,
+   "temp": 38,
    "state": "other"
   },
   {
@@ -17,7 +17,7 @@
    "util": 0,
    "mem_gb": 66.2,
    "mem_total_gb": 95.6,
-   "temp": 36,
+   "temp": 38,
    "state": "other"
   },
   {
@@ -25,7 +25,7 @@
    "util": 0,
    "mem_gb": 19.6,
    "mem_total_gb": 95.6,
-   "temp": 34,
+   "temp": 36,
    "state": "other"
   },
   {
@@ -33,7 +33,7 @@
    "util": 0,
    "mem_gb": 19.5,
    "mem_total_gb": 95.6,
-   "temp": 35,
+   "temp": 37,
    "state": "other"
   },
   {
@@ -41,7 +41,7 @@
    "util": 0,
    "mem_gb": 53.1,
    "mem_total_gb": 95.6,
-   "temp": 35,
+   "temp": 37,
    "state": "other",
    "note": [
     "Possibly replaced; awaiting vendor confirmation",
@@ -53,7 +53,7 @@
    "util": 0,
    "mem_gb": 73.6,
    "mem_total_gb": 95.6,
-   "temp": 34,
+   "temp": 36,
    "state": "other"
   },
   {
@@ -61,24 +61,24 @@
    "util": 0,
    "mem_gb": 54.5,
    "mem_total_gb": 95.6,
-   "temp": 35,
+   "temp": 37,
    "state": "other"
   },
   {
    "index": 7,
-   "util": 98,
+   "util": 76,
    "mem_gb": 28.0,
    "mem_total_gb": 95.6,
-   "temp": 66,
+   "temp": 63,
    "state": "test",
    "test": "Maya",
-   "segment": "Maya 71/72",
+   "segment": "Maya 74/72",
    "progress": {
-    "seg": 71,
+    "seg": 74,
     "of": 72,
-    "pct": 99
+    "pct": 103
    },
-   "eta": "19:27",
+   "eta": null,
    "done": false,
    "note": [
     "New card 12/21, verified",
