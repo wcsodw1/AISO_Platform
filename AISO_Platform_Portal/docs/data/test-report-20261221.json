@@ -439,9 +439,9 @@
         "en": "Per-card limit 1 → ≥10 users"
        },
        {
-        "zh": "首字 p95（10 人）",
-        "en": "First word p95 (10 users)",
-        "v": "−99.6%",
+        "zh": "首字 p95（10 人，典型值 −99.6%）",
+        "en": "First word p95 (10 users; −99.6% typical)",
+        "v": "−96%",
         "good": true
        }
       ],
