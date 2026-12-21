@@ -1,15 +1,15 @@
 {
  "machine": "PRO6000 · 8 × RTX PRO 6000 Blackwell 96 GB",
- "checked_at": "2026-12-21 18:40",
+ "checked_at": "2026-12-21 18:45",
  "stale_min": 15,
  "ok": true,
  "gpus": [
   {
    "index": 0,
    "util": 99,
-   "mem_gb": 41.8,
+   "mem_gb": 41.3,
    "mem_total_gb": 95.6,
-   "temp": 61,
+   "temp": 59,
    "state": "other"
   },
   {
@@ -53,7 +53,7 @@
    "util": 0,
    "mem_gb": 73.6,
    "mem_total_gb": 95.6,
-   "temp": 35,
+   "temp": 34,
    "state": "other"
   },
   {
@@ -61,24 +61,24 @@
    "util": 0,
    "mem_gb": 54.5,
    "mem_total_gb": 95.6,
-   "temp": 35,
+   "temp": 36,
    "state": "other"
   },
   {
    "index": 7,
-   "util": 64,
+   "util": 71,
    "mem_gb": 22.0,
    "mem_total_gb": 95.6,
-   "temp": 56,
+   "temp": 65,
    "state": "test",
    "test": "Maya",
-   "segment": "Maya 40/72",
+   "segment": "Maya 45/72",
    "progress": {
-    "seg": 40,
+    "seg": 45,
     "of": 72,
-    "pct": 56
+    "pct": 62
    },
-   "eta": "18:43",
+   "eta": "18:51",
    "done": false,
    "note": [
     "New card 12/21, verified",
