@@ -1853,9 +1853,9 @@
     "en": "Maya --parallel 8/16 · Inkling 2 Mini (4/8/16 users × 4K/8K/16K)",
     "status": "run",
     "start": "14:39",
-    "end": "19:30",
-    "note_zh": "15:10 Maya 請求被拒（多帶一個欄位），已修正；llama.cpp 對照照常，Maya 本身改在最後補跑 18:15–19:30",
-    "note_en": "15:10 Maya rejected requests (extra field); fixed. llama.cpp baseline continues; Maya itself re-runs last, 18:15–19:30"
+    "end": "20:30",
+    "note_zh": "15:10 Maya 請求被拒（多帶一個欄位），已修正；Maya 與同條件 llama.cpp 對照（輸出自然結束）最後補跑 18:15–20:30",
+    "note_en": "15:10 Maya rejected requests (extra field); fixed. Maya and a same-condition llama.cpp baseline (natural stop) re-run last, 18:15–20:30"
    },
    {
     "n": 7,
