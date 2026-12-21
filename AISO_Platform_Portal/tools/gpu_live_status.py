@@ -12,6 +12,7 @@
   python3 tools/gpu_live_status.py --push     # 另在獨立 worktree commit／push：內容有變才推；內容沒變時最多每 10 分鐘推一次心跳
   python3 tools/gpu_live_status.py --loop 300 --push   # 每 5 分鐘一次（launchd 或手動）
 
+進度來源：aiso_ 容器的 stdout，以及 ~/.config/aiso/live_logs 列出的主機 log（每行「GPU|測試名稱|路徑」，路徑不進 repo、不公開）。
 進度格式（研發部、測試部統一）：測試 log 一行一段「HH:MM:SS 段名: ...」，最後一行「TOTAL」。
 段名若含「3/5」則以此為進度；否則以已完成段數表示。log 來源：容器 stdout（docker logs --tail 200）。
 """
@@ -32,26 +33,39 @@ IDLE_MIB = 1024
 
 REMOTE = r'''
 echo "##GPU"; nvidia-smi --query-gpu=index,utilization.gpu,memory.used,memory.total,temperature.gpu --format=csv,noheader,nounits
+echo "##UUID"; nvidia-smi --query-gpu=index,uuid --format=csv,noheader
 echo "##AISO"
 for n in $(docker ps --filter name=^aiso_ --format '{{.Names}}'); do
   echo "#C $n|$(docker inspect -f '{{.State.StartedAt}}|{{range .HostConfig.DeviceRequests}}{{join .DeviceIDs ","}}{{end}}' "$n")|$(docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "$n" | grep -E '^(CUDA|NVIDIA)_VISIBLE_DEVICES=' | head -1)"
   docker logs --tail 200 "$n" 2>&1 | grep -E '^[0-9]{2}:[0-9]{2}:[0-9]{2} |^TOTAL' | tail -40 | sed 's/^/#L /'
 done
-echo "##END"
 '''
+LOGS = os.path.expanduser("~/.config/aiso/live_logs")   # lines "gpu|test name|log path on the machine"; kept outside the repo, never published
+
+
+def remote():
+    out = REMOTE
+    try:
+        rows = [l.strip().split("|", 2) for l in open(LOGS, encoding="utf-8") if l.strip() and not l.startswith("#")]
+    except OSError:
+        rows = []
+    for gpu, name, path in [r for r in rows if len(r) == 3]:
+        path = '"$HOME/' + path[2:] + '"' if path.startswith("~/") else "'" + path.replace("'", "") + "'"
+        out += 'if [ -f %s ]; then echo "#F %s|%s|$(stat -c %%Y %s)"; grep -aE \'^[0-9]{2}:[0-9]{2}:[0-9]{2} |^TOTAL\' %s | tail -40 | sed \'s/^/#L /\'; fi\n' % (path, gpu.strip(), name.strip().replace('"', ""), path, path)
+    return out + 'echo "##END"\n'
 
 SEG = re.compile(r"^(\d{2}:\d{2}:\d{2}) ([^:]{1,80}):")
 
 
 def query():
-    r = subprocess.run(SSH + [REMOTE], capture_output=True, text=True, timeout=60)
+    r = subprocess.run(SSH + [remote()], capture_output=True, text=True, timeout=60)
     if "##END" not in r.stdout:
         raise RuntimeError("ssh failed: " + (r.stderr.strip().splitlines() or ["no output"])[-1][:200])
     return r.stdout
 
 
 def parse(out, now):
-    gpus, tests, cur, sec = {}, [], None, None
+    gpus, tests, cur, sec, uuid = {}, [], None, None, {}
     for line in out.splitlines():
         if line.startswith("##"):
             sec = line[2:]; continue
@@ -61,11 +75,21 @@ def parse(out, now):
                 gpus[int(p[0])] = {"index": int(p[0]), "util": int(p[1]), "mem_gb": round(int(p[2]) / 1024, 1), "mem_total_gb": round(int(p[3]) / 1024, 1), "temp": int(p[4])}
             except (ValueError, IndexError):
                 pass
+        elif sec == "UUID" and "," in line:
+            i, u = [x.strip() for x in line.split(",", 1)]
+            if i.isdigit(): uuid[u] = int(i)
         elif sec == "AISO" and line.startswith("#C "):
             f = (line[3:].split("|") + ["", "", "", ""])[:4]
             name, started = f[0], f[1]
-            ids = [int(x) for x in re.findall(r"\d+", f[2] or f[3].partition("=")[2])]
+            raw = [x.strip() for x in (f[2] or f[3].partition("=")[2]).split(",") if x.strip()]
+            ids = [int(x) if x.isdigit() else uuid.get(x) for x in raw if x != "all"]
+            ids = [x for x in ids if x is not None]
             cur = {"name": name[len("aiso_"):] if name.startswith("aiso_") else name, "gpus": ids, "started": started[:19], "segs": [], "total": False}
+            tests.append(cur)
+        elif sec == "AISO" and line.startswith("#F "):
+            f = (line[3:].split("|") + ["", "", ""])[:3]
+            cur = {"name": f[1], "gpus": [int(f[0])] if f[0].isdigit() else [], "started": "", "segs": [], "total": False,
+                   "age_min": (now.timestamp() - int(f[2])) / 60 if f[2].isdigit() else 9999}
             tests.append(cur)
         elif sec == "AISO" and line.startswith("#L ") and cur is not None:
             t = line[3:]
@@ -77,6 +101,8 @@ def parse(out, now):
                     cur["segs"].append([m.group(1), m.group(2).strip()])
     by_gpu = {}
     for t in tests:
+        if t.get("age_min", 0) > (30 if not t["total"] else 15):
+            continue      # a host log that stopped growing: the test is over (or abandoned)
         prog = None
         if t["segs"]:
             last = t["segs"][-1][1]
@@ -89,14 +115,19 @@ def parse(out, now):
             prog = dict(prog or {}, pct=100)
         eta = None
         try:
-            st = datetime.datetime.fromisoformat(t["started"]).replace(tzinfo=datetime.timezone.utc).astimezone(TZ)
+            if t["started"]:
+                st = datetime.datetime.fromisoformat(t["started"]).replace(tzinfo=datetime.timezone.utc).astimezone(TZ)
+            else:
+                h, mi, se = map(int, t["segs"][0][0].split(":")) if t["segs"] else (None, None, None)
+                st = now.replace(hour=h, minute=mi, second=se, microsecond=0)
             if prog and prog.get("pct") and 0 < prog["pct"] < 100:
                 eta = (st + (now - st) * 100 / prog["pct"]).strftime("%H:%M")
-        except ValueError:
+        except (ValueError, TypeError):
             pass
         info = {"test": t["name"], "segment": t["segs"][-1][1][:60] if t["segs"] else None, "progress": prog, "eta": eta, "done": t["total"]}
         for g in t["gpus"]:
-            by_gpu[g] = info
+            if g not in by_gpu or (t["segs"] and not by_gpu[g]["segment"]):   # a log with segments wins over a bare container
+                by_gpu[g] = info
     rows = []
     for i in range(8):
         g = gpus.get(i)

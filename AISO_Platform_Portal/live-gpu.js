@@ -51,7 +51,7 @@
           "<p>" + bi("Memory", "記憶體") + "<span>" + g.mem_gb + " / " + Math.round(g.mem_total_gb) + ' GB</span></p><div class="lg-bar"><i style="width:' + mp + '%"></i></div></div>';
       }
       if (g.state === "test") c += '<div class="lg-t"><b>' + esc(g.test) + "</b> · " + bi("segment " + prog(g), "第 " + prog(g) + " 段") + (g.eta ? " · " + bi("done about " + g.eta, "預計 " + g.eta + " 完成") : "") +
-        (g.progress && g.progress.pct != null ? '<div class="lg-bar"><i style="width:' + g.progress.pct + '%"></i></div>' : "") + "</div>";
+        (g.progress && g.progress.pct != null ? '<div class="lg-bar"><i style="width:' + g.progress.pct + '%"></i></div>' : "") + (g.segment ? '<div class="lg-n">' + esc(g.segment) + "</div>" : "") + "</div>";
       if (g.note) c += '<div class="lg-n">' + bi(g.note[0], g.note[1]) + "</div>";
       return c + "</article>";
     }).join("") + "</div>";
