@@ -1,8 +1,8 @@
 {
  "as_of": "2026-12-21",
  "intro": [
-  "Each model on each vendor and machine: which techniques apply, and how much they improve on our original benchmark (llama.cpp Q4_K_M unless noted). Only gains are listed.",
-  "每個模型在各廠商、各機器上適用哪些技術，以及相對原本 Benchmark（除另註外為 llama.cpp Q4_K_M）改善多少。只列有改善的技術。"
+  "One row per technique: how much it improves on our original benchmark on each machine (llama.cpp Q4_K_M unless noted). Click a number for its research page; hover for conditions.",
+  "每個技術一列：在各機器上相對原本 Benchmark（除另註外為 llama.cpp Q4_K_M）改善多少。點數字開研究頁，滑過看測試條件。"
  ],
  "vendors": [
   {
@@ -42,115 +42,141 @@
    "zh": "ASRock"
   }
  ],
+ "none": {},
  "rows": [
   {
    "model": "Gemma 4 26B",
    "cls": "g",
    "tech": {
     "nv": [
-     [
-      "Basalt (NVFP4)",
-      "Basalt（NVFP4）",
-      "basalt-report.html"
-     ],
-     [
-      "vLLM + prefix reuse",
-      "vLLM＋前綴重用",
-      "reuse-report.html"
-     ],
-     [
-      "llama.cpp tuning (QAT + MTP)",
-      "llama.cpp 參數最佳化（QAT＋MTP）",
-      "optimize-report.html"
-     ],
-     [
-      "Dynamo (2 cards)",
-      "Dynamo（兩卡）",
-      "dynamo-report.html"
-     ],
-     [
-      "Ray Serve autoscaling",
-      "Ray Serve 自動擴縮",
-      "rayserve-report.html"
-     ],
-     [
-      "LiteLLM routing by length",
-      "LiteLLM 依長度分流",
-      "litellm-report.html"
-     ]
+     {
+      "en": "Basalt (NVFP4)",
+      "zh": "Basalt（NVFP4）",
+      "cells": {
+       "pro6000": [
+        {
+         "v": "+100%",
+         "good": true,
+         "zh": "單卡服務人數",
+         "en": "Users per card",
+         "tip_zh": "4 → 8 人，首字 p95 ≤5 秒，4K＋8K 同時送出，12/21；NVFP4 對 Q4_K_M",
+         "tip": "4 → 8 users, first word p95 ≤5 s, 4K + 8K at once, 12/21; NVFP4 vs Q4_K_M",
+         "href": "basalt-report.html"
+        }
+       ]
+      }
+     },
+     {
+      "en": "vLLM + prefix reuse",
+      "zh": "vLLM＋前綴重用",
+      "cells": {
+       "pro6000": [
+        {
+         "v": "−98%",
+         "good": true,
+         "zh": "10 人首字",
+         "en": "First word, 10 users",
+         "tip_zh": "10.90 → 0.19 秒，8K 共用文件，12/21；BF16 對 Q4_K_M",
+         "tip": "10.90 → 0.19 s, 8K shared documents, 12/21; BF16 vs Q4_K_M",
+         "href": "reuse-report.html"
+        }
+       ]
+      }
+     },
+     {
+      "en": "Dynamo (2 cards)",
+      "zh": "Dynamo（兩卡）",
+      "cells": {
+       "pro6000": [
+        {
+         "v": "+33%",
+         "good": true,
+         "zh": "兩卡總輸出",
+         "en": "Total output, 2 cards",
+         "tip_zh": "16 人查同一份 16K 文件；對 vLLM 輪流分派",
+         "tip": "16 users on one 16K document; vs vLLM round-robin",
+         "href": "dynamo-report.html"
+        }
+       ]
+      }
+     },
+     {
+      "en": "Ray Serve autoscaling",
+      "zh": "Ray Serve 自動擴縮",
+      "cells": {
+       "pro6000": [
+        {
+         "v": "−16%",
+         "good": true,
+         "zh": "GPU 占用時間",
+         "en": "GPU time",
+         "tip_zh": "1,248 → 1,047 GPU 秒，10 分鐘負載；對固定 2 副本，擴縮期間 0 失敗",
+         "tip": "1,248 → 1,047 GPU-seconds over 10 minutes; vs 2 fixed copies, 0 failures",
+         "href": "rayserve-report.html"
+        }
+       ]
+      }
+     },
+     {
+      "en": "LiteLLM routing (2 servers)",
+      "zh": "LiteLLM 分流（兩服務）",
+      "cells": {
+       "pro6000": [
+        {
+         "v": "−37～−48%",
+         "good": true,
+         "zh": "首字（4K、16K）",
+         "en": "First word (4K, 16K)",
+         "tip_zh": "兩張卡對一張卡；停一個服務時 845 個請求完成 99.5%",
+         "tip": "Two cards vs one; with one server stopped, 99.5% of 845 requests completed",
+         "href": "litellm-report.html"
+        }
+       ]
+      }
+     }
     ],
     "amd": [
-     [
-      "gufo",
-      "gufo",
-      "gufo-report.html"
-     ]
+     {
+      "en": "gufo",
+      "zh": "gufo",
+      "cells": {
+       "aiso1": [
+        {
+         "v": "−65%",
+         "good": true,
+         "zh": "單人 16K 首字",
+         "en": "First word, 1 user 16K",
+         "tip_zh": "21.3 → 7.5 秒；同一 Q4_K_M 檔；對 llama.cpp Vulkan",
+         "tip": "21.3 → 7.5 s; same Q4_K_M file; vs llama.cpp Vulkan",
+         "href": "gufo-report.html"
+        }
+       ]
+      }
+     }
     ]
    },
-   "cells": {
-    "pro6000": [
-     {
-      "v": "+100%",
-      "good": true,
-      "en": "Users per card (Basalt)",
-      "zh": "單卡服務人數（Basalt）",
-      "tip": "4 → 8 users, first word p95 ≤5 s, 4K + 8K sent at once, 12/21; NVFP4 vs Q4_K_M",
-      "tip_zh": "4 → 8 人，首字 p95 ≤5 秒，4K＋8K 同時送出，12/21；NVFP4 對 Q4_K_M",
-      "href": "basalt-report.html"
+   "combo": {
+    "nv": {
+     "cells": {
+      "pro6000": [
+       {
+        "v": "+68%",
+        "good": true,
+        "zh": "單人輸出",
+        "en": "Output, 1 user",
+        "tip_zh": "QAT 模型檔＋MTP 草稿＋批次 4096，132 → 222 tok/s；同引擎（llama.cpp）組合",
+        "tip": "QAT weights + MTP draft + batch 4096, 132 → 222 tok/s; same engine",
+        "href": "optimize-report.html"
+       }
+      ]
      },
-     {
-      "v": "−98%",
-      "good": true,
-      "en": "First word, 10 users (vLLM + prefix reuse)",
-      "zh": "10 人首字（vLLM＋前綴重用）",
-      "tip": "10.90 → 0.19 s, 8K shared documents, 12/21; BF16 vs Q4_K_M",
-      "tip_zh": "10.90 → 0.19 秒，8K 共用文件，12/21；BF16 對 Q4_K_M",
-      "href": "reuse-report.html"
-     },
-     {
-      "v": "+68%",
-      "good": true,
-      "en": "Output speed, 1 user (llama.cpp tuning)",
-      "zh": "單人輸出速度（llama.cpp 參數）",
-      "tip": "132 → 222 tok/s, 4K in, 1,024 out; same engine",
-      "tip_zh": "132 → 222 tok/s，輸入 4K、輸出 1,024；同引擎",
-      "href": "optimize-report.html"
-     },
-     {
-      "v": "+33%",
-      "good": true,
-      "en": "Total output, 2 cards (Dynamo)",
-      "zh": "兩卡總輸出（Dynamo）",
-      "tip": "16 users on one 16K document; vs vLLM round-robin",
-      "tip_zh": "16 人查同一份 16K 文件；對 vLLM 輪流分派",
-      "href": "dynamo-report.html"
-     }
-    ],
-    "gb10": [
-     {
-      "na": true,
-      "en": "vLLM precision tested; no before/after yet",
-      "zh": "已測 vLLM 精度；尚無優化對照"
-     }
-    ],
-    "aiso1": [
-     {
-      "v": "−65%",
-      "good": true,
-      "en": "First word, 1 user 16K (gufo)",
-      "zh": "單人 16K 首字（gufo）",
-      "tip": "21.3 → 7.5 s; same Q4_K_M file; vs llama.cpp Vulkan",
-      "tip_zh": "21.3 → 7.5 秒；同一 Q4_K_M 檔；對 llama.cpp Vulkan",
-      "href": "gufo-report.html"
-     }
-    ],
-    "asrock": [
-     {
-      "na": true,
-      "en": "Planned; not tested yet",
-      "zh": "規劃中，尚未測試"
-     }
-    ]
+     "zh": "已測組合：llama.cpp 參數（QAT＋MTP＋批次）。Basalt、前綴重用、Dynamo 疊加尚未測試",
+     "en": "Tested combination: llama.cpp settings (QAT + MTP + batch). Stacking Basalt, prefix reuse and Dynamo is not tested yet"
+    },
+    "amd": {
+     "zh": "尚未測試組合",
+     "en": "No combination tested yet"
+    }
    }
   },
   {
@@ -158,95 +184,101 @@
    "cls": "i",
    "tech": {
     "nv": [
-     [
-      "Basalt (NVFP4)",
-      "Basalt（NVFP4）",
-      "basalt-report.html"
-     ],
-     [
-      "vLLM (NVFP4) + prefix reuse",
-      "vLLM（NVFP4）＋前綴重用",
-      "reuse-report.html"
-     ],
-     [
-      "TensorFold (NVFP4)",
-      "TensorFold（NVFP4）",
-      "tensorfold-report.html"
-     ],
-     [
-      "Project Maya",
-      "Project Maya",
-      "maya-report.html"
-     ]
+     {
+      "en": "Basalt (NVFP4)",
+      "zh": "Basalt（NVFP4）",
+      "cells": {
+       "pro6000": [
+        {
+         "v": "0 → 8",
+         "good": true,
+         "zh": "單卡服務人數",
+         "en": "Users per card",
+         "tip_zh": "llama.cpp 1 人即不達標；Basalt 8 人，12/21；初步，今晚補驗 llama.cpp",
+         "tip": "llama.cpp misses the bar at 1 user; Basalt 8 users, 12/21; preliminary",
+         "href": "basalt-report.html",
+         "pre": true
+        },
+        {
+         "v": "+466%",
+         "good": true,
+         "zh": "5 人 16K 總輸出",
+         "en": "Total output, 5 users 16K",
+         "tip_zh": "77.2 → 436.8 tok/s；NVFP4 對 Q4_K_M",
+         "tip": "77.2 → 436.8 tok/s; NVFP4 vs Q4_K_M",
+         "href": "basalt-report.html"
+        }
+       ]
+      }
+     },
+     {
+      "en": "vLLM (NVFP4) + prefix reuse",
+      "zh": "vLLM（NVFP4）＋前綴重用",
+      "cells": {
+       "pro6000": [
+        {
+         "v": "−93%",
+         "good": true,
+         "zh": "10 人首字（開對關）",
+         "en": "First word, 10 users (on vs off)",
+         "tip_zh": "3.40 → 0.23 秒，vLLM，第 2 輪，12/21；同引擎",
+         "tip": "3.40 → 0.23 s, vLLM, round 2, 12/21; same engine",
+         "href": "reuse-report.html"
+        }
+       ]
+      }
+     },
+     {
+      "en": "TensorFold (NVFP4)",
+      "zh": "TensorFold（NVFP4）",
+      "cells": {
+       "pro6000": [
+        {
+         "v": "−43～−58%",
+         "good": true,
+         "zh": "首字",
+         "en": "First word",
+         "tip_zh": "1 與 5 人、4K～16K；5 人 16K：26.3 → 11.3 秒；NVFP4 對 Q4_K_M",
+         "tip": "1 and 5 users, 4K–16K; 5 users 16K: 26.3 → 11.3 s; NVFP4 vs Q4_K_M",
+         "href": "tensorfold-report.html"
+        }
+       ]
+      }
+     },
+     {
+      "en": "Project Maya",
+      "zh": "Project Maya",
+      "cells": {
+       "pro6000": [
+        {
+         "v": "+98%",
+         "good": true,
+         "zh": "5 人 16K 總輸出",
+         "en": "Total output, 5 users 16K",
+         "tip_zh": "70.5 → 139.9 tok/s；同一檔案；含同條件對照的補跑進行中",
+         "tip": "70.5 → 139.9 tok/s; same file; rerun with a same-condition baseline in progress",
+         "href": "maya-report.html"
+        }
+       ]
+      }
+     }
     ],
     "amd": []
    },
-   "cells": {
-    "pro6000": [
-     {
-      "v": "0 → 8",
-      "good": true,
-      "pre": true,
-      "en": "Users per card (Basalt)",
-      "zh": "單卡服務人數（Basalt）",
-      "tip": "llama.cpp misses the bar at 1 user; Basalt 8 users, 12/21; preliminary, llama.cpp recheck tonight",
-      "tip_zh": "llama.cpp 1 人即不達標；Basalt 8 人，12/21；初步，今晚補驗 llama.cpp",
-      "href": "basalt-report.html"
-     },
-     {
-      "v": "+466%",
-      "good": true,
-      "en": "Total output, 5 users 16K (Basalt)",
-      "zh": "5 人 16K 總輸出（Basalt）",
-      "tip": "77.2 → 436.8 tok/s; NVFP4 vs Q4_K_M",
-      "tip_zh": "77.2 → 436.8 tok/s；NVFP4 對 Q4_K_M",
-      "href": "basalt-report.html"
-     },
-     {
-      "v": "−93%",
-      "good": true,
-      "en": "First word, 10 users (prefix reuse on vs off)",
-      "zh": "10 人首字（前綴重用開對關）",
-      "tip": "3.40 → 0.23 s, vLLM, round 2, 12/21; same engine",
-      "tip_zh": "3.40 → 0.23 秒，vLLM，第 2 輪，12/21；同引擎",
-      "href": "reuse-report.html"
-     },
-     {
-      "v": "+98%",
-      "good": true,
-      "en": "Total output, 5 users 16K (Maya)",
-      "zh": "5 人 16K 總輸出（Maya）",
-      "tip": "70.5 → 139.9 tok/s; same file; rerun with a same-condition baseline in progress",
-      "tip_zh": "70.5 → 139.9 tok/s；同一檔案；含同條件對照的補跑進行中",
-      "href": "maya-report.html"
-     }
-    ],
-    "gb10": [
-     {
-      "na": true,
-      "en": "Not tested yet",
-      "zh": "尚未測試"
-     }
-    ],
-    "aiso1": [
-     {
-      "na": true,
-      "en": "No speed-up found yet",
-      "zh": "尚無加速結果"
-     }
-    ],
-    "asrock": [
-     {
-      "na": true,
-      "en": "Planned; not tested yet",
-      "zh": "規劃中，尚未測試"
-     }
-    ]
+   "combo": {
+    "nv": {
+     "zh": "尚未測試組合",
+     "en": "No combination tested yet"
+    },
+    "amd": {
+     "zh": "尚未測試組合",
+     "en": "No combination tested yet"
+    }
    }
   }
  ],
  "foot": [
-  "Intel is not listed: no machine is available for optimization tests yet. Click a number to open its research page; hover for test conditions.",
-  "Intel 暫不列：目前沒有機器可做優化測試。點數字可開啟該研究頁，滑過可看測試條件。"
+  "Intel is not listed: no machine is available for optimization tests yet. GB10: vLLM precision tested, no before/after yet. ASRock: planned, not tested yet. Only techniques with a gain are listed.",
+  "Intel 暫不列：目前沒有機器可做優化測試。GB10：已測 vLLM 精度，尚無優化對照。ASRock：規劃中，尚未測試。只列有改善的技術。"
  ]
 }
