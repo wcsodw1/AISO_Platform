@@ -298,8 +298,8 @@
         "good": false
        }
       ],
-      "note_zh": "Maya p8 與 p16 結果相同（Maya 有自身並行上限）。Maya 部分回答較早結束（4K＋8K 最短 543 字、16K 最短 172），每人 tok/s 略偏高。Inkling llama.cpp 本身偏慢，待 inkfix 說明",
-      "note_en": "Maya p8 and p16 give the same result (Maya has its own concurrency cap). Some Maya answers end early (shortest 543 tokens at 4K + 8K, 172 at 16K), so per-user tok/s reads slightly high. Inkling on llama.cpp is slow on its own; inkfix will explain"
+      "note_zh": "Maya p8 與 p16 結果相同（Maya 有自身並行上限）。Maya 部分回答較早結束（4K＋8K 最短 543 字、16K 最短 172），每人 tok/s 略偏高。Inkling 在 llama.cpp 偏慢的原因已查明（slot 越多讀入越慢，見第 8 列）；兩邊 4 人都未達標的結論不變",
+      "note_en": "Maya p8 and p16 give the same result (Maya has its own concurrency cap). Some Maya answers end early (shortest 543 tokens at 4K + 8K, 172 at 16K), so per-user tok/s reads slightly high. why Inkling is slow on llama.cpp is now known (more slots, slower reading; see row 8); the conclusion that both miss the bar at 4 users stands"
      }
     ]
    },
@@ -431,8 +431,6 @@
      {
       "lab_zh": "Inkling：vLLM＋快取對 llama.cpp",
       "lab_en": "Inkling: vLLM + cache vs llama.cpp",
-      "pre_zh": "初步",
-      "pre_en": "Preliminary",
       "items": [
        {
         "zh": "單卡上限 1 → ≥10 人",
@@ -445,8 +443,8 @@
         "good": true
        }
       ],
-      "note_zh": "NVFP4 對 Q4_K_M，非同基準；Inkling 的 llama.cpp 偏慢，今晚補跑確認",
-      "note_en": "NVFP4 vs Q4_K_M, not the same baseline; Inkling on llama.cpp looks slow, rerun tonight to confirm"
+      "note_zh": "NVFP4 對 Q4_K_M，非同基準；llama.cpp 對照為 10 slot，與 8 slot 補驗結論一致（Inkling 撐 1 人）",
+      "note_en": "NVFP4 vs Q4_K_M, not the same baseline; the llama.cpp baseline used 10 slots and matches the 8-slot recheck (Inkling serves 1 user)"
      }
     ]
    },
@@ -722,8 +720,8 @@
    "page": "basalt-report.html",
    "status_zh": "完成",
    "status_en": "Done",
-   "data_zh": "4K＋8K 混合、同時送出、首字 p95 ≤5 秒且最慢 ≥20 tok/s。Gemma 4 26B：單卡上限 Basalt 8 人、llama.cpp 4 人；8 人時首字 p95 3.20 對 8.29 秒；最慢使用者 72.7 對 46.6 tok/s；合計最高 Basalt 894 tok/s（32 人）。Inkling 2 Mini：Basalt 8 人（8 人首字 p95 3.25 秒，最慢 83.1 tok/s；只算 4K 為 16 人）；llama.cpp 1 人即不達標",
-   "data_en": "4K + 8K mixed, all sent at once, first word p95 ≤5 s and slowest ≥20 tok/s. Gemma 4 26B: per-card limit Basalt 8 users, llama.cpp 4; at 8 users first word p95 3.20 vs 8.29 s; slowest user 72.7 vs 46.6 tok/s; highest total Basalt 894 tok/s (32 users). Inkling 2 Mini: Basalt 8 users (at 8 users first word p95 3.25 s, slowest 83.1 tok/s; 16 users with 4K only); llama.cpp fails the bar at 1 user",
+   "data_zh": "4K＋8K 混合、同時送出、首字 p95 ≤5 秒且最慢 ≥20 tok/s。Gemma 4 26B：單卡上限 Basalt 8 人、llama.cpp 4 人；8 人時首字 p95 3.20 對 8.29 秒；最慢使用者 72.7 對 46.6 tok/s；合計最高 Basalt 894 tok/s（32 人）。Inkling 2 Mini：Basalt 8 人（8 人首字 p95 3.25 秒，最慢 83.1 tok/s；只算 4K 為 16 人）；llama.cpp（8 slot，20:45 補跑）1 人（1 人首字 p95 3.74 秒；2 人 8.90 秒，未達標）",
+   "data_en": "4K + 8K mixed, all sent at once, first word p95 ≤5 s and slowest ≥20 tok/s. Gemma 4 26B: per-card limit Basalt 8 users, llama.cpp 4; at 8 users first word p95 3.20 vs 8.29 s; slowest user 72.7 vs 46.6 tok/s; highest total Basalt 894 tok/s (32 users). Inkling 2 Mini: Basalt 8 users (at 8 users first word p95 3.25 s, slowest 83.1 tok/s; 16 users with 4K only); llama.cpp (8 slots, rerun 20:45) 1 user (first word p95 3.74 s at 1 user; 8.90 s at 2 users, over the bar)",
    "gain": {
     "lines": [
      {
@@ -753,37 +751,37 @@
       "note_en": "NVFP4 + KV fp8 + MTP draft (Basalt default) vs Q4_K_M + KV f16, not the same baseline"
      },
      {
-      "lab_zh": "Inkling 2 Mini",
-      "lab_en": "Inkling 2 Mini",
-      "pre_zh": "初步",
-      "pre_en": "Preliminary",
+      "lab_zh": "Inkling 2 Mini（對 llama.cpp 8 slot）",
+      "lab_en": "Inkling 2 Mini (vs llama.cpp, 8 slots)",
       "items": [
        {
-        "zh": "單卡上限 0 → 8 人",
-        "en": "Per-card limit 0 → 8 users"
+        "zh": "單卡上限 1 → 8 人",
+        "en": "Per-card limit 1 → 8 users",
+        "v": "+7 人",
+        "good": true
        },
        {
         "zh": "首字 p95（1 人）",
         "en": "First word p95 (1 user)",
-        "v": "−93%",
+        "v": "−89%",
         "good": true
        },
        {
         "zh": "最慢使用者（1 人）",
         "en": "Slowest user (1 user)",
-        "v": "+297%",
+        "v": "+238%",
         "good": true
        }
       ],
-      "note_zh": "NVFP4＋KV fp8＋MTP 草稿（Basalt 預設） 對 Q4_K_M＋KV f16，非同基準；llama.cpp 對照異常偏慢（可能為 32 slot 設定），測試部以 8 slot 補跑確認",
-      "note_en": "NVFP4 + KV fp8 + MTP draft (Basalt default) vs Q4_K_M + KV f16, not the same baseline; the llama.cpp comparison is unusually slow (possibly the 32-slot setting); the testing team reruns with 8 slots"
+      "note_zh": "NVFP4＋KV fp8＋MTP 草稿（Basalt 預設） 對 Q4_K_M＋KV f16，非同基準。原因：llama.cpp 開越多 slot，Inkling 讀入長文越慢（1 人 8K 首字：1 slot 1.9 秒、8 slot 3.4–3.9 秒、32 slot 4.2–5.7 秒）。每個新請求換一個 slot，舊的 KV 留在共用緩衝區；Inkling 每一層都是全注意力，要掃過這些舊 KV。Gemma 大多是近端注意力，影響小。與 GPU 7 無關",
+      "note_en": "NVFP4 + KV fp8 + MTP draft (Basalt default) vs Q4_K_M + KV f16, not the same baseline. Why: the more slots llama.cpp opens, the slower Inkling reads long input (1 user, 8K first word: 1 slot 1.9 s, 8 slots 3.4–3.9 s, 32 slots 4.2–5.7 s). Each new request takes a new slot and the old KV stays in the shared buffer; every Inkling layer uses full attention and scans that old KV. Gemma mostly uses local attention, so it is barely affected. Not a GPU 7 problem"
      }
     ],
     "tail_zh": "全部同時送出的最壞情況，比 12/14 一天情境（陸續到達）推估的 19–38 人保守。只算 4K：Gemma Basalt 16 人、llama.cpp 8 人；Inkling Basalt 16 人。",
     "tail_en": "Worst case with everyone sending at once, more conservative than the 19–38 estimated from the 12/14 one-day scenario (staggered arrivals). 4K only: Gemma Basalt 16 users, llama.cpp 8; Inkling Basalt 16."
    },
-   "time_note_zh": "84 格，0 失敗，ECC 0",
-   "time_note_en": "84 cells, 0 failures, ECC 0",
+   "time_note_zh": "84 格＋補跑 20 格，0 失敗，ECC 0",
+   "time_note_en": "84 cells + 20 rerun cells, 0 failures, ECC 0",
    "charts": [
     {
      "t_zh": "Gemma 4 26B：首字 p95（秒）對人數",
@@ -854,12 +852,12 @@
        ]
       },
       {
-       "name": "llama.cpp Q4_K_M",
+       "name": "llama.cpp Q4_K_M（8 slot）",
        "v": [
-        5.51,
-        18.34,
-        null,
-        null,
+        3.74,
+        8.9,
+        20.27,
+        35.92,
         null,
         null,
         null

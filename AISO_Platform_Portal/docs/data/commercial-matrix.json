@@ -202,14 +202,13 @@
       "cells": {
        "pro6000": [
         {
-         "v": "0 → 8",
+         "v": "1 → 8",
          "good": true,
          "zh": "單卡服務人數",
          "en": "Users per card",
-         "tip_zh": "llama.cpp 1 人即不達標；Basalt 8 人，12/21；NVFP4＋KV fp8＋MTP 草稿（Basalt 預設），非同基準；初步，今晚補驗 llama.cpp",
-         "tip": "llama.cpp misses the bar at 1 user; Basalt 8 users, 12/21; NVFP4 + KV fp8 + MTP draft (Basalt default), not the same baseline; preliminary",
-         "href": "basalt-report.html",
-         "pre": true
+         "tip_zh": "llama.cpp（8 slot）1 人、Basalt 8 人，+7 人；1 人首字 3.74 → 0.40 秒（−89%）；12/21；NVFP4＋KV fp8＋MTP 草稿（Basalt 預設），非同基準",
+         "tip": "llama.cpp (8 slots) 1 user, Basalt 8 users, +7; 1-user first word 3.74 → 0.40 s (−89%); 12/21; NVFP4 + KV fp8 + MTP draft (Basalt default), not the same baseline",
+         "href": "basalt-report.html"
         },
         {
          "v": "+466%",
