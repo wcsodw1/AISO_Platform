@@ -1800,7 +1800,8 @@
     "status": "done",
     "start": "11:07",
     "end": "11:08",
-    "note_zh": "24/24 有回答，ECC 0、Xid 0"
+    "note_zh": "24/24 有回答，ECC 0、Xid 0",
+    "note_en": "24/24 answered, ECC 0, Xid 0"
    },
    {
     "n": 2,
@@ -1810,7 +1811,8 @@
     "status": "done",
     "start": "11:24",
     "end": "11:32",
-    "note_zh": "5 段 197/197 有回答，ECC 0、Xid 0；新卡通過"
+    "note_zh": "5 段 197/197 有回答，ECC 0、Xid 0；新卡通過",
+    "note_en": "5 segments, 197/197 answered, ECC 0, Xid 0; new card passed"
    },
    {
     "n": 3,
