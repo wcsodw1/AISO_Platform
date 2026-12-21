@@ -294,8 +294,10 @@
      "嚴格；與 Gemma 相當（多 0.4 分）。思考 low、撞上限 4 題（Gemma 3、Inkling 35）；每題 9.3 秒（Gemma 3.4）"
     ],
     [
-     "Testing (tonight)",
-     "測試中（今晚）"
+     "84.5% (566/670)",
+     "84.5%（566／670）",
+     "Clearly better: +13.0 points over Gemma, +8.1 over Inkling; 0 hit the cap. Answering differs: Muse thinks briefly first (228 tokens, 4.2 s per question on average); Gemma answers the letter directly without thinking (0.1 s); Inkling thinks and 91 questions hit the cap and count as wrong. Part of the gap comes from thinking first",
+     "明顯較好：比 Gemma 多 13.0 分、比 Inkling 多 8.1 分；撞上限 0 題。作答方式不同：Muse 先簡短思考（平均 228 token、每題 4.2 秒）；Gemma 不思考、直接答字母（0.1 秒）；Inkling 有思考，其中 91 題撞上限算錯。分數差距有一部分來自是否先思考"
     ],
     [
      "Testing (tonight)",
