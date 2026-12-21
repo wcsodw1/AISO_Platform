@@ -470,7 +470,7 @@
   }
  ],
  "notes_zh": [
-  "計算定義：合計 tok/s 取兩輪最高值、最慢使用者取兩輪最低值、首字 p95 取較差一輪（每輪 4K＋8K 合併，inclusive 內插）；第 3、6、8 項相同。",
+  "計算定義：合計 tok/s 取兩輪最高值、最慢使用者取兩輪最低值、首字 p95 取較差一輪（inclusive 內插）。每輪的範圍：第 3、8 項為 4K＋8K 合併；第 6 項只有 8K，取該輪全部請求。",
   "門檻：首字 p95 ≤5 秒、每人 ≥20 tok/s、0 失敗；每格 2 輪；輸出 1,024 token（第 3–7 項）。",
   "對照組：同一張卡 llama.cpp Q4_K_M、KV f16。權重不同的比較（BF16／NVFP4 對 Q4_K_M）標「非同基準」。",
   "模型只用 Gemma 4 26B、Inkling 2 Mini（EAGLE-4 用 Qwen3.8 27B，依原排程）。",
@@ -480,7 +480,7 @@
   "CacheBlend：12/18 用的是 LMCache MP 伺服器模式，這個模式不會做 blend 比對，所以換順序的重用是 0%。另一種接法是 vLLM 內嵌模式，它會做 blend，但碰到不支援的架構就直接報錯。"
  ],
  "notes_en": [
-  "Definitions: total tok/s = higher of the two rounds; slowest user = lower of the two rounds; first word p95 = worse round (4K + 8K merged per round, inclusive interpolation); same for items 3, 6 and 8.",
+  "Definitions: total tok/s = higher of the two rounds; slowest user = lower of the two rounds; first word p95 = worse round (inclusive interpolation). Per round: items 3 and 8 merge 4K + 8K; item 6 has 8K only and uses all requests in the round.",
   "Thresholds: first word p95 ≤5 s, ≥20 tok/s per user, 0 failures; 2 rounds per cell; 1,024 output tokens (items 3–7).",
   "Baseline: llama.cpp Q4_K_M, KV f16, on the same card. Comparisons across weight formats (BF16 / NVFP4 vs Q4_K_M) are marked \"not the same baseline\".",
   "Models: Gemma 4 26B and Inkling 2 Mini only (EAGLE-4 uses Qwen3.8 27B, as originally scheduled).",
