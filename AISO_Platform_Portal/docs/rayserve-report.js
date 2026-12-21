@@ -109,7 +109,7 @@
     }).catch(function () {
       clearInterval(board.timer);
       $("rsBgrid").innerHTML = "";
-      $("rsBst").innerHTML = bi("Live board works on the local platform only", "即時儀表板只能在本機平台使用");
+      $("rsBst").innerHTML = '<a href="stress-test-pro6000-q4km.html#std" style="color:#d8c779;font-weight:700">' + bi("Live GPU board moved to Benchmark → PRO 6000 →", "即時 GPU 看板已移至 Benchmark → PRO 6000 →") + "</a>";
       $("rsBal").style.display = "none";
       wrapEn();
     });

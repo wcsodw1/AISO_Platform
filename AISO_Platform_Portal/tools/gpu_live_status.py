@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""PRO6000 即時 GPU 狀態收集（David 2026-12-21「Aiso平台上面要有及時的測試狀態dashboard」）。
+
+每次執行：以唯讀 SSH 查 PRO6000 一次（nvidia-smi、docker ps、aiso_ 測試容器的 GPU 與 log 末段），
+寫 data/live-status.json 與 docs/data/live-status.json。頁面：stress-test-pro6000-q4km.html 最上面（live-gpu.js）。
+
+公開資料只放：GPU 編號、使用率、記憶體、狀態、我們的測試名稱（aiso_ 容器）與進度。
+不放 IP、主機名稱、帳號、路徑、序號，也不放其他人的服務名稱（只寫「其他人使用」）。
+
+用法：
+  python3 tools/gpu_live_status.py            # 查一次、寫檔、印摘要
+  python3 tools/gpu_live_status.py --push     # 另在獨立 worktree commit／push：內容有變才推；內容沒變時最多每 10 分鐘推一次心跳
+  python3 tools/gpu_live_status.py --loop 300 --push   # 每 5 分鐘一次（launchd 或手動）
+
+進度格式（研發部、測試部統一）：測試 log 一行一段「HH:MM:SS 段名: ...」，最後一行「TOTAL」。
+段名若含「3/5」則以此為進度；否則以已完成段數表示。log 來源：容器 stdout（docker logs --tail 200）。
+"""
+import argparse, datetime, json, os, re, subprocess, sys, time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REL = ["data/live-status.json", "docs/data/live-status.json"]
+TZ = datetime.timezone(datetime.timedelta(hours=8))
+HOST = os.environ.get("AISO_PRO6000_SSH") or open(os.path.expanduser("~/.config/aiso/pro6000_ssh_host")).read().strip()   # ssh alias kept outside the repo; never written to the JSON
+SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", "-o", "RemoteCommand=none", "-o", "RequestTTY=no", "-T", "-n", HOST]
+WT = os.path.expanduser(os.environ.get("AISO_LIVE_WT", "~/.aiso-live-status-wt"))   # own worktree, so the loop never touches anyone's working tree
+HEARTBEAT_S = 600
+
+# GPU 標註（研發部 12/21 更正）：我們能用的只有 GPU 7；2、3 自 12/21 10:13 起其他組使用；4 疑似已換卡待群聯確認
+OURS = {7: ["New card 12/21, verified", "12/21 換新卡，驗證通過"]}
+NOTE = {4: ["Possibly replaced; awaiting vendor confirmation", "疑似已換卡，待群聯確認"]}
+IDLE_MIB = 1024
+
+REMOTE = r'''
+echo "##GPU"; nvidia-smi --query-gpu=index,utilization.gpu,memory.used,memory.total,temperature.gpu --format=csv,noheader,nounits
+echo "##AISO"
+for n in $(docker ps --filter name=^aiso_ --format '{{.Names}}'); do
+  echo "#C $n|$(docker inspect -f '{{.State.StartedAt}}|{{range .HostConfig.DeviceRequests}}{{join .DeviceIDs ","}}{{end}}' "$n")|$(docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "$n" | grep -E '^(CUDA|NVIDIA)_VISIBLE_DEVICES=' | head -1)"
+  docker logs --tail 200 "$n" 2>&1 | grep -E '^[0-9]{2}:[0-9]{2}:[0-9]{2} |^TOTAL' | tail -40 | sed 's/^/#L /'
+done
+echo "##END"
+'''
+
+SEG = re.compile(r"^(\d{2}:\d{2}:\d{2}) ([^:]{1,80}):")
+
+
+def query():
+    r = subprocess.run(SSH + [REMOTE], capture_output=True, text=True, timeout=60)
+    if "##END" not in r.stdout:
+        raise RuntimeError("ssh failed: " + (r.stderr.strip().splitlines() or ["no output"])[-1][:200])
+    return r.stdout
+
+
+def parse(out, now):
+    gpus, tests, cur, sec = {}, [], None, None
+    for line in out.splitlines():
+        if line.startswith("##"):
+            sec = line[2:]; continue
+        if sec == "GPU" and line.strip():
+            p = [x.strip() for x in line.split(",")]
+            try:
+                gpus[int(p[0])] = {"index": int(p[0]), "util": int(p[1]), "mem_gb": round(int(p[2]) / 1024, 1), "mem_total_gb": round(int(p[3]) / 1024, 1), "temp": int(p[4])}
+            except (ValueError, IndexError):
+                pass
+        elif sec == "AISO" and line.startswith("#C "):
+            f = (line[3:].split("|") + ["", "", "", ""])[:4]
+            name, started = f[0], f[1]
+            ids = [int(x) for x in re.findall(r"\d+", f[2] or f[3].partition("=")[2])]
+            cur = {"name": name[len("aiso_"):] if name.startswith("aiso_") else name, "gpus": ids, "started": started[:19], "segs": [], "total": False}
+            tests.append(cur)
+        elif sec == "AISO" and line.startswith("#L ") and cur is not None:
+            t = line[3:]
+            if t.startswith("TOTAL"):
+                cur["total"] = True
+            else:
+                m = SEG.match(t)
+                if m:
+                    cur["segs"].append([m.group(1), m.group(2).strip()])
+    by_gpu = {}
+    for t in tests:
+        prog = None
+        if t["segs"]:
+            last = t["segs"][-1][1]
+            m = re.search(r"(\d+)\s*/\s*(\d+)", last)
+            if m and int(m.group(2)):
+                prog = {"seg": int(m.group(1)), "of": int(m.group(2)), "pct": round(int(m.group(1)) / int(m.group(2)) * 100)}
+            else:
+                prog = {"seg": len(t["segs"]), "of": None, "pct": None}
+        if t["total"]:
+            prog = dict(prog or {}, pct=100)
+        eta = None
+        try:
+            st = datetime.datetime.fromisoformat(t["started"]).replace(tzinfo=datetime.timezone.utc).astimezone(TZ)
+            if prog and prog.get("pct") and 0 < prog["pct"] < 100:
+                eta = (st + (now - st) * 100 / prog["pct"]).strftime("%H:%M")
+        except ValueError:
+            pass
+        info = {"test": t["name"], "segment": t["segs"][-1][1][:60] if t["segs"] else None, "progress": prog, "eta": eta, "done": t["total"]}
+        for g in t["gpus"]:
+            by_gpu[g] = info
+    rows = []
+    for i in range(8):
+        g = gpus.get(i)
+        if not g:
+            rows.append({"index": i, "state": "down"}); continue
+        row = dict(g)
+        if i in by_gpu:
+            row.update(state="test", **by_gpu[i])
+        elif i in OURS:
+            row["state"] = "idle" if g["mem_gb"] * 1024 < IDLE_MIB else "ours_busy"
+        else:
+            row["state"] = "other"
+        if i in OURS: row["note"] = OURS[i]
+        elif i in NOTE: row["note"] = NOTE[i]
+        rows.append(row)
+    return rows
+
+
+def write(rows, now, err=None):
+    d = {"machine": "PRO6000 · 8 × RTX PRO 6000 Blackwell 96 GB", "checked_at": now.strftime("%Y-%m-%d %H:%M"), "stale_min": 15,
+         "ok": err is None, "gpus": rows}
+    if err:
+        d["error"] = "No answer from the machine"
+    body = json.dumps(d, ensure_ascii=False, indent=1) + "\n"
+    for base in [ROOT] + ([WT] if os.path.isdir(WT) else []):
+        for rel in REL:
+            p = os.path.join(base, rel)
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(body)
+    return d
+
+
+def sig(d):
+    return json.dumps([{k: v for k, v in g.items() if k not in ("temp", "eta")} for g in d["gpus"]] + [d["ok"]], sort_keys=True)
+
+
+def git(*a):
+    return subprocess.run(["git", "-C", WT] + list(a), capture_output=True, text=True)
+
+
+def push(d):
+    if not os.path.isdir(WT):
+        r = subprocess.run(["git", "-C", ROOT, "worktree", "add", "--detach", WT, "origin/main"], capture_output=True, text=True)
+        if r.returncode: print("worktree add failed:", r.stderr.strip()); return
+    state = os.path.join(WT, ".git-live-state.json")
+    try:
+        st = json.load(open(state))
+    except (OSError, ValueError):
+        st = {"sig": "", "t": 0}
+    changed = sig(d) != st["sig"]
+    if not changed and time.time() - st["t"] < HEARTBEAT_S:
+        print("no change, heartbeat not due; not pushed"); return
+    sub = "AISO_Platform_Portal/"
+    git("fetch", "-q", "origin", "main"); git("checkout", "-q", "-f", "--detach", "origin/main")
+    write(d["gpus"], datetime.datetime.strptime(d["checked_at"], "%Y-%m-%d %H:%M").replace(tzinfo=TZ))
+    git("add", *[sub + r for r in REL])
+    if git("diff", "--cached", "--quiet").returncode == 0:
+        print("nothing to commit"); return
+    msg = "Live GPU status " + d["checked_at"] + (" (change)" if changed else " (heartbeat)") + "\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+    git("commit", "-q", "-m", msg)
+    r = subprocess.run(["git", "-C", WT, "push", "-q", "origin", "HEAD:main"], capture_output=True, text=True, env=dict(os.environ, GIT_TERMINAL_PROMPT="0"))
+    if r.returncode:
+        print("push failed:", r.stderr.strip()[:300]); return
+    json.dump({"sig": sig(d), "t": time.time()}, open(state, "w"))
+    print("pushed", git("rev-parse", "--short", "HEAD").stdout.strip())
+
+
+def once(do_push):
+    now = datetime.datetime.now(TZ)
+    try:
+        rows, err = parse(query(), now), None
+    except Exception as e:      # keep the last good GPU rows, mark the board as not answering
+        err = str(e)
+        try:
+            rows = json.load(open(os.path.join(ROOT, REL[1])))["gpus"]
+        except (OSError, ValueError, KeyError):
+            rows = [{"index": i, "state": "down"} for i in range(8)]
+    d = write(rows, now, err)
+    print(d["checked_at"], "ok" if not err else "ERROR " + err, " ".join("%d:%s" % (g["index"], g["state"]) for g in rows))
+    if do_push:
+        push(d)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--push", action="store_true")
+    ap.add_argument("--loop", type=int, default=0, help="seconds between runs (0 = once)")
+    a = ap.parse_args()
+    while True:
+        once(a.push)
+        if not a.loop:
+            break
+        time.sleep(a.loop)
+
+
+if __name__ == "__main__":
+    main()
