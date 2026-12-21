@@ -143,14 +143,14 @@
     [
      "97.7%",
      "97.7%",
-     "Out of 130; needle-in-haystack 95–100%, two document-QA types 60% each",
-     "各 130 題，大海撈針 95～100%，文件問答 2 類各 60%"
+     "Out of 130; only 2 document-QA types below full marks: qa_1 80, qa_2 90",
+     "各 130 題；只有 2 類文件問答未滿分：qa_1 80、qa_2 90"
     ],
     [
      "95.0% (same 65)",
      "95.0%（同 65 題）",
-     "64K: both models on the same 13 categories × 5; Gemma on all 130: 93.5%. Cost: Gemma 49 output tokens on average, 2,188 s of requests in total",
-     "64K 兩模型同取 13 類 × 5 題；Gemma 全 130 題為 93.5%。成本：Gemma 平均輸出 49 token，請求耗時合計 2,188 秒"
+     "64K: both models on the same 13 categories × 5; Gemma on all 130: 93.5%. Below full marks only niah_multivalue 95, qa_2 40. Cost: Gemma 49 output tokens on average, 2,188 s of requests in total",
+     "64K 兩模型同取 13 類 × 5 題；Gemma 全 130 題為 93.5%。只有 niah_multivalue 95、qa_2 40 未滿分。成本：Gemma 平均輸出 49 token，請求耗時合計 2,188 秒"
     ],
     [
      "88.9% (481/541)",
