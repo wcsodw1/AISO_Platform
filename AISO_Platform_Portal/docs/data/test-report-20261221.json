@@ -16,11 +16,11 @@
    "time": "11:08",
    "data_zh": "llama.cpp Gemma 4 26B Q4_K_M、4 人：24/24 有回答；Input 平均 3,726／最大 7,436、Output 平均 201／最大 512；ECC 0、Xid 0",
    "data_en": "llama.cpp Gemma 4 26B Q4_K_M, 4 users: 24/24 answered; input mean 3,726 / max 7,436, output mean 201 / max 512; ECC 0, Xid 0",
-   "href": "pro6000-gpu7-report.html",
    "gain": {
     "na_zh": "不適用（硬體驗證）",
     "na_en": "Not applicable (hardware check)"
-   }
+   },
+   "page": "pro6000-gpu7-report.html"
   },
   {
    "n": 2,
@@ -34,11 +34,11 @@
    "time_note_en": "per-request re-run 11:51",
    "data_zh": "vLLM Gemma 4 26B BF16、記憶體 90%、5 段 1→64 人、Input 最長 64,866：197/197 有回答；ECC 0、換列 0、Xid 0；最高 60°C、286 W。新卡驗證通過",
    "data_en": "vLLM Gemma 4 26B BF16, 90% memory, 5 segments 1→64 users, longest input 64,866: 197/197 answered; ECC 0, remapped rows 0, Xid 0; max 60°C, 286 W. New card passed",
-   "href": "pro6000-gpu7-report.html",
    "gain": {
     "na_zh": "不適用（硬體驗證）：舊卡 ECC 733 → 新卡 0",
     "na_en": "Not applicable (hardware check): ECC 733 on the old card → 0 on the new card"
-   }
+   },
+   "page": "pro6000-gpu7-report.html"
   },
   {
    "n": 3,
@@ -121,7 +121,8 @@
    },
    "time": "14:32",
    "time_note_zh": "72/72，0 失敗，ECC 0",
-   "time_note_en": "72/72, 0 failures, ECC 0"
+   "time_note_en": "72/72, 0 failures, ECC 0",
+   "page": "eagle4-report.html"
   },
   {
    "n": 4,
@@ -136,10 +137,26 @@
    "data_zh": "約 7.8K token 文件題，首字中位數（秒）。Gemma：快取關 0.83–0.88；快取開，換順序／混搭 0.84、原樣再送 0.109。Inkling：快取關約 1.95；快取開，原樣再送 0.143。12/18 vLLM＋CacheBlend 原樣再送 0.122",
    "data_en": "About 7.8K-token document questions, median first word (s). Gemma: cache off 0.83–0.88; cache on, reordered / mixed 0.84, resent unchanged 0.109. Inkling: cache off about 1.95; cache on, resent unchanged 0.143. 12/18 vLLM + CacheBlend resent unchanged 0.122",
    "gain": {
+    "lead_zh": "CacheBlend 的核心功能（文件換順序也能重用）目前無法用在我們的模型上：現行 LMCache 版本的 vLLM 連接器沒有啟用 blend 比對，舊的 blend 路徑也只支援 Llama／Qwen2／Qwen3 密集模型，不支援 Gemma 4 和 Inkling。實測換順序的重用是 0%。",
+    "lead_en": "CacheBlend's core feature (reuse even when documents come in a different order) cannot be used with our models yet: the vLLM connector in the current LMCache release does not enable blend matching, and the old blend path supports only dense Llama / Qwen2 / Qwen3 models, not Gemma 4 or Inkling. Measured reuse with reordered documents: 0%.",
     "lines": [
      {
-      "lab_zh": "原樣再送（llama.cpp 內建快取，同引擎同權重）",
-      "lab_en": "Resent unchanged (llama.cpp built-in cache, same engine and weights)",
+      "lab_zh": "換順序／混搭（核心功能）",
+      "lab_en": "Reordered / mixed (core feature)",
+      "items": [
+       {
+        "zh": "llama.cpp 快取與 CacheBlend 都約",
+        "en": "llama.cpp cache and CacheBlend both about",
+        "v": "0%",
+        "good": null
+       }
+      ],
+      "note_zh": "−4%～+1%",
+      "note_en": "−4% to +1%"
+     },
+     {
+      "lab_zh": "附帶結果：同一份原樣再送",
+      "lab_en": "Side result: the same document resent unchanged",
       "items": [
        {
         "zh": "首字 Gemma",
@@ -154,27 +171,14 @@
         "good": true
        }
       ],
-      "note_zh": "和 12/18 LMCache CacheBlend 的 −85% 同一級",
-      "note_en": "Same level as the −85% of LMCache CacheBlend on 12/18"
-     },
-     {
-      "lab_zh": "換順序／混搭",
-      "lab_en": "Reordered / mixed",
-      "items": [
-       {
-        "zh": "llama.cpp 快取與 CacheBlend 都約",
-        "en": "llama.cpp cache and CacheBlend both about",
-        "v": "0%",
-        "good": null
-       }
-      ],
-      "note_zh": "−4%～+1%",
-      "note_en": "−4% to +1%"
+      "note_zh": "llama.cpp 內建快取就能讓首字快 87–93%，不需要 LMCache",
+      "note_en": "The llama.cpp built-in cache alone makes the first word 87–93% faster; LMCache is not needed"
      }
     ],
-    "tail_zh": "結論：目前用 llama.cpp 內建快取即可，CacheBlend 暫不採用",
-    "tail_en": "Conclusion: the llama.cpp built-in cache is enough for now; CacheBlend is not adopted for now"
-   }
+    "tail_zh": "狀態：暫不採用，等 LMCache 上游把 blend 接進 vLLM 後再重測",
+    "tail_en": "Status: not adopted for now; re-test once LMCache upstream wires blend into vLLM"
+   },
+   "page": "lmcache-report.html"
   },
   {
    "n": 5,
@@ -185,7 +189,8 @@
    "status": "run",
    "start": "14:39",
    "status_zh": "執行中；15:10 Maya 請求被拒（已修正），Maya 與同條件 llama.cpp 對照改在最後補跑，約 18:15–20:30",
-   "status_en": "Running; Maya rejected requests at 15:10 (fixed); Maya and a same-condition llama.cpp baseline re-run last, about 18:15–20:30"
+   "status_en": "Running; Maya rejected requests at 15:10 (fixed); Maya and a same-condition llama.cpp baseline re-run last, about 18:15–20:30",
+   "page": "maya-report.html"
   },
   {
    "n": 6,
@@ -193,7 +198,8 @@
    "name_en": "Prefix reuse (prefix cache)",
    "goal_zh": "多人反覆問同一批文件時重用快取；一張卡開快取最多幾人首字還在 5 秒內（Gemma、Inkling）",
    "goal_en": "Reuse the cache when many users ask about the same documents; with caching on, how many users per card keep the first word within 5 s? (Gemma, Inkling)",
-   "status": "queue"
+   "status": "queue",
+   "page": "reuse-report.html"
   },
   {
    "n": 7,
@@ -201,7 +207,8 @@
    "name_en": "Magnitude",
    "goal_zh": "單人時首字快、輸出快；2／3／5 人時優勢還在不在（Gemma、Inkling）",
    "goal_en": "Fast first word and output for one user; does the advantage hold at 2 / 3 / 5 users? (Gemma, Inkling)",
-   "status": "queue"
+   "status": "queue",
+   "page": "magnitude-report.html"
   }
  ],
  "notes_zh": [
