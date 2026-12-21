@@ -1789,7 +1789,7 @@
  ],
  "today": {
   "date": "2026-12-21",
-  "updated": "17:21",
+  "updated": "17:25",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1873,7 +1873,7 @@
     "en": "Magnitude · 1/2/3/5 users (Gemma, Inkling; vs llama.cpp Q4_K_M)",
     "status": "run",
     "start": "17:03",
-    "end": "17:55"
+    "end": "17:50"
    },
    {
     "n": 9,
@@ -1890,8 +1890,17 @@
     "zh": "Muse Glimmer 1.5 30B・速度（1～10 人 × 4K/8K，Gemma、Inkling 同卡對照）＋能力（HumanEval+、BFCL）",
     "en": "Muse Glimmer 1.5 30B: speed + capability",
     "status": "queue",
-    "start": "17:55",
+    "start": "17:50",
     "end": "19:20"
+   },
+   {
+    "n": 11,
+    "gpu": 7,
+    "zh": "Muse Glimmer 1.5 30B・能力其餘 7 套（IFEval、RULER 8K/64K、TMMLU+、MMLU-Pro、LongBench v2、MBPP+；思考 low）",
+    "en": "Muse Glimmer 1.5 30B: remaining 7 capability sets (overnight)",
+    "status": "queue",
+    "start": "22:25",
+    "end": "07:00"
    }
   ]
  }
