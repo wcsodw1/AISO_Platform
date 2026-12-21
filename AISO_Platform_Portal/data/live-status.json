@@ -1,6 +1,6 @@
 {
  "machine": "PRO6000 · 8 × RTX PRO 6000 Blackwell 96 GB",
- "checked_at": "2026-12-21 15:20",
+ "checked_at": "2026-12-21 15:25",
  "stale_min": 15,
  "ok": true,
  "gpus": [
@@ -69,16 +69,16 @@
    "util": 0,
    "mem_gb": 28.0,
    "mem_total_gb": 95.6,
-   "temp": 64,
+   "temp": 56,
    "state": "test",
    "test": "Maya",
-   "segment": "Maya 26/72",
+   "segment": "Maya 28/72",
    "progress": {
-    "seg": 26,
+    "seg": 28,
     "of": 72,
-    "pct": 36
+    "pct": 39
    },
-   "eta": "16:32",
+   "eta": "16:37",
    "done": false,
    "note": [
     "New card 12/21, verified",
