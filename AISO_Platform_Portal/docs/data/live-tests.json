@@ -1789,7 +1789,7 @@
  ],
  "today": {
   "date": "2026-12-21",
-  "updated": "13:45",
+  "updated": "14:40",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1828,18 +1828,21 @@
     "gpu": 7,
     "zh": "EAGLE-4・Qwen3.8 27B 單卡 1～10 人（4K／8K；llama.cpp Q4_K_M 對照）",
     "en": "EAGLE-4 · Qwen3.8 27B single card, 1–10 users (4K/8K; vs llama.cpp Q4_K_M)",
-    "status": "run",
+    "status": "done",
     "start": "13:44",
-    "end": "15:00"
+    "end": "14:32",
+    "note_zh": "72/72 格完成，0 失敗；單卡上限 llama.cpp 2 人 → SGLang＋EAGLE-4 4 人",
+    "note_en": "72/72 cells, 0 failures; per-card limit llama.cpp 2 users → SGLang + EAGLE-4 4 users",
+    "href": "live-tests.html#ltReport"
    },
    {
     "n": 5,
     "gpu": 7,
     "zh": "CacheBlend 補 llama.cpp Q4_K_M 對照（Gemma、Inkling）",
     "en": "CacheBlend: llama.cpp Q4_K_M baseline (Gemma, Inkling)",
-    "status": "queue",
-    "start": "",
-    "end": ""
+    "status": "run",
+    "start": "14:32",
+    "end": "15:00"
    },
    {
     "n": 6,
