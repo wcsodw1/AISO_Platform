@@ -211,6 +211,31 @@
          "tip_zh": "77.2 → 436.8 tok/s，12/14；NVFP4＋KV fp8＋MTP 草稿（Basalt 預設，temperature 1.0）對 Q4_K_M，非同基準",
          "tip": "77.2 → 436.8 tok/s, 12/14; NVFP4 + KV fp8 + MTP draft (Basalt default, temperature 1.0) vs Q4_K_M, not the same baseline",
          "href": "basalt-report.html"
+        },
+        {
+         "v": "−78～−83%",
+         "good": true,
+         "zh": "首字",
+         "en": "First word",
+         "tip_zh": "8K 1.8 → 0.4 秒、32K 9.4 → 1.6 秒；對同機 llama.cpp；AISO 事業部 Inkling 部署選型簡報",
+         "tip": "8K 1.8 → 0.4 s, 32K 9.4 → 1.6 s; vs llama.cpp on the same machine; AISO BU Inkling deployment deck"
+        }
+       ]
+      },
+      "now": true
+     },
+     {
+      "en": "Strata",
+      "zh": "Strata",
+      "cells": {
+       "pro6000": [
+        {
+         "v": "−56～−62%",
+         "good": true,
+         "zh": "首字",
+         "en": "First word",
+         "tip_zh": "8K 1.8 → 0.8 秒、32K 9.4 → 3.6 秒；對同機 llama.cpp；AISO 事業部 Inkling 部署選型簡報",
+         "tip": "8K 1.8 → 0.8 s, 32K 9.4 → 3.6 s; vs llama.cpp on the same machine; AISO BU Inkling deployment deck"
         }
        ]
       }
@@ -274,29 +299,57 @@
       "cells": {
        "aiso1": [
         {
-         "na": true,
-         "en": "Awaiting test data from Howie",
-         "zh": "待 Howie 測試資料"
+         "v": "−72～−78%",
+         "good": true,
+         "zh": "首字",
+         "en": "First word",
+         "tip_zh": "8K 13 → 3.6 秒、32K 68 → 15 秒；對同機 llama.cpp；Strata 因 VRAM 不足無法載入；AISO 事業部 Inkling 部署選型簡報",
+         "tip": "8K 13 → 3.6 s, 32K 68 → 15 s; vs llama.cpp on the same machine; Strata does not fit in VRAM; AISO BU Inkling deployment deck"
         }
        ]
-      }
+      },
+      "now": true
      }
     ]
    },
    "combo": {
     "nv": {
-     "zh": "待測：Basalt＋前綴快取",
-     "en": "To test: Basalt + prefix cache"
+     "zh": "現採用：Basalt｜待測：Basalt＋前綴快取",
+     "en": "In use: Basalt | To test: Basalt + prefix cache"
     },
     "amd": {
-     "zh": "待測：llama.cpp 參數組合",
-     "en": "To test: llama.cpp settings"
+     "zh": "現採用：gufo",
+     "en": "In use: gufo"
     }
    },
    "pm": [
     "Discuss with PMs Ryan, Diana and Michael how to fold it into current services, e.g. OrientAI",
     "待與 PM Ryan、Diana、Michael 討論融入現有服務，例如 OrientAI"
-   ]
+   ],
+   "cmp": {
+    "vs": [
+     "vs Gemma",
+     "對 Gemma"
+    ],
+    "items": [
+     {
+      "v": "4/4",
+      "good": true,
+      "zh": "品質項目較好",
+      "en": "quality items better",
+      "tip_zh": "程式、程式碼專項、簡報、合約四項皆較高；同題重跑 5 輪 40/40 對 38/40；AISO 事業部 Inkling 模型比較簡報",
+      "tip": "Higher on code, code tests, slides and contracts; 5 reruns 40/40 vs 38/40; AISO BU model comparison deck"
+     },
+     {
+      "v": "50 vs 24 分",
+      "good": false,
+      "zh": "總時間",
+      "en": "total time",
+      "tip_zh": "程式＋簡報＋合約 9 題；輸出較快（124 對 104 tok/s），但會反覆檢查、修改，總時間約多一倍",
+      "tip": "9 tasks; faster output (124 vs 104 tok/s) but it rechecks and revises, so about twice the total time"
+     }
+    ]
+   }
   }
  ],
  "foot": [
