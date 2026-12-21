@@ -27,14 +27,14 @@
     const W = 520, H = 280, L = 50, R = 16, T = 20, B = 34, xs = c.x, n = xs.length;
     const ymax = Math.max(c.thr || 0, ...c.series.flatMap(s => s.v.filter(v => v != null))) * 1.08;
     const X = i => L + (W - L - R) * i / (n - 1), Y = v => T + (H - T - B) * (1 - v / ymax);
-    const col = ["#e8b44a", "#9aa3ad"];
+    const col = ["#e8b44a", "#9aa3ad", "#6fdc9a"], used = c.thr ? [Y(c.thr) + 20] : [];
     let g = `<line x1="${L}" y1="${Y(0)}" x2="${W - R}" y2="${Y(0)}" stroke="rgba(243,239,229,.3)"/>`;
     xs.forEach((x, i) => { g += `<text x="${X(i)}" y="${H - B + 22}" text-anchor="middle" font-size="16" fill="#cfc8b8">${x}</text>`; });
     if (c.thr) g += `<line x1="${L}" y1="${Y(c.thr)}" x2="${W - R}" y2="${Y(c.thr)}" stroke="#ef8f78" stroke-dasharray="6 4"/><text x="${W - R}" y="${Y(c.thr) + 20}" text-anchor="end" font-size="16" fill="#ef8f78">${esc(c.thrl)}</text>`;
     c.series.forEach((s, k) => {
       const pts = s.v.map((v, i) => v == null ? null : [X(i), Y(v), v]).filter(Boolean);
       g += `<polyline points="${pts.map(p => p[0] + "," + p[1]).join(" ")}" fill="none" stroke="${col[k]}" stroke-width="2.5"/>` + pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${col[k]}"/>`).join("");
-      const last = pts[pts.length - 1]; g += `<text x="${Math.min(last[0], W - R - 4)}" y="${last[1] - 10}" text-anchor="end" font-size="16" font-weight="700" fill="${col[k]}">${esc(last[2])}</text>`;
+      const last = pts[pts.length - 1]; const ok = y => y > T + 12 && y < Y(0) - 4 && !used.some(u => Math.abs(u - y) < 18); let ly = [-10, 24, -28, -46, 42, -64].map(d => last[1] + d).find(ok); if (ly == null) ly = last[1] - 10; used.push(ly); g += `<text x="${Math.min(last[0], W - R - 4)}" y="${ly}" text-anchor="end" font-size="16" font-weight="700" fill="${col[k]}">${esc(last[2])}</text>`;
     });
     return `<figure class="tr-ch"><figcaption>${t(c, "t")}</figcaption><p class="tr-key">${c.series.map((s, k) => `<span><i style="background:${col[k]}"></i>${esc(s.name)}</span>`).join("")}</p><div class="tr-chs"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.t_zh)}">${g}</svg></div><p class="tr-xl">${bi("Users at once →", "同時使用人數 →")} · <span style="color:#ef8f78">${bi("dashed = 5 s bar", "虛線＝門檻 5 秒")}</span></p></figure>`;
   };
