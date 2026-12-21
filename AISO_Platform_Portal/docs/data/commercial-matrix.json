@@ -50,8 +50,8 @@
    "tech": {
     "nv": [
      {
-      "en": "Basalt (NVFP4)",
-      "zh": "Basalt（NVFP4）",
+      "en": "Basalt (NVFP4 + MTP draft)",
+      "zh": "Basalt（NVFP4＋MTP 草稿）",
       "cells": {
        "pro6000": [
         {
@@ -59,8 +59,8 @@
          "good": true,
          "zh": "單卡服務人數",
          "en": "Users per card",
-         "tip_zh": "4 → 8 人，首字 p95 ≤5 秒，4K＋8K 同時送出，12/21；NVFP4 對 Q4_K_M",
-         "tip": "4 → 8 users, first word p95 ≤5 s, 4K + 8K at once, 12/21; NVFP4 vs Q4_K_M",
+         "tip_zh": "4 → 8 人，首字 p95 ≤5 秒，4K＋8K 同時送出，12/21；NVFP4＋KV fp8＋MTP 草稿（Basalt 預設）對 Q4_K_M，非同基準",
+         "tip": "4 → 8 users, first word p95 ≤5 s, 4K + 8K at once, 12/21; NVFP4 + KV fp8 + MTP draft (Basalt default) vs Q4_K_M, not the same baseline",
          "href": "basalt-report.html"
         }
        ]
@@ -181,6 +181,10 @@
    "pm": [
     "R＊, D＊, M＊ (per item to be confirmed)",
     "R＊、D＊、M＊（逐項待確認）"
+   ],
+   "use": [
+    "To be provided",
+    "待提供"
    ]
   },
   {
@@ -189,8 +193,8 @@
    "tech": {
     "nv": [
      {
-      "en": "Basalt (NVFP4)",
-      "zh": "Basalt（NVFP4）",
+      "en": "Basalt (NVFP4 + MTP draft)",
+      "zh": "Basalt（NVFP4＋MTP 草稿）",
       "cells": {
        "pro6000": [
         {
@@ -198,8 +202,8 @@
          "good": true,
          "zh": "單卡服務人數",
          "en": "Users per card",
-         "tip_zh": "llama.cpp 1 人即不達標；Basalt 8 人，12/21；初步，今晚補驗 llama.cpp",
-         "tip": "llama.cpp misses the bar at 1 user; Basalt 8 users, 12/21; preliminary",
+         "tip_zh": "llama.cpp 1 人即不達標；Basalt 8 人，12/21；NVFP4＋KV fp8＋MTP 草稿（Basalt 預設），非同基準；初步，今晚補驗 llama.cpp",
+         "tip": "llama.cpp misses the bar at 1 user; Basalt 8 users, 12/21; NVFP4 + KV fp8 + MTP draft (Basalt default), not the same baseline; preliminary",
          "href": "basalt-report.html",
          "pre": true
         },
@@ -282,6 +286,10 @@
    "pm": [
     "R＊, D＊, M＊ (per item to be confirmed)",
     "R＊、D＊、M＊（逐項待確認）"
+   ],
+   "use": [
+    "To be provided",
+    "待提供"
    ]
   }
  ],
@@ -290,7 +298,11 @@
   "Intel 暫不列：目前沒有機器可做優化測試。尚無資料的機器（GB10、ASRock）先隱藏。只列有改善的技術。公開頁的 PM 姓名以縮寫表示。"
  ],
  "pm_head": [
-  "Commercial contacts (PM)",
-  "商轉討論對象（PM）"
+  "Contacts to discuss (PM)",
+  "待討論對象（PM）"
+ ],
+ "use_head": [
+  "Use case",
+  "使用情境"
  ]
 }

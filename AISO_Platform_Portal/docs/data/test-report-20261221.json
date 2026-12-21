@@ -493,8 +493,8 @@
         "good": true
        }
       ],
-      "note_zh": "NVFP4＋KV fp8 對 Q4_K_M＋KV f16，非同基準",
-      "note_en": "NVFP4 + KV fp8 vs Q4_K_M + KV f16, not the same baseline"
+      "note_zh": "NVFP4＋KV fp8＋MTP 草稿（Basalt 預設） 對 Q4_K_M＋KV f16，非同基準",
+      "note_en": "NVFP4 + KV fp8 + MTP draft (Basalt default) vs Q4_K_M + KV f16, not the same baseline"
      },
      {
       "lab_zh": "Inkling 2 Mini",
@@ -519,8 +519,8 @@
         "good": true
        }
       ],
-      "note_zh": "NVFP4＋KV fp8 對 Q4_K_M＋KV f16，非同基準；llama.cpp 對照異常偏慢（可能為 32 slot 設定），測試部以 8 slot 補跑確認",
-      "note_en": "NVFP4 + KV fp8 vs Q4_K_M + KV f16, not the same baseline; the llama.cpp comparison is unusually slow (possibly the 32-slot setting); the testing team reruns with 8 slots"
+      "note_zh": "NVFP4＋KV fp8＋MTP 草稿（Basalt 預設） 對 Q4_K_M＋KV f16，非同基準；llama.cpp 對照異常偏慢（可能為 32 slot 設定），測試部以 8 slot 補跑確認",
+      "note_en": "NVFP4 + KV fp8 + MTP draft (Basalt default) vs Q4_K_M + KV f16, not the same baseline; the llama.cpp comparison is unusually slow (possibly the 32-slot setting); the testing team reruns with 8 slots"
      }
     ],
     "tail_zh": "全部同時送出的最壞情況，比 12/14 一天情境（陸續到達）推估的 19–38 人保守。只算 4K：Gemma Basalt 16 人、llama.cpp 8 人；Inkling Basalt 16 人。",
@@ -612,8 +612,8 @@
      ]
     }
    ],
-   "charts_note_zh": "首字 p95：每輪 4K＋8K 合併，取較差一輪（inclusive 內插）。llama.cpp 超過門檻後即停止加人，故線較短。",
-   "charts_note_en": "First word p95: 4K + 8K merged per round, worse round taken (inclusive interpolation). llama.cpp stops adding users once past the bar, so its line is shorter."
+   "charts_note_zh": "首字 p95：每輪 4K＋8K 合併，取較差一輪（inclusive 內插）。llama.cpp 超過門檻後即停止加人，故線較短。Basalt 的加速包含 MTP 推測解碼（Basalt 預設），與 llama.cpp 的差距不全來自量化格式。",
+   "charts_note_en": "First word p95: 4K + 8K merged per round, worse round taken (inclusive interpolation). llama.cpp stops adding users once past the bar, so its line is shorter. Basalt's speed-up includes MTP speculative decoding (Basalt default), so the gap to llama.cpp is not all from the quantization format."
   }
  ],
  "notes_zh": [
@@ -625,7 +625,8 @@
   "第 3–7 項由測試部執行，研發部從原始數據驗證後填入。",
   "EAGLE-4：10 人 8K 時 KV 只夠 9 人（90K token），第 10 人排隊，所以合計反而下降（244 對 8 人時 288 tok/s）；草稿接受長度穩定約 3.9，不是接受率下降。",
   "CacheBlend：vLLM 比 llama.cpp 快約 56%，是引擎與權重不同（BF16 對 Q4_K_M，非同基準），不是重用效果。300 次裡有 160 次是只輸出 1 token 的預熱請求，不計對錯。",
-  "CacheBlend：12/18 用的是 LMCache MP 伺服器模式，這個模式不會做 blend 比對，所以換順序的重用是 0%。另一種接法是 vLLM 內嵌模式，它會做 blend，但碰到不支援的架構就直接報錯。"
+  "CacheBlend：12/18 用的是 LMCache MP 伺服器模式，這個模式不會做 blend 比對，所以換順序的重用是 0%。另一種接法是 vLLM 內嵌模式，它會做 blend，但碰到不支援的架構就直接報錯。",
+  "Basalt 的加速包含 MTP 推測解碼（Basalt 預設：Gemma spec=7、Inkling spec=16，草稿接受率約 60–70%；llama.cpp 對照組未開）；與 llama.cpp 的差距不全來自量化格式。"
  ],
  "notes_en": [
   "Definitions: total tok/s = higher of the two rounds; slowest user = lower of the two rounds; first word p95 = worse round (inclusive interpolation). Per round: items 3 and 8 merge 4K + 8K; item 6 has 8K only and uses all requests in the round.",
@@ -636,7 +637,8 @@
   "Items 3–7 are run by the test team; R&D verifies them from the raw data before they are filled in.",
   "EAGLE-4: at 10 users with 8K, the KV cache fits only 9 users (90K tokens) and the 10th waits, so the total drops (244 vs 288 tok/s at 8 users); the draft acceptance length stays about 3.9, so this is not a drop in acceptance.",
   "CacheBlend: vLLM is about 56% faster than llama.cpp because the engine and weights differ (BF16 vs Q4_K_M, not the same baseline), not because of reuse. 160 of the 300 requests are 1-token warm-up requests and are not scored.",
-  "CacheBlend: the 12/18 test used LMCache's MP server mode, which does not run blend matching, so reuse with reordered documents was 0%. The other option, vLLM embedded mode, does run blend but fails outright on unsupported architectures."
+  "CacheBlend: the 12/18 test used LMCache's MP server mode, which does not run blend matching, so reuse with reordered documents was 0%. The other option, vLLM embedded mode, does run blend but fails outright on unsupported architectures.",
+  "Basalt's speed-up includes MTP speculative decoding (Basalt default: Gemma spec=7, Inkling spec=16, about 60–70% of drafts accepted; the llama.cpp baseline had it off), so the gap to llama.cpp is not all from the quantization format."
  ],
  "gain_head_zh": "優化效益（相較 llama.cpp Q4_K_M 同卡）",
  "gain_head_en": "Gain (vs llama.cpp Q4_K_M, same card)"
