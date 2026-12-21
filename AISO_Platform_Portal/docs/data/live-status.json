@@ -1,15 +1,15 @@
 {
  "machine": "PRO6000 · 8 × RTX PRO 6000 Blackwell 96 GB",
- "checked_at": "2026-12-21 16:47",
+ "checked_at": "2026-12-21 16:52",
  "stale_min": 15,
  "ok": true,
  "gpus": [
   {
    "index": 0,
-   "util": 100,
-   "mem_gb": 40.7,
+   "util": 99,
+   "mem_gb": 40.6,
    "mem_total_gb": 95.6,
-   "temp": 53,
+   "temp": 62,
    "state": "other"
   },
   {
@@ -33,7 +33,7 @@
    "util": 0,
    "mem_gb": 19.3,
    "mem_total_gb": 95.6,
-   "temp": 36,
+   "temp": 35,
    "state": "other"
   },
   {
@@ -41,7 +41,7 @@
    "util": 0,
    "mem_gb": 53.1,
    "mem_total_gb": 95.6,
-   "temp": 36,
+   "temp": 35,
    "state": "other",
    "note": [
     "Possibly replaced; awaiting vendor confirmation",
@@ -53,7 +53,7 @@
    "util": 0,
    "mem_gb": 73.1,
    "mem_total_gb": 95.6,
-   "temp": 35,
+   "temp": 34,
    "state": "other"
   },
   {
@@ -61,24 +61,24 @@
    "util": 0,
    "mem_gb": 54.5,
    "mem_total_gb": 95.6,
-   "temp": 36,
+   "temp": 35,
    "state": "other"
   },
   {
    "index": 7,
-   "util": 100,
-   "mem_gb": 20.8,
+   "util": 0,
+   "mem_gb": 84.5,
    "mem_total_gb": 95.6,
-   "temp": 64,
+   "temp": 36,
    "state": "test",
    "test": "前綴重用",
-   "segment": "前綴重用 47/72",
+   "segment": "前綴重用 48/72",
    "progress": {
-    "seg": 47,
+    "seg": 48,
     "of": 72,
-    "pct": 65
+    "pct": 67
    },
-   "eta": "17:00",
+   "eta": "17:07",
    "done": false,
    "note": [
     "New card 12/21, verified",
