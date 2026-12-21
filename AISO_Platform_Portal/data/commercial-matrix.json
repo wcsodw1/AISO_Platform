@@ -100,7 +100,8 @@
       "en": "Users per card (Basalt)",
       "zh": "單卡服務人數（Basalt）",
       "tip": "4 → 8 users, first word p95 ≤5 s, 4K + 8K sent at once, 12/21; NVFP4 vs Q4_K_M",
-      "tip_zh": "4 → 8 人，首字 p95 ≤5 秒，4K＋8K 同時送出，12/21；NVFP4 對 Q4_K_M"
+      "tip_zh": "4 → 8 人，首字 p95 ≤5 秒，4K＋8K 同時送出，12/21；NVFP4 對 Q4_K_M",
+      "href": "basalt-report.html"
      },
      {
       "v": "−98%",
@@ -108,7 +109,8 @@
       "en": "First word, 10 users (vLLM + prefix reuse)",
       "zh": "10 人首字（vLLM＋前綴重用）",
       "tip": "10.90 → 0.19 s, 8K shared documents, 12/21; BF16 vs Q4_K_M",
-      "tip_zh": "10.90 → 0.19 秒，8K 共用文件，12/21；BF16 對 Q4_K_M"
+      "tip_zh": "10.90 → 0.19 秒，8K 共用文件，12/21；BF16 對 Q4_K_M",
+      "href": "reuse-report.html"
      },
      {
       "v": "+68%",
@@ -116,7 +118,8 @@
       "en": "Output speed, 1 user (llama.cpp tuning)",
       "zh": "單人輸出速度（llama.cpp 參數）",
       "tip": "132 → 222 tok/s, 4K in, 1,024 out; same engine",
-      "tip_zh": "132 → 222 tok/s，輸入 4K、輸出 1,024；同引擎"
+      "tip_zh": "132 → 222 tok/s，輸入 4K、輸出 1,024；同引擎",
+      "href": "optimize-report.html"
      },
      {
       "v": "+33%",
@@ -124,7 +127,8 @@
       "en": "Total output, 2 cards (Dynamo)",
       "zh": "兩卡總輸出（Dynamo）",
       "tip": "16 users on one 16K document; vs vLLM round-robin",
-      "tip_zh": "16 人查同一份 16K 文件；對 vLLM 輪流分派"
+      "tip_zh": "16 人查同一份 16K 文件；對 vLLM 輪流分派",
+      "href": "dynamo-report.html"
      }
     ],
     "gb10": [
@@ -141,7 +145,8 @@
       "en": "First word, 1 user 16K (gufo)",
       "zh": "單人 16K 首字（gufo）",
       "tip": "21.3 → 7.5 s; same Q4_K_M file; vs llama.cpp Vulkan",
-      "tip_zh": "21.3 → 7.5 秒；同一 Q4_K_M 檔；對 llama.cpp Vulkan"
+      "tip_zh": "21.3 → 7.5 秒；同一 Q4_K_M 檔；對 llama.cpp Vulkan",
+      "href": "gufo-report.html"
      },
      {
       "v": "−15%",
@@ -149,7 +154,8 @@
       "en": "Output speed (ROCm vs Vulkan)",
       "zh": "輸出速度（ROCm 對 Vulkan）",
       "tip": "40.4 → 34.5 tok/s, 1 user 4K; ROCm not used",
-      "tip_zh": "40.4 → 34.5 tok/s，單人 4K；不採用 ROCm"
+      "tip_zh": "40.4 → 34.5 tok/s，單人 4K；不採用 ROCm",
+      "href": "rocm-report.html"
      }
     ],
     "asrock": [
@@ -204,7 +210,8 @@
       "en": "Users per card (Basalt)",
       "zh": "單卡服務人數（Basalt）",
       "tip": "llama.cpp misses the bar at 1 user; Basalt 8 users, 12/21; preliminary, llama.cpp recheck tonight",
-      "tip_zh": "llama.cpp 1 人即不達標；Basalt 8 人，12/21；初步，今晚補驗 llama.cpp"
+      "tip_zh": "llama.cpp 1 人即不達標；Basalt 8 人，12/21；初步，今晚補驗 llama.cpp",
+      "href": "basalt-report.html"
      },
      {
       "v": "+466%",
@@ -212,7 +219,8 @@
       "en": "Total output, 5 users 16K (Basalt)",
       "zh": "5 人 16K 總輸出（Basalt）",
       "tip": "77.2 → 436.8 tok/s; NVFP4 vs Q4_K_M",
-      "tip_zh": "77.2 → 436.8 tok/s；NVFP4 對 Q4_K_M"
+      "tip_zh": "77.2 → 436.8 tok/s；NVFP4 對 Q4_K_M",
+      "href": "basalt-report.html"
      },
      {
       "v": "−93%",
@@ -220,7 +228,8 @@
       "en": "First word, 10 users (prefix reuse on vs off)",
       "zh": "10 人首字（前綴重用開對關）",
       "tip": "3.40 → 0.23 s, vLLM, round 2, 12/21; same engine",
-      "tip_zh": "3.40 → 0.23 秒，vLLM，第 2 輪，12/21；同引擎"
+      "tip_zh": "3.40 → 0.23 秒，vLLM，第 2 輪，12/21；同引擎",
+      "href": "reuse-report.html"
      },
      {
       "v": "+98%",
@@ -228,7 +237,8 @@
       "en": "Total output, 5 users 16K (Maya)",
       "zh": "5 人 16K 總輸出（Maya）",
       "tip": "70.5 → 139.9 tok/s; same file; rerun with a same-condition baseline in progress",
-      "tip_zh": "70.5 → 139.9 tok/s；同一檔案；含同條件對照的補跑進行中"
+      "tip_zh": "70.5 → 139.9 tok/s；同一檔案；含同條件對照的補跑進行中",
+      "href": "maya-report.html"
      }
     ],
     "gb10": [
@@ -245,7 +255,8 @@
       "en": "Output speed (ROCm vs Vulkan)",
       "zh": "輸出速度（ROCm 對 Vulkan）",
       "tip": "30.3 → 23.8 tok/s, 1 user 4K; ROCm not used; no speed-up found yet",
-      "tip_zh": "30.3 → 23.8 tok/s，單人 4K；不採用 ROCm，尚未找到加速方案"
+      "tip_zh": "30.3 → 23.8 tok/s，單人 4K；不採用 ROCm，尚未找到加速方案",
+      "href": "rocm-report.html"
      }
     ],
     "asrock": [
@@ -259,7 +270,7 @@
   }
  ],
  "foot": [
-  "Intel is not listed: no machine is available for optimization tests yet. Hover a number for its test conditions; numbers come from the linked research pages.",
-  "Intel 暫不列：目前沒有機器可做優化測試。滑過數字可看測試條件；數字出自各研究頁。"
+  "Intel is not listed: no machine is available for optimization tests yet. Click a number to open its research page; hover for test conditions.",
+  "Intel 暫不列：目前沒有機器可做優化測試。點數字可開啟該研究頁，滑過可看測試條件。"
  ]
 }
