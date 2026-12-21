@@ -121,7 +121,7 @@ def write(rows, now, err=None):
     if err:
         d["error"] = "No answer from the machine"
     body = json.dumps(d, ensure_ascii=False, indent=1) + "\n"
-    for base in [ROOT] + ([WT] if os.path.isdir(WT) else []):
+    for base in [ROOT] + ([os.path.join(WT, "AISO_Platform_Portal")] if os.path.isdir(WT) else []):
         for rel in REL:
             p = os.path.join(base, rel)
             os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -142,7 +142,7 @@ def push(d):
     if not os.path.isdir(WT):
         r = subprocess.run(["git", "-C", ROOT, "worktree", "add", "--detach", WT, "origin/main"], capture_output=True, text=True)
         if r.returncode: print("worktree add failed:", r.stderr.strip()); return
-    state = os.path.join(WT, ".git-live-state.json")
+    state = os.path.expanduser("~/.config/aiso/live-status-state.json")
     try:
         st = json.load(open(state))
     except (OSError, ValueError):
