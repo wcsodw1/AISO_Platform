@@ -69,9 +69,9 @@
      "key": "q38_v2",
      "name_en": "Qwen3.8 27B (llama.cpp Q4_K_M, unified v2)",
      "name_zh": "Qwen3.8 27B（llama.cpp Q4_K_M，統一測法 v2）",
-     "status": "stop",
-     "note_en": "Started 16:59 · stopped 17:26 when the queue changed (8 rows done); round 1 used the old KV setting: reference only (12/15)",
-     "note_zh": "16:59 開始・17:26 依佇列變更停止（已做完 8 列）；第 1 輪受舊 KV 設定影響，僅參考（12/15）",
+     "status": "superseded",
+     "note_en": "Superseded by another test (see 12/16 \"Qwen3.8 27B single card llama.cpp, 12 cells\": about 5 per GPU; different method); original: Started 16:59 · stopped 17:26 when the queue changed (8 rows done); round 1 used the old KV setting: reference only (12/15)",
+     "note_zh": "已由其他測試取代（見 12/16「Qwen3.8 27B 單卡 llama.cpp 12 格」，每卡約 5 人；測法不同）；原紀錄：16:59 開始・17:26 依佇列變更停止（已做完 8 列）；第 1 輪受舊 KV 設定影響，僅參考（12/15）",
      "start": "16:59",
      "plan": [
       "16:59",
@@ -705,8 +705,8 @@
      "name_en": "Gemma 4 26B optimized (QAT + MTP + batch 4096) · unified v2",
      "name_zh": "Gemma 4 26B 優化版（QAT＋MTP＋batch 4096）・統一測法 v2",
      "status": "stop",
-     "note_en": "Started 16:59 · stopped 17:26 when the queue changed (8 rows done); round 1 used the old KV setting: reference only (12/15)",
-     "note_zh": "16:59 開始・17:26 依佇列變更停止（已做完 8 列）；第 1 輪受舊 KV 設定影響，僅參考（12/15）",
+     "note_en": "Not re-run; Started 16:59 · stopped 17:26 when the queue changed (8 rows done); round 1 used the old KV setting: reference only (12/15)",
+     "note_zh": "未重跑；16:59 開始・17:26 依佇列變更停止（已做完 8 列）；第 1 輪受舊 KV 設定影響，僅參考（12/15）",
      "start": "16:59",
      "plan": [
       "16:59",
