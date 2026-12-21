@@ -308,8 +308,10 @@
      "測試中（今晚）"
     ],
     [
-     "Testing (tonight)",
-     "測試中（今晚）"
+     "83.1% (349/420)",
+     "83.1%（349／420）",
+     "Clearly better: +14.5 points over Gemma, +6.0 over Inkling. Gemma also writes reasoning here (236 tokens on average), similar to Muse (212). Hit the cap: Muse 0, Gemma 7, Inkling 38; 4.0 s per question (Gemma 2.6)",
+     "明顯較好：比 Gemma 多 14.5 分、比 Inkling 多 6.0 分。這套 Gemma 也有寫推理（平均 236 token），作答方式和 Muse 相近（212 token）。撞上限：Muse 0、Gemma 7、Inkling 38；每題 4.0 秒（Gemma 2.6）"
     ],
     [
      "Pending (needs the BF16 file)",
