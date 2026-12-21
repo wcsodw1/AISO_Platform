@@ -19,7 +19,7 @@
     };
     const data = r => r.data_zh ? t(r, "data") + (r.href ? ` <a class="tr-lk" href="${esc(r.href)}">${bi("Report →", "報告 →")}</a>`: "") : "—";
     const gain = r => { const g = r.gain; if (!g) return "—"; if (g.na_zh) return `<span class="tr-na">${t(g, "na")}</span>`;
-      return (g.lines || []).map(l => `<div class="tr-gl"><b>${t(l, "lab")}</b>${(l.items || []).map(i => `<span class="tr-gi">${bi(esc(i.en || i.zh), esc(i.zh))}${i.v ? ` <em class="tr-v ${i.good ? "up" : "down"}">${esc(i.v)}</em>` : ""}</span>`).join("")}${l.note_zh ? `<small class="tr-gn">${t(l, "note")}</small>` : ""}</div>`).join("") + (g.tail_zh ? `<small class="tr-gn">${t(g, "tail")}</small>` : ""); };
+      return (g.lines || []).map(l => `<div class="tr-gl"><b>${t(l, "lab")}</b>${(l.items || []).map(i => `<span class="tr-gi">${bi(esc(i.en || i.zh), esc(i.zh))}${i.v ? ` <em class="tr-v ${i.good === true ? "up" : i.good === false ? "down" : "flat"}">${esc(i.v)}</em>` : ""}</span>`).join("")}${l.note_zh ? `<small class="tr-gn">${t(l, "note")}</small>` : ""}</div>`).join("") + (g.tail_zh ? `<small class="tr-gn">${t(g, "tail")}</small>` : ""); };
     const done = D.rows.filter(r => r.status === "done").length;
     box.innerHTML = `<section class="tr">
       <h2>${bi(`Today's test report ${md}`, `今日測試報告 ${md}`)}</h2>

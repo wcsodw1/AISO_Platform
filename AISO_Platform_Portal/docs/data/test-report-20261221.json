@@ -127,14 +127,54 @@
    "n": 4,
    "name_zh": "CacheBlend 補對照",
    "name_en": "CacheBlend baseline",
-   "goal_zh": "12/18 CacheBlend 只比了 vLLM；補上 llama.cpp Q4_K_M 的同題對照（Gemma、Inkling）",
-   "goal_en": "The 12/18 CacheBlend test compared vLLM only; add the same questions on llama.cpp Q4_K_M (Gemma, Inkling)",
+   "goal_zh": "12/18 CacheBlend 只比了 vLLM；補上 llama.cpp Q4_K_M 的同題對照（Gemma、Inkling），看重用效果是 CacheBlend 帶來的，還是一般快取就有",
+   "goal_en": "The 12/18 CacheBlend test compared vLLM only; add the same questions on llama.cpp Q4_K_M (Gemma, Inkling) to see whether the reuse gain comes from CacheBlend or from an ordinary cache",
    "status": "done",
    "time": "14:39",
-   "time_note_zh": "300 次請求，0 失敗",
-   "time_note_en": "300 requests, 0 failures",
-   "data_zh": "全部答對；完成數據待研發部驗證後填入",
-   "data_en": "All answers correct; figures to be filled in after R&D verifies them"
+   "time_note_zh": "300 次，0 失敗，140 題全答對，ECC 0",
+   "time_note_en": "300 requests, 0 failures, all 140 questions correct, ECC 0",
+   "data_zh": "約 7.8K token 文件題，首字中位數（秒）。Gemma：快取關 0.83–0.88；快取開，換順序／混搭 0.84、原樣再送 0.109。Inkling：快取關約 1.95；快取開，原樣再送 0.143。12/18 vLLM＋CacheBlend 原樣再送 0.122",
+   "data_en": "About 7.8K-token document questions, median first word (s). Gemma: cache off 0.83–0.88; cache on, reordered / mixed 0.84, resent unchanged 0.109. Inkling: cache off about 1.95; cache on, resent unchanged 0.143. 12/18 vLLM + CacheBlend resent unchanged 0.122",
+   "gain": {
+    "lines": [
+     {
+      "lab_zh": "原樣再送（llama.cpp 內建快取，同引擎同權重）",
+      "lab_en": "Resent unchanged (llama.cpp built-in cache, same engine and weights)",
+      "items": [
+       {
+        "zh": "首字 Gemma",
+        "en": "First word, Gemma",
+        "v": "−87%",
+        "good": true
+       },
+       {
+        "zh": "首字 Inkling",
+        "en": "First word, Inkling",
+        "v": "−93%",
+        "good": true
+       }
+      ],
+      "note_zh": "和 12/18 LMCache CacheBlend 的 −85% 同一級",
+      "note_en": "Same level as the −85% of LMCache CacheBlend on 12/18"
+     },
+     {
+      "lab_zh": "換順序／混搭",
+      "lab_en": "Reordered / mixed",
+      "items": [
+       {
+        "zh": "llama.cpp 快取與 CacheBlend 都約",
+        "en": "llama.cpp cache and CacheBlend both about",
+        "v": "0%",
+        "good": null
+       }
+      ],
+      "note_zh": "−4%～+1%",
+      "note_en": "−4% to +1%"
+     }
+    ],
+    "tail_zh": "結論：目前用 llama.cpp 內建快取即可，CacheBlend 暫不採用",
+    "tail_en": "Conclusion: the llama.cpp built-in cache is enough for now; CacheBlend is not adopted for now"
+   }
   },
   {
    "n": 5,
@@ -167,14 +207,16 @@
   "對照組：同一張卡 llama.cpp Q4_K_M、KV f16。權重不同的比較（BF16／NVFP4 對 Q4_K_M）標「非同基準」。",
   "模型只用 Gemma 4 26B、Inkling 2 Mini（EAGLE-4 用 Qwen3.8 27B，依原排程）。",
   "第 3–7 項由測試部執行，研發部從原始數據驗證後填入。",
-  "EAGLE-4：10 人 8K 時 KV 只夠 9 人（90K token），第 10 人排隊，所以合計反而下降（244 對 8 人時 288 tok/s）；草稿接受長度穩定約 3.9，不是接受率下降。"
+  "EAGLE-4：10 人 8K 時 KV 只夠 9 人（90K token），第 10 人排隊，所以合計反而下降（244 對 8 人時 288 tok/s）；草稿接受長度穩定約 3.9，不是接受率下降。",
+  "CacheBlend：vLLM 比 llama.cpp 快約 56%，是引擎與權重不同（BF16 對 Q4_K_M，非同基準），不是重用效果。300 次裡有 160 次是只輸出 1 token 的預熱請求，不計對錯。"
  ],
  "notes_en": [
   "Thresholds: first word p95 ≤5 s, ≥20 tok/s per user, 0 failures; 2 rounds per cell; 1,024 output tokens (items 3–7).",
   "Baseline: llama.cpp Q4_K_M, KV f16, on the same card. Comparisons across weight formats (BF16 / NVFP4 vs Q4_K_M) are marked \"not the same baseline\".",
   "Models: Gemma 4 26B and Inkling 2 Mini only (EAGLE-4 uses Qwen3.8 27B, as originally scheduled).",
   "Items 3–7 are run by the test team; R&D verifies them from the raw data before they are filled in.",
-  "EAGLE-4: at 10 users with 8K, the KV cache fits only 9 users (90K tokens) and the 10th waits, so the total drops (244 vs 288 tok/s at 8 users); the draft acceptance length stays about 3.9, so this is not a drop in acceptance."
+  "EAGLE-4: at 10 users with 8K, the KV cache fits only 9 users (90K tokens) and the 10th waits, so the total drops (244 vs 288 tok/s at 8 users); the draft acceptance length stays about 3.9, so this is not a drop in acceptance.",
+  "CacheBlend: vLLM is about 56% faster than llama.cpp because the engine and weights differ (BF16 vs Q4_K_M, not the same baseline), not because of reuse. 160 of the 300 requests are 1-token warm-up requests and are not scored."
  ],
  "gain_head_zh": "優化效益（相較 llama.cpp Q4_K_M 同卡）",
  "gain_head_en": "Gain (vs llama.cpp Q4_K_M, same card)"
