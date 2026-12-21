@@ -25,6 +25,7 @@ HOST = os.environ.get("AISO_PRO6000_SSH") or open(os.path.expanduser("~/.config/
 SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", "-o", "RemoteCommand=none", "-o", "RequestTTY=no", "-T", "-n", HOST]
 WT = os.path.expanduser(os.environ.get("AISO_LIVE_WT", "~/.aiso-live-status-wt"))   # own worktree, so the loop never touches anyone's working tree
 HEARTBEAT_S = 600
+PUSHING = False
 
 # GPU 標註（研發部 12/21 更正）：我們能用的只有 GPU 7；2、3 自 12/21 10:13 起其他組使用；4 疑似已換卡待群聯確認
 OURS = {7: ["New card 12/21, verified", "12/21 換新卡，驗證通過"]}
@@ -152,7 +153,7 @@ def write(rows, now, err=None):
     if err:
         d["error"] = "No answer from the machine"
     body = json.dumps(d, ensure_ascii=False, indent=1) + "\n"
-    for base in [ROOT] + ([os.path.join(WT, "AISO_Platform_Portal")] if os.path.isdir(WT) else []):
+    for base in ([] if PUSHING else [ROOT]) + ([os.path.join(WT, "AISO_Platform_Portal")] if os.path.isdir(WT) else []):   # with --push only the own worktree is written, so the shared working tree stays clean
         for rel in REL:
             p = os.path.join(base, rel)
             os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -203,7 +204,7 @@ def once(do_push):
     except Exception as e:      # keep the last good GPU rows, mark the board as not answering
         err = str(e)
         try:
-            rows = json.load(open(os.path.join(ROOT, REL[1])))["gpus"]
+            rows = json.load(open(os.path.join(os.path.join(WT, "AISO_Platform_Portal") if PUSHING else ROOT, REL[1])))["gpus"]
         except (OSError, ValueError, KeyError):
             rows = [{"index": i, "state": "down"} for i in range(8)]
     d = write(rows, now, err)
@@ -217,6 +218,8 @@ def main():
     ap.add_argument("--push", action="store_true")
     ap.add_argument("--loop", type=int, default=0, help="seconds between runs (0 = once)")
     a = ap.parse_args()
+    global PUSHING
+    PUSHING = a.push
     while True:
         once(a.push)
         if not a.loop:
