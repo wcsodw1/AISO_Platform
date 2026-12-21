@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "updated": "14:50",
+ "updated": "14:45",
  "machine_zh": "PRO6000，全部在 GPU 7（新卡）",
  "machine_en": "PRO6000, all on GPU 7 (new card)",
  "eta_zh": "全部預計 19:30–20:30 完成",
@@ -129,8 +129,12 @@
    "name_en": "CacheBlend baseline",
    "goal_zh": "12/18 CacheBlend 只比了 vLLM；補上 llama.cpp Q4_K_M 的同題對照（Gemma、Inkling）",
    "goal_en": "The 12/18 CacheBlend test compared vLLM only; add the same questions on llama.cpp Q4_K_M (Gemma, Inkling)",
-   "status": "run",
-   "start": "14:32"
+   "status": "done",
+   "time": "14:39",
+   "time_note_zh": "300 次請求，0 失敗",
+   "time_note_en": "300 requests, 0 failures",
+   "data_zh": "全部答對；完成數據待研發部驗證後填入",
+   "data_en": "All answers correct; figures to be filled in after R&D verifies them"
   },
   {
    "n": 5,
@@ -138,7 +142,8 @@
    "name_en": "Maya concurrency",
    "goal_zh": "Inkling 在 Maya 開到 8／16 並行，首字能不能壓到 5 秒內、每人仍 ≥20 tok/s（Maya 不支援 Gemma 4，只測 Inkling）",
    "goal_en": "With Maya at 8 / 16 parallel, can Inkling keep the first word within 5 s and each user at ≥20 tok/s? (Maya does not support Gemma 4; Inkling only)",
-   "status": "queue"
+   "status": "run",
+   "start": "14:39"
   },
   {
    "n": 6,

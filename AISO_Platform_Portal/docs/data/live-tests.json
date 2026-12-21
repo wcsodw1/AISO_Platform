@@ -1789,7 +1789,7 @@
  ],
  "today": {
   "date": "2026-12-21",
-  "updated": "14:40",
+  "updated": "14:45",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1840,18 +1840,20 @@
     "gpu": 7,
     "zh": "CacheBlend 補 llama.cpp Q4_K_M 對照（Gemma、Inkling）",
     "en": "CacheBlend: llama.cpp Q4_K_M baseline (Gemma, Inkling)",
-    "status": "run",
+    "status": "done",
     "start": "14:32",
-    "end": "15:00"
+    "end": "14:39",
+    "note_zh": "300 次請求，0 失敗，全部答對；數字待研發部確認",
+    "note_en": "300 requests, 0 failures, all answers correct; figures pending R&D check"
    },
    {
     "n": 6,
     "gpu": 7,
     "zh": "Maya --parallel 8／16・Inkling 2 Mini（4/8/16 人 × 4K/8K/16K）",
     "en": "Maya --parallel 8/16 · Inkling 2 Mini (4/8/16 users × 4K/8K/16K)",
-    "status": "queue",
-    "start": "",
-    "end": ""
+    "status": "run",
+    "start": "14:39",
+    "end": "17:00"
    },
    {
     "n": 7,
