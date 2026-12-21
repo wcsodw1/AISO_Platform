@@ -1534,6 +1534,77 @@
  ],
  "week": [
   {
+   "date": "2026-12-18",
+   "items": [
+    {
+     "name_en": "CacheBlend · Gemma 4 26B (vLLM 0.31.0 + LMCache 0.5.6)",
+     "name_zh": "CacheBlend・Gemma 4 26B（vLLM 0.31.0＋LMCache 0.5.6）",
+     "status": "done",
+     "end": "10:16",
+     "gpu": 2,
+     "note_en": "Reordered documents still cannot be reused; the same request sent again: first word −67%",
+     "note_zh": "換順序仍無法重用；同一請求再送首字 −67%",
+     "result": null,
+     "report": null
+    },
+    {
+     "name_en": "CacheBlend · Inkling 2 Mini (vLLM 0.34.0rc1 + LMCache 0.5.7)",
+     "name_zh": "CacheBlend・Inkling 2 Mini（vLLM 0.34.0rc1＋LMCache 0.5.7）",
+     "status": "done",
+     "end": "10:40",
+     "gpu": 2,
+     "note_en": "Result: could not be measured (vLLM 0.34 and LMCache 0.5.7 interfaces incompatible)",
+     "note_zh": "結果：無法實測（vLLM 0.34 與 LMCache 0.5.7 介面不相容）",
+     "result": null,
+     "report": null
+    },
+    {
+     "name_en": "CacheBlend · Gemma 4 26B on the newer versions (only if Inkling shows blend matching; otherwise skipped)",
+     "name_zh": "CacheBlend・Gemma 4 26B 新版本對照（條件式：Inkling 出現 blend 比對才跑，否則跳過）",
+     "status": "skip",
+     "end": "10:40",
+     "gpu": 2,
+     "note_en": "no blend matching in item 2",
+     "note_zh": "第 2 項無 blend 比對",
+     "result": null,
+     "report": null
+    },
+    {
+     "name_en": "New questions, 4 sets · Inkling 2 Mini, half A",
+     "name_zh": "新題 4 套・Inkling 2 Mini A 半",
+     "status": "done",
+     "end": "12:03",
+     "gpu": 2,
+     "note_en": "All 4 sets done; scores pending R&D",
+     "note_zh": "4 套全部跑完；分數待研發部確認",
+     "result": null,
+     "report": null
+    },
+    {
+     "name_en": "New questions, 4 sets · Gemma 4 26B",
+     "name_zh": "新題 4 套・Gemma 4 26B",
+     "status": "done",
+     "end": "10:27",
+     "gpu": 3,
+     "note_en": "All 4 sets done (HumanEval+, MBPP+ rewritten; RULER 8K / 64K new); scores pending R&D",
+     "note_zh": "4 套全部跑完（HumanEval+、MBPP+ 改寫，RULER 8K／64K 新題）；分數待研發部判讀",
+     "result": null,
+     "report": null
+    },
+    {
+     "name_en": "New questions, 4 sets · Inkling 2 Mini, half B",
+     "name_zh": "新題 4 套・Inkling 2 Mini B 半",
+     "status": "done",
+     "end": "12:13",
+     "gpu": 3,
+     "note_en": "All 4 sets done; scores pending R&D",
+     "note_zh": "4 套全部跑完；分數待研發部確認",
+     "result": null,
+     "report": null
+    }
+   ]
+  },
+  {
    "date": "2026-12-14",
    "items": [
     {
@@ -1725,81 +1796,35 @@
   "取消、未排與略過"
  ],
  "today": {
-  "date": "2026-12-18",
-  "updated": "12:15",
+  "date": "2026-12-21",
+  "updated": "11:33",
   "machine": "PRO6000",
   "rows": [
    {
     "n": 1,
-    "gpu": 2,
-    "en": "CacheBlend · Gemma 4 26B (vLLM 0.31.0 + LMCache 0.5.6)",
-    "zh": "CacheBlend・Gemma 4 26B（vLLM 0.31.0＋LMCache 0.5.6）",
+    "gpu": 7,
+    "zh": "GPU 7 新卡冒煙測試・Gemma 4 26B Q4_K_M（llama.cpp）",
+    "en": "GPU 7 new card smoke test · Gemma 4 26B Q4_K_M (llama.cpp)",
     "status": "done",
-    "start": "09:52",
-    "end": "10:16",
-    "note_en": "Reordered documents still cannot be reused; the same request sent again: first word −67%",
-    "note_zh": "換順序仍無法重用；同一請求再送首字 −67%"
+    "start": "11:07",
+    "end": "11:08",
+    "note_zh": "24/24 有回答，ECC 0、Xid 0"
    },
    {
     "n": 2,
-    "gpu": 2,
-    "en": "CacheBlend · Inkling 2 Mini (vLLM 0.34.0rc1 + LMCache 0.5.7)",
-    "zh": "CacheBlend・Inkling 2 Mini（vLLM 0.34.0rc1＋LMCache 0.5.7）",
+    "gpu": 7,
+    "zh": "GPU 7 新卡滿載測試・Gemma 4 26B BF16（vLLM，記憶體 90%，重現 12/16 出錯情境）",
+    "en": "GPU 7 new card full-memory test · Gemma 4 26B BF16 (vLLM, 90% memory, 12/16 failure case)",
     "status": "done",
-    "start": "10:34",
-    "end": "10:40",
-    "note_zh": "結果：無法實測（vLLM 0.34 與 LMCache 0.5.7 介面不相容）",
-    "note_en": "Result: could not be measured (vLLM 0.34 and LMCache 0.5.7 interfaces incompatible)"
+    "start": "11:24",
+    "end": "11:32",
+    "note_zh": "5 段 197/197 有回答，ECC 0、Xid 0；新卡通過"
    },
    {
     "n": 3,
     "gpu": 2,
-    "en": "CacheBlend · Gemma 4 26B on the newer versions (only if Inkling shows blend matching; otherwise skipped)",
-    "zh": "CacheBlend・Gemma 4 26B 新版本對照（條件式：Inkling 出現 blend 比對才跑，否則跳過）",
-    "status": "skip",
-    "start": "",
-    "end": "10:40",
-    "note_zh": "第 2 項無 blend 比對",
-    "note_en": "no blend matching in item 2"
-   },
-   {
-    "n": 4,
-    "gpu": 2,
-    "en": "New questions, 4 sets · Inkling 2 Mini, half A",
-    "zh": "新題 4 套・Inkling 2 Mini A 半",
-    "status": "done",
-    "start": "10:40",
-    "end": "12:03",
-    "note_en": "All 4 sets done; scores pending R&D",
-    "note_zh": "4 套全部跑完；分數待研發部確認"
-   },
-   {
-    "n": 5,
-    "gpu": 3,
-    "en": "New questions, 4 sets · Gemma 4 26B",
-    "zh": "新題 4 套・Gemma 4 26B",
-    "status": "done",
-    "start": "10:05",
-    "end": "10:27",
-    "note_en": "All 4 sets done (HumanEval+, MBPP+ rewritten; RULER 8K / 64K new); scores pending R&D",
-    "note_zh": "4 套全部跑完（HumanEval+、MBPP+ 改寫，RULER 8K／64K 新題）；分數待研發部判讀"
-   },
-   {
-    "n": 6,
-    "gpu": 3,
-    "en": "New questions, 4 sets · Inkling 2 Mini, half B",
-    "zh": "新題 4 套・Inkling 2 Mini B 半",
-    "status": "done",
-    "start": "10:27",
-    "end": "12:13",
-    "note_zh": "4 套全部跑完；分數待研發部確認",
-    "note_en": "All 4 sets done; scores pending R&D"
-   },
-   {
-    "n": 7,
-    "gpu": 2,
-    "zh": "空著：框架比較是否要跑，待決策者決定",
-    "en": "Idle: whether to run the framework comparison awaits a decision",
+    "zh": "框架比較是否要跑，待決策者決定（12/18 起）",
+    "en": "Framework comparison: waiting for a decision (since 12/18)",
     "status": "hold",
     "start": "",
     "end": ""
