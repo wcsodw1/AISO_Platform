@@ -517,8 +517,8 @@
   "charts": [
    {
     "t": [
-     "First-word wait vs baseline",
-     "首字等待時間（相對 Baseline）"
+     "First-word wait vs baseline (another model, GPT-OSS-20B, 10/29)",
+     "首字等待時間（相對 Baseline；另一模型 GPT-OSS-20B，10/29）"
     ],
     "unit": "ms",
     "digits": 1,
@@ -566,8 +566,8 @@
    },
    {
     "t": [
-     "Words per second vs baseline",
-     "每秒輸出（相對 Baseline）"
+     "Words per second vs baseline (another model, GPT-OSS-20B, 10/29)",
+     "每秒輸出（相對 Baseline；另一模型 GPT-OSS-20B，10/29）"
     ],
     "unit": "tok/s",
     "digits": 1,
@@ -631,7 +631,117 @@
      ]
     ]
    }
-  ]
+  ],
+  "headChart": {
+   "t": [
+    "First word, cache off vs on (Gemma 4 26B, seconds)",
+    "首字等待：快取關對開（Gemma 4 26B，秒）"
+   ],
+   "unit": "s",
+   "digits": 3,
+   "series": [
+    [
+     "Cache off",
+     "快取關"
+    ],
+    [
+     "Cache on (LMCache / llama.cpp cache)",
+     "快取開（LMCache／llama.cpp 快取）"
+    ]
+   ],
+   "groups": [
+    {
+     "l": [
+      "Same request again · vLLM",
+      "原樣重送・vLLM"
+     ],
+     "v": [
+      0.365,
+      0.122
+     ],
+     "dv": [
+      "",
+      "−67%"
+     ],
+     "dg": [
+      0,
+      1
+     ]
+    },
+    {
+     "l": [
+      "Same request again · llama.cpp",
+      "原樣重送・llama.cpp"
+     ],
+     "v": [
+      0.832,
+      0.109
+     ],
+     "dv": [
+      "",
+      "−87%"
+     ],
+     "dg": [
+      0,
+      1
+     ]
+    },
+    {
+     "l": [
+      "Reordered, first time · vLLM",
+      "換順序第一次・vLLM"
+     ],
+     "v": [
+      0.366,
+      0.38
+     ],
+     "dv": [
+      "",
+      "+4%"
+     ],
+     "dg": [
+      0,
+      0
+     ]
+    },
+    {
+     "l": [
+      "Reordered, first time · llama.cpp",
+      "換順序第一次・llama.cpp"
+     ],
+     "v": [
+      0.828,
+      0.838
+     ],
+     "dv": [
+      "",
+      "+1%"
+     ],
+     "dg": [
+      0,
+      0
+     ]
+    }
+   ],
+   "note": [
+    "Lower is better · green = better than cache off",
+    "越低越好 · 綠色＝優於快取關"
+   ],
+   "footL": [
+    [
+     "Sending the same request again is faster because of ordinary caching; CacheBlend's reordered reuse does not work on our models (it supports only Llama / Qwen2 / Qwen3).",
+     "重送變快是一般快取的效果；CacheBlend 的換順序重用在我們的模型上無效（只支援 Llama／Qwen2／Qwen3）。"
+    ],
+    [
+     "Set A, median of 5 runs per cell; vLLM 0.31.0 BF16 (12/18) and llama.cpp Q4_K_M (12/21) differ in engine and weights, so each is compared only cache on vs off.",
+     "A 組，每格 5 次中位數；vLLM 0.31.0 BF16（12/18）與 llama.cpp Q4_K_M（12/21）引擎與權重不同，只各自比較快取開對關。"
+    ],
+    [
+     "Sets A+B+C together (15 runs), same request again: vLLM −66%, llama.cpp −87%; same conclusion.",
+     "A＋B＋C 三組合計（15 次）原樣重送：vLLM −66%、llama.cpp −87%，結論相同。"
+    ]
+   ]
+  }
  },
  "optimize": {
   "intro": [

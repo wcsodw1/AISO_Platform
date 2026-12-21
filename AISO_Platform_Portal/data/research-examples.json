@@ -198,8 +198,8 @@
  },
  "lmcache": {
   "story": [
-   "vLLM + LMCache, 1 × PRO 6000, Gemma 4 26B; the same request sent again (12/18, 5 runs per group). Baseline: same card, vLLM without reuse. +64% is GPT-OSS-20B (10/29, a different runtime).",
-   "vLLM＋LMCache、1 張 PRO 6000、Gemma 4 26B；同一請求再次傳送（12/18，每組 5 次）。基準：同卡 vLLM 未重用。+64% 取自 GPT-OSS-20B（10/29，執行環境不同）。"
+   "vLLM + LMCache (CacheBlend), 1 × PRO 6000, Gemma 4 26B BF16; the same documents sent again as-is and reordered (12/18, set A, 5 runs per cell). Baseline: same card, vLLM with cache off.",
+   "vLLM＋LMCache（CacheBlend）、1 張 PRO 6000、Gemma 4 26B BF16；同一批文件原樣重送與換順序（12/18，A 組，每格 5 次）。基準：同卡 vLLM 快取關。"
   ],
   "a": [
    [
@@ -228,15 +228,15 @@
   "chips": [
    {
     "v": "−67%",
-    "en": "first word, same request again (vs no cache)",
-    "zh": "同一請求重送首字（相對無快取）",
+    "en": "first word, same request again (ordinary caching does this)",
+    "zh": "原樣重送首字（一般快取即可做到）",
     "good": true
    },
    {
-    "v": "+64%",
-    "en": "words per second (vs no cache, GPT-OSS-20B)",
-    "zh": "每秒輸出（相對無快取，GPT-OSS-20B）",
-    "good": true
+    "v": "+4%",
+    "en": "first word, reordered documents (CacheBlend did not reuse)",
+    "zh": "換順序首字（CacheBlend 未重用）",
+    "good": false
    }
   ],
   "title": [
@@ -315,8 +315,8 @@
    [
     "Limitations",
     "研究限制",
-    "Only helps when documents come back; the two figures use different models.",
-    "僅於文件重複請求時有效；兩項數據分屬不同模型。"
+    "Helps only when a document comes back unchanged; reordered reuse needs a supported architecture.",
+    "僅於文件原樣重複請求時有效；換順序重用僅支援特定架構。"
    ],
    [
     "Future work",

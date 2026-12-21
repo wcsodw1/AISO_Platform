@@ -38,6 +38,8 @@
       p[1].insertAdjacentHTML("beforeend", '<table class="p3-t"><thead><tr><th>' + bi(["a. What", "a. 測試類型"]) + "</th><th>" + bi(["b. How", "b. 測試方法"]) + "</th><th>" + bi(["c. Result", "c. 結果"]) + "</th></tr></thead><tbody>" + d.rows.map(function (r) { var L = r[3] || ["", 0], go = L[0] ? '<a class="p3-go" href="' + L[0] + '">Benchmark \u2192</a>' : "", miss = L[1] ? "" : '<span class="p3-miss">' + bi(["These numbers are not on Benchmark yet", "這組數字尚未在 Benchmark"]) + "</span>"; return "<tr>" + r.slice(0, 3).map(function (c, i) { return "<td>" + bi(c) + (i === 0 ? go + miss : "") + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>" +
         d.links.map(function (l) { return '<a class="lm-rep" href="' + esc(l[0]) + '">' + bi([l[1], l[2]]) + ' <span aria-hidden="true">→</span></a> '; }).join(""));
       if (d.charts) p[1].querySelector(".p3-t").insertAdjacentHTML("afterend", '<div class="p3-figs">' + d.charts.map(fig).join("") + "</div>");
+      /* the chart behind the headline figure, lifted to the top by research-examples.js (R&D 2026-12-21, LMCache) */
+      if (d.headChart) p[1].querySelector(".p3-t").insertAdjacentHTML("afterend", '<div class="p3-figs p3-head">' + fig(d.headChart) + "</div>");
       var more = document.createElement("details"); more.className = "p3-more";
       more.innerHTML = "<summary>" + bi(["More charts, numbers and test notes", "更多圖表、數字與測試紀錄"]) + "</summary>";
       var box = document.createElement("div"); steps.forEach(function (s) { box.appendChild(s); }); more.appendChild(box); p[1].appendChild(more);
