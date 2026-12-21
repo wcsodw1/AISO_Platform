@@ -179,8 +179,8 @@
     }
    },
    "pm": [
-    "R＊, D＊, M＊ (per item to be confirmed)",
-    "R＊、D＊、M＊（逐項待確認）"
+    "Ryan, Diana, Michael (per item to be confirmed)",
+    "Ryan、Diana、Michael（小麥）（逐項待確認）"
    ],
    "use": [
     "To be provided",
@@ -279,8 +279,8 @@
        "aiso1": [
         {
          "na": true,
-         "en": "Awaiting test data from H＊",
-         "zh": "待 H＊ 測試資料"
+         "en": "Awaiting test data from Howie",
+         "zh": "待 Howie 測試資料"
         }
        ]
       }
@@ -298,8 +298,8 @@
     }
    },
    "pm": [
-    "R＊, D＊, M＊ (per item to be confirmed)",
-    "R＊、D＊、M＊（逐項待確認）"
+    "Ryan, Diana, Michael (per item to be confirmed)",
+    "Ryan、Diana、Michael（小麥）（逐項待確認）"
    ],
    "use": [
     "To be provided",
@@ -308,8 +308,8 @@
   }
  ],
  "foot": [
-  "Intel is not listed: no machine is available for optimization tests yet. Machines without data (GB10, ASRock) are hidden for now. Only techniques with a gain are listed. PM names are shortened on this public page.",
-  "Intel 暫不列：目前沒有機器可做優化測試。尚無資料的機器（GB10、ASRock）先隱藏。只列有改善的技術。公開頁的 PM 姓名以縮寫表示。"
+  "Intel is not listed: no machine is available for optimization tests yet. Machines without data (GB10, ASRock) are hidden for now. Only techniques with a gain are listed.",
+  "Intel 暫不列：目前沒有機器可做優化測試。尚無資料的機器（GB10、ASRock）先隱藏。只列有改善的技術。"
  ],
  "pm_head": [
   "Contacts to discuss (PM)",
