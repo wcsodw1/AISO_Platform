@@ -1,0 +1,7 @@
+point,time,temp_c,power_w,mem_mib,ecc_corr_vol,ecc_uncorr_vol,ecc_uncorr_agg,remap_uncorr,remap_pending,xid
+t1_before,11:44:44,32,35.42,19,0,0,0,0,No,0
+t1_loaded,11:44:51,34,86.08,18871,0,0,0,0,No,0
+t1_after,11:45:24,44,215.13,18941,0,0,0,0,No,0
+t2_before,11:45:30,41,49.59,19,0,0,0,0,No,0
+t2_loaded,11:47:40,40,87.17,86655,0,0,0,0,No,0
+t2_after,11:51:37,59,279.61,88513,0,0,0,0,No,0
