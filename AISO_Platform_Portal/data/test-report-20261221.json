@@ -1,10 +1,10 @@
 {
  "date": "2026-12-21",
- "updated": "14:45",
+ "updated": "15:15",
  "machine_zh": "PRO6000，全部在 GPU 7（新卡）",
  "machine_en": "PRO6000, all on GPU 7 (new card)",
- "eta_zh": "全部預計 19:30–20:30 完成",
- "eta_en": "All expected to finish 19:30–20:30",
+ "eta_zh": "全部預計 20:30 完成",
+ "eta_en": "All expected to finish by 20:30",
  "rows": [
   {
    "n": 1,
@@ -183,7 +183,9 @@
    "goal_zh": "Inkling 在 Maya 開到 8／16 並行，首字能不能壓到 5 秒內、每人仍 ≥20 tok/s（Maya 不支援 Gemma 4，只測 Inkling）",
    "goal_en": "With Maya at 8 / 16 parallel, can Inkling keep the first word within 5 s and each user at ≥20 tok/s? (Maya does not support Gemma 4; Inkling only)",
    "status": "run",
-   "start": "14:39"
+   "start": "14:39",
+   "status_zh": "執行中；15:10 Maya 請求被拒（已修正），Maya 與同條件 llama.cpp 對照改在最後補跑，約 18:15–20:30",
+   "status_en": "Running; Maya rejected requests at 15:10 (fixed); Maya and a same-condition llama.cpp baseline re-run last, about 18:15–20:30"
   },
   {
    "n": 6,
