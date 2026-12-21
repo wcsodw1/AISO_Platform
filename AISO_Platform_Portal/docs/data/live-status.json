@@ -1,6 +1,6 @@
 {
  "machine": "PRO6000 · 8 × RTX PRO 6000 Blackwell 96 GB",
- "checked_at": "2026-12-21 16:52",
+ "checked_at": "2026-12-21 16:57",
  "stale_min": 15,
  "ok": true,
  "gpus": [
@@ -9,23 +9,23 @@
    "util": 99,
    "mem_gb": 40.6,
    "mem_total_gb": 95.6,
-   "temp": 62,
+   "temp": 63,
    "state": "other"
   },
   {
    "index": 1,
-   "util": 0,
-   "mem_gb": 66.0,
+   "util": 44,
+   "mem_gb": 66.2,
    "mem_total_gb": 95.6,
-   "temp": 37,
+   "temp": 44,
    "state": "other"
   },
   {
    "index": 2,
    "util": 0,
-   "mem_gb": 19.3,
+   "mem_gb": 19.6,
    "mem_total_gb": 95.6,
-   "temp": 35,
+   "temp": 36,
    "state": "other"
   },
   {
@@ -51,9 +51,9 @@
   {
    "index": 5,
    "util": 0,
-   "mem_gb": 73.1,
+   "mem_gb": 73.6,
    "mem_total_gb": 95.6,
-   "temp": 34,
+   "temp": 35,
    "state": "other"
   },
   {
@@ -61,24 +61,24 @@
    "util": 0,
    "mem_gb": 54.5,
    "mem_total_gb": 95.6,
-   "temp": 35,
+   "temp": 38,
    "state": "other"
   },
   {
    "index": 7,
    "util": 0,
-   "mem_gb": 84.5,
+   "mem_gb": 21.7,
    "mem_total_gb": 95.6,
    "temp": 36,
    "state": "test",
    "test": "前綴重用",
-   "segment": "前綴重用 48/72",
+   "segment": "前綴重用 60/72",
    "progress": {
-    "seg": 48,
+    "seg": 60,
     "of": 72,
-    "pct": 67
+    "pct": 83
    },
-   "eta": "17:07",
+   "eta": "17:04",
    "done": false,
    "note": [
     "New card 12/21, verified",
