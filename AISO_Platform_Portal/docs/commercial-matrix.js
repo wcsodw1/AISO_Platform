@@ -23,7 +23,7 @@
             rows.push('<td class="cm-tn">' + bi(t.en, t.zh) + "</td>" + ms.map(function (m) { var c = t.cells[m.id]; return "<td>" + (c && c.length ? c.map(gain).join("") : none(m)) + "</td>"; }).join(""));
           });
           if (!T.length) rows.push('<td class="cm-tn"><span class="cm-na">' + bi("No technique with a gain yet", "尚無有改善的技術") + "</span></td>" + ms.map(function (m) { return "<td>" + none(m) + "</td>"; }).join(""));
-          if (cb) rows.push('<td class="cm-tn">' + bi("Best tested combination", "最佳組合（已測）") + '<span class="cm-cn">' + bi(cb.en, cb.zh) + "</span></td>" + ms.map(function (m) { var c = (cb.cells || {})[m.id]; return "<td>" + (c && c.length ? c.map(gain).join("") : '<span class="cm-na">—</span>') + "</td>"; }).join(""));
+          if (cb) rows.push('<td class="cm-tn">' + bi("Best combination", "最佳組合") + '<span class="cm-cn">' + bi(cb.en, cb.zh) + "</span></td>" + ms.map(function (m) { var c = (cb.cells || {})[m.id]; return "<td>" + (c && c.length ? c.map(gain).join("") : '<span class="cm-na">—</span>') + "</td>"; }).join(""));
           return rows.map(function (x, i) { return "<tr" + (cb && i === rows.length - 1 ? ' class="cm-cb"' : "") + ">" + (i ? "" : '<th class="' + r.cls + '" rowspan="' + rows.length + '">' + esc(r.model) + "</th>") + x + (i ? "" : '<td class="cm-pm" rowspan="' + rows.length + '">' + (r.pm ? bi(r.pm[0], r.pm[1]) : "") + "</td>" + '<td class="cm-pm" rowspan="' + rows.length + '">' + (r.use ? bi(r.use[0], r.use[1]) : "") + "</td>") + "</tr>"; }).join("");
         }).join("");
         return '<table class="cm-b" data-v="' + v.id + '"' + (k ? " hidden" : "") + ">" + head + "<tbody>" + body + "</tbody></table>";
