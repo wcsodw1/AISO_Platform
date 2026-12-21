@@ -1,10 +1,10 @@
 {
  "date": "2026-12-21",
- "updated": "18:35",
+ "updated": "18:40",
  "machine_zh": "PRO6000，全部在 GPU 7（新卡）",
  "machine_en": "PRO6000, all on GPU 7 (new card)",
- "eta_zh": "全部預計約 22:00",
- "eta_en": "All expected around 22:00",
+ "eta_zh": "Maya 約 21:10 完成；之後 Inkling llama.cpp 補驗 21:10–21:25、前綴重用補跑 21:25–21:45、Muse 能力其餘 7 套 21:45 起整夜",
+ "eta_en": "Maya done about 21:10; then Inkling llama.cpp recheck 21:10–21:25, prefix-reuse rerun 21:25–21:45, Muse other 7 capability sets from 21:45 overnight",
  "rows": [
   {
    "n": 1,
@@ -230,10 +230,11 @@
    "name_en": "Maya concurrency",
    "goal_zh": "Inkling 在 Maya 開到 8／16 並行，首字能不能壓到 5 秒內、每人仍 ≥20 tok/s（Maya 不支援 Gemma 4，只測 Inkling）",
    "goal_en": "With Maya at 8 / 16 parallel, can Inkling keep the first word within 5 s and each user at ≥20 tok/s? (Maya does not support Gemma 4; Inkling only)",
-   "status": "queue",
-   "status_zh": "暫停排隊（已完成 35 格），補跑含同條件對照，約 19:30–22:00",
-   "status_en": "Paused in queue (35 cells done); rerun with a same-condition baseline, about 19:30–22:00",
-   "page": "maya-report.html"
+   "status": "run",
+   "status_zh": "補跑中（含同條件對照），18:37 開始",
+   "status_en": "Rerun with a same-condition baseline, started 18:37",
+   "page": "maya-report.html",
+   "time": "21:10"
   },
   {
    "n": 6,
