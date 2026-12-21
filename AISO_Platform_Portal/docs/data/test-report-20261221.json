@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "updated": "16:30",
+ "updated": "16:55",
  "machine_zh": "PRO6000，全部在 GPU 7（新卡）",
  "machine_en": "PRO6000, all on GPU 7 (new card)",
  "eta_zh": "全部預計約 21:10 完成",
@@ -243,8 +243,59 @@
    "goal_en": "Reuse the cache when many users ask about the same documents; with caching on, how many users per card keep the first word within 5 s? (Gemma, Inkling)",
    "status": "run",
    "page": "reuse-report.html",
-   "start": "16:23",
-   "time": "17:40"
+   "time": "17:40",
+   "status_zh": "Gemma 完成 16:37（36 格，0 失敗，ECC 0）；Inkling 執行中",
+   "status_en": "Gemma done 16:37 (36 cells, 0 failures, ECC 0); Inkling running",
+   "data_zh": "Gemma 4 26B（8K）：10 人時首字 p95：llama.cpp 10.90 秒／vLLM 快取關 2.95 秒／vLLM 快取開 0.187 秒。單卡上限：llama.cpp 4 人，vLLM 到 10 人（10 人為本次最高人數，上限尚未測到）。Inkling 待補",
+   "data_en": "Gemma 4 26B (8K): first word p95 at 10 users: llama.cpp 10.90 s / vLLM cache off 2.95 s / vLLM cache on 0.187 s. Per-card limit: llama.cpp 4 users, vLLM up to 10 (10 was the most tested; the real limit is not reached yet). Inkling to follow",
+   "gain": {
+    "lines": [
+     {
+      "lab_zh": "Gemma：快取開對關（同基準，vLLM）",
+      "lab_en": "Gemma: cache on vs off (same baseline, vLLM)",
+      "items": [
+       {
+        "zh": "首字 p95（10 人）",
+        "en": "First word p95 (10 users)",
+        "v": "−94%",
+        "good": true
+       },
+       {
+        "zh": "合計（10 人）",
+        "en": "Total (10 users)",
+        "v": "+17%",
+        "good": true
+       },
+       {
+        "zh": "最慢使用者（10 人）",
+        "en": "Slowest user (10 users)",
+        "v": "+18%",
+        "good": true
+       }
+      ]
+     },
+     {
+      "lab_zh": "Gemma：vLLM＋快取對 llama.cpp",
+      "lab_en": "Gemma: vLLM + cache vs llama.cpp",
+      "items": [
+       {
+        "zh": "單卡上限 4 → ≥10 人",
+        "en": "Per-card limit 4 → ≥10 users"
+       },
+       {
+        "zh": "首字 p95（10 人）",
+        "en": "First word p95 (10 users)",
+        "v": "−98%",
+        "good": true
+       }
+      ],
+      "note_zh": "BF16 對 Q4_K_M，非同基準",
+      "note_en": "BF16 vs Q4_K_M, not the same baseline"
+     }
+    ],
+    "tail_zh": "Inkling 待補。",
+    "tail_en": "Inkling to follow."
+   }
   },
   {
    "n": 7,
