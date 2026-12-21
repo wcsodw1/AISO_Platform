@@ -1789,7 +1789,7 @@
  ],
  "today": {
   "date": "2026-12-21",
-  "updated": "18:43",
+  "updated": "20:35",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1851,9 +1851,9 @@
     "gpu": 7,
     "zh": "Maya --parallel 8／16・Inkling 2 Mini（4/8/16 人 × 4K/8K/16K）",
     "en": "Maya --parallel 8/16 · Inkling 2 Mini (4/8/16 users × 4K/8K/16K)",
-    "status": "run",
+    "status": "done",
     "start": "18:36",
-    "end": "21:10",
+    "end": "20:33",
     "note_zh": "15:10 Maya 請求被拒已修正；16:00 讓 Basalt 插隊（對照組已完成 33 格保留），Maya 與同條件對照 20:15–22:45 補跑",
     "note_en": "15:10 Maya request error fixed; paused at 16:00 for Basalt (33 baseline cells kept); Maya + same-condition baseline 20:15–22:45"
    },
