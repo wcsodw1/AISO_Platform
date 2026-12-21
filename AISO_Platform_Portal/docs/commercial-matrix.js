@@ -8,6 +8,7 @@
     fetch("data/commercial-matrix.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (D) {
       var V = D.vendors, M = D.machines;
       var gain = function (c) {
+        if (c.na) return '<span class="cm-na">' + bi(c.en, c.zh) + "</span>";
         return '<a class="cm-c" href="' + esc(c.href || "#") + '" title="' + esc((c.tip_zh || "") + " / " + (c.tip || "")) + '"><b class="' + (c.good ? "up" : "dn") + '">' + esc(c.v) + (c.pre ? '<i class="cm-pre">' + bi("Prelim.", "初步") + "</i>" : "") + "</b><span>" + bi(c.en, c.zh) + "</span></a>";
       };
       var none = function (m) { var x = D.none[m.id]; return '<span class="cm-na">' + (x ? bi(x[0], x[1]) : "—") + "</span>"; };

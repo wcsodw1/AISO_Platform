@@ -271,7 +271,21 @@
       }
      }
     ],
-    "amd": []
+    "amd": [
+     {
+      "en": "gufo",
+      "zh": "gufo",
+      "cells": {
+       "aiso1": [
+        {
+         "na": true,
+         "en": "Not tested yet (only Gemma tested)",
+         "zh": "尚未測試（目前只測 Gemma）"
+        }
+       ]
+      }
+     }
+    ]
    },
    "combo": {
     "nv": {
