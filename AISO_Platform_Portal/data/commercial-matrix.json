@@ -170,14 +170,18 @@
        }
       ]
      },
-     "zh": "已測：llama.cpp 參數組合（QAT＋MTP＋批次）。排程中：Basalt NVFP4＋前綴快取（C1）、vLLM＋快取加測 12–32 人（C3），今晚約 22:25 後；兩卡加 Dynamo（C4）待協調第二張卡",
-     "en": "Tested: llama.cpp settings (QAT + MTP + batch). Scheduled: Basalt NVFP4 + prefix cache (C1) and vLLM + cache at 12–32 users (C3), tonight after about 22:25; adding Dynamo on 2 cards (C4) waits for a second card"
+     "zh": "已測：llama.cpp 參數組合。排程中（今晚）：C1 Basalt＋前綴快取、C3 vLLM＋快取 12–32 人",
+     "en": "Tested: llama.cpp settings. Scheduled tonight: C1 Basalt + prefix cache, C3 vLLM + cache at 12–32 users"
     },
     "amd": {
      "zh": "規劃中：AISO1 llama.cpp 組合（QAT＋MTP＋批次，C5）",
      "en": "Planned: AISO1 llama.cpp combination (QAT + MTP + batch, C5)"
     }
-   }
+   },
+   "pm": [
+    "R＊, D＊, M＊ (per item to be confirmed)",
+    "R＊、D＊、M＊（逐項待確認）"
+   ]
   },
   {
    "model": "Inkling 2 Mini",
@@ -267,18 +271,26 @@
    },
    "combo": {
     "nv": {
-     "zh": "排程中：Basalt NVFP4＋前綴快取（C2），今晚約 22:25 後",
-     "en": "Scheduled: Basalt NVFP4 + prefix cache (C2), tonight after about 22:25"
+     "zh": "排程中（今晚）：C2 Basalt＋前綴快取",
+     "en": "Scheduled tonight: C2 Basalt + prefix cache"
     },
     "amd": {
      "zh": "規劃中：AISO1 llama.cpp 組合（QAT＋MTP＋批次，C5）",
      "en": "Planned: AISO1 llama.cpp combination (QAT + MTP + batch, C5)"
     }
-   }
+   },
+   "pm": [
+    "R＊, D＊, M＊ (per item to be confirmed)",
+    "R＊、D＊、M＊（逐項待確認）"
+   ]
   }
  ],
  "foot": [
-  "Intel is not listed: no machine is available for optimization tests yet. GB10: vLLM precision tested, no before/after yet. ASRock: planned, not tested yet. Only techniques with a gain are listed.",
-  "Intel 暫不列：目前沒有機器可做優化測試。GB10：已測 vLLM 精度，尚無優化對照。ASRock：規劃中，尚未測試。只列有改善的技術。"
+  "Intel is not listed: no machine is available for optimization tests yet. Machines without data (GB10, ASRock) are hidden for now. Only techniques with a gain are listed. PM names are shortened on this public page.",
+  "Intel 暫不列：目前沒有機器可做優化測試。尚無資料的機器（GB10、ASRock）先隱藏。只列有改善的技術。公開頁的 PM 姓名以縮寫表示。"
+ ],
+ "pm_head": [
+  "Commercial contacts (PM)",
+  "商轉討論對象（PM）"
  ]
 }
