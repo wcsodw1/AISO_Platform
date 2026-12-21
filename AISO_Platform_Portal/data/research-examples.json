@@ -431,8 +431,16 @@
    "guess": [
     "Recommendation: on one card use the built-in prefix cache first; keep LMCache for sharing the cache across cards or machines (not tested yet).",
     "建議：單卡先用內建前綴快取；LMCache 留給跨卡、跨機共享快取（尚未測）。"
+   ],
+   "concl": [
+    "On one card, vLLM's built-in prefix cache is enough; LMCache did not serve more users (16K: built-in 10, LMCache 5).",
+    "單卡用 vLLM 內建前綴快取即可，LMCache 沒有多撐人（16K：內建 10 人、LMCache 5 人）。"
    ]
-  }
+  },
+  "basis": [
+   "Both figures are against no cache, and they come from different runtimes (Gemma 4 26B, 12/18; GPT-OSS-20B, 10/29).",
+   "兩項數字都是相對「無快取」，且來自不同執行環境（Gemma 4 26B，12/18；GPT-OSS-20B，10/29）。"
+  ]
  },
  "optimize": {
   "story": [
