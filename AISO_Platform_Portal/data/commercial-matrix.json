@@ -170,12 +170,12 @@
        }
       ]
      },
-     "zh": "已測組合：llama.cpp 參數（QAT＋MTP＋批次）。Basalt、前綴重用、Dynamo 疊加尚未測試",
-     "en": "Tested combination: llama.cpp settings (QAT + MTP + batch). Stacking Basalt, prefix reuse and Dynamo is not tested yet"
+     "zh": "已測：llama.cpp 參數組合（QAT＋MTP＋批次）。排程中：Basalt NVFP4＋前綴快取（C1）、vLLM＋快取加測 12–32 人（C3），今晚約 22:25 後；兩卡加 Dynamo（C4）待協調第二張卡",
+     "en": "Tested: llama.cpp settings (QAT + MTP + batch). Scheduled: Basalt NVFP4 + prefix cache (C1) and vLLM + cache at 12–32 users (C3), tonight after about 22:25; adding Dynamo on 2 cards (C4) waits for a second card"
     },
     "amd": {
-     "zh": "尚未測試組合",
-     "en": "No combination tested yet"
+     "zh": "規劃中：AISO1 llama.cpp 組合（QAT＋MTP＋批次，C5）",
+     "en": "Planned: AISO1 llama.cpp combination (QAT + MTP + batch, C5)"
     }
    }
   },
@@ -267,12 +267,12 @@
    },
    "combo": {
     "nv": {
-     "zh": "尚未測試組合",
-     "en": "No combination tested yet"
+     "zh": "排程中：Basalt NVFP4＋前綴快取（C2），今晚約 22:25 後",
+     "en": "Scheduled: Basalt NVFP4 + prefix cache (C2), tonight after about 22:25"
     },
     "amd": {
-     "zh": "尚未測試組合",
-     "en": "No combination tested yet"
+     "zh": "規劃中：AISO1 llama.cpp 組合（QAT＋MTP＋批次，C5）",
+     "en": "Planned: AISO1 llama.cpp combination (QAT + MTP + batch, C5)"
     }
    }
   }
