@@ -1789,7 +1789,7 @@
  ],
  "today": {
   "date": "2026-12-21",
-  "updated": "14:45",
+  "updated": "15:12",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1853,7 +1853,9 @@
     "en": "Maya --parallel 8/16 · Inkling 2 Mini (4/8/16 users × 4K/8K/16K)",
     "status": "run",
     "start": "14:39",
-    "end": "17:00"
+    "end": "19:30",
+    "note_zh": "15:10 Maya 請求被拒（多帶一個欄位），已修正；llama.cpp 對照照常，Maya 本身改在最後補跑 18:15–19:30",
+    "note_en": "15:10 Maya rejected requests (extra field); fixed. llama.cpp baseline continues; Maya itself re-runs last, 18:15–19:30"
    },
    {
     "n": 7,
@@ -1861,8 +1863,8 @@
     "zh": "前綴重用・單卡 1～10 人（Gemma vLLM BF16、Inkling vLLM NVFP4；快取關／開）",
     "en": "Prefix reuse · single card 1–10 users (Gemma vLLM BF16, Inkling vLLM NVFP4; cache off/on)",
     "status": "queue",
-    "start": "",
-    "end": ""
+    "start": "16:00",
+    "end": "17:15"
    },
    {
     "n": 8,
@@ -1870,8 +1872,8 @@
     "zh": "Magnitude・1/2/3/5 人（Gemma、Inkling；llama.cpp Q4_K_M 對照）",
     "en": "Magnitude · 1/2/3/5 users (Gemma, Inkling; vs llama.cpp Q4_K_M)",
     "status": "queue",
-    "start": "",
-    "end": "20:30"
+    "start": "17:15",
+    "end": "18:15"
    }
   ]
  }
