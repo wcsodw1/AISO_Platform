@@ -22,6 +22,22 @@
     const tb = g.table ? `<table class="tr-mt"><thead><tr>${g.table.head_zh.map((z, i) => `<th>${bi(esc(g.table.head_en[i] || z), esc(z))}</th>`).join("")}</tr></thead><tbody>${g.table.rows.map(x => `<tr><td>${esc(x[0])}</td><td>${bi(esc(x[2]), esc(x[1]))}</td><td class="tr-x">${esc(x[3])}</td></tr>`).join("")}</tbody></table>` : "";
     return (g.lead_zh ? `<p class="tr-lead">${t(g, "lead")}</p>` : "") + tb + (g.lines || []).map(l => `<div class="tr-gl"><b>${t(l, "lab")}${l.pre_zh ? ` <em class="tr-pre">${t(l, "pre")}</em>` : ""}</b>${(l.items || []).map(i => `<span class="tr-gi">${bi(esc(i.en || i.zh), esc(i.zh))}${i.v ? ` <em class="tr-v ${i.good === true ? "up" : i.good === false ? "down" : "flat"}">${esc(i.v)}</em>` : ""}</span>`).join("")}${l.note_zh ? `<small class="tr-gn">${t(l, "note")}</small>` : ""}</div>`).join("") + (g.tail_zh ? `<small class="tr-gn">${t(g, "tail")}</small>` : "");
   };
+  /* first-word p95 by users, one line per engine, dashed bar line (R&D 2026-12-21, Basalt) */
+  const lineChart = c => {
+    const W = 520, H = 280, L = 50, R = 16, T = 20, B = 34, xs = c.x, n = xs.length;
+    const ymax = Math.max(c.thr || 0, ...c.series.flatMap(s => s.v.filter(v => v != null))) * 1.08;
+    const X = i => L + (W - L - R) * i / (n - 1), Y = v => T + (H - T - B) * (1 - v / ymax);
+    const col = ["#e8b44a", "#9aa3ad"];
+    let g = `<line x1="${L}" y1="${Y(0)}" x2="${W - R}" y2="${Y(0)}" stroke="rgba(243,239,229,.3)"/>`;
+    xs.forEach((x, i) => { g += `<text x="${X(i)}" y="${H - B + 22}" text-anchor="middle" font-size="16" fill="#cfc8b8">${x}</text>`; });
+    if (c.thr) g += `<line x1="${L}" y1="${Y(c.thr)}" x2="${W - R}" y2="${Y(c.thr)}" stroke="#ef8f78" stroke-dasharray="6 4"/><text x="${W - R}" y="${Y(c.thr) + 20}" text-anchor="end" font-size="16" fill="#ef8f78">${esc(c.thrl)}</text>`;
+    c.series.forEach((s, k) => {
+      const pts = s.v.map((v, i) => v == null ? null : [X(i), Y(v), v]).filter(Boolean);
+      g += `<polyline points="${pts.map(p => p[0] + "," + p[1]).join(" ")}" fill="none" stroke="${col[k]}" stroke-width="2.5"/>` + pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${col[k]}"/>`).join("");
+      const last = pts[pts.length - 1]; g += `<text x="${Math.min(last[0], W - R - 4)}" y="${last[1] - 10}" text-anchor="end" font-size="16" font-weight="700" fill="${col[k]}">${esc(last[2])}</text>`;
+    });
+    return `<figure class="tr-ch"><figcaption>${t(c, "t")}</figcaption><p class="tr-key">${c.series.map((s, k) => `<span><i style="background:${col[k]}"></i>${esc(s.name)}</span>`).join("")}</p><div class="tr-chs"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.t_zh)}">${g}</svg></div><p class="tr-xl">${bi("Users at once →", "同時使用人數 →")} · <span style="color:#ef8f78">${bi("dashed = 5 s bar", "虛線＝門檻 5 秒")}</span></p></figure>`;
+  };
   const lang = el => { if (window.AISOLang && AISOLang.apply) AISOLang.apply(el); };
 
   const box = document.getElementById("ltReport");
@@ -47,7 +63,7 @@
       <h2>${bi(`${md} follow-up test (PRO6000 GPU 7)`, `${md} 補測（PRO6000 GPU 7）`)}</h2>
       <p class="tr-sub">${t(r, "name")} · ${st(r)}</p>
       <p class="tr-sub">${t(r, "goal")}</p>
-      <div class="tr-wrap"><table class="tr-t"><thead><tr><th>${bi("Results", "完成數據")}</th><th>${D.gain_head_zh ? t(D, "gain_head") : bi("Gain", "優化效益")}</th></tr></thead><tbody><tr><td>${data(r)}</td><td>${gain(r)}</td></tr></tbody></table></div>
+      <div class="tr-wrap"><table class="tr-t"><thead><tr><th>${bi("Results", "完成數據")}</th><th>${D.gain_head_zh ? t(D, "gain_head") : bi("Gain", "優化效益")}</th></tr></thead><tbody><tr><td>${data(r)}</td><td>${gain(r)}</td></tr></tbody></table></div>${r.charts ? `<div class="tr-chg">${r.charts.map(lineChart).join("")}</div>${r.charts_note_zh ? `<p class="tr-gn tr-chn">${t(r, "charts_note")}</p>` : ""}` : ""}
       <p class="tr-src">${bi("Common conditions and the rest of today's tests:", "共同條件與今日其他測試：")} <a href="live-tests.html#ltReport">${bi(`Today's test report ${md} →`, `今日測試報告 ${md} →`)}</a></p>
     </section>`;
     const place = () => { const a = document.querySelector(add.dataset.after || "#rsExample"); if (a && a.parentNode) { a.after(add); return true; } return false; };

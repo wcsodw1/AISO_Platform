@@ -329,7 +329,93 @@
     "tail_en": "Worst case with everyone sending at once, more conservative than the 19–38 estimated from the 12/14 one-day scenario (staggered arrivals). 4K only: Gemma Basalt 16 users, llama.cpp 8; Inkling Basalt 16."
    },
    "time_note_zh": "84 格，0 失敗，ECC 0",
-   "time_note_en": "84 cells, 0 failures, ECC 0"
+   "time_note_en": "84 cells, 0 failures, ECC 0",
+   "charts": [
+    {
+     "t_zh": "Gemma 4 26B：首字 p95（秒）對人數",
+     "t_en": "Gemma 4 26B: first word p95 (s) by users",
+     "x": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      24,
+      32
+     ],
+     "thr": 5,
+     "thrl": "5 s",
+     "series": [
+      {
+       "name": "Basalt NVFP4",
+       "v": [
+        0.33,
+        0.67,
+        1.41,
+        3.2,
+        8.0,
+        13.91,
+        19.51
+       ]
+      },
+      {
+       "name": "llama.cpp Q4_K_M",
+       "v": [
+        0.88,
+        1.7,
+        3.59,
+        8.29,
+        19.73,
+        null,
+        null
+       ]
+      }
+     ]
+    },
+    {
+     "t_zh": "Inkling 2 Mini：首字 p95（秒）對人數",
+     "t_en": "Inkling 2 Mini: first word p95 (s) by users",
+     "x": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      24,
+      32
+     ],
+     "thr": 5,
+     "thrl": "5 s",
+     "series": [
+      {
+       "name": "Basalt NVFP4",
+       "v": [
+        0.4,
+        0.76,
+        1.55,
+        3.25,
+        6.85,
+        10.63,
+        14.63
+       ]
+      },
+      {
+       "name": "llama.cpp Q4_K_M",
+       "v": [
+        5.51,
+        18.34,
+        null,
+        null,
+        null,
+        null,
+        null
+       ]
+      }
+     ]
+    }
+   ],
+   "charts_note_zh": "首字 p95：每輪 4K＋8K 合併，取較差一輪（inclusive 內插）。llama.cpp 超過門檻後即停止加人，故線較短。",
+   "charts_note_en": "First word p95: 4K + 8K merged per round, worse round taken (inclusive interpolation). llama.cpp stops adding users once past the bar, so its line is shorter."
   }
  ],
  "notes_zh": [
