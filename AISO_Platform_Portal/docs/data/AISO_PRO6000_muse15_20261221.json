@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-21",
+ "machine": "PRO6000, one card (GPU 7)",
+ "engine": "llama.cpp b12887, Q4_K_M, KV f16, -parallel 10",
+ "input": "4K + 8K sent together",
+ "output_tokens": 1024,
+ "runs": "2 rounds; first word p95 = worse round, inclusive interpolation; total = higher round",
+ "models": {
+  "glimmer15": "Muse Glimmer 1.5 30B (dense, thinking low)",
+  "gemma26": "Gemma 4 26B (MoE)",
+  "inkling": "Inkling 2 Mini"
+ },
+ "cases": [
+  {
+   "users": 1,
+   "glimmer15": {
+    "ttft_p95_s": 2.03,
+    "total_tok_s_4k": 63.3,
+    "total_tok_s_8k": 59.3,
+    "slowest_user_tok_s": 67.1
+   },
+   "gemma26": {
+    "ttft_p95_s": 0.87,
+    "total_tok_s_4k": 165.0,
+    "total_tok_s_8k": 146.0,
+    "slowest_user_tok_s": 166.6
+   },
+   "inkling": {
+    "ttft_p95_s": 4.54,
+    "total_tok_s_4k": 85.6,
+    "total_tok_s_8k": 59.1,
+    "slowest_user_tok_s": 79.2
+   }
+  },
+  {
+   "users": 2,
+   "glimmer15": {
+    "ttft_p95_s": 4.04,
+    "total_tok_s_4k": 111.3,
+    "total_tok_s_8k": 99.7,
+    "slowest_user_tok_s": 59.1
+   },
+   "gemma26": {
+    "ttft_p95_s": 1.72,
+    "total_tok_s_4k": 240.0,
+    "total_tok_s_8k": 212.3,
+    "slowest_user_tok_s": 119.0
+   },
+   "inkling": {
+    "ttft_p95_s": 10.92,
+    "total_tok_s_4k": 119.9,
+    "total_tok_s_8k": 80.3,
+    "slowest_user_tok_s": 55.7
+   }
+  },
+  {
+   "users": 4,
+   "glimmer15": {
+    "ttft_p95_s": 8.13,
+    "total_tok_s_4k": 177.6,
+    "total_tok_s_8k": 147.3,
+    "slowest_user_tok_s": 42.3
+   },
+   "gemma26": {
+    "ttft_p95_s": 3.61,
+    "total_tok_s_4k": 318.6,
+    "total_tok_s_8k": 271.7,
+    "slowest_user_tok_s": 73.7
+   },
+   "inkling": {
+    "ttft_p95_s": 25.02,
+    "total_tok_s_4k": 141.8,
+    "total_tok_s_8k": 90.5,
+    "slowest_user_tok_s": 27.3
+   }
+  },
+  {
+   "users": 6,
+   "glimmer15": {
+    "ttft_p95_s": 12.55,
+    "total_tok_s_4k": 226.3,
+    "total_tok_s_8k": 179.9,
+    "slowest_user_tok_s": 33.9
+   },
+   "gemma26": {
+    "ttft_p95_s": 5.75,
+    "total_tok_s_4k": 350.0,
+    "total_tok_s_8k": 298.7,
+    "slowest_user_tok_s": 53.5
+   },
+   "inkling": {
+    "ttft_p95_s": 38.53,
+    "total_tok_s_4k": 153.3,
+    "total_tok_s_8k": 92.2,
+    "slowest_user_tok_s": 17.7
+   }
+  },
+  {
+   "users": 8,
+   "glimmer15": {
+    "ttft_p95_s": 17.3,
+    "total_tok_s_4k": 261.5,
+    "total_tok_s_8k": 200.8,
+    "slowest_user_tok_s": 28.2
+   },
+   "gemma26": {
+    "ttft_p95_s": 8.19,
+    "total_tok_s_4k": 378.2,
+    "total_tok_s_8k": 314.5,
+    "slowest_user_tok_s": 41.0
+   },
+   "inkling": {
+    "ttft_p95_s": 52.56,
+    "total_tok_s_4k": 166.7,
+    "total_tok_s_8k": 96.5,
+    "slowest_user_tok_s": 13.8
+   }
+  },
+  {
+   "users": 10,
+   "glimmer15": {
+    "ttft_p95_s": 22.41,
+    "total_tok_s_4k": 280.2,
+    "total_tok_s_8k": 210.2,
+    "slowest_user_tok_s": 23.3
+   },
+   "gemma26": {
+    "ttft_p95_s": 10.77,
+    "total_tok_s_4k": 355.2,
+    "total_tok_s_8k": 294.2,
+    "slowest_user_tok_s": 31.1
+   },
+   "inkling": {
+    "ttft_p95_s": 49.32,
+    "total_tok_s_4k": 172.3,
+    "total_tok_s_8k": 112.4,
+    "slowest_user_tok_s": 12.1
+   }
+  }
+ ],
+ "limit_users_ttft_p95_le_5s": {
+  "glimmer15": 2,
+  "gemma26": 4,
+  "inkling": 1
+ }
+}

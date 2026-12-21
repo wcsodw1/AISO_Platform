@@ -57,7 +57,7 @@
 
   const add = document.getElementById("trAddon");
   if (add) load(add.dataset.date || "20261221").then(D => {
-    const r = D.rows.find(x => String(x.n) === add.dataset.row); if (!r || r.status !== "done") return;
+    const r = D.rows.find(x => String(x.n) === add.dataset.row); if (!r || (r.status !== "done" && !r.data_zh)) return;   /* a row still running shows once its first part has verified data */
     const md = D.date.slice(5).replace("-", "/");
     add.innerHTML = `<section class="tr tr-add">
       <h2>${bi(`${md} follow-up test (PRO6000 GPU 7)`, `${md} 補測（PRO6000 GPU 7）`)}</h2>
