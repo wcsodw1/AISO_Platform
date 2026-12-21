@@ -1,10 +1,10 @@
 {
  "date": "2026-12-21",
- "updated": "16:10",
+ "updated": "16:05",
  "machine_zh": "PRO6000，全部在 GPU 7（新卡）",
  "machine_en": "PRO6000, all on GPU 7 (new card)",
- "eta_zh": "全部預計 20:30 完成",
- "eta_en": "All expected to finish by 20:30",
+ "eta_zh": "全部預計約 22:45 完成",
+ "eta_en": "All expected to finish about 22:45",
  "rows": [
   {
    "n": 1,
@@ -230,10 +230,9 @@
    "name_en": "Maya concurrency",
    "goal_zh": "Inkling 在 Maya 開到 8／16 並行，首字能不能壓到 5 秒內、每人仍 ≥20 tok/s（Maya 不支援 Gemma 4，只測 Inkling）",
    "goal_en": "With Maya at 8 / 16 parallel, can Inkling keep the first word within 5 s and each user at ≥20 tok/s? (Maya does not support Gemma 4; Inkling only)",
-   "status": "run",
-   "start": "14:39",
-   "status_zh": "執行中；15:10 Maya 請求被拒（已修正），Maya 與同條件 llama.cpp 對照改在最後補跑，約 18:15–20:30",
-   "status_en": "Running; Maya rejected requests at 15:10 (fixed); Maya and a same-condition llama.cpp baseline re-run last, about 18:15–20:30",
+   "status": "queue",
+   "status_zh": "暫停排隊（已完成 35 格，Basalt 之後續跑）",
+   "status_en": "Paused, queued (35 cells done; resumes after Basalt)",
    "page": "maya-report.html"
   },
   {
@@ -253,6 +252,17 @@
    "goal_en": "Fast first word and output for one user; does the advantage hold at 2 / 3 / 5 users? (Gemma, Inkling)",
    "status": "queue",
    "page": "magnitude-report.html"
+  },
+  {
+   "n": 8,
+   "name_zh": "Basalt 單卡階梯",
+   "name_en": "Basalt single-card ladder",
+   "goal_zh": "Basalt（NVFP4）一張卡最多撐幾人（以前一天情境推估 19–38 人），比 llama.cpp 多幾人（Gemma、Inkling）",
+   "goal_en": "How many users can one card serve with Basalt (NVFP4)? (19–38 estimated from the one-day scenario) How many more than llama.cpp? (Gemma, Inkling)",
+   "status": "run",
+   "start": "15:54",
+   "time": "17:50",
+   "page": "basalt-report.html"
   }
  ],
  "notes_zh": [

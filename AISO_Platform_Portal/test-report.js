@@ -11,8 +11,8 @@
     const s = ST[r.status] || [r.status, r.status];
     let en = r.status_en || r.status_zh || s[0], zh = r.status_zh || s[1];
     if (r.progress) { const p = Math.round(r.progress[0] / r.progress[1] * 100), a = r.approx ? "about " : "", az = r.approx ? "約 " : ""; en += ` (${a}${r.progress[0]}/${r.progress[1]}, ${p}%)`; zh += `（${az}${r.progress[0]}/${r.progress[1]}，${p}%）`; }
-    if (r.time) { en += r.status === "done" ? ` ${r.time}` : `, about ${r.time}`; zh += r.status === "done" ? ` ${r.time}` : `，約 ${r.time}`; }
     if (r.start && r.status === "run") { en += `, started ${r.start}`; zh += `，${r.start} 開始`; }
+    if (r.time) { en += r.status === "done" ? ` ${r.time}` : `, expected about ${r.time}`; zh += r.status === "done" ? ` ${r.time}` : `，預計 ${r.time}`; }
     if (r.time_note_zh) { en += ` (${r.time_note_en || r.time_note_zh})`; zh += `（${r.time_note_zh}）`; }
     return `<span class="tr-st tr-${esc(r.status)}">${bi(esc(en), esc(zh))}</span>`;
   };
