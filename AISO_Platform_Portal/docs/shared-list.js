@@ -263,7 +263,7 @@
   function capSets(root) {
     var ul = root.querySelector('.al-go[href="#cat-models"] .al-ul'); if (!ul) return;
     fetch("data/model-performance.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (M) {
-      var pair = ["Gemma 4 26B", "Inkling 2 Mini"].map(function (n) { return M.rows.filter(function (x) { return x.en === n; })[0]; }).filter(Boolean);
+      var pair = ["Gemma 4 26B", "Inkling 2 Mini", "Muse Glimmer 1.5 30B"].map(function (n) { return M.rows.filter(function (x) { return x.en === n; })[0]; }).filter(Boolean);
       /* David 2026-12-17 「既然都是 Inkling 跟 Gemma 4 比較，用表格呈現…不然一樣的字重複出現」: one table, the two models as columns;
          David 2026-12-17 「這底裡不用寫基準，這是比較，但測試集右邊要有測試意義」: no baseline line; the higher of the two in green, no red;
          a column says what each set tests (the column note in data/model-performance.json, full note on hover; under the name on phones).
