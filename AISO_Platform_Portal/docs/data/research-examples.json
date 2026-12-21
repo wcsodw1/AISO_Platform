@@ -2113,8 +2113,8 @@
    ]
   ],
   "story": [
-   "Basalt 0.7.3 (NVFP4) against llama.cpp (Q4_K_M), Inkling 2 Mini, 1 × NVIDIA RTX PRO 6000. 5 people, 16K input each, 1,024 output. Precision differs.",
-   "Basalt 0.7.3（NVFP4）對照 llama.cpp（Q4_K_M）、Inkling 2 Mini、1 張 NVIDIA RTX PRO 6000。5 人、每人輸入 1.6 萬 token、輸出 1,024。兩者精度不同。"
+   "Basalt 0.7.3 (NVFP4 + KV fp8 + MTP draft, Basalt defaults) against llama.cpp (Q4_K_M), Inkling 2 Mini, 1 × NVIDIA RTX PRO 6000. 5 people, 16K input each, 1,024 output. Not the same baseline.",
+   "Basalt 0.7.3（NVFP4＋KV fp8＋MTP 草稿，Basalt 預設）對照 llama.cpp（Q4_K_M）、Inkling 2 Mini、1 張 NVIDIA RTX PRO 6000。5 人、每人輸入 1.6 萬 token、輸出 1,024。非同基準。"
   ],
   "note": [
    "NVFP4 weights and KV fp8 against Q4_K_M and f16: compute precision differs. One PRO 6000 (GPU 3), same prompts, 1,024 output tokens, median of 3 runs, 12/14.",
@@ -2196,8 +2196,8 @@
    [
     "Comparison",
     "比較基準",
-    "NVFP4 weights and KV fp8 against Q4_K_M and f16: compute precision differs. One PRO 6000 (GPU 3), same prompts, 1,024 output tokens, median of 3 runs, 12/14.",
-    "NVFP4 權重＋KV fp8 對照 Q4_K_M＋f16，計算精度不同。單張 PRO 6000（GPU 3）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。"
+    "Basalt = NVFP4 weights + KV fp8 + MTP draft (Basalt default: Gemma spec=7, Inkling spec=16, temperature 1.0) against Q4_K_M and f16 with no draft; the gap to llama.cpp is not all from the quantization format. One PRO 6000 (GPU 3), same prompts, 1,024 output tokens, median of 3 runs, 12/14.",
+    "Basalt＝NVFP4 權重＋KV fp8＋MTP 草稿（Basalt 預設：Gemma spec=7、Inkling spec=16、temperature 1.0），對照未開草稿的 Q4_K_M＋f16；與 llama.cpp 的差距不全來自量化格式。單張 PRO 6000（GPU 3）、同一批提示、輸出 1,024 tokens、3 次取中位數（12/14）。"
    ],
    [
     "Quality",

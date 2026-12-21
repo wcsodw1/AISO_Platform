@@ -212,8 +212,8 @@
          "good": true,
          "zh": "5 人 16K 總輸出",
          "en": "Total output, 5 users 16K",
-         "tip_zh": "77.2 → 436.8 tok/s；NVFP4 對 Q4_K_M",
-         "tip": "77.2 → 436.8 tok/s; NVFP4 vs Q4_K_M",
+         "tip_zh": "77.2 → 436.8 tok/s，12/14；NVFP4＋KV fp8＋MTP 草稿（Basalt 預設，temperature 1.0）對 Q4_K_M，非同基準",
+         "tip": "77.2 → 436.8 tok/s, 12/14; NVFP4 + KV fp8 + MTP draft (Basalt default, temperature 1.0) vs Q4_K_M, not the same baseline",
          "href": "basalt-report.html"
         }
        ]
