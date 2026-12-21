@@ -52,6 +52,11 @@ def remote():
         rows = []
     for gpu, name, path in [r for r in rows if len(r) == 3]:
         path = '"$HOME/' + path[2:] + '"' if path.startswith("~/") else "'" + path.replace("'", "") + "'"
+        if name.strip().startswith("chain:"):   # a test chain: <dir>/chain.log has "<date> <time> START <key>", <dir>/out/<key>/speed.jsonl gets one line per finished cell
+            d = path
+            out += ('if [ -f %s/chain.log ]; then L=$(grep -a " START " %s/chain.log | tail -1); k=${L##* }; f=%s/out/$k/speed.jsonl; '
+                    'n=$(cat "$f" 2>/dev/null | wc -l); echo "#K %s|%s|$(date +%%s)|$(date -d "${L%% START *}" +%%s 2>/dev/null)|$k|$n|$(stat -c %%Y "$f" 2>/dev/null)"; fi\n') % (d, d, d, gpu.strip(), name.strip()[6:].replace('"', ""))
+            continue
         out += 'if [ -f %s ]; then echo "#F %s|%s|$(stat -c %%Y %s)"; grep -aE \'^[0-9]{2}:[0-9]{2}:[0-9]{2} |^TOTAL\' %s | tail -40 | sed \'s/^/#L /\'; fi\n' % (path, gpu.strip(), name.strip().replace('"', ""), path, path)
     return out + 'echo "##END"\n'
 
@@ -92,6 +97,27 @@ def parse(out, now):
             cur = {"name": f[1], "gpus": [int(f[0])] if f[0].isdigit() else [], "started": "", "segs": [], "total": False,
                    "age_min": (now.timestamp() - int(f[2])) / 60 if f[2].isdigit() else 9999}
             tests.append(cur)
+        elif sec == "AISO" and line.startswith("#K "):
+            f = (line[3:].split("|") + [""] * 7)[:7]
+            spec = dict((k, v.rpartition("/")) for k, _, v in (x.partition("=") for x in f[1].split(",")) if k)
+            name, _, of = spec.get(f[4], (f[4], "", ""))
+            hn, st, n, mt = [int(x) if x.strip().isdigit() else None for x in (f[2], f[3], f[5], f[6])]
+            of = int(of) if of.isdigit() else None
+            if n is None or hn is None:
+                cur = None; continue
+            keys = list(spec)
+            done = bool(of and n >= of)
+            last = done and keys and f[4] == keys[-1]
+            age = (hn - mt) / 60 if mt else ((hn - st) / 60 if st else 0)
+            cur = None
+            if last and age > 15:
+                continue
+            prog = {"seg": n, "of": of, "pct": round(n / of * 100) if of else None}
+            eta = None
+            if st and n and of and not done:
+                eta = (now + datetime.timedelta(seconds=(hn - st) * (of - n) / n)).strftime("%H:%M")
+            tests.append({"name": name, "gpus": [int(f[0])] if f[0].isdigit() else [], "chain": True, "prog": prog, "eta": eta,
+                          "segment": f"{name} {n}/{of}" if of else f"{name} {n}", "total": bool(last)})
         elif sec == "AISO" and line.startswith("#L ") and cur is not None:
             t = line[3:]
             if t.startswith("TOTAL"):
@@ -104,6 +130,11 @@ def parse(out, now):
     for t in tests:
         if t.get("age_min", 0) > (30 if not t["total"] else 15):
             continue      # a host log that stopped growing: the test is over (or abandoned)
+        if t.get("chain"):
+            info = {"test": t["name"], "segment": t["segment"], "progress": t["prog"], "eta": t["eta"], "done": t["total"]}
+            for g in t["gpus"]:
+                by_gpu[g] = info     # a running chain wins over a bare container on the same card
+            continue
         prog = None
         if t["segs"]:
             last = t["segs"][-1][1]
@@ -127,7 +158,7 @@ def parse(out, now):
             pass
         info = {"test": t["name"], "segment": t["segs"][-1][1][:60] if t["segs"] else None, "progress": prog, "eta": eta, "done": t["total"]}
         for g in t["gpus"]:
-            if g not in by_gpu or (t["segs"] and not by_gpu[g]["segment"]):   # a log with segments wins over a bare container
+            if g not in by_gpu or (t["segs"] and not by_gpu[g]["segment"] and not by_gpu[g].get("chain")):   # a log with segments wins over a bare container
                 by_gpu[g] = info
     rows = []
     for i in range(8):
