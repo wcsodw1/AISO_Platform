@@ -328,15 +328,15 @@
    ],
    "cmp": {
     "vs": [
-     "vs Gemma",
-     "對 Gemma"
+     "",
+     ""
     ],
     "items": [
      {
       "v": "4/4",
       "good": true,
-      "zh": "品質項目較好",
-      "en": "quality items better",
+      "zh": "品質較好",
+      "en": "quality",
       "tip_zh": "程式、程式碼專項、簡報、合約四項皆較高；同題重跑 5 輪 40/40 對 38/40；AISO 事業部 Inkling 模型比較簡報",
       "tip": "Higher on code, code tests, slides and contracts; 5 reruns 40/40 vs 38/40; AISO BU model comparison deck"
      },
@@ -353,8 +353,8 @@
   }
  ],
  "foot": [
-  "Intel, GB10 and ASRock: no data yet, hidden.",
-  "Intel、GB10、ASRock 尚無資料，先隱藏。"
+  "Intel, GB10 and ASRock: no data yet, hidden. Numbers under a model name compare it with Gemma 4 26B.",
+  "Intel、GB10、ASRock 尚無資料，先隱藏。模型名稱下方的數字以 Gemma 4 26B 為基準。"
  ],
  "pm_head": [
   "Next Step",
