@@ -171,14 +171,14 @@
    /* David 2026-12-16 「改成選項類 推論引擎 加速技術」: one option per category instead of By category / By status */
    /* David 2026-12-16 「模型能力先移到最下面跟最後面」: the capability tab is last, and its overview row is at the bottom */
    /* David 2026-12-17 「router 不應該是 problems，應該是 research 或 research_overview」: old #problems links are rewritten */
-   var TABS=[["research_overview","Overview","總覽","ps"],["cat-inference","Inference optimization","推論優化","al-0"],["cat-deploy","Deployment","部署","al-2"],["status","Research schedule","研究排程",""],["cat-models","Inference capability","推論能力",""]];
+   var TABS=[["research_overview","Overview","總覽","ps"],["cat-biz","Commercial overview","商轉總表",""],["cat-inference","Inference optimization","推論優化","al-0"],["cat-deploy","Deployment","部署","al-2"],["status","Research schedule","研究排程",""],["cat-models","Inference capability","推論能力",""]];
    document.head.insertAdjacentHTML("beforeend","<style>.rd-sw{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;grid-column:1/-1}.rd-sw a{display:inline-flex;align-items:center;padding:8px 16px;border:1px solid rgba(243,239,229,.22);border-radius:8px!important;background:transparent;color:#f3efe5;text-decoration:none;font-weight:700;line-height:1.4}.rd-sw a:hover{border-color:rgba(216,199,121,.6)}.rd-sw a[aria-current]{border-color:#d8c779;color:#d8c779}.rd-sw a[aria-current] small{color:#d8c779!important}.v2-hero .pg-back{border-radius:8px;border-color:rgba(243,239,229,.22)}.rd-more a{margin-left:12px;color:var(--gold,#c8b875)}#rdCat[data-view] .al{margin-top:0}#rdCat[data-view] .al>section{display:none}#rdCat[data-view] .al-cat{margin-top:0}.rd-sw a{font-size:21.33px!important;font-weight:800!important;padding:12px 22px!important;min-height:48px;border-width:2px!important;border-radius:10px!important}.rd-sw a small{font-size:inherit!important}#rdCat .al-sub button{font-size:18px!important;font-weight:700!important;padding:8px 16px!important;min-height:40px!important;border-width:1px!important;border-radius:8px!important}#rdCat .al-sub{gap:8px}@media(max-width:600px){.rd-sw a{font-size:17px!important;padding:10px 12px!important}#rdCat .al-sub button{font-size:16px!important;padding:7px 10px!important}}"+TABS.filter(function(t){return t[3]}).map(function(t){return '#rdCat[data-view="'+t[3]+'"] .al>'+(t[3]==="ps"?".al-ps":"#"+t[3])+"{display:block}"}).join("")+"</style>");
    var show=function(){
     if(location.hash==="#problems")history.replaceState(null,"","#research_overview");
     var h=location.hash.slice(1).replace("cat-quality","cat-models").replace(/^cat-(speedup|memory)$/,"cat-inference"),st=/^(status|zone-)/.test(h),cur=st?"status":(TABS.filter(function(t){return t[0]===h})[0]||TABS[0])[0];
     box.innerHTML='<nav class="rd-sw" aria-label="Research categories">'+TABS.map(function(t){return '<a href="#'+t[0]+'"'+(t[0]===cur?' aria-current="page"':"")+'><span>'+t[1]+'</span><small class="zhs">'+t[2]+'</small></a>'}).join("")+/* David 2026-12-17 「RESEARCH Dashboard」: the one-slide weekly summary opens from the same row */'<a href="research-weekly.html"><span>Dashboard</span><small class="zhs">Dashboard</small></a></nav>'+
-     (st?'<div id="rdSched"></div>':cur==="cat-models"?'<div id="rdModels"></div>':'<div id="rdCat" data-view="'+TABS.filter(function(t){return t[0]===cur})[0][3]+'"></div>')+asof;
-    if(!st&&cur!=="cat-models"&&window.aisoList)aisoList(document.getElementById("rdCat"));
+     (st?'<div id="rdSched"></div>':cur==="cat-biz"?'<div id="rdBiz"></div>':cur==="cat-models"?'<div id="rdModels"></div>':'<div id="rdCat" data-view="'+TABS.filter(function(t){return t[0]===cur})[0][3]+'"></div>')+asof;
+    if(!st&&cur!=="cat-models"&&cur!=="cat-biz"&&window.aisoList)aisoList(document.getElementById("rdCat"));if(cur==="cat-biz"&&window.bizMatrix)bizMatrix(document.getElementById("rdBiz"));
     /* David 2026-12-16 「research 裡面有一欄是比較多個 model 能力的 Model Performance」「先由 inking v.s Gemma4 26B 開始」 */
     if(cur==="cat-models")fetch("data/model-performance.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(M){var e=document.getElementById("rdModels");if(!e)return;
      var nt=function(c){return !/\d/.test(c[1])||c[1]==="排在第一組之後"},N=M.main_n||M.cols.length;
@@ -299,6 +299,7 @@ var G=function(S){if(!S.studies)return S;var all=[].concat.apply([],S.sections.f
 <script src="shared-list.js?v=95"></script>
 <script src="debug-notes.js?v=3"></script>
 <script src="lang-switch.js?v=12" defer></script>
+<script src="commercial-matrix.js?v=1"></script>
 <script src="research-menu.js?v=36" defer></script>
 <script src="ui-min-type.js?v=2" defer></script>
 <script src="update-check.js?v=2" defer></script>
