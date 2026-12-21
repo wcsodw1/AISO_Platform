@@ -1,0 +1,167 @@
+{
+ "date": "2026-12-21",
+ "updated": "14:35",
+ "machine_zh": "PRO6000，全部在 GPU 7（新卡）",
+ "machine_en": "PRO6000, all on GPU 7 (new card)",
+ "eta_zh": "全部預計 19:30–20:30 完成",
+ "eta_en": "All expected to finish 19:30–20:30",
+ "rows": [
+  {
+   "n": 1,
+   "name_zh": "GPU 7 新卡冒煙測試",
+   "name_en": "GPU 7 new card smoke test",
+   "goal_zh": "換卡後的新卡能不能正常跑模型",
+   "goal_en": "Does the replaced card run a model normally?",
+   "status": "done",
+   "time": "11:08",
+   "data_zh": "llama.cpp Gemma 4 26B Q4_K_M、4 人：24/24 有回答；Input 平均 3,726／最大 7,436、Output 平均 201／最大 512；ECC 0、Xid 0",
+   "data_en": "llama.cpp Gemma 4 26B Q4_K_M, 4 users: 24/24 answered; input mean 3,726 / max 7,436, output mean 201 / max 512; ECC 0, Xid 0",
+   "href": "pro6000-gpu7-report.html",
+   "gain": {
+    "na_zh": "不適用（硬體驗證）",
+    "na_en": "Not applicable (hardware check)"
+   }
+  },
+  {
+   "n": 2,
+   "name_zh": "GPU 7 新卡滿載重現測試",
+   "name_en": "GPU 7 new card full-memory re-run",
+   "goal_zh": "舊卡在 vLLM 記憶體 90% 時壞掉；新卡在同樣條件下會不會出錯",
+   "goal_en": "The old card failed in vLLM at 90% memory; does the new card fail under the same conditions?",
+   "status": "done",
+   "time": "11:32",
+   "time_note_zh": "11:51 逐筆重跑",
+   "time_note_en": "per-request re-run 11:51",
+   "data_zh": "vLLM Gemma 4 26B BF16、記憶體 90%、5 段 1→64 人、Input 最長 64,866：197/197 有回答；ECC 0、換列 0、Xid 0；最高 60°C、286 W。新卡驗證通過",
+   "data_en": "vLLM Gemma 4 26B BF16, 90% memory, 5 segments 1→64 users, longest input 64,866: 197/197 answered; ECC 0, remapped rows 0, Xid 0; max 60°C, 286 W. New card passed",
+   "href": "pro6000-gpu7-report.html",
+   "gain": {
+    "na_zh": "不適用（硬體驗證）：舊卡 ECC 733 → 新卡 0",
+    "na_en": "Not applicable (hardware check): ECC 733 on the old card → 0 on the new card"
+   }
+  },
+  {
+   "n": 3,
+   "name_zh": "EAGLE-4（推測解碼）",
+   "name_en": "EAGLE-4 (speculative decoding)",
+   "goal_zh": "讓小草稿模型先猜字、大模型驗證，加快輸出；Qwen3.8 27B 每張卡能不能撐到約 10 人（影響 VIS 要幾台）",
+   "goal_en": "A small draft model proposes tokens and the large model verifies them to speed up output; can one card serve about 10 Qwen3.8 27B users (sets how many machines VIS needs)?",
+   "status": "run",
+   "progress": [
+    60,
+    72
+   ],
+   "data_zh": "4K、同時 10 人：總輸出 EAGLE-4 392.5／不開草稿 211.6／llama.cpp 277.4 tok/s；首字 p95 5.84／6.02／11.69 秒；最慢使用者 40.8／21.4／29.4 tok/s。達標人數（首字 p95 ≤5 秒且每人 ≥20 tok/s）：EAGLE-4 8 人、不開草稿 8 人、llama.cpp 4 人",
+   "data_en": "4K, 10 concurrent users: total output EAGLE-4 392.5 / no draft 211.6 / llama.cpp 277.4 tok/s; first word p95 5.84 / 6.02 / 11.69 s; slowest user 40.8 / 21.4 / 29.4 tok/s. Users meeting the bar (first word p95 ≤5 s and ≥20 tok/s each): EAGLE-4 8, no draft 8, llama.cpp 4",
+   "approx": true,
+   "status_zh": "4K 完成、8K 執行中",
+   "status_en": "4K done, 8K running",
+   "gain": {
+    "lines": [
+     {
+      "lab_zh": "EAGLE-4 本身（同引擎、同權重，開對關）",
+      "lab_en": "EAGLE-4 itself (same engine and weights, on vs off)",
+      "items": [
+       {
+        "zh": "總輸出",
+        "en": "Total output",
+        "v": "+85%",
+        "good": true
+       },
+       {
+        "zh": "最慢使用者",
+        "en": "Slowest user",
+        "v": "+91%",
+        "good": true
+       },
+       {
+        "zh": "首字",
+        "en": "First word",
+        "v": "−3%",
+        "good": true
+       },
+       {
+        "zh": "達標人數不變（8 人，卡在首字）",
+        "en": "Users meeting the bar unchanged (8, limited by first word)"
+       }
+      ]
+     },
+     {
+      "lab_zh": "整套 SGLang＋EAGLE-4 對 llama.cpp Q4_K_M",
+      "lab_en": "Full SGLang + EAGLE-4 stack vs llama.cpp Q4_K_M",
+      "items": [
+       {
+        "zh": "總輸出",
+        "en": "Total output",
+        "v": "+41%",
+        "good": true
+       },
+       {
+        "zh": "首字 p95",
+        "en": "First word p95",
+        "v": "−50%",
+        "good": true
+       },
+       {
+        "zh": "達標人數 4 → 8 人",
+        "en": "Users meeting the bar 4 → 8",
+        "v": "+100%",
+        "good": true
+       }
+      ],
+      "note_zh": "BF16 對 Q4_K_M，非同基準；人數增加主要來自 SGLang 首字較快，不是 EAGLE-4",
+      "note_en": "BF16 vs Q4_K_M, not the same baseline; the extra users come mainly from SGLang's faster first word, not EAGLE-4"
+     }
+    ],
+    "tail_zh": "8K 待補",
+    "tail_en": "8K to follow"
+   }
+  },
+  {
+   "n": 4,
+   "name_zh": "CacheBlend 補對照",
+   "name_en": "CacheBlend baseline",
+   "goal_zh": "12/18 CacheBlend 只比了 vLLM；補上 llama.cpp Q4_K_M 的同題對照（Gemma、Inkling）",
+   "goal_en": "The 12/18 CacheBlend test compared vLLM only; add the same questions on llama.cpp Q4_K_M (Gemma, Inkling)",
+   "status": "queue"
+  },
+  {
+   "n": 5,
+   "name_zh": "Maya 並行數",
+   "name_en": "Maya concurrency",
+   "goal_zh": "Inkling 在 Maya 開到 8／16 並行，首字能不能壓到 5 秒內、每人仍 ≥20 tok/s（Maya 不支援 Gemma 4，只測 Inkling）",
+   "goal_en": "With Maya at 8 / 16 parallel, can Inkling keep the first word within 5 s and each user at ≥20 tok/s? (Maya does not support Gemma 4; Inkling only)",
+   "status": "queue"
+  },
+  {
+   "n": 6,
+   "name_zh": "前綴重用（prefix cache）",
+   "name_en": "Prefix reuse (prefix cache)",
+   "goal_zh": "多人反覆問同一批文件時重用快取；一張卡開快取最多幾人首字還在 5 秒內（Gemma、Inkling）",
+   "goal_en": "Reuse the cache when many users ask about the same documents; with caching on, how many users per card keep the first word within 5 s? (Gemma, Inkling)",
+   "status": "queue"
+  },
+  {
+   "n": 7,
+   "name_zh": "Magnitude",
+   "name_en": "Magnitude",
+   "goal_zh": "單人時首字快、輸出快；2／3／5 人時優勢還在不在（Gemma、Inkling）",
+   "goal_en": "Fast first word and output for one user; does the advantage hold at 2 / 3 / 5 users? (Gemma, Inkling)",
+   "status": "queue"
+  }
+ ],
+ "notes_zh": [
+  "門檻：首字 p95 ≤5 秒、每人 ≥20 tok/s、0 失敗；每格 2 輪；輸出 1,024 token（第 3–7 項）。",
+  "對照組：同一張卡 llama.cpp Q4_K_M、KV f16。權重不同的比較（BF16／NVFP4 對 Q4_K_M）標「非同基準」。",
+  "模型只用 Gemma 4 26B、Inkling 2 Mini（EAGLE-4 用 Qwen3.8 27B，依原排程）。",
+  "第 3–7 項由測試部執行，研發部從原始數據驗證後填入。"
+ ],
+ "notes_en": [
+  "Thresholds: first word p95 ≤5 s, ≥20 tok/s per user, 0 failures; 2 rounds per cell; 1,024 output tokens (items 3–7).",
+  "Baseline: llama.cpp Q4_K_M, KV f16, on the same card. Comparisons across weight formats (BF16 / NVFP4 vs Q4_K_M) are marked \"not the same baseline\".",
+  "Models: Gemma 4 26B and Inkling 2 Mini only (EAGLE-4 uses Qwen3.8 27B, as originally scheduled).",
+  "Items 3–7 are run by the test team; R&D verifies them from the raw data before they are filled in."
+ ],
+ "gain_head_zh": "優化效益（相較 llama.cpp Q4_K_M 同卡）",
+ "gain_head_en": "Gain (vs llama.cpp Q4_K_M, same card)"
+}
