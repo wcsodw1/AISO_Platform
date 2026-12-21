@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "updated": "17:25",
+ "updated": "18:00",
  "machine_zh": "PRO6000，全部在 GPU 7（新卡）",
  "machine_en": "PRO6000, all on GPU 7 (new card)",
  "eta_zh": "全部預計約 20:50（含 Basalt Inkling llama.cpp 對照補驗 20:35–20:50）",
@@ -449,11 +449,11 @@
    "name_en": "Magnitude",
    "goal_zh": "單人時首字快、輸出快；2／3／5 人時優勢還在不在（Gemma、Inkling）",
    "goal_en": "Fast first word and output for one user; does the advantage hold at 2 / 3 / 5 users? (Gemma, Inkling)",
-   "status": "run",
+   "status": "done",
    "page": "magnitude-report.html",
-   "status_zh": "開始 17:03",
-   "status_en": "Started 17:03",
-   "time": "18:05"
+   "status_zh": "完成 17:50（96 格，0 失敗）；研發部驗證中",
+   "status_en": "Done 17:50 (96 cells, 0 failures); R&D verifying",
+   "time": "17:50"
   },
   {
    "n": 8,
@@ -614,6 +614,18 @@
    ],
    "charts_note_zh": "首字 p95：每輪 4K＋8K 合併，取較差一輪（inclusive 內插）。llama.cpp 超過門檻後即停止加人，故線較短。Basalt 的加速包含 MTP 推測解碼（Basalt 預設），與 llama.cpp 的差距不全來自量化格式。",
    "charts_note_en": "First word p95: 4K + 8K merged per round, worse round taken (inclusive interpolation). llama.cpp stops adding users once past the bar, so its line is shorter. Basalt's speed-up includes MTP speculative decoding (Basalt default), so the gap to llama.cpp is not all from the quantization format."
+  },
+  {
+   "n": 9,
+   "name_zh": "Muse Glimmer 1.5 30B",
+   "name_en": "Muse Glimmer 1.5 30B",
+   "goal_zh": "加入推論能力比較的第三個模型：先測速度（llama.cpp Q4_K_M，1–10 人 × 4K／8K），再測能力（與 Gemma、Inkling 相同題目與評分）",
+   "goal_en": "Third model for the capability comparison: speed first (llama.cpp Q4_K_M, 1–10 users × 4K / 8K), then capability (same questions and scoring as Gemma and Inkling)",
+   "status": "run",
+   "time": "19:30",
+   "status_zh": "速度 17:51 開始（約 18:50 完成），接著能力 HumanEval＋／BFCL",
+   "status_en": "Speed started 17:51 (done about 18:50), then capability HumanEval+ / BFCL",
+   "page": "glimmer-report.html"
   }
  ],
  "notes_zh": [
