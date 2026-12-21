@@ -1,8 +1,8 @@
 {
  "as_of": "2026-12-21",
  "intro": [
-  "One row per technique: how much it improves on our original benchmark on each machine (llama.cpp Q4_K_M unless noted). Click a number for its research page; hover for conditions.",
-  "每個技術一列：在各機器上相對原本 Benchmark（除另註外為 llama.cpp Q4_K_M）改善多少。點數字開研究頁，滑過看測試條件。"
+  "Gain of each technique vs our original benchmark (llama.cpp Q4_K_M). Click a number for details.",
+  "各技術相對原本 Benchmark（llama.cpp Q4_K_M）的改善。點數字看細節。"
  ],
  "vendors": [
   {
@@ -179,12 +179,12 @@
     }
    },
    "pm": [
-    "Ryan, Diana, Michael (per item to be confirmed)",
-    "Ryan、Diana、Michael（小麥）（逐項待確認）"
+    "Ryan, Diana, Michael",
+    "Ryan、Diana、Michael（小麥）"
    ],
    "use": [
-    "OrientAI: to join after evaluation",
-    "OrientAI：評估後確認是否加入"
+    "OrientAI (evaluating)",
+    "OrientAI（評估中）"
    ]
   },
   {
@@ -298,18 +298,18 @@
     }
    },
    "pm": [
-    "Ryan, Diana, Michael (per item to be confirmed)",
-    "Ryan、Diana、Michael（小麥）（逐項待確認）"
+    "Ryan, Diana, Michael",
+    "Ryan、Diana、Michael（小麥）"
    ],
    "use": [
-    "OrientAI: to join after evaluation",
-    "OrientAI：評估後確認是否加入"
+    "OrientAI (evaluating)",
+    "OrientAI（評估中）"
    ]
   }
  ],
  "foot": [
-  "Intel is not listed: no machine is available for optimization tests yet. Machines without data (GB10, ASRock) are hidden for now. Only techniques with a gain are listed.",
-  "Intel 暫不列：目前沒有機器可做優化測試。尚無資料的機器（GB10、ASRock）先隱藏。只列有改善的技術。"
+  "Intel, GB10 and ASRock: no data yet, hidden.",
+  "Intel、GB10、ASRock 尚無資料，先隱藏。"
  ],
  "pm_head": [
   "Contacts to discuss (PM)",
