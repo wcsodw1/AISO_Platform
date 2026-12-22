@@ -112,3 +112,7 @@ main.lt .lt-capd summary{cursor:pointer;color:#f2b441;font-size:16px;font-weight
 @media(max-width:600px){main.lt .lt-done thead{display:none}main.lt .lt-done tr{display:block;border-bottom:1px solid rgba(243,239,229,.12);padding:6px 0}main.lt .lt-done td{display:block;width:auto!important;border:0;padding:3px 4px}
 main.lt .lt-today td,main.lt .lt-today th{padding:8px 4px;font-size:16px}}
 main.lt .lt-s-hold{color:#ef8f78!important}
+
+/* code table (12/22): wraps on narrow screens */
+main.lt .lt-codes th[scope=row]{white-space:nowrap;color:#e8d98a}main.lt .lt-codes td{padding:6px 12px 6px 0;vertical-align:top}main.lt .lt-codes thead th{color:#a3a9b5}
+main.lt .lt-codes .zhs,main.lt .lt-codes .lg-en{font-size:16px!important;margin-left:0;color:inherit;white-space:normal}main.lt .lt-codes summary .zhs,main.lt .lt-codes summary .lg-en{font-size:18px!important;font-weight:700}
