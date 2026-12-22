@@ -1,11 +1,101 @@
 {
- "as_of": "2026-12-18 12:15",
+ "as_of": "2026-12-22 11:15",
  "sections": [
   {
    "key": "done",
    "en": "Done",
    "zh": "完成",
    "rows": [
+    {
+     "cat": "models",
+     "zh": "Muse Glimmer 1.5 BF16 下載（KL 用）",
+     "en": "Muse Glimmer 1.5 BF16 download (for KL)",
+     "time_zh": "12/22 11:11 完成",
+     "time_en": "Done 12/22 11:11",
+     "what_zh": "55.7 GB，兩個檔的 sha 都核對過",
+     "what_en": "55.7 GB, both files' sha checked",
+     "href": "glimmer-report.html"
+    },
+    {
+     "cat": "models",
+     "zh": "Muse Glimmer 1.5 速度＋能力 9 套",
+     "en": "Muse Glimmer 1.5 speed and 9 capability sets",
+     "time_zh": "12/22 00:10 完成",
+     "time_en": "Done 12/22 00:10",
+     "what_zh": "能力 4 套較佳、5 套相當；單卡 4→2 人",
+     "what_en": "Capability: 4 sets better, 5 on par; per card 4→2 users",
+     "href": "glimmer-report.html"
+    },
+    {
+     "cat": "inf",
+     "zh": "Maya 並行數",
+     "en": "Maya concurrency",
+     "time_zh": "12/21 20:33 完成",
+     "time_en": "Done 12/21 20:33",
+     "what_zh": "4 人首字 −69%；仍不到 4 人",
+     "what_en": "First word −69% at 4 users; still under 4 users",
+     "href": "maya-report.html"
+    },
+    {
+     "cat": "speedup",
+     "zh": "前綴重用（含 Inkling 暖機重測）",
+     "en": "Prefix reuse (with Inkling warm-up rerun)",
+     "time_zh": "12/21 20:58 完成",
+     "time_en": "Done 12/21 20:58",
+     "what_zh": "Gemma 首字 −94%，上限 4→≥10 人",
+     "what_en": "Gemma first word −94%, limit 4→≥10 users",
+     "href": "reuse-report.html"
+    },
+    {
+     "cat": "inf",
+     "zh": "Magnitude",
+     "en": "Magnitude",
+     "time_zh": "12/21 17:50 完成",
+     "time_en": "Done 12/21 17:50",
+     "what_zh": "Inkling 1→3 人；Gemma ≥5→3 人",
+     "what_en": "Inkling 1→3 users; Gemma ≥5→3 users",
+     "href": "magnitude-report.html"
+    },
+    {
+     "cat": "inf",
+     "zh": "Basalt 單卡階梯",
+     "en": "Basalt single-card ladder",
+     "time_zh": "12/21 16:22 完成",
+     "time_en": "Done 12/21 16:22",
+     "what_zh": "Gemma 4→8 人、Inkling 1→8 人（非同基準）",
+     "what_en": "Gemma 4→8, Inkling 1→8 users (not the same baseline)",
+     "href": "basalt-report.html"
+    },
+    {
+     "cat": "memory",
+     "zh": "CacheBlend 補對照",
+     "en": "CacheBlend baseline",
+     "time_zh": "12/21 14:39 完成",
+     "time_en": "Done 12/21 14:39",
+     "what_zh": "我們的 5 個模型都不支援",
+     "what_en": "None of our 5 models is supported",
+     "href": "lmcache-report.html"
+    },
+    {
+     "cat": "speedup",
+     "zh": "EAGLE-4",
+     "en": "EAGLE-4",
+     "time_zh": "12/21 14:32 完成",
+     "time_en": "Done 12/21 14:32",
+     "what_zh": "每人速度 +135%；單卡 2→4 人",
+     "what_en": "Per-user speed +135%; per card 2→4 users",
+     "href": "eagle4-report.html"
+    },
+    {
+     "cat": "deploy",
+     "zh": "GPU 7 新卡驗證（冒煙＋滿載）",
+     "en": "GPU 7 new card check (smoke + full load)",
+     "time_zh": "12/21 11:32 完成",
+     "time_en": "Done 12/21 11:32",
+     "what_zh": "197/197 都有回答，ECC 0，新卡通過",
+     "what_en": "197/197 answered, ECC 0, new card passed",
+     "href": "pro6000-gpu7-report.html"
+    },
     {
      "cat": "models",
      "zh": "背題檢查：4 套新題重測（Gemma 4 26B、Inkling 2 Mini）",
@@ -374,7 +464,74 @@
    "key": "next",
    "en": "Next steps (plan)",
    "zh": "下一步（規劃）",
-   "rows": []
+   "rows": [
+    {
+     "study": [
+      "kl"
+     ],
+     "queue": 1,
+     "cat": "models",
+     "zh": "壓成 Q4 後品質掉多少？",
+     "en": "How much quality does Q4 lose?",
+     "time_zh": "GPU 7 約 1–2 小時；等 David 在測試部同意",
+     "time_en": "GPU 7, about 1–2 h; awaiting David at the test team"
+    },
+    {
+     "study": [
+      "c1"
+     ],
+     "queue": 2,
+     "cat": "speedup",
+     "zh": "Basalt＋前綴快取，共用文件 1–32 人，一張卡能撐幾人？",
+     "en": "Basalt + prefix cache, shared document, 1–32 users: users per card?",
+     "time_zh": "約 40 分；等 David 同意",
+     "time_en": "About 40 min; awaiting David"
+    },
+    {
+     "study": [
+      "c2"
+     ],
+     "queue": 3,
+     "cat": "speedup",
+     "zh": "同 C1",
+     "en": "Same as C1",
+     "time_zh": "約 40 分；等 David 同意",
+     "time_en": "About 40 min; awaiting David"
+    },
+    {
+     "study": [
+      "c3"
+     ],
+     "queue": 4,
+     "cat": "speedup",
+     "zh": "vLLM＋前綴快取加測 12–32 人，上限到幾人？",
+     "en": "vLLM + prefix cache, extra 12–32 users: where is the limit?",
+     "time_zh": "約 40 分；等 David 同意",
+     "time_en": "About 40 min; awaiting David"
+    },
+    {
+     "study": [
+      "c4"
+     ],
+     "queue": 5,
+     "cat": "deploy",
+     "zh": "Dynamo 兩卡＋前綴快取",
+     "en": "Dynamo, two cards + prefix cache",
+     "time_zh": "等第二張空卡",
+     "time_en": "Needs a second free card"
+    },
+    {
+     "study": [
+      "c5"
+     ],
+     "queue": 6,
+     "cat": "deploy",
+     "zh": "llama.cpp QAT＋MTP＋批次",
+     "en": "llama.cpp QAT + MTP + batching",
+     "time_zh": "等 AISO1 連線",
+     "time_en": "Waiting for AISO1 to reconnect"
+    }
+   ]
   }
  ],
  "cap": {
@@ -556,6 +713,48 @@
    "zh": "Maya（Inkling）",
    "href": "maya-report.html",
    "cat": "inf"
+  },
+  {
+   "k": "kl",
+   "en": "KL | Muse BF16 vs Q4_K_M",
+   "zh": "KL｜Muse BF16 對 Q4_K_M",
+   "href": "glimmer-report.html",
+   "cat": "models"
+  },
+  {
+   "k": "c1",
+   "en": "C1 | Gemma 4 26B NVFP4 (not the same baseline)",
+   "zh": "C1｜Gemma 4 26B NVFP4（非同基準）",
+   "href": "research.html#cat-biz",
+   "cat": "speedup"
+  },
+  {
+   "k": "c2",
+   "en": "C2 | Inkling 2 Mini NVFP4 (not the same baseline)",
+   "zh": "C2｜Inkling 2 Mini NVFP4（非同基準）",
+   "href": "research.html#cat-biz",
+   "cat": "speedup"
+  },
+  {
+   "k": "c3",
+   "en": "C3 | Gemma BF16, Inkling NVFP4 (not the same baseline)",
+   "zh": "C3｜Gemma BF16、Inkling NVFP4（非同基準）",
+   "href": "research.html#cat-biz",
+   "cat": "speedup"
+  },
+  {
+   "k": "c4",
+   "en": "C4 | Gemma",
+   "zh": "C4｜Gemma",
+   "href": "research.html#cat-biz",
+   "cat": "deploy"
+  },
+  {
+   "k": "c5",
+   "en": "C5 | Gemma, Inkling (AISO1 AMD)",
+   "zh": "C5｜Gemma、Inkling（AISO1 AMD）",
+   "href": "research.html#cat-biz",
+   "cat": "deploy"
   }
  ]
 }
