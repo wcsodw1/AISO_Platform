@@ -473,8 +473,13 @@
      "cat": "models",
      "zh": "壓成 Q4 後品質掉多少？",
      "en": "How much quality does Q4 lose?",
-     "time_zh": "GPU 7 約 1–2 小時；等 David 在測試部同意",
-     "time_en": "GPU 7, about 1–2 h; awaiting David at the test team"
+     "time_zh": "GPU 7 約 1–2 小時",
+     "time_en": "GPU 7, about 1–2 h",
+     "st": [
+      "Awaiting David at the test team",
+      "等 David 在測試部同意",
+      "ap"
+     ]
     },
     {
      "study": [
@@ -484,8 +489,13 @@
      "cat": "speedup",
      "zh": "Basalt＋前綴快取，共用文件 1–32 人，一張卡能撐幾人？",
      "en": "Basalt + prefix cache, shared document, 1–32 users: users per card?",
-     "time_zh": "約 40 分；等 David 同意",
-     "time_en": "About 40 min; awaiting David"
+     "time_zh": "約 40 分",
+     "time_en": "About 40 min",
+     "st": [
+      "Awaiting David at the test team",
+      "等 David 在測試部同意",
+      "ap"
+     ]
     },
     {
      "study": [
@@ -495,8 +505,13 @@
      "cat": "speedup",
      "zh": "同 C1",
      "en": "Same as C1",
-     "time_zh": "約 40 分；等 David 同意",
-     "time_en": "About 40 min; awaiting David"
+     "time_zh": "約 40 分",
+     "time_en": "About 40 min",
+     "st": [
+      "Awaiting David at the test team",
+      "等 David 在測試部同意",
+      "ap"
+     ]
     },
     {
      "study": [
@@ -506,8 +521,13 @@
      "cat": "speedup",
      "zh": "vLLM＋前綴快取加測 12–32 人，上限到幾人？",
      "en": "vLLM + prefix cache, extra 12–32 users: where is the limit?",
-     "time_zh": "約 40 分；等 David 同意",
-     "time_en": "About 40 min; awaiting David"
+     "time_zh": "約 40 分",
+     "time_en": "About 40 min",
+     "st": [
+      "Awaiting David at the test team",
+      "等 David 在測試部同意",
+      "ap"
+     ]
     },
     {
      "study": [
@@ -517,8 +537,13 @@
      "cat": "deploy",
      "zh": "Dynamo 兩卡＋前綴快取",
      "en": "Dynamo, two cards + prefix cache",
-     "time_zh": "等第二張空卡",
-     "time_en": "Needs a second free card"
+     "time_zh": "尚未排定",
+     "time_en": "Not scheduled",
+     "st": [
+      "Blocked: no second free card",
+      "擋住：沒有第二張空卡",
+      "bk"
+     ]
     },
     {
      "study": [
@@ -528,8 +553,13 @@
      "cat": "deploy",
      "zh": "llama.cpp QAT＋MTP＋批次",
      "en": "llama.cpp QAT + MTP + batching",
-     "time_zh": "等 AISO1 連線",
-     "time_en": "Waiting for AISO1 to reconnect"
+     "time_zh": "尚未排定",
+     "time_en": "Not scheduled",
+     "st": [
+      "Blocked: AISO1 unreachable",
+      "擋住：AISO1 連不上",
+      "bk"
+     ]
     }
    ]
   }
