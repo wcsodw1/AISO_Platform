@@ -1523,9 +1523,13 @@
           ["Routing was measured on 2 PRO6000 GPUs and on AISO1 + PRO6000, not on this cluster.", "分流實測範圍：PRO6000 兩張卡與 AISO1＋PRO6000，非本機群。"]] },
       s3: { other: [["Images: the source of each picture is in the card's ● details", "圖片：來源在各卡 ● 詳細裡", ""]],
         asm: [["Gemma 4 26B measured at the 3 s bar; Qwen3.6 / Qwen3.8, 64K, Q8 and other machines untested. Price to be set.", "Gemma 4 26B 已在 3 秒門檻實測；Qwen3.6／Qwen3.8、64K、Q8 與其他機型待測。價格待定。"]] } };
+    /* David 2026-12-22 「移動要 但vis改精簡」: the case keeps a short step 1 (people + input mix); the full table lives in General 1 Use */
+    var s1c = '<section class="cz-vis-step cz-v1c" id="plan-s1c">' + vhead(vh(1, "Use Case", "使用情境"), "", false) +
+      '<p class="cz-vsum cz-v1line"><span class="cz-nw">People<small class="zhs">人數</small> <b>' + phase.people.toLocaleString("en-US") + '</b></span><span class="cz-nw">' + res.groups.map(function (g) { return "<b>" + g.input + "K</b> " + f1(g.count, 2) + "%"; }).join(" · ") + '</span></p>' +
+      '<p class="cz-fine"><a href="#use">Department shares and use cases: General 1 Use<small class="zhs">部門比例與使用情境：見通用 1 使用</small> →</a></p></section>';
     /* David 2026-12-22: step 1 Use Case moved from the 500-person case to General 1 Use (#czUseMix) */
     var um = $("#czUseMix"); if (um) um.innerHTML = '<div class="cz-vb cz-vis-phase-content">' + visRefs(s1, "1", VX.s1) + "</div>";
-    el.innerHTML = ('<div class="cz-vb cz-vis-phase-content">' + visRefs(visSummary(rows, phase), "S") + visRefs(s2, "2", VX.s2) + visRefs(s3, "3", VX.s3) + "</div>").replace(/\b1 servers\b/g, "1 server");
+    el.innerHTML = ('<div class="cz-vb cz-vis-phase-content">' + visRefs(visSummary(rows, phase), "S") + s1c + visRefs(s2, "2", VX.s2) + visRefs(s3, "3", VX.s3) + "</div>").replace(/\b1 servers\b/g, "1 server");
   }
   function renderWorkforce(data, toNP) {
     var tool = window.InputTokenSizing, ids = picked();
