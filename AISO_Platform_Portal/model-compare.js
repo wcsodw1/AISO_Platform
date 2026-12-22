@@ -11,7 +11,7 @@
     ".mx table{width:100%;border-collapse:collapse;font-size:17px}.mx th,.mx td{padding:8px 6px;text-align:right;border-bottom:1px solid rgba(243,239,229,.1);color:#f3efe5}.mx th:first-child,.mx td:first-child{text-align:left}.mx th{color:#a3a9b5;font-weight:600;font-size:16px}.mx td>i{display:inline-block;width:11px;height:11px;margin-right:7px;border-radius:50%}" +
     ".mx-tag{font-style:normal;font-weight:700;margin-left:8px;padding:0 6px;border:1px solid currentColor;white-space:nowrap;display:inline-block;font-size:16px;line-height:1.4}.mx-best td{background:rgba(111,220,154,.14);font-weight:800}.mx-best .mx-tag{color:#6fdc9a}.mx-strong td{background:rgba(242,180,65,.14)}.mx-strong .mx-tag{color:#f2b441}" +
     ".mx-up{color:#6fdc9a!important}.mx-dn{color:#ef8f78!important}.mx-m u{display:inline-block;width:80px;height:8px;margin-right:8px;background:rgba(243,239,229,.1);vertical-align:middle;text-decoration:none}.mx-m u i{display:block;height:100%;background:#86ad8a}.mx-best .mx-m u i{background:#6fdc9a}" +
-    ".mx-tw{overflow-x:auto}.mx-tw table{min-width:600px}.mx-pn+.mx-pn .mx-tw table,.mx-ps table{min-width:0}.mx-hi{color:#6fdc9a!important;font-weight:800}.mx-int td:first-child{color:#a3a9b5}.mx-pd td{color:#a3a9b5}.mx details{margin-top:14px;font-size:16px}.mx summary{cursor:pointer;font-weight:700;color:#c8b875}.mx details li{color:#c9ccd3;line-height:1.6;margin:4px 0}" +
+    ".mx-cond{margin:10px 0 0;font-size:16px;color:rgba(243,239,229,.72)}.mx-hd{border-bottom:1px dotted currentColor;cursor:help}.mx-tw{overflow-x:auto}.mx-tw table{min-width:600px}.mx-pn+.mx-pn .mx-tw table,.mx-ps table{min-width:0}.mx-hi{color:#6fdc9a!important;font-weight:800}.mx-int td:first-child{color:#a3a9b5}.mx-pd td{color:#a3a9b5}.mx details{margin-top:14px;font-size:16px}.mx summary{cursor:pointer;font-weight:700;color:#c8b875}.mx details li{color:#c9ccd3;line-height:1.6;margin:4px 0}" +
     "@media(max-width:700px){.mx{padding:12px 8px}.mx-m u{display:none}.mx table{font-size:16px}.mx h2{font-size:22px}}";
   var plot = function (D, w) {
     var M = D.models, h = 300, l = 46, r = 16, t = 16, bt = 48, xmax = 1.2, ymin = 70, ymax = 90;
@@ -24,7 +24,7 @@
     s += '<circle cx="' + X(best.x) + '" cy="' + Y(best.q) + '" r="20" fill="#6fdc9a" opacity=".25"/>';
     s += '<circle cx="' + X(strong.x) + '" cy="' + Y(strong.q) + '" r="16" fill="none" stroke="#f2b441" stroke-width="3"/>';
     M.forEach(function (p) {
-      var px = X(p.x), py = Y(p.q), right = px < w * 0.62, nw = w < 480, lab = (nw ? p.name.split(" ")[0] : p.name.replace(" Glimmer 1.5 30B", " Glimmer").replace(" 4 26B", " 4")) + (zh() ? (nw ? "・" : "・單卡 ") + p.users + " 人" : " · " + p.users + "/card");
+      var px = X(p.x), py = Y(p.q), right = px < w * 0.62, nw = w < 480, lab = (nw ? p.name.split(" ")[0] : p.name.replace(" Glimmer 1.5 30B", " Glimmer").replace(" 4 26B", " 4")) + (zh() ? (nw ? "・" : "・達標 ") + p.users + " 人" : " · " + p.users + (nw ? "" : " users OK"));
       s += '<circle cx="' + px + '" cy="' + py + '" r="' + (p === best ? 10 : 7) + '" fill="' + p.color + '"' + (p === best ? ' stroke="#fff" stroke-width="2.5"' : "") + "><title>" + esc(p.name + " · " + p.x.toFixed(2) + "× · " + p.q) + "</title></circle>";
       s += '<text x="' + (right ? px + 22 : px - 22) + '" y="' + (py + 6) + '" text-anchor="' + (right ? "start" : "end") + '" style="fill:' + p.color + ';font-size:16px;font-weight:700">' + esc(lab) + "</text>";
     });
@@ -34,12 +34,14 @@
     var M = D.models.slice().sort(function (a, b) { return b.x * b.q - a.x * a.q; }), base = D.models.filter(function (p) { return p.base; })[0], bv = base.x * base.q / 100;
     var top = M[0], qtop = Math.max.apply(null, M.map(function (p) { return p.q; }));
     var cmp = function (v, b) { return v > b ? "mx-up" : v < b ? "mx-dn" : ""; };
-    return '<div class="mx-c"></div><div class="mx-tw"><table><thead><tr><th>' + bi("Model", "模型") + "</th><th>" + bi("Speed", "速度") + "</th><th>" + bi("Average correct (8 sets)", "平均答對（8 套）") + "</th><th>" + bi("Users per card", "單卡撐幾人") + "</th><th>" + bi("Precision", "精度") + "</th><th>" + bi("Combined (speed × capability, higher is better)", "綜合（速度×能力，越高越好）") + "</th></tr></thead><tbody>" +
+    return '<div class="mx-c"></div><div class="mx-tw"><table><thead><tr><th>' + bi("Model", "模型") + "</th><th>" + bi("Speed", "速度") + "</th><th>" + bi("Average correct (8 sets)", "平均答對（8 套）") + "</th><th>" + '<span class="mx-hd" tabindex="0" title="First word p95 ≤5 s, slowest user ≥20 tok/s, 0 failures｜首字 p95 ≤5 秒、最慢的人 ≥20 tok/s、0 失敗">' + bi("Users OK", "達標人數") + "</span>" + "</th><th>" + bi("Precision", "精度") + "</th><th>" + bi("Combined (speed × capability, higher is better)", "綜合（速度×能力，越高越好）") + "</th></tr></thead><tbody>" +
       M.map(function (p) {
         var v = p.x * p.q / 100, isB = p === top, isS = p.q === qtop;
         var tag = (isB ? '<em class="mx-tag">' + bi("Best (combined)", "最佳（綜合）") + "</em>" : "") + (isS ? '<em class="mx-tag" style="color:#f2b441">' + bi("Most capable", "能力最強") + "</em>" : "");
         return '<tr class="' + (isB ? "mx-best" : isS ? "mx-strong" : "") + '"><td><i style="background:' + p.color + '"></i>' + esc(p.name) + (p.base ? " " + bi("(baseline)", "（基準）") : "") + tag + '</td><td class="' + (p.base ? "" : cmp(p.x, 1)) + '">' + p.x.toFixed(2) + '×</td><td class="' + (p.base ? "" : cmp(p.q, base.q)) + '">' + p.q.toFixed(1) + '</td><td class="' + (p.base ? "" : cmp(p.users, base.users)) + '">' + p.users + "</td><td>" + p.prec + '</td><td class="mx-m ' + (p.base ? "" : cmp(+v.toFixed(2), +bv.toFixed(2))) + '"><u><i style="width:' + Math.round(v / (top.x * top.q / 100) * 100) + '%"></i></u><b>' + v.toFixed(2) + "</b></td></tr>";
-      }).join("") + "</tbody></table></div>";
+      }).join("") + "</tbody></table></div>" +
+      /* 測試部 2026-12-22: Users OK is a result, not a setting */
+      '<p class="mx-cond">' + bi("Same conditions for all three: one RTX PRO 6000, llama.cpp b12887, Q4_K_M, KV f16, NP 10, each tested at 1 / 2 / 4 / 6 / 8 / 10 users × 4K / 8K. Users OK is the result, not a setting.", "三個模型條件相同：同一張 RTX PRO 6000、llama.cpp b12887、Q4_K_M、KV f16、NP 10，都測 1／2／4／6／8／10 人 × 4K／8K。達標人數是結果，不是設定。") + "</p>";
   };
   var perSet = function (D) {
     var M = D.models;
