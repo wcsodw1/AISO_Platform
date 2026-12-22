@@ -117,3 +117,4 @@ main.lt .lt-s-hold{color:#ef8f78!important}
 main.lt .lt-codes th[scope=row]{white-space:nowrap;color:#e8d98a}main.lt .lt-codes td{padding:6px 12px 6px 0;vertical-align:top}main.lt .lt-codes thead th{color:#a3a9b5}
 main.lt .lt-codes .zhs,main.lt .lt-codes .lg-en{font-size:16px!important;margin-left:0;color:inherit;white-space:normal}main.lt .lt-codes summary .zhs,main.lt .lt-codes summary .lg-en{font-size:18px!important;font-weight:700}
 main.lt .lt-codes .lt-cw{overflow-x:auto}main.lt .lt-codes table{min-width:760px}main.lt .lt-codes .lt-cn{margin:8px 0 0;color:#a3a9b5}main.lt .lt-codes .lt-cn .zhs,main.lt .lt-codes .lt-cn .lg-en{color:#a3a9b5}
+main.lt .lt-codes table{min-width:900px}main.lt .lt-codes .lt-cl a{color:#c8b875;white-space:nowrap}
