@@ -1825,5 +1825,55 @@
     "dn"
    ]
   ]
+ },
+ "show3": {
+  "title": [
+   "All three: Muse highest on capability (7 of 9 sets), Gemma fastest",
+   "三者比較：能力 Muse 最佳（9 套中 7 套最高），速度 Gemma 最快"
+  ],
+  "quality": [
+   "Quality (correct answers): the highest is bright; right: lead over second place",
+   "品質（答對率）：最高者為亮色，右側為領先第二名的分數"
+  ],
+  "speed": [
+   [
+    0,
+    "fastest",
+    "最快"
+   ],
+   [
+    2,
+    "1.1–5.5× longer",
+    "多 1.1～5.5 倍"
+   ],
+   [
+    1,
+    "3–12× longer",
+    "多 3～12 倍"
+   ]
+  ],
+  "cells": [
+   [
+    "Suits Muse",
+    "適合 Muse",
+    "Tool calling, knowledge, real long documents",
+    "呼叫工具、知識、真實長文",
+    "up"
+   ],
+   [
+    "Suits Gemma",
+    "適合 Gemma",
+    "Fast replies, RULER long documents",
+    "需快速回應、RULER 長文件",
+    "eq"
+   ],
+   [
+    "Inkling",
+    "Inkling",
+    "Highest only on MBPP+ (+0.2 over Muse, on par); slowest",
+    "僅 MBPP+ 最高（較 Muse +0.2，相當）；速度最慢",
+    "dn"
+   ]
+  ]
  }
 }
