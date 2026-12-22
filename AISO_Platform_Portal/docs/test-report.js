@@ -65,13 +65,14 @@
     const r = D.rows.find(x => String(x.n) === add.dataset.row); if (!r || (r.status !== "done" && !r.data_zh)) return;   /* a row still running shows once its first part has verified data */
     const md = D.date.slice(5).replace("-", "/");
     add.innerHTML = `<section class="tr tr-add">
-      <h2>${bi(`${md} follow-up test (PRO6000 GPU 7)`, `${md} 補測（PRO6000 GPU 7）`)}</h2>
+      <h2>${add.dataset.hZh ? bi(add.dataset.hEn, add.dataset.hZh) : bi(`${md} follow-up test (PRO6000 GPU 7)`, `${md} 補測（PRO6000 GPU 7）`)}</h2>${add.dataset.hZh ? `<p class="tr-sub">${bi(`${md} follow-up test (PRO6000 GPU 7)`, `${md} 補測（PRO6000 GPU 7）`)}</p>` : ""}
       <p class="tr-sub">${t(r, "name")} · ${st(r)}</p>
       <div class="tr-sub">${tx(r, "goal")}</div>
       <div class="tr-wrap"><table class="tr-t"><thead><tr><th>${bi("Results", "完成數據")}</th><th>${D.gain_head_zh ? t(D, "gain_head") : bi("Gain", "優化效益")}</th></tr></thead><tbody><tr><td>${data(r)}</td><td>${gain(r)}</td></tr></tbody></table></div>${r.charts ? `<div class="tr-chg">${r.charts.map(lineChart).join("")}</div>${r.charts_note_zh ? `<div class="tr-gn tr-chn">${tx(r, "charts_note")}</div>` : ""}` : ""}
       <p class="tr-src">${bi("Common conditions and the rest of today's tests:", "共同條件與今日其他測試：")} <a href="live-tests.html#ltReport">${bi(`Today's test report ${md} →`, `今日測試報告 ${md} →`)}</a></p>
     </section>`;
-    const place = () => { const a = document.querySelector(add.dataset.after || "#rsExample"); if (a && a.parentNode) { a.after(add); return true; } return false; };
+    /* David 2026-12-22 「這邊其實是重點」: data-before puts the block above the example instead of under it */
+    const place = () => { const a = document.querySelector(add.dataset.before || add.dataset.after || "#rsExample"); if (a && a.parentNode) { add.dataset.before ? a.before(add) : a.after(add); return true; } return false; };
     if (!place()) { const mo = new MutationObserver(() => { if (place()) mo.disconnect(); }); mo.observe(document.body, { childList: true, subtree: true }); setTimeout(() => mo.disconnect(), 15000); }
     lang(add);
   }).catch(() => {});

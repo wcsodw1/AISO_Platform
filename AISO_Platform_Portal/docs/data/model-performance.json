@@ -1874,6 +1874,39 @@
     "僅 MBPP+ 最高（較 Muse +0.2，相當）；速度最慢",
     "dn"
    ]
+  ],
+  "metrics": [
+   {
+    "en": "Users per card",
+    "zh": "單卡上限（人）",
+    "v": [
+     4,
+     1,
+     2
+    ],
+    "u": ""
+   },
+   {
+    "en": "First word p95, 1 user (s, lower is better)",
+    "zh": "1 人首字 p95（秒，越低越好）",
+    "v": [
+     0.87,
+     4.54,
+     2.03
+    ],
+    "u": "",
+    "lo": true
+   },
+   {
+    "en": "Output per user (tok/s)",
+    "zh": "單人生成（tok/s）",
+    "v": [
+     167,
+     79,
+     67
+    ],
+    "u": ""
+   }
   ]
  }
 }
