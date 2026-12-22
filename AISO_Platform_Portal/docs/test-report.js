@@ -72,7 +72,7 @@
       <p class="tr-src">${bi("Common conditions and the rest of today's tests:", "共同條件與今日其他測試：")} <a href="live-tests.html#ltReport">${bi(`Today's test report ${md} →`, `今日測試報告 ${md} →`)}</a></p>
     </section>`;
     /* David 2026-12-22 「這邊其實是重點」: data-before puts the block above the example instead of under it */
-    const place = () => { const a = document.querySelector(add.dataset.before || add.dataset.after || "#rsExample"); if (a && a.parentNode) { add.dataset.before ? a.before(add) : a.after(add); return true; } return false; };
+    const place = () => { const a = document.querySelector(add.dataset.before || add.dataset.after || "#rsExample"); if (a && a.parentNode) { add.dataset.before ? a.before(add) : a.after(add); if (add.dataset.foldZh && !a.closest(".tr-fold")) { const d = document.createElement("details"); d.className = "tr-fold"; d.innerHTML = `<summary>${bi(add.dataset.foldEn, add.dataset.foldZh)}</summary>`; a.before(d); d.appendChild(a); lang(d); } return true; } return false; };
     if (!place()) { const mo = new MutationObserver(() => { if (place()) mo.disconnect(); }); mo.observe(document.body, { childList: true, subtree: true }); setTimeout(() => mo.disconnect(), 15000); }
     lang(add);
   }).catch(() => {});
