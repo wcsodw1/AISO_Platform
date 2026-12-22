@@ -146,8 +146,8 @@
    "平均不含 TMMLU+：三個模型作答方式不同（Gemma 不思考直接答）"
   ],
   [
-   "Muse always thinks (reasoning low), 4–9 s per question; Gemma answers some sets directly",
-   "Muse 一定會思考（reasoning low），平均每題 4～9 秒；Gemma 部分題組直接作答"
+   "Muse always thinks (reasoning low): short questions 4–9 s each, long documents 50–72 s; Gemma answers some sets directly",
+   "Muse 一定會思考（reasoning low）：短題每題 4～9 秒，長文 50～72 秒；Gemma 部分題組直接作答"
   ],
   [
    "Combined (speed × capability) = speed × average ÷ 100; our own index, not a total score",
