@@ -3,8 +3,8 @@
  "updated": "18:40",
  "machine_zh": "PRO6000，全部在 GPU 7（新卡）",
  "machine_en": "PRO6000, all on GPU 7 (new card)",
- "eta_zh": "今日全部項目已完成；GPU 7 閒置，最佳組合 C1–C3 排在 12/22，等 David 決定",
- "eta_en": "All of today's items are done; GPU 7 idle, best-combination C1–C3 set for 12/22, awaiting David's decision",
+ "eta_zh": "今日全部項目已完成；David 已同意最佳組合 C1–C3 於 12/22 在 GPU 7 開始",
+ "eta_en": "All of today's items are done; David approved best-combination C1–C3 to start 12/22 on GPU 7",
  "rows": [
   {
    "n": 1,
