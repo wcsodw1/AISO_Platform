@@ -1786,5 +1786,44 @@
    ],
    "csv": "data/contam-per-question-20261217.csv"
   }
+ },
+ "show2": {
+  "row": 2,
+  "title": [
+   "Gemma 4 26B vs Muse Glimmer 1.5 30B: Muse matches or beats Gemma on capability, Gemma is faster",
+   "Gemma 4 26B 對 Muse Glimmer 1.5 30B：能力 Muse 較佳或相當，速度 Gemma 較快"
+  ],
+  "cost": [
+   "1.1–5.5×",
+   "Time per question",
+   "每題耗時"
+  ],
+  "tip": [
+   "Muse cannot turn thinking off (low); time per question 1.1–5.5× Gemma (TMMLU+ excluded); per-card limit 4 → 2 users; one user writes −60%",
+   "Muse 思考無法停用（low），每題耗時為 Gemma 之 1.1～5.5 倍（TMMLU+ 除外）；單卡上限 4 → 2 人；單人生成 −60%"
+  ],
+  "cells": [
+   [
+    "Suits Muse",
+    "適合 Muse",
+    "Tool calling, knowledge Q&A, real long documents",
+    "呼叫工具、知識問答、真實長文",
+    "up"
+   ],
+   [
+    "Suits Gemma",
+    "適合 Gemma",
+    "Fast replies, more users per card",
+    "需快速回應、單卡服務較多人",
+    "eq"
+   ],
+   [
+    "Cost",
+    "代價",
+    "Thinking cannot be turned off; per-card limit 4 → 2 users",
+    "思考無法停用，單卡上限 4 → 2 人",
+    "dn"
+   ]
+  ]
  }
 }
