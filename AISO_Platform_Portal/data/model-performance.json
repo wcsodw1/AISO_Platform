@@ -251,10 +251,6 @@
      "BF16 vs Q4_K_M; Inkling's own chat answers, 100 passages × 2,048 tokens; median 0.004, 99th percentile 0.53; BF16 perplexity 3.54",
      "原始精度 BF16 對 Q4_K_M；用 Inkling 自己的對話回答 100 段 × 2,048 token；中位數 0.004、第 99 百分位 0.53；BF16 困惑度 3.54"
     ]
-   ],
-   "note": [
-    "minimum thinking (cannot be turned off)",
-    "最少思考（關不掉）"
    ]
   },
   {
@@ -321,10 +317,6 @@
      "Pending (needs the BF16 file)",
      "待定（需 BF16 原檔）"
     ]
-   ],
-   "note": [
-    "thinking low (cannot be turned off)",
-    "思考 low（關不掉）"
    ]
   },
   {
