@@ -859,6 +859,16 @@
     rows.forEach(function (r) { r.share = 100 * r.raw / sum; });      /* normalised to 100% */
     return rows;
   }
+  /* David 2026-12-23 「工程師團隊 一個部門 分成兩種情境 長文本跟一般對話」; shares 70 / 30 set by David 12/22.
+     Input lengths reuse the page's own categories: long documents 8K, information & guidance 4K (assumed for the case, to confirm). */
+  var VIS_TEAM = [
+    { key: "Eng long", cat: "longdoc", share: 70, en: "Long documents", zh: "長文本", use: ["Look up SOPs", "查詢 SOP"] },
+    { key: "Eng chat", cat: "info", share: 30, en: "General chat", zh: "一般對話", use: ["Simple tasks by SOP: call tools, query databases, draw charts", "依 SOP 完成簡單任務：調用工具、查詢資料庫、繪製圖表"] }
+  ];
+  function visTeam(data) {
+    var cat = {}; (data.categories || []).forEach(function (c) { cat[c.id] = c; });
+    return VIS_TEAM.map(function (t) { return { key: t.key, en: t.en, zh: t.zh, use: t.use, share: t.share, input: parseFloat((cat[t.cat] || {}).rec) || 8 }; });
+  }
   function visMixGroups(rows) {
     var by = {}; rows.forEach(function (r) { by[r.input] = (by[r.input] || 0) + r.share; });
     return Object.keys(by).map(Number).sort(function (a, b) { return a - b; }).map(function (k) { return { input: k, count: by[k] }; });
@@ -1381,9 +1391,9 @@
     var two = function (en, zh, f, dot) { return "<tr><th>" + en + '<small class="zhs">' + zh + "</small></th><td>" + f(rsN[0]) + "</td><td>" + f(rs[0]) + dot + "</td></tr>"; };
     var part = function (n, en, zh, sayEn, sayZh, body) { return '<div class="cz-vpart" role="link" tabindex="0" data-go="plan-s' + n + '" aria-label="' + en + ' – go to section ' + n + '"><p class="cz-vpn"><i>' + n + "</i><span>" + en + '<small class="zhs">' + zh + "</small></span></p>" + (sayEn ? '<p class="cz-vsay">' + sayEn + '<small class="zhs">' + sayZh + "</small></p>" : "") + body + "</div>"; };
     var p1 = part(1, "Use case and shares", "使用情境與佔比",
-      "Request input-length distribution, weighted by department mix.",
-      "依部門組成加權的請求輸入長度分布。",
-      mix + '<p class="cz-fine">Department mix: Taiwan Ministry of Labor, electronic component manufacturing, 2025 [2]; see 1 Use Case.<small class="zhs">部門組成：勞動部 2025 年電子零組件製造業職類人數 [2]；見 1 使用情境。</small></p>');
+      "Engineering team: long documents 70%, general chat 30%.",
+      "工程師團隊：長文本 70%、一般對話 30%。",
+      mix + '<p class="cz-fine">Shares set by David (12/22), to confirm with the customer; see 1 Use Case.<small class="zhs">佔比由 David 指定（12/22），待客戶確認；見 1 使用情境。</small></p>');
     var p2 = part(2, "Total need (Methodology)", "總使用量（Methodology）",
       "", "",
       '<table class="cz-vmini">' + head +
@@ -1452,8 +1462,8 @@
     });
     if (!tool || !tool.data) { el.innerHTML = '<p class="cz-wait">Loading the department data<small class="zhs">載入部門資料中</small></p>'; return; }
     var open = Boolean(el.querySelector("#czVisMethod[open]"));
-    var rows = visDepts(tool.data), res = visCalc(rows, phase), np = res.np, ws = tool.data.workforceSizing;
-    var avg = res.groups.reduce(function (a, g) { return a + g.count * g.input / 100; }, 0);
+    var rows = visDepts(tool.data), vrows = visTeam(tool.data), resG = visCalc(rows, phase), res = visCalc(vrows, phase), np = res.np, ws = tool.data.workforceSizing;
+    var avg = resG.groups.reduce(function (a, g) { return a + g.count * g.input / 100; }, 0);
     /* step 1: use case */
     var deptRows = rows.map(function (r) {
       return ['<span class="cz-anchor" id="plan-dept-' + String(r.key).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + '"></span>' + r.en + '<small class="zhs">' + r.zh + "</small>", '<input class="cz-vmix" type="number" min="0" max="100" step="0.01" data-k="' + r.key.replace(/"/g, "&quot;") + '" value="' + f1(r.share, 2) + '" aria-label="' + r.en + ' share"> %',
@@ -1468,7 +1478,7 @@
       '<p>Back to the default department mix' + vdot("e", "The default shares come from the Taiwan Ministry of Labor data [2] (electronic component manufacturing, July 2025).", "預設比例來自勞動部資料 [2]（電子零組件製造業，2025 年 7 月）。") + '<small class="zhs">回到頁面預設的部門比例</small></p></div>' +
       '<div class="wq-cap cz-vcap" tabindex="0">' + tbl(['Department<small class="zhs">部門</small>', 'Share<small class="zhs">比例</small>', 'Use case<small class="zhs">使用情境</small>' + vcite([3, 4, 5]), 'Input<small class="zhs">輸入</small>'], deptRows) +
         (deptRows.length > 5 ? '<p class="wq-more">5 of ' + deptRows.length + ' · More<small class="zhs">更多</small></p>' : "") + "</div>" +
-      '<p class="cz-vsum">' + res.groups.map(function (g) { return "<b>" + g.input + "K</b> " + f1(g.count, 2) + "%"; }).join(" · ") + ' · weighted ≈ ' + f1(avg, 2) + 'K<small class="zhs">加權平均只作摘要；記憶體依各輸入長度分別計算</small>' +
+      '<p class="cz-vsum">' + resG.groups.map(function (g) { return "<b>" + g.input + "K</b> " + f1(g.count, 2) + "%"; }).join(" · ") + ' · weighted ≈ ' + f1(avg, 2) + 'K<small class="zhs">加權平均只作摘要；記憶體依各輸入長度分別計算</small>' +
         vcite([6, 7, 8, 9]) + vasm("The split over 4K / 8K / 64K is ours: 4K is a conservative cap that also holds system prompts and documents; R&D coding uses a 64K-class input because the sources range from about 20K to 72K.", "4K／8K／64K 的佔比是我們的設定：4K 是含系統提示與文件的保守上限；研發 Coding 用 64K 級，因為來源從約 2 萬到 7.2 萬都有。") + '</p>' +
       '</section>';
     /* step 2: calculation, Total Memory Budget first */
@@ -1524,12 +1534,14 @@
       s3: { other: [["Images: the source of each picture is in the card's ● details", "圖片：來源在各卡 ● 詳細裡", ""]],
         asm: [["Gemma 4 26B measured at the 3 s bar; Qwen3.6 / Qwen3.8, 64K, Q8 and other machines untested. Price to be set.", "Gemma 4 26B 已在 3 秒門檻實測；Qwen3.6／Qwen3.8、64K、Q8 與其他機型待測。價格待定。"]] } };
     /* David 2026-12-22 「移動要 但vis改精簡」: the case keeps a short step 1 (people + input mix); the full table lives in General 1 Use */
-    var s1c = '<section class="cz-vis-step cz-v1c" id="plan-s1c">' + vhead(vh(1, "Use Case", "使用情境"), "", false) +
-      '<p class="cz-vsum cz-v1line"><span class="cz-nw">People<small class="zhs">人數</small> <b>' + phase.people.toLocaleString("en-US") + '</b></span><span class="cz-nw">' + res.groups.map(function (g) { return "<b>" + g.input + "K</b> " + f1(g.count, 2) + "%"; }).join(" · ") + '</span></p>' +
-      '<p class="cz-fine"><a href="#use">Department shares and use cases: General 1 Use<small class="zhs">部門比例與使用情境：見通用 1 使用</small> →</a></p></section>';
+    var s1c = '<section class="cz-vis-step cz-v1c" id="plan-s1c">' + vhead(vh(1, "Use Case", "使用情境"), "", true) +
+      '<p class="cz-vsum cz-v1line"><span class="cz-nw">People<small class="zhs">人數</small> <b>' + phase.people.toLocaleString("en-US") + '</b>' + vdot("k", "Customer input", "客戶提供") + '</span><span class="cz-nw">Department<small class="zhs">部門</small> <b>Engineering team<small class="zhs">工程師團隊</small></b></span></p>' +
+      tbl(['Scenario<small class="zhs">情境</small>', 'Share<small class="zhs">佔比</small>', 'Input<small class="zhs">輸入</small>', 'Tasks<small class="zhs">內容</small>'],
+        vrows.map(function (r) { return ["<b>" + r.en + '<small class="zhs">' + r.zh + "</small></b>", r.share + "%" + vdot("e", "Share set by David (12/22), to confirm with the customer", "佔比由 David 指定（12/22），待客戶確認"), r.input + "K" + vdot("e", "Input length from the page's category list", "輸入長度沿用頁面類別"), r.use[0] + '<small class="zhs">' + r.use[1] + "</small>"]; })) +
+      '<p class="cz-fine"><a href="#use">Industry department mix: General 1 Use<small class="zhs">產業部門比例：見通用 1 使用</small> →</a></p></section>';
     /* David 2026-12-22: step 1 Use Case moved from the 500-person case to General 1 Use (#czUseMix) */
     var um = $("#czUseMix"); if (um) um.innerHTML = '<div class="cz-vb cz-vis-phase-content">' + visRefs(s1, "1", VX.s1) + "</div>";
-    el.innerHTML = ('<div class="cz-vb cz-vis-phase-content">' + visRefs(visSummary(rows, phase), "S") + s1c + visRefs(s2, "2", VX.s2) + visRefs(s3, "3", VX.s3) + "</div>").replace(/\b1 servers\b/g, "1 server");
+    el.innerHTML = ('<div class="cz-vb cz-vis-phase-content">' + visRefs(visSummary(vrows, phase), "S") + s1c + visRefs(s2, "2", VX.s2) + visRefs(s3, "3", VX.s3) + "</div>").replace(/\b1 servers\b/g, "1 server");
   }
   function renderWorkforce(data, toNP) {
     var tool = window.InputTokenSizing, ids = picked();
