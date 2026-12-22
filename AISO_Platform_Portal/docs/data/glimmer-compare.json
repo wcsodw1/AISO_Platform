@@ -1,0 +1,158 @@
+{
+ "_src": "12/21 PRO6000 GPU 7, llama.cpp b12887 Q4_K_M, -parallel 10; speed = geometric mean over 12 cells (1/2/4/6/8/10 users x 4K/8K) of total tok/s vs Gemma (muse-data-20261221/speed.jsonl); scores verified by R&D 12/22",
+ "title": [
+  "Three models: speed and capability",
+  "三個模型的速度與能力"
+ ],
+ "models": [
+  {
+   "k": "gemma",
+   "name": "Gemma 4 26B",
+   "base": true,
+   "color": "#e3c38f",
+   "x": 1.0,
+   "q": 80.8,
+   "users": 4,
+   "prec": "Q4_K_M"
+  },
+  {
+   "k": "muse",
+   "name": "Muse Glimmer 1.5 30B",
+   "color": "#9b7fc4",
+   "x": 0.563,
+   "q": 85.7,
+   "users": 2,
+   "prec": "Q4_K_M"
+  },
+  {
+   "k": "inkling",
+   "name": "Inkling 2 Mini",
+   "color": "#a9c4e6",
+   "x": 0.402,
+   "q": 77.5,
+   "users": 1,
+   "prec": "Q4_K_M"
+  }
+ ],
+ "sets": [
+  [
+   "HumanEval+",
+   "HumanEval+ 寫程式",
+   [
+    92.1,
+    93.3,
+    92.1
+   ]
+  ],
+  [
+   "BFCL tool calling",
+   "BFCL 呼叫工具",
+   [
+    84.6,
+    94.2,
+    82.7
+   ]
+  ],
+  [
+   "IFEval instructions",
+   "IFEval 照指示",
+   [
+    88.9,
+    89.3,
+    87.6
+   ]
+  ],
+  [
+   "RULER 8K long document",
+   "RULER 8K 長文件",
+   [
+    97.7,
+    96.2,
+    82.3
+   ]
+  ],
+  [
+   "RULER 64K long document",
+   "RULER 64K 長文件",
+   [
+    95.0,
+    96.9,
+    87.7
+   ]
+  ],
+  [
+   "MMLU-Pro knowledge",
+   "MMLU-Pro 綜合知識",
+   [
+    68.6,
+    83.1,
+    77.1
+   ]
+  ],
+  [
+   "LongBench v2 real long text",
+   "LongBench v2 真實長文",
+   [
+    43,
+    53,
+    31
+   ]
+  ],
+  [
+   "MBPP+ coding",
+   "MBPP+ 寫程式",
+   [
+    76.5,
+    79.4,
+    79.6
+   ]
+  ],
+  [
+   "TMMLU+ Traditional Chinese (internal)",
+   "TMMLU+ 繁中知識（內部）",
+   [
+    71.5,
+    84.5,
+    76.4
+   ],
+   "internal"
+  ]
+ ],
+ "pending": [
+  [
+   "Compression loss (KL, BF16 vs Q4_K_M)",
+   "壓縮損失（KL，BF16 對 Q4_K_M）",
+   [
+    "Being tested",
+    "補測中"
+   ]
+  ]
+ ],
+ "notes": [
+  [
+   "Speed: same card, llama.cpp b12887, 10 slots; 1/2/4/6/8/10 users × 4K/8K; geometric mean of total tok/s against Gemma (12/21)",
+   "速度：同卡 llama.cpp b12887、10 個 slot；1／2／4／6／8／10 人 × 4K／8K；合計 tok/s 對 Gemma 的幾何平均（12/21）"
+  ],
+  [
+   "Muse: 0.39–0.79× across the 12 cells; Inkling: 0.31–0.51×",
+   "Muse 12 格介於 0.39～0.79×；Inkling 介於 0.31～0.51×"
+  ],
+  [
+   "Inkling is slow under llama.cpp with many slots; this is not the model itself. With vLLM or Basalt one card serves 8 or more",
+   "Inkling 在 llama.cpp 多 slot 下偏慢，不代表模型本身；用 vLLM／Basalt 單卡可到 8 人以上"
+  ],
+  [
+   "The average leaves out TMMLU+: the three models answer differently (Gemma answers without thinking)",
+   "平均不含 TMMLU+：三個模型作答方式不同（Gemma 不思考直接答）"
+  ],
+  [
+   "Muse always thinks (reasoning low), 4–9 s per question; Gemma answers some sets directly",
+   "Muse 一定會思考（reasoning low），平均每題 4～9 秒；Gemma 部分題組直接作答"
+  ],
+  [
+   "Combined (speed × capability) = speed × average ÷ 100; our own index, not a total score",
+   "綜合（速度×能力）＝速度倍數 × 平均答對 ÷ 100，為本平台自訂指標，非總分"
+  ]
+ ],
+ "_cols": "sets values follow models order: Gemma, Muse, Inkling"
+}
