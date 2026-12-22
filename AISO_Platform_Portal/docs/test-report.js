@@ -5,6 +5,11 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const bi = (en, zh) => `<span class="lg-en">${en}</span><small class="zhs" data-lg="1">${zh}</small>`;
   const t = (o, k) => bi(esc(o[k + "_en"] || o[k + "_zh"]), esc(o[k + "_zh"]));
+  /* PF_UI (R&D 2026-12-22, David 「？？」): a list field (array) is one bullet per line; long details go into folded Notes; numbers sit in small tables */
+  const li = (en, zh) => `<ul class="tr-ul">${zh.map((z, i) => `<li>${bi(esc((en || [])[i] || z), esc(z))}</li>`).join("")}</ul>`;
+  const tx = (o, k) => Array.isArray(o[k + "_zh"]) ? li(o[k + "_en"], o[k + "_zh"]) : t(o, k);
+  const more = o => o.more_zh ? `<details class="tr-nt"><summary>Notes</summary>${li(o.more_en, o.more_zh)}</details>` : "";
+  const dtab = d => `<table class="tr-dt"><caption>${t(d, "t")}</caption><thead><tr><th></th>${d.cols.map(c => `<th>${Array.isArray(c) ? bi(esc(c[0]), esc(c[1])) : esc(c)}</th>`).join("")}</tr></thead><tbody>${d.rows.map(x => { const num = v => parseFloat(String(v).replace(/[^\d.]/g, "")), ns = x.v.map(num).filter(v => !isNaN(v)), b = x.best === "lo" ? Math.min(...ns) : x.best === "hi" ? Math.max(...ns) : null; return `<tr><th scope="row">${bi(esc(x.en || x.zh), esc(x.zh))}</th>${x.v.map(v => `<td${b != null && num(v) === b ? ' class="tr-best"' : ""}>${esc(v)}</td>`).join("")}</tr>`; }).join("")}</tbody></table>`;
   const ST = { done: ["Done", "完成"], run: ["Running", "執行中"], queue: ["Queued", "排隊"], stop: ["Stopped", "停止"] };
   const load = day => fetch(`data/test-report-${day}.json?t=${Date.now()}`).then(r => r.json());
   const st = r => {
@@ -16,11 +21,11 @@
     if (r.time_note_zh) { en += ` (${r.time_note_en || r.time_note_zh})`; zh += `（${r.time_note_zh}）`; }
     return `<span class="tr-st tr-${esc(r.status)}">${bi(esc(en), esc(zh))}</span>`;
   };
-  const data = r => r.data_zh ? t(r, "data") : "—";
+  const data = r => (r.dtables || []).map(dtab).join("") + (r.data_zh ? tx(r, "data") : (r.dtables ? "" : "—")) + more(r);
   const gain = r => {
     const g = r.gain; if (!g) return "—"; if (g.na_zh) return `<span class="tr-na">${t(g, "na")}</span>`;
     const tb = g.table ? `<table class="tr-mt"><thead><tr>${g.table.head_zh.map((z, i) => `<th>${bi(esc(g.table.head_en[i] || z), esc(z))}</th>`).join("")}</tr></thead><tbody>${g.table.rows.map(x => `<tr><td>${esc(x[0])}</td><td>${bi(esc(x[2]), esc(x[1]))}</td><td class="tr-x">${esc(x[3])}</td></tr>`).join("")}</tbody></table>` : "";
-    return (g.lead_zh ? `<p class="tr-lead">${t(g, "lead")}</p>` : "") + tb + (g.lines || []).map(l => `<div class="tr-gl"><b>${t(l, "lab")}${l.pre_zh ? ` <em class="tr-pre">${t(l, "pre")}</em>` : ""}</b>${(l.items || []).map(i => `<span class="tr-gi">${bi(esc(i.en || i.zh), esc(i.zh))}${i.v ? ` <em class="tr-v ${i.good === true ? "up" : i.good === false ? "down" : "flat"}">${esc(i.v)}</em>` : ""}</span>`).join("")}${l.note_zh ? `<small class="tr-gn">${t(l, "note")}</small>` : ""}</div>`).join("") + (g.tail_zh ? `<small class="tr-gn">${t(g, "tail")}</small>` : "");
+    return (g.lead_zh ? `<div class="tr-lead">${tx(g, "lead")}</div>` : "") + tb + (g.lines || []).map(l => `<div class="tr-gl"><b>${t(l, "lab")}${l.pre_zh ? ` <em class="tr-pre">${t(l, "pre")}</em>` : ""}</b>${(l.items || []).map(i => `<span class="tr-gi">${bi(esc(i.en || i.zh), esc(i.zh))}${i.v ? ` <em class="tr-v ${i.good === true ? "up" : i.good === false ? "down" : "flat"}">${esc(i.v)}</em>` : ""}</span>`).join("")}${l.note_zh ? `<small class="tr-gn">${tx(l, "note")}</small>` : ""}${more(l)}</div>`).join("") + (g.tail_zh ? `<small class="tr-gn">${tx(g, "tail")}</small>` : "") + more(g);
   };
   /* first-word p95 by users, one line per engine, dashed bar line (R&D 2026-12-21, Basalt) */
   const lineChart = c => {
@@ -48,7 +53,7 @@
       <h2>${bi(`Today's test report ${md}`, `今日測試報告 ${md}`)}</h2>
       <p class="tr-sub">${bi(esc(D.machine_en), esc(D.machine_zh))} · ${bi(`${done}/${D.rows.length} done · last updated ${esc(D.updated)}`, `完成 ${done}/${D.rows.length}・最後更新 ${esc(D.updated)}`)}${D.eta_zh ? " · " + t(D, "eta") : ""}</p>
       <div class="tr-wrap"><table class="tr-t"><thead><tr><th>#</th><th>${bi("Study", "研究名稱")}</th><th>${bi("What it answers", "研究功能（要回答什麼）")}</th><th>${bi("Status", "狀態")}</th><th>${bi("Results", "完成數據")}</th><th>${D.gain_head_zh ? t(D, "gain_head") : bi("Gain", "優化效益")}</th></tr></thead><tbody>${
-        D.rows.map(r => `<tr class="tr-r-${esc(r.status)}"><td>${r.n}</td><td class="tr-nm">${name(r)}</td><td>${t(r, "goal")}</td><td>${st(r)}</td><td>${data(r)}</td><td>${gain(r)}</td></tr>`).join("")}</tbody></table></div>
+        D.rows.map(r => `<tr class="tr-r-${esc(r.status)}"><td>${r.n}</td><td class="tr-nm">${name(r)}</td><td>${tx(r, "goal")}</td><td>${st(r)}</td><td>${data(r)}</td><td>${gain(r)}</td></tr>`).join("")}</tbody></table></div>
       <details class="tr-notes" open><summary>${bi("Notes · common conditions", "Notes・共同條件")}</summary><ul>${
         D.notes_zh.map((z, i) => `<li>${bi(esc((D.notes_en || [])[i] || z), esc(z))}</li>`).join("")}</ul></details>
     </section>`;
@@ -62,8 +67,8 @@
     add.innerHTML = `<section class="tr tr-add">
       <h2>${bi(`${md} follow-up test (PRO6000 GPU 7)`, `${md} 補測（PRO6000 GPU 7）`)}</h2>
       <p class="tr-sub">${t(r, "name")} · ${st(r)}</p>
-      <p class="tr-sub">${t(r, "goal")}</p>
-      <div class="tr-wrap"><table class="tr-t"><thead><tr><th>${bi("Results", "完成數據")}</th><th>${D.gain_head_zh ? t(D, "gain_head") : bi("Gain", "優化效益")}</th></tr></thead><tbody><tr><td>${data(r)}</td><td>${gain(r)}</td></tr></tbody></table></div>${r.charts ? `<div class="tr-chg">${r.charts.map(lineChart).join("")}</div>${r.charts_note_zh ? `<p class="tr-gn tr-chn">${t(r, "charts_note")}</p>` : ""}` : ""}
+      <div class="tr-sub">${tx(r, "goal")}</div>
+      <div class="tr-wrap"><table class="tr-t"><thead><tr><th>${bi("Results", "完成數據")}</th><th>${D.gain_head_zh ? t(D, "gain_head") : bi("Gain", "優化效益")}</th></tr></thead><tbody><tr><td>${data(r)}</td><td>${gain(r)}</td></tr></tbody></table></div>${r.charts ? `<div class="tr-chg">${r.charts.map(lineChart).join("")}</div>${r.charts_note_zh ? `<div class="tr-gn tr-chn">${tx(r, "charts_note")}</div>` : ""}` : ""}
       <p class="tr-src">${bi("Common conditions and the rest of today's tests:", "共同條件與今日其他測試：")} <a href="live-tests.html#ltReport">${bi(`Today's test report ${md} →`, `今日測試報告 ${md} →`)}</a></p>
     </section>`;
     const place = () => { const a = document.querySelector(add.dataset.after || "#rsExample"); if (a && a.parentNode) { a.after(add); return true; } return false; };

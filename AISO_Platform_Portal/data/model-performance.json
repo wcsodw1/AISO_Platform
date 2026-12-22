@@ -314,8 +314,8 @@
      "明顯較好：比 Gemma 多 14.5 分、比 Inkling 多 6.0 分。這套 Gemma 也有寫推理（平均 236 token），作答方式和 Muse 相近（212 token）。撞上限：Muse 0、Gemma 7、Inkling 38；每題 4.0 秒（Gemma 2.6）"
     ],
     [
-     "Pending (needs the BF16 file)",
-     "待定（需 BF16 原檔）"
+     "Being added (BF16 downloading)",
+     "補測中（BF16 下載中）"
     ]
    ]
   },

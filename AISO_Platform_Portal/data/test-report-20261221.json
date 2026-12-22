@@ -14,8 +14,18 @@
    "goal_en": "Does the replaced card run a model normally?",
    "status": "done",
    "time": "11:08",
-   "data_zh": "llama.cpp Gemma 4 26B Q4_K_M、4 人：24/24 有回答；Input 平均 3,726／最大 7,436、Output 平均 201／最大 512；ECC 0、Xid 0",
-   "data_en": "llama.cpp Gemma 4 26B Q4_K_M, 4 users: 24/24 answered; input mean 3,726 / max 7,436, output mean 201 / max 512; ECC 0, Xid 0",
+   "data_zh": [
+    "llama.cpp Gemma 4 26B Q4_K_M，4 人：24/24 有回答",
+    "Input 平均 3,726／最大 7,436",
+    "Output 平均 201／最大 512",
+    "ECC 0、Xid 0"
+   ],
+   "data_en": [
+    "llama.cpp Gemma 4 26B Q4_K_M, 4 users: 24/24 answered",
+    "Input mean 3,726 / max 7,436",
+    "Output mean 201 / max 512",
+    "ECC 0, Xid 0"
+   ],
    "gain": {
     "na_zh": "不適用（硬體驗證）",
     "na_en": "Not applicable (hardware check)"
@@ -27,13 +37,23 @@
    "name_zh": "GPU 7 新卡滿載重現測試",
    "name_en": "GPU 7 new card full-memory re-run",
    "goal_zh": "舊卡在 vLLM 記憶體 90% 時壞掉；新卡在同樣條件下會不會出錯",
-   "goal_en": "The old card failed in vLLM at 90% memory; does the new card fail under the same conditions?",
+   "goal_en": "The old card failed in vLLM at 90% memory; does the new one fail the same way?",
    "status": "done",
    "time": "11:32",
    "time_note_zh": "11:51 逐筆重跑",
    "time_note_en": "per-request re-run 11:51",
-   "data_zh": "vLLM Gemma 4 26B BF16、記憶體 90%、5 段 1→64 人、Input 最長 64,866：197/197 有回答；ECC 0、換列 0、Xid 0；最高 60°C、286 W。新卡驗證通過",
-   "data_en": "vLLM Gemma 4 26B BF16, 90% memory, 5 segments 1→64 users, longest input 64,866: 197/197 answered; ECC 0, remapped rows 0, Xid 0; max 60°C, 286 W. New card passed",
+   "data_zh": [
+    "vLLM Gemma 4 26B BF16、記憶體 90%",
+    "5 段 1→64 人、Input 最長 64,866：197/197 有回答",
+    "ECC 0、換列 0、Xid 0；最高 60°C、286 W",
+    "新卡驗證通過"
+   ],
+   "data_en": [
+    "vLLM Gemma 4 26B BF16, 90% memory",
+    "5 segments 1→64 users, longest input 64,866: 197/197 answered",
+    "ECC 0, remapped rows 0, Xid 0; max 60°C, 286 W",
+    "New card passed"
+   ],
    "gain": {
     "na_zh": "不適用（硬體驗證）：舊卡 ECC 733 → 新卡 0",
     "na_en": "Not applicable (hardware check): ECC 733 on the old card → 0 on the new card"
@@ -44,11 +64,15 @@
    "n": 3,
    "name_zh": "EAGLE-4（推測解碼）",
    "name_en": "EAGLE-4 (speculative decoding)",
-   "goal_zh": "讓小草稿模型先猜字、大模型一次驗證，加快輸出；Qwen3.8 27B 每張卡能撐幾人（影響 VIS 要幾台）",
-   "goal_en": "A small draft model proposes tokens and the large model verifies them in one pass to speed up output; how many Qwen3.8 27B users can one card serve? (sets how many machines VIS needs)",
+   "goal_zh": [
+    "小草稿模型先猜字、大模型一次驗證，加快輸出",
+    "Qwen3.8 27B 每張卡能撐幾人（影響 VIS 要幾台）"
+   ],
+   "goal_en": [
+    "A small draft model proposes tokens; the large model verifies them in one pass",
+    "How many Qwen3.8 27B users can one card serve? (sets the VIS machine count)"
+   ],
    "status": "done",
-   "data_zh": "4K＋8K 混合、首字 p95 ≤5 秒且每人 ≥20 tok/s：單卡上限 llama.cpp 2 人、SGLang 不開草稿 4 人、SGLang＋EAGLE-4 4 人。4 人時：首字 p95 8.04／4.51／4.56 秒；最慢使用者 41.8／23.3／54.8 tok/s；每人中位 51／25／69；合計 167／94／224 tok/s",
-   "data_en": "4K + 8K mixed, first word p95 ≤5 s and ≥20 tok/s per user: per-card limit llama.cpp 2 users, SGLang without draft 4, SGLang + EAGLE-4 4. At 4 users: first word p95 8.04 / 4.51 / 4.56 s; slowest user 41.8 / 23.3 / 54.8 tok/s; median per user 51 / 25 / 69; total 167 / 94 / 224 tok/s",
    "gain": {
     "lines": [
      {
@@ -122,23 +146,121 @@
    "time": "14:32",
    "time_note_zh": "72/72，0 失敗，ECC 0",
    "time_note_en": "72/72, 0 failures, ECC 0",
-   "page": "eagle4-report.html"
+   "page": "eagle4-report.html",
+   "dtables": [
+    {
+     "t_zh": "4K＋8K 混合",
+     "t_en": "4K + 8K mixed",
+     "cols": [
+      "llama.cpp",
+      "SGLang",
+      [
+       "+ EAGLE-4",
+       "＋EAGLE-4"
+      ]
+     ],
+     "rows": [
+      {
+       "zh": "單卡上限（人）",
+       "en": "Per-card limit (users)",
+       "v": [
+        "2",
+        "4",
+        "4"
+       ],
+       "best": "hi"
+      },
+      {
+       "zh": "4 人首字 p95（秒）",
+       "en": "First word p95, 4 users (s)",
+       "v": [
+        "8.04",
+        "4.51",
+        "4.56"
+       ],
+       "best": "lo"
+      },
+      {
+       "zh": "4 人最慢使用者（tok/s）",
+       "en": "Slowest user, 4 users (tok/s)",
+       "v": [
+        "41.8",
+        "23.3",
+        "54.8"
+       ],
+       "best": "hi"
+      },
+      {
+       "zh": "4 人每人中位（tok/s）",
+       "en": "Median per user, 4 users (tok/s)",
+       "v": [
+        "51",
+        "25",
+        "69"
+       ],
+       "best": "hi"
+      },
+      {
+       "zh": "4 人合計（tok/s）",
+       "en": "Total, 4 users (tok/s)",
+       "v": [
+        "167",
+        "94",
+        "224"
+       ],
+       "best": "hi"
+      }
+     ]
+    }
+   ],
+   "more_zh": [
+    "門檻：首字 p95 ≤5 秒且每人 ≥20 tok/s",
+    "SGLang 一欄為不開草稿"
+   ],
+   "more_en": [
+    "Bar: first word p95 ≤5 s and ≥20 tok/s per user",
+    "The SGLang column runs without the draft model"
+   ]
   },
   {
    "n": 4,
    "name_zh": "CacheBlend 補對照",
    "name_en": "CacheBlend baseline",
-   "goal_zh": "核心問題：文件換順序或混搭時，CacheBlend 能不能重用（其他部分 12/18 前已測過）；這次補上 llama.cpp 同題對照",
-   "goal_en": "Core question: can CacheBlend reuse the cache when documents are reordered or mixed? (The rest was tested before 12/18.) This run adds a same-question llama.cpp baseline",
+   "goal_zh": [
+    "核心問題：文件換順序或混搭時，CacheBlend 能不能重用",
+    "其他部分 12/18 前已測過；這次補上 llama.cpp 同題對照"
+   ],
+   "goal_en": [
+    "Core question: can CacheBlend reuse the cache for reordered or mixed documents?",
+    "The rest was tested before 12/18; this run adds a llama.cpp baseline"
+   ],
    "status": "done",
    "time": "14:39",
    "time_note_zh": "300 次，0 失敗，140 題全答對，ECC 0",
    "time_note_en": "300 requests, 0 failures, all 140 questions correct, ECC 0",
-   "data_zh": "約 7.8K token 文件題，首字中位數（秒）。Gemma：快取關 0.83–0.88；快取開，換順序／混搭 0.84、原樣再送 0.109。Inkling：快取關約 1.95；快取開，原樣再送 0.143。12/18 vLLM＋CacheBlend 原樣再送 0.122",
-   "data_en": "About 7.8K-token document questions, median first word (s). Gemma: cache off 0.83–0.88; cache on, reordered / mixed 0.84, resent unchanged 0.109. Inkling: cache off about 1.95; cache on, resent unchanged 0.143. 12/18 vLLM + CacheBlend resent unchanged 0.122",
+   "data_zh": [
+    "約 7.8K token 文件題，首字中位數（秒）",
+    "Gemma：快取關 0.83–0.88",
+    "Gemma 快取開：換順序／混搭 0.84、原樣再送 0.109",
+    "Inkling：快取關約 1.95、快取開原樣再送 0.143",
+    "12/18 vLLM＋CacheBlend 原樣再送 0.122"
+   ],
+   "data_en": [
+    "About 7.8K-token document questions, median first word (s)",
+    "Gemma: cache off 0.83–0.88",
+    "Gemma cache on: reordered / mixed 0.84, resent unchanged 0.109",
+    "Inkling: cache off about 1.95, cache on resent unchanged 0.143",
+    "12/18 vLLM + CacheBlend resent unchanged 0.122"
+   ],
    "gain": {
-    "lead_zh": "CacheBlend 只支援 Llama、Qwen2、Qwen3 三種密集架構，我們的五個模型都不在名單內。實測換順序的重用是 0%。",
-    "lead_en": "CacheBlend supports only three dense architectures (Llama, Qwen2, Qwen3); none of our five models is on the list. Measured reuse with reordered documents: 0%.",
+    "lead_zh": [
+     "CacheBlend 只支援 Llama、Qwen2、Qwen3 三種密集架構，我們的五個模型都不在名單內",
+     "實測換順序的重用是 0%"
+    ],
+    "lead_en": [
+     "CacheBlend supports only Llama, Qwen2 and Qwen3; none of our five models qualifies",
+     "Measured reuse with reordered documents: 0%"
+    ],
     "lines": [
      {
       "lab_zh": "換順序／混搭（核心功能）",
@@ -172,11 +294,19 @@
        }
       ],
       "note_zh": "llama.cpp 內建快取就能讓首字快 87–93%，不需要 LMCache",
-      "note_en": "The llama.cpp built-in cache alone makes the first word 87–93% faster; LMCache is not needed"
+      "note_en": "llama.cpp's built-in cache alone cuts the first word by 87–93%; no LMCache needed"
      }
     ],
-    "tail_zh": "狀態：暫不採用。下一步：用主機上已有的 Qwen2.5 1.5B（支援的架構）驗證功能本身，不必下載，最快 12/22",
-    "tail_en": "Status: not adopted for now. Next: verify the feature itself with Qwen2.5 1.5B (a supported architecture) already on the host, no download needed; 12/22 at the earliest",
+    "tail_zh": [
+     "狀態：暫不採用",
+     "下一步：以主機上已有的 Qwen2.5 1.5B（支援的架構）驗證功能本身",
+     "不必下載，最快 12/22"
+    ],
+    "tail_en": [
+     "Status: not adopted for now",
+     "Next: verify the feature with Qwen2.5 1.5B (supported), already on the host",
+     "No download needed; 12/22 at the earliest"
+    ],
     "table": {
      "head_zh": [
       "模型",
@@ -228,15 +358,25 @@
    "n": 5,
    "name_zh": "Maya 並行數",
    "name_en": "Maya concurrency",
-   "goal_zh": "Inkling 在 Maya 開到 8／16 並行，首字能不能壓到 5 秒內、每人仍 ≥20 tok/s（Maya 不支援 Gemma 4，只測 Inkling）",
-   "goal_en": "With Maya at 8 / 16 parallel, can Inkling keep the first word within 5 s and each user at ≥20 tok/s? (Maya does not support Gemma 4; Inkling only)",
+   "goal_zh": [
+    "Inkling 在 Maya 開到 8／16 並行，首字能否壓到 5 秒內、每人仍 ≥20 tok/s",
+    "Maya 不支援 Gemma 4，只測 Inkling"
+   ],
+   "goal_en": [
+    "With Maya at 8 / 16 parallel, can Inkling keep first word ≤5 s and ≥20 tok/s each?",
+    "Maya does not support Gemma 4, so Inkling only"
+   ],
    "status": "done",
    "status_zh": "完成",
    "status_en": "Done",
    "page": "maya-report.html",
    "time": "20:33",
-   "data_zh": "結論：兩邊 4 人就都超過 5 秒，單卡上限都 <4 人。同一個 Inkling 2 Mini UD-Q4_K_M 檔、KV f16、同卡，兩邊都不帶 ignore_eos。4K＋8K 首字 p95（秒），4／8／16 人：Maya 6.17／12.67／51.72（p16 幾乎相同）；llama.cpp p8 19.87／35.56／110.54、p16 29.52／75.13／141.12。最慢使用者（4 人）：Maya 50.3、llama.cpp 30.7 tok/s。16K 最慢首字（4 人）：12.9 對 60.1 秒",
-   "data_en": "Bottom line: both sides exceed 5 s at 4 users, so the per-card limit is <4 users for both. Same Inkling 2 Mini UD-Q4_K_M file, KV f16, same card, no ignore_eos on either side. First word p95 (s), 4K + 8K, at 4 / 8 / 16 users: Maya 6.17 / 12.67 / 51.72 (p16 nearly identical); llama.cpp p8 19.87 / 35.56 / 110.54, p16 29.52 / 75.13 / 141.12. Slowest user (4 users): Maya 50.3, llama.cpp 30.7 tok/s. Slowest 16K first word (4 users): 12.9 vs 60.1 s",
+   "data_zh": [
+    "結論：兩邊 4 人就都超過 5 秒，單卡上限都 <4 人"
+   ],
+   "data_en": [
+    "Bottom line: both exceed 5 s at 4 users, so the per-card limit is <4 for both"
+   ],
    "gain": {
     "lines": [
      {
@@ -298,8 +438,18 @@
         "good": false
        }
       ],
-      "note_zh": "Maya p8 與 p16 結果相同（Maya 有自身並行上限）。Maya 部分回答較早結束（4K＋8K 最短 543 字、16K 最短 172），每人 tok/s 略偏高。Inkling 在 llama.cpp 偏慢的原因已查明（slot 越多讀入越慢，見第 8 列）；兩邊 4 人都未達標的結論不變",
-      "note_en": "Maya p8 and p16 give the same result (Maya has its own concurrency cap). Some Maya answers end early (shortest 543 tokens at 4K + 8K, 172 at 16K), so per-user tok/s reads slightly high. why Inkling is slow on llama.cpp is now known (more slots, slower reading; see row 8); the conclusion that both miss the bar at 4 users stands"
+      "note_zh": "Maya p8 與 p16 結果相同（Maya 有自身並行上限）",
+      "note_en": "Maya p8 and p16 give the same result (Maya has its own concurrency cap)",
+      "more_zh": [
+       "Maya 部分回答較早結束（4K＋8K 最短 543 字、16K 最短 172），每人 tok/s 略偏高",
+       "Inkling 在 llama.cpp 偏慢的原因已查明：slot 越多讀入越慢（見第 8 列）",
+       "兩邊 4 人都未達標的結論不變"
+      ],
+      "more_en": [
+       "Some Maya answers end early (shortest 543 at 4K/8K, 172 at 16K); tok/s reads high",
+       "Why Inkling is slow on llama.cpp is known: more slots, slower reading (row 8)",
+       "Both still miss the bar at 4 users"
+      ]
      }
     ]
    },
@@ -342,24 +492,115 @@
      ]
     }
    ],
-   "charts_note_zh": "首字 p95：每輪 4K＋8K 合併，取較差一輪（inclusive 內插）。帶 ignore_eos 的 llama.cpp 只做參考，未列入。",
-   "charts_note_en": "First word p95: 4K + 8K merged per round, worse round (inclusive interpolation). The llama.cpp run with ignore_eos is reference only and not shown.",
+   "charts_note_zh": [
+    "首字 p95：每輪 4K＋8K 合併，取較差一輪（inclusive 內插）",
+    "帶 ignore_eos 的 llama.cpp 只做參考，未列入"
+   ],
+   "charts_note_en": [
+    "First word p95: 4K + 8K merged per round, worse round (inclusive interpolation)",
+    "The llama.cpp run with ignore_eos is reference only and not shown"
+   ],
    "time_note_zh": "108 格，0 失敗，ECC 0",
-   "time_note_en": "108 cells, 0 failures, ECC 0"
+   "time_note_en": "108 cells, 0 failures, ECC 0",
+   "dtables": [
+    {
+     "t_zh": "首字 p95（秒），4K＋8K",
+     "t_en": "First word p95 (s), 4K + 8K",
+     "cols": [
+      "Maya",
+      "llama.cpp p8",
+      "llama.cpp p16"
+     ],
+     "rows": [
+      {
+       "zh": "4 人",
+       "en": "4 users",
+       "v": [
+        "6.17",
+        "19.87",
+        "29.52"
+       ],
+       "best": "lo"
+      },
+      {
+       "zh": "8 人",
+       "en": "8 users",
+       "v": [
+        "12.67",
+        "35.56",
+        "75.13"
+       ],
+       "best": "lo"
+      },
+      {
+       "zh": "16 人",
+       "en": "16 users",
+       "v": [
+        "51.72",
+        "110.54",
+        "141.12"
+       ],
+       "best": "lo"
+      }
+     ]
+    },
+    {
+     "t_zh": "4 人，Maya 對 llama.cpp p8",
+     "t_en": "4 users, Maya vs llama.cpp p8",
+     "cols": [
+      "Maya",
+      "llama.cpp p8"
+     ],
+     "rows": [
+      {
+       "zh": "最慢使用者（tok/s）",
+       "en": "Slowest user (tok/s)",
+       "v": [
+        "50.3",
+        "30.7"
+       ],
+       "best": "hi"
+      },
+      {
+       "zh": "16K 最慢首字（秒）",
+       "en": "Slowest 16K first word (s)",
+       "v": [
+        "12.9",
+        "60.1"
+       ],
+       "best": "lo"
+      }
+     ]
+    }
+   ],
+   "more_zh": [
+    "同一個 Inkling 2 Mini UD-Q4_K_M 檔、KV f16、同卡",
+    "兩邊都不帶 ignore_eos",
+    "Maya p16 與 p8 幾乎相同"
+   ],
+   "more_en": [
+    "Same Inkling 2 Mini UD-Q4_K_M file, KV f16, same card",
+    "No ignore_eos on either side",
+    "Maya p16 is nearly identical to p8"
+   ]
   },
   {
    "n": 6,
    "name_zh": "前綴重用（prefix cache）",
    "name_en": "Prefix reuse (prefix cache)",
-   "goal_zh": "多人反覆問同一批文件時重用快取；一張卡開快取最多幾人首字還在 5 秒內（Gemma、Inkling）",
-   "goal_en": "Reuse the cache when many users ask about the same documents; with caching on, how many users per card keep the first word within 5 s? (Gemma, Inkling)",
+   "goal_zh": [
+    "多人反覆問同一批文件時重用快取",
+    "開快取後，一張卡最多幾人首字仍在 5 秒內（Gemma、Inkling）"
+   ],
+   "goal_en": [
+    "Reuse the cache when many users ask about the same documents",
+    "With caching on, how many users per card keep first word ≤5 s? (Gemma, Inkling)"
+   ],
    "status": "done",
    "page": "reuse-report.html",
    "time": "17:02",
    "status_zh": "完成",
    "status_en": "Done",
-   "data_zh": "Gemma 4 26B（8K）10 人時首字 p95：llama.cpp 10.90 秒／vLLM 快取關 2.95 秒／vLLM 快取開 0.187 秒；最慢使用者 31.6／48.0／56.4 tok/s。單卡上限：llama.cpp 4 人，vLLM 快取開或關都到 10 人（本次最高人數，上限尚未測到）。Inkling 2 Mini（每個人數先暖一輪不計分）10 人時首字 p95（取較差輪）：llama.cpp 59.6 秒／vLLM 快取關 3.41 秒／vLLM 快取開 2.40 秒（典型值 0.22 秒）；最慢使用者 10.9／57.1／67.1 tok/s。單卡上限：llama.cpp 1 人，vLLM 快取開或關都 ≥10 人",
-   "data_en": "Gemma 4 26B (8K) first word p95 at 10 users: llama.cpp 10.90 s / vLLM cache off 2.95 s / vLLM cache on 0.187 s; slowest user 31.6 / 48.0 / 56.4 tok/s. Per-card limit: llama.cpp 4 users; vLLM reaches 10 with cache on or off (the most tested; the real limit is not reached yet). Inkling 2 Mini (one unscored warm-up round per user count) first word p95 at 10 users (worse round): llama.cpp 59.6 s / vLLM cache off 3.41 s / vLLM cache on 2.40 s (typical 0.22 s); slowest user 10.9 / 57.1 / 67.1 tok/s. Per-card limit: llama.cpp 1 user; vLLM ≥10 with cache on or off",
    "gain": {
     "lines": [
      {
@@ -427,8 +668,18 @@
         "good": true
        }
       ],
-      "note_zh": "暖機後，快取關那組的第一次停頓完全消失。快取開那組仍有 2 次伺服器整批停頓（4 人第 2 輪 4.58 秒、10 人第 2 輪 2.40 秒），同一批每個人的首字幾乎相同，可能是快取命中後換了新的批次形狀而再次編譯；照規則仍在 5 秒內",
-      "note_en": "After warm-up, the first-time stall with cache off is gone. With cache on there are still 2 whole-batch server stalls (4 users round 2: 4.58 s; 10 users round 2: 2.40 s), with nearly the same first word for everyone in the batch, likely a recompile for a new batch shape after cache hits; still within 5 s under the rule"
+      "note_zh": "照規則仍在 5 秒內",
+      "note_en": "Still within 5 s under the rule",
+      "more_zh": [
+       "暖機後，快取關那組的第一次停頓完全消失",
+       "快取開仍有 2 次伺服器整批停頓：4 人第 2 輪 4.58 秒、10 人第 2 輪 2.40 秒",
+       "同一批每人首字幾乎相同，可能是快取命中後換了新批次形狀而再次編譯"
+      ],
+      "more_en": [
+       "After warm-up, the first-time stall with cache off is gone",
+       "Cache on still stalls twice, whole batch: 4.58 s (4 users) and 2.40 s (10 users)",
+       "Same first word for the whole batch; likely a recompile for a new batch shape"
+      ]
      },
      {
       "lab_zh": "Inkling：vLLM＋快取對 llama.cpp",
@@ -445,8 +696,14 @@
         "good": true
        }
       ],
-      "note_zh": "NVFP4 對 Q4_K_M，非同基準；llama.cpp 對照為 10 slot，與 8 slot 補驗結論一致（Inkling 撐 1 人）",
-      "note_en": "NVFP4 vs Q4_K_M, not the same baseline; the llama.cpp baseline used 10 slots and matches the 8-slot recheck (Inkling serves 1 user)"
+      "note_zh": "NVFP4 對 Q4_K_M，非同基準",
+      "note_en": "NVFP4 vs Q4_K_M, not the same baseline",
+      "more_zh": [
+       "llama.cpp 對照為 10 slot，與 8 slot 補驗結論一致（Inkling 撐 1 人）"
+      ],
+      "more_en": [
+       "llama.cpp used 10 slots; the 8-slot recheck agrees (Inkling serves 1 user)"
+      ]
      }
     ]
    },
@@ -552,22 +809,134 @@
      ]
     }
    ],
-   "charts_note_zh": "首字 p95：每輪全部請求（8K），inclusive 內插，取較差一輪。Inkling 的 vLLM 每個人數先暖一輪不計分。快取開在 4 人（4.58 秒）與 10 人（2.40 秒）的凸點是伺服器整批停頓，照規則保留，詳見上方說明。",
-   "charts_note_en": "First word p95: all requests in the round (8K), inclusive interpolation, worse round. Inkling on vLLM gets one unscored warm-up round per user count. The cache-on bumps at 4 users (4.58 s) and 10 users (2.40 s) are whole-batch server stalls, kept under the rule; see the note above."
+   "charts_note_zh": [
+    "首字 p95：每輪全部請求（8K），inclusive 內插，取較差一輪",
+    "Inkling 的 vLLM 每個人數先暖一輪不計分",
+    "快取開在 4 人與 10 人的凸點是伺服器整批停頓，照規則保留"
+   ],
+   "charts_note_en": [
+    "First word p95: all requests in the round (8K), inclusive interpolation, worse round",
+    "Inkling on vLLM gets one unscored warm-up round per user count",
+    "The cache-on bumps at 4 and 10 users are whole-batch server stalls, kept by rule"
+   ],
+   "dtables": [
+    {
+     "t_zh": "Gemma 4 26B（8K，10 人）",
+     "t_en": "Gemma 4 26B (8K, 10 users)",
+     "cols": [
+      "llama.cpp",
+      [
+       "vLLM cache off",
+       "vLLM 快取關"
+      ],
+      [
+       "vLLM cache on",
+       "vLLM 快取開"
+      ]
+     ],
+     "rows": [
+      {
+       "zh": "首字 p95（秒）",
+       "en": "First word p95 (s)",
+       "v": [
+        "10.90",
+        "2.95",
+        "0.187"
+       ],
+       "best": "lo"
+      },
+      {
+       "zh": "最慢使用者（tok/s）",
+       "en": "Slowest user (tok/s)",
+       "v": [
+        "31.6",
+        "48.0",
+        "56.4"
+       ],
+       "best": "hi"
+      },
+      {
+       "zh": "單卡上限（人）",
+       "en": "Per-card limit (users)",
+       "v": [
+        "4",
+        "≥10",
+        "≥10"
+       ],
+       "best": "hi"
+      }
+     ]
+    },
+    {
+     "t_zh": "Inkling 2 Mini（8K，10 人，暖機後）",
+     "t_en": "Inkling 2 Mini (8K, 10 users, after warm-up)",
+     "cols": [
+      "llama.cpp",
+      [
+       "vLLM cache off",
+       "vLLM 快取關"
+      ],
+      [
+       "vLLM cache on",
+       "vLLM 快取開"
+      ]
+     ],
+     "rows": [
+      {
+       "zh": "首字 p95（秒）",
+       "en": "First word p95 (s)",
+       "v": [
+        "59.6",
+        "3.41",
+        "2.40"
+       ],
+       "best": "lo"
+      },
+      {
+       "zh": "最慢使用者（tok/s）",
+       "en": "Slowest user (tok/s)",
+       "v": [
+        "10.9",
+        "57.1",
+        "67.1"
+       ],
+       "best": "hi"
+      },
+      {
+       "zh": "單卡上限（人）",
+       "en": "Per-card limit (users)",
+       "v": [
+        "1",
+        "≥10",
+        "≥10"
+       ],
+       "best": "hi"
+      }
+     ]
+    }
+   ],
+   "more_zh": [
+    "Gemma vLLM 開或關都到 10 人（本次最高人數，上限尚未測到）",
+    "Inkling 每個人數先暖一輪不計分，首字取較差輪",
+    "Inkling 快取開的典型值 0.22 秒"
+   ],
+   "more_en": [
+    "Gemma on vLLM reaches 10 either way (the most tested; real limit not reached)",
+    "Inkling: one unscored warm-up round per user count; first word = worse round",
+    "Inkling cache on, typical value 0.22 s"
+   ]
   },
   {
    "n": 7,
    "name_zh": "Magnitude",
    "name_en": "Magnitude",
    "goal_zh": "單人時首字快、輸出快；2／3／5 人時優勢還在不在（Gemma、Inkling）",
-   "goal_en": "Fast first word and output for one user; does the advantage hold at 2 / 3 / 5 users? (Gemma, Inkling)",
+   "goal_en": "Fast for one user; does the advantage hold at 2 / 3 / 5 users? (Gemma, Inkling)",
    "status": "done",
    "page": "magnitude-report.html",
    "status_zh": "完成",
    "status_en": "Done",
    "time": "17:50",
-   "data_zh": "同一個 Q4_K_M 檔、同卡，兩邊都不帶 ignore_eos。4K＋8K 混合首字 p95（秒），1／2／3／5 人：Gemma llama.cpp 0.85／1.66／2.56／4.53，Magnitude 0.57／1.46／3.10／5.35；Inkling llama.cpp 3.10／7.30／11.56／18.91，Magnitude 0.89／2.00／3.41／6.09。單卡上限（首字 p95 ≤5 秒，只測到 5 人）：Gemma llama.cpp ≥5、Magnitude 3；Inkling llama.cpp 1、Magnitude 3",
-   "data_en": "Same Q4_K_M file, same card, no ignore_eos on either side. First word p95 (s), 4K + 8K mixed, at 1 / 2 / 3 / 5 users: Gemma llama.cpp 0.85 / 1.66 / 2.56 / 4.53, Magnitude 0.57 / 1.46 / 3.10 / 5.35; Inkling llama.cpp 3.10 / 7.30 / 11.56 / 18.91, Magnitude 0.89 / 2.00 / 3.41 / 6.09. Per-card limit (first word p95 ≤5 s, tested up to 5 users): Gemma llama.cpp ≥5, Magnitude 3; Inkling llama.cpp 1, Magnitude 3",
    "gain": {
     "lines": [
      {
@@ -706,24 +1075,162 @@
      ]
     }
    ],
-   "charts_note_zh": "首字 p95：每輪 4K＋8K 合併，取較差一輪（inclusive 內插）。同一個 Q4_K_M 檔、同基準。",
-   "charts_note_en": "First word p95: 4K + 8K merged per round, worse round (inclusive interpolation). Same Q4_K_M file, same baseline.",
+   "charts_note_zh": [
+    "首字 p95：每輪 4K＋8K 合併，取較差一輪（inclusive 內插）",
+    "同一個 Q4_K_M 檔、同基準"
+   ],
+   "charts_note_en": [
+    "First word p95: 4K + 8K merged per round, worse round (inclusive interpolation)",
+    "Same Q4_K_M file, same baseline"
+   ],
    "time_note_zh": "96 格，0 失敗，ECC 0",
-   "time_note_en": "96 cells, 0 failures, ECC 0"
+   "time_note_en": "96 cells, 0 failures, ECC 0",
+   "dtables": [
+    {
+     "t_zh": "Gemma 首字 p95（秒），4K＋8K",
+     "t_en": "Gemma first word p95 (s), 4K + 8K",
+     "cols": [
+      "llama.cpp",
+      "Magnitude"
+     ],
+     "rows": [
+      {
+       "zh": "1 人",
+       "en": "1 user",
+       "v": [
+        "0.85",
+        "0.57"
+       ],
+       "best": "lo"
+      },
+      {
+       "zh": "2 人",
+       "en": "2 users",
+       "v": [
+        "1.66",
+        "1.46"
+       ],
+       "best": "lo"
+      },
+      {
+       "zh": "3 人",
+       "en": "3 users",
+       "v": [
+        "2.56",
+        "3.10"
+       ],
+       "best": "lo"
+      },
+      {
+       "zh": "5 人",
+       "en": "5 users",
+       "v": [
+        "4.53",
+        "5.35"
+       ],
+       "best": "lo"
+      },
+      {
+       "zh": "單卡上限（人）",
+       "en": "Per-card limit (users)",
+       "v": [
+        "≥5",
+        "3"
+       ],
+       "best": "hi"
+      }
+     ]
+    },
+    {
+     "t_zh": "Inkling 首字 p95（秒），4K＋8K",
+     "t_en": "Inkling first word p95 (s), 4K + 8K",
+     "cols": [
+      "llama.cpp",
+      "Magnitude"
+     ],
+     "rows": [
+      {
+       "zh": "1 人",
+       "en": "1 user",
+       "v": [
+        "3.10",
+        "0.89"
+       ],
+       "best": "lo"
+      },
+      {
+       "zh": "2 人",
+       "en": "2 users",
+       "v": [
+        "7.30",
+        "2.00"
+       ],
+       "best": "lo"
+      },
+      {
+       "zh": "3 人",
+       "en": "3 users",
+       "v": [
+        "11.56",
+        "3.41"
+       ],
+       "best": "lo"
+      },
+      {
+       "zh": "5 人",
+       "en": "5 users",
+       "v": [
+        "18.91",
+        "6.09"
+       ],
+       "best": "lo"
+      },
+      {
+       "zh": "單卡上限（人）",
+       "en": "Per-card limit (users)",
+       "v": [
+        "1",
+        "3"
+       ],
+       "best": "hi"
+      }
+     ]
+    }
+   ],
+   "more_zh": [
+    "同一個 Q4_K_M 檔、同卡，兩邊都不帶 ignore_eos",
+    "單卡上限以首字 p95 ≤5 秒計，只測到 5 人"
+   ],
+   "more_en": [
+    "Same Q4_K_M file, same card, no ignore_eos on either side",
+    "Limit = first word p95 ≤5 s, tested up to 5 users"
+   ]
   },
   {
    "n": 8,
    "name_zh": "Basalt 單卡階梯",
    "name_en": "Basalt single-card ladder",
-   "goal_zh": "Basalt（NVFP4）一張卡最多撐幾人（以前一天情境推估 19–38 人），比 llama.cpp 多幾人（Gemma、Inkling）",
-   "goal_en": "How many users can one card serve with Basalt (NVFP4)? (19–38 estimated from the one-day scenario) How many more than llama.cpp? (Gemma, Inkling)",
+   "goal_zh": [
+    "Basalt（NVFP4）一張卡最多撐幾人（以前一天情境推估 19–38 人）",
+    "比 llama.cpp 多幾人（Gemma、Inkling）"
+   ],
+   "goal_en": [
+    "How many users can one card serve with Basalt (NVFP4)? (one-day estimate: 19–38)",
+    "How many more than llama.cpp? (Gemma, Inkling)"
+   ],
    "status": "done",
    "time": "16:22",
    "page": "basalt-report.html",
    "status_zh": "完成",
    "status_en": "Done",
-   "data_zh": "4K＋8K 混合、同時送出、首字 p95 ≤5 秒且最慢 ≥20 tok/s。Gemma 4 26B：單卡上限 Basalt 8 人、llama.cpp 4 人；8 人時首字 p95 3.20 對 8.29 秒；最慢使用者 72.7 對 46.6 tok/s；合計最高 Basalt 894 tok/s（32 人）。Inkling 2 Mini：Basalt 8 人（8 人首字 p95 3.25 秒，最慢 83.1 tok/s；只算 4K 為 16 人）；llama.cpp（8 slot，20:45 補跑）1 人（1 人首字 p95 3.74 秒；2 人 8.90 秒，未達標）",
-   "data_en": "4K + 8K mixed, all sent at once, first word p95 ≤5 s and slowest ≥20 tok/s. Gemma 4 26B: per-card limit Basalt 8 users, llama.cpp 4; at 8 users first word p95 3.20 vs 8.29 s; slowest user 72.7 vs 46.6 tok/s; highest total Basalt 894 tok/s (32 users). Inkling 2 Mini: Basalt 8 users (at 8 users first word p95 3.25 s, slowest 83.1 tok/s; 16 users with 4K only); llama.cpp (8 slots, rerun 20:45) 1 user (first word p95 3.74 s at 1 user; 8.90 s at 2 users, over the bar)",
+   "data_zh": [
+    "Inkling Basalt：8 人首字 p95 3.25 秒、最慢 83.1 tok/s",
+    "Inkling llama.cpp：1 人首字 3.74 秒，2 人 8.90 秒未達標"
+   ],
+   "data_en": [
+    "Inkling on Basalt at 8 users: first word p95 3.25 s, slowest 83.1 tok/s",
+    "Inkling on llama.cpp: first word 3.74 s at 1 user, 8.90 s at 2 (over the bar)"
+   ],
    "gain": {
     "lines": [
      {
@@ -749,8 +1256,8 @@
         "good": true
        }
       ],
-      "note_zh": "NVFP4＋KV fp8＋MTP 草稿（Basalt 預設） 對 Q4_K_M＋KV f16，非同基準",
-      "note_en": "NVFP4 + KV fp8 + MTP draft (Basalt default) vs Q4_K_M + KV f16, not the same baseline"
+      "note_zh": "Basalt 預設（NVFP4、KV fp8、MTP 草稿）對 Q4_K_M＋KV f16，非同基準",
+      "note_en": "Basalt default (NVFP4, KV fp8, MTP draft) vs Q4_K_M + KV f16; not the same baseline"
      },
      {
       "lab_zh": "Inkling 2 Mini（對 llama.cpp 8 slot）",
@@ -775,12 +1282,32 @@
         "good": true
        }
       ],
-      "note_zh": "NVFP4＋KV fp8＋MTP 草稿（Basalt 預設） 對 Q4_K_M＋KV f16，非同基準。原因：llama.cpp 開越多 slot，Inkling 讀入長文越慢（1 人 8K 首字：1 slot 1.9 秒、8 slot 3.4–3.9 秒、32 slot 4.2–5.7 秒）。每個新請求換一個 slot，舊的 KV 留在共用緩衝區；Inkling 每一層都是全注意力，要掃過這些舊 KV。Gemma 大多是近端注意力，影響小。與 GPU 7 無關",
-      "note_en": "NVFP4 + KV fp8 + MTP draft (Basalt default) vs Q4_K_M + KV f16, not the same baseline. Why: the more slots llama.cpp opens, the slower Inkling reads long input (1 user, 8K first word: 1 slot 1.9 s, 8 slots 3.4–3.9 s, 32 slots 4.2–5.7 s). Each new request takes a new slot and the old KV stays in the shared buffer; every Inkling layer uses full attention and scans that old KV. Gemma mostly uses local attention, so it is barely affected. Not a GPU 7 problem"
+      "note_zh": "Basalt 預設（NVFP4、KV fp8、MTP 草稿）對 Q4_K_M＋KV f16，非同基準",
+      "note_en": "Basalt default (NVFP4, KV fp8, MTP draft) vs Q4_K_M + KV f16; not the same baseline",
+      "more_zh": [
+       "原因：llama.cpp 開越多 slot，Inkling 讀入長文越慢",
+       "1 人 8K 首字：1 slot 1.9 秒、8 slot 3.4–3.9 秒、32 slot 4.2–5.7 秒",
+       "每個新請求換一個 slot，舊的 KV 留在共用緩衝區",
+       "Inkling 每一層都是全注意力，要掃過這些舊 KV",
+       "Gemma 大多是近端注意力，影響小；與 GPU 7 無關"
+      ],
+      "more_en": [
+       "Why: the more slots llama.cpp opens, the slower Inkling reads long input",
+       "1 user, 8K first word: 1 slot 1.9 s, 8 slots 3.4–3.9 s, 32 slots 4.2–5.7 s",
+       "Each new request takes a new slot; the old KV stays in the shared buffer",
+       "Every Inkling layer uses full attention and scans that old KV",
+       "Gemma mostly uses local attention, so it is barely affected; not a GPU 7 issue"
+      ]
      }
     ],
-    "tail_zh": "全部同時送出的最壞情況，比 12/14 一天情境（陸續到達）推估的 19–38 人保守。只算 4K：Gemma Basalt 16 人、llama.cpp 8 人；Inkling Basalt 16 人。",
-    "tail_en": "Worst case with everyone sending at once, more conservative than the 19–38 estimated from the 12/14 one-day scenario (staggered arrivals). 4K only: Gemma Basalt 16 users, llama.cpp 8; Inkling Basalt 16."
+    "tail_zh": [
+     "全部同時送出的最壞情況，比 12/14 一天情境（陸續到達）推估的 19–38 人保守",
+     "只算 4K：Gemma Basalt 16 人、llama.cpp 8 人；Inkling Basalt 16 人"
+    ],
+    "tail_en": [
+     "Worst case, all at once; more conservative than the 19–38 from the 12/14 scenario",
+     "4K only: Gemma Basalt 16 users, llama.cpp 8; Inkling Basalt 16"
+    ]
    },
    "time_note_zh": "84 格＋補跑 20 格，0 失敗，ECC 0",
    "time_note_en": "84 cells + 20 rerun cells, 0 failures, ECC 0",
@@ -868,81 +1395,136 @@
      ]
     }
    ],
-   "charts_note_zh": "首字 p95：每輪 4K＋8K 合併，取較差一輪（inclusive 內插）。llama.cpp 超過門檻後即停止加人，故線較短。Basalt 的加速包含 MTP 推測解碼（Basalt 預設），與 llama.cpp 的差距不全來自量化格式。",
-   "charts_note_en": "First word p95: 4K + 8K merged per round, worse round taken (inclusive interpolation). llama.cpp stops adding users once past the bar, so its line is shorter. Basalt's speed-up includes MTP speculative decoding (Basalt default), so the gap to llama.cpp is not all from the quantization format."
+   "charts_note_zh": [
+    "首字 p95：每輪 4K＋8K 合併，取較差一輪（inclusive 內插）",
+    "llama.cpp 超過門檻後即停止加人，故線較短",
+    "Basalt 的加速包含 MTP 推測解碼，與 llama.cpp 的差距不全來自量化格式"
+   ],
+   "charts_note_en": [
+    "First word p95: 4K + 8K merged per round, worse round (inclusive interpolation)",
+    "llama.cpp stops adding users once past the bar, so its line is shorter",
+    "Basalt includes MTP speculative decoding; the gap is not all from quantization"
+   ],
+   "dtables": [
+    {
+     "t_zh": "Gemma 4 26B",
+     "t_en": "Gemma 4 26B",
+     "cols": [
+      "Basalt",
+      "llama.cpp"
+     ],
+     "rows": [
+      {
+       "zh": "單卡上限（人）",
+       "en": "Per-card limit (users)",
+       "v": [
+        "8",
+        "4"
+       ],
+       "best": "hi"
+      },
+      {
+       "zh": "8 人首字 p95（秒）",
+       "en": "First word p95, 8 users (s)",
+       "v": [
+        "3.20",
+        "8.29"
+       ],
+       "best": "lo"
+      },
+      {
+       "zh": "8 人最慢使用者（tok/s）",
+       "en": "Slowest user, 8 users (tok/s)",
+       "v": [
+        "72.7",
+        "46.6"
+       ],
+       "best": "hi"
+      }
+     ]
+    },
+    {
+     "t_zh": "Inkling 2 Mini",
+     "t_en": "Inkling 2 Mini",
+     "cols": [
+      "Basalt",
+      [
+       "llama.cpp (8 slots)",
+       "llama.cpp（8 slot）"
+      ]
+     ],
+     "rows": [
+      {
+       "zh": "單卡上限（人）",
+       "en": "Per-card limit (users)",
+       "v": [
+        "8",
+        "1"
+       ],
+       "best": "hi"
+      }
+     ]
+    }
+   ],
+   "more_zh": [
+    "4K＋8K 混合、同時送出",
+    "門檻：首字 p95 ≤5 秒且最慢 ≥20 tok/s",
+    "Gemma 合計最高 Basalt 894 tok/s（32 人）",
+    "Inkling llama.cpp 為 20:45 補跑（8 slot）"
+   ],
+   "more_en": [
+    "4K + 8K mixed, all sent at once",
+    "Bar: first word p95 ≤5 s and slowest ≥20 tok/s",
+    "Highest Gemma total: Basalt 894 tok/s (32 users)",
+    "Inkling on llama.cpp is the 20:45 rerun (8 slots)"
+   ]
   },
   {
    "n": 9,
    "name_zh": "Muse Glimmer 1.5 30B",
    "name_en": "Muse Glimmer 1.5 30B",
-   "goal_zh": "加入推論能力比較的第三個模型：先測速度（llama.cpp Q4_K_M，1–10 人 × 4K／8K），再測能力（與 Gemma、Inkling 相同題目與評分）",
-   "goal_en": "Third model for the capability comparison: speed first (llama.cpp Q4_K_M, 1–10 users × 4K / 8K), then capability (same questions and scoring as Gemma and Inkling)",
+   "goal_zh": [
+    "推論能力比較的第三個模型",
+    "先測速度：llama.cpp Q4_K_M，1–10 人 × 4K／8K",
+    "再測能力：與 Gemma、Inkling 相同題目與評分"
+   ],
+   "goal_en": [
+    "Third model for the capability comparison",
+    "Speed first: llama.cpp Q4_K_M, 1–10 users × 4K / 8K",
+    "Then capability: same questions and scoring as Gemma and Inkling"
+   ],
    "status": "done",
    "time": "00:10",
    "status_zh": "速度與 9 套能力全部測完並驗證（MBPP+ 00:10 判分完成，0 錯誤）",
-   "status_en": "Speed and all 9 capability sets run and verified (MBPP+ graded 00:10, 0 errors)",
+   "status_en": "Speed and 9 capability sets verified (MBPP+ graded 00:10, 0 errors)",
    "page": "glimmer-report.html",
-   "data_zh": "同卡 llama.cpp Q4_K_M、-parallel 10、4K＋8K 同時送出、輸出 1024。首字 p95（秒）1／2／4／6／8／10 人：Muse 2.03／4.04／8.13／12.55／17.30／22.41；Gemma 0.87／1.72／3.61／5.75／8.19／10.77；Inkling 4.54／10.92／25.02／38.53／52.56／49.32。單卡上限（首字 p95 ≤5 秒）：Muse 2 人、Gemma 4 人、Inkling 1 人。單人生成：Muse 67、Gemma 167、Inkling 79 tok/s。能力（同題、temperature 0；Muse 思考 low 關不掉、Gemma 不思考）：HumanEval＋ 164 題 Muse 93.3%／Gemma 92.1%／Inkling 92.1%；BFCL 52 題 Muse 94.2%／Gemma 84.6%／Inkling 82.7%；撞上限 0 題；IFEval 541 題（嚴格）Muse 89.3%／Gemma 88.9%／Inkling 87.6%，撞上限 4 題（Gemma 3、Inkling 35），每題 9.3 秒（Gemma 3.4）；RULER 8K（13 類 × 10）Muse 96.2／Gemma 97.7／Inkling 82.3，撞上限 0，只輸在 qa_2（Muse 70、Gemma 90）；RULER 64K（13 類 × 5）Muse 96.9／Gemma 95.0／Inkling 87.7，撞上限 0，每題 72.4 秒，只有 qa_2 未滿分（60）；TMMLU+ 670 題（繁中知識）Muse 84.5%／Gemma 71.5%／Inkling 76.4%，撞上限 0，每題 4.2 秒（Gemma 不思考直接答 0.1 秒）；MMLU-Pro 420 題 Muse 83.1%／Gemma 68.6%／Inkling 77.1%，撞上限 0（Gemma 7、Inkling 38），每題 4.0 秒（Gemma 2.6）；LongBench v2 100 題（真實長文 ≤128K）Muse 53%／Gemma 43%／Inkling 31%，撞上限 0（Gemma 2、Inkling 43），沒有超出上下文，每題 49.5 秒（Gemma 45.2）；MBPP+ 378 題 Muse 79.4%／Gemma 76.5%／Inkling 79.6%，撞上限 3（Gemma 2、Inkling 14），每題 6.9 秒（Gemma 3.5）",
-   "data_en": "Same card, llama.cpp Q4_K_M, -parallel 10, 4K + 8K at once, 1024 output. First word p95 (s) at 1 / 2 / 4 / 6 / 8 / 10 users: Muse 2.03 / 4.04 / 8.13 / 12.55 / 17.30 / 22.41; Gemma 0.87 / 1.72 / 3.61 / 5.75 / 8.19 / 10.77; Inkling 4.54 / 10.92 / 25.02 / 38.53 / 52.56 / 49.32. Per-card limit (first word p95 ≤5 s): Muse 2, Gemma 4, Inkling 1. One user writes: Muse 67, Gemma 167, Inkling 79 tok/s. Capability (same questions, temperature 0; Muse thinking low, cannot be turned off; Gemma no thinking): HumanEval+ 164 Muse 93.3% / Gemma 92.1% / Inkling 92.1%; BFCL 52 Muse 94.2% / Gemma 84.6% / Inkling 82.7%; 0 hit the cap; IFEval 541 (strict) Muse 89.3% / Gemma 88.9% / Inkling 87.6%, 4 hit the cap (Gemma 3, Inkling 35), 9.3 s per question (Gemma 3.4); RULER 8K (13 types × 10) Muse 96.2 / Gemma 97.7 / Inkling 82.3, 0 hit the cap, only loses on qa_2 (Muse 70, Gemma 90); RULER 64K (13 types × 5) Muse 96.9 / Gemma 95.0 / Inkling 87.7, 0 hit the cap, 72.4 s per question, only qa_2 below full marks (60); TMMLU+ 670 (Traditional Chinese knowledge) Muse 84.5% / Gemma 71.5% / Inkling 76.4%, 0 hit the cap, 4.2 s per question (Gemma answers directly without thinking, 0.1 s); MMLU-Pro 420 Muse 83.1% / Gemma 68.6% / Inkling 77.1%, 0 hit the cap (Gemma 7, Inkling 38), 4.0 s per question (Gemma 2.6); LongBench v2 100 (real long documents ≤128K) Muse 53% / Gemma 43% / Inkling 31%, 0 hit the cap (Gemma 2, Inkling 43), none over the context, 49.5 s per question (Gemma 45.2); MBPP+ 378 Muse 79.4% / Gemma 76.5% / Inkling 79.6%, 3 hit the cap (Gemma 2, Inkling 14), 6.9 s per question (Gemma 3.5)",
    "gain": {
     "lines": [
-     {
-      "lab_zh": "Muse 1.5 對 Gemma 4 26B（同引擎、同量化，模型不同）",
-      "lab_en": "Muse 1.5 vs Gemma 4 26B (same engine and quantization, different model)",
-      "items": [
-       {
-        "zh": "單卡上限 4 → 2 人",
-        "en": "Per-card limit 4 → 2 users",
-        "v": "−2 人",
-        "good": false
-       },
-       {
-        "zh": "首字（1 人）",
-        "en": "First word (1 user)",
-        "v": "+133%",
-        "good": false
-       },
-       {
-        "zh": "單人生成",
-        "en": "One user writes",
-        "v": "−60%",
-        "good": false
-       },
-       {
-        "zh": "合計（10 人，4K）",
-        "en": "Total (10 users, 4K)",
-        "v": "−21%",
-        "good": false
-       }
-      ],
-      "note_zh": "Muse 是 30B 密集模型，每個字都要算全部參數；Gemma 是 MoE，每個字只算約 4B。這是模型比較，不是技術優化的比較",
-      "note_en": "Muse is a 30B dense model and uses every parameter for each word; Gemma is MoE and uses about 4B per word. A model comparison, not a technique comparison"
-     },
      {
       "lab_zh": "能力明顯較佳（4 套，對 Gemma 4 26B）",
       "lab_en": "Clearly better capability (4 sets, vs Gemma 4 26B)",
       "items": [
        {
-        "zh": "呼叫工具 BFCL（94.2 對 84.6）",
-        "en": "Tool calling BFCL (94.2 vs 84.6)",
+        "zh": "呼叫工具 BFCL",
+        "en": "Tool calling BFCL",
         "v": "+9.6 分",
         "good": true
        },
        {
-        "zh": "繁中知識 TMMLU+（84.5 對 71.5）",
-        "en": "Traditional Chinese knowledge TMMLU+ (84.5 vs 71.5)",
+        "zh": "繁中知識 TMMLU+",
+        "en": "Chinese knowledge TMMLU+",
         "v": "+13.0 分",
         "good": true
        },
        {
-        "zh": "綜合知識 MMLU-Pro（83.1 對 68.6）",
-        "en": "General knowledge MMLU-Pro (83.1 vs 68.6)",
+        "zh": "綜合知識 MMLU-Pro",
+        "en": "Knowledge MMLU-Pro",
         "v": "+14.5 分",
         "good": true
        },
        {
-        "zh": "真實長文 LongBench v2（53 對 43）",
-        "en": "Real long documents LongBench v2 (53 vs 43)",
+        "zh": "真實長文 LongBench v2",
+        "en": "Real long docs LongBench v2",
         "v": "+10 分",
         "good": true
        }
@@ -1009,12 +1591,34 @@
         "good": false
        }
       ],
-      "note_zh": "每題耗時：HumanEval＋ 2.9 → 5.9 秒、BFCL 0.8 → 4.4 秒、IFEval 3.4 → 9.3 秒、TMMLU+ 0.1 → 4.2 秒、MMLU-Pro 2.6 → 4.0 秒、LongBench v2 45.2 → 49.5 秒、MBPP+ 3.5 → 6.9 秒。TMMLU+ 作答方式不同：Muse 先簡短思考（平均 228 token），Gemma 不思考直接答字母，Inkling 有思考但 91 題撞上限算錯，分數差距有一部分來自是否先思考。MMLU-Pro 兩邊都有寫推理（Gemma 236、Muse 212 token），作答方式相近。測試條件：皆為 llama.cpp b12887、Q4_K_M、KV f16、temperature 0。KL 散度尚未測試（需 BF16 權重，約 55.7 GB），待 David 決定",
-      "note_en": "Time per question: HumanEval+ 2.9 → 5.9 s, BFCL 0.8 → 4.4 s, IFEval 3.4 → 9.3 s, TMMLU+ 0.1 → 4.2 s, MMLU-Pro 2.6 → 4.0 s, LongBench v2 45.2 → 49.5 s, MBPP+ 3.5 → 6.9 s. TMMLU+ answering differs: Muse thinks briefly first (228 tokens on average), Gemma answers the letter directly, Inkling thinks but 91 questions hit the cap and count as wrong; part of the gap comes from thinking first. On MMLU-Pro both write reasoning (Gemma 236, Muse 212 tokens), so answering is similar. Conditions: llama.cpp b12887, Q4_K_M, KV f16, temperature 0 throughout. KL divergence not tested yet (needs BF16 weights, about 55.7 GB), awaiting David's decision"
+      "more_zh": [
+       "每題秒數（Gemma → Muse）：HumanEval＋ 2.9 → 5.9、BFCL 0.8 → 4.4",
+       "IFEval 3.4 → 9.3、MMLU-Pro 2.6 → 4.0、MBPP+ 3.5 → 6.9",
+       "LongBench v2 45.2 → 49.5、TMMLU+ 0.1 → 4.2",
+       "TMMLU+：Muse 先簡短思考（平均 228 token），Gemma 不思考直接答字母",
+       "TMMLU+：Inkling 有思考但 91 題撞上限算錯，分數差距部分來自是否先思考",
+       "MMLU-Pro 兩邊都寫推理（Gemma 236、Muse 212 token），作答方式相近",
+       "Muse 為 30B 密集模型，每字算全部參數；Gemma 為 MoE，每字約 4B",
+       "對 Gemma：1 人首字 +133%、10 人合計（4K）−21%",
+       "測試條件：llama.cpp b12887、Q4_K_M、KV f16、temperature 0",
+       "KL 散度補測中（BF16 權重約 55.7 GB，下載中）"
+      ],
+      "more_en": [
+       "Seconds per question (Gemma → Muse): HumanEval+ 2.9 → 5.9, BFCL 0.8 → 4.4",
+       "IFEval 3.4 → 9.3, MMLU-Pro 2.6 → 4.0, MBPP+ 3.5 → 6.9",
+       "LongBench v2 45.2 → 49.5, TMMLU+ 0.1 → 4.2",
+       "TMMLU+: Muse thinks briefly first (228 tokens), Gemma answers the letter directly",
+       "TMMLU+: Inkling hits the cap on 91; part of the gap comes from thinking first",
+       "MMLU-Pro: both write reasoning (Gemma 236, Muse 212 tokens), so answering is similar",
+       "Muse is 30B dense and uses every parameter per word; Gemma is MoE, about 4B per word",
+       "vs Gemma: first word +133% (1 user), total −21% (10 users, 4K)",
+       "Conditions: llama.cpp b12887, Q4_K_M, KV f16, temperature 0",
+       "KL divergence being added (BF16 weights, about 55.7 GB, downloading)"
+      ]
      }
     ],
     "lead_zh": "結論：Muse 1.5 能力較 Gemma 4 26B 為佳或相當，惟速度較慢，單卡可服務人數較少",
-    "lead_en": "Conclusion: Muse 1.5 matches or beats Gemma 4 26B on capability, but it is slower and one card serves fewer users"
+    "lead_en": "Muse matches or beats Gemma 4 26B on capability, but is slower and serves fewer users"
    },
    "charts": [
     {
@@ -1067,8 +1671,190 @@
      ]
     }
    ],
-   "charts_note_zh": "首字 p95：每輪 4K＋8K 合併，取較差一輪（inclusive 內插）。同引擎、同量化，模型不同。",
-   "charts_note_en": "First word p95: 4K + 8K merged per round, worse round (inclusive interpolation). Same engine and quantization, different models."
+   "charts_note_zh": [
+    "首字 p95：每輪 4K＋8K 合併，取較差一輪（inclusive 內插）",
+    "同引擎、同量化，模型不同"
+   ],
+   "charts_note_en": [
+    "First word p95: 4K + 8K merged per round, worse round (inclusive interpolation)",
+    "Same engine and quantization, different models"
+   ],
+   "dtables": [
+    {
+     "t_zh": "速度（同卡 llama.cpp Q4_K_M）",
+     "t_en": "Speed (same card, llama.cpp Q4_K_M)",
+     "cols": [
+      "Muse",
+      "Gemma",
+      "Inkling"
+     ],
+     "rows": [
+      {
+       "zh": "單卡上限（人）",
+       "en": "Per-card limit (users)",
+       "v": [
+        "2",
+        "4",
+        "1"
+       ],
+       "best": "hi"
+      },
+      {
+       "zh": "1 人首字 p95（秒）",
+       "en": "First word p95, 1 user (s)",
+       "v": [
+        "2.03",
+        "0.87",
+        "4.54"
+       ],
+       "best": "lo"
+      },
+      {
+       "zh": "單人生成（tok/s）",
+       "en": "One user writes (tok/s)",
+       "v": [
+        "67",
+        "167",
+        "79"
+       ],
+       "best": "hi"
+      }
+     ]
+    },
+    {
+     "t_zh": "能力（答對率 %，同題）",
+     "t_en": "Capability (% correct, same questions)",
+     "cols": [
+      "Muse",
+      "Gemma",
+      "Inkling"
+     ],
+     "rows": [
+      {
+       "zh": "BFCL 呼叫工具",
+       "en": "BFCL tool calling",
+       "v": [
+        "94.2",
+        "84.6",
+        "82.7"
+       ],
+       "best": "hi"
+      },
+      {
+       "zh": "HumanEval＋ 寫程式",
+       "en": "HumanEval+ coding",
+       "v": [
+        "93.3",
+        "92.1",
+        "92.1"
+       ],
+       "best": "hi"
+      },
+      {
+       "zh": "MBPP+ 寫程式",
+       "en": "MBPP+ coding",
+       "v": [
+        "79.4",
+        "76.5",
+        "79.6"
+       ],
+       "best": "hi"
+      },
+      {
+       "zh": "IFEval 照指示",
+       "en": "IFEval instructions",
+       "v": [
+        "89.3",
+        "88.9",
+        "87.6"
+       ],
+       "best": "hi"
+      },
+      {
+       "zh": "RULER 8K 長文件",
+       "en": "RULER 8K long docs",
+       "v": [
+        "96.2",
+        "97.7",
+        "82.3"
+       ],
+       "best": "hi"
+      },
+      {
+       "zh": "RULER 64K 長文件",
+       "en": "RULER 64K long docs",
+       "v": [
+        "96.9",
+        "95.0",
+        "87.7"
+       ],
+       "best": "hi"
+      },
+      {
+       "zh": "LongBench v2 真實長文",
+       "en": "LongBench v2 real long docs",
+       "v": [
+        "53",
+        "43",
+        "31"
+       ],
+       "best": "hi"
+      },
+      {
+       "zh": "TMMLU+ 繁中知識",
+       "en": "TMMLU+ Chinese knowledge",
+       "v": [
+        "84.5",
+        "71.5",
+        "76.4"
+       ],
+       "best": "hi"
+      },
+      {
+       "zh": "MMLU-Pro 綜合知識",
+       "en": "MMLU-Pro knowledge",
+       "v": [
+        "83.1",
+        "68.6",
+        "77.1"
+       ],
+       "best": "hi"
+      }
+     ]
+    }
+   ],
+   "more_zh": [
+    "同卡 llama.cpp Q4_K_M、-parallel 10、4K＋8K 同時送出、輸出 1024",
+    "首字 p95（秒），1／2／4／6／8／10 人",
+    "Muse：2.03／4.04／8.13／12.55／17.30／22.41",
+    "Gemma：0.87／1.72／3.61／5.75／8.19／10.77",
+    "Inkling：4.54／10.92／25.02／38.53／52.56／49.32",
+    "能力題目數：HumanEval＋ 164、BFCL 52、IFEval 541（嚴格）、MBPP+ 378",
+    "RULER 8K 13 類 × 10、64K 13 類 × 5、TMMLU+ 670、MMLU-Pro 420",
+    "LongBench v2 100 題（≤128K），沒有超出上下文",
+    "temperature 0；Muse 思考 low 無法停用、Gemma 不思考",
+    "撞上限（Muse／Gemma／Inkling）：IFEval 4／3／35、MMLU-Pro 0／7／38",
+    "LongBench v2 0／2／43、MBPP+ 3／2／14；其餘 Muse 皆 0",
+    "RULER 8K 只有 qa_1、qa_2 未滿分（Muse 80／70、Gemma 80／90）",
+    "RULER 64K 只有 qa_2 未滿分（Muse 60、Gemma 40、Inkling 80）",
+    "RULER 64K 每題 72.4 秒"
+   ],
+   "more_en": [
+    "Same card, llama.cpp Q4_K_M, -parallel 10, 4K/8K at once, 1024 output",
+    "First word p95 (s) at 1 / 2 / 4 / 6 / 8 / 10 users",
+    "Muse: 2.03 / 4.04 / 8.13 / 12.55 / 17.30 / 22.41",
+    "Gemma: 0.87 / 1.72 / 3.61 / 5.75 / 8.19 / 10.77",
+    "Inkling: 4.54 / 10.92 / 25.02 / 38.53 / 52.56 / 49.32",
+    "Questions: HumanEval+ 164, BFCL 52, IFEval 541 (strict), MBPP+ 378",
+    "RULER 8K 13 types × 10, 64K 13 types × 5, TMMLU+ 670, MMLU-Pro 420",
+    "LongBench v2 100 (≤128K), none over the context",
+    "temperature 0; Muse thinking low (cannot be turned off), Gemma no thinking",
+    "Hit the cap (Muse / Gemma / Inkling): IFEval 4 / 3 / 35, MMLU-Pro 0 / 7 / 38",
+    "LongBench v2 0 / 2 / 43, MBPP+ 3 / 2 / 14; Muse 0 on the rest",
+    "RULER 8K: only qa_1, qa_2 below full (Muse 80 / 70, Gemma 80 / 90)",
+    "RULER 64K: only qa_2 below full (Muse 60, Gemma 40, Inkling 80)",
+    "RULER 64K: 72.4 s per question"
+   ]
   }
  ],
  "notes_zh": [
