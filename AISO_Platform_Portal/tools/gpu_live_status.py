@@ -31,6 +31,16 @@ PUSHING = False
 OURS = {7: ["New card 12/21, verified", "12/21 換新卡，驗證通過"]}
 NOTE = {4: ["Possibly replaced; awaiting vendor confirmation", "疑似已換卡，待群聯確認"]}
 IDLE_MIB = 1024
+# 手動標註「同事借用」：~/.config/aiso/gpu_hold，每行 "gpu|English|中文"；列在這裡的卡一律顯示其他人使用，不顯示我們的測試
+HOLD_FILE = os.path.expanduser("~/.config/aiso/gpu_hold")
+
+
+def holds():
+    try:
+        rows = [l.strip().split("|", 2) for l in open(HOLD_FILE, encoding="utf-8") if l.strip() and not l.startswith("#")]
+        return {int(r[0]): [r[1], r[2]] for r in rows if len(r) == 3 and r[0].strip().isdigit()}
+    except OSError:
+        return {}
 
 REMOTE = r'''
 echo "##GPU"; nvidia-smi --query-gpu=index,utilization.gpu,memory.used,memory.total,temperature.gpu --format=csv,noheader,nounits
@@ -163,12 +173,14 @@ def parse(out, now):
         for g in t["gpus"]:
             if g not in by_gpu or (t["segs"] and not by_gpu[g]["segment"] and not by_gpu[g].get("chain")):   # a log with segments wins over a bare container
                 by_gpu[g] = info
-    rows = []
+    rows, hold = [], holds()
     for i in range(8):
         g = gpus.get(i)
         if not g:
             rows.append({"index": i, "state": "down"}); continue
         row = dict(g)
+        if i in hold:
+            row.update(state="other", note=hold[i]); rows.append(row); continue
         if i in by_gpu:
             row.update(state="test", **by_gpu[i])
         elif i in OURS:
