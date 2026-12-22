@@ -1523,7 +1523,9 @@
           ["Routing was measured on 2 PRO6000 GPUs and on AISO1 + PRO6000, not on this cluster.", "分流實測範圍：PRO6000 兩張卡與 AISO1＋PRO6000，非本機群。"]] },
       s3: { other: [["Images: the source of each picture is in the card's ● details", "圖片：來源在各卡 ● 詳細裡", ""]],
         asm: [["Gemma 4 26B measured at the 3 s bar; Qwen3.6 / Qwen3.8, 64K, Q8 and other machines untested. Price to be set.", "Gemma 4 26B 已在 3 秒門檻實測；Qwen3.6／Qwen3.8、64K、Q8 與其他機型待測。價格待定。"]] } };
-    el.innerHTML = ('<div class="cz-vb cz-vis-phase-content">' + visRefs(visSummary(rows, phase), "S") + visRefs(s1, "1", VX.s1) + visRefs(s2, "2", VX.s2) + visRefs(s3, "3", VX.s3) + "</div>").replace(/\b1 servers\b/g, "1 server");
+    /* David 2026-12-22: step 1 Use Case moved from the 500-person case to General 1 Use (#czUseMix) */
+    var um = $("#czUseMix"); if (um) um.innerHTML = '<div class="cz-vb cz-vis-phase-content">' + visRefs(s1, "1", VX.s1) + "</div>";
+    el.innerHTML = ('<div class="cz-vb cz-vis-phase-content">' + visRefs(visSummary(rows, phase), "S") + visRefs(s2, "2", VX.s2) + visRefs(s3, "3", VX.s3) + "</div>").replace(/\b1 servers\b/g, "1 server");
   }
   function renderWorkforce(data, toNP) {
     var tool = window.InputTokenSizing, ids = picked();
@@ -1580,12 +1582,14 @@
   /* Summary cards jump to their section (David 2026-12-07); no hash change, so the phase router is not touched */
   function goPart(e) { var c = e.target.closest(".cz-vpart[data-go]"); if (!c || e.target.closest(".cz-dot") || e.target.closest(".cz-v3old")) return false; var t = document.getElementById(c.dataset.go); if (t) t.scrollIntoView({ block: "start" }); return true; }
   $("#czPlanT").addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".cz-vpart[data-go]")) { e.preventDefault(); goPart(e); } });
-  $("#czPlanT").addEventListener("click", function (e) { var cn = e.target.closest(".cz-cn"); if (cn) { e.preventDefault(); var li = document.getElementById(cn.getAttribute("href").slice(1)); if (li) { var fold = li.closest("details"); if (fold && !fold.open) fold.open = true; li.scrollIntoView({ block: "center" }); li.classList.remove("hit"); void li.offsetWidth; li.classList.add("hit"); } return; } if (goPart(e)) return; if (e.target.closest("#czVmixReset")) { try { localStorage.removeItem(VMIX); } catch (x) {} drawPlanTables(); } });
+  var planClick = function (e) { var cn = e.target.closest(".cz-cn"); if (cn) { e.preventDefault(); var li = document.getElementById(cn.getAttribute("href").slice(1)); if (li) { var fold = li.closest("details"); if (fold && !fold.open) fold.open = true; li.scrollIntoView({ block: "center" }); li.classList.remove("hit"); void li.offsetWidth; li.classList.add("hit"); } return; } if (goPart(e)) return; if (e.target.closest("#czVmixReset")) { try { localStorage.removeItem(VMIX); } catch (x) {} drawPlanTables(); } };
+  $("#czPlanT").addEventListener("click", planClick); if ($("#czUseMix")) $("#czUseMix").addEventListener("click", planClick);
   window.addEventListener("aiso-workforce", function () { if (!$("#plan").hidden) drawPlanTables(); });
-  $("#czPlanT").addEventListener("change", function (e) {
-    if (e.target.classList.contains("cz-vmix")) { var o = {}; try { o = JSON.parse(localStorage.getItem(VMIX) || "{}") || {}; } catch (x) {} $$("#czPlanT .cz-vmix").forEach(function (i) { o[i.dataset.k] = Math.max(0, Number(i.value) || 0); }); try { localStorage.setItem(VMIX, JSON.stringify(o)); } catch (x) {} drawPlanTables(); return; }
+  var planChange = function (e) {
+    if (e.target.classList.contains("cz-vmix")) { var o = {}; try { o = JSON.parse(localStorage.getItem(VMIX) || "{}") || {}; } catch (x) {} $$("#czUseMix .cz-vmix, #czPlanT .cz-vmix").forEach(function (i) { o[i.dataset.k] = Math.max(0, Number(i.value) || 0); }); try { localStorage.setItem(VMIX, JSON.stringify(o)); } catch (x) {} drawPlanTables(); return; }
     if (e.target.classList.contains("cz-vcat")) { var ph = VPH[Number(e.target.dataset.ph) - 1]; ph.cat = e.target.value; try { localStorage.setItem("aiso.visCat" + ph.n, ph.cat); } catch (x) {} drawPlanTables(); return; }
-    if (e.target.id !== "czPlanR") return; PLAN.ratio = Number(e.target.value); try { localStorage.setItem(PR, String(PLAN.ratio)); } catch (x) {} drawPlanTables(); });
+    if (e.target.id !== "czPlanR") return; PLAN.ratio = Number(e.target.value); try { localStorage.setItem(PR, String(PLAN.ratio)); } catch (x) {} drawPlanTables(); };
+  $("#czPlanT").addEventListener("change", planChange); if ($("#czUseMix")) $("#czUseMix").addEventListener("change", planChange);
   $("#czScn").addEventListener("click", function (e) { var b = e.target.closest(".cz-sc"); if (!b) return; write(S, b.dataset.id); render(); });
   $("#czQuant").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; QUANT = b.dataset.q === "q8" ? "q8" : "q4km"; write(Q, QUANT); render(); });
   $("#czMode").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; write(MM, b.dataset.m); write(M, JSON.stringify(picked())); render(); });

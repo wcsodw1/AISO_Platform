@@ -39,6 +39,7 @@
     <section class="cz-sec s0" id="start" data-s="start"><header class="cz-sech"><p class="cz-stp"><i>0</i><span>Requirements questionnaire<small class="zhs">需求問卷</small></span></p><p class="cz-key">Start here: ask the customer first; the head count fills step 1.<small class="zhs">從這裡開始：先請客戶填問卷，人數會帶入第 1 步。</small></p></header><a class="cz-go cz-open cz-start" href="questionnaire.html">Open the questionnaire<small class="zhs">開啟問卷</small> →</a></section>
     <section class="cz-sec s1" id="use" data-s="use"><header class="cz-sech"><p class="cz-stp"><i>1</i><span>Use<small class="zhs">使用</small></span></p></header>
       <div class="cz-case" id="czCase"></div>
+      <div class="cz-umix" id="czUseMix"></div>
       <div class="cz-q"><p class="cz-ql"><b>a</b>People<small class="zhs">人數</small></p><div class="cz-form"><label for="czPeople"><span>Phase 1<small class="zhs">第一階段</small></span><input id="czPeople" type="number" min="1" max="100000" inputmode="numeric" placeholder="500"></label><label for="czPeople2"><span>Phase 2<small class="zhs">第二階段</small></span><input id="czPeople2" type="number" min="1" max="100000" inputmode="numeric" placeholder="4000"></label><label for="czPeak" title="Share of people sending a request at the same moment. Default 10% 預設 10%"><span>At once<small class="zhs">同時 %</small></span><input id="czPeak" type="number" min="1" max="100" inputmode="numeric" placeholder="10"></label><p class="cz-out" id="czOut">—</p></div></div>
       <div class="cz-q"><p class="cz-ql"><b>b</b>Input token category<small class="zhs">輸入類別</small><span class="cz-qls">Prompt type → input tokens</span><a class="cz-qsrc" href="benchmark-hub.html#tokens">Sources<small class="zhs">來源</small> →</a></p><div class="cz-scn" id="czScn" role="radiogroup" aria-label="Input token category"></div><details class="its-reference"><summary>Workforce weighting<small class="zhs">部門占比與加權依據</small></summary><div id="czWorkforceSizing"></div></details></div>
       <div class="cz-q"><p class="cz-ql"><b>c</b>Model<small class="zhs">模型</small></p><div class="cz-seg" id="czMode" role="tablist"><button type="button" data-m="single" class="on">Single model<small class="zhs">單一模型</small></button><button type="button" data-m="multi">Multiple models<small class="zhs">多模型</small></button></div><div class="cz-seg cz-qseg" id="czQuant" role="tablist" aria-label="Weights precision"><button type="button" data-q="q4km" class="on">Q4_K_M<small class="zhs">4-bit</small></button><button type="button" data-q="q8">Q8_0<small class="zhs">8-bit</small></button></div><div class="cz-mods" id="czMods"></div></div>
@@ -67,7 +68,7 @@
     </section>
   </main>
   <script src="sizing-core.js?v=39"></script>
-  <script src="customize.js?v=196"></script>
+  <script src="customize.js?v=197"></script>
   <script src="research-menu.js?v=36" defer></script>
 <script src="ui-min-type.js?v=2" defer></script>
 <script src="lang-switch.js?v=12" defer></script>
