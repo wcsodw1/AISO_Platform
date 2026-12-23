@@ -1,6 +1,6 @@
 {
  "dataset": "PRO6000 aiDAPTIV 3.05.1 (NXUNA305.1) · Muse Glimmer 1.5 30B",
- "updated": "2026-12-23 22:44",
+ "updated": "2026-12-23 22:55",
  "live": true,
  "note": "Without = aiDAPTIV off; Cold = aiDAPTIV on, first time; Warm = aiDAPTIV on, after a server restart, read back from SSD (stage 1 only). Each cell: 1 warm-up round not counted, then 3 scored rounds, new questions every round.",
  "comparability": {
@@ -557,31 +557,40 @@
    "input": 4096,
    "gpu": 3,
    "ttft_ms": {
-    "without": 6056.1
+    "without": 6056.1,
+    "cold": 6418.5
    },
    "ttft_p95_ms": {
-    "without": 6313.0
+    "without": 6313.0,
+    "cold": 6565.0
    },
    "ttft_max_ms": {
-    "without": 6314.0
+    "without": 6314.0,
+    "cold": 6568.0
    },
    "tpot_ms": {
-    "without": 43.488
+    "without": 43.488,
+    "cold": 43.367
    },
    "aggregate_tps": {
-    "without": 202.6
+    "without": 202.6,
+    "cold": 201.6
    },
    "normalized_tps": {
-    "without": 20.26
+    "without": 20.26,
+    "cold": 20.16
    },
    "decode_tps_min": {
-    "without": 22.12
+    "without": 22.12,
+    "cold": 22.78
    },
    "n": {
-    "without": 30
+    "without": 30,
+    "cold": 30
    },
    "failed": {
-    "without": 0
+    "without": 0,
+    "cold": 0
    },
    "status": "OVER",
    "phase": "aidstd2"
@@ -677,31 +686,40 @@
    "input": 4096,
    "gpu": 3,
    "ttft_ms": {
-    "without": 8158.4
+    "without": 8158.4,
+    "cold": 9078.4
    },
    "ttft_p95_ms": {
-    "without": 9371.0
+    "without": 9371.0,
+    "cold": 9774.0
    },
    "ttft_max_ms": {
-    "without": 9410.0
+    "without": 9410.0,
+    "cold": 9821.0
    },
    "tpot_ms": {
-    "without": 46.588
+    "without": 46.588,
+    "cold": 45.76
    },
    "aggregate_tps": {
-    "without": 275.2
+    "without": 275.2,
+    "cold": 274.8
    },
    "normalized_tps": {
-    "without": 18.35
+    "without": 18.35,
+    "cold": 18.32
    },
    "decode_tps_min": {
-    "without": 19.65
+    "without": 19.65,
+    "cold": 20.51
    },
    "n": {
-    "without": 45
+    "without": 45,
+    "cold": 45
    },
    "failed": {
-    "without": 0
+    "without": 0,
+    "cold": 0
    },
    "status": "OVER",
    "phase": "aidstd2"
@@ -752,23 +770,23 @@
    "gpu": 3,
    "ttft_ms": {
     "without": 3161.7,
-    "cold": 3344.9
+    "cold": 3356.5
    },
    "ttft_p95_ms": {
     "without": 3217.0,
-    "cold": 3396.0
+    "cold": 3400.0
    },
    "ttft_max_ms": {
     "without": 3226.0,
-    "cold": 3397.0
+    "cold": 3435.0
    },
    "tpot_ms": {
     "without": 46.839,
-    "cold": 46.593
+    "cold": 46.598
    },
    "aggregate_tps": {
     "without": 401.0,
-    "cold": 401.5
+    "cold": 401.4
    },
    "normalized_tps": {
     "without": 20.05,
@@ -776,18 +794,17 @@
    },
    "decode_tps_min": {
     "without": 21.34,
-    "cold": 21.46
+    "cold": 21.45
    },
    "n": {
     "without": 60,
-    "cold": 20
+    "cold": 60
    },
    "failed": {
     "without": 0,
     "cold": 0
    },
    "status": "PASS",
-   "note": "cold 只有 1 輪",
    "phase": "aidstd2"
   },
   {
@@ -872,19 +889,19 @@
    "input": 1024,
    "gpu": 7,
    "ttft_ms": {
-    "without": 4588.8
+    "without": 4603.6
    },
    "ttft_p95_ms": {
-    "without": 4684.0
+    "without": 4722.0
    },
    "ttft_max_ms": {
-    "without": 4687.0
+    "without": 4724.0
    },
    "tpot_ms": {
-    "without": 50.034
+    "without": 50.029
    },
    "aggregate_tps": {
-    "without": 550.8
+    "without": 550.7
    },
    "normalized_tps": {
     "without": 18.36
@@ -893,13 +910,87 @@
     "without": 19.66
    },
    "n": {
-    "without": 60
+    "without": 90
    },
    "failed": {
     "without": 0
    },
    "status": "OVER",
-   "note": "without 只有 2 輪",
+   "phase": "aidstd3b"
+  },
+  {
+   "model": "Muse-Glimmer-1.5-30B",
+   "step": "第三階段",
+   "output": 1024,
+   "np": 30,
+   "input": 4096,
+   "gpu": 7,
+   "ttft_ms": {
+    "without": 13439.7
+   },
+   "ttft_p95_ms": {
+    "without": 18571.0
+   },
+   "ttft_max_ms": {
+    "without": 18612.0
+   },
+   "tpot_ms": {
+    "without": 57.607
+   },
+   "aggregate_tps": {
+    "without": 424.5
+   },
+   "normalized_tps": {
+    "without": 14.15
+   },
+   "decode_tps_min": {
+    "without": 15.12
+   },
+   "n": {
+    "without": 90
+   },
+   "failed": {
+    "without": 0
+   },
+   "status": "OVER",
+   "phase": "aidstd3b"
+  },
+  {
+   "model": "Muse-Glimmer-1.5-30B",
+   "step": "第三階段",
+   "output": 1024,
+   "np": 30,
+   "input": 16384,
+   "gpu": 7,
+   "ttft_ms": {
+    "without": 44307.5
+   },
+   "ttft_p95_ms": {
+    "without": 76973.0
+   },
+   "ttft_max_ms": {
+    "without": 77092.0
+   },
+   "tpot_ms": {
+    "without": 86.552
+   },
+   "aggregate_tps": {
+    "without": 231.2
+   },
+   "normalized_tps": {
+    "without": 7.71
+   },
+   "decode_tps_min": {
+    "without": 8.27
+   },
+   "n": {
+    "without": 30
+   },
+   "failed": {
+    "without": 0
+   },
+   "status": "OVER",
+   "note": "without 首字超過 60 秒照規則停，1 輪",
    "phase": "aidstd3b"
   }
  ],
