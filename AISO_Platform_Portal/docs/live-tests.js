@@ -49,6 +49,9 @@
   const at = (d, t) => new Date(`${d}T${(t || "00:00").padStart(5, "0")}:00+08:00`);
   function today(D) {
     const T = D.today; if (!T) return;
+    document.querySelectorAll("[data-today]").forEach(td => { const r = (T.rows || []).find(x => String(x.n) === td.dataset.today); if (r && r.note_zh) td.innerHTML = `<span class="lg-en">${esc(r.note_en || r.note_zh)}</span><small class="zhs" data-lg="1">${esc(r.note_zh)}</small>`; });
+    const lk = document.querySelectorAll("[data-live-link]");
+    if (lk.length) fetch("_internal-muse-out/progress.json", { cache: "no-store" }).then(r => r.ok ? r : fetch("data/live-run/progress.json", { cache: "no-store" })).then(r => { if (r.ok) lk.forEach(a => a.hidden = false); }).catch(() => {});
     const rows = (T.rows || []).filter(r => r.status !== "done" && r.status !== "skip"), running = rows.filter(r => r.status === "run");
     const cards = new Set(running.map(r => r.gpu)).size;
     const old = running.length && now() - at(T.date, T.updated) > 3600e3;

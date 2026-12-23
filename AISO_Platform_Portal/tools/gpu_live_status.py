@@ -223,7 +223,7 @@ def lr_sig():
     except (OSError, ValueError, KeyError):
         return ""
     try:
-        rep = json.load(open(os.path.join(json.load(open(LR_CFG))["out"], LR_REPORT))).get("updated")
+        rep = json.load(open(os.path.join(json.load(open(LR_CFG))["out"], LR_REPORT))).get("pro6000_runs")   # R&D rewrites every 10 min; push only when the numbers change
     except (OSError, ValueError):
         rep = None
     return json.dumps([p.get("step"), p.get("cells_done"), p.get("state") == "step done", rep])

@@ -1789,7 +1789,7 @@
  ],
  "today": {
   "date": "2026-12-23",
-  "updated": "21:01",
+  "updated": "21:20",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1799,9 +1799,9 @@
     "en": "A2 aiDAPTIV Muse, four steps (with smoke) · NP 1–30 × 1K / 4K / 16K; baseline = same vLLM, same BF16, aiDAPTIV off",
     "status": "run",
     "start": "20:06",
-    "end": "00:10–01:10",
-    "note_zh": "執行中：步驟 ② 第一階段（20:30 開始）；預計 00:10–01:10 前後完成（預估）",
-    "note_en": "Running: step 2, stage 1 (from 20:30); done around 00:10–01:10 (estimate)"
+    "end": "00:30–01:30",
+    "note_zh": "執行中：步驟 ② 第一階段，關、開・冷都完成（36／54 格），接著重起讀回（約 20 分）。①冒煙 20:30 完成。全部預計 00:30–01:30（含 ⑤，預估）",
+    "note_en": "Running: step 2 stage 1 — off and on-cold done (36/54 cells), reload next (~20 min). Smoke done 20:30. All done ~00:30–01:30 incl. step 5 (estimate)"
    },
    {
     "n": 5,

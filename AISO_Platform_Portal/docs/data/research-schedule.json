@@ -486,11 +486,11 @@
      "study": [
       "a2"
      ],
-     "time_en": "GPU 3, step 1 smoke done 20:30; step 2 from 20:30, done around 00:10–01:10 (estimate)",
-     "time_zh": "GPU 3，步驟 ① 冒煙 20:30 完成；步驟 ② 20:30 開始，預計 00:10–01:10 前後完成（預估）",
+     "time_en": "GPU 3, smoke done 20:30; step 2 stage 1 off and on-cold done (36/54 cells, 21:20), reload next; all done ~00:30–01:30 incl. step 5 (estimate)",
+     "time_zh": "GPU 3，① 冒煙 20:30 完成；② 第一階段關、開・冷完成（36／54 格，21:20），接著重起讀回；全部預計 00:30–01:30（含 ⑤，預估）",
      "st": [
-      "Running: step 2",
-      "執行中：步驟 ②",
+      "Running: step 2 stage 1 (36/54)",
+      "執行中：步驟 ② 第一階段（36／54 格）",
       "run"
      ],
      "what_en": "With aiDAPTIV on vs off, how do first word and speed differ; at 30 users × 16K, what happens when the overflow goes to SSD",
