@@ -8,6 +8,16 @@
    "rows": [
     {
      "cat": "memory",
+     "zh": "A2 步驟 ③ 第二階段：Muse aiDAPTIV 關／開・冷，NP 10、15、20（GPU 3）",
+     "en": "A2 step 3 stage 2: Muse aiDAPTIV off / on cold, NP 10, 15, 20 (GPU 3)",
+     "time_zh": "12/23 23:17 完成（研發部已核對）",
+     "time_en": "Done 12/23 23:17 (checked by R&D)",
+     "what_zh": "開・冷相較於關，首字 p95 慢 3–6%（平均慢 5–11%），每人速度相同；只有 1K 達標，4K、16K 在各人數都未達標；20 × 16K 開・冷執行時兩張卡同時寫 SSD",
+     "what_en": "On (cold) vs off: first-word p95 3–6% slower (mean 5–11%), same per-user speed; only 1K passes, 4K and 16K over at every NP; 20 × 16K on-cold ran while both GPUs wrote the SSD",
+     "href": "stress-test-pro6000-3051.html"
+    },
+    {
+     "cat": "memory",
      "zh": "A2 步驟 ② 第一階段：Muse aiDAPTIV 關／開・冷／重起後讀回，NP 1、5（GPU 3）",
      "en": "A2 step 2 stage 1: Muse aiDAPTIV off / on cold / reload, NP 1, 5 (GPU 3)",
      "time_zh": "12/23 21:45 完成",
