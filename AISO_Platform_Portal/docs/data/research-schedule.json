@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-22 11:15",
+ "as_of": "2026-12-23 15:59",
  "sections": [
   {
    "key": "done",
@@ -560,6 +560,70 @@
       "擋住：AISO1 連不上",
       "bk"
      ]
+    },
+    {
+     "cat": "memory",
+     "en": "New aiDAPTIV: does it start and answer one request? (A0–A3 total about 5.5–7.5 h of GPU 7, estimate; GPU 7 is in use by a colleague, on hold)",
+     "zh": "新版 aiDAPTIV 能不能起來、回一次請求？（A0–A3 合計約 5.5–7.5 小時 GPU 7 時間，預估；GPU 7 目前同事使用中，暫緩）",
+     "queue": 7,
+     "st": [
+      "Waiting: GPU 7 / David sets the order",
+      "等 GPU 7／等 David 決定開跑順序",
+      "ap"
+     ],
+     "study": [
+      "a0"
+     ],
+     "time_en": "GPU 7, about 30–45 min (estimate)",
+     "time_zh": "GPU 7 約 30–45 分（預估）"
+    },
+    {
+     "cat": "memory",
+     "en": "aiDAPTIV on / off vs llama.cpp Q4_K_M: how many more users?",
+     "zh": "aiDAPTIV 開／關對 llama.cpp Q4_K_M：多撐幾人？",
+     "queue": 8,
+     "st": [
+      "Waiting: GPU 7 / David sets the order",
+      "等 GPU 7／等 David 決定開跑順序",
+      "ap"
+     ],
+     "study": [
+      "a1"
+     ],
+     "time_en": "GPU 7, about 1.5–2 h (estimate)",
+     "time_zh": "GPU 7 約 1.5–2 小時（預估）"
+    },
+    {
+     "cat": "memory",
+     "en": "Muse with aiDAPTIV: users per card?",
+     "zh": "Muse 搭配 aiDAPTIV：一張卡撐幾人？",
+     "queue": 9,
+     "st": [
+      "Waiting: GPU 7 / David sets the order",
+      "等 GPU 7／等 David 決定開跑順序",
+      "ap"
+     ],
+     "study": [
+      "a2"
+     ],
+     "time_en": "GPU 7, about 2.5–3.5 h (estimate)",
+     "time_zh": "GPU 7 約 2.5–3.5 小時（預估）"
+    },
+    {
+     "cat": "memory",
+     "en": "Muse llama.cpp baseline, same day, same card",
+     "zh": "Muse llama.cpp 基準，同天同卡",
+     "queue": 10,
+     "st": [
+      "Waiting: GPU 7 / David sets the order",
+      "等 GPU 7／等 David 決定開跑順序",
+      "ap"
+     ],
+     "study": [
+      "a3"
+     ],
+     "time_en": "GPU 7, about 1 h (estimate)",
+     "time_zh": "GPU 7 約 1 小時（預估）"
     }
    ]
   }
@@ -785,6 +849,34 @@
    "zh": "C5｜Gemma、Inkling（AISO1 AMD）",
    "href": "research.html#cat-biz",
    "cat": "deploy"
+  },
+  {
+   "k": "a0",
+   "en": "A0 | Smoke test: Gemma 4 26B safetensors",
+   "zh": "A0｜冒煙：Gemma 4 26B safetensors",
+   "href": "research.html#cat-biz",
+   "cat": "memory"
+  },
+  {
+   "k": "a1",
+   "en": "A1 | Gemma 4 26B baseline (not the same baseline: engine and weights differ)",
+   "zh": "A1｜Gemma 4 26B 基準（非同基準：引擎與權重不同）",
+   "href": "research.html#cat-biz",
+   "cat": "memory"
+  },
+  {
+   "k": "a2",
+   "en": "A2 | Muse Glimmer 1.5 30B safetensors capacity (not the same baseline: engine and weights differ)",
+   "zh": "A2｜Muse Glimmer 1.5 30B safetensors 容量（非同基準：引擎與權重不同）",
+   "href": "glimmer-report.html",
+   "cat": "memory"
+  },
+  {
+   "k": "a3",
+   "en": "A3 | Muse Q4_K_M baseline (not the same baseline: engine and weights differ)",
+   "zh": "A3｜Muse Q4_K_M 基準（非同基準：引擎與權重不同）",
+   "href": "glimmer-report.html",
+   "cat": "memory"
   }
  ]
 }
