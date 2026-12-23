@@ -1,7 +1,7 @@
 {
  "dataset": "PRO6000 aiDAPTIV 3.05.1 (NXUNA305.1) · Muse Glimmer 1.5 30B",
- "updated": "2026-12-24 00:00",
- "live": false,
+ "updated": "2026-12-24 01:10",
+ "live": true,
  "note": "Without = aiDAPTIV off; Cold = aiDAPTIV on, first time; Warm = aiDAPTIV on, after a server restart, read back from SSD (NP 1, 5 and 30; at NP 30 the 100 GB SSD cache was too small, 0 hits). Each cell: 1 warm-up round not counted, then 3 scored rounds, new questions every round.",
  "comparability": {
   "text": "Own test: aiDAPTIV NXUNA305.1 (vLLM 0.33.0), ONE RTX PRO 6000 GPU, Muse Glimmer 1.5 30B BF16, max-model-len 20000, output 1024 (ignore_eos). Baseline = the same vLLM, weights and GPU with aiDAPTIV off. Questions: R&D's own generic SOP text, exact length on Muse's tokenizer (chat template adds 152 tokens, same in every mode). Muse thinks at its default strength (xhigh), so all 1024 output tokens are thinking; speed numbers count every generated token. Stage 3 (NP 30) ran on GPU 7, stage 2 on GPU 3; off and on of one stage always on the same GPU; both GPUs share one NVMe, iostat showed no overlapping writes. In this version a full GPU KV makes new requests wait in a queue (defer-on-GPU-KV-exhaust); the SSD stores KV for re-asked documents, it does not add concurrent capacity. Not comparable with 3.03 / 3.05 (other models) or llama.cpp."
@@ -79,7 +79,10 @@
     "cold": 0
    },
    "status": "PASS",
-   "phase": "aidsmoke"
+   "phase": "aidsmoke",
+   "ssd_gb": {
+    "cold": 100
+   }
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -125,7 +128,10 @@
     "cold": 0
    },
    "status": "PASS",
-   "phase": "aidsmoke"
+   "phase": "aidsmoke",
+   "ssd_gb": {
+    "cold": 100
+   }
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -171,7 +177,10 @@
     "cold": 0
    },
    "status": "PASS",
-   "phase": "aidsmoke"
+   "phase": "aidsmoke",
+   "ssd_gb": {
+    "cold": 100
+   }
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -226,7 +235,11 @@
     "warm": 0
    },
    "status": "PASS",
-   "phase": "aidstd1"
+   "phase": "aidstd1",
+   "ssd_gb": {
+    "cold": 100,
+    "warm": 100
+   }
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -281,7 +294,11 @@
     "warm": 0
    },
    "status": "PASS",
-   "phase": "aidstd1"
+   "phase": "aidstd1",
+   "ssd_gb": {
+    "cold": 100,
+    "warm": 100
+   }
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -336,7 +353,11 @@
     "warm": 0
    },
    "status": "PASS",
-   "phase": "aidstd1"
+   "phase": "aidstd1",
+   "ssd_gb": {
+    "cold": 100,
+    "warm": 100
+   }
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -391,7 +412,11 @@
     "warm": 0
    },
    "status": "PASS",
-   "phase": "aidstd1"
+   "phase": "aidstd1",
+   "ssd_gb": {
+    "cold": 100,
+    "warm": 100
+   }
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -446,7 +471,11 @@
     "warm": 0
    },
    "status": "PASS",
-   "phase": "aidstd1"
+   "phase": "aidstd1",
+   "ssd_gb": {
+    "cold": 100,
+    "warm": 100
+   }
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -501,7 +530,11 @@
     "warm": 0
    },
    "status": "OVER",
-   "phase": "aidstd1"
+   "phase": "aidstd1",
+   "ssd_gb": {
+    "cold": 100,
+    "warm": 100
+   }
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -547,7 +580,10 @@
     "cold": 0
    },
    "status": "PASS",
-   "phase": "aidstd2"
+   "phase": "aidstd2",
+   "ssd_gb": {
+    "cold": 100
+   }
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -593,7 +629,10 @@
     "cold": 0
    },
    "status": "OVER",
-   "phase": "aidstd2"
+   "phase": "aidstd2",
+   "ssd_gb": {
+    "cold": 100
+   }
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -639,7 +678,10 @@
     "cold": 0
    },
    "status": "OVER",
-   "phase": "aidstd2"
+   "phase": "aidstd2",
+   "ssd_gb": {
+    "cold": 100
+   }
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -685,7 +727,10 @@
     "cold": 0
    },
    "status": "PASS",
-   "phase": "aidstd2"
+   "phase": "aidstd2",
+   "ssd_gb": {
+    "cold": 100
+   }
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -731,7 +776,10 @@
     "cold": 0
    },
    "status": "OVER",
-   "phase": "aidstd2"
+   "phase": "aidstd2",
+   "ssd_gb": {
+    "cold": 100
+   }
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -777,7 +825,10 @@
     "cold": 0
    },
    "status": "OVER",
-   "phase": "aidstd2"
+   "phase": "aidstd2",
+   "ssd_gb": {
+    "cold": 100
+   }
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -823,7 +874,10 @@
     "cold": 0
    },
    "status": "PASS",
-   "phase": "aidstd2"
+   "phase": "aidstd2",
+   "ssd_gb": {
+    "cold": 100
+   }
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -869,7 +923,10 @@
     "cold": 0
    },
    "status": "OVER",
-   "phase": "aidstd2"
+   "phase": "aidstd2",
+   "ssd_gb": {
+    "cold": 100
+   }
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -916,6 +973,9 @@
    },
    "status": "OVER",
    "phase": "aidstd2",
+   "ssd_gb": {
+    "cold": 100
+   },
    "nvme_overlap": [
     "cold"
    ],
@@ -975,6 +1035,10 @@
    },
    "status": "OVER",
    "phase": "aidstd3b",
+   "ssd_gb": {
+    "cold": 100,
+    "warm": 100
+   },
    "note": "讀回沒有命中（external hit 0）：aiDAPTIV SSD 設 100 GB（4 組 × 25 GB，約 196 萬 token，研發部估算），少於 30 人冷寫入約 263 萬 token；先寫的被擠掉，依序讀回時每次沒命中又擠掉下一題要讀的",
    "ssd_reload_hit": 0
   },
@@ -1032,6 +1096,10 @@
    },
    "status": "OVER",
    "phase": "aidstd3b",
+   "ssd_gb": {
+    "cold": 100,
+    "warm": 100
+   },
    "nvme_overlap": [
     "cold"
    ],
@@ -1092,6 +1160,10 @@
    },
    "status": "OVER",
    "phase": "aidstd3b",
+   "ssd_gb": {
+    "cold": 100,
+    "warm": 100
+   },
    "note": "讀回沒有命中（external hit 0）：aiDAPTIV SSD 設 100 GB（4 組 × 25 GB，約 196 萬 token，研發部估算），少於 30 人冷寫入約 263 萬 token；先寫的被擠掉，依序讀回時每次沒命中又擠掉下一題要讀的",
    "ssd_reload_hit": 0
   }
@@ -1141,7 +1213,10 @@
     "cold": 0
    },
    "status": "OVER",
-   "phase": "aidstd3"
+   "phase": "aidstd3",
+   "ssd_gb": {
+    "cold": 100
+   }
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -1187,7 +1262,10 @@
     "cold": 0
    },
    "status": "OVER",
-   "phase": "aidstd3"
+   "phase": "aidstd3",
+   "ssd_gb": {
+    "cold": 100
+   }
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -1234,7 +1312,10 @@
    },
    "status": "OVER",
    "note": "without 首字超過 60 秒照規則停，1 輪；cold 首字超過 60 秒照規則停，1 輪",
-   "phase": "aidstd3"
+   "phase": "aidstd3",
+   "ssd_gb": {
+    "cold": 100
+   }
   }
  ],
  "answer_check": {
@@ -1333,6 +1414,6 @@
    }
   ]
  },
- "ssd_kv_offload_gb": 100,
+ "ssd_kv_offload_gb": "per cell (ssd_gb): 100 GB stage 1 + first runs; 500 GB for NP 10-30 cold/warm rerun 12/24",
  "source_file": "requests.jsonl of aidsmoke / aidstd1-3 (Benchmark team), converted by R&D"
 }
