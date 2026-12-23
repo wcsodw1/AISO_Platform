@@ -1,8 +1,8 @@
 {
  "dataset": "PRO6000 aiDAPTIV 3.05.1 (NXUNA305.1) · Muse Glimmer 1.5 30B",
- "updated": "2026-12-24 01:50",
+ "updated": "2026-12-24 01:59",
  "live": true,
- "note": "Without = aiDAPTIV off; Cold = aiDAPTIV on, first time; Warm = aiDAPTIV on, after a server restart, read back from SSD (NP 1, 5 and 30; at NP 30 the 100 GB SSD cache was too small, 0 hits). Each cell: 1 warm-up round not counted, then 3 scored rounds, new questions every round.",
+ "note": "Without = aiDAPTIV off; Cold = aiDAPTIV on, first time; Warm = aiDAPTIV on, after a server restart, read back from SSD. SSD cache size per cell in ssd_gb: 100 GB for NP 1-5; NP 10-30 cold/warm rerun with 500 GB on 12/24 (the first 100 GB NP 30 read-back had 0 hits because the cache was too small; kept as ssd100_ttft_p95_ms). Read-back hits per cell in ssd_hit / reload_hit. Each cell: 1 warm-up round not counted, then 3 scored rounds, new questions every round.",
  "comparability": {
   "text": "Own test: aiDAPTIV NXUNA305.1 (vLLM 0.33.0), ONE RTX PRO 6000 GPU, Muse Glimmer 1.5 30B BF16, max-model-len 20000, output 1024 (ignore_eos). Baseline = the same vLLM, weights and GPU with aiDAPTIV off. Questions: R&D's own generic SOP text, exact length on Muse's tokenizer (chat template adds 152 tokens, same in every mode). Muse thinks at its default strength (xhigh), so all 1024 output tokens are thinking; speed numbers count every generated token. Stage 3 (NP 30) ran on GPU 7, stage 2 on GPU 3; off and on of one stage always on the same GPU; both GPUs share one NVMe, iostat showed no overlapping writes. In this version a full GPU KV makes new requests wait in a queue (defer-on-GPU-KV-exhaust); the SSD stores KV for re-asked documents, it does not add concurrent capacity. Not comparable with 3.03 / 3.05 (other models) or llama.cpp."
  },
@@ -239,7 +239,22 @@
    "ssd_gb": {
     "cold": 100,
     "warm": 100
-   }
+   },
+   "ssd_hit": {
+    "cold": {
+     "hit": 0,
+     "total": 3,
+     "token_ratio": 0.1224
+    },
+    "warm": {
+     "hit": 3,
+     "total": 3,
+     "token_ratio": 0.9932
+    }
+   },
+   "reload_hit": 3,
+   "reload_total": 3,
+   "ssd_reload_hit": "3/3"
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -298,7 +313,22 @@
    "ssd_gb": {
     "cold": 100,
     "warm": 100
-   }
+   },
+   "ssd_hit": {
+    "cold": {
+     "hit": 0,
+     "total": 3,
+     "token_ratio": 0.0339
+    },
+    "warm": {
+     "hit": 3,
+     "total": 3,
+     "token_ratio": 0.9981
+    }
+   },
+   "reload_hit": 3,
+   "reload_total": 3,
+   "ssd_reload_hit": "3/3"
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -357,7 +387,22 @@
    "ssd_gb": {
     "cold": 100,
     "warm": 100
-   }
+   },
+   "ssd_hit": {
+    "cold": {
+     "hit": 0,
+     "total": 3,
+     "token_ratio": 0.0087
+    },
+    "warm": {
+     "hit": 3,
+     "total": 3,
+     "token_ratio": 0.9995
+    }
+   },
+   "reload_hit": 3,
+   "reload_total": 3,
+   "ssd_reload_hit": "3/3"
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -416,7 +461,22 @@
    "ssd_gb": {
     "cold": 100,
     "warm": 100
-   }
+   },
+   "ssd_hit": {
+    "cold": {
+     "hit": 0,
+     "total": 15,
+     "token_ratio": 0.1224
+    },
+    "warm": {
+     "hit": 15,
+     "total": 15,
+     "token_ratio": 0.9932
+    }
+   },
+   "reload_hit": 15,
+   "reload_total": 15,
+   "ssd_reload_hit": "15/15"
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -475,7 +535,22 @@
    "ssd_gb": {
     "cold": 100,
     "warm": 100
-   }
+   },
+   "ssd_hit": {
+    "cold": {
+     "hit": 0,
+     "total": 15,
+     "token_ratio": 0.0339
+    },
+    "warm": {
+     "hit": 15,
+     "total": 15,
+     "token_ratio": 0.9981
+    }
+   },
+   "reload_hit": 15,
+   "reload_total": 15,
+   "ssd_reload_hit": "15/15"
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -534,7 +609,22 @@
    "ssd_gb": {
     "cold": 100,
     "warm": 100
-   }
+   },
+   "ssd_hit": {
+    "cold": {
+     "hit": 0,
+     "total": 15,
+     "token_ratio": 0.0087
+    },
+    "warm": {
+     "hit": 15,
+     "total": 15,
+     "token_ratio": 0.9988
+    }
+   },
+   "reload_hit": 15,
+   "reload_total": 15,
+   "ssd_reload_hit": "15/15"
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -583,6 +673,13 @@
    "phase": "aidstd2",
    "ssd_gb": {
     "cold": 500
+   },
+   "ssd_hit": {
+    "cold": {
+     "hit": 0,
+     "total": 30,
+     "token_ratio": 0.1224
+    }
    },
    "ssd100_ttft_p95_ms": {
     "cold": 1795
@@ -640,6 +737,13 @@
    "ssd_gb": {
     "cold": 500
    },
+   "ssd_hit": {
+    "cold": {
+     "hit": 0,
+     "total": 30,
+     "token_ratio": 0.0339
+    }
+   },
    "ssd100_ttft_p95_ms": {
     "cold": 6568
    }
@@ -691,6 +795,13 @@
    "phase": "aidstd2",
    "ssd_gb": {
     "cold": 500
+   },
+   "ssd_hit": {
+    "cold": {
+     "hit": 0,
+     "total": 30,
+     "token_ratio": 0.0087
+    }
    },
    "ssd100_ttft_p95_ms": {
     "cold": 26597
@@ -744,6 +855,13 @@
    "ssd_gb": {
     "cold": 500
    },
+   "ssd_hit": {
+    "cold": {
+     "hit": 0,
+     "total": 45,
+     "token_ratio": 0.1224
+    }
+   },
    "ssd100_ttft_p95_ms": {
     "cold": 2580
    }
@@ -795,6 +913,13 @@
    "phase": "aidstd2",
    "ssd_gb": {
     "cold": 500
+   },
+   "ssd_hit": {
+    "cold": {
+     "hit": 0,
+     "total": 45,
+     "token_ratio": 0.0339
+    }
    },
    "ssd100_ttft_p95_ms": {
     "cold": 9821
@@ -852,6 +977,13 @@
    "ssd_gb": {
     "cold": 500
    },
+   "ssd_hit": {
+    "cold": {
+     "hit": 0,
+     "total": 45,
+     "token_ratio": 0.0087
+    }
+   },
    "ssd100_ttft_p95_ms": {
     "cold": 39600
    },
@@ -907,6 +1039,13 @@
    "phase": "aidstd2",
    "ssd_gb": {
     "cold": 500
+   },
+   "ssd_hit": {
+    "cold": {
+     "hit": 0,
+     "total": 60,
+     "token_ratio": 0.1224
+    }
    },
    "ssd100_ttft_p95_ms": {
     "cold": 3434
@@ -964,6 +1103,13 @@
    "ssd_gb": {
     "cold": 500
    },
+   "ssd_hit": {
+    "cold": {
+     "hit": 0,
+     "total": 60,
+     "token_ratio": 0.0339
+    }
+   },
    "ssd100_ttft_p95_ms": {
     "cold": 12997
    }
@@ -977,19 +1123,19 @@
    "gpu": 3,
    "ttft_ms": {
     "without": 31580.7,
-    "cold": 33590.1
+    "cold": 33609.4
    },
    "ttft_p95_ms": {
     "without": 51427.0,
-    "cold": 52922.0
+    "cold": 52963.0
    },
    "ttft_max_ms": {
     "without": 51532.0,
-    "cold": 53025.0
+    "cold": 53074.0
    },
    "tpot_ms": {
     "without": 69.335,
-    "cold": 68.768
+    "cold": 68.775
    },
    "aggregate_tps": {
     "without": 199.8,
@@ -1001,28 +1147,35 @@
    },
    "decode_tps_min": {
     "without": 10.89,
-    "cold": 10.89
+    "cold": 10.88
    },
    "n": {
     "without": 60,
-    "cold": 40
+    "cold": 60
    },
    "failed": {
     "without": 0,
     "cold": 0
    },
    "status": "OVER",
-   "note": "cold 只有 2 輪；cold 與另一張卡的 aiDAPTIV 同時用 NVMe",
    "phase": "aidstd2",
    "ssd_gb": {
     "cold": 500
+   },
+   "ssd_hit": {
+    "cold": {
+     "hit": 0,
+     "total": 60,
+     "token_ratio": 0.0087
+    }
    },
    "ssd100_ttft_p95_ms": {
     "cold": 52832
    },
    "nvme_overlap": [
     "cold"
-   ]
+   ],
+   "note": "cold 與另一張卡的 aiDAPTIV 同時用 NVMe"
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -1082,6 +1235,21 @@
     "cold": 500,
     "warm": 500
    },
+   "ssd_hit": {
+    "cold": {
+     "hit": 0,
+     "total": 90,
+     "token_ratio": 0.1224
+    },
+    "warm": {
+     "hit": 90,
+     "total": 90,
+     "token_ratio": 0.9932
+    }
+   },
+   "reload_hit": 90,
+   "reload_total": 90,
+   "ssd_reload_hit": "90/90",
    "ssd100_ttft_p95_ms": {
     "cold": 4965,
     "warm": 4956
@@ -1150,6 +1318,21 @@
     "cold": 500,
     "warm": 500
    },
+   "ssd_hit": {
+    "cold": {
+     "hit": 0,
+     "total": 90,
+     "token_ratio": 0.0339
+    },
+    "warm": {
+     "hit": 90,
+     "total": 90,
+     "token_ratio": 0.9981
+    }
+   },
+   "reload_hit": 90,
+   "reload_total": 90,
+   "ssd_reload_hit": "90/90",
    "ssd100_ttft_p95_ms": {
     "cold": 19397,
     "warm": 19370
@@ -1218,6 +1401,21 @@
     "cold": 500,
     "warm": 500
    },
+   "ssd_hit": {
+    "cold": {
+     "hit": 0,
+     "total": 90,
+     "token_ratio": 0.0087
+    },
+    "warm": {
+     "hit": 90,
+     "total": 90,
+     "token_ratio": 0.9977
+    }
+   },
+   "reload_hit": 90,
+   "reload_total": 90,
+   "ssd_reload_hit": "90/90",
    "ssd100_ttft_p95_ms": {
     "cold": 79517,
     "warm": 79684
