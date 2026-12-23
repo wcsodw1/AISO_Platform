@@ -1,6 +1,6 @@
 {
  "dataset": "PRO6000 aiDAPTIV 3.05.1 (NXUNA305.1) · Muse Glimmer 1.5 30B",
- "updated": "2026-12-23 21:43",
+ "updated": "2026-12-23 21:47",
  "live": true,
  "note": "Without = aiDAPTIV off; Cold = aiDAPTIV on, first time; Warm = aiDAPTIV on, after a server restart, read back from SSD (stage 1 only). Each cell: 1 warm-up round not counted, then 3 scored rounds, new questions every round.",
  "comparability": {
@@ -175,39 +175,48 @@
    "input": 1024,
    "ttft_ms": {
     "without": 324.7,
-    "cold": 334.7
+    "cold": 334.7,
+    "warm": 218.3
    },
    "ttft_p95_ms": {
     "without": 329.0,
-    "cold": 336.0
+    "cold": 336.0,
+    "warm": 222.0
    },
    "ttft_max_ms": {
     "without": 329.0,
-    "cold": 336.0
+    "cold": 336.0,
+    "warm": 222.0
    },
    "tpot_ms": {
     "without": 40.49,
-    "cold": 40.511
+    "cold": 40.511,
+    "warm": 40.529
    },
    "aggregate_tps": {
     "without": 24.5,
-    "cold": 24.5
+    "cold": 24.5,
+    "warm": 24.6
    },
    "normalized_tps": {
     "without": 24.53,
-    "cold": 24.51
+    "cold": 24.51,
+    "warm": 24.57
    },
    "decode_tps_min": {
     "without": 24.7,
-    "cold": 24.68
+    "cold": 24.68,
+    "warm": 24.67
    },
    "n": {
     "without": 3,
-    "cold": 3
+    "cold": 3,
+    "warm": 3
    },
    "failed": {
     "without": 0,
-    "cold": 0
+    "cold": 0,
+    "warm": 0
    },
    "status": "PASS"
   },
@@ -219,39 +228,48 @@
    "input": 4096,
    "ttft_ms": {
     "without": 781.7,
-    "cold": 813.7
+    "cold": 813.7,
+    "warm": 232.7
    },
    "ttft_p95_ms": {
     "without": 784.0,
-    "cold": 822.0
+    "cold": 822.0,
+    "warm": 235.0
    },
    "ttft_max_ms": {
     "without": 784.0,
-    "cold": 822.0
+    "cold": 822.0,
+    "warm": 235.0
    },
    "tpot_ms": {
     "without": 40.881,
-    "cold": 40.898
+    "cold": 40.898,
+    "warm": 40.908
    },
    "aggregate_tps": {
     "without": 24.0,
-    "cold": 24.0
+    "cold": 24.0,
+    "warm": 24.3
    },
    "normalized_tps": {
     "without": 24.04,
-    "cold": 24.01
+    "cold": 24.01,
+    "warm": 24.33
    },
    "decode_tps_min": {
     "without": 24.46,
-    "cold": 24.45
+    "cold": 24.45,
+    "warm": 24.44
    },
    "n": {
     "without": 3,
-    "cold": 3
+    "cold": 3,
+    "warm": 3
    },
    "failed": {
     "without": 0,
-    "cold": 0
+    "cold": 0,
+    "warm": 0
    },
    "status": "PASS"
   },
@@ -263,39 +281,48 @@
    "input": 16384,
    "ttft_ms": {
     "without": 2746.0,
-    "cold": 2836.3
+    "cold": 2836.3,
+    "warm": 284.3
    },
    "ttft_p95_ms": {
     "without": 2751.0,
-    "cold": 2840.0
+    "cold": 2840.0,
+    "warm": 288.0
    },
    "ttft_max_ms": {
     "without": 2751.0,
-    "cold": 2840.0
+    "cold": 2840.0,
+    "warm": 288.0
    },
    "tpot_ms": {
     "without": 40.985,
-    "cold": 40.993
+    "cold": 40.993,
+    "warm": 40.997
    },
    "aggregate_tps": {
     "without": 22.9,
-    "cold": 22.9
+    "cold": 22.9,
+    "warm": 24.3
    },
    "normalized_tps": {
     "without": 22.92,
-    "cold": 22.87
+    "cold": 22.87,
+    "warm": 24.25
    },
    "decode_tps_min": {
     "without": 24.4,
-    "cold": 24.39
+    "cold": 24.39,
+    "warm": 24.39
    },
    "n": {
     "without": 3,
-    "cold": 3
+    "cold": 3,
+    "warm": 3
    },
    "failed": {
     "without": 0,
-    "cold": 0
+    "cold": 0,
+    "warm": 0
    },
    "status": "PASS"
   },
@@ -307,39 +334,48 @@
    "input": 1024,
    "ttft_ms": {
     "without": 932.3,
-    "cold": 980.8
+    "cold": 980.8,
+    "warm": 261.6
    },
    "ttft_p95_ms": {
     "without": 945.0,
-    "cold": 1000.0
+    "cold": 1000.0,
+    "warm": 274.0
    },
    "ttft_max_ms": {
     "without": 945.0,
-    "cold": 1000.0
+    "cold": 1000.0,
+    "warm": 274.0
    },
    "tpot_ms": {
     "without": 40.875,
-    "cold": 40.86
+    "cold": 40.86,
+    "warm": 40.789
    },
    "aggregate_tps": {
     "without": 119.8,
-    "cold": 119.7
+    "cold": 119.7,
+    "warm": 121.9
    },
    "normalized_tps": {
     "without": 23.95,
-    "cold": 23.94
+    "cold": 23.94,
+    "warm": 24.39
    },
    "decode_tps_min": {
     "without": 24.46,
-    "cold": 24.47
+    "cold": 24.47,
+    "warm": 24.51
    },
    "n": {
     "without": 15,
-    "cold": 15
+    "cold": 15,
+    "warm": 15
    },
    "failed": {
     "without": 0,
-    "cold": 0
+    "cold": 0,
+    "warm": 0
    },
    "status": "PASS"
   },
@@ -351,39 +387,48 @@
    "input": 4096,
    "ttft_ms": {
     "without": 3210.4,
-    "cold": 3361.7
+    "cold": 3361.7,
+    "warm": 284.6
    },
    "ttft_p95_ms": {
     "without": 3280.0,
-    "cold": 3434.0
+    "cold": 3434.0,
+    "warm": 297.0
    },
    "ttft_max_ms": {
     "without": 3280.0,
-    "cold": 3434.0
+    "cold": 3434.0,
+    "warm": 297.0
    },
    "tpot_ms": {
     "without": 41.353,
-    "cold": 41.348
+    "cold": 41.348,
+    "warm": 41.321
    },
    "aggregate_tps": {
     "without": 112.5,
-    "cold": 112.1
+    "cold": 112.1,
+    "warm": 120.3
    },
    "normalized_tps": {
     "without": 22.5,
-    "cold": 22.43
+    "cold": 22.43,
+    "warm": 24.06
    },
    "decode_tps_min": {
     "without": 24.15,
-    "cold": 24.17
+    "cold": 24.17,
+    "warm": 24.2
    },
    "n": {
     "without": 15,
-    "cold": 15
+    "cold": 15,
+    "warm": 15
    },
    "failed": {
     "without": 0,
-    "cold": 0
+    "cold": 0,
+    "warm": 0
    },
    "status": "PASS"
   },
@@ -395,39 +440,48 @@
    "input": 16384,
    "ttft_ms": {
     "without": 11257.3,
-    "cold": 12167.9
+    "cold": 12167.9,
+    "warm": 459.5
    },
    "ttft_p95_ms": {
     "without": 12907.0,
-    "cold": 13376.0
+    "cold": 13376.0,
+    "warm": 578.0
    },
    "ttft_max_ms": {
     "without": 12907.0,
-    "cold": 13376.0
+    "cold": 13376.0,
+    "warm": 578.0
    },
    "tpot_ms": {
     "without": 43.444,
-    "cold": 42.968
+    "cold": 42.968,
+    "warm": 42.006
    },
    "aggregate_tps": {
     "without": 91.9,
-    "cold": 91.2
+    "cold": 91.2,
+    "warm": 117.9
    },
    "normalized_tps": {
     "without": 18.38,
-    "cold": 18.25
+    "cold": 18.25,
+    "warm": 23.58
    },
    "decode_tps_min": {
     "without": 21.36,
-    "cold": 21.86
+    "cold": 21.86,
+    "warm": 23.78
    },
    "n": {
     "without": 15,
-    "cold": 15
+    "cold": 15,
+    "warm": 15
    },
    "failed": {
     "without": 0,
-    "cold": 0
+    "cold": 0,
+    "warm": 0
    },
    "status": "OVER"
   }
