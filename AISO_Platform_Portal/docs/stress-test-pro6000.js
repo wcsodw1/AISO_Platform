@@ -30,7 +30,7 @@ function controls(){
 }
 const ROUNDS=r=>{const o={};if(!DS.thresholds||!r||!r.n)return o;SERIES.forEach(s=>{const n=r.n[s.key];if(n!=null&&r.np&&n/r.np<3)o[s.key]=Math.round(n/r.np)});return o};
 const NVNOTE=["two GPUs writing the SSD at the same time","兩張卡同時寫 SSD"];
-const CNOTE=r=>String((r&&r.note)||"").replace(/cold 與另一張卡的 aiDAPTIV 同時用 NVMe[；;]?/,"").trim();
+const CNOTE=r=>String((r&&r.note)||"").replace(/(cold|warm)(、(cold|warm))* 與另一張卡的 aiDAPTIV 同時用 NVMe[；;]?/,"").trim();
 const RNOTE=c=>[`${c} round (first word over 60 s, stopped by the rule)`,`${c} 輪（超過 60 秒，照規則停）`];
 function metrics(){
  const w=Math.max(320,($s("pMetrics").clientWidth||860)-100);
@@ -60,7 +60,7 @@ function params(){
 }
 function table(){
  const WP=window.PRO_SERIES_PENDING||{},f=(o,k,mk,d)=>{const v=o&&o[k]&&o[k][mk];if((v==null||WP[mk]?.force)&&WP[mk]&&WP[mk].np.includes(NP))return `<td style="color:#d8c779;white-space:nowrap">${esc(WP[mk].zh)}</td>`;return `<td>${num(k==="ttft_ms"?v/1000:v,d)}</td>`};
- const TH=DS.thresholds,pass=r=>{if(!TH||!r.status)return "";const ok=r.status==="PASS";const p95=r.ttft_p95_ms||{},mn=r.decode_tps_min||{},fl=r.failed||{};const rd=(window.PRO_PENDING||{})[r.np]?{}:ROUNDS(r),nv=r.nvme_overlap||[];const hit0=r.ssd_reload_hit===0&&!((window.PRO_SERIES_PENDING||{}).warm||{np:[]}).np.includes(r.np)?`<br><span style="color:#ef8f78">Warm 讀回 0 命中：SSD 只設 ${DS.ssd_kv_offload_gb||"—"} GB，放不下 ${r.np} 人的資料</span>`:"";const why0=SERIES.filter(s=>p95[s.key]!=null).map(s=>`${s.sum}: p95 ${num(p95[s.key]/1000,2)} s · min ${num(mn[s.key],1)} tok/s · ${fl[s.key]||0} failed${rd[s.key]?` · <span style="color:#d8c779">${RNOTE(rd[s.key])[1]}</span>`:""}${nv.includes(s.key)?` · <span style="color:#d8c779">${NVNOTE[1]}</span>`:""}`).join("<br>");const why=why0+hit0;return `<td class="l"><b style="color:${ok?"#6fdc9a":"#ef8f78"}">${ok?"✅ PASS":"❌ OVER"}</b><small>${why}</small></td>`};
+ const TH=DS.thresholds,pass=r=>{if(!TH||!r.status)return "";const ok=r.status==="PASS";const p95=r.ttft_p95_ms||{},mn=r.decode_tps_min||{},fl=r.failed||{};const rd=(window.PRO_PENDING||{})[r.np]?{}:ROUNDS(r),nv=r.nvme_overlap||[];const hit0=r.ssd_reload_hit===0&&!((window.PRO_SERIES_PENDING||{}).warm||{np:[]}).np.includes(r.np)?`<br><span style="color:#ef8f78">Warm 讀回 0 命中：SSD 只設 ${DS.ssd_kv_offload_gb||"—"} GB，放不下 ${r.np} 人的資料</span>`:"";const why0=SERIES.filter(s=>p95[s.key]!=null).map(s=>`${s.sum}: p95 ${num(p95[s.key]/1000,2)} s · min ${num(mn[s.key],1)} tok/s · ${fl[s.key]||0} failed${rd[s.key]?` · <span style="color:#d8c779">${RNOTE(rd[s.key])[1]}</span>`:""}${nv.includes(s.key)?` · <span style="color:#d8c779">${NVNOTE[1]}</span>`:""}${r.ssd_gb&&r.ssd_gb[s.key]?` · SSD ${r.ssd_gb[s.key]} GB`:""}`).join("<br>");const why=why0+hit0;return `<td class="l"><b style="color:${ok?"#6fdc9a":"#ef8f78"}">${ok?"✅ PASS":"❌ OVER"}</b><small>${why}</small></td>`};
  const rows=INPUTS.map(i=>{const r=cell(i);if(!r)return `<tr class="st-ovrow"><td>${kn(i)}</td><td colspan="${TH?13:12}"><span class="st-wait">未測 Not tested</span></td></tr>`;
   return `<tr><td>${kn(i)}</td>${pass(r)}${SERIES.map(s=>f(r,"ttft_ms",s.key,2)).join("")}${SERIES.map(s=>f(r,"tpot_ms",s.key,1)).join("")}${SERIES.map(s=>f(r,"normalized_tps",s.key,1)).join("")}${SERIES.map(s=>f(r,"aggregate_tps",s.key,1)).join("")}</tr>`}).join("");
  const grp=(t,u)=>`<th class="l" colspan="3">${t}<small>${u}</small></th>`;

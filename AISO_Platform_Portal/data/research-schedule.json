@@ -8,12 +8,12 @@
    "rows": [
     {
      "cat": "memory",
-     "zh": "A2 步驟 ④ 第三階段：Muse aiDAPTIV 關／開・冷／重起讀回，NP 30（GPU 7，補測每格 3 輪）",
-     "en": "A2 step 4 stage 3: Muse aiDAPTIV off / on cold / reload, NP 30 (GPU 7, re-run, 3 rounds per cell)",
-     "time_zh": "12/23 23:52 完成（研發部已核對）",
-     "time_en": "Done 12/23 23:52 (checked by R&D)",
-     "what_zh": "開・冷相較於關，首字 p95 慢 3–5%（平均慢 6–11%），每人速度相當；1K、4K、16K 都未達標；重起後讀回 0 命中：SSD 設 100 GB（約 196 萬 token，研發部估算），少於 30 人冷寫入的約 263 萬 token，先寫入的被擠掉",
-     "what_en": "On (cold) vs off: first-word p95 3–5% slower (mean 6–11%), per-user speed about the same; 1K / 4K / 16K all over; reload after restart had 0 hits: the 100 GB SSD cache (≈ 1.96 M tokens, R&D estimate) is smaller than the ≈ 2.63 M tokens 30 users write when cold",
+     "zh": "A2 步驟 ④ 第三階段：Muse aiDAPTIV 關／開・冷／重起讀回，NP 30（GPU 7，SSD 500 GB，每格 3 輪）",
+     "en": "A2 step 4 stage 3: Muse aiDAPTIV off / on cold / reload, NP 30 (GPU 7, SSD 500 GB, 3 rounds per cell)",
+     "time_zh": "12/24 01:51 完成（研發部已核對）",
+     "time_en": "Done 12/24 01:51 (checked by R&D)",
+     "what_zh": "開・冷比關首字 p95 慢 3–5%；重起後從 SSD 讀回，首字比關快 89–97%（16K：79.3 秒 → 2.0 秒），16K 最慢的人 8.2 → 17.8 tok/s；讀回後 1K 達標，4K、16K 最慢速度仍未達標；SSD 設 100 GB 時讀回 0 命中",
+     "what_en": "On-cold vs off: first-word p95 3–5% slower; reload from SSD after restart: first word 89–97% faster than off (16K: 79.3 s → 2.0 s), slowest user at 16K 8.2 → 17.8 tok/s; with reload 1K passes, 4K / 16K still over on slowest speed; with SSD at 100 GB reload had 0 hits",
      "href": "stress-test-pro6000-3051.html"
     },
     {
@@ -526,8 +526,8 @@
      "study": [
       "a2"
      ],
-     "time_en": "From 01:07, re-run Cold + Warm (reload) with SSD 500 GB, 3 rounds per cell; GPU 3 NP 10/15/20, GPU 7 NP 30; done ~03:30 (estimate)",
-     "time_zh": "01:07 開始補跑冷＋暖（讀回），SSD 改 500 GB，每格 3 輪；GPU 3 跑 NP 10／15／20，GPU 7 跑 NP 30；約 03:30 完成（預估）",
+     "time_en": "01:51: NP 30 Cold + Warm done (SSD 500 GB, all reloads hit); GPU 3 NP 10/15/20 Cold done, Warm next, done ~02:30 (estimate); GPU 7 free",
+     "time_zh": "01:51：NP 30 冷＋暖完成（SSD 500 GB，讀回全部命中）；GPU 3 的 NP 10／15／20 冷跑完，接著做暖，約 02:30 完成（預估）；GPU 7 已空出",
      "st": [
       "Running: re-run Cold + Warm, SSD 500 GB",
       "執行中：補跑冷＋暖（SSD 500 GB）",

@@ -1789,7 +1789,7 @@
  ],
  "today": {
   "date": "2026-12-23",
-  "updated": "01:07",
+  "updated": "01:51",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1799,9 +1799,9 @@
     "en": "A2 aiDAPTIV Muse, four steps (with smoke) · NP 1–30 × 1K / 4K / 16K; baseline = same vLLM, same BF16, aiDAPTIV off",
     "status": "run",
     "start": "01:07",
-    "end": "03:30",
-    "note_zh": "執行中 01:07：補跑冷＋暖（讀回），SSD 改 500 GB，每格 3 輪；GPU 3 跑 NP 10／15／20，GPU 7 跑 NP 30，約 03:30 完成（預估）",
-    "note_en": "Running 01:07: re-run Cold + Warm (reload) with SSD 500 GB, 3 rounds per cell; GPU 3 NP 10/15/20, GPU 7 NP 30; done ~03:30 (estimate)"
+    "end": "02:30",
+    "note_zh": "執行中 01:51：NP 30 冷＋暖已完成（SSD 500 GB，讀回全部命中）；GPU 3 的 NP 10／15／20 冷跑完，接著重啟做暖，約 02:30 完成（預估）；GPU 7 已空出",
+    "note_en": "Running 01:51: NP 30 Cold + Warm done (SSD 500 GB, all reloads hit); GPU 3 NP 10/15/20 Cold done, Warm next, done ~02:30 (estimate); GPU 7 free"
    },
    {
     "n": 6,
