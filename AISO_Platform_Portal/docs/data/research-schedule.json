@@ -8,6 +8,16 @@
    "rows": [
     {
      "cat": "memory",
+     "zh": "A2 步驟 ② 第一階段：Muse aiDAPTIV 關／開・冷／重起後讀回，NP 1、5（GPU 3）",
+     "en": "A2 step 2 stage 1: Muse aiDAPTIV off / on cold / reload, NP 1, 5 (GPU 3)",
+     "time_zh": "12/23 21:45 完成",
+     "time_en": "Done 12/23 21:45",
+     "what_zh": "重起後讀回首字快 33–96%；5 人 × 16K 首字 p95 12.9→0.58 秒，從未達標變達標；開・冷比關慢 3–8%，速度相同；54 格、0 失敗（研發部已核對）",
+     "what_en": "Reload cuts first word by 33–96%; 5 users × 16K first-word p95 12.9→0.58 s, from over to pass; on-cold 3–8% slower than off, same speed; 54 cells, 0 failures (checked by R&D)",
+     "href": "stress-test-pro6000-3051.html"
+    },
+    {
+     "cat": "memory",
      "zh": "A2 步驟 ① 冒煙：Muse aiDAPTIV 關／開（GPU 3）",
      "en": "A2 step 1 smoke: Muse aiDAPTIV off / on (GPU 3)",
      "time_zh": "12/23 20:30 完成",
@@ -486,11 +496,11 @@
      "study": [
       "a2"
      ],
-     "time_en": "GPU 3, smoke done 20:30; step 2 done 21:45; step 3 from 21:45 (GPU 3); step 4 NP 30 on GPU 7; all done ~00:30–01:30 incl. step 5 (estimate)",
-     "time_zh": "GPU 3，① 冒煙 20:30 完成；② 21:45 完成；③ 21:45 開始（GPU 3）；④ NP 30 改在 GPU 7；全部預計 00:30–01:30（含 ⑤，預估）",
+     "time_en": "GPU 3 step 3 (NP 10/15/20, from 21:45) and GPU 7 step 4 (NP 30, from 21:50) in parallel; steps 1–2 done; step 5 after both; all done ~23:45–00:45 (estimate)",
+     "time_zh": "GPU 3 跑 ③（NP 10／15／20，21:45 開始），GPU 7 同時跑 ④（NP 30，21:50 開始）；①② 已完成；兩邊跑完接 ⑤；全部預計 23:45–00:45（預估）",
      "st": [
-      "Running: step 3",
-      "執行中：步驟 ③",
+      "Running: steps 3 and 4",
+      "執行中：步驟 ③④",
       "run"
      ],
      "what_en": "With aiDAPTIV on vs off, how do first word and speed differ; at 30 users × 16K, what happens when the overflow goes to SSD",

@@ -220,13 +220,17 @@ def lr_sig():
     """Changes only when a round (cell) finishes or a step ends."""
     try:
         p = json.load(open(os.path.join(json.load(open(LR_CFG))["out"], "progress.json")))
+        try:
+            p7 = json.load(open(os.path.join(json.load(open(LR_CFG))["out"], "progress_gpu7.json")))
+        except (OSError, ValueError):
+            p7 = {}
     except (OSError, ValueError, KeyError):
         return ""
     try:
         rep = json.load(open(os.path.join(json.load(open(LR_CFG))["out"], LR_REPORT))).get("pro6000_runs")   # R&D rewrites every 10 min; push only when the numbers change
     except (OSError, ValueError):
         rep = None
-    return json.dumps([p.get("step"), p.get("cells_done"), p.get("state") == "step done", rep])
+    return json.dumps([p.get("step"), p.get("cells_done"), p.get("state") == "step done", rep, p7.get("step"), p7.get("cells_done"), p7.get("state")])
 
 
 def lr_publish(base):
@@ -239,6 +243,8 @@ def lr_publish(base):
     dst = os.path.join(base, LR_REL); os.makedirs(os.path.join(dst, "tokens"), exist_ok=True)
     try:
         shutil.copyfile(os.path.join(out, "progress.json"), os.path.join(dst, "progress.json"))
+        if os.path.exists(os.path.join(out, "progress_gpu7.json")):
+            shutil.copyfile(os.path.join(out, "progress_gpu7.json"), os.path.join(dst, "progress_gpu7.json"))
         shutil.copyfile(os.path.join(pr, "index.json"), os.path.join(dst, "index.json"))
     except OSError:
         return False

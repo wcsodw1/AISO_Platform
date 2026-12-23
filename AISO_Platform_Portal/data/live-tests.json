@@ -1789,7 +1789,7 @@
  ],
  "today": {
   "date": "2026-12-23",
-  "updated": "21:45",
+  "updated": "21:52",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1799,9 +1799,20 @@
     "en": "A2 aiDAPTIV Muse, four steps (with smoke) · NP 1–30 × 1K / 4K / 16K; baseline = same vLLM, same BF16, aiDAPTIV off",
     "status": "run",
     "start": "20:06",
-    "end": "00:30–01:30",
-    "note_zh": "執行中：步驟 ③ 第二階段（NP 10／15／20，GPU 3，21:45 開始）；①② 已完成；④ 第三階段（NP 30）改在 GPU 7（David 決定）。全部預計 00:30–01:30（含 ⑤，預估）",
-    "note_en": "Running: step 3 stage 2 (NP 10/15/20, GPU 3, from 21:45); steps 1–2 done; step 4 stage 3 (NP 30) moves to GPU 7 (David's call). All done ~00:30–01:30 incl. step 5 (estimate)"
+    "end": "23:45–00:45",
+    "note_zh": "執行中：GPU 3 跑步驟 ③ 第二階段（NP 10／15／20，21:45 開始），GPU 7 同時跑步驟 ④ 第三階段（NP 30，21:50 開始）；①② 已完成。兩邊跑完接 ⑤。全部預計 23:45–00:45（預估）",
+    "note_en": "Running: GPU 3 step 3 (NP 10/15/20, from 21:45) and GPU 7 step 4 (NP 30, from 21:50) in parallel; steps 1–2 done; step 5 after both. All done ~23:45–00:45 (estimate)"
+   },
+   {
+    "n": 6,
+    "gpu": 7,
+    "zh": "A2 步驟 ④ 第三階段：NP 30 × 1K／4K／16K，aiDAPTIV 關／開（同一格的關／開在同一張卡；與 GPU 3 共用同一顆 NVMe）",
+    "en": "A2 step 4 stage 3: NP 30 × 1K / 4K / 16K, aiDAPTIV off / on (off / on of a cell on the same card; shares one NVMe with GPU 3)",
+    "status": "run",
+    "start": "21:50",
+    "end": "23:45–00:45",
+    "note_zh": "執行中（David 確認改在 GPU 7）",
+    "note_en": "Running (David moved it to GPU 7)"
    },
    {
     "n": 5,

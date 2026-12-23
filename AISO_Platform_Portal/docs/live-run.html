@@ -49,6 +49,7 @@ label{cursor:pointer}
 html{color-scheme:dark}body.embed main{padding:0;max-width:none}body.embed .hide-embed{display:none}html.embed,body.embed{background:transparent}
 @media (max-width:760px){.io{grid-template-columns:minmax(0,1fr)}h1{font-size:24px}}
 #cells td,#cells th{white-space:nowrap}#cells small{font-size:16px}
+.pl+.pl{margin-top:10px}
 </style>
 </head>
 <body>
@@ -84,12 +85,14 @@ document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dat
 async function j(u){try{const r=await fetch(u+(u.includes("?")?"&":"?")+"nc="+Date.now());return r.ok?r:null}catch(e){return null}}
 async function loadOut(s,force){if(OUTS[s.n]&&!force)return OUTS[s.n];const r=await j(OUT+s.dir+"/requests.jsonl");
  OUTS[s.n]=r?(await r.text()).split("\n").filter(Boolean).map(l=>{try{return JSON.parse(l)}catch(e){return null}}).filter(Boolean):[];return OUTS[s.n]}
-async function progress(){const r=await j(OUT+"progress.json");P=r?await r.json():null;const el=$("#prog");
- if(!P){el.innerHTML=B("Not started.","尚未開跑。");return}
- const pct=P.cells_total?Math.round(100*P.cells_done/P.cells_total):0,s=STEPS[(P.step||1)-1];
- const now=P.cells_total?`${B("Now","正在跑")}：${P.input?esc(P.input>=16384?"16K":P.input>=4096?"4K":"1K")+"・":""}${P.np!=null?B(P.np+" users",P.np+" 人")+"・":""}${P.mode?B(M(P.mode)[0],M(P.mode)[1])+"・":""}${P.rnd!=null?rnd(P.rnd):""}`:B("Between steps","步驟之間，準備下一步");
- el.innerHTML=`<b>${B(s.en,s.zh)}</b>　${now}　<span class="muted">${B("cells","格")} ${P.cells_done??"—"} / ${P.cells_total??"—"}・${B("updated","更新")} ${esc(String(P.time||"").slice(11,16))}</span><div class="bar"><i style="width:${pct}%"></i></div>`;
- document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("run",+b.dataset.s===P.step&&P.state!=="step done"))}
+let P7=null;
+function pline(Q,g){const pct=Q.cells_total?Math.round(100*Q.cells_done/Q.cells_total):0,s=STEPS[(Q.step||1)-1];
+ const now=Q.state==="step done"?B("Step done","本步驟完成"):Q.cells_total?`${B("Now","正在跑")}：${Q.input?esc(Q.input>=16384?"16K":Q.input>=4096?"4K":"1K")+"・":""}${Q.np!=null?B(Q.np+" users",Q.np+" 人")+"・":""}${Q.mode?B(M(Q.mode)[0],M(Q.mode)[1])+"・":""}${Q.rnd!=null?rnd(Q.rnd):""}`:B("Between steps","步驟之間，準備下一步");
+ return `<div class="pl"><b>${g?`GPU ${g}・`:""}${B(s.en,s.zh)}</b>　${now}　<span class="muted">${B("cells","格")} ${Q.cells_done??"—"} / ${Q.cells_total??"—"}・${B("updated","更新")} ${esc(String(Q.time||"").slice(11,16))}</span><div class="bar"><i style="width:${Q.state==="step done"?100:pct}%"></i></div></div>`}
+async function progress(){const r=await j(OUT+"progress.json");P=r?await r.json():null;const r7=await j(OUT+"progress_gpu7.json");P7=r7?await r7.json():null;const el=$("#prog");
+ if(!P&&!P7){el.innerHTML=B("Not started.","尚未開跑。");return}
+ el.innerHTML=(P?pline(P,P7?3:0):"")+(P7?pline(P7,7):"");
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("run",[P,P7].some(Q=>Q&&+b.dataset.s===Q.step&&Q.state!=="step done")))}
 function tabs(){$("#tabs").innerHTML=STEPS.map(s=>`<button data-s="${s.n}" class="${s.n===st.step?"on":""}">${B(s.en,s.zh)}<small>${B(s.den,s.dzh)}</small></button>`).join("");
  document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{follow=false;st={step:+b.dataset.s,cell:null,qid:null};draw()})}
 function cellsOf(rows){const c=new Map();rows.forEach(r=>{const k=[r.ctx,r.np,r.mode==="cold"?"on_cold":r.mode,r.rnd].join("|");if(!c.has(k))c.set(k,{ctx:r.ctx,np:r.np,mode:r.mode,rnd:r.rnd,rows:[]});c.get(k).rows.push(r)});
