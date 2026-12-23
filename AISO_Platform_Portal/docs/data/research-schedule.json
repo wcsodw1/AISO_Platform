@@ -496,8 +496,8 @@
      "study": [
       "a2"
      ],
-     "time_en": "GPU 3 step 3 (NP 10/15/20, from 21:45) and GPU 7 step 4 (NP 30, from 21:50) in parallel; steps 1–2 done; step 5 after both; all done ~23:45–00:45 (estimate)",
-     "time_zh": "GPU 3 跑 ③（NP 10／15／20，21:45 開始），GPU 7 同時跑 ④（NP 30，21:50 開始）；①② 已完成；兩邊跑完接 ⑤；全部預計 23:45–00:45（預估）",
+     "time_en": "GPU 3: stage 2 off 1K/4K done, 16K running; GPU 7: stage 3 off done (30×16K over 60 s, stopped early), loading on-cold; all done ~23:45–00:45 incl. step 5 (estimate)",
+     "time_zh": "GPU 3：③ 第二階段「關」1K、4K 完成，正在跑 16K；GPU 7：④ 第三階段「關」完成（30×16K 首字超過 60 秒，提前停），正在載入「開・冷」；全部預計 23:45–00:45（含 ⑤，預估）",
      "st": [
       "Running: steps 3 and 4",
       "執行中：步驟 ③④",
