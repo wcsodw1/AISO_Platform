@@ -1,6 +1,6 @@
 {
  "dataset": "PRO6000 aiDAPTIV 3.05.1 (NXUNA305.1) · Muse Glimmer 1.5 30B",
- "updated": "2026-12-23 23:19",
+ "updated": "2026-12-23 23:26",
  "live": true,
  "note": "Without = aiDAPTIV off; Cold = aiDAPTIV on, first time; Warm = aiDAPTIV on, after a server restart, read back from SSD (stage 1 only). Each cell: 1 warm-up round not counted, then 3 scored rounds, new questions every round.",
  "comparability": {
@@ -1025,31 +1025,40 @@
    "input": 16384,
    "gpu": 7,
    "ttft_ms": {
-    "without": 44338.8
+    "without": 44338.8,
+    "cold": 46933.5
    },
    "ttft_p95_ms": {
-    "without": 77012.0
+    "without": 77012.0,
+    "cold": 79455.0
    },
    "ttft_max_ms": {
-    "without": 77152.0
+    "without": 77152.0,
+    "cold": 79631.0
    },
    "tpot_ms": {
-    "without": 86.556
+    "without": 86.556,
+    "cold": 86.43
    },
    "aggregate_tps": {
-    "without": 231.2
+    "without": 231.2,
+    "cold": 227.0
    },
    "normalized_tps": {
-    "without": 7.71
+    "without": 7.71,
+    "cold": 7.57
    },
    "decode_tps_min": {
-    "without": 8.26
+    "without": 8.26,
+    "cold": 8.2
    },
    "n": {
-    "without": 90
+    "without": 90,
+    "cold": 90
    },
    "failed": {
-    "without": 0
+    "without": 0,
+    "cold": 0
    },
    "status": "OVER",
    "phase": "aidstd3b"
