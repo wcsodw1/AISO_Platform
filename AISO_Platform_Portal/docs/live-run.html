@@ -95,10 +95,12 @@ function cellsOf(rows){const c=new Map();rows.forEach(r=>{const k=[r.ctx,r.np,r.
  return [...c.values()].sort((a,b)=>LORD[a.ctx]-LORD[b.ctx]||a.np-b.np||(MORD[a.mode]||9)-(MORD[b.mode]||9)||(a.rnd==="w"?-1:b.rnd==="w"?1:a.rnd-b.rnd))}
 function range(qs){const n=qs.map(q=>+num(q)).sort((a,b)=>a-b);return n.length>1&&n[n.length-1]-n[0]===n.length-1?String(n[0]).padStart(3,"0")+"–"+String(n[n.length-1]).padStart(3,"0"):n.map(x=>String(x).padStart(3,"0")).join("、")}
 async function draw(){
- tabs();const s=STEPS[st.step-1],rows=await loadOut(s),cells=cellsOf(rows);const el=$("#cells");
+ tabs();let s=STEPS[st.step-1],rows=await loadOut(s),fb=null;
+ if(follow&&!rows.length&&st.step>1)for(let k=st.step-2;k>=0;k--){const r2=await loadOut(STEPS[k]);if(r2.length){fb=[s,STEPS[k],k+1];s=STEPS[k];rows=r2;break}}
+ const cells=cellsOf(rows);const el=$("#cells");
  const last=rows[rows.length-1];
  if(follow&&last){const lq=last.prompt_id||last.qid;st.cell=cells.findIndex(c=>c.rows.includes(last));st.qid=lq}
- $("#live").innerHTML=last?`<label><input type="checkbox" id="fl" ${follow?"checked":""}> <b>${B("Follow the latest request","跟隨最新一筆")}</b></label>　<span class="muted">${B("Latest","最新一筆")}：${esc(last.ctx)}・${B(last.np+" users",last.np+" 人")}・${B(...M(last.mode))}・${rnd(last.rnd)}・${B("Q","題")} ${num(last.prompt_id||last.qid)}・${esc(last.time||"")}・${B("this step","本步驟已完成")} ${rows.length} ${B("requests","筆")}</span>`:"";
+ $("#live").innerHTML=(fb?`<p><b style="color:#d8c779">${B(`Step ${st.step} is warming up; its first result is not in yet. Below: the last request of step ${fb[2]}.`,`步驟 ${st.step} 暖機中，第一筆結果還沒出來；下面先顯示步驟 ${fb[2]} 的最後一筆。`)}</b></p>`:"")+(last?`<label><input type="checkbox" id="fl" ${follow?"checked":""}> <b>${B("Follow the latest request","跟隨最新一筆")}</b></label>　<span class="muted">${B("Latest","最新一筆")}：${esc(last.ctx)}・${B(last.np+" users",last.np+" 人")}・${B(...M(last.mode))}・${rnd(last.rnd)}・${B("Q","題")} ${num(last.prompt_id||last.qid)}・${esc(last.time||"")}・${B("this step","本步驟已完成")} ${rows.length} ${B("requests","筆")}</span>`:"");
  if($("#fl"))$("#fl").onchange=e=>{follow=e.target.checked;if(follow){st.step=P&&P.step?P.step:st.step;draw()}};
  if(!cells.length){const n=s.pre?Object.keys(IDX).filter(q=>q.startsWith(s.pre+"-1K-")).length:6;
   el.innerHTML=`<div class="box muted">${B(`Not run yet. This step uses ${n} questions per length; the table fills in as results arrive.`,`這一步還沒跑。每種長度用 ${n} 題；結果進來後，這裡會列出每一格用了哪些題。`)}</div>`;$("#detail").innerHTML="";return}
