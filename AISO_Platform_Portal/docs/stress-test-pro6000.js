@@ -70,7 +70,17 @@ function repeats(){
  el.innerHTML=RC.html({width:el.clientWidth,machines:[{key:"without",label:"Without aiDAPTIV",color:SERIES[0].color}],runsFor:()=>runs().filter(r=>r.model===MODEL&&r.output===OUT&&r.np===NP&&r.repeats&&r.repeats.without).map(r=>({np:r.np,input:r.input,repeats:{ttft_s:r.repeats.without.ttft_s}})),metric:"ttft_s",inputs:INPUTS,np:NP,title:`${MODEL} · Output ${ko(OUT)} · NP${NP}`});
  RC.bind(el);
 }
-function render(){controls();params();metrics();table();cover();repeats();notes()}
+function warmTable(){
+ const host=document.querySelector(".pro-sum");if(!host||!window.PRO_WARM_TABLE)return;let el=$s("pWarm");
+ if(!el){el=document.createElement("div");el.id="pWarm";el.className="table-wrap";el.style.margin="0 0 20px";host.after(el)}
+ const rs=DS.pro6000_runs.filter(r=>r.ttft_ms&&r.ttft_ms.warm!=null&&r.ttft_ms.without!=null).sort((a,b)=>a.np-b.np||a.input-b.input);
+ if(!rs.length){el.innerHTML="";return}
+ const pc=(a,b,low)=>{const p=(low?(a-b)/a:(b-a)/a)*100,c=p>=0.5?"#6fdc9a":p<=-0.5?"#ef8f78":"rgba(243,239,229,.72)";return `<span style="color:${c};font-weight:700">（${p>=0?"+":"−"}${Math.abs(p).toFixed(0)}%）</span>`};
+ const s=v=>(v/1000).toFixed(2);
+ el.innerHTML=`<table class="v2-table"><thead><tr><th class="l">Users × input<small class="zhs">人數 × 長度</small></th><th class="l">First word: OFF → SSD reload<small class="zhs">首字：OFF → 讀回（秒）</small></th><th class="l">Per user incl. first word: OFF → SSD reload<small class="zhs">每人實際速度（含等首字）：OFF → 讀回（tok/s）</small></th><th class="l">p95 pass<small class="zhs">首字 p95 達標</small></th></tr></thead><tbody>${rs.map(r=>{const t=r.ttft_ms,n=r.normalized_tps,p=r.ttft_p95_ms||{},ok=v=>v<=((DS.thresholds||{}).ttft_p95_ms_max||5000);
+  return `<tr><td class="l">${r.np} × ${kn(r.input)}</td><td class="l">${s(t.without)} → <b>${s(t.warm)}</b> ${pc(t.without,t.warm,true)}</td><td class="l">${num(n.without,1)} → <b>${num(n.warm,1)}</b> ${pc(n.without,n.warm,false)}</td><td class="l">${p.without!=null?`<span style="color:${ok(p.without)?"#6fdc9a":"#ef8f78"}">${ok(p.without)?"✅":"❌"} ${s(p.without)}</span> → <span style="color:${ok(p.warm)?"#6fdc9a":"#ef8f78"}">${ok(p.warm)?"✅":"❌"} ${s(p.warm)}</span>`:"—"}</td></tr>`}).join("")}</tbody></table>`;
+}
+function render(){controls();params();metrics();table();cover();repeats();notes();warmTable()}
 document.addEventListener("hvopen",()=>repeats());
 const loaded=(d,file)=>{DS=d;if(window.PRO_DATA_FILE)INPUTS=[...new Set(runs().map(r=>r.input))].sort((a,b)=>a-b);const dl=$s("pDl");if(dl)dl.href=file||"#";render();
  $s("pFoot").textContent=window.PRO_DATA_FILE?liveText(d):`資料更新至 ${DS.evidence_until}；由 data/benchmark-registry.json 登錄的 PRO6000 資料集自動帶入。`};
