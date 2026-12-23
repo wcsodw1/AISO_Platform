@@ -1,6 +1,6 @@
 {
  "machine": "PRO6000 · 8 × RTX PRO 6000 Blackwell 96 GB",
- "checked_at": "2026-12-24 02:16",
+ "checked_at": "2026-12-24 02:21",
  "stale_min": 15,
  "ok": true,
  "gpus": [
@@ -33,14 +33,14 @@
    "util": 100,
    "mem_gb": 82.5,
    "mem_total_gb": 95.6,
-   "temp": 64,
+   "temp": 63,
    "state": "test",
    "test": "A2 Muse aiDAPTIV",
    "segment": "step 6/4",
    "progress": {
-    "seg": 43,
+    "seg": 48,
     "of": 54,
-    "pct": 80
+    "pct": 89
    },
    "eta": null,
    "done": false
