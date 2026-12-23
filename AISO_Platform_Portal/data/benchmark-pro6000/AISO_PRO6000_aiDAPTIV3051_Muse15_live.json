@@ -1,6 +1,6 @@
 {
  "dataset": "PRO6000 aiDAPTIV 3.05.1 (NXUNA305.1) · Muse Glimmer 1.5 30B",
- "updated": "2026-12-23 23:05",
+ "updated": "2026-12-23 23:15",
  "live": true,
  "note": "Without = aiDAPTIV off; Cold = aiDAPTIV on, first time; Warm = aiDAPTIV on, after a server restart, read back from SSD (stage 1 only). Each cell: 1 warm-up round not counted, then 3 scored rounds, new questions every round.",
  "comparability": {
@@ -742,11 +742,11 @@
    "gpu": 3,
    "ttft_ms": {
     "without": 25038.4,
-    "cold": 26751.3
+    "cold": 26710.8
    },
    "ttft_p95_ms": {
     "without": 38533.0,
-    "cold": 39600.0
+    "cold": 39500.0
    },
    "ttft_max_ms": {
     "without": 38557.0,
@@ -754,15 +754,15 @@
    },
    "tpot_ms": {
     "without": 59.541,
-    "cold": 58.694
+    "cold": 58.67
    },
    "aggregate_tps": {
     "without": 178.7,
-    "cold": 177.0
+    "cold": 177.1
    },
    "normalized_tps": {
     "without": 11.91,
-    "cold": 11.8
+    "cold": 11.81
    },
    "decode_tps_min": {
     "without": 13.16,
@@ -770,14 +770,13 @@
    },
    "n": {
     "without": 45,
-    "cold": 15
+    "cold": 45
    },
    "failed": {
     "without": 0,
     "cold": 0
    },
    "status": "OVER",
-   "note": "cold 只有 1 輪",
    "phase": "aidstd2"
   },
   {
@@ -880,31 +879,40 @@
    "input": 16384,
    "gpu": 3,
    "ttft_ms": {
-    "without": 31580.7
+    "without": 31580.7,
+    "cold": 33555.0
    },
    "ttft_p95_ms": {
-    "without": 51427.0
+    "without": 51427.0,
+    "cold": 52832.0
    },
    "ttft_max_ms": {
-    "without": 51532.0
+    "without": 51532.0,
+    "cold": 52940.0
    },
    "tpot_ms": {
-    "without": 69.335
+    "without": 69.335,
+    "cold": 68.705
    },
    "aggregate_tps": {
-    "without": 199.8
+    "without": 199.8,
+    "cold": 197.2
    },
    "normalized_tps": {
-    "without": 9.99
+    "without": 9.99,
+    "cold": 9.86
    },
    "decode_tps_min": {
-    "without": 10.89
+    "without": 10.89,
+    "cold": 10.9
    },
    "n": {
-    "without": 60
+    "without": 60,
+    "cold": 60
    },
    "failed": {
-    "without": 0
+    "without": 0,
+    "cold": 0
    },
    "status": "OVER",
    "phase": "aidstd2"
@@ -917,31 +925,40 @@
    "input": 1024,
    "gpu": 7,
    "ttft_ms": {
-    "without": 4603.6
+    "without": 4603.6,
+    "cold": 4885.8
    },
    "ttft_p95_ms": {
-    "without": 4722.0
+    "without": 4722.0,
+    "cold": 4963.0
    },
    "ttft_max_ms": {
-    "without": 4724.0
+    "without": 4724.0,
+    "cold": 4966.0
    },
    "tpot_ms": {
-    "without": 50.029
+    "without": 50.029,
+    "cold": 50.004
    },
    "aggregate_tps": {
-    "without": 550.7
+    "without": 550.7,
+    "cold": 548.2
    },
    "normalized_tps": {
-    "without": 18.36
+    "without": 18.36,
+    "cold": 18.27
    },
    "decode_tps_min": {
-    "without": 19.66
+    "without": 19.66,
+    "cold": 19.99
    },
    "n": {
-    "without": 90
+    "without": 90,
+    "cold": 90
    },
    "failed": {
-    "without": 0
+    "without": 0,
+    "cold": 0
    },
    "status": "OVER",
    "phase": "aidstd3b"
@@ -954,31 +971,40 @@
    "input": 4096,
    "gpu": 7,
    "ttft_ms": {
-    "without": 13439.7
+    "without": 13439.7,
+    "cold": 14890.5
    },
    "ttft_p95_ms": {
-    "without": 18571.0
+    "without": 18571.0,
+    "cold": 19341.0
    },
    "ttft_max_ms": {
-    "without": 18612.0
+    "without": 18612.0,
+    "cold": 19399.0
    },
    "tpot_ms": {
-    "without": 57.607
+    "without": 57.607,
+    "cold": 56.92
    },
    "aggregate_tps": {
-    "without": 424.5
+    "without": 424.5,
+    "cold": 420.1
    },
    "normalized_tps": {
-    "without": 14.15
+    "without": 14.15,
+    "cold": 14.0
    },
    "decode_tps_min": {
-    "without": 15.12
+    "without": 15.12,
+    "cold": 15.27
    },
    "n": {
-    "without": 90
+    "without": 90,
+    "cold": 90
    },
    "failed": {
-    "without": 0
+    "without": 0,
+    "cold": 0
    },
    "status": "OVER",
    "phase": "aidstd3b"
