@@ -48,6 +48,7 @@ h4{margin:12px 0 0;font-size:16px;color:#e8d98a}
 label{cursor:pointer}
 html{color-scheme:dark}body.embed main{padding:0;max-width:none}body.embed .hide-embed{display:none}html.embed,body.embed{background:transparent}
 @media (max-width:760px){.io{grid-template-columns:minmax(0,1fr)}h1{font-size:24px}}
+#cells td,#cells th{white-space:nowrap}#cells small{font-size:16px}
 </style>
 </head>
 <body>
@@ -104,8 +105,14 @@ async function draw(){
  if($("#fl"))$("#fl").onchange=e=>{follow=e.target.checked;if(follow){st.step=P&&P.step?P.step:st.step;draw()}};
  if(!cells.length){const n=s.pre?Object.keys(IDX).filter(q=>q.startsWith(s.pre+"-1K-")).length:6;
   el.innerHTML=`<div class="box muted">${B(`Not run yet. This step uses ${n} questions per length; the table fills in as results arrive.`,`這一步還沒跑。每種長度用 ${n} 題；結果進來後，這裡會列出每一格用了哪些題。`)}</div>`;$("#detail").innerHTML="";return}
- el.innerHTML=`<p class="muted">${B("Each row is one test cell. Click a row to see the questions it sent.","每一列是一個測試格；點一列，看這格送了哪幾題。")}</p><div class="tw"><table><thead><tr><th>${B("Length","長度")}</th><th>${B("Users","人數")}</th><th>${B("Mode","模式")}</th><th>${B("Round","輪次")}</th><th>${B("Questions used","用到的題號")}</th><th>${B("First word (median)","首字（中位數）")}</th><th>${B("Per user","每人速度")}</th></tr></thead><tbody>${
- cells.map((c,i)=>{const t=med(c.rows.map(r=>r.ttft_s)),v=med(c.rows.map(r=>r.tok_s));return `<tr data-i="${i}" class="${st.cell===i?"on":""}"><td>${esc(c.ctx)}</td><td>${esc(c.np)}</td><td>${B(...M(c.mode))}</td><td>${rnd(c.rnd)}</td><td>${range(c.rows.map(r=>r.prompt_id||r.qid))}</td><td>${t!=null?t.toFixed(2)+" s":"—"}</td><td>${v!=null?v.toFixed(1)+" tok/s":"—"}</td></tr>`}).join("")}</tbody></table></div>`;
+ el.innerHTML=`<p class="muted">${B("Each row is one test cell; four metrics are averages over its requests, same formulas as the result page. On / reload are compared with aiDAPTIV off in the same cell: green better, red worse. Click a row to see the questions it sent.","每一列是一個測試格；四項指標為該格所有請求的平均，算法與結果頁相同。開／讀回與同一格的 aiDAPTIV 關比較：綠＝較佳、紅＝較差。點一列，看這格送了哪幾題。")}</p><div class="tw"><table><thead><tr><th>${B("Length","長度")}</th><th>${B("Users","人數")}</th><th>${B("Mode","模式")}</th><th>${B("Round","輪次")}</th><th>${B("Questions used","用到的題號")}</th><th>TTFT<small class="muted">${B(" first word, s"," 首字，秒")}</small></th><th>TPOT<small class="muted">${B(" ms per token"," 每 token 毫秒")}</small></th><th>TPS Decode<small class="muted">${B(" per user, tok/s"," 每人，不含首字")}</small></th><th>TPS Norm<small class="muted">${B(" per user incl. first word"," 每人，含首字")}</small></th></tr></thead><tbody>${
+ (()=>{const av=a=>{a=a.filter(Number.isFinite);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null},
+  mt=R=>[av(R.map(r=>r.ttft_s)),av(R.map(r=>r.out_tokens>1?1000*(r.total_s-r.ttft_s)/(r.out_tokens-1):NaN)),av(R.map(r=>r.tok_s)),av(R.map(r=>r.total_s?r.out_tokens/r.total_s:NaN))],
+  V=cells.map(c=>mt(c.rows)),base=c=>cells.findIndex(b=>b.mode==="off"&&b.ctx===c.ctx&&b.np===c.np&&String(b.rnd)===String(c.rnd)),
+  LOW=[true,true,false,false],DG=[2,1,1,1],UN=[" s"," ms","",""];
+  return cells.map((c,i)=>{const bi_=c.mode==="off"?-1:base(c);const td=k=>{const x=V[i][k];if(x==null)return "<td>—</td>";const b=bi_>=0?V[bi_][k]:null;let s=x.toFixed(DG[k])+UN[k];
+   if(b){const p=(LOW[k]?(b-x)/b:(x-b)/b)*100;if(Math.abs(p)>=0.5){const col=p>0?"#6fdc9a":"#ef8f78";s=`<span style="color:${col}">${s}</span><small style="color:${col}"> ${p>0?"+":"−"}${Math.abs(p).toFixed(0)}%</small>`}}return `<td>${s}</td>`};
+   return `<tr data-i="${i}" class="${st.cell===i?"on":""}"><td>${esc(c.ctx)}</td><td>${esc(c.np)}</td><td>${B(...M(c.mode))}</td><td>${rnd(c.rnd)}</td><td>${range(c.rows.map(r=>r.prompt_id||r.qid))}</td>${[0,1,2,3].map(td).join("")}</tr>`}).join("")})()}</tbody></table></div>`;
  el.querySelectorAll("tbody tr").forEach(tr=>tr.onclick=()=>{follow=false;st.cell=+tr.dataset.i;st.qid=null;draw()});
  if(st.cell==null){$("#detail").innerHTML="";return}
  const c=cells[st.cell];if(!c){st.cell=null;$("#detail").innerHTML="";return}
