@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-23 17:13",
+ "as_of": "2026-12-23 17:17",
  "sections": [
   {
    "key": "done",
@@ -589,17 +589,17 @@
     },
     {
      "cat": "memory",
-     "en": "Muse with aiDAPTIV: off / on, cold / reload KV from SSD, 1–10 users × 4K/8K",
-     "zh": "Muse 搭配 aiDAPTIV：關／開・冷／重起後從 SSD 讀回，1–10 人 × 4K／8K",
+     "en": "Muse with aiDAPTIV, new design: 8K, 1–96 users",
+     "zh": "Muse 搭配 aiDAPTIV（新版設計：8K、1–96 人）",
      "study": [
       "a2"
      ],
-     "time_en": "GPU 3, next (David approved 12/23)",
-     "time_zh": "GPU 3，下一個（David 12/23 同意進行）",
+     "time_en": "GPU 3, after David confirms",
+     "time_zh": "GPU 3，David 確認後開跑",
      "st": [
-      "Approved, waiting to start",
-      "David 同意，等待開跑",
-      "wt"
+      "Awaiting David's confirmation of the new design",
+      "等 David 確認新版設計",
+      "ap"
      ],
      "queue": 1
     },
@@ -610,12 +610,12 @@
      "study": [
       "a3"
      ],
-     "time_en": "GPU 3, after A2 (David approved 12/23)",
-     "time_zh": "GPU 3，A2 之後（David 12/23 同意進行）",
+     "time_en": "GPU 3, after A2",
+     "time_zh": "GPU 3，A2 之後",
      "st": [
-      "Approved, waiting to start",
-      "David 同意，等待開跑",
-      "wt"
+      "Awaiting David's confirmation",
+      "等 David 確認",
+      "ap"
      ],
      "queue": 2
     }

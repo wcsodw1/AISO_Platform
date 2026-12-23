@@ -1789,30 +1789,30 @@
  ],
  "today": {
   "date": "2026-12-23",
-  "updated": "17:13",
+  "updated": "17:17",
   "machine": "PRO6000",
   "rows": [
    {
     "n": 2,
     "gpu": 3,
-    "zh": "A2 aiDAPTIV Muse 容量・關／開・冷／重起後從 SSD 讀回，1–10 人 × 4K／8K",
-    "en": "A2 aiDAPTIV Muse capacity · off / on, cold / reload from SSD, 1–10 users × 4K/8K",
-    "status": "queue",
+    "zh": "A2 aiDAPTIV Muse 容量・新版設計：8K、1–96 人",
+    "en": "A2 aiDAPTIV Muse capacity · new design: 8K, 1–96 users",
+    "status": "hold",
     "start": "",
     "end": "",
-    "note_zh": "David 12/23 同意進行，等待開跑",
-    "note_en": "Approved by David 12/23, waiting to start"
+    "note_zh": "等 David 在測試部確認新版設計",
+    "note_en": "Waiting for David to confirm the new design"
    },
    {
     "n": 3,
     "gpu": 3,
     "zh": "A3 Muse 基準・同一天、同一張卡的 llama.cpp Q4_K_M",
     "en": "A3 Muse baseline · llama.cpp Q4_K_M, same day, same card",
-    "status": "queue",
+    "status": "hold",
     "start": "",
     "end": "",
-    "note_zh": "David 12/23 同意進行，等待開跑",
-    "note_en": "Approved by David 12/23, waiting to start"
+    "note_zh": "等 David 確認，A2 之後",
+    "note_en": "Waiting for David; after A2"
    }
   ]
  }
