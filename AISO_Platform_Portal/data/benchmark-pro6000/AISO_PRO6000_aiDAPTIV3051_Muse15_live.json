@@ -1,7 +1,7 @@
 {
  "dataset": "PRO6000 aiDAPTIV 3.05.1 (NXUNA305.1) · Muse Glimmer 1.5 30B",
- "updated": "2026-12-23 21:53",
- "live": true,
+ "updated": "2026-12-23 22:03",
+ "live": false,
  "note": "Without = aiDAPTIV off; Cold = aiDAPTIV on, first time; Warm = aiDAPTIV on, after a server restart, read back from SSD (stage 1 only). Each cell: 1 warm-up round not counted, then 3 scored rounds, new questions every round.",
  "comparability": {
   "text": "Own test: aiDAPTIV NXUNA305.1 (vLLM 0.33.0), ONE RTX PRO 6000 GPU, Muse Glimmer 1.5 30B BF16, max-model-len 20000, output 1024 (ignore_eos). Baseline = the same vLLM, weights and GPU with aiDAPTIV off. Questions: R&D's own generic SOP text, exact length on Muse's tokenizer (chat template adds 152 tokens, same in every mode). Muse thinks at its default strength (xhigh), so all 1024 output tokens are thinking; speed numbers count every generated token. Not comparable with 3.03 / 3.05 (other models) or llama.cpp."
@@ -502,25 +502,61 @@
    "input": 1024,
    "gpu": 3,
    "ttft_ms": {
-    "without": 1652.7
+    "without": 1656.3
    },
    "ttft_p95_ms": {
-    "without": 1688.0
+    "without": 1695.0
    },
    "ttft_max_ms": {
-    "without": 1690.0
+    "without": 1696.0
    },
    "tpot_ms": {
-    "without": 42.49
+    "without": 42.493
    },
    "aggregate_tps": {
-    "without": 227.0
+    "without": 226.9
    },
    "normalized_tps": {
-    "without": 22.7
+    "without": 22.69
    },
    "decode_tps_min": {
     "without": 23.53
+   },
+   "n": {
+    "without": 30
+   },
+   "failed": {
+    "without": 0
+   },
+   "status": "PASS"
+  },
+  {
+   "model": "Muse-Glimmer-1.5-30B",
+   "step": "第二階段",
+   "output": 1024,
+   "np": 10,
+   "input": 4096,
+   "gpu": 3,
+   "ttft_ms": {
+    "without": 6092.4
+   },
+   "ttft_p95_ms": {
+    "without": 6313.0
+   },
+   "ttft_max_ms": {
+    "without": 6314.0
+   },
+   "tpot_ms": {
+    "without": 43.37
+   },
+   "aggregate_tps": {
+    "without": 202.9
+   },
+   "normalized_tps": {
+    "without": 20.29
+   },
+   "decode_tps_min": {
+    "without": 22.51
    },
    "n": {
     "without": 20
@@ -528,7 +564,151 @@
    "failed": {
     "without": 0
    },
+   "status": "OVER"
+  },
+  {
+   "model": "Muse-Glimmer-1.5-30B",
+   "step": "第二階段",
+   "output": 1024,
+   "np": 15,
+   "input": 1024,
+   "gpu": 3,
+   "ttft_ms": {
+    "without": 2420.6
+   },
+   "ttft_p95_ms": {
+    "without": 2450.0
+   },
+   "ttft_max_ms": {
+    "without": 2453.0
+   },
+   "tpot_ms": {
+    "without": 44.162
+   },
+   "aggregate_tps": {
+    "without": 322.7
+   },
+   "normalized_tps": {
+    "without": 21.51
+   },
+   "decode_tps_min": {
+    "without": 22.64
+   },
+   "n": {
+    "without": 45
+   },
+   "failed": {
+    "without": 0
+   },
    "status": "PASS"
+  },
+  {
+   "model": "Muse-Glimmer-1.5-30B",
+   "step": "第二階段",
+   "output": 1024,
+   "np": 20,
+   "input": 1024,
+   "gpu": 3,
+   "ttft_ms": {
+    "without": 3161.7
+   },
+   "ttft_p95_ms": {
+    "without": 3217.0
+   },
+   "ttft_max_ms": {
+    "without": 3226.0
+   },
+   "tpot_ms": {
+    "without": 46.839
+   },
+   "aggregate_tps": {
+    "without": 401.0
+   },
+   "normalized_tps": {
+    "without": 20.05
+   },
+   "decode_tps_min": {
+    "without": 21.34
+   },
+   "n": {
+    "without": 60
+   },
+   "failed": {
+    "without": 0
+   },
+   "status": "PASS"
+  },
+  {
+   "model": "Muse-Glimmer-1.5-30B",
+   "step": "第三階段",
+   "output": 1024,
+   "np": 30,
+   "input": 1024,
+   "gpu": 7,
+   "ttft_ms": {
+    "without": 4600.5
+   },
+   "ttft_p95_ms": {
+    "without": 4700.0
+   },
+   "ttft_max_ms": {
+    "without": 4704.0
+   },
+   "tpot_ms": {
+    "without": 50.389
+   },
+   "aggregate_tps": {
+    "without": 547.1
+   },
+   "normalized_tps": {
+    "without": 18.24
+   },
+   "decode_tps_min": {
+    "without": 19.51
+   },
+   "n": {
+    "without": 90
+   },
+   "failed": {
+    "without": 0
+   },
+   "status": "OVER"
+  },
+  {
+   "model": "Muse-Glimmer-1.5-30B",
+   "step": "第三階段",
+   "output": 1024,
+   "np": 30,
+   "input": 4096,
+   "gpu": 7,
+   "ttft_ms": {
+    "without": 13447.2
+   },
+   "ttft_p95_ms": {
+    "without": 18602.0
+   },
+   "ttft_max_ms": {
+    "without": 18606.0
+   },
+   "tpot_ms": {
+    "without": 57.934
+   },
+   "aggregate_tps": {
+    "without": 422.5
+   },
+   "normalized_tps": {
+    "without": 14.08
+   },
+   "decode_tps_min": {
+    "without": 15.04
+   },
+   "n": {
+    "without": 60
+   },
+   "failed": {
+    "without": 0
+   },
+   "status": "OVER"
   }
  ],
  "source_file": "requests.jsonl of aidsmoke / aidstd1-3 (Benchmark team), converted by R&D"
