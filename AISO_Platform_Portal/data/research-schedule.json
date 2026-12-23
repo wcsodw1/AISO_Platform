@@ -496,11 +496,11 @@
      "study": [
       "a2"
      ],
-     "time_en": "GPU 3: stage 2 off 1K/4K done, 16K running; GPU 7: stage 3 off done (30×16K over 60 s, stopped early), loading on-cold; all done ~23:45–00:45 incl. step 5 (estimate)",
-     "time_zh": "GPU 3：③ 第二階段「關」1K、4K 完成，正在跑 16K；GPU 7：④ 第三階段「關」完成（30×16K 首字超過 60 秒，提前停），正在載入「開・冷」；全部預計 23:45–00:45（含 ⑤，預估）",
+     "time_en": "GPU 3: step 3 off done, on-cold now, reload next; GPU 7: step 4 done 22:32 (figures pending R&D check); step 5 after step 3; all done ~23:45–00:45 (estimate)",
+     "time_zh": "GPU 3：③ 第二階段關完成，正在跑開・冷，之後讀回；GPU 7：④ 22:32 完成（數字待研發部核對）；③ 跑完接 ⑤；全部預計 23:45–00:45（預估）",
      "st": [
-      "Running: steps 3 and 4",
-      "執行中：步驟 ③④",
+      "Running: step 3 (step 4 done)",
+      "執行中：步驟 ③（④ 已完成）",
       "run"
      ],
      "what_en": "With aiDAPTIV on vs off, how do first word and speed differ; at 30 users × 16K, what happens when the overflow goes to SSD",

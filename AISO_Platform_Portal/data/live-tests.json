@@ -1789,7 +1789,7 @@
  ],
  "today": {
   "date": "2026-12-23",
-  "updated": "22:12",
+  "updated": "22:32",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1800,19 +1800,8 @@
     "status": "run",
     "start": "20:06",
     "end": "23:45–00:45",
-    "note_zh": "執行中：GPU 3 第二階段「關」1K、4K 完成，正在跑 16K；GPU 7 第三階段「關」完成（30×16K 首字超過 60 秒，照規則提前停），正在載入「開・冷」。①② 已完成。全部預計 23:45–00:45（含 ⑤，預估）",
-    "note_en": "Running: GPU 3 stage 2 off 1K/4K done, 16K running; GPU 7 stage 3 off done (30×16K over 60 s, stopped early by rule), loading on-cold. Steps 1–2 done. All done ~23:45–00:45 incl. step 5 (estimate)"
-   },
-   {
-    "n": 6,
-    "gpu": 7,
-    "zh": "A2 步驟 ④ 第三階段：NP 30 × 1K／4K／16K，aiDAPTIV 關／開（同一格的關／開在同一張卡；與 GPU 3 共用同一顆 NVMe）",
-    "en": "A2 step 4 stage 3: NP 30 × 1K / 4K / 16K, aiDAPTIV off / on (off / on of a cell on the same card; shares one NVMe with GPU 3)",
-    "status": "run",
-    "start": "21:50",
-    "end": "23:45–00:45",
-    "note_zh": "執行中：「關」完成（30×16K 首字超過 60 秒，照規則提前停），正在載入「開・冷」",
-    "note_en": "Running: off done (30×16K over 60 s, stopped early by rule), loading on-cold"
+    "note_zh": "執行中：GPU 3 跑步驟 ③ 第二階段（關已完成，正在跑開・冷，之後讀回）；④ 已在 GPU 7 完成（22:32）。③ 跑完接 ⑤。全部預計 23:45–00:45（預估）",
+    "note_en": "Running: GPU 3 step 3 (off done, on-cold now, reload next); step 4 done on GPU 7 at 22:32; step 5 after step 3. All done ~23:45–00:45 (estimate)"
    },
    {
     "n": 5,
