@@ -1,6 +1,6 @@
 {
  "dataset": "PRO6000 aiDAPTIV 3.05.1 (NXUNA305.1) · Muse Glimmer 1.5 30B",
- "updated": "2026-12-23 23:15",
+ "updated": "2026-12-23 23:19",
  "live": true,
  "note": "Without = aiDAPTIV off; Cold = aiDAPTIV on, first time; Warm = aiDAPTIV on, after a server restart, read back from SSD (stage 1 only). Each cell: 1 warm-up round not counted, then 3 scored rounds, new questions every round.",
  "comparability": {
@@ -915,7 +915,11 @@
     "cold": 0
    },
    "status": "OVER",
-   "phase": "aidstd2"
+   "phase": "aidstd2",
+   "nvme_overlap": [
+    "cold"
+   ],
+   "note": "cold 與另一張卡的 aiDAPTIV 同時用 NVMe"
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -1007,7 +1011,11 @@
     "cold": 0
    },
    "status": "OVER",
-   "phase": "aidstd3b"
+   "phase": "aidstd3b",
+   "nvme_overlap": [
+    "cold"
+   ],
+   "note": "cold 與另一張卡的 aiDAPTIV 同時用 NVMe"
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
