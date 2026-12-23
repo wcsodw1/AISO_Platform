@@ -1800,8 +1800,8 @@
     "status": "run",
     "start": "20:06",
     "end": "00:30–01:30",
-    "note_zh": "執行中：步驟 ③ 第二階段（NP 10／15／20，21:45 開始）；①② 已完成。全部預計 00:30–01:30（含 ⑤，預估）",
-    "note_en": "Running: step 3 stage 2 (NP 10/15/20, from 21:45); steps 1–2 done. All done ~00:30–01:30 incl. step 5 (estimate)"
+    "note_zh": "執行中：步驟 ③ 第二階段（NP 10／15／20，GPU 3，21:45 開始）；①② 已完成；④ 第三階段（NP 30）改在 GPU 7（David 決定）。全部預計 00:30–01:30（含 ⑤，預估）",
+    "note_en": "Running: step 3 stage 2 (NP 10/15/20, GPU 3, from 21:45); steps 1–2 done; step 4 stage 3 (NP 30) moves to GPU 7 (David's call). All done ~00:30–01:30 incl. step 5 (estimate)"
    },
    {
     "n": 5,

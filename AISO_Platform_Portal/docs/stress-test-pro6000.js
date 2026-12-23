@@ -42,7 +42,7 @@ function notes(){
   <div><dt>Framework<small class="zhs">框架</small></dt><dd>${DS.thresholds?esc(p.framework):esc(p.framework)+' · runtime unverified<small class="zhs">版本未核實</small>'}</dd></div>
   <div><dt>Modes<small class="zhs">模式</small></dt><dd>${MODES()}</dd></div>
   <div><dt>Source<small class="zhs">來源</small></dt><dd>${esc(DS.source_file)}</dd></div></dl>
-  <p class="v2-fine">${esc(DS.comparability.text)}</p>`;
+  ${window.PRO_NOTE?`<p class="v2-fine"><b>${esc(window.PRO_NOTE[0])}</b><small class="zhs">${esc(window.PRO_NOTE[1])}</small></p>`:""}<p class="v2-fine">${esc(DS.comparability.text)}</p>`;
 }
 const num=(v,d=1)=>Number.isFinite(v)?v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}):"—";
 function params(){
