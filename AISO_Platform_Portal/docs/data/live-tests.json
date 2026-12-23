@@ -1789,19 +1789,19 @@
  ],
  "today": {
   "date": "2026-12-23",
-  "updated": "17:18",
+  "updated": "17:35",
   "machine": "PRO6000",
   "rows": [
    {
     "n": 2,
     "gpu": 3,
-    "zh": "A2 aiDAPTIV Muse 容量・8K、1/4/16/32/48/64/80/96 人；基準＝同 vLLM、同 BF16、aiDAPTIV 關",
-    "en": "A2 aiDAPTIV Muse capacity · 8K, 1/4/16/32/48/64/80/96 users; baseline = same vLLM, same BF16, aiDAPTIV off",
+    "zh": "A2 aiDAPTIV Muse 三階段・NP 1–30 × 1K／4K／16K；基準＝同 vLLM、同 BF16、aiDAPTIV 關",
+    "en": "A2 aiDAPTIV Muse, three stages · NP 1–30 × 1K / 4K / 16K; baseline = same vLLM, same BF16, aiDAPTIV off",
     "status": "hold",
     "start": "",
     "end": "",
-    "note_zh": "規格待 David 確認",
-    "note_en": "Spec awaiting David"
+    "note_zh": "等 David 確認開跑；合計約 3–4.25 小時（預估）",
+    "note_en": "Awaiting David's go; about 3–4.25 h in total (estimate)"
    }
   ]
  }
