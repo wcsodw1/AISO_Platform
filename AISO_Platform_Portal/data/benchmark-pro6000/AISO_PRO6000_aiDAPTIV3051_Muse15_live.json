@@ -1,6 +1,6 @@
 {
  "dataset": "PRO6000 aiDAPTIV 3.05.1 (NXUNA305.1) · Muse Glimmer 1.5 30B",
- "updated": "2026-12-23 22:38",
+ "updated": "2026-12-23 22:44",
  "live": true,
  "note": "Without = aiDAPTIV off; Cold = aiDAPTIV on, first time; Warm = aiDAPTIV on, after a server restart, read back from SSD (stage 1 only). Each cell: 1 warm-up round not counted, then 3 scored rounds, new questions every round.",
  "comparability": {
@@ -511,31 +511,40 @@
    "input": 1024,
    "gpu": 3,
    "ttft_ms": {
-    "without": 1656.3
+    "without": 1656.3,
+    "cold": 1742.0
    },
    "ttft_p95_ms": {
-    "without": 1695.0
+    "without": 1695.0,
+    "cold": 1793.0
    },
    "ttft_max_ms": {
-    "without": 1696.0
+    "without": 1696.0,
+    "cold": 1795.0
    },
    "tpot_ms": {
-    "without": 42.493
+    "without": 42.493,
+    "cold": 42.298
    },
    "aggregate_tps": {
-    "without": 226.9
+    "without": 226.9,
+    "cold": 227.5
    },
    "normalized_tps": {
-    "without": 22.69
+    "without": 22.69,
+    "cold": 22.75
    },
    "decode_tps_min": {
-    "without": 23.53
+    "without": 23.53,
+    "cold": 23.63
    },
    "n": {
-    "without": 30
+    "without": 30,
+    "cold": 30
    },
    "failed": {
-    "without": 0
+    "without": 0,
+    "cold": 0
    },
    "status": "PASS",
    "phase": "aidstd2"
@@ -622,31 +631,40 @@
    "input": 1024,
    "gpu": 3,
    "ttft_ms": {
-    "without": 2420.6
+    "without": 2420.6,
+    "cold": 2544.5
    },
    "ttft_p95_ms": {
-    "without": 2450.0
+    "without": 2450.0,
+    "cold": 2575.0
    },
    "ttft_max_ms": {
-    "without": 2453.0
+    "without": 2453.0,
+    "cold": 2580.0
    },
    "tpot_ms": {
-    "without": 44.162
+    "without": 44.162,
+    "cold": 43.914
    },
    "aggregate_tps": {
-    "without": 322.7
+    "without": 322.7,
+    "cold": 323.6
    },
    "normalized_tps": {
-    "without": 21.51
+    "without": 21.51,
+    "cold": 21.57
    },
    "decode_tps_min": {
-    "without": 22.64
+    "without": 22.64,
+    "cold": 22.76
    },
    "n": {
-    "without": 45
+    "without": 45,
+    "cold": 45
    },
    "failed": {
-    "without": 0
+    "without": 0,
+    "cold": 0
    },
    "status": "PASS",
    "phase": "aidstd2"
@@ -733,33 +751,43 @@
    "input": 1024,
    "gpu": 3,
    "ttft_ms": {
-    "without": 3161.7
+    "without": 3161.7,
+    "cold": 3344.9
    },
    "ttft_p95_ms": {
-    "without": 3217.0
+    "without": 3217.0,
+    "cold": 3396.0
    },
    "ttft_max_ms": {
-    "without": 3226.0
+    "without": 3226.0,
+    "cold": 3397.0
    },
    "tpot_ms": {
-    "without": 46.839
+    "without": 46.839,
+    "cold": 46.593
    },
    "aggregate_tps": {
-    "without": 401.0
+    "without": 401.0,
+    "cold": 401.5
    },
    "normalized_tps": {
-    "without": 20.05
+    "without": 20.05,
+    "cold": 20.07
    },
    "decode_tps_min": {
-    "without": 21.34
+    "without": 21.34,
+    "cold": 21.46
    },
    "n": {
-    "without": 60
+    "without": 60,
+    "cold": 20
    },
    "failed": {
-    "without": 0
+    "without": 0,
+    "cold": 0
    },
    "status": "PASS",
+   "note": "cold 只有 1 輪",
    "phase": "aidstd2"
   },
   {
@@ -836,6 +864,46 @@
    "status": "OVER",
    "phase": "aidstd2"
   },
+  {
+   "model": "Muse-Glimmer-1.5-30B",
+   "step": "第三階段",
+   "output": 1024,
+   "np": 30,
+   "input": 1024,
+   "gpu": 7,
+   "ttft_ms": {
+    "without": 4588.8
+   },
+   "ttft_p95_ms": {
+    "without": 4684.0
+   },
+   "ttft_max_ms": {
+    "without": 4687.0
+   },
+   "tpot_ms": {
+    "without": 50.034
+   },
+   "aggregate_tps": {
+    "without": 550.8
+   },
+   "normalized_tps": {
+    "without": 18.36
+   },
+   "decode_tps_min": {
+    "without": 19.66
+   },
+   "n": {
+    "without": 60
+   },
+   "failed": {
+    "without": 0
+   },
+   "status": "OVER",
+   "note": "without 只有 2 輪",
+   "phase": "aidstd3b"
+  }
+ ],
+ "superseded_runs": [
   {
    "model": "Muse-Glimmer-1.5-30B",
    "step": "第三階段",
@@ -976,6 +1044,5 @@
    "phase": "aidstd3"
   }
  ],
- "superseded_runs": [],
  "source_file": "requests.jsonl of aidsmoke / aidstd1-3 (Benchmark team), converted by R&D"
 }
