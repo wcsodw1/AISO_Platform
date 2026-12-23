@@ -1789,7 +1789,7 @@
  ],
  "today": {
   "date": "2026-12-23",
-  "updated": "20:34",
+  "updated": "21:01",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1802,6 +1802,17 @@
     "end": "00:10–01:10",
     "note_zh": "執行中：步驟 ② 第一階段（20:30 開始）；預計 00:10–01:10 前後完成（預估）",
     "note_en": "Running: step 2, stage 1 (from 20:30); done around 00:10–01:10 (estimate)"
+   },
+   {
+    "n": 5,
+    "gpu": 3,
+    "zh": "A2 ⑤ 補答題：6 題（1K／4K／16K 各 2 題），aiDAPTIV 關，reasoning_effort=low、max 4096，讓 Muse 講完回答",
+    "en": "A2 ⑤ Full-answer set: 6 questions (2 each at 1K / 4K / 16K), aiDAPTIV off, reasoning_effort=low, max 4096, so Muse finishes its answer",
+    "status": "queue",
+    "start": "",
+    "end": "",
+    "note_zh": "已排程（等四步跑完）；只看內容，不算速度；約 20 分（預估）",
+    "note_en": "Scheduled (after the four steps); content only, no speed figures; about 20 min (estimate)"
    }
   ]
  }

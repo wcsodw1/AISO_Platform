@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-23 20:34",
+ "as_of": "2026-12-23 21:01",
  "sections": [
   {
    "key": "done",
@@ -504,10 +504,29 @@
    "zh": "下一步（規劃）",
    "rows": [
     {
+     "cat": "memory",
+     "study": [
+      "a2"
+     ],
+     "queue": 1,
+     "zh": "⑤ 補答題：6 題（1K／4K／16K 各 2 題），aiDAPTIV 關，reasoning_effort=low、max 4096，讓 Muse 講完回答；只看內容，不算速度；四步跑完後接著跑，約 20 分（預估）",
+     "en": "⑤ Full-answer set: 6 questions (2 each at 1K / 4K / 16K), aiDAPTIV off, reasoning_effort=low, max 4096, so Muse finishes its answer; content only, no speed figures; runs right after the four steps, about 20 min (estimate)",
+     "time_zh": "GPU 3，四步跑完後接著跑，約 20 分（預估）",
+     "time_en": "GPU 3, right after the four steps, about 20 min (estimate)",
+     "st": [
+      "Scheduled (after the four steps)",
+      "已排程（等四步跑完）",
+      "wt"
+     ],
+     "what_zh": "讓 Muse 講完回答，看回答內容",
+     "what_en": "Let Muse finish its answer; check the content",
+     "href": "live-tests.html"
+    },
+    {
      "study": [
       "kl"
      ],
-     "queue": 1,
+     "queue": 2,
      "cat": "models",
      "zh": "壓成 Q4 後品質掉多少？",
      "en": "How much quality does Q4 lose?",
@@ -523,7 +542,7 @@
      "study": [
       "c1"
      ],
-     "queue": 2,
+     "queue": 3,
      "cat": "speedup",
      "zh": "Basalt＋前綴快取，共用文件 1–32 人，一張卡能撐幾人？",
      "en": "Basalt + prefix cache, shared document, 1–32 users: users per card?",
@@ -539,7 +558,7 @@
      "study": [
       "c2"
      ],
-     "queue": 3,
+     "queue": 4,
      "cat": "speedup",
      "zh": "同 C1",
      "en": "Same as C1",
@@ -555,7 +574,7 @@
      "study": [
       "c3"
      ],
-     "queue": 4,
+     "queue": 5,
      "cat": "speedup",
      "zh": "vLLM＋前綴快取加測 12–32 人，上限到幾人？",
      "en": "vLLM + prefix cache, extra 12–32 users: where is the limit?",
@@ -571,7 +590,7 @@
      "study": [
       "c4"
      ],
-     "queue": 5,
+     "queue": 6,
      "cat": "deploy",
      "zh": "Dynamo 兩卡＋前綴快取",
      "en": "Dynamo, two cards + prefix cache",
@@ -587,7 +606,7 @@
      "study": [
       "c5"
      ],
-     "queue": 6,
+     "queue": 7,
      "cat": "deploy",
      "zh": "llama.cpp QAT＋MTP＋批次",
      "en": "llama.cpp QAT + MTP + batching",
@@ -603,7 +622,7 @@
      "cat": "memory",
      "en": "aiDAPTIV on / off: how many more users?",
      "zh": "aiDAPTIV 開／關：多撐幾人？",
-     "queue": 7,
+     "queue": 8,
      "st": [
       "On hold (David 12/23: not for now)",
       "暫緩（David 12/23：先不要）",
@@ -629,7 +648,7 @@
       "取消（David：不要加 llama.cpp）",
       "bk"
      ],
-     "queue": 8
+     "queue": 9
     }
    ]
   }
