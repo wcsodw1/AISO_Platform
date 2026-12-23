@@ -1789,7 +1789,7 @@
  ],
  "today": {
   "date": "2026-12-23",
-  "updated": "20:07",
+  "updated": "20:31",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1800,8 +1800,8 @@
     "status": "run",
     "start": "20:06",
     "end": "00:10–01:10",
-    "note_zh": "執行中（20:06 重新開始，第一次因設定錯誤無資料）；預計 00:10–01:10 前後完成（預估）",
-    "note_en": "Running (restarted 20:06; the first run produced no data due to a setup error); done around 00:10–01:10 (estimate)"
+    "note_zh": "執行中：步驟 ② 第一階段（20:30 開始）；步驟 ① 冒煙 20:30 完成，6 格通過，數字待研發部核對；預計 00:10–01:10 前後完成（預估）",
+    "note_en": "Running: step 2, stage 1 (from 20:30); step 1 smoke done 20:30, 6/6 cells passed, figures pending R&D check; done around 00:10–01:10 (estimate)"
    }
   ]
  }
