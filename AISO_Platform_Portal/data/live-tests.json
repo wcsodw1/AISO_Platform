@@ -1789,14 +1789,14 @@
  ],
  "today": {
   "date": "2026-12-23",
-  "updated": "17:35",
+  "updated": "17:39",
   "machine": "PRO6000",
   "rows": [
    {
     "n": 2,
     "gpu": 3,
-    "zh": "A2 aiDAPTIV Muse 三階段・NP 1–30 × 1K／4K／16K；基準＝同 vLLM、同 BF16、aiDAPTIV 關",
-    "en": "A2 aiDAPTIV Muse, three stages · NP 1–30 × 1K / 4K / 16K; baseline = same vLLM, same BF16, aiDAPTIV off",
+    "zh": "A2 aiDAPTIV Muse 四步驟（含冒煙）・NP 1–30 × 1K／4K／16K；基準＝同 vLLM、同 BF16、aiDAPTIV 關",
+    "en": "A2 aiDAPTIV Muse, four steps (with smoke) · NP 1–30 × 1K / 4K / 16K; baseline = same vLLM, same BF16, aiDAPTIV off",
     "status": "hold",
     "start": "",
     "end": "",
