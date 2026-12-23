@@ -1,11 +1,21 @@
 {
- "as_of": "2026-12-23 17:05",
+ "as_of": "2026-12-23 17:09",
  "sections": [
   {
    "key": "done",
    "en": "Done",
    "zh": "完成",
    "rows": [
+    {
+     "cat": "memory",
+     "zh": "A0 冒煙：新版 aiDAPTIV 起 Muse Glimmer 1.5 30B（GPU 3）",
+     "en": "A0 smoke: new aiDAPTIV starts Muse Glimmer 1.5 30B (GPU 3)",
+     "time_zh": "12/23 17:06 完成",
+     "time_en": "Done 12/23 17:06",
+     "what_zh": "起動成功、請求成功；數字待研發部核對",
+     "what_en": "Started and answered; figures pending R&D check",
+     "href": "middleware-setup.html"
+    },
     {
      "cat": "models",
      "zh": "Muse Glimmer 1.5 BF16 下載（KL 用）",
@@ -458,18 +468,7 @@
    "key": "run",
    "en": "In progress",
    "zh": "進行中",
-   "rows": [
-    {
-     "cat": "memory",
-     "en": "Smoke: new aiDAPTIV starts Muse Glimmer 1.5 30B and answers one request",
-     "zh": "冒煙：新版 aiDAPTIV 起 Muse Glimmer 1.5 30B，回一次請求",
-     "study": [
-      "a0"
-     ],
-     "time_en": "GPU 3, started 17:00, done about 17:45 (estimate)",
-     "time_zh": "GPU 3，17:00 開始，預估約 17:45 完成"
-    }
-   ]
+   "rows": []
   },
   {
    "key": "next",

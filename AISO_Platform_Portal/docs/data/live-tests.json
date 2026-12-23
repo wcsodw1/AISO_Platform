@@ -1789,18 +1789,9 @@
  ],
  "today": {
   "date": "2026-12-23",
-  "updated": "17:05",
+  "updated": "17:09",
   "machine": "PRO6000",
   "rows": [
-   {
-    "n": 1,
-    "gpu": 3,
-    "zh": "A0 冒煙・新版 aiDAPTIV 起 Muse Glimmer 1.5 30B，回一次請求",
-    "en": "A0 smoke · new aiDAPTIV starts Muse Glimmer 1.5 30B, one request",
-    "status": "run",
-    "start": "17:00",
-    "end": "17:45"
-   },
    {
     "n": 2,
     "gpu": 3,
