@@ -1,1 +1,1 @@
-{"step": 6, "of": 4, "stage": "aidwarm7b", "gpu": 7, "time": "2026-12-24 01:21:46", "mode": "cold", "np": 30, "input": 16384, "rnd": "w", "state": "running", "cells_done": 6, "cells_total": 18}
+{"step": 6, "of": 4, "stage": "aidwarm7b", "gpu": 7, "time": "2026-12-24 01:28:37", "mode": "cold", "np": 30, "input": 16384, "rnd": 3, "state": "running", "cells_done": 8, "cells_total": 18}
