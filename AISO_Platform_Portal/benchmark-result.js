@@ -66,7 +66,7 @@
   const CATS = [["推論能力", "Inference capability", ["k"]], ["推論引擎與加速", "Inference acceleration", ["y", "z", "s", "j", "q", "i", "e", "g", "a"]], ["記憶體與 MoE 優化", "Memory & MoE optimisation", []], ["部署與服務管理", "Deployment & serving", ["x", "d"]], ["其他", "Others", ["t"]]];
   const GRP = [["s", "A", "Standard", "標準測試・依機台看結果"], ["o", "B", "Optimize", "優化測試・所有有變化的比較"]];
   let lastOpt = "l";   /* David 2026-12-14: B opens the shared list */
-  const AIV = [["3.03", "Llama-3.3-70B · GPT-OSS-120B · vLLM", "stress-test-pro6000.html"], ["3.05", "GPT-OSS-20B · Gemma4-26B · vLLM", "stress-test-pro6000-305.html"], ["3.05.1", "Muse-Glimmer-1.5-30B · vLLM", "stress-test-pro6000-3051.html"]];
+  const AIV = [["3.03", "Llama-3.3-70B · GPT-OSS-120B · vLLM", "stress-test-pro6000.html"], ["3.05 Beta", "GPT-OSS-20B · Gemma4-26B · vLLM", "stress-test-pro6000-305.html"], ["3.05.1 Release（正式版）", "Muse-Glimmer-1.5-30B · vLLM", "stress-test-pro6000-3051.html"]];
   function aidaptiv() {
     return `<section class="br-aiv"><p class="br-k">${bi("Without / Cold / Warm", "無／冷／熱快取")}</p><div class="br-aivs">${AIV.map(([v, d, h]) => `<a class="br-aivc" href="${h}"><b>${v}</b><small>${esc(d)}</small><span>${bi("Open result", "開啟結果")} →</span></a>`).join("")}</div></section>`;
   }

@@ -233,6 +233,30 @@ def lr_sig():
     return json.dumps([p.get("step"), p.get("cells_done"), p.get("state") == "step done", rep, p7.get("step"), p7.get("cells_done"), p7.get("state")])
 
 
+def lr_mark(rows, now):
+    """A2 runs write progress files on the Mac; a card with a fresh running progress file is our test."""
+    try:
+        out = json.load(open(LR_CFG))["out"]
+    except (OSError, ValueError, KeyError):
+        return rows
+    for fn, gpu in (("progress.json", 3), ("progress_gpu7.json", 7)):
+        try:
+            p = json.load(open(os.path.join(out, fn)))
+            t = datetime.datetime.strptime(p["time"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=TZ)
+        except (OSError, ValueError, KeyError):
+            continue
+        g = p.get("gpu", gpu)
+        if p.get("state") != "running" or (now - t).total_seconds() > 900:
+            continue
+        for r in rows:
+            if r.get("index") == g and r.get("state") in ("other", "idle", "ours_busy"):
+                n, of = p.get("cells_done") or 0, p.get("cells_total")
+                r.update(state="test", test="A2 Muse aiDAPTIV", segment="step %s/%s" % (p.get("step"), p.get("of")),
+                         progress={"seg": n, "of": of, "pct": round(n / of * 100) if of else None}, eta=None, done=False)
+                r.pop("note", None)
+    return rows
+
+
 def lr_publish(base):
     """Copy progress, outputs and the prompts actually sent into the worktree. Returns True if copied."""
     import shutil
@@ -308,7 +332,7 @@ def push(d):
 def once(do_push):
     now = datetime.datetime.now(TZ)
     try:
-        rows, err = parse(query(), now), None
+        rows, err = lr_mark(parse(query(), now), now), None
     except Exception as e:      # keep the last good GPU rows, mark the board as not answering
         err = str(e)
         try:
