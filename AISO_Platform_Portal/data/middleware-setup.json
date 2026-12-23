@@ -1,0 +1,44 @@
+{
+ "title": ["aiDAPTIV Middleware NXUNA305.1 setup", "aiDAPTIV Middleware NXUNA305.1 設置步驟"],
+ "sub": ["Upgrade by image swap only: no reboot, no driver change, one GPU", "只換映像檔升級：不重開機、不動驅動，只用 1 張 GPU"],
+ "result": ["12/23: steps 1–7 done (image loaded, 24.3 GB). Waiting for GPU 7 to start.", "12/23：步驟 1–7 完成（映像檔已載入，24.3 GB），等 GPU 7 才能啟動"],
+ "dont": [
+  {"t": ["Do not run manual section 2.1.2 (install driver + reboot)", "不要做手冊 2.1.2（裝驅動＋重開機）"], "why": ["The host already runs a 580-series driver", "主機已是 580 系列驅動，不用做"]},
+  {"t": ["Never run manual section 2.2 (wipefs / mkfs)", "絕對不要做手冊 2.2（wipefs／mkfs 重建磁碟）"], "why": ["It erases everything on the data disk", "會清掉資料碟上的所有資料"]},
+  {"t": ["Do not use --gpus all", "不要用 --gpus all"], "why": ["Name only the one card you use", "只指定要用的那一張卡"]}
+ ],
+ "groups": [
+  {"name": ["Pre-checks", "前置檢查"], "steps": [
+   {"t": ["Driver is 580 series, CUDA 13.0", "確認驅動 580 系列、CUDA 13.0"], "cmd": "nvidia-smi --query-gpu=driver_version --format=csv,noheader"},
+   {"t": ["Docker and NVIDIA container toolkit are installed", "確認 docker 和 NVIDIA container toolkit"], "cmd": "docker version; dpkg -l nvidia-container-toolkit"},
+   {"t": ["Disk space: about 24 GB after loading", "確認磁碟空間（載入後約 24 GB）"], "cmd": "df -h /var/lib/docker"},
+   {"t": ["Record the rollback baseline", "記錄回退依據"], "cmd": "uname -r; nvidia-smi; docker images; lsblk; cat /etc/fstab > rollback.txt"}
+  ]},
+  {"name": ["Load the image", "載入映像檔"], "steps": [
+   {"t": ["Download the image (about 6.2 GB)", "下載映像檔（約 6.2 GB）"], "cmd": "wget -c -O aiDAPTIV_NXUNA305.1.tar.gz <URL from manual section 2.5>", "note": ["The download address is in manual section 2.5; it is not published here.", "下載網址見手冊 2.5 節，這裡不公開。"]},
+   {"t": ["Load", "載入"], "cmd": "docker load < aiDAPTIV_NXUNA305.1.tar.gz"},
+   {"t": ["Both old and new images are present", "確認新舊映像檔都在"], "cmd": "docker images | grep aidaptiv", "note": ["Keep the old image: it is the rollback.", "舊版保留，用來回退。"]}
+  ]},
+  {"name": ["Start on one card", "只用 1 張卡啟動"], "steps": [
+   {"t": ["Start the container on one GPU (example: GPU 7)", "只用 1 張卡啟動容器（例：GPU 7）"], "warn": ["Not run yet: GPU 7 is in use by a colleague", "尚未執行：GPU 7 同事使用中"], "cmd": "GPU=7\nUUID=$(nvidia-smi -i $GPU --query-gpu=uuid --format=csv,noheader)\nmkdir -p $KVDIR\ndocker run -d --name aidaptiv3051 \\\n  --gpus \"\\\"device=$GPU\\\"\" -e CUDA_VISIBLE_DEVICES=\"$UUID\" -e PHISON_ZMQ_PORT=5550 \\\n  --ipc=host --privileged=true --ulimit memlock=-1 --ulimit stack=67108864 \\\n  -p 127.0.0.1:8085:8085 \\\n  -v $MODELS:/app:ro -v $KVDIR:/mnt/nvme0 -v /dev/mapper:/dev/mapper \\\n  aidaptiv:NXUNA305.1 sleep infinity", "note": ["--privileged lets the container see every card, so CUDA_VISIBLE_DEVICES is pinned by UUID. $KVDIR is a new empty folder, so the old version's KV is never read. 127.0.0.1 keeps the API on this machine only.", "--privileged 會讓容器看到所有卡，所以用 UUID 鎖住 CUDA_VISIBLE_DEVICES。$KVDIR 用新的空資料夾，舊版的 KV 不會被讀到。127.0.0.1 讓 API 只在本機開放。"]},
+   {"t": ["Install packages inside the container", "容器內補裝套件"], "cmd": "sudo pip install --no-cache-dir -r /aiDAPTIV2/requirements-nvidia-cutlass.txt"},
+   {"t": ["Check the version: should show vNXUNA_305.1", "確認版本：應顯示 vNXUNA_305.1"], "cmd": "aidaptiv2 -v"}
+  ]},
+  {"name": ["Serve and verify", "起服務與驗證"], "steps": [
+   {"t": ["Start the API server inside the container", "容器內起服務"], "cmd": "cd /aiDAPTIV2/script\nVLLM_USE_V1=1 VLLM_WORKER_MULTIPROC_METHOD=spawn python3 vllm_api_server.py \\\n  --model /app/<model folder> --nvme_path /mnt/nvme0 \\\n  --gpu-memory-utilization 0.9 --max-model-len 20000 --tensor-parallel-size 1 \\\n  --enable-chunked-prefill --enable-prefix-caching --disable-custom-all-reduce \\\n  --ssd-kv-offload-gb 100 --dram-kv-offload-gb 0 --no-resume-kv-cache --port 8085", "note": ["In this version --dram-kv-offload-gb must be 0. Sliding-window models such as Gemma 4 also need --no-disable-hybrid-kv-cache-manager. If the host has no CUDA tools, install CUDA 13.0 in the container (manual Note 2) or add -e VLLM_USE_FLASHINFER_SAMPLER=0.", "這版的 --dram-kv-offload-gb 必須是 0。Gemma 4 這類滑動視窗模型要加 --no-disable-hybrid-kv-cache-manager。主機沒有 CUDA 工具時，在容器內裝 CUDA 13.0（手冊 Note 2），或加 -e VLLM_USE_FLASHINFER_SAMPLER=0。"]},
+   {"t": ["Verify: log shows \"Phison warm-up successful\", one request returns 200", "驗證：看到「Phison warm-up successful」，送 1 個請求回 200"]},
+   {"t": ["Stop: wait for KV to finish writing", "停止：等 KV 寫完"], "warn": ["Never kill -9", "不可 kill -9"], "cmd": "docker stop -t 90 <container name>"}
+  ]},
+  {"name": ["Rollback", "回退"], "restart": true, "steps": [
+   {"t": ["Stop and remove the new container", "停掉並移除新版容器"], "cmd": "docker stop -t 90 aidaptiv3051 && docker rm aidaptiv3051"},
+   {"t": ["Start again with the old image name at the end of the start command", "啟動指令最後改成舊版映像檔名稱"]},
+   {"t": ["Host unchanged: driver, kernel and disk settings need no rollback", "主機沒有改動：驅動、核心、磁碟設定都不用回退"]}
+  ]}
+ ],
+ "detail": [
+  ["Tested 2026-12-23 on an 8 × RTX PRO 6000 machine.", "2026-12-23 在 RTX PRO 6000 8 卡機實測。"],
+  ["Steps 1–7 done; steps 8–13 not run yet (GPU 7 in use by a colleague, on hold).", "步驟 1–7 完成；步驟 8–13 尚未執行（GPU 7 同事使用中，暫緩）。"],
+  ["Source: vendor manual NXUNA305.1 v1.1, de-identified by R&D.", "來源：原廠手冊 NXUNA305.1 v1.1，研發部去識別化。"]
+ ],
+ "updated": "2026-12-23"
+}
