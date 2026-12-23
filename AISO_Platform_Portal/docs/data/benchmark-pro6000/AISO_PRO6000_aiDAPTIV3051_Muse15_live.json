@@ -1,0 +1,448 @@
+{
+ "dataset": "PRO6000 aiDAPTIV 3.05.1 (NXUNA305.1) · Muse Glimmer 1.5 30B",
+ "updated": "2026-12-23 21:17",
+ "live": true,
+ "note": "Without = aiDAPTIV off; Cold = aiDAPTIV on, first time; Warm = aiDAPTIV on, after a server restart, read back from SSD (stage 1 only). Each cell: 1 warm-up round not counted, then 3 scored rounds, new questions every round.",
+ "comparability": {
+  "text": "Own test: aiDAPTIV NXUNA305.1 (vLLM 0.33.0), ONE RTX PRO 6000 GPU, Muse Glimmer 1.5 30B BF16, max-model-len 20000, output 1024 (ignore_eos). Baseline = the same vLLM, weights and GPU with aiDAPTIV off. Questions: R&D's own generic SOP text, exact length on Muse's tokenizer (chat template adds 152 tokens, same in every mode). Muse thinks at its default strength (xhigh), so all 1024 output tokens are thinking; speed numbers count every generated token. Not comparable with 3.03 / 3.05 (other models) or llama.cpp."
+ },
+ "profile": {
+  "machine": "PRO6000 · NVIDIA RTX PRO 6000 Blackwell Server Edition (TPI 8 GPU system)",
+  "framework": "vLLM 0.33.0 + aiDAPTIV NXUNA305.1",
+  "gpu_count_system": 8,
+  "gpus_used": 1,
+  "np": [
+   1,
+   5,
+   10,
+   15,
+   20,
+   30
+  ],
+  "input_tokens": [
+   1024,
+   4096,
+   16384
+  ],
+  "output_tokens": [
+   1024
+  ]
+ },
+ "thresholds": {
+  "ttft_p95_ms_max": 5000,
+  "decode_tps_min": 20,
+  "failed": 0
+ },
+ "progress": {
+  "step": 2,
+  "of": 4,
+  "stage": "aidstd1",
+  "time": "2026-12-23 21:16:26",
+  "mode": "cold",
+  "np": 5,
+  "input": 16384,
+  "rnd": 1,
+  "state": "running",
+  "cells_done": 33,
+  "cells_total": 54
+ },
+ "pro6000_runs": [
+  {
+   "model": "Muse-Glimmer-1.5-30B",
+   "step": "冒煙",
+   "output": 1024,
+   "np": 1,
+   "input": 1024,
+   "ttft_ms": {
+    "without": 318.0,
+    "cold": 335.0
+   },
+   "ttft_p95_ms": {
+    "without": 318.0,
+    "cold": 335.0
+   },
+   "ttft_max_ms": {
+    "without": 318.0,
+    "cold": 335.0
+   },
+   "tpot_ms": {
+    "without": 40.495,
+    "cold": 40.517
+   },
+   "aggregate_tps": {
+    "without": 24.5,
+    "cold": 24.5
+   },
+   "normalized_tps": {
+    "without": 24.53,
+    "cold": 24.51
+   },
+   "decode_tps_min": {
+    "without": 24.69,
+    "cold": 24.68
+   },
+   "n": {
+    "without": 1,
+    "cold": 1
+   },
+   "failed": {
+    "without": 0,
+    "cold": 0
+   },
+   "status": "PASS"
+  },
+  {
+   "model": "Muse-Glimmer-1.5-30B",
+   "step": "冒煙",
+   "output": 1024,
+   "np": 1,
+   "input": 4096,
+   "ttft_ms": {
+    "without": 776.0,
+    "cold": 811.0
+   },
+   "ttft_p95_ms": {
+    "without": 776.0,
+    "cold": 811.0
+   },
+   "ttft_max_ms": {
+    "without": 776.0,
+    "cold": 811.0
+   },
+   "tpot_ms": {
+    "without": 40.882,
+    "cold": 40.903
+   },
+   "aggregate_tps": {
+    "without": 24.0,
+    "cold": 24.0
+   },
+   "normalized_tps": {
+    "without": 24.04,
+    "cold": 24.01
+   },
+   "decode_tps_min": {
+    "without": 24.46,
+    "cold": 24.45
+   },
+   "n": {
+    "without": 1,
+    "cold": 1
+   },
+   "failed": {
+    "without": 0,
+    "cold": 0
+   },
+   "status": "PASS"
+  },
+  {
+   "model": "Muse-Glimmer-1.5-30B",
+   "step": "冒煙",
+   "output": 1024,
+   "np": 1,
+   "input": 16384,
+   "ttft_ms": {
+    "without": 2737.0,
+    "cold": 2821.0
+   },
+   "ttft_p95_ms": {
+    "without": 2737.0,
+    "cold": 2821.0
+   },
+   "ttft_max_ms": {
+    "without": 2737.0,
+    "cold": 2821.0
+   },
+   "tpot_ms": {
+    "without": 40.977,
+    "cold": 41.005
+   },
+   "aggregate_tps": {
+    "without": 22.9,
+    "cold": 22.9
+   },
+   "normalized_tps": {
+    "without": 22.93,
+    "cold": 22.87
+   },
+   "decode_tps_min": {
+    "without": 24.4,
+    "cold": 24.39
+   },
+   "n": {
+    "without": 1,
+    "cold": 1
+   },
+   "failed": {
+    "without": 0,
+    "cold": 0
+   },
+   "status": "PASS"
+  },
+  {
+   "model": "Muse-Glimmer-1.5-30B",
+   "step": "第一階段",
+   "output": 1024,
+   "np": 1,
+   "input": 1024,
+   "ttft_ms": {
+    "without": 324.7,
+    "cold": 334.7
+   },
+   "ttft_p95_ms": {
+    "without": 329.0,
+    "cold": 336.0
+   },
+   "ttft_max_ms": {
+    "without": 329.0,
+    "cold": 336.0
+   },
+   "tpot_ms": {
+    "without": 40.49,
+    "cold": 40.511
+   },
+   "aggregate_tps": {
+    "without": 24.5,
+    "cold": 24.5
+   },
+   "normalized_tps": {
+    "without": 24.53,
+    "cold": 24.51
+   },
+   "decode_tps_min": {
+    "without": 24.7,
+    "cold": 24.68
+   },
+   "n": {
+    "without": 3,
+    "cold": 3
+   },
+   "failed": {
+    "without": 0,
+    "cold": 0
+   },
+   "status": "PASS"
+  },
+  {
+   "model": "Muse-Glimmer-1.5-30B",
+   "step": "第一階段",
+   "output": 1024,
+   "np": 1,
+   "input": 4096,
+   "ttft_ms": {
+    "without": 781.7,
+    "cold": 813.7
+   },
+   "ttft_p95_ms": {
+    "without": 784.0,
+    "cold": 822.0
+   },
+   "ttft_max_ms": {
+    "without": 784.0,
+    "cold": 822.0
+   },
+   "tpot_ms": {
+    "without": 40.881,
+    "cold": 40.898
+   },
+   "aggregate_tps": {
+    "without": 24.0,
+    "cold": 24.0
+   },
+   "normalized_tps": {
+    "without": 24.04,
+    "cold": 24.01
+   },
+   "decode_tps_min": {
+    "without": 24.46,
+    "cold": 24.45
+   },
+   "n": {
+    "without": 3,
+    "cold": 3
+   },
+   "failed": {
+    "without": 0,
+    "cold": 0
+   },
+   "status": "PASS"
+  },
+  {
+   "model": "Muse-Glimmer-1.5-30B",
+   "step": "第一階段",
+   "output": 1024,
+   "np": 1,
+   "input": 16384,
+   "ttft_ms": {
+    "without": 2746.0,
+    "cold": 2836.3
+   },
+   "ttft_p95_ms": {
+    "without": 2751.0,
+    "cold": 2840.0
+   },
+   "ttft_max_ms": {
+    "without": 2751.0,
+    "cold": 2840.0
+   },
+   "tpot_ms": {
+    "without": 40.985,
+    "cold": 40.993
+   },
+   "aggregate_tps": {
+    "without": 22.9,
+    "cold": 22.9
+   },
+   "normalized_tps": {
+    "without": 22.92,
+    "cold": 22.87
+   },
+   "decode_tps_min": {
+    "without": 24.4,
+    "cold": 24.39
+   },
+   "n": {
+    "without": 3,
+    "cold": 3
+   },
+   "failed": {
+    "without": 0,
+    "cold": 0
+   },
+   "status": "PASS"
+  },
+  {
+   "model": "Muse-Glimmer-1.5-30B",
+   "step": "第一階段",
+   "output": 1024,
+   "np": 5,
+   "input": 1024,
+   "ttft_ms": {
+    "without": 932.3,
+    "cold": 980.8
+   },
+   "ttft_p95_ms": {
+    "without": 945.0,
+    "cold": 1000.0
+   },
+   "ttft_max_ms": {
+    "without": 945.0,
+    "cold": 1000.0
+   },
+   "tpot_ms": {
+    "without": 40.875,
+    "cold": 40.86
+   },
+   "aggregate_tps": {
+    "without": 119.8,
+    "cold": 119.7
+   },
+   "normalized_tps": {
+    "without": 23.95,
+    "cold": 23.94
+   },
+   "decode_tps_min": {
+    "without": 24.46,
+    "cold": 24.47
+   },
+   "n": {
+    "without": 15,
+    "cold": 15
+   },
+   "failed": {
+    "without": 0,
+    "cold": 0
+   },
+   "status": "PASS"
+  },
+  {
+   "model": "Muse-Glimmer-1.5-30B",
+   "step": "第一階段",
+   "output": 1024,
+   "np": 5,
+   "input": 4096,
+   "ttft_ms": {
+    "without": 3210.4,
+    "cold": 3361.7
+   },
+   "ttft_p95_ms": {
+    "without": 3280.0,
+    "cold": 3434.0
+   },
+   "ttft_max_ms": {
+    "without": 3280.0,
+    "cold": 3434.0
+   },
+   "tpot_ms": {
+    "without": 41.353,
+    "cold": 41.348
+   },
+   "aggregate_tps": {
+    "without": 112.5,
+    "cold": 112.1
+   },
+   "normalized_tps": {
+    "without": 22.5,
+    "cold": 22.43
+   },
+   "decode_tps_min": {
+    "without": 24.15,
+    "cold": 24.17
+   },
+   "n": {
+    "without": 15,
+    "cold": 15
+   },
+   "failed": {
+    "without": 0,
+    "cold": 0
+   },
+   "status": "PASS"
+  },
+  {
+   "model": "Muse-Glimmer-1.5-30B",
+   "step": "第一階段",
+   "output": 1024,
+   "np": 5,
+   "input": 16384,
+   "ttft_ms": {
+    "without": 11257.3,
+    "cold": 12191.4
+   },
+   "ttft_p95_ms": {
+    "without": 12907.0,
+    "cold": 13376.0
+   },
+   "ttft_max_ms": {
+    "without": 12907.0,
+    "cold": 13376.0
+   },
+   "tpot_ms": {
+    "without": 43.444,
+    "cold": 42.971
+   },
+   "aggregate_tps": {
+    "without": 91.9,
+    "cold": 91.2
+   },
+   "normalized_tps": {
+    "without": 18.38,
+    "cold": 18.24
+   },
+   "decode_tps_min": {
+    "without": 21.36,
+    "cold": 21.86
+   },
+   "n": {
+    "without": 15,
+    "cold": 5
+   },
+   "failed": {
+    "without": 0,
+    "cold": 0
+   },
+   "status": "OVER"
+  }
+ ],
+ "source_file": "requests.jsonl of aidsmoke / aidstd1-3 (Benchmark team), converted by R&D"
+}
