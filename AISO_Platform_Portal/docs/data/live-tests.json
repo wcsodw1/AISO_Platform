@@ -1789,7 +1789,7 @@
  ],
  "today": {
   "date": "2026-12-23",
-  "updated": "23:43",
+  "updated": "23:52",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1797,20 +1797,20 @@
     "gpu": 3,
     "zh": "A2 aiDAPTIV Muse 四步驟（含冒煙）・NP 1–30 × 1K／4K／16K；基準＝同 vLLM、同 BF16、aiDAPTIV 關",
     "en": "A2 aiDAPTIV Muse, four steps (with smoke) · NP 1–30 × 1K / 4K / 16K; baseline = same vLLM, same BF16, aiDAPTIV off",
-    "status": "run",
+    "status": "done",
     "start": "20:06",
-    "end": "23:55",
-    "note_zh": "執行中：只剩 GPU 7 補測 NP 30 的讀回 16K，約 23:55 完成（預估）。①②③⑤ 已完成。GPU 3 已空出",
-    "note_en": "Running: only GPU 7 NP 30 reload at 16K left, done ~23:55 (estimate). Steps 1–3 and 5 done. GPU 3 free"
+    "end": "23:52",
+    "note_zh": "完成：①②③④⑤ 全部跑完，研發部已核對（23:52）。GPU 3、GPU 7 已空出",
+    "note_en": "Done: steps 1–5 all finished and checked by R&D (23:52). GPU 3 and GPU 7 free"
    },
    {
     "n": 6,
     "gpu": 7,
     "zh": "A2 步驟 ④ 補測：NP 30 × 1K／4K／16K，aiDAPTIV 關／開・冷／重起讀回，每格 3 輪",
     "en": "A2 step 4 re-run: NP 30 × 1K / 4K / 16K, aiDAPTIV off / on cold / reload, 3 rounds per cell",
-    "status": "run",
+    "status": "done",
     "start": "22:36",
-    "end": "23:55",
+    "end": "23:52",
     "note_zh": "補測中（David：把測試補完）",
     "note_en": "Re-run in progress (David: finish the test)"
    },

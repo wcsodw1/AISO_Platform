@@ -30,6 +30,7 @@ function controls(){
 }
 const ROUNDS=r=>{const o={};if(!DS.thresholds||!r||!r.n)return o;SERIES.forEach(s=>{const n=r.n[s.key];if(n!=null&&r.np&&n/r.np<3)o[s.key]=Math.round(n/r.np)});return o};
 const NVNOTE=["two GPUs writing the SSD at the same time","兩張卡同時寫 SSD"];
+const CNOTE=r=>String((r&&r.note)||"").replace(/cold 與另一張卡的 aiDAPTIV 同時用 NVMe[；;]?/,"").trim();
 const RNOTE=c=>[`${c} round (first word over 60 s, stopped by the rule)`,`${c} 輪（超過 60 秒，照規則停）`];
 function metrics(){
  const w=Math.max(320,($s("pMetrics").clientWidth||860)-100);
@@ -37,8 +38,8 @@ function metrics(){
   get:(mk,g)=>{const r=cell(g.i);if(!r)return null;const key=k==="ttft_s"?"ttft_ms":k,v=r[key]&&r[key][mk];if(!Number.isFinite(v))return null;return {[k]:k==="ttft_s"?v/1000:v}},
   baseline:"without",many:true,width:w,context:`${MODEL} · Output ${ko(OUT)} · NP${NP}`,message:"",tableNote:"差異以 Without aiDAPTIV 為基準；綠色 + 表示較佳、紅色 − 表示較差"})));
  const PEND=(window.PRO_PENDING||{})[NP];
- const short=(PEND?[PEND[1]]:INPUTS.map(i=>{const r=cell(i),o=ROUNDS(r),ks=Object.keys(o);return ks.length?`${kn(i)} ${ks.map(k=>SERIES.find(s=>s.key===k).sum).join(" / ")}：${RNOTE(o[ks[0]])[1]}`:""})).concat(INPUTS.map(i=>{const r=cell(i),nv=(r&&r.nvme_overlap)||[];return nv.length?`${kn(i)} ${nv.map(k=>SERIES.find(s=>s.key===k).sum).join(" / ")}：${NVNOTE[1]}`:""})).filter(Boolean);
- if(short.length)$s("pMetrics").insertAdjacentHTML("afterbegin",`<p class="v2-fine" style="font-size:16px;color:#d8c779;margin:0 0 12px">⚠ ${short.map(esc).join("；")}</p>`);
+ const short=(PEND?[PEND[1]]:INPUTS.map(i=>{const r=cell(i),o=ROUNDS(r),ks=Object.keys(o);return ks.length?`${kn(i)} ${ks.map(k=>SERIES.find(s=>s.key===k).sum).join(" / ")}：${RNOTE(o[ks[0]])[1]}`:""})).concat(INPUTS.map(i=>{const r=cell(i),nv=(r&&r.nvme_overlap)||[];return nv.length?`${kn(i)} ${nv.map(k=>SERIES.find(s=>s.key===k).sum).join(" / ")}：${NVNOTE[1]}`:""})).concat([...new Set(INPUTS.map(i=>CNOTE(cell(i))).filter(Boolean))]).filter(Boolean);
+ if(short.length)$s("pMetrics").insertAdjacentHTML("afterbegin",`<p class="v2-fine pro-cnote" style="font-size:16px;color:#d8c779;margin:0 0 12px;white-space:normal;overflow-wrap:anywhere">⚠ ${short.map(esc).join("；")}</p><style>.pro-cnote,.pro-cnote *{white-space:normal!important;overflow-wrap:anywhere}</style>`);
 }
 function notes(){
  const p=DS.profile;
@@ -59,7 +60,7 @@ function params(){
 }
 function table(){
  const f=(o,k,mk,d)=>{const v=o&&o[k]&&o[k][mk];return `<td>${num(k==="ttft_ms"?v/1000:v,d)}</td>`};
- const TH=DS.thresholds,pass=r=>{if(!TH||!r.status)return "";const ok=r.status==="PASS";const p95=r.ttft_p95_ms||{},mn=r.decode_tps_min||{},fl=r.failed||{};const rd=(window.PRO_PENDING||{})[r.np]?{}:ROUNDS(r),nv=r.nvme_overlap||[];const why=SERIES.filter(s=>p95[s.key]!=null).map(s=>`${s.sum}: p95 ${num(p95[s.key]/1000,2)} s · min ${num(mn[s.key],1)} tok/s · ${fl[s.key]||0} failed${rd[s.key]?` · <span style="color:#d8c779">${RNOTE(rd[s.key])[1]}</span>`:""}${nv.includes(s.key)?` · <span style="color:#d8c779">${NVNOTE[1]}</span>`:""}`).join("<br>");return `<td class="l"><b style="color:${ok?"#6fdc9a":"#ef8f78"}">${ok?"✅ PASS":"❌ OVER"}</b><small>${why}</small></td>`};
+ const TH=DS.thresholds,pass=r=>{if(!TH||!r.status)return "";const ok=r.status==="PASS";const p95=r.ttft_p95_ms||{},mn=r.decode_tps_min||{},fl=r.failed||{};const rd=(window.PRO_PENDING||{})[r.np]?{}:ROUNDS(r),nv=r.nvme_overlap||[];const hit0=r.ssd_reload_hit===0?`<br><span style="color:#ef8f78">Warm：讀回 0 命中（SSD 設 ${DS.ssd_kv_offload_gb||"—"} GB，放不下）</span>`:"";const why0=SERIES.filter(s=>p95[s.key]!=null).map(s=>`${s.sum}: p95 ${num(p95[s.key]/1000,2)} s · min ${num(mn[s.key],1)} tok/s · ${fl[s.key]||0} failed${rd[s.key]?` · <span style="color:#d8c779">${RNOTE(rd[s.key])[1]}</span>`:""}${nv.includes(s.key)?` · <span style="color:#d8c779">${NVNOTE[1]}</span>`:""}`).join("<br>");const why=why0+hit0;return `<td class="l"><b style="color:${ok?"#6fdc9a":"#ef8f78"}">${ok?"✅ PASS":"❌ OVER"}</b><small>${why}</small></td>`};
  const rows=INPUTS.map(i=>{const r=cell(i);if(!r)return `<tr class="st-ovrow"><td>${kn(i)}</td><td colspan="${TH?13:12}"><span class="st-wait">未測 Not tested</span></td></tr>`;
   return `<tr><td>${kn(i)}</td>${pass(r)}${SERIES.map(s=>f(r,"ttft_ms",s.key,2)).join("")}${SERIES.map(s=>f(r,"tpot_ms",s.key,1)).join("")}${SERIES.map(s=>f(r,"normalized_tps",s.key,1)).join("")}${SERIES.map(s=>f(r,"aggregate_tps",s.key,1)).join("")}</tr>`}).join("");
  const grp=(t,u)=>`<th class="l" colspan="3">${t}<small>${u}</small></th>`;
@@ -76,6 +77,13 @@ function repeats(){
  el.innerHTML=RC.html({width:el.clientWidth,machines:[{key:"without",label:"Without aiDAPTIV",color:SERIES[0].color}],runsFor:()=>runs().filter(r=>r.model===MODEL&&r.output===OUT&&r.np===NP&&r.repeats&&r.repeats.without).map(r=>({np:r.np,input:r.input,repeats:{ttft_s:r.repeats.without.ttft_s}})),metric:"ttft_s",inputs:INPUTS,np:NP,title:`${MODEL} · Output ${ko(OUT)} · NP${NP}`});
  RC.bind(el);
 }
+function answerTable(){
+ const A=DS&&DS.answer_check,hosts=document.querySelectorAll(".pro-sum");if(!A||!hosts.length)return;let el=$s("pAns");
+ if(!el){el=document.createElement("div");el.id="pAns";el.style.margin="0 0 20px";hosts[hosts.length-1].after(el)}
+ const q=A.questions||[],nat=q.filter(x=>x.finish_reason==="stop").length;
+ el.innerHTML=`<p style="font-size:18px;line-height:1.6;margin:0 0 10px;color:#f4efe4"><span class="lg-en">Step 5, full answers (${q.length} questions, aiDAPTIV ${esc(A.aidaptiv)}, reasoning low, max ${num(A.max_tokens,0)} tokens; R&amp;D reading): ${nat} of ${q.length} finished on their own, ${q.length-nat} were cut by the length limit.</span><small class="zhs" data-lg="1" style="font-size:16px;display:block;white-space:normal!important">步驟 ⑤ 補看回答（${q.length} 題，aiDAPTIV ${A.aidaptiv==="off"?"關":esc(A.aidaptiv)}，思考強度 low，上限 ${num(A.max_tokens,0)} tokens；研發部判讀）：${esc(A.summary)}</small></p>
+ <div class="table-wrap"><table class="v2-table" style="font-size:16px"><thead><tr><th>題號</th><th>結束</th><th>思考 tokens</th><th>回答 tokens</th><th>首字 s</th><th>總時間 s</th><th>研發部判讀</th></tr></thead><tbody>${q.map(x=>`<tr><td style="white-space:nowrap">${esc(String(x.qid).replace(/^AN-/,""))}</td><td style="white-space:nowrap;color:${x.finish_reason==="stop"?"#6fdc9a":"#d8c779"}">${x.finish_reason==="stop"?"✅ 自然寫完":"✂ 長度上限截斷"}</td><td>${num(x.reasoning_tokens,0)}</td><td>${num(x.answer_tokens,0)}</td><td>${num(x.ttft_s,2)}</td><td>${num(x.total_s,1)}</td><td style="white-space:normal;min-width:260px">${esc(x.rd_reading)}</td></tr>`).join("")}</tbody></table></div>`;
+}
 function warmTable(){
  const host=document.querySelector(".pro-sum");if(!host||!window.PRO_WARM_TABLE)return;let el=$s("pWarm");
  if(!el){el=document.createElement("div");el.id="pWarm";el.className="table-wrap";el.style.margin="0 0 20px";host.after(el)}
@@ -86,7 +94,7 @@ function warmTable(){
  el.innerHTML=`<table class="v2-table"><thead><tr><th class="l">Users × input<small class="zhs">人數 × 長度</small></th><th class="l">First word: OFF → SSD reload<small class="zhs">首字：OFF → 讀回（秒）</small></th><th class="l">Per user incl. first word: OFF → SSD reload<small class="zhs">每人實際速度（含等首字）：OFF → 讀回（tok/s）</small></th><th class="l">p95 pass<small class="zhs">首字 p95 達標</small></th></tr></thead><tbody>${rs.map(r=>{const t=r.ttft_ms,n=r.normalized_tps,p=r.ttft_p95_ms||{},ok=v=>v<=((DS.thresholds||{}).ttft_p95_ms_max||5000);
   return `<tr><td class="l">${r.np} × ${kn(r.input)}</td><td class="l">${s(t.without)} → <b>${s(t.warm)}</b> ${pc(t.without,t.warm,true)}</td><td class="l">${num(n.without,1)} → <b>${num(n.warm,1)}</b> ${pc(n.without,n.warm,false)}</td><td class="l">${p.without!=null?`<span style="color:${ok(p.without)?"#6fdc9a":"#ef8f78"}">${ok(p.without)?"✅":"❌"} ${s(p.without)}</span> → <span style="color:${ok(p.warm)?"#6fdc9a":"#ef8f78"}">${ok(p.warm)?"✅":"❌"} ${s(p.warm)}</span>`:"—"}</td></tr>`}).join("")}</tbody></table>`;
 }
-function render(){controls();params();metrics();table();cover();repeats();notes();warmTable()}
+function render(){controls();params();metrics();table();cover();repeats();notes();warmTable();answerTable()}
 document.addEventListener("hvopen",()=>repeats());
 const loaded=(d,file)=>{DS=d;if(window.PRO_DATA_FILE)INPUTS=[...new Set(runs().map(r=>r.input))].sort((a,b)=>a-b);const dl=$s("pDl");if(dl)dl.href=file||"#";render();
  $s("pFoot").textContent=window.PRO_DATA_FILE?liveText(d):`資料更新至 ${DS.evidence_until}；由 data/benchmark-registry.json 登錄的 PRO6000 資料集自動帶入。`};
