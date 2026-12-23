@@ -1,10 +1,10 @@
 {
  "dataset": "PRO6000 aiDAPTIV 3.05.1 (NXUNA305.1) · Muse Glimmer 1.5 30B",
- "updated": "2026-12-23 22:24",
+ "updated": "2026-12-23 22:34",
  "live": false,
  "note": "Without = aiDAPTIV off; Cold = aiDAPTIV on, first time; Warm = aiDAPTIV on, after a server restart, read back from SSD (stage 1 only). Each cell: 1 warm-up round not counted, then 3 scored rounds, new questions every round.",
  "comparability": {
-  "text": "Own test: aiDAPTIV NXUNA305.1 (vLLM 0.33.0), ONE RTX PRO 6000 GPU, Muse Glimmer 1.5 30B BF16, max-model-len 20000, output 1024 (ignore_eos). Baseline = the same vLLM, weights and GPU with aiDAPTIV off. Questions: R&D's own generic SOP text, exact length on Muse's tokenizer (chat template adds 152 tokens, same in every mode). Muse thinks at its default strength (xhigh), so all 1024 output tokens are thinking; speed numbers count every generated token. Not comparable with 3.03 / 3.05 (other models) or llama.cpp."
+  "text": "Own test: aiDAPTIV NXUNA305.1 (vLLM 0.33.0), ONE RTX PRO 6000 GPU, Muse Glimmer 1.5 30B BF16, max-model-len 20000, output 1024 (ignore_eos). Baseline = the same vLLM, weights and GPU with aiDAPTIV off. Questions: R&D's own generic SOP text, exact length on Muse's tokenizer (chat template adds 152 tokens, same in every mode). Muse thinks at its default strength (xhigh), so all 1024 output tokens are thinking; speed numbers count every generated token. Stage 3 (NP 30) ran on GPU 7, stage 2 on GPU 3; off and on of one stage always on the same GPU; both GPUs share one NVMe, iostat showed no overlapping writes. In this version a full GPU KV makes new requests wait in a queue (defer-on-GPU-KV-exhaust); the SSD stores KV for re-asked documents, it does not add concurrent capacity. Not comparable with 3.03 / 3.05 (other models) or llama.cpp."
  },
  "profile": {
   "machine": "PRO6000 · NVIDIA RTX PRO 6000 Blackwell Server Edition (TPI 8 GPU system)",
@@ -784,6 +784,42 @@
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
+   "step": "第二階段",
+   "output": 1024,
+   "np": 20,
+   "input": 16384,
+   "gpu": 3,
+   "ttft_ms": {
+    "without": 31580.7
+   },
+   "ttft_p95_ms": {
+    "without": 51427.0
+   },
+   "ttft_max_ms": {
+    "without": 51532.0
+   },
+   "tpot_ms": {
+    "without": 69.335
+   },
+   "aggregate_tps": {
+    "without": 199.8
+   },
+   "normalized_tps": {
+    "without": 9.99
+   },
+   "decode_tps_min": {
+    "without": 10.89
+   },
+   "n": {
+    "without": 60
+   },
+   "failed": {
+    "without": 0
+   },
+   "status": "OVER"
+  },
+  {
+   "model": "Muse-Glimmer-1.5-30B",
    "step": "第三階段",
    "output": 1024,
    "np": 30,
@@ -836,19 +872,19 @@
    "gpu": 7,
    "ttft_ms": {
     "without": 13462.2,
-    "cold": 14831.9
+    "cold": 14863.6
    },
    "ttft_p95_ms": {
     "without": 18602.0,
-    "cold": 19299.0
+    "cold": 19300.0
    },
    "ttft_max_ms": {
     "without": 18631.0,
-    "cold": 19300.0
+    "cold": 19349.0
    },
    "tpot_ms": {
     "without": 57.911,
-    "cold": 56.934
+    "cold": 56.903
    },
    "aggregate_tps": {
     "without": 422.5,
@@ -864,7 +900,7 @@
    },
    "n": {
     "without": 90,
-    "cold": 30
+    "cold": 90
    },
    "failed": {
     "without": 0,
@@ -880,31 +916,40 @@
    "input": 16384,
    "gpu": 7,
    "ttft_ms": {
-    "without": 44368.5
+    "without": 44368.5,
+    "cold": 46799.1
    },
    "ttft_p95_ms": {
-    "without": 77061.0
+    "without": 77061.0,
+    "cold": 79298.0
    },
    "ttft_max_ms": {
-    "without": 77180.0
+    "without": 77180.0,
+    "cold": 79416.0
    },
    "tpot_ms": {
-    "without": 86.918
+    "without": 86.918,
+    "cold": 86.385
    },
    "aggregate_tps": {
-    "without": 230.5
+    "without": 230.5,
+    "cold": 227.3
    },
    "normalized_tps": {
-    "without": 7.68
+    "without": 7.68,
+    "cold": 7.58
    },
    "decode_tps_min": {
-    "without": 8.24
+    "without": 8.24,
+    "cold": 8.21
    },
    "n": {
-    "without": 30
+    "without": 30,
+    "cold": 30
    },
    "failed": {
-    "without": 0
+    "without": 0,
+    "cold": 0
    },
    "status": "OVER"
   }
