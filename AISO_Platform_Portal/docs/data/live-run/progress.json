@@ -1,1 +1,1 @@
-{"step": 3, "of": 4, "stage": "aidstd2", "time": "2026-12-23 23:17:01", "state": "step done"}
+{"step": 5, "of": 4, "stage": "aidans", "gpu": 3, "time": "2026-12-23 23:34:51", "state": "running", "qid": "AN-4K-327", "input": 4096}
