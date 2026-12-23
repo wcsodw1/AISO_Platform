@@ -35,7 +35,8 @@ function metrics(){
  $s("pMetrics").innerHTML=BV.blocks(Object.entries(METRICS).map(([k,d])=>({k,def:d,groups:INPUTS.map(i=>({label:kn(i),sub:i.toLocaleString("en-US"),i})),series:SERIES,
   get:(mk,g)=>{const r=cell(g.i);if(!r)return null;const key=k==="ttft_s"?"ttft_ms":k,v=r[key]&&r[key][mk];if(!Number.isFinite(v))return null;return {[k]:k==="ttft_s"?v/1000:v}},
   baseline:"without",many:true,width:w,context:`${MODEL} · Output ${ko(OUT)} · NP${NP}`,message:"",tableNote:"差異以 Without aiDAPTIV 為基準；綠色 + 表示較佳、紅色 − 表示較差"})));
- const short=INPUTS.map(i=>{const r=cell(i),o=ROUNDS(r),ks=Object.keys(o);return ks.length?`${kn(i)} ${ks.map(k=>SERIES.find(s=>s.key===k).sum).join(" / ")}：${RNOTE(o[ks[0]])[1]}`:""}).filter(Boolean);
+ const PEND=(window.PRO_PENDING||{})[NP];
+ const short=PEND?[PEND[1]]:INPUTS.map(i=>{const r=cell(i),o=ROUNDS(r),ks=Object.keys(o);return ks.length?`${kn(i)} ${ks.map(k=>SERIES.find(s=>s.key===k).sum).join(" / ")}：${RNOTE(o[ks[0]])[1]}`:""}).filter(Boolean);
  if(short.length)$s("pMetrics").insertAdjacentHTML("afterbegin",`<p class="v2-fine" style="font-size:16px;color:#d8c779;margin:0 0 12px">⚠ ${short.map(esc).join("；")}</p>`);
 }
 function notes(){
@@ -57,7 +58,7 @@ function params(){
 }
 function table(){
  const f=(o,k,mk,d)=>{const v=o&&o[k]&&o[k][mk];return `<td>${num(k==="ttft_ms"?v/1000:v,d)}</td>`};
- const TH=DS.thresholds,pass=r=>{if(!TH||!r.status)return "";const ok=r.status==="PASS";const p95=r.ttft_p95_ms||{},mn=r.decode_tps_min||{},fl=r.failed||{};const rd=ROUNDS(r);const why=SERIES.filter(s=>p95[s.key]!=null).map(s=>`${s.sum}: p95 ${num(p95[s.key]/1000,2)} s · min ${num(mn[s.key],1)} tok/s · ${fl[s.key]||0} failed${rd[s.key]?` · <span style="color:#d8c779">${RNOTE(rd[s.key])[1]}</span>`:""}`).join("<br>");return `<td class="l"><b style="color:${ok?"#6fdc9a":"#ef8f78"}">${ok?"✅ PASS":"❌ OVER"}</b><small>${why}</small></td>`};
+ const TH=DS.thresholds,pass=r=>{if(!TH||!r.status)return "";const ok=r.status==="PASS";const p95=r.ttft_p95_ms||{},mn=r.decode_tps_min||{},fl=r.failed||{};const rd=(window.PRO_PENDING||{})[r.np]?{}:ROUNDS(r);const why=SERIES.filter(s=>p95[s.key]!=null).map(s=>`${s.sum}: p95 ${num(p95[s.key]/1000,2)} s · min ${num(mn[s.key],1)} tok/s · ${fl[s.key]||0} failed${rd[s.key]?` · <span style="color:#d8c779">${RNOTE(rd[s.key])[1]}</span>`:""}`).join("<br>");return `<td class="l"><b style="color:${ok?"#6fdc9a":"#ef8f78"}">${ok?"✅ PASS":"❌ OVER"}</b><small>${why}</small></td>`};
  const rows=INPUTS.map(i=>{const r=cell(i);if(!r)return `<tr class="st-ovrow"><td>${kn(i)}</td><td colspan="${TH?13:12}"><span class="st-wait">未測 Not tested</span></td></tr>`;
   return `<tr><td>${kn(i)}</td>${pass(r)}${SERIES.map(s=>f(r,"ttft_ms",s.key,2)).join("")}${SERIES.map(s=>f(r,"tpot_ms",s.key,1)).join("")}${SERIES.map(s=>f(r,"normalized_tps",s.key,1)).join("")}${SERIES.map(s=>f(r,"aggregate_tps",s.key,1)).join("")}</tr>`}).join("");
  const grp=(t,u)=>`<th class="l" colspan="3">${t}<small>${u}</small></th>`;
