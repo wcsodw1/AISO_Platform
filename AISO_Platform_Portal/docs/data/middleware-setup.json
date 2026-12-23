@@ -301,7 +301,7 @@
    "設置報告"
   ],
   "lead": [
-   "Everything that does not need a GPU is done; version confirmed vNXUNA_305.1. Only \"start on GPU 7\" remains.",
+   "No-GPU setup is done, version vNXUNA_305.1; only the GPU 7 start remains.",
    "不需要 GPU 的設置都完成了，版本確認為 vNXUNA_305.1；只剩「在 GPU 7 上啟動」。"
   ],
   "head": [
@@ -420,7 +420,7 @@
    ]
   ],
   "note": [
-   "Steps 9 and 10 were done in a container with no GPU and saved as a new image, so nothing needs installing at start.",
+   "Steps 9–10 ran without a GPU and were saved as a new image.",
    "步驟 9、10 在沒有接 GPU 的容器裡先做好，存成新映像檔，所以啟動時不用再裝。"
   ]
  }
