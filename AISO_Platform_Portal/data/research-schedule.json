@@ -1,11 +1,21 @@
 {
- "as_of": "2026-12-23 20:31",
+ "as_of": "2026-12-23 20:34",
  "sections": [
   {
    "key": "done",
    "en": "Done",
    "zh": "完成",
    "rows": [
+    {
+     "cat": "memory",
+     "zh": "A2 步驟 ① 冒煙：Muse aiDAPTIV 關／開（GPU 3）",
+     "en": "A2 step 1 smoke: Muse aiDAPTIV off / on (GPU 3)",
+     "time_zh": "12/23 20:30 完成",
+     "time_en": "Done 12/23 20:30",
+     "what_zh": "1 人時 GPU 放得下，用不到 SSD；開 aiDAPTIV 的首字慢 3–5%，速度相同。首字 關→開：1K 0.318→0.335 s（+5.3%）、4K 0.776→0.811 s（+4.5%）、16K 2.737→2.821 s（+3.1%）；每人 24.4–24.7 tok/s；6 格通過、0 失敗",
+     "what_en": "1 user fits on the GPU, SSD unused; aiDAPTIV on adds 3–5% to first word, same speed. First word off→on: 1K 0.318→0.335 s (+5.3%), 4K 0.776→0.811 s (+4.5%), 16K 2.737→2.821 s (+3.1%); 24.4–24.7 tok/s per user; 6/6 passed, 0 failures",
+     "href": "live-tests.html"
+    },
     {
      "cat": "memory",
      "zh": "A0 冒煙：新版 aiDAPTIV 起 Muse Glimmer 1.5 30B（GPU 3）",
