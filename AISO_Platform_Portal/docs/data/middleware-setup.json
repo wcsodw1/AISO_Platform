@@ -8,8 +8,8 @@
   "只換映像檔升級：不重開機、不動驅動，只用 1 張 GPU"
  ],
  "result": [
-  "12/23: steps 1–7 done (image loaded, 24.3 GB). On hold: waiting for GPU 7.",
-  "12/23：步驟 1–7 完成（映像檔已載入，24.3 GB）；暫緩，等 GPU 7"
+  "12/23: steps 1–7, 9 and 10 done; start on GPU 7 after 18:15",
+  "12/23：步驟 1–7、9、10 完成；18:15 後在 GPU 7 啟動"
  ],
  "dont": [
   {
@@ -55,28 +55,44 @@
       "Driver is 580 series, CUDA 13.0",
       "確認驅動 580 系列、CUDA 13.0"
      ],
-     "cmd": "nvidia-smi --query-gpu=driver_version --format=csv,noheader"
+     "cmd": "nvidia-smi --query-gpu=driver_version --format=csv,noheader",
+     "done": [
+      "Done",
+      "完成"
+     ]
     },
     {
      "t": [
       "Docker and NVIDIA container toolkit are installed",
       "確認 docker 和 NVIDIA container toolkit"
      ],
-     "cmd": "docker version; dpkg -l nvidia-container-toolkit"
+     "cmd": "docker version; dpkg -l nvidia-container-toolkit",
+     "done": [
+      "Done",
+      "完成"
+     ]
     },
     {
      "t": [
       "Disk space: about 24 GB after loading",
       "確認磁碟空間（載入後約 24 GB）"
      ],
-     "cmd": "df -h /var/lib/docker"
+     "cmd": "df -h /var/lib/docker",
+     "done": [
+      "Done",
+      "完成"
+     ]
     },
     {
      "t": [
       "Record the rollback baseline",
       "記錄回退依據"
      ],
-     "cmd": "{ uname -r; nvidia-smi; docker images; lsblk; cat /etc/fstab; } > rollback.txt"
+     "cmd": "{ uname -r; nvidia-smi; docker images; lsblk; cat /etc/fstab; } > rollback.txt",
+     "done": [
+      "Done",
+      "完成"
+     ]
     }
    ]
   },
@@ -95,6 +111,10 @@
      "note": [
       "The download address is in manual section 2.5; it is not published here.",
       "下載網址見手冊 2.5 節，這裡不公開。"
+     ],
+     "done": [
+      "Done",
+      "完成"
      ]
     },
     {
@@ -102,7 +122,11 @@
       "Load",
       "載入"
      ],
-     "cmd": "docker load < aiDAPTIV_NXUNA305.1.tar.gz"
+     "cmd": "docker load < aiDAPTIV_NXUNA305.1.tar.gz",
+     "done": [
+      "Done",
+      "完成"
+     ]
     },
     {
      "t": [
@@ -113,6 +137,10 @@
      "note": [
       "Keep the old image: it is the rollback.",
       "舊版保留，用來回退。"
+     ],
+     "done": [
+      "Done",
+      "完成"
      ]
     }
    ]
@@ -129,8 +157,8 @@
       "只用 1 張卡啟動容器（例：GPU 7）"
      ],
      "warn": [
-      "On hold: waiting for GPU 7",
-      "暫緩，等 GPU 7"
+      "After 18:15",
+      "18:15 後執行"
      ],
      "cmd": "GPU=7\nUUID=$(nvidia-smi -i $GPU --query-gpu=uuid --format=csv,noheader)\nmkdir -p $KVDIR\ndocker run -d --name aidaptiv3051 \\\n  --gpus \"\\\"device=$GPU\\\"\" -e CUDA_VISIBLE_DEVICES=\"$UUID\" -e PHISON_ZMQ_PORT=5550 \\\n  --ipc=host --privileged=true --ulimit memlock=-1 --ulimit stack=67108864 \\\n  -p 127.0.0.1:8085:8085 \\\n  -v $MODELS:/app:ro -v $KVDIR:/mnt/nvme0 -v /dev/mapper:/dev/mapper \\\n  aidaptiv:NXUNA305.1 sleep infinity",
      "note": [
@@ -151,14 +179,22 @@
       "Install packages inside the container",
       "容器內補裝套件"
      ],
-     "cmd": "sudo pip install --no-cache-dir -r /aiDAPTIV2/requirements-nvidia-cutlass.txt"
+     "cmd": "sudo pip install --no-cache-dir -r /aiDAPTIV2/requirements-nvidia-cutlass.txt",
+     "done": [
+      "Done 16:20 (no GPU)",
+      "完成 16:20（沒接 GPU 的容器）"
+     ]
     },
     {
      "t": [
       "Check the version: should show vNXUNA_305.1",
       "確認版本：應顯示 vNXUNA_305.1"
      ],
-     "cmd": "aidaptiv2 -v"
+     "cmd": "aidaptiv2 -v",
+     "done": [
+      "Done 16:20 (no GPU)",
+      "完成 16:20（沒接 GPU 的容器）"
+     ]
     }
    ]
   },
@@ -186,12 +222,20 @@
        "Gemma 4（滑動視窗）要加 --no-disable-hybrid-kv-cache-manager。",
        "主機沒有 CUDA 工具：容器內裝 CUDA 13.0（手冊 Note 2），或加 -e VLLM_USE_FLASHINFER_SAMPLER=0。"
       ]
+     ],
+     "warn": [
+      "After 18:15",
+      "18:15 後執行"
      ]
     },
     {
      "t": [
       "Verify: log shows \"Phison warm-up successful\", one request returns 200",
       "驗證：看到「Phison warm-up successful」，送 1 個請求回 200"
+     ],
+     "warn": [
+      "After 18:15",
+      "18:15 後執行"
      ]
     },
     {
@@ -200,8 +244,8 @@
       "停止：等 KV 寫完"
      ],
      "warn": [
-      "Never kill -9",
-      "不可 kill -9"
+      "After 18:15 · never kill -9",
+      "18:15 後執行・不可 kill -9"
      ],
      "cmd": "docker stop -t 90 <container name>"
     }
@@ -242,13 +286,142 @@
    "2026-12-23 在 RTX PRO 6000 8 卡機實測。"
   ],
   [
-   "Steps 1–7 done; steps 8–13 not run yet (on hold, waiting for GPU 7).",
-   "步驟 1–7 完成；步驟 8–13 尚未執行（暫緩，等 GPU 7）。"
+   "Steps 1–7, 9, 10 done; steps 8, 11–13 after 18:15 on GPU 7.",
+   "步驟 1–7、9、10 完成；步驟 8、11–13 於 18:15 後在 GPU 7 執行。"
   ],
   [
    "Source: vendor manual NXUNA305.1 v1.1, de-identified by R&D.",
    "來源：原廠手冊 NXUNA305.1 v1.1，研發部去識別化。"
   ]
  ],
- "updated": "2026-12-23"
+ "updated": "2026-12-23",
+ "report": {
+  "title": [
+   "Setup report",
+   "設置報告"
+  ],
+  "lead": [
+   "Everything that does not need a GPU is done; version confirmed vNXUNA_305.1. Only \"start on GPU 7\" remains.",
+   "不需要 GPU 的設置都完成了，版本確認為 vNXUNA_305.1；只剩「在 GPU 7 上啟動」。"
+  ],
+  "head": [
+   [
+    "Time",
+    "時間"
+   ],
+   [
+    "Step",
+    "步驟"
+   ],
+   [
+    "Result",
+    "結果"
+   ]
+  ],
+  "rows": [
+   [
+    "15:30",
+    [
+     "Pre-checks",
+     "前置檢查"
+    ],
+    [
+     "Driver 580, CUDA 13.0, docker OK",
+     "驅動 580、CUDA 13.0、docker OK"
+    ],
+    "ok"
+   ],
+   [
+    "15:35",
+    [
+     "Record rollback baseline",
+     "記錄回退依據"
+    ],
+    [
+     "Done",
+     "完成"
+    ],
+    "ok"
+   ],
+   [
+    "15:37–15:53",
+    [
+     "Download image, 6.2 GB",
+     "下載映像檔 6.2 GB"
+    ],
+    [
+     "Size matches the server",
+     "大小和伺服器一致"
+    ],
+    "ok"
+   ],
+   [
+    "15:55",
+    [
+     "Load image",
+     "載入映像檔"
+    ],
+    [
+     "24.3 GB",
+     "24.3 GB"
+    ],
+    "ok"
+   ],
+   [
+    "16:19",
+    [
+     "Install packages in container (no GPU attached)",
+     "容器內補裝套件（沒接 GPU）"
+    ],
+    [
+     "cutlass 4.8.0",
+     "cutlass 4.8.0"
+    ],
+    "ok"
+   ],
+   [
+    "16:20",
+    [
+     "Check version",
+     "確認版本"
+    ],
+    [
+     "vNXUNA_305.1",
+     "vNXUNA_305.1"
+    ],
+    "ok"
+   ],
+   [
+    "16:20",
+    [
+     "Save a ready-to-start image; create a new empty KV folder",
+     "存成可直接啟動的映像檔、建新的空 KV 資料夾"
+    ],
+    [
+     "Done",
+     "完成"
+    ],
+    "ok"
+   ],
+   [
+    [
+     "After 18:15",
+     "18:15 後"
+    ],
+    [
+     "Start on GPU 7, smoke test, speed baseline",
+     "在 GPU 7 啟動、冒煙測試、速度基準"
+    ],
+    [
+     "To do",
+     "待執行"
+    ],
+    "wait"
+   ]
+  ],
+  "note": [
+   "Steps 9 and 10 were done in a container with no GPU and saved as a new image, so nothing needs installing at start.",
+   "步驟 9、10 在沒有接 GPU 的容器裡先做好，存成新映像檔，所以啟動時不用再裝。"
+  ]
+ }
 }

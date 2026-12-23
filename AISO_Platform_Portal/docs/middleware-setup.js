@@ -15,6 +15,13 @@
       '<button type="button" data-l="zh"' + (lang === "zh" ? ' aria-pressed="true"' : "") + ">中文</button></div>";
     h += "<h1>" + esc(t(d.title)) + "<small>" + esc(t(d.sub)) + "</small></h1>";
     if (d.result) h += '<p class="ms-res">' + esc(t(d.result)) + "</p>";
+    if (d.report) {
+      var R = d.report;
+      h += '<section class="ms-rep"><h2>' + esc(t(R.title)) + '</h2><p class="ms-lead">' + esc(t(R.lead)) + '</p><table><thead><tr>' +
+        R.head.map(function (x) { return "<th>" + esc(t(x)) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        R.rows.map(function (r) { return '<tr class="' + esc(r[3] || "") + '"><td>' + esc(t(r[0])) + "</td><td>" + esc(t(r[1])) + "</td><td>" + (r[3] === "ok" ? "✅ " : r[3] === "wait" ? "⏳ " : "") + esc(t(r[2])) + "</td></tr>"; }).join("") +
+        "</tbody></table>" + (R.note ? '<details class="ms-more"><summary>' + (lang === "zh" ? "備註" : "Notes") + "</summary><p>" + esc(t(R.note)) + "</p></details>" : "") + "</section>";
+    }
     if (d.dont && d.dont.length) {
       h += '<section class="ms-dont"><h2>' + (lang === "zh" ? "不要做" : "Do not") + "</h2><ul>" +
         d.dont.map(function (x) { return "<li><b>" + esc(t(x.t)) + "</b>" + (x.why ? '<span title="' + esc(t(x.why)) + '" tabindex="0">' + esc(t(x.why)) + "</span>" : "") + "</li>"; }).join("") + "</ul></section>";
@@ -25,7 +32,7 @@
       h += '<section class="ms-g' + (g.restart ? " ms-rb" : "") + '"><h2><i>' + (gi + 1) + "</i>" + esc(t(g.name)) + '</h2><ol start="' + (no + 1) + '">';
       no += g.steps.length;
       g.steps.forEach(function (s) {
-        h += "<li><p>" + esc(t(s.t)) + (s.warn ? '<em class="ms-w">' + esc(t(s.warn)) + "</em>" : "") + "</p>" + (s.cmd ? code(s.cmd, n++) : "") +
+        h += "<li><p>" + (s.done ? '<span class="ms-ok">✅ ' + esc(t(s.done)) + "</span>" : "") + esc(t(s.t)) + (s.warn ? '<em class="ms-w">' + esc(t(s.warn)) + "</em>" : "") + "</p>" + (s.cmd ? code(s.cmd, n++) : "") +
           (s.note ? '<details class="ms-more"><summary>' + (lang === "zh" ? "說明" : "Notes") + "</summary>" + (Array.isArray(t(s.note)) ? "<ul>" + t(s.note).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "<p>" + esc(t(s.note)) + "</p>") + "</details>" : "") + "</li>";
       });
       h += "</ol></section>";
