@@ -1,8 +1,8 @@
 {
  "dataset": "PRO6000 aiDAPTIV 3.05.1 (NXUNA305.1) · Muse Glimmer 1.5 30B",
- "updated": "2026-12-23 23:47",
+ "updated": "2026-12-23 23:52",
  "live": true,
- "note": "Without = aiDAPTIV off; Cold = aiDAPTIV on, first time; Warm = aiDAPTIV on, after a server restart, read back from SSD (stage 1 only). Each cell: 1 warm-up round not counted, then 3 scored rounds, new questions every round.",
+ "note": "Without = aiDAPTIV off; Cold = aiDAPTIV on, first time; Warm = aiDAPTIV on, after a server restart, read back from SSD (NP 1, 5 and 30; at NP 30 the 100 GB SSD cache was too small, 0 hits). Each cell: 1 warm-up round not counted, then 3 scored rounds, new questions every round.",
  "comparability": {
   "text": "Own test: aiDAPTIV NXUNA305.1 (vLLM 0.33.0), ONE RTX PRO 6000 GPU, Muse Glimmer 1.5 30B BF16, max-model-len 20000, output 1024 (ignore_eos). Baseline = the same vLLM, weights and GPU with aiDAPTIV off. Questions: R&D's own generic SOP text, exact length on Muse's tokenizer (chat template adds 152 tokens, same in every mode). Muse thinks at its default strength (xhigh), so all 1024 output tokens are thinking; speed numbers count every generated token. Stage 3 (NP 30) ran on GPU 7, stage 2 on GPU 3; off and on of one stage always on the same GPU; both GPUs share one NVMe, iostat showed no overlapping writes. In this version a full GPU KV makes new requests wait in a queue (defer-on-GPU-KV-exhaust); the SSD stores KV for re-asked documents, it does not add concurrent capacity. Not comparable with 3.03 / 3.05 (other models) or llama.cpp."
  },
@@ -974,7 +974,9 @@
     "warm": 0
    },
    "status": "OVER",
-   "phase": "aidstd3b"
+   "phase": "aidstd3b",
+   "note": "讀回沒有命中（external hit 0）：aiDAPTIV SSD 設 100 GB（4 組 × 25 GB，約 196 萬 token，研發部估算），少於 30 人冷寫入約 263 萬 token；先寫的被擠掉，依序讀回時每次沒命中又擠掉下一題要讀的",
+   "ssd_reload_hit": 0
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -1033,7 +1035,8 @@
    "nvme_overlap": [
     "cold"
    ],
-   "note": "cold 與另一張卡的 aiDAPTIV 同時用 NVMe"
+   "note": "cold 與另一張卡的 aiDAPTIV 同時用 NVMe；讀回沒有命中（external hit 0）：aiDAPTIV SSD 設 100 GB（4 組 × 25 GB，約 196 萬 token，研發部估算），少於 30 人冷寫入約 263 萬 token；先寫的被擠掉，依序讀回時每次沒命中又擠掉下一題要讀的",
+   "ssd_reload_hit": 0
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -1045,12 +1048,12 @@
    "ttft_ms": {
     "without": 44338.8,
     "cold": 46933.5,
-    "warm": 47093.7
+    "warm": 46961.6
    },
    "ttft_p95_ms": {
     "without": 77012.0,
     "cold": 79455.0,
-    "warm": 79684.0
+    "warm": 79515.0
    },
    "ttft_max_ms": {
     "without": 77152.0,
@@ -1060,17 +1063,17 @@
    "tpot_ms": {
     "without": 86.556,
     "cold": 86.43,
-    "warm": 86.719
+    "warm": 86.669
    },
    "aggregate_tps": {
     "without": 231.2,
     "cold": 227.0,
-    "warm": 226.2
+    "warm": 226.5
    },
    "normalized_tps": {
     "without": 7.71,
     "cold": 7.57,
-    "warm": 7.54
+    "warm": 7.55
    },
    "decode_tps_min": {
     "without": 8.26,
@@ -1080,7 +1083,7 @@
    "n": {
     "without": 90,
     "cold": 90,
-    "warm": 30
+    "warm": 90
    },
    "failed": {
     "without": 0,
@@ -1088,8 +1091,9 @@
     "warm": 0
    },
    "status": "OVER",
-   "note": "warm 首字超過 60 秒照規則停，1 輪",
-   "phase": "aidstd3b"
+   "phase": "aidstd3b",
+   "note": "讀回沒有命中（external hit 0）：aiDAPTIV SSD 設 100 GB（4 組 × 25 GB，約 196 萬 token，研發部估算），少於 30 人冷寫入約 263 萬 token；先寫的被擠掉，依序讀回時每次沒命中又擠掉下一題要讀的",
+   "ssd_reload_hit": 0
   }
  ],
  "superseded_runs": [
@@ -1233,5 +1237,102 @@
    "phase": "aidstd3"
   }
  ],
+ "answer_check": {
+  "step": "補看回答",
+  "date": "2026-12-23",
+  "gpu": 3,
+  "aidaptiv": "off",
+  "reasoning_effort": "low (template: Reasoning strength 8)",
+  "max_tokens": 4096,
+  "ignore_eos": false,
+  "summary": "6 題都有寫出回答（思考 87–359 token）；4 題自然寫完，2 題因長度上限截斷，不是重複；抽查數值與原文一致",
+  "questions": [
+   {
+    "qid": "AN-1K-327",
+    "input": 1024,
+    "in_tokens": 1176,
+    "reasoning_effort": "low",
+    "max_tokens": 4096,
+    "finish_reason": "stop",
+    "reasoning_tokens": 236,
+    "answer_tokens": 1565,
+    "ttft_s": 0.319,
+    "total_s": 74.055,
+    "error": null,
+    "rd_reading": "自然寫完；抽查數值與原文一致"
+   },
+   {
+    "qid": "AN-1K-328",
+    "input": 1024,
+    "in_tokens": 1176,
+    "reasoning_effort": "low",
+    "max_tokens": 4096,
+    "finish_reason": "stop",
+    "reasoning_tokens": 147,
+    "answer_tokens": 1590,
+    "ttft_s": 0.315,
+    "total_s": 71.434,
+    "error": null,
+    "rd_reading": "自然寫完；抽查數值與原文一致"
+   },
+   {
+    "qid": "AN-4K-327",
+    "input": 4096,
+    "in_tokens": 4248,
+    "reasoning_effort": "low",
+    "max_tokens": 4096,
+    "finish_reason": "stop",
+    "reasoning_tokens": 305,
+    "answer_tokens": 2240,
+    "ttft_s": 0.772,
+    "total_s": 105.476,
+    "error": null,
+    "rd_reading": "自然寫完；抽查數值與原文一致"
+   },
+   {
+    "qid": "AN-4K-328",
+    "input": 4096,
+    "in_tokens": 4248,
+    "reasoning_effort": "low",
+    "max_tokens": 4096,
+    "finish_reason": "length",
+    "reasoning_tokens": 87,
+    "answer_tokens": 4000,
+    "ttft_s": 0.765,
+    "total_s": 168.72,
+    "error": null,
+    "rd_reading": "寫到 4,096 上限被截斷；逐節整理成表格，內容很長，沒有重複（116 行中 94 行不同）"
+   },
+   {
+    "qid": "AN-16K-327",
+    "input": 16384,
+    "in_tokens": 16536,
+    "reasoning_effort": "low",
+    "max_tokens": 4096,
+    "finish_reason": "stop",
+    "reasoning_tokens": 359,
+    "answer_tokens": 2000,
+    "ttft_s": 2.72,
+    "total_s": 100.04,
+    "error": null,
+    "rd_reading": "自然寫完；抽查數值與原文一致"
+   },
+   {
+    "qid": "AN-16K-328",
+    "input": 16384,
+    "in_tokens": 16536,
+    "reasoning_effort": "low",
+    "max_tokens": 4096,
+    "finish_reason": "length",
+    "reasoning_tokens": 162,
+    "answer_tokens": 3293,
+    "ttft_s": 2.734,
+    "total_s": 144.751,
+    "error": null,
+    "rd_reading": "輸入 16,536 + 4,096 超過 max-model-len 20,000，實際最多約 3,464 token 被截斷；開頭指出第 53.1 節原文未完、不自行補值，表示有讀到文件結尾"
+   }
+  ]
+ },
+ "ssd_kv_offload_gb": 100,
  "source_file": "requests.jsonl of aidsmoke / aidstd1-3 (Benchmark team), converted by R&D"
 }
