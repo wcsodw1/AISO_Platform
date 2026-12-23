@@ -74,13 +74,16 @@ window.BV=(function(){
    else{
    pts.forEach(p=>{const close=pts.some(o=>o!==p&&o.py<p.py&&p.py-o.py<26);p.ly=close?p.py+24:p.py-12});
    let last=-1e9;pts.slice().sort((a,b)=>a.ly-b.ly||a.py-b.py).forEach(p=>{p.ly=Math.max(p.ly,last+20);last=p.ly});const over=last-(y(0)-6);if(over>0)pts.forEach(p=>{p.ly-=over});}
+   /* two or more points almost on top of each other (< 9 px apart): spread them sideways and put the line's color dot before each number,
+      so the hidden point is visible (David 2026-12-23: NP 30 16K Cold looked missing) */
+   if(!o.dodge){const near=pts.filter(p=>pts.some(o=>o!==p&&Math.abs(o.py-p.py)<9));near.forEach((p,i)=>{p.nx=(i-(near.length-1)/2)*12;p.dot=true})}
    pts.forEach(p=>{const red=k==="ttft_s"&&p.r.ttft_over_180s;
-    const cx=x(q)+off(p.j),tip=`<title>${esc(p.se.label)} · ${esc(g.label)}: ${fmt(k,p.v)} ${esc(def.unit)}</title>`;
+    const cx=x(q)+off(p.j)+(p.nx||0),tip=`<title>${esc(p.se.label)} · ${esc(g.label)}: ${fmt(k,p.v)} ${esc(def.unit)}</title>`;
     const at=`data-s="${p.j}" class="bv-pt"`;
     const bref=o.baseline&&p.se.key!==o.baseline?get(o.baseline,g):null,dv=bref?dd(p.v,bref[k],def.higher):null,dvs=dv&&series.length<=3?`<tspan dx="6" style="fill:${dv.c==="gain"?"#5dff9f":dv.c==="loss"?"#ff8a80":"var(--ivory,#f3efe5)"}">${dv.t}</tspan>`:"";      // good / bad at a glance (David 2026-12-14: 差異%要出來)
     s+=`<circle cx="${cx}" cy="${p.py}" r="13" fill="transparent" data-s="${p.j}" class="bv-hit"/>`;
     s+=o.dodge?mark(SHAPES[p.j%SHAPES.length],cx,p.py,6,p.se.color,tip,at):`<circle ${at} cx="${cx}" cy="${p.py}" r="5.5" fill="${p.se.color}" stroke="#0b0f17" stroke-width="2">${tip}</circle>`;
-    s+=`<text class="bl ${red?"dn":"up2"}" data-s="${p.j}" style="--dy:${side?"0":(p.py-12-p.ly).toFixed(1)}px" x="${cx+side*11}" y="${p.ly}" text-anchor="${side<0?"end":side>0?"start":"middle"}">${fmt(k,p.v)}<tspan class="bv-ut" dx="3">${esc(def.unit)}</tspan>${dvs}</text>`});
+    s+=`<text class="bl ${red?"dn":"up2"}" data-s="${p.j}" style="--dy:${side?"0":(p.py-12-p.ly).toFixed(1)}px" x="${cx-(p.nx||0)+side*11}" y="${p.ly}" text-anchor="${side<0?"end":side>0?"start":"middle"}">${p.dot?`<tspan style="fill:${p.se.color}">● </tspan>`:""}${fmt(k,p.v)}<tspan class="bv-ut" dx="3">${esc(def.unit)}</tspan>${dvs}</text>`});
    if(o.skip)series.forEach((se,j)=>{if(!get(se.key,g)&&o.skip(se.key,g))s+=`<text class="bl dn" x="${x(q)+off(j)}" y="${y(0)-8}" text-anchor="middle" style="font-size:20px">✕<title>${esc(se.label)} · ${esc(g.label)}: SKIP</title></text>`});
   });
   groups.forEach((g,q)=>{s+=`<text x="${x(q)}" y="${H-46}" text-anchor="middle" class="xl">${esc(g.label)}</text><text x="${x(q)}" y="${H-20}" text-anchor="middle" class="xl2">${esc(g.sub||"")}</text>`});

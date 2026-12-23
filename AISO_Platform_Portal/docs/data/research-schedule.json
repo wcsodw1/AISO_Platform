@@ -8,6 +8,16 @@
    "rows": [
     {
      "cat": "memory",
+     "zh": "A2 步驟 ④ 第三階段：Muse aiDAPTIV 關／開・冷，NP 30（GPU 7）",
+     "en": "A2 step 4 stage 3: Muse aiDAPTIV off / on cold, NP 30 (GPU 7)",
+     "time_zh": "12/23 22:32 完成",
+     "time_en": "Done 12/23 22:32",
+     "what_zh": "30 人時開與關相當：首字 p95 慢 3–5%（平均慢 6–10%），每人速度相同；1K／4K／16K 都未達標（16K 首字 p95 77 秒）；GPU KV 已滿、請求排隊，這版 aiDAPTIV 的 SSD 不會讓更多人同時跑；16K 只跑 1 輪（超過 60 秒，照規則停）",
+     "what_en": "At 30 users on ≈ off: first-word p95 3–5% slower (mean 6–10%), same per-user speed; 1K / 4K / 16K all over (16K first-word p95 77 s); GPU KV full and requests queue, so this aiDAPTIV build's SSD does not let more users run at once; 16K ran 1 round (over 60 s, stopped by the rule)",
+     "href": "stress-test-pro6000-3051.html"
+    },
+    {
+     "cat": "memory",
      "zh": "A2 步驟 ② 第一階段：Muse aiDAPTIV 關／開・冷／重起後讀回，NP 1、5（GPU 3）",
      "en": "A2 step 2 stage 1: Muse aiDAPTIV off / on cold / reload, NP 1, 5 (GPU 3)",
      "time_zh": "12/23 21:45 完成",
