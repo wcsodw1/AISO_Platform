@@ -24,7 +24,7 @@ body.lang-zh .en-only{display:none}body:not(.lang-zh) .zh-only{display:none}
 .tabs button{font:inherit;padding:8px 14px;border:1px solid #3a4260;background:#141a2c;color:#e9e2d2;border-radius:8px;cursor:pointer;text-align:left}
 .tabs button small{display:block;font-size:16px;color:#a3a9b5}
 .tabs button.on{border-color:#e8d98a;box-shadow:0 0 0 1px #e8d98a inset}
-.tabs button.run::after{content:" ●";color:#6fdc9a}
+.tabs button.run::after{content:" ●";color:#6fdc9a}.qa{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 16px}.qa .box{margin:0}.qtx{font-size:20px;line-height:1.55;color:#f3efe5;margin:6px 0 8px;font-weight:600}.qbox{border-color:#d8c779!important}.abox{border-color:#4fd1b0!important}.abox.none{border-color:#ef8f78!important}.abox.none .qtx{color:#ef8f78}.tok span.qm{background:rgba(216,199,121,.35)!important;color:#fff}@media(max-width:760px){.qa{grid-template-columns:1fr}}
 .tw{overflow-x:auto}
 table{border-collapse:collapse;width:100%;min-width:640px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #222a44;vertical-align:top}
@@ -126,17 +126,20 @@ async function draw(){
  const r=c.rows.find(x=>(x.prompt_id||x.qid)===st.qid)||c.rows[0];
  const t=await (await fetch(IN+"tokens/"+st.qid+".json")).json();
  const ans=(r.output_text??r.output??"").trim();
- const toks=[];for(let i=0;i<t.tokens.length;i++){let x=t.tokens[i],n=1;while(i+1<t.tokens.length&&t.tokens[i+1]===""){n++;i++}toks.push(`<span title="#${toks.length+1}">${esc(x)}${n>1?`<b>×${n}</b>`:""}</span>`)}
+ const full=t.text||t.tokens.join(""),cut=full.lastIndexOf("\n\n"),qtext=(cut>=0?full.slice(cut+2):"").trim(),qstart=cut>=0?cut+2:full.length;
+ const toks=[];let pos=0;for(let i=0;i<t.tokens.length;i++){let x=t.tokens[i],n=1;while(i+1<t.tokens.length&&t.tokens[i+1]===""){n++;i++}const inQ=pos>=qstart;pos+=x.length;toks.push(`<span title="#${toks.length+1}"${inQ?' class="qm"':""}>${esc(x)}${n>1?`<b>×${n}</b>`:""}</span>`)}
  $("#detail").innerHTML=`<div class="crumb">${B(s.en,s.zh)} › ${esc(c.ctx)} › ${B(c.np+" users",c.np+" 人")} › ${B(...M(c.mode))} › ${rnd(c.rnd)}</div>
  <div class="qs">${c.rows.map(x=>{const q=x.prompt_id||x.qid;return `<button data-q="${q}" class="${q===st.qid?"on":""}">${B("Q","題")} ${num(q)}</button>`}).join("")}</div>
- <div class="io"><div><div class="box"><span class="muted">${B("Input · question","輸入・題")} ${num(st.qid)}・${esc(t.doc)}</span><div class="big">${fmt(t.n_tokens)} tokens</div>
+ <div class="qa"><div class="box qbox"><span class="muted">${B("The question asks","題目在問")}</span><div class="qtx">${esc(qtext||"—")}</div>
+   <span class="muted">${B(`Before it: one ${esc(t.doc)} document as reference (${fmt(t.n_tokens)} tokens in total)`,`題目前面附一份「${esc(t.doc)}」文件當參考（輸入共 ${fmt(t.n_tokens)} tokens）`)}</span></div>
+  <div class="box abox${ans?"":" none"}"><span class="muted">${B("Muse's answer","Muse 的回答")}</span>${ans?`<div class="qtx">${esc(ans)}</div>`:`<div class="qtx">${B("No answer yet in this step","這一步沒有產生回答")}</div>
+   <span class="muted">${B("This step measures speed only: output is capped at 1,024 tokens, and Muse (reasoning xhigh) spends all of them thinking, starting by copying the document. Answers are checked in step 5 (full answers).","這一步只測速度：輸出上限 1,024 tokens，Muse（思考強度 xhigh）全部用在思考，而且先重抄文件，還沒寫到回答。回答內容在步驟 5（補答題）檢查。")}</span>`}</div></div>
+ <div class="io"><div><div class="box"><span class="muted">${B("Full input (document + question; question highlighted at the end)","完整輸入（文件＋題目；最後黃底是題目）")}・${B("Q","題")} ${num(st.qid)}・${esc(t.doc)}</span><div class="big">${fmt(t.n_tokens)} tokens</div>
   <label><input type="checkbox" id="tg" ${tokOn?"checked":""}> ${B("Show token boundaries","顯示 token 分界")}</label> <span class="muted">${B("(×2 = one character split into 2 tokens)","（×2＝一個字切成 2 個 token）")}</span></div>
   <div class="tok${tokOn?"":" plain"}">${toks.join("")}</div></div>
- <div><div class="box"><span class="muted">${B("Output of this cell","這一格的輸出")}</span>
+ <div><div class="box"><span class="muted">${B("Speed of this request","這一題的速度")}</span>
   <div class="kv"><span>${B("First word","首字")} <b>${r.ttft_s!=null?r.ttft_s.toFixed(2)+" s":"—"}</b></span><span>${B("Speed","速度")} <b>${r.tok_s!=null?r.tok_s.toFixed(1)+" tok/s":"—"}</b></span><span>${B("Output","輸出")} <b>${r.out_tokens!=null?fmt(r.out_tokens):"—"}</b> tokens</span></div></div>
-  <div class="box warn muted">${B("Output is fixed at 1,024 tokens; Muse (reasoning xhigh) often copies the question first.","輸出固定 1024 tokens；Muse 預設思考強度 xhigh，常先重抄題目。")}</div>
-  ${r.reasoning?`<h4>${ans?B("Reasoning","思考"):B("Reasoning (no answer within 1,024 tokens)","思考過程（1024 tokens 內未寫完回答）")}</h4><div class="otext">${esc(r.reasoning)}</div>`:""}
-  <h4>${B("Answer","回答")}</h4><div class="otext${ans?"":" muted"}">${ans?esc(ans):B("Not started within 1,024 tokens.","1024 tokens 都用在思考，未開始回答")}</div></div></div>`;
+  ${r.reasoning?`<h4>${B("Muse's thinking (the 1,024 output tokens)","Muse 的思考過程（就是這 1,024 個輸出 token）")}</h4><div class="otext">${esc(r.reasoning)}</div>`:""}</div></div>`;
  document.querySelectorAll(".qs button").forEach(b=>b.onclick=()=>{follow=false;st.qid=b.dataset.q;draw()});
  $("#tg").onchange=e=>{tokOn=e.target.checked;$(".tok").classList.toggle("plain",!tokOn)};
 }
