@@ -12,8 +12,8 @@
      "en": "A2 step 2 stage 1: Muse aiDAPTIV off / on cold / reload, NP 1, 5 (GPU 3)",
      "time_zh": "12/23 21:45 完成",
      "time_en": "Done 12/23 21:45",
-     "what_zh": "重起後讀回首字快 33–96%；5 人 × 16K 首字 p95 12.9→0.58 秒，從未達標變達標；開・冷比關慢 3–8%，速度相同；54 格、0 失敗（研發部已核對）",
-     "what_en": "Reload cuts first word by 33–96%; 5 users × 16K first-word p95 12.9→0.58 s, from over to pass; on-cold 3–8% slower than off, same speed; 54 cells, 0 failures (checked by R&D)",
+     "what_zh": "重起後輸入 99.9% 由 SSD 讀回，首字快 33–96%；5 人 × 16K 首字 p95 12.9→0.58 秒，從未達標變達標；開・冷比關慢 3–8%，速度相同；54 格、0 失敗（研發部已核對）",
+     "what_en": "After restart 99.9% of the input is read back from SSD; first word 33–96% faster; 5 users × 16K first-word p95 12.9→0.58 s, from over to pass; on-cold 3–8% slower than off, same speed; 54 cells, 0 failures (checked by R&D)",
      "href": "stress-test-pro6000-3051.html"
     },
     {
