@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-23 17:09",
+ "as_of": "2026-12-23 17:13",
  "sections": [
   {
    "key": "done",
@@ -479,79 +479,79 @@
      "study": [
       "kl"
      ],
-     "queue": 1,
+     "queue": 3,
      "cat": "models",
      "zh": "壓成 Q4 後品質掉多少？",
      "en": "How much quality does Q4 lose?",
      "time_zh": "GPU 7 約 1–2 小時",
      "time_en": "GPU 7, about 1–2 h",
      "st": [
-      "Awaiting David at the test team",
-      "等 David 在測試部同意",
-      "ap"
+      "On hold (David 12/23: not for now)",
+      "暫緩（David 12/23：先不要）",
+      "bk"
      ]
     },
     {
      "study": [
       "c1"
      ],
-     "queue": 2,
+     "queue": 4,
      "cat": "speedup",
      "zh": "Basalt＋前綴快取，共用文件 1–32 人，一張卡能撐幾人？",
      "en": "Basalt + prefix cache, shared document, 1–32 users: users per card?",
      "time_zh": "約 40 分",
      "time_en": "About 40 min",
      "st": [
-      "Awaiting David at the test team",
-      "等 David 在測試部同意",
-      "ap"
+      "On hold (David 12/23: not for now)",
+      "暫緩（David 12/23：先不要）",
+      "bk"
      ]
     },
     {
      "study": [
       "c2"
      ],
-     "queue": 3,
+     "queue": 5,
      "cat": "speedup",
      "zh": "同 C1",
      "en": "Same as C1",
      "time_zh": "約 40 分",
      "time_en": "About 40 min",
      "st": [
-      "Awaiting David at the test team",
-      "等 David 在測試部同意",
-      "ap"
+      "On hold (David 12/23: not for now)",
+      "暫緩（David 12/23：先不要）",
+      "bk"
      ]
     },
     {
      "study": [
       "c3"
      ],
-     "queue": 4,
+     "queue": 6,
      "cat": "speedup",
      "zh": "vLLM＋前綴快取加測 12–32 人，上限到幾人？",
      "en": "vLLM + prefix cache, extra 12–32 users: where is the limit?",
      "time_zh": "約 40 分",
      "time_en": "About 40 min",
      "st": [
-      "Awaiting David at the test team",
-      "等 David 在測試部同意",
-      "ap"
+      "On hold (David 12/23: not for now)",
+      "暫緩（David 12/23：先不要）",
+      "bk"
      ]
     },
     {
      "study": [
       "c4"
      ],
-     "queue": 5,
+     "queue": 7,
      "cat": "deploy",
      "zh": "Dynamo 兩卡＋前綴快取",
      "en": "Dynamo, two cards + prefix cache",
      "time_zh": "尚未排定",
      "time_en": "Not scheduled",
      "st": [
-      "Blocked: no second free card",
-      "擋住：沒有第二張空卡",
+      "On hold (David 12/23: not for now)",
+      "暫緩（David 12/23：先不要）",
       "bk"
      ]
     },
@@ -559,15 +559,15 @@
      "study": [
       "c5"
      ],
-     "queue": 6,
+     "queue": 8,
      "cat": "deploy",
      "zh": "llama.cpp QAT＋MTP＋批次",
      "en": "llama.cpp QAT + MTP + batching",
      "time_zh": "尚未排定",
      "time_en": "Not scheduled",
      "st": [
-      "Blocked: AISO1 unreachable",
-      "擋住：AISO1 連不上",
+      "On hold (David 12/23: not for now)",
+      "暫緩（David 12/23：先不要）",
       "bk"
      ]
     },
@@ -575,11 +575,11 @@
      "cat": "memory",
      "en": "aiDAPTIV on / off vs llama.cpp Q4_K_M: how many more users?",
      "zh": "aiDAPTIV 開／關對 llama.cpp Q4_K_M：多撐幾人？",
-     "queue": 8,
+     "queue": 9,
      "st": [
-      "Waiting: GPU 7 / David sets the order",
-      "等 GPU 7／等 David 決定開跑順序",
-      "ap"
+      "On hold (David 12/23: not for now)",
+      "暫緩（David 12/23：先不要）",
+      "bk"
      ],
      "study": [
       "a1"
@@ -594,14 +594,14 @@
      "study": [
       "a2"
      ],
-     "time_en": "GPU 3, after the smoke test; details to confirm with David",
-     "time_zh": "GPU 3，冒煙之後；細節待與 David 確認",
+     "time_en": "GPU 3, next (David approved 12/23)",
+     "time_zh": "GPU 3，下一個（David 12/23 同意進行）",
      "st": [
-      "Awaiting David's confirmation",
-      "等 David 確認",
-      "ap"
+      "Approved, waiting to start",
+      "David 同意，等待開跑",
+      "wt"
      ],
-     "queue": 9
+     "queue": 1
     },
     {
      "cat": "memory",
@@ -610,14 +610,14 @@
      "study": [
       "a3"
      ],
-     "time_en": "GPU 3, after A2; details to confirm with David",
-     "time_zh": "GPU 3，A2 之後；細節待與 David 確認",
+     "time_en": "GPU 3, after A2 (David approved 12/23)",
+     "time_zh": "GPU 3，A2 之後（David 12/23 同意進行）",
      "st": [
-      "Awaiting David's confirmation",
-      "等 David 確認",
-      "ap"
+      "Approved, waiting to start",
+      "David 同意，等待開跑",
+      "wt"
      ],
-     "queue": 10
+     "queue": 2
     }
    ]
   }
