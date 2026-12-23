@@ -21,7 +21,7 @@
 .ms-copy{position:absolute;top:8px;right:8px;font-size:16px;padding:4px 12px;background:none;border:1px solid #d8c779;color:#d8c779;cursor:pointer}
 .ms-copy:hover{background:rgba(216,199,121,.14)}
 .ms-more summary,.ms-detail summary{cursor:pointer;color:#a3a9b5;font-size:16px;margin-top:6px}
-.ms-more p{color:#a3a9b5;font-size:16px;margin:6px 0 0}
+.ms-more ul{color:#a3a9b5;font-size:16px;margin:6px 0 0;padding-left:20px;display:grid;gap:4px}.ms-more p{color:#a3a9b5;font-size:16px;margin:6px 0 0}
 .ms-detail{border-top:1px solid rgba(255,255,255,.14);padding-top:12px;margin-top:20px}
 .ms-detail ul{font-size:16px;color:#a3a9b5;padding-left:20px}
 .ms-upd,.ms-load{color:#a3a9b5;font-size:16px}

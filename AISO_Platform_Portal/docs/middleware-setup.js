@@ -26,7 +26,7 @@
       no += g.steps.length;
       g.steps.forEach(function (s) {
         h += "<li><p>" + esc(t(s.t)) + (s.warn ? '<em class="ms-w">' + esc(t(s.warn)) + "</em>" : "") + "</p>" + (s.cmd ? code(s.cmd, n++) : "") +
-          (s.note ? '<details class="ms-more"><summary>' + (lang === "zh" ? "說明" : "Notes") + "</summary><p>" + esc(t(s.note)) + "</p></details>" : "") + "</li>";
+          (s.note ? '<details class="ms-more"><summary>' + (lang === "zh" ? "說明" : "Notes") + "</summary>" + (Array.isArray(t(s.note)) ? "<ul>" + t(s.note).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "<p>" + esc(t(s.note)) + "</p>") + "</details>" : "") + "</li>";
       });
       h += "</ol></section>";
     });
