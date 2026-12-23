@@ -1797,11 +1797,11 @@
     "gpu": 3,
     "zh": "A2 aiDAPTIV Muse 四步驟（含冒煙）・NP 1–30 × 1K／4K／16K；基準＝同 vLLM、同 BF16、aiDAPTIV 關",
     "en": "A2 aiDAPTIV Muse, four steps (with smoke) · NP 1–30 × 1K / 4K / 16K; baseline = same vLLM, same BF16, aiDAPTIV off",
-    "status": "hold",
+    "status": "queue",
     "start": "",
     "end": "",
-    "note_zh": "等 David 確認開跑；合計約 3–4.25 小時（預估）",
-    "note_en": "Awaiting David's go; about 3–4.25 h in total (estimate)"
+    "note_zh": "David 12/23 同意開跑，等測試部開始；合計約 3–4.25 小時（預估）",
+    "note_en": "Approved by David 12/23, waiting to start; about 3–4.25 h in total (estimate)"
    }
   ]
  }
