@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-23 17:01",
+ "as_of": "2026-12-23 17:05",
  "sections": [
   {
    "key": "done",
@@ -468,26 +468,6 @@
      ],
      "time_en": "GPU 3, started 17:00, done about 17:45 (estimate)",
      "time_zh": "GPU 3，17:00 開始，預估約 17:45 完成"
-    },
-    {
-     "cat": "memory",
-     "en": "Muse with aiDAPTIV: off / on, cold / reload KV from SSD, 1–10 users × 4K/8K",
-     "zh": "Muse 搭配 aiDAPTIV：關／開・冷／重起後從 SSD 讀回，1–10 人 × 4K／8K",
-     "study": [
-      "a2"
-     ],
-     "time_en": "GPU 3, done about 20:30–21:00 (estimate)",
-     "time_zh": "GPU 3，預估約 20:30–21:00 完成"
-    },
-    {
-     "cat": "memory",
-     "en": "Muse llama.cpp Q4_K_M baseline, same day, same card",
-     "zh": "Muse llama.cpp Q4_K_M 基準，同天同卡",
-     "study": [
-      "a3"
-     ],
-     "time_en": "GPU 3, done about 21:30–22:00 (estimate)",
-     "time_zh": "GPU 3，預估約 21:30–22:00 完成"
     }
    ]
   },
@@ -607,6 +587,38 @@
      ],
      "time_en": "GPU 7, about 1.5–2 h (estimate)",
      "time_zh": "GPU 7 約 1.5–2 小時（預估）"
+    },
+    {
+     "cat": "memory",
+     "en": "Muse with aiDAPTIV: off / on, cold / reload KV from SSD, 1–10 users × 4K/8K",
+     "zh": "Muse 搭配 aiDAPTIV：關／開・冷／重起後從 SSD 讀回，1–10 人 × 4K／8K",
+     "study": [
+      "a2"
+     ],
+     "time_en": "GPU 3, after the smoke test; details to confirm with David",
+     "time_zh": "GPU 3，冒煙之後；細節待與 David 確認",
+     "st": [
+      "Awaiting David's confirmation",
+      "等 David 確認",
+      "ap"
+     ],
+     "queue": 9
+    },
+    {
+     "cat": "memory",
+     "en": "Muse llama.cpp Q4_K_M baseline, same day, same card",
+     "zh": "Muse llama.cpp Q4_K_M 基準，同天同卡",
+     "study": [
+      "a3"
+     ],
+     "time_en": "GPU 3, after A2; details to confirm with David",
+     "time_zh": "GPU 3，A2 之後；細節待與 David 確認",
+     "st": [
+      "Awaiting David's confirmation",
+      "等 David 確認",
+      "ap"
+     ],
+     "queue": 10
     }
    ]
   }
