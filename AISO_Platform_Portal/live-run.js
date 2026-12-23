@@ -1,11 +1,11 @@
 /* Benchmark hub: show the test that is running now, at the top of Benchmarking.
-   Only appears where live run data is reachable (the local server); hidden elsewhere. */
+   Locally it reads the live files; on the public site, the copy published after each finished round. */
 (function () {
   var panel = document.getElementById("tabBenchmarking");
   if (!panel) return;
-  var SRC = "_internal-muse-out/progress.json";
-  fetch(SRC + "?nc=" + Date.now(), { cache: "no-store" }).then(function (r) {
-    if (!r.ok) return;
+  var get = function (u) { return fetch(u + "?nc=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r : null; }, function () { return null; }); };
+  get("_internal-muse-out/progress.json").then(function (r) { return r || get("data/live-run/progress.json"); }).then(function (r) {
+    if (!r) return;
     var css = document.createElement("style");
     css.textContent = ".bh-live{margin:0 0 24px;scroll-margin-top:130px}.bh-live-h{font-size:24px;margin:0 0 8px}.bh-live-h small{display:block;font-size:16px;opacity:.8}";
     document.head.appendChild(css);
@@ -13,7 +13,7 @@
     box.id = "bhLive";
     box.className = "bh-live";
     box.innerHTML = '<h2 class="bh-live-h"><span class="lg-en">Running now</span><small class="zhs" data-lg="1">目前測試</small></h2>' +
-      '<iframe id="bhLiveFrame" title="Running now 目前測試" src="_internal-muse-io.html?embed=1" style="width:100%;border:0;min-height:600px;display:block"></iframe>';
+      '<iframe id="bhLiveFrame" title="Running now 目前測試" src="live-run.html?embed=1" style="width:100%;border:0;min-height:600px;display:block;background:transparent;color-scheme:dark" allowtransparency="true"></iframe>';
     panel.insertBefore(box, panel.firstChild);
     window.addEventListener("message", function (e) {
       if (e.origin !== location.origin || !e.data || e.data.type !== "muse-io-height") return;

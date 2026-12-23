@@ -208,6 +208,49 @@ def write(rows, now, err=None):
     return d
 
 
+# ---- Live test run (Benchmark "Running now"): published only when a round finishes ----
+LR_CFG = os.path.expanduser("~/.config/aiso/live-run.json")   # {"prompts": dir, "out": dir}; local only
+LR_REL = "docs/data/live-run"
+LR_STEPS = ["aidsmoke", "aidstd1", "aidstd2", "aidstd3", "aidans"]
+
+
+def lr_sig():
+    """Changes only when a round (cell) finishes or a step ends."""
+    try:
+        p = json.load(open(os.path.join(json.load(open(LR_CFG))["out"], "progress.json")))
+    except (OSError, ValueError, KeyError):
+        return ""
+    return json.dumps([p.get("step"), p.get("cells_done"), p.get("state") == "step done"])
+
+
+def lr_publish(base):
+    """Copy progress, outputs and the prompts actually sent into the worktree. Returns True if copied."""
+    import shutil
+    try:
+        c = json.load(open(LR_CFG)); out, pr = c["out"], c["prompts"]
+    except (OSError, ValueError, KeyError):
+        return False
+    dst = os.path.join(base, LR_REL); os.makedirs(os.path.join(dst, "tokens"), exist_ok=True)
+    try:
+        shutil.copyfile(os.path.join(out, "progress.json"), os.path.join(dst, "progress.json"))
+        shutil.copyfile(os.path.join(pr, "index.json"), os.path.join(dst, "index.json"))
+    except OSError:
+        return False
+    qids = set()
+    for s in LR_STEPS:
+        src = os.path.join(out, s, "requests.jsonl")
+        if not os.path.exists(src): continue
+        os.makedirs(os.path.join(dst, s), exist_ok=True); shutil.copyfile(src, os.path.join(dst, s, "requests.jsonl"))
+        for l in open(src):
+            try: r = json.loads(l); qids.add(r.get("prompt_id") or r.get("qid"))
+            except ValueError: pass
+    for q in qids:
+        t = os.path.join(pr, "tokens", "%s.json" % q)
+        if q and os.path.exists(t) and not os.path.exists(os.path.join(dst, "tokens", "%s.json" % q)):
+            shutil.copyfile(t, os.path.join(dst, "tokens", "%s.json" % q))
+    return True
+
+
 def sig(d):
     return json.dumps([{k: v for k, v in g.items() if k not in ("temp", "eta")} for g in d["gpus"]] + [d["ok"]], sort_keys=True)
 
@@ -226,20 +269,23 @@ def push(d):
     except (OSError, ValueError):
         st = {"sig": "", "t": 0}
     changed = sig(d) != st["sig"]
-    if not changed and time.time() - st["t"] < HEARTBEAT_S:
+    lrs = lr_sig(); lr_changed = bool(lrs) and lrs != st.get("lr", "")
+    if not changed and not lr_changed and time.time() - st["t"] < HEARTBEAT_S:
         print("no change, heartbeat not due; not pushed"); return
     sub = "AISO_Platform_Portal/"
     git("fetch", "-q", "origin", "main"); git("checkout", "-q", "-f", "--detach", "origin/main")
     write(d["gpus"], datetime.datetime.strptime(d["checked_at"], "%Y-%m-%d %H:%M").replace(tzinfo=TZ))
     git("add", *[sub + r for r in REL])
+    if lr_changed and lr_publish(os.path.join(WT, "AISO_Platform_Portal")):
+        git("add", sub + LR_REL)
     if git("diff", "--cached", "--quiet").returncode == 0:
         print("nothing to commit"); return
-    msg = "Live GPU status " + d["checked_at"] + (" (change)" if changed else " (heartbeat)") + "\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+    msg = "Live GPU status " + d["checked_at"] + (" (change)" if changed else " (live run)" if lr_changed else " (heartbeat)") + "\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
     git("commit", "-q", "-m", msg)
     r = subprocess.run(["git", "-C", WT, "push", "-q", "origin", "HEAD:main"], capture_output=True, text=True, env=dict(os.environ, GIT_TERMINAL_PROMPT="0"))
     if r.returncode:
         print("push failed:", r.stderr.strip()[:300]); return
-    json.dump({"sig": sig(d), "t": time.time()}, open(state, "w"))
+    json.dump({"sig": sig(d), "t": time.time(), "lr": lrs if lr_changed else st.get("lr", "")}, open(state, "w"))
     print("pushed", git("rev-parse", "--short", "HEAD").stdout.strip())
 
 

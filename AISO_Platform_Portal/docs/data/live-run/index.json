@@ -1,0 +1,9792 @@
+{
+"template_overhead_tokens": 152,
+"per_length": 326,
+"stage_ranges": {
+"1": "001-024",
+"2": "025-204",
+"3": "205-324",
+"smoke": "325-326"
+},
+"prompts": [
+{
+"qid": "S1-1K-001",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 1,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 1K-001｜品質檢驗作業標準（第 6 版，編號 7480）",
+"sha256": "d9284d758564"
+},
+{
+"qid": "S1-1K-002",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 1,
+"doc": "採購驗收作業",
+"first_line": "題號 1K-002｜採購驗收作業（第 1 版，編號 5465）",
+"sha256": "cf5edb14b769"
+},
+{
+"qid": "S1-1K-003",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 1,
+"doc": "資料備份與還原程序",
+"first_line": "題號 1K-003｜資料備份與還原程序（第 1 版，編號 9637）",
+"sha256": "fd7bf2040c3b"
+},
+{
+"qid": "S1-1K-004",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 1,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 1K-004｜會議室與設備借用規範（第 4 版，編號 2034）",
+"sha256": "93f8834872d0"
+},
+{
+"qid": "S1-1K-005",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 1,
+"doc": "文件版本管理規範",
+"first_line": "題號 1K-005｜文件版本管理規範（第 6 版，編號 1583）",
+"sha256": "33b3211cdbb3"
+},
+{
+"qid": "S1-1K-006",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 1,
+"doc": "客訴處理流程",
+"first_line": "題號 1K-006｜客訴處理流程（第 2 版，編號 1898）",
+"sha256": "1c96d18ed033"
+},
+{
+"qid": "S1-1K-007",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 1,
+"doc": "資料備份與還原程序",
+"first_line": "題號 1K-007｜資料備份與還原程序（第 2 版，編號 2459）",
+"sha256": "870887180d1f"
+},
+{
+"qid": "S1-1K-008",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 1,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 1K-008｜新進人員帳號申請流程（第 5 版，編號 6765）",
+"sha256": "3cdb6a2882f1"
+},
+{
+"qid": "S1-1K-009",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 1,
+"doc": "客訴處理流程",
+"first_line": "題號 1K-009｜客訴處理流程（第 2 版，編號 1895）",
+"sha256": "a3c78d9049b6"
+},
+{
+"qid": "S1-1K-010",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 1,
+"doc": "文件版本管理規範",
+"first_line": "題號 1K-010｜文件版本管理規範（第 9 版，編號 4426）",
+"sha256": "531777ce6edd"
+},
+{
+"qid": "S1-1K-011",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 1,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 1K-011｜新進人員帳號申請流程（第 2 版，編號 5970）",
+"sha256": "24c35804fff2"
+},
+{
+"qid": "S1-1K-012",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 1,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 1K-012｜網路設備巡檢程序（第 1 版，編號 6219）",
+"sha256": "3c1caa221a0e"
+},
+{
+"qid": "S1-1K-013",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 1,
+"doc": "機台換線程序",
+"first_line": "題號 1K-013｜機台換線程序（第 6 版，編號 3372）",
+"sha256": "24d0fc2e8f67"
+},
+{
+"qid": "S1-1K-014",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 1,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 1K-014｜出貨包裝作業標準（第 8 版，編號 5197）",
+"sha256": "de06f3bd9fff"
+},
+{
+"qid": "S1-1K-015",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 1,
+"doc": "資安事件通報流程",
+"first_line": "題號 1K-015｜資安事件通報流程（第 3 版，編號 4149）",
+"sha256": "79b9c9084928"
+},
+{
+"qid": "S1-1K-016",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 1,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 1K-016｜倉儲盤點作業規範（第 6 版，編號 7705）",
+"sha256": "62408b1aa716"
+},
+{
+"qid": "S1-1K-017",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 1,
+"doc": "文件版本管理規範",
+"first_line": "題號 1K-017｜文件版本管理規範（第 4 版，編號 2181）",
+"sha256": "6e638f8b0213"
+},
+{
+"qid": "S1-1K-018",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 1,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 1K-018｜伺服器上線檢查程序（第 4 版，編號 9449）",
+"sha256": "69e907878ac5"
+},
+{
+"qid": "S1-1K-019",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 1,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 1K-019｜出貨包裝作業標準（第 7 版，編號 3266）",
+"sha256": "5b2c939bb1ac"
+},
+{
+"qid": "S1-1K-020",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 1,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 1K-020｜品質檢驗作業標準（第 9 版，編號 5014）",
+"sha256": "d60802e7d42d"
+},
+{
+"qid": "S1-1K-021",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 1,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 1K-021｜出貨包裝作業標準（第 4 版，編號 5216）",
+"sha256": "12d7b6721026"
+},
+{
+"qid": "S1-1K-022",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 1,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 1K-022｜會議室與設備借用規範（第 7 版，編號 8563）",
+"sha256": "eaa7cf2115b7"
+},
+{
+"qid": "S1-1K-023",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 1,
+"doc": "文件版本管理規範",
+"first_line": "題號 1K-023｜文件版本管理規範（第 1 版，編號 5600）",
+"sha256": "8bd50b212293"
+},
+{
+"qid": "S1-1K-024",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 1,
+"doc": "採購驗收作業",
+"first_line": "題號 1K-024｜採購驗收作業（第 2 版，編號 1382）",
+"sha256": "39451c6e50be"
+},
+{
+"qid": "S2-1K-025",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-025｜設備保養作業標準（第 8 版，編號 7058）",
+"sha256": "b2eb32b3a694"
+},
+{
+"qid": "S2-1K-026",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 1K-026｜網路設備巡檢程序（第 6 版，編號 7928）",
+"sha256": "392b45e2ff62"
+},
+{
+"qid": "S2-1K-027",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 1K-027｜新進人員帳號申請流程（第 8 版，編號 2583）",
+"sha256": "5c63346bc1db"
+},
+{
+"qid": "S2-1K-028",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 1K-028｜新進人員帳號申請流程（第 9 版，編號 9238）",
+"sha256": "5de7753e623b"
+},
+{
+"qid": "S2-1K-029",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 1K-029｜新進人員帳號申請流程（第 7 版，編號 3305）",
+"sha256": "64fbe06de9dd"
+},
+{
+"qid": "S2-1K-030",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 1K-030｜伺服器上線檢查程序（第 4 版，編號 9737）",
+"sha256": "7e40ad24fc76"
+},
+{
+"qid": "S2-1K-031",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 1K-031｜採購驗收作業（第 5 版，編號 3436）",
+"sha256": "15eecd06be08"
+},
+{
+"qid": "S2-1K-032",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 1K-032｜客訴處理流程（第 6 版，編號 2763）",
+"sha256": "6a89c8f7694a"
+},
+{
+"qid": "S2-1K-033",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "實驗室化學品管理",
+"first_line": "題號 1K-033｜實驗室化學品管理（第 1 版，編號 9985）",
+"sha256": "97a4d135c671"
+},
+{
+"qid": "S2-1K-034",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 1K-034｜倉儲盤點作業規範（第 6 版，編號 2794）",
+"sha256": "609a17f185a9"
+},
+{
+"qid": "S2-1K-035",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-035｜設備保養作業標準（第 1 版，編號 6310）",
+"sha256": "d45622ec631e"
+},
+{
+"qid": "S2-1K-036",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 1K-036｜資安事件通報流程（第 4 版，編號 7775）",
+"sha256": "5601c1ea9663"
+},
+{
+"qid": "S2-1K-037",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 1K-037｜機台換線程序（第 2 版，編號 4322）",
+"sha256": "738ba6bcc37e"
+},
+{
+"qid": "S2-1K-038",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 1K-038｜文件版本管理規範（第 9 版，編號 7222）",
+"sha256": "804059f4bcc4"
+},
+{
+"qid": "S2-1K-039",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 1K-039｜新進人員帳號申請流程（第 7 版，編號 7885）",
+"sha256": "50d0876878c9"
+},
+{
+"qid": "S2-1K-040",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 1K-040｜會議室與設備借用規範（第 7 版，編號 8024）",
+"sha256": "ee26fa3cf638"
+},
+{
+"qid": "S2-1K-041",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 1K-041｜客訴處理流程（第 4 版，編號 4724）",
+"sha256": "a9ebc669f328"
+},
+{
+"qid": "S2-1K-042",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 1K-042｜客訴處理流程（第 3 版，編號 3880）",
+"sha256": "de2f8e73d7ed"
+},
+{
+"qid": "S2-1K-043",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "實驗室化學品管理",
+"first_line": "題號 1K-043｜實驗室化學品管理（第 8 版，編號 7963）",
+"sha256": "d7c7fbe3f064"
+},
+{
+"qid": "S2-1K-044",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 1K-044｜文件版本管理規範（第 3 版，編號 3600）",
+"sha256": "274b2259887a"
+},
+{
+"qid": "S2-1K-045",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 1K-045｜品質檢驗作業標準（第 1 版，編號 6400）",
+"sha256": "d082d5ebf6c3"
+},
+{
+"qid": "S2-1K-046",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 1K-046｜客訴處理流程（第 2 版，編號 4121）",
+"sha256": "404219f26522"
+},
+{
+"qid": "S2-1K-047",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 1K-047｜新進人員帳號申請流程（第 2 版，編號 8735）",
+"sha256": "fa759dfa10b0"
+},
+{
+"qid": "S2-1K-048",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 1K-048｜資料備份與還原程序（第 2 版，編號 5763）",
+"sha256": "72ccee99e0e4"
+},
+{
+"qid": "S2-1K-049",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-049｜設備保養作業標準（第 2 版，編號 1659）",
+"sha256": "b4b501211c99"
+},
+{
+"qid": "S2-1K-050",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 1K-050｜品質檢驗作業標準（第 2 版，編號 2850）",
+"sha256": "dbb2d0ccc36a"
+},
+{
+"qid": "S2-1K-051",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 1K-051｜資料備份與還原程序（第 5 版，編號 5337）",
+"sha256": "14d879c416d7"
+},
+{
+"qid": "S2-1K-052",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 1K-052｜資料備份與還原程序（第 7 版，編號 4924）",
+"sha256": "6315996d895d"
+},
+{
+"qid": "S2-1K-053",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 1K-053｜品質檢驗作業標準（第 5 版，編號 7387）",
+"sha256": "13b6d4fd1da3"
+},
+{
+"qid": "S2-1K-054",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 1K-054｜品質檢驗作業標準（第 5 版，編號 7958）",
+"sha256": "f695cb673a07"
+},
+{
+"qid": "S2-1K-055",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 1K-055｜伺服器上線檢查程序（第 1 版，編號 4771）",
+"sha256": "89252f3db286"
+},
+{
+"qid": "S2-1K-056",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 1K-056｜文件版本管理規範（第 1 版，編號 8129）",
+"sha256": "a0a1fc07f767"
+},
+{
+"qid": "S2-1K-057",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 1K-057｜會議室與設備借用規範（第 7 版，編號 3877）",
+"sha256": "d84ebfad6ba4"
+},
+{
+"qid": "S2-1K-058",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-058｜設備保養作業標準（第 7 版，編號 4678）",
+"sha256": "88cd227b463b"
+},
+{
+"qid": "S2-1K-059",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 1K-059｜網路設備巡檢程序（第 6 版，編號 7764）",
+"sha256": "338cfa2e53ea"
+},
+{
+"qid": "S2-1K-060",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 1K-060｜客訴處理流程（第 2 版，編號 6506）",
+"sha256": "ea85c3572018"
+},
+{
+"qid": "S2-1K-061",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 1K-061｜網路設備巡檢程序（第 8 版，編號 7142）",
+"sha256": "3493078ccc18"
+},
+{
+"qid": "S2-1K-062",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 1K-062｜出貨包裝作業標準（第 5 版，編號 9242）",
+"sha256": "c1f1ce724872"
+},
+{
+"qid": "S2-1K-063",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 1K-063｜網路設備巡檢程序（第 4 版，編號 7817）",
+"sha256": "e9df1cbec671"
+},
+{
+"qid": "S2-1K-064",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 1K-064｜伺服器上線檢查程序（第 6 版，編號 3137）",
+"sha256": "839479315997"
+},
+{
+"qid": "S2-1K-065",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 1K-065｜客訴處理流程（第 5 版，編號 8434）",
+"sha256": "18623e19567b"
+},
+{
+"qid": "S2-1K-066",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "實驗室化學品管理",
+"first_line": "題號 1K-066｜實驗室化學品管理（第 8 版，編號 7536）",
+"sha256": "4a353005ff43"
+},
+{
+"qid": "S2-1K-067",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-067｜設備保養作業標準（第 8 版，編號 7719）",
+"sha256": "9a2342acfbb9"
+},
+{
+"qid": "S2-1K-068",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 1K-068｜客訴處理流程（第 1 版，編號 7287）",
+"sha256": "051e8a70a40b"
+},
+{
+"qid": "S2-1K-069",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-069｜設備保養作業標準（第 7 版，編號 6894）",
+"sha256": "519790304655"
+},
+{
+"qid": "S2-1K-070",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 1K-070｜出貨包裝作業標準（第 7 版，編號 9062）",
+"sha256": "7361c46b3672"
+},
+{
+"qid": "S2-1K-071",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 1K-071｜資料備份與還原程序（第 5 版，編號 8520）",
+"sha256": "f431f686dd97"
+},
+{
+"qid": "S2-1K-072",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 1K-072｜新進人員帳號申請流程（第 2 版，編號 3038）",
+"sha256": "b137ef945ff0"
+},
+{
+"qid": "S2-1K-073",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 1K-073｜機台換線程序（第 4 版，編號 2902）",
+"sha256": "944062814f8b"
+},
+{
+"qid": "S2-1K-074",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-074｜設備保養作業標準（第 7 版，編號 5707）",
+"sha256": "b27176b4e247"
+},
+{
+"qid": "S2-1K-075",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 1K-075｜採購驗收作業（第 8 版，編號 3682）",
+"sha256": "25f0eb6ef81c"
+},
+{
+"qid": "S2-1K-076",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 1K-076｜資安事件通報流程（第 8 版，編號 5187）",
+"sha256": "1a34632c7199"
+},
+{
+"qid": "S2-1K-077",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 1K-077｜文件版本管理規範（第 3 版，編號 7545）",
+"sha256": "d48e49cc66be"
+},
+{
+"qid": "S2-1K-078",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 1K-078｜新進人員帳號申請流程（第 3 版，編號 9481）",
+"sha256": "8f9d7d720b04"
+},
+{
+"qid": "S2-1K-079",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 1K-079｜網路設備巡檢程序（第 4 版，編號 4008）",
+"sha256": "befd18458838"
+},
+{
+"qid": "S2-1K-080",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 1K-080｜出貨包裝作業標準（第 2 版，編號 5868）",
+"sha256": "cc9274130f21"
+},
+{
+"qid": "S2-1K-081",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 1K-081｜機台換線程序（第 1 版，編號 4535）",
+"sha256": "1c7f83d55c0e"
+},
+{
+"qid": "S2-1K-082",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 1K-082｜倉儲盤點作業規範（第 6 版，編號 5765）",
+"sha256": "d2aed53d4e9d"
+},
+{
+"qid": "S2-1K-083",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-083｜設備保養作業標準（第 7 版，編號 8026）",
+"sha256": "8ab89763c9a0"
+},
+{
+"qid": "S2-1K-084",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 1K-084｜文件版本管理規範（第 3 版，編號 2913）",
+"sha256": "d4724f7e810c"
+},
+{
+"qid": "S2-1K-085",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 1K-085｜文件版本管理規範（第 7 版，編號 5101）",
+"sha256": "23ae38f43d88"
+},
+{
+"qid": "S2-1K-086",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 1K-086｜客訴處理流程（第 3 版，編號 2684）",
+"sha256": "3be9796e481b"
+},
+{
+"qid": "S2-1K-087",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 1K-087｜品質檢驗作業標準（第 2 版，編號 2631）",
+"sha256": "e5f8c7e5260e"
+},
+{
+"qid": "S2-1K-088",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 1K-088｜資安事件通報流程（第 3 版，編號 2655）",
+"sha256": "f28b965bea25"
+},
+{
+"qid": "S2-1K-089",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-089｜設備保養作業標準（第 3 版，編號 9371）",
+"sha256": "1a835ee5aaf2"
+},
+{
+"qid": "S2-1K-090",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 1K-090｜資安事件通報流程（第 6 版，編號 9956）",
+"sha256": "90ebd0f96d5f"
+},
+{
+"qid": "S2-1K-091",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 1K-091｜機台換線程序（第 5 版，編號 4004）",
+"sha256": "50cc710d60d1"
+},
+{
+"qid": "S2-1K-092",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 1K-092｜倉儲盤點作業規範（第 8 版，編號 7711）",
+"sha256": "0912e3a25ef9"
+},
+{
+"qid": "S2-1K-093",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 1K-093｜新進人員帳號申請流程（第 3 版，編號 2056）",
+"sha256": "262fd14fc655"
+},
+{
+"qid": "S2-1K-094",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-094｜設備保養作業標準（第 5 版，編號 8199）",
+"sha256": "0a8d5eb85210"
+},
+{
+"qid": "S2-1K-095",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-095｜設備保養作業標準（第 5 版，編號 1028）",
+"sha256": "4efa879ca26c"
+},
+{
+"qid": "S2-1K-096",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 1K-096｜出貨包裝作業標準（第 1 版，編號 8067）",
+"sha256": "b45c2a50dde8"
+},
+{
+"qid": "S2-1K-097",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 1K-097｜品質檢驗作業標準（第 4 版，編號 2790）",
+"sha256": "c8cc610bd252"
+},
+{
+"qid": "S2-1K-098",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 1K-098｜文件版本管理規範（第 3 版，編號 7986）",
+"sha256": "20d81abaa9c4"
+},
+{
+"qid": "S2-1K-099",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 1K-099｜品質檢驗作業標準（第 3 版，編號 5469）",
+"sha256": "2e4a2216ec86"
+},
+{
+"qid": "S2-1K-100",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 1K-100｜會議室與設備借用規範（第 7 版，編號 7151）",
+"sha256": "e17e4e919def"
+},
+{
+"qid": "S2-1K-101",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "實驗室化學品管理",
+"first_line": "題號 1K-101｜實驗室化學品管理（第 2 版，編號 5793）",
+"sha256": "85934c3640b2"
+},
+{
+"qid": "S2-1K-102",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "實驗室化學品管理",
+"first_line": "題號 1K-102｜實驗室化學品管理（第 1 版，編號 3273）",
+"sha256": "57192e257075"
+},
+{
+"qid": "S2-1K-103",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "實驗室化學品管理",
+"first_line": "題號 1K-103｜實驗室化學品管理（第 6 版，編號 3695）",
+"sha256": "f3feee0b49cc"
+},
+{
+"qid": "S2-1K-104",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 1K-104｜文件版本管理規範（第 6 版，編號 8224）",
+"sha256": "b90337a34c4e"
+},
+{
+"qid": "S2-1K-105",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 1K-105｜文件版本管理規範（第 1 版，編號 7109）",
+"sha256": "f71bb80c2b9b"
+},
+{
+"qid": "S2-1K-106",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "實驗室化學品管理",
+"first_line": "題號 1K-106｜實驗室化學品管理（第 4 版，編號 3857）",
+"sha256": "3d44bf1ccd16"
+},
+{
+"qid": "S2-1K-107",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 1K-107｜網路設備巡檢程序（第 9 版，編號 2692）",
+"sha256": "640b79cddf9a"
+},
+{
+"qid": "S2-1K-108",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 1K-108｜新進人員帳號申請流程（第 9 版，編號 9087）",
+"sha256": "f51359d4fffd"
+},
+{
+"qid": "S2-1K-109",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 1K-109｜文件版本管理規範（第 5 版，編號 7458）",
+"sha256": "dcd4e7b50a9c"
+},
+{
+"qid": "S2-1K-110",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 1K-110｜採購驗收作業（第 3 版，編號 9088）",
+"sha256": "94ec3cda1c7f"
+},
+{
+"qid": "S2-1K-111",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 1K-111｜會議室與設備借用規範（第 8 版，編號 6647）",
+"sha256": "7130be1a4a62"
+},
+{
+"qid": "S2-1K-112",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 1K-112｜品質檢驗作業標準（第 9 版，編號 3301）",
+"sha256": "a6b414e084cf"
+},
+{
+"qid": "S2-1K-113",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 1K-113｜新進人員帳號申請流程（第 4 版，編號 9422）",
+"sha256": "d86234744797"
+},
+{
+"qid": "S2-1K-114",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 1K-114｜品質檢驗作業標準（第 3 版，編號 4468）",
+"sha256": "41a2c5e7488a"
+},
+{
+"qid": "S2-1K-115",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 1K-115｜採購驗收作業（第 8 版，編號 6518）",
+"sha256": "d95d7106d633"
+},
+{
+"qid": "S2-1K-116",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 1K-116｜出貨包裝作業標準（第 6 版，編號 6521）",
+"sha256": "2b28d8284113"
+},
+{
+"qid": "S2-1K-117",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 1K-117｜文件版本管理規範（第 2 版，編號 1795）",
+"sha256": "4ca5f6f3397e"
+},
+{
+"qid": "S2-1K-118",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 1K-118｜機台換線程序（第 9 版，編號 9522）",
+"sha256": "8021d5aea510"
+},
+{
+"qid": "S2-1K-119",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 1K-119｜網路設備巡檢程序（第 6 版，編號 8363）",
+"sha256": "f60c0c3879e3"
+},
+{
+"qid": "S2-1K-120",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 1K-120｜伺服器上線檢查程序（第 6 版，編號 4516）",
+"sha256": "15fd0fdc6723"
+},
+{
+"qid": "S2-1K-121",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 1K-121｜伺服器上線檢查程序（第 4 版，編號 2925）",
+"sha256": "19346b40c32a"
+},
+{
+"qid": "S2-1K-122",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 1K-122｜機台換線程序（第 8 版，編號 8614）",
+"sha256": "c57424ec5c19"
+},
+{
+"qid": "S2-1K-123",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 1K-123｜資安事件通報流程（第 6 版，編號 4567）",
+"sha256": "6226c7330146"
+},
+{
+"qid": "S2-1K-124",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 1K-124｜網路設備巡檢程序（第 5 版，編號 1983）",
+"sha256": "1472d49f659c"
+},
+{
+"qid": "S2-1K-125",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 1K-125｜新進人員帳號申請流程（第 5 版，編號 2746）",
+"sha256": "9e9cbb35afa8"
+},
+{
+"qid": "S2-1K-126",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 1K-126｜伺服器上線檢查程序（第 9 版，編號 9769）",
+"sha256": "138d81378c09"
+},
+{
+"qid": "S2-1K-127",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 1K-127｜網路設備巡檢程序（第 5 版，編號 8647）",
+"sha256": "3b0112f78419"
+},
+{
+"qid": "S2-1K-128",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 1K-128｜品質檢驗作業標準（第 2 版，編號 4891）",
+"sha256": "d66a236b89fe"
+},
+{
+"qid": "S2-1K-129",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 1K-129｜新進人員帳號申請流程（第 2 版，編號 7648）",
+"sha256": "e0d45b531203"
+},
+{
+"qid": "S2-1K-130",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 1K-130｜網路設備巡檢程序（第 8 版，編號 5711）",
+"sha256": "0ce72603d7de"
+},
+{
+"qid": "S2-1K-131",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 1K-131｜採購驗收作業（第 8 版，編號 6924）",
+"sha256": "cd07f83aeba1"
+},
+{
+"qid": "S2-1K-132",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 1K-132｜伺服器上線檢查程序（第 8 版，編號 9306）",
+"sha256": "16bb4ab75f58"
+},
+{
+"qid": "S2-1K-133",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 1K-133｜資安事件通報流程（第 9 版，編號 4086）",
+"sha256": "81144c17bff8"
+},
+{
+"qid": "S2-1K-134",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 1K-134｜機台換線程序（第 6 版，編號 1208）",
+"sha256": "bed7616c3ced"
+},
+{
+"qid": "S2-1K-135",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 1K-135｜出貨包裝作業標準（第 9 版，編號 4745）",
+"sha256": "6cac6a6a8df8"
+},
+{
+"qid": "S2-1K-136",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 1K-136｜資料備份與還原程序（第 6 版，編號 8786）",
+"sha256": "5b5d98435d74"
+},
+{
+"qid": "S2-1K-137",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 1K-137｜文件版本管理規範（第 4 版，編號 6379）",
+"sha256": "38e35213e70d"
+},
+{
+"qid": "S2-1K-138",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 1K-138｜機台換線程序（第 7 版，編號 8831）",
+"sha256": "5a11522af3e3"
+},
+{
+"qid": "S2-1K-139",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 1K-139｜倉儲盤點作業規範（第 7 版，編號 3890）",
+"sha256": "273747694c07"
+},
+{
+"qid": "S2-1K-140",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 1K-140｜客訴處理流程（第 9 版，編號 3993）",
+"sha256": "253a256505f7"
+},
+{
+"qid": "S2-1K-141",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 1K-141｜採購驗收作業（第 3 版，編號 7726）",
+"sha256": "6dad145a6f7c"
+},
+{
+"qid": "S2-1K-142",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-142｜設備保養作業標準（第 1 版，編號 4409）",
+"sha256": "9b9e49b3df4b"
+},
+{
+"qid": "S2-1K-143",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 1K-143｜伺服器上線檢查程序（第 2 版，編號 7044）",
+"sha256": "52b6b4e9d43f"
+},
+{
+"qid": "S2-1K-144",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-144｜設備保養作業標準（第 9 版，編號 1772）",
+"sha256": "417caeaecb89"
+},
+{
+"qid": "S2-1K-145",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 1K-145｜資料備份與還原程序（第 8 版，編號 4193）",
+"sha256": "3528f9f0b3c7"
+},
+{
+"qid": "S2-1K-146",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 1K-146｜客訴處理流程（第 7 版，編號 1466）",
+"sha256": "1066b3563afb"
+},
+{
+"qid": "S2-1K-147",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 1K-147｜客訴處理流程（第 3 版，編號 1020）",
+"sha256": "cf760b68ff32"
+},
+{
+"qid": "S2-1K-148",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 1K-148｜倉儲盤點作業規範（第 4 版，編號 8584）",
+"sha256": "01ffad1c1482"
+},
+{
+"qid": "S2-1K-149",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 1K-149｜文件版本管理規範（第 4 版，編號 2629）",
+"sha256": "d254b89ab274"
+},
+{
+"qid": "S2-1K-150",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 1K-150｜機台換線程序（第 6 版，編號 8598）",
+"sha256": "c95a043ca238"
+},
+{
+"qid": "S2-1K-151",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 1K-151｜網路設備巡檢程序（第 7 版，編號 5625）",
+"sha256": "ada85cd6c5cb"
+},
+{
+"qid": "S2-1K-152",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 1K-152｜資料備份與還原程序（第 5 版，編號 1661）",
+"sha256": "e0b98f37c6d3"
+},
+{
+"qid": "S2-1K-153",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 1K-153｜出貨包裝作業標準（第 9 版，編號 4144）",
+"sha256": "74827c75bbb7"
+},
+{
+"qid": "S2-1K-154",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 1K-154｜資料備份與還原程序（第 4 版，編號 4989）",
+"sha256": "452b3642ae79"
+},
+{
+"qid": "S2-1K-155",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 1K-155｜資料備份與還原程序（第 9 版，編號 9883）",
+"sha256": "1580f062a896"
+},
+{
+"qid": "S2-1K-156",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 1K-156｜採購驗收作業（第 4 版，編號 6541）",
+"sha256": "b000d973d6ac"
+},
+{
+"qid": "S2-1K-157",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 1K-157｜會議室與設備借用規範（第 6 版，編號 9228）",
+"sha256": "a825f66d0e13"
+},
+{
+"qid": "S2-1K-158",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 1K-158｜品質檢驗作業標準（第 1 版，編號 1858）",
+"sha256": "58d234374278"
+},
+{
+"qid": "S2-1K-159",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 1K-159｜會議室與設備借用規範（第 1 版，編號 9540）",
+"sha256": "c9345114501a"
+},
+{
+"qid": "S2-1K-160",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 1K-160｜出貨包裝作業標準（第 2 版，編號 4324）",
+"sha256": "e10f778f9116"
+},
+{
+"qid": "S2-1K-161",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 1K-161｜伺服器上線檢查程序（第 1 版，編號 8887）",
+"sha256": "8f9440dcc3b1"
+},
+{
+"qid": "S2-1K-162",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 1K-162｜文件版本管理規範（第 6 版，編號 5801）",
+"sha256": "5c00376f45a1"
+},
+{
+"qid": "S2-1K-163",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-163｜設備保養作業標準（第 8 版，編號 6609）",
+"sha256": "af46f4317311"
+},
+{
+"qid": "S2-1K-164",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 1K-164｜品質檢驗作業標準（第 1 版，編號 4174）",
+"sha256": "3bc454ad0a13"
+},
+{
+"qid": "S2-1K-165",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 1K-165｜會議室與設備借用規範（第 7 版，編號 9183）",
+"sha256": "00282a1534ac"
+},
+{
+"qid": "S2-1K-166",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 1K-166｜倉儲盤點作業規範（第 7 版，編號 8451）",
+"sha256": "ecef39d450fd"
+},
+{
+"qid": "S2-1K-167",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 1K-167｜伺服器上線檢查程序（第 4 版，編號 1184）",
+"sha256": "6e260b0cd579"
+},
+{
+"qid": "S2-1K-168",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 1K-168｜客訴處理流程（第 6 版，編號 3282）",
+"sha256": "29179c629961"
+},
+{
+"qid": "S2-1K-169",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 1K-169｜資安事件通報流程（第 7 版，編號 4208）",
+"sha256": "43519df4da6f"
+},
+{
+"qid": "S2-1K-170",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 1K-170｜網路設備巡檢程序（第 2 版，編號 9202）",
+"sha256": "e76cb19c5bd3"
+},
+{
+"qid": "S2-1K-171",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 1K-171｜會議室與設備借用規範（第 5 版，編號 9964）",
+"sha256": "87d31c430ce4"
+},
+{
+"qid": "S2-1K-172",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 1K-172｜倉儲盤點作業規範（第 5 版，編號 2328）",
+"sha256": "55aed61106aa"
+},
+{
+"qid": "S2-1K-173",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 1K-173｜出貨包裝作業標準（第 1 版，編號 6840）",
+"sha256": "7c2a4518050f"
+},
+{
+"qid": "S2-1K-174",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-174｜設備保養作業標準（第 8 版，編號 8837）",
+"sha256": "270340385e77"
+},
+{
+"qid": "S2-1K-175",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "實驗室化學品管理",
+"first_line": "題號 1K-175｜實驗室化學品管理（第 7 版，編號 8316）",
+"sha256": "656593e8040f"
+},
+{
+"qid": "S2-1K-176",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 1K-176｜品質檢驗作業標準（第 4 版，編號 5733）",
+"sha256": "28cba65b7514"
+},
+{
+"qid": "S2-1K-177",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 1K-177｜採購驗收作業（第 3 版，編號 4026）",
+"sha256": "db682290c47f"
+},
+{
+"qid": "S2-1K-178",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 1K-178｜資料備份與還原程序（第 4 版，編號 2590）",
+"sha256": "6932e6705f2d"
+},
+{
+"qid": "S2-1K-179",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 1K-179｜新進人員帳號申請流程（第 1 版，編號 8169）",
+"sha256": "1a598ba6ea32"
+},
+{
+"qid": "S2-1K-180",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 1K-180｜客訴處理流程（第 3 版，編號 2795）",
+"sha256": "6389aa0ad422"
+},
+{
+"qid": "S2-1K-181",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-181｜設備保養作業標準（第 9 版，編號 9420）",
+"sha256": "0fb64e0f519d"
+},
+{
+"qid": "S2-1K-182",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 1K-182｜新進人員帳號申請流程（第 3 版，編號 8692）",
+"sha256": "17602f64c093"
+},
+{
+"qid": "S2-1K-183",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 1K-183｜出貨包裝作業標準（第 7 版，編號 4518）",
+"sha256": "98c86968b514"
+},
+{
+"qid": "S2-1K-184",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 1K-184｜品質檢驗作業標準（第 6 版，編號 5799）",
+"sha256": "41fa706632ea"
+},
+{
+"qid": "S2-1K-185",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 1K-185｜客訴處理流程（第 3 版，編號 2748）",
+"sha256": "4458535a903f"
+},
+{
+"qid": "S2-1K-186",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 1K-186｜新進人員帳號申請流程（第 8 版，編號 8896）",
+"sha256": "8ae300236378"
+},
+{
+"qid": "S2-1K-187",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 1K-187｜客訴處理流程（第 3 版，編號 5835）",
+"sha256": "0dc1c7ab3f85"
+},
+{
+"qid": "S2-1K-188",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 1K-188｜伺服器上線檢查程序（第 6 版，編號 9274）",
+"sha256": "0a4a3534e2eb"
+},
+{
+"qid": "S2-1K-189",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 1K-189｜機台換線程序（第 5 版，編號 6920）",
+"sha256": "2afcefc5db2c"
+},
+{
+"qid": "S2-1K-190",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 1K-190｜倉儲盤點作業規範（第 7 版，編號 3762）",
+"sha256": "003b88cb454f"
+},
+{
+"qid": "S2-1K-191",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 1K-191｜出貨包裝作業標準（第 2 版，編號 6542）",
+"sha256": "ccedd4066840"
+},
+{
+"qid": "S2-1K-192",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 1K-192｜會議室與設備借用規範（第 6 版，編號 9495）",
+"sha256": "01aee9e9902d"
+},
+{
+"qid": "S2-1K-193",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 1K-193｜資料備份與還原程序（第 1 版，編號 4792）",
+"sha256": "3809a8ba06bb"
+},
+{
+"qid": "S2-1K-194",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 1K-194｜新進人員帳號申請流程（第 5 版，編號 2249）",
+"sha256": "05d6bc18347c"
+},
+{
+"qid": "S2-1K-195",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 1K-195｜採購驗收作業（第 8 版，編號 3344）",
+"sha256": "58ba2a5f8fc4"
+},
+{
+"qid": "S2-1K-196",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "實驗室化學品管理",
+"first_line": "題號 1K-196｜實驗室化學品管理（第 2 版，編號 5956）",
+"sha256": "7f0f51134397"
+},
+{
+"qid": "S2-1K-197",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 1K-197｜資安事件通報流程（第 3 版，編號 7526）",
+"sha256": "8be4b551a063"
+},
+{
+"qid": "S2-1K-198",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 1K-198｜新進人員帳號申請流程（第 4 版，編號 8774）",
+"sha256": "3e4da81a4a5d"
+},
+{
+"qid": "S2-1K-199",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 1K-199｜客訴處理流程（第 9 版，編號 2288）",
+"sha256": "9aaecdbece70"
+},
+{
+"qid": "S2-1K-200",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 1K-200｜資料備份與還原程序（第 4 版，編號 2163）",
+"sha256": "e699ad122168"
+},
+{
+"qid": "S2-1K-201",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 1K-201｜伺服器上線檢查程序（第 5 版，編號 7356）",
+"sha256": "2383a607a7da"
+},
+{
+"qid": "S2-1K-202",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 1K-202｜新進人員帳號申請流程（第 4 版，編號 9473）",
+"sha256": "f2b997ce9734"
+},
+{
+"qid": "S2-1K-203",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 1K-203｜機台換線程序（第 6 版，編號 8616）",
+"sha256": "7e5fbe05ffab"
+},
+{
+"qid": "S2-1K-204",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 1K-204｜新進人員帳號申請流程（第 7 版，編號 6710）",
+"sha256": "f1edf77b362b"
+},
+{
+"qid": "S3-1K-205",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 1K-205｜資安事件通報流程（第 4 版，編號 4479）",
+"sha256": "a31094abb9b8"
+},
+{
+"qid": "S3-1K-206",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 1K-206｜出貨包裝作業標準（第 1 版，編號 6223）",
+"sha256": "69ff57865b23"
+},
+{
+"qid": "S3-1K-207",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 1K-207｜會議室與設備借用規範（第 5 版，編號 4692）",
+"sha256": "07146d7462b6"
+},
+{
+"qid": "S3-1K-208",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "採購驗收作業",
+"first_line": "題號 1K-208｜採購驗收作業（第 4 版，編號 8858）",
+"sha256": "cc1a37ed7174"
+},
+{
+"qid": "S3-1K-209",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "文件版本管理規範",
+"first_line": "題號 1K-209｜文件版本管理規範（第 8 版，編號 9033）",
+"sha256": "4da1bc8776d9"
+},
+{
+"qid": "S3-1K-210",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 1K-210｜機台換線程序（第 3 版，編號 8008）",
+"sha256": "ac07dc40051f"
+},
+{
+"qid": "S3-1K-211",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 1K-211｜資安事件通報流程（第 7 版，編號 4818）",
+"sha256": "3ce14bd4152d"
+},
+{
+"qid": "S3-1K-212",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-212｜設備保養作業標準（第 5 版，編號 8455）",
+"sha256": "5f9df1801692"
+},
+{
+"qid": "S3-1K-213",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 1K-213｜資料備份與還原程序（第 2 版，編號 1502）",
+"sha256": "aed727fe3a1f"
+},
+{
+"qid": "S3-1K-214",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 1K-214｜出貨包裝作業標準（第 7 版，編號 3164）",
+"sha256": "17e3124e43d5"
+},
+{
+"qid": "S3-1K-215",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "客訴處理流程",
+"first_line": "題號 1K-215｜客訴處理流程（第 1 版，編號 1171）",
+"sha256": "5de7dc5ff9ae"
+},
+{
+"qid": "S3-1K-216",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "採購驗收作業",
+"first_line": "題號 1K-216｜採購驗收作業（第 3 版，編號 2983）",
+"sha256": "21fa4d0935de"
+},
+{
+"qid": "S3-1K-217",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 1K-217｜機台換線程序（第 7 版，編號 2739）",
+"sha256": "4f00aedc0c6c"
+},
+{
+"qid": "S3-1K-218",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-218｜設備保養作業標準（第 2 版，編號 5464）",
+"sha256": "fdaa903af283"
+},
+{
+"qid": "S3-1K-219",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "文件版本管理規範",
+"first_line": "題號 1K-219｜文件版本管理規範（第 8 版，編號 8664）",
+"sha256": "5cce5ceeee24"
+},
+{
+"qid": "S3-1K-220",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 1K-220｜網路設備巡檢程序（第 8 版，編號 1821）",
+"sha256": "4db59a9eea07"
+},
+{
+"qid": "S3-1K-221",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-221｜設備保養作業標準（第 2 版，編號 9536）",
+"sha256": "65039dd6c2f6"
+},
+{
+"qid": "S3-1K-222",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 1K-222｜倉儲盤點作業規範（第 8 版，編號 7723）",
+"sha256": "62488dee5ca0"
+},
+{
+"qid": "S3-1K-223",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "採購驗收作業",
+"first_line": "題號 1K-223｜採購驗收作業（第 9 版，編號 9715）",
+"sha256": "e1682d7c5b7c"
+},
+{
+"qid": "S3-1K-224",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 1K-224｜品質檢驗作業標準（第 4 版，編號 6522）",
+"sha256": "f5c6d9627cdb"
+},
+{
+"qid": "S3-1K-225",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 1K-225｜機台換線程序（第 9 版，編號 4945）",
+"sha256": "59bb04a76867"
+},
+{
+"qid": "S3-1K-226",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 1K-226｜網路設備巡檢程序（第 4 版，編號 8894）",
+"sha256": "da5dc48dde13"
+},
+{
+"qid": "S3-1K-227",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-227｜設備保養作業標準（第 1 版，編號 7257）",
+"sha256": "2566cb340dff"
+},
+{
+"qid": "S3-1K-228",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 1K-228｜出貨包裝作業標準（第 7 版，編號 8959）",
+"sha256": "60e7b58ef025"
+},
+{
+"qid": "S3-1K-229",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-229｜設備保養作業標準（第 6 版，編號 6891）",
+"sha256": "0bfed35b7895"
+},
+{
+"qid": "S3-1K-230",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 1K-230｜出貨包裝作業標準（第 9 版，編號 6175）",
+"sha256": "3c80b34da7d7"
+},
+{
+"qid": "S3-1K-231",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "文件版本管理規範",
+"first_line": "題號 1K-231｜文件版本管理規範（第 6 版，編號 2670）",
+"sha256": "41d24360e067"
+},
+{
+"qid": "S3-1K-232",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "實驗室化學品管理",
+"first_line": "題號 1K-232｜實驗室化學品管理（第 8 版，編號 1006）",
+"sha256": "0251c03af3c2"
+},
+{
+"qid": "S3-1K-233",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 1K-233｜資料備份與還原程序（第 8 版，編號 3514）",
+"sha256": "077c7fbd63d3"
+},
+{
+"qid": "S3-1K-234",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 1K-234｜資安事件通報流程（第 1 版，編號 1758）",
+"sha256": "2e9c3e7236b0"
+},
+{
+"qid": "S3-1K-235",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 1K-235｜網路設備巡檢程序（第 7 版，編號 1792）",
+"sha256": "6b8a51ecf0af"
+},
+{
+"qid": "S3-1K-236",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "客訴處理流程",
+"first_line": "題號 1K-236｜客訴處理流程（第 6 版，編號 6111）",
+"sha256": "1fefc8522a92"
+},
+{
+"qid": "S3-1K-237",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 1K-237｜倉儲盤點作業規範（第 6 版，編號 5063）",
+"sha256": "715c5ee25905"
+},
+{
+"qid": "S3-1K-238",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "實驗室化學品管理",
+"first_line": "題號 1K-238｜實驗室化學品管理（第 4 版，編號 1070）",
+"sha256": "33b91c4bd1c0"
+},
+{
+"qid": "S3-1K-239",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-239｜設備保養作業標準（第 6 版，編號 4732）",
+"sha256": "12cbd8bc2763"
+},
+{
+"qid": "S3-1K-240",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 1K-240｜資料備份與還原程序（第 1 版，編號 5913）",
+"sha256": "326469f75753"
+},
+{
+"qid": "S3-1K-241",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "採購驗收作業",
+"first_line": "題號 1K-241｜採購驗收作業（第 1 版，編號 8382）",
+"sha256": "d73d01bfd6c9"
+},
+{
+"qid": "S3-1K-242",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "採購驗收作業",
+"first_line": "題號 1K-242｜採購驗收作業（第 5 版，編號 7717）",
+"sha256": "7cfde46ba5bc"
+},
+{
+"qid": "S3-1K-243",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 1K-243｜資料備份與還原程序（第 5 版，編號 7931）",
+"sha256": "b63e105048ae"
+},
+{
+"qid": "S3-1K-244",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 1K-244｜會議室與設備借用規範（第 8 版，編號 9550）",
+"sha256": "8f868d7f4462"
+},
+{
+"qid": "S3-1K-245",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 1K-245｜新進人員帳號申請流程（第 5 版，編號 1468）",
+"sha256": "6f9104e1694d"
+},
+{
+"qid": "S3-1K-246",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "實驗室化學品管理",
+"first_line": "題號 1K-246｜實驗室化學品管理（第 4 版，編號 4464）",
+"sha256": "272fdaa98294"
+},
+{
+"qid": "S3-1K-247",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 1K-247｜資安事件通報流程（第 1 版，編號 4439）",
+"sha256": "9df0bc889e47"
+},
+{
+"qid": "S3-1K-248",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 1K-248｜會議室與設備借用規範（第 5 版，編號 3149）",
+"sha256": "5876957535f5"
+},
+{
+"qid": "S3-1K-249",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 1K-249｜出貨包裝作業標準（第 4 版，編號 1147）",
+"sha256": "c24728d5c1ea"
+},
+{
+"qid": "S3-1K-250",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "採購驗收作業",
+"first_line": "題號 1K-250｜採購驗收作業（第 3 版，編號 5077）",
+"sha256": "466f2bc78ac4"
+},
+{
+"qid": "S3-1K-251",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 1K-251｜機台換線程序（第 7 版，編號 4779）",
+"sha256": "bd2f3e7ba392"
+},
+{
+"qid": "S3-1K-252",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 1K-252｜資安事件通報流程（第 7 版，編號 3542）",
+"sha256": "aa4d36af3c20"
+},
+{
+"qid": "S3-1K-253",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 1K-253｜會議室與設備借用規範（第 7 版，編號 6176）",
+"sha256": "1141e5a1db32"
+},
+{
+"qid": "S3-1K-254",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 1K-254｜網路設備巡檢程序（第 5 版，編號 2578）",
+"sha256": "c4ba1059c58d"
+},
+{
+"qid": "S3-1K-255",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 1K-255｜倉儲盤點作業規範（第 7 版，編號 9543）",
+"sha256": "0099d351e530"
+},
+{
+"qid": "S3-1K-256",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 1K-256｜會議室與設備借用規範（第 3 版，編號 4061）",
+"sha256": "557eb13a04c0"
+},
+{
+"qid": "S3-1K-257",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-257｜設備保養作業標準（第 9 版，編號 9930）",
+"sha256": "61be22ded0bd"
+},
+{
+"qid": "S3-1K-258",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 1K-258｜機台換線程序（第 6 版，編號 7049）",
+"sha256": "4a319a77f33d"
+},
+{
+"qid": "S3-1K-259",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 1K-259｜出貨包裝作業標準（第 7 版，編號 4951）",
+"sha256": "b7f2bdd8f5b2"
+},
+{
+"qid": "S3-1K-260",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-260｜設備保養作業標準（第 5 版，編號 5447）",
+"sha256": "98d5f15c6f2c"
+},
+{
+"qid": "S3-1K-261",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "客訴處理流程",
+"first_line": "題號 1K-261｜客訴處理流程（第 4 版，編號 2876）",
+"sha256": "05c8fef806cb"
+},
+{
+"qid": "S3-1K-262",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 1K-262｜倉儲盤點作業規範（第 9 版，編號 3168）",
+"sha256": "51c8a7325354"
+},
+{
+"qid": "S3-1K-263",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 1K-263｜出貨包裝作業標準（第 4 版，編號 5141）",
+"sha256": "a78893c79975"
+},
+{
+"qid": "S3-1K-264",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "客訴處理流程",
+"first_line": "題號 1K-264｜客訴處理流程（第 1 版，編號 1975）",
+"sha256": "3bc571488b9d"
+},
+{
+"qid": "S3-1K-265",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 1K-265｜會議室與設備借用規範（第 3 版，編號 5330）",
+"sha256": "79d1755ca8e3"
+},
+{
+"qid": "S3-1K-266",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 1K-266｜出貨包裝作業標準（第 8 版，編號 4101）",
+"sha256": "240cb0a2f108"
+},
+{
+"qid": "S3-1K-267",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 1K-267｜資安事件通報流程（第 3 版，編號 5966）",
+"sha256": "2ed58db819ab"
+},
+{
+"qid": "S3-1K-268",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 1K-268｜資安事件通報流程（第 7 版，編號 7843）",
+"sha256": "be818e6b0cc0"
+},
+{
+"qid": "S3-1K-269",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 1K-269｜倉儲盤點作業規範（第 6 版，編號 6841）",
+"sha256": "14abd1e66b23"
+},
+{
+"qid": "S3-1K-270",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 1K-270｜伺服器上線檢查程序（第 1 版，編號 4286）",
+"sha256": "60497173a9d7"
+},
+{
+"qid": "S3-1K-271",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "客訴處理流程",
+"first_line": "題號 1K-271｜客訴處理流程（第 1 版，編號 8279）",
+"sha256": "6474a94f87da"
+},
+{
+"qid": "S3-1K-272",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 1K-272｜會議室與設備借用規範（第 4 版，編號 6164）",
+"sha256": "7d06df6b2bb2"
+},
+{
+"qid": "S3-1K-273",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-273｜設備保養作業標準（第 7 版，編號 9124）",
+"sha256": "d4df172638c8"
+},
+{
+"qid": "S3-1K-274",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "文件版本管理規範",
+"first_line": "題號 1K-274｜文件版本管理規範（第 9 版，編號 3241）",
+"sha256": "276665ff1769"
+},
+{
+"qid": "S3-1K-275",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "文件版本管理規範",
+"first_line": "題號 1K-275｜文件版本管理規範（第 4 版，編號 4879）",
+"sha256": "53fefcfcf82a"
+},
+{
+"qid": "S3-1K-276",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 1K-276｜出貨包裝作業標準（第 9 版，編號 2706）",
+"sha256": "b3adf4c00d5a"
+},
+{
+"qid": "S3-1K-277",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 1K-277｜資料備份與還原程序（第 3 版，編號 6294）",
+"sha256": "fd6068a29650"
+},
+{
+"qid": "S3-1K-278",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 1K-278｜倉儲盤點作業規範（第 5 版，編號 8170）",
+"sha256": "7ab997e978c4"
+},
+{
+"qid": "S3-1K-279",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 1K-279｜倉儲盤點作業規範（第 2 版，編號 3679）",
+"sha256": "7a79e715aa67"
+},
+{
+"qid": "S3-1K-280",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 1K-280｜資安事件通報流程（第 2 版，編號 9088）",
+"sha256": "9f0e7560c71e"
+},
+{
+"qid": "S3-1K-281",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 1K-281｜會議室與設備借用規範（第 5 版，編號 1060）",
+"sha256": "9b21a955c621"
+},
+{
+"qid": "S3-1K-282",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 1K-282｜資料備份與還原程序（第 6 版，編號 3718）",
+"sha256": "ef1112f58f73"
+},
+{
+"qid": "S3-1K-283",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 1K-283｜倉儲盤點作業規範（第 6 版，編號 4359）",
+"sha256": "8c736fb447d1"
+},
+{
+"qid": "S3-1K-284",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "採購驗收作業",
+"first_line": "題號 1K-284｜採購驗收作業（第 4 版，編號 7115）",
+"sha256": "014f4d50ce8c"
+},
+{
+"qid": "S3-1K-285",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 1K-285｜機台換線程序（第 3 版，編號 4303）",
+"sha256": "f77744936d31"
+},
+{
+"qid": "S3-1K-286",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 1K-286｜品質檢驗作業標準（第 8 版，編號 1697）",
+"sha256": "9eb75a006169"
+},
+{
+"qid": "S3-1K-287",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 1K-287｜品質檢驗作業標準（第 8 版，編號 6753）",
+"sha256": "bb5b7f93de29"
+},
+{
+"qid": "S3-1K-288",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 1K-288｜資料備份與還原程序（第 1 版，編號 5703）",
+"sha256": "29ab184270bc"
+},
+{
+"qid": "S3-1K-289",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 1K-289｜機台換線程序（第 6 版，編號 4923）",
+"sha256": "cc725679d2f2"
+},
+{
+"qid": "S3-1K-290",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 1K-290｜資料備份與還原程序（第 6 版，編號 6493）",
+"sha256": "479798d1333d"
+},
+{
+"qid": "S3-1K-291",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 1K-291｜伺服器上線檢查程序（第 2 版，編號 9227）",
+"sha256": "0c184374723f"
+},
+{
+"qid": "S3-1K-292",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 1K-292｜倉儲盤點作業規範（第 9 版，編號 3112）",
+"sha256": "dc737365cc6c"
+},
+{
+"qid": "S3-1K-293",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 1K-293｜伺服器上線檢查程序（第 8 版，編號 4782）",
+"sha256": "3f286af56e6e"
+},
+{
+"qid": "S3-1K-294",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 1K-294｜新進人員帳號申請流程（第 8 版，編號 6776）",
+"sha256": "01fb31d200a2"
+},
+{
+"qid": "S3-1K-295",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-295｜設備保養作業標準（第 4 版，編號 7467）",
+"sha256": "d646088b432c"
+},
+{
+"qid": "S3-1K-296",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 1K-296｜倉儲盤點作業規範（第 5 版，編號 8834）",
+"sha256": "2d8369a7a957"
+},
+{
+"qid": "S3-1K-297",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 1K-297｜新進人員帳號申請流程（第 6 版，編號 9541）",
+"sha256": "ad53757d71eb"
+},
+{
+"qid": "S3-1K-298",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 1K-298｜出貨包裝作業標準（第 3 版，編號 4986）",
+"sha256": "f88fdb24ac40"
+},
+{
+"qid": "S3-1K-299",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 1K-299｜資料備份與還原程序（第 9 版，編號 3028）",
+"sha256": "a0f5d34989ae"
+},
+{
+"qid": "S3-1K-300",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 1K-300｜資安事件通報流程（第 2 版，編號 6329）",
+"sha256": "e068c2cadd91"
+},
+{
+"qid": "S3-1K-301",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 1K-301｜倉儲盤點作業規範（第 8 版，編號 4976）",
+"sha256": "cc7b0a995afe"
+},
+{
+"qid": "S3-1K-302",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 1K-302｜品質檢驗作業標準（第 5 版，編號 7479）",
+"sha256": "ef569df5bf19"
+},
+{
+"qid": "S3-1K-303",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 1K-303｜新進人員帳號申請流程（第 1 版，編號 5881）",
+"sha256": "8e46d4318dc8"
+},
+{
+"qid": "S3-1K-304",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "客訴處理流程",
+"first_line": "題號 1K-304｜客訴處理流程（第 1 版，編號 9391）",
+"sha256": "d6376f5e3f0f"
+},
+{
+"qid": "S3-1K-305",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 1K-305｜資料備份與還原程序（第 7 版，編號 9906）",
+"sha256": "6c6692418e6c"
+},
+{
+"qid": "S3-1K-306",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-306｜設備保養作業標準（第 3 版，編號 1715）",
+"sha256": "35b0bad6ea88"
+},
+{
+"qid": "S3-1K-307",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "文件版本管理規範",
+"first_line": "題號 1K-307｜文件版本管理規範（第 8 版，編號 2410）",
+"sha256": "369bc6c0fa45"
+},
+{
+"qid": "S3-1K-308",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "文件版本管理規範",
+"first_line": "題號 1K-308｜文件版本管理規範（第 1 版，編號 5592）",
+"sha256": "26d9e68de0e1"
+},
+{
+"qid": "S3-1K-309",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 1K-309｜倉儲盤點作業規範（第 8 版，編號 6520）",
+"sha256": "33096bcc9c79"
+},
+{
+"qid": "S3-1K-310",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-310｜設備保養作業標準（第 2 版，編號 3368）",
+"sha256": "5d69f60fbac9"
+},
+{
+"qid": "S3-1K-311",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 1K-311｜資安事件通報流程（第 4 版，編號 2617）",
+"sha256": "19b4fd1d593f"
+},
+{
+"qid": "S3-1K-312",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 1K-312｜出貨包裝作業標準（第 4 版，編號 1132）",
+"sha256": "62ea79948225"
+},
+{
+"qid": "S3-1K-313",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 1K-313｜資安事件通報流程（第 9 版，編號 1705）",
+"sha256": "e3ce4d627582"
+},
+{
+"qid": "S3-1K-314",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 1K-314｜機台換線程序（第 1 版，編號 6596）",
+"sha256": "d381257d7031"
+},
+{
+"qid": "S3-1K-315",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "實驗室化學品管理",
+"first_line": "題號 1K-315｜實驗室化學品管理（第 7 版，編號 9585）",
+"sha256": "a465a1f2ba6e"
+},
+{
+"qid": "S3-1K-316",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 1K-316｜會議室與設備借用規範（第 2 版，編號 3484）",
+"sha256": "7a781c002cd0"
+},
+{
+"qid": "S3-1K-317",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 1K-317｜資料備份與還原程序（第 7 版，編號 3286）",
+"sha256": "edae4e458f5d"
+},
+{
+"qid": "S3-1K-318",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "採購驗收作業",
+"first_line": "題號 1K-318｜採購驗收作業（第 6 版，編號 4976）",
+"sha256": "a375d4883cc6"
+},
+{
+"qid": "S3-1K-319",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 1K-319｜會議室與設備借用規範（第 7 版，編號 9541）",
+"sha256": "da9f416b9f4f"
+},
+{
+"qid": "S3-1K-320",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 1K-320｜倉儲盤點作業規範（第 6 版，編號 4608）",
+"sha256": "a67b5ffba137"
+},
+{
+"qid": "S3-1K-321",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 1K-321｜倉儲盤點作業規範（第 5 版，編號 4378）",
+"sha256": "c260b8aee72c"
+},
+{
+"qid": "S3-1K-322",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 1K-322｜設備保養作業標準（第 1 版，編號 5974）",
+"sha256": "f8567ead3ffb"
+},
+{
+"qid": "S3-1K-323",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 1K-323｜新進人員帳號申請流程（第 1 版，編號 3535）",
+"sha256": "67997c441e72"
+},
+{
+"qid": "S3-1K-324",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 1K-324｜會議室與設備借用規範（第 7 版，編號 8955）",
+"sha256": "368b3e45ea70"
+},
+{
+"qid": "SM-1K-325",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 0,
+"doc": "客訴處理流程",
+"first_line": "題號 1K-325｜客訴處理流程（第 6 版，編號 9759）",
+"sha256": "2a66598ba88c"
+},
+{
+"qid": "SM-1K-326",
+"length": 1024,
+"tokens": 1024,
+"with_template": 1176,
+"stage": 0,
+"doc": "資料備份與還原程序",
+"first_line": "題號 1K-326｜資料備份與還原程序（第 2 版，編號 1066）",
+"sha256": "566905bc4951"
+},
+{
+"qid": "S1-4K-001",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 1,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 4K-001｜網路設備巡檢程序（第 1 版，編號 9363）",
+"sha256": "e665d6013bf6"
+},
+{
+"qid": "S1-4K-002",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 1,
+"doc": "機台換線程序",
+"first_line": "題號 4K-002｜機台換線程序（第 5 版，編號 8506）",
+"sha256": "5fc2815b954d"
+},
+{
+"qid": "S1-4K-003",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 1,
+"doc": "實驗室化學品管理",
+"first_line": "題號 4K-003｜實驗室化學品管理（第 2 版，編號 1655）",
+"sha256": "853771c94133"
+},
+{
+"qid": "S1-4K-004",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 1,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-004｜伺服器上線檢查程序（第 1 版，編號 5877）",
+"sha256": "a73ac3e3390f"
+},
+{
+"qid": "S1-4K-005",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 1,
+"doc": "客訴處理流程",
+"first_line": "題號 4K-005｜客訴處理流程（第 9 版，編號 4843）",
+"sha256": "a7c5fff66c42"
+},
+{
+"qid": "S1-4K-006",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 1,
+"doc": "資料備份與還原程序",
+"first_line": "題號 4K-006｜資料備份與還原程序（第 6 版，編號 2816）",
+"sha256": "2569dd90a9dc"
+},
+{
+"qid": "S1-4K-007",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 1,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-007｜資安事件通報流程（第 5 版，編號 4179）",
+"sha256": "29cd95787ce6"
+},
+{
+"qid": "S1-4K-008",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 1,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-008｜伺服器上線檢查程序（第 3 版，編號 2297）",
+"sha256": "4f01eee1205c"
+},
+{
+"qid": "S1-4K-009",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 1,
+"doc": "客訴處理流程",
+"first_line": "題號 4K-009｜客訴處理流程（第 2 版，編號 4174）",
+"sha256": "46276f621d73"
+},
+{
+"qid": "S1-4K-010",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 1,
+"doc": "機台換線程序",
+"first_line": "題號 4K-010｜機台換線程序（第 7 版，編號 7100）",
+"sha256": "729ca6070f68"
+},
+{
+"qid": "S1-4K-011",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 1,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-011｜採購驗收作業（第 2 版，編號 9279）",
+"sha256": "8c4d78db805c"
+},
+{
+"qid": "S1-4K-012",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 1,
+"doc": "實驗室化學品管理",
+"first_line": "題號 4K-012｜實驗室化學品管理（第 8 版，編號 2821）",
+"sha256": "61ca51ceb35b"
+},
+{
+"qid": "S1-4K-013",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 1,
+"doc": "機台換線程序",
+"first_line": "題號 4K-013｜機台換線程序（第 3 版，編號 2254）",
+"sha256": "4b0b418f3890"
+},
+{
+"qid": "S1-4K-014",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 1,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 4K-014｜品質檢驗作業標準（第 8 版，編號 6244）",
+"sha256": "12fc5e06f955"
+},
+{
+"qid": "S1-4K-015",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 1,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 4K-015｜會議室與設備借用規範（第 3 版，編號 9527）",
+"sha256": "9ce20e9364ae"
+},
+{
+"qid": "S1-4K-016",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 1,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-016｜伺服器上線檢查程序（第 3 版，編號 7184）",
+"sha256": "5334c08300ec"
+},
+{
+"qid": "S1-4K-017",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 1,
+"doc": "客訴處理流程",
+"first_line": "題號 4K-017｜客訴處理流程（第 4 版，編號 6539）",
+"sha256": "6ef54fac4dbc"
+},
+{
+"qid": "S1-4K-018",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 1,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-018｜伺服器上線檢查程序（第 5 版，編號 3344）",
+"sha256": "c8275089e243"
+},
+{
+"qid": "S1-4K-019",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 1,
+"doc": "資料備份與還原程序",
+"first_line": "題號 4K-019｜資料備份與還原程序（第 3 版，編號 8397）",
+"sha256": "743dca428629"
+},
+{
+"qid": "S1-4K-020",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 1,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 4K-020｜品質檢驗作業標準（第 3 版，編號 2778）",
+"sha256": "b87a0df134b5"
+},
+{
+"qid": "S1-4K-021",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 1,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-021｜伺服器上線檢查程序（第 7 版，編號 9423）",
+"sha256": "92c332ead736"
+},
+{
+"qid": "S1-4K-022",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 1,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 4K-022｜新進人員帳號申請流程（第 8 版，編號 6628）",
+"sha256": "c1edf26f7d84"
+},
+{
+"qid": "S1-4K-023",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 1,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-023｜資安事件通報流程（第 9 版，編號 2336）",
+"sha256": "bfd411c559a9"
+},
+{
+"qid": "S1-4K-024",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 1,
+"doc": "實驗室化學品管理",
+"first_line": "題號 4K-024｜實驗室化學品管理（第 2 版，編號 8877）",
+"sha256": "5e63b844a1b1"
+},
+{
+"qid": "S2-4K-025",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 4K-025｜出貨包裝作業標準（第 3 版，編號 2365）",
+"sha256": "768f374efb30"
+},
+{
+"qid": "S2-4K-026",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 4K-026｜客訴處理流程（第 2 版，編號 1336）",
+"sha256": "c2ee9565f4cb"
+},
+{
+"qid": "S2-4K-027",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 4K-027｜網路設備巡檢程序（第 2 版，編號 1690）",
+"sha256": "71e89ae59336"
+},
+{
+"qid": "S2-4K-028",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-028｜採購驗收作業（第 6 版，編號 9725）",
+"sha256": "9547e71d527b"
+},
+{
+"qid": "S2-4K-029",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 4K-029｜資料備份與還原程序（第 6 版，編號 6897）",
+"sha256": "7ebeb3080d41"
+},
+{
+"qid": "S2-4K-030",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 4K-030｜出貨包裝作業標準（第 5 版，編號 8100）",
+"sha256": "5dd9e20632b4"
+},
+{
+"qid": "S2-4K-031",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 4K-031｜網路設備巡檢程序（第 1 版，編號 4455）",
+"sha256": "59225b6ce2f2"
+},
+{
+"qid": "S2-4K-032",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 4K-032｜倉儲盤點作業規範（第 8 版，編號 1322）",
+"sha256": "efe81b7dac76"
+},
+{
+"qid": "S2-4K-033",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 4K-033｜設備保養作業標準（第 3 版，編號 3058）",
+"sha256": "a20a32004434"
+},
+{
+"qid": "S2-4K-034",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 4K-034｜設備保養作業標準（第 5 版，編號 7100）",
+"sha256": "7715cac2d196"
+},
+{
+"qid": "S2-4K-035",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-035｜伺服器上線檢查程序（第 5 版，編號 2594）",
+"sha256": "e52b7233695c"
+},
+{
+"qid": "S2-4K-036",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 4K-036｜文件版本管理規範（第 7 版，編號 9243）",
+"sha256": "f6c58b4cec74"
+},
+{
+"qid": "S2-4K-037",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 4K-037｜品質檢驗作業標準（第 6 版，編號 4095）",
+"sha256": "79d8628f7bcc"
+},
+{
+"qid": "S2-4K-038",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 4K-038｜出貨包裝作業標準（第 3 版，編號 3412）",
+"sha256": "1e2e5efc85b4"
+},
+{
+"qid": "S2-4K-039",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 4K-039｜資料備份與還原程序（第 1 版，編號 2922）",
+"sha256": "47c038dbfe6c"
+},
+{
+"qid": "S2-4K-040",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 4K-040｜出貨包裝作業標準（第 5 版，編號 3087）",
+"sha256": "3b6c1012eb91"
+},
+{
+"qid": "S2-4K-041",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 4K-041｜文件版本管理規範（第 1 版，編號 5561）",
+"sha256": "09e1e7781696"
+},
+{
+"qid": "S2-4K-042",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 4K-042｜設備保養作業標準（第 2 版，編號 6881）",
+"sha256": "f2494fadeabb"
+},
+{
+"qid": "S2-4K-043",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-043｜採購驗收作業（第 8 版，編號 4229）",
+"sha256": "e7cecd1f2a3d"
+},
+{
+"qid": "S2-4K-044",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "實驗室化學品管理",
+"first_line": "題號 4K-044｜實驗室化學品管理（第 2 版，編號 3632）",
+"sha256": "3255de0a90fd"
+},
+{
+"qid": "S2-4K-045",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 4K-045｜設備保養作業標準（第 3 版，編號 5785）",
+"sha256": "8ba87bd5fd2f"
+},
+{
+"qid": "S2-4K-046",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-046｜採購驗收作業（第 5 版，編號 1225）",
+"sha256": "dd2443a77af8"
+},
+{
+"qid": "S2-4K-047",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 4K-047｜會議室與設備借用規範（第 2 版，編號 5245）",
+"sha256": "84b0ca159f72"
+},
+{
+"qid": "S2-4K-048",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 4K-048｜出貨包裝作業標準（第 8 版，編號 2115）",
+"sha256": "fd06a58f5f69"
+},
+{
+"qid": "S2-4K-049",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 4K-049｜倉儲盤點作業規範（第 2 版，編號 8610）",
+"sha256": "e4346a9da8b3"
+},
+{
+"qid": "S2-4K-050",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-050｜伺服器上線檢查程序（第 6 版，編號 5645）",
+"sha256": "eb54eb919333"
+},
+{
+"qid": "S2-4K-051",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 4K-051｜網路設備巡檢程序（第 4 版，編號 4701）",
+"sha256": "b67941b589dd"
+},
+{
+"qid": "S2-4K-052",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 4K-052｜機台換線程序（第 8 版，編號 7077）",
+"sha256": "7a9483ab7697"
+},
+{
+"qid": "S2-4K-053",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 4K-053｜倉儲盤點作業規範（第 5 版，編號 7434）",
+"sha256": "63401e29bbe6"
+},
+{
+"qid": "S2-4K-054",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 4K-054｜網路設備巡檢程序（第 7 版，編號 2592）",
+"sha256": "1f4712273066"
+},
+{
+"qid": "S2-4K-055",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-055｜伺服器上線檢查程序（第 4 版，編號 6407）",
+"sha256": "66bbc387cd42"
+},
+{
+"qid": "S2-4K-056",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-056｜資安事件通報流程（第 9 版，編號 2005）",
+"sha256": "5dcbb958b5ca"
+},
+{
+"qid": "S2-4K-057",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 4K-057｜品質檢驗作業標準（第 8 版，編號 1359）",
+"sha256": "1da0b54907f7"
+},
+{
+"qid": "S2-4K-058",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-058｜採購驗收作業（第 5 版，編號 1447）",
+"sha256": "70373769d5c8"
+},
+{
+"qid": "S2-4K-059",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 4K-059｜新進人員帳號申請流程（第 6 版，編號 7650）",
+"sha256": "64f8e2288645"
+},
+{
+"qid": "S2-4K-060",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "實驗室化學品管理",
+"first_line": "題號 4K-060｜實驗室化學品管理（第 8 版，編號 1235）",
+"sha256": "4f044725446d"
+},
+{
+"qid": "S2-4K-061",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "實驗室化學品管理",
+"first_line": "題號 4K-061｜實驗室化學品管理（第 9 版，編號 4555）",
+"sha256": "76ecaa0d3468"
+},
+{
+"qid": "S2-4K-062",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-062｜資安事件通報流程（第 5 版，編號 5899）",
+"sha256": "3a7bc66d12d9"
+},
+{
+"qid": "S2-4K-063",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 4K-063｜客訴處理流程（第 6 版，編號 5755）",
+"sha256": "5a6d6cc7c5ad"
+},
+{
+"qid": "S2-4K-064",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 4K-064｜文件版本管理規範（第 6 版，編號 7412）",
+"sha256": "07b23df5d555"
+},
+{
+"qid": "S2-4K-065",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 4K-065｜文件版本管理規範（第 7 版，編號 6960）",
+"sha256": "de8fdae1b3f4"
+},
+{
+"qid": "S2-4K-066",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 4K-066｜倉儲盤點作業規範（第 9 版，編號 2265）",
+"sha256": "6e5481e946e1"
+},
+{
+"qid": "S2-4K-067",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 4K-067｜新進人員帳號申請流程（第 2 版，編號 3928）",
+"sha256": "03abaf5f7351"
+},
+{
+"qid": "S2-4K-068",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "實驗室化學品管理",
+"first_line": "題號 4K-068｜實驗室化學品管理（第 9 版，編號 4855）",
+"sha256": "4c40b79f18db"
+},
+{
+"qid": "S2-4K-069",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-069｜伺服器上線檢查程序（第 8 版，編號 2253）",
+"sha256": "e24db51c8e71"
+},
+{
+"qid": "S2-4K-070",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 4K-070｜資料備份與還原程序（第 9 版，編號 8114）",
+"sha256": "9dba6751fede"
+},
+{
+"qid": "S2-4K-071",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 4K-071｜會議室與設備借用規範（第 3 版，編號 8925）",
+"sha256": "adafb13ee704"
+},
+{
+"qid": "S2-4K-072",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 4K-072｜設備保養作業標準（第 6 版，編號 4025）",
+"sha256": "ac26c701c550"
+},
+{
+"qid": "S2-4K-073",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 4K-073｜機台換線程序（第 1 版，編號 7553）",
+"sha256": "728ccb5be46c"
+},
+{
+"qid": "S2-4K-074",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 4K-074｜倉儲盤點作業規範（第 6 版，編號 9474）",
+"sha256": "3053c09c0005"
+},
+{
+"qid": "S2-4K-075",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 4K-075｜出貨包裝作業標準（第 2 版，編號 9462）",
+"sha256": "fbe232303f7f"
+},
+{
+"qid": "S2-4K-076",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-076｜資安事件通報流程（第 6 版，編號 3102）",
+"sha256": "aa47392da723"
+},
+{
+"qid": "S2-4K-077",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 4K-077｜品質檢驗作業標準（第 4 版，編號 6424）",
+"sha256": "99b896b2aafc"
+},
+{
+"qid": "S2-4K-078",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-078｜資安事件通報流程（第 1 版，編號 9325）",
+"sha256": "72baf88d24d3"
+},
+{
+"qid": "S2-4K-079",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-079｜伺服器上線檢查程序（第 1 版，編號 4317）",
+"sha256": "a6addf09a9d4"
+},
+{
+"qid": "S2-4K-080",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "實驗室化學品管理",
+"first_line": "題號 4K-080｜實驗室化學品管理（第 1 版，編號 5851）",
+"sha256": "5075d00af650"
+},
+{
+"qid": "S2-4K-081",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 4K-081｜網路設備巡檢程序（第 6 版，編號 4971）",
+"sha256": "681cf4a7b002"
+},
+{
+"qid": "S2-4K-082",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 4K-082｜網路設備巡檢程序（第 6 版，編號 9904）",
+"sha256": "8eeb0b2a5e43"
+},
+{
+"qid": "S2-4K-083",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 4K-083｜機台換線程序（第 6 版，編號 8089）",
+"sha256": "614b85c2dedc"
+},
+{
+"qid": "S2-4K-084",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 4K-084｜設備保養作業標準（第 7 版，編號 4869）",
+"sha256": "be51b7101b67"
+},
+{
+"qid": "S2-4K-085",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 4K-085｜客訴處理流程（第 7 版，編號 3372）",
+"sha256": "a9f725fcbebb"
+},
+{
+"qid": "S2-4K-086",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 4K-086｜新進人員帳號申請流程（第 4 版，編號 4236）",
+"sha256": "ed37bd9430e9"
+},
+{
+"qid": "S2-4K-087",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-087｜伺服器上線檢查程序（第 4 版，編號 7432）",
+"sha256": "338f4d4e3bf8"
+},
+{
+"qid": "S2-4K-088",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 4K-088｜會議室與設備借用規範（第 2 版，編號 5148）",
+"sha256": "18da03ffc759"
+},
+{
+"qid": "S2-4K-089",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 4K-089｜會議室與設備借用規範（第 1 版，編號 1042）",
+"sha256": "33c64970cab6"
+},
+{
+"qid": "S2-4K-090",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-090｜採購驗收作業（第 4 版，編號 2640）",
+"sha256": "62423234e20d"
+},
+{
+"qid": "S2-4K-091",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 4K-091｜品質檢驗作業標準（第 1 版，編號 8522）",
+"sha256": "26508b83b59b"
+},
+{
+"qid": "S2-4K-092",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-092｜資安事件通報流程（第 7 版，編號 6027）",
+"sha256": "8036e8a198f0"
+},
+{
+"qid": "S2-4K-093",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "實驗室化學品管理",
+"first_line": "題號 4K-093｜實驗室化學品管理（第 8 版，編號 9983）",
+"sha256": "af5109c0425f"
+},
+{
+"qid": "S2-4K-094",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-094｜採購驗收作業（第 9 版，編號 9039）",
+"sha256": "2afd6c7151d6"
+},
+{
+"qid": "S2-4K-095",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 4K-095｜機台換線程序（第 8 版，編號 7654）",
+"sha256": "0fcabd57919b"
+},
+{
+"qid": "S2-4K-096",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 4K-096｜網路設備巡檢程序（第 5 版，編號 5979）",
+"sha256": "32c6e158f131"
+},
+{
+"qid": "S2-4K-097",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-097｜伺服器上線檢查程序（第 2 版，編號 3292）",
+"sha256": "625b25017bcb"
+},
+{
+"qid": "S2-4K-098",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 4K-098｜倉儲盤點作業規範（第 6 版，編號 9577）",
+"sha256": "1170e5d43635"
+},
+{
+"qid": "S2-4K-099",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 4K-099｜會議室與設備借用規範（第 8 版，編號 1575）",
+"sha256": "c64ec4a502a4"
+},
+{
+"qid": "S2-4K-100",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "實驗室化學品管理",
+"first_line": "題號 4K-100｜實驗室化學品管理（第 6 版，編號 2764）",
+"sha256": "b54d44d64fc6"
+},
+{
+"qid": "S2-4K-101",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 4K-101｜品質檢驗作業標準（第 6 版，編號 7190）",
+"sha256": "f8fce81a780a"
+},
+{
+"qid": "S2-4K-102",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-102｜資安事件通報流程（第 9 版，編號 5550）",
+"sha256": "eb47d278ded6"
+},
+{
+"qid": "S2-4K-103",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-103｜資安事件通報流程（第 8 版，編號 9579）",
+"sha256": "1d05da0ed054"
+},
+{
+"qid": "S2-4K-104",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-104｜伺服器上線檢查程序（第 1 版，編號 7910）",
+"sha256": "ae2687796564"
+},
+{
+"qid": "S2-4K-105",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 4K-105｜設備保養作業標準（第 6 版，編號 3079）",
+"sha256": "29f6b9c4466f"
+},
+{
+"qid": "S2-4K-106",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 4K-106｜倉儲盤點作業規範（第 4 版，編號 1918）",
+"sha256": "4a07cc1cd3be"
+},
+{
+"qid": "S2-4K-107",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 4K-107｜會議室與設備借用規範（第 1 版，編號 1500）",
+"sha256": "1a26a49c0c4f"
+},
+{
+"qid": "S2-4K-108",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 4K-108｜客訴處理流程（第 5 版，編號 4584）",
+"sha256": "ec803f1ba569"
+},
+{
+"qid": "S2-4K-109",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 4K-109｜品質檢驗作業標準（第 3 版，編號 2043）",
+"sha256": "143fc63c749c"
+},
+{
+"qid": "S2-4K-110",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 4K-110｜資料備份與還原程序（第 1 版，編號 5442）",
+"sha256": "90963a938a49"
+},
+{
+"qid": "S2-4K-111",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 4K-111｜會議室與設備借用規範（第 8 版，編號 1748）",
+"sha256": "e7a0b6579223"
+},
+{
+"qid": "S2-4K-112",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 4K-112｜新進人員帳號申請流程（第 3 版，編號 9919）",
+"sha256": "79d5c0d975c3"
+},
+{
+"qid": "S2-4K-113",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-113｜伺服器上線檢查程序（第 3 版，編號 6555）",
+"sha256": "57d12aa5e9e3"
+},
+{
+"qid": "S2-4K-114",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "實驗室化學品管理",
+"first_line": "題號 4K-114｜實驗室化學品管理（第 8 版，編號 5812）",
+"sha256": "0c895f6ba0b8"
+},
+{
+"qid": "S2-4K-115",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 4K-115｜機台換線程序（第 5 版，編號 2383）",
+"sha256": "ef62110ea508"
+},
+{
+"qid": "S2-4K-116",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 4K-116｜設備保養作業標準（第 9 版，編號 8245）",
+"sha256": "1b758a18a1c1"
+},
+{
+"qid": "S2-4K-117",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 4K-117｜文件版本管理規範（第 3 版，編號 1359）",
+"sha256": "f7e59e585243"
+},
+{
+"qid": "S2-4K-118",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 4K-118｜倉儲盤點作業規範（第 8 版，編號 9682）",
+"sha256": "65b2a53300c9"
+},
+{
+"qid": "S2-4K-119",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 4K-119｜會議室與設備借用規範（第 6 版，編號 6364）",
+"sha256": "6cbda0395eea"
+},
+{
+"qid": "S2-4K-120",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 4K-120｜資料備份與還原程序（第 6 版，編號 4456）",
+"sha256": "293fe7d40fed"
+},
+{
+"qid": "S2-4K-121",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-121｜資安事件通報流程（第 5 版，編號 6457）",
+"sha256": "7fa7cbd558ab"
+},
+{
+"qid": "S2-4K-122",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 4K-122｜資料備份與還原程序（第 9 版，編號 5953）",
+"sha256": "15561dd09ad4"
+},
+{
+"qid": "S2-4K-123",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-123｜採購驗收作業（第 9 版，編號 8291）",
+"sha256": "20faa46187ac"
+},
+{
+"qid": "S2-4K-124",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 4K-124｜設備保養作業標準（第 3 版，編號 5456）",
+"sha256": "cff591b12b88"
+},
+{
+"qid": "S2-4K-125",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 4K-125｜出貨包裝作業標準（第 7 版，編號 6192）",
+"sha256": "7a7cfaa575ee"
+},
+{
+"qid": "S2-4K-126",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-126｜採購驗收作業（第 9 版，編號 7860）",
+"sha256": "84aac0b8f579"
+},
+{
+"qid": "S2-4K-127",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 4K-127｜資料備份與還原程序（第 9 版，編號 9485）",
+"sha256": "ab869c1f54f0"
+},
+{
+"qid": "S2-4K-128",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 4K-128｜機台換線程序（第 9 版，編號 1559）",
+"sha256": "c24a58d6f407"
+},
+{
+"qid": "S2-4K-129",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "實驗室化學品管理",
+"first_line": "題號 4K-129｜實驗室化學品管理（第 1 版，編號 2412）",
+"sha256": "023170634b39"
+},
+{
+"qid": "S2-4K-130",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-130｜伺服器上線檢查程序（第 7 版，編號 5624）",
+"sha256": "0a19fa484e3f"
+},
+{
+"qid": "S2-4K-131",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 4K-131｜資料備份與還原程序（第 2 版，編號 2298）",
+"sha256": "22b412ccf4c4"
+},
+{
+"qid": "S2-4K-132",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-132｜採購驗收作業（第 8 版，編號 9035）",
+"sha256": "ac4cf325a95d"
+},
+{
+"qid": "S2-4K-133",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 4K-133｜機台換線程序（第 7 版，編號 1212）",
+"sha256": "ffbcc7b404d7"
+},
+{
+"qid": "S2-4K-134",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 4K-134｜文件版本管理規範（第 4 版，編號 7269）",
+"sha256": "b9a9275dfd02"
+},
+{
+"qid": "S2-4K-135",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 4K-135｜機台換線程序（第 4 版，編號 3494）",
+"sha256": "6fb13bf17578"
+},
+{
+"qid": "S2-4K-136",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-136｜伺服器上線檢查程序（第 9 版，編號 4390）",
+"sha256": "cfb30edc191b"
+},
+{
+"qid": "S2-4K-137",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 4K-137｜倉儲盤點作業規範（第 4 版，編號 8207）",
+"sha256": "54c1fc19c726"
+},
+{
+"qid": "S2-4K-138",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 4K-138｜倉儲盤點作業規範（第 2 版，編號 1773）",
+"sha256": "204dbc4b4c89"
+},
+{
+"qid": "S2-4K-139",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 4K-139｜客訴處理流程（第 9 版，編號 6813）",
+"sha256": "0792226b8cbf"
+},
+{
+"qid": "S2-4K-140",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 4K-140｜設備保養作業標準（第 5 版，編號 9810）",
+"sha256": "607e40c83228"
+},
+{
+"qid": "S2-4K-141",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 4K-141｜出貨包裝作業標準（第 5 版，編號 5718）",
+"sha256": "49137dd322f2"
+},
+{
+"qid": "S2-4K-142",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-142｜伺服器上線檢查程序（第 1 版，編號 1478）",
+"sha256": "d6065f95f262"
+},
+{
+"qid": "S2-4K-143",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-143｜伺服器上線檢查程序（第 4 版，編號 5982）",
+"sha256": "fe86af66a3cf"
+},
+{
+"qid": "S2-4K-144",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 4K-144｜品質檢驗作業標準（第 9 版，編號 6895）",
+"sha256": "22bed6bee875"
+},
+{
+"qid": "S2-4K-145",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 4K-145｜客訴處理流程（第 2 版，編號 5736）",
+"sha256": "ef9951fe5631"
+},
+{
+"qid": "S2-4K-146",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 4K-146｜文件版本管理規範（第 5 版，編號 9605）",
+"sha256": "e763a66aeda9"
+},
+{
+"qid": "S2-4K-147",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-147｜資安事件通報流程（第 6 版，編號 5153）",
+"sha256": "5b309655c4b6"
+},
+{
+"qid": "S2-4K-148",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 4K-148｜客訴處理流程（第 6 版，編號 4437）",
+"sha256": "3ab886663501"
+},
+{
+"qid": "S2-4K-149",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 4K-149｜會議室與設備借用規範（第 7 版，編號 6928）",
+"sha256": "7be368e8a102"
+},
+{
+"qid": "S2-4K-150",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 4K-150｜文件版本管理規範（第 5 版，編號 8518）",
+"sha256": "61df1ffaacd9"
+},
+{
+"qid": "S2-4K-151",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-151｜採購驗收作業（第 2 版，編號 4001）",
+"sha256": "c96c6ab7a4ef"
+},
+{
+"qid": "S2-4K-152",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-152｜伺服器上線檢查程序（第 8 版，編號 9252）",
+"sha256": "00a2c090837f"
+},
+{
+"qid": "S2-4K-153",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 4K-153｜會議室與設備借用規範（第 5 版，編號 3984）",
+"sha256": "4f88f82cefbf"
+},
+{
+"qid": "S2-4K-154",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 4K-154｜倉儲盤點作業規範（第 8 版，編號 3474）",
+"sha256": "b6fef1af63fe"
+},
+{
+"qid": "S2-4K-155",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-155｜採購驗收作業（第 9 版，編號 2283）",
+"sha256": "e5b4c9bae069"
+},
+{
+"qid": "S2-4K-156",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 4K-156｜品質檢驗作業標準（第 6 版，編號 6039）",
+"sha256": "829a2b4511e6"
+},
+{
+"qid": "S2-4K-157",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 4K-157｜品質檢驗作業標準（第 9 版，編號 6816）",
+"sha256": "42ba833edf00"
+},
+{
+"qid": "S2-4K-158",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 4K-158｜網路設備巡檢程序（第 3 版，編號 9850）",
+"sha256": "359875b1b7c3"
+},
+{
+"qid": "S2-4K-159",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 4K-159｜網路設備巡檢程序（第 5 版，編號 8045）",
+"sha256": "0607a4437e37"
+},
+{
+"qid": "S2-4K-160",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-160｜採購驗收作業（第 1 版，編號 9149）",
+"sha256": "75d5d10f1d19"
+},
+{
+"qid": "S2-4K-161",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 4K-161｜設備保養作業標準（第 8 版，編號 9902）",
+"sha256": "dc310e13ded4"
+},
+{
+"qid": "S2-4K-162",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-162｜伺服器上線檢查程序（第 9 版，編號 2124）",
+"sha256": "be64950aac6d"
+},
+{
+"qid": "S2-4K-163",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "實驗室化學品管理",
+"first_line": "題號 4K-163｜實驗室化學品管理（第 4 版，編號 2831）",
+"sha256": "bbf687a8a65c"
+},
+{
+"qid": "S2-4K-164",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-164｜伺服器上線檢查程序（第 6 版，編號 5262）",
+"sha256": "411b0d7e8285"
+},
+{
+"qid": "S2-4K-165",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 4K-165｜會議室與設備借用規範（第 8 版，編號 4510）",
+"sha256": "94d4a290bd9c"
+},
+{
+"qid": "S2-4K-166",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 4K-166｜品質檢驗作業標準（第 4 版，編號 6468）",
+"sha256": "4f6e9618d3da"
+},
+{
+"qid": "S2-4K-167",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 4K-167｜客訴處理流程（第 7 版，編號 9087）",
+"sha256": "3b7908d47d24"
+},
+{
+"qid": "S2-4K-168",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-168｜資安事件通報流程（第 8 版，編號 5617）",
+"sha256": "95129bfa39c0"
+},
+{
+"qid": "S2-4K-169",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-169｜資安事件通報流程（第 2 版，編號 8945）",
+"sha256": "dcec5411661f"
+},
+{
+"qid": "S2-4K-170",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 4K-170｜設備保養作業標準（第 4 版，編號 5425）",
+"sha256": "cbdc0b71a23d"
+},
+{
+"qid": "S2-4K-171",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 4K-171｜會議室與設備借用規範（第 9 版，編號 7037）",
+"sha256": "a47d5925bddd"
+},
+{
+"qid": "S2-4K-172",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 4K-172｜新進人員帳號申請流程（第 5 版，編號 6286）",
+"sha256": "dcc67d56828a"
+},
+{
+"qid": "S2-4K-173",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-173｜伺服器上線檢查程序（第 5 版，編號 8362）",
+"sha256": "17d572cda977"
+},
+{
+"qid": "S2-4K-174",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 4K-174｜文件版本管理規範（第 2 版，編號 3229）",
+"sha256": "91c3a7eb44f3"
+},
+{
+"qid": "S2-4K-175",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 4K-175｜倉儲盤點作業規範（第 3 版，編號 5467）",
+"sha256": "ef27a017a04f"
+},
+{
+"qid": "S2-4K-176",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 4K-176｜倉儲盤點作業規範（第 9 版，編號 2198）",
+"sha256": "b5a9370e2f2e"
+},
+{
+"qid": "S2-4K-177",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 4K-177｜網路設備巡檢程序（第 2 版，編號 1491）",
+"sha256": "f419ca3db13a"
+},
+{
+"qid": "S2-4K-178",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 4K-178｜倉儲盤點作業規範（第 3 版，編號 2981）",
+"sha256": "aeb70723b08e"
+},
+{
+"qid": "S2-4K-179",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 4K-179｜會議室與設備借用規範（第 8 版，編號 4395）",
+"sha256": "39245192e941"
+},
+{
+"qid": "S2-4K-180",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-180｜資安事件通報流程（第 9 版，編號 6442）",
+"sha256": "ebcf1915e13d"
+},
+{
+"qid": "S2-4K-181",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 4K-181｜設備保養作業標準（第 2 版，編號 3043）",
+"sha256": "8af41d1ef49b"
+},
+{
+"qid": "S2-4K-182",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 4K-182｜倉儲盤點作業規範（第 1 版，編號 2431）",
+"sha256": "117a1da50880"
+},
+{
+"qid": "S2-4K-183",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-183｜採購驗收作業（第 5 版，編號 8369）",
+"sha256": "53f45c0c2f19"
+},
+{
+"qid": "S2-4K-184",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 4K-184｜資料備份與還原程序（第 2 版，編號 1146）",
+"sha256": "bdd1c393576a"
+},
+{
+"qid": "S2-4K-185",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 4K-185｜機台換線程序（第 9 版，編號 8240）",
+"sha256": "a09a7970578f"
+},
+{
+"qid": "S2-4K-186",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 4K-186｜設備保養作業標準（第 8 版，編號 2675）",
+"sha256": "055148cc55cf"
+},
+{
+"qid": "S2-4K-187",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-187｜資安事件通報流程（第 2 版，編號 8692）",
+"sha256": "f68d423b350f"
+},
+{
+"qid": "S2-4K-188",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 4K-188｜出貨包裝作業標準（第 1 版，編號 8683）",
+"sha256": "d592f216d6f8"
+},
+{
+"qid": "S2-4K-189",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-189｜資安事件通報流程（第 1 版，編號 5851）",
+"sha256": "2aa60708fecb"
+},
+{
+"qid": "S2-4K-190",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 4K-190｜機台換線程序（第 9 版，編號 6635）",
+"sha256": "c09943d536ea"
+},
+{
+"qid": "S2-4K-191",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-191｜伺服器上線檢查程序（第 2 版，編號 1391）",
+"sha256": "dbfd8b7ca3f9"
+},
+{
+"qid": "S2-4K-192",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 4K-192｜文件版本管理規範（第 4 版，編號 5767）",
+"sha256": "01eb4e3a1a9f"
+},
+{
+"qid": "S2-4K-193",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 4K-193｜新進人員帳號申請流程（第 3 版，編號 1977）",
+"sha256": "72f8308bb05e"
+},
+{
+"qid": "S2-4K-194",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 4K-194｜倉儲盤點作業規範（第 3 版，編號 8547）",
+"sha256": "8809766b1146"
+},
+{
+"qid": "S2-4K-195",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 4K-195｜網路設備巡檢程序（第 3 版，編號 1952）",
+"sha256": "77a93595fafb"
+},
+{
+"qid": "S2-4K-196",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 4K-196｜文件版本管理規範（第 8 版，編號 6011）",
+"sha256": "4b8d041de787"
+},
+{
+"qid": "S2-4K-197",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 4K-197｜設備保養作業標準（第 8 版，編號 9842）",
+"sha256": "33fad01f30d6"
+},
+{
+"qid": "S2-4K-198",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-198｜資安事件通報流程（第 9 版，編號 8982）",
+"sha256": "9dd42c9b027a"
+},
+{
+"qid": "S2-4K-199",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 4K-199｜新進人員帳號申請流程（第 3 版，編號 7213）",
+"sha256": "2bee0c7f1886"
+},
+{
+"qid": "S2-4K-200",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-200｜伺服器上線檢查程序（第 7 版，編號 5231）",
+"sha256": "7a9236337029"
+},
+{
+"qid": "S2-4K-201",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 4K-201｜文件版本管理規範（第 5 版，編號 8216）",
+"sha256": "d85fdb8c3869"
+},
+{
+"qid": "S2-4K-202",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-202｜採購驗收作業（第 6 版，編號 8200）",
+"sha256": "4d8af43474cc"
+},
+{
+"qid": "S2-4K-203",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-203｜伺服器上線檢查程序（第 3 版，編號 5436）",
+"sha256": "8656f68c3f56"
+},
+{
+"qid": "S2-4K-204",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 4K-204｜品質檢驗作業標準（第 2 版，編號 4875）",
+"sha256": "2c3423261dde"
+},
+{
+"qid": "S3-4K-205",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 4K-205｜機台換線程序（第 5 版，編號 2381）",
+"sha256": "9f6dc22c7f9b"
+},
+{
+"qid": "S3-4K-206",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 4K-206｜設備保養作業標準（第 9 版，編號 4721）",
+"sha256": "c6850401847e"
+},
+{
+"qid": "S3-4K-207",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-207｜採購驗收作業（第 5 版，編號 1099）",
+"sha256": "fd90565a3471"
+},
+{
+"qid": "S3-4K-208",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-208｜採購驗收作業（第 6 版，編號 7664）",
+"sha256": "b5fbbc3cc0eb"
+},
+{
+"qid": "S3-4K-209",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "實驗室化學品管理",
+"first_line": "題號 4K-209｜實驗室化學品管理（第 2 版，編號 7391）",
+"sha256": "20090e399334"
+},
+{
+"qid": "S3-4K-210",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 4K-210｜倉儲盤點作業規範（第 9 版，編號 2901）",
+"sha256": "44dc665ba397"
+},
+{
+"qid": "S3-4K-211",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 4K-211｜設備保養作業標準（第 9 版，編號 5738）",
+"sha256": "e54c3673a681"
+},
+{
+"qid": "S3-4K-212",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-212｜資安事件通報流程（第 1 版，編號 1371）",
+"sha256": "2e9fc6d3f728"
+},
+{
+"qid": "S3-4K-213",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 4K-213｜機台換線程序（第 5 版，編號 1782）",
+"sha256": "63408cd40b43"
+},
+{
+"qid": "S3-4K-214",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "客訴處理流程",
+"first_line": "題號 4K-214｜客訴處理流程（第 8 版，編號 5328）",
+"sha256": "a0c24894c14e"
+},
+{
+"qid": "S3-4K-215",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "文件版本管理規範",
+"first_line": "題號 4K-215｜文件版本管理規範（第 8 版，編號 3850）",
+"sha256": "a6f829114abd"
+},
+{
+"qid": "S3-4K-216",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "客訴處理流程",
+"first_line": "題號 4K-216｜客訴處理流程（第 8 版，編號 7331）",
+"sha256": "7b43166b3021"
+},
+{
+"qid": "S3-4K-217",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 4K-217｜網路設備巡檢程序（第 8 版，編號 2098）",
+"sha256": "5905bd7fe3b9"
+},
+{
+"qid": "S3-4K-218",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "文件版本管理規範",
+"first_line": "題號 4K-218｜文件版本管理規範（第 6 版，編號 9250）",
+"sha256": "5a9c0642b12b"
+},
+{
+"qid": "S3-4K-219",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 4K-219｜會議室與設備借用規範（第 3 版，編號 7018）",
+"sha256": "4b6d4fbd7bb2"
+},
+{
+"qid": "S3-4K-220",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 4K-220｜設備保養作業標準（第 1 版，編號 6827）",
+"sha256": "70b117cde0a0"
+},
+{
+"qid": "S3-4K-221",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-221｜資安事件通報流程（第 6 版，編號 6026）",
+"sha256": "2573b6f42b46"
+},
+{
+"qid": "S3-4K-222",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-222｜伺服器上線檢查程序（第 4 版，編號 9067）",
+"sha256": "63c0fd0fddf1"
+},
+{
+"qid": "S3-4K-223",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "文件版本管理規範",
+"first_line": "題號 4K-223｜文件版本管理規範（第 1 版，編號 5961）",
+"sha256": "0e9de8c0a91d"
+},
+{
+"qid": "S3-4K-224",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "實驗室化學品管理",
+"first_line": "題號 4K-224｜實驗室化學品管理（第 1 版，編號 2925）",
+"sha256": "5dd3052fc361"
+},
+{
+"qid": "S3-4K-225",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 4K-225｜會議室與設備借用規範（第 4 版，編號 9185）",
+"sha256": "984d06e9960b"
+},
+{
+"qid": "S3-4K-226",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "實驗室化學品管理",
+"first_line": "題號 4K-226｜實驗室化學品管理（第 1 版，編號 4337）",
+"sha256": "b96ad3c0f887"
+},
+{
+"qid": "S3-4K-227",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-227｜伺服器上線檢查程序（第 8 版，編號 3627）",
+"sha256": "206c939770b3"
+},
+{
+"qid": "S3-4K-228",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-228｜資安事件通報流程（第 3 版，編號 6391）",
+"sha256": "9c45cc67cea5"
+},
+{
+"qid": "S3-4K-229",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 4K-229｜機台換線程序（第 3 版，編號 5284）",
+"sha256": "f59440ce7df2"
+},
+{
+"qid": "S3-4K-230",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 4K-230｜機台換線程序（第 7 版，編號 7342）",
+"sha256": "ffb7799ce65c"
+},
+{
+"qid": "S3-4K-231",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 4K-231｜網路設備巡檢程序（第 8 版，編號 6828）",
+"sha256": "fb82b1b3e994"
+},
+{
+"qid": "S3-4K-232",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-232｜採購驗收作業（第 3 版，編號 5486）",
+"sha256": "eb74c72f917d"
+},
+{
+"qid": "S3-4K-233",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 4K-233｜新進人員帳號申請流程（第 9 版，編號 1461）",
+"sha256": "2fe83a75bda1"
+},
+{
+"qid": "S3-4K-234",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 4K-234｜網路設備巡檢程序（第 9 版，編號 7362）",
+"sha256": "1f253986111c"
+},
+{
+"qid": "S3-4K-235",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 4K-235｜品質檢驗作業標準（第 5 版，編號 3512）",
+"sha256": "5d28d8afa599"
+},
+{
+"qid": "S3-4K-236",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 4K-236｜設備保養作業標準（第 2 版，編號 7710）",
+"sha256": "c420d2169c18"
+},
+{
+"qid": "S3-4K-237",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 4K-237｜設備保養作業標準（第 3 版，編號 2542）",
+"sha256": "3fe286cd751b"
+},
+{
+"qid": "S3-4K-238",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 4K-238｜機台換線程序（第 6 版，編號 9385）",
+"sha256": "f65802c49046"
+},
+{
+"qid": "S3-4K-239",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "實驗室化學品管理",
+"first_line": "題號 4K-239｜實驗室化學品管理（第 2 版，編號 3963）",
+"sha256": "96d071910d49"
+},
+{
+"qid": "S3-4K-240",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-240｜採購驗收作業（第 4 版，編號 2308）",
+"sha256": "379f76389bda"
+},
+{
+"qid": "S3-4K-241",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 4K-241｜設備保養作業標準（第 5 版，編號 8783）",
+"sha256": "91c8d9e88dac"
+},
+{
+"qid": "S3-4K-242",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-242｜採購驗收作業（第 5 版，編號 6454）",
+"sha256": "e511d393769d"
+},
+{
+"qid": "S3-4K-243",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 4K-243｜網路設備巡檢程序（第 5 版，編號 8274）",
+"sha256": "4a5a5faf069a"
+},
+{
+"qid": "S3-4K-244",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-244｜資安事件通報流程（第 2 版，編號 6040）",
+"sha256": "57219c516a9c"
+},
+{
+"qid": "S3-4K-245",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 4K-245｜倉儲盤點作業規範（第 7 版，編號 6129）",
+"sha256": "d789133fc11d"
+},
+{
+"qid": "S3-4K-246",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 4K-246｜資料備份與還原程序（第 1 版，編號 6683）",
+"sha256": "651557187ecc"
+},
+{
+"qid": "S3-4K-247",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 4K-247｜新進人員帳號申請流程（第 6 版，編號 9184）",
+"sha256": "20202c3c6ab9"
+},
+{
+"qid": "S3-4K-248",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "實驗室化學品管理",
+"first_line": "題號 4K-248｜實驗室化學品管理（第 2 版，編號 9252）",
+"sha256": "6d2b2c3d0027"
+},
+{
+"qid": "S3-4K-249",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-249｜伺服器上線檢查程序（第 2 版，編號 1733）",
+"sha256": "7f3e3d5a38ef"
+},
+{
+"qid": "S3-4K-250",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 4K-250｜機台換線程序（第 3 版，編號 7201）",
+"sha256": "18f04c298c70"
+},
+{
+"qid": "S3-4K-251",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 4K-251｜資料備份與還原程序（第 4 版，編號 5715）",
+"sha256": "e705627a2bc4"
+},
+{
+"qid": "S3-4K-252",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 4K-252｜會議室與設備借用規範（第 3 版，編號 6467）",
+"sha256": "a044924c3e28"
+},
+{
+"qid": "S3-4K-253",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 4K-253｜品質檢驗作業標準（第 6 版，編號 2868）",
+"sha256": "640209def979"
+},
+{
+"qid": "S3-4K-254",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 4K-254｜品質檢驗作業標準（第 7 版，編號 6461）",
+"sha256": "b659b139a265"
+},
+{
+"qid": "S3-4K-255",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 4K-255｜會議室與設備借用規範（第 3 版，編號 9764）",
+"sha256": "7ddbda74e55c"
+},
+{
+"qid": "S3-4K-256",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "客訴處理流程",
+"first_line": "題號 4K-256｜客訴處理流程（第 1 版，編號 1670）",
+"sha256": "feefa89a0009"
+},
+{
+"qid": "S3-4K-257",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 4K-257｜新進人員帳號申請流程（第 9 版，編號 8477）",
+"sha256": "0955af432b1c"
+},
+{
+"qid": "S3-4K-258",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "實驗室化學品管理",
+"first_line": "題號 4K-258｜實驗室化學品管理（第 1 版，編號 6033）",
+"sha256": "125a32753c7a"
+},
+{
+"qid": "S3-4K-259",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 4K-259｜機台換線程序（第 5 版，編號 5877）",
+"sha256": "59286d267bc9"
+},
+{
+"qid": "S3-4K-260",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 4K-260｜機台換線程序（第 8 版，編號 8839）",
+"sha256": "15707be2595a"
+},
+{
+"qid": "S3-4K-261",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-261｜伺服器上線檢查程序（第 2 版，編號 4940）",
+"sha256": "ffacb2429239"
+},
+{
+"qid": "S3-4K-262",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 4K-262｜倉儲盤點作業規範（第 4 版，編號 9298）",
+"sha256": "6b9f8d168e07"
+},
+{
+"qid": "S3-4K-263",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 4K-263｜倉儲盤點作業規範（第 4 版，編號 2444）",
+"sha256": "7f08992213c6"
+},
+{
+"qid": "S3-4K-264",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 4K-264｜出貨包裝作業標準（第 8 版，編號 8587）",
+"sha256": "46051255dff6"
+},
+{
+"qid": "S3-4K-265",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-265｜資安事件通報流程（第 8 版，編號 2111）",
+"sha256": "e7dda600337f"
+},
+{
+"qid": "S3-4K-266",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 4K-266｜設備保養作業標準（第 4 版，編號 7168）",
+"sha256": "23a93b133f90"
+},
+{
+"qid": "S3-4K-267",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-267｜採購驗收作業（第 7 版，編號 3418）",
+"sha256": "b714498e9a16"
+},
+{
+"qid": "S3-4K-268",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-268｜資安事件通報流程（第 3 版，編號 1763）",
+"sha256": "7f0879ce9f80"
+},
+{
+"qid": "S3-4K-269",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 4K-269｜網路設備巡檢程序（第 8 版，編號 8642）",
+"sha256": "5e7978049985"
+},
+{
+"qid": "S3-4K-270",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-270｜採購驗收作業（第 9 版，編號 9077）",
+"sha256": "bf668bc20d53"
+},
+{
+"qid": "S3-4K-271",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-271｜採購驗收作業（第 2 版，編號 3324）",
+"sha256": "a2d1135b8bfa"
+},
+{
+"qid": "S3-4K-272",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 4K-272｜品質檢驗作業標準（第 3 版，編號 7840）",
+"sha256": "9155ab3aace2"
+},
+{
+"qid": "S3-4K-273",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "實驗室化學品管理",
+"first_line": "題號 4K-273｜實驗室化學品管理（第 4 版，編號 5833）",
+"sha256": "2f8741bb04d8"
+},
+{
+"qid": "S3-4K-274",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 4K-274｜出貨包裝作業標準（第 6 版，編號 8431）",
+"sha256": "9c957f22b815"
+},
+{
+"qid": "S3-4K-275",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-275｜資安事件通報流程（第 3 版，編號 2136）",
+"sha256": "2851dd0172af"
+},
+{
+"qid": "S3-4K-276",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-276｜採購驗收作業（第 1 版，編號 5332）",
+"sha256": "58985ac2b9ee"
+},
+{
+"qid": "S3-4K-277",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "客訴處理流程",
+"first_line": "題號 4K-277｜客訴處理流程（第 2 版，編號 1405）",
+"sha256": "ef3240da90d3"
+},
+{
+"qid": "S3-4K-278",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 4K-278｜品質檢驗作業標準（第 7 版，編號 9484）",
+"sha256": "b25b5e63de13"
+},
+{
+"qid": "S3-4K-279",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 4K-279｜倉儲盤點作業規範（第 3 版，編號 4174）",
+"sha256": "7a69a519e4a0"
+},
+{
+"qid": "S3-4K-280",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 4K-280｜設備保養作業標準（第 3 版，編號 5652）",
+"sha256": "805125048f62"
+},
+{
+"qid": "S3-4K-281",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 4K-281｜機台換線程序（第 5 版，編號 1292）",
+"sha256": "c8fce242fb4c"
+},
+{
+"qid": "S3-4K-282",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "實驗室化學品管理",
+"first_line": "題號 4K-282｜實驗室化學品管理（第 1 版，編號 9326）",
+"sha256": "f7f32e437d42"
+},
+{
+"qid": "S3-4K-283",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-283｜採購驗收作業（第 3 版，編號 2728）",
+"sha256": "46385906bd7f"
+},
+{
+"qid": "S3-4K-284",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 4K-284｜倉儲盤點作業規範（第 1 版，編號 1442）",
+"sha256": "58a9f01d2d37"
+},
+{
+"qid": "S3-4K-285",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "實驗室化學品管理",
+"first_line": "題號 4K-285｜實驗室化學品管理（第 7 版，編號 4892）",
+"sha256": "9a6b974cfcfb"
+},
+{
+"qid": "S3-4K-286",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-286｜採購驗收作業（第 8 版，編號 5091）",
+"sha256": "197663712506"
+},
+{
+"qid": "S3-4K-287",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 4K-287｜出貨包裝作業標準（第 6 版，編號 4140）",
+"sha256": "603e332a25e1"
+},
+{
+"qid": "S3-4K-288",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 4K-288｜新進人員帳號申請流程（第 4 版，編號 2185）",
+"sha256": "6522ac24c7ef"
+},
+{
+"qid": "S3-4K-289",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "客訴處理流程",
+"first_line": "題號 4K-289｜客訴處理流程（第 6 版，編號 5535）",
+"sha256": "a52fe3ece75d"
+},
+{
+"qid": "S3-4K-290",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 4K-290｜設備保養作業標準（第 8 版，編號 6335）",
+"sha256": "33e0ce4f8c71"
+},
+{
+"qid": "S3-4K-291",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 4K-291｜機台換線程序（第 1 版，編號 4418）",
+"sha256": "44cb71a7ad33"
+},
+{
+"qid": "S3-4K-292",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-292｜資安事件通報流程（第 5 版，編號 5772）",
+"sha256": "908bf42c173c"
+},
+{
+"qid": "S3-4K-293",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-293｜資安事件通報流程（第 5 版，編號 3834）",
+"sha256": "ca78d087c478"
+},
+{
+"qid": "S3-4K-294",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 4K-294｜資料備份與還原程序（第 3 版，編號 3603）",
+"sha256": "dfdee96a2bb9"
+},
+{
+"qid": "S3-4K-295",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 4K-295｜網路設備巡檢程序（第 1 版，編號 1883）",
+"sha256": "6a27226c34df"
+},
+{
+"qid": "S3-4K-296",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 4K-296｜新進人員帳號申請流程（第 2 版，編號 1501）",
+"sha256": "2ab04f373ea6"
+},
+{
+"qid": "S3-4K-297",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-297｜伺服器上線檢查程序（第 2 版，編號 6079）",
+"sha256": "317fdcd5b35e"
+},
+{
+"qid": "S3-4K-298",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 4K-298｜資安事件通報流程（第 2 版，編號 3380）",
+"sha256": "f3f1c1d825f0"
+},
+{
+"qid": "S3-4K-299",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "文件版本管理規範",
+"first_line": "題號 4K-299｜文件版本管理規範（第 4 版，編號 4355）",
+"sha256": "057c2ed0e4fe"
+},
+{
+"qid": "S3-4K-300",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-300｜伺服器上線檢查程序（第 1 版，編號 3695）",
+"sha256": "add90f9b64c2"
+},
+{
+"qid": "S3-4K-301",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 4K-301｜會議室與設備借用規範（第 1 版，編號 1584）",
+"sha256": "d002f4c3a2a1"
+},
+{
+"qid": "S3-4K-302",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 4K-302｜資料備份與還原程序（第 4 版，編號 1521）",
+"sha256": "238b3043c6a1"
+},
+{
+"qid": "S3-4K-303",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "文件版本管理規範",
+"first_line": "題號 4K-303｜文件版本管理規範（第 6 版，編號 2251）",
+"sha256": "1bf248915593"
+},
+{
+"qid": "S3-4K-304",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 4K-304｜資料備份與還原程序（第 3 版，編號 8765）",
+"sha256": "91d81f38e8e1"
+},
+{
+"qid": "S3-4K-305",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 4K-305｜伺服器上線檢查程序（第 6 版，編號 9350）",
+"sha256": "b94743b7ccb8"
+},
+{
+"qid": "S3-4K-306",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "文件版本管理規範",
+"first_line": "題號 4K-306｜文件版本管理規範（第 2 版，編號 5625）",
+"sha256": "fa48ff415a31"
+},
+{
+"qid": "S3-4K-307",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 4K-307｜會議室與設備借用規範（第 6 版，編號 5868）",
+"sha256": "dfe22039abd1"
+},
+{
+"qid": "S3-4K-308",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 4K-308｜機台換線程序（第 9 版，編號 5745）",
+"sha256": "956da153df1c"
+},
+{
+"qid": "S3-4K-309",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "客訴處理流程",
+"first_line": "題號 4K-309｜客訴處理流程（第 6 版，編號 2535）",
+"sha256": "61f47237012c"
+},
+{
+"qid": "S3-4K-310",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 4K-310｜倉儲盤點作業規範（第 2 版，編號 1448）",
+"sha256": "e92dbed35b0f"
+},
+{
+"qid": "S3-4K-311",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 4K-311｜品質檢驗作業標準（第 5 版，編號 7412）",
+"sha256": "e3003532f608"
+},
+{
+"qid": "S3-4K-312",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "客訴處理流程",
+"first_line": "題號 4K-312｜客訴處理流程（第 7 版，編號 5876）",
+"sha256": "8444f001406f"
+},
+{
+"qid": "S3-4K-313",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 4K-313｜設備保養作業標準（第 7 版，編號 5565）",
+"sha256": "bd4c50b08123"
+},
+{
+"qid": "S3-4K-314",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 4K-314｜出貨包裝作業標準（第 2 版，編號 8296）",
+"sha256": "20c5265d157b"
+},
+{
+"qid": "S3-4K-315",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 4K-315｜倉儲盤點作業規範（第 5 版，編號 5451）",
+"sha256": "78b26eed5488"
+},
+{
+"qid": "S3-4K-316",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 4K-316｜資料備份與還原程序（第 2 版，編號 1845）",
+"sha256": "c84607ba1293"
+},
+{
+"qid": "S3-4K-317",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 4K-317｜資料備份與還原程序（第 5 版，編號 9988）",
+"sha256": "ffa315cd0c68"
+},
+{
+"qid": "S3-4K-318",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "採購驗收作業",
+"first_line": "題號 4K-318｜採購驗收作業（第 3 版，編號 8899）",
+"sha256": "d67002a4e85d"
+},
+{
+"qid": "S3-4K-319",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 4K-319｜機台換線程序（第 6 版，編號 9972）",
+"sha256": "5318625a2b51"
+},
+{
+"qid": "S3-4K-320",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "文件版本管理規範",
+"first_line": "題號 4K-320｜文件版本管理規範（第 8 版，編號 7793）",
+"sha256": "2b72fccb9621"
+},
+{
+"qid": "S3-4K-321",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 4K-321｜倉儲盤點作業規範（第 7 版，編號 7941）",
+"sha256": "f71ba9c3d2db"
+},
+{
+"qid": "S3-4K-322",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "文件版本管理規範",
+"first_line": "題號 4K-322｜文件版本管理規範（第 9 版，編號 3797）",
+"sha256": "1047e14a7911"
+},
+{
+"qid": "S3-4K-323",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 4K-323｜倉儲盤點作業規範（第 9 版，編號 6402）",
+"sha256": "b120c6dff78c"
+},
+{
+"qid": "S3-4K-324",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 3,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 4K-324｜出貨包裝作業標準（第 6 版，編號 1707）",
+"sha256": "cbecce847a56"
+},
+{
+"qid": "SM-4K-325",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 0,
+"doc": "資料備份與還原程序",
+"first_line": "題號 4K-325｜資料備份與還原程序（第 3 版，編號 3082）",
+"sha256": "475095eee16b"
+},
+{
+"qid": "SM-4K-326",
+"length": 4096,
+"tokens": 4096,
+"with_template": 4248,
+"stage": 0,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 4K-326｜新進人員帳號申請流程（第 9 版，編號 9315）",
+"sha256": "a4addc9f29a6"
+},
+{
+"qid": "S1-16K-001",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 1,
+"doc": "設備保養作業標準",
+"first_line": "題號 16K-001｜設備保養作業標準（第 5 版，編號 8574）",
+"sha256": "19b74241b2e6"
+},
+{
+"qid": "S1-16K-002",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 1,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 16K-002｜倉儲盤點作業規範（第 7 版，編號 7367）",
+"sha256": "f18bc15dd8a0"
+},
+{
+"qid": "S1-16K-003",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 1,
+"doc": "資安事件通報流程",
+"first_line": "題號 16K-003｜資安事件通報流程（第 3 版，編號 3248）",
+"sha256": "b27310c25ab8"
+},
+{
+"qid": "S1-16K-004",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 1,
+"doc": "設備保養作業標準",
+"first_line": "題號 16K-004｜設備保養作業標準（第 4 版，編號 4045）",
+"sha256": "ae1cfe34e93a"
+},
+{
+"qid": "S1-16K-005",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 1,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 16K-005｜伺服器上線檢查程序（第 6 版，編號 1880）",
+"sha256": "ac19a02297cc"
+},
+{
+"qid": "S1-16K-006",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 1,
+"doc": "設備保養作業標準",
+"first_line": "題號 16K-006｜設備保養作業標準（第 2 版，編號 3237）",
+"sha256": "1b4c0a457b8b"
+},
+{
+"qid": "S1-16K-007",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 1,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 16K-007｜新進人員帳號申請流程（第 7 版，編號 3542）",
+"sha256": "b57c5b46b8f4"
+},
+{
+"qid": "S1-16K-008",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 1,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-008｜資料備份與還原程序（第 4 版，編號 9956）",
+"sha256": "ac8f7d5b64c2"
+},
+{
+"qid": "S1-16K-009",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 1,
+"doc": "機台換線程序",
+"first_line": "題號 16K-009｜機台換線程序（第 1 版，編號 8948）",
+"sha256": "339c6f3b7be7"
+},
+{
+"qid": "S1-16K-010",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 1,
+"doc": "實驗室化學品管理",
+"first_line": "題號 16K-010｜實驗室化學品管理（第 7 版，編號 9007）",
+"sha256": "ee436fedec03"
+},
+{
+"qid": "S1-16K-011",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 1,
+"doc": "採購驗收作業",
+"first_line": "題號 16K-011｜採購驗收作業（第 2 版，編號 4612）",
+"sha256": "848a2eafb105"
+},
+{
+"qid": "S1-16K-012",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 1,
+"doc": "文件版本管理規範",
+"first_line": "題號 16K-012｜文件版本管理規範（第 1 版，編號 9933）",
+"sha256": "4310ccc628b7"
+},
+{
+"qid": "S1-16K-013",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 1,
+"doc": "資安事件通報流程",
+"first_line": "題號 16K-013｜資安事件通報流程（第 5 版，編號 4793）",
+"sha256": "b60bb833a7ca"
+},
+{
+"qid": "S1-16K-014",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 1,
+"doc": "文件版本管理規範",
+"first_line": "題號 16K-014｜文件版本管理規範（第 8 版，編號 6071）",
+"sha256": "e1cc5298a086"
+},
+{
+"qid": "S1-16K-015",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 1,
+"doc": "資安事件通報流程",
+"first_line": "題號 16K-015｜資安事件通報流程（第 6 版，編號 2815）",
+"sha256": "f10384b5c517"
+},
+{
+"qid": "S1-16K-016",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 1,
+"doc": "機台換線程序",
+"first_line": "題號 16K-016｜機台換線程序（第 1 版，編號 9549）",
+"sha256": "0fe33809cafd"
+},
+{
+"qid": "S1-16K-017",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 1,
+"doc": "客訴處理流程",
+"first_line": "題號 16K-017｜客訴處理流程（第 5 版，編號 3559）",
+"sha256": "ebe642c1a34f"
+},
+{
+"qid": "S1-16K-018",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 1,
+"doc": "資安事件通報流程",
+"first_line": "題號 16K-018｜資安事件通報流程（第 4 版，編號 4188）",
+"sha256": "304be2cf0ddb"
+},
+{
+"qid": "S1-16K-019",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 1,
+"doc": "設備保養作業標準",
+"first_line": "題號 16K-019｜設備保養作業標準（第 3 版，編號 9906）",
+"sha256": "253c090a30ba"
+},
+{
+"qid": "S1-16K-020",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 1,
+"doc": "設備保養作業標準",
+"first_line": "題號 16K-020｜設備保養作業標準（第 3 版，編號 4001）",
+"sha256": "5e487522560c"
+},
+{
+"qid": "S1-16K-021",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 1,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-021｜資料備份與還原程序（第 2 版，編號 6591）",
+"sha256": "226ba27aad51"
+},
+{
+"qid": "S1-16K-022",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 1,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 16K-022｜品質檢驗作業標準（第 5 版，編號 9575）",
+"sha256": "0b4f56d4fd4f"
+},
+{
+"qid": "S1-16K-023",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 1,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 16K-023｜會議室與設備借用規範（第 9 版，編號 1275）",
+"sha256": "52e6b240eb17"
+},
+{
+"qid": "S1-16K-024",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 1,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 16K-024｜伺服器上線檢查程序（第 8 版，編號 4832）",
+"sha256": "05519a43cb05"
+},
+{
+"qid": "S2-16K-025",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "實驗室化學品管理",
+"first_line": "題號 16K-025｜實驗室化學品管理（第 7 版，編號 6344）",
+"sha256": "74342fa75c5d"
+},
+{
+"qid": "S2-16K-026",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 16K-026｜會議室與設備借用規範（第 5 版，編號 3852）",
+"sha256": "48629e36f44e"
+},
+{
+"qid": "S2-16K-027",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 16K-027｜倉儲盤點作業規範（第 3 版，編號 9290）",
+"sha256": "6e274b48d1b4"
+},
+{
+"qid": "S2-16K-028",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 16K-028｜出貨包裝作業標準（第 9 版，編號 7913）",
+"sha256": "7343a9fa372a"
+},
+{
+"qid": "S2-16K-029",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 16K-029｜伺服器上線檢查程序（第 7 版，編號 8588）",
+"sha256": "9a35774719c1"
+},
+{
+"qid": "S2-16K-030",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 16K-030｜設備保養作業標準（第 4 版，編號 8745）",
+"sha256": "7b56e23c2ac6"
+},
+{
+"qid": "S2-16K-031",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 16K-031｜文件版本管理規範（第 9 版，編號 8486）",
+"sha256": "275fe060eece"
+},
+{
+"qid": "S2-16K-032",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 16K-032｜會議室與設備借用規範（第 4 版，編號 2064）",
+"sha256": "3b1b92c5bc9c"
+},
+{
+"qid": "S2-16K-033",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 16K-033｜客訴處理流程（第 7 版，編號 4572）",
+"sha256": "7a2730e4d253"
+},
+{
+"qid": "S2-16K-034",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 16K-034｜新進人員帳號申請流程（第 4 版，編號 8555）",
+"sha256": "b8e48cfca1f2"
+},
+{
+"qid": "S2-16K-035",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 16K-035｜出貨包裝作業標準（第 2 版，編號 7321）",
+"sha256": "e165bd2b3620"
+},
+{
+"qid": "S2-16K-036",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 16K-036｜品質檢驗作業標準（第 1 版，編號 8228）",
+"sha256": "bc18fb0798e2"
+},
+{
+"qid": "S2-16K-037",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 16K-037｜伺服器上線檢查程序（第 4 版，編號 1999）",
+"sha256": "644bf878fa0c"
+},
+{
+"qid": "S2-16K-038",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 16K-038｜倉儲盤點作業規範（第 3 版，編號 7593）",
+"sha256": "b868ed22d7ee"
+},
+{
+"qid": "S2-16K-039",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 16K-039｜品質檢驗作業標準（第 5 版，編號 9626）",
+"sha256": "9eced17b00f3"
+},
+{
+"qid": "S2-16K-040",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 16K-040｜新進人員帳號申請流程（第 3 版，編號 3570）",
+"sha256": "e9186a530155"
+},
+{
+"qid": "S2-16K-041",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 16K-041｜資安事件通報流程（第 9 版，編號 7767）",
+"sha256": "49e31e1d18d6"
+},
+{
+"qid": "S2-16K-042",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-042｜資料備份與還原程序（第 8 版，編號 4294）",
+"sha256": "37e6dc370b40"
+},
+{
+"qid": "S2-16K-043",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 16K-043｜網路設備巡檢程序（第 3 版，編號 6851）",
+"sha256": "cf91a45b37b0"
+},
+{
+"qid": "S2-16K-044",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 16K-044｜採購驗收作業（第 2 版，編號 8605）",
+"sha256": "d28b1bb8bda6"
+},
+{
+"qid": "S2-16K-045",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 16K-045｜文件版本管理規範（第 2 版，編號 9195）",
+"sha256": "5262b1d99e53"
+},
+{
+"qid": "S2-16K-046",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 16K-046｜採購驗收作業（第 5 版，編號 7714）",
+"sha256": "23c573cbe9e4"
+},
+{
+"qid": "S2-16K-047",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 16K-047｜倉儲盤點作業規範（第 4 版，編號 3310）",
+"sha256": "9871a78478ff"
+},
+{
+"qid": "S2-16K-048",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 16K-048｜採購驗收作業（第 8 版，編號 9146）",
+"sha256": "ceaab6abd2ab"
+},
+{
+"qid": "S2-16K-049",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 16K-049｜伺服器上線檢查程序（第 8 版，編號 1641）",
+"sha256": "c15a8888aefe"
+},
+{
+"qid": "S2-16K-050",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 16K-050｜品質檢驗作業標準（第 3 版，編號 6794）",
+"sha256": "50e5271c442a"
+},
+{
+"qid": "S2-16K-051",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 16K-051｜倉儲盤點作業規範（第 3 版，編號 8556）",
+"sha256": "fee5c1776123"
+},
+{
+"qid": "S2-16K-052",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 16K-052｜品質檢驗作業標準（第 4 版，編號 7832）",
+"sha256": "cefdf386b2f3"
+},
+{
+"qid": "S2-16K-053",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 16K-053｜機台換線程序（第 2 版，編號 2667）",
+"sha256": "22f18c5bad29"
+},
+{
+"qid": "S2-16K-054",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 16K-054｜倉儲盤點作業規範（第 2 版，編號 8744）",
+"sha256": "4c1942d558fc"
+},
+{
+"qid": "S2-16K-055",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 16K-055｜網路設備巡檢程序（第 8 版，編號 8533）",
+"sha256": "4a87fe915b7d"
+},
+{
+"qid": "S2-16K-056",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 16K-056｜品質檢驗作業標準（第 3 版，編號 2756）",
+"sha256": "60cd009e76e0"
+},
+{
+"qid": "S2-16K-057",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 16K-057｜文件版本管理規範（第 6 版，編號 2562）",
+"sha256": "9b25b3311204"
+},
+{
+"qid": "S2-16K-058",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 16K-058｜機台換線程序（第 5 版，編號 7931）",
+"sha256": "42f3a7c4abe1"
+},
+{
+"qid": "S2-16K-059",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 16K-059｜資安事件通報流程（第 8 版，編號 5981）",
+"sha256": "8adec72dfc64"
+},
+{
+"qid": "S2-16K-060",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-060｜資料備份與還原程序（第 5 版，編號 5252）",
+"sha256": "2b05988de0a9"
+},
+{
+"qid": "S2-16K-061",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 16K-061｜品質檢驗作業標準（第 4 版，編號 2657）",
+"sha256": "ef17a5d25779"
+},
+{
+"qid": "S2-16K-062",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 16K-062｜品質檢驗作業標準（第 8 版，編號 6883）",
+"sha256": "72a3057b3cc1"
+},
+{
+"qid": "S2-16K-063",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 16K-063｜設備保養作業標準（第 7 版，編號 6507）",
+"sha256": "4e2039559151"
+},
+{
+"qid": "S2-16K-064",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 16K-064｜設備保養作業標準（第 4 版，編號 1447）",
+"sha256": "cf0ea2114830"
+},
+{
+"qid": "S2-16K-065",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 16K-065｜倉儲盤點作業規範（第 9 版，編號 5096）",
+"sha256": "dfd273df8baf"
+},
+{
+"qid": "S2-16K-066",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 16K-066｜設備保養作業標準（第 9 版，編號 9471）",
+"sha256": "f1a801acfb33"
+},
+{
+"qid": "S2-16K-067",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-067｜資料備份與還原程序（第 6 版，編號 4404）",
+"sha256": "4e15a8e631f4"
+},
+{
+"qid": "S2-16K-068",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 16K-068｜出貨包裝作業標準（第 3 版，編號 7402）",
+"sha256": "5546cc50acde"
+},
+{
+"qid": "S2-16K-069",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 16K-069｜出貨包裝作業標準（第 2 版，編號 6761）",
+"sha256": "495b6afe27f9"
+},
+{
+"qid": "S2-16K-070",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 16K-070｜伺服器上線檢查程序（第 7 版，編號 3455）",
+"sha256": "d95e376b4cea"
+},
+{
+"qid": "S2-16K-071",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 16K-071｜伺服器上線檢查程序（第 5 版，編號 5084）",
+"sha256": "c5a352536f5a"
+},
+{
+"qid": "S2-16K-072",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-072｜資料備份與還原程序（第 7 版，編號 8925）",
+"sha256": "337582650071"
+},
+{
+"qid": "S2-16K-073",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 16K-073｜倉儲盤點作業規範（第 6 版，編號 5745）",
+"sha256": "7af7ab0a1de7"
+},
+{
+"qid": "S2-16K-074",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 16K-074｜新進人員帳號申請流程（第 7 版，編號 9039）",
+"sha256": "01c89d527d21"
+},
+{
+"qid": "S2-16K-075",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 16K-075｜新進人員帳號申請流程（第 1 版，編號 3516）",
+"sha256": "a15ec77dd277"
+},
+{
+"qid": "S2-16K-076",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 16K-076｜設備保養作業標準（第 5 版，編號 9304）",
+"sha256": "2b1995e01537"
+},
+{
+"qid": "S2-16K-077",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-077｜資料備份與還原程序（第 2 版，編號 1887）",
+"sha256": "49047c0ec673"
+},
+{
+"qid": "S2-16K-078",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 16K-078｜機台換線程序（第 3 版，編號 1364）",
+"sha256": "c1663019787c"
+},
+{
+"qid": "S2-16K-079",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 16K-079｜品質檢驗作業標準（第 9 版，編號 6726）",
+"sha256": "7b62429f279c"
+},
+{
+"qid": "S2-16K-080",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 16K-080｜機台換線程序（第 5 版，編號 2077）",
+"sha256": "9c8d064bc2d0"
+},
+{
+"qid": "S2-16K-081",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 16K-081｜網路設備巡檢程序（第 1 版，編號 2220）",
+"sha256": "189efbb3bef0"
+},
+{
+"qid": "S2-16K-082",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 16K-082｜伺服器上線檢查程序（第 4 版，編號 8881）",
+"sha256": "942c06bc825b"
+},
+{
+"qid": "S2-16K-083",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-083｜資料備份與還原程序（第 6 版，編號 9650）",
+"sha256": "2c8ec89bcbe3"
+},
+{
+"qid": "S2-16K-084",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 16K-084｜新進人員帳號申請流程（第 4 版，編號 8269）",
+"sha256": "46adc28158ab"
+},
+{
+"qid": "S2-16K-085",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 16K-085｜客訴處理流程（第 6 版，編號 8461）",
+"sha256": "1bc7f8d92728"
+},
+{
+"qid": "S2-16K-086",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 16K-086｜伺服器上線檢查程序（第 5 版，編號 6235）",
+"sha256": "5cf86c15b703"
+},
+{
+"qid": "S2-16K-087",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 16K-087｜網路設備巡檢程序（第 9 版，編號 5674）",
+"sha256": "9cd6ac7c0d9c"
+},
+{
+"qid": "S2-16K-088",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 16K-088｜採購驗收作業（第 4 版，編號 4242）",
+"sha256": "329b38a51787"
+},
+{
+"qid": "S2-16K-089",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 16K-089｜機台換線程序（第 4 版，編號 1426）",
+"sha256": "751e64e8d04e"
+},
+{
+"qid": "S2-16K-090",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 16K-090｜倉儲盤點作業規範（第 8 版，編號 5201）",
+"sha256": "5e51676fd957"
+},
+{
+"qid": "S2-16K-091",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 16K-091｜出貨包裝作業標準（第 8 版，編號 6263）",
+"sha256": "7f25a5a34095"
+},
+{
+"qid": "S2-16K-092",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 16K-092｜採購驗收作業（第 1 版，編號 9140）",
+"sha256": "b4cb7861af2d"
+},
+{
+"qid": "S2-16K-093",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 16K-093｜資安事件通報流程（第 8 版，編號 7453）",
+"sha256": "82bf91193d9c"
+},
+{
+"qid": "S2-16K-094",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-094｜資料備份與還原程序（第 7 版，編號 7335）",
+"sha256": "2af990f4cbfc"
+},
+{
+"qid": "S2-16K-095",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-095｜資料備份與還原程序（第 4 版，編號 4635）",
+"sha256": "c6bec05c9cf2"
+},
+{
+"qid": "S2-16K-096",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 16K-096｜文件版本管理規範（第 5 版，編號 1287）",
+"sha256": "8a7868c9d6c6"
+},
+{
+"qid": "S2-16K-097",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 16K-097｜網路設備巡檢程序（第 4 版，編號 4539）",
+"sha256": "59d6d76975af"
+},
+{
+"qid": "S2-16K-098",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 16K-098｜品質檢驗作業標準（第 9 版，編號 9989）",
+"sha256": "c9d2f61d2258"
+},
+{
+"qid": "S2-16K-099",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 16K-099｜品質檢驗作業標準（第 6 版，編號 9710）",
+"sha256": "464d0784be1e"
+},
+{
+"qid": "S2-16K-100",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 16K-100｜倉儲盤點作業規範（第 5 版，編號 7576）",
+"sha256": "69138fb50609"
+},
+{
+"qid": "S2-16K-101",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 16K-101｜出貨包裝作業標準（第 8 版，編號 3024）",
+"sha256": "78f2ebe59f0c"
+},
+{
+"qid": "S2-16K-102",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 16K-102｜會議室與設備借用規範（第 2 版，編號 9369）",
+"sha256": "bfaa6fd254c0"
+},
+{
+"qid": "S2-16K-103",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 16K-103｜採購驗收作業（第 7 版，編號 7790）",
+"sha256": "60888c06a7b0"
+},
+{
+"qid": "S2-16K-104",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-104｜資料備份與還原程序（第 7 版，編號 1521）",
+"sha256": "7e2fdec6b4bb"
+},
+{
+"qid": "S2-16K-105",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 16K-105｜會議室與設備借用規範（第 5 版，編號 5047）",
+"sha256": "6f2017179ba9"
+},
+{
+"qid": "S2-16K-106",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 16K-106｜倉儲盤點作業規範（第 9 版，編號 1083）",
+"sha256": "4ba9ae85d314"
+},
+{
+"qid": "S2-16K-107",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 16K-107｜機台換線程序（第 1 版，編號 5712）",
+"sha256": "564ed3735147"
+},
+{
+"qid": "S2-16K-108",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 16K-108｜網路設備巡檢程序（第 5 版，編號 1526）",
+"sha256": "5e5757e4ae56"
+},
+{
+"qid": "S2-16K-109",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 16K-109｜機台換線程序（第 5 版，編號 6696）",
+"sha256": "e3b32844dd67"
+},
+{
+"qid": "S2-16K-110",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 16K-110｜網路設備巡檢程序（第 2 版，編號 5929）",
+"sha256": "75e51bc3d7a7"
+},
+{
+"qid": "S2-16K-111",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-111｜資料備份與還原程序（第 5 版，編號 6792）",
+"sha256": "eec539f3b53c"
+},
+{
+"qid": "S2-16K-112",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 16K-112｜文件版本管理規範（第 3 版，編號 3695）",
+"sha256": "b616524dbaf2"
+},
+{
+"qid": "S2-16K-113",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 16K-113｜文件版本管理規範（第 4 版，編號 2994）",
+"sha256": "ab31208fdcbb"
+},
+{
+"qid": "S2-16K-114",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 16K-114｜客訴處理流程（第 6 版，編號 2315）",
+"sha256": "b14e730a64d9"
+},
+{
+"qid": "S2-16K-115",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 16K-115｜機台換線程序（第 3 版，編號 6454）",
+"sha256": "a496985e143a"
+},
+{
+"qid": "S2-16K-116",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 16K-116｜資安事件通報流程（第 4 版，編號 9945）",
+"sha256": "625cbeabdc24"
+},
+{
+"qid": "S2-16K-117",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 16K-117｜伺服器上線檢查程序（第 3 版，編號 3710）",
+"sha256": "fa1da46c5f4d"
+},
+{
+"qid": "S2-16K-118",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 16K-118｜機台換線程序（第 1 版，編號 9869）",
+"sha256": "9601f403b0de"
+},
+{
+"qid": "S2-16K-119",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-119｜資料備份與還原程序（第 6 版，編號 7644）",
+"sha256": "18f9fe5b8a6a"
+},
+{
+"qid": "S2-16K-120",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 16K-120｜資安事件通報流程（第 9 版，編號 8321）",
+"sha256": "c294924173a9"
+},
+{
+"qid": "S2-16K-121",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 16K-121｜品質檢驗作業標準（第 5 版，編號 8333）",
+"sha256": "6eb5b92ee132"
+},
+{
+"qid": "S2-16K-122",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 16K-122｜採購驗收作業（第 6 版，編號 8028）",
+"sha256": "4b5abf9ae70c"
+},
+{
+"qid": "S2-16K-123",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 16K-123｜會議室與設備借用規範（第 8 版，編號 4923）",
+"sha256": "970d89e42712"
+},
+{
+"qid": "S2-16K-124",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 16K-124｜倉儲盤點作業規範（第 3 版，編號 7378）",
+"sha256": "4c5ebaeca9bb"
+},
+{
+"qid": "S2-16K-125",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 16K-125｜機台換線程序（第 4 版，編號 8515）",
+"sha256": "53949c21d0ac"
+},
+{
+"qid": "S2-16K-126",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 16K-126｜出貨包裝作業標準（第 4 版，編號 7006）",
+"sha256": "e3e29e5313b5"
+},
+{
+"qid": "S2-16K-127",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 16K-127｜伺服器上線檢查程序（第 3 版，編號 8915）",
+"sha256": "1936b49c9ff3"
+},
+{
+"qid": "S2-16K-128",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 16K-128｜新進人員帳號申請流程（第 6 版，編號 9492）",
+"sha256": "8d77b8bfef17"
+},
+{
+"qid": "S2-16K-129",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 16K-129｜出貨包裝作業標準（第 4 版，編號 7782）",
+"sha256": "1f67f6c984f9"
+},
+{
+"qid": "S2-16K-130",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 16K-130｜新進人員帳號申請流程（第 6 版，編號 2139）",
+"sha256": "4ebbc6332b94"
+},
+{
+"qid": "S2-16K-131",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 16K-131｜資安事件通報流程（第 2 版，編號 1968）",
+"sha256": "6fa09be07b18"
+},
+{
+"qid": "S2-16K-132",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 16K-132｜資安事件通報流程（第 6 版，編號 4710）",
+"sha256": "9d32cca3b6c1"
+},
+{
+"qid": "S2-16K-133",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 16K-133｜設備保養作業標準（第 6 版，編號 8817）",
+"sha256": "031b26cb4bb0"
+},
+{
+"qid": "S2-16K-134",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 16K-134｜機台換線程序（第 3 版，編號 5987）",
+"sha256": "eea573ef5fd0"
+},
+{
+"qid": "S2-16K-135",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 16K-135｜資安事件通報流程（第 3 版，編號 8057）",
+"sha256": "7f2683eef365"
+},
+{
+"qid": "S2-16K-136",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 16K-136｜伺服器上線檢查程序（第 3 版，編號 9971）",
+"sha256": "ca9fdbfc0bf9"
+},
+{
+"qid": "S2-16K-137",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 16K-137｜出貨包裝作業標準（第 5 版，編號 2572）",
+"sha256": "80056b65c563"
+},
+{
+"qid": "S2-16K-138",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 16K-138｜品質檢驗作業標準（第 8 版，編號 7007）",
+"sha256": "fe9911b2d863"
+},
+{
+"qid": "S2-16K-139",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 16K-139｜資安事件通報流程（第 2 版，編號 7774）",
+"sha256": "e7cd54782259"
+},
+{
+"qid": "S2-16K-140",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 16K-140｜採購驗收作業（第 8 版，編號 6382）",
+"sha256": "18a32f456c28"
+},
+{
+"qid": "S2-16K-141",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 16K-141｜客訴處理流程（第 7 版，編號 4799）",
+"sha256": "e7c348be513c"
+},
+{
+"qid": "S2-16K-142",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 16K-142｜設備保養作業標準（第 9 版，編號 4942）",
+"sha256": "01afd7f613c8"
+},
+{
+"qid": "S2-16K-143",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 16K-143｜採購驗收作業（第 1 版，編號 1550）",
+"sha256": "031eddf0ae95"
+},
+{
+"qid": "S2-16K-144",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 16K-144｜會議室與設備借用規範（第 6 版，編號 1113）",
+"sha256": "76b783bb0df0"
+},
+{
+"qid": "S2-16K-145",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 16K-145｜倉儲盤點作業規範（第 1 版，編號 6295）",
+"sha256": "ed7871b4fdd7"
+},
+{
+"qid": "S2-16K-146",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 16K-146｜倉儲盤點作業規範（第 3 版，編號 5506）",
+"sha256": "48210ad693fa"
+},
+{
+"qid": "S2-16K-147",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 16K-147｜品質檢驗作業標準（第 3 版，編號 5901）",
+"sha256": "898ac9c35d77"
+},
+{
+"qid": "S2-16K-148",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 16K-148｜採購驗收作業（第 7 版，編號 9085）",
+"sha256": "3b7360cd2a8e"
+},
+{
+"qid": "S2-16K-149",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 16K-149｜機台換線程序（第 3 版，編號 8185）",
+"sha256": "3a9c8c781137"
+},
+{
+"qid": "S2-16K-150",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "設備保養作業標準",
+"first_line": "題號 16K-150｜設備保養作業標準（第 8 版，編號 7149）",
+"sha256": "5219d70cbd3f"
+},
+{
+"qid": "S2-16K-151",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 16K-151｜會議室與設備借用規範（第 5 版，編號 5058）",
+"sha256": "064550c40873"
+},
+{
+"qid": "S2-16K-152",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 16K-152｜客訴處理流程（第 3 版，編號 1890）",
+"sha256": "047deab24278"
+},
+{
+"qid": "S2-16K-153",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 16K-153｜伺服器上線檢查程序（第 8 版，編號 5648）",
+"sha256": "0e30b48e76eb"
+},
+{
+"qid": "S2-16K-154",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-154｜資料備份與還原程序（第 6 版，編號 4725）",
+"sha256": "78bc4eda218a"
+},
+{
+"qid": "S2-16K-155",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "資安事件通報流程",
+"first_line": "題號 16K-155｜資安事件通報流程（第 1 版，編號 8843）",
+"sha256": "d80bb5ffd205"
+},
+{
+"qid": "S2-16K-156",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 16K-156｜伺服器上線檢查程序（第 8 版，編號 1175）",
+"sha256": "20675d5b0793"
+},
+{
+"qid": "S2-16K-157",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 16K-157｜文件版本管理規範（第 3 版，編號 6868）",
+"sha256": "9ec50ff2ba76"
+},
+{
+"qid": "S2-16K-158",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 16K-158｜伺服器上線檢查程序（第 3 版，編號 1389）",
+"sha256": "3a8b8d9501f3"
+},
+{
+"qid": "S2-16K-159",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 16K-159｜出貨包裝作業標準（第 6 版，編號 4636）",
+"sha256": "94d1063dfef0"
+},
+{
+"qid": "S2-16K-160",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 16K-160｜客訴處理流程（第 6 版，編號 7775）",
+"sha256": "68c218a35da8"
+},
+{
+"qid": "S2-16K-161",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-161｜資料備份與還原程序（第 3 版，編號 1295）",
+"sha256": "f5bcd87c9e1c"
+},
+{
+"qid": "S2-16K-162",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 16K-162｜網路設備巡檢程序（第 8 版，編號 3532）",
+"sha256": "869e8a49c320"
+},
+{
+"qid": "S2-16K-163",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 16K-163｜伺服器上線檢查程序（第 1 版，編號 1092）",
+"sha256": "39933971518c"
+},
+{
+"qid": "S2-16K-164",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-164｜資料備份與還原程序（第 6 版，編號 5472）",
+"sha256": "c942f4a8737c"
+},
+{
+"qid": "S2-16K-165",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 16K-165｜機台換線程序（第 9 版，編號 5449）",
+"sha256": "1f70b02284fa"
+},
+{
+"qid": "S2-16K-166",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 16K-166｜客訴處理流程（第 2 版，編號 5243）",
+"sha256": "b73973882634"
+},
+{
+"qid": "S2-16K-167",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 16K-167｜採購驗收作業（第 4 版，編號 3571）",
+"sha256": "119a16f6fe52"
+},
+{
+"qid": "S2-16K-168",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 16K-168｜會議室與設備借用規範（第 1 版，編號 1315）",
+"sha256": "dd47245de478"
+},
+{
+"qid": "S2-16K-169",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 16K-169｜品質檢驗作業標準（第 1 版，編號 4740）",
+"sha256": "275f3551e8c4"
+},
+{
+"qid": "S2-16K-170",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 16K-170｜新進人員帳號申請流程（第 9 版，編號 5869）",
+"sha256": "7f60fbff44d4"
+},
+{
+"qid": "S2-16K-171",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 16K-171｜倉儲盤點作業規範（第 6 版，編號 7003）",
+"sha256": "633f188ad827"
+},
+{
+"qid": "S2-16K-172",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 16K-172｜採購驗收作業（第 2 版，編號 7759）",
+"sha256": "3a78bc422af1"
+},
+{
+"qid": "S2-16K-173",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 16K-173｜品質檢驗作業標準（第 9 版，編號 1603）",
+"sha256": "7bf09ea878da"
+},
+{
+"qid": "S2-16K-174",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 16K-174｜品質檢驗作業標準（第 2 版，編號 1525）",
+"sha256": "3147e0a0ac93"
+},
+{
+"qid": "S2-16K-175",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-175｜資料備份與還原程序（第 1 版，編號 9258）",
+"sha256": "f076d333bc98"
+},
+{
+"qid": "S2-16K-176",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 16K-176｜機台換線程序（第 3 版，編號 7781）",
+"sha256": "f7e30a5cc447"
+},
+{
+"qid": "S2-16K-177",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 16K-177｜客訴處理流程（第 5 版，編號 9621）",
+"sha256": "c07026fd1a5d"
+},
+{
+"qid": "S2-16K-178",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-178｜資料備份與還原程序（第 4 版，編號 7882）",
+"sha256": "84faeac5dbfd"
+},
+{
+"qid": "S2-16K-179",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 16K-179｜文件版本管理規範（第 6 版，編號 7633）",
+"sha256": "de8ae8bd4776"
+},
+{
+"qid": "S2-16K-180",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 16K-180｜出貨包裝作業標準（第 6 版，編號 4292）",
+"sha256": "a02a768539b6"
+},
+{
+"qid": "S2-16K-181",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "實驗室化學品管理",
+"first_line": "題號 16K-181｜實驗室化學品管理（第 8 版，編號 8106）",
+"sha256": "2fcc0d4aeb7d"
+},
+{
+"qid": "S2-16K-182",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 16K-182｜會議室與設備借用規範（第 7 版，編號 4328）",
+"sha256": "af17f2bd118a"
+},
+{
+"qid": "S2-16K-183",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 16K-183｜機台換線程序（第 7 版，編號 2315）",
+"sha256": "afe2a6d85035"
+},
+{
+"qid": "S2-16K-184",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 16K-184｜會議室與設備借用規範（第 5 版，編號 6626）",
+"sha256": "3a644d61db36"
+},
+{
+"qid": "S2-16K-185",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 16K-185｜伺服器上線檢查程序（第 3 版，編號 4012）",
+"sha256": "b6ccfe6db8dd"
+},
+{
+"qid": "S2-16K-186",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 16K-186｜會議室與設備借用規範（第 1 版，編號 8635）",
+"sha256": "f16f81556d33"
+},
+{
+"qid": "S2-16K-187",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 16K-187｜會議室與設備借用規範（第 8 版，編號 1140）",
+"sha256": "6a66e6f2fdb6"
+},
+{
+"qid": "S2-16K-188",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 16K-188｜新進人員帳號申請流程（第 5 版，編號 4810）",
+"sha256": "81fe40a23f4d"
+},
+{
+"qid": "S2-16K-189",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 16K-189｜伺服器上線檢查程序（第 5 版，編號 6978）",
+"sha256": "e0d0f6c1b742"
+},
+{
+"qid": "S2-16K-190",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "機台換線程序",
+"first_line": "題號 16K-190｜機台換線程序（第 5 版，編號 2658）",
+"sha256": "0f5cf9fb7b7f"
+},
+{
+"qid": "S2-16K-191",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 16K-191｜客訴處理流程（第 6 版，編號 1129）",
+"sha256": "dbfa8bb5a586"
+},
+{
+"qid": "S2-16K-192",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 16K-192｜新進人員帳號申請流程（第 9 版，編號 6875）",
+"sha256": "6bff6ca96016"
+},
+{
+"qid": "S2-16K-193",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 16K-193｜網路設備巡檢程序（第 9 版，編號 6957）",
+"sha256": "99bace3878ce"
+},
+{
+"qid": "S2-16K-194",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 16K-194｜網路設備巡檢程序（第 7 版，編號 8646）",
+"sha256": "d3f753f07d19"
+},
+{
+"qid": "S2-16K-195",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 16K-195｜品質檢驗作業標準（第 4 版，編號 5315）",
+"sha256": "ed61baa977c3"
+},
+{
+"qid": "S2-16K-196",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "採購驗收作業",
+"first_line": "題號 16K-196｜採購驗收作業（第 1 版，編號 4357）",
+"sha256": "dbaf82bca7f9"
+},
+{
+"qid": "S2-16K-197",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "實驗室化學品管理",
+"first_line": "題號 16K-197｜實驗室化學品管理（第 8 版，編號 2450）",
+"sha256": "5255d30e62e2"
+},
+{
+"qid": "S2-16K-198",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 16K-198｜網路設備巡檢程序（第 4 版，編號 2957）",
+"sha256": "7a9a11be35cc"
+},
+{
+"qid": "S2-16K-199",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 16K-199｜倉儲盤點作業規範（第 4 版，編號 6851）",
+"sha256": "231ec384a115"
+},
+{
+"qid": "S2-16K-200",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "文件版本管理規範",
+"first_line": "題號 16K-200｜文件版本管理規範（第 9 版，編號 4989）",
+"sha256": "2fce13528ab1"
+},
+{
+"qid": "S2-16K-201",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "客訴處理流程",
+"first_line": "題號 16K-201｜客訴處理流程（第 3 版，編號 2315）",
+"sha256": "442df3471424"
+},
+{
+"qid": "S2-16K-202",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 16K-202｜會議室與設備借用規範（第 7 版，編號 6866）",
+"sha256": "b1a8343198e4"
+},
+{
+"qid": "S2-16K-203",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 16K-203｜新進人員帳號申請流程（第 1 版，編號 1095）",
+"sha256": "d42ba34dc2bd"
+},
+{
+"qid": "S2-16K-204",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 2,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 16K-204｜網路設備巡檢程序（第 7 版，編號 2963）",
+"sha256": "79bc0aa53d2f"
+},
+{
+"qid": "S3-16K-205",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 16K-205｜出貨包裝作業標準（第 6 版，編號 5908）",
+"sha256": "bfc1c7aa21bc"
+},
+{
+"qid": "S3-16K-206",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 16K-206｜新進人員帳號申請流程（第 3 版，編號 5236）",
+"sha256": "805e472071c1"
+},
+{
+"qid": "S3-16K-207",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 16K-207｜會議室與設備借用規範（第 5 版，編號 6125）",
+"sha256": "815211729618"
+},
+{
+"qid": "S3-16K-208",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "客訴處理流程",
+"first_line": "題號 16K-208｜客訴處理流程（第 6 版，編號 7311）",
+"sha256": "6c02eecd9e85"
+},
+{
+"qid": "S3-16K-209",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 16K-209｜新進人員帳號申請流程（第 3 版，編號 5628）",
+"sha256": "6288d08f0e6c"
+},
+{
+"qid": "S3-16K-210",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 16K-210｜伺服器上線檢查程序（第 6 版，編號 6134）",
+"sha256": "8c8b450371f3"
+},
+{
+"qid": "S3-16K-211",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 16K-211｜設備保養作業標準（第 9 版，編號 2648）",
+"sha256": "b9064852bfb1"
+},
+{
+"qid": "S3-16K-212",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-212｜資料備份與還原程序（第 3 版，編號 2889）",
+"sha256": "204f5407b4b5"
+},
+{
+"qid": "S3-16K-213",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 16K-213｜品質檢驗作業標準（第 5 版，編號 8776）",
+"sha256": "849579c65f43"
+},
+{
+"qid": "S3-16K-214",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "實驗室化學品管理",
+"first_line": "題號 16K-214｜實驗室化學品管理（第 9 版，編號 8893）",
+"sha256": "47a32ef0cb1a"
+},
+{
+"qid": "S3-16K-215",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 16K-215｜機台換線程序（第 2 版，編號 8274）",
+"sha256": "819e5e7f95a4"
+},
+{
+"qid": "S3-16K-216",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 16K-216｜會議室與設備借用規範（第 5 版，編號 6666）",
+"sha256": "83df288b63a8"
+},
+{
+"qid": "S3-16K-217",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "實驗室化學品管理",
+"first_line": "題號 16K-217｜實驗室化學品管理（第 5 版，編號 2177）",
+"sha256": "5568dde7ca5d"
+},
+{
+"qid": "S3-16K-218",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 16K-218｜設備保養作業標準（第 4 版，編號 9490）",
+"sha256": "657a9a06ce10"
+},
+{
+"qid": "S3-16K-219",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 16K-219｜伺服器上線檢查程序（第 9 版，編號 9656）",
+"sha256": "97b59fdf0dc1"
+},
+{
+"qid": "S3-16K-220",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 16K-220｜倉儲盤點作業規範（第 1 版，編號 2339）",
+"sha256": "ee7f9b897257"
+},
+{
+"qid": "S3-16K-221",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "採購驗收作業",
+"first_line": "題號 16K-221｜採購驗收作業（第 5 版，編號 8303）",
+"sha256": "20dfa8312bf9"
+},
+{
+"qid": "S3-16K-222",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 16K-222｜機台換線程序（第 4 版，編號 2157）",
+"sha256": "dd65dc52cc0b"
+},
+{
+"qid": "S3-16K-223",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 16K-223｜出貨包裝作業標準（第 8 版，編號 1676）",
+"sha256": "3505aa7abc41"
+},
+{
+"qid": "S3-16K-224",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 16K-224｜出貨包裝作業標準（第 9 版，編號 2130）",
+"sha256": "a77a6912f872"
+},
+{
+"qid": "S3-16K-225",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-225｜資料備份與還原程序（第 5 版，編號 6005）",
+"sha256": "766f617fd57b"
+},
+{
+"qid": "S3-16K-226",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 16K-226｜機台換線程序（第 3 版，編號 5565）",
+"sha256": "63fc9bce3d81"
+},
+{
+"qid": "S3-16K-227",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 16K-227｜會議室與設備借用規範（第 3 版，編號 5596）",
+"sha256": "bde43e34f093"
+},
+{
+"qid": "S3-16K-228",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 16K-228｜出貨包裝作業標準（第 4 版，編號 1642）",
+"sha256": "968aebcd37f3"
+},
+{
+"qid": "S3-16K-229",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 16K-229｜設備保養作業標準（第 1 版，編號 3480）",
+"sha256": "b59f9708602f"
+},
+{
+"qid": "S3-16K-230",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 16K-230｜品質檢驗作業標準（第 7 版，編號 3812）",
+"sha256": "f93e5bad9bce"
+},
+{
+"qid": "S3-16K-231",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "客訴處理流程",
+"first_line": "題號 16K-231｜客訴處理流程（第 7 版，編號 6959）",
+"sha256": "2e346e1f28db"
+},
+{
+"qid": "S3-16K-232",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "實驗室化學品管理",
+"first_line": "題號 16K-232｜實驗室化學品管理（第 5 版，編號 8550）",
+"sha256": "4852cdd10eed"
+},
+{
+"qid": "S3-16K-233",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "客訴處理流程",
+"first_line": "題號 16K-233｜客訴處理流程（第 3 版，編號 7782）",
+"sha256": "b24812190cdb"
+},
+{
+"qid": "S3-16K-234",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 16K-234｜資安事件通報流程（第 9 版，編號 8037）",
+"sha256": "92e9e3dace3e"
+},
+{
+"qid": "S3-16K-235",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-235｜資料備份與還原程序（第 3 版，編號 7413）",
+"sha256": "9d6cc7bf58ef"
+},
+{
+"qid": "S3-16K-236",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "實驗室化學品管理",
+"first_line": "題號 16K-236｜實驗室化學品管理（第 7 版，編號 5364）",
+"sha256": "be5af9f5251c"
+},
+{
+"qid": "S3-16K-237",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 16K-237｜會議室與設備借用規範（第 3 版，編號 3391）",
+"sha256": "231c54364f8a"
+},
+{
+"qid": "S3-16K-238",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 16K-238｜倉儲盤點作業規範（第 3 版，編號 6705）",
+"sha256": "037b91708ed7"
+},
+{
+"qid": "S3-16K-239",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 16K-239｜資安事件通報流程（第 4 版，編號 6314）",
+"sha256": "0ebd02365389"
+},
+{
+"qid": "S3-16K-240",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-240｜資料備份與還原程序（第 4 版，編號 3908）",
+"sha256": "89b5927d57c9"
+},
+{
+"qid": "S3-16K-241",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 16K-241｜機台換線程序（第 1 版，編號 5566）",
+"sha256": "ee269537a04b"
+},
+{
+"qid": "S3-16K-242",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 16K-242｜會議室與設備借用規範（第 1 版，編號 5906）",
+"sha256": "7e78dbc1b986"
+},
+{
+"qid": "S3-16K-243",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 16K-243｜出貨包裝作業標準（第 7 版，編號 5197）",
+"sha256": "ef3cc798aed6"
+},
+{
+"qid": "S3-16K-244",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 16K-244｜機台換線程序（第 4 版，編號 4507）",
+"sha256": "edc6b68621e3"
+},
+{
+"qid": "S3-16K-245",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 16K-245｜機台換線程序（第 7 版，編號 1096）",
+"sha256": "dfb7f882f8b9"
+},
+{
+"qid": "S3-16K-246",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 16K-246｜伺服器上線檢查程序（第 4 版，編號 6890）",
+"sha256": "f863f4b24be0"
+},
+{
+"qid": "S3-16K-247",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 16K-247｜品質檢驗作業標準（第 1 版，編號 7169）",
+"sha256": "b78830c7b354"
+},
+{
+"qid": "S3-16K-248",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-248｜資料備份與還原程序（第 4 版，編號 4961）",
+"sha256": "c35c84f8eb8b"
+},
+{
+"qid": "S3-16K-249",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 16K-249｜倉儲盤點作業規範（第 7 版，編號 9171）",
+"sha256": "3e9c8d443f29"
+},
+{
+"qid": "S3-16K-250",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 16K-250｜機台換線程序（第 8 版，編號 2183）",
+"sha256": "b785de0764bb"
+},
+{
+"qid": "S3-16K-251",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-251｜資料備份與還原程序（第 4 版，編號 2688）",
+"sha256": "b6d22e645a02"
+},
+{
+"qid": "S3-16K-252",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "實驗室化學品管理",
+"first_line": "題號 16K-252｜實驗室化學品管理（第 9 版，編號 8607）",
+"sha256": "66a11c74e52e"
+},
+{
+"qid": "S3-16K-253",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "客訴處理流程",
+"first_line": "題號 16K-253｜客訴處理流程（第 6 版，編號 9979）",
+"sha256": "6bf663bc3e75"
+},
+{
+"qid": "S3-16K-254",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 16K-254｜品質檢驗作業標準（第 3 版，編號 3297）",
+"sha256": "58fd8e48f73c"
+},
+{
+"qid": "S3-16K-255",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 16K-255｜出貨包裝作業標準（第 9 版，編號 3358）",
+"sha256": "108e372d02b0"
+},
+{
+"qid": "S3-16K-256",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "實驗室化學品管理",
+"first_line": "題號 16K-256｜實驗室化學品管理（第 1 版，編號 2922）",
+"sha256": "6baf1792ced1"
+},
+{
+"qid": "S3-16K-257",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 16K-257｜資安事件通報流程（第 8 版，編號 5500）",
+"sha256": "c17cd3ca15a6"
+},
+{
+"qid": "S3-16K-258",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-258｜資料備份與還原程序（第 2 版，編號 4931）",
+"sha256": "8b76f2c343bd"
+},
+{
+"qid": "S3-16K-259",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 16K-259｜倉儲盤點作業規範（第 4 版，編號 7682）",
+"sha256": "c80c761098d8"
+},
+{
+"qid": "S3-16K-260",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-260｜資料備份與還原程序（第 5 版，編號 6118）",
+"sha256": "cef605859cf3"
+},
+{
+"qid": "S3-16K-261",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 16K-261｜倉儲盤點作業規範（第 2 版，編號 5675）",
+"sha256": "2a4eb6ace4a6"
+},
+{
+"qid": "S3-16K-262",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 16K-262｜網路設備巡檢程序（第 8 版，編號 8683）",
+"sha256": "48ca9e650d57"
+},
+{
+"qid": "S3-16K-263",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "採購驗收作業",
+"first_line": "題號 16K-263｜採購驗收作業（第 5 版，編號 1666）",
+"sha256": "fdec7ef80e73"
+},
+{
+"qid": "S3-16K-264",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 16K-264｜網路設備巡檢程序（第 5 版，編號 4846）",
+"sha256": "dea142971cd7"
+},
+{
+"qid": "S3-16K-265",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "採購驗收作業",
+"first_line": "題號 16K-265｜採購驗收作業（第 1 版，編號 7627）",
+"sha256": "8abab6f7b07e"
+},
+{
+"qid": "S3-16K-266",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-266｜資料備份與還原程序（第 5 版，編號 2590）",
+"sha256": "31ee189aeea7"
+},
+{
+"qid": "S3-16K-267",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 16K-267｜網路設備巡檢程序（第 2 版，編號 1918）",
+"sha256": "9cdb6bf8d27d"
+},
+{
+"qid": "S3-16K-268",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 16K-268｜出貨包裝作業標準（第 6 版，編號 4036）",
+"sha256": "02f8f6f2487e"
+},
+{
+"qid": "S3-16K-269",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 16K-269｜會議室與設備借用規範（第 2 版，編號 3799）",
+"sha256": "a02ae2e80bdd"
+},
+{
+"qid": "S3-16K-270",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 16K-270｜品質檢驗作業標準（第 8 版，編號 6128）",
+"sha256": "5104bddf104b"
+},
+{
+"qid": "S3-16K-271",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-271｜資料備份與還原程序（第 6 版，編號 1642）",
+"sha256": "e4c4e6a73d48"
+},
+{
+"qid": "S3-16K-272",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 16K-272｜新進人員帳號申請流程（第 6 版，編號 8749）",
+"sha256": "be5e8dd340b6"
+},
+{
+"qid": "S3-16K-273",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 16K-273｜資安事件通報流程（第 9 版，編號 9587）",
+"sha256": "5ccb61e9838a"
+},
+{
+"qid": "S3-16K-274",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 16K-274｜會議室與設備借用規範（第 9 版，編號 3749）",
+"sha256": "cf5e60c9b21d"
+},
+{
+"qid": "S3-16K-275",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 16K-275｜設備保養作業標準（第 3 版，編號 6880）",
+"sha256": "76bda5f63fc0"
+},
+{
+"qid": "S3-16K-276",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "客訴處理流程",
+"first_line": "題號 16K-276｜客訴處理流程（第 5 版，編號 4896）",
+"sha256": "f5368f646c64"
+},
+{
+"qid": "S3-16K-277",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 16K-277｜機台換線程序（第 8 版，編號 5562）",
+"sha256": "7c611f44832b"
+},
+{
+"qid": "S3-16K-278",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 16K-278｜會議室與設備借用規範（第 6 版，編號 1040）",
+"sha256": "9863f6b86a14"
+},
+{
+"qid": "S3-16K-279",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 16K-279｜伺服器上線檢查程序（第 1 版，編號 9972）",
+"sha256": "8d4dacbfb29c"
+},
+{
+"qid": "S3-16K-280",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 16K-280｜新進人員帳號申請流程（第 1 版，編號 7240）",
+"sha256": "9fea66d920d3"
+},
+{
+"qid": "S3-16K-281",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 16K-281｜機台換線程序（第 9 版，編號 2017）",
+"sha256": "cd80504c97ae"
+},
+{
+"qid": "S3-16K-282",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "採購驗收作業",
+"first_line": "題號 16K-282｜採購驗收作業（第 3 版，編號 8037）",
+"sha256": "8f3656bf1da9"
+},
+{
+"qid": "S3-16K-283",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 16K-283｜會議室與設備借用規範（第 3 版，編號 5427）",
+"sha256": "d4c389c3a8e8"
+},
+{
+"qid": "S3-16K-284",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 16K-284｜新進人員帳號申請流程（第 5 版，編號 6740）",
+"sha256": "fe77b4d0776d"
+},
+{
+"qid": "S3-16K-285",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 16K-285｜倉儲盤點作業規範（第 8 版，編號 3319）",
+"sha256": "5c74cbc5b931"
+},
+{
+"qid": "S3-16K-286",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 16K-286｜倉儲盤點作業規範（第 4 版，編號 3631）",
+"sha256": "b8d1cf091d42"
+},
+{
+"qid": "S3-16K-287",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 16K-287｜會議室與設備借用規範（第 3 版，編號 4013）",
+"sha256": "5a45f94019e9"
+},
+{
+"qid": "S3-16K-288",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 16K-288｜網路設備巡檢程序（第 3 版，編號 6732）",
+"sha256": "9d52ac7b1f45"
+},
+{
+"qid": "S3-16K-289",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-289｜資料備份與還原程序（第 1 版，編號 5254）",
+"sha256": "5be90dc1537f"
+},
+{
+"qid": "S3-16K-290",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 16K-290｜資安事件通報流程（第 8 版，編號 7882）",
+"sha256": "effad40ff758"
+},
+{
+"qid": "S3-16K-291",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "會議室與設備借用規範",
+"first_line": "題號 16K-291｜會議室與設備借用規範（第 4 版，編號 8275）",
+"sha256": "1d04deae6948"
+},
+{
+"qid": "S3-16K-292",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 16K-292｜伺服器上線檢查程序（第 6 版，編號 4041）",
+"sha256": "731040f32d6c"
+},
+{
+"qid": "S3-16K-293",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "文件版本管理規範",
+"first_line": "題號 16K-293｜文件版本管理規範（第 8 版，編號 3404）",
+"sha256": "0369252ced0c"
+},
+{
+"qid": "S3-16K-294",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 16K-294｜設備保養作業標準（第 3 版，編號 3915）",
+"sha256": "893930588657"
+},
+{
+"qid": "S3-16K-295",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 16K-295｜資安事件通報流程（第 8 版，編號 6761）",
+"sha256": "b48e35ba0283"
+},
+{
+"qid": "S3-16K-296",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 16K-296｜伺服器上線檢查程序（第 2 版，編號 2053）",
+"sha256": "712b17ae5567"
+},
+{
+"qid": "S3-16K-297",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 16K-297｜資安事件通報流程（第 8 版，編號 5066）",
+"sha256": "3a0de118bc77"
+},
+{
+"qid": "S3-16K-298",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 16K-298｜網路設備巡檢程序（第 8 版，編號 5233）",
+"sha256": "031eb02de70d"
+},
+{
+"qid": "S3-16K-299",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-299｜資料備份與還原程序（第 2 版，編號 3446）",
+"sha256": "3d4eadeb87f6"
+},
+{
+"qid": "S3-16K-300",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 16K-300｜品質檢驗作業標準（第 6 版，編號 5944）",
+"sha256": "58e6e8d8d38b"
+},
+{
+"qid": "S3-16K-301",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 16K-301｜設備保養作業標準（第 9 版，編號 1367）",
+"sha256": "77903c9308f3"
+},
+{
+"qid": "S3-16K-302",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "品質檢驗作業標準",
+"first_line": "題號 16K-302｜品質檢驗作業標準（第 4 版，編號 7918）",
+"sha256": "d2eb4bafccfa"
+},
+{
+"qid": "S3-16K-303",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-303｜資料備份與還原程序（第 5 版，編號 9745）",
+"sha256": "3929b4d90fa8"
+},
+{
+"qid": "S3-16K-304",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 16K-304｜倉儲盤點作業規範（第 8 版，編號 6725）",
+"sha256": "1580965c1f4d"
+},
+{
+"qid": "S3-16K-305",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "網路設備巡檢程序",
+"first_line": "題號 16K-305｜網路設備巡檢程序（第 8 版，編號 9314）",
+"sha256": "ac2736e4867b"
+},
+{
+"qid": "S3-16K-306",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 16K-306｜資安事件通報流程（第 5 版，編號 8673）",
+"sha256": "6dcfd3a13f57"
+},
+{
+"qid": "S3-16K-307",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 16K-307｜機台換線程序（第 6 版，編號 8905）",
+"sha256": "d1b12aa4c803"
+},
+{
+"qid": "S3-16K-308",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-308｜資料備份與還原程序（第 9 版，編號 5332）",
+"sha256": "3257040b2407"
+},
+{
+"qid": "S3-16K-309",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "採購驗收作業",
+"first_line": "題號 16K-309｜採購驗收作業（第 4 版，編號 4587）",
+"sha256": "ae51040cc3d7"
+},
+{
+"qid": "S3-16K-310",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 16K-310｜出貨包裝作業標準（第 2 版，編號 2458）",
+"sha256": "e0d491b061b2"
+},
+{
+"qid": "S3-16K-311",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "採購驗收作業",
+"first_line": "題號 16K-311｜採購驗收作業（第 3 版，編號 4768）",
+"sha256": "05bba58c2e18"
+},
+{
+"qid": "S3-16K-312",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 16K-312｜資安事件通報流程（第 7 版，編號 7524）",
+"sha256": "905c38cd5a7b"
+},
+{
+"qid": "S3-16K-313",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 16K-313｜設備保養作業標準（第 7 版，編號 2556）",
+"sha256": "8b4b27a8f3c1"
+},
+{
+"qid": "S3-16K-314",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "機台換線程序",
+"first_line": "題號 16K-314｜機台換線程序（第 3 版，編號 3411）",
+"sha256": "54933241ea79"
+},
+{
+"qid": "S3-16K-315",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "資料備份與還原程序",
+"first_line": "題號 16K-315｜資料備份與還原程序（第 3 版，編號 3319）",
+"sha256": "cd315202b9b6"
+},
+{
+"qid": "S3-16K-316",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "文件版本管理規範",
+"first_line": "題號 16K-316｜文件版本管理規範（第 7 版，編號 3565）",
+"sha256": "e745b48fecf8"
+},
+{
+"qid": "S3-16K-317",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 16K-317｜設備保養作業標準（第 1 版，編號 1801）",
+"sha256": "5433eb8427c2"
+},
+{
+"qid": "S3-16K-318",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "伺服器上線檢查程序",
+"first_line": "題號 16K-318｜伺服器上線檢查程序（第 8 版，編號 1933）",
+"sha256": "bb6fc73cd9d1"
+},
+{
+"qid": "S3-16K-319",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "設備保養作業標準",
+"first_line": "題號 16K-319｜設備保養作業標準（第 5 版，編號 8847）",
+"sha256": "975c03cee7de"
+},
+{
+"qid": "S3-16K-320",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "出貨包裝作業標準",
+"first_line": "題號 16K-320｜出貨包裝作業標準（第 6 版，編號 1345）",
+"sha256": "a6a4bb2de67b"
+},
+{
+"qid": "S3-16K-321",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 16K-321｜資安事件通報流程（第 1 版，編號 1819）",
+"sha256": "d447ef7d9825"
+},
+{
+"qid": "S3-16K-322",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 16K-322｜倉儲盤點作業規範（第 3 版，編號 5603）",
+"sha256": "6aa65ff6192a"
+},
+{
+"qid": "S3-16K-323",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "新進人員帳號申請流程",
+"first_line": "題號 16K-323｜新進人員帳號申請流程（第 6 版，編號 9475）",
+"sha256": "55f1bfead10e"
+},
+{
+"qid": "S3-16K-324",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 3,
+"doc": "資安事件通報流程",
+"first_line": "題號 16K-324｜資安事件通報流程（第 1 版，編號 3062）",
+"sha256": "f271b07a98c5"
+},
+{
+"qid": "SM-16K-325",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 0,
+"doc": "實驗室化學品管理",
+"first_line": "題號 16K-325｜實驗室化學品管理（第 7 版，編號 8621）",
+"sha256": "f79404d186c3"
+},
+{
+"qid": "SM-16K-326",
+"length": 16384,
+"tokens": 16384,
+"with_template": 16536,
+"stage": 0,
+"doc": "倉儲盤點作業規範",
+"first_line": "題號 16K-326｜倉儲盤點作業規範（第 8 版，編號 2826）",
+"sha256": "60137cdfbe33"
+}
+]
+}
