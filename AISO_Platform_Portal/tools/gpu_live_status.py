@@ -211,7 +211,7 @@ def write(rows, now, err=None):
 # ---- Live test run (Benchmark "Running now"): published only when a round finishes ----
 LR_CFG = os.path.expanduser("~/.config/aiso/live-run.json")   # {"prompts": dir, "out": dir}; local only
 LR_REL = "docs/data/live-run"
-LR_STEPS = ["aidsmoke", "aidstd1", "aidstd2", "aidstd3", "aidstd3b", "aidans"]
+LR_STEPS = ["aidsmoke", "aidstd1", "aidstd2", "aidstd3", "aidstd3b", "aidans", "aidwarm3b", "aidwarm7b"]
 LR_REPORT = "AISO_PRO6000_aiDAPTIV3051_Muse15_live.json"   # R&D's summary for the 3.05.1 result page (numbers only)
 LR_REPORT_REL = ["data/benchmark-pro6000/" + LR_REPORT, "docs/data/benchmark-pro6000/" + LR_REPORT]
 

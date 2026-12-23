@@ -13,7 +13,7 @@
     box.id = "bhLive";
     box.className = "bh-live";
     box.innerHTML = '<h2 class="bh-live-h"><span class="lg-en">Running now</span><small class="zhs" data-lg="1">目前測試</small></h2>' +
-      '<iframe id="bhLiveFrame" title="Running now 目前測試" src="live-run.html?embed=1&v=7" style="width:100%;border:0;min-height:600px;display:block;background:transparent;color-scheme:dark" allowtransparency="true"></iframe>';
+      '<iframe id="bhLiveFrame" title="Running now 目前測試" src="live-run.html?embed=1&v=8" style="width:100%;border:0;min-height:600px;display:block;background:transparent;color-scheme:dark" allowtransparency="true"></iframe>';
     panel.insertBefore(box, panel.firstChild);
     window.addEventListener("message", function (e) {
       if (e.origin !== location.origin || !e.data || e.data.type !== "muse-io-height") return;

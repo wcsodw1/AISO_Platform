@@ -73,7 +73,8 @@ const STEPS=[
  {n:2,pre:"S1",dir:"aidstd1",en:"Step 2",zh:"步驟 2",den:"1, 5 users · off / on / reload",dzh:"1、5 人・OFF／ON／讀回"},
  {n:3,pre:"S2",dir:"aidstd2",en:"Step 3",zh:"步驟 3",den:"10, 15, 20 users · off / on",dzh:"10、15、20 人・OFF／ON"},
  {n:4,pre:"S3",dir:"aidstd3b",alt:"aidstd3",en:"Step 4",zh:"步驟 4",den:"30 users · off / on / reload (re-run)",dzh:"30 人・OFF／ON／讀回（補測）"},
- {n:5,pre:null,dir:"aidans",en:"Step 5 · Full answers",zh:"步驟 5・補答題",den:"6 questions · off · effort low",dzh:"6 題・OFF・思考 low"}];
+ {n:5,pre:null,dir:"aidans",en:"Step 5 · Full answers",zh:"步驟 5・補答題",den:"6 questions · off · effort low",dzh:"6 題・OFF・思考 low"},
+ {n:6,pre:null,dir:"aidwarm3b",dirs:["aidwarm3b","aidwarm7b"],en:"Step 6 · Cold + reload re-run",zh:"步驟 6・補跑冷＋讀回",den:"10, 15, 20, 30 users · on cold / reload · SSD 500 GB",dzh:"10、15、20、30 人・ON 冷／讀回・SSD 500 GB"}];
 const MODE={off:["aiDAPTIV OFF","aiDAPTIV OFF"],on_cold:["aiDAPTIV ON · cold","aiDAPTIV ON・冷"],cold:["aiDAPTIV ON · cold","aiDAPTIV ON・冷"],on:["aiDAPTIV ON","aiDAPTIV ON"],reload:["aiDAPTIV ON · SSD reload","aiDAPTIV ON・SSD 讀回"],resume:["aiDAPTIV ON · SSD reload","aiDAPTIV ON・SSD 讀回"]};
 const MCOL={off:"#8f9bff",on_cold:"#ff8a4c",cold:"#ff8a4c",on:"#ff8a4c",reload:"#4fd1b0",resume:"#4fd1b0"};
 const MB=m=>`<span class="mb" style="border-color:${MCOL[m]||"#888"};color:${MCOL[m]||"#ddd"}">${B(...M(m))}</span>`;
@@ -81,15 +82,16 @@ const LORD={"1K":1,"4K":2,"16K":3},MORD={off:1,on_cold:2,on:2,reload:3};
 let IDX={},P=null,st={step:null,cell:null,qid:null},OUTS={},tokOn=true,follow=true,lastKey='';
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const B=(en,zh)=>`<span class="en-only">${en}</span><span class="zh-only">${zh}</span>`,fmt=n=>Number(n).toLocaleString("en-US");
-const M=m=>MODE[m]||[m,m],num=q=>q.split("-").pop(),rnd=r=>r==="w"?B("warm-up","暖機"):B("round "+r,"第 "+r+" 輪");
+const M=m=>MODE[m]||[m,m],num=q=>q.split("-").pop(),rnd=r=>r==null||r===""?B("1 run","單次"):r==="w"?B("warm-up","暖機"):B("round "+r,"第 "+r+" 輪");
 const med=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);return a.length?a[Math.floor((a.length-1)/2)]:null};
 function setLang(l){document.body.classList.toggle("lang-zh",l==="zh");document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));localStorage.setItem("mio-lang",l)}
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));setLang(localStorage.getItem("mio-lang")||"zh");
 async function j(u){try{const r=await fetch(u+(u.includes("?")?"&":"?")+"nc="+Date.now());return r.ok?r:null}catch(e){return null}}
-async function loadOut(s,force){if(OUTS[s.n]&&!force)return OUTS[s.n];let r=await j(OUT+s.dir+"/requests.jsonl");if(!r&&s.alt)r=await j(OUT+s.alt+"/requests.jsonl");
- OUTS[s.n]=r?(await r.text()).split("\n").filter(Boolean).map(l=>{try{return JSON.parse(l)}catch(e){return null}}).filter(Boolean):[];return OUTS[s.n]}
+async function loadOut(s,force){if(OUTS[s.n]&&!force)return OUTS[s.n];const rd=async d=>{const r=await j(OUT+d+"/requests.jsonl");return r?(await r.text()).split("\n").filter(Boolean).map(l=>{try{return JSON.parse(l)}catch(e){return null}}).filter(Boolean):null};
+ let rows=[];if(s.dirs){for(const d of s.dirs)rows=rows.concat((await rd(d))||[])}else{rows=(await rd(s.dir))||(s.alt?(await rd(s.alt))||[]:[])}
+ OUTS[s.n]=rows;return OUTS[s.n]}
 let P7=null;
-function pline(Q,g){const pct=Q.cells_total?Math.round(100*Q.cells_done/Q.cells_total):0,s=STEPS[(Q.step||1)-1];
+function pline(Q,g){const pct=Q.cells_total?Math.round(100*Q.cells_done/Q.cells_total):0,s=STEPS[Math.min(STEPS.length,Q.step||1)-1];
  const now=Q.state==="step done"?B("Step done","本步驟完成"):Q.cells_total?`${B("Now","正在跑")}：${Q.input?esc(Q.input>=16384?"16K":Q.input>=4096?"4K":"1K")+"・":""}${Q.np!=null?B(Q.np+" users",Q.np+" 人")+"・":""}${Q.mode?B(M(Q.mode)[0],M(Q.mode)[1])+"・":""}${Q.rnd!=null?rnd(Q.rnd):""}`:B("Between steps","步驟之間，準備下一步");
  return `<div class="pl"><b>${g?`GPU ${g}・`:""}${B(s.en,s.zh)}</b>　${now}　<span class="muted">${B("cells","格")} ${Q.cells_done??"—"} / ${Q.cells_total??"—"}・${B("updated","更新")} ${esc(String(Q.time||"").slice(11,16))}</span><div class="bar"><i style="width:${Q.state==="step done"?100:pct}%"></i></div></div>`}
 async function progress(){const r=await j(OUT+"progress.json");P=r?await r.json():null;const r7=await j(OUT+"progress_gpu7.json");P7=r7?await r7.json():null;const el=$("#prog");
