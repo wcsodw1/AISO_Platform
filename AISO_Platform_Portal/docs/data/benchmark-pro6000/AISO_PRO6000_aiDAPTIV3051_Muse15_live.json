@@ -1,6 +1,6 @@
 {
  "dataset": "PRO6000 aiDAPTIV 3.05.1 (NXUNA305.1) · Muse Glimmer 1.5 30B",
- "updated": "2026-12-24 01:59",
+ "updated": "2026-12-24 02:12",
  "live": true,
  "note": "Without = aiDAPTIV off; Cold = aiDAPTIV on, first time; Warm = aiDAPTIV on, after a server restart, read back from SSD. SSD cache size per cell in ssd_gb: 100 GB for NP 1-5; NP 10-30 cold/warm rerun with 500 GB on 12/24 (the first 100 GB NP 30 read-back had 0 hits because the cache was too small; kept as ssd100_ttft_p95_ms). Read-back hits per cell in ssd_hit / reload_hit. Each cell: 1 warm-up round not counted, then 3 scored rounds, new questions every round.",
  "comparability": {
@@ -635,44 +635,54 @@
    "gpu": 3,
    "ttft_ms": {
     "without": 1656.3,
-    "cold": 1748.2
+    "cold": 1748.2,
+    "warm": 300.6
    },
    "ttft_p95_ms": {
     "without": 1695.0,
-    "cold": 1792.0
+    "cold": 1792.0,
+    "warm": 321.0
    },
    "ttft_max_ms": {
     "without": 1696.0,
-    "cold": 1799.0
+    "cold": 1799.0,
+    "warm": 323.0
    },
    "tpot_ms": {
     "without": 42.493,
-    "cold": 42.29
+    "cold": 42.29,
+    "warm": 42.159
    },
    "aggregate_tps": {
     "without": 226.9,
-    "cold": 227.5
+    "cold": 227.5,
+    "warm": 235.8
    },
    "normalized_tps": {
     "without": 22.69,
-    "cold": 22.75
+    "cold": 22.75,
+    "warm": 23.58
    },
    "decode_tps_min": {
     "without": 23.53,
-    "cold": 23.64
+    "cold": 23.64,
+    "warm": 23.7
    },
    "n": {
     "without": 30,
-    "cold": 30
+    "cold": 30,
+    "warm": 30
    },
    "failed": {
     "without": 0,
-    "cold": 0
+    "cold": 0,
+    "warm": 0
    },
    "status": "PASS",
    "phase": "aidstd2",
    "ssd_gb": {
-    "cold": 500
+    "cold": 500,
+    "warm": 500
    },
    "ssd_hit": {
     "cold": {
@@ -698,44 +708,54 @@
    "gpu": 3,
    "ttft_ms": {
     "without": 6056.1,
-    "cold": 6422.2
+    "cold": 6422.2,
+    "warm": 393.0
    },
    "ttft_p95_ms": {
     "without": 6313.0,
-    "cold": 6579.0
+    "cold": 6579.0,
+    "warm": 413.0
    },
    "ttft_max_ms": {
     "without": 6314.0,
-    "cold": 6624.0
+    "cold": 6624.0,
+    "warm": 413.0
    },
    "tpot_ms": {
     "without": 43.488,
-    "cold": 43.254
+    "cold": 43.254,
+    "warm": 43.25
    },
    "aggregate_tps": {
     "without": 202.6,
-    "cold": 202.1
+    "cold": 202.1,
+    "warm": 229.4
    },
    "normalized_tps": {
     "without": 20.26,
-    "cold": 20.21
+    "cold": 20.21,
+    "warm": 22.94
    },
    "decode_tps_min": {
     "without": 22.12,
-    "cold": 22.79
+    "cold": 22.79,
+    "warm": 23.1
    },
    "n": {
     "without": 30,
-    "cold": 30
+    "cold": 30,
+    "warm": 30
    },
    "failed": {
     "without": 0,
-    "cold": 0
+    "cold": 0,
+    "warm": 0
    },
    "status": "OVER",
    "phase": "aidstd2",
    "ssd_gb": {
-    "cold": 500
+    "cold": 500,
+    "warm": 500
    },
    "ssd_hit": {
     "cold": {
@@ -816,44 +836,54 @@
    "gpu": 3,
    "ttft_ms": {
     "without": 2420.6,
-    "cold": 2550.6
+    "cold": 2550.6,
+    "warm": 351.6
    },
    "ttft_p95_ms": {
     "without": 2450.0,
-    "cold": 2584.0
+    "cold": 2584.0,
+    "warm": 366.0
    },
    "ttft_max_ms": {
     "without": 2453.0,
-    "cold": 2589.0
+    "cold": 2589.0,
+    "warm": 368.0
    },
    "tpot_ms": {
     "without": 44.162,
-    "cold": 43.912
+    "cold": 43.912,
+    "warm": 43.818
    },
    "aggregate_tps": {
     "without": 322.7,
-    "cold": 323.6
+    "cold": 323.6,
+    "warm": 340.0
    },
    "normalized_tps": {
     "without": 21.51,
-    "cold": 21.57
+    "cold": 21.57,
+    "warm": 22.67
    },
    "decode_tps_min": {
     "without": 22.64,
-    "cold": 22.77
+    "cold": 22.77,
+    "warm": 22.81
    },
    "n": {
     "without": 45,
-    "cold": 45
+    "cold": 45,
+    "warm": 45
    },
    "failed": {
     "without": 0,
-    "cold": 0
+    "cold": 0,
+    "warm": 0
    },
    "status": "PASS",
    "phase": "aidstd2",
    "ssd_gb": {
-    "cold": 500
+    "cold": 500,
+    "warm": 500
    },
    "ssd_hit": {
     "cold": {
@@ -1001,44 +1031,54 @@
    "gpu": 3,
    "ttft_ms": {
     "without": 3161.7,
-    "cold": 3340.4
+    "cold": 3340.4,
+    "warm": 402.4
    },
    "ttft_p95_ms": {
     "without": 3217.0,
-    "cold": 3400.0
+    "cold": 3400.0,
+    "warm": 421.0
    },
    "ttft_max_ms": {
     "without": 3226.0,
-    "cold": 3404.0
+    "cold": 3404.0,
+    "warm": 425.0
    },
    "tpot_ms": {
     "without": 46.839,
-    "cold": 46.6
+    "cold": 46.6,
+    "warm": 46.545
    },
    "aggregate_tps": {
     "without": 401.0,
-    "cold": 401.5
+    "cold": 401.5,
+    "warm": 426.5
    },
    "normalized_tps": {
     "without": 20.05,
-    "cold": 20.07
+    "cold": 20.07,
+    "warm": 21.33
    },
    "decode_tps_min": {
     "without": 21.34,
-    "cold": 21.45
+    "cold": 21.45,
+    "warm": 21.48
    },
    "n": {
     "without": 60,
-    "cold": 60
+    "cold": 60,
+    "warm": 60
    },
    "failed": {
     "without": 0,
-    "cold": 0
+    "cold": 0,
+    "warm": 0
    },
    "status": "PASS",
    "phase": "aidstd2",
    "ssd_gb": {
-    "cold": 500
+    "cold": 500,
+    "warm": 500
    },
    "ssd_hit": {
     "cold": {
