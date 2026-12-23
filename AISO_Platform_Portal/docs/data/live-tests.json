@@ -1789,7 +1789,7 @@
  ],
  "today": {
   "date": "2026-12-23",
-  "updated": "23:18",
+  "updated": "23:43",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1799,9 +1799,9 @@
     "en": "A2 aiDAPTIV Muse, four steps (with smoke) · NP 1–30 × 1K / 4K / 16K; baseline = same vLLM, same BF16, aiDAPTIV off",
     "status": "run",
     "start": "20:06",
-    "end": "23:45–00:15",
-    "note_zh": "執行中：GPU 3 跑 ⑤ 補答題（23:18 開始，約 20 分）；GPU 7 補跑 NP 30（開・冷做到 16K，接著跑讀回）。①②③ 已完成。全部預計 23:45–00:15（預估）",
-    "note_en": "Running: GPU 3 step 5 full answers (from 23:18, ~20 min); GPU 7 NP 30 re-run (on-cold at 16K, reload next). Steps 1–3 done. All done ~23:45–00:15 (estimate)"
+    "end": "23:55",
+    "note_zh": "執行中：只剩 GPU 7 補測 NP 30 的讀回 16K，約 23:55 完成（預估）。①②③⑤ 已完成。GPU 3 已空出",
+    "note_en": "Running: only GPU 7 NP 30 reload at 16K left, done ~23:55 (estimate). Steps 1–3 and 5 done. GPU 3 free"
    },
    {
     "n": 6,
@@ -1810,7 +1810,7 @@
     "en": "A2 step 4 re-run: NP 30 × 1K / 4K / 16K, aiDAPTIV off / on cold / reload, 3 rounds per cell",
     "status": "run",
     "start": "22:36",
-    "end": "23:45",
+    "end": "23:55",
     "note_zh": "補測中（David：把測試補完）",
     "note_en": "Re-run in progress (David: finish the test)"
    },
@@ -1819,9 +1819,9 @@
     "gpu": 3,
     "zh": "A2 ⑤ 補答題：6 題（1K／4K／16K 各 2 題），aiDAPTIV 關，reasoning_effort=low、max 4096，讓 Muse 講完回答",
     "en": "A2 ⑤ Full-answer set: 6 questions (2 each at 1K / 4K / 16K), aiDAPTIV off, reasoning_effort=low, max 4096, so Muse finishes its answer",
-    "status": "run",
+    "status": "done",
     "start": "23:18",
-    "end": "",
+    "end": "23:43",
     "note_zh": "已排程（等四步跑完）；只看內容，不算速度；約 20 分（預估）",
     "note_en": "Scheduled (after the four steps); content only, no speed figures; about 20 min (estimate)"
    }

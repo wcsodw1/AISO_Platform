@@ -506,11 +506,11 @@
      "study": [
       "a2"
      ],
-     "time_en": "GPU 3 step 5 full answers (from 23:18, ~20 min); GPU 7 NP 30 re-run (on-cold at 16K, reload next); steps 1–3 done; all done ~23:45–00:15 (estimate)",
-     "time_zh": "GPU 3 跑 ⑤ 補答題（23:18 開始，約 20 分）；GPU 7 補跑 NP 30（開・冷做到 16K，接著跑讀回）；①②③ 已完成；全部預計 23:45–00:15（預估）",
+     "time_en": "Only GPU 7 NP 30 reload at 16K left, done ~23:55 (estimate); steps 1–3 and 5 done; GPU 3 free",
+     "time_zh": "只剩 GPU 7 補測 NP 30 的讀回 16K，約 23:55 完成（預估）；①②③⑤ 已完成；GPU 3 已空出",
      "st": [
-      "Running: step 5 and step 4 re-run (steps 1–3 done)",
-      "執行中：⑤ 補答題、④ 補測（①②③ 已完成）",
+      "Running: step 4 re-run, reload 16K (steps 1–3, 5 done)",
+      "執行中：④ 補測讀回 16K（①②③⑤ 已完成）",
       "run"
      ],
      "what_en": "With aiDAPTIV on vs off, how do first word and speed differ; at 30 users × 16K, what happens when the overflow goes to SSD",
