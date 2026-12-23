@@ -178,7 +178,8 @@
       [
        "--dram-kv-offload-gb must be 0 in this version.",
        "Gemma 4 (sliding window) also needs --no-disable-hybrid-kv-cache-manager.",
-       "No CUDA tools on the host: install CUDA 13.0 in the container (manual Note 2), or add -e VLLM_USE_FLASHINFER_SAMPLER=0."
+       "No CUDA tools on the host? Install CUDA 13.0 in the container (manual Note 2).",
+       "Or add -e VLLM_USE_FLASHINFER_SAMPLER=0."
       ],
       [
        "這版 --dram-kv-offload-gb 必須是 0。",
