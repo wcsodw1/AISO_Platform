@@ -1789,7 +1789,7 @@
  ],
  "today": {
   "date": "2026-12-23",
-  "updated": "18:00",
+  "updated": "20:07",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1798,10 +1798,10 @@
     "zh": "A2 aiDAPTIV Muse 四步驟（含冒煙）・NP 1–30 × 1K／4K／16K；基準＝同 vLLM、同 BF16、aiDAPTIV 關",
     "en": "A2 aiDAPTIV Muse, four steps (with smoke) · NP 1–30 × 1K / 4K / 16K; baseline = same vLLM, same BF16, aiDAPTIV off",
     "status": "run",
-    "start": "17:58",
-    "end": "22:00",
-    "note_zh": "17:58 開跑，正在跑步驟 1 冒煙；預計 22:00 前後完成（預估）",
-    "note_en": "Started 17:58, step 1 smoke running; done around 22:00 (estimate)"
+    "start": "20:06",
+    "end": "00:10–01:10",
+    "note_zh": "執行中（20:06 重新開始，第一次因設定錯誤無資料）；預計 00:10–01:10 前後完成（預估）",
+    "note_en": "Running (restarted 20:06; the first run produced no data due to a setup error); done around 00:10–01:10 (estimate)"
    }
   ]
  }
