@@ -1799,9 +1799,9 @@
     "en": "A2 aiDAPTIV Muse, four steps (with smoke) · NP 1–30 × 1K / 4K / 16K; baseline = same vLLM, same BF16, aiDAPTIV off",
     "status": "run",
     "start": "17:58",
-    "end": "",
-    "note_zh": "17:58 開跑，正在跑步驟 1 冒煙；合計約 3–4.25 小時（預估）",
-    "note_en": "Started 17:58, step 1 smoke running; about 3–4.25 h in total (estimate)"
+    "end": "22:00",
+    "note_zh": "17:58 開跑，正在跑步驟 1 冒煙；預計 22:00 前後完成（預估）",
+    "note_en": "Started 17:58, step 1 smoke running; done around 22:00 (estimate)"
    }
   ]
  }
