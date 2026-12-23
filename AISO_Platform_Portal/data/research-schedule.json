@@ -8,6 +8,16 @@
    "rows": [
     {
      "cat": "memory",
+     "zh": "A2 步驟 ⑤ 補答題：Muse 6 題完整回答（aiDAPTIV 關，思考 low，GPU 3）",
+     "en": "A2 step 5 full answers: Muse, 6 questions (aiDAPTIV off, reasoning low, GPU 3)",
+     "time_zh": "12/23 23:43 完成（研發部已核對）",
+     "time_en": "Done 12/23 23:43 (checked by R&D)",
+     "what_zh": "6 題有 4 題自己寫完；4K-328 寫到第 11 節碰到 4,096 上限，內容沒有重複；16K-328 題目加輸出超過伺服器 20,000 上限，最多約 3,464 token；抽查數值與原文一致，截斷處寫「原文未完，不得自行補值」，沒有編數字",
+     "what_en": "4 of 6 finished on their own; 4K-328 hit the 4,096 cap at section 11 with no repetition; 16K-328 question + output exceed the server's 20,000 limit (≈3,464 tokens max); spot-checked values match the source, and at the cut-off section Muse said the source is incomplete instead of inventing numbers",
+     "href": "stress-test-pro6000-3051.html"
+    },
+    {
+     "cat": "memory",
      "zh": "A2 步驟 ③ 第二階段：Muse aiDAPTIV 關／開・冷，NP 10、15、20（GPU 3）",
      "en": "A2 step 3 stage 2: Muse aiDAPTIV off / on cold, NP 10, 15, 20 (GPU 3)",
      "time_zh": "12/23 23:17 完成（研發部已核對）",
