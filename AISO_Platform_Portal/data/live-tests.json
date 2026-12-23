@@ -1789,7 +1789,7 @@
  ],
  "today": {
   "date": "2026-12-23",
-  "updated": "17:39",
+  "updated": "18:00",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1797,11 +1797,11 @@
     "gpu": 3,
     "zh": "A2 aiDAPTIV Muse 四步驟（含冒煙）・NP 1–30 × 1K／4K／16K；基準＝同 vLLM、同 BF16、aiDAPTIV 關",
     "en": "A2 aiDAPTIV Muse, four steps (with smoke) · NP 1–30 × 1K / 4K / 16K; baseline = same vLLM, same BF16, aiDAPTIV off",
-    "status": "queue",
-    "start": "",
+    "status": "run",
+    "start": "17:58",
     "end": "",
-    "note_zh": "David 12/23 同意開跑，等測試部開始；合計約 3–4.25 小時（預估）",
-    "note_en": "Approved by David 12/23, waiting to start; about 3–4.25 h in total (estimate)"
+    "note_zh": "17:58 開跑，正在跑步驟 1 冒煙；合計約 3–4.25 小時（預估）",
+    "note_en": "Started 17:58, step 1 smoke running; about 3–4.25 h in total (estimate)"
    }
   ]
  }

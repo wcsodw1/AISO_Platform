@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-23 17:39",
+ "as_of": "2026-12-23 18:00",
  "sections": [
   {
    "key": "done",
@@ -468,7 +468,25 @@
    "key": "run",
    "en": "In progress",
    "zh": "進行中",
-   "rows": []
+   "rows": [
+    {
+     "cat": "memory",
+     "en": "Muse standard test in four steps (with smoke), same vLLM, same Muse BF16, baseline aiDAPTIV off: ① Smoke: NP 1 × 1K / 4K / 16K, off, on  ② NP 1, 5 × 1K / 4K / 16K: off, on cold, reload ③ NP 10, 15, 20 × 1K / 4K / 16K: with / without aiDAPTIV ④ NP 30: with / without aiDAPTIV",
+     "zh": "Muse 標準測試四步驟（含冒煙），同一個 vLLM、同一份 Muse BF16，基準為 aiDAPTIV 關：① 冒煙：NP 1 × 1K／4K／16K，關、開　② NP 1、5 × 1K／4K／16K：關、開・冷、重起後讀回 ③ NP 10、15、20 × 1K／4K／16K：有無 aiDAPTIV ④ NP 30：有無 aiDAPTIV",
+     "study": [
+      "a2"
+     ],
+     "time_en": "GPU 3, started 17:58, about 3–4.25 h (estimate)",
+     "time_zh": "GPU 3，17:58 開跑，約 3–4.25 小時（預估）",
+     "st": [
+      "Running",
+      "執行中",
+      "run"
+     ],
+     "what_en": "With aiDAPTIV on vs off, how do first word and speed differ; at 30 users × 16K, what happens when the overflow goes to SSD",
+     "what_zh": "aiDAPTIV 開與關相比，首字與速度差多少；30 人 × 16K 時，GPU 容納不下的部分改用 SSD 的結果"
+    }
+   ]
   },
   {
    "key": "next",
@@ -479,7 +497,7 @@
      "study": [
       "kl"
      ],
-     "queue": 2,
+     "queue": 1,
      "cat": "models",
      "zh": "壓成 Q4 後品質掉多少？",
      "en": "How much quality does Q4 lose?",
@@ -495,7 +513,7 @@
      "study": [
       "c1"
      ],
-     "queue": 3,
+     "queue": 2,
      "cat": "speedup",
      "zh": "Basalt＋前綴快取，共用文件 1–32 人，一張卡能撐幾人？",
      "en": "Basalt + prefix cache, shared document, 1–32 users: users per card?",
@@ -511,7 +529,7 @@
      "study": [
       "c2"
      ],
-     "queue": 4,
+     "queue": 3,
      "cat": "speedup",
      "zh": "同 C1",
      "en": "Same as C1",
@@ -527,7 +545,7 @@
      "study": [
       "c3"
      ],
-     "queue": 5,
+     "queue": 4,
      "cat": "speedup",
      "zh": "vLLM＋前綴快取加測 12–32 人，上限到幾人？",
      "en": "vLLM + prefix cache, extra 12–32 users: where is the limit?",
@@ -543,7 +561,7 @@
      "study": [
       "c4"
      ],
-     "queue": 6,
+     "queue": 5,
      "cat": "deploy",
      "zh": "Dynamo 兩卡＋前綴快取",
      "en": "Dynamo, two cards + prefix cache",
@@ -559,7 +577,7 @@
      "study": [
       "c5"
      ],
-     "queue": 7,
+     "queue": 6,
      "cat": "deploy",
      "zh": "llama.cpp QAT＋MTP＋批次",
      "en": "llama.cpp QAT + MTP + batching",
@@ -575,7 +593,7 @@
      "cat": "memory",
      "en": "aiDAPTIV on / off: how many more users?",
      "zh": "aiDAPTIV 開／關：多撐幾人？",
-     "queue": 8,
+     "queue": 7,
      "st": [
       "On hold (David 12/23: not for now)",
       "暫緩（David 12/23：先不要）",
@@ -586,24 +604,6 @@
      ],
      "time_en": "GPU 7, about 1.5–2 h (estimate)",
      "time_zh": "GPU 7 約 1.5–2 小時（預估）"
-    },
-    {
-     "cat": "memory",
-     "en": "Muse standard test in four steps (with smoke), same vLLM, same Muse BF16, baseline aiDAPTIV off: ① Smoke: NP 1 × 1K / 4K / 16K, off, on  ② NP 1, 5 × 1K / 4K / 16K: off, on cold, reload ③ NP 10, 15, 20 × 1K / 4K / 16K: with / without aiDAPTIV ④ NP 30: with / without aiDAPTIV",
-     "zh": "Muse 標準測試四步驟（含冒煙），同一個 vLLM、同一份 Muse BF16，基準為 aiDAPTIV 關：① 冒煙：NP 1 × 1K／4K／16K，關、開　② NP 1、5 × 1K／4K／16K：關、開・冷、重起後讀回 ③ NP 10、15、20 × 1K／4K／16K：有無 aiDAPTIV ④ NP 30：有無 aiDAPTIV",
-     "study": [
-      "a2"
-     ],
-     "time_en": "GPU 3, about 3–4.25 h (estimate)",
-     "time_zh": "GPU 3，合計約 3–4.25 小時（預估）",
-     "st": [
-      "Approved by David 12/23, waiting to start",
-      "David 12/23 同意開跑，等測試部開始",
-      "ap"
-     ],
-     "queue": 1,
-     "what_en": "With aiDAPTIV on vs off, how do first word and speed differ; at 30 users × 16K, what happens when the overflow goes to SSD",
-     "what_zh": "aiDAPTIV 開與關相比，首字與速度差多少；30 人 × 16K 時，GPU 容納不下的部分改用 SSD 的結果"
     },
     {
      "cat": "memory",
@@ -619,7 +619,7 @@
       "取消（David：不要加 llama.cpp）",
       "bk"
      ],
-     "queue": 9
+     "queue": 8
     }
    ]
   }
