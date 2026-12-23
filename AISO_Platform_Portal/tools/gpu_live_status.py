@@ -212,6 +212,8 @@ def write(rows, now, err=None):
 LR_CFG = os.path.expanduser("~/.config/aiso/live-run.json")   # {"prompts": dir, "out": dir}; local only
 LR_REL = "docs/data/live-run"
 LR_STEPS = ["aidsmoke", "aidstd1", "aidstd2", "aidstd3", "aidans"]
+LR_REPORT = "AISO_PRO6000_aiDAPTIV3051_Muse15_live.json"   # R&D's summary for the 3.05.1 result page (numbers only)
+LR_REPORT_REL = ["data/benchmark-pro6000/" + LR_REPORT, "docs/data/benchmark-pro6000/" + LR_REPORT]
 
 
 def lr_sig():
@@ -220,7 +222,11 @@ def lr_sig():
         p = json.load(open(os.path.join(json.load(open(LR_CFG))["out"], "progress.json")))
     except (OSError, ValueError, KeyError):
         return ""
-    return json.dumps([p.get("step"), p.get("cells_done"), p.get("state") == "step done"])
+    try:
+        rep = json.load(open(os.path.join(json.load(open(LR_CFG))["out"], LR_REPORT))).get("updated")
+    except (OSError, ValueError):
+        rep = None
+    return json.dumps([p.get("step"), p.get("cells_done"), p.get("state") == "step done", rep])
 
 
 def lr_publish(base):
@@ -248,6 +254,10 @@ def lr_publish(base):
         t = os.path.join(pr, "tokens", "%s.json" % q)
         if q and os.path.exists(t) and not os.path.exists(os.path.join(dst, "tokens", "%s.json" % q)):
             shutil.copyfile(t, os.path.join(dst, "tokens", "%s.json" % q))
+    rp = os.path.join(out, LR_REPORT)
+    if os.path.exists(rp):
+        for rel in LR_REPORT_REL:
+            os.makedirs(os.path.dirname(os.path.join(base, rel)), exist_ok=True); shutil.copyfile(rp, os.path.join(base, rel))
     return True
 
 
@@ -277,7 +287,7 @@ def push(d):
     write(d["gpus"], datetime.datetime.strptime(d["checked_at"], "%Y-%m-%d %H:%M").replace(tzinfo=TZ))
     git("add", *[sub + r for r in REL])
     if lr_changed and lr_publish(os.path.join(WT, "AISO_Platform_Portal")):
-        git("add", sub + LR_REL)
+        git("add", sub + LR_REL, *[sub + r for r in LR_REPORT_REL])
     if git("diff", "--cached", "--quiet").returncode == 0:
         print("nothing to commit"); return
     msg = "Live GPU status " + d["checked_at"] + (" (change)" if changed else " (live run)" if lr_changed else " (heartbeat)") + "\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"

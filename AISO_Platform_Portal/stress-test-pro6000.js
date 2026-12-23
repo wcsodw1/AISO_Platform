@@ -11,7 +11,10 @@ const METRICS={
 const SERIES=[{key:"without",label:"Without aiDAPTIV",sum:"Without",color:"#8f9bff"},{key:"cold",label:"Cold (Run1)",sum:"Cold",color:"#ff8a4c"},{key:"warm",label:"Warm (Run2/3 avg)",sum:"Warm",color:"#4fd1b0"}];
 let INPUTS=[1024,2048,4096,8192,16384];const kn=n=>n/1024+"K",ko=o=>o>=1024?o/1024+"K":String(o);
 let DS,MODEL,OUT,NP;
-const runs=()=>DS.pro6000_runs;
+const runs=()=>window.PRO_RUN_FILTER?DS.pro6000_runs.filter(window.PRO_RUN_FILTER):DS.pro6000_runs;
+if(window.PRO_SERIES)window.PRO_SERIES.forEach((s,i)=>Object.assign(SERIES[i],s));
+const MODES=()=>window.PRO_MODES||"Without aiDAPTIV · Cold (Run1) · Warm (Run2/Run3 avg)";
+const FW=()=>DS.thresholds?esc(DS.profile.framework):"vLLM · runtime unverified";
 const models=()=>[...new Set(runs().map(r=>r.model))];
 const outs=m=>[...new Set(runs().filter(r=>r.model===m).map(r=>r.output))].sort((a,b)=>a-b);
 const nps=(m,o)=>[...new Set(runs().filter(r=>r.model===m&&r.output===o).map(r=>r.np))].sort((a,b)=>a-b);
@@ -36,25 +39,27 @@ function notes(){
  $s("pNotes").innerHTML=`<dl class="v2-params">
   <div><dt>Machine<small class="zhs">機器</small></dt><dd>${esc(p.machine)}</dd></div>
   <div><dt>GPUs<small class="zhs">GPU</small></dt><dd>${p.gpu_count_system} in system · ${p.gpus_used} used<small class="zhs">系統 ${p.gpu_count_system} 張，啟用 ${p.gpus_used} 張</small></dd></div>
-  <div><dt>Framework<small class="zhs">框架</small></dt><dd>${esc(p.framework)} · runtime unverified<small class="zhs">版本未核實</small></dd></div>
-  <div><dt>Modes<small class="zhs">模式</small></dt><dd>Without aiDAPTIV · Cold (Run1) · Warm (Run2/Run3 avg)</dd></div>
+  <div><dt>Framework<small class="zhs">框架</small></dt><dd>${DS.thresholds?esc(p.framework):esc(p.framework)+' · runtime unverified<small class="zhs">版本未核實</small>'}</dd></div>
+  <div><dt>Modes<small class="zhs">模式</small></dt><dd>${MODES()}</dd></div>
   <div><dt>Source<small class="zhs">來源</small></dt><dd>${esc(DS.source_file)}</dd></div></dl>
   <p class="v2-fine">${esc(DS.comparability.text)}</p>`;
 }
 const num=(v,d=1)=>Number.isFinite(v)?v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}):"—";
 function params(){
  const p=DS.profile,r=(k,v,c)=>`<div${c?` class="${c}"`:""}><dt>${k}</dt><dd>${v}</dd></div>`;
- $s("pParams").innerHTML=[r("Machine <small class=\"zhs\">機器</small>",esc(p.machine)),r("Framework <small class=\"zhs\">框架</small>","vLLM · runtime unverified"),r("Model <small class=\"zhs\">模型</small>",esc(MODEL)),
+ $s("pParams").innerHTML=[r("Machine <small class=\"zhs\">機器</small>",esc(p.machine)),r("Framework <small class=\"zhs\">框架</small>",FW()),r("Model <small class=\"zhs\">模型</small>",esc(MODEL)),
   r("Input <small class=\"zhs\">輸入</small>",INPUTS.map(kn).join(" / ")),r("Output <small class=\"zhs\">輸出</small>",(OUT).toLocaleString("en-US")+" tokens"),r("NP <small class=\"zhs\">並發</small>",String(NP)),
-  r("GPUs <small class=\"zhs\">GPU</small>",`${p.gpus_used} used of ${p.gpu_count_system}`),r("Modes <small class=\"zhs\">模式</small>","Without aiDAPTIV · Cold (Run1) · Warm (Run2/3 avg)"),r("Source <small class=\"zhs\">來源</small>",esc(DS.source_file).split("; ").join("<br>"),"st-src")].join("");
+  r("GPUs <small class=\"zhs\">GPU</small>",`${p.gpus_used} used of ${p.gpu_count_system}`),r("Modes <small class=\"zhs\">模式</small>",MODES()),r("Source <small class=\"zhs\">來源</small>",esc(DS.source_file).split("; ").join("<br>"),"st-src")].join("");
 }
 function table(){
  const f=(o,k,mk,d)=>{const v=o&&o[k]&&o[k][mk];return `<td>${num(k==="ttft_ms"?v/1000:v,d)}</td>`};
- const rows=INPUTS.map(i=>{const r=cell(i);if(!r)return `<tr class="st-ovrow"><td>${kn(i)}</td><td colspan="12"><span class="st-wait">未測 Not tested</span></td></tr>`;
-  return `<tr><td>${kn(i)}</td>${SERIES.map(s=>f(r,"ttft_ms",s.key,2)).join("")}${SERIES.map(s=>f(r,"tpot_ms",s.key,1)).join("")}${SERIES.map(s=>f(r,"normalized_tps",s.key,1)).join("")}${SERIES.map(s=>f(r,"aggregate_tps",s.key,1)).join("")}</tr>`}).join("");
+ const TH=DS.thresholds,pass=r=>{if(!TH||!r.status)return "";const ok=r.status==="PASS";const p95=r.ttft_p95_ms||{},mn=r.decode_tps_min||{},fl=r.failed||{};const why=SERIES.filter(s=>p95[s.key]!=null).map(s=>`${s.sum}: p95 ${num(p95[s.key]/1000,2)} s · min ${num(mn[s.key],1)} tok/s · ${fl[s.key]||0} failed`).join("<br>");return `<td class="l"><b style="color:${ok?"#6fdc9a":"#ef8f78"}">${ok?"✅ PASS":"❌ OVER"}</b><small>${why}</small></td>`};
+ const rows=INPUTS.map(i=>{const r=cell(i);if(!r)return `<tr class="st-ovrow"><td>${kn(i)}</td><td colspan="${TH?13:12}"><span class="st-wait">未測 Not tested</span></td></tr>`;
+  return `<tr><td>${kn(i)}</td>${pass(r)}${SERIES.map(s=>f(r,"ttft_ms",s.key,2)).join("")}${SERIES.map(s=>f(r,"tpot_ms",s.key,1)).join("")}${SERIES.map(s=>f(r,"normalized_tps",s.key,1)).join("")}${SERIES.map(s=>f(r,"aggregate_tps",s.key,1)).join("")}</tr>`}).join("");
  const grp=(t,u)=>`<th class="l" colspan="3">${t}<small>${u}</small></th>`;
  $s("pTableSub").textContent=`${MODEL} · Output ${ko(OUT)} · NP${NP} · Without / Cold / Warm 並排；「—」= 該欄沒有資料。`;
- $s("pTable").innerHTML=`<thead><tr><th rowspan="2">Input</th>${grp("TTFT","s")}${grp("TPOT","ms")}${grp("TPS Norm","tok/s/請求")}${grp("Aggregate","tok/s")}</tr><tr>${[0,1,2,3].map(()=>SERIES.map(s=>`<th>${esc(s.sum)}</th>`).join("")).join("")}</tr></thead><tbody>${rows}</tbody>`;
+ const thP=TH?`<th rowspan="2" class="l">Pass<small>達標：首字 p95 ≤${TH.ttft_p95_ms_max/1000} 秒、最慢 ≥${TH.decode_tps_min} tok/s、${TH.failed} 失敗</small></th>`:"";
+ $s("pTable").innerHTML=`<thead><tr><th rowspan="2">Input</th>${thP}${grp("TTFT","s")}${grp("TPOT","ms")}${grp("TPS Norm","tok/s/請求")}${grp("Aggregate","tok/s")}</tr><tr>${[0,1,2,3].map(()=>SERIES.map(s=>`<th>${esc(s.sum)}</th>`).join("")).join("")}</tr></thead><tbody>${rows}</tbody>`;
 }
 function cover(){
  const rows=models().flatMap(m=>outs(m).map(o=>{const n=nps(m,o);return `<tr><td>${esc(m)}</td><td>Output ${ko(o)}</td><td>NP${n.join(" / NP")} · ${runs().filter(r=>r.model===m&&r.output===o).length} 組</td></tr>`})).join("");
