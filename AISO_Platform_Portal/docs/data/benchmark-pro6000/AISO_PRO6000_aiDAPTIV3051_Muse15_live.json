@@ -1,6 +1,6 @@
 {
  "dataset": "PRO6000 aiDAPTIV 3.05.1 (NXUNA305.1) · Muse Glimmer 1.5 30B",
- "updated": "2026-12-24 01:41",
+ "updated": "2026-12-24 01:50",
  "live": true,
  "note": "Without = aiDAPTIV off; Cold = aiDAPTIV on, first time; Warm = aiDAPTIV on, after a server restart, read back from SSD (NP 1, 5 and 30; at NP 30 the 100 GB SSD cache was too small, 0 hits). Each cell: 1 warm-up round not counted, then 3 scored rounds, new questions every round.",
  "comparability": {
@@ -813,31 +813,31 @@
    "gpu": 3,
    "ttft_ms": {
     "without": 25038.4,
-    "cold": 26710.8
+    "cold": 26799.5
    },
    "ttft_p95_ms": {
     "without": 38533.0,
-    "cold": 39500.0
+    "cold": 39670.0
    },
    "ttft_max_ms": {
     "without": 38557.0,
-    "cold": 39600.0
+    "cold": 39690.0
    },
    "tpot_ms": {
     "without": 59.541,
-    "cold": 58.67
+    "cold": 58.731
    },
    "aggregate_tps": {
     "without": 178.7,
-    "cold": 177.1
+    "cold": 176.8
    },
    "normalized_tps": {
     "without": 11.91,
-    "cold": 11.81
+    "cold": 11.79
    },
    "decode_tps_min": {
     "without": 13.16,
-    "cold": 13.27
+    "cold": 13.26
    },
    "n": {
     "without": 45,
@@ -850,8 +850,15 @@
    "status": "OVER",
    "phase": "aidstd2",
    "ssd_gb": {
-    "cold": 100
-   }
+    "cold": 500
+   },
+   "ssd100_ttft_p95_ms": {
+    "cold": 39600
+   },
+   "nvme_overlap": [
+    "cold"
+   ],
+   "note": "cold 與另一張卡的 aiDAPTIV 同時用 NVMe"
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -970,45 +977,52 @@
    "gpu": 3,
    "ttft_ms": {
     "without": 31580.7,
-    "cold": 33555.0
+    "cold": 33590.1
    },
    "ttft_p95_ms": {
     "without": 51427.0,
-    "cold": 52832.0
+    "cold": 52922.0
    },
    "ttft_max_ms": {
     "without": 51532.0,
-    "cold": 52940.0
+    "cold": 53025.0
    },
    "tpot_ms": {
     "without": 69.335,
-    "cold": 68.705
+    "cold": 68.768
    },
    "aggregate_tps": {
     "without": 199.8,
-    "cold": 197.2
+    "cold": 197.0
    },
    "normalized_tps": {
     "without": 9.99,
-    "cold": 9.86
+    "cold": 9.85
    },
    "decode_tps_min": {
     "without": 10.89,
-    "cold": 10.9
+    "cold": 10.89
    },
    "n": {
     "without": 60,
-    "cold": 60
+    "cold": 40
    },
    "failed": {
     "without": 0,
     "cold": 0
    },
    "status": "OVER",
+   "note": "cold 只有 2 輪；cold 與另一張卡的 aiDAPTIV 同時用 NVMe",
    "phase": "aidstd2",
    "ssd_gb": {
-    "cold": 100
-   }
+    "cold": 500
+   },
+   "ssd100_ttft_p95_ms": {
+    "cold": 52832
+   },
+   "nvme_overlap": [
+    "cold"
+   ]
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -1020,7 +1034,7 @@
    "ttft_ms": {
     "without": 4603.6,
     "cold": 4899.1,
-    "warm": 471.9
+    "warm": 475.9
    },
    "ttft_p95_ms": {
     "without": 4722.0,
@@ -1030,22 +1044,22 @@
    "ttft_max_ms": {
     "without": 4724.0,
     "cold": 4984.0,
-    "warm": 499.0
+    "warm": 500.0
    },
    "tpot_ms": {
     "without": 50.029,
     "cold": 50.004,
-    "warm": 49.761
+    "warm": 49.694
    },
    "aggregate_tps": {
     "without": 550.7,
     "cold": 548.1,
-    "warm": 597.9
+    "warm": 598.7
    },
    "normalized_tps": {
     "without": 18.36,
     "cold": 18.27,
-    "warm": 19.93
+    "warm": 19.96
    },
    "decode_tps_min": {
     "without": 19.66,
@@ -1055,7 +1069,7 @@
    "n": {
     "without": 90,
     "cold": 90,
-    "warm": 60
+    "warm": 90
    },
    "failed": {
     "without": 0,
@@ -1063,7 +1077,6 @@
     "warm": 0
    },
    "status": "OVER",
-   "note": "warm 只有 2 輪；cold 與另一張卡的 aiDAPTIV 同時用 NVMe",
    "phase": "aidstd3b",
    "ssd_gb": {
     "cold": 500,
@@ -1074,8 +1087,10 @@
     "warm": 4956
    },
    "nvme_overlap": [
-    "cold"
-   ]
+    "cold",
+    "warm"
+   ],
+   "note": "cold、warm 與另一張卡的 aiDAPTIV 同時用 NVMe"
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -1087,37 +1102,37 @@
    "ttft_ms": {
     "without": 13439.7,
     "cold": 14878.2,
-    "warm": 14880.8
+    "warm": 716.7
    },
    "ttft_p95_ms": {
     "without": 18571.0,
     "cold": 19342.0,
-    "warm": 19325.0
+    "warm": 769.0
    },
    "ttft_max_ms": {
     "without": 18612.0,
     "cold": 19388.0,
-    "warm": 19372.0
+    "warm": 775.0
    },
    "tpot_ms": {
     "without": 57.607,
     "cold": 56.977,
-    "warm": 57.227
+    "warm": 52.474
    },
    "aggregate_tps": {
     "without": 424.5,
     "cold": 419.9,
-    "warm": 418.4
+    "warm": 564.7
    },
    "normalized_tps": {
     "without": 14.15,
     "cold": 14.0,
-    "warm": 13.95
+    "warm": 18.82
    },
    "decode_tps_min": {
     "without": 15.12,
     "cold": 15.26,
-    "warm": 15.2
+    "warm": 19.04
    },
    "n": {
     "without": 90,
@@ -1133,16 +1148,17 @@
    "phase": "aidstd3b",
    "ssd_gb": {
     "cold": 500,
-    "warm": 100
+    "warm": 500
    },
    "ssd100_ttft_p95_ms": {
-    "cold": 19397
+    "cold": 19397,
+    "warm": 19370
    },
    "nvme_overlap": [
-    "cold"
+    "cold",
+    "warm"
    ],
-   "note": "cold 與另一張卡的 aiDAPTIV 同時用 NVMe；讀回沒有命中（external hit 0）：aiDAPTIV SSD 設 100 GB（4 組 × 25 GB，約 196 萬 token，研發部估算），少於 30 人冷寫入約 263 萬 token；先寫的被擠掉，依序讀回時每次沒命中又擠掉下一題要讀的",
-   "ssd_reload_hit": 0
+   "note": "cold、warm 與另一張卡的 aiDAPTIV 同時用 NVMe"
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -1154,37 +1170,37 @@
    "ttft_ms": {
     "without": 44338.8,
     "cold": 46832.3,
-    "warm": 46961.6
+    "warm": 1602.7
    },
    "ttft_p95_ms": {
     "without": 77012.0,
     "cold": 79324.0,
-    "warm": 79515.0
+    "warm": 1996.0
    },
    "ttft_max_ms": {
     "without": 77152.0,
     "cold": 79580.0,
-    "warm": 79795.0
+    "warm": 2007.0
    },
    "tpot_ms": {
     "without": 86.556,
     "cold": 86.392,
-    "warm": 86.669
+    "warm": 56.044
    },
    "aggregate_tps": {
     "without": 231.2,
     "cold": 227.2,
-    "warm": 226.5
+    "warm": 521.3
    },
    "normalized_tps": {
     "without": 7.71,
     "cold": 7.57,
-    "warm": 7.55
+    "warm": 17.38
    },
    "decode_tps_min": {
     "without": 8.26,
     "cold": 8.2,
-    "warm": 8.17
+    "warm": 17.79
    },
    "n": {
     "without": 90,
@@ -1200,16 +1216,17 @@
    "phase": "aidstd3b",
    "ssd_gb": {
     "cold": 500,
-    "warm": 100
+    "warm": 500
    },
    "ssd100_ttft_p95_ms": {
-    "cold": 79517
+    "cold": 79517,
+    "warm": 79684
    },
    "nvme_overlap": [
-    "cold"
+    "cold",
+    "warm"
    ],
-   "note": "cold 與另一張卡的 aiDAPTIV 同時用 NVMe；讀回沒有命中（external hit 0）：aiDAPTIV SSD 設 100 GB（4 組 × 25 GB，約 196 萬 token，研發部估算），少於 30 人冷寫入約 263 萬 token；先寫的被擠掉，依序讀回時每次沒命中又擠掉下一題要讀的",
-   "ssd_reload_hit": 0
+   "note": "cold、warm 與另一張卡的 aiDAPTIV 同時用 NVMe"
   }
  ],
  "superseded_runs": [
