@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-23 17:17",
+ "as_of": "2026-12-23 17:18",
  "sections": [
   {
    "key": "done",
@@ -479,7 +479,7 @@
      "study": [
       "kl"
      ],
-     "queue": 3,
+     "queue": 2,
      "cat": "models",
      "zh": "壓成 Q4 後品質掉多少？",
      "en": "How much quality does Q4 lose?",
@@ -495,7 +495,7 @@
      "study": [
       "c1"
      ],
-     "queue": 4,
+     "queue": 3,
      "cat": "speedup",
      "zh": "Basalt＋前綴快取，共用文件 1–32 人，一張卡能撐幾人？",
      "en": "Basalt + prefix cache, shared document, 1–32 users: users per card?",
@@ -511,7 +511,7 @@
      "study": [
       "c2"
      ],
-     "queue": 5,
+     "queue": 4,
      "cat": "speedup",
      "zh": "同 C1",
      "en": "Same as C1",
@@ -527,7 +527,7 @@
      "study": [
       "c3"
      ],
-     "queue": 6,
+     "queue": 5,
      "cat": "speedup",
      "zh": "vLLM＋前綴快取加測 12–32 人，上限到幾人？",
      "en": "vLLM + prefix cache, extra 12–32 users: where is the limit?",
@@ -543,7 +543,7 @@
      "study": [
       "c4"
      ],
-     "queue": 7,
+     "queue": 6,
      "cat": "deploy",
      "zh": "Dynamo 兩卡＋前綴快取",
      "en": "Dynamo, two cards + prefix cache",
@@ -559,7 +559,7 @@
      "study": [
       "c5"
      ],
-     "queue": 8,
+     "queue": 7,
      "cat": "deploy",
      "zh": "llama.cpp QAT＋MTP＋批次",
      "en": "llama.cpp QAT + MTP + batching",
@@ -573,9 +573,9 @@
     },
     {
      "cat": "memory",
-     "en": "aiDAPTIV on / off vs llama.cpp Q4_K_M: how many more users?",
-     "zh": "aiDAPTIV 開／關對 llama.cpp Q4_K_M：多撐幾人？",
-     "queue": 9,
+     "en": "aiDAPTIV on / off: how many more users?",
+     "zh": "aiDAPTIV 開／關：多撐幾人？",
+     "queue": 8,
      "st": [
       "On hold (David 12/23: not for now)",
       "暫緩（David 12/23：先不要）",
@@ -589,35 +589,35 @@
     },
     {
      "cat": "memory",
-     "en": "Muse with aiDAPTIV, new design: 8K, 1–96 users",
-     "zh": "Muse 搭配 aiDAPTIV（新版設計：8K、1–96 人）",
+     "en": "Muse with aiDAPTIV, 8K, 1/4/16/32/48/64/80/96 users; baseline = same vLLM, same Muse BF16, aiDAPTIV off",
+     "zh": "Muse 搭配 aiDAPTIV，8K、1/4/16/32/48/64/80/96 人；比較基準＝同一個 vLLM、同一份 Muse BF16、aiDAPTIV 關",
      "study": [
       "a2"
      ],
      "time_en": "GPU 3, after David confirms",
      "time_zh": "GPU 3，David 確認後開跑",
      "st": [
-      "Awaiting David's confirmation of the new design",
-      "等 David 確認新版設計",
+      "Awaiting David: spec to confirm",
+      "規格待 David 確認",
       "ap"
      ],
      "queue": 1
     },
     {
      "cat": "memory",
-     "en": "Muse llama.cpp Q4_K_M baseline, same day, same card",
-     "zh": "Muse llama.cpp Q4_K_M 基準，同天同卡",
+     "en": "Muse llama.cpp Q4_K_M baseline",
+     "zh": "Muse llama.cpp Q4_K_M 基準",
      "study": [
       "a3"
      ],
-     "time_en": "GPU 3, after A2",
-     "time_zh": "GPU 3，A2 之後",
+     "time_en": "Not run",
+     "time_zh": "不執行",
      "st": [
-      "Awaiting David's confirmation",
-      "等 David 確認",
-      "ap"
+      "Cancelled (David: no llama.cpp)",
+      "取消（David：不要加 llama.cpp）",
+      "bk"
      ],
-     "queue": 2
+     "queue": 9
     }
    ]
   }
@@ -853,22 +853,22 @@
   },
   {
    "k": "a1",
-   "en": "A1 | Gemma 4 26B baseline (not the same baseline: engine and weights differ)",
-   "zh": "A1｜Gemma 4 26B 基準（非同基準：引擎與權重不同）",
+   "en": "A1 | Gemma 4 26B, aiDAPTIV on / off",
+   "zh": "A1｜Gemma 4 26B，aiDAPTIV 開／關",
    "href": "research.html#cat-biz",
    "cat": "memory"
   },
   {
    "k": "a2",
-   "en": "A2 | Muse Glimmer 1.5 30B safetensors capacity (not the same baseline: engine and weights differ)",
-   "zh": "A2｜Muse Glimmer 1.5 30B safetensors 容量（非同基準：引擎與權重不同）",
+   "en": "A2 | Muse Glimmer 1.5 30B capacity with aiDAPTIV (baseline: same vLLM, same BF16, aiDAPTIV off)",
+   "zh": "A2｜Muse Glimmer 1.5 30B 容量（基準：同 vLLM、同 BF16、aiDAPTIV 關）",
    "href": "glimmer-report.html",
    "cat": "memory"
   },
   {
    "k": "a3",
-   "en": "A3 | Muse Q4_K_M baseline (not the same baseline: engine and weights differ)",
-   "zh": "A3｜Muse Q4_K_M 基準（非同基準：引擎與權重不同）",
+   "en": "A3 | Muse llama.cpp baseline (cancelled)",
+   "zh": "A3｜Muse llama.cpp 基準（取消）",
    "href": "glimmer-report.html",
    "cat": "memory"
   }
