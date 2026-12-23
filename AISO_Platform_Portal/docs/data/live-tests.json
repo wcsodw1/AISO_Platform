@@ -1789,7 +1789,7 @@
  ],
  "today": {
   "date": "2026-12-23",
-  "updated": "21:31",
+  "updated": "21:45",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1800,8 +1800,8 @@
     "status": "run",
     "start": "20:06",
     "end": "00:30–01:30",
-    "note_zh": "執行中：步驟 ② 第一階段，正在跑重起讀回（39／54 格），約 21:45 跑完；接著第二階段。①冒煙 20:30 完成。全部預計 00:30–01:30（含 ⑤，預估）",
-    "note_en": "Running: step 2 stage 1, reload in progress (39/54 cells), done ~21:45; stage 2 next. Smoke done 20:30. All done ~00:30–01:30 incl. step 5 (estimate)"
+    "note_zh": "執行中：步驟 ③ 第二階段（NP 10／15／20，21:45 開始）；①② 已完成。全部預計 00:30–01:30（含 ⑤，預估）",
+    "note_en": "Running: step 3 stage 2 (NP 10/15/20, from 21:45); steps 1–2 done. All done ~00:30–01:30 incl. step 5 (estimate)"
    },
    {
     "n": 5,
