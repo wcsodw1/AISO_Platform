@@ -953,3 +953,4 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-vfine li small.zhs{white-space:normal}
 
 .cz .cz-v1c td.cz-vsc{font-weight:700;color:#f4efe4}
+.cz .cz-vrefl .cz-vrefi{display:block;margin-top:4px;color:#e8d98a;font-size:16px}.cz .cz-vrefl .cz-vrefi small.zhs{white-space:normal}

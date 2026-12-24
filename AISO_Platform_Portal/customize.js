@@ -914,6 +914,7 @@
     { n: 6, tip: ["Production LLM serving workloads: how requests and their lengths behave", "正式環境 LLM 服務負載：請求與長度的特性"],
       ref: 'Xiang, Y., et al. (6 authors). ServeGen: Workload Characterization and Generation of Large Language Model Serving in Production. arXiv:2505.09999, 2025 (NSDI\'26).', url: "https://arxiv.org/abs/2505.09999" },
     { n: 7, tip: ["1M chat conversations: on average 69.5 tokens per prompt, 214.5 per response, 2.0 turns", "100 萬則對話：平均每則提示 69.5 tokens、回答 214.5、2.0 輪"],
+      inp: ["Input length: Section 3.1 Table 1 — 69.5 tokens per prompt on average (Llama 2 tokenizer), 214.5 per response, 2.0 turns.", "輸入長度：第 3.1 節表 1——每則提示平均 69.5 tokens（Llama 2 tokenizer）、回答 214.5、2.0 輪。"],
       ref: 'Zheng, L., et al. (13 authors). LMSYS-Chat-1M: A Large-Scale Real-World LLM Conversation Dataset. arXiv:2309.11998, 2023.', url: "https://arxiv.org/abs/2309.11998" },
     { n: 8, tip: ["Coding agents: successful mini-SWE-agent runs typically stay under 20k-30k tokens", "Coding Agent：成功的 mini-SWE-agent 對話多在 2 萬～3 萬 tokens 以下"],
       ref: 'Raju, R., et al. (5 authors). The Limits of Long-Context Reasoning in Automated Bug Fixing. arXiv:2602.16069, 2026.', url: "https://arxiv.org/abs/2602.16069" },
@@ -937,9 +938,11 @@
       ref: "GPU World. NVIDIA DGX B300 Price & Quote.", url: "https://gpuworld.ai/intl/hardware-part/nvidia-dgx-b300" },
     { n: 18, tip: ["Bank of Taiwan USD spot sell 33.045 (8 Dec 2026)", "臺灣銀行美金即期賣出 33.045（2026-12-08）"],
       ref: "臺灣銀行 Bank of Taiwan. 美金即期匯率 USD spot rate history. 2026-12-08.", url: "https://rate.bot.com.tw/xrt/quote/l6m/USD/spot" },
-    { n: 19, tip: ["Kimi Mooncake long-context chat traces: median input about 6.9K (basis for long documents 8K)", "Kimi Mooncake 長上下文對話紀錄：輸入中位數約 6.9K（長文本 8K 的依據）"],
+    { n: 19, tip: ["Kimi Mooncake traces (one hour of online requests): average input 8,596 tokens (tool and agent), 12,035 (conversation)", "Kimi Mooncake 紀錄（一小時線上請求）：平均輸入 8,596 tokens（工具與 Agent）、12,035（對話）"],
+      inp: ["Input length: README “Workloads” table, Avg input length — tool and agent 8,596 tokens (23,608 requests), conversation 12,035 (12,031 requests); averages only, no median.", "輸入長度：README「Workloads」表 Avg input length——工具與 Agent 8,596 tokens（23,608 筆）、對話 12,035（12,031 筆）；只有平均，無中位數。"],
       ref: "Qin, R., et al. Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving. FAST'25 traces.", url: "https://github.com/kvcache-ai/Mooncake/tree/main/FAST25-release/traces" },
-    { n: 20, tip: ["Azure / Splitwise production traces: median conversation input about 1K (basis for general chat 4K)", "Azure／Splitwise 正式環境紀錄：對話輸入中位數約 1K（一般對話 4K 的依據）"],
+    { n: 20, tip: ["Azure production traces (Splitwise): median prompt 1,020 tokens (conversation), 1,500 (coding)", "Azure 正式環境紀錄（Splitwise）：提示中位數 1,020 tokens（對話）、1,500（Coding）"],
+      inp: ["Input length: Section III-A “Number of prompt and generated tokens”, Fig. 3(a) — conversation median 1,020 prompt tokens, coding median 1,500 (Azure, 20 minutes, 2023-11-11).", "輸入長度：第 III-A 節「Number of prompt and generated tokens」、圖 3(a)——對話提示中位數 1,020 tokens、Coding 1,500（Azure，20 分鐘，2023-11-11）。"],
       ref: "Patel, P., et al. Splitwise: Efficient Generative LLM Inference Using Phase Splitting. arXiv:2311.18677, 2023.", url: "https://arxiv.org/abs/2311.18677" }
   ];
   function vcite(ns) {
@@ -953,7 +956,7 @@
     var list = VREFS.filter(function (r) { return used[r.n]; });
     if (!list.length && !ex) return html;
     html = html.replace(/href="#czRef(\d+)"/g, 'href="#czRef' + key + '-$1"');
-    var li = function (r) { return '<li id="czRef' + key + "-" + r.n + '"><b>[' + r.n + "]</b> " + r.ref + ' <a href="' + r.url + '">' + r.url.replace(/^https?:\/\//, "").split("/")[0] + "</a></li>"; };
+    var li = function (r) { return '<li id="czRef' + key + "-" + r.n + '"><b>[' + r.n + "]</b> " + r.ref + ' <a href="' + r.url + '">' + r.url.replace(/^https?:\/\//, "").split("/")[0] + "</a>" + (r.inp ? '<span class="cz-vrefi">' + r.inp[0] + '<small class="zhs">' + r.inp[1] + "</small></span>" : "") + "</li>"; };
     /* David 2026-12-08 「收合呢？？？？」: each section's References is one folded block, title shows the count; the
        citations open it (click handler opens the closest <details>). The older "Show all N" partial fold is gone. */
     var box = '<details class="cz-vis-method cz-vrefs"><summary class="cz-vcalc"><i class="cz-vcarr" aria-hidden="true">▶</i><span class="cz-vct">' +
