@@ -1168,10 +1168,11 @@
      Replaces the 12/15 preliminary sizing (vLLM 50 per GPU, 3 s bar) on the machine cards. */
   var RD17 = { p1: 2, p1n: 1, p2: 12, p2n: 7, p2s: 14 };   /* R&D 12/18 at peak 20% / normal 10%: GPUs 13 / 7 and 96 / 49; spares ≈ +10% (96 → about 106 = 14 servers) */
   function rd17Pro() {
-    return '<span class="cz-r17b">Phase 1: ' + RD17.p1 + ' servers (peak ' + PK1 + ' users)<small class="zhs">Phase 1：' + RD17.p1 + ' 台（巔峰 ' + PK1 + ' 人）</small></span>' +
-      '<span class="cz-r17l">Phase 2: ' + RD17.p2 + ' servers (peak ' + PK2 + ' users; about ' + RD17.p2s + ' with spares)<small class="zhs">Phase 2：' + RD17.p2 + ' 台（巔峰 ' + PK2 + ' 人，含備援約 ' + RD17.p2s + ' 台）</small></span>' +
+    return '<span class="cz-r17b vp1">Phase 1: ' + RD17.p1 + ' servers (peak ' + PK1 + ' users)<small class="zhs">Phase 1：' + RD17.p1 + ' 台（巔峰 ' + PK1 + ' 人）</small></span>' +
+      '<span class="cz-r17l vp2">Phase 2: ' + RD17.p2 + ' servers (peak ' + PK2 + ' users; about ' + RD17.p2s + ' with spares)<small class="zhs">Phase 2：' + RD17.p2 + ' 台（巔峰 ' + PK2 + ' 人，含備援約 ' + RD17.p2s + ' 台）</small></span>' +
       '<span class="cz-r17s">Users per GPU: Gemma 4 26B Basalt ≥19 · Qwen3.6 llama.cpp about 10 · Qwen3.8 llama.cpp about 5<small class="zhs">每卡人數：Gemma 4 26B Basalt ≥19 人・Qwen3.6 llama.cpp 約 10 人・Qwen3.8 llama.cpp 約 5 人</small></span>' +
-      '<span class="cz-r17s">Bar: first word p95 ≤5 s, ≥20 tok/s per user. Normal use: Phase 1 ' + RD17.p1n + ' servers, Phase 2 ' + RD17.p2n + ' servers. Three models one third each (assumed).<small class="zhs">門檻：首字 p95 ≤5 秒、每人 ≥20 tok/s。平時：Phase 1 ' + RD17.p1n + ' 台、Phase 2 ' + RD17.p2n + ' 台。三個模型各占 1／3（假設）。</small></span>' +
+      '<span class="cz-r17s vp1">Bar: first word p95 ≤5 s, ≥20 tok/s per user. Normal use: Phase 1 ' + RD17.p1n + ' servers. Three models one third each (assumed).<small class="zhs">門檻：首字 p95 ≤5 秒、每人 ≥20 tok/s。平時：Phase 1 ' + RD17.p1n + ' 台。三個模型各占 1／3（假設）。</small></span>' +
+      '<span class="cz-r17s vp2">Bar: first word p95 ≤5 s, ≥20 tok/s per user. Normal use: Phase 2 ' + RD17.p2n + ' servers. Three models one third each (assumed).<small class="zhs">門檻：首字 p95 ≤5 秒、每人 ≥20 tok/s。平時：Phase 2 ' + RD17.p2n + ' 台。三個模型各占 1／3（假設）。</small></span>' +
       '<span class="cz-r17s">R&D 12/17<small class="zhs">研發部 12/17</small> <span class="cz-r17i" tabindex="0" title="12/15 preliminary (vLLM 50 per GPU, 3 s bar, 1 server), superseded by 12/17. 12/15 初步（vLLM 每卡 50 人、3 秒門檻、1 台），已被 12/17 取代。">ⓘ</span></span>';
   }
   /* David 2026-12-17 「依照我們的換算比例求出啊 講的專業一點好嗎 memory budget bandwidth與 model以及使用情境 簡單一句提到」:
@@ -1200,12 +1201,12 @@
     var mem = e.capped ? ["memory budget " + e.vram + " GB per GPU sets the users per GPU", "記憶體預算每卡 " + e.vram + " GB 為上限"] :
       ["memory budget " + e.vram + " GB per GPU is enough (" + e.memMin + "+ users at the 10.6K average input)", "記憶體預算每卡 " + e.vram + " GB 足夠（平均輸入 10.6K 可放 " + e.memMin + " 人以上）"];
     return '<span class="cz-r17e">Estimate · not tested<small class="zhs">估算・未實測</small></span>' +
-      '<span class="cz-r17b">Phase 1: ' + e.p1 + ' servers (peak ' + PK1 + ' users)<small class="zhs">Phase 1：' + e.p1 + ' 台（巔峰 ' + PK1 + ' 人）</small></span>' +
-      '<span class="cz-r17l">Phase 2: ' + e.p2 + ' servers (peak ' + PK2 + ' users)<small class="zhs">Phase 2：' + e.p2 + ' 台（巔峰 ' + PK2 + ' 人）</small></span>' +
+      '<span class="cz-r17b vp1">Phase 1: ' + e.p1 + ' servers (peak ' + PK1 + ' users)<small class="zhs">Phase 1：' + e.p1 + ' 台（巔峰 ' + PK1 + ' 人）</small></span>' +
+      '<span class="cz-r17l vp2">Phase 2: ' + e.p2 + ' servers (peak ' + PK2 + ' users)<small class="zhs">Phase 2：' + e.p2 + ' 台（巔峰 ' + PK2 + ' 人）</small></span>' +
       '<span class="cz-r17s">Users per GPU: ' + e.per.map(function (x) { return x.name + " " + x.n; }).join(" · ") + '<small class="zhs">每卡人數：' + e.per.map(function (x) { return x.name + " " + x.n + " 人"; }).join("・") + "</small></span>" +
       '<span class="cz-r17s">Estimate, not tested: memory bandwidth ' + tb + ' TB/s, ' + rx + '× PRO 6000; ' + mem[0] + '; same models (Gemma 4 26B, Qwen3.6, Qwen3.8, one third each) and VIS use case as PRO 6000.' +
       '<small class="zhs">估算（未實測）：記憶體頻寬 ' + tb + ' TB/s，為 PRO 6000 的 ' + rx + ' 倍；' + mem[1] + '；模型（Gemma 4 26B、Qwen3.6、Qwen3.8 各 1／3）與 VIS 使用情境同 PRO 6000。</small></span>' +
-      '<span class="cz-r17s">Normal use: Phase 1 ' + e.p1n + ', Phase 2 ' + e.p2n + ' servers.<small class="zhs">平時：Phase 1 ' + e.p1n + ' 台、Phase 2 ' + e.p2n + " 台。</small></span>";
+      '<span class="cz-r17s vp1">Normal use: Phase 1 ' + e.p1n + ' servers.<small class="zhs">平時：Phase 1 ' + e.p1n + ' 台。</small></span><span class="cz-r17s vp2">Normal use: Phase 2 ' + e.p2n + ' servers.<small class="zhs">平時：Phase 2 ' + e.p2n + " 台。</small></span>";
   }
   /* David 2026-12-09: keep the original Servers design (big number, GPUs ÷ 8 line, hardware line) but for each machine the customer picked */
   function vmServers(res, people) {
@@ -1405,8 +1406,8 @@
         '<li><a href="https://lenovopress.lenovo.com/lp2130-lenovo-llm-sizing-guide" target="_blank" rel="noopener">Lenovo LLM sizing guide</a><small class="zhs">以尖峰規劃</small></li></ul>');
     var p3 = part(3, "Hardware to buy", "需購買的硬體",
       "", "",
-      '<p class="cz-s17b">Phase 1 (peak ' + PK1 + ' users): ' + RD17.p1 + ' servers<small class="zhs">Phase 1（巔峰 ' + PK1 + ' 人）：' + RD17.p1 + ' 台</small></p>' +
-      '<p class="cz-s17b">Phase 2 (peak ' + PK2 + ' users): ' + RD17.p2 + ' servers (about ' + RD17.p2s + ' with spares)<small class="zhs">Phase 2（巔峰 ' + PK2 + ' 人）：' + RD17.p2 + ' 台（含備援約 ' + RD17.p2s + ' 台）</small></p>' +
+      '<p class="cz-s17b vp1">Phase 1 (peak ' + PK1 + ' users): ' + RD17.p1 + ' servers<small class="zhs">Phase 1（巔峰 ' + PK1 + ' 人）：' + RD17.p1 + ' 台</small></p>' +
+      '<p class="cz-s17b vp2">Phase 2 (peak ' + PK2 + ' users): ' + RD17.p2 + ' servers (about ' + RD17.p2s + ' with spares)<small class="zhs">Phase 2（巔峰 ' + PK2 + ' 人）：' + RD17.p2 + ' 台（含備援約 ' + RD17.p2s + ' 台）</small></p>' +
       '<p class="cz-fine">Gemma 4 26B ≥19 per GPU, Qwen3.6 about 10, Qwen3.8 about 5; bar: first word p95 ≤5 s, ≥20 tok/s per user (R&D 12/17).<small class="zhs">Gemma 4 26B ≥19 人／卡、Qwen3.6 約 10、Qwen3.8 約 5；門檻首字 p95 ≤5 秒、每人 ≥20 tok/s（研發部 12/17）。</small></p>' +
       '<details class="cz-v3old"><summary>ⓘ 12/15 preliminary figures (superseded by 12/17)<small class="zhs">ⓘ 12/15 初步數字（已被 12/17 取代）</small></summary>' + vis3s() + '<p class="cz-fine">Earlier estimate, without the 3 s first-word bar; no longer used. PRO6000 from the 12/10 Slot test; other machines from memory only.<small class="zhs">先前估算，未套 3 秒首字門檻，已不採用。PRO6000 依 12/10 Slot 測試推算；其他機型僅依記憶體換算。</small></p>' + visSumHw(rs, phase) + "</details>");
     return '<section class="cz-vsumm"><header class="cz-vsh">' + vh("Σ", "Summary", "摘要") + '<p class="cz-vnote">All figures are estimates until tested<small class="zhs">實測前皆為預估</small></p></header>' +

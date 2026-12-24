@@ -940,3 +940,8 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-v5c .cz-v5mt thead th{font-weight:700;color:var(--mut)!important}.cz .cz-v5c .cz-v5mt tbody th{font-weight:700;width:9em}.cz .cz-v5mt .cz-v5e{display:block;font-size:16px;color:#98a0ad;font-weight:400}
 .cz .cz-v5mt a{color:var(--gold,#d8c779)}.cz .cz-v5x .cz-v5why{color:#f2b441}
 .cz .cz-v5c tr.cz-v5xr b{display:inline}.cz .cz-v5c .cz-v5mt th,.cz .cz-v5c .cz-v5mt td{width:auto}.cz .cz-v5c .cz-v5mt{table-layout:fixed}.cz .cz-v5c .cz-v5mt th:nth-child(1){width:18%}.cz .cz-v5c .cz-v5mt th:nth-child(2){width:22%}.cz .cz-v5c .cz-v5mt th:nth-child(3){width:20%}.cz .cz-v5c .cz-v5mt th:nth-child(4){width:40%}.cz .cz-v5c .cz-v5mt tbody th{width:auto}
+/* David 2026-12-24 「標題顏色大小也是視覺跟內文好區分」: section titles gold and larger than body text */
+.cz .cz-vpn,.cz .cz-vpn small.zhs{color:#e8d98a;font-size:22px}
+.cz .cz-vpn{padding-bottom:8px;border-bottom:1px solid #6b5a2a}
+.cz .cz-vpn i{background:#e8d98a}
+.cz .cz-vh,.cz .cz-vh small.zhs{color:#e8d98a}
