@@ -1789,7 +1789,7 @@
  ],
  "today": {
   "date": "2026-12-24",
-  "updated": "17:39",
+  "updated": "18:23",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1797,11 +1797,11 @@
     "gpu": 3,
     "zh": "A2b aiDAPTIV Muse 輸出 256・三個階段（NP 1／5 → 10／15／20 → 30）× 1K／4K／16K，不跑冒煙；基準＝同 vLLM、同 BF16、aiDAPTIV 關",
     "en": "A2b aiDAPTIV Muse output 256 · three stages (NP 1 / 5 → 10 / 15 / 20 → 30) × 1K / 4K / 16K, no smoke; baseline = same vLLM, same BF16, aiDAPTIV off",
-    "status": "running",
+    "status": "done",
     "start": "13:45",
-    "end": "",
-    "note_zh": "執行中 17:39：階段 2 完成、研發部已核對（14:55 斷電後 16:56 冷＋暖重跑）；階段 3 進行中，約 18:30 完成（預估）",
-    "note_en": "Running 17:39: stage 2 done and checked by R&D (cold + warm re-run from 16:56 after the 14:55 power loss); stage 3 running, done ~18:30 (estimate)"
+    "end": "18:23",
+    "note_zh": "完成 18:23：三個階段都跑完並由研發部核對；一張卡可服務的人數與輸出 1,024 相同（讀回 1K 30 人以上、4K 20、16K 15）",
+    "note_en": "Done 18:23: all three stages run and checked by R&D; users per GPU same as output 1,024 (reload 1K 30+, 4K 20, 16K 15)"
    },
    {
     "n": 2,
