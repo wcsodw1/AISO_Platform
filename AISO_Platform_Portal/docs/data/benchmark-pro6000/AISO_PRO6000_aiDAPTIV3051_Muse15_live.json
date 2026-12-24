@@ -1,6 +1,6 @@
 {
  "dataset": "PRO6000 aiDAPTIV 3.05.1 (NXUNA305.1) · Muse Glimmer 1.5 30B",
- "updated": "2026-12-24 14:24",
+ "updated": "2026-12-24 14:29",
  "live": true,
  "note": "Without = aiDAPTIV off; Cold = aiDAPTIV on, first time; Warm = aiDAPTIV on, after a server restart, read back from SSD. SSD cache size per cell in ssd_gb: 100 GB for NP 1-5; NP 10-30 cold/warm rerun with 500 GB on 12/24 (the first 100 GB NP 30 read-back had 0 hits because the cache was too small; kept as ssd100_ttft_p95_ms). Read-back hits per cell in ssd_hit / reload_hit. Each cell: 1 warm-up round not counted, then 3 scored rounds, new questions every round.",
  "comparability": {
