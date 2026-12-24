@@ -526,12 +526,12 @@
      "study": [
       "a2"
      ],
-     "time_en": "01:51: NP 30 Cold + Warm done (SSD 500 GB, all reloads hit); GPU 3 NP 10/15/20 Cold done, Warm next, done ~02:30 (estimate); GPU 7 free",
-     "time_zh": "01:51：NP 30 冷＋暖完成（SSD 500 GB，讀回全部命中）；GPU 3 的 NP 10／15／20 冷跑完，接著做暖，約 02:30 完成（預估）；GPU 7 已空出",
+     "time_en": "Steps 1–6 all finished (12/24 02:29); SSD 500 GB reload hit every request; NP 10/15/20 Warm awaiting R&D check; GPU 3 and 7 free",
+     "time_zh": "①～⑥ 全部跑完（12/24 02:29）；SSD 500 GB 讀回全部命中；NP 10／15／20 的暖待研發部核對；GPU 3、7 已空出",
      "st": [
-      "Running: re-run Cold + Warm, SSD 500 GB",
-      "執行中：補跑冷＋暖（SSD 500 GB）",
-      "run"
+      "Done 02:29 (NP 10/15/20 Warm awaiting R&D check)",
+      "完成 02:29（NP 10／15／20 暖待研發部核對）",
+      "done"
      ],
      "what_en": "With aiDAPTIV on vs off, how do first word and speed differ; at 30 users × 16K, what happens when the overflow goes to SSD",
      "what_zh": "aiDAPTIV 開與關相比，首字與速度差多少；30 人 × 16K 時，GPU 容納不下的部分改用 SSD 的結果"
