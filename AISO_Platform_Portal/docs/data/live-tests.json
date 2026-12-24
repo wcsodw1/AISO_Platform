@@ -1789,7 +1789,7 @@
  ],
  "today": {
   "date": "2026-12-24",
-  "updated": "13:45",
+  "updated": "14:23",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1800,8 +1800,8 @@
     "status": "running",
     "start": "13:45",
     "end": "",
-    "note_zh": "執行中 13:45：每格關／冷／暖各 3 輪，SSD 500 GB，GPU 3，約 16:45 完成（預估）",
-    "note_en": "Running 13:45: Off / Cold / Warm 3 rounds per cell, SSD 500 GB, GPU 3, done ~16:45 (estimate)"
+    "note_zh": "執行中 14:23：階段 1 完成；階段 2（NP 10／15／20）進行中，約 16:45 全部完成（預估）",
+    "note_en": "Running 14:23: stage 1 done; stage 2 (NP 10/15/20) running, all done ~16:45 (estimate)"
    },
    {
     "n": 2,
