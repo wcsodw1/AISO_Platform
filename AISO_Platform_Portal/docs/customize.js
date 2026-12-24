@@ -897,22 +897,29 @@
     var rule = '<ol class="cz-mf cz-mformula"><li>Memory per model = (weights + KV + ' + RUNTIME + ' GB runtime) × (1 + ' + HEAD + '% headroom).<small class="zhs">每模型記憶體＝（權重 + KV + 執行開銷 ' + RUNTIME + ' GB）×（1 + 預留 ' + HEAD + '%）。</small></li>' +
       '<li>KV = requests × GB per request, added over 4K and 8K.<small class="zhs">KV＝請求數 × 每請求 GB，4K、8K 分別相加。</small></li>' +
       '<li>Requests are split by the use-case shares, then evenly over the 3 models.<small class="zhs">請求先依使用情境比例分到各輸入長度，再平均分給 3 個模型。</small></li></ol>';
+    /* Inkling 2 Mini takes the third model's requests (it replaces Qwen3.8 in that configuration) */
+    var inkKV = function (k) { var tok = k * 1024; return (40 * 2 * 8 * 128 * Math.min(tok, 1024) + 8 * 2 * 8 * 128 * tok) / 1e9; };
+    var g3 = (res.rows[2] || { groups: [] }).groups.filter(function (g) { return g.count; });
+    var iReq = g3.reduce(function (a, g) { return a + g.count; }, 0), iKV = g3.reduce(function (a, g) { return a + g.count * inkKV(g.input); }, 0), iMem = (19.6 + iKV + RUNTIME) * h;
+    var inkB = { nm: "Inkling 2 Mini", mem: iMem, html: '<section class="cz-mbm cz-mk2"><header><b>Inkling 2 Mini</b><span><span class="lg-en">' + iReq + ' requests</span><small class="zhs">' + iReq + ' 筆請求</small></span><strong>' + f1(iMem, 1) + ' GB</strong></header>' +
+      '<p class="cz-mbf">(19.6 + ' + f1(iKV, 1) + ' + ' + RUNTIME + ') × ' + h.toFixed(2) + ' = ' + f1(iMem, 1) + ' GB</p><table class="cz-mbt"><tbody>' +
+      g3.map(function (g) { return "<tr><th>" + g.input + "K</th><td>" + g.count + " × " + f1(inkKV(g.input), 3) + "</td><td>= " + f1(g.count * inkKV(g.input), 1) + " GB</td></tr>"; }).join("") + "</tbody></table></section>" };
     v5.querySelectorAll("details.cz-mneed").forEach(function (d) {
       var ink = d.dataset.cfg === "ink", open = d.open;
-      var bs = ink ? [blocks[0], blocks[1], { nm: "Inkling 2 Mini", mem: null }] : blocks;
-      var totTxt = ink ? '?<small class="zhs"> 待補</small>' : tot + " GB";
+      var bs = ink ? [blocks[0], blocks[1], inkB] : blocks;
+      var totTxt = ink ? f1(blocks[0].mem + blocks[1].mem + inkB.mem, 0) + " GB" : tot + " GB";
       d.innerHTML = '<summary><h4>① Memory need (all requests at the peak)<small class="zhs">① 記憶體需求（巔峰全部同時請求）</small></h4><span class="cz-mres cz-msum"><span class="cz-mrl">Memory need per model<small class="zhs">各模型記憶體需求</small></span>' + eq(bs, totTxt) + "</span></summary>" +
         '<div class="cz-msb"><p class="cz-mnote">' + needLine(np, 3) + '</p><p class="cz-mnote">Weights ' + qLabel() + '<small class="zhs">權重 ' + qLabel() + "</small></p>" + rule +
-        (ink ? '<p class="cz-mnote">Inkling 2 Mini: architecture and KV settings not yet provided by R&amp;D, so its memory need is not calculated.<small class="zhs">Inkling 2 Mini：研發部尚未提供架構與 KV 設定，記憶體需求暫不計算。</small></p>' : "") +
-        '<div class="cz-mbgrid">' + (ink ? blocks.slice(0, 2) : blocks).map(function (b) { return b.html; }).join("") + "</div></div>";
+        (ink ? '<p class="cz-mnote">Inkling 2 Mini (R&amp;D, 12/24): 24 layers, 20 sliding (window 1,024) + 4 global, 8 KV heads × 128, KV fp8, Basalt NVFP4 file 19.6 GB. Layers 6–17 loop 3 times; counted as 48 attention layers (40 sliding, 8 global), whether the loop shares KV is to be confirmed (shared: about half the KV).<small class="zhs">Inkling 2 Mini（研發部 12/24）：24 層，20 層滑動視窗（1,024）＋ 4 層全域，KV heads 8 × head dim 128，KV fp8，Basalt NVFP4 檔 19.6 GB。第 6–17 層 loop 3 次，以 48 層 attention（滑動 40、全域 8）計；loop 層 KV 是否共用待確認（共用則 KV 約減半）。</small></p>' : "") +
+        '<div class="cz-mbgrid">' + (ink ? [blocks[0], blocks[1], inkB] : blocks).map(function (b) { return b.html; }).join("") + "</div></div>";
       d.open = open;
     });
     v5.querySelectorAll(".cz-mfit").forEach(function (sp) {
       var sum = sp.parentNode.querySelector(".cz-msum.vp" + (np >= 800 ? 2 : 1) + " .tot b"), g = sum ? parseInt(sum.textContent, 10) : NaN;
       if (!isFinite(g)) { sp.innerHTML = ""; return; }
       var cap = Math.round(g * CAP);
-      if (sp.dataset.cfg === "ink") { sp.innerHTML = g + " GPUs give " + cap.toLocaleString("en-US") + " GB (" + g + " × " + (CAP) + "); Inkling's need to be added.<small class=\"zhs\">" + g + " 張可用 " + cap.toLocaleString("en-US") + " GB（" + g + " × " + (CAP) + "）；Inkling 需求待補。</small>"; return; }
-      var ok = cap >= res.budget;
+
+      var need = sp.dataset.cfg === "ink" ? blocks[0].mem + blocks[1].mem + inkB.mem : res.budget, tot = f1(need, 0), ok = cap >= need;
       sp.innerHTML = g + " GPUs give " + cap.toLocaleString("en-US") + " GB (" + g + " × " + (CAP) + ") " + (ok ? "≥" : "<") + " need " + tot + " GB: memory is " + (ok ? "enough" : "short") + '.<small class="zhs">' + g + " 張可用 " + cap.toLocaleString("en-US") + " GB（" + g + " × " + (CAP) + "）" + (ok ? "≥" : "<") + " 需求 " + tot + " GB，記憶體" + (ok ? "足夠" : "不足") + "。</small>";
       sp.classList.toggle("bad", !ok);
     });
