@@ -865,9 +865,11 @@
     { key: "Eng long", cat: "longdoc", share: 70, en: "Long documents", zh: "長文本", use: ["Look up SOPs", "查詢 SOP"] },
     { key: "Eng chat", cat: "info", share: 30, en: "General chat", zh: "一般對話", use: ["Simple tasks by SOP: call tools, query databases, draw charts", "依 SOP 完成簡單任務：調用工具、查詢資料庫、繪製圖表"] }
   ];
-  function visTeam(data) {
+  /* David 2026-12-24 「4000的是反過來 70% 30%」: Phase 2 (4,000 people) flips the shares - general chat 70%, long documents 30% */
+  function visShare(t, phase) { return phase && phase.people >= 4000 ? 100 - t.share : t.share; }
+  function visTeam(data, phase) {
     var cat = {}; (data.categories || []).forEach(function (c) { cat[c.id] = c; });
-    return VIS_TEAM.map(function (t) { return { key: t.key, en: t.en, zh: t.zh, use: t.use, share: t.share, input: parseFloat((cat[t.cat] || {}).rec) || 8 }; });
+    return VIS_TEAM.map(function (t) { return { key: t.key, en: t.en, zh: t.zh, use: t.use, share: visShare(t, phase), input: parseFloat((cat[t.cat] || {}).rec) || 8 }; });
   }
   function visMixGroups(rows) {
     var by = {}; rows.forEach(function (r) { by[r.input] = (by[r.input] || 0) + r.share; });
@@ -1392,12 +1394,9 @@
     var two = function (en, zh, f, dot) { return "<tr><th>" + en + '<small class="zhs">' + zh + "</small></th><td>" + f(rsN[0]) + "</td><td>" + f(rs[0]) + dot + "</td></tr>"; };
     var part = function (n, en, zh, sayEn, sayZh, body) { return '<div class="cz-vpart" role="link" tabindex="0" data-go="plan-s' + n + '" aria-label="' + en + ' – go to section ' + n + '"><p class="cz-vpn"><i>' + n + "</i><span>" + en + '<small class="zhs">' + zh + "</small></span></p>" + (sayEn ? '<p class="cz-vsay">' + sayEn + '<small class="zhs">' + sayZh + "</small></p>" : "") + body + "</div>"; };
     var p1 = part(1, "Use case and shares", "使用情境與佔比",
-      "Engineering team: long documents 70%, general chat 30%.",
-      "工程師團隊：長文本 70%、一般對話 30%。",
-      mix + '<p class="cz-fine">Shares set by David (12/22), to confirm with the customer; see 1 Use Case.<small class="zhs">佔比由 David 指定（12/22），待客戶確認；見 1 使用情境。</small></p>' +
-      '<p class="cz-fine">Long documents 8K: Kimi Mooncake long-context chat, median input about 6.9K.<small class="zhs">長文本 8K：Kimi Mooncake 長上下文對話，輸入中位數約 6.9K。</small></p>' +
-      '<p class="cz-fine">General chat 4K: Azure / Splitwise median input about 1K; LMSYS-Chat-1M about 70 tokens per prompt.<small class="zhs">一般對話 4K：Azure／Splitwise 輸入中位數約 1K；LMSYS-Chat-1M 每則提問約 70 token。</small></p>' +
-      '<p class="cz-fine cz-vsrcl"><a href="https://github.com/kvcache-ai/Mooncake/tree/main/FAST25-release/traces" target="_blank" rel="noopener">Mooncake</a> · <a href="https://arxiv.org/abs/2311.18677" target="_blank" rel="noopener">Splitwise</a> · <a href="https://arxiv.org/abs/2309.11998" target="_blank" rel="noopener">LMSYS-Chat-1M</a></p>');
+      phase.people >= 4000 ? "Engineering team: general chat 70%, long documents 30%." : "Engineering team: long documents 70%, general chat 30%.",
+      phase.people >= 4000 ? "工程師團隊：一般對話 70%、長文本 30%。" : "工程師團隊：長文本 70%、一般對話 30%。",
+      '<p class="cz-fine">Shares, input lengths and sources: see “Use case” at the top of the VIS card.<small class="zhs">佔比、輸入長度與出處：見上方 VIS 卡片的「使用情境」。</small></p>');
     var p2 = part(2, "Total need (Methodology)", "總使用量（Methodology）",
       "", "",
       '<table class="cz-vmini">' + head +
@@ -1466,7 +1465,7 @@
     });
     if (!tool || !tool.data) { el.innerHTML = '<p class="cz-wait">Loading the department data<small class="zhs">載入部門資料中</small></p>'; return; }
     var open = Boolean(el.querySelector("#czVisMethod[open]"));
-    var rows = visDepts(tool.data), vrows = visTeam(tool.data), resG = visCalc(rows, phase), res = visCalc(vrows, phase), np = res.np, ws = tool.data.workforceSizing;
+    var rows = visDepts(tool.data), vrows = visTeam(tool.data, phase), resG = visCalc(rows, phase), res = visCalc(vrows, phase), np = res.np, ws = tool.data.workforceSizing;
     var avg = resG.groups.reduce(function (a, g) { return a + g.count * g.input / 100; }, 0);
     /* step 1: use case */
     var deptRows = rows.map(function (r) {

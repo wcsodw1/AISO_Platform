@@ -948,3 +948,6 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 /* David 2026-12-24 「比較其他配置也要這樣呈現」: compared configurations use the same row style as the recommended one */
 .cz .cz-v5c tr.cmp th,.cz .cz-v5c tr.cmp td,.cz .cz-v5c tr.cmp .zhs{color:#f2b441!important}
 .cz .cz-v5t tr.cz-alt.cmp{border-top:1px solid #6b5a2a}
+/* source links in the summary overlapped their Chinese note in narrow columns: let them wrap */
+.cz .cz-vfine li{flex-wrap:wrap;font-size:16px}
+.cz .cz-vfine li small.zhs{white-space:normal}
