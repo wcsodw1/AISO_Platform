@@ -20,7 +20,7 @@ body.lang-zh .en-only{display:none}body:not(.lang-zh) .zh-only{display:none}
 .lang button.on{background:#e8d98a;color:#141a2c;font-weight:700}
 .box{border:1px solid #2c3450;border-radius:10px;padding:12px 16px;margin:10px 0;background:#10162a}
 .warn{border-color:#5a4a2a;background:#17140f}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}.pick{margin:0 0 16px}.pick>span{display:flex;align-items:center;gap:10px;font-weight:700;color:#e9e2d2;margin:0 0 8px}.pick em{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border:1px solid #d8c779;border-radius:50%;color:#d8c779;font-size:16px}.tabs button{min-width:160px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.nowh{margin:0 0 10px;line-height:1.7}.nowin{font-size:16px;color:#a3a9b5;max-height:140px;overflow:auto;white-space:pre-wrap;margin-top:8px}#live .otext{max-height:260px;overflow:auto;white-space:pre-wrap}.pick{margin:0 0 16px}.pick>span{display:flex;align-items:center;gap:10px;font-weight:700;color:#e9e2d2;margin:0 0 8px}.pick em{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border:1px solid #d8c779;border-radius:50%;color:#d8c779;font-size:16px}.tabs button{min-width:160px}
 .tabs button{font:inherit;padding:8px 14px;border:1px solid #3a4260;background:#141a2c;color:#e9e2d2;border-radius:8px;cursor:pointer;text-align:left}
 .tabs button small{display:block;font-size:16px;color:#a3a9b5}
 .tabs button.on{border-color:#e8d98a;box-shadow:0 0 0 1px #e8d98a inset}
@@ -62,6 +62,7 @@ html{color-scheme:dark}body.embed main{padding:0;max-width:none}body.embed .hide
 <div class="box" id="live"></div>
 <div class="pick"><span><em>1</em><span class="en-only">Output length</span><span class="zh-only">輸出長度</span></span><div class="tabs" id="runs"></div></div>
 <div class="pick"><span><em>2</em><span class="en-only">Stage</span><span class="zh-only">階段</span></span><div class="tabs" id="tabs"></div></div>
+<div id="drawmsg"></div>
 <div id="detail"></div>
 <div class="pick"><span><em>3</em><span class="en-only">Test cell (click a row)</span><span class="zh-only">測試格（點一列）</span></span></div>
 <div id="cells"></div>
@@ -97,10 +98,22 @@ const med=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);return a.length?a[Math.flo
 function setLang(l){document.body.classList.toggle("lang-zh",l==="zh");document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));localStorage.setItem("mio-lang",l)}
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));setLang(localStorage.getItem("mio-lang")||"zh");
 async function j(u){try{const r=await fetch(u+(u.includes("?")?"&":"?")+"nc="+Date.now());return r.ok?r:null}catch(e){return null}}
-async function loadOut(s,force){if(OUTS[s.dir]&&!force)return OUTS[s.dir];const rd=async d=>{const r=await j(OUT+d+"/requests.jsonl");return r?(await r.text()).split("\n").filter(Boolean).map(l=>{try{return JSON.parse(l)}catch(e){return null}}).filter(Boolean):null};
+async function loadOut(s,force){if(OUTS[s.dir]&&!force)return OUTS[s.dir];const rd=async d=>{const r=await j(OUT+d+"/requests.jsonl");return r?parseRows(await r.text()):null};
  let rows=[];if(s.dirs){for(const d of s.dirs)rows=rows.concat((await rd(d))||[])}else{rows=(await rd(s.dir))||(s.alt?(await rd(s.alt))||[]:[])}
  OUTS[s.dir]=rows;return OUTS[s.dir]}
-let P7=null;
+let P7=null,TOK={};
+const NUMK=["ttft_s","tok_s","total_s","in_tokens","out_tokens","np","input","step","gpu"];
+function parseRows(t){return t.split("\n").filter(Boolean).map(l=>{try{const o=JSON.parse(l);NUMK.forEach(k=>{if(typeof o[k]==="string"&&o[k]!==""&&!isNaN(+o[k]))o[k]=+o[k]});if(o.rnd!=null&&o.rnd!=="w"&&o.rnd!==""&&!isNaN(+o.rnd))o.rnd=+o.rnd;return o}catch(e){return null}}).filter(Boolean)}
+async function liveNow(){const Q=[P,P7].find(q=>q&&q.state==="running");const el=$("#live");
+ if(!Q){el.innerHTML=B("No test is running right now.","目前沒有測試在跑。");return}
+ const rr=await j(OUT+Q.stage+"/requests.jsonl"),rows=rr?parseRows(await rr.text()):[],x=rows[rows.length-1];
+ if(!x){el.innerHTML=B("Warming up: the first request of this stage has not finished yet.","暖機中：這個階段的第一筆請求還沒完成。");return}
+ const q=x.prompt_id||x.qid;if(!(q in TOK)){const tr=await j(IN+"tokens/"+q+".json");TOK[q]=tr?await tr.json():null}const t=TOK[q];
+ const full=t?(t.text||t.tokens.join("")):"",cut=full.lastIndexOf("\n\n"),qtext=cut>=0?full.slice(cut+2).trim():"",ans=String(x.output_text||x.output||"").trim(),th=String(x.reasoning||"");
+ el.innerHTML=`<div class="nowh"><b style="color:#6fdc9a">● ${B("Live · latest finished request","即時・最新完成的一筆")}</b>　GPU ${esc(Q.gpu)}・${runOf(Q)}・${esc(x.ctx)}・${B(x.np+" users",x.np+" 人")}・${MB(x.mode)}・${rnd(x.rnd)}・${B("Q","題")} ${num(q)}・${esc(x.time||"")}・${B("refreshes every 10 s","每 10 秒更新")}　<label><input type="checkbox" id="fl" ${follow?"checked":""}> ${B("Tables below follow it","下方表格跟著跳")}</label></div>
+ <div class="qa"><div class="box qbox"><span class="muted">${B("Input","輸入")}：<b>${fmt(x.in_tokens||(t&&t.n_tokens)||0)}</b> tokens${t?`・${B("document","文件")}「${esc(t.doc)}」＋${B("question","題目")}`:""}</span><div class="qtx">${esc(qtext||"—")}</div>${full?`<div class="nowin">${esc(full.slice(0,cut>0?Math.min(cut,700):700))}…</div>`:""}</div>
+ <div class="box abox"><span class="muted">${B("Output","輸出")}：<b>${fmt(x.out_tokens||0)}</b> tokens・${B("first word","首字")} ${x.ttft_s!=null?(+x.ttft_s).toFixed(2)+" s":"—"}・${x.tok_s!=null?(+x.tok_s).toFixed(1)+" tok/s":"—"}</span>${ans?`<div class="qtx">${esc(ans)}</div>`:""}${th?`<div class="otext">${esc(th)}</div>`:(ans?"":`<div class="qtx">—</div>`)}</div></div>`;
+ $("#fl").onchange=e=>{follow=e.target.checked;if(follow){if(P&&P.step){setRun(runOf(P));st.step=Math.min(P.step,STEPS.length);st.cell=null;st.qid=null}draw()}}}
 function pline(Q,g){const pct=Q.cells_total?Math.round(100*Q.cells_done/Q.cells_total):0,SS=RUNS[runOf(Q)].steps,s=SS[Math.min(SS.length,Q.step||1)-1];
  const now=Q.state==="step done"?B("Step done","本步驟完成"):Q.cells_total?`${B("Now","正在跑")}：${Q.input?esc(Q.input>=16384?"16K":Q.input>=4096?"4K":"1K")+"・":""}${Q.np!=null?B(Q.np+" users",Q.np+" 人")+"・":""}${Q.mode?B(M(Q.mode)[0],M(Q.mode)[1])+"・":""}${Q.rnd!=null?rnd(Q.rnd):""}`:B("Between steps","步驟之間，準備下一步");
  return `<div class="pl"><b>${g?`GPU ${g}・`:""}${runOf(Q)}・${B(s.en,s.zh)}</b>　${now}　<span class="muted">${B("cells","格")} ${Q.cells_done??"—"} / ${Q.cells_total??"—"}・${B("updated","更新")} ${esc(String(Q.time||"").slice(11,16))}</span><div class="bar"><i style="width:${Q.state==="step done"?100:pct}%"></i></div></div>`}
@@ -121,8 +134,7 @@ async function draw(){
  const cells=cellsOf(rows);const el=$("#cells");
  const last=rows[rows.length-1];
  if(follow&&last){const lq=last.prompt_id||last.qid;st.cell=cells.findIndex(c=>c.rows.includes(last));st.qid=lq}
- $("#live").innerHTML=(fb?`<p><b style="color:#d8c779">${B(`${fb[0].en} is warming up; its first result is not in yet. Below: the last request of ${fb[1].en}.`,`${fb[0].zh} 暖機中，第一筆結果還沒出來；下面先顯示${fb[1].zh}的最後一筆。`)}</b></p>`:"")+(last?`<label><input type="checkbox" id="fl" ${follow?"checked":""}> <b>${B("Follow the latest request","跟隨最新一筆")}</b></label>　<span class="muted">${B("Latest","最新一筆")}：${esc(last.ctx)}・${B(last.np+" users",last.np+" 人")}・${MB(last.mode)}・${rnd(last.rnd)}・${B("Q","題")} ${num(last.prompt_id||last.qid)}・${esc(last.time||"")}・${B("this step","本步驟已完成")} ${rows.length} ${B("requests","筆")}</span>`:"");
- if($("#fl"))$("#fl").onchange=e=>{follow=e.target.checked;if(follow){if(P&&P.step){setRun(runOf(P));st.step=Math.min(P.step,STEPS.length)}draw()}};
+ $("#drawmsg").innerHTML=(fb?`<p><b style="color:#d8c779">${B(`${fb[0].en} is warming up; its first result is not in yet. Below: the last request of ${fb[1].en}.`,`${fb[0].zh} 暖機中，第一筆結果還沒出來；下面先顯示${fb[1].zh}的最後一筆。`)}</b></p>`:"");
  if(!cells.length){const n=s.pre?Object.keys(IDX).filter(q=>q.startsWith(s.pre+"-1K-")).length:6;
   el.innerHTML=`<div class="box muted">${B(`Not run yet. This step uses ${n} questions per length; the table fills in as results arrive.`,`這一步還沒跑。每種長度用 ${n} 題；結果進來後，這裡會列出每一格用了哪些題。`)}</div>`;$("#detail").innerHTML="";return}
  el.innerHTML=`<p class="muted">${B("Each row is one test cell; four metrics are averages over its requests, same formulas as the result page. On / reload are compared with aiDAPTIV off in the same cell: green better, red worse. Click a row to see the questions it sent.","每一列是一個測試格；四項指標為該格所有請求的平均，算法與結果頁相同。ON 與 SSD 讀回都和同一格的 aiDAPTIV OFF 比較：綠＝較佳、紅＝較差。點一列，看這格送了哪幾題。")}</p><div class="tw"><table><thead><tr><th>${B("Length","長度")}</th><th>${B("Users","人數")}</th><th>${B("Mode","模式")}</th><th>${B("Round","輪次")}</th><th>${B("Questions used","用到的題號")}</th><th>TTFT<small class="muted">${B(" first word, s"," 首字，秒")}</small></th><th>TPOT<small class="muted">${B(" ms per token"," 每 token 毫秒")}</small></th><th>TPS Decode<small class="muted">${B(" per user, tok/s"," 每人，不含首字")}</small></th><th>TPS Norm<small class="muted">${B(" per user incl. first word"," 每人，含首字")}</small></th></tr></thead><tbody>${
@@ -157,8 +169,8 @@ async function draw(){
  document.querySelectorAll(".qs button").forEach(b=>b.onclick=()=>{follow=false;st.qid=b.dataset.q;draw()});
  $("#tg").onchange=e=>{tokOn=e.target.checked;$(".tok").classList.toggle("plain",!tokOn)};
 }
-(async()=>{if(!(await j(OUT+"progress.json"))){IN=OUT="data/live-run/"}const d=await (await fetch(IN+"index.json")).json();d.prompts.forEach(p=>IDX[p.qid]=p);await progress();setRun(runOf(P)||"A2b");st.step=P&&P.step?Math.min(P.step,STEPS.length):1;draw();
- setInterval(async()=>{await progress();if(follow&&P&&P.step&&(P.step!==st.step||runOf(P)!==RUN)){setRun(runOf(P));st.step=Math.min(P.step,STEPS.length);st.cell=null;st.qid=null}const s=STEPS[st.step-1];const before=(OUTS[s.dir]||[]).length;await loadOut(s,true);if(follow&&OUTS[s.dir].length!==before)draw()},20000)})();
+(async()=>{if(!(await j(OUT+"progress.json"))){IN=OUT="data/live-run/"}const d=await (await fetch(IN+"index.json")).json();d.prompts.forEach(p=>IDX[p.qid]=p);await progress();liveNow();setRun(runOf(P)||"A2b");st.step=P&&P.step?Math.min(P.step,STEPS.length):1;draw();
+ setInterval(async()=>{await progress();liveNow();if(follow&&P&&P.step&&(P.step!==st.step||runOf(P)!==RUN)){setRun(runOf(P));st.step=Math.min(P.step,STEPS.length);st.cell=null;st.qid=null}const s=STEPS[st.step-1];const before=(OUTS[s.dir]||[]).length;await loadOut(s,true);if(follow&&OUTS[s.dir].length!==before)draw()},10000)})();
 </script>
 </body>
 </html>
