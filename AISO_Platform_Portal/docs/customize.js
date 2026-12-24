@@ -956,7 +956,7 @@
     var list = VREFS.filter(function (r) { return used[r.n]; });
     if (!list.length && !ex) return html;
     html = html.replace(/href="#czRef(\d+)"/g, 'href="#czRef' + key + '-$1"');
-    var li = function (r) { return '<li id="czRef' + key + "-" + r.n + '"><b>[' + r.n + "]</b> " + r.ref + ' <a href="' + r.url + '">' + r.url.replace(/^https?:\/\//, "").split("/")[0] + "</a>" + (r.inp ? '<span class="cz-vrefi">' + r.inp[0] + '<small class="zhs">' + r.inp[1] + "</small></span>" : "") + "</li>"; };
+    var li = function (r) { return '<li id="czRef' + key + "-" + r.n + '"><b>[' + r.n + "]</b> " + r.ref + ' <a href="' + r.url + '">' + r.url.replace(/^https?:\/\//, "").split("/")[0] + "</a>" + (r.inp ? '<span class="cz-vrefi"><span class="lg-en"><b>Input length</b>' + r.inp[0].replace(/^Input length: /, "") + '</span><small class="zhs"><b>輸入長度</b>' + r.inp[1].replace(/^輸入長度：/, "") + "</small></span>" : "") + "</li>"; };
     /* David 2026-12-08 「收合呢？？？？」: each section's References is one folded block, title shows the count; the
        citations open it (click handler opens the closest <details>). The older "Show all N" partial fold is gone. */
     var box = '<details class="cz-vis-method cz-vrefs"><summary class="cz-vcalc"><i class="cz-vcarr" aria-hidden="true">▶</i><span class="cz-vct">' +

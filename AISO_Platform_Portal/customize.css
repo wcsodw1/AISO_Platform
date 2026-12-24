@@ -953,4 +953,4 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-vfine li small.zhs{white-space:normal}
 
 .cz .cz-v1c td.cz-vsc{font-weight:700;color:#f4efe4}
-.cz .cz-vrefl .cz-vrefi{display:block;margin-top:4px;color:#e8d98a;font-size:16px}.cz .cz-vrefl .cz-vrefi small.zhs{white-space:normal}
+.cz .cz-vrefl .cz-vrefi{display:block;margin:10px 0 2px;padding:10px 14px;border-left:3px solid #e8d98a;border-radius:0 8px 8px 0;background:rgba(232,217,138,.07);color:#e9e4d6;font-size:16px;line-height:1.6}.cz .cz-vrefl .cz-vrefi b{display:inline-block;margin-right:10px;padding:1px 8px;border:1px solid rgba(232,217,138,.55);border-radius:999px;color:#e8d98a;font-size:16px;font-weight:600;letter-spacing:.02em;vertical-align:1px}.cz .cz-vrefl .cz-vrefi small.zhs{white-space:normal}
