@@ -1204,10 +1204,10 @@
       ["memory budget " + e.vram + " GB per GPU is enough (" + e.memMin + "+ users at the 10.6K average input)", "記憶體預算每卡 " + e.vram + " GB 足夠（平均輸入 10.6K 可放 " + e.memMin + " 人以上）"];
     return '<span class="cz-r17b vp1">Phase 1: ' + e.p1 + ' servers (peak ' + PK1 + ' users)<small class="zhs">Phase 1：' + e.p1 + ' 台（巔峰 ' + PK1 + ' 人）</small></span>' +
       '<span class="cz-r17l vp2">Phase 2: ' + e.p2 + ' servers (peak ' + PK2 + ' users)<small class="zhs">Phase 2：' + e.p2 + ' 台（巔峰 ' + PK2 + ' 人）</small></span>' +
-      '<span class="cz-r17s">Users per GPU: ' + e.per.map(function (x) { return x.name + " " + x.n; }).join(" · ") + '<small class="zhs">每卡人數：' + e.per.map(function (x) { return x.name + " " + x.n + " 人"; }).join("・") + "</small></span>" +
-      '<span class="cz-r17s">Estimate, not tested: memory bandwidth ' + tb + ' TB/s, ' + rx + '× PRO 6000; ' + mem[0] + '; same models (Gemma 4 26B, Qwen3.6, Qwen3.8, one third each) and VIS use case as PRO 6000.' +
-      '<small class="zhs">估算（未實測）：記憶體頻寬 ' + tb + ' TB/s，為 PRO 6000 的 ' + rx + ' 倍；' + mem[1] + '；模型（Gemma 4 26B、Qwen3.6、Qwen3.8 各 1／3）與 VIS 使用情境同 PRO 6000。</small></span>' +
-      '<span class="cz-r17s vp1">Normal use: Phase 1 ' + e.p1n + ' servers.<small class="zhs">平時：Phase 1 ' + e.p1n + ' 台。</small></span><span class="cz-r17s vp2">Normal use: Phase 2 ' + e.p2n + ' servers.<small class="zhs">平時：Phase 2 ' + e.p2n + " 台。</small></span>";
+      '<span class="cz-r17s"><span class="lg-en">Per GPU: ' + e.per.map(function (x) { return x.name.replace(/ 26B$/, "") + " " + x.n; }).join(" · ") + ' users; normal <span class="vp1">' + e.p1n + '</span><span class="vp2">' + e.p2n + '</span> server(s)</span>' +
+      '<small class="zhs">每卡：' + e.per.map(function (x) { return x.name.replace(/ 26B$/, "") + " " + x.n; }).join("・") + ' 人<span class="vp1">；平時 ' + e.p1n + ' 台</span><span class="vp2">；平時 ' + e.p2n + ' 台</span></small></span>' +
+      '<span class="cz-r17s"><span class="lg-en">Estimate: bandwidth ' + tb + ' TB/s (' + rx + '× PRO 6000); ' + e.vram + ' GB per GPU ' + (e.capped ? 'limits users' : 'is enough') + '</span>' +
+      '<small class="zhs">估算：頻寬 ' + tb + ' TB/s（PRO 6000 的 ' + rx + ' 倍）；每卡 ' + e.vram + ' GB ' + (e.capped ? '為上限' : '足夠') + '</small></span>';
   }
   /* David 2026-12-09: keep the original Servers design (big number, GPUs ÷ 8 line, hardware line) but for each machine the customer picked */
   function vmServers(res, people) {
