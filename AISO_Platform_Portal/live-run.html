@@ -20,7 +20,7 @@ body.lang-zh .en-only{display:none}body:not(.lang-zh) .zh-only{display:none}
 .lang button.on{background:#e8d98a;color:#141a2c;font-weight:700}
 .box{border:1px solid #2c3450;border-radius:10px;padding:12px 16px;margin:10px 0;background:#10162a}
 .warn{border-color:#5a4a2a;background:#17140f}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs.runs{margin-bottom:10px}.tabs.runs button{border-color:#5a6a9a}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.pick{margin:0 0 16px}.pick>span{display:flex;align-items:center;gap:10px;font-weight:700;color:#e9e2d2;margin:0 0 8px}.pick em{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border:1px solid #d8c779;border-radius:50%;color:#d8c779;font-size:16px}.tabs button{min-width:160px}
 .tabs button{font:inherit;padding:8px 14px;border:1px solid #3a4260;background:#141a2c;color:#e9e2d2;border-radius:8px;cursor:pointer;text-align:left}
 .tabs button small{display:block;font-size:16px;color:#a3a9b5}
 .tabs button.on{border-color:#e8d98a;box-shadow:0 0 0 1px #e8d98a inset}
@@ -60,10 +60,10 @@ html{color-scheme:dark}body.embed main{padding:0;max-width:none}body.embed .hide
 <p class="muted hide-embed"><span class="en-only">Pick a step, then a test cell, then a question: you see the exact input tokens that cell sent and the output it got.</span><span class="zh-only">先選步驟，再選測試格，再選題目：看到這一格送出的輸入 token，以及它得到的輸出。</span></p>
 <div class="box" id="prog"></div>
 <div class="box" id="live"></div>
-<div class="tabs runs" id="runs"></div>
-<div class="tabs" id="tabs"></div>
+<div class="pick"><span><em>1</em><span class="en-only">Output length</span><span class="zh-only">輸出長度</span></span><div class="tabs" id="runs"></div></div>
+<div class="pick"><span><em>2</em><span class="en-only">Stage</span><span class="zh-only">階段</span></span><div class="tabs" id="tabs"></div></div>
 <div id="detail"></div>
-<h2><span class="en-only">All test cells in this step</span><span class="zh-only">這一步的所有測試格</span></h2>
+<div class="pick"><span><em>3</em><span class="en-only">Test cell (click a row)</span><span class="zh-only">測試格（點一列）</span></span></div>
 <div id="cells"></div>
 </main>
 <script>
@@ -80,8 +80,8 @@ const A2BS=[
  {n:1,pre:"S1",dir:"aidstd1o256",en:"Stage 1",zh:"階段 1",den:"1, 5 users · off / cold / warm",dzh:"1、5 人・OFF／冷／暖"},
  {n:2,pre:"S2",dir:"aidstd2o256",en:"Stage 2",zh:"階段 2",den:"10, 15, 20 users · off / cold / warm",dzh:"10、15、20 人・OFF／冷／暖"},
  {n:3,pre:"S3",dir:"aidstd3o256",en:"Stage 3",zh:"階段 3",den:"30 users · off / cold / warm",dzh:"30 人・OFF／冷／暖"}];
-const RUNS={A2b:{steps:A2BS,cap:"256",en:"A2b · output 256 (now)",zh:"A2b・輸出 256（目前）",den:"3 stages, no smoke · SSD 500 GB · GPU 3",dzh:"三個階段、不跑冒煙・SSD 500 GB・GPU 3"},
- A2:{steps:A2S,cap:"1,024",en:"A2 · output 1,024 (done)",zh:"A2・輸出 1,024（已完成）",den:"6 steps · checked by R&D 11:00",dzh:"六個步驟・研發部已核對 11:00"}};
+const RUNS={A2b:{steps:A2BS,cap:"256",en:"Output 256",zh:"Output 256",den:"A2b · running now",dzh:"A2b・目前測試中"},
+ A2:{steps:A2S,cap:"1,024",en:"Output 1K",zh:"Output 1K",den:"A2 · done, checked by R&D",dzh:"A2・已完成、研發部已核對"}};
 const runOf=Q=>Q&&(String(Q.stage||"").endsWith("o256")||Q.out_tokens===256||Q.run==="A2b")?"A2b":Q?"A2":null;
 let RUN="A2b",STEPS=A2BS,CAP="256";
 function setRun(k){if(!RUNS[k])return;RUN=k;STEPS=RUNS[k].steps;CAP=RUNS[k].cap}

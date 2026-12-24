@@ -78,15 +78,15 @@ function repeats(){
  RC.bind(el);
 }
 function answerTable(){
- const A=DS&&DS.answer_check,hosts=document.querySelectorAll(".pro-sum");if(!A||!hosts.length)return;let el=$s("pAns");
- if(!el){el=document.createElement("div");el.id="pAns";el.style.margin="0 0 20px";hosts[hosts.length-1].after(el)}
+ const A=DS&&DS.answer_check,AH=$s("pAnsHost"),hosts=document.querySelectorAll(".pro-sum");if(!A||!(AH||hosts.length))return;let el=$s("pAns");
+ if(!el){el=document.createElement("div");el.id="pAns";el.style.margin="0 0 20px";AH?AH.append(el):hosts[hosts.length-1].after(el)}
  const q=A.questions||[],nat=q.filter(x=>x.finish_reason==="stop").length;
  el.innerHTML=`<p style="font-size:18px;line-height:1.6;margin:0 0 10px;color:#f4efe4"><span class="lg-en">Step 5, full answers (${q.length} questions, aiDAPTIV ${esc(A.aidaptiv)}, reasoning low, max ${num(A.max_tokens,0)} tokens; R&amp;D reading): ${nat} of ${q.length} finished on their own, ${q.length-nat} were cut by the length limit.</span><small class="zhs" data-lg="1" style="font-size:16px;display:block;white-space:normal!important">步驟 ⑤ 補看回答（${q.length} 題，aiDAPTIV ${A.aidaptiv==="off"?"關":esc(A.aidaptiv)}，思考強度 low，上限 ${num(A.max_tokens,0)} tokens；研發部判讀）：${esc(A.summary)}</small></p>
  <div class="table-wrap"><table class="v2-table" style="font-size:16px"><thead><tr><th>題號</th><th>結束</th><th>思考 tokens</th><th>回答 tokens</th><th>首字 s</th><th>總時間 s</th><th>研發部判讀</th></tr></thead><tbody>${q.map(x=>`<tr><td style="white-space:nowrap">${esc(String(x.qid).replace(/^AN-/,""))}</td><td style="white-space:nowrap;color:${x.finish_reason==="stop"?"#6fdc9a":"#d8c779"}">${x.finish_reason==="stop"?"✅ 自然寫完":"✂ 長度上限截斷"}</td><td>${num(x.reasoning_tokens,0)}</td><td>${num(x.answer_tokens,0)}</td><td>${num(x.ttft_s,2)}</td><td>${num(x.total_s,1)}</td><td style="white-space:normal;min-width:260px">${esc(x.rd_reading)}</td></tr>`).join("")}</tbody></table></div>`;
 }
 function warmTable(){
- const host=document.querySelector(".pro-sum");if(!host||!window.PRO_WARM_TABLE)return;let el=$s("pWarm");
- if(!el){el=document.createElement("div");el.id="pWarm";el.className="table-wrap";el.style.margin="0 0 20px";host.after(el)}
+ const WH=$s("pWarmHost"),host=document.querySelector(".pro-sum");if(!(WH||host)||!window.PRO_WARM_TABLE)return;let el=$s("pWarm");
+ if(!el){el=document.createElement("div");el.id="pWarm";el.className="table-wrap";el.style.margin="0 0 20px";WH?WH.append(el):host.after(el)}
  const wp=((window.PRO_SERIES_PENDING||{}).warm||{np:[]}).np;const rs=runs().filter(r=>r.model===MODEL&&r.output===OUT&&r.ttft_ms&&r.ttft_ms.warm!=null&&r.ttft_ms.without!=null&&!wp.includes(r.np)).sort((a,b)=>a.np-b.np||a.input-b.input);
  if(!rs.length){el.innerHTML="";return}
  const pc=(a,b,low)=>{const p=(low?(a-b)/a:(b-a)/a)*100,c=p>=0.5?"#6fdc9a":p<=-0.5?"#ef8f78":"rgba(243,239,229,.72)";return `<span style="color:${c};font-weight:700">（${p>=0?"+":"−"}${Math.abs(p).toFixed(0)}%）</span>`};
