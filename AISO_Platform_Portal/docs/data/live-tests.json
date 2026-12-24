@@ -1788,10 +1788,21 @@
   "取消、未排與略過"
  ],
  "today": {
-  "date": "2026-12-23",
-  "updated": "11:00",
+  "date": "2026-12-24",
+  "updated": "13:45",
   "machine": "PRO6000",
   "rows": [
+   {
+    "n": 7,
+    "gpu": 3,
+    "zh": "A2b aiDAPTIV Muse 輸出 256・三個階段（NP 1／5 → 10／15／20 → 30）× 1K／4K／16K，不跑冒煙；基準＝同 vLLM、同 BF16、aiDAPTIV 關",
+    "en": "A2b aiDAPTIV Muse output 256 · three stages (NP 1 / 5 → 10 / 15 / 20 → 30) × 1K / 4K / 16K, no smoke; baseline = same vLLM, same BF16, aiDAPTIV off",
+    "status": "running",
+    "start": "13:45",
+    "end": "",
+    "note_zh": "執行中 13:45：每格關／冷／暖各 3 輪，SSD 500 GB，GPU 3，約 16:45 完成（預估）",
+    "note_en": "Running 13:45: Off / Cold / Warm 3 rounds per cell, SSD 500 GB, GPU 3, done ~16:45 (estimate)"
+   },
    {
     "n": 2,
     "gpu": 3,

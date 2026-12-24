@@ -211,7 +211,7 @@ def write(rows, now, err=None):
 # ---- Live test run (Benchmark "Running now"): published only when a round finishes ----
 LR_CFG = os.path.expanduser("~/.config/aiso/live-run.json")   # {"prompts": dir, "out": dir}; local only
 LR_REL = "docs/data/live-run"
-LR_STEPS = ["aidsmoke", "aidstd1", "aidstd2", "aidstd3", "aidstd3b", "aidans", "aidwarm3b", "aidwarm7b"]
+LR_STEPS = ["aidsmoke", "aidstd1", "aidstd2", "aidstd3", "aidstd3b", "aidans", "aidwarm3b", "aidwarm7b", "aidstd1o256", "aidstd2o256", "aidstd3o256"]
 LR_REPORT = "AISO_PRO6000_aiDAPTIV3051_Muse15_live.json"   # R&D's summary for the 3.05.1 result page (numbers only)
 LR_REPORT_REL = ["data/benchmark-pro6000/" + LR_REPORT, "docs/data/benchmark-pro6000/" + LR_REPORT]
 
@@ -251,7 +251,7 @@ def lr_mark(rows, now):
         for r in rows:
             if r.get("index") == g and r.get("state") in ("other", "idle", "ours_busy"):
                 n, of = p.get("cells_done") or 0, p.get("cells_total")
-                r.update(state="test", test="A2 Muse aiDAPTIV", segment="step %s/%s" % (p.get("step"), p.get("of")),
+                r.update(state="test", test="A2b Muse aiDAPTIV output 256" if str(p.get("stage", "")).endswith("o256") else "A2 Muse aiDAPTIV", segment="step %s/%s" % (p.get("step"), p.get("of")),
                          progress={"seg": n, "of": of, "pct": round(n / of * 100) if of else None}, eta=None, done=False)
                 r.pop("note", None)
     return rows

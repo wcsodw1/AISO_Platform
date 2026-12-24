@@ -87,7 +87,7 @@ function answerTable(){
 function warmTable(){
  const host=document.querySelector(".pro-sum");if(!host||!window.PRO_WARM_TABLE)return;let el=$s("pWarm");
  if(!el){el=document.createElement("div");el.id="pWarm";el.className="table-wrap";el.style.margin="0 0 20px";host.after(el)}
- const wp=((window.PRO_SERIES_PENDING||{}).warm||{np:[]}).np;const rs=DS.pro6000_runs.filter(r=>r.ttft_ms&&r.ttft_ms.warm!=null&&r.ttft_ms.without!=null&&!wp.includes(r.np)).sort((a,b)=>a.np-b.np||a.input-b.input);
+ const wp=((window.PRO_SERIES_PENDING||{}).warm||{np:[]}).np;const rs=runs().filter(r=>r.model===MODEL&&r.output===OUT&&r.ttft_ms&&r.ttft_ms.warm!=null&&r.ttft_ms.without!=null&&!wp.includes(r.np)).sort((a,b)=>a.np-b.np||a.input-b.input);
  if(!rs.length){el.innerHTML="";return}
  const pc=(a,b,low)=>{const p=(low?(a-b)/a:(b-a)/a)*100,c=p>=0.5?"#6fdc9a":p<=-0.5?"#ef8f78":"rgba(243,239,229,.72)";return `<span style="color:${c};font-weight:700">（${p>=0?"+":"−"}${Math.abs(p).toFixed(0)}%）</span>`};
  const s=v=>(v/1000).toFixed(2);
