@@ -1,6 +1,6 @@
 {
  "dataset": "PRO6000 aiDAPTIV 3.05.1 (NXUNA305.1) · Muse Glimmer 1.5 30B",
- "updated": "2026-12-24 17:29",
+ "updated": "2026-12-24 17:39",
  "live": true,
  "note": "Without = aiDAPTIV off; Cold = aiDAPTIV on, first time; Warm = aiDAPTIV on, after a server restart, read back from SSD. SSD cache size per cell in ssd_gb: 100 GB for NP 1-5; NP 10-30 cold/warm rerun with 500 GB on 12/24 (the first 100 GB NP 30 read-back had 0 hits because the cache was too small; kept as ssd100_ttft_p95_ms). Read-back hits per cell in ssd_hit / reload_hit. Each cell: 1 warm-up round not counted, then 3 scored rounds, new questions every round.",
  "comparability": {
@@ -2096,8 +2096,16 @@
      "hit": 0,
      "total": 30,
      "token_ratio": 0.1224
+    },
+    "warm": {
+     "hit": 30,
+     "total": 30,
+     "token_ratio": 0.9932
     }
-   }
+   },
+   "reload_hit": 30,
+   "reload_total": 30,
+   "ssd_reload_hit": "30/30"
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -2108,52 +2116,70 @@
    "gpu": 3,
    "ttft_ms": {
     "without": 5988.2,
-    "cold": 6462.7
+    "cold": 6462.7,
+    "warm": 353.2
    },
    "ttft_p95_ms": {
     "without": 6318.0,
-    "cold": 6616.0
+    "cold": 6616.0,
+    "warm": 365.0
    },
    "ttft_max_ms": {
     "without": 6320.0,
-    "cold": 6617.0
+    "cold": 6617.0,
+    "warm": 367.0
    },
    "tpot_ms": {
     "without": 43.863,
-    "cold": 43.244
+    "cold": 43.244,
+    "warm": 42.619
    },
    "aggregate_tps": {
     "without": 149.1,
-    "cold": 146.4
+    "cold": 146.4,
+    "warm": 228.1
    },
    "normalized_tps": {
     "without": 14.91,
-    "cold": 14.64
+    "cold": 14.64,
+    "warm": 22.81
    },
    "decode_tps_min": {
     "without": 20.02,
-    "cold": 22.03
+    "cold": 22.03,
+    "warm": 23.46
    },
    "n": {
     "without": 30,
-    "cold": 30
+    "cold": 30,
+    "warm": 30
    },
    "failed": {
     "without": 0,
-    "cold": 0
+    "cold": 0,
+    "warm": 0
    },
    "status": "OVER",
    "phase": "aidstd2o256",
    "ssd_gb": {
-    "cold": 500
+    "cold": 500,
+    "warm": 500
    },
    "ssd_hit": {
     "cold": {
      "hit": 0,
      "total": 30,
      "token_ratio": 0.0339
+    },
+    "warm": {
+     "hit": 30,
+     "total": 30,
+     "token_ratio": 0.9981
     }
-   }
+   },
+   "reload_hit": 30,
+   "reload_total": 30,
+   "ssd_reload_hit": "30/30"
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -2164,52 +2190,70 @@
    "gpu": 3,
    "ttft_ms": {
     "without": 18366.2,
-    "cold": 19956.5
+    "cold": 19956.5,
+    "warm": 569.8
    },
    "ttft_p95_ms": {
     "without": 25675.0,
-    "cold": 26640.0
+    "cold": 26640.0,
+    "warm": 605.0
    },
    "ttft_max_ms": {
     "without": 25677.0,
-    "cold": 26699.0
+    "cold": 26699.0,
+    "warm": 611.0
    },
    "tpot_ms": {
     "without": 71.017,
-    "cold": 68.656
+    "cold": 68.656,
+    "warm": 44.133
    },
    "aggregate_tps": {
     "without": 70.2,
-    "cold": 68.3
+    "cold": 68.3,
+    "warm": 216.5
    },
    "normalized_tps": {
     "without": 7.02,
-    "cold": 6.83
+    "cold": 6.83,
+    "warm": 21.65
    },
    "decode_tps_min": {
     "without": 8.97,
-    "cold": 9.12
+    "cold": 9.12,
+    "warm": 22.64
    },
    "n": {
     "without": 30,
-    "cold": 30
+    "cold": 30,
+    "warm": 30
    },
    "failed": {
     "without": 0,
-    "cold": 0
+    "cold": 0,
+    "warm": 0
    },
    "status": "OVER",
    "phase": "aidstd2o256",
    "ssd_gb": {
-    "cold": 500
+    "cold": 500,
+    "warm": 500
    },
    "ssd_hit": {
     "cold": {
      "hit": 0,
      "total": 30,
      "token_ratio": 0.0087
+    },
+    "warm": {
+     "hit": 30,
+     "total": 30,
+     "token_ratio": 0.9995
     }
-   }
+   },
+   "reload_hit": 30,
+   "reload_total": 30,
+   "ssd_reload_hit": "30/30"
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -2221,7 +2265,7 @@
    "ttft_ms": {
     "without": 2416.4,
     "cold": 2554.6,
-    "warm": 317.9
+    "warm": 316.2
    },
    "ttft_p95_ms": {
     "without": 2452.0,
@@ -2231,22 +2275,22 @@
    "ttft_max_ms": {
     "without": 2453.0,
     "cold": 2585.0,
-    "warm": 326.0
+    "warm": 327.0
    },
    "tpot_ms": {
     "without": 42.744,
     "cold": 42.704,
-    "warm": 42.262
+    "warm": 42.251
    },
    "aggregate_tps": {
     "without": 288.4,
     "cold": 285.6,
-    "warm": 346.1
+    "warm": 346.3
    },
    "normalized_tps": {
     "without": 19.22,
     "cold": 19.04,
-    "warm": 23.07
+    "warm": 23.08
    },
    "decode_tps_min": {
     "without": 23.38,
@@ -2256,7 +2300,7 @@
    "n": {
     "without": 45,
     "cold": 45,
-    "warm": 15
+    "warm": 45
    },
    "failed": {
     "without": 0,
@@ -2264,7 +2308,6 @@
     "warm": 0
    },
    "status": "PASS",
-   "note": "warm 只有 1 輪",
    "phase": "aidstd2o256",
    "ssd_gb": {
     "cold": 500,
@@ -2275,8 +2318,16 @@
      "hit": 0,
      "total": 45,
      "token_ratio": 0.1224
+    },
+    "warm": {
+     "hit": 45,
+     "total": 45,
+     "token_ratio": 0.9932
     }
-   }
+   },
+   "reload_hit": 45,
+   "reload_total": 45,
+   "ssd_reload_hit": "45/45"
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -2287,52 +2338,70 @@
    "gpu": 3,
    "ttft_ms": {
     "without": 8266.9,
-    "cold": 9157.3
+    "cold": 9157.3,
+    "warm": 421.9
    },
    "ttft_p95_ms": {
     "without": 9416.0,
-    "cold": 9841.0
+    "cold": 9841.0,
+    "warm": 438.0
    },
    "ttft_max_ms": {
     "without": 9442.0,
-    "cold": 9891.0
+    "cold": 9891.0,
+    "warm": 442.0
    },
    "tpot_ms": {
     "without": 48.821,
-    "cold": 47.171
+    "cold": 47.171,
+    "warm": 44.725
    },
    "aggregate_tps": {
     "without": 185.4,
-    "cold": 181.3
+    "cold": 181.3,
+    "warm": 324.7
    },
    "normalized_tps": {
     "without": 12.36,
-    "cold": 12.08
+    "cold": 12.08,
+    "warm": 21.65
    },
    "decode_tps_min": {
     "without": 15.8,
-    "cold": 16.81
+    "cold": 16.81,
+    "warm": 22.35
    },
    "n": {
     "without": 45,
-    "cold": 45
+    "cold": 45,
+    "warm": 45
    },
    "failed": {
     "without": 0,
-    "cold": 0
+    "cold": 0,
+    "warm": 0
    },
    "status": "OVER",
    "phase": "aidstd2o256",
    "ssd_gb": {
-    "cold": 500
+    "cold": 500,
+    "warm": 500
    },
    "ssd_hit": {
     "cold": {
      "hit": 0,
      "total": 45,
      "token_ratio": 0.0339
+    },
+    "warm": {
+     "hit": 45,
+     "total": 45,
+     "token_ratio": 0.9981
     }
-   }
+   },
+   "reload_hit": 45,
+   "reload_total": 45,
+   "ssd_reload_hit": "45/45"
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -2343,52 +2412,70 @@
    "gpu": 3,
    "ttft_ms": {
     "without": 25032.1,
-    "cold": 26901.2
+    "cold": 26901.2,
+    "warm": 770.5
    },
    "ttft_p95_ms": {
     "without": 38532.0,
-    "cold": 39819.0
+    "cold": 39819.0,
+    "warm": 792.0
    },
    "ttft_max_ms": {
     "without": 38571.0,
-    "cold": 39895.0
+    "cold": 39895.0,
+    "warm": 797.0
    },
    "tpot_ms": {
     "without": 96.787,
-    "cold": 94.673
+    "cold": 94.673,
+    "warm": 46.18
    },
    "aggregate_tps": {
     "without": 77.2,
-    "cold": 75.2
+    "cold": 75.2,
+    "warm": 306.1
    },
    "normalized_tps": {
     "without": 5.15,
-    "cold": 5.02
+    "cold": 5.02,
+    "warm": 20.4
    },
    "decode_tps_min": {
     "without": 6.15,
-    "cold": 6.18
+    "cold": 6.18,
+    "warm": 21.58
    },
    "n": {
     "without": 45,
-    "cold": 45
+    "cold": 45,
+    "warm": 45
    },
    "failed": {
     "without": 0,
-    "cold": 0
+    "cold": 0,
+    "warm": 0
    },
    "status": "OVER",
    "phase": "aidstd2o256",
    "ssd_gb": {
-    "cold": 500
+    "cold": 500,
+    "warm": 500
    },
    "ssd_hit": {
     "cold": {
      "hit": 0,
      "total": 45,
      "token_ratio": 0.0087
+    },
+    "warm": {
+     "hit": 45,
+     "total": 45,
+     "token_ratio": 0.9995
     }
-   }
+   },
+   "reload_hit": 45,
+   "reload_total": 45,
+   "ssd_reload_hit": "45/45"
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -2399,52 +2486,70 @@
    "gpu": 3,
    "ttft_ms": {
     "without": 3170.0,
-    "cold": 3370.2
+    "cold": 3370.2,
+    "warm": 365.7
    },
    "ttft_p95_ms": {
     "without": 3224.0,
-    "cold": 3441.0
+    "cold": 3441.0,
+    "warm": 378.0
    },
    "ttft_max_ms": {
     "without": 3230.0,
-    "cold": 3444.0
+    "cold": 3444.0,
+    "warm": 381.0
    },
    "tpot_ms": {
     "without": 45.054,
-    "cold": 45.065
+    "cold": 45.065,
+    "warm": 44.615
    },
    "aggregate_tps": {
     "without": 349.3,
-    "cold": 344.5
+    "cold": 344.5,
+    "warm": 436.0
    },
    "normalized_tps": {
     "without": 17.46,
-    "cold": 17.23
+    "cold": 17.23,
+    "warm": 21.8
    },
    "decode_tps_min": {
     "without": 22.17,
-    "cold": 22.16
+    "cold": 22.16,
+    "warm": 22.4
    },
    "n": {
     "without": 60,
-    "cold": 60
+    "cold": 60,
+    "warm": 60
    },
    "failed": {
     "without": 0,
-    "cold": 0
+    "cold": 0,
+    "warm": 0
    },
    "status": "PASS",
    "phase": "aidstd2o256",
    "ssd_gb": {
-    "cold": 500
+    "cold": 500,
+    "warm": 500
    },
    "ssd_hit": {
     "cold": {
      "hit": 0,
      "total": 60,
      "token_ratio": 0.1224
+    },
+    "warm": {
+     "hit": 60,
+     "total": 60,
+     "token_ratio": 0.9932
     }
-   }
+   },
+   "reload_hit": 60,
+   "reload_total": 60,
+   "ssd_reload_hit": "60/60"
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -2455,52 +2560,70 @@
    "gpu": 3,
    "ttft_ms": {
     "without": 10123.0,
-    "cold": 11292.7
+    "cold": 11292.7,
+    "warm": 502.8
    },
    "ttft_p95_ms": {
     "without": 12514.0,
-    "cold": 13108.0
+    "cold": 13108.0,
+    "warm": 532.0
    },
    "ttft_max_ms": {
     "without": 12519.0,
-    "cold": 13114.0
+    "cold": 13114.0,
+    "warm": 536.0
    },
    "tpot_ms": {
     "without": 56.483,
-    "cold": 54.507
+    "cold": 54.507,
+    "warm": 47.844
    },
    "aggregate_tps": {
     "without": 208.8,
-    "cold": 203.2
+    "cold": 203.2,
+    "warm": 403.1
    },
    "normalized_tps": {
     "without": 10.44,
-    "cold": 10.16
+    "cold": 10.16,
+    "warm": 20.15
    },
    "decode_tps_min": {
     "without": 12.79,
-    "cold": 13.33
+    "cold": 13.33,
+    "warm": 20.89
    },
    "n": {
     "without": 60,
-    "cold": 60
+    "cold": 60,
+    "warm": 60
    },
    "failed": {
     "without": 0,
-    "cold": 0
+    "cold": 0,
+    "warm": 0
    },
    "status": "OVER",
    "phase": "aidstd2o256",
    "ssd_gb": {
-    "cold": 500
+    "cold": 500,
+    "warm": 500
    },
    "ssd_hit": {
     "cold": {
      "hit": 0,
      "total": 60,
      "token_ratio": 0.0339
+    },
+    "warm": {
+     "hit": 60,
+     "total": 60,
+     "token_ratio": 0.9981
     }
-   }
+   },
+   "reload_hit": 60,
+   "reload_total": 60,
+   "ssd_reload_hit": "60/60"
   },
   {
    "model": "Muse-Glimmer-1.5-30B",
@@ -2511,52 +2634,70 @@
    "gpu": 3,
    "ttft_ms": {
     "without": 31586.7,
-    "cold": 33812.4
+    "cold": 33812.4,
+    "warm": 1156.9
    },
    "ttft_p95_ms": {
     "without": 51435.0,
-    "cold": 53270.0
+    "cold": 53270.0,
+    "warm": 1470.0
    },
    "ttft_max_ms": {
     "without": 51545.0,
-    "cold": 53427.0
+    "cold": 53427.0,
+    "warm": 1472.0
    },
    "tpot_ms": {
     "without": 124.468,
-    "cold": 122.979
+    "cold": 122.979,
+    "warm": 49.877
    },
    "aggregate_tps": {
     "without": 80.9,
-    "cold": 78.6
+    "cold": 78.6,
+    "warm": 369.1
    },
    "normalized_tps": {
     "without": 4.04,
-    "cold": 3.93
+    "cold": 3.93,
+    "warm": 18.45
    },
    "decode_tps_min": {
     "without": 4.65,
-    "cold": 4.62
+    "cold": 4.62,
+    "warm": 19.98
    },
    "n": {
     "without": 60,
-    "cold": 60
+    "cold": 60,
+    "warm": 60
    },
    "failed": {
     "without": 0,
-    "cold": 0
+    "cold": 0,
+    "warm": 0
    },
    "status": "OVER",
    "phase": "aidstd2o256",
    "ssd_gb": {
-    "cold": 500
+    "cold": 500,
+    "warm": 500
    },
    "ssd_hit": {
     "cold": {
      "hit": 0,
      "total": 60,
      "token_ratio": 0.0087
+    },
+    "warm": {
+     "hit": 60,
+     "total": 60,
+     "token_ratio": 0.9969
     }
-   }
+   },
+   "reload_hit": 60,
+   "reload_total": 60,
+   "ssd_reload_hit": "60/60"
   }
  ],
  "superseded_runs": [
