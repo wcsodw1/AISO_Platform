@@ -104,15 +104,27 @@ async function loadOut(s,force){if(OUTS[s.dir]&&!force)return OUTS[s.dir];const 
 let P7=null,TOK={};
 const NUMK=["ttft_s","tok_s","total_s","in_tokens","out_tokens","np","input","step","gpu"];
 function parseRows(t){return t.split("\n").filter(Boolean).map(l=>{try{const o=JSON.parse(l);NUMK.forEach(k=>{if(typeof o[k]==="string"&&o[k]!==""&&!isNaN(+o[k]))o[k]=+o[k]});if(o.rnd!=null&&o.rnd!=="w"&&o.rnd!==""&&!isNaN(+o.rnd))o.rnd=+o.rnd;return o}catch(e){return null}}).filter(Boolean)}
+const LIVEOPEN=new Set();
 async function liveNow(){const Q=[P,P7].find(q=>q&&q.state==="running");const el=$("#live");
  if(!Q){el.innerHTML=B("No test is running right now.","目前沒有測試在跑。");return}
  const rr=await j(OUT+Q.stage+"/requests.jsonl"),rows=rr?parseRows(await rr.text()):[],x=rows[rows.length-1];
  if(!x){el.innerHTML=B("Warming up: the first request of this stage has not finished yet.","暖機中：這個階段的第一筆請求還沒完成。");return}
  const q=x.prompt_id||x.qid;if(!(q in TOK)){const tr=await j(IN+"tokens/"+q+".json");TOK[q]=tr?await tr.json():null}const t=TOK[q];
  const full=t?(t.text||t.tokens.join("")):"",cut=full.lastIndexOf("\n\n"),qtext=cut>=0?full.slice(cut+2).trim():"",ans=String(x.output_text||x.output||"").trim(),th=String(x.reasoning||"");
+ const MM=M(x.mode==="cold"?"on_cold":x.mode),LC=RUNS[runOf(Q)].cap;
  el.innerHTML=`<div class="nowh"><b style="color:#6fdc9a">● ${B("Live · latest finished request","即時・最新完成的一筆")}</b>　GPU ${esc(Q.gpu)}・${runOf(Q)}・${esc(x.ctx)}・${B(x.np+" users",x.np+" 人")}・${MB(x.mode)}・${rnd(x.rnd)}・${B("Q","題")} ${num(q)}・${esc(x.time||"")}・${B("refreshes every 10 s","每 10 秒更新")}　<label><input type="checkbox" id="fl" ${follow?"checked":""}> ${B("Tables below follow it","下方表格跟著跳")}</label></div>
- <div class="qa"><div class="box qbox"><span class="muted">${B("Input","輸入")}：<b>${fmt(x.in_tokens||(t&&t.n_tokens)||0)}</b> tokens${t?`・${B("document","文件")}「${esc(t.doc)}」＋${B("question","題目")}`:""}</span><div class="qtx">${esc(qtext||"—")}</div>${full?`<div class="nowin">${esc(full.slice(0,cut>0?Math.min(cut,700):700))}…</div>`:""}</div>
- <div class="box abox"><span class="muted">${B("Output","輸出")}：<b>${fmt(x.out_tokens||0)}</b> tokens・${B("first word","首字")} ${x.ttft_s!=null?(+x.ttft_s).toFixed(2)+" s":"—"}・${x.tok_s!=null?(+x.tok_s).toFixed(1)+" tok/s":"—"}</span>${ans?`<div class="qtx">${esc(ans)}</div>`:""}${th?`<div class="otext">${esc(th)}</div>`:(ans?"":`<div class="qtx">—</div>`)}</div></div>`;
+ <p class="qtest">${B(`This cell tests: ${x.np} people send Muse one ${esc(x.ctx)} document at the same time (${MM[0]}); we time the first word and count words per second.`,`這一格在測：${x.np} 個人同時丟一份 ${esc(x.ctx)} 的文件給 Muse（${MM[1]}），看第一個字多久出來、每秒能出幾個字。`)}</p>
+ <div class="qa"><div class="box qbox">
+   <div class="qrow"><span class="muted">${B("Question","問題")}</span><div class="qtx">${esc(qtext||"—")}</div></div>
+   ${t?`<div class="qrow"><span class="muted">${B("Document","文件")}</span><div class="qtx">${B(`“${esc(t.doc)}”: a test document made by R&D, ${esc(x.ctx)} long (${fmt(x.in_tokens||t.n_tokens||0)} tokens with the question); not a real document.`,`「${esc(t.doc)}」：研發部產生的測試文件，長度 ${esc(x.ctx)}（含題目共 ${fmt(x.in_tokens||t.n_tokens||0)} tokens），內容不是真文件。`)}</div></div>`:""}
+   <div class="qrow"><span class="muted">${B("Muse is asked to","Muse 要做什麼")}</span><div class="qtx">${B("Read the document, then answer the question.","讀完文件，照問題的要求作答。")}</div></div>
+   ${full?`<details class="fold" data-k="in"><summary>${B("Document text (start)","文件原文（開頭）")}</summary><div class="nowin">${esc(full.slice(0,cut>0?Math.min(cut,700):700))}…</div></details>`:""}</div>
+ <div class="box abox${ans?"":" none"}"><span class="muted">${B("Muse's answer","Muse 的回答")}・${B("first word","首字")} ${x.ttft_s!=null?(+x.ttft_s).toFixed(2)+" s":"—"}・${x.tok_s!=null?(+x.tok_s).toFixed(1)+" tok/s":"—"}・${fmt(x.out_tokens||0)} tokens</span>${ans?`<div class="qtx">${esc(ans)}</div>`:`<div class="qtx">${B(`This run measures speed only: each question gets ${LC} output tokens. Muse thinks first, and all ${LC} go to thinking, so it has not started writing the answer yet.`,`這次只測速度：每題只給 ${LC} 個輸出 token。Muse 先思考，${LC} 個都用在思考，還沒開始寫答案。`)}</div>
+   <button type="button" class="golink" id="goA2L">${B("See full answers: A2 step 5 →","完整答案的樣子：看 A2 補答題 →")}</button>`}
+   ${th?`<details class="fold" data-k="th"><summary>${B("What Muse is thinking (original English)","Muse 在想什麼（英文原文）")}</summary><div class="otext">${esc(th)}</div></details>`:""}</div></div>`;
+ LIVEOPEN.forEach(k=>{const d=el.querySelector(`details[data-k="${k}"]`);if(d)d.open=true});
+ el.querySelectorAll("details[data-k]").forEach(d=>d.ontoggle=()=>{d.open?LIVEOPEN.add(d.dataset.k):LIVEOPEN.delete(d.dataset.k)});
+ const gl=$("#goA2L");if(gl)gl.onclick=()=>{follow=false;const f=$("#fl");if(f)f.checked=false;setRun("A2");st.step=5;st.cell=null;st.qid=null;draw();$("#cells").scrollIntoView({block:"start"})};
  $("#fl").onchange=e=>{follow=e.target.checked;if(follow){if(P&&P.step){setRun(runOf(P));st.step=Math.min(P.step,STEPS.length);st.cell=null;st.qid=null}draw()}}}
 function pline(Q,g){const pct=Q.cells_total?Math.round(100*Q.cells_done/Q.cells_total):0,SS=RUNS[runOf(Q)].steps,s=SS[Math.min(SS.length,Q.step||1)-1];
  const now=Q.state==="step done"?B("Step done","本步驟完成"):Q.cells_total?`${B("Now","正在跑")}：${Q.input?esc(Q.input>=16384?"16K":Q.input>=4096?"4K":"1K")+"・":""}${Q.np!=null?B(Q.np+" users",Q.np+" 人")+"・":""}${Q.mode?B(M(Q.mode)[0],M(Q.mode)[1])+"・":""}${Q.rnd!=null?rnd(Q.rnd):""}`:B("Between steps","步驟之間，準備下一步");
