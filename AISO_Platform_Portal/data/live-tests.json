@@ -1789,7 +1789,7 @@
  ],
  "today": {
   "date": "2026-12-23",
-  "updated": "02:29",
+  "updated": "11:00",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1800,8 +1800,8 @@
     "status": "done",
     "start": "01:07",
     "end": "02:29",
-    "note_zh": "完成 02:29：①～⑥ 全部跑完。SSD 500 GB 讀回全部命中，首字快 82–98%。待研發部核對 NP 10／15／20 的暖。GPU 3、7 已空出",
-    "note_en": "Done 02:29: steps 1–6 all finished. SSD 500 GB reload hit every request, first token 82–98% faster. Waiting for R&D to check NP 10/15/20 Warm. GPU 3 and 7 free"
+    "note_zh": "完成 02:29：①～⑥ 全部跑完，研發部已核對（11:00）。GPU 3、7 已空出",
+    "note_en": "Done 02:29: steps 1–6 finished, checked by R&D (11:00). GPU 3 and 7 free"
    },
    {
     "n": 6,
