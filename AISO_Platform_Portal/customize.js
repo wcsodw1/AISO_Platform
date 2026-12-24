@@ -866,7 +866,13 @@
     { key: "Eng chat", cat: "info", share: 30, en: "General chat", zh: "一般對話", use: ["Simple tasks by SOP: call tools, query databases, draw charts", "依 SOP 完成簡單任務：調用工具、查詢資料庫、繪製圖表"] }
   ];
   /* David 2026-12-24 「4000的是反過來 70% 30%」: Phase 2 (4,000 people) flips the shares - general chat 70%, long documents 30% */
-  function visShare(t, phase) { return phase && phase.people >= 4000 ? 100 - t.share : t.share; }
+  var VTEAM = "aiso.visTeam";   /* David 2026-12-24 「我是要用這個呈現方式」: the engineering shares are editable like the department table */
+  function visShare(t, phase) {
+    var p = phase ? (phase.people >= 4000 ? 2 : 1) : 1, o = {}; try { o = JSON.parse(localStorage.getItem(VTEAM) || "{}") || {}; } catch (e) {}
+    var d = p === 2 ? 100 - t.share : t.share, long = o["p" + p];
+    if (typeof long !== "number" || !isFinite(long)) return d;
+    long = Math.max(0, Math.min(100, long)); return t.key === "Eng long" ? long : 100 - long;
+  }
   function visTeam(data, phase) {
     var cat = {}; (data.categories || []).forEach(function (c) { cat[c.id] = c; });
     return VIS_TEAM.map(function (t) { return { key: t.key, en: t.en, zh: t.zh, use: t.use, share: visShare(t, phase), input: parseFloat((cat[t.cat] || {}).rec) || 8 }; });
@@ -930,7 +936,11 @@
     { n: 17, tip: ["GPU World: DGX B300 (8 GPUs), US$658,100 per unit", "GPU World：DGX B300 八卡每台 US$658,100"],
       ref: "GPU World. NVIDIA DGX B300 Price & Quote.", url: "https://gpuworld.ai/intl/hardware-part/nvidia-dgx-b300" },
     { n: 18, tip: ["Bank of Taiwan USD spot sell 33.045 (8 Dec 2026)", "臺灣銀行美金即期賣出 33.045（2026-12-08）"],
-      ref: "臺灣銀行 Bank of Taiwan. 美金即期匯率 USD spot rate history. 2026-12-08.", url: "https://rate.bot.com.tw/xrt/quote/l6m/USD/spot" }
+      ref: "臺灣銀行 Bank of Taiwan. 美金即期匯率 USD spot rate history. 2026-12-08.", url: "https://rate.bot.com.tw/xrt/quote/l6m/USD/spot" },
+    { n: 19, tip: ["Kimi Mooncake long-context chat traces: median input about 6.9K (basis for long documents 8K)", "Kimi Mooncake 長上下文對話紀錄：輸入中位數約 6.9K（長文本 8K 的依據）"],
+      ref: "Qin, R., et al. Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving. FAST'25 traces.", url: "https://github.com/kvcache-ai/Mooncake/tree/main/FAST25-release/traces" },
+    { n: 20, tip: ["Azure / Splitwise production traces: median conversation input about 1K (basis for general chat 4K)", "Azure／Splitwise 正式環境紀錄：對話輸入中位數約 1K（一般對話 4K 的依據）"],
+      ref: "Patel, P., et al. Splitwise: Efficient Generative LLM Inference Using Phase Splitting. arXiv:2311.18677, 2023.", url: "https://arxiv.org/abs/2311.18677" }
   ];
   function vcite(ns) {
     return '<sup class="cz-cite">' + ns.map(function (n) { var r = VREFS[n - 1];
@@ -1536,21 +1546,28 @@
       s3: { other: [["Images: the source of each picture is in the card's ● details", "圖片：來源在各卡 ● 詳細裡", ""]],
         asm: [["Gemma 4 26B measured at the 3 s bar; Qwen3.6 / Qwen3.8, 64K, Q8 and other machines untested. Price to be set.", "Gemma 4 26B 已在 3 秒門檻實測；Qwen3.6／Qwen3.8、64K、Q8 與其他機型待測。價格待定。"]] } };
     /* David 2026-12-22 「移動要 但vis改精簡」: the case keeps a short step 1 (people + input mix); the full table lives in General 1 Use */
+    var pn = phase.people >= 4000 ? 2 : 1;
+    var teamRows = vrows.map(function (r, k) {
+      return (k === 0 ? '<tr><th rowspan="' + vrows.length + '">Engineers<small class="zhs">工程師</small></th>' : "<tr>") +
+        '<td class="cz-vsc">' + r.en + '<small class="zhs">' + r.zh + "</small></td>" +
+        '<td><input class="cz-vmix cz-vteam" type="number" min="0" max="100" step="1" data-k="' + r.key + '" data-ph="' + pn + '" value="' + f1(r.share, 0) + '" aria-label="' + r.en + ' share"> %</td>' +
+        "<td>" + r.use[0] + '<small class="zhs">' + r.use[1] + "</small></td><td>" + r.input + "K" + vcite([r.input >= 8 ? 19 : 20]) + "</td></tr>";
+    }).join("");
     var s1c = '<section class="cz-vis-step cz-v1c" id="plan-s1c">' + vhead(vh(1, "Use Case", "使用情境"), "", true) +
-      '<p class="cz-vsum cz-v1line"><span class="cz-nw">People<small class="zhs">人數</small> <b>' + phase.people.toLocaleString("en-US") + '</b>' + vdot("k", "Customer input", "客戶提供") + '</span><span class="cz-nw">Department<small class="zhs">部門</small> <b>Engineering team<small class="zhs">工程師團隊</small></b></span></p>' +
-      tbl(['Scenario<small class="zhs">情境</small>', 'Share<small class="zhs">佔比</small>', 'Input<small class="zhs">輸入</small>', 'Tasks<small class="zhs">內容</small>'],
-        vrows.map(function (r) { return ["<b>" + r.en + '<small class="zhs">' + r.zh + "</small></b>", r.share + "%" + (phase.people >= 4000 ? vdot("e", "Phase 2 shares reversed by David (12/24), to confirm with the customer", "Phase 2 佔比由 David 指定反過來（12/24），待客戶確認") : vdot("e", "Share set by David (12/22), to confirm with the customer", "佔比由 David 指定（12/22），待客戶確認")), r.input + "K" + vdot("e", "Input length from the page's category list", "輸入長度沿用頁面類別"), r.use[0] + '<small class="zhs">' + r.use[1] + "</small>"]; })) +
-      '<p class="cz-fine">Long documents 8K: Kimi Mooncake long-context chat, median input about 6.9K.<small class="zhs">長文本 8K：Kimi Mooncake 長上下文對話，輸入中位數約 6.9K。</small></p>' +
-      '<p class="cz-fine">General chat 4K: Azure / Splitwise median input about 1K; LMSYS-Chat-1M about 70 tokens per prompt.<small class="zhs">一般對話 4K：Azure／Splitwise 輸入中位數約 1K；LMSYS-Chat-1M 每則提問約 70 token。</small></p>' +
-      '<p class="cz-fine"><span class="lg-en">Sources: </span><small class="zhs" style="display:inline">出處：</small><a href="https://github.com/kvcache-ai/Mooncake/tree/main/FAST25-release/traces" target="_blank" rel="noopener">Mooncake</a> · <a href="https://arxiv.org/abs/2311.18677" target="_blank" rel="noopener">Splitwise</a> · <a href="https://arxiv.org/abs/2309.11998" target="_blank" rel="noopener">LMSYS-Chat-1M</a></p>' +
-      '<p class="cz-fine"><a href="#use" class="cz-nw">Industry department mix: General 1 Use →<small class="zhs">產業部門比例：見通用 1 使用 →</small></a></p></section>';
+      '<p class="cz-vsum cz-v1line"><span class="cz-nw">People<small class="zhs">人數</small> <b>' + phase.people.toLocaleString("en-US") + '</b>' + vdot("k", "Customer input", "客戶提供") + '</span></p>' +
+      '<p class="cz-fine cz-v1fine">Shares set by David' + (pn === 2 ? " (Phase 2 reversed, 12/24)" : " (12/22)") + '; edit one, the other makes 100%.<small class="zhs">佔比由 David 指定' + (pn === 2 ? "（Phase 2 反過來，12/24）" : "（12/22）") + '，可調整，另一項自動補到 100%。</small></p>' +
+      '<div class="cz-vmixbar"><button type="button" class="cz-casebtn cz-vreset" id="czVteamReset">Reset shares<small class="zhs">還原預設比例</small></button>' +
+      '<p>Back to the default shares' + vdot("e", "To confirm with the customer", "待客戶確認") + '<small class="zhs">回到頁面預設的比例</small></p></div>' +
+      '<div class="wq-cap cz-vcap"><table class="cz-tb"><thead><tr><th>Department<small class="zhs">部門</small></th><th>Use case<small class="zhs">使用情境</small></th><th>Share<small class="zhs">比例</small></th><th>Tasks<small class="zhs">內容</small>' + vcite([4, 5]) +
+        '</th><th>Input<small class="zhs">輸入</small>' + vcite([19, 20, 7]) + "</th></tr></thead><tbody>" + teamRows + "</tbody></table></div>" +
+      '<p class="cz-fine"><a href="#use" class="cz-nw">All departments (industry mix): General 1 Use →<small class="zhs">全部門（產業比例）：見上方「1 使用」→</small></a></p></section>';
     /* David 2026-12-22: step 1 Use Case moved from the 500-person case to General 1 Use (#czUseMix) */
     var um = $("#czUseMix"); if (um) um.innerHTML = '<div class="cz-vb cz-vis-phase-content">' + visRefs(s1, "1", VX.s1) + "</div>";
     /* David 2026-12-24 「使用情境 應該在前」「重複的地方太多」: step 1 sits above the VIS card, once */
     /* David 2026-12-24 「使用情境 計算方式 機台配置」: order is 1 use case, 2 calculation, then the VIS sizing card and 3 machines; summary last */
     var uf = $("#czUseFirst"), v5 = $("#vis500");
     if (uf && v5) uf.parentNode.insertBefore(v5, uf.nextSibling);   /* keep the static VIS card safe before redrawing */
-    if (uf) uf.innerHTML = ('<div class="cz-vb cz-vis-phase-content">' + s1c + visRefs(s2, "2", VX.s2) + '</div>').replace(/\b1 servers\b/g, "1 server");
+    if (uf) uf.innerHTML = ('<div class="cz-vb cz-vis-phase-content">' + visRefs(s1c, "1c") + visRefs(s2, "2", VX.s2) + '</div>').replace(/\b1 servers\b/g, "1 server");
     /* David 2026-12-24 「計算融合」: the VIS sizing card (memory budget, GPUs, servers) is part of step 2 Calculation */
     var s2el = document.getElementById("plan-s2"); if (uf && v5 && s2el) { var kp = s2el.querySelector(":scope > .cz-vkpi"); if (kp) kp.after(v5); else s2el.appendChild(v5); }
     el.innerHTML = ('<div class="cz-vb cz-vis-phase-content">' + (uf ? "" : s1c + visRefs(s2, "2", VX.s2)) + visRefs(s3, "3", VX.s3) + visRefs(visSummary(vrows, phase), "S") + "</div>").replace(/\b1 servers\b/g, "1 server");
@@ -1610,14 +1627,15 @@
   /* Summary cards jump to their section (David 2026-12-07); no hash change, so the phase router is not touched */
   function goPart(e) { var c = e.target.closest(".cz-vpart[data-go]"); if (!c || e.target.closest(".cz-dot") || e.target.closest(".cz-v3old")) return false; var t = document.getElementById(c.dataset.go); if (t) t.scrollIntoView({ block: "start" }); return true; }
   $("#czPlanT").addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".cz-vpart[data-go]")) { e.preventDefault(); goPart(e); } });
-  var planClick = function (e) { var cn = e.target.closest(".cz-cn"); if (cn) { e.preventDefault(); var li = document.getElementById(cn.getAttribute("href").slice(1)); if (li) { var fold = li.closest("details"); if (fold && !fold.open) fold.open = true; li.scrollIntoView({ block: "center" }); li.classList.remove("hit"); void li.offsetWidth; li.classList.add("hit"); } return; } if (goPart(e)) return; if (e.target.closest("#czVmixReset")) { try { localStorage.removeItem(VMIX); } catch (x) {} drawPlanTables(); } };
+  var planClick = function (e) { var cn = e.target.closest(".cz-cn"); if (cn) { e.preventDefault(); var li = document.getElementById(cn.getAttribute("href").slice(1)); if (li) { var fold = li.closest("details"); if (fold && !fold.open) fold.open = true; li.scrollIntoView({ block: "center" }); li.classList.remove("hit"); void li.offsetWidth; li.classList.add("hit"); } return; } if (goPart(e)) return; if (e.target.closest("#czVmixReset")) { try { localStorage.removeItem(VMIX); } catch (x) {} drawPlanTables(); } if (e.target.closest("#czVteamReset")) { try { localStorage.removeItem(VTEAM); } catch (x) {} drawPlanTables(); } };
   $("#czPlanT").addEventListener("click", planClick); if ($("#czUseMix")) $("#czUseMix").addEventListener("click", planClick);
   window.addEventListener("aiso-workforce", function () { if (!$("#plan").hidden) drawPlanTables(); });
   var planChange = function (e) {
+    if (e.target.classList.contains("cz-vteam")) { var ot = {}; try { ot = JSON.parse(localStorage.getItem(VTEAM) || "{}") || {}; } catch (x) {} var v = Math.max(0, Math.min(100, Number(e.target.value) || 0)); ot["p" + e.target.dataset.ph] = e.target.dataset.k === "Eng long" ? v : 100 - v; try { localStorage.setItem(VTEAM, JSON.stringify(ot)); } catch (x) {} drawPlanTables(); return; }
     if (e.target.classList.contains("cz-vmix")) { var o = {}; try { o = JSON.parse(localStorage.getItem(VMIX) || "{}") || {}; } catch (x) {} $$("#czUseMix .cz-vmix, #czPlanT .cz-vmix").forEach(function (i) { o[i.dataset.k] = Math.max(0, Number(i.value) || 0); }); try { localStorage.setItem(VMIX, JSON.stringify(o)); } catch (x) {} drawPlanTables(); return; }
     if (e.target.classList.contains("cz-vcat")) { var ph = VPH[Number(e.target.dataset.ph) - 1]; ph.cat = e.target.value; try { localStorage.setItem("aiso.visCat" + ph.n, ph.cat); } catch (x) {} drawPlanTables(); return; }
     if (e.target.id !== "czPlanR") return; PLAN.ratio = Number(e.target.value); try { localStorage.setItem(PR, String(PLAN.ratio)); } catch (x) {} drawPlanTables(); };
-  $("#czPlanT").addEventListener("change", planChange); if ($("#czUseMix")) $("#czUseMix").addEventListener("change", planChange);
+  $("#czPlanT").addEventListener("change", planChange); if ($("#czUseFirst")) { $("#czUseFirst").addEventListener("change", planChange); $("#czUseFirst").addEventListener("click", planClick); } if ($("#czUseMix")) $("#czUseMix").addEventListener("change", planChange);
   $("#czScn").addEventListener("click", function (e) { var b = e.target.closest(".cz-sc"); if (!b) return; write(S, b.dataset.id); render(); });
   $("#czQuant").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; QUANT = b.dataset.q === "q8" ? "q8" : "q4km"; write(Q, QUANT); render(); });
   $("#czMode").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; write(MM, b.dataset.m); write(M, JSON.stringify(picked())); render(); });

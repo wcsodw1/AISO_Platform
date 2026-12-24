@@ -951,3 +951,5 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 /* source links in the summary overlapped their Chinese note in narrow columns: let them wrap */
 .cz .cz-vfine li{flex-wrap:wrap;font-size:16px}
 .cz .cz-vfine li small.zhs{white-space:normal}
+
+.cz .cz-v1c td.cz-vsc{font-weight:700;color:#f4efe4}
