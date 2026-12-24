@@ -1,1 +1,1 @@
-{"step": 6, "of": 4, "stage": "aidwarm3b", "gpu": 3, "time": "2026-12-24 02:29:20", "state": "step done"}
+{"step": 1, "of": 4, "stage": "aidstd1o256", "gpu": 3, "time": "2026-12-24 13:52:07", "mode": "off", "np": 5, "input": 1024, "rnd": 1, "state": "running", "cells_done": 3, "cells_total": 54}
