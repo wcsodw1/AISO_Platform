@@ -1799,9 +1799,9 @@
     "en": "A2b aiDAPTIV Muse output 256 · three stages (NP 1 / 5 → 10 / 15 / 20 → 30) × 1K / 4K / 16K, no smoke; baseline = same vLLM, same BF16, aiDAPTIV off",
     "status": "done",
     "start": "13:45",
-    "end": "18:23",
-    "note_zh": "完成 18:23：三個階段都跑完並由研發部核對；一張卡可服務的人數與輸出 1,024 相同（讀回 1K 30 人以上、4K 20、16K 15）",
-    "note_en": "Done 18:23: all three stages run and checked by R&D; users per GPU same as output 1,024 (reload 1K 30+, 4K 20, 16K 15)"
+    "end": "18:21",
+    "note_zh": "已完成 18:21，研發部已核對：三個階段都跑完；一張卡可服務的人數與輸出 1,024 相同（讀回 1K 30 人以上、4K 20、16K 15）",
+    "note_en": "Done 18:21, checked by R&D: all three stages run; users per GPU same as output 1,024 (reload 1K 30+, 4K 20, 16K 15)"
    },
    {
     "n": 2,
