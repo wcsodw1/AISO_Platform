@@ -945,3 +945,6 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-vpn{padding-bottom:8px;border-bottom:1px solid #6b5a2a}
 .cz .cz-vpn i{background:#e8d98a}
 .cz .cz-vh,.cz .cz-vh small.zhs{color:#e8d98a}
+/* David 2026-12-24 「比較其他配置也要這樣呈現」: compared configurations use the same row style as the recommended one */
+.cz .cz-v5c tr.cmp th,.cz .cz-v5c tr.cmp td,.cz .cz-v5c tr.cmp .zhs{color:#f2b441!important}
+.cz .cz-v5t tr.cz-alt.cmp{border-top:1px solid #6b5a2a}
