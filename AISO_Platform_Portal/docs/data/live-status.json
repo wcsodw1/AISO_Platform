@@ -1,6 +1,6 @@
 {
  "machine": "PRO6000 · 8 × RTX PRO 6000 Blackwell 96 GB",
- "checked_at": "2026-12-24 17:14",
+ "checked_at": "2026-12-24 17:19",
  "stale_min": 15,
  "ok": true,
  "gpus": [
@@ -9,7 +9,7 @@
    "util": 0,
    "mem_gb": 27.5,
    "mem_total_gb": 95.6,
-   "temp": 36,
+   "temp": 37,
    "state": "other"
   },
   {
@@ -17,7 +17,7 @@
    "util": 0,
    "mem_gb": 66.2,
    "mem_total_gb": 95.6,
-   "temp": 36,
+   "temp": 37,
    "state": "other"
   },
   {
@@ -25,7 +25,7 @@
    "util": 0,
    "mem_gb": 36.7,
    "mem_total_gb": 95.6,
-   "temp": 34,
+   "temp": 35,
    "state": "other"
   },
   {
@@ -33,14 +33,14 @@
    "util": 100,
    "mem_gb": 83.9,
    "mem_total_gb": 95.6,
-   "temp": 74,
+   "temp": 75,
    "state": "test",
    "test": "A2b Muse aiDAPTIV output 256",
    "segment": "step 2/4",
    "progress": {
-    "seg": 48,
+    "seg": 52,
     "of": 81,
-    "pct": 59
+    "pct": 64
    },
    "eta": null,
    "done": false
@@ -50,7 +50,7 @@
    "util": 0,
    "mem_gb": 53.0,
    "mem_total_gb": 95.6,
-   "temp": 34,
+   "temp": 35,
    "state": "other",
    "note": [
     "Possibly replaced; awaiting vendor confirmation",
@@ -62,7 +62,7 @@
    "util": 0,
    "mem_gb": 73.3,
    "mem_total_gb": 95.6,
-   "temp": 33,
+   "temp": 34,
    "state": "other"
   },
   {
@@ -78,7 +78,7 @@
    "util": 0,
    "mem_gb": 0.0,
    "mem_total_gb": 95.6,
-   "temp": 30,
+   "temp": 31,
    "state": "test",
    "test": "musecap2",
    "segment": "musecap2 0",
