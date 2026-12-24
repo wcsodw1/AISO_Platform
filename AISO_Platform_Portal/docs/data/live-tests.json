@@ -1789,7 +1789,7 @@
  ],
  "today": {
   "date": "2026-12-24",
-  "updated": "14:23",
+  "updated": "16:56",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1800,8 +1800,8 @@
     "status": "running",
     "start": "13:45",
     "end": "",
-    "note_zh": "執行中 14:23：階段 1 完成；階段 2（NP 10／15／20）進行中，約 16:45 全部完成（預估）",
-    "note_en": "Running 14:23: stage 1 done; stage 2 (NP 10/15/20) running, all done ~16:45 (estimate)"
+    "note_zh": "執行中 16:56：主機 14:55 停機後接著跑。階段 2 的關已完成，冷＋暖重跑；之後跑階段 3。約 18:30 完成（預估）",
+    "note_en": "Running 16:56: resumed after the host stopped at 14:55. Stage 2 Off done, Cold + Warm re-run; then stage 3. Done ~18:30 (estimate)"
    },
    {
     "n": 2,

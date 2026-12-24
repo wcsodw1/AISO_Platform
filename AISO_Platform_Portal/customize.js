@@ -1394,7 +1394,11 @@
     var p1 = part(1, "Use case and shares", "使用情境與佔比",
       "Engineering team: long documents 70%, general chat 30%.",
       "工程師團隊：長文本 70%、一般對話 30%。",
-      mix + '<p class="cz-fine">Shares set by David (12/22), to confirm with the customer; see 1 Use Case.<small class="zhs">佔比由 David 指定（12/22），待客戶確認；見 1 使用情境。</small></p>');
+      mix + '<p class="cz-fine">Shares set by David (12/22), to confirm with the customer; see 1 Use Case.<small class="zhs">佔比由 David 指定（12/22），待客戶確認；見 1 使用情境。</small></p>' +
+      '<p class="cz-fine">Long documents 8K: Kimi Mooncake long-context chat trace (12,031 requests), median input about 6.9K, 90% under about 27.4K → main level 8K. Exgentic deep-research agent calls average about 53K each; long files, not counted in 8K.<small class="zhs">長文本 8K：Kimi Mooncake 長上下文對話紀錄（12,031 筆），輸入中位數約 6.9K、90% 在約 27.4K 以下 → 主檔位 8K。Exgentic 深度研究型 agent 每次呼叫平均約 53K，屬長文件，不算進 8K。</small></p>' +
+      '<p class="cz-fine">General chat 4K: LMSYS-Chat-1M (1M chats) averages about 70 tokens per prompt; Azure / Splitwise median input about 1,020 → lowest test level 4K (room for system prompt and pasted search results).<small class="zhs">一般對話 4K：LMSYS-Chat-1M（100 萬筆對話）每則提問平均約 70 token；Azure／Splitwise 輸入中位數約 1,020 → 測最低檔 4K（預留系統提示與貼入的搜尋結果）。</small></p>' +
+      '<p class="cz-fine">Tokenizers differ between sources, so only the scale matters; 4K / 8K are test levels, and real VIS lengths are to be confirmed (a whole SOP pasted in would be longer).<small class="zhs">各來源 tokenizer 不同，只看量級；4K／8K 是測試檔位，VIS 實際長度待確認（例如整份 SOP 放進去會更長）。</small></p>' +
+      '<p class="cz-fine cz-vsrcl"><a href="https://github.com/kvcache-ai/Mooncake/tree/main/FAST25-release/traces" target="_blank" rel="noopener">Mooncake</a> · <a href="https://huggingface.co/datasets/Exgentic/agent-llm-traces" target="_blank" rel="noopener">Exgentic</a> · <a href="https://arxiv.org/abs/2309.11998" target="_blank" rel="noopener">LMSYS-Chat-1M</a> · <a href="https://arxiv.org/abs/2311.18677" target="_blank" rel="noopener">Splitwise</a></p>');
     var p2 = part(2, "Total need (Methodology)", "總使用量（Methodology）",
       "", "",
       '<table class="cz-vmini">' + head +
