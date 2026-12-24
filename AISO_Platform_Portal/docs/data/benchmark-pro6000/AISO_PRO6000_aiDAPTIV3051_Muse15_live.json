@@ -1,7 +1,7 @@
 {
  "dataset": "PRO6000 aiDAPTIV 3.05.1 (NXUNA305.1) · Muse Glimmer 1.5 30B",
- "updated": "2026-12-24 18:10",
- "live": true,
+ "updated": "2026-12-24 18:20",
+ "live": false,
  "note": "Without = aiDAPTIV off; Cold = aiDAPTIV on, first time; Warm = aiDAPTIV on, after a server restart, read back from SSD. SSD cache size per cell in ssd_gb: 100 GB for NP 1-5; NP 10-30 cold/warm rerun with 500 GB on 12/24 (the first 100 GB NP 30 read-back had 0 hits because the cache was too small; kept as ssd100_ttft_p95_ms). Read-back hits per cell in ssd_hit / reload_hit. Each cell: 1 warm-up round not counted, then 3 scored rounds, new questions every round.",
  "comparability": {
   "text": "Own test: aiDAPTIV NXUNA305.1 (vLLM 0.33.0), ONE RTX PRO 6000 GPU, Muse Glimmer 1.5 30B BF16, max-model-len 20000, output 1024 (ignore_eos). Baseline = the same vLLM, weights and GPU with aiDAPTIV off. Questions: R&D's own generic SOP text, exact length on Muse's tokenizer (chat template adds 152 tokens, same in every mode). Muse thinks at its default strength (xhigh), so all 1024 output tokens are thinking; speed numbers count every generated token. Stage 3 (NP 30) ran on GPU 7, stage 2 on GPU 3; off and on of one stage always on the same GPU; both GPUs share one NVMe, iostat showed no overlapping writes. In this version a full GPU KV makes new requests wait in a queue (defer-on-GPU-KV-exhaust); the SSD stores KV for re-asked documents, it does not add concurrent capacity. Not comparable with 3.03 / 3.05 (other models) or llama.cpp."
@@ -2708,44 +2708,61 @@
    "gpu": 3,
    "ttft_ms": {
     "without": 4596.9,
-    "cold": 4917.5
+    "cold": 4917.5,
+    "warm": 436.3
    },
    "ttft_p95_ms": {
     "without": 4729.0,
-    "cold": 4998.0
+    "cold": 4998.0,
+    "warm": 461.0
    },
    "ttft_max_ms": {
     "without": 4739.0,
-    "cold": 5001.0
+    "cold": 5001.0,
+    "warm": 463.0
    },
    "tpot_ms": {
     "without": 47.786,
-    "cold": 47.62
+    "cold": 47.62,
+    "warm": 47.2
    },
    "aggregate_tps": {
     "without": 457.6,
-    "cold": 450.2
+    "cold": 450.2,
+    "warm": 615.8
    },
    "normalized_tps": {
     "without": 15.25,
-    "cold": 15.01
+    "cold": 15.01,
+    "warm": 20.53
    },
    "decode_tps_min": {
     "without": 18.79,
-    "cold": 20.97
+    "cold": 20.97,
+    "warm": 21.13
    },
    "n": {
     "without": 90,
-    "cold": 90
+    "cold": 90,
+    "warm": 90
    },
    "failed": {
     "without": 0,
-    "cold": 0
+    "cold": 0,
+    "warm": 0
    },
    "status": "OVER",
    "phase": "aidstd3o256",
    "ssd_gb": {
-    "cold": 500
+    "cold": 500,
+    "warm": 500
+   },
+   "ssd_hit": {
+    "cold": {
+     "hit": 0,
+     "total": 90,
+     "token_ratio": 0.1224
+    }
    }
   },
   {
@@ -2757,44 +2774,61 @@
    "gpu": 3,
    "ttft_ms": {
     "without": 13523.0,
-    "cold": 14979.5
+    "cold": 14979.5,
+    "warm": 636.4
    },
    "ttft_p95_ms": {
     "without": 18742.0,
-    "cold": 19432.0
+    "cold": 19432.0,
+    "warm": 678.0
    },
    "ttft_max_ms": {
     "without": 18754.0,
-    "cold": 19483.0
+    "cold": 19483.0,
+    "warm": 682.0
    },
    "tpot_ms": {
     "without": 71.34,
-    "cold": 68.373
+    "cold": 68.373,
+    "warm": 51.987
    },
    "aggregate_tps": {
     "without": 242.2,
-    "cold": 236.9
+    "cold": 236.9,
+    "warm": 552.8
    },
    "normalized_tps": {
     "without": 8.07,
-    "cold": 7.9
+    "cold": 7.9,
+    "warm": 18.43
    },
    "decode_tps_min": {
     "without": 9.07,
-    "cold": 9.72
+    "cold": 9.72,
+    "warm": 19.2
    },
    "n": {
     "without": 90,
-    "cold": 90
+    "cold": 90,
+    "warm": 90
    },
    "failed": {
     "without": 0,
-    "cold": 0
+    "cold": 0,
+    "warm": 0
    },
    "status": "OVER",
    "phase": "aidstd3o256",
    "ssd_gb": {
-    "cold": 500
+    "cold": 500,
+    "warm": 500
+   },
+   "ssd_hit": {
+    "cold": {
+     "hit": 0,
+     "total": 90,
+     "token_ratio": 0.0339
+    }
    }
   },
   {
@@ -2806,44 +2840,61 @@
    "gpu": 3,
    "ttft_ms": {
     "without": 44683.3,
-    "cold": 47256.0
+    "cold": 47256.0,
+    "warm": 1612.9
    },
    "ttft_p95_ms": {
     "without": 77627.0,
-    "cold": 80060.0
+    "cold": 80060.0,
+    "warm": 2066.0
    },
    "ttft_max_ms": {
     "without": 77759.0,
-    "cold": 80260.0
+    "cold": 80260.0,
+    "warm": 2070.0
    },
    "tpot_ms": {
     "without": 178.23,
-    "cold": 177.666
+    "cold": 177.666,
+    "warm": 54.818
    },
    "aggregate_tps": {
     "without": 85.2,
-    "cold": 83.0
+    "cold": 83.0,
+    "warm": 492.8
    },
    "normalized_tps": {
     "without": 2.84,
-    "cold": 2.77
+    "cold": 2.77,
+    "warm": 16.43
    },
    "decode_tps_min": {
     "without": 3.15,
-    "cold": 3.11
+    "cold": 3.11,
+    "warm": 16.82
    },
    "n": {
     "without": 90,
-    "cold": 90
+    "cold": 90,
+    "warm": 90
    },
    "failed": {
     "without": 0,
-    "cold": 0
+    "cold": 0,
+    "warm": 0
    },
    "status": "OVER",
    "phase": "aidstd3o256",
    "ssd_gb": {
-    "cold": 500
+    "cold": 500,
+    "warm": 500
+   },
+   "ssd_hit": {
+    "cold": {
+     "hit": 0,
+     "total": 90,
+     "token_ratio": 0.0087
+    }
    }
   }
  ],
