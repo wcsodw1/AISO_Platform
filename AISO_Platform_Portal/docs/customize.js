@@ -1396,7 +1396,7 @@
     var p1 = part(1, "Use case and shares", "使用情境與佔比",
       phase.people >= 4000 ? "Engineering team: general chat 70%, long documents 30%." : "Engineering team: long documents 70%, general chat 30%.",
       phase.people >= 4000 ? "工程師團隊：一般對話 70%、長文本 30%。" : "工程師團隊：長文本 70%、一般對話 30%。",
-      '<p class="cz-fine">Shares, input lengths and sources: see “Use case” at the top of the VIS card.<small class="zhs">佔比、輸入長度與出處：見上方 VIS 卡片的「使用情境」。</small></p>');
+      "");
     var p2 = part(2, "Total need (Methodology)", "總使用量（Methodology）",
       "", "",
       '<table class="cz-vmini">' + head +
@@ -1540,11 +1540,20 @@
     var s1c = '<section class="cz-vis-step cz-v1c" id="plan-s1c">' + vhead(vh(1, "Use Case", "使用情境"), "", true) +
       '<p class="cz-vsum cz-v1line"><span class="cz-nw">People<small class="zhs">人數</small> <b>' + phase.people.toLocaleString("en-US") + '</b>' + vdot("k", "Customer input", "客戶提供") + '</span><span class="cz-nw">Department<small class="zhs">部門</small> <b>Engineering team<small class="zhs">工程師團隊</small></b></span></p>' +
       tbl(['Scenario<small class="zhs">情境</small>', 'Share<small class="zhs">佔比</small>', 'Input<small class="zhs">輸入</small>', 'Tasks<small class="zhs">內容</small>'],
-        vrows.map(function (r) { return ["<b>" + r.en + '<small class="zhs">' + r.zh + "</small></b>", r.share + "%" + vdot("e", "Share set by David (12/22), to confirm with the customer", "佔比由 David 指定（12/22），待客戶確認"), r.input + "K" + vdot("e", "Input length from the page's category list", "輸入長度沿用頁面類別"), r.use[0] + '<small class="zhs">' + r.use[1] + "</small>"]; })) +
-      '<p class="cz-fine"><a href="#use">Industry department mix: General 1 Use<small class="zhs">產業部門比例：見通用 1 使用</small> →</a></p></section>';
+        vrows.map(function (r) { return ["<b>" + r.en + '<small class="zhs">' + r.zh + "</small></b>", r.share + "%" + (phase.people >= 4000 ? vdot("e", "Phase 2 shares reversed by David (12/24), to confirm with the customer", "Phase 2 佔比由 David 指定反過來（12/24），待客戶確認") : vdot("e", "Share set by David (12/22), to confirm with the customer", "佔比由 David 指定（12/22），待客戶確認")), r.input + "K" + vdot("e", "Input length from the page's category list", "輸入長度沿用頁面類別"), r.use[0] + '<small class="zhs">' + r.use[1] + "</small>"]; })) +
+      '<p class="cz-fine">Long documents 8K: Kimi Mooncake long-context chat, median input about 6.9K.<small class="zhs">長文本 8K：Kimi Mooncake 長上下文對話，輸入中位數約 6.9K。</small></p>' +
+      '<p class="cz-fine">General chat 4K: Azure / Splitwise median input about 1K; LMSYS-Chat-1M about 70 tokens per prompt.<small class="zhs">一般對話 4K：Azure／Splitwise 輸入中位數約 1K；LMSYS-Chat-1M 每則提問約 70 token。</small></p>' +
+      '<p class="cz-fine"><a href="https://github.com/kvcache-ai/Mooncake/tree/main/FAST25-release/traces" target="_blank" rel="noopener">Mooncake</a> · <a href="https://arxiv.org/abs/2311.18677" target="_blank" rel="noopener">Splitwise</a> · <a href="https://arxiv.org/abs/2309.11998" target="_blank" rel="noopener">LMSYS-Chat-1M</a> · <a href="#use">Industry department mix: General 1 Use<small class="zhs">產業部門比例：見通用 1 使用</small> →</a></p></section>';
     /* David 2026-12-22: step 1 Use Case moved from the 500-person case to General 1 Use (#czUseMix) */
     var um = $("#czUseMix"); if (um) um.innerHTML = '<div class="cz-vb cz-vis-phase-content">' + visRefs(s1, "1", VX.s1) + "</div>";
-    el.innerHTML = ('<div class="cz-vb cz-vis-phase-content">' + visRefs(visSummary(vrows, phase), "S") + s1c + visRefs(s2, "2", VX.s2) + visRefs(s3, "3", VX.s3) + "</div>").replace(/\b1 servers\b/g, "1 server");
+    /* David 2026-12-24 「使用情境 應該在前」「重複的地方太多」: step 1 sits above the VIS card, once */
+    /* David 2026-12-24 「使用情境 計算方式 機台配置」: order is 1 use case, 2 calculation, then the VIS sizing card and 3 machines; summary last */
+    var uf = $("#czUseFirst"), v5 = $("#vis500");
+    if (uf && v5) uf.parentNode.insertBefore(v5, uf.nextSibling);   /* keep the static VIS card safe before redrawing */
+    if (uf) uf.innerHTML = ('<div class="cz-vb cz-vis-phase-content">' + s1c + visRefs(s2, "2", VX.s2) + '</div>').replace(/\b1 servers\b/g, "1 server");
+    /* David 2026-12-24 「計算融合」: the VIS sizing card (memory budget, GPUs, servers) is part of step 2 Calculation */
+    var s2el = document.getElementById("plan-s2"); if (uf && v5 && s2el) { var kp = s2el.querySelector(":scope > .cz-vkpi"); if (kp) kp.after(v5); else s2el.appendChild(v5); }
+    el.innerHTML = ('<div class="cz-vb cz-vis-phase-content">' + (uf ? "" : s1c + visRefs(s2, "2", VX.s2)) + visRefs(s3, "3", VX.s3) + visRefs(visSummary(vrows, phase), "S") + "</div>").replace(/\b1 servers\b/g, "1 server");
   }
   function renderWorkforce(data, toNP) {
     var tool = window.InputTokenSizing, ids = picked();
