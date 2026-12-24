@@ -881,6 +881,42 @@
     var by = {}; rows.forEach(function (r) { by[r.input] = (by[r.input] || 0) + r.share; });
     return Object.keys(by).map(Number).sort(function (a, b) { return a - b; }).map(function (k) { return { input: k, count: by[k] }; });
   }
+  /* David 2026-12-24 「這邊個memory用一句話描述」: one sentence for the memory need, used on the KPI card and in ① */
+  function needLine(np, n) {
+    var zhN = ["", "一", "兩", "三", "四", "五"][n] || String(n);
+    return "Memory for every request when " + np.toLocaleString("en-US") + " people use it at the peak, " + n + " models combined." +
+      '<small class="zhs">巔峰 ' + np.toLocaleString("en-US") + " 人同時使用時，" + zhN + "個模型所有請求加起來需要的記憶體。</small>";
+  }
+  /* David 2026-12-24 「這邊跟計算整合 重疊話就砍掉」「看如何跟這個整合」: the memory need is step ① of each configuration's calculation;
+     the per-GPU use moved into ② ; the formula is written once. Inkling has no architecture data yet, so its need is not invented. */
+  function visFillNeed(res, blocks, np) {
+    var v5 = document.getElementById("vis500"); if (!v5) return;
+    var h = 1 + HEAD / 100, tot = f1(res.budget, 0);
+    var eq = function (bs, totTxt) { return '<span class="cz-meq">' + bs.map(function (b, i) { return '<span class="cz-mc' + i + '"><b>' + (b.mem === null ? "?" : f1(b.mem, 1)) + "</b><small>" + b.nm + "</small></span>"; }).join("<i>+</i>") +
+      '<i>=</i><span class="tot"><b>' + totTxt + '</b><small>Total<small class="zhs">總計</small></small></span></span>'; };
+    var rule = '<ol class="cz-mf cz-mformula"><li>Memory per model = (weights + KV + ' + RUNTIME + ' GB runtime) × (1 + ' + HEAD + '% headroom).<small class="zhs">每模型記憶體＝（權重 + KV + 執行開銷 ' + RUNTIME + ' GB）×（1 + 預留 ' + HEAD + '%）。</small></li>' +
+      '<li>KV = requests × GB per request, added over 4K and 8K.<small class="zhs">KV＝請求數 × 每請求 GB，4K、8K 分別相加。</small></li>' +
+      '<li>Requests are split by the use-case shares, then evenly over the 3 models.<small class="zhs">請求先依使用情境比例分到各輸入長度，再平均分給 3 個模型。</small></li></ol>';
+    v5.querySelectorAll("details.cz-mneed").forEach(function (d) {
+      var ink = d.dataset.cfg === "ink", open = d.open;
+      var bs = ink ? [blocks[0], blocks[1], { nm: "Inkling 2 Mini", mem: null }] : blocks;
+      var totTxt = ink ? '?<small class="zhs"> 待補</small>' : tot + " GB";
+      d.innerHTML = '<summary><h4>① Memory need (all requests at the peak)<small class="zhs">① 記憶體需求（巔峰全部同時請求）</small></h4><span class="cz-mres cz-msum"><span class="cz-mrl">Memory need per model<small class="zhs">各模型記憶體需求</small></span>' + eq(bs, totTxt) + "</span></summary>" +
+        '<div class="cz-msb"><p class="cz-mnote">' + needLine(np, 3) + '</p><p class="cz-mnote">Weights ' + qLabel() + '<small class="zhs">權重 ' + qLabel() + "</small></p>" + rule +
+        (ink ? '<p class="cz-mnote">Inkling 2 Mini: architecture and KV settings not yet provided by R&amp;D, so its memory need is not calculated.<small class="zhs">Inkling 2 Mini：研發部尚未提供架構與 KV 設定，記憶體需求暫不計算。</small></p>' : "") +
+        '<div class="cz-mbgrid">' + (ink ? blocks.slice(0, 2) : blocks).map(function (b) { return b.html; }).join("") + "</div></div>";
+      d.open = open;
+    });
+    v5.querySelectorAll(".cz-mfit").forEach(function (sp) {
+      var sum = sp.parentNode.querySelector(".cz-msum.vp" + (np >= 800 ? 2 : 1) + " .tot b"), g = sum ? parseInt(sum.textContent, 10) : NaN;
+      if (!isFinite(g)) { sp.innerHTML = ""; return; }
+      var cap = Math.round(g * CAP);
+      if (sp.dataset.cfg === "ink") { sp.innerHTML = g + " GPUs give " + cap.toLocaleString("en-US") + " GB (" + g + " × " + (CAP) + "); Inkling's need to be added.<small class=\"zhs\">" + g + " 張可用 " + cap.toLocaleString("en-US") + " GB（" + g + " × " + (CAP) + "）；Inkling 需求待補。</small>"; return; }
+      var ok = cap >= res.budget;
+      sp.innerHTML = g + " GPUs give " + cap.toLocaleString("en-US") + " GB (" + g + " × " + (CAP) + ") " + (ok ? "≥" : "<") + " need " + tot + " GB: memory is " + (ok ? "enough" : "short") + '.<small class="zhs">' + g + " 張可用 " + cap.toLocaleString("en-US") + " GB（" + g + " × " + (CAP) + "）" + (ok ? "≥" : "<") + " 需求 " + tot + " GB，記憶體" + (ok ? "足夠" : "不足") + "。</small>";
+      sp.classList.toggle("bad", !ok);
+    });
+  }
   function visCalc(rows, ph) {
     var tool = window.InputTokenSizing, models = CASE.ids.map(function (id) { return MODELS.filter(function (m) { return m.id === id; })[0]; }).filter(Boolean);
     var np = Math.ceil(ph.people * VIS_AT_ONCE / 100), groups = visMixGroups(rows);
@@ -1501,14 +1537,13 @@
        title), the total as one line of subtotals joined by + ; the 4K / 8K / 64K rows stay small inside each block */
     var h = 1 + HEAD / 100;
     var memBlocks = res.rows.map(function (r, i) {
-      var w = C.weightsOf(res.models[i], QUANT).gb, nm = short(nameOf(res.models[i]));
+      var w = C.weightsOf(res.models[i], QUANT).gb, nm = short(nameOf(res.models[i])).replace(/-(\d)/, " $1");
       var req = r.groups.reduce(function (a, g) { return a + g.count; }, 0), kv = r.groups.reduce(function (a, g) { return a + g.count * g.perRequest; }, 0);
       var lines = r.groups.filter(function (g) { return g.count; }).map(function (g) {
-        return "<tr><th>" + g.input + "K</th><td>" + g.count + " × " + f1(g.perRequest, 3) + "</td><td>" + f1(g.count * g.perRequest, 1) + " GB</td></tr>";
+        return "<tr><th>" + g.input + "K</th><td>" + g.count + " × " + f1(g.perRequest, 3) + "</td><td>= " + f1(g.count * g.perRequest, 1) + " GB</td></tr>";
       }).join("");
-      return { nm: nm, mem: r.memory, html: '<section class="cz-mbm"><header><b>' + nm + '</b><span>' + req + ' requests<small class="zhs">請求</small></span><strong>' + f1(r.memory, 1) + ' GB</strong></header>' +
-        '<p class="cz-mbf">(' + f1(w, 1) + ' weights + ' + f1(kv, 1) + ' KV + ' + RUNTIME + ' runtime) × ' + h.toFixed(2) + '<small class="zhs">（權重 + KV + 執行開銷）×（1 + 預留 ' + HEAD + '%）</small></p>' +
-        '<p class="cz-mbcap">KV: requests × GB each<small class="zhs">KV：請求數 × 每個 GB</small></p>' +
+      return { nm: nm, mem: r.memory, html: '<section class="cz-mbm cz-mk' + i + '"><header><b>' + nm + '</b><span><span class="lg-en">' + req + ' requests</span><small class="zhs">' + req + ' 筆請求</small></span><strong>' + f1(r.memory, 1) + ' GB</strong></header>' +
+        '<p class="cz-mbf">(' + f1(w, 1) + ' + ' + f1(kv, 1) + ' + ' + RUNTIME + ') × ' + h.toFixed(2) + ' = ' + f1(r.memory, 1) + ' GB</p>' +
         '<table class="cz-mbt"><tbody>' + lines + "</tbody></table></section>" };
     });
     var memTotal = '<div class="cz-mbsum"><p class="cz-mbl">Total Memory Budget<small class="zhs">記憶體總需求</small></p><p class="cz-mbeq">' +
@@ -1521,14 +1556,9 @@
         vasm("At once = people who have a question waiting or being answered at the same peak moment; each one holds its KV cache memory. " + VIS_AT_ONCE + "% at once is a design stress case; no paper supports it. Public sizing uses 10% of users at once as the base case, matching normal use 10% [10]; agents and reasoning keep requests on the GPU longer, so real use can be higher. Little's law: requests at once ≈ people × questions per minute × seconds per answer ÷ 60; at 20 tokens/s a 1,024-token answer takes about 51 s.",
           "「同時」＝巔峰時刻有問題在等待或回答中的人數比例，每一筆都佔用 KV cache 記憶體。同時 " + VIS_AT_ONCE + "% 是設計壓力情境，沒有論文支持。公開規劃以使用者 10% 同時為基準，對應一般 10% [10]；Agent／推理佔用 GPU 更久，實際可能更高。Little's law：同時請求 ≈ 人數 × 每分鐘提問數 × 每個回答佔用秒數 ÷ 60；每秒 20 tokens、1,024 tokens 的回答約 51 秒。") + vcite([10]) + "</p>" +
       '<div class="cz-vkpi cz-vkpi3"><p><span>Concurrent Requests<small class="zhs">同時請求數</small></span><b>' + np.toLocaleString("en-US") + vdot("e", "From the " + VIS_AT_ONCE + "% at-once assumption", "由同時 " + VIS_AT_ONCE + "% 假設推算") + '</b><em>' + phase.people.toLocaleString("en-US") + " × " + VIS_AT_ONCE + '%</em></p>' +
-      '<p><span>Memory Budget<small class="zhs">記憶體需求</small></span><b>' + f1(res.budget, 0) + ' GB' + vdot("e", "Weights + KV + runtime, from the assumed mix", "依假設的部門比例推算") + '</b><em>Total Memory Budget · ' + res.models.length + ' models · ' + qLabel() + '</em></p>' +
+      '<p><span>Memory Budget<small class="zhs">記憶體需求</small></span><b>' + f1(res.budget, 0) + ' GB' + vdot("e", "Weights + KV + runtime, from the assumed mix", "依假設的部門比例推算") + '</b><em>' + needLine(np, res.models.length) + '<span class="cz-nw"> · ' + qLabel() + '</span></em></p>' +
       /* David 2026-12-09: machines are not decided yet, so section 2 stops at the memory and request need and offers the machines as a choice */
       '</div>' + vmPicker(phase.people) + vmServers(res, phase.people) +
-      '<details class="cz-vis-method" id="czVisMethod"' + (open ? " open" : "") + '><summary class="cz-vcalc"><i class="cz-vcarr" aria-hidden="true">▶</i><span class="cz-vct"><span class="cz-vshow">View Calculation<small class="zhs">科學化計算方法</small></span><span class="cz-vhide">Hide<small class="zhs">收起</small></span><em class="cz-vswap"><span class="en">Arithmetic · Memory budget</span><span class="zh" lang="zh-Hant">算術推導・記憶體預算</span></em></span><b class="cz-vcres">Total ' + f1(res.budget, 0) + ' GB · Phase ' + phase.n + '<small class="zhs">總計 ' + f1(res.budget, 0) + ' GB・Phase ' + phase.n + '</small></b></summary>' +
-      memTotal + '<div class="cz-mbgrid">' + memBlocks.map(function (b) { return b.html; }).join("") + "</div>" +
-      '<p class="cz-mbnote">Memory = (Model Weights + KV Cache + Runtime Overhead ' + RUNTIME + ' GB) × (1 + Capacity Headroom ' + HEAD + '%), per model; KV Cache = Σ over 4K / 8K / 64K of requests × KV per request. Requests are split over the input lengths by the department mix, then evenly over the 3 models.<small class="zhs">每個模型：（權重 + KV + 執行開銷 ' + RUNTIME + ' GB）×（1 + 預留容量 ' + HEAD + '%）；KV 依 4K／8K／64K 各自的請求數 × 每請求 KV 加總，不用單一平均長度。請求先依部門比例分到各輸入長度，再平均分給 3 個模型。</small></p>' +
-      '<p class="cz-mbnote">Reserve counted once: the ' + HEAD + '% headroom is inside the budget; each GPU is then compared with its full ' + PRO.vram + ' GB (no second usable-% cut).<small class="zhs">預留容量只算一次：' + HEAD + '% 已含在預算裡，單卡直接以 ' + PRO.vram + ' GB 比較，不再另扣可用比例。</small></p>' +
-      '</details>' +
       visRouting(res, phase) +
       '<p class="cz-vbridge">Based on the memory need and the speed requirement above, we recommend the following equipment.<small class="zhs">依據上述記憶體需求及推論效能要求，推薦以下設備方案。</small></p></section>';
     var s3 = '<section class="cz-vis-step" id="plan-s3">' + vhead(vh(3, "Recommended Solutions", "設備推薦"), "") + visStep3M(res, phase.people) + (phase.n === 2 ? (function () { var r = v3n(phase.people, V3_PER); return '<div class="cz-vwhy"><p class="cz-sub">Why Server → Cluster<small class="zhs">為什麼從 Server 走到 Cluster</small></p><p>' + r.at.toLocaleString("en-US") + " at once need " + r.cards + " GPUs at " + V3_PER + " per GPU; one server holds " + GPU_PER + ", so " + r.sv + " servers join one pool behind LiteLLM. Same per-GPU logic as Phase 1, only more servers." + '<small class="zhs">同時 ' + r.at.toLocaleString("en-US") + " 人、每卡 " + V3_PER + " 人，需要 " + r.cards + " 張 GPU；一台最多 " + GPU_PER + " 張，所以 " + r.sv + " 台組成一個資源池，由 LiteLLM 分流。每卡的算法和第一階段相同，只是台數變多。</small></p></div>"; })() : "") + "</section>";
@@ -1572,6 +1602,7 @@
     if (uf && v5) uf.parentNode.insertBefore(v5, uf.nextSibling);   /* keep the static VIS card safe before redrawing */
     if (uf) uf.innerHTML = ('<div class="cz-vb cz-vis-phase-content">' + visRefs(s1c, "1c") + visRefs(s2, "2", VX.s2) + '</div>').replace(/\b1 servers\b/g, "1 server");
     /* David 2026-12-24 「計算融合」: the VIS sizing card (memory budget, GPUs, servers) is part of step 2 Calculation */
+    visFillNeed(res, memBlocks, np);
     var s2el = document.getElementById("plan-s2"); if (uf && v5 && s2el) { var kp = s2el.querySelector(":scope > .cz-vkpi"); if (kp) kp.after(v5); else s2el.appendChild(v5); }
     el.innerHTML = ('<div class="cz-vb cz-vis-phase-content">' + (uf ? "" : s1c + visRefs(s2, "2", VX.s2)) + visRefs(s3, "3", VX.s3) + visRefs(visSummary(vrows, phase), "S") + "</div>").replace(/\b1 servers\b/g, "1 server");
   }

@@ -954,3 +954,18 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 
 .cz .cz-v1c td.cz-vsc{font-weight:700;color:#f4efe4}
 .cz .cz-vrefl .cz-vrefi{display:block;margin:10px 0 2px;padding:10px 14px;border-left:3px solid #e8d98a;border-radius:0 8px 8px 0;background:rgba(232,217,138,.07);color:#e9e4d6;font-size:16px;line-height:1.6}.cz .cz-vrefl .cz-vrefi b{display:inline-block;margin-right:10px;padding:1px 8px;border:1px solid rgba(232,217,138,.55);border-radius:999px;color:#e8d98a;font-size:16px;font-weight:600;letter-spacing:.02em;vertical-align:1px}.cz .cz-vrefl .cz-vrefi small.zhs{white-space:normal}
+/* 2026-12-24 VIS calculation ①: model colours carried into the memory-need cards; fit line under ② */
+.cz .cz-mbm.cz-mk0,.cz .cz-mbm.cz-mk1,.cz .cz-mbm.cz-mk2{border-top:3px solid var(--mc)}
+.cz .cz-mbm.cz-mk0 header b,.cz .cz-mbm.cz-mk1 header b,.cz .cz-mbm.cz-mk2 header b,.cz .cz-mbm.cz-mk0 header strong,.cz .cz-mbm.cz-mk1 header strong,.cz .cz-mbm.cz-mk2 header strong{color:var(--mc)}
+.cz .cz-mbm .cz-mbf{font-size:16px;color:var(--mut);margin:8px 0 4px}
+.cz .cz-mfit{display:block;flex-basis:100%;margin-top:8px;font-size:16px;line-height:1.5;color:#6fdc9a}
+.cz .cz-mfit.bad{color:#ef8f78}
+.cz .cz-mfit small.zhs{white-space:normal}
+.cz .cz-mper{margin-top:20px;padding-top:14px;border-top:1px solid var(--ln)}
+.cz .cz-mper .cz-mrl2{margin:0 0 10px;font-size:18px;color:#e8d98a}
+.cz .cz-mbm .cz-mbt{width:100%;border-collapse:collapse;margin-top:6px}
+.cz .cz-mbm .cz-mbt th,.cz .cz-mbm .cz-mbt td{white-space:nowrap;padding:5px 6px;font-size:16px;font-weight:400;color:var(--iv);border-top:1px solid var(--ln)}
+.cz .cz-mbm .cz-mbt th{color:var(--mut);width:42px;min-width:42px;text-align:left}
+.cz .cz-mbm .cz-mbt td:last-child{text-align:right;color:var(--mc)}
+.cz .cz-mbm .cz-mbt tr td:last-child{color:var(--mc)!important;font-weight:400!important}
+.cz .cz-mbm .cz-mbt th,.cz .cz-mbm .cz-mbt td{white-space:nowrap!important;word-break:keep-all}
