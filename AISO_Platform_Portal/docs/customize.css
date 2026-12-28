@@ -999,3 +999,5 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 /* David 12/28: Phase 2 not evaluated, not clickable */
 .cz .cz-vis-p2off{display:block;opacity:.5;cursor:not-allowed;pointer-events:none}
 .cz .cz-phoff{opacity:.5;cursor:not-allowed}
+.cz .cz-kpi-rec{display:block;margin-top:6px;color:#6fdc9a;font-size:16px;white-space:normal}
+.cz .cz-vmeas-t b{white-space:nowrap}
