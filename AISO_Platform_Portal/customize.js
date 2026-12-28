@@ -41,7 +41,7 @@
   var visPhaseNumber = 1;
   function phaseFromHash(hash) {
     if (hash === "#plan" || hash === "#plan-phase-1" || /^#plan-(s1|dept-[a-z0-9-]+)$/.test(hash)) return 1;      /* Slot report links straight to the Use Case table / one department row (David 2026-12-11) */
-    if (hash === "#plan-phase-2") return 2;
+    if (hash === "#plan-phase-2") return 1;   /* David 12/28 「phase2 先不評估 不能點擊」 */
     return 0;
   }
   function custOn(id, phase) {
@@ -478,6 +478,7 @@
   function phaseHtml() {
     var rs = [phaseRes(1), phaseRes(2)].filter(Boolean); if (!rs.length) return "";
     var row = function (r) {
+      if (r.ph === 2) return '<div class="cz-phr cz-phoff" aria-disabled="true"><span class="cz-phn">Phase 2<small class="zhs">第二階段</small></span><span>Not evaluated yet<small class="zhs">暫不評估</small></span></div>';
       return '<button type="button" class="cz-phr' + (r.ph === PHASE ? " on" : "") + '" data-ph="' + r.ph + '"><span class="cz-phn">Phase ' + r.ph + '<small class="zhs">第' + (r.ph === 1 ? "一" : "二") + "階段</small></span>" +
         '<span>' + r.people + ' people<small class="zhs">人</small> · NP ' + r.np + "</span>" +
         '<span>' + f1(r.mem, 0) + ' GB · ' + r.gpus + ' GPUs<small class="zhs">張</small></span>' +
@@ -485,7 +486,7 @@
         '<strong>' + r.lv.mach + " × " + r.lv.n + '<small class="zhs">台</small>' + (r.est ? " ⚠" : "") + "</strong></button>";
     };
     var h = '<div class="cz-phs">' + rs.map(row).join("");
-    if (rs.length === 2) {
+    if (false) {   /* Phase 2 not evaluated (David 12/28) */
       var a = rs[0], b = rs[1], same = a.lv.en !== "Workstation" && b.lv.en !== "Workstation";
       h += '<p class="cz-phx">' + (same ? "Phase 2 builds on Phase 1: keep its " + a.lv.n + " 台, add " + Math.max(0, b.lv.n - a.lv.n) + " 台 with the same layout" + '<small class="zhs">Phase 2 在 Phase 1 基礎上擴充：沿用 ' + a.lv.n + " 台，再加 " + Math.max(0, b.lv.n - a.lv.n) + " 台（同樣配置）</small>"
         : "Phase 2 changes level (" + a.lv.en + " → " + b.lv.en + "): plan Phase 2 machines separately, Phase 1 hardware can stay in service" + '<small class="zhs">Phase 2 等級改變，不是直接加台：需另外規劃，Phase 1 設備可繼續使用</small>') + "</p>";
@@ -1687,6 +1688,7 @@
     $("#czDash").innerHTML = '<p class="cz-dh">Result<small class="zhs">結果</small></p>' +
       results.map(function (phase) {
         var count = phase.totals[1], level = count && levelOf(count.gpus, count.machines);
+        if (phase.number === 2) return '<div class="cz-phr cz-phoff" aria-disabled="true"><span>Phase 2</span><span>Not evaluated yet<small class="zhs">暫不評估</small></span></div>';
         return '<button type="button" class="cz-phr' + (phase === selected ? ' on' : '') + '" data-ph="' + phase.number + '">' +
           '<span>Phase ' + phase.number + ' · NP ' + phase.np + '</span><span>' +
           (level ? level.en + ' × ' + level.n + ' 台' : '單卡配置不可用') + '</span></button>';
@@ -1711,7 +1713,7 @@
   /* load every PRO6000 speed source; redraw as each arrives */
   SRC.forEach(function (src) { fetch(src.file).then(function (r) { return r.json(); }).then(function (d) { src.rows = src.pick.call(src, d); render(); }).catch(function () {}); });
 
-  $("#czDash").addEventListener("click", function (e) { var b = e.target.closest("[data-ph]"); if (!b || e.target.closest(".cz-tip")) return; PHASE = Number(b.dataset.ph) === 2 ? 2 : 1; render(); });
+  $("#czDash").addEventListener("click", function (e) { var b = e.target.closest("[data-ph]"); if (!b || e.target.closest(".cz-tip")) return; PHASE = 1; render(); });   /* Phase 2 not evaluated (David 12/28) */
   $("#czPlanT").addEventListener("click", function (e) {
     var b = e.target.closest("[data-vm]"); if (!b) return;
     var n = Number(b.dataset.people), s = vmSelected(n), id = b.dataset.vm, k = s.indexOf(id); if (k >= 0) { if (s.length > 1) s.splice(k, 1); } else s.push(id);
