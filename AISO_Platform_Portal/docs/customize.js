@@ -1458,7 +1458,8 @@
       "", "",
       '<table class="cz-vmini">' + head +
         two("Concurrent requests", "同時請求", function (r) { return r.np.toLocaleString("en-US"); }, EM("", "")) +
-        two("Total Memory Budget", "總記憶體預算", function (r) { return f1(r.budget, 0) + " GB"; }, EM("", "")) + "</table>" +
+        (phase.n === 1 ? two("Memory per GPU (measured, 15 users)", "每卡記憶體（實測，每卡 15 人）", function () { return "68.3 / 96 GB"; }, "") :
+          two("Total Memory Budget", "總記憶體預算", function (r) { return f1(r.budget, 0) + " GB"; }, EM("", ""))) + "</table>" +
         '<ul class="cz-vfine">' +
         '<li><a href="https://docs.nvidia.com/reference-architectures/enterprise-rag-retrieval-scaling-and-sizing-guide/rag-sizing-guidelines" target="_blank" rel="noopener">NVIDIA RAG Sizing Guidelines</a><small class="zhs">同時 10% 為基準 → 一般 10%</small></li>' +
         '<li><a href="https://support.ptc.com/help/codebeamer_ai/en/codebeamer/install_guide/ig_chd_infra_sizing_guide.html" target="_blank" rel="noopener">PTC Codebeamer sizing guide</a><small class="zhs">巔峰約為平均 2～3 倍 → 巔峰 20%（一般的 2 倍）</small></li>' +
@@ -1566,7 +1567,8 @@
         vasm("At once = people who have a question waiting or being answered at the same peak moment; each one holds its KV cache memory. " + VIS_AT_ONCE + "% at once is a design stress case; no paper supports it. Public sizing uses 10% of users at once as the base case, matching normal use 10% [10]; agents and reasoning keep requests on the GPU longer, so real use can be higher. Little's law: requests at once ≈ people × questions per minute × seconds per answer ÷ 60; at 20 tokens/s a 1,024-token answer takes about 51 s.",
           "「同時」＝巔峰時刻有問題在等待或回答中的人數比例，每一筆都佔用 KV cache 記憶體。同時 " + VIS_AT_ONCE + "% 是設計壓力情境，沒有論文支持。公開規劃以使用者 10% 同時為基準，對應一般 10% [10]；Agent／推理佔用 GPU 更久，實際可能更高。Little's law：同時請求 ≈ 人數 × 每分鐘提問數 × 每個回答佔用秒數 ÷ 60；每秒 20 tokens、1,024 tokens 的回答約 51 秒。") + vcite([10]) + "</p>" +
       '<div class="cz-vkpi cz-vkpi3"><p><span>Concurrent Requests<small class="zhs">同時請求數</small></span><b>' + np.toLocaleString("en-US") + vdot("e", "From the " + VIS_AT_ONCE + "% at-once assumption", "由同時 " + VIS_AT_ONCE + "% 假設推算") + '</b><em>' + phase.people.toLocaleString("en-US") + " × " + VIS_AT_ONCE + '%</em></p>' +
-      '<p><span>Memory Budget<small class="zhs">記憶體需求</small></span><b>' + f1(res.budget, 0) + ' GB' + vdot("e", "Weights + KV + runtime, from the assumed mix", "依假設的部門比例推算") + '</b><em>' + needLine(np, res.models.length) + '<span class="cz-nw"> · ' + qLabel() + '</span>' + (phase.n === 1 ? '<span class="cz-kpi-rec">The recommended setup puts all three models on every GPU: 1 server × 8 GPUs measured 492–546 GB of 768 GB in total.<small class="zhs">建議配置每張卡都放三個模型，1 台 8 卡實測合計 492–546 GB／768 GB。</small></span>' : '') + '</em></p>' +
+      (phase.n === 1 ? '<p><span>Memory per GPU (measured)<small class="zhs">每卡記憶體（實測）</small></span><b>68.3 <small class="cz-kpi-of">/ 96 GB</small></b><em>Three models, 5 users each (15 per GPU), 16K; 4K 61.5 · 8K 63.8 GB.<small class="zhs">三個模型各 5 人（每卡 15 人），16K；4K 61.5・8K 63.8 GB。</small><span class="cz-kpi-rec">1 server × 8 GPUs: 492–546 GB of 768 GB.<small class="zhs">1 台 8 卡合計 492–546 GB／768 GB。</small></span></em></p>' :
+      '<p><span>Memory Budget<small class="zhs">記憶體需求</small></span><b>' + f1(res.budget, 0) + ' GB' + vdot("e", "Weights + KV + runtime, from the assumed mix", "依假設的部門比例推算") + '</b><em>' + needLine(np, res.models.length) + '<span class="cz-nw"> · ' + qLabel() + '</span></em></p>') +
       /* David 2026-12-09: machines are not decided yet, so section 2 stops at the memory and request need and offers the machines as a choice */
       '</div>' + (phase.n === 1 ? visMeasured() : "") + vmPicker(phase.people) + vmServers(res, phase.people) +
       visRouting(res, phase) +
@@ -1625,19 +1627,19 @@
     var bi = function (en, zh) { return en + '<small class="zhs">' + zh + "</small>"; };
     var th = function (cells) { return "<thead><tr>" + cells.map(function (c) { return "<th>" + bi(c[0], c[1]) + "</th>"; }).join("") + "</tr></thead>"; };
     var notes = function (items, extra) { return '<details class="cz-vmeas-n"><summary>' + bi("Notes", "備註") + "</summary><ul>" + items.map(function (n) { return "<li>" + bi(n[0], n[1]) + "</li>"; }).join("") + "</ul>" + (extra || "") + "</details>"; };
-    var mem = [["4K", 88.1, 60.6, 61.5, [31.9, 32.6, 25.0]], ["8K", 90.6, 62.8, 63.8, [24.7, 28.0, 21.2]], ["16K", 95.7, 67.1, 68.3, [18.7, 19.4, 15.6]]];
-    var s1 = '<div class="cz-vmeas-p"><h4>' + bi("1 Memory budget: one RTX PRO 6000 (96 GB), 15 users per GPU", "1 記憶體需求：一張 RTX PRO 6000（96 GB）、每卡 15 人") + "</h4>" +
-      '<div class="wq-cap"><table class="cz-tb cz-vmeas-t">' + th([["Input", "輸入"], ["Page formula (5 GB runtime per model, × 1.15)", "頁面公式（每模型 5 GB 開銷、×1.15）"], ["Formula: weights + KV", "公式：權重＋KV"], ["Measured", "實測"], ["1 server × 8 GPUs (measured × 8)", "1 台 8 卡合計（實測 × 8）"], ["Slowest user tok/s · Gemma / Qwen3.6 / Qwen3.8", "每人最慢 tok/s・Gemma／Qwen3.6／Qwen3.8"], ["Grade", "分級"]]) +
-      "<tbody>" + mem.map(function (r) { return "<tr><th>" + r[0] + '</th><td><b class="cz-vm-bad">' + r[1].toFixed(1) + " GB</b> " + bi("over 86.4", "超過 86.4") + "</td><td>" + r[2].toFixed(1) + ' GB</td><td><b class="cz-vm-good">' + r[3].toFixed(1) + " GB</b></td><td>" + Math.round(r[3] * 8) + " / 768 GB</td><td>" + spd(r[4]) + "</td><td>" + tag(r[4]) + "</td></tr>"; }).join("") + "</tbody></table></div>" +
-      '<p class="cz-fine">' + bi("By the page's original formula, 15 users per GPU would be judged not to fit (88–96 GB, over 86.4). Measured use is only 61–68 GB, so one 96 GB card holds it. Weights + KV differs from measured by 0.9–1.2 GB; the overestimate is the 5 GB runtime per model and the × 1.15.", "照頁面原本的公式，每卡 15 人會被判定放不下（88–96 GB 超過 86.4）；實測只用 61–68 GB，一張 96 GB 的卡放得下。公式「權重＋KV」和實測差 0.9–1.2 GB，多算的是每模型 5 GB 的開銷和 ×1.15。") + "</p>" +
-      '<div class="cz-vproof"><p class="cz-vproof-h">' + bi("Proof it works: 1 server, 8 GPUs", "證明可行：1 台 8 卡") + "</p><ol>" +
-      "<li>" + bi("Users: 8 GPUs × 15 users per GPU (5 per model) = 120 ≥ peak 100.", "人數：8 張卡 × 每卡 15 人（每模型 5 人）＝120 ≥ 尖峰 100。") + "</li>" +
-      "<li>" + bi("Memory: each GPU holds all three models; measured at most 68.3 GB (16K), under the 86.4 GB planning cap and the 96 GB card.", "記憶體：每張卡三個模型都放，實測最多 68.3 GB（16K），低於規劃上限 86.4 GB，也低於實體 96 GB。") + "</li>" +
+    var mem = [["4K", 61.5, [31.9, 32.6, 25.0]], ["8K", 63.8, [24.7, 28.0, 21.2]], ["16K", 68.3, [18.7, 19.4, 15.6]]];
+    var s1 = '<div class="cz-vmeas-p"><h4>' + bi("1 Memory: one RTX PRO 6000 (96 GB), 15 users per GPU", "1 記憶體：一張 RTX PRO 6000（96 GB）、每卡 15 人") + "</h4>" +
+      '<div class="wq-cap"><table class="cz-tb cz-vmeas-t">' + th([["Input", "輸入"], ["Measured per GPU (15 users)", "實測顯存（每卡 15 人）"], ["1 server × 8 GPUs", "一台八卡合計"], ["Slowest user tok/s · Gemma / Qwen3.6 / Qwen3.8", "每人最慢 tok/s・Gemma／Qwen3.6／Qwen3.8"], ["Grade", "分級"]]) +
+      "<tbody>" + mem.map(function (r) { return "<tr><th>" + r[0] + '</th><td><b class="cz-vm-good">' + r[1].toFixed(1) + " GB</b> / 96 GB</td><td>" + Math.round(r[1] * 8) + " / 768 GB</td><td>" + spd(r[2]) + "</td><td>" + tag(r[2]) + "</td></tr>"; }).join("") + "</tbody></table></div>" +
+      '<div class="cz-vproof"><p class="cz-vproof-h">' + bi("Proof it works", "證明可行") + "</p><ol>" +
+      "<li>" + bi("Each GPU runs all three models, 5 users each: 15 users per GPU.", "每張卡放三個模型、各 5 人：每卡 15 人。") + "</li>" +
+      "<li>" + bi("Memory: measured at most 68.3 GB (16K) on a 96 GB card.", "記憶體：實測最多 68.3 GB（16K），每卡 96 GB。") + "</li>" +
       "<li>" + bi("Speed: slowest user 25.0 at 4K and 21.2 at 8K (good), 15.6 at 16K (acceptable); 0 failures.", "速度：每人最慢 4K 25.0、8K 21.2（優），16K 15.6（可接受），0 失敗。") + "</li>" +
-      "<li>" + bi("Servers: 1 server with 8 GPUs.", "機台：1 台 8 卡。") + "</li></ol></div>" +
+      "<li>" + bi("One 8-GPU server: 8 × 15 = 120 users at once.", "一台八卡：8 × 15 ＝ 120 人同時使用。") + "</li></ol></div>" +
       notes([["First word, slowest request: 13.7 s (4K) to 55.8 s (16K), the worst case with 15 requests sent at once.", "首字最慢一筆：13.7 秒（4K）到 55.8 秒（16K），是 15 人同時送出的最壞情況。"],
         ["Round 1 measured; rounds 2 and 3 still to run.", "第 1 輪實測，還要補第 2、3 輪。"],
-        ["Measured is GPU memory after loading, three models on one GPU, 5 users per model; 8 GPUs give 768 GB (8 × 96).", "實測為載入後顯存，三個模型同一張卡、每模型 5 人；8 張卡共 768 GB（8 × 96）。"]]) + "</div>";
+        ["Measured is GPU memory after loading, three models on one GPU, 5 users per model; 8 GPUs give 768 GB (8 × 96).", "實測為載入後顯存，三個模型同一張卡、每模型 5 人；8 張卡共 768 GB（8 × 96）。"],
+        ["The old formula gives 88–96 GB because it adds 5 GB runtime per model and × 1.15; no longer used.", "舊公式算 88–96 GB，多算了每模型 5 GB 開銷和 ×1.15，已不採用。"]]) + "</div>";
     var cfg = [["Engine", "引擎", "llama.cpp b12887 (baseline, no optimisation)", "llama.cpp b12887（基線，不含優化）"],
       ["Weights", "權重", "Q4_K_M: Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B", "Q4_K_M：Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B"],
       ["KV cache", "KV 快取", "f16, sized at start from the context", "f16，啟動時依 ctx 配好"],
@@ -1654,15 +1656,20 @@
         '<p class="cz-vmeas-nt">' + bi("Slowest first word (all requests sent at once)", "最慢首字（全部同時送出的最壞情況）") + '</p><div class="wq-cap"><table class="cz-tb cz-vmeas-t">' + th([["Input", "輸入"], ["3 in all", "共 3 人"], ["9 in all", "共 9 人"], ["15 in all", "共 15 人"]]) +
         "<tbody>" + tt.map(function (r) { return "<tr><th>" + r[0] + "</th>" + r.slice(1).map(function (v) { return '<td class="' + (parseFloat(v) <= 5 ? "cz-vm-good" : "cz-vm-warn") + '">' + v + ' s</td>'; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" +
         '<p><a href="live-tests.html">' + bi("Live Tests →", "Live Tests 實測紀錄 →") + "</a></p>") + "</div>";
-    var s3 = '<div class="cz-vmeas-p cz-vmeas-rec"><h4>' + bi("3 Recommended configuration: peak use and servers", "3 建議配置：巔峰使用狀況與機台") + "</h4>" +
+    var steps = [["One GPU: three models, 5 users each = 15 users; memory 61.5 / 63.8 / 68.3 GB ≤ 96 GB (4K / 8K / 16K).", "每張卡：三個模型各 5 人，共 15 人；顯存 61.5／63.8／68.3 GB ≤ 96 GB（4K／8K／16K）。"],
+      ["One 8-GPU server: 8 × 15 = 120 users at once, 40 per model (8 × 5).", "一台八卡：8 × 15 ＝ 120 人同時使用，每個模型各 40 人（8 份 × 5）。"],
+      ["Server memory: 492 / 510 / 546 GB ≤ 768 GB.", "整台顯存：492／510／546 GB ≤ 768 GB。"],
+      ["Speed: slowest user 25.0 at 4K, 21.2 at 8K (good), 15.6 at 16K (acceptable).", "速度：每人最慢 4K 25.0、8K 21.2（優），16K 15.6（可接受）。"],
+      ["Routing: LiteLLM sends each model's requests to its least busy GPU.", "分流：LiteLLM 把每個模型的請求送到最空的那張卡。"]];
+    var s3 = '<div class="cz-vmeas-p cz-vmeas-rec"><h4>' + bi("3 Recommended configuration: servers", "3 建議配置：機台") + "</h4>" +
       '<p class="cz-vrec-big">' + bi("One 8-GPU server; each GPU serves 15 users at once (5 per model)", "一台八卡，每張卡可讓 15 人同時使用（三個模型各 5 人）") + "</p>" +
-      '<div class="cz-vkpi cz-vkpi3"><p><span>' + bi("Peak use", "尖峰使用狀況") + "</span><b>120 ≥ 100</b><em>" + bi("8 GPUs × 15 users = 120 at once, above the peak of 100 (500 × 20%)", "8 張 × 15 人 ＝ 120 人同時使用，大於尖峰 100 人（500 人 × 20%）") + "</em></p>" +
-      "<p><span>" + bi("Servers", "機台") + "</span><b>1</b><em>" + bi("RTX PRO 6000 8-GPU server", "RTX PRO 6000 八卡伺服器") + "</em></p>" +
-      "<p><span>" + bi("Per GPU, measured", "每卡實測") + "</span><b>68.3 / 96 GB</b><em>" + bi("Slowest user 25.0 at 4K, 21.2 at 8K (good), 15.6 at 16K (acceptable)", "每人最慢 4K 25.0、8K 21.2（優），16K 15.6（可接受）") + "</em></p></div>" +
+      '<p class="cz-vrec-sub">' + bi("= 120 users at once", "＝ 120 人同時使用") + "</p>" +
+      '<ol class="cz-vsteps">' + steps.map(function (t) { return "<li>" + bi(t[0], t[1]) + "</li>"; }).join("") + "</ol>" +
+      '<p class="cz-vpeak"><span class="cz-vpeak-k"><span class="lg-en">GPUs and servers</span><small class="zhs">卡數與機台</small></span>' + bi("Peak 100 users ÷ 15 per GPU = 6.7 → 7 GPUs; one 8-GPU server → 1 server.", "尖峰 100 人 ÷ 每卡 15 人 ＝ 6.7 → 7 張卡；一台八卡 → 1 台。") + "</p>" +
       '<p class="cz-fine">' + bi("Set by David 12/28.", "David 12/28 定。") + "</p>" +
       notes([["First word, slowest request: 13.7–55.8 s with 15 users sending at once.", "首字最慢 13.7–55.8 秒（15 人同時送出時）。"],
         ["Round 1 measured.", "第 1 輪實測。"],
-        ["120 ÷ 20% ≈ 600 people.", "120 ÷ 20% ≈ 600 人。"]]) + "</div>";
+        ["Assumes each of the three models takes one third of the traffic.", "假設三個模型各 1/3 流量。"]]) + "</div>";
     return '<div class="cz-vmeas"><p class="cz-vmeas-k">' + bi("Measured 12/28 · three models on one GPU", "實測 12/28・三模型同卡") + "</p>" + s1 + s2 + s3 + "</div>";
   }
   function renderWorkforce(data, toNP) {

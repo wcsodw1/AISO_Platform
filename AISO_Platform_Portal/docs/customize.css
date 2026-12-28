@@ -1001,3 +1001,11 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-phoff{opacity:.5;cursor:not-allowed}
 .cz .cz-kpi-rec{display:block;margin-top:6px;color:#6fdc9a;font-size:16px;white-space:normal}
 .cz .cz-vmeas-t b{white-space:nowrap}
+
+.cz .cz-kpi-of{font-size:18px;color:#c9bfa9;font-weight:500}
+.cz .cz-vrec-sub{margin:-6px 0 12px;font-size:20px;color:#6fdc9a;font-weight:700}
+.cz .cz-vsteps{margin:0 0 12px;padding-left:24px}
+.cz .cz-vsteps li{font-size:16px;margin:6px 0;line-height:1.55;white-space:normal}
+.cz .cz-vpeak{margin:12px 0;padding:10px 14px;border:1px solid rgba(232,217,138,.45);border-radius:8px;font-size:16px;white-space:normal}
+.cz .cz-vpeak b{color:#e8d98a;margin-right:6px}
+.cz .cz-vpeak-k{display:block;font-weight:700;color:#e8d98a;margin-bottom:4px}
