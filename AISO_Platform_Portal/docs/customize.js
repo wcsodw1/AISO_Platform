@@ -1670,7 +1670,25 @@
       '<ol class="cz-mf cz-vmform"><li>' + bi("Memory per GPU = weights of the three models + KV cache (5 users per model).", "每卡記憶體＝三個模型的權重＋KV cache（每模型 5 人）。") + "</li>" +
       "<li>" + bi("KV per user = layers × 2 (K and V) × KV heads × head size × 2 bytes (f16) × tokens; tokens = input + 1,024 output; sliding-window layers count at most 1,024 tokens.", "每人 KV＝層數 × 2（K、V）× KV heads × head 大小 × 2 bytes（f16）× tokens；tokens＝輸入＋輸出 1,024；滑動視窗層最多算 1,024 tokens。") + "</li>" +
       "<li>" + bi("Weights: Q4_K_M files on the PRO6000.", "權重：PRO6000 上的 Q4_K_M 實際檔案。") + "</li></ol>" +
-      '<p class="cz-sub">' + bi("Step 1 · formula per model, one GPU", "步驟 1・各模型公式（單卡）") + "</p>" +
+      /* David 12/28 「之前完整的kv計算方式呢」: KV worked out from each model's structure */
+      '<details class="cz-vkvd"><summary>' + bi("Step 1 · KV per user, from each model's structure (click to open)", "步驟 1・每人 KV 完整計算，依模型結構（點擊展開）") + '</summary>' +
+      (function () {
+        var SPEC = [["Gemma 4 26B", [[25, 8, 256, 1024, "sliding", "滑動視窗"], [5, 2, 512, 0, "global", "全域"]], 0],
+          ["Qwen3.6 35B", [[10, 2, 256, 0, "attention", "注意力"]], 62], ["Qwen3.8 27B", [[16, 4, 256, 0, "attention", "注意力"]], 147]];
+        var TOK = [5120, 9216, 17408], f3 = function (v) { return v.toFixed(3); }, nf = function (v) { return v.toLocaleString("en-US"); };
+        return SPEC.map(function (m, mi) {
+          var line = m[1].map(function (g) { return g[0] + " × 2 × " + g[1] + " × " + g[2] + " × 2 B × " + (g[3] ? "min(t, " + nf(g[3]) + ")" : "t"); }).join(" + ") + (m[2] ? " + " + m[2] + " MB" : "");
+          var per = m[1].map(function (g) { return bi(g[0] + " " + g[4] + " layers × " + g[1] + " KV heads × head " + g[2] + " = " + nf(g[0] * 2 * g[1] * g[2] * 2) + " B per token" + (g[3] ? " (at most " + nf(g[3]) + " tokens)" : ""), g[0] + " 層" + g[5] + " × " + g[1] + " KV heads × head " + g[2] + "＝每 token " + nf(g[0] * 2 * g[1] * g[2] * 2) + " B" + (g[3] ? "（最多 " + nf(g[3]) + " tokens）" : "")); }).join("<br>") + (m[2] ? "<br>" + bi("plus a fixed state of " + m[2] + " MB per user", "另加每人固定 state " + m[2] + " MB") : "");
+          var rows = TOK.map(function (t, j) {
+            var parts = m[1].map(function (g) { return g[0] * 2 * g[1] * g[2] * 2 * (g[3] ? Math.min(t, g[3]) : t) / 1e9; }), st = m[2] * 1048576 / 1e9, kv = parts.reduce(function (a, b) { return a + b; }, 0) + st;
+            return "<tr><th>" + INP[j] + " (t = " + nf(t) + ")</th><td>" + parts.map(f3).concat(m[2] ? [f3(st)] : []).join(" + ") + " = <b>" + f3(kv) + "</b></td><td>× 5 = <b>" + (5 * kv).toFixed(2) + "</b></td></tr>";
+          }).join("");
+          return '<div class="cz-vkv cz-mk' + mi + '"><p class="cz-vkv-h">' + m[0] + '</p><p class="cz-vkv-s">' + per + '</p><p class="cz-vkv-f">KV = ' + line + "</p>" +
+            '<div class="wq-cap"><table class="cz-tb cz-vmeas-t">' + th([["Input (tokens)", "輸入（tokens）"], ["KV per user (GB)", "每人 KV（GB）"], ["5 users (GB)", "5 人（GB）"]]) + "<tbody>" + rows + "</tbody></table></div></div>";
+        }).join("");
+      })() +
+      '<p class="cz-fine">' + bi("t = input + 1,024 output tokens; 2 = K and V; 2 B = f16. 1 GB = 10⁹ bytes; 1 MB = 1,048,576 bytes.", "t＝輸入＋輸出 1,024 tokens；2＝K 與 V；2 B＝f16。1 GB＝10⁹ bytes；1 MB＝1,048,576 bytes。") + "</p></details>" +
+      '<p class="cz-sub">' + bi("Step 2 · formula per model, one GPU", "步驟 2・各模型公式（單卡）") + "</p>" +
       INP.map(function (n, j) {
         var rt = (MEAS[j] - wSum - kvSum[j]) / 3, T = { w: 0, kv: 0, rt: 0, h: 0, sub: 0 };
         var rows = KVU.map(function (m) { var kv = 5 * m[2][j], base = m[1] + kv + rt, h = base * 0.15; T.w += m[1]; T.kv += kv; T.rt += rt; T.h += h; T.sub += base + h;
@@ -1680,7 +1698,7 @@
           "<tbody>" + rows + '<tr class="cz-vmf-tot"><th>' + bi("Total", "合計") + "</th><td>15</td><td>" + T.w.toFixed(1) + " GB</td><td>" + T.kv.toFixed(1) + " GB</td><td>" + T.rt.toFixed(1) + " GB</td><td>" + T.h.toFixed(1) + ' GB</td><td><b class="cz-vm-good">' + T.sub.toFixed(1) + " GB</b> / 96</td></tr></tbody></table></div></details>";
       }).join("") +
       '<p class="cz-fine">' + bi("Subtotal = (weights + KV + runtime) × 1.15 (15% headroom). Runtime is the measured remainder (measured − weights − KV, about 1 GB per GPU), split over the three models; the old 5 GB per model is not used.", "小計＝（權重＋KV＋執行開銷）× 1.15（餘裕 15%）。執行開銷取實測剩餘量（實測 − 權重 − KV，每卡約 1 GB）平均分給三個模型；不再用每模型 5 GB。") + "</p>" +
-      '<p class="cz-sub">' + bi("Step 2 · one GPU (three models, 15 users) and one 8-GPU server", "步驟 2・單卡（三個模型、15 人）與一台八卡") + "</p>" +
+      '<p class="cz-sub">' + bi("Step 3 · one GPU (three models, 15 users) and one 8-GPU server, measured", "步驟 3・單卡（三個模型、15 人）與一台八卡，實測對照") + "</p>" +
       '<div class="wq-cap"><table class="cz-tb cz-vmeas-t">' + th([["Input", "輸入"], ["Weights", "權重"], ["KV (15 users)", "KV（15 人）"], ["Formula: weights + KV", "公式：權重＋KV"], ["Measured per GPU", "每卡實測"], ["Difference", "差"], ["1 server × 8 GPUs", "一台八卡合計"]]) +
       "<tbody>" + INP.map(function (n, j) { var f = wSum + kvSum[j]; return "<tr><th>" + n + "</th><td>" + wSum.toFixed(1) + "</td><td>" + kvSum[j].toFixed(1) + "</td><td>" + f.toFixed(1) + '</td><td><b class="cz-vm-good">' + MEAS[j].toFixed(1) + " GB</b> / 96</td><td>+" + (MEAS[j] - f).toFixed(1) + "</td><td>" + Math.round(MEAS[j] * 8) + " / 768 GB</td></tr>"; }).join("") + "</tbody></table></div>" +
       '<p class="cz-fine">' + bi("GB. Measured is GPU memory after loading on a PRO6000 (llama.cpp b12887, Q4_K_M, KV f16, context = 5 × (input + 1,024)); the peak while running is about 0.2 GB higher. The difference of about 1 GB is runtime.", "單位 GB。實測為 PRO6000 載入後顯存（llama.cpp b12887、Q4_K_M、KV f16、ctx ＝ 5 ×（輸入＋1,024）），執行時峰值只多約 0.2 GB。差約 1 GB 為執行開銷。") + "</p>" +

@@ -1033,3 +1033,12 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-vmf-tot th,.cz .cz-vmf-tot td{border-top:2px solid rgba(232,217,138,.5)}
 .cz .cz-vmform li{overflow-wrap:anywhere}
 .cz .cz-vmform li small,.cz .cz-vmeas .cz-fine small,.cz .cz-vmeas-p small{white-space:normal;overflow-wrap:anywhere}
+
+.cz .cz-vkv{margin:10px 0;padding:10px 14px;border-left:3px solid var(--mc,#d9cb8f);background:rgba(255,255,255,.03);border-radius:6px}
+.cz .cz-vkv.cz-mk0{--mc:#d9cb8f}.cz .cz-vkv.cz-mk1{--mc:#4fd1b0}.cz .cz-vkv.cz-mk2{--mc:#8ab4ff}
+.cz .cz-vkv-h{margin:0 0 4px;font-size:18px;font-weight:700;color:var(--mc)}
+.cz .cz-vkv-s{margin:0 0 6px;font-size:16px;line-height:1.55;white-space:normal}
+.cz .cz-vkv-f{margin:0 0 8px;font-family:ui-monospace,Menlo,monospace;font-size:16px;color:#f3ead8;overflow-wrap:anywhere}
+
+.cz .cz-vkvd{margin:10px 0;border:1px solid rgba(232,217,138,.35);border-radius:8px;padding:8px 12px}
+.cz .cz-vkvd>summary{cursor:pointer;font-size:17px;font-weight:700;color:#e8d98a}
