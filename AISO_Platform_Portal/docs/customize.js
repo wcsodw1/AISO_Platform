@@ -478,6 +478,12 @@
   function phaseHtml() {
     var rs = [phaseRes(1), phaseRes(2)].filter(Boolean); if (!rs.length) return "";
     var row = function (r) {
+      /* David 12/28 「我們現在只能用單卡3model 15np去計算」: the VIS case shows the one-GPU basis */
+      if (r.ph === 1 && caseOn()) return '<button type="button" class="cz-phr' + (PHASE === 1 ? " on" : "") + '" data-ph="1"><span class="cz-phn">Phase 1<small class="zhs">第一階段</small></span>' +
+        '<span>' + r.people + ' people<small class="zhs">人</small> · NP ' + r.np + "</span>" +
+        '<span>68.3 / 96 GB per GPU · 15 users per GPU<small class="zhs">每卡 68.3／96 GB・每卡 15 人</small></span>' +
+        '<span>' + r.np + ' ÷ 15 → ' + Math.ceil(r.np / 15) + ' GPUs<small class="zhs">' + r.np + ' ÷ 15 → ' + Math.ceil(r.np / 15) + ' 張</small></span>' +
+        '<strong>PRO6000 8-GPU server × ' + Math.ceil(Math.ceil(r.np / 15) / 8) + '<small class="zhs">台</small></strong></button>';
       if (r.ph === 2) return '<div class="cz-phr cz-phoff" aria-disabled="true"><span class="cz-phn">Phase 2<small class="zhs">第二階段</small></span><span>Not evaluated yet<small class="zhs">暫不評估</small></span></div>';
       return '<button type="button" class="cz-phr' + (r.ph === PHASE ? " on" : "") + '" data-ph="' + r.ph + '"><span class="cz-phn">Phase ' + r.ph + '<small class="zhs">第' + (r.ph === 1 ? "一" : "二") + "階段</small></span>" +
         '<span>' + r.people + ' people<small class="zhs">人</small> · NP ' + r.np + "</span>" +
@@ -1562,7 +1568,9 @@
       '<i>=</i><span class="tot"><b>' + f1(res.budget, 0) + ' GB</b><small>Total 總計</small></span></p></div>';
     /* David's mock (2026-12-07): three cells - requests, memory, GPUs - then the hardware line, then the folded calculations */
     var gp = res.totals[1], gpLow = res.totals[2];
-    var s2 = '<section class="cz-vis-step" id="plan-s2">' + vhead(vh(2, "Calculation", "計算"), "", true) +
+    /* David 12/28 「計算要有什麼」「1.2.3.」: in Phase 1 the Calculation step holds only the three parts */
+    var s2 = phase.n === 1 ? '<section class="cz-vis-step" id="plan-s2">' + vhead(vh(2, "Calculation", "計算"), "", true) + visMeasured() + "</section>" :
+      '<section class="cz-vis-step" id="plan-s2">' + vhead(vh(2, "Calculation", "計算"), "", true) +
       '<p class="cz-vsum">People<small class="zhs">人數</small> <b>' + phase.people.toLocaleString("en-US") + "</b>" + vdot("k", "Customer input", "客戶提供") + " × " + VIS_AT_ONCE + '% at once<small class="zhs">同時使用</small>' + vdot("e", "Assumption", "假設") +
         vasm("At once = people who have a question waiting or being answered at the same peak moment; each one holds its KV cache memory. " + VIS_AT_ONCE + "% at once is a design stress case; no paper supports it. Public sizing uses 10% of users at once as the base case, matching normal use 10% [10]; agents and reasoning keep requests on the GPU longer, so real use can be higher. Little's law: requests at once ≈ people × questions per minute × seconds per answer ÷ 60; at 20 tokens/s a 1,024-token answer takes about 51 s.",
           "「同時」＝巔峰時刻有問題在等待或回答中的人數比例，每一筆都佔用 KV cache 記憶體。同時 " + VIS_AT_ONCE + "% 是設計壓力情境，沒有論文支持。公開規劃以使用者 10% 同時為基準，對應一般 10% [10]；Agent／推理佔用 GPU 更久，實際可能更高。Little's law：同時請求 ≈ 人數 × 每分鐘提問數 × 每個回答佔用秒數 ÷ 60；每秒 20 tokens、1,024 tokens 的回答約 51 秒。") + vcite([10]) + "</p>" +
@@ -1570,10 +1578,10 @@
       (phase.n === 1 ? '<p><span>Memory per GPU (measured)<small class="zhs">每卡記憶體（實測）</small></span><b>68.3 <small class="cz-kpi-of">/ 96 GB</small></b><em>Three models, 5 users each (15 per GPU), 16K; 4K 61.5 · 8K 63.8 GB.<small class="zhs">三個模型各 5 人（每卡 15 人），16K；4K 61.5・8K 63.8 GB。</small><span class="cz-kpi-rec">1 server × 8 GPUs: 492–546 GB of 768 GB.<small class="zhs">1 台 8 卡合計 492–546 GB／768 GB。</small></span></em></p>' :
       '<p><span>Memory Budget<small class="zhs">記憶體需求</small></span><b>' + f1(res.budget, 0) + ' GB' + vdot("e", "Weights + KV + runtime, from the assumed mix", "依假設的部門比例推算") + '</b><em>' + needLine(np, res.models.length) + '<span class="cz-nw"> · ' + qLabel() + '</span></em></p>') +
       /* David 2026-12-09: machines are not decided yet, so section 2 stops at the memory and request need and offers the machines as a choice */
-      '</div>' + (phase.n === 1 ? visMeasured() : "") + vmPicker(phase.people) + vmServers(res, phase.people) +
+      '</div>' + vmPicker(phase.people) + vmServers(res, phase.people) +
       visRouting(res, phase) +
       '<p class="cz-vbridge">Based on the memory need and the speed requirement above, we recommend the following equipment.<small class="zhs">依據上述記憶體需求及推論效能要求，推薦以下設備方案。</small></p></section>';
-    var s3 = '<section class="cz-vis-step" id="plan-s3">' + vhead(vh(3, "Recommended Solutions", "設備推薦"), "") + visStep3M(res, phase.people) + (phase.n === 2 ? (function () { var r = v3n(phase.people, V3_PER); return '<div class="cz-vwhy"><p class="cz-sub">Why Server → Cluster<small class="zhs">為什麼從 Server 走到 Cluster</small></p><p>' + r.at.toLocaleString("en-US") + " at once need " + r.cards + " GPUs at " + V3_PER + " per GPU; one server holds " + GPU_PER + ", so " + r.sv + " servers join one pool behind LiteLLM. Same per-GPU logic as Phase 1, only more servers." + '<small class="zhs">同時 ' + r.at.toLocaleString("en-US") + " 人、每卡 " + V3_PER + " 人，需要 " + r.cards + " 張 GPU；一台最多 " + GPU_PER + " 張，所以 " + r.sv + " 台組成一個資源池，由 LiteLLM 分流。每卡的算法和第一階段相同，只是台數變多。</small></p></div>"; })() : "") + "</section>";
+    var s3 = '<section class="cz-vis-step" id="plan-s3">' + vhead(vh(3, "Recommended Solutions", "設備推薦"), "") + (phase.n === 1 ? vmPicker(phase.people) + vmServers(res, phase.people) + visRouting(res, phase) : "") + visStep3M(res, phase.people) + (phase.n === 2 ? (function () { var r = v3n(phase.people, V3_PER); return '<div class="cz-vwhy"><p class="cz-sub">Why Server → Cluster<small class="zhs">為什麼從 Server 走到 Cluster</small></p><p>' + r.at.toLocaleString("en-US") + " at once need " + r.cards + " GPUs at " + V3_PER + " per GPU; one server holds " + GPU_PER + ", so " + r.sv + " servers join one pool behind LiteLLM. Same per-GPU logic as Phase 1, only more servers." + '<small class="zhs">同時 ' + r.at.toLocaleString("en-US") + " 人、每卡 " + V3_PER + " 人，需要 " + r.cards + " 張 GPU；一台最多 " + GPU_PER + " 張，所以 " + r.sv + " 台組成一個資源池，由 LiteLLM 分流。每卡的算法和第一階段相同，只是台數變多。</small></p></div>"; })() : "") + "</section>";
     /* David 2026-12-08 「依據的意義跟 reference 差不多，合併即可」: the old Sources / Basis boxes now live inside each section's References block;
        links already numbered are not repeated, links not cited go under Other sources, items without literature under Assumptions */
     var VX = {
@@ -1628,7 +1636,7 @@
     var th = function (cells) { return "<thead><tr>" + cells.map(function (c) { return "<th>" + bi(c[0], c[1]) + "</th>"; }).join("") + "</tr></thead>"; };
     var notes = function (items, extra) { return '<details class="cz-vmeas-n"><summary>' + bi("Notes", "備註") + "</summary><ul>" + items.map(function (n) { return "<li>" + bi(n[0], n[1]) + "</li>"; }).join("") + "</ul>" + (extra || "") + "</details>"; };
     var mem = [["4K", 19.5, 23.2, 18.8, 61.5], ["8K", 20.0, 23.7, 20.1, 63.8], ["16K", 20.8, 24.5, 22.9, 68.3]];
-    var s1 = '<div class="cz-vmeas-p"><h4>' + bi("1 Memory: one RTX PRO 6000 (96 GB), three models, 5 users each", "1 記憶體：一張 RTX PRO 6000（96 GB）、三個模型各 5 人") + "</h4>" +
+    var s1 = '<div class="cz-vmeas-p"><h4>' + bi("1 Memory budget", "1 記憶體需求") + "</h4>" +
       '<div class="wq-cap"><table class="cz-tb cz-vmeas-t">' + th([["Input", "輸入"], ["Gemma 4 26B", "Gemma 4 26B"], ["Qwen3.6 35B", "Qwen3.6 35B"], ["Qwen3.8 27B", "Qwen3.8 27B"], ["Per GPU (15 users)", "每卡合計（15 人）"], ["1 server × 8 GPUs", "一台八卡合計"]]) +
       "<tbody>" + mem.map(function (r) { return "<tr><th>" + r[0] + "</th><td>" + r[1].toFixed(1) + "</td><td>" + r[2].toFixed(1) + "</td><td>" + r[3].toFixed(1) + '</td><td><b class="cz-vm-good">' + r[4].toFixed(1) + " GB</b> / 96</td><td>" + Math.round(r[4] * 8) + " / 768 GB</td></tr>"; }).join("") + "</tbody></table></div>" +
       '<p class="cz-fine">' + bi("GB, measured after loading on a PRO6000 (llama.cpp b12887, Q4_K_M, KV f16); the peak while running is about 0.2 GB higher. Per-model figures are rounded.", "單位 GB，PRO6000 載入後實測（llama.cpp b12887、Q4_K_M、KV f16），執行時峰值只多約 0.2 GB。各模型數字四捨五入。") + "</p>" +
@@ -1648,7 +1656,7 @@
       ["Other", "其他", "batch 1024, ubatch 512, Flash Attention on, prompt cache off", "batch 1024、ubatch 512、Flash Attention on、prompt cache 關"]];
     var sp = [["4K", [57.2, 60.1, 42.1], [43.4, 43.6, 32.8], [31.9, 32.6, 25.0]], ["8K", [54.8, 60.1, 43.1], [35.9, 35.8, 30.1], [24.7, 28.0, 21.2]], ["16K", [52.9, 58.2, 44.2], [28.5, 30.2, 24.8], [18.7, 19.4, 15.6]]];
     var tt = [["4K", "2.4", "7.6", "13.7"], ["8K", "4.6", "15.1", "26.3"], ["16K", "9.5", "31.2", "55.8"]];
-    var s2 = '<div class="cz-vmeas-p"><h4>' + bi("2 Three models on one RTX PRO 6000: configuration and speed (measured)", "2 三個模型同一張 RTX PRO 6000：參數配置與速度（實測）") + "</h4>" +
+    var s2 = '<div class="cz-vmeas-p"><h4>' + bi("2 Three models (Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B): current configuration and speed", "2 三個模型（Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B）：目前參數配置及速度") + "</h4>" +
       '<div class="wq-cap"><table class="cz-tb cz-vmeas-t cz-vmeas-cfg"><tbody>' + cfg.map(function (c) { return "<tr><th>" + bi(c[0], c[1]) + "</th><td>" + bi(c[2], c[3]) + "</td></tr>"; }).join("") + "</tbody></table></div>" +
       '<div class="wq-cap"><table class="cz-tb cz-vmeas-t">' + th([["Input", "輸入"], ["1 per model (3 in all)", "每模型 1 人（共 3）"], ["3 per model (9 in all)", "每模型 3 人（共 9）"], ["5 per model (15 in all)", "每模型 5 人（共 15）"]]) +
       "<tbody>" + sp.map(function (r) { return "<tr><th>" + r[0] + "</th>" + [r[1], r[2], r[3]].map(function (a) { return "<td>" + spd(a) + " " + tag(a) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" +
@@ -1662,7 +1670,7 @@
       ["Server memory: 492 / 510 / 546 GB ≤ 768 GB.", "整台顯存：492／510／546 GB ≤ 768 GB。"],
       ["Speed: slowest user 25.0 at 4K, 21.2 at 8K (good), 15.6 at 16K (acceptable).", "速度：每人最慢 4K 25.0、8K 21.2（優），16K 15.6（可接受）。"],
       ["Routing: LiteLLM sends each model's requests to its least busy GPU.", "分流：LiteLLM 把每個模型的請求送到最空的那張卡。"]];
-    var s3 = '<div class="cz-vmeas-p cz-vmeas-rec"><h4>' + bi("3 Recommended configuration: servers", "3 建議配置：機台") + "</h4>" +
+    var s3 = '<div class="cz-vmeas-p cz-vmeas-rec"><h4>' + bi("3 Recommended configuration: peak use and servers", "3 建議配置：巔峰使用狀況與機台") + "</h4>" +
       '<p class="cz-vrec-big">' + bi("One 8-GPU server; each GPU serves 15 users at once (5 per model)", "一台八卡，每張卡可讓 15 人同時使用（三個模型各 5 人）") + "</p>" +
       '<p class="cz-vrec-sub">' + bi("= 120 users at once", "＝ 120 人同時使用") + "</p>" +
       '<ol class="cz-vsteps">' + steps.map(function (t) { return "<li>" + bi(t[0], t[1]) + "</li>"; }).join("") + "</ol>" +
@@ -1671,7 +1679,7 @@
       notes([["First word, slowest request: 13.7–55.8 s with 15 users sending at once.", "首字最慢 13.7–55.8 秒（15 人同時送出時）。"],
         ["Round 1 measured.", "第 1 輪實測。"],
         ["Assumes each of the three models takes one third of the traffic.", "假設三個模型各 1/3 流量。"]]) + "</div>";
-    return '<div class="cz-vmeas" id="vis500p1"><h3 class="cz-vmeas-h">' + bi("VIS (Phase 1, 500 people): one GPU runs three models for 15 users", "VIS（Phase 1 500 人）：單卡三模型 15 人推算卡數") + ' <span class="cz-vmeas-badge">' + bi("Measured 12/28", "實測 12/28") + "</span></h3>" + s1 + s2 + s3 + "</div>";
+    return '<div class="cz-vmeas" id="vis500p1"><p class="cz-vmeas-k">' + bi("Basis: one RTX PRO 6000 runs three models, 5 users each, 15 per GPU (measured 12/28)", "基準：一張 RTX PRO 6000 同時放三個模型、各 5 人，每卡 15 人（12/28 實測）") + "</p>" + s1 + s2 + s3 + "</div>";
   }
   function renderWorkforce(data, toNP) {
     var tool = window.InputTokenSizing, ids = picked();
