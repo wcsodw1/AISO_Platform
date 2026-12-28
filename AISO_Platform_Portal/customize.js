@@ -1567,6 +1567,7 @@
       /* David 2026-12-09: machines are not decided yet, so section 2 stops at the memory and request need and offers the machines as a choice */
       '</div>' + vmPicker(phase.people) + vmServers(res, phase.people) +
       visRouting(res, phase) +
+      visMeasured() +
       '<p class="cz-vbridge">Based on the memory need and the speed requirement above, we recommend the following equipment.<small class="zhs">依據上述記憶體需求及推論效能要求，推薦以下設備方案。</small></p></section>';
     var s3 = '<section class="cz-vis-step" id="plan-s3">' + vhead(vh(3, "Recommended Solutions", "設備推薦"), "") + visStep3M(res, phase.people) + (phase.n === 2 ? (function () { var r = v3n(phase.people, V3_PER); return '<div class="cz-vwhy"><p class="cz-sub">Why Server → Cluster<small class="zhs">為什麼從 Server 走到 Cluster</small></p><p>' + r.at.toLocaleString("en-US") + " at once need " + r.cards + " GPUs at " + V3_PER + " per GPU; one server holds " + GPU_PER + ", so " + r.sv + " servers join one pool behind LiteLLM. Same per-GPU logic as Phase 1, only more servers." + '<small class="zhs">同時 ' + r.at.toLocaleString("en-US") + " 人、每卡 " + V3_PER + " 人，需要 " + r.cards + " 張 GPU；一台最多 " + GPU_PER + " 張，所以 " + r.sv + " 台組成一個資源池，由 LiteLLM 分流。每卡的算法和第一階段相同，只是台數變多。</small></p></div>"; })() : "") + "</section>";
     /* David 2026-12-08 「依據的意義跟 reference 差不多，合併即可」: the old Sources / Basis boxes now live inside each section's References block;
@@ -1612,6 +1613,29 @@
     visFillNeed(res, memBlocks, np);
     var s2el = document.getElementById("plan-s2"); if (uf && v5 && s2el) { var kp = s2el.querySelector(":scope > .cz-vkpi"); if (kp) kp.after(v5); else s2el.appendChild(v5); }
     el.innerHTML = ('<div class="cz-vb cz-vis-phase-content">' + (uf ? "" : s1c + visRefs(s2, "2", VX.s2)) + visRefs(s3, "3", VX.s3) + visRefs(visSummary(vrows, phase), "S") + "</div>").replace(/\b1 servers\b/g, "1 server");
+  }
+  /* David 2026-12-28 「請把剛剛資料放在vis…單卡3 model 15 np(4k, 8k) 絕對是可行的」: R&D's measured run, 3 models on one GPU, 5 users each */
+  function visMeasured() {
+    var rows = [["4K", [31.9, 32.6, 25.0], 61.5], ["8K", [24.7, 28.0, 21.2], 63.8], ["16K", [18.7, 19.4, 15.6], 68.3]];
+    var g = function (v) { return v >= 20 ? ["good", "Good", "優"] : v >= 12 ? ["ok", "Acceptable", "可接受"] : ["bad", "Fail", "不合格"]; };
+    var tr = rows.map(function (r) {
+      var lo = Math.min.apply(null, r[1]), k = g(lo);
+      return "<tr><th>" + r[0] + "</th><td>" + r[1].map(function (v) { return '<b class="cz-vm-' + g(v)[0] + '">' + v.toFixed(1) + "</b>"; }).join(" / ") +
+        '</td><td><span class="cz-vm-tag cz-vm-' + k[0] + '">' + k[1] + '<small class="zhs">' + k[2] + "</small></span></td><td>" + r[2].toFixed(1) + " GB</td></tr>";
+    }).join("");
+    var notes = [
+      ["llama.cpp b12887 baseline, Q4_K_M, KV f16, output 1,024 tokens, round 1; all 15 requests succeeded.", "llama.cpp b12887 基線，Q4_K_M、KV f16，輸出 1,024 tokens，第 1 輪，15 筆全部成功。"],
+      ["First token (slowest request): 4K 6.5–13.7 s, 8K 12.6–26.3 s, 16K 26.8–55.8 s. This is the worst case with all 15 requests sent at once; in normal use requests are spread out.", "首字時間（最慢一筆）：4K 6.5–13.7 秒、8K 12.6–26.3 秒、16K 26.8–55.8 秒。這是 15 個請求同時送出的最壞情況，一般使用時請求會錯開。"],
+      ["At 4K, Qwen3.8 runs at 25.0 tok/s; the other two at about 32.", "4K 的 Qwen3.8 是 25.0 tok/s，另外兩個約 32。"],
+      ["One round per cell; rounds 2 and 3 are still needed for final figures.", "每格只跑 1 輪，正式數字要補第 2、3 輪。"],
+      ["All 9 cells (NP 1 / 3 / 5) are in the Live Tests results table.", "完整 9 格（NP1／3／5）在 Live Tests 的結果表。"]];
+    return '<div class="cz-vmeas"><p class="cz-vmeas-k">Measured 12/28<small class="zhs">實測 12/28</small></p>' +
+      '<h4>Three models on one GPU, 15 users at once<small class="zhs">單卡同時跑三個模型，15 人同時使用</small></h4>' +
+      '<p class="cz-vmeas-s">One RTX PRO 6000 runs Gemma 4 26B, Qwen3.6 35B and Qwen3.8 27B together, 5 users per model, 15 in all. 4K and 8K input are workable; 16K is within the acceptable range.<small class="zhs">一張 RTX PRO 6000 同時跑 Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B，每個模型 5 人、共 15 人同時使用。4K、8K 輸入速度都可行，16K 也在可接受範圍。</small></p>' +
+      '<div class="wq-cap"><table class="cz-tb cz-vmeas-t"><thead><tr><th>Input<small class="zhs">輸入</small></th><th>Slowest user tok/s · Gemma / Qwen3.6 / Qwen3.8<small class="zhs">每人最慢 tok/s・Gemma／Qwen3.6／Qwen3.8</small></th><th>Grade<small class="zhs">分級</small></th><th>GPU memory<small class="zhs">顯存</small></th></tr></thead><tbody>' + tr + "</tbody></table></div>" +
+      '<p class="cz-fine">Grades set by David 12/28: ≥20 good, 12–20 acceptable, &lt;12 fail. Memory is the three models together; one 96 GB card holds them.<small class="zhs">分級依 David 12/28 定：≥20 優、12–20 可接受、&lt;12 不合格。顯存為三模型合計，一張 96 GB 的卡放得下。</small></p>' +
+      '<details class="cz-vmeas-n"><summary>Notes<small class="zhs">備註</small></summary><ul>' + notes.map(function (n) { return "<li>" + n[0] + '<small class="zhs">' + n[1] + "</small></li>"; }).join("") +
+      '</ul><p><a href="live-tests.html">Live Tests →<small class="zhs">Live Tests 實測紀錄 →</small></a></p></details></div>';
   }
   function renderWorkforce(data, toNP) {
     var tool = window.InputTokenSizing, ids = picked();
