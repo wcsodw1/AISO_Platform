@@ -1667,7 +1667,7 @@
     var INP = ["4K", "8K", "16K"], MEAS = [61.5, 63.8, 68.3];
     var wSum = KVU.reduce(function (a, m) { return a + m[1]; }, 0);
     var kvSum = INP.map(function (_, j) { return KVU.reduce(function (a, m) { return a + 5 * m[2][j]; }, 0); });
-    var s1 = '<div class="cz-vmeas-p"><h4>' + bi("1 Memory budget", "1 記憶體需求") + "</h4>" +
+    var s1 = '<div class="cz-vmeas-p"><h4>' + bi("2.1 Memory budget", "2.1 記憶體需求") + "</h4>" +
       '<ol class="cz-mf cz-vmform"><li>' + bi("Memory per GPU = weights of the three models + KV cache (5 users per model).", "每卡記憶體＝三個模型的權重＋KV cache（每模型 5 人）。") + "</li>" +
       "<li>" + bi("KV per user = layers × 2 (K and V) × KV heads × head size × 2 bytes (f16) × tokens; tokens = input + 1,024 output; sliding-window layers count at most 1,024 tokens.", "每人 KV＝層數 × 2（K、V）× KV heads × head 大小 × 2 bytes（f16）× tokens；tokens＝輸入＋輸出 1,024；滑動視窗層最多算 1,024 tokens。") + "</li>" +
       "<li>" + bi("Weights: Q4_K_M files on the PRO6000.", "權重：PRO6000 上的 Q4_K_M 實際檔案。") + "</li></ol>" +
@@ -1719,7 +1719,7 @@
       ["Other", "其他", "batch 1024, ubatch 512, Flash Attention on, prompt cache off", "batch 1024、ubatch 512、Flash Attention on、prompt cache 關"]];
     var sp = [["4K", [57.2, 60.1, 42.1], [43.4, 43.6, 32.8], [31.9, 32.6, 25.0]], ["8K", [54.8, 60.1, 43.1], [35.9, 35.8, 30.1], [24.7, 28.0, 21.2]], ["16K", [52.9, 58.2, 44.2], [28.5, 30.2, 24.8], [18.7, 19.4, 15.6]]];
     var tt = [["4K", "2.4", "7.6", "13.7"], ["8K", "4.6", "15.1", "26.3"], ["16K", "9.5", "31.2", "55.8"]];
-    var s2 = '<div class="cz-vmeas-p"><h4>' + bi("2 Three models (Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B): current configuration and speed", "2 三個模型（Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B）：目前參數配置及速度") + "</h4>" +
+    var s2 = '<div class="cz-vmeas-p"><h4>' + bi("2.2 Three models (Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B): current configuration and speed", "2.2 三個模型（Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B）：目前參數配置及速度") + "</h4>" +
       '<div class="wq-cap"><table class="cz-tb cz-vmeas-t cz-vmeas-cfg"><tbody>' + cfg.map(function (c) { return "<tr><th>" + bi(c[0], c[1]) + "</th><td>" + bi(c[2], c[3]) + "</td></tr>"; }).join("") + "</tbody></table></div>" +
       '<div class="wq-cap"><table class="cz-tb cz-vmeas-t">' + th([["Input", "輸入"], ["1 per model (3 in all)", "每模型 1 人（共 3）"], ["3 per model (9 in all)", "每模型 3 人（共 9）"], ["5 per model (15 in all)", "每模型 5 人（共 15）"]]) +
       "<tbody>" + sp.map(function (r) { return "<tr><th>" + r[0] + "</th>" + [r[1], r[2], r[3]].map(function (a) { return "<td>" + spd(a) + " " + tag(a) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" +
@@ -1733,7 +1733,7 @@
       ["Server memory: 492 / 510 / 546 GB ≤ 768 GB.", "整台顯存：492／510／546 GB ≤ 768 GB。"],
       ["Speed: slowest user 25.0 at 4K, 21.2 at 8K (good), 15.6 at 16K (acceptable).", "速度：每人最慢 4K 25.0、8K 21.2（優），16K 15.6（可接受）。"],
       ["Routing: LiteLLM sends each model's requests to its least busy GPU.", "分流：LiteLLM 把每個模型的請求送到最空的那張卡。"]];
-    var s3 = '<div class="cz-vmeas-p cz-vmeas-rec"><h4>' + bi("3 Recommended configuration: peak use and servers", "3 建議配置：巔峰使用狀況與機台") + "</h4>" +
+    var s3 = '<div class="cz-vmeas-p cz-vmeas-rec"><h4>' + bi("2.3 Recommended configuration: peak use and servers", "2.3 建議配置：巔峰使用狀況與機台") + "</h4>" +
       '<p class="cz-vrec-big">' + bi("One 8-GPU server; each GPU serves 15 users at once (5 per model)", "一台八卡，每張卡可讓 15 人同時使用（三個模型各 5 人）") + "</p>" +
       '<p class="cz-vrec-sub">' + bi("= 120 users at once", "＝ 120 人同時使用") + "</p>" +
       '<ol class="cz-vsteps">' + steps.map(function (t) { return "<li>" + bi(t[0], t[1]) + "</li>"; }).join("") + "</ol>" +
