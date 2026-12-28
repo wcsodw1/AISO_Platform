@@ -61,14 +61,14 @@
     const gpus = [...new Set(rows.map(r => r.gpu))].sort((a, b) => a - b);
     $("ltToday").innerHTML = `<section class="lt-lane"><h2>${bi(`Today's schedule (${esc(T.date.slice(5).replace("-", "/"))})`, `今日排程（${esc(T.date.slice(5).replace("-", "/"))}）`)}</h2>` +
       (gpus.length ? gpus.map(g => `<h3 class="lt-day">${bi(`GPU ${g}`, `GPU ${g}`)}</h3><table class="lt-plan lt-today"><thead><tr><th>${bi("Item", "項目")}</th><th>${bi("Status", "狀態")}</th><th>${bi("Start", "開始")}</th><th>${bi("Expected end", "預計完成")}</th></tr></thead><tbody>` +
-        rows.filter(r => r.gpu === g).map(r => `<tr><td>${bi(esc(r.en), esc(r.zh))}${r.note_zh ? `<small class="lt-tn">${bi(esc(r.note_en || r.note_zh), esc(r.note_zh))}</small>` : ""}</td><td class="lt-s-${r.status}">${bi(...TS[r.status])}</td><td>${esc(r.start || "—")}</td><td>${r.end ? bi(`about ${esc(r.end)}`, `約 ${esc(r.end)}`) : "—"}</td></tr>`).join("") + "</tbody></table>").join("")
+        rows.filter(r => r.gpu === g).map(r => `<tr><td>${bi(esc(r.en), esc(r.zh))}${r.note_zh ? `<small class="lt-tn">${bi(esc(r.note_en || r.note_zh), esc(r.note_zh))}</small>` : ""}${r.href ? `<a class="lt-live" href="${esc(r.href)}">${bi(r.status === "run" ? "Live results →" : "Results →", r.status === "run" ? "看即時結果 →" : "看結果 →")}</a>` : ""}</td><td class="lt-s-${r.status}">${bi(...TS[r.status])}</td><td>${esc(r.start || "—")}</td><td>${r.end ? bi(`about ${esc(r.end)}`, `約 ${esc(r.end)}`) : "—"}</td></tr>`).join("") + "</tbody></table>").join("")
         : `<p class="lt-note">${bi("Nothing scheduled for today.", "今日沒有排程。")}</p>`) + "</section>";
   }
   /* every finished item: {d: "YYYY-MM-DD", t, zh, en, gpu, res, href, cap} */
   function finished(D, S, M) {
     const out = [], seen = new Set(), put = o => { const k = o.d + (o.zh || "").slice(0, 24); if (seen.has(k)) return; seen.add(k); out.push(o); };
     const T = D.today || {};
-    (T.rows || []).filter(r => r.status === "done" || r.status === "skip").forEach(r => put({ d: T.date, t: r.end, zh: r.zh, en: r.en, gpu: r.gpu, res: r.status === "skip" ? ["Skipped" + (r.note_en ? ": " + r.note_en : ""), "跳過" + (r.note_zh ? "：" + r.note_zh : "")] : [r.note_en || "", r.note_zh || ""], href: r.href }));
+    (T.rows || []).filter(r => r.status === "done" || r.status === "skip").forEach(r => put({ d: T.date, t: r.end, zh: r.zh, en: r.en, gpu: r.gpu, href: r.href, res: r.status === "skip" ? ["Skipped" + (r.note_en ? ": " + r.note_en : ""), "跳過" + (r.note_zh ? "：" + r.note_zh : "")] : [r.note_en || "", r.note_zh || ""], href: r.href }));
     const sec = k => ((S && S.sections || []).find(s => s.key === k) || {}).rows || [];
     sec("done").forEach(r => { const m = (r.time_zh || "").match(/(\d{1,2})\/(\d{1,2})(?:\s+(\d{1,2}:\d\d))?/); if (!m) return;
       put({ d: `2026-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}`, t: m[3] || "", zh: r.zh, en: r.en, gpu: "", res: [r.what_en || "", r.what_zh || ""], href: r.href }); });

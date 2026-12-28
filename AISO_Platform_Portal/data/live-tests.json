@@ -1526,6 +1526,55 @@
  ],
  "week": [
   {
+   "date": "2026-12-24",
+   "items": [
+    {
+     "name_en": "A2b aiDAPTIV Muse output 256 · three stages (NP 1 / 5 → 10 / 15 / 20 → 30) × 1K / 4K / 16K, no smoke; baseline = same vLLM, same BF16, aiDAPTIV off",
+     "name_zh": "A2b aiDAPTIV Muse 輸出 256・三個階段（NP 1／5 → 10／15／20 → 30）× 1K／4K／16K，不跑冒煙；基準＝同 vLLM、同 BF16、aiDAPTIV 關",
+     "status": "done",
+     "end": "18:21",
+     "gpu": 3,
+     "note_en": "Done 18:21, checked by R&D: all three stages run; users per GPU same as output 1,024 (reload 1K 30+, 4K 20, 16K 15)",
+     "note_zh": "已完成 18:21，研發部已核對：三個階段都跑完；一張卡可服務的人數與輸出 1,024 相同（讀回 1K 30 人以上、4K 20、16K 15）",
+     "result": null,
+     "report": "stress-test-pro6000-3051.html"
+    },
+    {
+     "name_en": "A2 aiDAPTIV Muse, four steps (with smoke) · NP 1–30 × 1K / 4K / 16K; baseline = same vLLM, same BF16, aiDAPTIV off",
+     "name_zh": "A2 aiDAPTIV Muse 四步驟（含冒煙）・NP 1–30 × 1K／4K／16K；基準＝同 vLLM、同 BF16、aiDAPTIV 關",
+     "status": "done",
+     "end": "02:29",
+     "gpu": 3,
+     "note_en": "Done 02:29: steps 1–6 finished, checked by R&D (11:00). GPU 3 and 7 free",
+     "note_zh": "完成 02:29：①～⑥ 全部跑完，研發部已核對（11:00）。GPU 3、7 已空出",
+     "result": null,
+     "report": "stress-test-pro6000-3051.html"
+    },
+    {
+     "name_en": "A2 step 4 re-run: NP 30 × 1K / 4K / 16K, aiDAPTIV off / on cold / reload, 3 rounds per cell",
+     "name_zh": "A2 步驟 ④ 補測：NP 30 × 1K／4K／16K，aiDAPTIV 關／開・冷／重起讀回，每格 3 輪",
+     "status": "done",
+     "end": "23:52",
+     "gpu": 7,
+     "note_en": "Re-run in progress (David: finish the test)",
+     "note_zh": "補測中（David：把測試補完）",
+     "result": null,
+     "report": "stress-test-pro6000-3051.html"
+    },
+    {
+     "name_en": "A2 ⑤ Full-answer set: 6 questions (2 each at 1K / 4K / 16K), aiDAPTIV off, reasoning_effort=low, max 4096, so Muse finishes its answer",
+     "name_zh": "A2 ⑤ 補答題：6 題（1K／4K／16K 各 2 題），aiDAPTIV 關，reasoning_effort=low、max 4096，讓 Muse 講完回答",
+     "status": "done",
+     "end": "23:43",
+     "gpu": 3,
+     "note_en": "Scheduled (after the four steps); content only, no speed figures; about 20 min (estimate)",
+     "note_zh": "已排程（等四步跑完）；只看內容，不算速度；約 20 分（預估）",
+     "result": null,
+     "report": "stress-test-pro6000-3051.html"
+    }
+   ]
+  },
+  {
    "date": "2026-12-18",
    "items": [
     {
@@ -1788,53 +1837,21 @@
   "取消、未排與略過"
  ],
  "today": {
-  "date": "2026-12-24",
-  "updated": "18:23",
+  "date": "2026-12-28",
+  "updated": "15:19",
   "machine": "PRO6000",
   "rows": [
    {
-    "n": 7,
+    "n": 1,
     "gpu": 3,
-    "zh": "A2b aiDAPTIV Muse 輸出 256・三個階段（NP 1／5 → 10／15／20 → 30）× 1K／4K／16K，不跑冒煙；基準＝同 vLLM、同 BF16、aiDAPTIV 關",
-    "en": "A2b aiDAPTIV Muse output 256 · three stages (NP 1 / 5 → 10 / 15 / 20 → 30) × 1K / 4K / 16K, no smoke; baseline = same vLLM, same BF16, aiDAPTIV off",
-    "status": "done",
-    "start": "13:45",
-    "end": "18:21",
-    "note_zh": "已完成 18:21，研發部已核對：三個階段都跑完；一張卡可服務的人數與輸出 1,024 相同（讀回 1K 30 人以上、4K 20、16K 15）",
-    "note_en": "Done 18:21, checked by R&D: all three stages run; users per GPU same as output 1,024 (reload 1K 30+, 4K 20, 16K 15)"
-   },
-   {
-    "n": 2,
-    "gpu": 3,
-    "zh": "A2 aiDAPTIV Muse 四步驟（含冒煙）・NP 1–30 × 1K／4K／16K；基準＝同 vLLM、同 BF16、aiDAPTIV 關",
-    "en": "A2 aiDAPTIV Muse, four steps (with smoke) · NP 1–30 × 1K / 4K / 16K; baseline = same vLLM, same BF16, aiDAPTIV off",
-    "status": "done",
-    "start": "01:07",
-    "end": "02:29",
-    "note_zh": "完成 02:29：①～⑥ 全部跑完，研發部已核對（11:00）。GPU 3、7 已空出",
-    "note_en": "Done 02:29: steps 1–6 finished, checked by R&D (11:00). GPU 3 and 7 free"
-   },
-   {
-    "n": 6,
-    "gpu": 7,
-    "zh": "A2 步驟 ④ 補測：NP 30 × 1K／4K／16K，aiDAPTIV 關／開・冷／重起讀回，每格 3 輪",
-    "en": "A2 step 4 re-run: NP 30 × 1K / 4K / 16K, aiDAPTIV off / on cold / reload, 3 rounds per cell",
-    "status": "done",
-    "start": "22:36",
-    "end": "23:52",
-    "note_zh": "補測中（David：把測試補完）",
-    "note_en": "Re-run in progress (David: finish the test)"
-   },
-   {
-    "n": 5,
-    "gpu": 3,
-    "zh": "A2 ⑤ 補答題：6 題（1K／4K／16K 各 2 題），aiDAPTIV 關，reasoning_effort=low、max 4096，讓 Muse 講完回答",
-    "en": "A2 ⑤ Full-answer set: 6 questions (2 each at 1K / 4K / 16K), aiDAPTIV off, reasoning_effort=low, max 4096, so Muse finishes its answer",
-    "status": "done",
-    "start": "23:18",
-    "end": "23:43",
-    "note_zh": "已排程（等四步跑完）；只看內容，不算速度；約 20 分（預估）",
-    "note_en": "Scheduled (after the four steps); content only, no speed figures; about 20 min (estimate)"
+    "zh": "VIS Memory Budget 驗證｜三模型同一張卡（Gemma 4 26B＋Qwen3.6 35B＋Qwen3.8 27B），llama.cpp b12887 基線（Q4_K_M、KV f16）・每模型 NP 1／3／5 × 輸入 4K／8K／16K，輸出 1,024，第 1 輪，共 9 格",
+    "en": "VIS Memory Budget check | three models on one GPU (Gemma 4 26B + Qwen3.6 35B + Qwen3.8 27B), llama.cpp b12887 baseline (Q4_K_M, KV f16) · per model NP 1 / 3 / 5 × input 4K / 8K / 16K, output 1,024, round 1, 9 cells",
+    "status": "run",
+    "start": "15:13",
+    "end": "",
+    "note_zh": "執行中 15:19：6／9 格完成（4K、8K），16K 進行中。顯存實測 57.6–63.8 GB，只算權重＋KV 的公式差 1 GB 內；加執行開銷與 ×1.15 會多算約 25 GB",
+    "note_en": "Running 15:19: 6 of 9 cells done (4K, 8K), 16K running. Measured memory 57.6–63.8 GB, within 1 GB of weights + KV; adding runtime and ×1.15 overestimates by about 25 GB",
+    "href": "data/vis-membudget/abc-np-matrix.html"
    }
   ]
  }
