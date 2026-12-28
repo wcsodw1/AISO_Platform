@@ -1,0 +1,10 @@
+{
+  "updated": "2026-12-28",
+  "manuals": [
+    { "id": "aidaptiv-3051", "href": "middleware-setup.html",
+      "title": ["aiDAPTIV Middleware NXUNA305.1", "aiDAPTIV Middleware NXUNA305.1"],
+      "sub": ["KV cache offload to SSD on one NVIDIA GPU (docker image swap)", "KV cache 存到 SSD，單張 NVIDIA 卡（只換 docker 映像檔）"],
+      "time": ["about 1 hour", "約 1 小時"],
+      "report": "stress-test-pro6000-3051.html", "by": "R&D 12/24" }
+  ]
+}
