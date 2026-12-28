@@ -1224,12 +1224,13 @@
   }
   /* R&D 2026-12-17 (tpi-daily/shared/vis-confirm-rd-20261217.md §1–2): one model per GPU; bar first word p95 ≤5 s and ≥20 tok/s per user.
      Replaces the 12/15 preliminary sizing (vLLM 50 per GPU, 3 s bar) on the machine cards. */
-  var RD17 = { p1: 2, p1n: 1, p2: 12, p2n: 7, p2s: 14 };   /* R&D 12/18 at peak 20% / normal 10%: GPUs 13 / 7 and 96 / 49; spares ≈ +10% (96 → about 106 = 14 servers) */
+  var RD17 = { p1: 1, p1n: 1,   /* David 12/28 「一台八卡 每卡可讓15人使用」: Phase 1 is 1 server (was 2) */ p2: 12, p2n: 7, p2s: 14 };   /* R&D 12/18 at peak 20% / normal 10%: GPUs 13 / 7 and 96 / 49; spares ≈ +10% (96 → about 106 = 14 servers) */
   function rd17Pro() {
     return '<span class="cz-r17b vp1">Phase 1: ' + RD17.p1 + ' servers (peak ' + PK1 + ' users)<small class="zhs">Phase 1：' + RD17.p1 + ' 台（巔峰 ' + PK1 + ' 人）</small></span>' +
       '<span class="cz-r17l vp2">Phase 2: ' + RD17.p2 + ' servers (peak ' + PK2 + ' users; about ' + RD17.p2s + ' with spares)<small class="zhs">Phase 2：' + RD17.p2 + ' 台（巔峰 ' + PK2 + ' 人，含備援約 ' + RD17.p2s + ' 台）</small></span>' +
-      '<span class="cz-r17s">Users per GPU: Gemma 4 26B Basalt ≥19 · Qwen3.6 llama.cpp about 10 · Qwen3.8 llama.cpp about 5<small class="zhs">每卡人數：Gemma 4 26B Basalt ≥19 人・Qwen3.6 llama.cpp 約 10 人・Qwen3.8 llama.cpp 約 5 人</small></span>' +
-      '<span class="cz-r17s vp1">Bar: first word p95 ≤5 s, ≥20 tok/s per user. Normal use: Phase 1 ' + RD17.p1n + ' servers. Three models one third each (assumed).<small class="zhs">門檻：首字 p95 ≤5 秒、每人 ≥20 tok/s。平時：Phase 1 ' + RD17.p1n + ' 台。三個模型各占 1／3（假設）。</small></span>' +
+      '<span class="cz-r17s vp1">8 GPUs × 15 users at once (three models on each GPU, 5 per model; measured 12/28, David)<small class="zhs">8 卡 × 每卡 15 人同時使用（每卡三個模型、各 5 人；12/28 實測，David 定）</small></span>' +
+      '<span class="cz-r17s vp2">Users per GPU: Gemma 4 26B Basalt ≥19 · Qwen3.6 llama.cpp about 10 · Qwen3.8 llama.cpp about 5<small class="zhs">每卡人數：Gemma 4 26B Basalt ≥19 人・Qwen3.6 llama.cpp 約 10 人・Qwen3.8 llama.cpp 約 5 人</small></span>' +
+      '<span class="cz-r17s vp1">Speed grades (David 12/28): ≥20 tok/s good, 12–20 acceptable. Slowest user 25.0 at 4K, 21.2 at 8K, 15.6 at 16K.<small class="zhs">速度分級（David 12/28）：≥20 tok/s 優、12–20 可接受。每人最慢 4K 25.0、8K 21.2、16K 15.6。</small></span>' +
       '<span class="cz-r17s vp2">Bar: first word p95 ≤5 s, ≥20 tok/s per user. Normal use: Phase 2 ' + RD17.p2n + ' servers. Three models one third each (assumed).<small class="zhs">門檻：首字 p95 ≤5 秒、每人 ≥20 tok/s。平時：Phase 2 ' + RD17.p2n + ' 台。三個模型各占 1／3（假設）。</small></span>' +
       '<span class="cz-r17s">R&D 12/17<small class="zhs">研發部 12/17</small> <span class="cz-r17i" tabindex="0" title="12/15 preliminary (vLLM 50 per GPU, 3 s bar, 1 server), superseded by 12/17. 12/15 初步（vLLM 每卡 50 人、3 秒門檻、1 台），已被 12/17 取代。">ⓘ</span></span>';
   }
@@ -1465,7 +1466,8 @@
       "", "",
       '<p class="cz-s17b vp1">Phase 1 (peak ' + PK1 + ' users): ' + RD17.p1 + ' servers<small class="zhs">Phase 1（巔峰 ' + PK1 + ' 人）：' + RD17.p1 + ' 台</small></p>' +
       '<p class="cz-s17b vp2">Phase 2 (peak ' + PK2 + ' users): ' + RD17.p2 + ' servers (about ' + RD17.p2s + ' with spares)<small class="zhs">Phase 2（巔峰 ' + PK2 + ' 人）：' + RD17.p2 + ' 台（含備援約 ' + RD17.p2s + ' 台）</small></p>' +
-      '<p class="cz-fine">Gemma 4 26B ≥19 per GPU, Qwen3.6 about 10, Qwen3.8 about 5; bar: first word p95 ≤5 s, ≥20 tok/s per user (R&D 12/17).<small class="zhs">Gemma 4 26B ≥19 人／卡、Qwen3.6 約 10、Qwen3.8 約 5；門檻首字 p95 ≤5 秒、每人 ≥20 tok/s（研發部 12/17）。</small></p>' +
+      '<p class="cz-fine vp1">One 8-GPU server, each GPU serving 15 users at once with three models (5 per model); 8 × 15 = 120 ≥ peak 100 (David 12/28, measured round 1).<small class="zhs">一台八卡，每卡三個模型、可讓 15 人同時使用（各 5 人）；8 × 15 ＝ 120 ≥ 尖峰 100（David 12/28 定，第 1 輪實測）。</small></p>' +
+      '<p class="cz-fine vp2">Gemma 4 26B ≥19 per GPU, Qwen3.6 about 10, Qwen3.8 about 5; bar: first word p95 ≤5 s, ≥20 tok/s per user (R&D 12/17).<small class="zhs">Gemma 4 26B ≥19 人／卡、Qwen3.6 約 10、Qwen3.8 約 5；門檻首字 p95 ≤5 秒、每人 ≥20 tok/s（研發部 12/17）。</small></p>' +
       '<details class="cz-v3old"><summary>ⓘ 12/15 preliminary figures (superseded by 12/17)<small class="zhs">ⓘ 12/15 初步數字（已被 12/17 取代）</small></summary>' + vis3s() + '<p class="cz-fine">Earlier estimate, without the 3 s first-word bar; no longer used. PRO6000 from the 12/10 Slot test; other machines from memory only.<small class="zhs">先前估算，未套 3 秒首字門檻，已不採用。PRO6000 依 12/10 Slot 測試推算；其他機型僅依記憶體換算。</small></p>' + visSumHw(rs, phase) + "</details>");
     return '<section class="cz-vsumm"><header class="cz-vsh">' + vh("Σ", "Summary", "摘要") + '<p class="cz-vnote">All figures are estimates until tested<small class="zhs">實測前皆為預估</small></p></header>' +
       '<div class="cz-vparts">' + p1 + p2 + p3 + "</div></section>";
@@ -1498,7 +1500,7 @@
     var evOne = '<p class="cz-rlead">LiteLLM routing was tested on two PRO6000 GPUs only, not on this cluster. <a href="litellm-report.html">Source</a><small class="zhs">LiteLLM 分流只在兩張 PRO6000 實測，非本機群。</small></p>';
     var routeOpen = Boolean(document.querySelector("#czVisRoute[open]"));
     return '<div class="cz-route cz-vroute" id="plan-routing">' +
-      (function () { var p2 = r.at > 100, sv = p2 ? RD17.p2 : RD17.p1, gp = p2 ? 96 : 13; return '<p class="cz-rlead">At peak, LiteLLM spreads ' + fmt(r.at) + " users at once over " + gp + " PRO6000 GPUs in " + sv + " servers, one model per GPU (R&D 12/17); a busy GPU is skipped. The routing details below still use the 12/15 preliminary figures." + est("Not tested on this cluster", "尚未在此機群實測") + '<small class="zhs">巔峰時 LiteLLM 把同時 ' + fmt(r.at) + " 人分到 " + sv + " 台 PRO6000 的 " + gp + " 張卡，一張卡一個模型（研發部 12/17）；忙碌的卡略過。下方分流細節仍為 12/15 初步數字。</small></p>"; })() +
+      (function () { var p2 = r.at > 100, sv = p2 ? RD17.p2 : RD17.p1, gp = p2 ? 96 : 8, lay = p2 ? ["one model per GPU (R&D 12/17)", "一張卡一個模型（研發部 12/17）"] : ["three models on each GPU, 15 users per GPU (David 12/28)", "每張卡三個模型、每卡 15 人（David 12/28）"]; return '<p class="cz-rlead">At peak, LiteLLM spreads ' + fmt(r.at) + " users at once over " + gp + " PRO6000 GPUs in " + sv + (sv === 1 ? " server, " : " servers, ") + lay[0] + "; a busy GPU is skipped. The routing details below still use the 12/15 preliminary figures." + est("Not tested on this cluster", "尚未在此機群實測") + '<small class="zhs">巔峰時 LiteLLM 把同時 ' + fmt(r.at) + " 人分到 " + sv + " 台 PRO6000 的 " + gp + " 張卡，" + lay[1] + "；忙碌的卡略過。下方分流細節仍為 12/15 初步數字。</small></p>"; })() +
       '<details class="cz-vis-method" id="czVisRoute"' + (routeOpen ? " open" : "") + '><summary class="cz-vcalc"><i class="cz-vcarr" aria-hidden="true">▶</i><span class="cz-vct"><span class="cz-vshow">View Routing (12/15 preliminary)<small class="zhs">看分流細節（12/15 初步）</small></span><span class="cz-vhide">Hide<small class="zhs">收起</small></span></span></summary>' +
       svg + '<p class="cz-sub">Per GPU at peak<small class="zhs">巔峰時每卡</small></p>' +
       tbl(['Pool<small class="zhs">模型池</small>', 'Share<small class="zhs">分配比例</small>', 'GPUs<small class="zhs">張</small>', 'Per GPU<small class="zhs">每卡</small>'], rowsT) +
@@ -1565,9 +1567,8 @@
       '<div class="cz-vkpi cz-vkpi3"><p><span>Concurrent Requests<small class="zhs">同時請求數</small></span><b>' + np.toLocaleString("en-US") + vdot("e", "From the " + VIS_AT_ONCE + "% at-once assumption", "由同時 " + VIS_AT_ONCE + "% 假設推算") + '</b><em>' + phase.people.toLocaleString("en-US") + " × " + VIS_AT_ONCE + '%</em></p>' +
       '<p><span>Memory Budget<small class="zhs">記憶體需求</small></span><b>' + f1(res.budget, 0) + ' GB' + vdot("e", "Weights + KV + runtime, from the assumed mix", "依假設的部門比例推算") + '</b><em>' + needLine(np, res.models.length) + '<span class="cz-nw"> · ' + qLabel() + '</span></em></p>' +
       /* David 2026-12-09: machines are not decided yet, so section 2 stops at the memory and request need and offers the machines as a choice */
-      '</div>' + vmPicker(phase.people) + vmServers(res, phase.people) +
+      '</div>' + (phase.n === 1 ? visMeasured() : "") + vmPicker(phase.people) + vmServers(res, phase.people) +
       visRouting(res, phase) +
-      visMeasured() +
       '<p class="cz-vbridge">Based on the memory need and the speed requirement above, we recommend the following equipment.<small class="zhs">依據上述記憶體需求及推論效能要求，推薦以下設備方案。</small></p></section>';
     var s3 = '<section class="cz-vis-step" id="plan-s3">' + vhead(vh(3, "Recommended Solutions", "設備推薦"), "") + visStep3M(res, phase.people) + (phase.n === 2 ? (function () { var r = v3n(phase.people, V3_PER); return '<div class="cz-vwhy"><p class="cz-sub">Why Server → Cluster<small class="zhs">為什麼從 Server 走到 Cluster</small></p><p>' + r.at.toLocaleString("en-US") + " at once need " + r.cards + " GPUs at " + V3_PER + " per GPU; one server holds " + GPU_PER + ", so " + r.sv + " servers join one pool behind LiteLLM. Same per-GPU logic as Phase 1, only more servers." + '<small class="zhs">同時 ' + r.at.toLocaleString("en-US") + " 人、每卡 " + V3_PER + " 人，需要 " + r.cards + " 張 GPU；一台最多 " + GPU_PER + " 張，所以 " + r.sv + " 台組成一個資源池，由 LiteLLM 分流。每卡的算法和第一階段相同，只是台數變多。</small></p></div>"; })() : "") + "</section>";
     /* David 2026-12-08 「依據的意義跟 reference 差不多，合併即可」: the old Sources / Basis boxes now live inside each section's References block;
@@ -1614,28 +1615,55 @@
     var s2el = document.getElementById("plan-s2"); if (uf && v5 && s2el) { var kp = s2el.querySelector(":scope > .cz-vkpi"); if (kp) kp.after(v5); else s2el.appendChild(v5); }
     el.innerHTML = ('<div class="cz-vb cz-vis-phase-content">' + (uf ? "" : s1c + visRefs(s2, "2", VX.s2)) + visRefs(s3, "3", VX.s3) + visRefs(visSummary(vrows, phase), "S") + "</div>").replace(/\b1 servers\b/g, "1 server");
   }
-  /* David 2026-12-28 「請把剛剛資料放在vis…單卡3 model 15 np(4k, 8k) 絕對是可行的」: R&D's measured run, 3 models on one GPU, 5 users each */
+  /* David 2026-12-28 「從 1.Memory budget 2.三Model(gemma4...) 目前參數配置及速度 3.建議配置 巔峰使用狀況 機台」,
+     「這邊補上三種input token 以及相對速度數據」「證明可行」, 「一台八卡 每卡可讓15人使用」: R&D's measured run, Phase 1 only */
   function visMeasured() {
-    var rows = [["4K", [31.9, 32.6, 25.0], 61.5], ["8K", [24.7, 28.0, 21.2], 63.8], ["16K", [18.7, 19.4, 15.6], 68.3]];
     var g = function (v) { return v >= 20 ? ["good", "Good", "優"] : v >= 12 ? ["ok", "Acceptable", "可接受"] : ["bad", "Fail", "不合格"]; };
-    var tr = rows.map(function (r) {
-      var lo = Math.min.apply(null, r[1]), k = g(lo);
-      return "<tr><th>" + r[0] + "</th><td>" + r[1].map(function (v) { return '<b class="cz-vm-' + g(v)[0] + '">' + v.toFixed(1) + "</b>"; }).join(" / ") +
-        '</td><td><span class="cz-vm-tag cz-vm-' + k[0] + '">' + k[1] + '<small class="zhs">' + k[2] + "</small></span></td><td>" + r[2].toFixed(1) + " GB</td></tr>";
-    }).join("");
-    var notes = [
-      ["llama.cpp b12887 baseline, Q4_K_M, KV f16, output 1,024 tokens, round 1; all 15 requests succeeded.", "llama.cpp b12887 基線，Q4_K_M、KV f16，輸出 1,024 tokens，第 1 輪，15 筆全部成功。"],
-      ["First token (slowest request): 4K 6.5–13.7 s, 8K 12.6–26.3 s, 16K 26.8–55.8 s. This is the worst case with all 15 requests sent at once; in normal use requests are spread out.", "首字時間（最慢一筆）：4K 6.5–13.7 秒、8K 12.6–26.3 秒、16K 26.8–55.8 秒。這是 15 個請求同時送出的最壞情況，一般使用時請求會錯開。"],
-      ["At 4K, Qwen3.8 runs at 25.0 tok/s; the other two at about 32.", "4K 的 Qwen3.8 是 25.0 tok/s，另外兩個約 32。"],
-      ["One round per cell; rounds 2 and 3 are still needed for final figures.", "每格只跑 1 輪，正式數字要補第 2、3 輪。"],
-      ["All 9 cells (NP 1 / 3 / 5) are in the Live Tests results table.", "完整 9 格（NP1／3／5）在 Live Tests 的結果表。"]];
-    return '<div class="cz-vmeas"><p class="cz-vmeas-k">Measured 12/28<small class="zhs">實測 12/28</small></p>' +
-      '<h4>Three models on one GPU, 15 users at once<small class="zhs">單卡同時跑三個模型，15 人同時使用</small></h4>' +
-      '<p class="cz-vmeas-s">One RTX PRO 6000 runs Gemma 4 26B, Qwen3.6 35B and Qwen3.8 27B together, 5 users per model, 15 in all. 4K and 8K input are workable; 16K is within the acceptable range.<small class="zhs">一張 RTX PRO 6000 同時跑 Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B，每個模型 5 人、共 15 人同時使用。4K、8K 輸入速度都可行，16K 也在可接受範圍。</small></p>' +
-      '<div class="wq-cap"><table class="cz-tb cz-vmeas-t"><thead><tr><th>Input<small class="zhs">輸入</small></th><th>Slowest user tok/s · Gemma / Qwen3.6 / Qwen3.8<small class="zhs">每人最慢 tok/s・Gemma／Qwen3.6／Qwen3.8</small></th><th>Grade<small class="zhs">分級</small></th><th>GPU memory<small class="zhs">顯存</small></th></tr></thead><tbody>' + tr + "</tbody></table></div>" +
-      '<p class="cz-fine">Grades set by David 12/28: ≥20 good, 12–20 acceptable, &lt;12 fail. Memory is the three models together; one 96 GB card holds them.<small class="zhs">分級依 David 12/28 定：≥20 優、12–20 可接受、&lt;12 不合格。顯存為三模型合計，一張 96 GB 的卡放得下。</small></p>' +
-      '<details class="cz-vmeas-n"><summary>Notes<small class="zhs">備註</small></summary><ul>' + notes.map(function (n) { return "<li>" + n[0] + '<small class="zhs">' + n[1] + "</small></li>"; }).join("") +
-      '</ul><p><a href="live-tests.html">Live Tests →<small class="zhs">Live Tests 實測紀錄 →</small></a></p></details></div>';
+    var spd = function (a) { return a.map(function (v) { return '<b class="cz-vm-' + g(v)[0] + '">' + v.toFixed(1) + "</b>"; }).join(" / "); };
+    var tag = function (a) { var k = g(Math.min.apply(null, a)); return '<span class="cz-vm-tag cz-vm-' + k[0] + '">' + k[1] + '<small class="zhs">' + k[2] + "</small></span>"; };
+    var bi = function (en, zh) { return en + '<small class="zhs">' + zh + "</small>"; };
+    var th = function (cells) { return "<thead><tr>" + cells.map(function (c) { return "<th>" + bi(c[0], c[1]) + "</th>"; }).join("") + "</tr></thead>"; };
+    var notes = function (items, extra) { return '<details class="cz-vmeas-n"><summary>' + bi("Notes", "備註") + "</summary><ul>" + items.map(function (n) { return "<li>" + bi(n[0], n[1]) + "</li>"; }).join("") + "</ul>" + (extra || "") + "</details>"; };
+    var mem = [["4K", 119.9, 91.2, 104.9, 61.5, [31.9, 32.6, 25.0]], ["8K", 136.5, 105.7, 121.5, 63.8, [24.7, 28.0, 21.2]], ["16K", 169.8, 134.6, 154.8, 68.3, [18.7, 19.4, 15.6]]];
+    var s1 = '<div class="cz-vmeas-p"><h4>' + bi("1 Memory budget: three input lengths", "1 記憶體需求：三種輸入長度") + "</h4>" +
+      '<div class="wq-cap"><table class="cz-tb cz-vmeas-t">' + th([["Input", "輸入"], ["Peak 100, page method", "尖峰 100，頁面算法"], ["Peak 100, measured basis (+15%)", "尖峰 100，實測基準（含 15%）"], ["One GPU, 15 users, measured (cap 86.4 GB)", "單卡 15 人實測顯存（上限 86.4 GB）"], ["Slowest user tok/s · Gemma / Qwen3.6 / Qwen3.8", "每人最慢 tok/s・Gemma／Qwen3.6／Qwen3.8"], ["Grade", "分級"]]) +
+      "<tbody>" + mem.map(function (r) { return "<tr><th>" + r[0] + "</th><td>" + r[1].toFixed(1) + " GB</td><td>" + r[2].toFixed(1) + " GB (" + r[3].toFixed(1) + ')</td><td><b class="cz-vm-good">' + r[4].toFixed(1) + " GB</b></td><td>" + spd(r[5]) + "</td><td>" + tag(r[5]) + "</td></tr>"; }).join("") + "</tbody></table></div>" +
+      '<p class="cz-fine">' + bi("Measured basis (R&D 12/28, to be confirmed by David): measured weight files and about 1 GB runtime per model. Each row sends all 100 requests at one length, split 34 / 33 / 33 over the three models.", "實測基準（研發部 12/28，待 David 確認）：用實際權重檔、每模型約 1 GB 執行開銷。每一列是 100 個請求全部同一種長度，分給三個模型（34／33／33）。") + "</p>" +
+      '<div class="cz-vproof"><p class="cz-vproof-h">' + bi("Proof it works: 1 server, 8 GPUs", "證明可行：1 台 8 卡") + "</p><ol>" +
+      "<li>" + bi("Users: 8 GPUs × 15 users per GPU (5 per model) = 120 ≥ peak 100.", "人數：8 張卡 × 每卡 15 人（每模型 5 人）＝120 ≥ 尖峰 100。") + "</li>" +
+      "<li>" + bi("Memory: each GPU holds all three models; measured at most 68.3 GB (16K), under the 86.4 GB planning cap and the 96 GB card.", "記憶體：每張卡三個模型都放，實測最多 68.3 GB（16K），低於規劃上限 86.4 GB，也低於實體 96 GB。") + "</li>" +
+      "<li>" + bi("Speed: slowest user 25.0 at 4K and 21.2 at 8K (good), 15.6 at 16K (acceptable); 0 failures.", "速度：每人最慢 4K 25.0、8K 21.2（優），16K 15.6（可接受），0 失敗。") + "</li>" +
+      "<li>" + bi("Servers: 1 server with 8 GPUs.", "機台：1 台 8 卡。") + "</li></ol></div>" +
+      notes([["First word, slowest request: 13.7 s (4K) to 55.8 s (16K), the worst case with 15 requests sent at once.", "首字最慢一筆：13.7 秒（4K）到 55.8 秒（16K），是 15 人同時送出的最壞情況。"],
+        ["Round 1 measured; rounds 2 and 3 still to run.", "第 1 輪實測，還要補第 2、3 輪。"],
+        ["Page method: Hugging Face weight files, 5 GB runtime per model, × 1.15. Measured basis: weight files on the PRO6000, about 1 GB runtime per model; on 12/28 weights + KV matched measured memory within about 1 GB.", "頁面算法：Hugging Face 權重檔、每模型 5 GB 執行開銷、×1.15。實測基準：PRO6000 上的實際權重檔、每模型約 1 GB 開銷；12/28 實測權重＋KV 與實測顯存只差約 1 GB。"],
+        ["The memory need above (127 GB) is the 4K 30% / 8K 70% mix by the page method; by the measured basis the same mix is about 101 GB (about 117 GB with 15%), to be confirmed by David.", "上方記憶體需求 127 GB 是頁面算法的 4K 30%／8K 70% 混合；同一混合用實測基準約 101 GB（含 15% 約 117 GB），待 David 確認。"]]) + "</div>";
+    var cfg = [["Engine", "引擎", "llama.cpp b12887 (baseline, no optimisation)", "llama.cpp b12887（基線，不含優化）"],
+      ["Weights", "權重", "Q4_K_M: Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B", "Q4_K_M：Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B"],
+      ["KV cache", "KV 快取", "f16, sized at start from the context", "f16，啟動時依 ctx 配好"],
+      ["Users per model", "每模型同時人數", "NP 1 / 3 / 5; context = NP × (input + 1,024)", "NP1／3／5，ctx ＝ NP ×（輸入＋1,024）"],
+      ["Other", "其他", "batch 1024, ubatch 512, Flash Attention on, prompt cache off", "batch 1024、ubatch 512、Flash Attention on、prompt cache 關"]];
+    var sp = [["4K", [57.2, 60.1, 42.1], [43.4, 43.6, 32.8], [31.9, 32.6, 25.0]], ["8K", [54.8, 60.1, 43.1], [35.9, 35.8, 30.1], [24.7, 28.0, 21.2]], ["16K", [52.9, 58.2, 44.2], [28.5, 30.2, 24.8], [18.7, 19.4, 15.6]]];
+    var tt = [["4K", "2.4", "7.6", "13.7"], ["8K", "4.6", "15.1", "26.3"], ["16K", "9.5", "31.2", "55.8"]];
+    var s2 = '<div class="cz-vmeas-p"><h4>' + bi("2 Three models on one RTX PRO 6000: configuration and speed (measured)", "2 三個模型同一張 RTX PRO 6000：參數配置與速度（實測）") + "</h4>" +
+      '<div class="wq-cap"><table class="cz-tb cz-vmeas-t cz-vmeas-cfg"><tbody>' + cfg.map(function (c) { return "<tr><th>" + bi(c[0], c[1]) + "</th><td>" + bi(c[2], c[3]) + "</td></tr>"; }).join("") + "</tbody></table></div>" +
+      '<div class="wq-cap"><table class="cz-tb cz-vmeas-t">' + th([["Input", "輸入"], ["1 per model (3 in all)", "每模型 1 人（共 3）"], ["3 per model (9 in all)", "每模型 3 人（共 9）"], ["5 per model (15 in all)", "每模型 5 人（共 15）"]]) +
+      "<tbody>" + sp.map(function (r) { return "<tr><th>" + r[0] + "</th>" + [r[1], r[2], r[3]].map(function (a) { return "<td>" + spd(a) + " " + tag(a) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" +
+      '<p class="cz-fine">' + bi("Slowest user tok/s, Gemma / Qwen3.6 / Qwen3.8. Grades set by David 12/28: ≥20 good, 12–20 acceptable, &lt;12 fail.", "每人最慢 tok/s，Gemma／Qwen3.6／Qwen3.8。分級依 David 12/28 定：≥20 優、12–20 可接受、&lt;12 不合格。") + "</p>" +
+      notes([["One round per cell; all 135 requests finished, 1,024 output tokens each. First word is the slowest request, not p95.", "每格 1 輪，135 筆全部成功、每筆輸出 1,024；首字是最慢一筆，不是 p95。"]],
+        '<p class="cz-vmeas-nt">' + bi("Slowest first word (all requests sent at once)", "最慢首字（全部同時送出的最壞情況）") + '</p><div class="wq-cap"><table class="cz-tb cz-vmeas-t">' + th([["Input", "輸入"], ["3 in all", "共 3 人"], ["9 in all", "共 9 人"], ["15 in all", "共 15 人"]]) +
+        "<tbody>" + tt.map(function (r) { return "<tr><th>" + r[0] + "</th>" + r.slice(1).map(function (v) { return '<td class="' + (parseFloat(v) <= 5 ? "cz-vm-good" : "cz-vm-warn") + '">' + v + ' s</td>'; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" +
+        '<p><a href="live-tests.html">' + bi("Live Tests →", "Live Tests 實測紀錄 →") + "</a></p>") + "</div>";
+    var s3 = '<div class="cz-vmeas-p cz-vmeas-rec"><h4>' + bi("3 Recommended configuration: peak use and servers", "3 建議配置：巔峰使用狀況與機台") + "</h4>" +
+      '<p class="cz-vrec-big">' + bi("One 8-GPU server; each GPU serves 15 users at once (5 per model)", "一台八卡，每張卡可讓 15 人同時使用（三個模型各 5 人）") + "</p>" +
+      '<div class="cz-vkpi cz-vkpi3"><p><span>' + bi("Peak use", "尖峰使用狀況") + "</span><b>120 ≥ 100</b><em>" + bi("8 GPUs × 15 users = 120 at once, above the peak of 100 (500 × 20%)", "8 張 × 15 人 ＝ 120 人同時使用，大於尖峰 100 人（500 人 × 20%）") + "</em></p>" +
+      "<p><span>" + bi("Servers", "機台") + "</span><b>1</b><em>" + bi("RTX PRO 6000 8-GPU server", "RTX PRO 6000 八卡伺服器") + "</em></p>" +
+      "<p><span>" + bi("Per GPU, measured", "每卡實測") + "</span><b>68.3 / 96 GB</b><em>" + bi("Slowest user 25.0 at 4K, 21.2 at 8K (good), 15.6 at 16K (acceptable)", "每人最慢 4K 25.0、8K 21.2（優），16K 15.6（可接受）") + "</em></p></div>" +
+      '<p class="cz-fine">' + bi("Set by David 12/28.", "David 12/28 定。") + "</p>" +
+      notes([["First word, slowest request: 13.7–55.8 s with 15 users sending at once.", "首字最慢 13.7–55.8 秒（15 人同時送出時）。"],
+        ["Round 1 measured.", "第 1 輪實測。"],
+        ["120 ÷ 20% ≈ 600 people.", "120 ÷ 20% ≈ 600 人。"]]) + "</div>";
+    return '<div class="cz-vmeas"><p class="cz-vmeas-k">' + bi("Measured 12/28 · three models on one GPU", "實測 12/28・三模型同卡") + "</p>" + s1 + s2 + s3 + "</div>";
   }
   function renderWorkforce(data, toNP) {
     var tool = window.InputTokenSizing, ids = picked();

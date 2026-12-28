@@ -981,3 +981,17 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-vmeas-n summary{cursor:pointer;font-size:16px;color:#e8d98a}
 .cz .cz-vmeas-n li{font-size:16px;margin:6px 0;line-height:1.55}
 .cz .cz-vmeas-n li,.cz .cz-vmeas-n li small,.cz .cz-vmeas .cz-fine,.cz .cz-vmeas-s{white-space:normal;overflow-wrap:anywhere}
+
+.cz .cz-vmeas-p{margin:14px 0 0;padding-top:14px;border-top:1px solid rgba(232,217,138,.18)}
+.cz .cz-vmeas-p:first-of-type{border-top:0;padding-top:0}
+.cz .cz-vmeas-p h4{margin:0 0 10px;font-size:20px;color:#f3ead8}
+.cz .cz-vmeas-cfg th{width:28%;white-space:nowrap}
+.cz .cz-vm-warn{color:#f0a860}
+.cz .cz-vproof{margin:12px 0;padding:12px 16px;border-left:3px solid #6fdc9a;background:rgba(111,220,154,.08);border-radius:6px}
+.cz .cz-vproof-h{margin:0 0 6px;font-size:18px;font-weight:700;color:#6fdc9a}
+.cz .cz-vproof li{font-size:16px;margin:4px 0;line-height:1.55;white-space:normal}
+.cz .cz-vmeas-nt{margin:10px 0 6px;font-size:16px;font-weight:600}
+.cz .cz-vrec-big{margin:4px 0 12px;font-size:24px;font-weight:700;color:#e8d98a;line-height:1.4;white-space:normal}
+.cz .cz-vmeas-rec{border-top-color:rgba(232,217,138,.45)}
+.cz .cz-v5n{display:block;font-size:16px;font-weight:400;color:#c9bfa9;margin-top:4px;white-space:normal}
+.cz .cz-v5upd{margin:8px 0 10px;padding:8px 12px;border-left:3px solid #e8d98a;background:rgba(232,217,138,.07);white-space:normal}
