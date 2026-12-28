@@ -1223,11 +1223,11 @@
   var VMSEL = "aiso.visMachines", VM_IDS = ["pro", "h100", "h200", "b300"], VM_BIG = ["pro", "b200", "b300"], VM_SHORT = { pro: "PRO6000", h100: "H100", h200: "H200", b200: "B200", b300: "B300" };
   /* David 2026-12-10 「4000人要用大機器至少b200起跳」: the offered machines depend on the number of people; each group keeps its own selection */
   function vmIds(people) { return people >= 4000 ? VM_BIG : VM_IDS; }
-  function vmKey(people) { return people >= 4000 ? VMSEL + "Big3" : VMSEL; }
-  function vmSelected(people) { var ids = vmIds(people), s = (read(vmKey(people)) || "").split(",").filter(function (x) { return ids.indexOf(x) >= 0; }); return s.length ? s : ids.slice(); }
+  function vmKey(people) { return people >= 4000 ? VMSEL + "Big3" : VMSEL + "Open"; }   /* David 12/28 「平常收起 點擊機器才展開」: the 500-person case starts with none open */
+  function vmSelected(people) { var ids = vmIds(people), s = (read(vmKey(people)) || "").split(",").filter(function (x) { return ids.indexOf(x) >= 0; }); return s.length ? s : (people >= 4000 ? ids.slice() : []); }
   function vmPicker(people) {
     var sel = vmSelected(people);
-    return '<div class="cz-vmsel"><p class="cz-vmsl">Machines to compare<small class="zhs">要比較的機器</small></p><div class="cz-vmchips">' + vmIds(people).map(function (id) { var on = sel.indexOf(id) >= 0; return '<button type="button" data-people="' + people + '" data-vm="' + id + '" aria-pressed="' + on + '" style="' + (on ? "border-color:" + VMC[id] + ";color:" + VMC[id] : "") + '">' + (on ? "✓ " : "") + VM_SHORT[id] + "</button>"; }).join("") + '</div><p class="cz-fine">Pick one or more; section 3 and the summary show only these.<small class="zhs">可複選；第 3 節與摘要只顯示選到的機器。</small></p></div>';
+    return '<div class="cz-vmsel"><p class="cz-vmsl">Machines to compare<small class="zhs">要比較的機器</small></p><div class="cz-vmchips">' + vmIds(people).map(function (id) { var on = sel.indexOf(id) >= 0; return '<button type="button" data-people="' + people + '" data-vm="' + id + '" aria-pressed="' + on + '" style="' + (on ? "border-color:" + VMC[id] + ";color:" + VMC[id] : "") + '">' + (on ? "✓ " : "") + VM_SHORT[id] + "</button>"; }).join("") + '</div><p class="cz-fine">' + (people >= 4000 ? "Pick one or more; section 3 and the summary show only these." : "Click a machine to open its details; click again to close.") + '<small class="zhs">' + (people >= 4000 ? "可複選；第 3 節與摘要只顯示選到的機器。" : "點機器展開細節，再點一次收起。") + '</small></p></div>';
   }
   /* R&D 2026-12-17 (tpi-daily/shared/vis-confirm-rd-20261217.md §1–2): one model per GPU; bar first word p95 ≤5 s and ≥20 tok/s per user.
      Replaces the 12/15 preliminary sizing (vLLM 50 per GPU, 3 s bar) on the machine cards. */
@@ -1478,7 +1478,8 @@
       '<p class="cz-fine vp2">Gemma 4 26B ≥19 per GPU, Qwen3.6 about 10, Qwen3.8 about 5; bar: first word p95 ≤5 s, ≥20 tok/s per user (R&D 12/17).<small class="zhs">Gemma 4 26B ≥19 人／卡、Qwen3.6 約 10、Qwen3.8 約 5；門檻首字 p95 ≤5 秒、每人 ≥20 tok/s（研發部 12/17）。</small></p>' +
       '<details class="cz-v3old"><summary>ⓘ 12/15 preliminary figures (superseded by 12/17)<small class="zhs">ⓘ 12/15 初步數字（已被 12/17 取代）</small></summary>' + vis3s() + '<p class="cz-fine">Earlier estimate, without the 3 s first-word bar; no longer used. PRO6000 from the 12/10 Slot test; other machines from memory only.<small class="zhs">先前估算，未套 3 秒首字門檻，已不採用。PRO6000 依 12/10 Slot 測試推算；其他機型僅依記憶體換算。</small></p>' + visSumHw(rs, phase) + "</details>");
     return '<section class="cz-vsumm"><header class="cz-vsh">' + vh("Σ", "Summary", "摘要") + '<p class="cz-vnote">All figures are estimates until tested<small class="zhs">實測前皆為預估</small></p></header>' +
-      '<div class="cz-vparts">' + p1 + p2 + p3 + "</div></section>";
+      /* David 12/28 「這邊應該要跟第一點整合吧」: use case and total need are one card; hardware becomes 2 */
+      '<div class="cz-vparts cz-vparts2">' + p1.replace(/<\/div>$/, "").replace("<span>Use case and shares<small class=\"zhs\">使用情境與佔比</small>", "<span>Use case and total need<small class=\"zhs\">使用情境與總使用量</small>") + p2.replace(/^<div[^>]*><p class="cz-vpn">[\s\S]*?<\/p>/, "") + p3.replace("<i>3</i>", "<i>2</i>") + "</div></section>";
   }
   /* ---------- Routing 分流 (David 2026-12-07): one LiteLLM entry -> three model pools -> each GPU; peak load per GPU; what happens when a GPU or a server fails.
      Every number is an estimate (NP 30 per GPU assumed); the LiteLLM evidence is quoted from the research page as it states it. ---------- */
@@ -1731,7 +1732,7 @@
   $("#czDash").addEventListener("click", function (e) { var b = e.target.closest("[data-ph]"); if (!b || e.target.closest(".cz-tip")) return; PHASE = 1; render(); });   /* Phase 2 not evaluated (David 12/28) */
   $("#czPlanT").addEventListener("click", function (e) {
     var b = e.target.closest("[data-vm]"); if (!b) return;
-    var n = Number(b.dataset.people), s = vmSelected(n), id = b.dataset.vm, k = s.indexOf(id); if (k >= 0) { if (s.length > 1) s.splice(k, 1); } else s.push(id);
+    var n = Number(b.dataset.people), s = vmSelected(n), id = b.dataset.vm, k = s.indexOf(id); if (k >= 0) { if (s.length > 1 || n < 4000) s.splice(k, 1); } else s.push(id);
     write(vmKey(n), vmIds(n).filter(function (x) { return s.indexOf(x) >= 0; }).join(",")); render();
   });
   /* Summary cards jump to their section (David 2026-12-07); no hash change, so the phase router is not touched */

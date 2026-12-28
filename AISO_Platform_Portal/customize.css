@@ -1014,3 +1014,7 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 #plan[data-active-phase="1"] #vis500{display:none}
 .cz .cz-vmeas-h{margin:0 0 14px;font-size:22px;color:#f3ead8;line-height:1.4}
 .cz .cz-vmeas-badge{display:inline-block;margin-left:8px;padding:2px 10px;border:1px solid #6fdc9a;border-radius:6px;font-size:16px;color:#6fdc9a;vertical-align:middle}
+
+.cz .cz-vparts2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.cz .cz-vsumm .cz-vfine li{display:block;white-space:normal}
+.cz .cz-vsumm .cz-vfine li small{display:block;position:static;margin:2px 0 0}
