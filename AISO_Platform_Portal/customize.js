@@ -1483,7 +1483,32 @@
   }
   /* ---------- Routing 分流 (David 2026-12-07): one LiteLLM entry -> three model pools -> each GPU; peak load per GPU; what happens when a GPU or a server fails.
      Every number is an estimate (NP 30 per GPU assumed); the LiteLLM evidence is quoted from the research page as it states it. ---------- */
+  /* David 12/28 「可附上分流research進行動畫」: Phase 1 routing on the one-GPU basis (8 GPUs, three models each, 5 users per model), animated */
+  function visRoute8() {
+    var C3 = [["Gemma 4 26B", "#d9cb8f"], ["Qwen3.6 35B", "#4fd1b0"], ["Qwen3.8 27B", "#8ab4ff"]];
+    var W = 800, H = 330, lx = W / 2, uy = 36, ly = 118, cw = 94, ch = 100, gy = 210, gx = (W - 8 * cw) / 2;
+    var cards = "", paths = "", dots = "";
+    for (var i = 0; i < 8; i++) {
+      var x = gx + i * cw, y = gy, cx = x + (cw - 6) / 2, id = "czR8p" + i;
+      paths += '<path id="' + id + '" d="M' + lx + " " + (ly + 28) + " C" + lx + " " + (ly + 70) + " " + cx + " " + (gy - 50) + " " + cx + " " + gy + '" fill="none" stroke="rgba(157,184,140,.45)" stroke-width="1.5"/>';
+      cards += '<g><rect x="' + x + '" y="' + y + '" width="' + (cw - 6) + '" height="' + ch + '" rx="6" fill="rgba(255,255,255,.04)" stroke="#a89c88"/><text x="' + (x + 8) + '" y="' + (y + 20) + '" fill="#f3efe5" font-size="15" font-weight="700">GPU ' + (i + 1) + "</text>" +
+        C3.map(function (m, k) { var by = y + 30 + k * 22; return '<rect x="' + (x + 6) + '" y="' + by + '" width="' + (cw - 18) + '" height="17" rx="3" fill="rgba(255,255,255,.06)"/><rect class="cz-r8bar" x="' + (x + 6) + '" y="' + by + '" width="' + (cw - 18) + '" height="17" rx="3" fill="' + m[1] + '" style="animation-delay:' + ((i * 3 + k) * 0.17).toFixed(2) + 's"/><text x="' + (x + 10) + '" y="' + (by + 13) + '" fill="#14110d" font-size="12" font-weight="700">' + m[0].split(" ")[0] + " ×5</text>"; }).join("") + "</g>";
+      for (var k = 0; k < 3; k++) dots += '<circle r="4" fill="' + C3[k][1] + '"><animateMotion dur="2.4s" repeatCount="indefinite" begin="' + ((i * 3 + k) * 0.1).toFixed(1) + 's"><mpath href="#' + id + '"/></animateMotion></circle>';
+    }
+    var svg = '<svg class="cz-rsvg cz-r8" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Users to LiteLLM to 8 GPUs, three models on each GPU, 5 users per model">' + paths +
+      '<rect x="' + (lx - 70) + '" y="' + (uy - 28) + '" width="140" height="50" rx="6" fill="rgba(255,255,255,.06)" stroke="#a89c88"/><text x="' + lx + '" y="' + (uy - 2) + '" text-anchor="middle" fill="#f3efe5" font-size="20" font-weight="700">120</text><text x="' + lx + '" y="' + (uy + 16) + '" text-anchor="middle" fill="#cfc7b4" font-size="14">8 × 15</text>' +
+      '<path d="M' + lx + " " + (uy + 22) + " L" + lx + " " + (ly - 28) + '" stroke="#d6b26b" stroke-width="2"/>' +
+      '<rect x="' + (lx - 60) + '" y="' + (ly - 28) + '" width="120" height="56" rx="6" fill="rgba(214,178,107,.14)" stroke="#d6b26b" stroke-width="2"/><text x="' + lx + '" y="' + (ly + 6) + '" text-anchor="middle" fill="#f3efe5" font-size="18" font-weight="700">LiteLLM</text>' +
+      cards + '<g class="cz-r8dots">' + dots + "</g></svg>";
+    var bi = function (en, zh) { return en + '<small class="zhs">' + zh + "</small>"; };
+    return '<div class="cz-route cz-vroute" id="plan-routing"><p class="cz-sub">' + bi("Routing: LiteLLM sends each model's requests to its least busy GPU", "分流：LiteLLM 把每個模型的請求送到最空的那張卡") + "</p>" + svg +
+      tbl([bi("Model", "模型"), bi("Users per GPU", "每卡人數"), bi("GPUs", "卡數"), bi("Users in all", "整台人數")],
+        C3.map(function (m) { return ['<i class="cz-rsw" style="background:' + m[1] + '"></i>' + m[0], "5", "8", "40"]; }).concat([[bi("Total", "合計"), "15", "8", "120"]])) +
+      '<p class="cz-fine">' + bi("Assumes each model takes one third of the traffic; if one model needs more than 40 users at once the split per GPU can change (not measured). LiteLLM routing was measured on two PRO6000 GPUs.", "假設三個模型各 1/3 流量；單一模型同時超過 40 人時可調每卡分配（未實測）。LiteLLM 分流在兩張 PRO6000 實測。") +
+      ' <a href="litellm-report.html">' + bi("LiteLLM routing research →", "LiteLLM 分流研究 →") + "</a></p></div>";
+  }
   function visRouting(res, phase) {
+    if (phase.n === 1) return visRoute8();
     var r = v3n(phase.people, V3_PER), servers = r.sv, used = r.cards, gpus = servers * GPU_PER, idle = gpus - used, fmt = function (x) { return x.toLocaleString("en-US"); };
     var est = function (en, zh) { return vdot("e", en, zh); };
     var pools = [{ name: "Gemma 4 26B", g: used, color: "#d9cb8f" }, { name: "Qwen3.6 35B", g: 0, color: "#4fd1b0" }, { name: "Qwen3.8 27B", g: 0, color: "#8ab4ff" }];
@@ -1636,11 +1661,29 @@
     var bi = function (en, zh) { return en + '<small class="zhs">' + zh + "</small>"; };
     var th = function (cells) { return "<thead><tr>" + cells.map(function (c) { return "<th>" + bi(c[0], c[1]) + "</th>"; }).join("") + "</tr></thead>"; };
     var notes = function (items, extra) { return '<details class="cz-vmeas-n"><summary>' + bi("Notes", "備註") + "</summary><ul>" + items.map(function (n) { return "<li>" + bi(n[0], n[1]) + "</li>"; }).join("") + "</ul>" + (extra || "") + "</details>"; };
-    var mem = [["4K", 19.5, 23.2, 18.8, 61.5], ["8K", 20.0, 23.7, 20.1, 63.8], ["16K", 20.8, 24.5, 22.9, 68.3]];
+    /* David 12/28 「完整memory budget計算細節」「他是計算的開頭」: weights + KV per user × 5 users per model, then the measured check */
+    var KVU = [["Gemma 4 26B", 17.0, [0.315, 0.398, 0.566], [19.5, 20.0, 20.8]], ["Qwen3.6 35B", 22.1, [0.170, 0.254, 0.422], [23.2, 23.7, 24.5]], ["Qwen3.8 27B", 16.6, [0.490, 0.758, 1.295], [18.8, 20.1, 22.9]]];
+    var INP = ["4K", "8K", "16K"], MEAS = [61.5, 63.8, 68.3];
+    var wSum = KVU.reduce(function (a, m) { return a + m[1]; }, 0);
+    var kvSum = INP.map(function (_, j) { return KVU.reduce(function (a, m) { return a + 5 * m[2][j]; }, 0); });
     var s1 = '<div class="cz-vmeas-p"><h4>' + bi("1 Memory budget", "1 記憶體需求") + "</h4>" +
-      '<div class="wq-cap"><table class="cz-tb cz-vmeas-t">' + th([["Input", "輸入"], ["Gemma 4 26B", "Gemma 4 26B"], ["Qwen3.6 35B", "Qwen3.6 35B"], ["Qwen3.8 27B", "Qwen3.8 27B"], ["Per GPU (15 users)", "每卡合計（15 人）"], ["1 server × 8 GPUs", "一台八卡合計"]]) +
-      "<tbody>" + mem.map(function (r) { return "<tr><th>" + r[0] + "</th><td>" + r[1].toFixed(1) + "</td><td>" + r[2].toFixed(1) + "</td><td>" + r[3].toFixed(1) + '</td><td><b class="cz-vm-good">' + r[4].toFixed(1) + " GB</b> / 96</td><td>" + Math.round(r[4] * 8) + " / 768 GB</td></tr>"; }).join("") + "</tbody></table></div>" +
-      '<p class="cz-fine">' + bi("GB, measured after loading on a PRO6000 (llama.cpp b12887, Q4_K_M, KV f16); the peak while running is about 0.2 GB higher. Per-model figures are rounded.", "單位 GB，PRO6000 載入後實測（llama.cpp b12887、Q4_K_M、KV f16），執行時峰值只多約 0.2 GB。各模型數字四捨五入。") + "</p>" +
+      '<ol class="cz-mf cz-vmform"><li>' + bi("Memory per GPU = weights of the three models + KV cache (5 users per model).", "每卡記憶體＝三個模型的權重＋KV cache（每模型 5 人）。") + "</li>" +
+      "<li>" + bi("KV per user = layers × 2 (K and V) × KV heads × head size × 2 bytes (f16) × tokens; tokens = input + 1,024 output; sliding-window layers count at most 1,024 tokens.", "每人 KV＝層數 × 2（K、V）× KV heads × head 大小 × 2 bytes（f16）× tokens；tokens＝輸入＋輸出 1,024；滑動視窗層最多算 1,024 tokens。") + "</li>" +
+      "<li>" + bi("Weights: Q4_K_M files on the PRO6000.", "權重：PRO6000 上的 Q4_K_M 實際檔案。") + "</li></ol>" +
+      '<p class="cz-sub">' + bi("Step 1 · formula per model, one GPU", "步驟 1・各模型公式（單卡）") + "</p>" +
+      INP.map(function (n, j) {
+        var rt = (MEAS[j] - wSum - kvSum[j]) / 3, T = { w: 0, kv: 0, rt: 0, h: 0, sub: 0 };
+        var rows = KVU.map(function (m) { var kv = 5 * m[2][j], base = m[1] + kv + rt, h = base * 0.15; T.w += m[1]; T.kv += kv; T.rt += rt; T.h += h; T.sub += base + h;
+          return "<tr><th>" + m[0] + "</th><td>5</td><td>" + m[1].toFixed(1) + " GB</td><td>" + kv.toFixed(1) + " GB</td><td>" + rt.toFixed(1) + " GB</td><td>" + h.toFixed(1) + " GB</td><td><b>" + (base + h).toFixed(1) + " GB</b></td></tr>"; }).join("");
+        return '<details class="cz-vmf"' + (j === 2 ? " open" : "") + "><summary>" + bi("Input " + n, "輸入 " + n) + ' <span class="cz-vmf-t">' + T.sub.toFixed(1) + " / 96 GB</span></summary>" +
+          '<div class="wq-cap"><table class="cz-tb cz-vmeas-t">' + th([["Model", "模型"], ["NP", "NP"], ["Weights", "權重"], ["KV cache", "KV cache"], ["Runtime", "執行開銷"], ["Headroom", "餘裕"], ["Subtotal", "小計"]]) +
+          "<tbody>" + rows + '<tr class="cz-vmf-tot"><th>' + bi("Total", "合計") + "</th><td>15</td><td>" + T.w.toFixed(1) + " GB</td><td>" + T.kv.toFixed(1) + " GB</td><td>" + T.rt.toFixed(1) + " GB</td><td>" + T.h.toFixed(1) + ' GB</td><td><b class="cz-vm-good">' + T.sub.toFixed(1) + " GB</b> / 96</td></tr></tbody></table></div></details>";
+      }).join("") +
+      '<p class="cz-fine">' + bi("Subtotal = (weights + KV + runtime) × 1.15 (15% headroom). Runtime is the measured remainder (measured − weights − KV, about 1 GB per GPU), split over the three models; the old 5 GB per model is not used.", "小計＝（權重＋KV＋執行開銷）× 1.15（餘裕 15%）。執行開銷取實測剩餘量（實測 − 權重 − KV，每卡約 1 GB）平均分給三個模型；不再用每模型 5 GB。") + "</p>" +
+      '<p class="cz-sub">' + bi("Step 2 · one GPU (three models, 15 users) and one 8-GPU server", "步驟 2・單卡（三個模型、15 人）與一台八卡") + "</p>" +
+      '<div class="wq-cap"><table class="cz-tb cz-vmeas-t">' + th([["Input", "輸入"], ["Weights", "權重"], ["KV (15 users)", "KV（15 人）"], ["Formula: weights + KV", "公式：權重＋KV"], ["Measured per GPU", "每卡實測"], ["Difference", "差"], ["1 server × 8 GPUs", "一台八卡合計"]]) +
+      "<tbody>" + INP.map(function (n, j) { var f = wSum + kvSum[j]; return "<tr><th>" + n + "</th><td>" + wSum.toFixed(1) + "</td><td>" + kvSum[j].toFixed(1) + "</td><td>" + f.toFixed(1) + '</td><td><b class="cz-vm-good">' + MEAS[j].toFixed(1) + " GB</b> / 96</td><td>+" + (MEAS[j] - f).toFixed(1) + "</td><td>" + Math.round(MEAS[j] * 8) + " / 768 GB</td></tr>"; }).join("") + "</tbody></table></div>" +
+      '<p class="cz-fine">' + bi("GB. Measured is GPU memory after loading on a PRO6000 (llama.cpp b12887, Q4_K_M, KV f16, context = 5 × (input + 1,024)); the peak while running is about 0.2 GB higher. The difference of about 1 GB is runtime.", "單位 GB。實測為 PRO6000 載入後顯存（llama.cpp b12887、Q4_K_M、KV f16、ctx ＝ 5 ×（輸入＋1,024）），執行時峰值只多約 0.2 GB。差約 1 GB 為執行開銷。") + "</p>" +
       '<div class="cz-vproof"><p class="cz-vproof-h">' + bi("Proof it works", "證明可行") + "</p><ol>" +
       "<li>" + bi("Each GPU runs all three models, 5 users each: 15 users per GPU.", "每張卡放三個模型、各 5 人：每卡 15 人。") + "</li>" +
       "<li>" + bi("Memory: measured at most 68.3 GB (16K) on a 96 GB card.", "記憶體：實測最多 68.3 GB（16K），每卡 96 GB。") + "</li>" +
