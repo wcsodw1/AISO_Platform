@@ -1649,6 +1649,7 @@
     if (uf) uf.innerHTML = ('<div class="cz-vb cz-vis-phase-content">' + visRefs(s1c, "1c") + visRefs(s2, "2", VX.s2) + '</div>').replace(/\b1 servers\b/g, "1 server");
     /* David 2026-12-24 「計算融合」: the VIS sizing card (memory budget, GPUs, servers) is part of step 2 Calculation */
     visFillNeed(res, memBlocks, np);
+    $$("#czUseFirst details.cz-vrefs").forEach(function (d) { var sm = d.querySelector("summary"); if (sm && /[（(]0[）)]/.test(sm.textContent)) d.remove(); });   /* no empty References (0) */
     var s2el = document.getElementById("plan-s2"); if (uf && v5 && s2el) { var kp = s2el.querySelector(":scope > .cz-vkpi"); if (kp) kp.after(v5); else s2el.appendChild(v5); }
     el.innerHTML = ('<div class="cz-vb cz-vis-phase-content">' + (uf ? "" : s1c + visRefs(s2, "2", VX.s2)) + visRefs(s3, "3", VX.s3) + visRefs(visSummary(vrows, phase), "S") + "</div>").replace(/\b1 servers\b/g, "1 server");
   }
@@ -1736,7 +1737,9 @@
       '<p class="cz-vrec-big">' + bi("One 8-GPU server; each GPU serves 15 users at once (5 per model)", "一台八卡，每張卡可讓 15 人同時使用（三個模型各 5 人）") + "</p>" +
       '<p class="cz-vrec-sub">' + bi("= 120 users at once", "＝ 120 人同時使用") + "</p>" +
       '<ol class="cz-vsteps">' + steps.map(function (t) { return "<li>" + bi(t[0], t[1]) + "</li>"; }).join("") + "</ol>" +
-      '<p class="cz-vpeak"><span class="cz-vpeak-k"><span class="lg-en">GPUs and servers</span><small class="zhs">卡數與機台</small></span>' + bi("Peak 100 users ÷ 15 per GPU = 6.7 → 7 GPUs; one 8-GPU server → 1 server.", "尖峰 100 人 ÷ 每卡 15 人 ＝ 6.7 → 7 張卡；一台八卡 → 1 台。") + "</p>" +
+      /* David 12/28 「應該是目前估算可使用人數120 v.s VIS巔峰使用人數(500*0.2=100)」 */
+      '<div class="cz-vpeak cz-vvs"><p><span>' + bi("Estimated users at once (1 server)", "目前估算可使用人數（1 台）") + '</span><b class="cz-vm-good">120</b><em>8 × 15</em></p><i>vs</i><p><span>' + bi("VIS peak users", "VIS 巔峰使用人數") + "</span><b>100</b><em>500 × 20%</em></p>" +
+        '<p class="cz-vvs-r"><b class="cz-vm-good">120 ≥ 100</b> ' + bi("1 server is enough", "1 台足夠") + "</p></div>" +
       '<p class="cz-fine">' + bi("Set by David 12/28.", "David 12/28 定。") + "</p>" +
       notes([["First word, slowest request: 13.7–55.8 s with 15 users sending at once.", "首字最慢 13.7–55.8 秒（15 人同時送出時）。"],
         ["Round 1 measured.", "第 1 輪實測。"],
