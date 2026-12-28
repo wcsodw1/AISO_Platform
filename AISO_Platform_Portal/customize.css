@@ -1052,3 +1052,10 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-vvs>i{font-style:normal;font-size:18px;color:#e8d98a}
 .cz .cz-vvs .cz-vvs-r{flex-basis:100%;flex-direction:row;gap:8px;align-items:baseline;font-size:16px}
 .cz .cz-vvs .cz-vvs-r b{font-size:20px}
+
+.cz details.cz-vmeas-p>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px}
+.cz details.cz-vmeas-p>summary::-webkit-details-marker{display:none}
+.cz details.cz-vmeas-p>summary::before{content:"▸";font-size:20px;color:#e8d98a;transition:transform .15s}
+.cz details.cz-vmeas-p[open]>summary::before{transform:rotate(90deg)}
+.cz .cz-vmeas-p>summary h4{margin:0;font-size:24px;font-weight:800;color:#e8d98a;letter-spacing:.02em}
+.cz details.cz-vmeas-p[open]>summary{margin-bottom:12px}

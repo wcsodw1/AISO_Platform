@@ -1667,6 +1667,8 @@
     var INP = ["4K", "8K", "16K"], MEAS = [61.5, 63.8, 68.3];
     var wSum = KVU.reduce(function (a, m) { return a + m[1]; }, 0);
     var kvSum = INP.map(function (_, j) { return KVU.reduce(function (a, m) { return a + 5 * m[2][j]; }, 0); });
+    /* David 12/28 「每個要能展開跟收放」: each part 2.1–2.3 is a <details>, open by default */
+    var fold = function (h) { var e = h.lastIndexOf("</div>"); h = h.slice(0, e) + "</details>" + h.slice(e + 6); return h.replace(/^<div class="([^"]+)"><h4>/, '<details class="$1" open><summary><h4>').replace("</h4>", "</h4></summary>"); };
     var s1 = '<div class="cz-vmeas-p"><h4>' + bi("2.1 Memory budget", "2.1 記憶體需求") + "</h4>" +
       '<ol class="cz-mf cz-vmform"><li>' + bi("Memory per GPU = weights of the three models + KV cache (5 users per model).", "每卡記憶體＝三個模型的權重＋KV cache（每模型 5 人）。") + "</li>" +
       "<li>" + bi("KV per user = layers × 2 (K and V) × KV heads × head size × 2 bytes (f16) × tokens; tokens = input + 1,024 output; sliding-window layers count at most 1,024 tokens.", "每人 KV＝層數 × 2（K、V）× KV heads × head 大小 × 2 bytes（f16）× tokens；tokens＝輸入＋輸出 1,024；滑動視窗層最多算 1,024 tokens。") + "</li>" +
@@ -1744,7 +1746,7 @@
       notes([["First word, slowest request: 13.7–55.8 s with 15 users sending at once.", "首字最慢 13.7–55.8 秒（15 人同時送出時）。"],
         ["Round 1 measured.", "第 1 輪實測。"],
         ["Assumes each of the three models takes one third of the traffic.", "假設三個模型各 1/3 流量。"]]) + "</div>";
-    return '<div class="cz-vmeas" id="vis500p1"><p class="cz-vmeas-k">' + bi("Basis: one RTX PRO 6000 runs three models, 5 users each, 15 per GPU (measured 12/28)", "基準：一張 RTX PRO 6000 同時放三個模型、各 5 人，每卡 15 人（12/28 實測）") + "</p>" + s1 + s2 + s3 + "</div>";
+    return '<div class="cz-vmeas" id="vis500p1"><p class="cz-vmeas-k">' + bi("Basis: one RTX PRO 6000 runs three models, 5 users each, 15 per GPU (measured 12/28)", "基準：一張 RTX PRO 6000 同時放三個模型、各 5 人，每卡 15 人（12/28 實測）") + "</p>" + [s1, s2, s3].map(fold).join("") + "</div>";
   }
   function renderWorkforce(data, toNP) {
     var tool = window.InputTokenSizing, ids = picked();
