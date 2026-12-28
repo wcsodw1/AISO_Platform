@@ -484,7 +484,7 @@
         '<span>68.3 / 96 GB per GPU · 15 users per GPU<small class="zhs">每卡 68.3／96 GB・每卡 15 人</small></span>' +
         '<span>Capacity 120 (8 × 15) ≥ peak ' + r.np + '<small class="zhs">可使用 120 人（8 × 15）≥ 巔峰 ' + r.np + ' 人</small></span>' +
         '<strong>PRO6000 8-GPU server × 1<small class="zhs">台</small></strong></button>';
-      if (r.ph === 2) return '<div class="cz-phr cz-phoff" aria-disabled="true"><span class="cz-phn">Phase 2<small class="zhs">第二階段</small></span><span>Not evaluated yet<small class="zhs">暫不評估</small></span></div>';
+      if (r.ph === 2) return '<div class="cz-phr cz-phoff" aria-disabled="true"><span class="cz-phn">Phase 2<small class="zhs">第二階段</small></span><span>Next stage<small class="zhs">下一階段</small></span></div>';
       return '<button type="button" class="cz-phr' + (r.ph === PHASE ? " on" : "") + '" data-ph="' + r.ph + '"><span class="cz-phn">Phase ' + r.ph + '<small class="zhs">第' + (r.ph === 1 ? "一" : "二") + "階段</small></span>" +
         '<span>' + r.people + ' people<small class="zhs">人</small> · NP ' + r.np + "</span>" +
         '<span>' + f1(r.mem, 0) + ' GB · ' + r.gpus + ' GPUs<small class="zhs">張</small></span>' +
@@ -1770,7 +1770,7 @@
     $("#czDash").innerHTML = '<p class="cz-dh">Result<small class="zhs">結果</small></p>' +
       results.map(function (phase) {
         var count = phase.totals[1], level = count && levelOf(count.gpus, count.machines);
-        if (phase.number === 2) return '<div class="cz-phr cz-phoff" aria-disabled="true"><span>Phase 2</span><span>Not evaluated yet<small class="zhs">暫不評估</small></span></div>';
+        if (phase.number === 2) return '<div class="cz-phr cz-phoff" aria-disabled="true"><span>Phase 2</span><span>Next stage<small class="zhs">下一階段</small></span></div>';
         return '<button type="button" class="cz-phr' + (phase === selected ? ' on' : '') + '" data-ph="' + phase.number + '">' +
           '<span>Phase ' + phase.number + ' · NP ' + phase.np + '</span><span>' +
           (level ? level.en + ' × ' + level.n + ' 台' : '單卡配置不可用') + '</span></button>';
