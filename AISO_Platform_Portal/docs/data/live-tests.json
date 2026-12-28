@@ -1838,7 +1838,7 @@
  ],
  "today": {
   "date": "2026-12-28",
-  "updated": "15:19",
+  "updated": "15:25",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1846,11 +1846,11 @@
     "gpu": 3,
     "zh": "VIS Memory Budget 驗證｜三模型同一張卡（Gemma 4 26B＋Qwen3.6 35B＋Qwen3.8 27B），llama.cpp b12887 基線（Q4_K_M、KV f16）・每模型 NP 1／3／5 × 輸入 4K／8K／16K，輸出 1,024，第 1 輪，共 9 格",
     "en": "VIS Memory Budget check | three models on one GPU (Gemma 4 26B + Qwen3.6 35B + Qwen3.8 27B), llama.cpp b12887 baseline (Q4_K_M, KV f16) · per model NP 1 / 3 / 5 × input 4K / 8K / 16K, output 1,024, round 1, 9 cells",
-    "status": "run",
+    "status": "done",
     "start": "15:13",
-    "end": "",
-    "note_zh": "執行中 15:19：6／9 格完成（4K、8K），16K 進行中。顯存實測 57.6–63.8 GB，只算權重＋KV 的公式差 1 GB 內；加執行開銷與 ×1.15 會多算約 25 GB",
-    "note_en": "Running 15:19: 6 of 9 cells done (4K, 8K), 16K running. Measured memory 57.6–63.8 GB, within 1 GB of weights + KV; adding runtime and ×1.15 overestimates by about 25 GB",
+    "end": "15:21",
+    "note_zh": "完成 15:21：9 格跑完。合格（每人 ≥20 tok/s、首字 ≤5 秒）只有 4K NP1、8K NP1；16K NP1 的 Qwen3.8 首字 9.5 秒未過。顯存實測 57.6–68.3 GB，只算權重＋KV 為 56.7–67.1 GB（差約 1 GB）；加執行開銷與 ×1.15 多算約 25 GB。研發部解讀待交",
+    "note_en": "Done 15:21: all 9 cells run. Passing (≥20 tok/s per user, first word ≤5 s): only 4K NP1 and 8K NP1; at 16K NP1 Qwen3.8 takes 9.5 s to the first word. Measured memory 57.6–68.3 GB vs weights + KV 56.7–67.1 GB (about 1 GB apart); adding runtime and ×1.15 overestimates by about 25 GB. R&D reading to follow",
     "href": "data/vis-membudget/abc-np-matrix.html"
    }
   ]
