@@ -482,8 +482,8 @@
       if (r.ph === 1 && caseOn()) return '<button type="button" class="cz-phr' + (PHASE === 1 ? " on" : "") + '" data-ph="1"><span class="cz-phn">Phase 1<small class="zhs">第一階段</small></span>' +
         '<span>' + r.people + ' people<small class="zhs">人</small> · NP ' + r.np + "</span>" +
         '<span>68.3 / 96 GB per GPU · 15 users per GPU<small class="zhs">每卡 68.3／96 GB・每卡 15 人</small></span>' +
-        '<span>' + r.np + ' ÷ 15 → ' + Math.ceil(r.np / 15) + ' GPUs<small class="zhs">' + r.np + ' ÷ 15 → ' + Math.ceil(r.np / 15) + ' 張</small></span>' +
-        '<strong>PRO6000 8-GPU server × ' + Math.ceil(Math.ceil(r.np / 15) / 8) + '<small class="zhs">台</small></strong></button>';
+        '<span>Capacity 120 (8 × 15) ≥ peak ' + r.np + '<small class="zhs">可使用 120 人（8 × 15）≥ 巔峰 ' + r.np + ' 人</small></span>' +
+        '<strong>PRO6000 8-GPU server × 1<small class="zhs">台</small></strong></button>';
       if (r.ph === 2) return '<div class="cz-phr cz-phoff" aria-disabled="true"><span class="cz-phn">Phase 2<small class="zhs">第二階段</small></span><span>Not evaluated yet<small class="zhs">暫不評估</small></span></div>';
       return '<button type="button" class="cz-phr' + (r.ph === PHASE ? " on" : "") + '" data-ph="' + r.ph + '"><span class="cz-phn">Phase ' + r.ph + '<small class="zhs">第' + (r.ph === 1 ? "一" : "二") + "階段</small></span>" +
         '<span>' + r.people + ' people<small class="zhs">人</small> · NP ' + r.np + "</span>" +
