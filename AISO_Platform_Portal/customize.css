@@ -1009,3 +1009,8 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-vpeak{margin:12px 0;padding:10px 14px;border:1px solid rgba(232,217,138,.45);border-radius:8px;font-size:16px;white-space:normal}
 .cz .cz-vpeak b{color:#e8d98a;margin-right:6px}
 .cz .cz-vpeak-k{display:block;font-weight:700;color:#e8d98a;margin-bottom:4px}
+
+/* David 12/28 「這邊都要整合」: in Phase 1 the measured block is the VIS card; the old per-model card is hidden */
+#plan[data-active-phase="1"] #vis500{display:none}
+.cz .cz-vmeas-h{margin:0 0 14px;font-size:22px;color:#f3ead8;line-height:1.4}
+.cz .cz-vmeas-badge{display:inline-block;margin-left:8px;padding:2px 10px;border:1px solid #6fdc9a;border-radius:6px;font-size:16px;color:#6fdc9a;vertical-align:middle}

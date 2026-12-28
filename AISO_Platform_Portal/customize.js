@@ -1627,14 +1627,15 @@
     var bi = function (en, zh) { return en + '<small class="zhs">' + zh + "</small>"; };
     var th = function (cells) { return "<thead><tr>" + cells.map(function (c) { return "<th>" + bi(c[0], c[1]) + "</th>"; }).join("") + "</tr></thead>"; };
     var notes = function (items, extra) { return '<details class="cz-vmeas-n"><summary>' + bi("Notes", "備註") + "</summary><ul>" + items.map(function (n) { return "<li>" + bi(n[0], n[1]) + "</li>"; }).join("") + "</ul>" + (extra || "") + "</details>"; };
-    var mem = [["4K", 61.5, [31.9, 32.6, 25.0]], ["8K", 63.8, [24.7, 28.0, 21.2]], ["16K", 68.3, [18.7, 19.4, 15.6]]];
-    var s1 = '<div class="cz-vmeas-p"><h4>' + bi("1 Memory: one RTX PRO 6000 (96 GB), 15 users per GPU", "1 記憶體：一張 RTX PRO 6000（96 GB）、每卡 15 人") + "</h4>" +
-      '<div class="wq-cap"><table class="cz-tb cz-vmeas-t">' + th([["Input", "輸入"], ["Measured per GPU (15 users)", "實測顯存（每卡 15 人）"], ["1 server × 8 GPUs", "一台八卡合計"], ["Slowest user tok/s · Gemma / Qwen3.6 / Qwen3.8", "每人最慢 tok/s・Gemma／Qwen3.6／Qwen3.8"], ["Grade", "分級"]]) +
-      "<tbody>" + mem.map(function (r) { return "<tr><th>" + r[0] + '</th><td><b class="cz-vm-good">' + r[1].toFixed(1) + " GB</b> / 96 GB</td><td>" + Math.round(r[1] * 8) + " / 768 GB</td><td>" + spd(r[2]) + "</td><td>" + tag(r[2]) + "</td></tr>"; }).join("") + "</tbody></table></div>" +
+    var mem = [["4K", 19.5, 23.2, 18.8, 61.5], ["8K", 20.0, 23.7, 20.1, 63.8], ["16K", 20.8, 24.5, 22.9, 68.3]];
+    var s1 = '<div class="cz-vmeas-p"><h4>' + bi("1 Memory: one RTX PRO 6000 (96 GB), three models, 5 users each", "1 記憶體：一張 RTX PRO 6000（96 GB）、三個模型各 5 人") + "</h4>" +
+      '<div class="wq-cap"><table class="cz-tb cz-vmeas-t">' + th([["Input", "輸入"], ["Gemma 4 26B", "Gemma 4 26B"], ["Qwen3.6 35B", "Qwen3.6 35B"], ["Qwen3.8 27B", "Qwen3.8 27B"], ["Per GPU (15 users)", "每卡合計（15 人）"], ["1 server × 8 GPUs", "一台八卡合計"]]) +
+      "<tbody>" + mem.map(function (r) { return "<tr><th>" + r[0] + "</th><td>" + r[1].toFixed(1) + "</td><td>" + r[2].toFixed(1) + "</td><td>" + r[3].toFixed(1) + '</td><td><b class="cz-vm-good">' + r[4].toFixed(1) + " GB</b> / 96</td><td>" + Math.round(r[4] * 8) + " / 768 GB</td></tr>"; }).join("") + "</tbody></table></div>" +
+      '<p class="cz-fine">' + bi("GB, measured after loading on a PRO6000 (llama.cpp b12887, Q4_K_M, KV f16); the peak while running is about 0.2 GB higher. Per-model figures are rounded.", "單位 GB，PRO6000 載入後實測（llama.cpp b12887、Q4_K_M、KV f16），執行時峰值只多約 0.2 GB。各模型數字四捨五入。") + "</p>" +
       '<div class="cz-vproof"><p class="cz-vproof-h">' + bi("Proof it works", "證明可行") + "</p><ol>" +
       "<li>" + bi("Each GPU runs all three models, 5 users each: 15 users per GPU.", "每張卡放三個模型、各 5 人：每卡 15 人。") + "</li>" +
       "<li>" + bi("Memory: measured at most 68.3 GB (16K) on a 96 GB card.", "記憶體：實測最多 68.3 GB（16K），每卡 96 GB。") + "</li>" +
-      "<li>" + bi("Speed: slowest user 25.0 at 4K and 21.2 at 8K (good), 15.6 at 16K (acceptable); 0 failures.", "速度：每人最慢 4K 25.0、8K 21.2（優），16K 15.6（可接受），0 失敗。") + "</li>" +
+      "<li>" + bi("Speed (part 2): slowest user 25.0 at 4K and 21.2 at 8K (good), 15.6 at 16K (acceptable); 0 failures.", "速度（見第 2 段）：每人最慢 4K 25.0、8K 21.2（優），16K 15.6（可接受），0 失敗。") + "</li>" +
       "<li>" + bi("One 8-GPU server: 8 × 15 = 120 users at once.", "一台八卡：8 × 15 ＝ 120 人同時使用。") + "</li></ol></div>" +
       notes([["First word, slowest request: 13.7 s (4K) to 55.8 s (16K), the worst case with 15 requests sent at once.", "首字最慢一筆：13.7 秒（4K）到 55.8 秒（16K），是 15 人同時送出的最壞情況。"],
         ["Round 1 measured; rounds 2 and 3 still to run.", "第 1 輪實測，還要補第 2、3 輪。"],
@@ -1670,7 +1671,7 @@
       notes([["First word, slowest request: 13.7–55.8 s with 15 users sending at once.", "首字最慢 13.7–55.8 秒（15 人同時送出時）。"],
         ["Round 1 measured.", "第 1 輪實測。"],
         ["Assumes each of the three models takes one third of the traffic.", "假設三個模型各 1/3 流量。"]]) + "</div>";
-    return '<div class="cz-vmeas"><p class="cz-vmeas-k">' + bi("Measured 12/28 · three models on one GPU", "實測 12/28・三模型同卡") + "</p>" + s1 + s2 + s3 + "</div>";
+    return '<div class="cz-vmeas" id="vis500p1"><h3 class="cz-vmeas-h">' + bi("VIS (Phase 1, 500 people): one GPU runs three models for 15 users", "VIS（Phase 1 500 人）：單卡三模型 15 人推算卡數") + ' <span class="cz-vmeas-badge">' + bi("Measured 12/28", "實測 12/28") + "</span></h3>" + s1 + s2 + s3 + "</div>";
   }
   function renderWorkforce(data, toNP) {
     var tool = window.InputTokenSizing, ids = picked();
