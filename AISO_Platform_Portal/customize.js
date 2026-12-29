@@ -871,9 +871,9 @@
   var VIS_TEAM = [
     /* David 12/29: single LLM call input and the whole-task context are kept apart; peer-reviewed sources only [21]-[24] */
     { key: "Eng long", cat: "longdoc", share: 70, en: "Long documents", zh: "長文本", use: ["SOP / RAG document lookup: look up SOPs", "SOP／RAG 文件查詢：查詢 SOP"],
-      one: ["4K", "mean input 3,647 tokens per call (most around 3,000); mean output 359", "每次輸入平均 3,647 tokens（多數在 3,000 左右）；輸出平均 359", [21, 22]], end: ["—", "No peer-reviewed multi-turn total", "無同行審查的多輪累積統計", []] },
+      one: ["4K", "mean input 3,647 tokens per call (most around 3,000)", "每次輸入平均 3,647 tokens（多數在 3,000 左右）", [21, 22]], out: ["512", "paper mean output 359 tokens; 512 for planning", "論文平均輸出 359 tokens；規劃取 512", [21]], end: ["—", "No peer-reviewed multi-turn total", "無同行審查的多輪累積統計", []] },
     { key: "Eng chat", cat: "info", share: 30, en: "General chat", zh: "一般對話", use: ["Tool calls / data analysis: simple tasks by SOP: call tools, query databases, draw charts", "工具調用／資料分析：依 SOP 完成簡單任務：調用工具、查詢資料庫、繪製圖表"],
-      one: ["4K", "about 150–4,000 tokens per call (first call)", "每次輸入約 150～4,000 tokens（首次呼叫）", [23]], end: ["64K", "end of task: mean 52.5K–80.1K context", "任務結束時：平均 52.5K～80.1K context", [24]] }
+      one: ["4K", "about 150–4,000 tokens per call (first call)", "每次輸入約 150～4,000 tokens（首次呼叫）", [23]], out: ["512", "no peer-reviewed output length yet; 512 for planning", "尚無同行審查的輸出長度；暫以 512 規劃", []], end: ["64K", "end of task: mean 52.5K–80.1K context", "任務結束時：平均 52.5K～80.1K context", [24]] }
   ];
   /* David 2026-12-24 「4000的是反過來 70% 30%」: Phase 2 (4,000 people) flips the shares - general chat 70%, long documents 30% */
   var VTEAM = "aiso.visTeam";   /* David 2026-12-24 「我是要用這個呈現方式」: the engineering shares are editable like the department table */
@@ -885,7 +885,7 @@
   }
   function visTeam(data, phase) {
     var cat = {}; (data.categories || []).forEach(function (c) { cat[c.id] = c; });
-    return VIS_TEAM.map(function (t) { return { key: t.key, en: t.en, zh: t.zh, use: t.use, one: t.one, end: t.end, share: visShare(t, phase), input: parseFloat((cat[t.cat] || {}).rec) || 8 }; });
+    return VIS_TEAM.map(function (t) { return { key: t.key, en: t.en, zh: t.zh, use: t.use, one: t.one, out: t.out, end: t.end, share: visShare(t, phase), input: parseFloat((cat[t.cat] || {}).rec) || 8 }; });
   }
   function visMixGroups(rows) {
     var by = {}; rows.forEach(function (r) { by[r.input] = (by[r.input] || 0) + r.share; });
@@ -1046,16 +1046,16 @@
   /* David 12/29 「都一起更新」(ChatGPT Memory Budget report): interactive calculation in 2.1 - input, NP per model and runtime
      basis are adjustable; theoretical (weights + KV), planning value (+ runtime, × 1.15) and measured VRAM are kept apart, and
      the formula error is only shown where the same test point was measured (R&D 12/28 matrix, round 1). */
-  var VCALC = { inp: 16, np: [5, 5, 5], rt: "meas" };
+  var VCALC = { inp: 16, out: 1024, np: [5, 5, 5], rt: "meas" };   /* David 12/29: output tokens count in the KV context too (t = input + output) */
   var VC_M = [["Gemma 4 26B", 17.0, [[25, 8, 256, 1024], [5, 2, 512, 0]], 0], ["Qwen3.6 35B", 22.1, [[10, 2, 256, 0]], 62], ["Qwen3.8 27B", 16.6, [[16, 4, 256, 0]], 147]];
   var VC_MEAS = { 4: { 1: [57.6, 42.1, 2.4], 3: [59.5, 32.8, 7.6], 5: [61.5, 25.0, 13.7] }, 8: { 1: [58.0, 43.1, 4.6], 3: [60.9, 30.1, 15.1], 5: [63.8, 21.2, 26.3] }, 16: { 1: [58.9, 44.2, 9.5], 3: [63.6, 24.8, 31.2], 5: [68.3, 15.6, 55.8] } };
-  function vcKV(m, k) { var t = k * 1024 + 1024; return m[2].reduce(function (a, g) { return a + g[0] * 2 * g[1] * g[2] * 2 * (g[3] ? Math.min(t, g[3]) : t); }, 0) / 1e9 + m[3] * 1048576 / 1e9; }
+  function vcKV(m, k, o) { var t = k * 1024 + (o || 1024); return m[2].reduce(function (a, g) { return a + g[0] * 2 * g[1] * g[2] * 2 * (g[3] ? Math.min(t, g[3]) : t); }, 0) / 1e9 + m[3] * 1048576 / 1e9; }
   function visCalcTool() {
     var bi = function (en, zh) { return en + '<small class="zhs">' + zh + "</small>"; }, S = VCALC, rt = S.rt === "meas" ? 0.4 : 5, f = function (v, d) { return v.toFixed(d === undefined ? 1 : d); };
     var T = { w: 0, kv: 0, r: 0, h: 0, sub: 0 };
-    var rows = VC_M.map(function (m, i) { var n = S.np[i], kv = n * vcKV(m, S.inp), b = m[1] + kv + rt, h = b * 0.15; T.w += m[1]; T.kv += kv; T.r += rt; T.h += h; T.sub += b + h;
-      return "<tr><th>" + m[0] + "</th><td>" + n + "</td><td>" + f(m[1]) + "</td><td>" + n + " × " + f(vcKV(m, S.inp), 3) + " = " + f(kv, 2) + "</td><td>" + f(rt) + "</td><td>" + f(h) + "</td><td><b>" + f(b + h) + "</b></td></tr>"; }).join("");
-    var theo = T.w + T.kv, same = S.np[0] === S.np[1] && S.np[1] === S.np[2], ms = same && VC_MEAS[S.inp] && VC_MEAS[S.inp][S.np[0]];
+    var rows = VC_M.map(function (m, i) { var n = S.np[i], kv = n * vcKV(m, S.inp, S.out), b = m[1] + kv + rt, h = b * 0.15; T.w += m[1]; T.kv += kv; T.r += rt; T.h += h; T.sub += b + h;
+      return "<tr><th>" + m[0] + "</th><td>" + n + "</td><td>" + f(m[1]) + "</td><td>" + n + " × " + f(vcKV(m, S.inp, S.out), 3) + " = " + f(kv, 2) + "</td><td>" + f(rt) + "</td><td>" + f(h) + "</td><td><b>" + f(b + h) + "</b></td></tr>"; }).join("");
+    var theo = T.w + T.kv, same = S.np[0] === S.np[1] && S.np[1] === S.np[2], ms = same && S.out === 1024 && VC_MEAS[S.inp] && VC_MEAS[S.inp][S.np[0]];
     var users = S.np[0] + S.np[1] + S.np[2], fits = T.sub <= 96, srv = users * 8, need = srv >= 100 ? 1 : Math.ceil(100 / srv);
     var sel = function (k, v, opts) { return '<select class="cz-vc-in" data-k="' + k + '" aria-label="' + k + '">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (String(o[0]) === String(v) ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select>"; };
     var npo = [1, 2, 3, 4, 5].map(function (n) { return [n, "NP" + n]; });
@@ -1063,6 +1063,7 @@
     var pct = function (v) { return Math.min(100, v / 96 * 100).toFixed(1) + "%"; };
     return '<div class="cz-vc" id="czVcalc"><div class="cz-vc-ctl">' +
       "<label>" + bi("Input", "輸入") + " " + sel("inp", S.inp, [[4, "4K"], [8, "8K"], [16, "16K"], [32, "32K"]]) + "</label>" +
+      "<label>" + bi("Output", "輸出") + " " + sel("out", S.out, [[512, "512（planning 規劃）"], [1024, "1,024（stress test 壓測）"]]) + "</label>" +
       VC_M.map(function (m, i) { return "<label>" + m[0].split(" ")[0] + (i ? m[0].split(" ")[0] === "Qwen3.6" ? "" : "" : "") + " " + sel("np" + i, S.np[i], npo) + "</label>"; }).join("") +
       "<label>" + bi("Runtime", "執行開銷") + " " + sel("rt", S.rt, [["meas", "0.4 GB／model（measured 實測）"], ["cons", "5 GB／model（conservative 保守）"]]) + "</label></div>" +
       '<div class="wq-cap"><table class="cz-tb cz-vmeas-t">' + "<thead><tr><th>" + bi("Model", "模型") + "</th><th>NP</th><th>" + bi("Weights", "權重") + "</th><th>" + bi("KV (users × per user)", "KV（人數 × 每人）") + "</th><th>" + bi("Runtime", "執行開銷") + "</th><th>" + bi("Headroom 15%", "餘裕 15%") + "</th><th>" + bi("Subtotal", "小計") + "</th></tr></thead><tbody>" + rows +
@@ -1079,7 +1080,7 @@
   document.addEventListener("change", function (e) {
     var s = e.target.closest(".cz-vc-in"); if (!s) return;
     var k = s.dataset.k, v = s.value;
-    if (k === "inp") VCALC.inp = +v; else if (k === "rt") VCALC.rt = v; else VCALC.np[+k.slice(2)] = +v;
+    if (k === "inp") VCALC.inp = +v; else if (k === "out") VCALC.out = +v; else if (k === "rt") VCALC.rt = v; else VCALC.np[+k.slice(2)] = +v;
     var box = document.getElementById("czVcalc"); if (box) box.outerHTML = visCalcTool();
   });
   function vasm() { return ""; }      // David 2026-12-09: the 'Assumption 假設（無文獻）' badge is removed everywhere
@@ -1717,6 +1718,8 @@
         '<td><input class="cz-vmix cz-vteam" type="number" min="0" max="100" step="1" data-k="' + r.key + '" data-ph="' + pn + '" value="' + f1(r.share, 0) + '" aria-label="' + r.en + ' share"> %</td>' +
         "<td>" + r.use[0] + '<small class="zhs">' + r.use[1] + "</small></td>" +
         '<td class="cz-vtk"><b>' + r.one[0] + "</b>" + (r.one[3].length ? vcite(r.one[3]) : "") + '<span class="cz-vtk-s">' + r.one[1] + '<small class="zhs">' + r.one[2] + "</small></span></td>" +
+        '<td class="cz-vtk"><b>' + r.out[0] + "</b>" + (r.out[3].length ? vcite(r.out[3]) : "") + '<span class="cz-vtk-s">' + r.out[1] + '<small class="zhs">' + r.out[2] + "</small></span></td>" +
+        '<td class="cz-vtk"><b>' + (4096 + (+r.out[0])).toLocaleString("en-US") + '</b><span class="cz-vtk-s">' + bi("4,096 + " + r.out[0] + " tokens; stress test 5,120 (output 1,024)", "4,096 ＋ " + r.out[0] + " tokens；壓力測試 5,120（輸出 1,024）") + "</span></td>" +
         '<td class="cz-vtk"><b>' + r.end[0] + "</b>" + (r.end[3].length ? vcite(r.end[3]) : "") + '<span class="cz-vtk-s">' + r.end[1] + '<small class="zhs">' + r.end[2] + "</small></span></td></tr>";
     }).join("");
     var s1c = '<section class="cz-vis-step cz-v1c" id="plan-s1c">' + vhead(vh(1, "Use Case", "使用情境"), "", true) +
@@ -1725,7 +1728,7 @@
       '<div class="cz-vmixbar"><button type="button" class="cz-casebtn cz-vreset" id="czVteamReset">Reset shares<small class="zhs">還原預設比例</small></button>' +
       '<p>Back to the default shares' + vdot("e", "To confirm with the customer", "待客戶確認") + '<small class="zhs">回到頁面預設的比例</small></p></div>' +
       '<div class="wq-cap cz-vcap"><table class="cz-tb"><thead><tr><th>Department<small class="zhs">部門</small></th><th>Use case<small class="zhs">使用情境</small></th><th>Share (assumed)<small class="zhs">比例（假設）</small></th><th>Tasks<small class="zhs">內容</small>' +
-        '</th><th>Single LLM call input<small class="zhs">單次 LLM 輸入</small></th><th>Whole task (agent / RAG flow)<small class="zhs">整個流程（Agent／RAG）</small></th></tr></thead><tbody>' + teamRows + "</tbody></table></div>" +
+        '</th><th>Single LLM call input<small class="zhs">單次 LLM 輸入</small></th><th>Single LLM call output<small class="zhs">單次 LLM 輸出</small></th><th>KV context per request<small class="zhs">KV 計算 context</small></th><th>Whole task (agent / RAG flow)<small class="zhs">整個流程（Agent／RAG）</small></th></tr></thead><tbody>' + teamRows + "</tbody></table></div>" +
       '<p class="cz-fine">' + bi("Shares 70 / 30 are an adjustable assumption set by David (12/22), not backed by a study. Single call = tokens sent in one model call; it sets the KV cache. Whole task = context at the last call of an agent task; an agent resends its history, so its last call needs a slot this large unless the history is compacted.", "70／30 為 David 指定（12/22）的可調假設，非學術實測。單次＝一次呼叫送進模型的 tokens，決定 KV cache。整個流程＝Agent 任務最後一次呼叫時的 context；Agent 每次都會重送歷史，除非壓縮歷史，否則最後一次呼叫需要這麼大的槽。") + "</p>" +
       '<p class="cz-vtk-imp">' + bi("Memory impact (one GPU, three models × 5): a 4K slot fits (about 71 GB); a 64K slot for agent tasks does not (about 109 GB), and drops to 3 per model, 9 per GPU, 72 per server: 2 servers for the peak of 100. Compacting agent history to 32K keeps 15 per GPU (about 89 GB). Try it in 2.1.", "記憶體影響（單卡、三模型各 5 人）：4K 槽放得下（約 71 GB）；Agent 任務要 64K 槽時放不下（約 109 GB），每模型只能 3 人、每卡 9 人、一台 72 人，巔峰 100 人需 2 台。若把 Agent 歷史壓縮到 32K，仍可每卡 15 人（約 89 GB）。可在 2.1 互動計算試算。") + "</p>" +
       '<p class="cz-fine"><a href="#use" class="cz-nw">All departments (industry mix): General 1 Use →<small class="zhs">全部門（產業比例）：見上方「1 使用」→</small></a></p></section>';
