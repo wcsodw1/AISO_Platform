@@ -403,17 +403,72 @@
       "zh": "直連，不重用",
       "st": "done",
       "prog": [
-        "8 GPUs, 100 users, 1 round (inputs only enough for 1), started 00:02",
-        "8 張卡，100 人，1 輪（題目只夠 1 輪），00:02 開始"
+        "1 round done (new questions were enough for only 1 round); checked by R&D",
+        "1 輪完成（題目只夠 1 輪）；研發部已核對"
       ],
       "stage": "hpe2-C-100-direct-np100_off",
       "note": [
-        "New, unused questions (being prepared); reusing questions needs David's agreement",
-        "用新的、未用過的題目（準備中）；重複使用須 David 同意"
+        "The cache-off run used new questions with shorter inputs, which favours cache off, so the real gap is likely larger. Only 1 round; rounds 2 and 3 would reuse questions, which needs David's agreement.",
+        "cache 全關這組用的是新題目，輸入比較短；輸入短反而對 cache 全關有利，所以實際的差距應該比上面的數字更大。只有 1 輪；第 2、3 輪要重複用題目，須 David 同意。"
       ],
       "lbl": [
         "Peak 100 users · direct, no KV reuse",
         "巔峰 100 人・直連，不重用"
+      ],
+      "res": [
+        "100 users with cache off: first-token p95 1.9 s → 2.4 s and 14% fewer tokens per machine; letting each user reuse their own conversation cache pays off",
+        "100 人、cache 全關：首字 p95 由 1.9 秒變 2.4 秒、整台出字少 14%；讓每個人重用自己的對話 cache 有實際效益"
+      ],
+      "lv": [
+        {
+          "n": 100,
+          "ttft": 2.39,
+          "p50": 0.63,
+          "tok100": 10.2,
+          "pct": 81.0,
+          "mem": 75.2,
+          "fail": 0,
+          "req": 4760,
+          "rounds": 1,
+          "tps": 2048
+        }
+      ],
+      "whole": {
+        "_note": "R&D 12/30: cache own-only (direct, 3 rounds) vs cache all off (1 round)",
+        "base": [
+          "cache own only",
+          "cache 只用自己的"
+        ],
+        "rows": [
+          {
+            "k": "p95",
+            "en": "First token p95",
+            "zh": "首字 p95",
+            "d": "1.59–1.87 s",
+            "l": "2.39 s"
+          },
+          {
+            "k": "tps",
+            "en": "Whole-machine output tokens per s",
+            "zh": "整台每秒輸出 token",
+            "d": "2,383–2,395",
+            "l": "2,048",
+            "pct": -14
+          },
+          {
+            "k": "pct",
+            "en": "≥20 tok/s share",
+            "zh": "≥20 tok/s 佔比",
+            "d": "88–90%",
+            "l": "81%"
+          }
+        ]
+      },
+      "notes": [
+        [
+          "The cache-off run used new questions with shorter inputs, which favours cache off, so the real gap is likely larger. Only 1 round; rounds 2 and 3 would reuse questions, which needs David's agreement.",
+          "cache 全關這組用的是新題目，輸入比較短；輸入短反而對 cache 全關有利，所以實際的差距應該比上面的數字更大。只有 1 輪；第 2、3 輪要重複用題目，須 David 同意。"
+        ]
       ]
     },
     {
