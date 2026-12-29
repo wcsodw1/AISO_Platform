@@ -1,7 +1,7 @@
 {
   "_note": "One status file for the PRO6000-HPE-2 retest, read by benchmark-hub.html (Next test) and customize.html (2.2, 2.3). st: todo | run | done. prog = progress text while running. res = numbers only after R&D has checked them.",
   "machine": "PRO6000-HPE-2",
-  "updated": "2026-12-29 22:33",
+  "updated": "2026-12-29 22:39",
   "cases": {
     "1": {
       "st": "done",
@@ -216,10 +216,7 @@
         "Same questions as the direct run; all servers restarted before the run; cache-rule check (David agreed 18:4x)",
         "與直連組使用同一批題目，開跑前 server 全部重起，cache 規則檢查（David 18:4x 同意）"
       ],
-      "prog": [
-        "Paused 22:30: round 1 not usable (LiteLLM drops the server timing data); R&D fixing",
-        "22:30 暫停：第 1 輪不能用（LiteLLM 拿掉了 server 的計時資料），研發部修正中"
-      ]
+      "prog": ["8 GPUs, 100 users, round 1 rerun from 22:37 after the fix", "8 張卡，100 人，修正後 22:37 重跑第 1 輪"]
     },
     {
       "k": "c72",
