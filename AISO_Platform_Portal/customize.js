@@ -873,7 +873,7 @@
     { key: "Eng long", cat: "longdoc", share: 70, en: "Long documents", zh: "長文本", use: ["SOP / RAG document lookup: look up SOPs", "SOP／RAG 文件查詢：查詢 SOP"],
       one: ["4K", "mean input 3,647 tokens per call (most around 3,000)", "每次輸入平均 3,647 tokens（多數在 3,000 左右）", [21, 22]], out: ["512", "paper mean output 359 tokens; 512 for planning", "論文平均輸出 359 tokens；規劃取 512", [21]], end: ["—", "No peer-reviewed multi-turn total", "無同行審查的多輪累積統計", []] },
     { key: "Eng chat", cat: "info", share: 30, en: "General chat", zh: "一般對話", use: ["Tool calls / data analysis: simple tasks by SOP: call tools, query databases, draw charts", "工具調用／資料分析：依 SOP 完成簡單任務：調用工具、查詢資料庫、繪製圖表"],
-      one: ["4K", "about 150–4,000 tokens per call (first call)", "每次輸入約 150～4,000 tokens（首次呼叫）", [23]], out: ["512", "no peer-reviewed output length yet; 512 for planning", "尚無同行審查的輸出長度；暫以 512 規劃", []], end: ["64K", "end of task: mean 52.5K–80.1K context", "任務結束時：平均 52.5K～80.1K context", [24]] }
+      one: ["4K", "about 150–4,000 tokens per call (first call)", "每次輸入約 150～4,000 tokens（首次呼叫）", [23]], out: ["512", "planning value; no peer-reviewed statistic; preprint: per-step median 184–252, mean 415–690", "規劃值；無同行審查統計；預印本每步中位數 184～252、平均 415～690", [25]], end: ["64K", "end of task: mean 52.5K–80.1K context", "任務結束時：平均 52.5K～80.1K context", [24]] }
   ];
   /* David 2026-12-24 「4000的是反過來 70% 30%」: Phase 2 (4,000 people) flips the shares - general chat 70%, long documents 30% */
   var VTEAM = "aiso.visTeam";   /* David 2026-12-24 「我是要用這個呈現方式」: the engineering shares are editable like the department table */
@@ -1009,7 +1009,11 @@
       ref: "Lin, C., et al. Parrot: Efficient Serving of LLM-based Applications with Semantic Variable. USENIX OSDI 2024, pp. 929–945.", url: "https://www.usenix.org/conference/osdi24/presentation/lin-chaofan" },
     { n: 24, tip: ["Agent workloads: context at the end of a task, mean 52.5K–80.1K tokens (max about 170K)", "Agent 工作負載：任務結束時 context 平均 5.25 萬～8.01 萬 tokens（最大約 17 萬）"],
       inp: ["Input length: Section IV, Figs. 3–6 — context at the end of a task, mean 52.5K–80.1K tokens.", "輸入長度：第 IV 節、圖 3～6——任務結束時 context 平均 52.5K～80.1K tokens。"],
-      ref: "Yuan, Nayak, Kundu, Talati. Agentic AI Workload Characterization. IEEE IISWC 2026, pp. 377–391. DOI 10.1109/IISWC71020.2026.00041.", url: "https://doi.org/10.1109/IISWC71020.2026.00041" }
+      ref: "Yuan, Nayak, Kundu, Talati. Agentic AI Workload Characterization. IEEE IISWC 2026, pp. 377–391. DOI 10.1109/IISWC71020.2026.00041.", url: "https://doi.org/10.1109/IISWC71020.2026.00041" },
+    { n: 25, rel: ["low", "arXiv preprint, not peer reviewed; used only to place the 512 planning value.", "arXiv 預印本，未經同行審查；只用來對照 512 規劃值。"],
+      tip: ["Coding-agent traces: output per step, median 184–252, mean 415–690 tokens", "Coding agent 紀錄：每步輸出中位數 184～252、平均 415～690 tokens"],
+      loc: ["Section 5, Table 8 — output tokens per agent step: median 184–252, mean 415–690, P90 939–1,671.", "第 5 節、表 8——agent 每一步輸出 tokens：中位數 184～252、平均 415～690、P90 939～1,671。"],
+      ref: "TraceLab. arXiv 2606.30560 (preprint, not peer reviewed).", url: "https://arxiv.org/abs/2606.30560" }
   ];
   function vcite(ns) {
     return '<sup class="cz-cite">' + ns.map(function (n) { var r = VREFS[n - 1];
