@@ -2197,8 +2197,17 @@
           '<p class="cz-fine">' + hbi("One GPU, three models on it, 3 rounds per cell; R&D recomputed every request (0 failures, 0 cache-rule breaks). Measured ≈ weights + KV + about 1 GB per model; the planning value adds a safety margin. Planning value = the 2.1 formula: each model's (weights + KV + runtime) × (1 + headroom), KV from each model's llama.cpp ctx at the largest users tested. Measured = nvidia-smi peak, in GB (10⁹ bytes).",
             "單卡、三個模型同卡、每格 3 輪；研發部從每筆請求重算（0 失敗、0 違反 cache 規則）。實測 ≈ 權重＋KV＋每模型約 1 GB；規劃值多留的是安全餘量。規劃值＝2.1 同一套公式：三個模型各自（權重＋KV＋runtime）×（1＋餘量），KV 用各模型 llama.cpp ctx（測到的最大人數）。實測是 nvidia-smi 峰值，單位 GB（10⁹ bytes）。") + "</p>";
       } else {
-        h += (HPE2.runs7 || []).map(function (r) { return "<li>" + hbi("⑦ Peak 100 users · " + r.en, "⑦ 巔峰 100 人・" + r.zh) + " " + hpe2St(r) + "</li>"; }).join("") + "</ul>" +
-          '<p class="cz-fine">' + hbi("When ⑦ finishes: most requests at once per server, first token p95 and slowest tok/s per request, for each of the three runs.", "⑦ 跑完後換成實測：每台最多同時幾個請求、首字 p95、每請求最慢 tok/s，三組分開列。") + "</p>";
+        /* colors from HPE2.grades (David 12/28): tok/s >=20 green, 12-20 amber, <12 red; first token <=5 s green, >5 s amber */
+        var G = HPE2.grades || { tok: [20, 12], ttft: [5] }, gk = function (v) { return v >= G.tok[0] ? "g" : v >= G.tok[1] ? "o" : "r"; };
+        h += (HPE2.runs7 || []).map(function (r) {
+          var lv = (r.lv || []).map(function (x) {
+            return '<br><span class="cz-h7">' + hbi(x.n + " at once" + (x.partial ? " (" + x.rounds + " rounds so far)" : "") + ": ", x.n + " 人同時" + (x.partial ? "（目前 " + x.rounds + " 輪）" : "") + "：") +
+              '<b class="' + (x.ttft <= G.ttft[0] ? "g" : "o") + '">' + hbi("first token p95 " + x.ttft + " s", "首字 p95 " + x.ttft + " 秒") + "</b>" + hbi("｜", "｜") +
+              '<b class="' + gk(x.tok100) + '">' + hbi("slowest " + x.tok100.toFixed(1) + " tok/s (≥100 tokens; all " + x.tok.toFixed(1) + ")", "每人最慢 " + x.tok100.toFixed(1) + " tok/s（≥100 token；全部 " + x.tok.toFixed(1) + "）") + "</b>" + hbi("｜", "｜") +
+              hbi(x.pct + "% ≥20 tok/s｜" + x.mem.toFixed(1) + " GB per GPU｜" + x.fail + " failed of " + x.req.toLocaleString("en-US"), "≥20 tok/s 佔 " + x.pct + "%｜" + x.mem.toFixed(1) + " GB／卡｜" + x.fail + " 失敗（" + x.req.toLocaleString("en-US") + " 筆）") + "</span>"; }).join("");
+          return "<li>" + hbi("⑦ Peak 100 users · " + r.en, "⑦ 巔峰 100 人・" + r.zh) + " " + hpe2St(r) + lv + "</li>"; }).join("") + "</ul>" +
+          '<p class="cz-fine">' + hbi("8 GPUs × 3 models × 5 slots; per 100 users 70 long-document, 30 tool tasks; first token = worst of 3 rounds. Read speed from the ≥100-token value: the all-requests slowest is pulled down by very short tool replies. LiteLLM and LiteLLM + Redis are added when tested.",
+            "8 卡 × 3 模型 × 5 slots；每 100 人 70 人長文本、30 人工具任務；首字取 3 輪最差一輪。速度看 ≥100 token 那個值：全部請求的最慢值被很短的工具回應拉低。LiteLLM、LiteLLM＋Redis 測到再補。") + "</p>";
       }
       el.innerHTML = h;
     });

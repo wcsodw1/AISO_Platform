@@ -125,9 +125,50 @@
       "zh": "直連",
       "st": "run",
       "prog": [
-        "Paused 21:34: R&D fixing one tool-call request (100 users, round 1 done)",
-        "21:34 暫停：研發部修正一筆工具呼叫（100 人第 1 輪已完成）"
-      ]
+        "Direct: c100 and c8 done, c16 running; c24 / c48 / c72 not run yet; checked by R&D",
+        "直連：c100、c8 完成，c16 進行中；c24／c48／c72 未跑；研發部已核對"
+      ],
+      "res": [
+        "100 at once: first-token p95 1.9 s, 89% of requests ≥20 tok/s, 0 failures",
+        "100 人同時：首字 p95 1.9 秒、89% 請求 ≥20 tok/s、0 失敗"
+      ],
+      "lv": [
+        {
+          "n": 8,
+          "ttft": 0.82,
+          "tok": 16.2,
+          "tok100": 30.1,
+          "pct": 99.9,
+          "mem": 61.5,
+          "fail": 0,
+          "req": 2013,
+          "rounds": 3
+        },
+        {
+          "n": 16,
+          "ttft": 0.86,
+          "tok": 15.0,
+          "tok100": 29.6,
+          "pct": 99.9,
+          "mem": 65.0,
+          "fail": 0,
+          "req": 2431,
+          "rounds": 2,
+          "partial": true
+        },
+        {
+          "n": 100,
+          "ttft": 1.87,
+          "tok": 4.1,
+          "tok100": 11.3,
+          "pct": 89.1,
+          "mem": 75.3,
+          "fail": 0,
+          "req": 13329,
+          "rounds": 3
+        }
+      ],
+      "lv_note": "R&D 12/29: 8 GPUs x 3 models x 5 slots (24 servers, no LiteLLM); per 100 users 70 long-document, 30 tool tasks; ttft = worst round p95; tok = slowest per-user tok/s over all requests, tok100 = over requests with >=100 output tokens; mem GB per GPU. c100 round 2 voided and rerun (one input rejected by the Gemma template)."
     },
     {
       "k": "litellm",
