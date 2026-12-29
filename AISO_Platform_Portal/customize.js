@@ -871,10 +871,14 @@
   var VIS_TEAM = [
     /* David 12/29: single LLM call input and the whole-task context are kept apart; peer-reviewed sources only [21]-[24] */
     { key: "Eng long", cat: "longdoc", share: 70, en: "Long documents", zh: "長文本", use: ["SOP / RAG document lookup: look up SOPs", "SOP／RAG 文件查詢：查詢 SOP"],
-      one: ["4K", "mean input 3,647 tokens per call (most around 3,000)", "每次輸入平均 3,647 tokens（多數在 3,000 左右）", [21, 22]], out: ["512", "paper mean output 359 tokens; 512 for planning", "論文平均輸出 359 tokens；規劃取 512", [21]], end: [["≈9K–14K (16K slot)", "約 9K～14K（用 16K 槽）"], "5 follow-ups: 3.6K + 5×1K ≈ 9K<br>10 follow-ups: 3.6K + 10×1K ≈ 14K", "5 輪追問：3.6K＋5×1K ≈ 9K<br>10 輪追問：3.6K＋10×1K ≈ 14K", [],
-        ["No peer-reviewed multi-turn total; the number of rounds and about 1K per round (question + answer) are R&D assumptions. Keeping every round's retrieved passages: 5 × 4.6K ≈ 23K, needs a 32K slot.", "無同行審查的多輪累積統計；輪數和每輪約 1K（問＋答）是研發部假設。若每輪檢索段落都保留：5×4.6K ≈ 23K，需 32K 槽。"]] },
+      one: ["4K", "paper mean 3,647", "論文平均 3,647", [21, 22]],
+      out: ["0.5K", "paper mean 359", "論文平均 359", [21]],
+      end: ["9K–14K", "5–10 follow-ups; needs 16K context", "追問 5～10 輪；需 16K context", [],
+        ["Estimate: 3.6K + 5 × 1K ≈ 9K; 3.6K + 10 × 1K ≈ 14K. No peer-reviewed multi-turn total; the number of rounds and about 1K per round (question + answer) are R&D assumptions. Keeping every round's retrieved passages: 5 × 4.6K ≈ 23K, needs 32K context.", "推估：3.6K＋5×1K ≈ 9K；3.6K＋10×1K ≈ 14K。無同行審查的多輪累積統計；輪數和每輪約 1K（問＋答）是研發部假設。若每輪檢索段落都保留：5×4.6K ≈ 23K，需 32K context。"]] },
     { key: "Eng chat", cat: "info", share: 30, en: "General chat", zh: "一般對話", use: ["Tool calls / data analysis: simple tasks by SOP: call tools, query databases, draw charts", "工具調用／資料分析：依 SOP 完成簡單任務：調用工具、查詢資料庫、繪製圖表"],
-      one: ["4K", "about 150–4,000 tokens per call (first call)", "每次輸入約 150～4,000 tokens（首次呼叫）", [23]], out: ["512", "planning value; no peer-reviewed statistic; preprint: per-step median 184–252, mean 415–690", "規劃值；無同行審查統計；預印本每步中位數 184～252、平均 415～690", [25]], end: ["64K", "end of task: mean 52.5K–80.1K context", "任務結束時：平均 52.5K～80.1K context", [24]] }
+      one: ["4K", "first call 150–4,000", "首次呼叫 150～4,000", [23]],
+      out: ["0.5K", "planning value", "規劃值", [25], ["No peer-reviewed statistic. Preprint (TraceLab): per-step median 184–252, mean 415–690.", "無同行審查統計。預印本（TraceLab）：每步中位數 184～252、平均 415～690。"]],
+      end: ["64K", "end of task, mean 52.5K–80.1K", "任務結束時平均 52.5K～80.1K", [24]] }
   ];
   /* David 2026-12-24 「4000的是反過來 70% 30%」: Phase 2 (4,000 people) flips the shares - general chat 70%, long documents 30% */
   var VTEAM = "aiso.visTeam";   /* David 2026-12-24 「我是要用這個呈現方式」: the engineering shares are editable like the department table */
@@ -1717,15 +1721,16 @@
         asm: [["Gemma 4 26B measured at the 3 s bar; Qwen3.6 / Qwen3.8, 64K, Q8 and other machines untested. Price to be set.", "Gemma 4 26B 已在 3 秒門檻實測；Qwen3.6／Qwen3.8、64K、Q8 與其他機型待測。價格待定。"]] } };
     /* David 2026-12-22 「移動要 但vis改精簡」: the case keeps a short step 1 (people + input mix); the full table lives in General 1 Use */
     var pn = phase.people >= 4000 ? 2 : 1, bi = function (en, zh) { return en + '<small class="zhs">' + zh + "</small>"; };
+    /* David 12/29 「這邊的ui你覺得有什麼問題」: one format per cell - big value in K, one short line, details in the ○ hover */
+    var cell = function (c) { return '<td class="cz-vtk"><b>' + c[0] + "</b>" + (c[4] ? vdot("e", c[4][0], c[4][1]) : "") + (c[3].length ? vcite(c[3]) : "") + '<span class="cz-vtk-s">' + c[1] + '<small class="zhs">' + c[2] + "</small></span></td>"; };
     var teamRows = vrows.map(function (r, k) {
       return (k === 0 ? '<tr><th rowspan="' + vrows.length + '">Engineers<small class="zhs">工程師</small></th>' : "<tr>") +
         '<td class="cz-vsc">' + r.en + '<small class="zhs">' + r.zh + "</small></td>" +
         '<td><input class="cz-vmix cz-vteam" type="number" min="0" max="100" step="1" data-k="' + r.key + '" data-ph="' + pn + '" value="' + f1(r.share, 0) + '" aria-label="' + r.en + ' share"> %</td>' +
         "<td>" + r.use[0] + '<small class="zhs">' + r.use[1] + "</small></td>" +
-        '<td class="cz-vtk"><b>' + r.one[0] + "</b>" + (r.one[3].length ? vcite(r.one[3]) : "") + '<span class="cz-vtk-s">' + r.one[1] + '<small class="zhs">' + r.one[2] + "</small></span></td>" +
-        '<td class="cz-vtk"><b>' + r.out[0] + "</b>" + (r.out[3].length ? vcite(r.out[3]) : "") + '<span class="cz-vtk-s">' + r.out[1] + '<small class="zhs">' + r.out[2] + "</small></span></td>" +
-        '<td class="cz-vtk"><b>' + (4096 + (+r.out[0])).toLocaleString("en-US") + '</b><span class="cz-vtk-s">' + bi("4,096 + " + r.out[0] + " tokens; stress test 5,120 (output 1,024)", "4,096 ＋ " + r.out[0] + " tokens；壓力測試 5,120（輸出 1,024）") + "</span></td>" +
-        '<td class="cz-vtk"><b>' + (Array.isArray(r.end[0]) ? bi(r.end[0][0], r.end[0][1]) : r.end[0]) + "</b>" + (r.end[4] ? vdot("e", r.end[4][0], r.end[4][1]) : "") + (r.end[3].length ? vcite(r.end[3]) : "") + '<span class="cz-vtk-s">' + r.end[1] + '<small class="zhs">' + r.end[2] + "</small></span></td></tr>";
+        cell(r.one) + cell(r.out) +
+        '<td class="cz-vtk"><b>' + (4.096 + parseFloat(r.out[0])).toFixed(1) + 'K</b><span class="cz-vtk-s">' + bi("4,096 + 512; stress test 5,120", "4,096＋512；壓測 5,120") + "</span></td>" +
+        cell(r.end) + "</tr>";
     }).join("");
     var s1c = '<section class="cz-vis-step cz-v1c" id="plan-s1c">' + vhead(vh(1, "Use Case", "使用情境"), "", true) +
       '<p class="cz-vsum cz-v1line"><span class="cz-nw">People<small class="zhs">人數</small> <b>' + phase.people.toLocaleString("en-US") + '</b>' + vdot("k", "Customer input", "客戶提供") + '</span></p>' +
@@ -1733,9 +1738,9 @@
       '<div class="cz-vmixbar"><button type="button" class="cz-casebtn cz-vreset" id="czVteamReset">Reset shares<small class="zhs">還原預設比例</small></button>' +
       '<p>Back to the default shares' + vdot("e", "To confirm with the customer", "待客戶確認") + '<small class="zhs">回到頁面預設的比例</small></p></div>' +
       '<div class="wq-cap cz-vcap"><table class="cz-tb"><thead><tr><th>Department<small class="zhs">部門</small></th><th>Use case<small class="zhs">使用情境</small></th><th>Share<small class="zhs">比例</small></th><th>Tasks<small class="zhs">內容</small>' +
-        '</th><th>Single LLM call input<small class="zhs">單次 LLM 輸入</small></th><th>Single LLM call output<small class="zhs">單次 LLM 輸出</small></th><th>KV context per request<small class="zhs">KV 計算 context</small></th><th>Whole task (agent / RAG flow)<small class="zhs">整個流程（Agent／RAG）</small></th></tr></thead><tbody>' + teamRows + "</tbody></table></div>" +
-      '<p class="cz-fine">' + bi("Single call = tokens sent in one model call; it sets the KV cache. Whole task = context at the last call of an agent task; an agent resends its history, so its last call needs a slot this large unless the history is compacted.", "單次＝一次呼叫送進模型的 tokens，決定 KV cache。整個流程＝Agent 任務最後一次呼叫時的 context；Agent 每次都會重送歷史，除非壓縮歷史，否則最後一次呼叫需要這麼大的槽。") + "</p>" +
-      '<p class="cz-vtk-imp">' + bi("Memory impact (one GPU, three models × 5): a 4K slot fits (about 71 GB); a 64K slot for agent tasks does not (about 109 GB), and drops to 3 per model, 9 per GPU, 72 per server: 2 servers for the peak of 100. Compacting agent history to 32K keeps 15 per GPU (about 89 GB). Try it in 2.1.", "記憶體影響（單卡、三模型各 5 人）：4K 槽放得下（約 71 GB）；Agent 任務要 64K 槽時放不下（約 109 GB），每模型只能 3 人、每卡 9 人、一台 72 人，巔峰 100 人需 2 台。若把 Agent 歷史壓縮到 32K，仍可每卡 15 人（約 89 GB）。可在 2.1 互動計算試算。") + "</p>" +
+        '</th><th>Single LLM call input<small class="zhs">單次 LLM 輸入</small></th><th>Single LLM call output<small class="zhs">單次 LLM 輸出</small></th><th>KV context (input + output)<small class="zhs">KV 計算 context（輸入＋輸出）</small></th><th>Whole task (agent / RAG flow)<small class="zhs">整個流程（Agent／RAG）</small></th></tr></thead><tbody>' + teamRows + "</tbody></table></div>" +
+      '<p class="cz-fine">' + bi("Single call = tokens sent in one model call; it sets the KV cache. Whole task = context at the last call of an agent task; an agent resends its history, so its last call needs a context this large unless the history is compacted.", "單次＝一次呼叫送進模型的 tokens，決定 KV cache。整個流程＝Agent 任務最後一次呼叫時的 context；Agent 每次都會重送歷史，除非壓縮歷史，否則最後一次呼叫需要這麼大的 context。") + "</p>" +
+      '<p class="cz-vtk-imp">' + bi("Memory impact (one GPU, three models × 5): a 4K context fits (about 71 GB); a 64K context for agent tasks does not (about 109 GB), and drops to 3 per model, 9 per GPU, 72 per server: 2 servers for the peak of 100. Compacting agent history to 32K keeps 15 per GPU (about 89 GB). Try it in 2.1.", "記憶體影響（單卡、三模型各 5 人）：4K context 放得下（約 71 GB）；Agent 任務要 64K context 時放不下（約 109 GB），每模型只能 3 人、每卡 9 人、一台 72 人，巔峰 100 人需 2 台。若把 Agent 歷史壓縮到 32K，仍可每卡 15 人（約 89 GB）。可在 2.1 互動計算試算。") + "</p>" +
       "</section>";   /* David 12/29: the industry-mix link moved to the top of the page (under the title) */
     /* David 2026-12-22: step 1 Use Case moved from the 500-person case to General 1 Use (#czUseMix) */
     var um = $("#czUseMix"); if (um) um.innerHTML = '<div class="cz-vb cz-vis-phase-content">' + visRefs(s1, "1", VX.s1) + "</div>";
