@@ -1,50 +1,14 @@
 {
   "_note": "One status file for the PRO6000-HPE-2 retest, read by benchmark-hub.html (Next test) and customize.html (2.2, 2.3). st: todo | run | done. prog = progress text while running. res = numbers only after R&D has checked them.",
   "machine": "PRO6000-HPE-2",
-  "updated": "2026-12-29 21:00",
+  "updated": "2026-12-29 21:29",
   "cases": {
-    "1": {
-      "st": "done",
-      "prog": [
-        "Single GPU done 20:28; awaiting R&D check",
-        "單卡 20:28 完成；研發部核對中"
-      ]
-    },
-    "2": {
-      "st": "run",
-      "prog": [
-        "Rerun from 20:32 after the KV-check fix (voided rounds kept as records)",
-        "20:32 修正 KV 檢查後重跑（作廢的輪次保留紀錄）"
-      ]
-    },
-    "3": {
-      "st": "run",
-      "prog": [
-        "Rerun from 20:32 after the KV-check fix (voided rounds kept as records)",
-        "20:32 修正 KV 檢查後重跑（作廢的輪次保留紀錄）"
-      ]
-    },
-    "4": {
-      "st": "done",
-      "prog": [
-        "Single GPU done 20:28; awaiting R&D check",
-        "單卡 20:28 完成；研發部核對中"
-      ]
-    },
-    "5": {
-      "st": "run",
-      "prog": [
-        "Rerun from 20:32 after the KV-check fix (voided rounds kept as records)",
-        "20:32 修正 KV 檢查後重跑（作廢的輪次保留紀錄）"
-      ]
-    },
-    "6": {
-      "st": "run",
-      "prog": [
-        "Rerun from 20:32 after the KV-check fix (voided rounds kept as records)",
-        "20:32 修正 KV 檢查後重跑（作廢的輪次保留紀錄）"
-      ]
-    },
+    "1": {"st": "done", "prog": ["Single GPU done 21:26 (129 rounds, 0 failed); awaiting R&D check", "單卡 21:26 完成（129 輪，0 失敗）；研發部核對中"]},
+    "2": {"st": "done", "prog": ["Single GPU done 21:26 (129 rounds, 0 failed); awaiting R&D check", "單卡 21:26 完成（129 輪，0 失敗）；研發部核對中"]},
+    "3": {"st": "done", "prog": ["Single GPU done 21:26 (129 rounds, 0 failed); awaiting R&D check", "單卡 21:26 完成（129 輪，0 失敗）；研發部核對中"]},
+    "4": {"st": "done", "prog": ["Single GPU done 21:26 (129 rounds, 0 failed); awaiting R&D check", "單卡 21:26 完成（129 輪，0 失敗）；研發部核對中"]},
+    "5": {"st": "done", "prog": ["Single GPU done 21:26 (129 rounds, 0 failed); awaiting R&D check", "單卡 21:26 完成（129 輪，0 失敗）；研發部核對中"]},
+    "6": {"st": "done", "prog": ["Single GPU done 21:26 (129 rounds, 0 failed); awaiting R&D check", "單卡 21:26 完成（129 輪，0 失敗）；研發部核對中"]},
     "8": {
       "st": "todo"
     },
@@ -57,7 +21,8 @@
       "k": "direct",
       "en": "direct",
       "zh": "直連",
-      "st": "todo"
+      "st": "run",
+      "prog": ["8 GPUs, check round at 100 users, started 21:26", "8 張卡，100 人檢查輪，21:26 開始"]
     },
     {
       "k": "litellm",
