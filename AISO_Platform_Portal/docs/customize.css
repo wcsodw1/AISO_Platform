@@ -1257,3 +1257,7 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-vf-hd{white-space:nowrap}.cz .cz-vf-hd b{font-weight:700;color:var(--fx)}
 @media(max-width:600px){.cz .cz-vf-ab tr,.cz .cz-vf-sym tr{box-sizing:border-box}}
 .cz .cz-relsrc{margin-left:8px;color:#8fb8ff;text-decoration:underline}
+/* David 12/29 「特別hightlight 1.使用情境」「要看得出來在呼應」: same gold 1 badge as section 1 (.cz-vh > i), framed, click jumps there */
+.cz .cz-vf-uc{display:inline-flex;align-items:center;gap:8px;margin:0 6px;padding:0 10px 0 0;border:2px solid #e8d98a;background:rgba(232,217,138,.14);color:#e8d98a;font-weight:800;text-decoration:none;vertical-align:middle;line-height:1.3;white-space:nowrap;cursor:pointer}
+.cz .cz-vf-uc>i{display:grid;place-items:center;width:30px;height:30px;background:var(--gold,#c8b875);color:#10141c;font-style:normal;font-size:18px;font-weight:800}
+.cz .cz-vf-uc:hover{background:rgba(232,217,138,.26)}
