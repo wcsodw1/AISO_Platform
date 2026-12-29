@@ -1299,3 +1299,4 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz a.cz-vnum.cz-vcase-on{color:#6fdc9a;text-decoration:underline}
 .cz .cz-vcase-t th:nth-child(1){width:6%}.cz .cz-vcase-t th:nth-child(2),.cz .cz-vcase-t th:nth-child(3){width:16%}.cz .cz-vcase-t th:nth-child(5){width:12%}
 .cz .cz-vcase-t td:first-child{text-align:center}
+.cz .cz-vcase-t th:nth-child(1){width:5%}.cz .cz-vcase-t th:nth-child(2),.cz .cz-vcase-t th:nth-child(3){width:13%}.cz .cz-vcase-t th:nth-child(5){width:20%}.cz .cz-vcase-t th:nth-child(6){width:9%}
