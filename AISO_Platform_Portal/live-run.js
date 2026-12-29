@@ -110,6 +110,8 @@
     "B3-64K": ["⑥ General chat · worst 64K", "⑥ 一般對話・最壞 64K"], "C-100": ["⑦ Peak 100 users", "⑦ 100 人巔峰"], "R-staggered": ["⑧ Everyday use", "⑧ 日常使用"], "W-aligned": ["⑨ Worst case", "⑨ 最壞情況"] };
   var HVIA = { direct: ["direct", "直連"], litellm: ["LiteLLM", "LiteLLM"], redis: ["LiteLLM + Redis", "LiteLLM＋Redis"] };
   var hpeName = function (stage) {
+    var x = /^hpe2-(driver|cutin)(?:-np(\d+))?$/.exec(String(stage || ""));
+    if (x) { var e = x[1] === "driver" ? ["New driver check", "新驅動比對"] : ["Cut-in test", "插隊實驗"]; return [e[0] + (x[2] ? " · " + x[2] + " users" : ""), e[1] + (x[2] ? "・" + x[2] + " 人" : "")]; }
     var m = /^hpe2-(A0|A1|A2-16K|B0|B1|B2-32K|B3-64K|C-100|R-staggered|W-aligned)(?:-(direct|litellm|redis))?(?:-np(\d+))?(_off)?$/.exec(String(stage || ""));
     if (!m) return null; var c = HCODE[m[1]], v = m[2] ? HVIA[m[2]] : null;
     return [c[0] + (v ? " · " + v[0] : "") + (m[3] ? " · " + m[3] + " users" : "") + (m[4] ? " (no reuse)" : ""), c[1] + (v ? "・" + v[1] : "") + (m[3] ? "・" + m[3] + " 人" : "") + (m[4] ? "（不重用）" : "")]; };
