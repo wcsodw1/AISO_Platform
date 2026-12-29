@@ -1783,7 +1783,7 @@
       '<ul class="cz-fine cz-vdef"><li>' + bi("Single call: the tokens sent in one model call; they set the KV cache.", "單次：一次呼叫送進模型的 tokens，決定 KV cache。") + '</li><li>' + bi("Whole task: the context at the agent's last call; the history is resent every call unless compacted.", "整個流程：Agent 最後一次呼叫時的 context；每次都會重送歷史，除非壓縮。") + "</li></ul>" +
       /* David 12/29「目前的測試匹配到使用情境的部分加上去」: each use-case cell names its test case; the full list folds below (R&D plan, all to be tested) */
       '<details class="cz-vkvd cz-vcases" id="plan-cases"><summary>' + bi("Test cases for these use cases · 9, all to be tested (click to open)", "對應的測試案例：9 項，全部待測（點擊展開）") + "</summary>" +
-        '<div class="wq-cap"><table class="cz-tb cz-vcase-t"><thead><tr><th>' + bi("Use case", "使用情境") + "</th><th>" + bi("Column", "欄位") + "</th><th>" + bi("Test case", "測試案例") + "</th><th>" + bi("Status", "狀態") + "</th></tr></thead><tbody>" +
+        '<div class="wq-cap"><table class="cz-tb cz-vcase-t"><thead><tr><th>' + bi("Use case", "使用情境") + "</th><th>" + bi("Column", "欄位") + "</th><th>" + bi("Test case", "測試案例") + "</th><th>" + bi("How it is tested", "怎麼測") + "</th><th>" + bi("Status", "狀態") + "</th></tr></thead><tbody>" +
         [["Long documents","長文本","Single call 4K","單次 4K","A0","Full input about 4K; output ends naturally (cap 512).","完整輸入約 4K，輸出自然結束（上限 512）。"],
         ["Long documents","長文本","Whole task (main)","整個流程（主要）","A1","8 follow-ups on one topic, retrieval every round; length as measured.","同主題 8 輪追問，每輪重新檢索，長度依實測。"],
         ["Long documents","長文本","Whole task 16K","整個流程 16K","A2-16K","Keep earlier rounds' passages until close to 16K; a stress-test step.","保留前幾輪相關檢索段落，長到接近 16K；壓力測試級距。"],
@@ -1792,7 +1792,11 @@
         ["General chat","一般對話","Whole task 32K / 64K","整個流程 32K／64K","B2-32K · B3-64K","Accumulate to 32K / 64K; stress-test steps.","累積到 32K／64K；壓力測試級距。"],
         ["70 / 30 mix","70／30 混合","Peak 100 users","巔峰 100 人","C-100","Whole 8-GPU machine, 8 → 16 → 24 → 48 → 72 → 100 requests at once.","整台 8 卡，同時 8→16→24→48→72→100 個請求。"],
         ["Everyday use","日常使用","—","—","R-staggered","Start times spread out, with pauses; cache off. Cache on: awaiting David's decision.","每人開始時間錯開、有停頓，cache 關；cache 開待 David 決定。"],
-        ["Worst case","最壞情況","—","—","W-aligned","Everyone at the longest last round at the same time.","所有人同時在最長的最後一輪。"]].map(function (r) { return "<tr><td>" + bi(r[0], r[1]) + "</td><td>" + bi(r[2], r[3]) + '</td><td><b class="cz-vcase">' + r[4] + "</b>" + vdot("e", r[5], r[6]) + '</td><td class="cz-vcase-st">' + bi("To be tested", "待測") + "</td></tr>"; }).join("") +
+        ["Worst case","最壞情況","—","—","W-aligned","Everyone at the longest last round at the same time.","所有人同時在最長的最後一輪。"]].map(function (r) {
+          /* David 12/29「這邊才能點擊 但應該是benchmark result那邊有結果才可以導過去」: a code links only once its result is on Benchmark Result
+             (r[7] = [url, result en, result zh]); until then it is plain text and the status says to be tested */
+          var done = r[7], code = done ? '<a class="cz-vcase cz-vcase-on" href="' + done[0] + '">' + r[4] + "</a>" : '<span class="cz-vcase-off">' + r[4] + "</span>";
+          return "<tr><td>" + bi(r[0], r[1]) + "</td><td>" + bi(r[2], r[3]) + "</td><td>" + code + "</td><td>" + bi(r[5], r[6]) + '</td><td class="cz-vcase-st' + (done ? " ok" : "") + '">' + (done ? bi("Done · " + done[1], "完成・" + done[2]) : bi("To be tested", "待測")) + "</td></tr>"; }).join("") +
         "</tbody></table></div>" +
         '<ul class="cz-fine cz-vdef"><li>' + bi("Machine: PRO6000-HPE-2 (8 GPUs). A0–B3 on one GPU first, then C-100, R and W on the whole machine.", "機器：PRO6000-HPE-2（8 張卡）。先單卡跑 A0～B3，再整台跑 C-100、R、W。") + "</li><li>" +
         bi("Pass: first token p95 ≤ 5 s, every request ≥ 20 tok/s, 0 failures.", "合格標準：首字 p95 ≤ 5 秒、每個請求 ≥ 20 tok/s、0 失敗。") + "</li></ul></details>" +
