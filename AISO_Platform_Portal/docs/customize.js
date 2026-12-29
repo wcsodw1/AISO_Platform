@@ -2180,8 +2180,10 @@
       el.setAttribute("data-done", "1");
       var C = HPE2.cases || {}, NUM = ["①", "②", "③", "④", "⑤", "⑥"], h = '<p class="cz-hpe2-h">' + hbi("12/29 retest (PRO6000-HPE-2)", "12/29 重測（PRO6000-HPE-2）") + "</p><ul>";
       if (el.getAttribute("data-k") === "c22") {
-        h += NUM.map(function (x, i) { return "<li>" + x + " " + hpe2St(C[i + 1]) + "</li>"; }).join("") + "</ul>" +
-          '<p class="cz-fine">' + hbi("When ①–⑥ finish, each cell gets the measured peak memory next to the formula value (measured vs estimate).", "①～⑥ 跑完後，每格加上實測最高顯存，和公式算的對照（實測／預估）。") + "</p>";
+        h += NUM.map(function (x, i) { var c = C[i + 1] || {};
+          return "<li>" + x + " " + hpe2St(c) + (c.mem != null ? '<br><span class="cz-hmem">' + hbi("Measured peak memory: " + c.mem + " GB per GPU", "實測最高顯存：" + c.mem + " GB／卡") + "</span>" : "") + "</li>"; }).join("") + "</ul>" +
+          '<p class="cz-fine">' + hbi("One GPU, three models on it, 3 rounds per cell; R&D recomputed every request (0 failures, 0 cache-rule breaks). The formula estimate for each case will be placed next to the measured value once R&D provides it.",
+            "單卡、三個模型同卡、每格 3 輪；研發部從每筆請求重算（0 失敗、0 違反 cache 規則）。各情境的公式預估值，研發部提供後放在實測值旁邊對照。") + "</p>";
       } else {
         h += (HPE2.runs7 || []).map(function (r) { return "<li>" + hbi("⑦ Peak 100 users · " + r.en, "⑦ 巔峰 100 人・" + r.zh) + " " + hpe2St(r) + "</li>"; }).join("") + "</ul>" +
           '<p class="cz-fine">' + hbi("When ⑦ finishes: most requests at once per server, first token p95 and slowest tok/s per request, for each of the three runs.", "⑦ 跑完後換成實測：每台最多同時幾個請求、首字 p95、每請求最慢 tok/s，三組分開列。") + "</p>";
