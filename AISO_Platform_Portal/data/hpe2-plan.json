@@ -1,10 +1,10 @@
 {
   "_note": "One status file for the PRO6000-HPE-2 retest, read by benchmark-hub.html (Next test) and customize.html (2.2, 2.3). st: todo | run | done. prog = progress text while running. res = numbers only after R&D has checked them.",
   "machine": "PRO6000-HPE-2",
-  "updated": "2026-12-29 20:40",
+  "updated": "2026-12-29 20:35",
   "cases": {
-    "1": {"st": "run", "prog": ["Single GPU, 7 GPUs in parallel, started 20:25", "單卡，7 張卡同時跑，20:25 開始"]}, "2": {"st": "run", "prog": ["Single GPU, 7 GPUs in parallel, started 20:25", "單卡，7 張卡同時跑，20:25 開始"]}, "3": {"st": "run", "prog": ["Single GPU, 7 GPUs in parallel, started 20:25", "單卡，7 張卡同時跑，20:25 開始"]},
-    "4": {"st": "run", "prog": ["Single GPU, 7 GPUs in parallel, started 20:25", "單卡，7 張卡同時跑，20:25 開始"]}, "5": {"st": "run", "prog": ["Single GPU, 7 GPUs in parallel, started 20:25", "單卡，7 張卡同時跑，20:25 開始"]}, "6": {"st": "run", "prog": ["Single GPU, 7 GPUs in parallel, started 20:25", "單卡，7 張卡同時跑，20:25 開始"]},
+    "1": {"st": "done", "prog": ["Single GPU done 20:28; awaiting R&D check", "單卡 20:28 完成；研發部核對中"]}, "2": {"st": "run", "prog": ["Paused 20:28: KV check fix by R&D", "20:28 暫停：研發部修正 KV 檢查中"]}, "3": {"st": "run", "prog": ["Paused 20:28: KV check fix by R&D", "20:28 暫停：研發部修正 KV 檢查中"]},
+    "4": {"st": "done", "prog": ["Single GPU done 20:28; awaiting R&D check", "單卡 20:28 完成；研發部核對中"]}, "5": {"st": "run", "prog": ["Paused 20:28: KV check fix by R&D", "20:28 暫停：研發部修正 KV 檢查中"]}, "6": {"st": "run", "prog": ["Paused 20:28: KV check fix by R&D", "20:28 暫停：研發部修正 KV 檢查中"]},
     "8": {"st": "todo"}, "9": {"st": "todo"}
   },
   "runs7": [
