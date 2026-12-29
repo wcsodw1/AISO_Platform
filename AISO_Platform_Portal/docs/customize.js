@@ -2018,7 +2018,7 @@
         }).join("");
       })() +
       '<p class="cz-fine">' + bi("t = input + 1,024 output tokens; 2 = K and V; 2 B = f16. 1 GB = 10⁹ bytes; 1 MB = 1,048,576 bytes.", "t＝輸入＋輸出 1,024 tokens；2＝K 與 V；2 B＝f16。1 GB＝10⁹ bytes；1 MB＝1,048,576 bytes。") + "</p></details>";
-    var s1 = '<div class="cz-vmeas-p"><h4>' + bi("2.1 Memory budget: how it is calculated, in three steps", "2.1 記憶體需求：計算方式（三步驟）") + "</h4>" + visFormula() + "</div>";
+    var s1 = '<div class="cz-vmeas-p"><h4>' + bi("2.1 Memory budget: how it is calculated", "2.1 記憶體需求：計算方式") + "</h4>" + visFormula() + "</div>";
     var cfg = [["Engine", "引擎", "llama.cpp b12887 (baseline, no optimisation)", "llama.cpp b12887（基線，不含優化）"],
       ["Weights", "權重", "Q4_K_M: Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B", "Q4_K_M：Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B"],
       ["KV cache", "KV 快取", "f16, sized at start from the context", "f16，啟動時依 ctx 配好"],
