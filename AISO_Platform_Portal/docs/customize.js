@@ -1775,7 +1775,7 @@
       ["2", ["Requests per input length", "各長度請求數"], "C<sub>i</sub> = C × r<sub>i</sub>", "#1, r<sub>i</sub>"],
       ["3", ["Requests per model", "各模型請求數"], "C<sub>m,i</sub> = C<sub>i</sub> × s<sub>m</sub>", "#2, s<sub>m</sub>"],
       ["4", ["Tokens per request", "每請求總 tokens"], "T<sub>i</sub> = T<sub>in,i</sub> + T<sub>out</sub>", "T<sub>in</sub>, T<sub>out</sub>"],
-      ["5", ["KV per token, per attention layer", "每 token、每 attention 層 KV"], "e<sub>ℓ</sub> = 2 × H<sub>KV,ℓ</sub> × D<sub>ℓ</sub> × b", "D"],
+      ["5", ["KV per token, per attention layer", "每 token、每 attention 層 KV"], "e<sub>ℓ</sub> = 2 × H<sub>KV,ℓ</sub> × D<sub>ℓ</sub> × b", "H<sub>KV</sub>, D<sub>ℓ</sub>, b"],
       ["6", ["KV cache per request", "每請求 KV cache"], "KV<sub>m</sub>(T) <span>" + vfBi("(formula 6 below)", "（見下方公式 6）") + "</span>", "#4, #5"],
       ["7", ["KV per model", "每模型 KV 合計"], "K<sub>m</sub> = Σ<sub>i</sub> C<sub>m,i</sub> × KV<sub>m</sub>(T<sub>i</sub>)", "#3, #6"],
       ["8", ["Planned memory per model", "每模型規劃顯存"], "M<sub>m</sub> = (M<sub>w,m</sub> + K<sub>m</sub> + R<sub>m</sub>) × (1 + h)", "#7, M<sub>w</sub>, R, h"],
@@ -1801,28 +1801,34 @@
       [["Q4_K_M weights (files on the PRO6000)", "Q4_K_M 權重（PRO6000 實際檔案）"], VF_W[0].toFixed(2) + " GB", VF_W[1].toFixed(2) + " GB", VF_W[2].toFixed(2) + " GB"]];
     var KR = VF_K.map(function (k) { var t = k * 1024 + 1024, v = VC_M.map(function (m) { return vcKV(m, k); });
       return [k + "K + 1K (T = " + t.toLocaleString("en-US") + ")"].concat(v.map(f3)).concat(["<b>" + f3(vfKV(k)) + " GB</b>"]); });
-    return '<p class="cz-vf-lead">' + bi("2.1 lists formulas only, no numbers; 2.2 puts the three models' numbers in. “Uses” shows which earlier lines or parameters (C, D) each line needs.", "2.1 只列公式、沒有數字；2.2 才代入三個模型的數字。「用到」欄是這一條要先算好的前面幾條，或 C、D 的參數。") + "</p>" +
-      '<p class="cz-sub">' + bi("A · Memory Budget parameter table", "A．Memory Budget 計算參數總表") + "</p>" +
-      vfTable(["#", ["Item", "項目"], ["Formula", "公式"], ["Uses", "用到"]], A, "cz-vf-t cz-vf-ab") +
-      '<p class="cz-vf-h">' + '<span class="cz-vf-no">' + bi("Formula 6", "公式 6") + "</span>" + bi("KV cache per request", "每請求 KV cache") + "</p>" +
+    /* David 12/29 「要有前後關係」「前面a都還沒有計算的數字怎麼得到10-14張卡」「不然就是一次公式全部列完」「最下面一次呈現所有計算ABCD」:
+       all 14 formulas in one table first (formula 6, formula 11 on a shared GPU), then the calculation at the bottom in order
+       A parameters → B the three models' KV parameters → C formula 6 per model, ending with the KV per request 2.2 carries on with */
+    var kh = function (k, en, zh) { return '<p class="cz-vf-h"><span class="cz-vf-no">' + k + "</span>" + bi(en, zh) + "</p>"; };
+    var KVR = VF_K.map(function (k) { return "<b>" + f3(vfKV(k)) + " GB</b> (" + k + "K)"; });
+    return '<p class="cz-vf-lead">' + bi("Every formula first; the calculation follows at the bottom, A → B → C, and gives the KV per request that 2.2 carries on with.", "先一次列完全部公式；最下面依序計算 A → B → C，得出每請求 KV，2.2 接著用它算每卡人數。") + "</p>" +
+      '<p class="cz-sub">' + bi("All formulas", "全部公式") + "</p>" +
+      vfTable(["#", ["Item", "項目"], ["Formula", "公式"], ["Uses", "用到"]], A.concat(B), "cz-vf-t cz-vf-ab") +
+      '<p class="cz-fine">' + bi("Uses: #n is the result of formula n; symbols are parameters (values in A below).", "用到：#n＝第 n 條公式的結果；符號是參數（數值見下方 A）。") + "</p>" +
+      kh(bi("Formula 6", "公式 6"), "KV cache per request", "每請求 KV cache") +
       '<div class="cz-fx">KV<sub>m</sub>(T) = Σ<sub>ℓ∈Full</sub> e<sub>ℓ</sub> × T + Σ<sub>ℓ∈Sliding</sub> e<sub>ℓ</sub> × min(T, W<sub>ℓ</sub>) + S<sub>linear,m</sub></div>' +
       '<ul class="cz-vf-l"><li>' + bi("Full attention: KV grows with every token.", "全注意力：KV 隨 token 數增加。") + "</li>" +
       "<li>" + bi("Sliding window: keeps at most W tokens.", "滑動視窗：最多保留視窗長度 W。") + "</li>" +
       "<li>" + bi("Linear attention: a fixed state S_linear per request.", "線性注意力：每請求固定狀態 S_linear。") + "</li>" +
       "<li>" + bi("How KV adds up (formula 7): every request running at once holds its own KV until it ends, growing token by token up to T = input + output. llama.cpp reserves the maximum when it starts: context = NP × (input + 1,024).", "KV 怎麼累積（公式 7）：每個同時進行的請求各佔一份 KV，到結束才釋放；一份隨 token 增加到 T＝輸入＋輸出。llama.cpp 啟動時就先配好上限：ctx ＝ NP ×（輸入＋1,024）。") + "</li></ul>" +
-      '<p class="cz-sub">' + bi("B · Slots and GPUs", "B．GPU Slot 與卡數") + "</p>" +
-      '<p class="cz-vf-n">' + bi("B takes the per-request KV (#6) and the weights and runtime (C) from A, turns them into slots per GPU, then divides the requests per model (#3) by it to get GPUs.", "B 拿 A 的每請求 KV（#6）和參數表的權重、執行開銷，換算每卡能放幾個 slot，再用各模型請求數（#3）除以 slot 數，得到卡數。") + "</p>" +
-      vfTable(["#", ["Item", "項目"], ["Formula", "公式"], ["Uses", "用到"]], B, "cz-vf-t cz-vf-ab") +
-      '<p class="cz-vf-n">' + bi("13 and 14 assume each model has its own GPUs. Three models on one GPU share one memory limit, so their slots cannot be added up:", "公式 13、14 用在各模型獨占 GPU。三模型同卡共用一份顯存，不能把各模型的 slot 上限直接相加：") + "</p>" +
+      kh(bi("Formula 11", "公式 11"), "Three models on one GPU", "三模型同卡") +
+      '<p class="cz-vf-n">' + bi("Formulas 13 and 14 assume each model has its own GPUs. Three models on one GPU share one memory limit, so their slots cannot be added up:", "公式 13、14 用在各模型獨占 GPU。三模型同卡共用一份顯存，不能把各模型的 slot 上限直接相加：") + "</p>" +
       '<div class="cz-fx">NP<sub>mem,ABC</sub> = ⌊(U ÷ (1 + h) − Σ M<sub>w</sub> − Σ R) ÷ (KV<sub>A</sub> + KV<sub>B</sub> + KV<sub>C</sub>)⌋</div>' +
-      '<p class="cz-sub">' + bi("C · Parameters", "C．參數") + "</p>" +
+      '<p class="cz-sub">' + bi("Calculation", "計算") + "</p>" +
+      kh("A", "Memory Budget parameter table", "Memory Budget 計算參數總表") +
       vfTable([["Symbol", "符號"], ["Meaning", "意思"], ["Value", "現行值"]], SYM, "cz-vf-t") +
-      '<p class="cz-sub">' + bi("D · KV parameters of the three models", "D．三個模型的 KV cache 參數") + "</p>" +
-      vfTable([["Parameter", "參數"], "A · Gemma 4 26B", "B · Qwen3.6 35B", "C · Qwen3.8 27B"], MP, "cz-vf-t cz-vf-mp") +
-      '<p class="cz-sub">' + bi("E · Formula 6 for each model", "E．三個模型代入公式 6") + "</p>" +
+      kh("B", "KV parameters of the three models (formula 5)", "三個模型的 KV cache 參數（公式 5）") +
+      vfTable([["Parameter", "參數"], "Gemma 4 26B (A)", "Qwen3.6 35B (B)", "Qwen3.8 27B (C)"], MP, "cz-vf-t cz-vf-mp") +
+      kh("C", "Formula 6 for each model: KV per request", "三個模型代入公式 6：每請求 KV") +
       '<div class="cz-fx">KV<sub>A</sub>(T) = [5 × 4,096 × T + 25 × 8,192 × min(T, 1,024)] ÷ 10<sup>9</sup><br>KV<sub>B</sub>(T) = [10 × 2,048 × T + 62 × 2<sup>20</sup>] ÷ 10<sup>9</sup><br>KV<sub>C</sub>(T) = [16 × 4,096 × T + 147 × 2<sup>20</sup>] ÷ 10<sup>9</sup></div>' +
       vfTable([["Input + output", "輸入＋輸出"], "Gemma 4 26B", "Qwen3.6 35B", "Qwen3.8 27B", ["KV_ABC, one request each", "KV_ABC（三模型各 1 請求）"]], KR, "cz-vf-t") +
-      '<p class="cz-fine">' + bi("GB = 10⁹ bytes; MiB = 2²⁰ bytes. Per request, in GB.", "GB＝10⁹ bytes；MiB＝2²⁰ bytes。每請求，單位 GB。") + "</p>";
+      '<p class="cz-fine">' + bi("GB = 10⁹ bytes; MiB = 2²⁰ bytes. Per request, in GB.", "GB＝10⁹ bytes；MiB＝2²⁰ bytes。每請求，單位 GB。") + "</p>" +
+      '<p class="cz-vf-res">' + bi("Result: one request on each model needs " + KVR.join(" / ") + ". 2.2 puts it into formula 11 for the users per GPU.", "結果：三模型各 1 個請求需要 " + KVR.join("／") + "。2.2 接著代入公式 11，算每卡人數。") + "</p>";
   }
   /* 2.2 steps 1-4: the planning formula with the old runtime (5 GB per model), the NP1/3/4/5 estimate, the fit check, then
      the measured correction (R_actual) and the KV check against the 9 measured loads */
