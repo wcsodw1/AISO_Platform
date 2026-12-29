@@ -113,7 +113,10 @@
     },
     "8": {
       "st": "run",
-      "prog": ["8 GPUs, 100 users, new unused inputs, started 23:22", "8 張卡，100 人，新的未用過題目，23:22 開始"],
+      "prog": [
+        "8 GPUs, 100 users, new unused inputs, started 23:22",
+        "8 張卡，100 人，新的未用過題目，23:22 開始"
+      ],
       "note": [
         "New, unused questions (being prepared); reusing questions needs David's agreement",
         "用新的、未用過的題目（準備中）；重複使用須 David 同意"
@@ -172,8 +175,8 @@
       "zh": "直連",
       "st": "done",
       "prog": [
-        "c100, c8, c16, c24, c48 done; c72 rerun with a new question set (not enough questions); checked by R&D",
-        "c100、c8、c16、c24、c48 完成；c72 因題目不夠另開一組重跑；研發部已核對"
+        "All 6 levels done (8 / 16 / 24 / 48 / 72 / 100); checked by R&D",
+        "8／16／24／48／72／100 人 6 級完成；研發部已核對"
       ],
       "res": [
         "100 at once: first-token p95 1.9 s, 89% of requests ≥20 tok/s, 0 failures",
@@ -226,10 +229,17 @@
         },
         {
           "n": 72,
-          "rerun": true,
-          "why": [
-            "voided: direct tool questions ran out; rerunning 3 rounds with a new question set",
-            "作廢：直連的工具題用完，用新的題目組重跑 3 輪"
+          "ttft": 1.27,
+          "tok": 9.3,
+          "tok100": 15.7,
+          "pct": 97.3,
+          "mem": 68.9,
+          "fail": 0,
+          "req": 10500,
+          "rounds": 3,
+          "note": [
+            "New question set (mostly English glaive, no 'very long tool output' type), different from the other levels; the first r1 was voided for lack of questions. Its first token is lower than at 48 only because of the different set (shorter answers), not because 72 is faster.",
+            "c72 用的是新的題目組（大多是 glaive 英文，沒有『工具回傳很長』類），跟其他級距不同；原本的 r1 因題目不夠作廢。首字比 48 人低，是因為題目組不同（新題目回答比較短），不是 72 人比較快。"
           ]
         },
         {
@@ -342,10 +352,9 @@
       "en": "direct, 72 users rerun",
       "zh": "直連 72 人重跑",
       "st": "done",
-      "prog": ["Done 23:22 (3 rounds, 0 failed, new unused inputs); awaiting R&D check", "23:22 完成（3 輪，0 失敗，新題目）；研發部核對中"],
-      "note": [
-        "New, unused questions (being prepared); reusing questions needs David's agreement",
-        "用新的、未用過的題目（準備中）；重複使用須 David 同意"
+      "prog": [
+        "Done: results are in the direct row (72 at once)",
+        "完成：數字併在直連那一列（72 人）"
       ],
       "lbl": [
         "Peak · direct, 72 users rerun",
