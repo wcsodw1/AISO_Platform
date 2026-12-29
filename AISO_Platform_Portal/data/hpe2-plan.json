@@ -1,7 +1,7 @@
 {
   "_note": "One status file for the PRO6000-HPE-2 retest, read by benchmark-hub.html (Next test) and customize.html (2.2, 2.3). st: todo | run | done. prog = progress text while running. res = numbers only after R&D has checked them.",
   "machine": "PRO6000-HPE-2",
-  "updated": "2026-12-29 20:36",
+  "updated": "2026-12-29 21:00",
   "cases": {
     "1": {"st": "done", "prog": ["Single GPU done 20:28; awaiting R&D check", "單卡 20:28 完成；研發部核對中"]}, "2": {"st": "run", "prog": ["Rerun from 20:32 after the KV-check fix (voided rounds kept as records)", "20:32 修正 KV 檢查後重跑（作廢的輪次保留紀錄）"]}, "3": {"st": "run", "prog": ["Rerun from 20:32 after the KV-check fix (voided rounds kept as records)", "20:32 修正 KV 檢查後重跑（作廢的輪次保留紀錄）"]},
     "4": {"st": "done", "prog": ["Single GPU done 20:28; awaiting R&D check", "單卡 20:28 完成；研發部核對中"]}, "5": {"st": "run", "prog": ["Rerun from 20:32 after the KV-check fix (voided rounds kept as records)", "20:32 修正 KV 檢查後重跑（作廢的輪次保留紀錄）"]}, "6": {"st": "run", "prog": ["Rerun from 20:32 after the KV-check fix (voided rounds kept as records)", "20:32 修正 KV 檢查後重跑（作廢的輪次保留紀錄）"]},
@@ -12,5 +12,5 @@
     {"k": "litellm", "en": "LiteLLM, 1 process", "zh": "LiteLLM 1 個程序", "st": "todo"},
     {"k": "redis", "en": "LiteLLM + Redis, 8 processes", "zh": "LiteLLM＋Redis 8 個程序", "st": "todo"}
   ],
-  "extra": {"driver": {"st": "done", "prog": ["Done 20:20; checked by R&D", "20:20 完成；研發部已核對"], "res": ["Slowest per user: 1 user 56.4 / 60.3 / 42.5, 5 users 31.4 / 32.6 / 25.4 tok/s; within ±3% of 12/28", "1 人最慢 56.4／60.3／42.5、5 人最慢 31.4／32.6／25.4 tok/s；與 12/28 差 ±3% 內"]}, "cutin": {"st": "run", "prog": ["GPU 6, restarted 20:35", "GPU 6，20:35 重新開始"]}}
+  "extra": {"driver": {"st": "done", "prog": ["Done 20:20; checked by R&D", "20:20 完成；研發部已核對"], "res": ["Slowest per user: 1 user 56.4 / 60.3 / 42.5, 5 users 31.4 / 32.6 / 25.4 tok/s; within ±3% of 12/28", "1 人最慢 56.4／60.3／42.5、5 人最慢 31.4／32.6／25.4 tok/s；與 12/28 差 ±3% 內"]}, "cutin": {"st": "done", "prog": ["Done 20:59 (9 rounds); awaiting R&D check", "20:59 完成（9 輪）；研發部核對中"]}}
 }
