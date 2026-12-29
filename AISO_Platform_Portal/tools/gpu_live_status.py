@@ -291,20 +291,32 @@ def lr_publish(base):
     return True
 
 
-# ---- Second machine (David 12/29「下載狀況也在UI上面分享」): PRO6000 #2, GPU use + model downloads ----
-M2_HOST_FILE = os.path.expanduser("~/.config/aiso/pro6000_2_ssh_host")   # ssh alias, outside the repo, never written to the JSON
-M2_REL = ["data/live-status-2.json", "docs/data/live-status-2.json"]
+# ---- Extra machines (David 12/29「下載狀況也在UI上面分享」「請標注清楚 PRO6000-HPE-2」「未來還會有 PRO6000-HPE-1」) ----
+# ~/.config/aiso/extra_machines: one line "slug|public label|ssh alias"; the alias stays outside the repo and never reaches the JSON.
+# Each machine writes data/live-status-<slug>.json (GPU use + model downloads); data/live-machines.json lists them for live-gpu.js.
+EXTRA_FILE = os.path.expanduser("~/.config/aiso/extra_machines")
 M2_LAST = None
 
 
-def m2_query(now):
-    """Read-only: nvidia-smi and the download status file. Public JSON keeps model, file name, sizes, %, state only."""
+def extra_machines():
     try:
-        host = open(M2_HOST_FILE).read().strip()
+        return [l.strip().split("|") for l in open(EXTRA_FILE, encoding="utf-8") if l.strip() and not l.startswith("#") and len(l.strip().split("|")) == 3]
     except OSError:
-        return None
+        return []
+
+
+def extra_rel(slug):
+    return ["data/live-status-%s.json" % slug, "docs/data/live-status-%s.json" % slug]
+
+
+def extra_files():
+    return ["data/live-machines.json", "docs/data/live-machines.json"] + [r for m in extra_machines() for r in extra_rel(m[0])]
+
+
+def m_query(label, host, now):
+    """Read-only: nvidia-smi and the download status file. Public JSON keeps model, file name, sizes, %, state only."""
     cmd = 'nvidia-smi --query-gpu=index,utilization.gpu,memory.used,memory.total --format=csv,noheader,nounits; echo "##DL"; cat ~/aiso_team/models/download_status.json 2>/dev/null; echo "##END"'
-    d = {"machine": "PRO6000 #2 · 8 × RTX PRO 6000 Blackwell 96 GB", "checked_at": now.strftime("%Y-%m-%d %H:%M"), "stale_min": 15, "ok": True, "gpus": []}
+    d = {"machine": label + " · 8 × RTX PRO 6000 Blackwell 96 GB", "label": label, "checked_at": now.strftime("%Y-%m-%d %H:%M"), "stale_min": 15, "ok": True, "gpus": []}
     try:
         r = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", "-o", "RemoteCommand=none", "-o", "RequestTTY=no", "-T", "-n", host, cmd],
                            capture_output=True, text=True, timeout=60)
@@ -326,16 +338,27 @@ def m2_query(now):
             pass
     except Exception:
         d["ok"] = False; d["error"] = "No answer from the machine"
-    body = json.dumps(d, ensure_ascii=False, indent=1) + "\n"
-    for base in ([] if PUSHING else [ROOT]) + ([os.path.join(WT, "AISO_Platform_Portal")] if os.path.isdir(WT) else []):
-        for rel in M2_REL:
-            q = os.path.join(base, rel); os.makedirs(os.path.dirname(q), exist_ok=True); open(q, "w", encoding="utf-8").write(body)
     return d
+
+
+def m2_query(now):
+    ms = extra_machines()
+    if not ms:
+        return None
+    out = {m[0]: m_query(m[1], m[2], now) for m in ms}
+    files = {"data/live-machines.json": {"machines": [{"slug": m[0], "label": m[1]} for m in ms]}}
+    for slug, d in out.items():
+        files["data/live-status-%s.json" % slug] = d
+    for base in ([] if PUSHING else [ROOT]) + ([os.path.join(WT, "AISO_Platform_Portal")] if os.path.isdir(WT) else []):
+        for rel, d in files.items():
+            for r in (rel, "docs/" + rel):
+                q = os.path.join(base, r); os.makedirs(os.path.dirname(q), exist_ok=True); open(q, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
+    return out
 
 
 def m2_sig(d):
     if not d: return ""
-    return json.dumps([[{k: v for k, v in g.items()} for g in d["gpus"]], d["ok"], d.get("downloads")], sort_keys=True)
+    return json.dumps({k: [v["gpus"], v["ok"], v.get("downloads")] for k, v in d.items()}, sort_keys=True)
 
 
 def sig(d):
@@ -365,7 +388,7 @@ def push(d):
     write(d["gpus"], datetime.datetime.strptime(d["checked_at"], "%Y-%m-%d %H:%M").replace(tzinfo=TZ))
     git("add", *[sub + r for r in REL])
     if M2_LAST:
-        m2_query(datetime.datetime.strptime(d["checked_at"], "%Y-%m-%d %H:%M").replace(tzinfo=TZ)); git("add", *[sub + r for r in M2_REL])
+        m2_query(datetime.datetime.strptime(d["checked_at"], "%Y-%m-%d %H:%M").replace(tzinfo=TZ)); git("add", *[sub + r for r in extra_files()])
     if lr_changed and lr_publish(os.path.join(WT, "AISO_Platform_Portal")):
         git("add", sub + LR_REL, *[sub + r for r in LR_REPORT_REL])
     if git("diff", "--cached", "--quiet").returncode == 0:

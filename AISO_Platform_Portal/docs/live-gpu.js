@@ -83,14 +83,20 @@
           '<p class="lg-n">' + (it.state === "ok" ? bi("Same file as on PRO6000 (sha256 identical).", "檔案和 PRO6000 上的是同一份（sha256 相同）。") : it.state === "bad" ? bi("sha256 differs from PRO6000; to be downloaded again.", "sha256 與 PRO6000 不同，需重新下載。") : bi("sha256 is checked against PRO6000 when the download finishes.", "下載完成後與 PRO6000 比對 sha256。")) + "</p></details>";
       }).join("") + "</div>";
   }
-  var sec2 = document.createElement("section");
-  sec2.className = "lg-sec"; sec2.id = "live-gpu-2";
-  sec.insertAdjacentElement("afterend", sec2);
-  function load2() {
-    fetch("data/live-status-2.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { draw(d, sec2, ["PRO6000 #2", "PRO6000 第二台"]); }).catch(function () { sec2.remove(); });
+  /* extra machines (PRO6000-HPE-2, later PRO6000-HPE-1 ...): listed in data/live-machines.json, one section each */
+  var extra = {}, after = sec;
+  function loadExtra() {
+    fetch("data/live-machines.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (L) {
+      L.machines.forEach(function (m) {
+        var s2 = extra[m.slug];
+        if (!s2) { s2 = extra[m.slug] = document.createElement("section"); s2.className = "lg-sec"; s2.id = "live-gpu-" + m.slug; after.insertAdjacentElement("afterend", s2); after = s2; }
+        fetch("data/live-status-" + m.slug + ".json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+          .then(function (d) { draw(d, s2, [m.label, m.label]); }).catch(function () { s2.innerHTML = "<h2>" + bi("Live GPU status · " + m.label, "即時 GPU 使用狀況・" + m.label) + '</h2><p class="lg-upd late">' + bi("Status file not available", "狀態檔讀取失敗") + "</p>"; });
+      });
+    }).catch(function () {});
   }
   function load() {
-    load2();
+    loadExtra();
     fetch("data/live-status.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { draw(d, sec); }).catch(function () {
       sec.innerHTML = "<h2>" + bi("Live GPU status · PRO6000", "即時 GPU 使用狀況・PRO6000") + '</h2><p class="lg-upd late">' + bi("Status file not available", "狀態檔讀取失敗") + "</p>";
     });
