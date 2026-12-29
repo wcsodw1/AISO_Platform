@@ -871,9 +871,9 @@
   var VIS_TEAM = [
     /* David 12/29: single LLM call input and the whole-task context are kept apart; peer-reviewed sources only [21]-[24] */
     { key: "Eng long", cat: "longdoc", share: 70, en: "Long documents", zh: "長文本", use: ["SOP / RAG document lookup: look up SOPs", "SOP／RAG 文件查詢：查詢 SOP"],
-      one: ["4K", "about 3,000–3,650 tokens (RAGPulse mean 3,647)", "約 3,000～3,650 tokens（RAGPulse 平均 3,647）", [21, 22]], end: ["—", "No peer-reviewed multi-turn total", "無同行審查的多輪累積統計", []] },
+      one: ["4K", "about 3,000–3,650 tokens per call (mean 3,647)", "每次輸入約 3,000～3,650 tokens（平均 3,647）", [21, 22]], end: ["—", "No peer-reviewed multi-turn total", "無同行審查的多輪累積統計", []] },
     { key: "Eng chat", cat: "info", share: 30, en: "General chat", zh: "一般對話", use: ["Tool calls / data analysis: simple tasks by SOP: call tools, query databases, draw charts", "工具調用／資料分析：依 SOP 完成簡單任務：調用工具、查詢資料庫、繪製圖表"],
-      one: ["4K", "first call 150–4,000 tokens per prompt", "首次呼叫每則 150～4,000 tokens", [23]], end: ["64K", "end of task: mean 52.5K–80.1K context", "任務結束時：平均 52.5K～80.1K context", [24]] }
+      one: ["4K", "about 150–4,000 tokens per call (first call)", "每次輸入約 150～4,000 tokens（首次呼叫）", [23]], end: ["64K", "end of task: mean 52.5K–80.1K context", "任務結束時：平均 52.5K～80.1K context", [24]] }
   ];
   /* David 2026-12-24 「4000的是反過來 70% 30%」: Phase 2 (4,000 people) flips the shares - general chat 70%, long documents 30% */
   var VTEAM = "aiso.visTeam";   /* David 2026-12-24 「我是要用這個呈現方式」: the engineering shares are editable like the department table */
