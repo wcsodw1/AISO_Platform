@@ -2067,7 +2067,7 @@
     var sp = [["4K", [57.2, 60.1, 42.1], [43.4, 43.6, 32.8], [31.9, 32.6, 25.0]], ["8K", [54.8, 60.1, 43.1], [35.9, 35.8, 30.1], [24.7, 28.0, 21.2]], ["16K", [52.9, 58.2, 44.2], [28.5, 30.2, 24.8], [18.7, 19.4, 15.6]]];
     var tt = [["4K", "2.4", "7.6", "13.7"], ["8K", "4.6", "15.1", "26.3"], ["16K", "9.5", "31.2", "55.8"]];
     /* David 12/29 「模擬呈現到這裡」: 2.2 applies the formula to the three models, then the configuration and speed */
-    var s2 = '<div class="cz-vmeas-p"><h4>' + bi("2.2 Enterprise case: use cases and model compute", "2.2 導入企業案例：使用情境與模型計算量") + "</h4>" +
+    var s2 = '<div class="cz-vmeas-p"><h4>' + bi("2.2 Enterprise case: the memory each model needs in the use cases, by the 2.1 formulas", "2.2 導入企業案例：依 2.1 記憶體公式，算出各模型在使用情境下所需的顯存量") + "</h4>" +
       vfFlow([["Requests at once", "同時請求數", "100 (about 33 per model)", "100（每模型約 33）"],
         ["KV per request", "每請求 KV", VF_K.map(function (k) { return vfKV(k).toFixed(3); }).join(" / ") + " GB", VF_K.map(function (k) { return vfKV(k).toFixed(3); }).join("／") + " GB"],
         ["Users per GPU", "每卡人數", "15 (5 per model)", "15（每模型 5）"]]) +
