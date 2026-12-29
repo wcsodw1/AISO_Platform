@@ -1256,3 +1256,4 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-vf-next ul{margin:0;padding-left:1.2em}.cz .cz-vf-next li{margin:4px 0;font-size:17px;line-height:1.6;color:var(--iv)}.cz .cz-vf-next li small.zhs{font-size:17px}
 .cz .cz-vf-hd{white-space:nowrap}.cz .cz-vf-hd b{font-weight:700;color:var(--fx)}
 @media(max-width:600px){.cz .cz-vf-ab tr,.cz .cz-vf-sym tr{box-sizing:border-box}}
+.cz .cz-relsrc{margin-left:8px;color:#8fb8ff;text-decoration:underline}
