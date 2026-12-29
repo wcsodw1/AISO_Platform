@@ -1276,3 +1276,12 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz h3.cz-vh{font-size:30px;line-height:1.2}
 .cz h3.cz-vh small.zhs{font-size:30px;font-weight:800}
 .cz h3.cz-vh>i{flex:0 0 44px;width:44px;height:44px;font-size:24px}
+/* David 12/29「這邊排版？？？」: sizing-guide list = link, then its note after a colon, never glued together */
+.cz .cz-vfine li{margin:4px 0;line-height:1.6}
+.cz .cz-vfine-d,.cz .cz-vfine-d small.zhs{color:var(--iv,#f4efe4);font-size:16px;margin-left:0}
+/* test-case chips in the use-case table and the case list */
+.cz .cz-vcase{display:inline-block;margin:4px 0 0 6px;padding:0 6px;border:1px solid #c4b5fd;color:#c4b5fd;font-size:16px;font-weight:700;text-decoration:none;border-radius:0;line-height:1.5}
+.cz a.cz-vcase:hover{background:rgba(196,181,253,.12)}
+.cz b.cz-vcase{margin-left:0}
+.cz .cz-vcase-st{color:#f2b441;font-weight:700}
+.cz .cz-vcase-t{table-layout:fixed}
