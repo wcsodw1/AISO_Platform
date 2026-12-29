@@ -871,14 +871,14 @@
   var VIS_TEAM = [
     /* David 12/29: single LLM call input and the whole-task context are kept apart; peer-reviewed sources only [21]-[24] */
     { key: "Eng long", cat: "longdoc", share: 70, en: "Long documents", zh: "長文本", use: ["SOP / RAG document lookup: look up SOPs", "SOP／RAG 文件查詢：查詢 SOP"],
-      one: ["4K", "paper mean 3,647", "論文平均 3,647", [21, 22], null, "", 1],
+      one: ["4K", "paper mean 3,647", "論文平均 3,647", [21], null, "", 1],
       out: ["0.5K", "paper mean 359", "論文平均 359", [21]],
-      end: ["16K", "mean 9K–14K, 5–10 follow-ups", "平均 9K–14K，追問 5～10 輪", [],
-        ["Estimate: 3.6K + 5 × 1K ≈ 9K; 3.6K + 10 × 1K ≈ 14K. No peer-reviewed statistic; the number of rounds and about 1K per round are R&D assumptions. Keeping every round's retrieved passages: about 23K, needs 32K context.", "推估：3.6K＋5×1K ≈ 9K；3.6K＋10×1K ≈ 14K。沒有同行審查的統計，輪數和每輪約 1K 是研發部假設；若每輪檢索段落都保留，約 23K，需 32K context。"], "", 1] },
+      end: ["16K", "no study statistic; to be measured (8K / 16K)", "無研究統計；待實測（8K／16K）", [],
+        ["No peer-reviewed or preprint statistic of multi-turn RAG context was found. The 12/29 retest measures 8K and 16K (C8 / C16) as test points; they are R&D test choices, not study results.", "沒有找到同行審查或預印本的多輪 RAG context 統計。12/29 重測以 8K、16K（C8／C16）為測試點，這是研發部的測試選擇，不是研究結論。"], "", 1] },
     { key: "Eng chat", cat: "info", share: 30, en: "General chat", zh: "一般對話", use: ["Tool calls / data analysis: simple tasks by SOP: call tools, query databases, draw charts", "工具調用／資料分析：依 SOP 完成簡單任務：調用工具、查詢資料庫、繪製圖表"],
       one: ["4K", "first call 150–4,000", "首次呼叫 150～4,000", [23], null, "", 1],
       out: ["0.5K", "paper ≈ 50 per call; 512 = conservative cap", "論文每次約 50；512＝保守上限", [23]],
-      end: ["64K", "end of task, mean 52.5K–80.1K; 32K with history compaction", "任務結束時平均 52.5K～80.1K；歷史壓縮時 32K", [24], null, "", 1] }
+      end: ["64K", "end of task, mean 52.5K–80.1K (benchmarks)", "任務結束時平均 52.5K～80.1K（benchmark）", [24], ["[24] ran benchmark tasks with Claude Code (Qwen3.6-27B, Gemma4-31B), not a production trace: GAIA 52.5K–54.5K, Terminal-Bench 63.5K–65.1K, SWE-bench Pro 68.7K–80.1K; lighter data tasks (ADE) about 18K. 32K is a design option (history compaction), not a study result; the 12/29 retest measures it (T4C / T5C).", "[24] 是作者用 Claude Code 跑 benchmark 任務（Qwen3.6-27B、Gemma4-31B），不是正式環境紀錄：GAIA 52.5K～54.5K、Terminal-Bench 63.5K～65.1K、SWE-bench Pro 68.7K～80.1K；較輕的資料分析任務（ADE）約 18K。32K 是設計選項（壓縮歷史），不是研究結論；12/29 重測會量（T4C／T5C）。"], "", 1] }
   ];
   /* David 2026-12-24 「4000的是反過來 70% 30%」: Phase 2 (4,000 people) flips the shares - general chat 70%, long documents 30% */
   var VTEAM = "aiso.visTeam";   /* David 2026-12-24 「我是要用這個呈現方式」: the engineering shares are editable like the department table */
@@ -1005,15 +1005,15 @@
       ref: "Patel, P., et al. Splitwise: Efficient Generative LLM Inference Using Phase Splitting. ISCA 2024, DOI 10.1109/ISCA59077.2024.00019 (arXiv:2311.18677).", url: "https://arxiv.org/abs/2311.18677" },
     { n: 21, rel: ["high", "Findings of EMNLP 2026 (ACL, peer reviewed); the numbers come from a real production RAG trace.", "EMNLP 2026 Findings（ACL，同行審查）；數字來自正式環境的 RAG 實際紀錄。"], test: ["4K", "4K", "Output cap 512 (normal); also 1,024 for longer answers (context 5,120).", "輸出上限 512（一般）；另測 1,024（回答較長時，context 5,120）。"], tip: ["RAGPulse: production RAG trace, input clusters around 3,000 tokens (mean 3,647)", "RAGPulse：正式環境 RAG 紀錄，輸入集中在約 3,000 tokens（平均 3,647）"],
       inp: ["Input length: Section 3.1, Fig. 2: mean ≈ 3.7K", "輸入長度：第 3.1 節、圖 2：平均 ≈ 3.7K"],
-      ref: "Wang et al. RAGPulse: An Open-Source RAG Workload Trace to Optimize RAG Serving Systems. Findings of EMNLP 2026, pp. 7065–7076. DOI 10.18653/2026.findings-emnlp.335.", url: "https://aclanthology.org/2026.findings-emnlp.335" },
+      ref: "Wang, Z., et al. RAGPulse: A Real-World RAG Workload Capturing Authentic Temporal Reuse Patterns for Efficient Serving. Findings of EMNLP 2026, pp. 7065–7076. DOI 10.18653/2026.findings-emnlp.335.", url: "https://aclanthology.org/2026.findings-emnlp.335" },
     { n: 22, rel: ["mid", "ISCA 2025 (ACM/IEEE, peer reviewed), but about 512 tokens is the experiment setting, not a production statistic; used only as a lower bound.", "ISCA 2025（ACM/IEEE，同行審查），但約 512 tokens 是實驗設定，不是正式環境統計；只當下限。"], test: ["4K", "4K", "4K already covers this lower bound; the 4K value itself comes from [21].", "4K 已涵蓋這個下限；4K 本身依 [21]。"], tip: ["RAGO: RAG serving configuration, 5 passages × about 100 tokens, prompt about 512 tokens", "RAGO：RAG 服務設定，5 段 × 約 100 tokens，提示約 512 tokens"],
       inp: ["Input length: Section 4, Table 3: experiment setting, prompt ≈ 0.5K (lower bound)", "輸入長度：第 4 節、表 3：實驗設定，提示 ≈ 0.5K（下限）"],
       ref: "Jiang, W., et al. RAGO: Systematic Performance Optimization for Retrieval-Augmented Generation Serving. ISCA 2025, pp. 974–989. DOI 10.1145/3695053.3731093.", url: "https://doi.org/10.1145/3695053.3731093" },
     { n: 23, rel: ["high", "USENIX OSDI 2024 (peer reviewed); prompt and output lengths of production LLM applications.", "USENIX OSDI 2024（同行審查）；正式環境 LLM 應用的提示與輸出長度。"], test: ["4K", "4K"], out2: ["Section 3, Fig. 3a: output around 50 tokens per call", "第 3 節、圖 3a：每次輸出約 50 tokens", "output cap 512", "輸出上限 512", "512 is a conservative cap well above the ≈ 50 in the paper; memory is reserved for the cap.", "512 是保守上限，遠高於論文的約 50；記憶體照上限預留。"], tip: ["Parrot: production chained LLM calls, 150–4,000 tokens per prompt, output around 50 tokens", "Parrot：正式環境連續呼叫，每則提示 150～4,000 tokens、每次輸出約 50 tokens"],
-      inp: ["Input length: Section 3, Table 1: 0.15K–4K per prompt", "輸入長度：第 3 節、表 1：每則 0.15K～4K"],
+      inp: ["Input length: Section 3, Fig. 3a: 0.15K–4K per prompt", "輸入長度：第 3 節、圖 3a：每則 0.15K～4K"],
       ref: "Lin, C., et al. Parrot: Efficient Serving of LLM-based Applications with Semantic Variable. USENIX OSDI 2024, pp. 929–945.", url: "https://www.usenix.org/conference/osdi24/presentation/lin-chaofan" },
     { n: 24, rel: ["mid", "IEEE IISWC 2026 (peer reviewed), but the numbers come from benchmark agent runs, not production traffic.", "IEEE IISWC 2026（同行審查），但數字來自 benchmark 的 Agent 執行，不是正式環境流量。"], test: ["64K, 32K", "64K、32K", "64K from the paper; 32K is a design option (history compaction), not a number in the paper.", "64K 依論文；32K 是設計選項（歷史壓縮），論文沒有 32K 這個數字。"], tip: ["Agent workloads: context at the end of a task, mean 52.5K–80.1K tokens (max about 170K)", "Agent 工作負載：任務結束時 context 平均 5.25 萬～8.01 萬 tokens（最大約 17 萬）"],
-      inp: ["Input length: Section IV, Figs. 3–6: end of task, mean 52.5K–80.1K", "輸入長度：第 IV 節、圖 3～6：任務結束時平均 52.5K～80.1K"],
+      inp: ["Input length: Section IV, Fig. 4: end of task, mean 52.5K–80.1K", "輸入長度：第 IV 節、圖 4：任務結束時平均 52.5K～80.1K"],
       ref: "Yuan, Nayak, Kundu, Talati. Agentic AI Workload Characterization. IEEE IISWC 2026, pp. 377–391. DOI 10.1109/IISWC71020.2026.00041.", url: "https://doi.org/10.1109/IISWC71020.2026.00041" }
   ];
   /* David 12/29「可信度判斷標準跟邏輯是什麼要補上」「取這兩個的數字」「點擊可以看描述」: the grading rule sits at the top of every
@@ -1758,8 +1758,12 @@
       '<p>Back to the default shares' + vdot("e", "To confirm with the customer", "待客戶確認") + '<small class="zhs">回到頁面預設的比例</small></p></div>' +
       '<div class="wq-cap cz-vcap"><table class="cz-tb"><thead><tr><th>Department<small class="zhs">部門</small></th><th>Use case<small class="zhs">使用情境</small></th><th>Share<small class="zhs">比例</small></th><th>Tasks<small class="zhs">內容</small>' +
         '</th><th>Single LLM call input<small class="zhs">單次 LLM 輸入</small></th><th>Single LLM call output<small class="zhs">單次 LLM 輸出</small></th><th>KV context (input + output)<small class="zhs">KV 計算 context（輸入＋輸出）</small></th><th>Whole task (agent / RAG flow)<small class="zhs">整個流程（Agent／RAG）</small></th></tr></thead><tbody>' + teamRows + "</tbody></table></div>" +
-      '<p class="cz-fine">' + bi("Single call = tokens sent in one model call; it sets the KV cache. Whole task = context at the last call of an agent task; an agent resends its history, so its last call needs a context this large unless the history is compacted.", "單次＝一次呼叫送進模型的 tokens，決定 KV cache。整個流程＝Agent 任務最後一次呼叫時的 context；Agent 每次都會重送歷史，除非壓縮歷史，否則最後一次呼叫需要這麼大的 context。") + "</p>" +
-      '<p class="cz-vtk-imp">' + bi("Memory impact (one GPU, three models × 5): a 4K context fits (about 71 GB); a 64K context for agent tasks does not (about 109 GB), and drops to 3 per model, 9 per GPU, 72 per server: 2 servers for the peak of 100. Compacting agent history to 32K keeps 15 per GPU (about 89 GB). Try it in 2.1.", "記憶體影響（單卡、三模型各 5 人）：4K context 放得下（約 71 GB）；Agent 任務要 64K context 時放不下（約 109 GB），每模型只能 3 人、每卡 9 人、一台 72 人，巔峰 100 人需 2 台。若把 Agent 歷史壓縮到 32K，仍可每卡 15 人（約 89 GB）。可在 2.1 互動計算試算。") + "</p>" +
+      '<ul class="cz-fine cz-vdef"><li>' + bi("Single call: the tokens sent in one model call; they set the KV cache.", "單次：一次呼叫送進模型的 tokens，決定 KV cache。") + '</li><li>' + bi("Whole task: the context at the agent's last call; the history is resent every call unless compacted.", "整個流程：Agent 最後一次呼叫時的 context；每次都會重送歷史，除非壓縮。") + "</li></ul>" +
+      '<div class="cz-vtk-imp"><p class="cz-vtk-imp-h">' + bi("Memory: one 8-GPU machine is enough", "記憶體：一台八卡夠用") + vdot("e", "Weights 55.73 GB + runtime 0.4 GB per model + KV, × 1.15. Tool-call users at 4.6K: 559 GB; at 32K: 594 GB. Details in 2.1.", "權重 55.73 GB＋每模型執行開銷 0.4 GB＋KV，× 1.15。工具調用每人 4.6K：559 GB；32K：594 GB。細節見 2.1。") + '</p><ul>' +
+        '<li>' + bi("8 GPUs = 768 GB. Peak 100 people (70 long text, 30 tool calls) need at most 634 GB.", "八卡共 768 GB；巔峰 100 人（長文本 70、工具調用 30）最多需要 634 GB。") + '</li>' +
+        '<li>' + bi("634 GB is the worst case: all 30 tool-call users at the last 64K step at once.", "634 GB 是最壞情況：30 個工具調用的人同時在任務最後一步（64K）。") + '</li>' +
+        '<li>' + bi("So speed sets the machine count: 15 per GPU measured 12/28 → 120 per machine (retest pending).", "所以台數由速度決定：12/28 實測每卡 15 人 → 一台 120 人（待重測）。") + '</li>' +
+        '</ul></div>' +
       "</section>";   /* David 12/29: the industry-mix link moved to the top of the page (under the title) */
     /* David 2026-12-22: step 1 Use Case moved from the 500-person case to General 1 Use (#czUseMix) */
     var um = $("#czUseMix"); if (um) um.innerHTML = '<div class="cz-vb cz-vis-phase-content">' + visRefs(s1, "1", VX.s1) + "</div>";
@@ -1804,6 +1808,12 @@
       });
     });
   }
+  document.addEventListener("click", function (e) {
+    var li = e.target.closest(".cz-vf-flow li"); if (!li) return;
+    var ol = li.parentNode, i = Array.prototype.indexOf.call(ol.children, li), d = null, n = ol.nextElementSibling, k = 0;
+    while (n) { if (n.matches && n.matches("details.cz-fold1")) { if (k === i) { d = n; break; } k++; } n = n.nextElementSibling; }
+    if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
   new MutationObserver(function () { if (document.querySelector("p.cz-vf-step, p.cz-vf-kh")) czFold(document); }).observe(document.documentElement, { childList: true, subtree: true });
   /* David 12/29 「這樣一坨看的人視覺上很辛苦也非常不清楚 請套用到整個介面」(PF_UI): a note is a bold one-line conclusion
      plus one-sentence bullets; versions, sources and working go into the ? hover */
@@ -2018,7 +2028,7 @@
     var sp = [["4K", [57.2, 60.1, 42.1], [43.4, 43.6, 32.8], [31.9, 32.6, 25.0]], ["8K", [54.8, 60.1, 43.1], [35.9, 35.8, 30.1], [24.7, 28.0, 21.2]], ["16K", [52.9, 58.2, 44.2], [28.5, 30.2, 24.8], [18.7, 19.4, 15.6]]];
     var tt = [["4K", "2.4", "7.6", "13.7"], ["8K", "4.6", "15.1", "26.3"], ["16K", "9.5", "31.2", "55.8"]];
     /* David 12/29 「模擬呈現到這裡」: 2.2 applies the formula to the three models, then the configuration and speed */
-    var s2 = '<div class="cz-vmeas-p"><h4>' + bi("2.2 Three models (Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B): the three steps with the current models", "2.2 三個模型（Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B）：代入三步驟") + "</h4>" +
+    var s2 = '<div class="cz-vmeas-p"><h4>' + bi("2.2 Enterprise case in practice (use cases and model compute)", "2.2 導入企業案例實際狀況（使用情境與模型計算量）") + "</h4>" +
       vfFlow([["Requests at once", "同時請求數", "100 (about 33 per model)", "100（每模型約 33）"],
         ["KV per request", "每請求 KV", VF_K.map(function (k) { return vfKV(k).toFixed(3); }).join(" / ") + " GB", VF_K.map(function (k) { return vfKV(k).toFixed(3); }).join("／") + " GB"],
         ["Users per GPU", "每卡人數", "15 (5 per model)", "15（每模型 5）"]]) +
@@ -2064,7 +2074,7 @@
     /* R&D 12/29: the 12/28 run covered long documents only (4K / 8K / 16K); 64K tool calls were not in it, so 2.3 waits for the
        mixed retest (T5 / T5C) instead of showing a server count. No estimated numbers here until then. */
     var steps = [["One GPU: three models, 5 users each = 15 users; memory 61.5 / 63.8 / 68.3 GB ≤ 96 GB (4K / 8K / 16K).", "每張卡：三個模型各 5 人，共 15 人；顯存 61.5／63.8／68.3 GB ≤ 96 GB（4K／8K／16K）。"],
-      ["Speed: slowest user 25.0 at 4K, 21.2 at 8K (good), 15.6 at 16K (acceptable).", "速度：每人最慢 4K 25.0、8K 21.2（優），16K 15.6（可接受）。"]];
+      ["Speed: slowest user 25.0 at 4K, 21.2 at 8K (good), 15.6 at 16K (acceptable); 12/28, one round, output forced to 1,024: retest pending.", "速度：每人最慢 4K 25.0、8K 21.2（優），16K 15.6（可接受）；12/28 單輪、輸出強制 1,024，待重測。"]];
     var s3 = '<div class="cz-vmeas-p cz-vmeas-rec"><h4>' + bi("2.3 Recommended configuration: peak use and servers", "2.3 建議配置：巔峰使用狀況與機台") + "</h4>" +
       '<p class="cz-vrec-big">' + bi("To be retested (including 64K tool calls)", "待重測（含 64K 工具調用）") + "</p>" +
       '<p class="cz-vrec-sub">' + bi("The 12/28 run had long documents only; users per GPU and the number of servers will come from the mixed retest (long documents + tool calls, 32K and 64K).", "12/28 只測了長文本；每卡人數與台數等混合重測（長文本＋工具調用，含 32K、64K）的實測結果。") + "</p>" +

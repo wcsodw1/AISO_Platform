@@ -1233,3 +1233,13 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-relrule>summary{cursor:pointer;font-size:18px;color:#f3efe5}.cz .cz-relrule ul{margin:10px 0 6px;padding-left:20px}.cz .cz-relrule li{margin:6px 0;font-size:16px;line-height:1.6}
 .cz .cz-relrule p{margin:6px 0 0;font-size:16px;color:#e8d98a}.cz .cz-rr{display:inline-block;margin-right:10px;padding:0 8px;border:1px solid;font-weight:600}
 .cz .cz-rr.high{color:#6fdc9a}.cz .cz-rr.mid{color:#e8b86b}.cz .cz-rr.low{color:#ef8f78}
+/* David 12/29 「上面顏色匹配好嗎」: the step bar uses the same light blue as the step headings it points to; click jumps to that step */
+.cz .cz-vf-flow li{border-color:rgba(159,216,255,.45);background:rgba(159,216,255,.07);cursor:pointer}
+.cz .cz-vf-flow li:hover{border-color:#9fd8ff}
+.cz .cz-vf-flow li+li::before{color:#9fd8ff}
+.cz .cz-vf-fn{background:#9fd8ff;color:#10161d}
+.cz .cz-vf-ft,.cz .cz-vf-ft small.zhs{color:#9fd8ff}
+/* David 12/29 bullets: memory note = bold one-line conclusion + 3 bullets; definitions = 2 bullets */
+.cz .cz-vtk-imp-h{margin:0 0 6px;font-size:18px;font-weight:800;color:#f3ead8}
+.cz .cz-vtk-imp ul,.cz ul.cz-vdef{margin:4px 0 0;padding-left:1.3em}
+.cz .cz-vtk-imp li,.cz ul.cz-vdef li{margin:3px 0;font-size:17px;line-height:1.6}
