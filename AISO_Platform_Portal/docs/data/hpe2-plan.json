@@ -1,7 +1,7 @@
 {
   "_note": "One status file for the PRO6000-HPE-2 retest, read by benchmark-hub.html (Next test) and customize.html (2.2, 2.3). st: todo | run | done. prog = progress text while running. res = numbers only after R&D has checked them.",
   "machine": "PRO6000-HPE-2",
-  "updated": "2026-12-29 21:39",
+  "updated": "2026-12-29 22:26",
   "cases": {
     "1": {
       "st": "done",
@@ -124,10 +124,7 @@
       "en": "direct",
       "zh": "直連",
       "st": "run",
-      "prog": [
-        "Direct: c100 and c8 done, c16 running; c24 / c48 / c72 not run yet; checked by R&D",
-        "直連：c100、c8 完成，c16 進行中；c24／c48／c72 未跑；研發部已核對"
-      ],
+      "prog": ["100/8/16/24/48 users done 22:21; 72 users rerun later (tool inputs ran out)", "100／8／16／24／48 人 22:21 完成；72 人稍後重跑（工具題用完）"],
       "res": [
         "100 at once: first-token p95 1.9 s, 89% of requests ≥20 tok/s, 0 failures",
         "100 人同時：首字 p95 1.9 秒、89% 請求 ≥20 tok/s、0 失敗"
@@ -174,7 +171,8 @@
       "k": "litellm",
       "en": "LiteLLM, 1 process",
       "zh": "LiteLLM 1 個程序",
-      "st": "todo"
+      "st": "run",
+      "prog": ["8 GPUs, 100 users, started 22:24. New order: LiteLLM, then 9, 72 users, 8, cache-off control", "8 張卡，100 人，22:24 開始。新順序：LiteLLM → ⑨ → 72 人 → ⑧ → 不重用對照組"]
     },
     {
       "k": "redis",
