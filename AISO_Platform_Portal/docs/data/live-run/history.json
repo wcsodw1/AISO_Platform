@@ -1,0 +1,480 @@
+{
+ "updated": "2026-12-29",
+ "groups": [
+  {
+   "id": "aid305",
+   "name": [
+    "aiDAPTIV 3.05.1 · Muse Glimmer 15",
+    "aiDAPTIV 3.05.1・Muse Glimmer 15"
+   ],
+   "machine": "RTX PRO 6000",
+   "dates": "2026-12-23 – 12-24",
+   "stages": [
+    {
+     "id": "aidsmoke",
+     "name": [
+      "Smoke test",
+      "冒煙測試"
+     ],
+     "date": "2026-12-23",
+     "time": [
+      "20:13:00",
+      "20:28:21"
+     ],
+     "n": 12,
+     "ctx": [
+      "1K",
+      "4K",
+      "16K"
+     ],
+     "np": [
+      1
+     ],
+     "modes": [
+      [
+       "aiDAPTIV off",
+       "aiDAPTIV 關"
+      ],
+      [
+       "aiDAPTIV on (cold)",
+       "aiDAPTIV 開（冷啟動）"
+      ]
+     ],
+     "tok_s": [
+      24.4,
+      24.5
+     ],
+     "ttft_s": [
+      0.8,
+      2.8
+     ]
+    },
+    {
+     "id": "aidstd1",
+     "name": [
+      "Standard 1 (NP 1 / 5)",
+      "標準 1（NP 1／5）"
+     ],
+     "date": "2026-12-23",
+     "time": [
+      "20:36:06",
+      "21:43:29"
+     ],
+     "n": 216,
+     "ctx": [
+      "1K",
+      "4K",
+      "16K"
+     ],
+     "np": [
+      1,
+      5
+     ],
+     "modes": [
+      [
+       "aiDAPTIV off",
+       "aiDAPTIV 關"
+      ],
+      [
+       "aiDAPTIV on (cold)",
+       "aiDAPTIV 開（冷啟動）"
+      ],
+      [
+       "aiDAPTIV reload",
+       "aiDAPTIV 重載"
+      ]
+     ],
+     "tok_s": [
+      21.4,
+      24.2
+     ],
+     "ttft_s": [
+      0.9,
+      13.4
+     ]
+    },
+    {
+     "id": "aidstd2",
+     "name": [
+      "Standard 2 (NP 10 / 15 / 20)",
+      "標準 2（NP 10／15／20）"
+     ],
+     "date": "2026-12-23",
+     "time": [
+      "21:51:33",
+      "23:15:12"
+     ],
+     "n": 1080,
+     "ctx": [
+      "1K",
+      "4K",
+      "16K"
+     ],
+     "np": [
+      10,
+      15,
+      20
+     ],
+     "modes": [
+      [
+       "aiDAPTIV off",
+       "aiDAPTIV 關"
+      ],
+      [
+       "aiDAPTIV on (cold)",
+       "aiDAPTIV 開（冷啟動）"
+      ]
+     ],
+     "tok_s": [
+      10.9,
+      21.3
+     ],
+     "ttft_s": [
+      9.1,
+      53.0
+     ]
+    },
+    {
+     "id": "aidstd3",
+     "name": [
+      "Standard 3 (NP 30)",
+      "標準 3（NP 30）"
+     ],
+     "date": "2026-12-23",
+     "time": [
+      "21:57:11",
+      "22:30:19"
+     ],
+     "n": 600,
+     "ctx": [
+      "1K",
+      "4K",
+      "16K"
+     ],
+     "np": [
+      30
+     ],
+     "modes": [
+      [
+       "aiDAPTIV off",
+       "aiDAPTIV 關"
+      ],
+      [
+       "aiDAPTIV on (cold)",
+       "aiDAPTIV 開（冷啟動）"
+      ]
+     ],
+     "tok_s": [
+      8.2,
+      18.8
+     ],
+     "ttft_s": [
+      10.0,
+      79.5
+     ]
+    },
+    {
+     "id": "aidstd3b",
+     "name": [
+      "Standard 3b (NP 30, with reload)",
+      "標準 3b（NP 30，含重載）"
+     ],
+     "date": "2026-12-23",
+     "time": [
+      "22:42:59",
+      "23:49:50"
+     ],
+     "n": 1080,
+     "ctx": [
+      "1K",
+      "4K",
+      "16K"
+     ],
+     "np": [
+      30
+     ],
+     "modes": [
+      [
+       "aiDAPTIV off",
+       "aiDAPTIV 關"
+      ],
+      [
+       "aiDAPTIV on (cold)",
+       "aiDAPTIV 開（冷啟動）"
+      ],
+      [
+       "aiDAPTIV reload",
+       "aiDAPTIV 重載"
+      ]
+     ],
+     "tok_s": [
+      8.2,
+      17.9
+     ],
+     "ttft_s": [
+      14.0,
+      79.8
+     ]
+    },
+    {
+     "id": "aidwarm3b",
+     "name": [
+      "Warm start 3b (NP 10 / 15 / 20)",
+      "暖啟動 3b（NP 10／15／20）"
+     ],
+     "date": "2026-12-24",
+     "time": [
+      "01:13:42",
+      "02:27:31"
+     ],
+     "n": 1080,
+     "ctx": [
+      "1K",
+      "4K",
+      "16K"
+     ],
+     "np": [
+      10,
+      15,
+      20
+     ],
+     "modes": [
+      [
+       "aiDAPTIV on (cold)",
+       "aiDAPTIV 開（冷啟動）"
+      ],
+      [
+       "aiDAPTIV reload",
+       "aiDAPTIV 重載"
+      ]
+     ],
+     "tok_s": [
+      10.9,
+      21.5
+     ],
+     "ttft_s": [
+      1.7,
+      53.3
+     ]
+    },
+    {
+     "id": "aidwarm7b",
+     "name": [
+      "Warm start 7b (NP 30)",
+      "暖啟動 7b（NP 30）"
+     ],
+     "date": "2026-12-24",
+     "time": [
+      "01:14:02",
+      "01:49:39"
+     ],
+     "n": 720,
+     "ctx": [
+      "1K",
+      "4K",
+      "16K"
+     ],
+     "np": [
+      30
+     ],
+     "modes": [
+      [
+       "aiDAPTIV on (cold)",
+       "aiDAPTIV 開（冷啟動）"
+      ],
+      [
+       "aiDAPTIV reload",
+       "aiDAPTIV 重載"
+      ]
+     ],
+     "tok_s": [
+      8.2,
+      19.0
+     ],
+     "ttft_s": [
+      3.4,
+      79.6
+     ]
+    },
+    {
+     "id": "aidstd1o256",
+     "name": [
+      "Standard 1, output 256",
+      "標準 1・輸出 256"
+     ],
+     "date": "2026-12-24",
+     "time": [
+      "13:51:24",
+      "14:21:37"
+     ],
+     "n": 216,
+     "ctx": [
+      "1K",
+      "4K",
+      "16K"
+     ],
+     "np": [
+      1,
+      5
+     ],
+     "modes": [
+      [
+       "aiDAPTIV off",
+       "aiDAPTIV 關"
+      ],
+      [
+       "aiDAPTIV on (cold)",
+       "aiDAPTIV 開（冷啟動）"
+      ],
+      [
+       "aiDAPTIV reload",
+       "aiDAPTIV 重載"
+      ]
+     ],
+     "tok_s": [
+      16.4,
+      24.5
+     ],
+     "ttft_s": [
+      0.9,
+      13.3
+     ]
+    },
+    {
+     "id": "aidstd2o256",
+     "name": [
+      "Standard 2, output 256",
+      "標準 2・輸出 256"
+     ],
+     "date": "2026-12-24",
+     "time": [
+      "14:29:20",
+      "17:35:38"
+     ],
+     "n": 1620,
+     "ctx": [
+      "1K",
+      "4K",
+      "16K"
+     ],
+     "np": [
+      10,
+      15,
+      20
+     ],
+     "modes": [
+      [
+       "aiDAPTIV off",
+       "aiDAPTIV 關"
+      ],
+      [
+       "aiDAPTIV on (cold)",
+       "aiDAPTIV 開（冷啟動）"
+      ],
+      [
+       "aiDAPTIV reload",
+       "aiDAPTIV 重載"
+      ]
+     ],
+     "tok_s": [
+      4.6,
+      22.2
+     ],
+     "ttft_s": [
+      3.2,
+      53.6
+     ]
+    },
+    {
+     "id": "aidstd3o256",
+     "name": [
+      "Standard 3, output 256",
+      "標準 3・輸出 256"
+     ],
+     "date": "2026-12-24",
+     "time": [
+      "17:43:19",
+      "18:19:52"
+     ],
+     "n": 1080,
+     "ctx": [
+      "1K",
+      "4K",
+      "16K"
+     ],
+     "np": [
+      30
+     ],
+     "modes": [
+      [
+       "aiDAPTIV off",
+       "aiDAPTIV 關"
+      ],
+      [
+       "aiDAPTIV on (cold)",
+       "aiDAPTIV 開（冷啟動）"
+      ],
+      [
+       "aiDAPTIV reload",
+       "aiDAPTIV 重載"
+      ]
+     ],
+     "tok_s": [
+      3.1,
+      19.2
+     ],
+     "ttft_s": [
+      4.9,
+      80.3
+     ]
+    },
+    {
+     "id": "aidans",
+     "name": [
+      "Answer check (A2)",
+      "答案檢查（A2）"
+     ],
+     "date": "2026-12-23",
+     "time": [
+      "23:31:54",
+      "23:41:45"
+     ],
+     "n": 6,
+     "ctx": [
+      "1K",
+      "4K",
+      "16K"
+     ],
+     "np": [
+      1
+     ],
+     "modes": [
+      [
+       "aiDAPTIV off",
+       "aiDAPTIV 關"
+      ]
+     ],
+     "tok_s": null,
+     "ttft_s": [
+      0.8,
+      2.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abc",
+   "name": [
+    "Three models on one GPU · Memory Budget",
+    "三模型同卡・Memory Budget"
+   ],
+   "machine": "RTX PRO 6000",
+   "dates": "2026-12-28",
+   "note": [
+    "Gemma 4 26B + Qwen3.6 35B + Qwen3.8 27B, NP 1 / 3 / 5 × 4K / 8K / 16K, round 1 (9 cells). Per-request inputs were not published; a retest with a unique input for every request is requested.",
+    "Gemma 4 26B＋Qwen3.6 35B＋Qwen3.8 27B，NP 1／3／5 × 4K／8K／16K，第 1 輪（9 格）。逐筆輸入未發佈；已請測試部以每筆不同輸入重測。"
+   ],
+   "link": "customize.html#plan"
+  }
+ ]
+}
