@@ -1069,3 +1069,4 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 
 .cz .cz-vrel.high{border-left-color:#6fdc9a}.cz .cz-vrel.high b{color:#6fdc9a;border-color:rgba(111,220,154,.5)}
 .cz .cz-vrel.mid{border-left-color:#e8b86b}.cz .cz-vrel.mid b{color:#e8b86b;border-color:rgba(232,184,107,.5)}
+.cz .cz-vrel.low{border-left-color:#ef8f78}.cz .cz-vrel.low b{color:#ef8f78;border-color:rgba(239,143,120,.5)}
