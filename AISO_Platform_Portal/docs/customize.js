@@ -2124,8 +2124,7 @@
     var steps = [["One GPU: three models, 5 users each = 15 users; memory 61.5 / 63.8 / 68.3 GB ≤ 96 GB (4K / 8K / 16K).", "每張卡：三個模型各 5 人，共 15 人；顯存 61.5／63.8／68.3 GB ≤ 96 GB（4K／8K／16K）。"],
       ["Speed: slowest user 25.0 at 4K, 21.2 at 8K (good), 15.6 at 16K (acceptable); 12/28, one round, output forced to 1,024: retest pending.", "速度：每人最慢 4K 25.0、8K 21.2（優），16K 15.6（可接受）；12/28 單輪、輸出強制 1,024，待重測。"]];
     var s3 = '<div class="cz-vmeas-p cz-vmeas-rec"><h4>' + bi("2.3 Machine planning: machines for the peak", "2.3 機台規劃：巔峰需要幾台") + "</h4>" +
-      '<p class="cz-vrec-big">' + bi("To be retested: 64K tool calls not tested yet", "待重測：64K 工具調用尚未測") + "</p>" +
-      '<p class="cz-vrec-sub">' + bi("The 12/28 run had long documents only; users per GPU and the number of servers will come from the mixed retest (long documents + tool calls, 32K and 64K).", "12/28 只測了長文本；每卡人數與台數等混合重測（長文本＋工具調用，含 32K、64K）的實測結果。") + "</p>" +
+      /* David 12/29 「移除」: the "to be retested: 64K tool calls" heading and its note are gone */
       '<div class="cz-vpeak cz-vvs"><p><span>' + bi("Users per server", "可使用人數") + '</span><b class="cz-vc-na">' + bi("To be retested", "待重測") + "</b></p><i>vs</i><p><span>" + bi("Peak users", "巔峰使用人數") + "</span><b>100</b><em>500 × 20%</em></p></div>" +
       '<p class="cz-sub">' + bi("Measured 12/28 (long documents only)", "12/28 已測（只含長文本）") + "</p>" +
       '<ol class="cz-vsteps">' + steps.map(function (t) { return "<li>" + bi(t[0], t[1]) + "</li>"; }).join("") + "</ol>" +
