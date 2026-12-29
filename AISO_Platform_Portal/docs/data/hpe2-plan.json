@@ -3,14 +3,278 @@
   "machine": "PRO6000-HPE-2",
   "updated": "2026-12-29 21:00",
   "cases": {
-    "1": {"st": "done", "prog": ["Single GPU done 20:28; awaiting R&D check", "單卡 20:28 完成；研發部核對中"]}, "2": {"st": "run", "prog": ["Rerun from 20:32 after the KV-check fix (voided rounds kept as records)", "20:32 修正 KV 檢查後重跑（作廢的輪次保留紀錄）"]}, "3": {"st": "run", "prog": ["Rerun from 20:32 after the KV-check fix (voided rounds kept as records)", "20:32 修正 KV 檢查後重跑（作廢的輪次保留紀錄）"]},
-    "4": {"st": "done", "prog": ["Single GPU done 20:28; awaiting R&D check", "單卡 20:28 完成；研發部核對中"]}, "5": {"st": "run", "prog": ["Rerun from 20:32 after the KV-check fix (voided rounds kept as records)", "20:32 修正 KV 檢查後重跑（作廢的輪次保留紀錄）"]}, "6": {"st": "run", "prog": ["Rerun from 20:32 after the KV-check fix (voided rounds kept as records)", "20:32 修正 KV 檢查後重跑（作廢的輪次保留紀錄）"]},
-    "8": {"st": "todo"}, "9": {"st": "todo"}
+    "1": {
+      "st": "done",
+      "prog": [
+        "Single GPU done 20:28; awaiting R&D check",
+        "單卡 20:28 完成；研發部核對中"
+      ]
+    },
+    "2": {
+      "st": "run",
+      "prog": [
+        "Rerun from 20:32 after the KV-check fix (voided rounds kept as records)",
+        "20:32 修正 KV 檢查後重跑（作廢的輪次保留紀錄）"
+      ]
+    },
+    "3": {
+      "st": "run",
+      "prog": [
+        "Rerun from 20:32 after the KV-check fix (voided rounds kept as records)",
+        "20:32 修正 KV 檢查後重跑（作廢的輪次保留紀錄）"
+      ]
+    },
+    "4": {
+      "st": "done",
+      "prog": [
+        "Single GPU done 20:28; awaiting R&D check",
+        "單卡 20:28 完成；研發部核對中"
+      ]
+    },
+    "5": {
+      "st": "run",
+      "prog": [
+        "Rerun from 20:32 after the KV-check fix (voided rounds kept as records)",
+        "20:32 修正 KV 檢查後重跑（作廢的輪次保留紀錄）"
+      ]
+    },
+    "6": {
+      "st": "run",
+      "prog": [
+        "Rerun from 20:32 after the KV-check fix (voided rounds kept as records)",
+        "20:32 修正 KV 檢查後重跑（作廢的輪次保留紀錄）"
+      ]
+    },
+    "8": {
+      "st": "todo"
+    },
+    "9": {
+      "st": "todo"
+    }
   },
   "runs7": [
-    {"k": "direct", "en": "direct", "zh": "直連", "st": "todo"},
-    {"k": "litellm", "en": "LiteLLM, 1 process", "zh": "LiteLLM 1 個程序", "st": "todo"},
-    {"k": "redis", "en": "LiteLLM + Redis, 8 processes", "zh": "LiteLLM＋Redis 8 個程序", "st": "todo"}
+    {
+      "k": "direct",
+      "en": "direct",
+      "zh": "直連",
+      "st": "todo"
+    },
+    {
+      "k": "litellm",
+      "en": "LiteLLM, 1 process",
+      "zh": "LiteLLM 1 個程序",
+      "st": "todo"
+    },
+    {
+      "k": "redis",
+      "en": "LiteLLM + Redis, 8 processes",
+      "zh": "LiteLLM＋Redis 8 個程序",
+      "st": "todo"
+    }
   ],
-  "extra": {"driver": {"st": "done", "prog": ["Done 20:20; checked by R&D", "20:20 完成；研發部已核對"], "res": ["Slowest per user: 1 user 56.4 / 60.3 / 42.5, 5 users 31.4 / 32.6 / 25.4 tok/s; within ±3% of 12/28", "1 人最慢 56.4／60.3／42.5、5 人最慢 31.4／32.6／25.4 tok/s；與 12/28 差 ±3% 內"]}, "cutin": {"st": "done", "prog": ["Done 20:59 (9 rounds); awaiting R&D check", "20:59 完成（9 輪）；研發部核對中"]}}
+  "extra": {
+    "driver": {
+      "st": "done",
+      "prog": [
+        "Done 20:20; checked by R&D",
+        "20:20 完成；研發部已核對"
+      ],
+      "res": [
+        "Slowest per user: 1 user 56.4 / 60.3 / 42.5, 5 users 31.4 / 32.6 / 25.4 tok/s; within ±3% of 12/28",
+        "1 人最慢 56.4／60.3／42.5、5 人最慢 31.4／32.6／25.4 tok/s；與 12/28 差 ±3% 內"
+      ]
+    },
+    "cutin": {
+      "st": "done",
+      "prog": [
+        "Done 20:59 (9 rounds); checked by R&D",
+        "20:59 完成（9 輪）；研發部已核對"
+      ],
+      "res": [
+        "64K cut-in: the 4 users on the same model drop to 1.6–4.2 tok/s while it is read, other models stay ≥20; with cache on (same user continuing) first token 19–45 s → 0.4–0.8 s",
+        "64K 插隊：同模型 4 人讀入期間降到 1.6～4.2 tok/s，其他模型維持 ≥20；cache 開（同人接著問）首字 19～45 秒 → 0.4～0.8 秒"
+      ],
+      "detail": {
+        "say": [
+          "A long document only slows the users on the same model, and only for the tens of seconds while it is read; when the same user continues and reuses their own cache, there is almost no effect.",
+          "長文件只會拖慢同一個模型的人，而且只在它讀入的那幾十秒；同一個人接著問、重用自己的 cache 時，幾乎沒影響。"
+        ],
+        "cond": [
+          "PRO6000-HPE-2, one GPU, 14 users generating + 1 long request cut in, 3 rounds per run, the long request rotated over the three models.",
+          "PRO6000-HPE-2，單卡，14 人持續生成＋插入 1 個長請求，每組 3 輪，長請求輪流放在三個模型。"
+        ],
+        "head": [
+          [
+            "Run",
+            "組"
+          ],
+          [
+            "Long request",
+            "長請求"
+          ],
+          [
+            "First token (s): Gemma / Qwen3.6 / Qwen3.8",
+            "首字（秒）：Gemma／Qwen3.6／Qwen3.8"
+          ],
+          [
+            "Same-model 4 users while read, tok/s",
+            "同模型 4 人讀入期間 tok/s"
+          ],
+          [
+            "Other two models, tok/s",
+            "其他兩個模型 tok/s"
+          ]
+        ],
+        "rows": [
+          [
+            [
+              "G1"
+            ],
+            [
+              "64K, cache off",
+              "64K，cache 關"
+            ],
+            [
+              [
+                "24.2",
+                "o"
+              ],
+              [
+                "19.1",
+                "o"
+              ],
+              [
+                "45.3",
+                "r"
+              ]
+            ],
+            [
+              [
+                "3.1",
+                "r"
+              ],
+              [
+                "4.2",
+                "r"
+              ],
+              [
+                "1.6",
+                "r"
+              ]
+            ],
+            [
+              [
+                "20.3–34.4",
+                "g"
+              ]
+            ]
+          ],
+          [
+            [
+              "G2"
+            ],
+            [
+              "64K, cache on (only the new 107–286 tokens recomputed)",
+              "64K，cache 開（只重算新的 107～286 token）"
+            ],
+            [
+              [
+                "0.83",
+                "g"
+              ],
+              [
+                "0.36",
+                "g"
+              ],
+              [
+                "0.62",
+                "g"
+              ]
+            ],
+            [
+              [
+                "14.5",
+                "o"
+              ],
+              [
+                "16.6",
+                "o"
+              ],
+              [
+                "6.5",
+                "r"
+              ]
+            ],
+            [
+              [
+                "25.0–45.2",
+                "g"
+              ]
+            ]
+          ],
+          [
+            [
+              "G3"
+            ],
+            [
+              "32K, cache off",
+              "32K，cache 關"
+            ],
+            [
+              [
+                "10.5",
+                "g"
+              ],
+              [
+                "8.9",
+                "g"
+              ],
+              [
+                "20.3",
+                "o"
+              ]
+            ],
+            [
+              [
+                "4.0",
+                "r"
+              ],
+              [
+                "4.3",
+                "r"
+              ],
+              [
+                "1.9",
+                "r"
+              ]
+            ],
+            [
+              [
+                "20.0–35.4",
+                "g"
+              ]
+            ]
+          ]
+        ],
+        "bul": [
+          [
+            "All three runs: 0 failures, 0 rule breaks, longest pause 0.84 s; slower, but never fully stopped.",
+            "三組都是 0 失敗、0 違規，最長停頓 0.84 秒：會變慢，但不會完全停住。"
+          ],
+          [
+            "Once the long request starts generating, everyone is back to ≥17.7 tok/s; after it ends the slowest is 22.4–24.0.",
+            "長請求一開始生成，所有人都回到 ≥17.7 tok/s；結束後最慢 22.4～24.0。"
+          ],
+          [
+            "G2 same-model tok/s covers a window under 1 s; for reference only.",
+            "G2 同模型 tok/s 的時間段 <1 秒，僅供參考。"
+          ]
+        ],
+        "note": [
+          "Notes: the background is a measurement load with output forced long (ignore_eos); ctx 106,496 for the first two rounds, 131,072 for the rest; ctx does not affect speed.",
+          "備註：背景是量測用的負載，輸出強制拉長（ignore_eos）；前兩輪 ctx 106,496，其餘 131,072，ctx 不影響速度。"
+        ]
+      }
+    }
+  }
 }

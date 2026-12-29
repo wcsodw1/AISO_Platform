@@ -59,6 +59,8 @@
     ".bh-mbar button:hover .bh-pp,.bh-mbar button:focus .bh-pp{display:block}.bh-mh{margin:0 0 4px;font-size:20px;color:#9fd8ff;font-weight:700}",
     ".bh-plan li{grid-template-columns:30px 1fr auto}.bh-plan .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}",
     ".bh-plan .st{white-space:nowrap;color:#e8c46a}.bh-plan .st.run{color:#9fd8ff}.bh-plan .st.done{color:#6fdc9a}.bh-sub{margin:10px 0 2px;color:#e8d98a;font-weight:700}",
+    ".bh-xt{overflow-x:auto;margin:6px 0}.bh-xt table{border-collapse:collapse;font-size:16px;min-width:520px}.bh-xt th,.bh-xt td{border-bottom:1px solid rgba(159,216,255,.25);padding:4px 6px;text-align:left;color:#f3ead8;vertical-align:top}.bh-xt th{color:#9fd8ff}",
+    ".bh-pp .g{color:#6fdc9a}.bh-pp .o{color:#e8c46a}.bh-pp .r{color:#ef8f78}.bh-pp ul{margin:6px 0;padding-left:18px;color:#f3ead8}.bh-pp small{display:block;font-size:16px;color:#c9bfa9}.bh-x .n{background:#9fd8ff}.bh-plan .bh-pp li{display:list-item;padding:2px 0;border:0;background:none;cursor:auto}",
     ".bh-gpus{list-style:none;margin:0 0 10px;padding:0;font-size:16px}.bh-gpus li{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.08);color:#c9bfa9}.bh-gpus li.run{color:#f3ead8}.bh-gpus li.ok .s{color:#6fdc9a}.bh-gpus li.bad .s{color:#ef8f78}.bh-gpus b{color:#9fd8ff;margin-right:6px}",
     ".bh-m{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:0 0 10px}",
     ".bh-m div{border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:8px 10px}.bh-m small{display:block;font-size:16px;color:#c9bfa9}.bh-m b{font-size:22px;color:#f3ead8}",
@@ -233,6 +235,16 @@
       if (cur !== "hpe2") return;
       P = P || {}; var C = P.cases || {}, R7 = P.runs7 || [], X = P.extra || {};
       var by = function (n) { return CASES[n - 1]; };
+      /* extra items: status on the line; R&D-checked result and its table on hover (numbers only once R&D has checked them) */
+      var cc = function (c) { return '<span class="' + (c[1] || "") + '">' + esc(c[0]) + "</span>"; };
+      var xr = function (nm, o) { o = o || {}; var D = o.detail, h = "";
+        if (o.res) h += "<b>" + bi(esc(o.res[0]), esc(o.res[1])) + "</b>";
+        if (D) h += (D.say ? "<br>" + bi(esc(D.say[0]), esc(D.say[1])) : "") + (D.cond ? '<br><small>' + bi(esc(D.cond[0]), esc(D.cond[1])) + "</small>" : "") +
+          '<div class="bh-xt"><table><thead><tr>' + D.head.map(function (x) { return "<th>" + bi(esc(x[0]), esc(x[1])) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+          D.rows.map(function (r) { return "<tr><td>" + esc(r[0][0]) + "</td><td>" + bi(esc(r[1][0]), esc(r[1][1])) + "</td>" + r.slice(2).map(function (cs) { return "<td>" + cs.map(cc).join("／") + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" +
+          (D.bul ? "<ul>" + D.bul.map(function (b) { return "<li>" + bi(esc(b[0]), esc(b[1])) + "</li>"; }).join("") + "</ul>" : "") + (D.note ? "<small>" + bi(esc(D.note[0]), esc(D.note[1])) + "</small>" : "");
+        return '<li tabindex="0"><span class="n">+</span><span class="t">' + bi(nm[0] + " (" + nm[2] + ")", nm[1] + "（" + nm[3] + "）") + '</span><span class="st ' + (o.st || "todo") + '">' + bi((STL[o.st] || STL.todo)[0], (STL[o.st] || STL.todo)[1]) + "</span>" +
+          '<span class="bh-pp">' + (o.prog ? bi(esc(o.prog[0]), esc(o.prog[1])) + (h ? "<br>" : "") : "") + (h || (o.prog ? "" : bi("To be tested", "待測"))) + "</span></li>"; };
       var xs = function (o, k) { o = o || {}; var t = (STL[o.st] || STL.todo)[k]; return (k ? t : t.toLowerCase()) + (o.prog ? (k ? "・" : " · ") + o.prog[k] : ""); };
       var r7 = function (k) { return R7.filter(function (x) { return x.k === k; })[0] || { en: k, zh: k, st: "todo" }; };
       var c7 = function (k) { var o = r7(k); return row(by(7), bi("Peak 100 users · " + o.en, "巔峰 100 人・" + o.zh), o); };
@@ -242,8 +254,7 @@
         '<ol class="bh-plan">' + [1, 2, 3, 4, 5, 6].map(function (n) { return row(by(n), bi(by(n)[1], by(n)[2]), C[n]); }).join("") + "</ol>" +
         '<p class="bh-sub">' + bi("Whole machine, 8 GPUs, in this order (⑦ = 70 / 30 mix)", "整台 8 卡，依序（⑦＝70／30 混合）") + "</p>" +
         '<ol class="bh-plan">' + c7("direct") + row(by(9), bi(by(9)[1], by(9)[2]), C[9]) + c7("litellm") + c7("redis") + row(by(8), bi(by(8)[1], by(8)[2]), C[8]) + "</ol>" +
-        '<p class="bh-fine">' + bi("Also: new driver check (before the run, " + xs(X.driver, 0) + "), cut-in test (one GPU, after ⑥, " + xs(X.cutin, 0) + ").",
-          "另外：新驅動比對（開跑前，" + xs(X.driver, 1) + "）、插隊實驗（單卡，⑥ 之後，" + xs(X.cutin, 1) + "）") + "</p>" +
+        '<p class="bh-sub">' + bi("Also", "另外") + "</p>" + '<ol class="bh-plan bh-x">' + xr(["New driver check", "新驅動比對", "before the run", "開跑前"], X.driver) + xr(["Cut-in test", "插隊實驗", "one GPU, after ⑥", "單卡，⑥ 之後"], X.cutin) + "</ol>" +
         '<p class="bh-fine"><a href="customize.html#plan-cases">' + bi("Test-case table →", "測試案例表 →") + "</a></p>";
     });
   }
