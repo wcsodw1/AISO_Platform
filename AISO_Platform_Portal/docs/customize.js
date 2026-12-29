@@ -871,12 +871,12 @@
   var VIS_TEAM = [
     /* David 12/29: single LLM call input and the whole-task context are kept apart; peer-reviewed sources only [21]-[24] */
     { key: "Eng long", cat: "longdoc", share: 70, en: "Long documents", zh: "長文本", use: ["SOP / RAG document lookup: look up SOPs", "SOP／RAG 文件查詢：查詢 SOP"],
-      one: ["4K", "paper mean 3,647", "論文平均 3,647", [21, 22], null, "4K"],
+      one: ["4K", "paper mean 3,647", "論文平均 3,647", [21, 22], null, "", 1],
       out: ["0.5K", "paper mean 359", "論文平均 359", [21]],
       end: ["16K", "mean 9K–14K, 5–10 follow-ups", "平均 9K–14K，追問 5～10 輪", [],
         ["Estimate: 3.6K + 5 × 1K ≈ 9K; 3.6K + 10 × 1K ≈ 14K. No peer-reviewed statistic; the number of rounds and about 1K per round are R&D assumptions. Keeping every round's retrieved passages: about 23K, needs 32K context.", "推估：3.6K＋5×1K ≈ 9K；3.6K＋10×1K ≈ 14K。沒有同行審查的統計，輪數和每輪約 1K 是研發部假設；若每輪檢索段落都保留，約 23K，需 32K context。"], "", 1] },
     { key: "Eng chat", cat: "info", share: 30, en: "General chat", zh: "一般對話", use: ["Tool calls / data analysis: simple tasks by SOP: call tools, query databases, draw charts", "工具調用／資料分析：依 SOP 完成簡單任務：調用工具、查詢資料庫、繪製圖表"],
-      one: ["4K", "first call 150–4,000", "首次呼叫 150～4,000", [23], null, "4K"],
+      one: ["4K", "first call 150–4,000", "首次呼叫 150～4,000", [23], null, "", 1],
       out: ["0.5K", "planning value", "規劃值", [25], ["No peer-reviewed statistic. Preprint (TraceLab): per-step median 184–252, mean 415–690.", "無同行審查統計。預印本（TraceLab）：每步中位數 184～252、平均 415～690。"]],
       end: ["64K", "end of task, mean 52.5K–80.1K; 32K with history compaction", "任務結束時平均 52.5K～80.1K；歷史壓縮時 32K", [24], null, "", 1] }
   ];
@@ -1723,7 +1723,7 @@
     /* David 2026-12-22 「移動要 但vis改精簡」: the case keeps a short step 1 (people + input mix); the full table lives in General 1 Use */
     var pn = phase.people >= 4000 ? 2 : 1, bi = function (en, zh) { return en + '<small class="zhs">' + zh + "</small>"; };
     /* David 12/29 「這邊的ui你覺得有什麼問題」: one format per cell - big value in K, one short line, details in the ○ hover */
-    var cell = function (c) { return '<td class="cz-vtk"><b>' + c[0] + "</b>" + (c[6] ? '<span class="cz-vtag">' + bi("Test", "建議測試") + "</span>" : "") + (c[4] ? vdot("e", c[4][0], c[4][1]) : "") + (c[3].length ? vcite(c[3]) : "") + '<span class="cz-vtk-s">' + c[1] + '<small class="zhs">' + c[2] + "</small></span>" + (c[5] ? '<span class="cz-vtk-t">' + bi("→ Suggested test " + c[5], "→ 建議測試 " + c[5]) + "</span>" : "") + "</td>"; };
+    var cell = function (c) { return '<td class="cz-vtk"><b>' + c[0] + "</b>" + (c[6] ? '<span class="cz-vtag">' + bi("Test", "建議測試") + "</span>" : "") + (c[4] ? vdot("e", c[4][0], c[4][1]) : "") + (c[3].length ? vcite(c[3]) : "") + '<span class="cz-vtk-s">' + c[1] + '<small class="zhs">' + c[2] + "</small></span>"  + "</td>"; };
     var teamRows = vrows.map(function (r, k) {
       return (k === 0 ? '<tr><th rowspan="' + vrows.length + '">Engineers<small class="zhs">工程師</small></th>' : "<tr>") +
         '<td class="cz-vsc">' + r.en + '<small class="zhs">' + r.zh + "</small></td>" +
