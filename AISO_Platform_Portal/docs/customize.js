@@ -2210,7 +2210,11 @@
           if (r.whole) lv += (r.whole.rows || []).map(function (w) { var val = Array.isArray(w.l) ? hbi(w.l[0], w.l[1]) : w.l, k = /^p\d/.test(w.k) ? "o" : "r";  /* first token: amber, never red (David 12/28) */
             return '<br><span class="cz-h7">' + hbi(w.en + ": direct " + w.d + " → ", w.zh + "：直連 " + w.d + " → ") + '<b class="' + k + '">' + val + (w.pct != null ? "（" + String(w.pct).replace("-", "−") + "%）" : "") + "</b></span>"; }).join("");
           if (r.notes) lv += r.notes.slice(0, 1).map(function (t) { return '<br><span class="cz-fine">' + hbi(t[0], t[1]) + "</span>"; }).join("");
-          return "<li>" + (r.lbl ? hbi("⑦ " + r.lbl[0], "⑦ " + r.lbl[1]) : hbi("⑦ Peak 100 users · " + r.en, "⑦ 巔峰 100 人・" + r.zh)) + " " + hpe2St(r) + lv + "</li>"; }).join("") + "</ul>" +
+          return "<li>" + (r.lbl ? hbi("⑦ " + r.lbl[0], "⑦ " + r.lbl[1]) : hbi("⑦ Peak 100 users · " + r.en, "⑦ 巔峰 100 人・" + r.zh)) + " " + hpe2St(r) + lv + "</li>"; }).join("") +
+          /* ⑨ is a worst-case reference only (R&D 12/29): not used for the machine count; first token amber (no red), tok/s per grades */
+          ((C[9] || {}).st === "done" ? '<li class="cz-h7">' + hbi("Worst-case reference (⑨): all 100 send their last question at once, cache off; ", "最壞情況參考（⑨）：100 人同時送出最後一題、cache 全關，") +
+            '<b class="o">' + hbi("first-token p95 ≈24 s,", "首字 p95 約 24 秒，") + "</b> " + '<b class="' + gk(6) + '">' + hbi("slowest users 6–10 tok/s", "最慢的人 6～10 tok/s") + "</b>" +
+            hbi("; machine planning still follows ⑦.", "；機台規劃仍以 ⑦ 為準。") + "</li>" : "") + "</ul>" +
           '<p class="cz-fine">' + hbi("8 GPUs × 3 models × 5 slots; per 100 users 70 long-document, 30 tool tasks; first token = worst of 3 rounds. Read speed from the ≥100-token value: the all-requests slowest is pulled down by very short tool replies. LiteLLM and LiteLLM + Redis are added when tested. The direct run used only new questions, none repeated.",
             "8 卡 × 3 模型 × 5 slots；每 100 人 70 人長文本、30 人工具任務；首字取 3 輪最差一輪。速度看 ≥100 token 那個值：全部請求的最慢值被很短的工具回應拉低。LiteLLM、LiteLLM＋Redis 測到再補。直連組全部用新題目，沒有重複。") + "</p>";
       }
