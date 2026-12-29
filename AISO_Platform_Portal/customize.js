@@ -482,8 +482,8 @@
       if (r.ph === 1 && caseOn()) return '<button type="button" class="cz-phr' + (PHASE === 1 ? " on" : "") + '" data-ph="1"><span class="cz-phn">Phase 1<small class="zhs">第一階段</small></span>' +
         '<span>' + r.people + ' people<small class="zhs">人</small> · NP ' + r.np + "</span>" +
         '<span>68.3 / 96 GB per GPU · 15 users per GPU<small class="zhs">每卡 68.3／96 GB・每卡 15 人</small></span>' +
-        '<span>Capacity 120 (8 × 15) ≥ peak ' + r.np + '<small class="zhs">可使用 120 人（8 × 15）≥ 巔峰 ' + r.np + ' 人</small></span>' +
-        '<strong>PRO6000 8-GPU server × 1<small class="zhs">台</small></strong></button>';
+        '<span>Peak ' + r.np + ' · servers: to be retested (incl. 64K tool calls)<small class="zhs">巔峰 ' + r.np + ' 人・台數待重測（含 64K 工具調用）</small></span>' +
+        '<strong>PRO6000 8-GPU server<small class="zhs">台數待重測</small></strong></button>';
       if (r.ph === 2) return '<div class="cz-phr cz-phoff" aria-disabled="true"><span class="cz-phn">Phase 2<small class="zhs">第二階段</small></span><span>Next stage<small class="zhs">下一階段</small></span></div>';
       return '<button type="button" class="cz-phr' + (r.ph === PHASE ? " on" : "") + '" data-ph="' + r.ph + '"><span class="cz-phn">Phase ' + r.ph + '<small class="zhs">第' + (r.ph === 1 ? "一" : "二") + "階段</small></span>" +
         '<span>' + r.people + ' people<small class="zhs">人</small> · NP ' + r.np + "</span>" +
@@ -1964,22 +1964,18 @@
         '<p class="cz-vmeas-nt">' + bi("Slowest first word (all requests sent at once)", "最慢首字（全部同時送出的最壞情況）") + '</p><div class="wq-cap"><table class="cz-tb cz-vmeas-t">' + th([["Input", "輸入"], ["3 in all", "共 3 人"], ["9 in all", "共 9 人"], ["15 in all", "共 15 人"]]) +
         "<tbody>" + tt.map(function (r) { return "<tr><th>" + r[0] + "</th>" + r.slice(1).map(function (v) { return '<td class="' + (parseFloat(v) <= 5 ? "cz-vm-good" : "cz-vm-warn") + '">' + v + ' s</td>'; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" +
         '<p><a href="live-tests.html">' + bi("Live Tests →", "Live Tests 實測紀錄 →") + "</a></p>") + "</div>";
+    /* R&D 12/29: the 12/28 run covered long documents only (4K / 8K / 16K); 64K tool calls were not in it, so 2.3 waits for the
+       mixed retest (T5 / T5C) instead of showing a server count. No estimated numbers here until then. */
     var steps = [["One GPU: three models, 5 users each = 15 users; memory 61.5 / 63.8 / 68.3 GB ≤ 96 GB (4K / 8K / 16K).", "每張卡：三個模型各 5 人，共 15 人；顯存 61.5／63.8／68.3 GB ≤ 96 GB（4K／8K／16K）。"],
-      ["One 8-GPU server: 8 × 15 = 120 users at once, 40 per model (8 × 5).", "一台八卡：8 × 15 ＝ 120 人同時使用，每個模型各 40 人（8 份 × 5）。"],
-      ["Server memory: 492 / 510 / 546 GB ≤ 768 GB.", "整台顯存：492／510／546 GB ≤ 768 GB。"],
-      ["Speed: slowest user 25.0 at 4K, 21.2 at 8K (good), 15.6 at 16K (acceptable).", "速度：每人最慢 4K 25.0、8K 21.2（優），16K 15.6（可接受）。"],
-      ["Routing: LiteLLM sends each model's requests to its least busy GPU.", "分流：LiteLLM 把每個模型的請求送到最空的那張卡。"]];
+      ["Speed: slowest user 25.0 at 4K, 21.2 at 8K (good), 15.6 at 16K (acceptable).", "速度：每人最慢 4K 25.0、8K 21.2（優），16K 15.6（可接受）。"]];
     var s3 = '<div class="cz-vmeas-p cz-vmeas-rec"><h4>' + bi("2.3 Recommended configuration: peak use and servers", "2.3 建議配置：巔峰使用狀況與機台") + "</h4>" +
-      '<p class="cz-vrec-big">' + bi("One 8-GPU server; each GPU serves 15 users at once (5 per model)", "一台八卡，每張卡可讓 15 人同時使用（三個模型各 5 人）") + "</p>" +
-      '<p class="cz-vrec-sub">' + bi("= 120 users at once", "＝ 120 人同時使用") + "</p>" +
+      '<p class="cz-vrec-big">' + bi("To be retested (including 64K tool calls)", "待重測（含 64K 工具調用）") + "</p>" +
+      '<p class="cz-vrec-sub">' + bi("The 12/28 run had long documents only; users per GPU and the number of servers will come from the mixed retest (long documents + tool calls, 32K and 64K).", "12/28 只測了長文本；每卡人數與台數等混合重測（長文本＋工具調用，含 32K、64K）的實測結果。") + "</p>" +
+      '<div class="cz-vpeak cz-vvs"><p><span>' + bi("Users per server", "可使用人數") + '</span><b class="cz-vc-na">' + bi("To be retested", "待重測") + "</b></p><i>vs</i><p><span>" + bi("Peak users", "巔峰使用人數") + "</span><b>100</b><em>500 × 20%</em></p></div>" +
+      '<p class="cz-sub">' + bi("Measured 12/28 (long documents only)", "12/28 已測（只含長文本）") + "</p>" +
       '<ol class="cz-vsteps">' + steps.map(function (t) { return "<li>" + bi(t[0], t[1]) + "</li>"; }).join("") + "</ol>" +
-      /* David 12/28 「應該是目前估算可使用人數120 v.s case巔峰使用人數(500*0.2=100)」 */
-      '<div class="cz-vpeak cz-vvs"><p><span>' + bi("Estimated users at once (1 server)", "目前估算可使用人數（1 台）") + '</span><b class="cz-vm-good">120</b><em>8 × 15</em></p><i>vs</i><p><span>' + bi("Peak users", "巔峰使用人數") + "</span><b>100</b><em>500 × 20%</em></p>" +
-        '<p class="cz-vvs-r"><b class="cz-vm-good">120 ≥ 100</b> ' + bi("1 server is enough", "1 台足夠") + "</p></div>" +
-      '<p class="cz-fine">' + bi("Set by David 12/28.", "David 12/28 定。") + "</p>" +
       notes([["First word, slowest request: 13.7–55.8 s with 15 users sending at once.", "首字最慢 13.7–55.8 秒（15 人同時送出時）。"],
-        ["Round 1 measured.", "第 1 輪實測。"],
-        ["Assumes each of the three models takes one third of the traffic.", "假設三個模型各 1/3 流量。"]]) + "</div>";
+        ["Round 1 measured; the retest uses a different real article for every request.", "第 1 輪實測；重測每筆用不同的真實文章。"]]) + "</div>";
     return '<div class="cz-vmeas" id="vis500p1">' + [s1, s2, s3].map(fold).join("") + "</div>";
   }
   function renderWorkforce(data, toNP) {

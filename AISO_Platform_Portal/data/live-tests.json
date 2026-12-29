@@ -1838,7 +1838,7 @@
  ],
  "today": {
   "date": "2026-12-29",
-  "updated": "11:52",
+  "updated": "13:33",
   "machine": "PRO6000",
   "rows": [
    {
@@ -1863,6 +1863,17 @@
     "end": "11:50",
     "note_zh": "已停止 11:50（研發部）：每筆用的是同一份文件（只在開頭加亂數），不符合「每筆不同真實文章」，已停掉並釋出 GPU 3。新重測等 David 確認設計後開始",
     "note_en": "Stopped 11:50 (R&D): every request used the same document (only a random prefix differed), not a different real article each time; stopped and GPU 3 released. The new retest starts after David approves the design"
+   },
+   {
+    "n": 3,
+    "gpu": 3,
+    "zh": "企業案例 三模型同卡重測（細分情境）｜長文本 1a～1d、工具調用 2a～2d、混合 T5／T5C（含 32K、64K），每筆不同真實文章",
+    "en": "Enterprise case three models on one GPU retest (detailed use cases) | long documents 1a–1d, tool calls 2a–2d, mixed T5 / T5C (incl. 32K, 64K), a different real article per request",
+    "status": "queue",
+    "start": "13:27",
+    "end": "",
+    "note_zh": "等 GPU 3（研發部 13:27 排隊，GPU 3 目前被其他工作佔用），還沒開跑",
+    "note_en": "Waiting for GPU 3 (R&D queued 13:27; GPU 3 is busy with other work); not started"
    }
   ]
  }
