@@ -1766,7 +1766,7 @@
      formula (1-14, formula 6, the three models' KV parameters and their substitution) before 2.2 applies it to the three models.
      Weights are the Q4_K_M files on the PRO6000 (R&D preflight 12/28); measured memory is VC_MEAS (R&D 12/28, one PRO6000, round 1). */
   var VF_W = [17.04, 22.13, 16.56], VF_K = [4, 8, 16];
-  function vfBi(en, zh) { return en + '<small class="zhs">' + zh + "</small>"; }
+  function vfBi(en, zh) { return '<span class="lg-en">' + en + '</span><small class="zhs">' + zh + "</small>"; }   /* PF_UI: wrap EN so bold numbers stay inside it */
   function vfTable(head, rows, cls) {
     var c = function (v) { return typeof v === "string" ? v : vfBi(v[0], v[1]); };
     return '<div class="cz-vf-w"><table class="cz-tb cz-vmeas-t ' + (cls || "") + '"><thead><tr>' + head.map(function (h) { return "<th>" + c(h) + "</th>"; }).join("") + "</tr></thead><tbody>" +
@@ -1776,8 +1776,21 @@
   /* David 12/29 「這裡的主要框架很不清楚」「2.1記憶體需求拆成三個步驟細講計算方式」「2.2也是」「帶入目前的模型下去每一步得到什麼」:
      2.1 and 2.2 share the same three steps (requests at once → KV per request → memory and users per GPU); 2.1 lists the
      formulas of each step, 2.2 puts the current three models into each step and ends it with what that step gives */
-  function vfStep(n, en, zh) { return '<p class="cz-sub">' + vfBi("Step " + n + " · " + en, "步驟 " + n + "・" + zh) + "</p>"; }
-  function vfKh(k, en, zh) { return '<p class="cz-vf-h"><span class="cz-vf-no">' + k + "</span>" + vfBi(en, zh) + "</p>"; }
+  function vfStep(n, en, zh) { return '<p class="cz-sub cz-vf-step">' + vfBi("Step " + n + " · " + en, "步驟 " + n + "・" + zh) + "</p>"; }
+  function vfKh(k, en, zh) { return '<p class="cz-vf-h cz-vf-kh"><span class="cz-vf-no">' + k + "</span>" + vfBi(en, zh) + "</p>"; }
+  /* David 12/29 「步驟算不算標題」「標題要幹嗎」「你的ＵＩskill 在幹嗎」: every heading folds - Step n and 3a-3e become <details open> */
+  function czFold(root) {
+    var lvl = function (el) { return !el || el.nodeType !== 1 ? 0 : el.classList.contains("cz-vf-step") ? 1 : el.classList.contains("cz-vf-kh") ? 2 : el.matches("details.cz-fold1") ? 1 : el.matches("details.cz-fold2") ? 2 : 0; };
+    [1, 2].forEach(function (L) {
+      $$(L === 1 ? "p.cz-vf-step" : "p.cz-vf-kh", root).forEach(function (h) {
+        var d = document.createElement("details"); d.className = "cz-fold cz-fold" + L; d.open = true;
+        var sm = document.createElement("summary"); sm.className = h.className; sm.innerHTML = h.innerHTML; d.appendChild(sm);
+        var n = h.nextSibling; while (n) { var nx = n.nextSibling, k = lvl(n); if (k && k <= L) break; d.appendChild(n); n = nx; }
+        h.parentNode.replaceChild(d, h);
+      });
+    });
+  }
+  new MutationObserver(function () { if (document.querySelector("p.cz-vf-step, p.cz-vf-kh")) czFold(document); }).observe(document.documentElement, { childList: true, subtree: true });
   /* David 12/29 「這樣一坨看的人視覺上很辛苦也非常不清楚 請套用到整個介面」(PF_UI): a note is a bold one-line conclusion
      plus one-sentence bullets; versions, sources and working go into the ? hover */
   function vfQ(en, zh) { var t = (en + "\n" + zh).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); return '<i class="cz-vtest-q cz-vf-q" tabindex="0" title="' + t + '">?</i>'; }

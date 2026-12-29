@@ -1191,3 +1191,18 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 /* David 12/29: the department-mix reference belongs to the customer row, not the hero */
 .cz .cz-custref{margin-left:14px;font-size:16px;color:#8ab4ff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.cz .cz-custref small.zhs{font-size:16px}
 @media(max-width:600px){.cz .cz-custref{margin:6px 0 0;white-space:normal;display:block}}
+/* David 12/29: step headings fold (▸, rotates when open); level 1 = Step n, level 2 = 3a-3e */
+.cz details.cz-fold>summary{list-style:none;cursor:pointer;position:relative;padding-left:26px}
+.cz details.cz-fold>summary::-webkit-details-marker{display:none}
+.cz details.cz-fold>summary::before{content:"▸";position:absolute;left:4px;top:0;color:#e8d98a;transition:transform .15s}
+.cz details.cz-fold[open]>summary::before{transform:rotate(90deg)}
+.cz details.cz-fold>summary:hover{color:#e8d98a}
+/* David 12/29 「標題的顏色 大小或字型要不同！！」: three heading levels that never look like body text
+   L1 block (2.1): 24px gold #e8d98a (existing) · L2 step: 21px 800 light blue #9fd8ff on a blue band, left bar
+   L3 sub-item (3a…): 18px 700 #f3ead8 with a gold number chip · body: 16–17px 400 ivory */
+.cz details.cz-fold1{margin:22px 0 10px}
+.cz details.cz-fold1>summary.cz-vf-step{margin:0 0 10px;padding:10px 14px 10px 34px;font-size:21px;font-weight:800;color:#9fd8ff;background:rgba(159,216,255,.09);border-left:4px solid #9fd8ff;border-bottom:0}
+.cz details.cz-fold1>summary.cz-vf-step small.zhs{font-size:21px;color:#9fd8ff}
+.cz details.cz-fold1>summary::before{left:14px;top:10px;color:#9fd8ff}
+.cz details.cz-fold2>summary.cz-vf-kh{margin:16px 0 8px;font-size:18px;font-weight:700;color:#f3ead8}
+.cz details.cz-fold2>summary.cz-vf-kh small.zhs{font-size:18px}
