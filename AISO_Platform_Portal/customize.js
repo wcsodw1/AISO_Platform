@@ -873,12 +873,12 @@
     { key: "Eng long", cat: "longdoc", share: 70, en: "Long documents", zh: "長文本", use: ["SOP / RAG document lookup: look up SOPs", "SOP／RAG 文件查詢：查詢 SOP"],
       one: ["4K", "paper mean 3,647", "論文平均 3,647", [21, 22], null, "4K"],
       out: ["0.5K", "paper mean 359", "論文平均 359", [21]],
-      end: ["16K", "5 follow-ups: 3.6K + 5×1K ≈ 9K<br>10 follow-ups: 3.6K + 10×1K ≈ 14K", "5 輪追問：3.6K＋5×1K ≈ 9K<br>10 輪追問：3.6K＋10×1K ≈ 14K", [],
-        ["No peer-reviewed statistic; the number of rounds and about 1K per round are R&D assumptions. Keeping every round's retrieved passages: about 23K, needs 32K context.", "沒有同行審查的統計，輪數和每輪約 1K 是研發部假設；若每輪檢索段落都保留，約 23K，需 32K context。"], "16K"] },
+      end: ["16K", "mean 9K–14K, 5–10 follow-ups", "平均 9K–14K，追問 5～10 輪", [],
+        ["Estimate: 3.6K + 5 × 1K ≈ 9K; 3.6K + 10 × 1K ≈ 14K. No peer-reviewed statistic; the number of rounds and about 1K per round are R&D assumptions. Keeping every round's retrieved passages: about 23K, needs 32K context.", "推估：3.6K＋5×1K ≈ 9K；3.6K＋10×1K ≈ 14K。沒有同行審查的統計，輪數和每輪約 1K 是研發部假設；若每輪檢索段落都保留，約 23K，需 32K context。"], "", 1] },
     { key: "Eng chat", cat: "info", share: 30, en: "General chat", zh: "一般對話", use: ["Tool calls / data analysis: simple tasks by SOP: call tools, query databases, draw charts", "工具調用／資料分析：依 SOP 完成簡單任務：調用工具、查詢資料庫、繪製圖表"],
       one: ["4K", "first call 150–4,000", "首次呼叫 150～4,000", [23], null, "4K"],
       out: ["0.5K", "planning value", "規劃值", [25], ["No peer-reviewed statistic. Preprint (TraceLab): per-step median 184–252, mean 415–690.", "無同行審查統計。預印本（TraceLab）：每步中位數 184～252、平均 415～690。"]],
-      end: ["64K", "end of task, mean 52.5K–80.1K", "任務結束時平均 52.5K～80.1K", [24], null, "64K, 32K"] }
+      end: ["64K", "end of task, mean 52.5K–80.1K; 32K with history compaction", "任務結束時平均 52.5K～80.1K；歷史壓縮時 32K", [24], null, "", 1] }
   ];
   /* David 2026-12-24 「4000的是反過來 70% 30%」: Phase 2 (4,000 people) flips the shares - general chat 70%, long documents 30% */
   var VTEAM = "aiso.visTeam";   /* David 2026-12-24 「我是要用這個呈現方式」: the engineering shares are editable like the department table */
@@ -1723,7 +1723,7 @@
     /* David 2026-12-22 「移動要 但vis改精簡」: the case keeps a short step 1 (people + input mix); the full table lives in General 1 Use */
     var pn = phase.people >= 4000 ? 2 : 1, bi = function (en, zh) { return en + '<small class="zhs">' + zh + "</small>"; };
     /* David 12/29 「這邊的ui你覺得有什麼問題」: one format per cell - big value in K, one short line, details in the ○ hover */
-    var cell = function (c) { return '<td class="cz-vtk"><b>' + c[0] + "</b>" + (c[4] ? vdot("e", c[4][0], c[4][1]) : "") + (c[3].length ? vcite(c[3]) : "") + '<span class="cz-vtk-s">' + c[1] + '<small class="zhs">' + c[2] + "</small></span>" + (c[5] ? '<span class="cz-vtk-t">' + bi("→ Suggested test " + c[5], "→ 建議測試 " + c[5]) + "</span>" : "") + "</td>"; };
+    var cell = function (c) { return '<td class="cz-vtk"><b>' + c[0] + "</b>" + (c[6] ? '<span class="cz-vtag">' + bi("Test", "建議測試") + "</span>" : "") + (c[4] ? vdot("e", c[4][0], c[4][1]) : "") + (c[3].length ? vcite(c[3]) : "") + '<span class="cz-vtk-s">' + c[1] + '<small class="zhs">' + c[2] + "</small></span>" + (c[5] ? '<span class="cz-vtk-t">' + bi("→ Suggested test " + c[5], "→ 建議測試 " + c[5]) + "</span>" : "") + "</td>"; };
     var teamRows = vrows.map(function (r, k) {
       return (k === 0 ? '<tr><th rowspan="' + vrows.length + '">Engineers<small class="zhs">工程師</small></th>' : "<tr>") +
         '<td class="cz-vsc">' + r.en + '<small class="zhs">' + r.zh + "</small></td>" +
@@ -1771,20 +1771,20 @@
   function vfKV(k) { return VC_M.reduce(function (a, m) { return a + vcKV(m, k); }, 0); }
   function visFormula() {
     var bi = vfBi, f3 = function (v) { return v.toFixed(3); };
-    var A = [["1", ["Requests at once", "同時請求數"], "C = N × p"],
-      ["2", ["Requests per input length", "各長度請求數"], "C<sub>i</sub> = C × r<sub>i</sub>"],
-      ["3", ["Requests per model", "各模型請求數"], "C<sub>m,i</sub> = C<sub>i</sub> × s<sub>m</sub>"],
-      ["4", ["Tokens per request", "每請求總 tokens"], "T<sub>i</sub> = T<sub>in,i</sub> + T<sub>out</sub>"],
-      ["5", ["KV per token, per attention layer", "每 token、每 attention 層 KV"], "e<sub>ℓ</sub> = 2 × H<sub>KV,ℓ</sub> × D<sub>ℓ</sub> × b"],
-      ["6", ["KV cache per request", "每請求 KV cache"], "KV<sub>m</sub>(T) <span>" + vfBi("(formula 6 below)", "（見下方公式 6）") + "</span>"],
-      ["7", ["KV per model", "每模型 KV 合計"], "K<sub>m</sub> = Σ<sub>i</sub> C<sub>m,i</sub> × KV<sub>m</sub>(T<sub>i</sub>)"],
-      ["8", ["Planned memory per model", "每模型規劃顯存"], "M<sub>m</sub> = (M<sub>w,m</sub> + K<sub>m</sub> + R<sub>m</sub>) × (1 + h)"],
-      ["9", ["Total memory budget", "總 Memory Budget"], "M<sub>total</sub> = Σ<sub>m</sub> M<sub>m</sub>"]];
-    var B = [["10", ["Usable memory per GPU", "GPU 規劃可用顯存"], "U = V<sub>GPU</sub> × u"],
-      ["11", ["Slots memory allows", "記憶體允許 slot 數"], "N<sub>mem,m</sub> = ⌊(U ÷ (1 + h) − M<sub>w,m</sub> − R<sub>m</sub>) ÷ KV<sub>m</sub>⌋"],
-      ["12", ["Slots per GPU", "每卡有效 slot 數"], "N<sub>m</sub> = min(N<sub>mem,m</sub>, N<sub>speed,m</sub>)"],
-      ["13", ["GPUs per model", "每模型所需 GPU 卡數"], "G<sub>m</sub> = ⌈C<sub>m</sub> ÷ N<sub>m</sub>⌉"],
-      ["14", ["Total GPUs", "總 GPU 卡數"], "G = Σ<sub>m</sub> G<sub>m</sub>"]];
+    var A = [["1", ["Requests at once", "同時請求數"], "C = N × p", "N, p"],
+      ["2", ["Requests per input length", "各長度請求數"], "C<sub>i</sub> = C × r<sub>i</sub>", "#1, r<sub>i</sub>"],
+      ["3", ["Requests per model", "各模型請求數"], "C<sub>m,i</sub> = C<sub>i</sub> × s<sub>m</sub>", "#2, s<sub>m</sub>"],
+      ["4", ["Tokens per request", "每請求總 tokens"], "T<sub>i</sub> = T<sub>in,i</sub> + T<sub>out</sub>", "T<sub>in</sub>, T<sub>out</sub>"],
+      ["5", ["KV per token, per attention layer", "每 token、每 attention 層 KV"], "e<sub>ℓ</sub> = 2 × H<sub>KV,ℓ</sub> × D<sub>ℓ</sub> × b", "D"],
+      ["6", ["KV cache per request", "每請求 KV cache"], "KV<sub>m</sub>(T) <span>" + vfBi("(formula 6 below)", "（見下方公式 6）") + "</span>", "#4, #5"],
+      ["7", ["KV per model", "每模型 KV 合計"], "K<sub>m</sub> = Σ<sub>i</sub> C<sub>m,i</sub> × KV<sub>m</sub>(T<sub>i</sub>)", "#3, #6"],
+      ["8", ["Planned memory per model", "每模型規劃顯存"], "M<sub>m</sub> = (M<sub>w,m</sub> + K<sub>m</sub> + R<sub>m</sub>) × (1 + h)", "#7, M<sub>w</sub>, R, h"],
+      ["9", ["Total memory budget", "總 Memory Budget"], "M<sub>total</sub> = Σ<sub>m</sub> M<sub>m</sub>", "#8"]];
+    var B = [["10", ["Usable memory per GPU", "GPU 規劃可用顯存"], "U = V<sub>GPU</sub> × u", "V<sub>GPU</sub>, u"],
+      ["11", ["Slots memory allows", "記憶體允許 slot 數"], "N<sub>mem,m</sub> = ⌊(U ÷ (1 + h) − M<sub>w,m</sub> − R<sub>m</sub>) ÷ KV<sub>m</sub>⌋", "#10, #6, M<sub>w</sub>, R, h"],
+      ["12", ["Slots per GPU", "每卡有效 slot 數"], "N<sub>m</sub> = min(N<sub>mem,m</sub>, N<sub>speed,m</sub>)", "#11, N<sub>speed</sub>"],
+      ["13", ["GPUs per model", "每模型所需 GPU 卡數"], "G<sub>m</sub> = ⌈C<sub>m</sub> ÷ N<sub>m</sub>⌉", "#3, #12"],
+      ["14", ["Total GPUs", "總 GPU 卡數"], "G = Σ<sub>m</sub> G<sub>m</sub>", "#13"]];
     var SYM = [["N", ["People", "總人數"], ["500 (Phase 1)", "500（第一階段）"]], ["p", ["Share at once (peak)", "同時比例（巔峰）"], "20%"],
       ["s<sub>m</sub>", ["Traffic per model", "各模型分配"], ["1/3 each", "各 1/3"]], ["T<sub>out</sub>", ["Output tokens", "輸出 tokens"], "1,024"],
       ["b", ["Bytes per KV value", "每個 KV 數值 bytes"], "2 (f16)"],
@@ -1801,17 +1801,18 @@
       [["Q4_K_M weights (files on the PRO6000)", "Q4_K_M 權重（PRO6000 實際檔案）"], VF_W[0].toFixed(2) + " GB", VF_W[1].toFixed(2) + " GB", VF_W[2].toFixed(2) + " GB"]];
     var KR = VF_K.map(function (k) { var t = k * 1024 + 1024, v = VC_M.map(function (m) { return vcKV(m, k); });
       return [k + "K + 1K (T = " + t.toLocaleString("en-US") + ")"].concat(v.map(f3)).concat(["<b>" + f3(vfKV(k)) + " GB</b>"]); });
-    return '<p class="cz-vf-lead">' + bi("The whole formula first; 2.2 applies it to the three models.", "先列完整公式；2.2 再代入目前的三個模型。") + "</p>" +
-      '<p class="cz-sub">' + bi("A · Users and memory budget (1–9)", "A．使用量與 Memory Budget（1–9）") + "</p>" +
-      vfTable(["#", ["Item", "項目"], ["Formula", "公式"]], A, "cz-vf-t") +
-      '<p class="cz-vf-h">' + bi("Formula 6 · KV cache per request", "公式 6・每請求 KV cache") + "</p>" +
+    return '<p class="cz-vf-lead">' + bi("2.1 lists formulas only, no numbers; 2.2 puts the three models' numbers in. “Uses” shows which earlier lines or parameters (C, D) each line needs.", "2.1 只列公式、沒有數字；2.2 才代入三個模型的數字。「用到」欄是這一條要先算好的前面幾條，或 C、D 的參數。") + "</p>" +
+      '<p class="cz-sub">' + bi("A · Memory Budget parameter table", "A．Memory Budget 計算參數總表") + "</p>" +
+      vfTable(["#", ["Item", "項目"], ["Formula", "公式"], ["Uses", "用到"]], A, "cz-vf-t cz-vf-ab") +
+      '<p class="cz-vf-h">' + '<span class="cz-vf-no">' + bi("Formula 6", "公式 6") + "</span>" + bi("KV cache per request", "每請求 KV cache") + "</p>" +
       '<div class="cz-fx">KV<sub>m</sub>(T) = Σ<sub>ℓ∈Full</sub> e<sub>ℓ</sub> × T + Σ<sub>ℓ∈Sliding</sub> e<sub>ℓ</sub> × min(T, W<sub>ℓ</sub>) + S<sub>linear,m</sub></div>' +
       '<ul class="cz-vf-l"><li>' + bi("Full attention: KV grows with every token.", "全注意力：KV 隨 token 數增加。") + "</li>" +
       "<li>" + bi("Sliding window: keeps at most W tokens.", "滑動視窗：最多保留視窗長度 W。") + "</li>" +
       "<li>" + bi("Linear attention: a fixed state S_linear per request.", "線性注意力：每請求固定狀態 S_linear。") + "</li>" +
       "<li>" + bi("How KV adds up (formula 7): every request running at once holds its own KV until it ends, growing token by token up to T = input + output. llama.cpp reserves the maximum when it starts: context = NP × (input + 1,024).", "KV 怎麼累積（公式 7）：每個同時進行的請求各佔一份 KV，到結束才釋放；一份隨 token 增加到 T＝輸入＋輸出。llama.cpp 啟動時就先配好上限：ctx ＝ NP ×（輸入＋1,024）。") + "</li></ul>" +
-      '<p class="cz-sub">' + bi("B · Slots and GPUs (10–14)", "B．GPU Slot 與卡數（10–14）") + "</p>" +
-      vfTable(["#", ["Item", "項目"], ["Formula", "公式"]], B, "cz-vf-t") +
+      '<p class="cz-sub">' + bi("B · Slots and GPUs", "B．GPU Slot 與卡數") + "</p>" +
+      '<p class="cz-vf-n">' + bi("B takes the per-request KV (#6) and the weights and runtime (C) from A, turns them into slots per GPU, then divides the requests per model (#3) by it to get GPUs.", "B 拿 A 的每請求 KV（#6）和參數表的權重、執行開銷，換算每卡能放幾個 slot，再用各模型請求數（#3）除以 slot 數，得到卡數。") + "</p>" +
+      vfTable(["#", ["Item", "項目"], ["Formula", "公式"], ["Uses", "用到"]], B, "cz-vf-t cz-vf-ab") +
       '<p class="cz-vf-n">' + bi("13 and 14 assume each model has its own GPUs. Three models on one GPU share one memory limit, so their slots cannot be added up:", "公式 13、14 用在各模型獨占 GPU。三模型同卡共用一份顯存，不能把各模型的 slot 上限直接相加：") + "</p>" +
       '<div class="cz-fx">NP<sub>mem,ABC</sub> = ⌊(U ÷ (1 + h) − Σ M<sub>w</sub> − Σ R) ÷ (KV<sub>A</sub> + KV<sub>B</sub> + KV<sub>C</sub>)⌋</div>' +
       '<p class="cz-sub">' + bi("C · Parameters", "C．參數") + "</p>" +
