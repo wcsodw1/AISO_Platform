@@ -873,12 +873,11 @@
     { key: "Eng long", cat: "longdoc", share: 70, en: "Long documents", zh: "長文本", use: ["SOP / RAG document lookup: look up SOPs", "SOP／RAG 文件查詢：查詢 SOP"],
       one: ["4K", "paper mean 3,647", "論文平均 3,647", [21], null, "", 1],
       out: ["0.5K", "paper mean 359", "論文平均 359", [21]],
-      end: ["16K", "no study statistic; to be measured (8K / 16K)", "無研究統計；待實測（8K／16K）", [],
-        ["No peer-reviewed or preprint statistic of multi-turn RAG context was found. The 12/29 retest measures 8K and 16K (C8 / C16) as test points; they are R&D test choices, not study results.", "沒有找到同行審查或預印本的多輪 RAG context 統計。12/29 重測以 8K、16K（C8／C16）為測試點，這是研發部的測試選擇，不是研究結論。"], "", 1] },
+      end: ["16K", "paper: 7.7 turns on average", "論文：平均 7.7 輪", [25], ["16K is the R&D stress-test point, not a paper number. [25] gives turns, not tokens.", "16K 是研發部的壓力測試點，不是論文數字。[25] 只給輪數，不是 tokens。"], "", 1] },
     { key: "Eng chat", cat: "info", share: 30, en: "General chat", zh: "一般對話", use: ["Tool calls / data analysis: simple tasks by SOP: call tools, query databases, draw charts", "工具調用／資料分析：依 SOP 完成簡單任務：調用工具、查詢資料庫、繪製圖表"],
       one: ["4K", "case prompt 150–4,000", "案例提示 150～4,000", [23], null, "", 1],
       out: ["0.5K", "paper ≈ 50 per call; 512 is our test cap", "論文每次約 50；512 是測試上限", [23]],
-      end: ["64K", "test step; paper by task 37K–80K", "指定測試級距；論文依任務 37K～80K", [24], ["[24] is benchmark runs (Claude Code, Qwen3.6-27B / Gemma4-31B), not a production trace, and differs by task: ADE data analysis 37.2K–60.3K, GAIA multi-step 52.5K–54.5K, Terminal-Bench 63.5K–65.1K, SWE-bench Pro software engineering 68.7K–80.1K. Simple tool tasks of an enterprise are not software-engineering agents, so 64K and 32K are test steps we chose; the real value is to be measured.", "[24] 是 benchmark 執行（Claude Code，Qwen3.6-27B／Gemma4-31B），不是正式環境紀錄，且依任務差很多：ADE 資料分析 3.72 萬～6.03 萬、GAIA 多步驟 5.25 萬～5.45 萬、Terminal-Bench 6.35 萬～6.51 萬、SWE-bench Pro 軟體工程 6.87 萬～8.01 萬。企業的簡單工具任務不等於軟體工程 Agent，所以 64K、32K 是我們指定的測試級距，實際值待實測。"], "", 1] }
+      end: ["64K", "paper: 37K–80K by task", "論文：37K～80K，依任務", [24], ["Claude Code on benchmarks (Section IV, Fig. 4): ADE data analysis 37K–60K, GAIA 52.5K–54.5K, Terminal-Bench 63.5K–65.1K, SWE-bench Pro 68.7K–80.1K. 64K is a stress test.", "Claude Code 跑 benchmark（第 IV 節、圖 4）：資料分析 ADE 37K～60K、GAIA 52.5K～54.5K、Terminal-Bench 63.5K～65.1K、SWE-bench Pro 68.7K～80.1K。64K 當壓力測試。"], "", 1] }
   ];
   /* David 2026-12-24 「4000的是反過來 70% 30%」: Phase 2 (4,000 people) flips the shares - general chat 70%, long documents 30% */
   var VTEAM = "aiso.visTeam";   /* David 2026-12-24 「我是要用這個呈現方式」: the engineering shares are editable like the department table */
@@ -1014,7 +1013,10 @@
       ref: "Lin, C., et al. Parrot: Efficient Serving of LLM-based Applications with Semantic Variable. USENIX OSDI 2024, pp. 929–945.", url: "https://www.usenix.org/conference/osdi24/presentation/lin-chaofan" },
     { n: 24, rel: ["mid", "IEEE IISWC 2026 (peer reviewed), but the numbers come from benchmark agent runs, not production traffic.", "IEEE IISWC 2026（同行審查），但數字來自 benchmark 的 Agent 執行，不是正式環境流量。"], test: ["64K, 32K", "64K、32K", "Both are test steps we chose, not paper values. The paper differs by task: ADE 37.2K–60.3K, GAIA 52.5K–54.5K, Terminal-Bench 63.5K–65.1K, SWE-bench Pro 68.7K–80.1K. 32K (history compaction) is not in the paper.", "兩個都是我們指定的測試級距，不是論文數值。論文依任務差很多：ADE 3.72 萬～6.03 萬、GAIA 5.25 萬～5.45 萬、Terminal-Bench 6.35 萬～6.51 萬、SWE-bench Pro 6.87 萬～8.01 萬。32K（壓縮歷史）論文沒有。"], tip: ["Claude Code agent on benchmarks (Qwen3.6-27B, Gemma4-31B): context used per task, mean by task 37.2K–80.1K (max 171K)", "Claude Code Agent 跑 benchmark（Qwen3.6-27B、Gemma4-31B）：每個任務的 context 用量，依任務平均 3.72 萬～8.01 萬（最大 17.1 萬）"],
       inp: ["Input length: Section IV, Fig. 4: by task, mean 37.2K–80.1K", "輸入長度：第 IV 節、圖 4：依任務平均 37.2K～80.1K"],
-      ref: "Yuan, Nayak, Kundu, Talati. Agentic AI Workload Characterization. IEEE IISWC 2026, pp. 377–391. DOI 10.1109/IISWC71020.2026.00041.", url: "https://doi.org/10.1109/IISWC71020.2026.00041" }
+      ref: "Yuan, Nayak, Kundu, Talati. Agentic AI Workload Characterization. IEEE IISWC 2026, pp. 377–391. DOI 10.1109/IISWC71020.2026.00041.", url: "https://doi.org/10.1109/IISWC71020.2026.00041" },
+    { n: 25, rel: ["high", "TACL 2025 (ACL / MIT Press, peer reviewed); human-created English conversations, not usage logs.", "TACL 2025（ACL／MIT Press，同行審查）；人工建立的英文對話，不是使用紀錄。"], test: ["16K", "16K", "16K is the R&D stress-test point, not a paper number.", "16K 是研發部的壓力測試點，不是論文數字。"], tip: ["mtRAG: multi-turn RAG benchmark, 110 conversations averaging 7.7 turns", "mtRAG：多輪 RAG 基準，110 段對話、平均 7.7 輪"],
+      lab: ["Turns", "對話輪數"], inp: ["Abstract: 110 conversations, mean 7.7 turns", "摘要：110 段對話，平均 7.7 輪"],
+      ref: "Katsis, Y., et al. mtRAG: A Multi-Turn Conversational Benchmark for Evaluating Retrieval-Augmented Generation Systems. TACL 13, 2025, pp. 784–808. DOI 10.1162/tacl.a.19.", url: "https://aclanthology.org/2025.tacl-1.36/" }
   ];
   /* David 12/29「可信度判斷標準跟邏輯是什麼要補上」「取這兩個的數字」「點擊可以看描述」: the grading rule sits at the top of every
      References box (click to open); only high and medium sources are used for numbers on the page */
