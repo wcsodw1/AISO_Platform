@@ -871,13 +871,21 @@
   var VIS_TEAM = [
     /* David 12/29: single LLM call input and the whole-task context are kept apart; peer-reviewed sources only [21]-[24] */
     { key: "Eng long", cat: "longdoc", share: 70, en: "Long documents", zh: "長文本", use: ["SOP / RAG document lookup: look up SOPs", "SOP／RAG 文件查詢：查詢 SOP"],
-      one: ["4K", "paper mean 3,647", "論文平均 3,647", [21], null, "", 1, "A0"],
+      act: { one: ["a different real document + question per user, about 4K; 15 requests at once per GPU.", "每人一份不同的真實文件＋問題，約 4K；每卡 15 個同時請求。"],
+        out: ["cap 512, the model ends naturally; the real length is recorded.", "上限 512，模型自然結束，記錄實際長度。"],
+        kv: ["4,608 reserved per request.", "每請求預留 4,608。"],
+        end: ["8 follow-up rounds; Q&A only about 8K (normal), every round's retrieval kept about 16K (worst case).", "追問 8 輪；只留問答約 8K（平常），保留每輪檢索約 16K（最壞情況）。"] },
+      one: ["4K", "paper mean 3,647", "論文平均 3,647", [21], null, "", 1],
       out: ["0.5K", "paper mean 359", "論文平均 359", [21]],
-      end: ["16K", "paper: 7.7 turns on average", "論文：平均 7.7 輪", [25], ["The full input of the last call; a stress-test step, not a study-proven average. 16K is the R&D stress-test point. [25] gives turns, not tokens.", "最後一次呼叫的完整輸入，是壓力測試級距，不是研究證實的平均。16K 是研發部的壓力測試點；[25] 只給輪數，不是 tokens。"], "", 1, "A1 · A2-16K"] },
+      end: ["16K", "paper: 7.7 turns on average", "論文：平均 7.7 輪", [25], ["The full input of the last call; a stress-test step, not a study-proven average. 16K is the R&D stress-test point. [25] gives turns, not tokens.", "最後一次呼叫的完整輸入，是壓力測試級距，不是研究證實的平均。16K 是研發部的壓力測試點；[25] 只給輪數，不是 tokens。"], "", 1] },
     { key: "Eng chat", cat: "info", share: 30, en: "General chat", zh: "一般對話", use: ["Tool calls / data analysis: simple tasks by SOP: call tools, query databases, draw charts", "工具調用／資料分析：依 SOP 完成簡單任務：調用工具、查詢資料庫、繪製圖表"],
-      one: ["4K", "case prompt 150–4,000", "案例提示 150～4,000", [23], null, "", 1, "B0"],
+      act: { one: ["the first call of a real BFCL task, about 4K.", "BFCL 真實任務的第一次呼叫，約 4K。"],
+        out: ["cap 512, the model ends naturally.", "上限 512，模型自然結束。"],
+        kv: ["4,608 reserved per request.", "每請求預留 4,608。"],
+        end: ["a real task replayed step by step, length grows naturally; 32K and 64K tested as worst cases.", "真實任務一步一步重播，長度自然長；另外測 32K、64K 最壞情況。"] },
+      one: ["4K", "case prompt 150–4,000", "案例提示 150～4,000", [23], null, "", 1],
       out: ["0.5K", "paper ≈ 50 per call; 512 is our test cap", "論文每次約 50；512 是測試上限", [23]],
-      end: ["64K", "paper: 37K–80K by task", "論文：37K～80K，依任務", [24], ["The full input of the last call; a stress-test step, not a study-proven average. Claude Code on benchmarks (Section IV, Fig. 4): ADE data analysis 37K–60K, GAIA 52.5K–54.5K, Terminal-Bench 63.5K–65.1K, SWE-bench Pro 68.7K–80.1K. 64K is a stress test.", "最後一次呼叫的完整輸入，是壓力測試級距，不是研究證實的平均。Claude Code 跑 benchmark（第 IV 節、圖 4）：資料分析 ADE 37K～60K、GAIA 52.5K～54.5K、Terminal-Bench 63.5K～65.1K、SWE-bench Pro 68.7K～80.1K。64K 當壓力測試。"], "", 1, "B1 · B2-32K · B3-64K"] }
+      end: ["64K", "paper: 37K–80K by task", "論文：37K～80K，依任務", [24], ["The full input of the last call; a stress-test step, not a study-proven average. Claude Code on benchmarks (Section IV, Fig. 4): ADE data analysis 37K–60K, GAIA 52.5K–54.5K, Terminal-Bench 63.5K–65.1K, SWE-bench Pro 68.7K–80.1K. 64K is a stress test.", "最後一次呼叫的完整輸入，是壓力測試級距，不是研究證實的平均。Claude Code 跑 benchmark（第 IV 節、圖 4）：資料分析 ADE 37K～60K、GAIA 52.5K～54.5K、Terminal-Bench 63.5K～65.1K、SWE-bench Pro 68.7K～80.1K。64K 當壓力測試。"], "", 1] }
   ];
   /* David 2026-12-24 「4000的是反過來 70% 30%」: Phase 2 (4,000 people) flips the shares - general chat 70%, long documents 30% */
   var VTEAM = "aiso.visTeam";   /* David 2026-12-24 「我是要用這個呈現方式」: the engineering shares are editable like the department table */
@@ -889,7 +897,7 @@
   }
   function visTeam(data, phase) {
     var cat = {}; (data.categories || []).forEach(function (c) { cat[c.id] = c; });
-    return VIS_TEAM.map(function (t) { return { key: t.key, en: t.en, zh: t.zh, use: t.use, one: t.one, out: t.out, end: t.end, share: visShare(t, phase), input: parseFloat((cat[t.cat] || {}).rec) || 8 }; });
+    return VIS_TEAM.map(function (t) { return { key: t.key, en: t.en, zh: t.zh, use: t.use, one: t.one, out: t.out, end: t.end, act: t.act, share: visShare(t, phase), input: parseFloat((cat[t.cat] || {}).rec) || 8 }; });
   }
   function visMixGroups(rows) {
     var by = {}; rows.forEach(function (r) { by[r.input] = (by[r.input] || 0) + r.share; });
@@ -1753,15 +1761,17 @@
     /* David 2026-12-22 「移動要 但vis改精簡」: the case keeps a short step 1 (people + input mix); the full table lives in General 1 Use */
     var pn = phase.people >= 4000 ? 2 : 1, bi = function (en, zh) { return en + '<small class="zhs">' + zh + "</small>"; };
     /* David 12/29 「這邊的ui你覺得有什麼問題」: one format per cell - big value in K, one short line, details in the ○ hover */
-    var cell = function (c) { return '<td class="cz-vtk"><b>' + c[0] + "</b>" + (c[6] ? '<span class="cz-vtag">' + bi("Test", "建議測試") + "</span>" : "") + (c[7] ? '<a class="cz-vcase" href="#plan-cases">' + c[7] + "</a>" : "") + (c[4] ? vdot("e", c[4][0], c[4][1]) : "") + (c[3].length ? vcite(c[3]) : "") + '<span class="cz-vtk-s">' + c[1] + '<small class="zhs">' + c[2] + "</small></span>"  + "</td>"; };
+    /* David 12/29「這邊看不懂 你這樣呈現要放每個框框 然後寫實際測試 然後不能點擊」: every cell says plainly what the test really sends */
+    var actl = function (a) { return a ? '<span class="cz-vact">' + bi("Actual test: " + a[0], "實際測試：" + a[1]) + "</span>" : ""; };
+    var cell = function (c, a) { return '<td class="cz-vtk"><b>' + c[0] + "</b>" + (c[6] ? '<span class="cz-vtag">' + bi("Test", "建議測試") + "</span>" : "") + (c[4] ? vdot("e", c[4][0], c[4][1]) : "") + (c[3].length ? vcite(c[3]) : "") + '<span class="cz-vtk-s">' + c[1] + '<small class="zhs">' + c[2] + "</small></span>" + actl(a) + "</td>"; };
     var teamRows = vrows.map(function (r, k) {
       return (k === 0 ? '<tr><th rowspan="' + vrows.length + '">Engineers<small class="zhs">工程師</small></th>' : "<tr>") +
         '<td class="cz-vsc">' + r.en + '<small class="zhs">' + r.zh + "</small></td>" +
         '<td><input class="cz-vmix cz-vteam" type="number" min="0" max="100" step="1" data-k="' + r.key + '" data-ph="' + pn + '" value="' + f1(r.share, 0) + '" aria-label="' + r.en + ' share"> %</td>' +
         "<td>" + r.use[0] + '<small class="zhs">' + r.use[1] + "</small></td>" +
-        cell(r.one) + cell(r.out) +
-        '<td class="cz-vtk"><b>' + (4.096 + parseFloat(r.out[0])).toFixed(1) + 'K</b><span class="cz-vtk-s">' + bi("4,096 + 512; stress test 5,120", "4,096＋512；壓測 5,120") + "</span></td>" +
-        cell(r.end) + "</tr>";
+        cell(r.one, r.act && r.act.one) + cell(r.out, r.act && r.act.out) +
+        '<td class="cz-vtk"><b>' + (4.096 + parseFloat(r.out[0])).toFixed(1) + 'K</b><span class="cz-vtk-s">' + bi("4,096 + 512; stress test 5,120", "4,096＋512；壓測 5,120") + "</span>" + actl(r.act && r.act.kv) + "</td>" +
+        cell(r.end, r.act && r.act.end) + "</tr>";
     }).join("");
     var s1c = '<section class="cz-vis-step cz-v1c" id="plan-s1c">' + vhead(vh(1, "Use Case", "使用情境"), "", true) +
       '<p class="cz-vsum cz-v1line"><span class="cz-nw">People<small class="zhs">人數</small> <b>' + phase.people.toLocaleString("en-US") + '</b>' + vdot("k", "Customer input", "客戶提供") + '</span></p>' +
@@ -1781,7 +1791,7 @@
         ["General chat","一般對話","Whole task (main)","整個流程（主要）","B1","Replay of real tool tasks; context grows naturally.","真實工具任務重播，context 自然長。"],
         ["General chat","一般對話","Whole task 32K / 64K","整個流程 32K／64K","B2-32K · B3-64K","Accumulate to 32K / 64K; stress-test steps.","累積到 32K／64K；壓力測試級距。"],
         ["70 / 30 mix","70／30 混合","Peak 100 users","巔峰 100 人","C-100","Whole 8-GPU machine, 8 → 16 → 24 → 48 → 72 → 100 requests at once.","整台 8 卡，同時 8→16→24→48→72→100 個請求。"],
-        ["Everyday use","日常使用","—","—","R-staggered","Start times spread out, with pauses; cache on / off.","每人開始時間錯開、有停頓，cache 開／關。"],
+        ["Everyday use","日常使用","—","—","R-staggered","Start times spread out, with pauses; cache off. Cache on: awaiting David's decision.","每人開始時間錯開、有停頓，cache 關；cache 開待 David 決定。"],
         ["Worst case","最壞情況","—","—","W-aligned","Everyone at the longest last round at the same time.","所有人同時在最長的最後一輪。"]].map(function (r) { return "<tr><td>" + bi(r[0], r[1]) + "</td><td>" + bi(r[2], r[3]) + '</td><td><b class="cz-vcase">' + r[4] + "</b>" + vdot("e", r[5], r[6]) + '</td><td class="cz-vcase-st">' + bi("To be tested", "待測") + "</td></tr>"; }).join("") +
         "</tbody></table></div>" +
         '<ul class="cz-fine cz-vdef"><li>' + bi("Machine: PRO6000-HPE-2 (8 GPUs). A0–B3 on one GPU first, then C-100, R and W on the whole machine.", "機器：PRO6000-HPE-2（8 張卡）。先單卡跑 A0～B3，再整台跑 C-100、R、W。") + "</li><li>" +

@@ -1285,3 +1285,6 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz b.cz-vcase{margin-left:0}
 .cz .cz-vcase-st{color:#f2b441;font-weight:700}
 .cz .cz-vcase-t{table-layout:fixed}
+/* David 12/29「要放每個框框 然後寫實際測試 然後不能點擊」: one visible line per cell, no click, no hover */
+.cz .cz-vact{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed rgba(159,216,255,.35);font-size:16px;line-height:1.5;color:#9fd8ff}
+.cz .cz-vact small.zhs{color:#9fd8ff}
