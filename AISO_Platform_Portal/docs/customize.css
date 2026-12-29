@@ -1293,3 +1293,9 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz a.cz-vcase-on{margin-left:0}
 .cz .cz-vcase-st.ok{color:#6fdc9a}
 .cz .cz-vcase-t th:nth-child(1),.cz .cz-vcase-t th:nth-child(2){width:15%}.cz .cz-vcase-t th:nth-child(3){width:14%}.cz .cz-vcase-t th:nth-child(5){width:12%}
+
+/* David 12/29「你這樣更新看不出來哪個是哪個」: the same number ①–⑨ in a use-case cell and in the test-case row */
+.cz .cz-vnum{display:inline-block;margin-right:8px;color:#f2d675;font-size:21px;font-weight:700;line-height:1;vertical-align:-2px;text-decoration:none}
+.cz a.cz-vnum.cz-vcase-on{color:#6fdc9a;text-decoration:underline}
+.cz .cz-vcase-t th:nth-child(1){width:6%}.cz .cz-vcase-t th:nth-child(2),.cz .cz-vcase-t th:nth-child(3){width:16%}.cz .cz-vcase-t th:nth-child(5){width:12%}
+.cz .cz-vcase-t td:first-child{text-align:center}
