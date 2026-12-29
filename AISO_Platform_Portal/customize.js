@@ -1980,7 +1980,7 @@
       notes([["First word, slowest request: 13.7–55.8 s with 15 users sending at once.", "首字最慢 13.7–55.8 秒（15 人同時送出時）。"],
         ["Round 1 measured.", "第 1 輪實測。"],
         ["Assumes each of the three models takes one third of the traffic.", "假設三個模型各 1/3 流量。"]]) + "</div>";
-    return '<div class="cz-vmeas" id="vis500p1"><p class="cz-vmeas-k">' + bi("Basis: one RTX PRO 6000 runs three models, 5 users each, 15 per GPU (measured 12/28)", "基準：一張 RTX PRO 6000 同時放三個模型、各 5 人，每卡 15 人（12/28 實測）") + "</p>" + [s1, s2, s3].map(fold).join("") + "</div>";
+    return '<div class="cz-vmeas" id="vis500p1">' + [s1, s2, s3].map(fold).join("") + "</div>";
   }
   function renderWorkforce(data, toNP) {
     var tool = window.InputTokenSizing, ids = picked();
