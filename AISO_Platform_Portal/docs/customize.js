@@ -1021,7 +1021,7 @@
   var RELRULE = '<details class="cz-relrule"><summary>Reliability criteria<small class="zhs">可信度判斷標準（點擊展開）</small></summary><ul>' +
     '<li><b class="cz-rr high">High 高</b>Peer-reviewed conference or journal with numbers from real usage records; or official government statistics.<small class="zhs">經過同行審查的正式會議或期刊，而且數字來自真實的使用紀錄；或政府官方統計。</small></li>' +
     '<li><b class="cz-rr mid">Medium 中</b>Peer reviewed but the numbers are simulated or an experiment setting; or official vendor specifications, measurements and public price lists.<small class="zhs">經過同行審查，但數字是模擬或實驗設定；或是廠商官方的規格、量測與公開報價。</small></li>' +
-    '<li><b class="cz-rr low">Low 低</b>Not peer reviewed (preprints, working papers, blogs, dataset cards). Not used for numbers.<small class="zhs">沒有同行審查（預印本、工作論文、部落格、資料集說明），不拿來當數字。</small></li>' +
+    '<li><b class="cz-rr low">Low 低</b></li>' +
     '</ul><p>Rule: numbers on this page use high and medium sources only.<small class="zhs">規則：本頁的數字只用高、中的來源。</small></p></details>';
   function vcite(ns) {
     return '<sup class="cz-cite">' + ns.map(function (n) { var r = VREFS[n - 1];
