@@ -1059,3 +1059,13 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz details.cz-vmeas-p[open]>summary::before{transform:rotate(90deg)}
 .cz .cz-vmeas-p>summary h4{margin:0;font-size:24px;font-weight:800;color:#e8d98a;letter-spacing:.02em}
 .cz details.cz-vmeas-p[open]>summary{margin-bottom:12px}
+
+.cz .cz-vbacks{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0 0;font-size:16px}
+.cz .cz-vbk{color:#c9bfa9}
+.cz .cz-vback{color:#8ab4ff;text-decoration:none;border:1px solid rgba(138,180,255,.4);border-radius:12px;padding:1px 10px;white-space:normal}
+.cz .cz-vback:hover{background:rgba(138,180,255,.12)}
+.cz .cz-vhit{animation:czVhit 1.6s ease-out}
+@keyframes czVhit{0%{background:rgba(232,217,138,.35)}100%{background:transparent}}
+
+.cz .cz-vrel.high{border-left-color:#6fdc9a}.cz .cz-vrel.high b{color:#6fdc9a;border-color:rgba(111,220,154,.5)}
+.cz .cz-vrel.mid{border-left-color:#e8b86b}.cz .cz-vrel.mid b{color:#e8b86b;border-color:rgba(232,184,107,.5)}

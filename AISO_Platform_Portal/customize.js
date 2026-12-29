@@ -957,13 +957,13 @@
       ref: '勞動部 Ministry of Labor. 受僱員工人數、每人薪資-製造業(按職類別分). Government open data, listed 2016-12-26, updated yearly.', url: "https://data.gov.tw/dataset/41685" },
     { n: 3, tip: ["Workforce Development Agency survey of 80 semiconductor companies: AI use cases (not a usage rate)", "勞動力發展署 80 家半導體企業調查：AI 使用情境（非使用率）"],
       ref: '勞動部勞動力發展署 Workforce Development Agency. 2024 桃竹苗地區半導體製造業 AI 人才運用及產業趨勢調查. 2024.', url: "https://thmr.wda.gov.tw/News_Content.aspx?n=111AB770893608B1&s=C9EEBFB369654E43&sms=C45AA39E4D3F872F" },
-    { n: 4, tip: ["How people use ChatGPT: practical guidance, seeking information and writing are nearly 80% of conversations", "ChatGPT 使用方式：實用指引、查資料、寫作合計近八成"],
+    { n: 4, loc: ["Abstract: Practical Guidance, Seeking Information and Writing together are nearly 80% of conversations (OpenAI describes the sample as 1.5 million conversations).", "摘要：實用指引、查資料、寫作三類合計近 80%（OpenAI 說明樣本為 150 萬則對話）。"], rel: ["mid", "NBER working paper, not peer reviewed; authors from OpenAI and Harvard; ChatGPT's own usage data.", "NBER 工作論文，未經同行審查；作者來自 OpenAI 與哈佛；ChatGPT 自家使用資料。"], tip: ["How people use ChatGPT: practical guidance, seeking information and writing are nearly 80% of conversations", "ChatGPT 使用方式：實用指引、查資料、寫作合計近八成"],
       ref: 'Chatterji, A., et al. (7 authors). How People Use ChatGPT. NBER Working Paper 34255, September 2025. DOI 10.3386/w34255.', url: "https://www.nber.org/papers/w34255" },
-    { n: 5, tip: ["Millions of Claude conversations: software development and writing are nearly half of use", "數百萬則 Claude 對話：軟體開發與寫作合計近一半"],
+    { n: 5, loc: ["Abstract: software development and writing are nearly half of usage; Section 3.1: Computer and Mathematical occupations 37.2% of queries (data December 2024 – January 2025).", "摘要：軟體開發與寫作合計近一半；第 3.1 節：電腦與數學類職業占 37.2%（資料 2024-12～2025-01）。"], rel: ["mid", "arXiv preprint, not peer reviewed; Anthropic's own data, over 4 million conversations.", "arXiv 預印本，未經同行審查；Anthropic 自家資料，超過 400 萬則對話。"], tip: ["Millions of Claude conversations: software development and writing are nearly half of use", "數百萬則 Claude 對話：軟體開發與寫作合計近一半"],
       ref: 'Handa, K., et al. (15 authors). Which Economic Tasks are Performed with AI? Evidence from Millions of Claude Conversations. arXiv:2503.04761, 2025.', url: "https://arxiv.org/abs/2503.04761" },
     { n: 6, tip: ["Production LLM serving workloads: how requests and their lengths behave", "正式環境 LLM 服務負載：請求與長度的特性"],
       ref: 'Xiang, Y., et al. (6 authors). ServeGen: Workload Characterization and Generation of Large Language Model Serving in Production. arXiv:2505.09999, 2025 (NSDI\'26).', url: "https://arxiv.org/abs/2505.09999" },
-    { n: 7, tip: ["1M chat conversations: on average 69.5 tokens per prompt, 214.5 per response, 2.0 turns", "100 萬則對話：平均每則提示 69.5 tokens、回答 214.5、2.0 輪"],
+    { n: 7, rel: ["high", "ICLR 2024 conference paper; 1M real conversations, April–August 2023. Collected on a public demo site, so prompts are shorter than in enterprise use.", "ICLR 2024 會議論文；100 萬則真實對話（2023-04～08）。資料來自公開試用網站，提示較企業內部短。"], tip: ["1M chat conversations: on average 69.5 tokens per prompt, 214.5 per response, 2.0 turns", "100 萬則對話：平均每則提示 69.5 tokens、回答 214.5、2.0 輪"],
       inp: ["Input length: Section 3.1 Table 1 — 69.5 tokens per prompt on average (Llama 2 tokenizer), 214.5 per response, 2.0 turns.", "輸入長度：第 3.1 節表 1——每則提示平均 69.5 tokens（Llama 2 tokenizer）、回答 214.5、2.0 輪。"],
       ref: 'Zheng, L., et al. (13 authors). LMSYS-Chat-1M: A Large-Scale Real-World LLM Conversation Dataset. arXiv:2309.11998, 2023.', url: "https://arxiv.org/abs/2309.11998" },
     { n: 8, tip: ["Coding agents: successful mini-SWE-agent runs typically stay under 20k-30k tokens", "Coding Agent：成功的 mini-SWE-agent 對話多在 2 萬～3 萬 tokens 以下"],
@@ -988,10 +988,10 @@
       ref: "GPU World. NVIDIA DGX B300 Price & Quote.", url: "https://gpuworld.ai/intl/hardware-part/nvidia-dgx-b300" },
     { n: 18, tip: ["Bank of Taiwan USD spot sell 33.045 (8 Dec 2026)", "臺灣銀行美金即期賣出 33.045（2026-12-08）"],
       ref: "臺灣銀行 Bank of Taiwan. 美金即期匯率 USD spot rate history. 2026-12-08.", url: "https://rate.bot.com.tw/xrt/quote/l6m/USD/spot" },
-    { n: 19, tip: ["Kimi Mooncake traces (one hour of online requests): average input 8,596 tokens (tool and agent), 12,035 (conversation)", "Kimi Mooncake 紀錄（一小時線上請求）：平均輸入 8,596 tokens（工具與 Agent）、12,035（對話）"],
+    { n: 19, rel: ["high", "USENIX FAST 2025, Best Paper; production traces from the Kimi service.", "USENIX FAST 2025 最佳論文；Kimi 線上服務實際紀錄。"], tip: ["Kimi Mooncake traces (one hour of online requests): average input 8,596 tokens (tool and agent), 12,035 (conversation)", "Kimi Mooncake 紀錄（一小時線上請求）：平均輸入 8,596 tokens（工具與 Agent）、12,035（對話）"],
       inp: ["Input length: README “Workloads” table, Avg input length — tool and agent 8,596 tokens (23,608 requests), conversation 12,035 (12,031 requests); averages only, no median.", "輸入長度：README「Workloads」表 Avg input length——工具與 Agent 8,596 tokens（23,608 筆）、對話 12,035（12,031 筆）；只有平均，無中位數。"],
       ref: "Qin, R., et al. Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving. FAST'25 traces.", url: "https://github.com/kvcache-ai/Mooncake/tree/main/FAST25-release/traces" },
-    { n: 20, tip: ["Azure production traces (Splitwise): median prompt 1,020 tokens (conversation), 1,500 (coding)", "Azure 正式環境紀錄（Splitwise）：提示中位數 1,020 tokens（對話）、1,500（Coding）"],
+    { n: 20, rel: ["high", "ISCA 2024 (ACM/IEEE) conference paper; Azure production traces (20 minutes).", "ISCA 2024（ACM/IEEE）會議論文；Azure 正式環境紀錄（20 分鐘）。"], tip: ["Azure production traces (Splitwise): median prompt 1,020 tokens (conversation), 1,500 (coding)", "Azure 正式環境紀錄（Splitwise）：提示中位數 1,020 tokens（對話）、1,500（Coding）"],
       inp: ["Input length: Section III-A “Number of prompt and generated tokens”, Fig. 3(a) — conversation median 1,020 prompt tokens, coding median 1,500 (Azure, 20 minutes, 2023-11-11).", "輸入長度：第 III-A 節「Number of prompt and generated tokens」、圖 3(a)——對話提示中位數 1,020 tokens、Coding 1,500（Azure，20 分鐘，2023-11-11）。"],
       ref: "Patel, P., et al. Splitwise: Efficient Generative LLM Inference Using Phase Splitting. arXiv:2311.18677, 2023.", url: "https://arxiv.org/abs/2311.18677" }
   ];
@@ -999,6 +999,34 @@
     return '<sup class="cz-cite">' + ns.map(function (n) { var r = VREFS[n - 1];
       return '<a class="cz-cn" href="#czRef' + n + '" data-ref="' + n + '" aria-label="Reference ' + n + ": " + r.tip[0] + '">[' + n + "]<i>" + r.tip[0] + '<small class="zhs">' + r.tip[1] + "</small></i></a>"; }).join("") + "</sup>";
   }
+  /* David 12/29 「來回到細項」「每一個出處」: every reference lists the items that cite it, each a link back to that item */
+  function linkRefs() {
+    $$("details.cz-vrefs").forEach(function (box) {
+      var sec = box.closest("section") || box.parentNode;
+      $$("ol.cz-vrefl > li[id]", box).forEach(function (li) {
+        if (li.querySelector(".cz-vback")) return;
+        var n = li.id.split("-").pop(), cites = $$('.cz-cn[data-ref="' + n + '"]', sec);
+        if (!cites.length) return;
+        var links = cites.map(function (c, k) {
+          if (!c.id) c.id = li.id.replace("czRef", "czCite") + "-" + (k + 1);
+          var host = c.closest("tr") || c.closest("li") || c.closest("p") || c.parentNode, cell = c.closest("th") || (host.tagName === "TR" ? host.cells[host.cells.length < host.closest("table").rows[0].cells.length ? 0 : 1] || host.cells[0] : host);
+          var cl = cell.cloneNode(true); $$(".cz-cite,sup,.cz-cn,input", cl).forEach(function (x) { x.remove(); });
+          var zh = $$(".zhs", cl).map(function (x) { var t = x.textContent; x.remove(); return t; }).join(" ").replace(/\s+/g, " ").trim();
+          var en = cl.textContent.replace(/\s+/g, " ").trim(); if (!c.closest("th") && host.tagName !== "TR") en = zh = ""; var cut = function (t) { return t.length > 28 ? t.slice(0, 28) + "…" : t; };
+          return '<a class="cz-vback" href="#' + c.id + '">↩ ' + cut(en || "Back to text") + '<small class="zhs">' + cut(zh || en || "回到內文") + "</small></a>";
+        });
+        li.insertAdjacentHTML("beforeend", '<span class="cz-vbacks"><span class="cz-vbk">Used in<small class="zhs">出處用於</small></span>' + links.join("") + "</span>");
+      });
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest(".cz-vback"); if (!a) return;
+    e.preventDefault(); var c = document.getElementById(a.getAttribute("href").slice(1)); if (!c) return;
+    for (var d = c.closest("details"); d; d = d.parentNode.closest("details")) d.open = true;
+    var host = c.closest("tr") || c.closest("li") || c.closest("p") || c;
+    host.scrollIntoView({ block: "center" }); host.classList.remove("cz-vhit"); void host.offsetWidth; host.classList.add("cz-vhit");
+  });
+  new MutationObserver(function () { clearTimeout(linkRefs.t); linkRefs.t = setTimeout(linkRefs, 60); }).observe(document.body, { childList: true, subtree: true });
   function vasm() { return ""; }      // David 2026-12-09: the 'Assumption 假設（無文獻）' badge is removed everywhere
   /* David (2026-12-08): "位置通常都在那個大題的最下面" - each section ends with the references it cites; numbers stay page-wide */
   function visRefs(html, key, ex) {
@@ -1006,7 +1034,9 @@
     var list = VREFS.filter(function (r) { return used[r.n]; });
     if (!list.length && !ex) return html;
     html = html.replace(/href="#czRef(\d+)"/g, 'href="#czRef' + key + '-$1"');
-    var li = function (r) { return '<li id="czRef' + key + "-" + r.n + '"><b>[' + r.n + "]</b> " + r.ref + ' <a href="' + r.url + '">' + r.url.replace(/^https?:\/\//, "").split("/")[0] + "</a>" + (r.inp ? '<span class="cz-vrefi"><span class="lg-en"><b>Input length</b>' + r.inp[0].replace(/^Input length: /, "") + '</span><small class="zhs"><b>輸入長度</b>' + r.inp[1].replace(/^輸入長度：/, "") + "</small></span>" : "") + "</li>"; };
+    var li = function (r) { return '<li id="czRef' + key + "-" + r.n + '"><b>[' + r.n + "]</b> " + r.ref + ' <a href="' + r.url + '">' + r.url.replace(/^https?:\/\//, "").split("/")[0] + "</a>" + (r.loc ? '<span class="cz-vrefi cz-vrefloc"><span class="lg-en"><b>In the paper</b>' + r.loc[0] + '</span><small class="zhs"><b>論文位置</b>' + r.loc[1] + "</small></span>" : "") +
+      (r.rel ? '<span class="cz-vrefi cz-vrel ' + r.rel[0] + '"><span class="lg-en"><b>Reliability: ' + (r.rel[0] === "high" ? "high" : "medium") + "</b>" + r.rel[1] + '</span><small class="zhs"><b>可信度：' + (r.rel[0] === "high" ? "高" : "中") + "</b>" + r.rel[2] + "</small></span>" : "") +
+      (r.inp ? '<span class="cz-vrefi"><span class="lg-en"><b>Input length</b>' + r.inp[0].replace(/^Input length: /, "") + '</span><small class="zhs"><b>輸入長度</b>' + r.inp[1].replace(/^輸入長度：/, "") + "</small></span>" : "") + "</li>"; };
     /* David 2026-12-08 「收合呢？？？？」: each section's References is one folded block, title shows the count; the
        citations open it (click handler opens the closest <details>). The older "Show all N" partial fold is gone. */
     var box = '<details class="cz-vis-method cz-vrefs"><summary class="cz-vcalc"><i class="cz-vcarr" aria-hidden="true">▶</i><span class="cz-vct">' +
