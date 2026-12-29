@@ -237,7 +237,9 @@
           "mem": 75.3,
           "fail": 0,
           "req": 5194,
-          "rounds": 3
+          "rounds": 3,
+          "tok": 4.1,
+          "tok_note": "slowest over all requests, the 9 with tok/s 0 left out"
         }
       ],
       "whole": {
