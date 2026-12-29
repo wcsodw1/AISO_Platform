@@ -1,7 +1,7 @@
 {
   "_note": "One status file for the PRO6000-HPE-2 retest, read by benchmark-hub.html (Next test) and customize.html (2.2, 2.3). st: todo | run | done. prog = progress text while running. res = numbers only after R&D has checked them.",
   "machine": "PRO6000-HPE-2",
-  "updated": "2026-12-29 23:06",
+  "updated": "2026-12-29 23:30",
   "cases": {
     "1": {
       "st": "done",
@@ -112,7 +112,8 @@
       ]
     },
     "8": {
-      "st": "todo",
+      "st": "run",
+      "prog": ["8 GPUs, 100 users, new unused inputs, started 23:22", "8 張卡，100 人，新的未用過題目，23:22 開始"],
       "note": [
         "New, unused questions (being prepared); reusing questions needs David's agreement",
         "用新的、未用過的題目（準備中）；重複使用須 David 同意"
@@ -169,7 +170,7 @@
       "k": "direct",
       "en": "direct",
       "zh": "直連",
-      "st": "run",
+      "st": "done",
       "prog": [
         "c100, c8, c16, c24, c48 done; c72 rerun with a new question set (not enough questions); checked by R&D",
         "c100、c8、c16、c24、c48 完成；c72 因題目不夠另開一組重跑；研發部已核對"
@@ -340,7 +341,8 @@
       "k": "c72",
       "en": "direct, 72 users rerun",
       "zh": "直連 72 人重跑",
-      "st": "todo",
+      "st": "done",
+      "prog": ["Done 23:22 (3 rounds, 0 failed, new unused inputs); awaiting R&D check", "23:22 完成（3 輪，0 失敗，新題目）；研發部核對中"],
       "note": [
         "New, unused questions (being prepared); reusing questions needs David's agreement",
         "用新的、未用過的題目（準備中）；重複使用須 David 同意"
