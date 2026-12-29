@@ -119,15 +119,49 @@
       ]
     },
     "9": {
-      "st": "run",
+      "st": "done",
       "prog": [
-        "8 GPUs, 100 users, new unused inputs, started 22:54",
-        "8 張卡，100 人，新的未用過題目，22:54 開始"
+        "3 rounds done; checked by R&D (round 2 voided and rerun: one tool definition had a format error)",
+        "3 輪完成；研發部已核對（r2 因 1 份工具定義格式錯誤作廢重跑）"
       ],
       "note": [
-        "New, unused questions (being prepared); reusing questions needs David's agreement",
-        "用新的、未用過的題目（準備中）；重複使用須 David 同意"
-      ]
+        "New, unused questions",
+        "用新的、未用過的題目"
+      ],
+      "res": [
+        "All 100 send their last question at once (cache off): first-token p95 ≈24 s, slowest users ≈6–10 tok/s; this is the worst case, not daily use",
+        "100 人同時送出最後一題（cache 全關）：首字 p95 約 24 秒，最慢的人約 6～10 tok/s；這是最壞情況，不是日常"
+      ],
+      "rounds": [
+        {
+          "r": 1,
+          "p50": 16.5,
+          "p95": 24.0,
+          "max": 25.7,
+          "tok100": 9.3,
+          "pct": 71
+        },
+        {
+          "r": 2,
+          "p50": 17.6,
+          "p95": 24.3,
+          "max": 26.5,
+          "tok100": 9.6,
+          "pct": 68
+        },
+        {
+          "r": 3,
+          "p50": 13.1,
+          "p95": 24.0,
+          "max": 24.9,
+          "tok100": 5.9,
+          "pct": 55
+        }
+      ],
+      "mem": [
+        80.6
+      ],
+      "fail": 0
     }
   },
   "runs7": [
