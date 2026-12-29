@@ -1863,30 +1863,68 @@
       return [k + "K + 1K (T = " + t.toLocaleString("en-US") + ")"].concat(v.map(f3)).concat(["<b>" + f3(vfKV(k)) + " GB</b>"]); });
     return { A: A, B: B, SYM: SYM, MP: MP, KR: KR };
   }
+  /* David 12/29 「步驟2.1 還是不夠清楚 先一個個來」: every step says what it works out, what you need first, the formulas
+     (no "Uses" column) and what it hands on to the next step */
+  function vfGoal(en, zh) { return '<p class="cz-vf-goal">' + vfBi("Works out: " + en, "算出：" + zh) + "</p>"; }
+  function vfLab(en, zh) { return '<p class="cz-vf-lab">' + vfBi(en, zh) + "</p>"; }
+  function vfIn(rows) {
+    return vfLab("What you need first", "先要知道的數字") + '<div class="cz-vf-w"><table class="cz-tb cz-vmeas-t cz-vf-t cz-vf-in"><thead><tr><th>' + vfBi("Symbol", "符號") + "</th><th>" + vfBi("Meaning", "意思") + "</th></tr></thead><tbody>" +
+      rows.map(function (r) { return "<tr><th>" + r[0] + "</th><td>" + vfBi(r[1], r[2]) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+  }
+  function vfNext(lab, items) {
+    return '<div class="cz-vf-next">' + vfLab(lab[0], lab[1]) + "<ul>" +
+      items.map(function (it) { return '<li><span class="cz-vf-hd"><b>' + it[0] + "</b> →</span> " + vfBi(it[1], it[2]) + "</li>"; }).join("") + "</ul></div>";
+  }
   function visFormula() {
-    var d = vfDefs(), bi = vfBi, H = ["#", ["Item", "項目"], ["Formula", "公式"], ["Uses", "用到"]];
+    var d = vfDefs(), bi = vfBi, H = ["#", ["Item", "項目"], ["Formula", "公式"]];
+    var t3 = function (rows) { return vfLab("Formulas", "公式") + vfTable(H, rows.map(function (r) { return r.slice(0, 3); }), "cz-vf-t cz-vf-ab cz-vf-f3"); };
     return vfFlow([["Requests at once", "同時請求數"], ["KV per request", "每請求 KV"], ["Memory and users per GPU", "每卡顯存與人數"]]) +
       '<p class="cz-vf-lead">' + bi("Formulas only, in three steps; 2.2 puts the current three models into the same three steps and shows what each step gives.", "這裡只列公式，分三步；2.2 用目前三個模型照同樣三步代入，寫出每一步得到什麼。") + "</p>" +
-      '<p class="cz-fine">' + bi("Uses: #n is the result of formula n; symbols are parameters (values in the 2.2 parameter table).", "用到：#n＝第 n 條公式的結果；符號是參數（數值見 2.2 計算參數總表）。") + "</p>" +
+      '<p class="cz-fine">' + bi("Values of every symbol: 2.2 parameter table.", "每個符號的數值見 2.2 計算參數總表。") + "</p>" +
+
       vfStep(1, "Requests at once and tokens per request", "同時請求數與每請求 tokens") +
-      vfTable(H, d.A.slice(0, 4), "cz-vf-t cz-vf-ab") +
+      vfGoal("how many requests run at the same time, and how long each one is.", "同一時間有幾個請求、每個請求多長。") +
+      vfIn([["N", "People", "總人數"], ["p", "Share using it at once (peak)", "同時使用比例（巔峰）"],
+        ["r<sub>i</sub>", "Share of each input length (4K / 8K / 16K)", "各輸入長度的比例（4K／8K／16K）"], ["s<sub>m</sub>", "Share of traffic per model", "各模型分到的比例"],
+        ["T<sub>in,i</sub>", "Input tokens of length i", "輸入 tokens"], ["T<sub>out</sub>", "Output tokens", "輸出 tokens"]]) +
+      t3(d.A.slice(0, 4)) +
+      vfNext(["Hands on to the next step", "交給下一步"], [["T<sub>i</sub>", "Step 2: KV per request.", "步驟 2：算每請求 KV（每個請求多長）。"],
+        ["C<sub>m,i</sub>", "Step 3: memory and GPUs.", "步驟 3：算顯存與卡數（每個模型有幾個請求）。"]]) +
+
       vfStep(2, "KV cache per request", "每請求 KV cache") +
-      vfTable(H, d.A.slice(4, 6), "cz-vf-t cz-vf-ab") +
+      vfGoal("how much GPU memory one request's KV cache takes on each model.", "一個請求的 KV cache 在每個模型上佔多少顯存。") +
+      vfIn([["T<sub>i</sub>", "Tokens per request (step 1)", "每請求 tokens（步驟 1）"], ["H<sub>KV,ℓ</sub>", "KV heads of layer ℓ", "第 ℓ 層的 KV head 數"],
+        ["D<sub>ℓ</sub>", "Head size of layer ℓ", "第 ℓ 層的 head 維度"], ["b", "Bytes per KV value (2 = f16)", "每個 KV 數值的 bytes（2＝f16）"],
+        ["W<sub>ℓ</sub>", "Sliding-window length", "滑動視窗長度"], ["S<sub>linear,m</sub>", "Fixed state of the linear layers", "線性層的固定狀態"],
+        ["Full / Sliding", "Layer types and counts per model (values in 2.2, 2a)", "各模型的層種類與層數（數值見 2.2 的 2a）"]]) +
+      t3(d.A.slice(4, 6)) +
       /* David 12/29 「公式的部分點擊展開 公式的顏色要不同」: full forms fold (closed), formulas in their own colour */
       vfFold("vfF6", bi("Formula 6", "公式 6"), "Full form", "完整形式") +
       '<div class="cz-fx">KV<sub>m</sub>(T) = Σ<sub>ℓ∈Full</sub> e<sub>ℓ</sub> × T + Σ<sub>ℓ∈Sliding</sub> e<sub>ℓ</sub> × min(T, W<sub>ℓ</sub>) + S<sub>linear,m</sub></div>' +
       '<ul class="cz-vf-l"><li>' + bi("Full attention: KV grows with every token.", "全注意力：KV 隨 token 數增加。") + "</li>" +
       "<li>" + bi("Sliding window: keeps at most W tokens.", "滑動視窗：最多保留視窗長度 W。") + "</li>" +
-      "<li>" + bi("Linear attention: a fixed state S_linear per request.", "線性注意力：每請求固定狀態 S_linear。") + "</li>" +
-      "<li>" + bi("Formula 7: every request running at once holds its own KV until it ends.", "公式 7：每個同時進行的請求各佔一份 KV，到結束才釋放。") + "</li>" +
+      "<li>" + bi("Linear attention: a fixed state S_linear per request.", "線性注意力：每請求固定狀態 S_linear。") + "</li></ul></details>" +
+      vfNext(["Hands on to the next step", "交給下一步"], [["KV<sub>m</sub>(T<sub>i</sub>)", "Step 3: formulas 7 and 11.", "步驟 3：公式 7、11。"]]) +
+
+      vfStep(3, "Memory, users per GPU and GPUs", "每卡顯存、人數與卡數") +
+      vfGoal("how much memory each model needs, how many users one GPU holds, and how many GPUs in all.", "每個模型要多少顯存、一張卡放得下幾人、總共要幾張卡。") +
+      vfIn([["C<sub>m,i</sub>", "Requests per model and length (step 1)", "各模型、各長度請求數（步驟 1）"], ["KV<sub>m</sub>(T<sub>i</sub>)", "KV per request (step 2)", "每請求 KV（步驟 2）"],
+        ["M<sub>w,m</sub>", "Model weights (Q4_K_M files)", "模型權重（Q4_K_M 檔）"], ["R<sub>m</sub>", "Runtime per model (5 GB old assumption; 3d corrects it with measured values)", "每模型執行開銷（5 GB 舊假設；3d 用實測校正）"],
+        ["h", "Headroom (15%)", "預留（15%）"], ["V<sub>GPU</sub> × u", "GPU memory × usable share (96 GB × 90% = 86.4 GB)", "每卡顯存 × 可用比例（96 GB × 90%＝86.4 GB）"],
+        ["N<sub>speed,m</sub>", "Slots the speed bar allows (measured)", "速度門檻允許的 slot 數（實測）"]]) +
+      t3(d.A.slice(6).concat(d.B)) +
+      vfFold("vfF7", bi("Formula 7", "公式 7"), "How KV adds up", "KV 怎麼累積") +
+      '<ul class="cz-vf-l"><li>' + bi("Every request running at once holds its own KV until it ends.", "每個同時進行的請求各佔一份 KV，到結束才釋放。") + "</li>" +
       "<li>" + bi("Each share grows token by token up to T = input + output.", "每份隨 token 增加，最多到 T＝輸入＋輸出。") + "</li>" +
       "<li>" + bi("llama.cpp reserves the maximum at start: context = NP × (input + 1,024).", "llama.cpp 啟動時先配好上限：ctx ＝ NP ×（輸入＋1,024）。") + "</li></ul></details>" +
-      vfStep(3, "Memory, users per GPU and GPUs", "每卡顯存、人數與卡數") +
-      vfTable(H, d.A.slice(6).concat(d.B), "cz-vf-t cz-vf-ab") +
       vfFold("vfF11", bi("Formula 11", "公式 11"), "Three models on one GPU", "三模型同卡") +
       '<p class="cz-vf-n">' + bi("Formulas 13 and 14 assume each model has its own GPUs. Three models on one GPU share one memory limit, so their slots cannot be added up:", "公式 13、14 用在各模型獨占 GPU。三模型同卡共用一份顯存，不能把各模型的 slot 上限直接相加：") + "</p>" +
-      '<div class="cz-fx">NP<sub>mem,ABC</sub> = ⌊(U ÷ (1 + h) − Σ M<sub>w</sub> − Σ R) ÷ (KV<sub>A</sub> + KV<sub>B</sub> + KV<sub>C</sub>)⌋</div></details>';
+      '<div class="cz-fx">NP<sub>mem,ABC</sub> = ⌊(U ÷ (1 + h) − Σ M<sub>w</sub> − Σ R) ÷ (KV<sub>A</sub> + KV<sub>B</sub> + KV<sub>C</sub>)⌋</div></details>' +
+      vfNext(["What this step gives", "這一步得到"], [["M<sub>total</sub>", "the memory budget.", "總 Memory Budget。"],
+        ["N<sub>m</sub>", "users per GPU; 2.2 step 3 gives 15 per GPU, 5 per model.", "每卡人數；2.2 步驟 3 得到每卡 15 人、每模型 5 人。"],
+        ["G", "GPUs and servers, in 2.3.", "卡數與台數，見 2.3。"]]);
   }
+
   /* 2.2 steps 1 and 2 with the current models: the parameter table, requests at once, then KV per request */
   function visPlugIn() {
     var d = vfDefs(), bi = vfBi, f3 = function (v) { return v.toFixed(3); };
