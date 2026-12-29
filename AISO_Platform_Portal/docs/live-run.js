@@ -118,7 +118,10 @@
     var m = /^hpe2-(A0|A1|A2-16K|B0|B1|B2-32K|B3-64K|C-100|R-staggered|W-aligned)(?:-(direct|litellm|redis))?(?:-np(\d+))?(_off)?$/.exec(String(stage || ""));
     if (!m) return null; var c = HCODE[m[1]], v = m[2] ? HVIA[m[2]] : null;
     return [c[0] + (v ? " · " + v[0] : "") + (m[3] ? " · " + m[3] + " users" : "") + (m[4] ? " (no reuse)" : ""), c[1] + (v ? "・" + v[1] : "") + (m[3] ? "・" + m[3] + " 人" : "") + (m[4] ? "（不重用）" : "")]; };
-  var nameOf = function (stage) { return NAMES[stage] || hpeName(stage) || [stage, stage]; };
+  /* "0,1,2,3,4,5,6,7" -> "8 GPUs (0–7)" */
+  var gpuL = function (g) { var a = String(g == null ? "" : g).split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+    return a.length > 1 ? bi(a.length + " GPUs (" + esc(a[0]) + "–" + esc(a[a.length - 1]) + ")", a.length + " 卡（" + esc(a[0]) + "–" + esc(a[a.length - 1]) + "）") : "GPU " + esc(a[0] || ""); };
+  var nameOf = function (stage) { if (!stage || /^(done|idle|finished)$/i.test(stage)) return ["finished", "已完成"]; return NAMES[stage] || hpeName(stage) || [stage, stage]; };
   var ageMin = function (t) { var d = t ? new Date(String(t).replace(" ", "T")) : null; return d && !isNaN(d) ? (Date.now() - d.getTime()) / 60000 : Infinity; };
   var promptOf = function (q) { return q ? json(LB + "tokens/" + q + ".json").then(function (p) { return p || (LB !== B ? json(B + "tokens/" + q + ".json") : null); }) : Promise.resolve(null); };
 
@@ -160,7 +163,7 @@
       if (!p) { live.innerHTML = H2 + '<div class="bh-st"><span class="dot"></span>' + (m.plan ? bi("Not started yet.", "尚未開始。") : bi("No test data yet.", "尚無測試資料。")) + "</div>"; return; }
       var running = !/done|finish|idle|stop/i.test(p.state || "") && ageMin(p.time) < 20, nm = nameOf(p.stage);
       var st = '<div class="bh-st' + (running ? " run" : "") + '"><span class="dot"></span>' +
-        (running ? "<b>" + bi("Running", "測試中") + "</b><span>" + bi(esc(nm[0]), esc(nm[1])) + "</span>" + (MODEL[p.stage] ? "<span>" + esc(MODEL[p.stage]) + "</span>" : "") + "<span>GPU " + esc(p.gpu) + "</span>" +
+        (running ? "<b>" + bi("Running", "測試中") + "</b><span>" + bi(esc(nm[0]), esc(nm[1])) + "</span>" + (MODEL[p.stage] ? "<span>" + esc(MODEL[p.stage]) + "</span>" : "") + "<span>" + gpuL(p.gpu) + "</span>" +
           (p.of ? '<span class="bar"><i style="width:' + Math.min(100, 100 * (p.step || 0) / p.of) + '%"></i></span><span>' + esc(p.step) + " / " + esc(p.of) + "</span>" : "") +
           "<span>" + bi("updated ", "更新 ") + esc(String(p.time).slice(11, 16)) + "</span>"
           : "<b>" + bi("No test running", "目前沒有測試在跑") + "</b><span>" + bi(m.label + " · last: " + esc(nm[0]) + ", finished " + esc(p.time), m.label + "・上一次：" + esc(nm[1]) + "，" + esc(p.time) + " 完成") + "</span>") + "</div>";
@@ -168,7 +171,7 @@
       if (p.gpus && p.gpus.length) st += '<ul class="bh-gpus">' + p.gpus.map(function (g) { var gn = nameOf(g.stage), t = String(g.state || "");
         var k = /stop|fail|error|abort/i.test(t) ? "bad" : /done|finish|idle/i.test(t) ? "ok" : "run";
         var lab = k === "bad" ? (/作廢|void/i.test(t) ? bi("stopped, void", "已停止・作廢") : bi("stopped", "已停止")) : k === "ok" ? bi("done", "完成") : bi("running", "測試中");
-        return '<li class="' + k + '"><b>GPU ' + esc(g.gpu) + "</b> " + bi(esc(gn[0]), esc(gn[1])) + (g.of ? " · " + esc(g.step) + " / " + esc(g.of) : "") + ' · <span class="s">' + lab + "</span></li>"; }).join("") + "</ul>";
+        return '<li class="' + k + '"><b>' + gpuL(g.gpu) + "</b> " + bi(esc(gn[0]), esc(gn[1])) + (g.of ? " · " + esc(g.step) + " / " + esc(g.of) : "") + ' · <span class="s">' + lab + "</span></li>"; }).join("") + "</ul>";
       return text(D + p.stage + "/requests.jsonl").then(function (t) {
         var rows = rowsOf(t), r = rows[rows.length - 1], key = p.stage + (r ? (r.qid || "") + r.time : "");
         if (key === lastKey && live.querySelector(".bh-st")) { live.querySelector(".bh-st").outerHTML = st; return; }
@@ -229,9 +232,11 @@
        data/hpe2-plan.json, the same file customize.html 2.2 / 2.3 read, so both pages always show the same state */
     var STL = { todo: ["To be tested", "待測"], run: ["Testing", "測試中"], done: ["Done", "完成"] };
     var stx = function (o) { o = o || { st: "todo" }; var t = STL[o.st] || STL.todo; return bi(t[0] + (o.prog ? " · " + o.prog[0] : ""), t[1] + (o.prog ? "・" + o.prog[1] : "")); };
-    var row = function (r, label, o) {
-      return '<li tabindex="0"><span class="n">' + r[0] + '</span><span class="t">' + label + '</span><span class="st ' + ((o && o.st) || "todo") + '">' + stx(o) + "</span>" +
-        '<span class="bh-pp">' + bi("How: " + r[3], "怎麼測：" + r[4]) + "<br>" + bi("KV reuse: " + r[5][0], "KV 重用：" + r[5][1]) + "</span></li>"; };
+    /* the line carries only the status word; progress and checked results go in the hover so names are never squeezed */
+    var row = function (r, label, o) { o = o || { st: "todo" }; var t = STL[o.st] || STL.todo;
+      return '<li tabindex="0"><span class="n">' + r[0] + '</span><span class="t">' + label + '</span><span class="st ' + (o.st || "todo") + '">' + bi(t[0], t[1]) + "</span>" +
+        '<span class="bh-pp">' + (o.prog ? bi(esc(o.prog[0]), esc(o.prog[1])) + "<br>" : "") + (o.res ? "<b>" + bi(esc(o.res[0]), esc(o.res[1])) + "</b><br>" : "") +
+        bi("How: " + r[3], "怎麼測：" + r[4]) + "<br>" + bi("KV reuse: " + r[5][0], "KV 重用：" + r[5][1]) + "</span></li>"; };
     json("data/hpe2-plan.json").then(function (P) {
       if (cur !== "hpe2") return;
       P = P || {}; var C = P.cases || {}, R7 = P.runs7 || [], X = P.extra || {};
