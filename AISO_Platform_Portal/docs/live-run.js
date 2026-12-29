@@ -230,6 +230,7 @@
       if (cur !== "hpe2") return;
       P = P || {}; var C = P.cases || {}, R7 = P.runs7 || [], X = P.extra || {};
       var by = function (n) { return CASES[n - 1]; };
+      var xs = function (o, k) { o = o || {}; var t = (STL[o.st] || STL.todo)[k]; return (k ? t : t.toLowerCase()) + (o.prog ? (k ? "・" : " · ") + o.prog[k] : ""); };
       var r7 = function (k) { return R7.filter(function (x) { return x.k === k; })[0] || { en: k, zh: k, st: "todo" }; };
       var c7 = function (k) { var o = r7(k); return row(by(7), bi("Peak 100 users · " + o.en, "巔峰 100 人・" + o.zh), o); };
       q.innerHTML = '<p class="bh-mh">' + bi(m.label + " (8 GPUs)", m.label + "（8 張卡）") + "</p>" +
@@ -238,8 +239,8 @@
         '<ol class="bh-plan">' + [1, 2, 3, 4, 5, 6].map(function (n) { return row(by(n), bi(by(n)[1], by(n)[2]), C[n]); }).join("") + "</ol>" +
         '<p class="bh-sub">' + bi("Whole machine, 8 GPUs, in this order (⑦ = 70 / 30 mix)", "整台 8 卡，依序（⑦＝70／30 混合）") + "</p>" +
         '<ol class="bh-plan">' + c7("direct") + row(by(9), bi(by(9)[1], by(9)[2]), C[9]) + c7("litellm") + c7("redis") + row(by(8), bi(by(8)[1], by(8)[2]), C[8]) + "</ol>" +
-        '<p class="bh-fine">' + bi("Also: new driver check (before the run, " + (STL[(X.driver || {}).st] || STL.todo)[0].toLowerCase() + "), cut-in test (one GPU, after ⑥, " + (STL[(X.cutin || {}).st] || STL.todo)[0].toLowerCase() + ").",
-          "另外：新驅動比對（開跑前，" + (STL[(X.driver || {}).st] || STL.todo)[1] + "）、插隊實驗（單卡，⑥ 之後，" + (STL[(X.cutin || {}).st] || STL.todo)[1] + "）") + "</p>" +
+        '<p class="bh-fine">' + bi("Also: new driver check (before the run, " + xs(X.driver, 0) + "), cut-in test (one GPU, after ⑥, " + xs(X.cutin, 0) + ").",
+          "另外：新驅動比對（開跑前，" + xs(X.driver, 1) + "）、插隊實驗（單卡，⑥ 之後，" + xs(X.cutin, 1) + "）") + "</p>" +
         '<p class="bh-fine"><a href="customize.html#plan-cases">' + bi("Test-case table →", "測試案例表 →") + "</a></p>";
     });
   }
