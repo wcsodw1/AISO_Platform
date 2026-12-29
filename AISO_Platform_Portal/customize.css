@@ -1261,3 +1261,13 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-vf-uc{display:inline-flex;align-items:center;gap:8px;margin:0 6px;padding:0 10px 0 0;border:2px solid #e8d98a;background:rgba(232,217,138,.14);color:#e8d98a;font-weight:800;text-decoration:none;vertical-align:middle;line-height:1.3;white-space:nowrap;cursor:pointer}
 .cz .cz-vf-uc>i{display:grid;place-items:center;width:30px;height:30px;background:var(--gold,#c8b875);color:#10141c;font-style:normal;font-size:18px;font-weight:800}
 .cz .cz-vf-uc:hover{background:rgba(232,217,138,.26)}
+/* David 12/29 「標題跟內文的大小怎麼一樣」「內文小一點」: in 2.1–2.3 body text is 16px (formulas 17–18px) and every heading is larger
+   L1 2.x 24px · L2 step band 21px · L3 sub-item 19px · labels / fold titles 18px · body 16px */
+.cz .cz-vmeas-p .cz-vf-t td,.cz .cz-vmeas-p .cz-vf-t td small.zhs,.cz .cz-vmeas-p .cz-vf-in td,.cz .cz-vmeas-p .cz-vf-in td small.zhs{font-size:16px}
+.cz .cz-vmeas-p .cz-vf-ab td:nth-child(3),.cz .cz-vmeas-p .cz-vf-f3 td:last-child,.cz .cz-vmeas-p .cz-vf-in tbody th{font-size:17px}
+.cz .cz-vmeas-p .cz-fx{font-size:18px}
+.cz .cz-vmeas-p .cz-vf-l li,.cz .cz-vmeas-p .cz-vf-l li small.zhs,.cz .cz-vmeas-p .cz-vf-next li,.cz .cz-vmeas-p .cz-vf-next li small.zhs{font-size:16px}
+.cz .cz-vmeas-p .cz-vf-lab,.cz .cz-vmeas-p .cz-vf-lab small.zhs{font-size:18px}
+.cz .cz-vmeas-p .cz-vf-fold>summary,.cz .cz-vmeas-p .cz-vf-fold>summary>.lg-en,.cz .cz-vmeas-p .cz-vf-fold>summary>small.zhs,.cz .cz-vmeas-p .cz-vf-fold>summary .cz-vf-hint small.zhs,.cz .cz-vmeas-p .cz-vkvd>summary,.cz .cz-vmeas-p .cz-vkvd>summary small.zhs{font-size:19px}
+.cz .cz-vmeas-p details.cz-fold2>summary.cz-vf-kh,.cz .cz-vmeas-p details.cz-fold2>summary.cz-vf-kh>.lg-en,.cz .cz-vmeas-p details.cz-fold2>summary.cz-vf-kh>small.zhs{font-size:20px}
+.cz .cz-vmeas-p .cz-vf-a,.cz .cz-vmeas-p .cz-vf-a small.zhs{font-size:18px}
