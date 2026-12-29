@@ -39,15 +39,47 @@
     ".bh-hist th,.bh-hist td{border-bottom:1px solid rgba(255,255,255,.08);padding:6px 8px;text-align:left;white-space:nowrap}",
     ".bh-hist tbody tr{cursor:pointer}.bh-hist tbody tr:hover{background:rgba(138,180,255,.08)}.bh-hist tr.on{background:rgba(232,217,138,.14)}",
     ".bh-hist .more{margin:0 0 10px;font-size:16px;background:none;border:1px solid #e8d98a;color:#e8d98a;border-radius:6px;padding:4px 12px;cursor:pointer}",
-    ".bh-hist a{color:#8ab4ff}"
+    ".bh-hist a{color:#8ab4ff}.bh-hist summary .dt{color:#e8d98a;margin-right:12px;white-space:nowrap;font-variant-numeric:tabular-nums}",
+    ".bh-top{display:grid;grid-template-columns:minmax(260px,1fr) 2.2fr;gap:16px;align-items:start;margin:0 0 28px}.bh-top .bh-live{margin:0;min-width:0}",
+    "@media(max-width:900px){.bh-top{grid-template-columns:1fr}}",
+    ".bh-next{border:1px solid rgba(232,217,138,.3);border-radius:8px;padding:12px 14px;font-size:16px}.bh-next h2{font-size:24px;margin:0 0 10px;color:#e8d98a}",
+    ".bh-next label{display:block;margin:0 0 4px;color:#c9bfa9}.bh-next .f{margin:0 0 12px}.bh-next select{font-size:16px;padding:4px 8px;background:#14161c;color:#f3ead8;border:1px solid rgba(255,255,255,.2);border-radius:6px;max-width:100%}",
+    ".bh-next .ck{display:flex;flex-wrap:wrap;gap:6px}.bh-next .ck label{display:inline-flex;gap:4px;align-items:center;margin:0;padding:3px 8px;border:1px solid rgba(255,255,255,.18);border-radius:6px;color:#f3ead8;cursor:pointer}",
+    ".bh-next .sum{padding:8px 10px;background:rgba(111,220,154,.08);border-radius:6px;margin:0 0 10px}.bh-next .sum b{color:#6fdc9a;font-size:20px}",
+    ".bh-next button{font-size:16px;background:#e8d98a;color:#14161c;border:0;border-radius:6px;padding:6px 14px;cursor:pointer}.bh-next pre{white-space:pre-wrap;font-size:16px;background:rgba(255,255,255,.04);padding:8px;border-radius:6px;margin:8px 0 0}",
+    ".bh-next ul{margin:0 0 10px;padding-left:20px}.bh-next li{margin:0 0 4px}",
+    ".bh-m{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:0 0 10px}",
+    ".bh-m div{border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:8px 10px}.bh-m small{display:block;font-size:16px;color:#c9bfa9}.bh-m b{font-size:22px;color:#f3ead8}",
+    ".bh-m .g b{color:#6fdc9a}.bh-m .o b{color:#e8c46a}.bh-m .r b{color:#ef8f78}.bh-m .wide{grid-column:1/-1}.bh-m .wide b{font-size:18px}"
   ].join("");
   document.head.appendChild(css);
 
   var live = document.createElement("section"); live.id = "bhLive"; live.className = "bh-live";
   var hist = document.createElement("section"); hist.id = "bhHist"; hist.className = "bh-hist";
-  panel.insertBefore(hist, panel.firstChild); panel.insertBefore(live, hist);
+  var top = document.createElement("div"); top.className = "bh-top";
+  var next = document.createElement("section"); next.id = "bhNext"; next.className = "bh-next";
+  top.appendChild(next); top.appendChild(live);
+  panel.insertBefore(hist, panel.firstChild); panel.insertBefore(top, hist);
 
-  var NAMES = {};
+  var NAMES = {}, MODEL = {};
+  var med = function (a) { a = a.filter(function (v) { return v != null && !isNaN(v); }).sort(function (x, y) { return x - y; }); return a.length ? a[Math.floor((a.length - 1) / 2)] : null; };
+  /* speed grades: tok/s per user >=20 good, 10-20 acceptable, <10 poor; first token <=15 s good, 15-30, >30 */
+  var gS = function (v) { return v >= 20 ? "g" : v >= 10 ? "o" : "r"; }, gT = function (v) { return v <= 15 ? "g" : v <= 30 ? "o" : "r"; };
+  function metrics(r, rows, stage) {
+    var card = function (k, en, zh, v) { return '<div class="' + k + '"><small>' + bi(en, zh) + "</small><b>" + v + "</b></div>"; };
+    var tps = r.tok_s, tpot = tps ? (1000 / tps).toFixed(1) : null;
+    var all = rows || [], mt = med(all.map(function (x) { return x.tok_s; })), mf = med(all.map(function (x) { return x.ttft_s; }));
+    var mx = all.reduce(function (m, x) { return x.ttft_s != null && x.ttft_s > m ? x.ttft_s : m; }, 0);
+    return '<div class="bh-m">' + card("wide", "Model", "模型", esc(r.model || MODEL[stage] || "—")) +
+      card("", "Users at once (NP)", "同時人數（NP）", esc(r.np || "—")) +
+      card("", "Input tokens", "輸入 tokens", num(r.in_tokens) || "—") + card("", "Output tokens", "輸出 tokens", num(r.out_tokens) || "—") +
+      (r.ttft_s != null ? card(gT(r.ttft_s), "TTFT (first token)", "TTFT（首字）", r.ttft_s + " s") : "") +
+      (tpot ? card(gS(tps), "TPOT (per token)", "TPOT（每 token）", tpot + " ms") : "") +
+      (tps ? card(gS(tps), "tok/s per user", "每人 tok/s", tps) : "") +
+      (r.total_s != null ? card("", "Total time", "總時間", r.total_s + " s") : "") +
+      (all.length ? card("wide", "This stage so far", "本階段累計", bi(all.length + " done · median " + (mt == null ? "—" : mt) + " tok/s · TTFT median " + (mf == null ? "—" : mf) + " s, slowest " + mx + " s",
+        "已完成 " + all.length + " 筆・每人 tok/s 中位數 " + (mt == null ? "—" : mt) + "・TTFT 中位數 " + (mf == null ? "—" : mf) + " 秒、最慢 " + mx + " 秒")) : "") + "</div>";
+  }
   var nameOf = function (stage) { return NAMES[stage] || [stage, stage]; };
   var ageMin = function (t) { var d = t ? new Date(String(t).replace(" ", "T")) : null; return d && !isNaN(d) ? (Date.now() - d.getTime()) / 60000 : Infinity; };
   var promptOf = function (q) { return q ? json(LB + "tokens/" + q + ".json").then(function (p) { return p || (LB !== B ? json(B + "tokens/" + q + ".json") : null); }) : Promise.resolve(null); };
@@ -88,7 +120,7 @@
       if (!p) { live.innerHTML = H2 + '<div class="bh-st"><span class="dot"></span>' + bi("No test data yet.", "尚無測試資料。") + "</div>"; return; }
       var running = !/done|finish|idle|stop/i.test(p.state || "") && ageMin(p.time) < 20, nm = nameOf(p.stage);
       var st = '<div class="bh-st' + (running ? " run" : "") + '"><span class="dot"></span>' +
-        (running ? "<b>" + bi("Running", "測試中") + "</b><span>" + bi(esc(nm[0]), esc(nm[1])) + "</span><span>GPU " + esc(p.gpu) + "</span>" +
+        (running ? "<b>" + bi("Running", "測試中") + "</b><span>" + bi(esc(nm[0]), esc(nm[1])) + "</span>" + (MODEL[p.stage] ? "<span>" + esc(MODEL[p.stage]) + "</span>" : "") + "<span>GPU " + esc(p.gpu) + "</span>" +
           (p.of ? '<span class="bar"><i style="width:' + Math.min(100, 100 * (p.step || 0) / p.of) + '%"></i></span><span>' + esc(p.step) + " / " + esc(p.of) + "</span>" : "") +
           "<span>" + bi("updated ", "更新 ") + esc(String(p.time).slice(11, 16)) + "</span>"
           : "<b>" + bi("No test running", "目前沒有測試在跑") + "</b><span>" + bi("Last: " + esc(nm[0]) + ", finished " + esc(p.time), "上一次：" + esc(nm[1]) + "，" + esc(p.time) + " 完成") + "</span>") + "</div>";
@@ -97,14 +129,53 @@
         if (key === lastKey && live.querySelector(".bh-st")) { live.querySelector(".bh-st").outerHTML = st; return; }
         lastKey = key;
         if (!r) { live.innerHTML = H2 + st + '<p class="bh-fine">' + bi("Warming up: the first request has not finished yet.", "暖機中：第一筆請求還沒完成。") + "</p>"; return; }
-        return promptOf(r.qid || r.prompt_id).then(function (pr) { var o = io(r, pr, true); live.innerHTML = H2 + st + o.html; play(live, o, "live"); });
+        return promptOf(r.qid || r.prompt_id).then(function (pr) { var o = io(r, pr, true); live.innerHTML = H2 + st + metrics(r, rows, p.stage) + o.html; play(live, o, "live"); });
       });
+    });
+  }
+
+  /* 0. Next test (left): queued items from Live Tests, then a small designer that writes the request for 測試部 */
+  var OPT = { model: ["Gemma 4 26B + Qwen3.6 35B + Qwen3.8 27B (one GPU)", "Gemma 4 26B", "Qwen3.6 35B", "Qwen3.8 27B", "Muse Glimmer 1.5 30B"],
+    engine: ["llama.cpp b12887", "vLLM"], inp: ["4K", "8K", "16K", "32K", "64K"], np: [1, 3, 5, 10, 15], out: [256, 1024], rounds: [1, 3] };
+  function drawNext() {
+    var sel = function (k, v) { return '<select data-k="' + k + '">' + OPT[k].map(function (o) { return "<option" + (String(o) === String(v) ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + "</select>"; };
+    var ck = function (k, on) { return '<div class="ck">' + OPT[k].map(function (o) { return '<label><input type="checkbox" data-k="' + k + '" value="' + esc(o) + '"' + (on.indexOf(o) >= 0 ? " checked" : "") + ">" + esc(o) + "</label>"; }).join("") + "</div>"; };
+    next.innerHTML = "<h2>" + bi("Next test", "下一項測試") + '</h2><div class="bh-q"></div>' +
+      '<div class="f"><label>' + bi("Model", "模型") + "</label>" + sel("model", OPT.model[0]) + "</div>" +
+      '<div class="f"><label>' + bi("Engine", "引擎") + "</label>" + sel("engine", OPT.engine[0]) + "</div>" +
+      '<div class="f"><label>' + bi("Input length", "輸入長度") + "</label>" + ck("inp", ["4K", "8K", "16K"]) + "</div>" +
+      '<div class="f"><label>' + bi("Users per model (NP)", "每模型同時人數（NP）") + "</label>" + ck("np", [1, 3, 5]) + "</div>" +
+      '<div class="f"><label>' + bi("Output tokens", "輸出 tokens") + "</label>" + sel("out", 1024) + "</div>" +
+      '<div class="f"><label>' + bi("Rounds per cell", "每格輪數") + "</label>" + sel("rounds", 3) + "</div>" +
+      '<div class="f ck"><label><input type="checkbox" data-k="uniq" checked>' + bi("Every input different (no KV reuse)", "每筆輸入都不同（防 KV 重用）") + "</label></div>" +
+      '<div class="sum"></div><button type="button" class="cp">' + bi("Copy request for the test team", "複製給測試部") + '</button><pre class="spec" hidden></pre>';
+    var upd = function () {
+      var v = function (k) { var e = next.querySelector('select[data-k="' + k + '"]'); return e ? e.value : ""; };
+      var on = function (k) { return [].map.call(next.querySelectorAll('input[data-k="' + k + '"]:checked'), function (e) { return e.value; }); };
+      var m = v("model"), three = /one GPU/.test(m), ins = on("inp"), nps = on("np"), rd = +v("rounds"), uq = next.querySelector('input[data-k="uniq"]').checked;
+      var cells = ins.length * nps.length, reqs = nps.reduce(function (a, n) { return a + (+n); }, 0) * ins.length * rd * (three ? 3 : 1);
+      next.querySelector(".sum").innerHTML = bi("Cells ", "格數 ") + "<b>" + cells + "</b>" + bi(" · requests ", "・請求 ") + "<b>" + reqs + "</b>";
+      next.querySelector(".spec").textContent = "請測試部排測：" + m + "，" + v("engine") + "；輸入 " + (ins.join("／") || "—") + " × 每模型 NP " + (nps.join("／") || "—") +
+        "，輸出 " + v("out") + "，每格 " + rd + " 輪，共 " + cells + " 格、" + reqs + " 筆請求。" + (uq ? "每筆輸入都不同（第一行唯一題號＋隨機碼、cache_prompt false、不開 --cache-reuse、記錄 sha256 與 cache_n）。" : "") +
+        "照 Benchmark Hub 格式發佈 progress.json 與 requests.jsonl（欄位含 model、ttft_s、tok_s、total_s）。";
+    };
+    next.addEventListener("change", upd); upd();
+    next.querySelector(".cp").addEventListener("click", function () {
+      var pre = next.querySelector(".spec"); pre.hidden = false;
+      if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(function () { next.querySelector(".cp").innerHTML = bi("Copied", "已複製"); }, function () {});
+    });
+    json("data/live-tests.json").then(function (D) {
+      var T = D && D.today, q = T ? (T.rows || []).filter(function (r) { return r.status === "queue" || r.status === "hold" || r.status === "run"; }) : [];
+      var ST = { run: "執行中", queue: "排隊", hold: "待決定" }, STe = { run: "running", queue: "queued", hold: "awaiting decision" };
+      next.querySelector(".bh-q").innerHTML = q.length ? '<p class="bh-fine">' + bi("Scheduled (Live Tests)", "已排程（Live Tests）") + "</p><ul>" + q.map(function (r) {
+        return "<li>" + bi("GPU " + r.gpu + " · " + STe[r.status] + (r.start ? " " + esc(r.start) : "") + " · " + esc(r.en || r.zh), "GPU " + r.gpu + "・" + ST[r.status] + (r.start ? " " + esc(r.start) : "") + "・" + esc(r.zh)) + "</li>"; }).join("") + "</ul>"
+        : '<p class="bh-fine">' + bi("Nothing scheduled.", "目前沒有排程。") + "</p>";
     });
   }
 
   /* 2. History: name -> stages -> requests -> input / output */
   function stageHtml(s) {
-    return '<details class="bh-stg" data-stage="' + esc(s.id) + '"><summary><b>' + bi(esc(s.name[0]), esc(s.name[1])) + "</b><span>" + esc(s.date) + "</span><span>" +
+    return '<details class="bh-stg" data-stage="' + esc(s.id) + '"><summary><span class="dt">' + esc(s.date) + (s.time && s.time[0] ? " " + esc(String(s.time[0]).slice(0, 5)) : "") + "</span><b>" + bi(esc(s.name[0]), esc(s.name[1])) + "</b><span>" +
       bi(s.n + " requests", s.n + " 筆") + "</span><span>NP " + (s.np || []).join(" / ") + "</span><span>" + (s.ctx || []).join(" / ") + "</span></summary>" +
       '<p class="bh-fine">' + bi("Modes: " + (s.modes || []).map(function (m) { return m[0]; }).join(", "), "模式：" + (s.modes || []).map(function (m) { return m[1]; }).join("、")) +
       (s.tok_s ? "<br>" + bi("Per-user tok/s: slowest " + s.tok_s[0] + ", median " + s.tok_s[1], "每人 tok/s：最慢 " + s.tok_s[0] + "，中位數 " + s.tok_s[1]) : "") +
@@ -112,10 +183,13 @@
       '</p><div class="bh-req"></div></details>';
   }
   function drawHist(h) {
-    var gs = (h && h.groups) || [];
+    /* newest first, time first (David 2026-12-29) */
+    var key = function (x) { return String(x.date || x.dates || "").slice(0, 10) + " " + (x.time && x.time[0] ? x.time[0] : ""); };
+    var gs = ((h && h.groups) || []).slice().sort(function (a, b) { return String(b.dates || "").slice(0, 10) < String(a.dates || "").slice(0, 10) ? -1 : 1; });
+    gs.forEach(function (g) { if (g.stages) g.stages = g.stages.slice().sort(function (a, b) { return key(b) < key(a) ? -1 : key(b) > key(a) ? 1 : 0; }); });
     if (!gs.length) { hist.innerHTML = ""; return; }
     hist.innerHTML = "<h2>" + bi("History", "歷史測試") + "</h2>" + gs.map(function (g) {
-      return '<details class="bh-hg"><summary><b>' + bi(esc(g.name[0]), esc(g.name[1])) + "</b><span>" + esc(g.machine || "") + "</span><span>" + esc(g.dates || "") + "</span>" +
+      return '<details class="bh-hg"><summary><span class="dt">' + esc(g.dates || "") + "</span><b>" + bi(esc(g.name[0]), esc(g.name[1])) + "</b><span>" + esc(g.machine || "") + "</span>" +
         (g.stages ? "<span>" + bi(g.stages.length + " stages", g.stages.length + " 個階段") + "</span>" : "") + "</summary>" +
         (g.note ? '<p class="bh-fine">' + bi(esc(g.note[0]), esc(g.note[1])) + "</p>" : "") +
         (g.link ? '<p class="bh-fine"><a href="' + esc(g.link) + '">' + bi("Results →", "結果 →") + "</a></p>" : "") +
@@ -141,7 +215,7 @@
         var tr = ev.target.closest("tr[data-i]"); if (!tr) return;
         box.querySelectorAll("tr.on").forEach(function (x) { x.classList.remove("on"); }); tr.classList.add("on");
         var r = rows[+tr.dataset.i], one = box.querySelector(".bh-one");
-        promptOf(r.qid || r.prompt_id).then(function (pr) { var o = io(r, pr, false); one.innerHTML = o.html; play(one, o, id); one.scrollIntoView({ block: "nearest" }); });
+        promptOf(r.qid || r.prompt_id).then(function (pr) { var o = io(r, pr, false); one.innerHTML = metrics(r, null, id) + o.html; play(one, o, id); one.scrollIntoView({ block: "nearest" }); });
       });
     });
   }, true);
@@ -149,8 +223,8 @@
   Promise.all([json(B + "history.json"), get("_internal-muse-out/progress.json")]).then(function (a) {
     var h = a[0];
     if (a[1]) LB = "_internal-muse-out/";
-    if (h && h.groups) h.groups.forEach(function (g) { (g.stages || []).forEach(function (s) { NAMES[s.id] = [g.name[0] + " · " + s.name[0], g.name[1] + "・" + s.name[1]]; }); });
-    drawHist(h); drawLive(); setInterval(drawLive, 15000);
+    if (h && h.groups) h.groups.forEach(function (g) { (g.stages || []).forEach(function (s) { NAMES[s.id] = [g.name[0] + " · " + s.name[0], g.name[1] + "・" + s.name[1]]; if (g.model) MODEL[s.id] = g.model; }); });
+    drawHist(h); drawNext(); drawLive(); setInterval(drawLive, 15000);
     if (!location.hash || location.hash === "#benchmarking" || location.hash === "#live") setTimeout(function () { live.scrollIntoView({ block: "start" }); }, 300);
   });
 })();

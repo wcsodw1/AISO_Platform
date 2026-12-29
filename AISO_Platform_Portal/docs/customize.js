@@ -871,7 +871,7 @@
   var VIS_TEAM = [
     /* David 12/29: single LLM call input and the whole-task context are kept apart; peer-reviewed sources only [21]-[24] */
     { key: "Eng long", cat: "longdoc", share: 70, en: "Long documents", zh: "長文本", use: ["SOP / RAG document lookup: look up SOPs", "SOP／RAG 文件查詢：查詢 SOP"],
-      one: ["4K", "about 3,000–3,650 tokens per call (mean 3,647)", "每次輸入約 3,000～3,650 tokens（平均 3,647）", [21, 22]], end: ["—", "No peer-reviewed multi-turn total", "無同行審查的多輪累積統計", []] },
+      one: ["4K", "mean input 3,647 tokens per call (most around 3,000); mean output 359", "每次輸入平均 3,647 tokens（多數在 3,000 左右）；輸出平均 359", [21, 22]], end: ["—", "No peer-reviewed multi-turn total", "無同行審查的多輪累積統計", []] },
     { key: "Eng chat", cat: "info", share: 30, en: "General chat", zh: "一般對話", use: ["Tool calls / data analysis: simple tasks by SOP: call tools, query databases, draw charts", "工具調用／資料分析：依 SOP 完成簡單任務：調用工具、查詢資料庫、繪製圖表"],
       one: ["4K", "about 150–4,000 tokens per call (first call)", "每次輸入約 150～4,000 tokens（首次呼叫）", [23]], end: ["64K", "end of task: mean 52.5K–80.1K context", "任務結束時：平均 52.5K～80.1K context", [24]] }
   ];
@@ -1876,6 +1876,7 @@
       '<ul class="cz-vf-l"><li>' + bi("Every request starts with its own number; a prefix cache only reuses an identical opening.", "每筆開頭加不同編號；前綴快取只重用「開頭完全相同」的部分。") + "</li>" +
       "<li>" + bi("cache_prompt: false on each request; the servers run --no-cache-prompt and --cache-ram 0.", "每筆設 cache_prompt: false；伺服器開 --no-cache-prompt、--cache-ram 0。") + "</li>" +
       "<li>" + bi("Proof: each request computed 4,078–16,372 input tokens, 99.5% or more of 4,096–16,384, and the slowest first token grows with users (4K: 2.4 s → 13.7 s).", "證據：每筆實際計算 4,078–16,372 個輸入 tokens，是 4,096–16,384 的 99.5% 以上；最慢首字隨人數增加（4K：2.4 秒 → 13.7 秒）。") + "</li>" +
+      "<li>" + bi("Round 1 restarted the containers for every cell, so there was no earlier round to reuse; rounds 2–3 (same server, back to back, a different real article for every request) will be run once David approves the design.", "第 1 輪每格都重開容器，沒有前一輪可重用；第 2、3 輪（同一個 server 連續跑、每筆用不同的真實文章）等 David 確認設計後再測。") + "</li>" +
       "<li>" + bi("Memory: llama.cpp reserves KV from the context at start, so reuse saves recomputing (first token), not this memory.", "記憶體：llama.cpp 啟動時就依 ctx 配好 KV，重用省的是重算（首字），不是這裡的顯存。") + "</li>" +
       "<li>" + bi("Reuse is tested on its own: R&D 12/17, Gemma 4 26B vLLM, 2,048-token shared opening, prefix cache on vs off: median first token −76%, completed requests +14%.", "重用另外測：研發部 12/17，Gemma 4 26B vLLM、共用開頭 2,048 tokens，前綴快取開對關：首字中位 −76%、完成請求 +14%。") + "</li></ul>";
   }
@@ -1918,6 +1919,7 @@
       ["Weights", "權重", "Q4_K_M: Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B", "Q4_K_M：Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B"],
       ["KV cache", "KV 快取", "f16, sized at start from the context", "f16，啟動時依 ctx 配好"],
       ["Users per model", "每模型同時人數", "NP 1 / 3 / 5; context = NP × (input + 1,024)", "NP1／3／5，ctx ＝ NP ×（輸入＋1,024）"],
+      ["Output", "輸出", "1,024 tokens per request (paper mean 359 [21]; the longer value is used as a stress test)", "測試輸出 1,024 tokens（論文平均 359 [21]，壓力測試取較長值）"],
       ["Other", "其他", "batch 1024, ubatch 512, Flash Attention on, prompt cache off", "batch 1024、ubatch 512、Flash Attention on、prompt cache 關"]];
     var sp = [["4K", [57.2, 60.1, 42.1], [43.4, 43.6, 32.8], [31.9, 32.6, 25.0]], ["8K", [54.8, 60.1, 43.1], [35.9, 35.8, 30.1], [24.7, 28.0, 21.2]], ["16K", [52.9, 58.2, 44.2], [28.5, 30.2, 24.8], [18.7, 19.4, 15.6]]];
     var tt = [["4K", "2.4", "7.6", "13.7"], ["8K", "4.6", "15.1", "26.3"], ["16K", "9.5", "31.2", "55.8"]];
@@ -1942,6 +1944,7 @@
       "<li>" + bi("One 8-GPU server: 8 × 15 = 120 users at once.", "一台八卡：8 × 15 ＝ 120 人同時使用。") + "</li></ol></div>" +
       notes([["First word, slowest request: 13.7 s (4K) to 55.8 s (16K), the worst case with 15 requests sent at once.", "首字最慢一筆：13.7 秒（4K）到 55.8 秒（16K），是 15 人同時送出的最壞情況。"],
         ["Round 1 measured; rounds 2 and 3 still to run.", "第 1 輪實測，還要補第 2、3 輪。"],
+        ["Test output is 1,024 tokens (paper mean 359 [21], longer value as a stress test). Cutting it to 512 lowers KV by only about 0.3 GB per GPU at 15 users, so these figures stand.", "測試輸出 1,024 tokens（論文平均 359 [21]，壓力測試取較長值）。改成 512 時每卡 15 人的 KV 只少約 0.3 GB，記憶體數字不變。"],
         ["Measured is GPU memory after loading, three models on one GPU, 5 users per model; 8 GPUs give 768 GB (8 × 96).", "實測為載入後顯存，三個模型同一張卡、每模型 5 人；8 張卡共 768 GB（8 × 96）。"],
         ["The old formula gives 86.9–94.5 GB at 5 users per model because it adds 5 GB runtime per model (step 2); the measured runtime replaces it (step 4).", "舊公式在每模型 5 人時算出 86.9–94.5 GB，因為每模型多加 5 GB 開銷（步驟 2）；改用實測開銷（步驟 4）。"]]) +
       visReuse() +
@@ -1949,7 +1952,7 @@
       '<div class="wq-cap"><table class="cz-tb cz-vmeas-t cz-vmeas-cfg"><tbody>' + cfg.map(function (c) { return "<tr><th>" + bi(c[0], c[1]) + "</th><td>" + bi(c[2], c[3]) + "</td></tr>"; }).join("") + "</tbody></table></div>" +
       '<div class="wq-cap"><table class="cz-tb cz-vmeas-t">' + th([["Input", "輸入"], ["1 per model (3 in all)", "每模型 1 人（共 3）"], ["3 per model (9 in all)", "每模型 3 人（共 9）"], ["5 per model (15 in all)", "每模型 5 人（共 15）"]]) +
       "<tbody>" + sp.map(function (r) { return "<tr><th>" + r[0] + "</th>" + [r[1], r[2], r[3]].map(function (a) { return "<td>" + spd(a) + " " + tag(a) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" +
-      '<p class="cz-fine">' + bi("Slowest user tok/s, Gemma / Qwen3.6 / Qwen3.8. Grades set by David 12/28: ≥20 good, 12–20 acceptable, &lt;12 fail.", "每人最慢 tok/s，Gemma／Qwen3.6／Qwen3.8。分級依 David 12/28 定：≥20 優、12–20 可接受、&lt;12 不合格。") + "</p>" +
+      '<p class="cz-fine">' + bi("Slowest user tok/s, Gemma / Qwen3.6 / Qwen3.8. Grades set by David 12/28: ≥20 good, 12–20 acceptable, &lt;12 fail.", "每人最慢 tok/s，Gemma／Qwen3.6／Qwen3.8。分級依 David 12/28 定：≥20 優、12–20 可接受、&lt;12 不合格。") + " " + bi("No KV reuse: every request computed its full input (evidence in step 5).", "沒有 KV 重用：每筆都完整計算輸入（證據見步驟 5）。") + "</p>" +
       notes([["One round per cell; all 135 requests finished, 1,024 output tokens each. First word is the slowest request, not p95.", "每格 1 輪，135 筆全部成功、每筆輸出 1,024；首字是最慢一筆，不是 p95。"]],
         '<p class="cz-vmeas-nt">' + bi("Slowest first word (all requests sent at once)", "最慢首字（全部同時送出的最壞情況）") + '</p><div class="wq-cap"><table class="cz-tb cz-vmeas-t">' + th([["Input", "輸入"], ["3 in all", "共 3 人"], ["9 in all", "共 9 人"], ["15 in all", "共 15 人"]]) +
         "<tbody>" + tt.map(function (r) { return "<tr><th>" + r[0] + "</th>" + r.slice(1).map(function (v) { return '<td class="' + (parseFloat(v) <= 5 ? "cz-vm-good" : "cz-vm-warn") + '">' + v + ' s</td>'; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" +

@@ -460,7 +460,8 @@
       2.7
      ]
     }
-   ]
+   ],
+   "model": "Muse Glimmer 1.5 30B"
   },
   {
    "id": "abc",
@@ -474,7 +475,8 @@
     "Gemma 4 26B + Qwen3.6 35B + Qwen3.8 27B, NP 1 / 3 / 5 × 4K / 8K / 16K, round 1 (9 cells). Per-request inputs were not published; a retest with a unique input for every request is requested.",
     "Gemma 4 26B＋Qwen3.6 35B＋Qwen3.8 27B，NP 1／3／5 × 4K／8K／16K，第 1 輪（9 格）。逐筆輸入未發佈；已請測試部以每筆不同輸入重測。"
    ],
-   "link": "customize.html#plan"
+   "link": "customize.html#plan",
+   "model": "Gemma 4 26B + Qwen3.6 35B + Qwen3.8 27B"
   }
  ]
 }
