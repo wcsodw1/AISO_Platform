@@ -1206,3 +1206,20 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz details.cz-fold1>summary::before{left:14px;top:10px;color:#9fd8ff}
 .cz details.cz-fold2>summary.cz-vf-kh{margin:16px 0 8px;font-size:18px;font-weight:700;color:#f3ead8}
 .cz details.cz-fold2>summary.cz-vf-kh small.zhs{font-size:18px}
+/* David 12/29 「公式的部分點擊展開 公式的顏色要不同」: every formula in violet (not gold = headings, green = results,
+   model colours); the full forms of formulas 6 and 11 are folded and open on click */
+.cz{--fx:#c4b5fd}
+.cz .cz-fx{color:var(--fx);border-left-color:var(--fx);background:rgba(196,181,253,.07);border-radius:0}
+.cz .cz-vf-ab td:nth-child(3){color:var(--fx)}
+.cz .cz-vf-fold{margin:14px 0 6px;border:1px solid rgba(196,181,253,.45);border-radius:0}
+.cz .cz-vf-fold>summary{list-style:none;cursor:pointer;padding:10px 14px;font-size:18px;font-weight:700;color:#fff}
+.cz .cz-vf-fold>summary::-webkit-details-marker{display:none}
+.cz .cz-vf-fold>summary::before{content:"\25B8";display:inline-block;margin-right:8px;color:var(--fx);transition:transform .15s}
+.cz .cz-vf-fold[open]>summary::before{transform:rotate(90deg)}
+.cz .cz-vf-fold>summary:hover{background:rgba(196,181,253,.08)}
+.cz .cz-vf-fold .cz-vf-no{border-color:var(--fx);color:var(--fx)}
+.cz .cz-vf-fold>.cz-fx,.cz .cz-vf-fold>.cz-vf-l,.cz .cz-vf-fold>.cz-vf-n{margin-left:14px;margin-right:14px}
+.cz .cz-vf-fold>.cz-vf-l{margin-bottom:12px}
+.cz .cz-vf-hint{font-weight:400;color:var(--mut)}.cz .cz-vf-fold[open] .cz-vf-hint{display:none}
+.cz .cz-vf-open{display:inline-block;margin-top:2px;padding:0;border:0;border-radius:0;color:var(--fx);font-size:16px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.cz .cz-vf-open:hover{background:rgba(196,181,253,.12)}
