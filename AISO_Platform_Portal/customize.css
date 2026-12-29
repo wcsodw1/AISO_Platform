@@ -1133,3 +1133,4 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 #plan-s1c .cz-tb th:nth-child(7){width:13%}#plan-s1c .cz-tb th:nth-child(8){width:19%}
 #plan-s1c .cz-tb input.cz-vmix{width:56px}
 @media(max-width:900px){#plan-s1c .cz-tb{table-layout:auto;min-width:820px}}
+.cz .cz-vtk-t{display:block;margin-top:6px;font-size:16px;color:#e8d98a;font-weight:600}.cz .cz-vtest b{color:#e8d98a;margin-right:8px}
