@@ -48,6 +48,11 @@
     ".bh-next .sum{padding:8px 10px;background:rgba(111,220,154,.08);border-radius:6px;margin:0 0 10px}.bh-next .sum b{color:#6fdc9a;font-size:20px}",
     ".bh-next button{font-size:16px;background:#e8d98a;color:#14161c;border:0;border-radius:6px;padding:6px 14px;cursor:pointer}.bh-next pre{white-space:pre-wrap;font-size:16px;background:rgba(255,255,255,.04);padding:8px;border-radius:6px;margin:8px 0 0}",
     ".bh-next ul{margin:0 0 10px;padding-left:20px}.bh-next li{margin:0 0 4px}",
+    ".bh-plan{list-style:none;margin:0 0 10px;padding:0}.bh-plan li{position:relative;display:grid;grid-template-columns:30px 1fr;gap:2px 8px;padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.08);cursor:help;outline:none}",
+    ".bh-plan li:hover,.bh-plan li:focus{background:rgba(159,216,255,.08)}.bh-plan .n{grid-row:span 2;width:26px;height:26px;border-radius:50%;background:#e8d98a;color:#14161c;font-weight:700;display:flex;align-items:center;justify-content:center}",
+    ".bh-plan .t{color:#f3ead8}.bh-plan .w,.bh-plan .s,.bh-plan .d{grid-column:2;color:#c9bfa9}.bh-plan .s{color:#e8c46a}.bh-plan .d{color:#ef8f78}.bh-plan .w,.bh-plan .s{display:inline}",
+    ".bh-plan .bh-pp,.bh-rule .bh-pp{float:none;width:auto;display:none;grid-column:1/-1;margin-top:4px;padding:6px 8px;border-left:3px solid #9fd8ff;background:rgba(159,216,255,.1);color:#9fd8ff}",
+    ".bh-plan li:hover .bh-pp,.bh-plan li:focus .bh-pp{display:block}.bh-rule{margin:0 0 12px;color:#9fd8ff;cursor:help;text-decoration:underline dotted;outline:none}.bh-rule:hover .bh-pp,.bh-rule:focus .bh-pp{display:block;text-decoration:none}",
     ".bh-m{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:0 0 10px}",
     ".bh-m div{border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:8px 10px}.bh-m small{display:block;font-size:16px;color:#c9bfa9}.bh-m b{font-size:22px;color:#f3ead8}",
     ".bh-m .g b{color:#6fdc9a}.bh-m .o b{color:#e8c46a}.bh-m .r b{color:#ef8f78}.bh-m .wide{grid-column:1/-1}.bh-m .wide b{font-size:18px}"
@@ -164,13 +169,25 @@
       var pre = next.querySelector(".spec"); pre.hidden = false;
       if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(function () { next.querySelector(".cp").innerHTML = bi("Copied", "已複製"); }, function () {});
     });
-    json("data/live-tests.json").then(function (D) {
-      var T = D && D.today, q = T ? (T.rows || []).filter(function (r) { return r.status === "queue" || r.status === "hold" || r.status === "run"; }) : [];
-      var ST = { run: "執行中", queue: "排隊", hold: "待決定" }, STe = { run: "running", queue: "queued", hold: "awaiting decision" };
-      next.querySelector(".bh-q").innerHTML = q.length ? '<p class="bh-fine">' + bi("Scheduled (Live Tests)", "已排程（Live Tests）") + "</p><ul>" + q.map(function (r) {
-        return "<li>" + bi("GPU " + r.gpu + " · " + STe[r.status] + (r.start ? " " + esc(r.start) : "") + " · " + esc(r.en || r.zh), "GPU " + r.gpu + "・" + ST[r.status] + (r.start ? " " + esc(r.start) : "") + "・" + esc(r.zh)) + "</li>"; }).join("") + "</ul>"
-        : '<p class="bh-fine">' + bi("Nothing scheduled.", "目前沒有排程。") + "</p>";
-    });
+    /* David 12/29「測試的排列可以清楚些嗎 1-N 跟滑動過去可以看到目的」: R&D plan for PRO6000-HPE2, numbered 1-N, purpose on hover / tap */
+    var PLAN = [
+      ["New driver check (4K)", "新驅動比對（4K）", "GPU 1", "GPU 1", "After the new driver and CUDA, speed and answers must match the old ones, so later numbers can be trusted.", "換成新驅動和新 CUDA 後，速度和回答要跟換之前一樣，後面的數字才能信。"],
+      ["① Long documents · single 4K, ④ General chat · single 4K (1→5 users per model)", "① 長文本・單次 4K、④ 一般對話・單次 4K（每模型 1→5 人）", "One GPU", "單卡", "Three models on one GPU: how many users per model still keep ≥20 tok/s.", "看一張卡、三個模型同時放，每模型最多幾個人還維持 ≥20 tok/s。"],
+      ["② Long documents · follow-ups, ⑤ General chat · full task (cache on and all off)", "② 長文本・連續追問、⑤ 一般對話・完整任務（cache 開＋全關各一組）", "One GPU", "單卡", "Real continuous use: when the same user asks again, using only their own cache, how much faster it gets.", "真實的連續使用：同一個人接著問時，只用自己的 cache，看能快多少。"],
+      ["③ Long documents 16K, ⑥ General chat 32K / 64K (stress)", "③ 長文本 16K、⑥ 一般對話 32K／64K（壓力）", "One GPU", "單卡", "With long inputs, whether one GPU's memory and speed hold up.", "長輸入時，一張卡的記憶體和速度撐不撐得住。"],
+      ["Cut-in test: 14 users busy, one 64K / 32K request joins", "插隊實驗：14 人在用，插進 1 個 64K／32K", "One GPU", "單卡", "Whether a long request drags the whole GPU down or only slows it briefly.", "長請求會不會拖垮整張卡，還是只是短暫變慢。"],
+      ["⑦ Peak 100 users: 8→16→24→48→72→100 (direct)", "⑦ 巔峰 100 人：8→16→24→48→72→100（直連）", "8 GPUs", "8 卡", "Answers whether one machine handles 100 requests at once.", "回答「一台夠不夠 100 個同時請求」。"],
+      ["⑨ Worst case: everyone at the longest last round at once", "⑨ 最壞情況：所有人同時在最長的最後一輪", "8 GPUs", "8 卡", "How slow it gets at the worst moment.", "最壞的時候會慢到多少。"],
+      ["⑦ Peak 100 users (through LiteLLM)", "⑦ 巔峰 100 人（經過 LiteLLM 分流）", "8 GPUs", "8 卡", "The real production setup: how much LiteLLM delays the first token and how evenly it spreads load.", "實際上線的架構：看 LiteLLM 讓第一個字慢多少、分流平不平均。", ["2 things awaiting David", "待 David 決定 2 件事"]],
+      ["⑧ Everyday use (staggered starts, pauses)", "⑧ 日常使用（錯開開始、有停頓）", "One or 8 GPUs", "單卡或 8 卡", "What normal use feels like; not used to count machines.", "平常使用的體驗，不用來算台數。"]
+    ];
+    next.querySelector(".bh-q").innerHTML = '<p class="bh-fine">' + bi("Machine: PRO6000-HPE2 (8 GPUs) · run by the test team · hover or tap a test to see its purpose", "機器：PRO6000-HPE2（8 張卡）・執行：測試部・滑過或點一下看目的") + "</p>" +
+      '<ol class="bh-plan">' + PLAN.map(function (r, k) {
+        return '<li tabindex="0"><span class="n">' + (k + 1) + '</span><span class="t">' + bi(r[0], r[1]) + '</span><span class="w">' + bi(r[2], r[3]) + ' · <span class="s">' + bi("To be tested", "待測") + "</span></span>" +
+          (r[6] ? '<span class="d">' + bi(r[6][0], r[6][1]) + "</span>" : "") + '<span class="bh-pp">' + bi("Purpose: " + r[4], "目的：" + r[5]) + "</span></li>"; }).join("") + "</ol>" +
+      '<p class="bh-rule" tabindex="0">' + bi("Pass criteria and rules", "合格標準與規則") + '<span class="bh-pp">' +
+      bi("Pass: first token p95 ≤ 5 s, every request ≥ 20 tok/s, 0 failures; results are listed as measured (David has not decided whether to relax this). Rules: each document is used once; a request may only reuse the KV cache of its own conversation.",
+         "合格：首字 p95 ≤ 5 秒、每請求 ≥ 20 tok/s、0 失敗；結果照實列（David 還沒決定要不要放寬）。規則：文件每份只用一次；KV cache 只能用自己這段對話的。") + "</span></p>";
   }
 
   /* 2. History: name -> stages -> requests -> input / output */
