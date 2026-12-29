@@ -119,7 +119,8 @@
       ]
     },
     "9": {
-      "st": "todo",
+      "st": "run",
+      "prog": ["8 GPUs, 100 users, new unused inputs, started 22:54", "8 張卡，100 人，新的未用過題目，22:54 開始"],
       "note": [
         "New, unused questions (being prepared); reusing questions needs David's agreement",
         "用新的、未用過的題目（準備中）；重複使用須 David 同意"
