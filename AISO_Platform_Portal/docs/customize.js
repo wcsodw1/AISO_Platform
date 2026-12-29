@@ -869,8 +869,11 @@
   /* David 2026-12-23 「工程師團隊 一個部門 分成兩種情境 長文本跟一般對話」; shares 70 / 30 set by David 12/22.
      Input lengths reuse the page's own categories: long documents 8K, information & guidance 4K (assumed for the case, to confirm). */
   var VIS_TEAM = [
-    { key: "Eng long", cat: "longdoc", share: 70, en: "Long documents", zh: "長文本", use: ["Look up SOPs", "查詢 SOP"] },
-    { key: "Eng chat", cat: "info", share: 30, en: "General chat", zh: "一般對話", use: ["Simple tasks by SOP: call tools, query databases, draw charts", "依 SOP 完成簡單任務：調用工具、查詢資料庫、繪製圖表"] }
+    /* David 12/29: single LLM call input and the whole-task context are kept apart; peer-reviewed sources only [21]-[24] */
+    { key: "Eng long", cat: "longdoc", share: 70, en: "SOP / RAG document lookup", zh: "SOP／RAG 文件查詢", use: ["Look up SOPs", "查詢 SOP"],
+      one: ["4K", "about 3,000–3,650 tokens (RAGPulse mean 3,647)", "約 3,000～3,650 tokens（RAGPulse 平均 3,647）", [21, 22]], end: ["—", "No peer-reviewed multi-turn total", "無同行審查的多輪累積統計", []] },
+    { key: "Eng chat", cat: "info", share: 30, en: "Tool calls / data analysis", zh: "工具調用／資料分析", use: ["Simple tasks by SOP: call tools, query databases, draw charts", "依 SOP 完成簡單任務：調用工具、查詢資料庫、繪製圖表"],
+      one: ["4K", "first call 150–4,000 tokens per prompt", "首次呼叫每則 150～4,000 tokens", [23]], end: ["64K", "end of task: mean 52.5K–80.1K context", "任務結束時：平均 52.5K～80.1K context", [24]] }
   ];
   /* David 2026-12-24 「4000的是反過來 70% 30%」: Phase 2 (4,000 people) flips the shares - general chat 70%, long documents 30% */
   var VTEAM = "aiso.visTeam";   /* David 2026-12-24 「我是要用這個呈現方式」: the engineering shares are editable like the department table */
@@ -882,7 +885,7 @@
   }
   function visTeam(data, phase) {
     var cat = {}; (data.categories || []).forEach(function (c) { cat[c.id] = c; });
-    return VIS_TEAM.map(function (t) { return { key: t.key, en: t.en, zh: t.zh, use: t.use, share: visShare(t, phase), input: parseFloat((cat[t.cat] || {}).rec) || 8 }; });
+    return VIS_TEAM.map(function (t) { return { key: t.key, en: t.en, zh: t.zh, use: t.use, one: t.one, end: t.end, share: visShare(t, phase), input: parseFloat((cat[t.cat] || {}).rec) || 8 }; });
   }
   function visMixGroups(rows) {
     var by = {}; rows.forEach(function (r) { by[r.input] = (by[r.input] || 0) + r.share; });
@@ -994,7 +997,23 @@
       ref: "Qin, R., et al. Mooncake: Trading More Storage for Less Computation — A KVCache-centric Architecture for Serving LLM Chatbot. USENIX FAST 2025 (arXiv:2407.00079).", url: "https://www.usenix.org/conference/fast25/presentation/qin" },
     { n: 20, rel: ["high", "ISCA 2024 (ACM/IEEE, peer reviewed); Microsoft and University of Washington; Azure production traces, 20 minutes on 2023-11-11.", "ISCA 2024（ACM/IEEE，同行審查）；Microsoft 與華盛頓大學；Azure 正式環境紀錄，2023-11-11 共 20 分鐘。"], tip: ["Azure production traces (Splitwise): median prompt 1,020 tokens (conversation), 1,500 (coding)", "Azure 正式環境紀錄（Splitwise）：提示中位數 1,020 tokens（對話）、1,500（Coding）"],
       inp: ["Input length: Section III-A “Number of prompt and generated tokens”, Fig. 3(a) — conversation median 1,020 prompt tokens, coding median 1,500 (Azure, 20 minutes, 2023-11-11).", "輸入長度：第 III-A 節「Number of prompt and generated tokens」、圖 3(a)——對話提示中位數 1,020 tokens、Coding 1,500（Azure，20 分鐘，2023-11-11）。"],
-      ref: "Patel, P., et al. Splitwise: Efficient Generative LLM Inference Using Phase Splitting. ISCA 2024, DOI 10.1109/ISCA59077.2024.00019 (arXiv:2311.18677).", url: "https://arxiv.org/abs/2311.18677" }
+      ref: "Patel, P., et al. Splitwise: Efficient Generative LLM Inference Using Phase Splitting. ISCA 2024, DOI 10.1109/ISCA59077.2024.00019 (arXiv:2311.18677).", url: "https://arxiv.org/abs/2311.18677" },
+    { n: 21, rel: ["high", "Findings of EMNLP 2026 (peer reviewed); production RAG question-answering system, about 40,000 users, 134K requests over 389 days.", "Findings of EMNLP 2026（同行審查）；正式上線的 RAG 問答系統，約 4 萬名使用者，389 天 13.4 萬筆請求。"],
+      tip: ["RAGPulse: production RAG trace, input clusters around 3,000 tokens (mean 3,647)", "RAGPulse：正式環境 RAG 紀錄，輸入集中在約 3,000 tokens（平均 3,647）"],
+      inp: ["Input length: Section 3.1, Fig. 2 — input clusters around 3,000 tokens, output around 300; Fig. 2 labels mean input 3,647, output 359. Section 3.2, Fig. 4: under 5,000 tokens the system prompt is over 40%.", "輸入長度：第 3.1 節、圖 2——輸入集中約 3,000 tokens、輸出約 300；圖 2 標示平均輸入 3,647、輸出 359。第 3.2 節、圖 4：5,000 tokens 以下系統提示占四成以上。"],
+      ref: "Wang et al. RAGPulse: An Open-Source RAG Workload Trace to Optimize RAG Serving Systems. Findings of EMNLP 2026, pp. 7065–7076. DOI 10.18653/2026.findings-emnlp.335.", url: "https://aclanthology.org/2026.findings-emnlp.335" },
+    { n: 22, rel: ["high", "ISCA 2025 (ACM, peer reviewed). The values are the paper's configuration, not a measured trace.", "ISCA 2025（ACM，同行審查）。數值為論文設定，不是實際紀錄。"],
+      tip: ["RAGO: RAG serving configuration, 5 passages × about 100 tokens, prompt about 512 tokens", "RAGO：RAG 服務設定，5 段 × 約 100 tokens，提示約 512 tokens"],
+      inp: ["Input length: Section 4, “LLM sequence lengths”, Table 3 — top-k 5, about 100 tokens per passage, question 32 tokens, prompt about 512 tokens (a lower bound for SOP lookups).", "輸入長度：第 4 節「LLM sequence lengths」、表 3——取 5 段、每段約 100 tokens、問題 32 tokens，提示約 512 tokens（SOP 查詢的下限）。"],
+      ref: "Jiang, W., et al. RAGO: Systematic Performance Optimization for Retrieval-Augmented Generation Serving. ISCA 2025, pp. 974–989. DOI 10.1145/3695053.3731093.", url: "https://doi.org/10.1145/3695053.3731093" },
+    { n: 23, rel: ["high", "USENIX OSDI 2024 (peer reviewed); production LLM applications.", "USENIX OSDI 2024（同行審查）；正式環境 LLM 應用。"],
+      tip: ["Parrot: production chained LLM calls, 150–4,000 tokens per prompt; multi-agent apps 17K–57K tokens over 14–17 calls", "Parrot：正式環境連續呼叫，每則提示 150～4,000 tokens；多 Agent 應用 14～17 次呼叫共 1.7 萬～5.7 萬 tokens"],
+      inp: ["Input length: Section 3 and Table 1 — prompts 150–4,000 tokens; MetaGPT 14 calls 17K tokens, AutoGen 17 calls 57K tokens; Bing Copilot system prompt about 6,000 tokens.", "輸入長度：第 3 節、表 1——每則提示 150～4,000 tokens；MetaGPT 14 次呼叫 1.7 萬、AutoGen 17 次 5.7 萬 tokens；Bing Copilot 系統提示約 6,000 tokens。"],
+      ref: "Lin, C., et al. Parrot: Efficient Serving of LLM-based Applications with Semantic Variable. USENIX OSDI 2024, pp. 929–945.", url: "https://www.usenix.org/conference/osdi24/presentation/lin-chaofan" },
+    { n: 24, rel: ["high", "IEEE IISWC 2026 (peer reviewed); agents run with Qwen3.6-27B and Gemma 4 31B on vLLM.", "IEEE IISWC 2026（同行審查）；以 Qwen3.6-27B、Gemma 4 31B 在 vLLM 上執行 Agent。"],
+      tip: ["Agent workloads: context at the end of a task, mean 52.5K–80.1K tokens (max about 170K)", "Agent 工作負載：任務結束時 context 平均 5.25 萬～8.01 萬 tokens（最大約 17 萬）"],
+      inp: ["Input length: Section IV, Figs. 3–6 — accumulated context per task: SWE-bench Pro mean 68.7K–80.1K, Terminal-Bench 63.5K–65.1K, GAIA 52.5K–54.5K; 12–62 turns per task; cache hit 84.6–99.5%.", "輸入長度：第 IV 節、圖 3～6——每任務累積 context：SWE-bench Pro 平均 6.87 萬～8.01 萬、Terminal-Bench 6.35 萬～6.51 萬、GAIA 5.25 萬～5.45 萬；每任務 12～62 輪；快取命中 84.6～99.5%。"],
+      ref: "Yuan, Nayak, Kundu, Talati. Agentic AI Workload Characterization. IEEE IISWC 2026, pp. 377–391. DOI 10.1109/IISWC71020.2026.00041.", url: "https://doi.org/10.1109/IISWC71020.2026.00041" }
   ];
   function vcite(ns) {
     return '<sup class="cz-cite">' + ns.map(function (n) { var r = VREFS[n - 1];
@@ -1695,20 +1714,24 @@
       s3: { other: [["Images: the source of each picture is in the card's ● details", "圖片：來源在各卡 ● 詳細裡", ""]],
         asm: [["Gemma 4 26B measured at the 3 s bar; Qwen3.6 / Qwen3.8, 64K, Q8 and other machines untested. Price to be set.", "Gemma 4 26B 已在 3 秒門檻實測；Qwen3.6／Qwen3.8、64K、Q8 與其他機型待測。價格待定。"]] } };
     /* David 2026-12-22 「移動要 但vis改精簡」: the case keeps a short step 1 (people + input mix); the full table lives in General 1 Use */
-    var pn = phase.people >= 4000 ? 2 : 1;
+    var pn = phase.people >= 4000 ? 2 : 1, bi = function (en, zh) { return en + '<small class="zhs">' + zh + "</small>"; };
     var teamRows = vrows.map(function (r, k) {
       return (k === 0 ? '<tr><th rowspan="' + vrows.length + '">Engineers<small class="zhs">工程師</small></th>' : "<tr>") +
         '<td class="cz-vsc">' + r.en + '<small class="zhs">' + r.zh + "</small></td>" +
         '<td><input class="cz-vmix cz-vteam" type="number" min="0" max="100" step="1" data-k="' + r.key + '" data-ph="' + pn + '" value="' + f1(r.share, 0) + '" aria-label="' + r.en + ' share"> %</td>' +
-        "<td>" + r.use[0] + '<small class="zhs">' + r.use[1] + "</small></td><td>" + r.input + "K" + vcite([r.input >= 8 ? 19 : 20]) + "</td></tr>";
+        "<td>" + r.use[0] + '<small class="zhs">' + r.use[1] + "</small></td>" +
+        '<td class="cz-vtk"><b>' + r.one[0] + "</b>" + (r.one[3].length ? vcite(r.one[3]) : "") + '<span class="cz-vtk-s">' + r.one[1] + '<small class="zhs">' + r.one[2] + "</small></span></td>" +
+        '<td class="cz-vtk"><b>' + r.end[0] + "</b>" + (r.end[3].length ? vcite(r.end[3]) : "") + '<span class="cz-vtk-s">' + r.end[1] + '<small class="zhs">' + r.end[2] + "</small></span></td></tr>";
     }).join("");
     var s1c = '<section class="cz-vis-step cz-v1c" id="plan-s1c">' + vhead(vh(1, "Use Case", "使用情境"), "", true) +
       '<p class="cz-vsum cz-v1line"><span class="cz-nw">People<small class="zhs">人數</small> <b>' + phase.people.toLocaleString("en-US") + '</b>' + vdot("k", "Customer input", "客戶提供") + '</span></p>' +
       '<p class="cz-fine cz-v1fine">Shares set by David' + (pn === 2 ? " (Phase 2 reversed, 12/24)" : " (12/22)") + '; edit one, the other makes 100%.<small class="zhs">佔比由 David 指定' + (pn === 2 ? "（Phase 2 反過來，12/24）" : "（12/22）") + '，可調整，另一項自動補到 100%。</small></p>' +
       '<div class="cz-vmixbar"><button type="button" class="cz-casebtn cz-vreset" id="czVteamReset">Reset shares<small class="zhs">還原預設比例</small></button>' +
       '<p>Back to the default shares' + vdot("e", "To confirm with the customer", "待客戶確認") + '<small class="zhs">回到頁面預設的比例</small></p></div>' +
-      '<div class="wq-cap cz-vcap"><table class="cz-tb"><thead><tr><th>Department<small class="zhs">部門</small></th><th>Use case<small class="zhs">使用情境</small></th><th>Share<small class="zhs">比例</small></th><th>Tasks<small class="zhs">內容</small>' + vcite([4, 5]) +
-        '</th><th>Input<small class="zhs">輸入</small>' + vcite([19, 20, 7]) + "</th></tr></thead><tbody>" + teamRows + "</tbody></table></div>" +
+      '<div class="wq-cap cz-vcap"><table class="cz-tb"><thead><tr><th>Department<small class="zhs">部門</small></th><th>Use case<small class="zhs">使用情境</small></th><th>Share (assumed)<small class="zhs">比例（假設）</small></th><th>Tasks<small class="zhs">內容</small>' +
+        '</th><th>Single LLM call input<small class="zhs">單次 LLM 輸入</small></th><th>Whole task (agent / RAG flow)<small class="zhs">整個流程（Agent／RAG）</small></th></tr></thead><tbody>' + teamRows + "</tbody></table></div>" +
+      '<p class="cz-fine">' + bi("Shares 70 / 30 are an adjustable assumption set by David (12/22), not backed by a study. Single call = tokens sent in one model call; it sets the KV cache. Whole task = context at the last call of an agent task; an agent resends its history, so its last call needs a slot this large unless the history is compacted.", "70／30 為 David 指定（12/22）的可調假設，非學術實測。單次＝一次呼叫送進模型的 tokens，決定 KV cache。整個流程＝Agent 任務最後一次呼叫時的 context；Agent 每次都會重送歷史，除非壓縮歷史，否則最後一次呼叫需要這麼大的槽。") + "</p>" +
+      '<p class="cz-vtk-imp">' + bi("Memory impact (one GPU, three models × 5): a 4K slot fits (about 71 GB); a 64K slot for agent tasks does not (about 109 GB), and drops to 3 per model, 9 per GPU, 72 per server: 2 servers for the peak of 100. Compacting agent history to 32K keeps 15 per GPU (about 89 GB). Try it in 2.1.", "記憶體影響（單卡、三模型各 5 人）：4K 槽放得下（約 71 GB）；Agent 任務要 64K 槽時放不下（約 109 GB），每模型只能 3 人、每卡 9 人、一台 72 人，巔峰 100 人需 2 台。若把 Agent 歷史壓縮到 32K，仍可每卡 15 人（約 89 GB）。可在 2.1 互動計算試算。") + "</p>" +
       '<p class="cz-fine"><a href="#use" class="cz-nw">All departments (industry mix): General 1 Use →<small class="zhs">全部門（產業比例）：見上方「1 使用」→</small></a></p></section>';
     /* David 2026-12-22: step 1 Use Case moved from the 500-person case to General 1 Use (#czUseMix) */
     var um = $("#czUseMix"); if (um) um.innerHTML = '<div class="cz-vb cz-vis-phase-content">' + visRefs(s1, "1", VX.s1) + "</div>";
