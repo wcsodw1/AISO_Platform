@@ -871,7 +871,8 @@
   var VIS_TEAM = [
     /* David 12/29: single LLM call input and the whole-task context are kept apart; peer-reviewed sources only [21]-[24] */
     { key: "Eng long", cat: "longdoc", share: 70, en: "Long documents", zh: "長文本", use: ["SOP / RAG document lookup: look up SOPs", "SOP／RAG 文件查詢：查詢 SOP"],
-      one: ["4K", "mean input 3,647 tokens per call (most around 3,000)", "每次輸入平均 3,647 tokens（多數在 3,000 左右）", [21, 22]], out: ["512", "paper mean output 359 tokens; 512 for planning", "論文平均輸出 359 tokens；規劃取 512", [21]], end: ["8K–16K", "estimate (no peer-reviewed multi-turn total): 5 follow-up rounds keeping Q&A only ≈ 9K; keeping retrieved passages too ≈ 23K (32K slot)", "推估（無同行審查的多輪累積統計）：5 輪追問、只保留問答約 9K；連檢索段落一起保留約 23K（需 32K）", []] },
+      one: ["4K", "mean input 3,647 tokens per call (most around 3,000)", "每次輸入平均 3,647 tokens（多數在 3,000 左右）", [21, 22]], out: ["512", "paper mean output 359 tokens; 512 for planning", "論文平均輸出 359 tokens；規劃取 512", [21]], end: [["≈9K–14K (16K slot)", "約 9K～14K（用 16K 槽）"], "5 follow-ups: 3.6K + 5×1K ≈ 9K<br>10 follow-ups: 3.6K + 10×1K ≈ 14K", "5 輪追問：3.6K＋5×1K ≈ 9K<br>10 輪追問：3.6K＋10×1K ≈ 14K", [],
+        ["No peer-reviewed multi-turn total; the number of rounds and about 1K per round (question + answer) are R&D assumptions. Keeping every round's retrieved passages: 5 × 4.6K ≈ 23K, needs a 32K slot.", "無同行審查的多輪累積統計；輪數和每輪約 1K（問＋答）是研發部假設。若每輪檢索段落都保留：5×4.6K ≈ 23K，需 32K 槽。"]] },
     { key: "Eng chat", cat: "info", share: 30, en: "General chat", zh: "一般對話", use: ["Tool calls / data analysis: simple tasks by SOP: call tools, query databases, draw charts", "工具調用／資料分析：依 SOP 完成簡單任務：調用工具、查詢資料庫、繪製圖表"],
       one: ["4K", "about 150–4,000 tokens per call (first call)", "每次輸入約 150～4,000 tokens（首次呼叫）", [23]], out: ["512", "planning value; no peer-reviewed statistic; preprint: per-step median 184–252, mean 415–690", "規劃值；無同行審查統計；預印本每步中位數 184～252、平均 415～690", [25]], end: ["64K", "end of task: mean 52.5K–80.1K context", "任務結束時：平均 52.5K～80.1K context", [24]] }
   ];
@@ -1724,7 +1725,7 @@
         '<td class="cz-vtk"><b>' + r.one[0] + "</b>" + (r.one[3].length ? vcite(r.one[3]) : "") + '<span class="cz-vtk-s">' + r.one[1] + '<small class="zhs">' + r.one[2] + "</small></span></td>" +
         '<td class="cz-vtk"><b>' + r.out[0] + "</b>" + (r.out[3].length ? vcite(r.out[3]) : "") + '<span class="cz-vtk-s">' + r.out[1] + '<small class="zhs">' + r.out[2] + "</small></span></td>" +
         '<td class="cz-vtk"><b>' + (4096 + (+r.out[0])).toLocaleString("en-US") + '</b><span class="cz-vtk-s">' + bi("4,096 + " + r.out[0] + " tokens; stress test 5,120 (output 1,024)", "4,096 ＋ " + r.out[0] + " tokens；壓力測試 5,120（輸出 1,024）") + "</span></td>" +
-        '<td class="cz-vtk"><b>' + r.end[0] + "</b>" + (r.end[3].length ? vcite(r.end[3]) : "") + '<span class="cz-vtk-s">' + r.end[1] + '<small class="zhs">' + r.end[2] + "</small></span></td></tr>";
+        '<td class="cz-vtk"><b>' + (Array.isArray(r.end[0]) ? bi(r.end[0][0], r.end[0][1]) : r.end[0]) + "</b>" + (r.end[4] ? vdot("e", r.end[4][0], r.end[4][1]) : "") + (r.end[3].length ? vcite(r.end[3]) : "") + '<span class="cz-vtk-s">' + r.end[1] + '<small class="zhs">' + r.end[2] + "</small></span></td></tr>";
     }).join("");
     var s1c = '<section class="cz-vis-step cz-v1c" id="plan-s1c">' + vhead(vh(1, "Use Case", "使用情境"), "", true) +
       '<p class="cz-vsum cz-v1line"><span class="cz-nw">People<small class="zhs">人數</small> <b>' + phase.people.toLocaleString("en-US") + '</b>' + vdot("k", "Customer input", "客戶提供") + '</span></p>' +
