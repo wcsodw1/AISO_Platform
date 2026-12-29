@@ -1223,3 +1223,13 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-vf-hint{font-weight:400;color:var(--mut)}.cz .cz-vf-fold[open] .cz-vf-hint{display:none}
 .cz .cz-vf-open{display:inline-block;margin-top:2px;padding:0;border:0;border-radius:0;color:var(--fx);font-size:16px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .cz .cz-vf-open:hover{background:rgba(196,181,253,.12)}
+
+/* David 12/29「點擊可以看描述」「可信度判斷標準跟邏輯是什麼要補上」: reliability reason and "why" text open on click; grading rule on top of References */
+.cz .cz-tap{cursor:pointer}.cz .cz-tap .cz-tapx{display:none}.cz .cz-tap.open .cz-tapx{display:inline}.cz .cz-tap.open .cz-taph{display:none}
+.cz .cz-taph{color:#9fb3c8;font-size:16px;margin-left:2px}
+.cz .cz-vtest-i[title]{cursor:pointer}.cz .cz-vtest-q.cz-why{width:auto;padding:0 8px;cursor:pointer}
+.cz .cz-qpop{display:block;white-space:pre-line;margin:8px 0 2px;padding:8px 12px;border-left:3px solid #e8d98a;background:rgba(232,217,138,.08);color:#e9e4d6;font-size:16px;font-weight:400;font-style:normal;line-height:1.6}
+.cz .cz-relrule{margin:12px 0 16px;padding:10px 14px;border:1px solid var(--ln);border-radius:0;background:rgba(159,179,200,.06)}
+.cz .cz-relrule>summary{cursor:pointer;font-size:18px;color:#f3efe5}.cz .cz-relrule ul{margin:10px 0 6px;padding-left:20px}.cz .cz-relrule li{margin:6px 0;font-size:16px;line-height:1.6}
+.cz .cz-relrule p{margin:6px 0 0;font-size:16px;color:#e8d98a}.cz .cz-rr{display:inline-block;margin-right:10px;padding:0 8px;border:1px solid;font-weight:600}
+.cz .cz-rr.high{color:#6fdc9a}.cz .cz-rr.mid{color:#e8b86b}.cz .cz-rr.low{color:#ef8f78}

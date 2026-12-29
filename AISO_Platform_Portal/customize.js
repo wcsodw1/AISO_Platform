@@ -877,7 +877,7 @@
         ["Estimate: 3.6K + 5 × 1K ≈ 9K; 3.6K + 10 × 1K ≈ 14K. No peer-reviewed statistic; the number of rounds and about 1K per round are R&D assumptions. Keeping every round's retrieved passages: about 23K, needs 32K context.", "推估：3.6K＋5×1K ≈ 9K；3.6K＋10×1K ≈ 14K。沒有同行審查的統計，輪數和每輪約 1K 是研發部假設；若每輪檢索段落都保留，約 23K，需 32K context。"], "", 1] },
     { key: "Eng chat", cat: "info", share: 30, en: "General chat", zh: "一般對話", use: ["Tool calls / data analysis: simple tasks by SOP: call tools, query databases, draw charts", "工具調用／資料分析：依 SOP 完成簡單任務：調用工具、查詢資料庫、繪製圖表"],
       one: ["4K", "first call 150–4,000", "首次呼叫 150～4,000", [23], null, "", 1],
-      out: ["0.5K", "planning value", "規劃值", [25], ["No peer-reviewed statistic. Preprint (TraceLab): per-step median 184–252, mean 415–690.", "無同行審查統計。預印本（TraceLab）：每步中位數 184～252、平均 415～690。"]],
+      out: ["0.5K", "paper ≈ 50 per call; 512 = conservative cap", "論文每次約 50；512＝保守上限", [23]],
       end: ["64K", "end of task, mean 52.5K–80.1K; 32K with history compaction", "任務結束時平均 52.5K～80.1K；歷史壓縮時 32K", [24], null, "", 1] }
   ];
   /* David 2026-12-24 「4000的是反過來 70% 30%」: Phase 2 (4,000 people) flips the shares - general chat 70%, long documents 30% */
@@ -959,40 +959,40 @@
      (titles, authors and years as shown on each page; what a page does not show is omitted, with one note under each list). Numbers without a source get an
      Assumption tag instead, so it is clear at a glance what is backed and what is assumed. */
   var VREFS = [
-    { n: 1, tip: ["U.S. BLS occupation shares (kept as a reference only; the department shares now come from the Taiwan Ministry of Labor data [2])", "美國 BLS 產業職類比例（僅作參考；部門比例已改用勞動部資料 [2]）"],
+    { n: 1, rel: ["high", "U.S. Bureau of Labor Statistics official statistics (government data, real records).", "美國勞工統計局官方統計（政府資料，真實紀錄）。"], tip: ["U.S. BLS occupation shares (kept as a reference only; the department shares now come from the Taiwan Ministry of Labor data [2])", "美國 BLS 產業職類比例（僅作參考；部門比例已改用勞動部資料 [2]）"],
       ref: 'U.S. Bureau of Labor Statistics. Occupational Employment and Wage Statistics (OEWS), May 2023, NAICS 334400.', url: "https://www.bls.gov/oes/2023/may/naics4_334400.htm" },
-    { n: 2, tip: ["Taiwan Ministry of Labor: employees by occupation, electronic component manufacturing, July 2025 (the current department shares)", "勞動部 電子零組件製造業按職類別受僱人數，2025 年 7 月（目前部門比例的來源）"],
+    { n: 2, rel: ["high", "Taiwan Ministry of Labor official statistics (government open data).", "勞動部官方統計（政府開放資料）。"], tip: ["Taiwan Ministry of Labor: employees by occupation, electronic component manufacturing, July 2025 (the current department shares)", "勞動部 電子零組件製造業按職類別受僱人數，2025 年 7 月（目前部門比例的來源）"],
       ref: '勞動部 Ministry of Labor. 受僱員工人數、每人薪資-製造業(按職類別分). Government open data, listed 2016-12-26, updated yearly.', url: "https://data.gov.tw/dataset/41685" },
-    { n: 3, tip: ["Workforce Development Agency survey of 80 semiconductor companies: AI use cases (not a usage rate)", "勞動力發展署 80 家半導體企業調查：AI 使用情境（非使用率）"],
+    { n: 3, rel: ["high", "Workforce Development Agency official survey (government data).", "勞動部勞動力發展署官方調查（政府資料）。"], tip: ["Workforce Development Agency survey of 80 semiconductor companies: AI use cases (not a usage rate)", "勞動力發展署 80 家半導體企業調查：AI 使用情境（非使用率）"],
       ref: '勞動部勞動力發展署 Workforce Development Agency. 2024 桃竹苗地區半導體製造業 AI 人才運用及產業趨勢調查. 2024.', url: "https://thmr.wda.gov.tw/News_Content.aspx?n=111AB770893608B1&s=C9EEBFB369654E43&sms=C45AA39E4D3F872F" },
-    { n: 4, loc: ["Abstract: Practical Guidance, Seeking Information and Writing together are nearly 80% of conversations (OpenAI describes the sample as 1.5 million conversations).", "摘要：實用指引、查資料、寫作三類合計近 80%（OpenAI 說明樣本為 150 萬則對話）。"], rel: ["mid", "NBER working paper, not peer reviewed; authors from OpenAI and Harvard; ChatGPT's own usage data.", "NBER 工作論文，未經同行審查；作者來自 OpenAI 與哈佛；ChatGPT 自家使用資料。"], tip: ["How people use ChatGPT: practical guidance, seeking information and writing are nearly 80% of conversations", "ChatGPT 使用方式：實用指引、查資料、寫作合計近八成"],
+    { n: 4, loc: ["Abstract: Practical Guidance, Seeking Information and Writing together are nearly 80% of conversations (OpenAI describes the sample as 1.5 million conversations).", "摘要：實用指引、查資料、寫作三類合計近 80%（OpenAI 說明樣本為 150 萬則對話）。"], rel: ["low", "NBER working paper, not peer reviewed; authors from OpenAI and Harvard; ChatGPT's own usage data. Pending review: whether to keep it.", "NBER 工作論文，未經同行審查；作者來自 OpenAI 與哈佛；ChatGPT 自家使用資料。 待確認是否保留。"], tip: ["How people use ChatGPT: practical guidance, seeking information and writing are nearly 80% of conversations", "ChatGPT 使用方式：實用指引、查資料、寫作合計近八成"],
       ref: 'Chatterji, A., et al. (7 authors). How People Use ChatGPT. NBER Working Paper 34255, September 2025. DOI 10.3386/w34255.', url: "https://www.nber.org/papers/w34255" },
-    { n: 5, loc: ["Abstract: software development and writing are nearly half of usage; Section 3.1: Computer and Mathematical occupations 37.2% of queries (data December 2024 – January 2025).", "摘要：軟體開發與寫作合計近一半；第 3.1 節：電腦與數學類職業占 37.2%（資料 2024-12～2025-01）。"], rel: ["mid", "arXiv preprint, not peer reviewed; Anthropic's own data, over 4 million conversations.", "arXiv 預印本，未經同行審查；Anthropic 自家資料，超過 400 萬則對話。"], tip: ["Millions of Claude conversations: software development and writing are nearly half of use", "數百萬則 Claude 對話：軟體開發與寫作合計近一半"],
+    { n: 5, loc: ["Abstract: software development and writing are nearly half of usage; Section 3.1: Computer and Mathematical occupations 37.2% of queries (data December 2024 – January 2025).", "摘要：軟體開發與寫作合計近一半；第 3.1 節：電腦與數學類職業占 37.2%（資料 2024-12～2025-01）。"], rel: ["low", "arXiv preprint, not peer reviewed; Anthropic's own data, over 4 million conversations. Pending review: whether to keep it.", "arXiv 預印本，未經同行審查；Anthropic 自家資料，超過 400 萬則對話。 待確認是否保留。"], tip: ["Millions of Claude conversations: software development and writing are nearly half of use", "數百萬則 Claude 對話：軟體開發與寫作合計近一半"],
       ref: 'Handa, K., et al. (15 authors). Which Economic Tasks are Performed with AI? Evidence from Millions of Claude Conversations. arXiv:2503.04761, 2025.', url: "https://arxiv.org/abs/2503.04761" },
-    { n: 6, rel: ["mid", "arXiv preprint (not yet confirmed as peer reviewed); Alibaba production traces, billions of requests.", "arXiv 預印本（尚未確認通過審查）；阿里巴巴正式環境紀錄，數十億筆請求。"], tip: ["Production LLM serving workloads: how requests and their lengths behave", "正式環境 LLM 服務負載：請求與長度的特性"],
+    { n: 6, rel: ["low", "arXiv preprint (not yet confirmed as peer reviewed); Alibaba production traces, billions of requests. Pending review: whether to keep it.", "arXiv 預印本（尚未確認通過審查）；阿里巴巴正式環境紀錄，數十億筆請求。 待確認是否保留。"], tip: ["Production LLM serving workloads: how requests and their lengths behave", "正式環境 LLM 服務負載：請求與長度的特性"],
       ref: 'Xiang, Y., et al. (6 authors). ServeGen: Workload Characterization and Generation of Large Language Model Serving in Production. arXiv:2505.09999, 2025 (NSDI\'26).', url: "https://arxiv.org/abs/2505.09999" },
     { n: 7, rel: ["high", "ICLR 2024 conference paper (peer reviewed); UC Berkeley and others; 1M real conversations, April–August 2023. Collected on a public demo site, so prompts are shorter than in enterprise use.", "ICLR 2024 會議論文（同行審查）；UC Berkeley 等；100 萬則真實對話（2023-04～08）。資料來自公開試用網站，提示較企業內部短。"], tip: ["1M chat conversations: on average 69.5 tokens per prompt, 214.5 per response, 2.0 turns", "100 萬則對話：平均每則提示 69.5 tokens、回答 214.5、2.0 輪"],
       inp: ["Input length: Section 3.1 Table 1 — 69.5 tokens per prompt on average (Llama 2 tokenizer), 214.5 per response, 2.0 turns.", "輸入長度：第 3.1 節表 1——每則提示平均 69.5 tokens（Llama 2 tokenizer）、回答 214.5、2.0 輪。"],
       ref: 'Zheng, L., et al. (13 authors). LMSYS-Chat-1M: A Large-Scale Real-World LLM Conversation Dataset. arXiv:2309.11998, 2023.', url: "https://arxiv.org/abs/2309.11998" },
-    { n: 8, rel: ["mid", "arXiv preprint, not peer reviewed.", "arXiv 預印本，未經同行審查。"], tip: ["Coding agents: successful mini-SWE-agent runs typically stay under 20k-30k tokens", "Coding Agent：成功的 mini-SWE-agent 對話多在 2 萬～3 萬 tokens 以下"],
+    { n: 8, rel: ["low", "arXiv preprint, not peer reviewed. Pending review: whether to keep it.", "arXiv 預印本，未經同行審查。 待確認是否保留。"], tip: ["Coding agents: successful mini-SWE-agent runs typically stay under 20k-30k tokens", "Coding Agent：成功的 mini-SWE-agent 對話多在 2 萬～3 萬 tokens 以下"],
       ref: 'Raju, R., et al. (5 authors). The Limits of Long-Context Reasoning in Automated Bug Fixing. arXiv:2602.16069, 2026.', url: "https://arxiv.org/abs/2602.16069" },
     { n: 9, rel: ["low", "Hugging Face dataset card, not an academic paper; reference only.", "Hugging Face 資料集說明，非學術論文；僅供參考。"], tip: ["Claude Code traces on SWE-bench: input per turn median about 33K-72K tokens, by model", "Claude Code 在 SWE-bench：每輪輸入中位數約 3.3 萬～7.2 萬 tokens，依模型而異"],
       ref: 'Netpreme. netpreme/coding_agent_traces (dataset card). Hugging Face.', url: "https://huggingface.co/datasets/netpreme/coding_agent_traces" },
-    { n: 10, tip: ["NVIDIA sizing guide: 10% of users at once as the base case → normal use 10%", "NVIDIA 規劃指南：同時 10% 為基準 → 一般 10%"],
+    { n: 10, rel: ["mid", "NVIDIA official sizing guide (vendor document, not peer reviewed).", "NVIDIA 官方規劃指南（廠商文件，非同行審查）。"], tip: ["NVIDIA sizing guide: 10% of users at once as the base case → normal use 10%", "NVIDIA 規劃指南：同時 10% 為基準 → 一般 10%"],
       ref: 'NVIDIA. RAG Sizing Guidelines. Enterprise RAG Retrieval Scaling and Sizing Guide.', url: "https://docs.nvidia.com/enterprise-reference-architectures/enterprise-rag-retrieval-scaling-and-sizing-guide/latest/rag-sizing-guidelines.html" },
-    { n: 11, tip: ["RTX PRO 6000 Server Edition: 96 GB GDDR7 per GPU", "RTX PRO 6000 Server Edition：單卡 96 GB GDDR7"],
+    { n: 11, rel: ["mid", "NVIDIA official product specification.", "NVIDIA 官方產品規格。"], tip: ["RTX PRO 6000 Server Edition: 96 GB GDDR7 per GPU", "RTX PRO 6000 Server Edition：單卡 96 GB GDDR7"],
       ref: 'NVIDIA. NVIDIA RTX PRO 6000 Blackwell Server Edition (product page).', url: "https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/" },
-    { n: 12, tip: ["H100: 80 GB per GPU, 3.35 TB/s (H100 SXM)", "H100：單卡 80 GB、3.35 TB/s"],
+    { n: 12, rel: ["mid", "NVIDIA official product specification.", "NVIDIA 官方產品規格。"], tip: ["H100: 80 GB per GPU, 3.35 TB/s (H100 SXM)", "H100：單卡 80 GB、3.35 TB/s"],
       ref: 'NVIDIA. NVIDIA H100 GPU (product page).', url: "https://www.nvidia.com/en-us/data-center/h100/" },
-    { n: 13, tip: ["HGX AI Factory components: H200 141 GB, B300 288 GB HBM3e, NVLink 1,800 GB/s", "HGX AI Factory 元件：H200 141 GB、B300 288 GB HBM3e、NVLink 1,800 GB/s"],
+    { n: 13, rel: ["mid", "NVIDIA official reference architecture.", "NVIDIA 官方參考架構。"], tip: ["HGX AI Factory components: H200 141 GB, B300 288 GB HBM3e, NVLink 1,800 GB/s", "HGX AI Factory 元件：H200 141 GB、B300 288 GB HBM3e、NVLink 1,800 GB/s"],
       ref: 'NVIDIA. Components. NVIDIA HGX AI Factory reference architecture.', url: "https://docs.nvidia.com/reference-architectures/hgx-ai-factory/components" },
-    { n: 14, tip: ["NodeX: 8× PRO 6000 server from US$121,384 (indicative, 10 Nov 2026)", "NodeX：PRO 6000 八卡整機 US$121,384 起（參考價，2026-11-10）"],
+    { n: 14, rel: ["mid", "Seller's public price list (quote, not a study).", "經銷商公開報價（報價，非研究）。"], tip: ["NodeX: 8× PRO 6000 server from US$121,384 (indicative, 10 Nov 2026)", "NodeX：PRO 6000 八卡整機 US$121,384 起（參考價，2026-11-10）"],
       ref: "NodeX. 8× RTX PRO 6000 Server: Configuration & Price. Updated 10 November 2026.", url: "https://nodexservers.com/8x-rtx-pro-6000-server/" },
-    { n: 15, tip: ["UpStation: 8× PRO 6000 server US$177,430 net (3 Nov 2026)", "UpStation：PRO 6000 八卡整機 US$177,430（2026-11-03）"],
+    { n: 15, rel: ["mid", "Seller's public price list (quote, not a study).", "經銷商公開報價（報價，非研究）。"], tip: ["UpStation: 8× PRO 6000 server US$177,430 net (3 Nov 2026)", "UpStation：PRO 6000 八卡整機 US$177,430（2026-11-03）"],
       ref: "UpStation. 8x NVIDIA RTX PRO 6000 Blackwell Server Edition, Intel (UPS-GPU-RTXPRO-8). Prices as of 2026-11-03.", url: "https://ai.upstation.io/p/UPS-GPU-RTXPRO-8" },
-    { n: 16, tip: ["Gatewell USA: HGX H100 8-GPU, US$295,000–320,000 per system (27 Nov 2026)", "Gatewell USA：HGX H100 八卡每台 US$295,000–320,000（2026-11-27）"],
+    { n: 16, rel: ["mid", "Seller's public price list (quote, not a study).", "經銷商公開報價（報價，非研究）。"], tip: ["Gatewell USA: HGX H100 8-GPU, US$295,000–320,000 per system (27 Nov 2026)", "Gatewell USA：HGX H100 八卡每台 US$295,000–320,000（2026-11-27）"],
       ref: "Gatewell USA. NVIDIA HGX H100 8 GPU system. Prices posted November 27, 2026.", url: "https://gatewellusa.com/ai-compute/p/nvidia-hgx-h100-8gpu" },
-    { n: 17, tip: ["GPU World: DGX B300 (8 GPUs), US$658,100 per unit", "GPU World：DGX B300 八卡每台 US$658,100"],
+    { n: 17, rel: ["mid", "Seller's public price list (quote, not a study).", "經銷商公開報價（報價，非研究）。"], tip: ["GPU World: DGX B300 (8 GPUs), US$658,100 per unit", "GPU World：DGX B300 八卡每台 US$658,100"],
       ref: "GPU World. NVIDIA DGX B300 Price & Quote.", url: "https://gpuworld.ai/intl/hardware-part/nvidia-dgx-b300" },
     { n: 18, tip: ["Bank of Taiwan USD spot sell 33.045 (8 Dec 2026)", "臺灣銀行美金即期賣出 33.045（2026-12-08）"],
       ref: "臺灣銀行 Bank of Taiwan. 美金即期匯率 USD spot rate history. 2026-12-08.", url: "https://rate.bot.com.tw/xrt/quote/l6m/USD/spot" },
@@ -1003,22 +1003,26 @@
     { n: 20, rel: ["high", "ISCA 2024 (ACM/IEEE, peer reviewed); Microsoft and University of Washington; Azure production traces, 20 minutes on 2023-11-11.", "ISCA 2024（ACM/IEEE，同行審查）；Microsoft 與華盛頓大學；Azure 正式環境紀錄，2023-11-11 共 20 分鐘。"], tip: ["Azure production traces (Splitwise): median prompt 1,020 tokens (conversation), 1,500 (coding)", "Azure 正式環境紀錄（Splitwise）：提示中位數 1,020 tokens（對話）、1,500（Coding）"],
       inp: ["Input length: Section III-A “Number of prompt and generated tokens”, Fig. 3(a) — conversation median 1,020 prompt tokens, coding median 1,500 (Azure, 20 minutes, 2023-11-11).", "輸入長度：第 III-A 節「Number of prompt and generated tokens」、圖 3(a)——對話提示中位數 1,020 tokens、Coding 1,500（Azure，20 分鐘，2023-11-11）。"],
       ref: "Patel, P., et al. Splitwise: Efficient Generative LLM Inference Using Phase Splitting. ISCA 2024, DOI 10.1109/ISCA59077.2024.00019 (arXiv:2311.18677).", url: "https://arxiv.org/abs/2311.18677" },
-    { n: 21, test: ["4K", "4K", "Output cap 512 (normal); also 1,024 for longer answers (context 5,120).", "輸出上限 512（一般）；另測 1,024（回答較長時，context 5,120）。"], tip: ["RAGPulse: production RAG trace, input clusters around 3,000 tokens (mean 3,647)", "RAGPulse：正式環境 RAG 紀錄，輸入集中在約 3,000 tokens（平均 3,647）"],
+    { n: 21, rel: ["high", "Findings of EMNLP 2026 (ACL, peer reviewed); the numbers come from a real production RAG trace.", "EMNLP 2026 Findings（ACL，同行審查）；數字來自正式環境的 RAG 實際紀錄。"], test: ["4K", "4K", "Output cap 512 (normal); also 1,024 for longer answers (context 5,120).", "輸出上限 512（一般）；另測 1,024（回答較長時，context 5,120）。"], tip: ["RAGPulse: production RAG trace, input clusters around 3,000 tokens (mean 3,647)", "RAGPulse：正式環境 RAG 紀錄，輸入集中在約 3,000 tokens（平均 3,647）"],
       inp: ["Input length: Section 3.1, Fig. 2: mean ≈ 3.7K", "輸入長度：第 3.1 節、圖 2：平均 ≈ 3.7K"],
       ref: "Wang et al. RAGPulse: An Open-Source RAG Workload Trace to Optimize RAG Serving Systems. Findings of EMNLP 2026, pp. 7065–7076. DOI 10.18653/2026.findings-emnlp.335.", url: "https://aclanthology.org/2026.findings-emnlp.335" },
-    { n: 22, test: ["4K", "4K", "4K already covers the 512 lower bound.", "4K 已涵蓋 512 的下限。"], tip: ["RAGO: RAG serving configuration, 5 passages × about 100 tokens, prompt about 512 tokens", "RAGO：RAG 服務設定，5 段 × 約 100 tokens，提示約 512 tokens"],
-      inp: ["Input length: Section 4, Table 3: prompt ≈ 0.5K (lower bound)", "輸入長度：第 4 節、表 3：提示 ≈ 0.5K（下限）"],
+    { n: 22, rel: ["mid", "ISCA 2025 (ACM/IEEE, peer reviewed), but about 512 tokens is the experiment setting, not a production statistic; used only as a lower bound.", "ISCA 2025（ACM/IEEE，同行審查），但約 512 tokens 是實驗設定，不是正式環境統計；只當下限。"], test: ["4K", "4K", "4K already covers this lower bound; the 4K value itself comes from [21].", "4K 已涵蓋這個下限；4K 本身依 [21]。"], tip: ["RAGO: RAG serving configuration, 5 passages × about 100 tokens, prompt about 512 tokens", "RAGO：RAG 服務設定，5 段 × 約 100 tokens，提示約 512 tokens"],
+      inp: ["Input length: Section 4, Table 3: experiment setting, prompt ≈ 0.5K (lower bound)", "輸入長度：第 4 節、表 3：實驗設定，提示 ≈ 0.5K（下限）"],
       ref: "Jiang, W., et al. RAGO: Systematic Performance Optimization for Retrieval-Augmented Generation Serving. ISCA 2025, pp. 974–989. DOI 10.1145/3695053.3731093.", url: "https://doi.org/10.1145/3695053.3731093" },
-    { n: 23, test: ["4K", "4K"], tip: ["Parrot: production chained LLM calls, 150–4,000 tokens per prompt; multi-agent apps 17K–57K tokens over 14–17 calls", "Parrot：正式環境連續呼叫，每則提示 150～4,000 tokens；多 Agent 應用 14～17 次呼叫共 1.7 萬～5.7 萬 tokens"],
+    { n: 23, rel: ["high", "USENIX OSDI 2024 (peer reviewed); prompt and output lengths of production LLM applications.", "USENIX OSDI 2024（同行審查）；正式環境 LLM 應用的提示與輸出長度。"], test: ["4K", "4K"], out2: ["Section 3, Fig. 3a: output around 50 tokens per call", "第 3 節、圖 3a：每次輸出約 50 tokens", "output cap 512", "輸出上限 512", "512 is a conservative cap well above the ≈ 50 in the paper; memory is reserved for the cap.", "512 是保守上限，遠高於論文的約 50；記憶體照上限預留。"], tip: ["Parrot: production chained LLM calls, 150–4,000 tokens per prompt, output around 50 tokens", "Parrot：正式環境連續呼叫，每則提示 150～4,000 tokens、每次輸出約 50 tokens"],
       inp: ["Input length: Section 3, Table 1: 0.15K–4K per prompt", "輸入長度：第 3 節、表 1：每則 0.15K～4K"],
       ref: "Lin, C., et al. Parrot: Efficient Serving of LLM-based Applications with Semantic Variable. USENIX OSDI 2024, pp. 929–945.", url: "https://www.usenix.org/conference/osdi24/presentation/lin-chaofan" },
-    { n: 24, test: ["64K, 32K", "64K、32K", "32K = after history compaction.", "32K＝歷史壓縮後。"], tip: ["Agent workloads: context at the end of a task, mean 52.5K–80.1K tokens (max about 170K)", "Agent 工作負載：任務結束時 context 平均 5.25 萬～8.01 萬 tokens（最大約 17 萬）"],
+    { n: 24, rel: ["mid", "IEEE IISWC 2026 (peer reviewed), but the numbers come from benchmark agent runs, not production traffic.", "IEEE IISWC 2026（同行審查），但數字來自 benchmark 的 Agent 執行，不是正式環境流量。"], test: ["64K, 32K", "64K、32K", "64K from the paper; 32K is a design option (history compaction), not a number in the paper.", "64K 依論文；32K 是設計選項（歷史壓縮），論文沒有 32K 這個數字。"], tip: ["Agent workloads: context at the end of a task, mean 52.5K–80.1K tokens (max about 170K)", "Agent 工作負載：任務結束時 context 平均 5.25 萬～8.01 萬 tokens（最大約 17 萬）"],
       inp: ["Input length: Section IV, Figs. 3–6: end of task, mean 52.5K–80.1K", "輸入長度：第 IV 節、圖 3～6：任務結束時平均 52.5K～80.1K"],
-      ref: "Yuan, Nayak, Kundu, Talati. Agentic AI Workload Characterization. IEEE IISWC 2026, pp. 377–391. DOI 10.1109/IISWC71020.2026.00041.", url: "https://doi.org/10.1109/IISWC71020.2026.00041" },
-    { n: 25, test: ["output 512", "輸出 512", "This source is about output, not input; 512 is the output cap.", "這條講的是輸出，不是輸入；512 是輸出上限。"], lab: ["Output length", "輸出長度"], inp: ["Section 5, Table 8: per-step median 184–252", "第 5 節、表 8：每步中位數 184～252"], rel: ["low", "arXiv preprint, not peer reviewed; used only to place the 512 planning value.", "arXiv 預印本，未經同行審查；只用來對照 512 規劃值。"],
-      tip: ["Coding-agent traces: output per step, median 184–252, mean 415–690 tokens", "Coding agent 紀錄：每步輸出中位數 184～252、平均 415～690 tokens"],
-      ref: "TraceLab. arXiv 2606.30560 (preprint, not peer reviewed).", url: "https://arxiv.org/abs/2606.30560" }
+      ref: "Yuan, Nayak, Kundu, Talati. Agentic AI Workload Characterization. IEEE IISWC 2026, pp. 377–391. DOI 10.1109/IISWC71020.2026.00041.", url: "https://doi.org/10.1109/IISWC71020.2026.00041" }
   ];
+  /* David 12/29「可信度判斷標準跟邏輯是什麼要補上」「取這兩個的數字」「點擊可以看描述」: the grading rule sits at the top of every
+     References box (click to open); only high and medium sources are used for numbers on the page */
+  var RELRULE = '<details class="cz-relrule"><summary>How reliability is graded<small class="zhs">可信度怎麼判斷（點擊展開）</small></summary><ul>' +
+    '<li><b class="cz-rr high">High 高</b>Peer-reviewed conference or journal with numbers from real usage records; or official government statistics.<small class="zhs">經過同行審查的正式會議或期刊，而且數字來自真實的使用紀錄；或政府官方統計。</small></li>' +
+    '<li><b class="cz-rr mid">Medium 中</b>Peer reviewed but the numbers are simulated or an experiment setting; or official vendor specifications, measurements and public price lists.<small class="zhs">經過同行審查，但數字是模擬或實驗設定；或是廠商官方的規格、量測與公開報價。</small></li>' +
+    '<li><b class="cz-rr low">Low 低</b>Not peer reviewed (preprints, working papers, blogs, dataset cards). Not used for numbers.<small class="zhs">沒有同行審查（預印本、工作論文、部落格、資料集說明），不拿來當數字。</small></li>' +
+    '</ul><p>Rule: numbers on this page use high and medium sources only.<small class="zhs">規則：本頁的數字只用高、中的來源。</small></p></details>';
   function vcite(ns) {
     return '<sup class="cz-cite">' + ns.map(function (n) { var r = VREFS[n - 1];
       return '<a class="cz-cn" href="#czRef' + n + '" data-ref="' + n + '" aria-label="Reference ' + n + ": " + r.tip[0] + '">[' + n + "]<i>" + r.tip[0] + '<small class="zhs">' + r.tip[1] + "</small></i></a>"; }).join("") + "</sup>";
@@ -1044,6 +1048,15 @@
       });
     });
   }
+  /* David 12/29「點擊可以看描述」: the reliability reason and every "why / ?" explanation open on click (also on phones) */
+  function czTap(e) {
+    var t = e.target.closest(".cz-tap"); if (t) { var on = t.classList.toggle("open"); t.setAttribute("aria-expanded", on); return true; }
+    var q = e.target.closest(".cz-vtest-i[title], .cz-vf-q[title]"); if (!q) return false;
+    var nx = q.nextElementSibling; if (nx && nx.classList.contains("cz-qpop")) { nx.remove(); return true; }
+    var pop = document.createElement("span"); pop.className = "cz-qpop"; pop.textContent = q.getAttribute("title"); q.insertAdjacentElement("afterend", pop); return true;
+  }
+  document.addEventListener("click", function (e) { if (czTap(e)) e.preventDefault(); });
+  document.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && czTap(e)) e.preventDefault(); });
   document.addEventListener("click", function (e) {
     var a = e.target.closest(".cz-vback"); if (!a) return;
     e.preventDefault(); var c = document.getElementById(a.getAttribute("href").slice(1)); if (!c) return;
@@ -1103,12 +1116,13 @@
     if (!list.length && !ex) return html;
     html = html.replace(/href="#czRef(\d+)"/g, 'href="#czRef' + key + '-$1"');
     var li = function (r) { return '<li id="czRef' + key + "-" + r.n + '"><b>[' + r.n + "]</b> " + r.ref + ' <a href="' + r.url + '">' + r.url.replace(/^https?:\/\//, "").split("/")[0] + "</a>" + (r.loc ? '<span class="cz-vrefi cz-vrefloc"><span class="lg-en"><b>In the paper</b>' + r.loc[0] + '</span><small class="zhs"><b>論文位置</b>' + r.loc[1] + "</small></span>" : "") +
-      (r.rel ? '<span class="cz-vrefi cz-vrel ' + r.rel[0] + '"><span class="lg-en"><b>Reliability: ' + ({ high: "high", mid: "medium", low: "low" }[r.rel[0]]) + "</b>" + r.rel[1] + '</span><small class="zhs"><b>可信度：' + ({ high: "高", mid: "中", low: "低" }[r.rel[0]]) + "</b>" + r.rel[2] + "</small></span>" : "") +
-      (r.inp ? '<span class="cz-vrefi"><span class="lg-en"><b>' + (r.lab ? r.lab[0] : "Input length") + "</b>" + r.inp[0].replace(/^Input length: /, "") + (r.test ? '<em class="cz-vtest-i"' + (r.test[2] ? ' tabindex="0" title="' + r.test[2] + '"' : "") + '>→ Suggested test ' + r.test[0] + (r.test[2] ? '<i class="cz-vtest-q">?</i>' : "") + "</em>" : "") + '</span><small class="zhs"><b>' + (r.lab ? r.lab[1] : "輸入長度") + "</b>" + r.inp[1].replace(/^輸入長度：/, "") + (r.test ? '<em class="cz-vtest-i"' + (r.test[2] ? ' tabindex="0" title="' + r.test[3] + '"' : "") + '>→ 建議測試 ' + r.test[1] + (r.test[2] ? '<i class="cz-vtest-q">?</i>' : "") + "</em>" : "") + "</small></span>" : "") + "</li>"; };
+      (r.rel ? '<span class="cz-vrefi cz-vrel cz-tap ' + r.rel[0] + '" tabindex="0" role="button" aria-expanded="false"><span class="lg-en"><b>Reliability: ' + ({ high: "high", mid: "medium", low: "low" }[r.rel[0]]) + '</b><span class="cz-taph">Click for the reason ▸</span><span class="cz-tapx">' + r.rel[1] + '</span></span><small class="zhs"><b>可信度：' + ({ high: "高", mid: "中", low: "低" }[r.rel[0]]) + '</b><span class="cz-taph">點擊看理由 ▸</span><span class="cz-tapx">' + r.rel[2] + "</span></small></span>" : "") +
+      (r.inp ? '<span class="cz-vrefi"><span class="lg-en"><b>' + (r.lab ? r.lab[0] : "Input length") + "</b>" + r.inp[0].replace(/^Input length: /, "") + (r.test ? '<em class="cz-vtest-i"' + (r.test[2] ? ' tabindex="0" title="' + r.test[2] + '"' : "") + '>→ Suggested test ' + r.test[0] + (r.test[2] ? '<i class="cz-vtest-q cz-why">Why</i>' : "") + "</em>" : "") + '</span><small class="zhs"><b>' + (r.lab ? r.lab[1] : "輸入長度") + "</b>" + r.inp[1].replace(/^輸入長度：/, "") + (r.test ? '<em class="cz-vtest-i"' + (r.test[2] ? ' tabindex="0" title="' + r.test[3] + '"' : "") + '>→ 建議測試 ' + r.test[1] + (r.test[2] ? '<i class="cz-vtest-q cz-why">為什麼</i>' : "") + "</em>" : "") + "</small></span>" : "") +
+      (r.out2 ? '<span class="cz-vrefi"><span class="lg-en"><b>Output length</b>' + r.out2[0] + '<em class="cz-vtest-i" tabindex="0" title="' + r.out2[4] + '">→ Suggested test ' + r.out2[2] + '<i class="cz-vtest-q cz-why">Why</i></em></span><small class="zhs"><b>輸出長度</b>' + r.out2[1] + '<em class="cz-vtest-i" tabindex="0" title="' + r.out2[5] + '">→ 建議測試 ' + r.out2[3] + '<i class="cz-vtest-q cz-why">為什麼</i></em></small></span>' : "") + "</li>"; };
     /* David 2026-12-08 「收合呢？？？？」: each section's References is one folded block, title shows the count; the
        citations open it (click handler opens the closest <details>). The older "Show all N" partial fold is gone. */
     var box = '<details class="cz-vis-method cz-vrefs"><summary class="cz-vcalc"><i class="cz-vcarr" aria-hidden="true">▶</i><span class="cz-vct">' +
-      'References<small class="zhs">參考文獻（' + list.length + '）</small></span></summary><ol class="cz-vrefl">' + list.map(li).join("") + "</ol>" +
+      'References<small class="zhs">參考文獻（' + list.length + '）</small></span></summary>' + RELRULE + '<ol class="cz-vrefl">' + list.map(li).join("") + "</ol>" +
       (ex && ex.other && ex.other.length ? '<p class="cz-sub cz-vrefh">Other sources<small class="zhs">其他來源</small></p><ul class="cz-vrefl cz-vrefo">' +
         ex.other.map(function (o) { return "<li>" + (o[2] ? '<a href="' + o[2] + '">' + o[0] + "</a>" : o[0]) + '<small class="zhs">' + o[1] + "</small></li>"; }).join("") + "</ul>" : "") +
       '<p class="cz-vrefn">Some details (year, page title) were not found on the source page and are omitted.<small class="zhs">部分來源頁面未標示年份或頁面標題，故省略。</small></p></details>';
