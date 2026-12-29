@@ -1,7 +1,7 @@
 {
   "_note": "One status file for the PRO6000-HPE-2 retest, read by benchmark-hub.html (Next test) and customize.html (2.2, 2.3). st: todo | run | done. prog = progress text while running. res = numbers only after R&D has checked them.",
   "machine": "PRO6000-HPE-2",
-  "updated": "2026-12-29",
+  "updated": "2026-12-29 20:24",
   "cases": {
     "1": {"st": "todo"}, "2": {"st": "todo"}, "3": {"st": "todo"},
     "4": {"st": "todo"}, "5": {"st": "todo"}, "6": {"st": "todo"},
@@ -12,5 +12,5 @@
     {"k": "litellm", "en": "LiteLLM, 1 process", "zh": "LiteLLM 1 個程序", "st": "todo"},
     {"k": "redis", "en": "LiteLLM + Redis, 8 processes", "zh": "LiteLLM＋Redis 8 個程序", "st": "todo"}
   ],
-  "extra": {"driver": {"st": "todo"}, "cutin": {"st": "todo"}}
+  "extra": {"driver": {"st": "done", "prog": ["Done 20:20; awaiting R&D check", "20:20 完成；研發部核對中"]}, "cutin": {"st": "todo"}}
 }
