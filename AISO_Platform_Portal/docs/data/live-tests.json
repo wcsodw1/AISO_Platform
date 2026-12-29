@@ -19,7 +19,8 @@
      "note_en": "Done 13:09; results on Benchmark Result",
      "note_zh": "13:09 完成；結果見 Benchmark Result",
      "end": "13:09",
-     "result": "benchmark-result.html#engines"
+     "result": "benchmark-result.html#engines",
+     "machine": "PRO6000"
     },
     {
      "key": "coshare",
@@ -34,7 +35,8 @@
      "note_zh": "13:21 完成；結果見 Benchmark Result",
      "start": "13:10",
      "end": "13:21",
-     "result": "benchmark-result.html#engines"
+     "result": "benchmark-result.html#engines",
+     "machine": "PRO6000"
     },
     {
      "key": "inkling_vllm_warm",
@@ -49,7 +51,8 @@
      "note_en": "Done 13:50; results on Benchmark Result",
      "note_zh": "13:50 完成；結果見 Benchmark Result",
      "end": "13:50",
-     "result": "benchmark-result.html#engines"
+     "result": "benchmark-result.html#engines",
+     "machine": "PRO6000"
     },
     {
      "key": "arrive8k_basalt",
@@ -63,7 +66,8 @@
      "start": "14:51",
      "note_en": "Done 15:32 · 30 people",
      "note_zh": "15:32 完成・30 人",
-     "end": "15:32"
+     "end": "15:32",
+     "machine": "PRO6000"
     },
     {
      "key": "q38_v2",
@@ -78,7 +82,8 @@
       "17:26"
      ],
      "end": "17:26",
-     "prev": true
+     "prev": true,
+     "machine": "PRO6000"
     },
     {
      "key": "tc_s0",
@@ -96,7 +101,8 @@
      "start": "18:42",
      "blk_en": "S0 trial",
      "blk_zh": "S0 試跑",
-     "end": "19:06"
+     "end": "19:06",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_s1",
@@ -114,7 +120,8 @@
      "blk_en": "S1 trial",
      "blk_zh": "S1 試跑",
      "start": "19:06",
-     "end": "19:37"
+     "end": "19:37",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t1_r0",
@@ -132,7 +139,8 @@
      "blk_en": "T1 no hand-over",
      "blk_zh": "T1 不交接",
      "start": "19:37",
-     "end": "20:23"
+     "end": "20:23",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t1_r1",
@@ -150,7 +158,8 @@
      "blk_en": "T1 entrance queue",
      "blk_zh": "T1 入口排隊",
      "start": "20:23",
-     "end": "21:15"
+     "end": "21:15",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3d_r1",
@@ -169,7 +178,8 @@
       "23:22"
      ],
      "end": "23:22",
-     "prev": true
+     "prev": true,
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3d_r1b",
@@ -186,7 +196,8 @@
      "plan": [
       "23:29",
       "00:14"
-     ]
+     ],
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3d_r2",
@@ -202,7 +213,8 @@
      "plan": [
       "05:26",
       "06:10"
-     ]
+     ],
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v0",
@@ -218,7 +230,8 @@
      ],
      "note_en": "Done 00:15–01:00 · isolation passed: with the Qwen3.6 card off, Gemma and Qwen3.8 had 0 failures · GPU 7 judged normal",
      "note_zh": "00:15～01:00 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Qwen3.8 都 0 失敗・GPU 7 判定正常",
-     "result": "three-card-sim.html"
+     "result": "three-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v1",
@@ -234,7 +247,8 @@
      ],
      "note_en": "Done 01:00–01:46 · isolation passed: with the Qwen3.6 card off, Gemma and Inkling had 0 failures",
      "note_zh": "01:00～01:46 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Inkling 都 0 失敗",
-     "result": "three-card-sim.html"
+     "result": "three-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v2",
@@ -250,7 +264,8 @@
      ],
      "note_en": "Done 01:46–02:29 · isolation passed: with the Qwen3.6 card off, Gemma and Qwen3.8 had 0 failures",
      "note_zh": "01:46～02:29 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Qwen3.8 都 0 失敗",
-     "result": "three-card-sim.html"
+     "result": "three-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v3",
@@ -266,7 +281,8 @@
      ],
      "note_en": "Done 02:29–03:13 · isolation passed: with the Qwen3.6 card off, Gemma and Inkling had 0 failures",
      "note_zh": "02:29～03:13 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Inkling 都 0 失敗",
-     "result": "three-card-sim.html"
+     "result": "three-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v4",
@@ -282,7 +298,8 @@
      ],
      "note_en": "Done 03:13–03:58 · isolation passed: with the Qwen3.6 card off, Gemma and Qwen3.8 had 0 failures",
      "note_zh": "03:13～03:58 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Qwen3.8 都 0 失敗",
-     "result": "three-card-sim.html"
+     "result": "three-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v5",
@@ -298,7 +315,8 @@
      ],
      "note_en": "Done 03:58–04:42 · isolation passed: with the Qwen3.6 card off, Gemma and Qwen3.8 had 0 failures",
      "note_zh": "03:58～04:42 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Qwen3.8 都 0 失敗",
-     "result": "three-card-sim.html"
+     "result": "three-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v6",
@@ -314,7 +332,8 @@
      ],
      "note_en": "Done 04:42–05:26 · Qwen3.6 unaffected when the GPU 2 Gemma card stopped · Gemma card-stop failures for reference only (re-send bug, fixed)",
      "note_zh": "04:42～05:26 完成・停 GPU 2 Gemma 卡時 Qwen3.6 不受影響・Gemma 停卡失敗數僅供參考（改送條件缺陷，已修正）",
-     "result": "three-card-sim.html"
+     "result": "three-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3i_r1",
@@ -329,7 +348,8 @@
      ],
      "result": "two-card-sim.html",
      "blk_en": "T3i",
-     "blk_zh": "T3i"
+     "blk_zh": "T3i",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3i_r2",
@@ -345,7 +365,8 @@
      "note_zh": "07:32～08:27 完成（兩輪）・vLLM nightly 0.34.0rc1・轉卡沒有幫助：爆量首字 4.5→10.1 秒、停卡失敗 5／6→9／8 筆",
      "result": "two-card-sim.html",
      "blk_en": "T3i R2",
-     "blk_zh": "T3i R2"
+     "blk_zh": "T3i R2",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3bi_r1",
@@ -359,7 +380,8 @@
       "08:35"
      ],
      "blk_en": "T3bi",
-     "blk_zh": "T3bi"
+     "blk_zh": "T3bi",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3_r1",
@@ -374,7 +396,8 @@
       "06:29"
      ],
      "note_en": "Re-run and finished (see \"T3 (re-run)\"); original: Stopped at 06:29:46 after about 10.5 min, no result: the queue was reordered to re-run T3i (Inkling image corrected). T3 runs 1–2 re-run after T3bi",
-     "note_zh": "已重跑並完成（見「T3（重跑）」）；原紀錄：06:29:46 停止（跑約 10 分半，無結果）：為重跑 T3i（Inkling 映像更正）重排佇列而停止。T3 第 1、2 輪排在 T3bi 之後重跑"
+     "note_zh": "已重跑並完成（見「T3（重跑）」）；原紀錄：06:29:46 停止（跑約 10 分半，無結果）：為重跑 T3i（Inkling 映像更正）重排佇列而停止。T3 第 1、2 輪排在 T3bi 之後重跑",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3_r1b",
@@ -389,7 +412,8 @@
      "note_en": "Re-run and finished (see \"T3 (re-run)\"); original: Card-stop check passed 08:50; stopped 08:59:14 after about 9 min of the day script, no usable result: a bug in the queue-switch script let the wait condition pass early. T3 run 1 re-runs about 11:00",
      "note_zh": "已重跑並完成（見「T3（重跑）」）；原紀錄：08:50 停卡驗證通過；08:59:14 停止（日測跑約 9 分，無可用結果）：佇列切換腳本出錯，等待條件提早成立。T3 第 1 輪約 11:00 重跑",
      "blk_en": "T3",
-     "blk_zh": "T3"
+     "blk_zh": "T3",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3b_r1",
@@ -404,7 +428,8 @@
       "09:00"
      ],
      "blk_en": "T3b",
-     "blk_zh": "T3b"
+     "blk_zh": "T3b",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3b_r1b",
@@ -420,7 +445,8 @@
      "note_zh": "09:00:56～09:51 完成・Basalt 0.7.3、NVFP4（精度與 Q4_K_M 不同）・平時到爆量一般工作 2.1 秒內出字；停卡時 48～69 秒、每輪失敗 3～6 筆",
      "blk_en": "T3b",
      "blk_zh": "T3b",
-     "result": "two-card-sim.html"
+     "result": "two-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3bi_r1b",
@@ -436,7 +462,8 @@
      "note_zh": "09:51:38～10:44 完成・Basalt 0.7.3、NVFP4（精度與 Q4_K_M／BF16 不同）・目前兩卡最好：平時到爆量約 1 秒出字",
      "blk_en": "T3bi",
      "blk_zh": "T3bi",
-     "result": "two-card-sim.html"
+     "result": "two-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3_r1c",
@@ -452,7 +479,8 @@
      "note_zh": "10:44:02～11:33:46 完成・BF16・平時、尖峰達標（0.6／3.1 秒）；不如 Basalt；Gemma 最佳＝Basalt",
      "blk_en": "T3",
      "blk_zh": "T3",
-     "result": "two-card-sim.html"
+     "result": "two-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3c_r1",
@@ -467,7 +495,8 @@
      "note_en": "Re-run and finished (see \"T3c (re-run)\"); original: Failed 11:34 after 40 s: SGLang's memory setting could not hold Gemma (KV reserve too small); rerun with memory ratio 0.90 chosen by R&D",
      "note_zh": "已重跑並完成（見「T3c（重跑）」）；原紀錄：11:34 失敗（40 秒）：SGLang 記憶體配置放不下 Gemma（KV 預留不足）；研發部選記憶體比例 0.90 後重跑",
      "blk_en": "T3c",
-     "blk_zh": "T3c"
+     "blk_zh": "T3c",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3c_r1b",
@@ -482,7 +511,8 @@
      "note_en": "Re-run and finished (see \"T3c (re-run)\"); original: Failed 11:57: the card-stop pre-check threshold was too strict (not an engine problem); fixed, re-run after T3di",
      "note_zh": "已重跑並完成（見「T3c（重跑）」）；原紀錄：11:57 失敗：停卡預檢門檻太嚴（非引擎問題），已修正，排在 T3di 後重跑",
      "blk_en": "T3c",
-     "blk_zh": "T3c"
+     "blk_zh": "T3c",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3di_r1",
@@ -497,7 +527,8 @@
      "note_en": "Re-run and finished (see \"T3di (re-run)\"); original: Failed 11:46: the card-stop pre-check threshold was too strict (not an engine problem); fixed, re-run after T8",
      "note_zh": "已重跑並完成（見「T3di（重跑）」）；原紀錄：11:46 失敗：停卡預檢門檻太嚴（非引擎問題），已修正，排在 T8 後重跑",
      "blk_en": "T3di",
-     "blk_zh": "T3di"
+     "blk_zh": "T3di",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t8_r1",
@@ -512,7 +543,8 @@
      "note_en": "Done 11:57–12:45 · normal passes, peak fails (about 10 users per card)",
      "note_zh": "完成 11:57–12:45・平時達標，尖峰撐不住（每卡約 10 人）",
      "blk_en": "T8",
-     "blk_zh": "T8"
+     "blk_zh": "T8",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3di_r1b",
@@ -527,7 +559,8 @@
      "note_en": "Done 12:48–13:45 · first word p95 71–560 s, far slower than vLLM / Basalt; grading by R&D pending",
      "note_zh": "完成 12:48–13:45・首字 p95 71–560 秒，遠慢於 vLLM／Basalt；評定待研發部",
      "blk_en": "T3di",
-     "blk_zh": "T3di"
+     "blk_zh": "T3di",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3c_r1c",
@@ -542,7 +575,8 @@
      "note_en": "Done 13:45–14:41 · normal mostly passes; peak first word 18.8–36.6 s, fails; grading by R&D pending",
      "note_zh": "完成 13:45–14:41・平時大致達標；尖峰首字 18.8～36.6 秒，未達；評定待研發部",
      "blk_en": "T3c",
-     "blk_zh": "T3c"
+     "blk_zh": "T3c",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t7",
@@ -557,7 +591,8 @@
      "note_en": "T7 done (14:41–15:26); T7i running from 15:26 to about 16:10",
      "note_zh": "T7 完成（14:41–15:26）；T7i 完成（15:26–16:11）",
      "blk_en": "T7 / T7i",
-     "blk_zh": "T7／T7i"
+     "blk_zh": "T7／T7i",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v6b",
@@ -567,7 +602,8 @@
      "note_en": "To schedule: GPU 7 replaced (passed 12/21); also needs GPU 2 and 3, used by another group since 12/21 10:13",
      "note_zh": "待排：GPU 7 已換新卡（12/21 通過）；另需 GPU 2、3，12/21 10:13 起由其他組服務使用",
      "blk_en": "V6b",
-     "blk_zh": "V6b"
+     "blk_zh": "V6b",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v7",
@@ -577,7 +613,8 @@
      "note_en": "To schedule: GPU 7 replaced (passed 12/21); also needs GPU 2 and 3, used by another group since 12/21 10:13",
      "note_zh": "待排：GPU 7 已換新卡（12/21 通過）；另需 GPU 2、3，12/21 10:13 起由其他組服務使用",
      "blk_en": "V7",
-     "blk_zh": "V7"
+     "blk_zh": "V7",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v8",
@@ -587,7 +624,8 @@
      "note_en": "To schedule: GPU 7 replaced (passed 12/21); also needs GPU 2 and 3, used by another group since 12/21 10:13",
      "note_zh": "待排：GPU 7 已換新卡（12/21 通過）；另需 GPU 2、3，12/21 10:13 起由其他組服務使用",
      "blk_en": "V8",
-     "blk_zh": "V8"
+     "blk_zh": "V8",
+     "machine": "PRO6000"
     },
     {
      "key": "q38_single",
@@ -604,7 +642,8 @@
      "blk_zh": "Qwen3.8 單卡",
      "start": "16:12",
      "end": "16:45",
-     "result": "benchmark-result.html#qwen38-single"
+     "result": "benchmark-result.html#qwen38-single",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_q3",
@@ -615,7 +654,8 @@
      "note_zh": "暫停（依指示）",
      "blk_en": "Q3",
      "blk_zh": "Q3",
-     "pair": true
+     "pair": true,
+     "machine": "PRO6000"
     },
     {
      "key": "cap_ink_gemma",
@@ -627,7 +667,8 @@
      "blk_en": "Capability",
      "blk_zh": "能力測試",
      "start": "16:59",
-     "result": "research.html#cat-models"
+     "result": "research.html#cat-models",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_q2",
@@ -638,7 +679,8 @@
      "note_zh": "暫停（依指示）",
      "blk_en": "Q2",
      "blk_zh": "Q2",
-     "pair": true
+     "pair": true,
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t7_vara",
@@ -649,7 +691,8 @@
      "note_zh": "暫停（依指示）",
      "blk_en": "T7 stop A",
      "blk_zh": "T7 停卡 A",
-     "pair": true
+     "pair": true,
+     "machine": "PRO6000"
     }
    ]
   },
@@ -669,7 +712,8 @@
      "note_en": "Done 13:53; results on Benchmark Result",
      "note_zh": "13:53 完成；結果見 Benchmark Result",
      "end": "13:53",
-     "result": "benchmark-result.html#engines"
+     "result": "benchmark-result.html#engines",
+     "machine": "PRO6000"
     },
     {
      "key": "maya_multi",
@@ -684,7 +728,8 @@
      "note_zh": "14:12 完成；結果見 Benchmark Result",
      "start": "13:54",
      "end": "14:12",
-     "result": "benchmark-result.html#engines"
+     "result": "benchmark-result.html#engines",
+     "machine": "PRO6000"
     },
     {
      "key": "arrive8k_vllm_sglang",
@@ -698,7 +743,8 @@
      "start": "14:51",
      "note_en": "Done 16:20 · vLLM 50+, SGLang 20 people",
      "note_zh": "16:20 完成・vLLM 50 人以上、SGLang 20 人",
-     "end": "16:20"
+     "end": "16:20",
+     "machine": "PRO6000"
     },
     {
      "key": "gemma_opt_v2",
@@ -713,7 +759,8 @@
       "17:26"
      ],
      "end": "17:26",
-     "prev": true
+     "prev": true,
+     "machine": "PRO6000"
     },
     {
      "key": "tc_s0",
@@ -731,7 +778,8 @@
      "start": "18:42",
      "blk_en": "S0 trial",
      "blk_zh": "S0 試跑",
-     "end": "19:06"
+     "end": "19:06",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_s1",
@@ -749,7 +797,8 @@
      "blk_en": "S1 trial",
      "blk_zh": "S1 試跑",
      "start": "19:06",
-     "end": "19:37"
+     "end": "19:37",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t1_r0",
@@ -767,7 +816,8 @@
      "blk_en": "T1 no hand-over",
      "blk_zh": "T1 不交接",
      "start": "19:37",
-     "end": "20:23"
+     "end": "20:23",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t1_r1",
@@ -785,7 +835,8 @@
      "blk_en": "T1 entrance queue",
      "blk_zh": "T1 入口排隊",
      "start": "20:23",
-     "end": "21:15"
+     "end": "21:15",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3d_r1",
@@ -804,7 +855,8 @@
       "23:22"
      ],
      "end": "23:22",
-     "prev": true
+     "prev": true,
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3d_r1b",
@@ -821,7 +873,8 @@
      "plan": [
       "23:29",
       "00:14"
-     ]
+     ],
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3d_r2",
@@ -837,7 +890,8 @@
      "plan": [
       "05:26",
       "06:10"
-     ]
+     ],
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v0",
@@ -853,7 +907,8 @@
      ],
      "note_en": "Done 00:15–01:00 · isolation passed: with the Qwen3.6 card off, Gemma and Qwen3.8 had 0 failures · GPU 7 judged normal",
      "note_zh": "00:15～01:00 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Qwen3.8 都 0 失敗・GPU 7 判定正常",
-     "result": "three-card-sim.html"
+     "result": "three-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v1",
@@ -869,7 +924,8 @@
      ],
      "note_en": "Done 01:00–01:46 · isolation passed: with the Qwen3.6 card off, Gemma and Inkling had 0 failures",
      "note_zh": "01:00～01:46 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Inkling 都 0 失敗",
-     "result": "three-card-sim.html"
+     "result": "three-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v2",
@@ -885,7 +941,8 @@
      ],
      "note_en": "Done 01:46–02:29 · isolation passed: with the Qwen3.6 card off, Gemma and Qwen3.8 had 0 failures",
      "note_zh": "01:46～02:29 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Qwen3.8 都 0 失敗",
-     "result": "three-card-sim.html"
+     "result": "three-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v3",
@@ -901,7 +958,8 @@
      ],
      "note_en": "Done 02:29–03:13 · isolation passed: with the Qwen3.6 card off, Gemma and Inkling had 0 failures",
      "note_zh": "02:29～03:13 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Inkling 都 0 失敗",
-     "result": "three-card-sim.html"
+     "result": "three-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v4",
@@ -917,7 +975,8 @@
      ],
      "note_en": "Done 03:13–03:58 · isolation passed: with the Qwen3.6 card off, Gemma and Qwen3.8 had 0 failures",
      "note_zh": "03:13～03:58 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Qwen3.8 都 0 失敗",
-     "result": "three-card-sim.html"
+     "result": "three-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v5",
@@ -933,7 +992,8 @@
      ],
      "note_en": "Done 03:58–04:42 · isolation passed: with the Qwen3.6 card off, Gemma and Qwen3.8 had 0 failures",
      "note_zh": "03:58～04:42 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Qwen3.8 都 0 失敗",
-     "result": "three-card-sim.html"
+     "result": "three-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v6",
@@ -949,7 +1009,8 @@
      ],
      "note_en": "Done 04:42–05:26 · Qwen3.6 unaffected when the GPU 2 Gemma card stopped · Gemma card-stop failures for reference only (re-send bug, fixed)",
      "note_zh": "04:42～05:26 完成・停 GPU 2 Gemma 卡時 Qwen3.6 不受影響・Gemma 停卡失敗數僅供參考（改送條件缺陷，已修正）",
-     "result": "three-card-sim.html"
+     "result": "three-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3i_r1",
@@ -964,7 +1025,8 @@
      ],
      "result": "two-card-sim.html",
      "blk_en": "T3i",
-     "blk_zh": "T3i"
+     "blk_zh": "T3i",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3i_r2",
@@ -980,7 +1042,8 @@
      "note_zh": "07:32～08:27 完成（兩輪）・vLLM nightly 0.34.0rc1・轉卡沒有幫助：爆量首字 4.5→10.1 秒、停卡失敗 5／6→9／8 筆",
      "result": "two-card-sim.html",
      "blk_en": "T3i R2",
-     "blk_zh": "T3i R2"
+     "blk_zh": "T3i R2",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3bi_r1",
@@ -994,7 +1057,8 @@
       "08:35"
      ],
      "blk_en": "T3bi",
-     "blk_zh": "T3bi"
+     "blk_zh": "T3bi",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3_r1",
@@ -1009,7 +1073,8 @@
       "06:29"
      ],
      "note_en": "Re-run and finished (see \"T3 (re-run)\"); original: Stopped at 06:29:46 after about 10.5 min, no result: the queue was reordered to re-run T3i (Inkling image corrected). T3 runs 1–2 re-run after T3bi",
-     "note_zh": "已重跑並完成（見「T3（重跑）」）；原紀錄：06:29:46 停止（跑約 10 分半，無結果）：為重跑 T3i（Inkling 映像更正）重排佇列而停止。T3 第 1、2 輪排在 T3bi 之後重跑"
+     "note_zh": "已重跑並完成（見「T3（重跑）」）；原紀錄：06:29:46 停止（跑約 10 分半，無結果）：為重跑 T3i（Inkling 映像更正）重排佇列而停止。T3 第 1、2 輪排在 T3bi 之後重跑",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3_r1b",
@@ -1024,7 +1089,8 @@
      "note_en": "Re-run and finished (see \"T3 (re-run)\"); original: Card-stop check passed 08:50; stopped 08:59:14 after about 9 min of the day script, no usable result: a bug in the queue-switch script let the wait condition pass early. T3 run 1 re-runs about 11:00",
      "note_zh": "已重跑並完成（見「T3（重跑）」）；原紀錄：08:50 停卡驗證通過；08:59:14 停止（日測跑約 9 分，無可用結果）：佇列切換腳本出錯，等待條件提早成立。T3 第 1 輪約 11:00 重跑",
      "blk_en": "T3",
-     "blk_zh": "T3"
+     "blk_zh": "T3",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3b_r1",
@@ -1039,7 +1105,8 @@
       "09:00"
      ],
      "blk_en": "T3b",
-     "blk_zh": "T3b"
+     "blk_zh": "T3b",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3b_r1b",
@@ -1055,7 +1122,8 @@
      "note_zh": "09:00:56～09:51 完成・Basalt 0.7.3、NVFP4（精度與 Q4_K_M 不同）・平時到爆量一般工作 2.1 秒內出字；停卡時 48～69 秒、每輪失敗 3～6 筆",
      "blk_en": "T3b",
      "blk_zh": "T3b",
-     "result": "two-card-sim.html"
+     "result": "two-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3bi_r1b",
@@ -1071,7 +1139,8 @@
      "note_zh": "09:51:38～10:44 完成・Basalt 0.7.3、NVFP4（精度與 Q4_K_M／BF16 不同）・目前兩卡最好：平時到爆量約 1 秒出字",
      "blk_en": "T3bi",
      "blk_zh": "T3bi",
-     "result": "two-card-sim.html"
+     "result": "two-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3_r1c",
@@ -1087,7 +1156,8 @@
      "note_zh": "10:44:02～11:33:46 完成・BF16・平時、尖峰達標（0.6／3.1 秒）；不如 Basalt；Gemma 最佳＝Basalt",
      "blk_en": "T3",
      "blk_zh": "T3",
-     "result": "two-card-sim.html"
+     "result": "two-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3c_r1",
@@ -1102,7 +1172,8 @@
      "note_en": "Re-run and finished (see \"T3c (re-run)\"); original: Failed 11:34 after 40 s: SGLang's memory setting could not hold Gemma (KV reserve too small); rerun with memory ratio 0.90 chosen by R&D",
      "note_zh": "已重跑並完成（見「T3c（重跑）」）；原紀錄：11:34 失敗（40 秒）：SGLang 記憶體配置放不下 Gemma（KV 預留不足）；研發部選記憶體比例 0.90 後重跑",
      "blk_en": "T3c",
-     "blk_zh": "T3c"
+     "blk_zh": "T3c",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3c_r1b",
@@ -1117,7 +1188,8 @@
      "note_en": "Re-run and finished (see \"T3c (re-run)\"); original: Failed 11:57: the card-stop pre-check threshold was too strict (not an engine problem); fixed, re-run after T3di",
      "note_zh": "已重跑並完成（見「T3c（重跑）」）；原紀錄：11:57 失敗：停卡預檢門檻太嚴（非引擎問題），已修正，排在 T3di 後重跑",
      "blk_en": "T3c",
-     "blk_zh": "T3c"
+     "blk_zh": "T3c",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3di_r1",
@@ -1132,7 +1204,8 @@
      "note_en": "Re-run and finished (see \"T3di (re-run)\"); original: Failed 11:46: the card-stop pre-check threshold was too strict (not an engine problem); fixed, re-run after T8",
      "note_zh": "已重跑並完成（見「T3di（重跑）」）；原紀錄：11:46 失敗：停卡預檢門檻太嚴（非引擎問題），已修正，排在 T8 後重跑",
      "blk_en": "T3di",
-     "blk_zh": "T3di"
+     "blk_zh": "T3di",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t8_r1",
@@ -1147,7 +1220,8 @@
      "note_en": "Done 11:57–12:45 · normal passes, peak fails (about 10 users per card)",
      "note_zh": "完成 11:57–12:45・平時達標，尖峰撐不住（每卡約 10 人）",
      "blk_en": "T8",
-     "blk_zh": "T8"
+     "blk_zh": "T8",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3di_r1b",
@@ -1162,7 +1236,8 @@
      "note_en": "Done 12:48–13:45 · first word p95 71–560 s, far slower than vLLM / Basalt; grading by R&D pending",
      "note_zh": "完成 12:48–13:45・首字 p95 71–560 秒，遠慢於 vLLM／Basalt；評定待研發部",
      "blk_en": "T3di",
-     "blk_zh": "T3di"
+     "blk_zh": "T3di",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t3c_r1c",
@@ -1177,7 +1252,8 @@
      "note_en": "Done 13:45–14:41 · normal mostly passes; peak first word 18.8–36.6 s, fails; grading by R&D pending",
      "note_zh": "完成 13:45–14:41・平時大致達標；尖峰首字 18.8～36.6 秒，未達；評定待研發部",
      "blk_en": "T3c",
-     "blk_zh": "T3c"
+     "blk_zh": "T3c",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t7",
@@ -1192,7 +1268,8 @@
      "note_en": "T7 done (14:41–15:26); T7i running from 15:26 to about 16:10",
      "note_zh": "T7 完成（14:41–15:26）；T7i 完成（15:26–16:11）",
      "blk_en": "T7 / T7i",
-     "blk_zh": "T7／T7i"
+     "blk_zh": "T7／T7i",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v6b",
@@ -1202,7 +1279,8 @@
      "note_en": "To schedule: GPU 7 replaced (passed 12/21); also needs GPU 2 and 3, used by another group since 12/21 10:13",
      "note_zh": "待排：GPU 7 已換新卡（12/21 通過）；另需 GPU 2、3，12/21 10:13 起由其他組服務使用",
      "blk_en": "V6b",
-     "blk_zh": "V6b"
+     "blk_zh": "V6b",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v7",
@@ -1212,7 +1290,8 @@
      "note_en": "To schedule: GPU 7 replaced (passed 12/21); also needs GPU 2 and 3, used by another group since 12/21 10:13",
      "note_zh": "待排：GPU 7 已換新卡（12/21 通過）；另需 GPU 2、3，12/21 10:13 起由其他組服務使用",
      "blk_en": "V7",
-     "blk_zh": "V7"
+     "blk_zh": "V7",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v8",
@@ -1222,7 +1301,8 @@
      "note_en": "To schedule: GPU 7 replaced (passed 12/21); also needs GPU 2 and 3, used by another group since 12/21 10:13",
      "note_zh": "待排：GPU 7 已換新卡（12/21 通過）；另需 GPU 2、3，12/21 10:13 起由其他組服務使用",
      "blk_en": "V8",
-     "blk_zh": "V8"
+     "blk_zh": "V8",
+     "machine": "PRO6000"
     },
     {
      "key": "g3_gemma_cal",
@@ -1238,7 +1318,8 @@
      "blk_en": "Gemma cal.",
      "blk_zh": "Gemma 校正",
      "start": "16:12",
-     "end": "16:16"
+     "end": "16:16",
+     "machine": "PRO6000"
     },
     {
      "key": "g3_gemma_vllm",
@@ -1254,7 +1335,8 @@
      "blk_en": "Gemma vLLM",
      "blk_zh": "Gemma vLLM",
      "start": "16:16",
-     "end": "16:24"
+     "end": "16:24",
+     "machine": "PRO6000"
     },
     {
      "key": "g3_inkling_vllm",
@@ -1271,7 +1353,8 @@
      "blk_zh": "Inkling vLLM",
      "start": "16:24",
      "end": "16:28",
-     "result": "engine-speed.html"
+     "result": "engine-speed.html",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_q3",
@@ -1282,7 +1365,8 @@
      "note_zh": "暫停（依指示）",
      "blk_en": "Q3",
      "blk_zh": "Q3",
-     "pair": true
+     "pair": true,
+     "machine": "PRO6000"
     },
     {
      "key": "cap_ink_gemma",
@@ -1294,7 +1378,8 @@
      "blk_en": "Capability",
      "blk_zh": "能力測試",
      "start": "16:59",
-     "result": "research.html#cat-models"
+     "result": "research.html#cat-models",
+     "machine": "PRO6000"
     },
     {
      "key": "tc_q2",
@@ -1305,7 +1390,8 @@
      "note_zh": "暫停（依指示）",
      "blk_en": "Q2",
      "blk_zh": "Q2",
-     "pair": true
+     "pair": true,
+     "machine": "PRO6000"
     },
     {
      "key": "tc_t7_vara",
@@ -1316,7 +1402,8 @@
      "note_zh": "暫停（依指示）",
      "blk_en": "T7 stop A",
      "blk_zh": "T7 停卡 A",
-     "pair": true
+     "pair": true,
+     "machine": "PRO6000"
     }
    ]
   },
@@ -1335,7 +1422,8 @@
      "plan": [
       "23:07",
       "23:19"
-     ]
+     ],
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v0",
@@ -1351,7 +1439,8 @@
      ],
      "note_en": "Done 00:15–01:00 · isolation passed: with the Qwen3.6 card off, Gemma and Qwen3.8 had 0 failures · GPU 7 judged normal",
      "note_zh": "00:15～01:00 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Qwen3.8 都 0 失敗・GPU 7 判定正常",
-     "result": "three-card-sim.html"
+     "result": "three-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v1",
@@ -1367,7 +1456,8 @@
      ],
      "note_en": "Done 01:00–01:46 · isolation passed: with the Qwen3.6 card off, Gemma and Inkling had 0 failures",
      "note_zh": "01:00～01:46 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Inkling 都 0 失敗",
-     "result": "three-card-sim.html"
+     "result": "three-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v2",
@@ -1383,7 +1473,8 @@
      ],
      "note_en": "Done 01:46–02:29 · isolation passed: with the Qwen3.6 card off, Gemma and Qwen3.8 had 0 failures",
      "note_zh": "01:46～02:29 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Qwen3.8 都 0 失敗",
-     "result": "three-card-sim.html"
+     "result": "three-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v3",
@@ -1399,7 +1490,8 @@
      ],
      "note_en": "Done 02:29–03:13 · isolation passed: with the Qwen3.6 card off, Gemma and Inkling had 0 failures",
      "note_zh": "02:29～03:13 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Inkling 都 0 失敗",
-     "result": "three-card-sim.html"
+     "result": "three-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v4",
@@ -1415,7 +1507,8 @@
      ],
      "note_en": "Done 03:13–03:58 · isolation passed: with the Qwen3.6 card off, Gemma and Qwen3.8 had 0 failures",
      "note_zh": "03:13～03:58 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Qwen3.8 都 0 失敗",
-     "result": "three-card-sim.html"
+     "result": "three-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v5",
@@ -1431,7 +1524,8 @@
      ],
      "note_en": "Done 03:58–04:42 · isolation passed: with the Qwen3.6 card off, Gemma and Qwen3.8 had 0 failures",
      "note_zh": "03:58～04:42 完成・隔離驗證通過：Qwen3.6 卡停掉時 Gemma 與 Qwen3.8 都 0 失敗",
-     "result": "three-card-sim.html"
+     "result": "three-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v6",
@@ -1447,7 +1541,8 @@
      ],
      "note_en": "Done 04:42–05:26 · Qwen3.6 unaffected when the GPU 2 Gemma card stopped · Gemma card-stop failures for reference only (re-send bug, fixed)",
      "note_zh": "04:42～05:26 完成・停 GPU 2 Gemma 卡時 Qwen3.6 不受影響・Gemma 停卡失敗數僅供參考（改送條件缺陷，已修正）",
-     "result": "three-card-sim.html"
+     "result": "three-card-sim.html",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v6b",
@@ -1457,7 +1552,8 @@
      "note_en": "To schedule: GPU 7 replaced (passed 12/21); also needs GPU 2 and 3, used by another group since 12/21 10:13",
      "note_zh": "待排：GPU 7 已換新卡（12/21 通過）；另需 GPU 2、3，12/21 10:13 起由其他組服務使用",
      "blk_en": "V6b",
-     "blk_zh": "V6b"
+     "blk_zh": "V6b",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v7",
@@ -1467,7 +1563,8 @@
      "note_en": "To schedule: GPU 7 replaced (passed 12/21); also needs GPU 2 and 3, used by another group since 12/21 10:13",
      "note_zh": "待排：GPU 7 已換新卡（12/21 通過）；另需 GPU 2、3，12/21 10:13 起由其他組服務使用",
      "blk_en": "V7",
-     "blk_zh": "V7"
+     "blk_zh": "V7",
+     "machine": "PRO6000"
     },
     {
      "key": "c3_v8",
@@ -1477,7 +1574,8 @@
      "note_en": "To schedule: GPU 7 replaced (passed 12/21); also needs GPU 2 and 3, used by another group since 12/21 10:13",
      "note_zh": "待排：GPU 7 已換新卡（12/21 通過）；另需 GPU 2、3，12/21 10:13 起由其他組服務使用",
      "blk_en": "V8",
-     "blk_zh": "V8"
+     "blk_zh": "V8",
+     "machine": "PRO6000"
     },
     {
      "key": "g7_hw",
@@ -1487,7 +1585,8 @@
      "name_en": "GPU 7 single-card supplementary tests",
      "name_zh": "GPU 7 單卡補測",
      "blk_en": "GPU 7",
-     "blk_zh": "GPU 7"
+     "blk_zh": "GPU 7",
+     "machine": "PRO6000"
     }
    ]
   }
@@ -1537,7 +1636,8 @@
      "note_en": "Done 18:21, checked by R&D: all three stages run; users per GPU same as output 1,024 (reload 1K 30+, 4K 20, 16K 15)",
      "note_zh": "已完成 18:21，研發部已核對：三個階段都跑完；一張卡可服務的人數與輸出 1,024 相同（讀回 1K 30 人以上、4K 20、16K 15）",
      "result": null,
-     "report": "stress-test-pro6000-3051.html"
+     "report": "stress-test-pro6000-3051.html",
+     "machine": "PRO6000"
     },
     {
      "name_en": "A2 aiDAPTIV Muse Glimmer, four steps (with smoke) · NP 1–30 × 1K / 4K / 16K; baseline = same vLLM, same BF16, aiDAPTIV off",
@@ -1548,7 +1648,8 @@
      "note_en": "Done 02:29: steps 1–6 finished, checked by R&D (11:00). GPU 3 and 7 free",
      "note_zh": "完成 02:29：①～⑥ 全部跑完，研發部已核對（11:00）。GPU 3、7 已空出",
      "result": null,
-     "report": "stress-test-pro6000-3051.html"
+     "report": "stress-test-pro6000-3051.html",
+     "machine": "PRO6000"
     },
     {
      "name_en": "A2 step 4 re-run: NP 30 × 1K / 4K / 16K, aiDAPTIV off / on cold / reload, 3 rounds per cell",
@@ -1559,7 +1660,8 @@
      "note_en": "Re-run in progress (David: finish the test)",
      "note_zh": "補測中（David：把測試補完）",
      "result": null,
-     "report": "stress-test-pro6000-3051.html"
+     "report": "stress-test-pro6000-3051.html",
+     "machine": "PRO6000"
     },
     {
      "name_en": "A2 ⑤ Full-answer set: 6 questions (2 each at 1K / 4K / 16K), aiDAPTIV off, reasoning_effort=low, max 4096, so Muse Glimmer finishes its answer",
@@ -1570,7 +1672,8 @@
      "note_en": "Scheduled (after the four steps); content only, no speed figures; about 20 min (estimate)",
      "note_zh": "已排程（等四步跑完）；只看內容，不算速度；約 20 分（預估）",
      "result": null,
-     "report": "stress-test-pro6000-3051.html"
+     "report": "stress-test-pro6000-3051.html",
+     "machine": "PRO6000"
     }
    ]
   },
@@ -1586,7 +1689,8 @@
      "note_en": "Reordered documents still cannot be reused; the same request sent again: first word −67%",
      "note_zh": "換順序仍無法重用；同一請求再送首字 −67%",
      "result": null,
-     "report": null
+     "report": null,
+     "machine": "PRO6000"
     },
     {
      "name_en": "CacheBlend · Inkling 2 Mini (vLLM 0.34.0rc1 + LMCache 0.5.7)",
@@ -1597,7 +1701,8 @@
      "note_en": "Result: could not be measured (vLLM 0.34 and LMCache 0.5.7 interfaces incompatible)",
      "note_zh": "結果：無法實測（vLLM 0.34 與 LMCache 0.5.7 介面不相容）",
      "result": null,
-     "report": null
+     "report": null,
+     "machine": "PRO6000"
     },
     {
      "name_en": "CacheBlend · Gemma 4 26B on the newer versions (only if Inkling shows blend matching; otherwise skipped)",
@@ -1608,7 +1713,8 @@
      "note_en": "no blend matching in item 2",
      "note_zh": "第 2 項無 blend 比對",
      "result": null,
-     "report": null
+     "report": null,
+     "machine": "PRO6000"
     },
     {
      "name_en": "New questions, 4 sets · Inkling 2 Mini, half A",
@@ -1619,7 +1725,8 @@
      "note_en": "All 4 sets done; scores pending R&D",
      "note_zh": "4 套全部跑完；分數待研發部確認",
      "result": null,
-     "report": null
+     "report": null,
+     "machine": "PRO6000"
     },
     {
      "name_en": "New questions, 4 sets · Gemma 4 26B",
@@ -1630,7 +1737,8 @@
      "note_en": "All 4 sets done (HumanEval+, MBPP+ rewritten; RULER 8K / 64K new); scores pending R&D",
      "note_zh": "4 套全部跑完（HumanEval+、MBPP+ 改寫，RULER 8K／64K 新題）；分數待研發部判讀",
      "result": null,
-     "report": null
+     "report": null,
+     "machine": "PRO6000"
     },
     {
      "name_en": "New questions, 4 sets · Inkling 2 Mini, half B",
@@ -1641,7 +1749,8 @@
      "note_en": "All 4 sets done; scores pending R&D",
      "note_zh": "4 套全部跑完；分數待研發部確認",
      "result": null,
-     "report": null
+     "report": null,
+     "machine": "PRO6000"
     }
    ]
   },
@@ -1654,7 +1763,8 @@
      "status": "done",
      "end": "23:21",
      "result": null,
-     "report": "engine-speed.html"
+     "report": "engine-speed.html",
+     "machine": "PRO6000"
     },
     {
      "name_en": "Two cards: Ray Serve, 30-min load",
@@ -1662,7 +1772,8 @@
      "status": "done",
      "end": "21:56",
      "result": null,
-     "report": "rayserve-report.html"
+     "report": "rayserve-report.html",
+     "machine": "PRO6000"
     },
     {
      "name_en": "Two cards: LiteLLM",
@@ -1670,7 +1781,8 @@
      "status": "done",
      "end": "20:51",
      "result": null,
-     "report": "litellm-report.html"
+     "report": "litellm-report.html",
+     "machine": "PRO6000"
     },
     {
      "name_en": "Two cards: Slot gateway",
@@ -1678,7 +1790,8 @@
      "status": "done",
      "end": "19:50",
      "result": null,
-     "report": "slot-report.html"
+     "report": "slot-report.html",
+     "machine": "PRO6000"
     },
     {
      "name_en": "vLLM + SGLang (BF16)",
@@ -1686,7 +1799,8 @@
      "status": "done",
      "end": "17:54",
      "result": "benchmark-result.html#engines",
-     "report": null
+     "report": null,
+     "machine": "PRO6000"
     },
     {
      "name_en": "TensorFold retry (Inkling, ModelOpt NVFP4)",
@@ -1694,7 +1808,8 @@
      "status": "done",
      "end": "17:51",
      "result": null,
-     "report": "tensorfold-report.html"
+     "report": "tensorfold-report.html",
+     "machine": "PRO6000"
     },
     {
      "name_en": "Basalt",
@@ -1702,7 +1817,8 @@
      "status": "done",
      "end": "16:18",
      "result": "benchmark-result.html#basalt",
-     "report": "basalt-report.html"
+     "report": "basalt-report.html",
+     "machine": "PRO6000"
     },
     {
      "name_en": "Kyojin",
@@ -1710,7 +1826,8 @@
      "status": "fail",
      "end": "16:05",
      "result": null,
-     "report": "kyojin-report.html"
+     "report": "kyojin-report.html",
+     "machine": "PRO6000"
     },
     {
      "name_en": "Muse Glimmer 30B",
@@ -1718,7 +1835,8 @@
      "status": "done",
      "end": "15:54",
      "result": "benchmark-result.html#glimmer",
-     "report": "glimmer-report.html"
+     "report": "glimmer-report.html",
+     "machine": "PRO6000"
     },
     {
      "name_en": "TensorFold",
@@ -1726,7 +1844,8 @@
      "status": "fail",
      "end": "15:32",
      "result": null,
-     "report": "tensorfold-report.html"
+     "report": "tensorfold-report.html",
+     "machine": "PRO6000"
     },
     {
      "name_en": "Magnitude",
@@ -1734,7 +1853,8 @@
      "status": "done",
      "end": "15:27",
      "result": "benchmark-result.html#magnitude",
-     "report": "magnitude-report.html"
+     "report": "magnitude-report.html",
+     "machine": "PRO6000"
     },
     {
      "name_en": "Project Maya",
@@ -1742,7 +1862,8 @@
      "status": "done",
      "end": "15:17",
      "result": "benchmark-result.html#maya-inkling",
-     "report": "maya-report.html"
+     "report": "maya-report.html",
+     "machine": "PRO6000"
     },
     {
      "name_en": "Speed-up set (Inkling)",
@@ -1750,7 +1871,8 @@
      "status": "done",
      "end": "14:50",
      "result": "benchmark-result.html#inkling-opt",
-     "report": "optimize-report.html"
+     "report": "optimize-report.html",
+     "machine": "PRO6000"
     },
     {
      "name_en": "Dynamo tuning",
@@ -1758,7 +1880,8 @@
      "status": "done",
      "end": "14:24",
      "result": "benchmark-result.html#dynamo",
-     "report": "dynamo-report.html"
+     "report": "dynamo-report.html",
+     "machine": "PRO6000"
     }
    ]
   }
@@ -1851,7 +1974,8 @@
     "end": "15:21",
     "note_zh": "第 1 輪完成 15:21（研發部）：三模型同卡放得下（顯存實測 57.6–68.3 GB，最多 68.5 GB）。首字 ≤5 秒的只有 4K NP1、8K NP1，其餘至少一個模型超過 5 秒，最慢 55.8 秒（16K NP5 Qwen3.8）。速度依 David 12/28 定的分級（≥20 優、12–20 可接受、<12 不合格）：9 格都在可接受以上，8 格為優，16K NP5 為可接受。只算權重＋KV 為 56.7–67.1 GB，與實測差約 1 GB；加執行開銷與 ×1.15 為 82.5–94.5 GB，多算約 25 GB。每格 1 輪，首字為最慢一筆，非 p95。下一步等 David 決定（補第 2、3 輪，或跑單一模型 NP4）",
     "note_en": "Round 1 done 15:21 (R&D): 3 models fit on one card (measured 57.6–68.3 GB, max 68.5 GB). First token within 5 s only at 4K NP1 and 8K NP1; every other cell has at least one model above 5 s, slowest 55.8 s (16K NP5, Qwen3.8). Speed, by the grading David set on 12/28 (≥20 good, 12–20 acceptable, <12 fail): all 9 cells acceptable or better, 8 good, 16K NP5 acceptable. Weights + KV alone is 56.7–67.1 GB, about 1 GB from measured; adding runtime and ×1.15 gives 82.5–94.5 GB, about 25 GB too high. One round per cell; first token is the slowest single request, not p95. Next step waits for David (rounds 2–3, or single-model NP4)",
-    "href": "data/vis-membudget/abc-np-matrix.html"
+    "href": "data/vis-membudget/abc-np-matrix.html",
+    "machine": "PRO6000"
    },
    {
     "n": 2,
@@ -1862,7 +1986,8 @@
     "start": "11:41",
     "end": "11:50",
     "note_zh": "已停止 11:50（研發部）：每筆用的是同一份文件（只在開頭加亂數），不符合「每筆不同真實文章」，已停掉並釋出 GPU 3。新重測等 David 確認設計後開始",
-    "note_en": "Stopped 11:50 (R&D): every request used the same document (only a random prefix differed), not a different real article each time; stopped and GPU 3 released. The new retest starts after David approves the design"
+    "note_en": "Stopped 11:50 (R&D): every request used the same document (only a random prefix differed), not a different real article each time; stopped and GPU 3 released. The new retest starts after David approves the design",
+    "machine": "PRO6000"
    },
    {
     "n": 3,
@@ -1873,7 +1998,8 @@
     "start": "13:27",
     "end": "",
     "note_zh": "等 GPU 3（研發部 13:27 排隊，GPU 3 目前被其他工作佔用），還沒開跑",
-    "note_en": "Waiting for GPU 3 (R&D queued 13:27; GPU 3 is busy with other work); not started"
+    "note_en": "Waiting for GPU 3 (R&D queued 13:27; GPU 3 is busy with other work); not started",
+    "machine": "PRO6000"
    }
   ]
  }
