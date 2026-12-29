@@ -1175,3 +1175,6 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-hero .pg-back .zhs{color:inherit!important}
 .cz .cz-cust .cz-custh{white-space:normal;flex-wrap:wrap}
 @media (max-width:640px){.cz .cz-hero h1{font-size:clamp(44px,14vw,64px)!important}.cz .cz-cust .cz-custh{font-size:30px}}
+/* David 12/29: the department-mix reference belongs to the customer row, not the hero */
+.cz .cz-custref{margin-left:14px;font-size:16px;color:#8ab4ff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.cz .cz-custref small.zhs{font-size:16px}
+@media(max-width:600px){.cz .cz-custref{margin:6px 0 0;white-space:normal;display:block}}
