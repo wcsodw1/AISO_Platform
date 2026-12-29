@@ -1762,16 +1762,18 @@
     var pn = phase.people >= 4000 ? 2 : 1, bi = function (en, zh) { return en + '<small class="zhs">' + zh + "</small>"; };
     /* David 12/29 「這邊的ui你覺得有什麼問題」: one format per cell - big value in K, one short line, details in the ○ hover */
     /* David 12/29「這邊看不懂 你這樣呈現要放每個框框 然後寫實際測試 然後不能點擊」: every cell says plainly what the test really sends */
-    var actl = function (a) { return a ? '<span class="cz-vact">' + bi("Actual test: " + a[0], "實際測試：" + a[1]) + "</span>" : ""; };
-    var cell = function (c, a) { return '<td class="cz-vtk"><b>' + c[0] + "</b>" + (c[6] ? '<span class="cz-vtag">' + bi("Test", "建議測試") + "</span>" : "") + (c[4] ? vdot("e", c[4][0], c[4][1]) : "") + (c[3].length ? vcite(c[3]) : "") + '<span class="cz-vtk-s">' + c[1] + '<small class="zhs">' + c[2] + "</small></span>" + actl(a) + "</td>"; };
+    /* David 12/29「你這樣更新看不出來哪個是哪個」「下面的英文數字A0 A1也沒意義」: codes are gone; the same number ①–⑨ marks a cell above and its test below */
+    var actl = function (a, n) { return a ? '<span class="cz-vact">' + (n ? '<b class="cz-vnum">' + n + "</b>" : "") + bi("Actual test: " + a[0], "實際測試：" + a[1]) + "</span>" : ""; };
+    var cell = function (c, a, n) { return '<td class="cz-vtk"><b>' + c[0] + "</b>" + (c[6] ? '<span class="cz-vtag">' + bi("Test", "建議測試") + "</span>" : "") + (c[4] ? vdot("e", c[4][0], c[4][1]) : "") + (c[3].length ? vcite(c[3]) : "") + '<span class="cz-vtk-s">' + c[1] + '<small class="zhs">' + c[2] + "</small></span>" + actl(a, n) + "</td>"; };
     var teamRows = vrows.map(function (r, k) {
+      var N = r.key === "Eng long" ? ["①", "①", "①", "② ③"] : ["④", "④", "④", "⑤ ⑥"];
       return (k === 0 ? '<tr><th rowspan="' + vrows.length + '">Engineers<small class="zhs">工程師</small></th>' : "<tr>") +
         '<td class="cz-vsc">' + r.en + '<small class="zhs">' + r.zh + "</small></td>" +
         '<td><input class="cz-vmix cz-vteam" type="number" min="0" max="100" step="1" data-k="' + r.key + '" data-ph="' + pn + '" value="' + f1(r.share, 0) + '" aria-label="' + r.en + ' share"> %</td>' +
         "<td>" + r.use[0] + '<small class="zhs">' + r.use[1] + "</small></td>" +
-        cell(r.one, r.act && r.act.one) + cell(r.out, r.act && r.act.out) +
-        '<td class="cz-vtk"><b>' + (4.096 + parseFloat(r.out[0])).toFixed(1) + 'K</b><span class="cz-vtk-s">' + bi("4,096 + 512; stress test 5,120", "4,096＋512；壓測 5,120") + "</span>" + actl(r.act && r.act.kv) + "</td>" +
-        cell(r.end, r.act && r.act.end) + "</tr>";
+        cell(r.one, r.act && r.act.one, N[0]) + cell(r.out, r.act && r.act.out, N[1]) +
+        '<td class="cz-vtk"><b>' + (4.096 + parseFloat(r.out[0])).toFixed(1) + 'K</b><span class="cz-vtk-s">' + bi("4,096 + 512; stress test 5,120", "4,096＋512；壓測 5,120") + "</span>" + actl(r.act && r.act.kv, N[2]) + "</td>" +
+        cell(r.end, r.act && r.act.end, N[3]) + "</tr>";
     }).join("");
     var s1c = '<section class="cz-vis-step cz-v1c" id="plan-s1c">' + vhead(vh(1, "Use Case", "使用情境"), "", true) +
       '<p class="cz-vsum cz-v1line"><span class="cz-nw">People<small class="zhs">人數</small> <b>' + phase.people.toLocaleString("en-US") + '</b>' + vdot("k", "Customer input", "客戶提供") + '</span></p>' +
@@ -1783,7 +1785,7 @@
       '<ul class="cz-fine cz-vdef"><li>' + bi("Single call: the tokens sent in one model call; they set the KV cache.", "單次：一次呼叫送進模型的 tokens，決定 KV cache。") + '</li><li>' + bi("Whole task: the context at the agent's last call; the history is resent every call unless compacted.", "整個流程：Agent 最後一次呼叫時的 context；每次都會重送歷史，除非壓縮。") + "</li></ul>" +
       /* David 12/29「目前的測試匹配到使用情境的部分加上去」: each use-case cell names its test case; the full list folds below (R&D plan, all to be tested) */
       '<details class="cz-vkvd cz-vcases" id="plan-cases"><summary>' + bi("Test cases for these use cases · 9, all to be tested (click to open)", "對應的測試案例：9 項，全部待測（點擊展開）") + "</summary>" +
-        '<div class="wq-cap"><table class="cz-tb cz-vcase-t"><thead><tr><th>' + bi("Use case", "使用情境") + "</th><th>" + bi("Column", "欄位") + "</th><th>" + bi("Test case", "測試案例") + "</th><th>" + bi("How it is tested", "怎麼測") + "</th><th>" + bi("Status", "狀態") + "</th></tr></thead><tbody>" +
+        '<div class="wq-cap"><table class="cz-tb cz-vcase-t"><thead><tr><th>#</th><th>' + bi("Use case", "使用情境") + "</th><th>" + bi("Column", "欄位") + "</th><th>" + bi("How it is tested", "怎麼測") + "</th><th>" + bi("Status", "狀態") + "</th></tr></thead><tbody>" +
         [["Long documents","長文本","Single call 4K","單次 4K","A0","Full input about 4K; output ends naturally (cap 512).","完整輸入約 4K，輸出自然結束（上限 512）。"],
         ["Long documents","長文本","Whole task (main)","整個流程（主要）","A1","8 follow-ups on one topic, retrieval every round; length as measured.","同主題 8 輪追問，每輪重新檢索，長度依實測。"],
         ["Long documents","長文本","Whole task 16K","整個流程 16K","A2-16K","Keep earlier rounds' passages until close to 16K; a stress-test step.","保留前幾輪相關檢索段落，長到接近 16K；壓力測試級距。"],
@@ -1792,13 +1794,13 @@
         ["General chat","一般對話","Whole task 32K / 64K","整個流程 32K／64K","B2-32K · B3-64K","Accumulate to 32K / 64K; stress-test steps.","累積到 32K／64K；壓力測試級距。"],
         ["70 / 30 mix","70／30 混合","Peak 100 users","巔峰 100 人","C-100","Whole 8-GPU machine, 8 → 16 → 24 → 48 → 72 → 100 requests at once.","整台 8 卡，同時 8→16→24→48→72→100 個請求。"],
         ["Everyday use","日常使用","—","—","R-staggered","Start times spread out, with pauses; cache off. Cache on: awaiting David's decision.","每人開始時間錯開、有停頓，cache 關；cache 開待 David 決定。"],
-        ["Worst case","最壞情況","—","—","W-aligned","Everyone at the longest last round at the same time.","所有人同時在最長的最後一輪。"]].map(function (r) {
+        ["Worst case","最壞情況","—","—","W-aligned","Everyone at the longest last round at the same time.","所有人同時在最長的最後一輪。"]].map(function (r, i) {
           /* David 12/29「這邊才能點擊 但應該是benchmark result那邊有結果才可以導過去」: a code links only once its result is on Benchmark Result
              (r[7] = [url, result en, result zh]); until then it is plain text and the status says to be tested */
-          var done = r[7], code = done ? '<a class="cz-vcase cz-vcase-on" href="' + done[0] + '">' + r[4] + "</a>" : '<span class="cz-vcase-off">' + r[4] + "</span>";
-          return "<tr><td>" + bi(r[0], r[1]) + "</td><td>" + bi(r[2], r[3]) + "</td><td>" + code + "</td><td>" + bi(r[5], r[6]) + '</td><td class="cz-vcase-st' + (done ? " ok" : "") + '">' + (done ? bi("Done · " + done[1], "完成・" + done[2]) : bi("To be tested", "待測")) + "</td></tr>"; }).join("") +
+          var done = r[7], num = "①②③④⑤⑥⑦⑧⑨".charAt(i), code = done ? '<a class="cz-vnum cz-vcase-on" href="' + done[0] + '">' + num + "</a>" : '<b class="cz-vnum">' + num + "</b>";
+          return "<tr><td>" + code + "</td><td>" + bi(r[0], r[1]) + "</td><td>" + bi(r[2], r[3]) + "</td><td>" + bi(r[5], r[6]) + '</td><td class="cz-vcase-st' + (done ? " ok" : "") + '">' + (done ? bi("Done · " + done[1], "完成・" + done[2]) : bi("To be tested", "待測")) + "</td></tr>"; }).join("") +
         "</tbody></table></div>" +
-        '<ul class="cz-fine cz-vdef"><li>' + bi("Machine: PRO6000-HPE-2 (8 GPUs). A0–B3 on one GPU first, then C-100, R and W on the whole machine.", "機器：PRO6000-HPE-2（8 張卡）。先單卡跑 A0～B3，再整台跑 C-100、R、W。") + "</li><li>" +
+        '<ul class="cz-fine cz-vdef"><li>' + bi("Machine: PRO6000-HPE-2 (8 GPUs). ①–⑥ on one GPU first, then ⑦–⑨ on the whole machine. The same number marks the cell above.", "機器：PRO6000-HPE-2（8 張卡）。先單卡跑 ①～⑥，再整台跑 ⑦～⑨。編號和上表格子裡的編號相同。") + "</li><li>" +
         bi("Pass: first token p95 ≤ 5 s, every request ≥ 20 tok/s, 0 failures.", "合格標準：首字 p95 ≤ 5 秒、每個請求 ≥ 20 tok/s、0 失敗。") + "</li></ul></details>" +
       '<div class="cz-vtk-imp"><p class="cz-vtk-imp-h">' + bi("Memory estimate: one 8-GPU machine is enough, to be measured", "記憶體估算：一台八卡夠用，待實測") + vdot("e", "Weights 55.73 GB + runtime 0.4 GB per model + KV, × 1.15. Tool-call users at 4.6K: 559 GB; at 32K: 594 GB. Details in 2.1.", "權重 55.73 GB＋每模型執行開銷 0.4 GB＋KV，× 1.15。工具調用每人 4.6K：559 GB；32K：594 GB。細節見 2.1。") + '</p><ul>' +
         '<li>' + bi("8 GPUs = 768 GB. Peak 100 people (70 long text, 30 tool calls) need at most 634 GB.", "八卡共 768 GB；巔峰 100 人（長文本 70、工具調用 30）最多需要 634 GB。") + '</li>' +
