@@ -1146,3 +1146,32 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 @media(max-width:600px){.cz .cz-vf-ab thead{display:none}.cz .cz-vf-ab,.cz .cz-vf-ab tbody,.cz .cz-vf-ab tr{display:block;width:100%}.cz .cz-vf-ab tr{padding:10px 12px;border-bottom:1px solid var(--ln)}.cz .cz-vf-ab th,.cz .cz-vf-ab td{display:block;padding:3px 0;border:0;font-size:16px;white-space:normal}.cz .cz-vf-ab th{color:#e8d98a}.cz .cz-vf-ab td:nth-child(2){font-weight:700}.cz .cz-vf-ab td:last-child{white-space:normal}.cz .cz-vf-ab td:last-child::before{content:"Uses\3000用到\3000";color:var(--mut)}}
 .cz .cz-vtest-i{font-style:normal;font-weight:700;color:#e8d98a;margin-left:12px;white-space:nowrap}
 .cz .cz-vtest-i[title]{cursor:help}.cz .cz-vtest-q{display:inline-block;margin-left:6px;width:22px;height:22px;line-height:20px;text-align:center;border:1px solid #e8d98a;font-style:normal;font-size:16px}
+
+/* David 12/29「這邊UI風格 參考首頁」: hero panel, step and customer tabs, language switch and the case box follow the home page (index hero + use-case tabs) */
+.cz .cz-hero{position:relative;margin:0 0 18px;padding:36px 44px 44px;border:1px solid rgba(243,239,229,.58);border-radius:4px!important;background:radial-gradient(900px 420px at 18% 30%,rgba(200,184,117,.12),transparent 60%),rgba(5,8,14,.6);box-shadow:0 36px 110px rgba(0,0,0,.42),inset 0 0 80px rgba(200,184,117,.024)}
+.cz .cz-hero .pg-back{color:#f3efe5;border-color:rgba(243,239,229,.4);border-radius:4px!important}
+.cz .cz-hero h1{margin:30px 0 0;font-family:"Space Grotesk","Noto Sans TC",sans-serif;font-size:clamp(56px,8.4vw,124px);font-weight:700;line-height:.8;letter-spacing:-.07em;text-transform:uppercase;color:#f3efe5}
+.cz .cz-hero .cz-hero-t{margin:30px 0 0;font-size:clamp(24px,2.4vw,32px);font-weight:700;line-height:1.35;color:#f3efe5}
+.cz .cz-hero .v2-sub{margin:10px 0 0;font-size:18px;line-height:1.6;color:#c8b875}
+.cz .cz-hero .v2-sub .zh-i{margin-left:0;color:inherit}
+.cz .cz-hero .cz-hero-btn{display:inline-flex;max-width:100%;margin:28px 0 0;padding:10px 19px;border-radius:4px!important;background:#d8c779;color:#14161b;font-size:16px;font-weight:700;line-height:1.4;text-decoration:none}
+.cz .cz-hero .cz-hero-btn:hover{filter:brightness(1.08)}
+.cz .cz-hero .cz-hero-btn:focus-visible{outline:2px solid #f3efe5;outline-offset:3px}
+.cz .cz-toc a,.cz .cz-ctabs button{border:1px solid rgba(255,255,255,.18);border-radius:4px!important;background:rgba(255,255,255,.03);color:#c6c7cc}
+.cz .cz-toc a:hover,.cz .cz-ctabs button:hover,.cz .cz-ctabs button:focus-visible{color:#f3efe5;border-color:rgba(200,184,117,.6);background:rgba(200,184,117,.08)}
+.cz .cz-toc a.on,.cz .cz-ctabs button.on{color:#e8d98a;border-color:rgba(200,184,117,.6);background:rgba(200,184,117,.14)}
+.cz .cz-toc a i{border-radius:4px!important}
+.cz .cz-toc a small.zhs{margin-left:0}
+.cz .cz-ctabs .lang-sw{border:1px solid rgba(244,239,228,.4);background:#14171c}
+.cz .cz-ctabs .lang-sw button{padding:6px 14px;border:0;border-radius:0!important;background:transparent;color:#f4efe4;font-size:16px}
+.cz .cz-ctabs .lang-sw button+button{border-left:1px solid rgba(244,239,228,.4)}
+.cz .cz-ctabs .lang-sw button.on{background:#d4bb6a;color:#14171c}
+.cz .cz-cust{padding:30px 32px;border:1px solid rgba(243,239,229,.58);border-radius:4px!important;background:radial-gradient(900px 420px at 18% 0,rgba(200,184,117,.1),transparent 60%),rgba(5,8,14,.6);box-shadow:0 36px 110px rgba(0,0,0,.42)}
+.cz .cz-cust>.cz-sech{margin:0 0 22px;padding:0 0 20px;border-bottom:1px solid rgba(243,239,229,.26)}
+.cz .cz-cust .cz-custh{margin:0;font-family:"Space Grotesk","Noto Sans TC",sans-serif;font-size:clamp(34px,4.4vw,56px);font-weight:700;line-height:1;letter-spacing:-.04em;color:#f3efe5}
+.cz .cz-vis-pages a,.cz .cz-vis-pages .cz-vis-p2off{border-radius:4px!important}
+@media (max-width:600px){.cz .cz-hero{padding:24px 20px 28px}.cz .cz-hero h1{font-size:clamp(44px,14vw,64px)}.cz .cz-cust{padding:18px 14px}}
+.cz .cz-hero small.zhs,.cz .cz-hero .zh-i,.cz .cz-toc a small.zhs,.cz .cz-ctabs button small.zhs,.cz .cz-cust .cz-custh small.zhs{color:inherit!important;font-weight:inherit}
+.cz .cz-hero .pg-back .zhs{color:inherit!important}
+.cz .cz-cust .cz-custh{white-space:normal;flex-wrap:wrap}
+@media (max-width:640px){.cz .cz-hero h1{font-size:clamp(44px,14vw,64px)!important}.cz .cz-cust .cz-custh{font-size:30px}}
