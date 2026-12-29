@@ -119,3 +119,5 @@ main.lt .lt-codes .zhs,main.lt .lt-codes .lg-en{font-size:16px!important;margin-
 main.lt .lt-codes .lt-cw{overflow-x:auto}main.lt .lt-codes table{min-width:760px}main.lt .lt-codes .lt-cn{margin:8px 0 0;color:#a3a9b5}main.lt .lt-codes .lt-cn .zhs,main.lt .lt-codes .lt-cn .lg-en{color:#a3a9b5}
 main.lt .lt-codes table{min-width:900px}main.lt .lt-codes .lt-cl a{color:#c8b875;white-space:nowrap}
 .lt-live{display:inline-block;margin-top:6px;font-size:16px;color:#e8d98a;font-weight:600}
+/* machine column (David 12/29「這樣才能區分不同機器」): 3 machine, 4 card, 5 result, 6 link */
+main.lt .lt-done th:nth-child(3){width:13%}main.lt .lt-done th:nth-child(4){width:8%}main.lt .lt-done th:nth-child(5){width:auto}main.lt .lt-done th:nth-child(6){width:8%}

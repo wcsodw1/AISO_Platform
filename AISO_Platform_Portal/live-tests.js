@@ -58,23 +58,25 @@
     $("ltHead").innerHTML = `<b>${running.length ? bi(`${cards} ${cards === 1 ? "card" : "cards"} running`, `${cards} 張 GPU 執行中`) : bi("No GPU running now", "目前沒有 GPU 在跑")}</b>` +
       `<span>${bi(`${esc(T.machine || "PRO6000")} · last updated ${esc(T.date)} ${esc(T.updated)}`, `${esc(T.machine || "PRO6000")}・最後更新 ${esc(T.date)} ${esc(T.updated)}`)}</span>` +
       (old ? `<span class="lt-stale">${bi(`Data may be out of date (last updated ${esc(T.updated)})`, `資料可能過時（最後更新 ${esc(T.updated)}）`)}</span>` : "");
-    const gpus = [...new Set(rows.map(r => r.gpu))].sort((a, b) => a - b);
+    /* David 12/29「這樣才能區分不同機器」: group by machine + GPU, so PRO6000 and PRO6000-HPE-2 never share a table */
+    const mOf = r => r.machine || T.machine || "PRO6000", gk = r => mOf(r) + "|" + r.gpu;
+    const gpus = [...new Set(rows.map(gk))].sort((a, b) => a.split("|")[0].localeCompare(b.split("|")[0]) || (+a.split("|")[1]) - (+b.split("|")[1]));
     $("ltToday").innerHTML = `<section class="lt-lane"><h2>${bi(`Today's schedule (${esc(T.date.slice(5).replace("-", "/"))})`, `今日排程（${esc(T.date.slice(5).replace("-", "/"))}）`)}</h2>` +
-      (gpus.length ? gpus.map(g => `<h3 class="lt-day">${bi(`GPU ${g}`, `GPU ${g}`)}</h3><table class="lt-plan lt-today"><thead><tr><th>${bi("Item", "項目")}</th><th>${bi("Status", "狀態")}</th><th>${bi("Start", "開始")}</th><th>${bi("Expected end", "預計完成")}</th></tr></thead><tbody>` +
-        rows.filter(r => r.gpu === g).map(r => `<tr><td>${bi(esc(r.en), esc(r.zh))}${r.note_zh ? `<small class="lt-tn">${bi(esc(r.note_en || r.note_zh), esc(r.note_zh))}</small>` : ""}${r.href ? `<a class="lt-live" href="${esc(r.href)}">${bi(r.status === "run" ? "Live results →" : "Results →", r.status === "run" ? "看即時結果 →" : "看結果 →")}</a>` : ""}</td><td class="lt-s-${r.status}">${bi(...TS[r.status])}</td><td>${esc(r.start || "—")}</td><td>${r.end ? bi(`about ${esc(r.end)}`, `約 ${esc(r.end)}`) : "—"}</td></tr>`).join("") + "</tbody></table>").join("")
+      (gpus.length ? gpus.map(g => `<h3 class="lt-day">${bi(`${esc(g.split("|")[0])} · GPU ${esc(g.split("|")[1])}`, `${esc(g.split("|")[0])}・GPU ${esc(g.split("|")[1])}`)}</h3><table class="lt-plan lt-today"><thead><tr><th>${bi("Item", "項目")}</th><th>${bi("Status", "狀態")}</th><th>${bi("Start", "開始")}</th><th>${bi("Expected end", "預計完成")}</th></tr></thead><tbody>` +
+        rows.filter(r => gk(r) === g).map(r => `<tr><td>${bi(esc(r.en), esc(r.zh))}${r.note_zh ? `<small class="lt-tn">${bi(esc(r.note_en || r.note_zh), esc(r.note_zh))}</small>` : ""}${r.href ? `<a class="lt-live" href="${esc(r.href)}">${bi(r.status === "run" ? "Live results →" : "Results →", r.status === "run" ? "看即時結果 →" : "看結果 →")}</a>` : ""}</td><td class="lt-s-${r.status}">${bi(...TS[r.status])}</td><td>${esc(r.start || "—")}</td><td>${r.end ? bi(`about ${esc(r.end)}`, `約 ${esc(r.end)}`) : "—"}</td></tr>`).join("") + "</tbody></table>").join("")
         : `<p class="lt-note">${bi("Nothing scheduled for today.", "今日沒有排程。")}</p>`) + "</section>";
   }
   /* every finished item: {d: "YYYY-MM-DD", t, zh, en, gpu, res, href, cap} */
   function finished(D, S, M) {
     const out = [], seen = new Set(), put = o => { const k = o.d + (o.zh || "").slice(0, 24); if (seen.has(k)) return; seen.add(k); out.push(o); };
     const T = D.today || {};
-    (T.rows || []).filter(r => r.status === "done" || r.status === "skip").forEach(r => put({ d: T.date, t: r.end, zh: r.zh, en: r.en, gpu: r.gpu, href: r.href, res: r.status === "skip" ? ["Skipped" + (r.note_en ? ": " + r.note_en : ""), "跳過" + (r.note_zh ? "：" + r.note_zh : "")] : [r.note_en || "", r.note_zh || ""], href: r.href }));
+    (T.rows || []).filter(r => r.status === "done" || r.status === "skip").forEach(r => put({ d: T.date, t: r.end, zh: r.zh, en: r.en, gpu: r.gpu, m: r.machine, href: r.href, res: r.status === "skip" ? ["Skipped" + (r.note_en ? ": " + r.note_en : ""), "跳過" + (r.note_zh ? "：" + r.note_zh : "")] : [r.note_en || "", r.note_zh || ""], href: r.href }));
     const sec = k => ((S && S.sections || []).find(s => s.key === k) || {}).rows || [];
     sec("done").forEach(r => { const m = (r.time_zh || "").match(/(\d{1,2})\/(\d{1,2})(?:\s+(\d{1,2}:\d\d))?/); if (!m) return;
       put({ d: `2026-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}`, t: m[3] || "", zh: r.zh, en: r.en, gpu: "", res: [r.what_en || "", r.what_zh || ""], href: r.href }); });
     if (S && S.cap) put({ d: "2026-12-17", t: "08:00", zh: S.cap.title[1], en: S.cap.title[0], gpu: "2、3", res: ["", ""], href: "research.html#cat-models", cap: capOf(S, M) });
-    D.gpus.forEach(g => g.items.filter(i => i.status === "done").forEach(i => put({ d: D.date, t: i.end, zh: i.name_zh, en: i.name_en, gpu: g.gpu, res: [i.note_en || "", i.note_zh || ""], href: i.result || RESULT[i.key] })));
-    (D.week || []).forEach(w => (w.items || []).forEach(i => put({ d: w.date, t: i.end, zh: i.name_zh, en: i.name_en, gpu: i.gpu || "", res: [i.note_en || "", i.note_zh || ""], href: i.report || i.result })));
+    D.gpus.forEach(g => g.items.filter(i => i.status === "done").forEach(i => put({ d: D.date, t: i.end, zh: i.name_zh, en: i.name_en, gpu: g.gpu, m: i.machine, res: [i.note_en || "", i.note_zh || ""], href: i.result || RESULT[i.key] })));
+    (D.week || []).forEach(w => (w.items || []).forEach(i => put({ d: w.date, t: i.end, zh: i.name_zh, en: i.name_en, gpu: i.gpu || "", m: i.machine, res: [i.note_en || "", i.note_zh || ""], href: i.report || i.result })));
     return out.sort((a, b) => (b.d + (b.t || "")).localeCompare(a.d + (a.t || "")));
   }
   const monday = d => { const x = new Date(d + "T00:00:00+08:00"), w = (x.getUTCDay() + 6) % 7; /* +08:00 midnight is the previous UTC day */
@@ -86,11 +88,11 @@
     const all = finished(D, S, M), thisWk = monday(new Date(now().getTime() + 8 * 3600e3).toISOString().slice(0, 10));
     const months = [...new Set(all.map(o => o.d.slice(0, 7)))].sort().reverse();
     const wk = {}; all.forEach(o => (wk[monday(o.d)] = wk[monday(o.d)] || []).push(o));
-    const row = o => `<tr><td>${esc(md(o.d))}${o.t ? " " + esc(o.t) : ""}</td><td>${bi(esc(o.en), esc(o.zh))}${o.cap ? `<details class="lt-capd"><summary>${bi("Show the scores", "看各項分數")}</summary>${o.cap}</details>` : ""}</td><td>${o.gpu !== "" && o.gpu != null ? esc("GPU " + o.gpu) : "—"}</td><td>${o.res[1] ? bi(esc(o.res[0] || o.res[1]), esc(o.res[1])) : "—"}</td><td>${o.href ? `<a href="${esc(o.href)}">${bi("Report", "報告")}</a>` : ""}</td></tr>`;
+    const row = o => `<tr><td>${esc(md(o.d))}${o.t ? " " + esc(o.t) : ""}</td><td>${bi(esc(o.en), esc(o.zh))}${o.cap ? `<details class="lt-capd"><summary>${bi("Show the scores", "看各項分數")}</summary>${o.cap}</details>` : ""}</td><td>${o.m ? esc(o.m) : "—"}</td><td>${o.gpu !== "" && o.gpu != null ? esc("GPU " + o.gpu) : "—"}</td><td>${o.res[1] ? bi(esc(o.res[0] || o.res[1]), esc(o.res[1])) : "—"}</td><td>${o.href ? `<a href="${esc(o.href)}">${bi("Report", "報告")}</a>` : ""}</td></tr>`;
     const panel = w => { const items = wk[w] || [], prev = (wk[plus(w, -7)] || []).length, n = items.length, diff = n - prev;
       const reps = [...new Set(items.filter(o => o.href && /report|result/.test(o.href)).map(o => o.zh.split(/[（(：]/)[0]))].slice(0, 6);
       return `<p class="lt-wsum">${prev ? bi(`${n} finished this week · ${diff >= 0 ? "+" : "−"}${Math.abs(diff)} vs the week before`, `本週完成 ${n} 項・和上週比 ${diff >= 0 ? "+" : "−"}${Math.abs(diff)}`) : bi(`${n} finished this week · no record for the week before`, `本週完成 ${n} 項・上週無紀錄`)}${reps.length ? `<br><span class="lg-en">New results: ${esc(reps.join(", "))}</span><small class="zhs" data-lg="1">新增結果：${esc(reps.join("、"))}</small>` : ""}</p>` +
-        `<table class="lt-plan lt-done"><thead><tr><th>${bi("Finished", "完成")}</th><th>${bi("Item", "項目")}</th><th>${bi("Card", "卡")}</th><th>${bi("Result", "結果")}</th><th></th></tr></thead><tbody>${items.map(row).join("")}</tbody></table>`; };
+        `<table class="lt-plan lt-done"><thead><tr><th>${bi("Finished", "完成")}</th><th>${bi("Item", "項目")}</th><th>${bi("Machine", "機器")}</th><th>${bi("Card", "卡")}</th><th>${bi("Result", "結果")}</th><th></th></tr></thead><tbody>${items.map(row).join("")}</tbody></table>`; };
     $("ltDone").innerHTML = `<section class="lt-lane"><h2>${bi("Finished", "已完成")}</h2>` + months.map(m => {
       const ws = Object.keys(wk).filter(w => w.slice(0, 7) === m || plus(w, 6).slice(0, 7) === m).filter(w => wk[w].some(o => o.d.slice(0, 7) === m)).sort();
       const cnt = all.filter(o => o.d.slice(0, 7) === m).length, sel = pick[m] || (ws.includes(thisWk) ? thisWk : ws[ws.length - 1]);
