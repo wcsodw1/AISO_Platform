@@ -2018,7 +2018,7 @@
         }).join("");
       })() +
       '<p class="cz-fine">' + bi("t = input + 1,024 output tokens; 2 = K and V; 2 B = f16. 1 GB = 10⁹ bytes; 1 MB = 1,048,576 bytes.", "t＝輸入＋輸出 1,024 tokens；2＝K 與 V；2 B＝f16。1 GB＝10⁹ bytes；1 MB＝1,048,576 bytes。") + "</p></details>";
-    var s1 = '<div class="cz-vmeas-p"><h4>' + bi("2.1 Memory budget: how it is calculated", "2.1 記憶體需求：計算方式") + "</h4>" + visFormula() + "</div>";
+    var s1 = '<div class="cz-vmeas-p"><h4>' + bi("2.1 Memory formulas: how much memory one GPU needs", "2.1 記憶體公式：算出每卡需要多少顯存") + "</h4>" + visFormula() + "</div>";
     var cfg = [["Engine", "引擎", "llama.cpp b12887 (baseline, no optimisation)", "llama.cpp b12887（基線，不含優化）"],
       ["Weights", "權重", "Q4_K_M: Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B", "Q4_K_M：Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B"],
       ["KV cache", "KV 快取", "f16, sized at start from the context", "f16，啟動時依 ctx 配好"],
@@ -2028,7 +2028,7 @@
     var sp = [["4K", [57.2, 60.1, 42.1], [43.4, 43.6, 32.8], [31.9, 32.6, 25.0]], ["8K", [54.8, 60.1, 43.1], [35.9, 35.8, 30.1], [24.7, 28.0, 21.2]], ["16K", [52.9, 58.2, 44.2], [28.5, 30.2, 24.8], [18.7, 19.4, 15.6]]];
     var tt = [["4K", "2.4", "7.6", "13.7"], ["8K", "4.6", "15.1", "26.3"], ["16K", "9.5", "31.2", "55.8"]];
     /* David 12/29 「模擬呈現到這裡」: 2.2 applies the formula to the three models, then the configuration and speed */
-    var s2 = '<div class="cz-vmeas-p"><h4>' + bi("2.2 Enterprise case in practice (use cases and model compute)", "2.2 導入企業案例實際狀況（使用情境與模型計算量）") + "</h4>" +
+    var s2 = '<div class="cz-vmeas-p"><h4>' + bi("2.2 Enterprise case: use cases and model compute", "2.2 導入企業案例：使用情境與模型計算量") + "</h4>" +
       vfFlow([["Requests at once", "同時請求數", "100 (about 33 per model)", "100（每模型約 33）"],
         ["KV per request", "每請求 KV", VF_K.map(function (k) { return vfKV(k).toFixed(3); }).join(" / ") + " GB", VF_K.map(function (k) { return vfKV(k).toFixed(3); }).join("／") + " GB"],
         ["Users per GPU", "每卡人數", "15 (5 per model)", "15（每模型 5）"]]) +
@@ -2075,8 +2075,8 @@
        mixed retest (T5 / T5C) instead of showing a server count. No estimated numbers here until then. */
     var steps = [["One GPU: three models, 5 users each = 15 users; memory 61.5 / 63.8 / 68.3 GB ≤ 96 GB (4K / 8K / 16K).", "每張卡：三個模型各 5 人，共 15 人；顯存 61.5／63.8／68.3 GB ≤ 96 GB（4K／8K／16K）。"],
       ["Speed: slowest user 25.0 at 4K, 21.2 at 8K (good), 15.6 at 16K (acceptable); 12/28, one round, output forced to 1,024: retest pending.", "速度：每人最慢 4K 25.0、8K 21.2（優），16K 15.6（可接受）；12/28 單輪、輸出強制 1,024，待重測。"]];
-    var s3 = '<div class="cz-vmeas-p cz-vmeas-rec"><h4>' + bi("2.3 Recommended configuration: peak use and servers", "2.3 建議配置：巔峰使用狀況與機台") + "</h4>" +
-      '<p class="cz-vrec-big">' + bi("To be retested (including 64K tool calls)", "待重測（含 64K 工具調用）") + "</p>" +
+    var s3 = '<div class="cz-vmeas-p cz-vmeas-rec"><h4>' + bi("2.3 Recommended setup: machines for the peak", "2.3 建議配置：巔峰需要幾台") + "</h4>" +
+      '<p class="cz-vrec-big">' + bi("To be retested: 64K tool calls not tested yet", "待重測：64K 工具調用尚未測") + "</p>" +
       '<p class="cz-vrec-sub">' + bi("The 12/28 run had long documents only; users per GPU and the number of servers will come from the mixed retest (long documents + tool calls, 32K and 64K).", "12/28 只測了長文本；每卡人數與台數等混合重測（長文本＋工具調用，含 32K、64K）的實測結果。") + "</p>" +
       '<div class="cz-vpeak cz-vvs"><p><span>' + bi("Users per server", "可使用人數") + '</span><b class="cz-vc-na">' + bi("To be retested", "待重測") + "</b></p><i>vs</i><p><span>" + bi("Peak users", "巔峰使用人數") + "</span><b>100</b><em>500 × 20%</em></p></div>" +
       '<p class="cz-sub">' + bi("Measured 12/28 (long documents only)", "12/28 已測（只含長文本）") + "</p>" +
