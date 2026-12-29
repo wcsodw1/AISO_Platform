@@ -236,7 +236,7 @@
     var row = function (r, label, o) { o = o || { st: "todo" }; var t = STL[o.st] || STL.todo;
       return '<li tabindex="0"><span class="n">' + r[0] + '</span><span class="t">' + label + '</span><span class="st ' + (o.st || "todo") + '">' + bi(t[0], t[1]) + "</span>" +
         '<span class="bh-pp">' + (o.prog ? bi(esc(o.prog[0]), esc(o.prog[1])) + "<br>" : "") + (o.res ? "<b>" + bi(esc(o.res[0]), esc(o.res[1])) + "</b><br>" : "") +
-        bi("How: " + r[3], "怎麼測：" + r[4]) + "<br>" + bi("KV reuse: " + r[5][0], "KV 重用：" + r[5][1]) + "</span></li>"; };
+        bi("How: " + r[3], "怎麼測：" + r[4]) + "<br>" + bi("KV reuse: " + r[5][0], "KV 重用：" + r[5][1]) + (o.note ? "<br><small>" + bi(esc(o.note[0]), esc(o.note[1])) + "</small>" : "") + "</span></li>"; };
     json("data/hpe2-plan.json").then(function (P) {
       if (cur !== "hpe2") return;
       P = P || {}; var C = P.cases || {}, R7 = P.runs7 || [], X = P.extra || {};
@@ -257,13 +257,13 @@
           '<span class="bh-pp">' + (o.prog ? bi(esc(o.prog[0]), esc(o.prog[1])) + (h ? "<br>" : "") : "") + (h || (o.prog ? "" : bi("To be tested", "待測"))) + "</span></li>"; };
       var xs = function (o, k) { o = o || {}; var t = (STL[o.st] || STL.todo)[k]; return (k ? t : t.toLowerCase()) + (o.prog ? (k ? "・" : " · ") + o.prog[k] : ""); };
       var r7 = function (k) { return R7.filter(function (x) { return x.k === k; })[0] || { en: k, zh: k, st: "todo" }; };
-      var c7 = function (k) { var o = r7(k); return row(by(7), bi("Peak 100 users · " + o.en, "巔峰 100 人・" + o.zh), o); };
+      var c7 = function (k) { var o = r7(k); return row(by(7), o.lbl ? bi(o.lbl[0], o.lbl[1]) : bi("Peak 100 users · " + o.en, "巔峰 100 人・" + o.zh), o); };
       q.innerHTML = '<p class="bh-mh">' + bi(m.label + " (8 GPUs)", m.label + "（8 張卡）") + "</p>" +
         '<p class="bh-fine">' + bi("Same numbers as the test-case table. Hover or tap a line.", "編號和測試案例表相同。滑過或點一下看內容。") + "</p>" +
         '<p class="bh-sub">' + bi("One GPU", "單卡") + "</p>" +
         '<ol class="bh-plan">' + [1, 2, 3, 4, 5, 6].map(function (n) { return row(by(n), bi(by(n)[1], by(n)[2]), C[n]); }).join("") + "</ol>" +
         '<p class="bh-sub">' + bi("Whole machine, 8 GPUs, in this order (⑦ = 70 / 30 mix)", "整台 8 卡，依序（⑦＝70／30 混合）") + "</p>" +
-        '<ol class="bh-plan">' + c7("direct") + row(by(9), bi(by(9)[1], by(9)[2]), C[9]) + c7("litellm") + c7("redis") + row(by(8), bi(by(8)[1], by(8)[2]), C[8]) + "</ol>" +
+        '<ol class="bh-plan">' + c7("direct") + c7("litellm") + row(by(9), bi(by(9)[1], by(9)[2]), C[9]) + c7("c72") + row(by(8), bi(by(8)[1], by(8)[2]), C[8]) + c7("off") + c7("redis") + "</ol>" +
         '<p class="bh-sub">' + bi("Also", "另外") + "</p>" + '<ol class="bh-plan bh-x">' + xr(["New driver check", "新驅動比對", "before the run", "開跑前"], X.driver) + xr(["Cut-in test", "插隊實驗", "one GPU, after ⑥", "單卡，⑥ 之後"], X.cutin) + "</ol>" +
         '<p class="bh-fine"><a href="customize.html#plan-cases">' + bi("Test-case table →", "測試案例表 →") + "</a></p>";
     });

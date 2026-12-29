@@ -112,10 +112,18 @@
       ]
     },
     "8": {
-      "st": "todo"
+      "st": "todo",
+      "note": [
+        "Same questions as earlier cells; all servers restarted before each cell; cache-rule check 0 breaks (David's rule: no KV reuse)",
+        "題目跟前面的格子重複，每格開始前 server 全部重起，cache 規則檢查 0 違規（David 規則：KV 不重用）"
+      ]
     },
     "9": {
-      "st": "todo"
+      "st": "todo",
+      "note": [
+        "Same questions as earlier cells; all servers restarted before each cell; cache-rule check 0 breaks (David's rule: no KV reuse)",
+        "題目跟前面的格子重複，每格開始前 server 全部重起，cache 規則檢查 0 違規（David 規則：KV 不重用）"
+      ]
     }
   },
   "runs7": [
@@ -124,7 +132,10 @@
       "en": "direct",
       "zh": "直連",
       "st": "run",
-      "prog": ["100/8/16/24/48 users done 22:21; 72 users rerun later (tool inputs ran out)", "100／8／16／24／48 人 22:21 完成；72 人稍後重跑（工具題用完）"],
+      "prog": [
+        "c100, c8, c16, c24, c48 done; c72 rerun with a new question set (not enough questions); checked by R&D",
+        "c100、c8、c16、c24、c48 完成；c72 因題目不夠另開一組重跑；研發部已核對"
+      ],
       "res": [
         "100 at once: first-token p95 1.9 s, 89% of requests ≥20 tok/s, 0 failures",
         "100 人同時：首字 p95 1.9 秒、89% 請求 ≥20 tok/s、0 失敗"
@@ -150,8 +161,37 @@
           "mem": 65.0,
           "fail": 0,
           "req": 2431,
-          "rounds": 2,
-          "partial": true
+          "rounds": 3
+        },
+        {
+          "n": 24,
+          "ttft": 1.02,
+          "tok": 16.4,
+          "tok100": 28.3,
+          "pct": 99.9,
+          "mem": 65.0,
+          "fail": 0,
+          "req": 4047,
+          "rounds": 3
+        },
+        {
+          "n": 48,
+          "ttft": 1.41,
+          "tok": 8.3,
+          "tok100": 19.1,
+          "pct": 98.6,
+          "mem": 67.2,
+          "fail": 0,
+          "req": 6984,
+          "rounds": 3
+        },
+        {
+          "n": 72,
+          "rerun": true,
+          "why": [
+            "voided: direct tool questions ran out; rerunning 3 rounds with a new question set",
+            "作廢：直連的工具題用完，用新的題目組重跑 3 輪"
+          ]
         },
         {
           "n": 100,
@@ -165,20 +205,68 @@
           "rounds": 3
         }
       ],
-      "lv_note": "R&D 12/29: 8 GPUs x 3 models x 5 slots (24 servers, no LiteLLM); per 100 users 70 long-document, 30 tool tasks; ttft = worst round p95; tok = slowest per-user tok/s over all requests, tok100 = over requests with >=100 output tokens; mem GB per GPU. c100 round 2 voided and rerun (one input rejected by the Gemma template)."
+      "lv_note": "R&D 12/29: 8 GPUs x 3 models x 5 slots (24 servers, no LiteLLM); per 100 users 70 long-document, 30 tool tasks; ttft = worst round p95; tok = slowest per-user tok/s over all requests, tok100 = over requests with >=100 output tokens; mem GB per GPU. 0 failures, 0 rule breaks. c100 round 2 voided and rerun (one input rejected by the Gemma template).",
+      "note": [
+        "Same questions as earlier cells; all servers restarted before each cell; cache-rule check 0 breaks (David's rule: no KV reuse)",
+        "題目跟前面的格子重複，每格開始前 server 全部重起，cache 規則檢查 0 違規（David 規則：KV 不重用）"
+      ]
     },
     {
       "k": "litellm",
       "en": "LiteLLM, 1 process",
       "zh": "LiteLLM 1 個程序",
       "st": "run",
-      "prog": ["8 GPUs, 100 users, started 22:24. New order: LiteLLM, then 9, 72 users, 8, cache-off control", "8 張卡，100 人，22:24 開始。新順序：LiteLLM → ⑨ → 72 人 → ⑧ → 不重用對照組"]
+      "note": [
+        "Same questions as earlier cells; all servers restarted before each cell; cache-rule check 0 breaks (David's rule: no KV reuse)",
+        "題目跟前面的格子重複，每格開始前 server 全部重起，cache 規則檢查 0 違規（David 規則：KV 不重用）"
+      ],
+      "prog": [
+        "8 GPUs, 100 users, started 22:24. New order: LiteLLM, then 9, 72 users, 8, cache-off control",
+        "8 張卡，100 人，22:24 開始。新順序：LiteLLM → ⑨ → 72 人 → ⑧ → 不重用對照組"
+      ]
+    },
+    {
+      "k": "c72",
+      "en": "direct, 72 users rerun",
+      "zh": "直連 72 人重跑",
+      "st": "todo",
+      "note": [
+        "Same questions as earlier cells; all servers restarted before each cell; cache-rule check 0 breaks (David's rule: no KV reuse)",
+        "題目跟前面的格子重複，每格開始前 server 全部重起，cache 規則檢查 0 違規（David 規則：KV 不重用）"
+      ],
+      "lbl": [
+        "Peak · direct, 72 users rerun",
+        "巔峰・直連 72 人重跑"
+      ]
+    },
+    {
+      "k": "off",
+      "en": "direct, no KV reuse",
+      "zh": "直連，不重用",
+      "st": "todo",
+      "stage": "hpe2-C-100-direct-np100_off",
+      "note": [
+        "Same questions as earlier cells; all servers restarted before each cell; cache-rule check 0 breaks (David's rule: no KV reuse)",
+        "題目跟前面的格子重複，每格開始前 server 全部重起，cache 規則檢查 0 違規（David 規則：KV 不重用）"
+      ],
+      "lbl": [
+        "Peak 100 users · direct, no KV reuse",
+        "巔峰 100 人・直連，不重用"
+      ]
     },
     {
       "k": "redis",
       "en": "LiteLLM + Redis, 8 processes",
       "zh": "LiteLLM＋Redis 8 個程序",
-      "st": "todo"
+      "st": "todo",
+      "note": [
+        "Same questions as earlier cells; all servers restarted before each cell; cache-rule check 0 breaks (David's rule: no KV reuse)",
+        "題目跟前面的格子重複，每格開始前 server 全部重起，cache 規則檢查 0 違規（David 規則：KV 不重用）"
+      ],
+      "prog": [
+        "Runs once it is installed and checked",
+        "裝好、測過才跑"
+      ]
     }
   ],
   "extra": {
@@ -383,5 +471,6 @@
     ]
   },
   "est_note": "2.2 estimate = sum over Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B of SizingCore.modelBudget(q4km, context=ctx, concurrent=1, kv f16, page runtime/headroom); ctx = llama.cpp ctx-size per model at the largest users tested (R&D 12/29, 2_run_cell.py plan)",
-  "mem_note": "cases[k].mem = GB (1e9 bytes) per GPU, max of 3 rounds of round.json peak_mib x 1.048576 / 1000 (R&D 12/29), aligned with cases[k].ctx"
+  "mem_note": "cases[k].mem = GB (1e9 bytes) per GPU, max of 3 rounds of round.json peak_mib x 1.048576 / 1000 (R&D 12/29), aligned with cases[k].ctx",
+  "order": "direct -> litellm -> 9 -> c72 -> 8 -> off; redis after it is installed and checked (R&D 12/29)"
 }

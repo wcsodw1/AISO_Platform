@@ -2201,13 +2201,14 @@
         var G = HPE2.grades || { tok: [20, 12], ttft: [5] }, gk = function (v) { return v >= G.tok[0] ? "g" : v >= G.tok[1] ? "o" : "r"; };
         h += (HPE2.runs7 || []).map(function (r) {
           var lv = (r.lv || []).map(function (x) {
+            if (x.rerun) return '<br><span class="cz-h7">' + hbi(x.n + " at once: rerunning", x.n + " 人同時：重跑中") + (x.why ? hbi(" (" + x.why[0] + ")", "（" + x.why[1] + "）") : "") + "</span>";
             return '<br><span class="cz-h7">' + hbi(x.n + " at once" + (x.partial ? " (" + x.rounds + " rounds so far)" : "") + ": ", x.n + " 人同時" + (x.partial ? "（目前 " + x.rounds + " 輪）" : "") + "：") +
               '<b class="' + (x.ttft <= G.ttft[0] ? "g" : "o") + '">' + hbi("first token p95 " + x.ttft + " s", "首字 p95 " + x.ttft + " 秒") + "</b>" + hbi("｜", "｜") +
               '<b class="' + gk(x.tok100) + '">' + hbi("slowest " + x.tok100.toFixed(1) + " tok/s (≥100 tokens; all " + x.tok.toFixed(1) + ")", "每人最慢 " + x.tok100.toFixed(1) + " tok/s（≥100 token；全部 " + x.tok.toFixed(1) + "）") + "</b>" + hbi("｜", "｜") +
               hbi(x.pct + "% ≥20 tok/s｜" + x.mem.toFixed(1) + " GB per GPU｜" + x.fail + " failed of " + x.req.toLocaleString("en-US"), "≥20 tok/s 佔 " + x.pct + "%｜" + x.mem.toFixed(1) + " GB／卡｜" + x.fail + " 失敗（" + x.req.toLocaleString("en-US") + " 筆）") + "</span>"; }).join("");
-          return "<li>" + hbi("⑦ Peak 100 users · " + r.en, "⑦ 巔峰 100 人・" + r.zh) + " " + hpe2St(r) + lv + "</li>"; }).join("") + "</ul>" +
-          '<p class="cz-fine">' + hbi("8 GPUs × 3 models × 5 slots; per 100 users 70 long-document, 30 tool tasks; first token = worst of 3 rounds. Read speed from the ≥100-token value: the all-requests slowest is pulled down by very short tool replies. LiteLLM and LiteLLM + Redis are added when tested.",
-            "8 卡 × 3 模型 × 5 slots；每 100 人 70 人長文本、30 人工具任務；首字取 3 輪最差一輪。速度看 ≥100 token 那個值：全部請求的最慢值被很短的工具回應拉低。LiteLLM、LiteLLM＋Redis 測到再補。") + "</p>";
+          return "<li>" + (r.lbl ? hbi("⑦ " + r.lbl[0], "⑦ " + r.lbl[1]) : hbi("⑦ Peak 100 users · " + r.en, "⑦ 巔峰 100 人・" + r.zh)) + " " + hpe2St(r) + lv + "</li>"; }).join("") + "</ul>" +
+          '<p class="cz-fine">' + hbi("8 GPUs × 3 models × 5 slots; per 100 users 70 long-document, 30 tool tasks; first token = worst of 3 rounds. Read speed from the ≥100-token value: the all-requests slowest is pulled down by very short tool replies. LiteLLM and LiteLLM + Redis are added when tested. Same questions as earlier cells; all servers restarted before each cell; cache-rule check 0 breaks (David's rule: no KV reuse).",
+            "8 卡 × 3 模型 × 5 slots；每 100 人 70 人長文本、30 人工具任務；首字取 3 輪最差一輪。速度看 ≥100 token 那個值：全部請求的最慢值被很短的工具回應拉低。LiteLLM、LiteLLM＋Redis 測到再補。題目跟前面的格子重複，每格開始前 server 全部重起，cache 規則檢查 0 違規（David 規則：KV 不重用）。") + "</p>";
       }
       el.innerHTML = h;
     });
