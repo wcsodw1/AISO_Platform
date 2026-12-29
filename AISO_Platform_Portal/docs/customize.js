@@ -2153,7 +2153,9 @@
       "<li>" + bi("Memory: measured at most 68.3 GB (16K) on a 96 GB card.", "記憶體：實測最多 68.3 GB（16K），每卡 96 GB。") + "</li>" +
       "<li>" + bi("Speed (3e): slowest user 25.0 at 4K and 21.2 at 8K (good), 15.6 at 16K (acceptable); 0 failures.", "速度（見 3e）：每人最慢 4K 25.0、8K 21.2（優），16K 15.6（可接受），0 失敗。") + "</li>" +
       "<li>" + bi("One 8-GPU server: 8 × 15 = 120 users at once is a configuration cap, to be verified.", "一台八卡：8 × 15 ＝ 120 人同時使用是配置上限，待實測驗證。") + "</li></ol></div>" +
-      '<p class="cz-fine">' + bi("GPUs and servers (formulas 13 and 14) are in 2.3.", "卡數與台數（公式 13、14）在 2.3。") + "</p>" + "</div>";
+      '<p class="cz-fine">' + bi("GPUs and servers (formulas 13 and 14) are in 2.3.", "卡數與台數（公式 13、14）在 2.3。") + "</p>" +
+      /* David 12/29「測試結果跟狀態要同步到計算的 2.2 2.3」: status from data/hpe2-plan.json, the file Benchmark's Next test reads */
+      '<div class="cz-hpe2" data-k="c22"></div>' + "</div>";
     /* R&D 12/29: the 12/28 run covered long documents only (4K / 8K / 16K); 64K tool calls were not in it, so 2.3 waits for the
        mixed retest (T5 / T5C) instead of showing a server count. No estimated numbers here until then. */
     var steps = [["One GPU: three models, 5 users each = 15 users; memory 61.5 / 63.8 / 68.3 GB ≤ 96 GB (4K / 8K / 16K).", "每張卡：三個模型各 5 人，共 15 人；顯存 61.5／63.8／68.3 GB ≤ 96 GB（4K／8K／16K）。"],
@@ -2161,12 +2163,34 @@
     var s3 = '<div class="cz-vmeas-p cz-vmeas-rec"><h4>' + bi("2.3 Machine planning: machines for the peak", "2.3 機台規劃：巔峰需要幾台") + "</h4>" +
       /* David 12/29 「移除」: the "to be retested: 64K tool calls" heading and its note are gone */
       '<div class="cz-vpeak cz-vvs"><p><span>' + bi("Users per server", "可使用人數") + '</span><b class="cz-vc-na">' + bi("To be retested", "待重測") + "</b></p><i>vs</i><p><span>" + bi("Peak users", "巔峰使用人數") + "</span><b>100</b><em>500 × 20%</em></p></div>" +
-      '<p class="cz-sub">' + bi("Measured 12/28 (long documents only)", "12/28 已測（只含長文本）") + "</p>" +
+      '<div class="cz-hpe2" data-k="c23"></div>' +
+      '<p class="cz-sub">' + bi("12/28, old method (long documents only)", "12/28 舊測法（只含長文本）") + "</p>" +
       '<ol class="cz-vsteps">' + steps.map(function (t) { return "<li>" + bi(t[0], t[1]) + "</li>"; }).join("") + "</ol>" +
       notes([["First word, slowest request: 13.7–55.8 s with 15 users sending at once.", "首字最慢 13.7–55.8 秒（15 人同時送出時）。"],
         ["Round 1 measured; the retest uses a different real article for every request.", "第 1 輪實測；重測每筆用不同的真實文章。"]]) + "</div>";
     return '<div class="cz-vmeas" id="vis500p1">' + [s1, s2, s3].map(fold).join("") + "</div>";
   }
+  /* PRO6000-HPE-2 retest status (shared with benchmark-hub.html Next test). Numbers appear only when R&D has checked them and put them in res. */
+  var HPE2 = null, hbi = function (en, zh) { return en + '<small class="zhs">' + zh + "</small>"; }, HPE2L = { todo: ["To be tested", "待測"], run: ["Testing", "測試中"], done: ["Done", "完成"] };
+  function hpe2St(o) { o = o || { st: "todo" }; var t = HPE2L[o.st] || HPE2L.todo;
+    return '<b class="cz-hst ' + (o.st || "todo") + '">' + hbi(t[0] + (o.prog ? " · " + o.prog[0] : ""), t[1] + (o.prog ? "・" + o.prog[1] : "")) + "</b>" + (o.res ? " " + hbi(o.res[0], o.res[1]) : ""); }
+  function hpe2Fill() {
+    if (!HPE2) return;
+    [].forEach.call(document.querySelectorAll(".cz-hpe2:not([data-done])"), function (el) {
+      el.setAttribute("data-done", "1");
+      var C = HPE2.cases || {}, NUM = ["①", "②", "③", "④", "⑤", "⑥"], h = '<p class="cz-hpe2-h">' + hbi("12/29 retest (PRO6000-HPE-2)", "12/29 重測（PRO6000-HPE-2）") + "</p><ul>";
+      if (el.getAttribute("data-k") === "c22") {
+        h += NUM.map(function (x, i) { return "<li>" + x + " " + hpe2St(C[i + 1]) + "</li>"; }).join("") + "</ul>" +
+          '<p class="cz-fine">' + hbi("When ①–⑥ finish, each cell gets the measured peak memory next to the formula value (measured vs estimate).", "①～⑥ 跑完後，每格加上實測最高顯存，和公式算的對照（實測／預估）。") + "</p>";
+      } else {
+        h += (HPE2.runs7 || []).map(function (r) { return "<li>" + hbi("⑦ Peak 100 users · " + r.en, "⑦ 巔峰 100 人・" + r.zh) + " " + hpe2St(r) + "</li>"; }).join("") + "</ul>" +
+          '<p class="cz-fine">' + hbi("When ⑦ finishes: most requests at once per server, first token p95 and slowest tok/s per request, for each of the three runs.", "⑦ 跑完後換成實測：每台最多同時幾個請求、首字 p95、每請求最慢 tok/s，三組分開列。") + "</p>";
+      }
+      el.innerHTML = h;
+    });
+  }
+  fetch("data/hpe2-plan.json?nc=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    HPE2 = j; hpe2Fill(); if (j && window.MutationObserver) new MutationObserver(hpe2Fill).observe(document.body, { childList: true, subtree: true }); }, function () {});
   function renderWorkforce(data, toNP) {
     var tool = window.InputTokenSizing, ids = picked();
     var models = ids.map(function (id) { return MODELS.find(function (model) { return model.id === id; }); });

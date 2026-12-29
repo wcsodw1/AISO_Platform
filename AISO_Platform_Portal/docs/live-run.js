@@ -40,8 +40,8 @@
     ".bh-hist tbody tr{cursor:pointer}.bh-hist tbody tr:hover{background:rgba(138,180,255,.08)}.bh-hist tr.on{background:rgba(232,217,138,.14)}",
     ".bh-hist .more{margin:0 0 10px;font-size:16px;background:none;border:1px solid #e8d98a;color:#e8d98a;border-radius:6px;padding:4px 12px;cursor:pointer}",
     ".bh-hist a{color:#8ab4ff}.bh-hist summary .dt{color:#e8d98a;margin-right:12px;white-space:nowrap;font-variant-numeric:tabular-nums}",
-    ".bh-top{display:grid;grid-template-columns:minmax(310px,1fr) 2.2fr;gap:16px;align-items:start;margin:0 0 28px}.bh-top .bh-live{margin:0;min-width:0}",
-    "@media(max-width:900px){.bh-top{grid-template-columns:1fr}}",
+    ".bh-top{display:grid;grid-template-columns:minmax(420px,1fr) 1.6fr;gap:16px;align-items:start;margin:0 0 28px}.bh-top .bh-live{margin:0;min-width:0}",
+    "@media(max-width:1100px){.bh-top{grid-template-columns:1fr}}@media(max-width:600px){.bh-plan .t{white-space:normal}}",
     ".bh-next{border:1px solid rgba(232,217,138,.3);border-radius:8px;padding:12px 14px;font-size:16px}.bh-next h2{font-size:24px;margin:0 0 10px;color:#e8d98a}",
     ".bh-next label{display:block;margin:0 0 4px;color:#c9bfa9}.bh-next .f{margin:0 0 12px}.bh-next select{font-size:16px;padding:4px 8px;background:#14161c;color:#f3ead8;border:1px solid rgba(255,255,255,.2);border-radius:6px;max-width:100%}",
     ".bh-next .ck{display:flex;flex-wrap:wrap;gap:6px}.bh-next .ck label{display:inline-flex;gap:4px;align-items:center;margin:0;padding:3px 8px;border:1px solid rgba(255,255,255,.18);border-radius:6px;color:#f3ead8;cursor:pointer}",
@@ -57,7 +57,8 @@
     ".bh-mbar button{position:relative;font-size:16px;padding:6px 14px;border-radius:6px;border:1px solid rgba(232,217,138,.4);background:none;color:#f3ead8;cursor:pointer}.bh-mbar button.on{background:#e8d98a;color:#14161c;font-weight:700}",
     ".bh-mbar .bh-pp{display:none;position:absolute;left:0;top:100%;z-index:20;width:min(420px,80vw);margin-top:6px;padding:8px 10px;border-left:3px solid #9fd8ff;background:#12202b;color:#9fd8ff;font-weight:400;text-align:left;white-space:normal}",
     ".bh-mbar button:hover .bh-pp,.bh-mbar button:focus .bh-pp{display:block}.bh-mh{margin:0 0 4px;font-size:20px;color:#9fd8ff;font-weight:700}",
-    ".bh-plan .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}",
+    ".bh-plan li{grid-template-columns:30px 1fr auto}.bh-plan .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}",
+    ".bh-plan .st{white-space:nowrap;color:#e8c46a}.bh-plan .st.run{color:#9fd8ff}.bh-plan .st.done{color:#6fdc9a}.bh-sub{margin:10px 0 2px;color:#e8d98a;font-weight:700}",
     ".bh-m{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:0 0 10px}",
     ".bh-m div{border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:8px 10px}.bh-m small{display:block;font-size:16px;color:#c9bfa9}.bh-m b{font-size:22px;color:#f3ead8}",
     ".bh-m .g b{color:#6fdc9a}.bh-m .o b{color:#e8c46a}.bh-m .r b{color:#ef8f78}.bh-m .wide{grid-column:1/-1}.bh-m .wide b{font-size:18px}"
@@ -200,17 +201,33 @@
       ["④", "General chat · Single call 4K", "一般對話・單次 4K", "Tool definitions + the task, about 4K.", "工具定義＋交辦，約 4K。", KV0],
       ["⑤", "General chat · Whole task (main)", "一般對話・整個流程（主要）", "Replay of real tool tasks; context grows naturally.", "真實工具任務重播，context 自然長。", ["Own earlier steps only; no-reuse run as well", "只重用自己前面的步驟；另測不重用"]],
       ["⑥", "General chat · Whole task 32K / 64K", "一般對話・整個流程 32K／64K", "Accumulate to 32K / 64K; stress-test steps.", "累積到 32K／64K；壓力測試級距。", KV0],
-      ["⑦", "70 / 30 mix · Peak 100 users", "70／30 混合・巔峰 100 人", "Whole 8-GPU machine, 8 → 16 → 24 → 48 → 72 → 100 requests at once. One run direct and one through LiteLLM; the LiteLLM run awaits David's decision.", "整台 8 卡，同時 8→16→24→48→72→100 個請求。直連和 LiteLLM 各跑一組；LiteLLM 那組待 David 決定。", ["Follow-ups: own turns only; single calls: none", "追問只重用自己的；單次不重用"]],
+      ["⑦", "70 / 30 mix · Peak 100 users", "70／30 混合・巔峰 100 人", "Whole 8-GPU machine, 8 → 16 → 24 → 48 → 72 → 100 requests at once.", "整台 8 卡，同時 8→16→24→48→72→100 個請求。", ["Follow-ups: own turns only; single calls: none", "追問只重用自己的；單次不重用"]],
       ["⑧", "Everyday use", "日常使用", "Start times spread out within 120 s, 30–120 s pauses between follow-ups.", "每人在 120 秒內錯開開始，追問之間停 30～120 秒。", ["Own earlier turns only", "只重用自己前面的對話"]],
       ["⑨", "Worst case", "最壞情況", "Everyone at the longest last round at the same time.", "所有人同時在最長的最後一輪。", KV0]
     ];
-    q.innerHTML = '<p class="bh-mh">' + bi(m.label + " (8 GPUs)", m.label + "（8 張卡）") + "</p>" +
-      '<p class="bh-fine">' + bi("Same numbers as the test-case table; ①–⑥ on one GPU first, then ⑦–⑨ on the whole machine. Hover or tap a line.", "編號和測試案例表相同；先單卡跑 ①～⑥，再整台 8 卡跑 ⑦～⑨。滑過或點一下看內容。") + "</p>" +
-      '<ol class="bh-plan">' + CASES.map(function (r) {
-        return '<li tabindex="0"><span class="n">' + r[0] + '</span><span class="t">' + bi(r[1], r[2]) + "</span>" +
-          '<span class="bh-pp">' + bi("How: " + r[3], "怎麼測：" + r[4]) + "<br>" + bi("KV reuse: " + r[5][0], "KV 重用：" + r[5][1]) + "<br>" + bi("Status: to be tested", "狀態：待測") + "</span></li>"; }).join("") + "</ol>" +
-      '<p class="bh-fine">' + bi("Also: new driver check (before the run), cut-in test (one GPU, after ⑥).", "另外：新驅動比對（開跑前）、插隊實驗（單卡，⑥ 之後）") + "</p>" +
-      '<p class="bh-fine"><a href="customize.html#plan-cases">' + bi("Test-case table →", "測試案例表 →") + "</a></p>";
+    /* R&D 12/29: 8-GPU order is ⑦ direct → ⑨ → ⑦ LiteLLM (1 process) → ⑦ LiteLLM + Redis (8 processes) → ⑧; statuses come from
+       data/hpe2-plan.json, the same file customize.html 2.2 / 2.3 read, so both pages always show the same state */
+    var STL = { todo: ["To be tested", "待測"], run: ["Testing", "測試中"], done: ["Done", "完成"] };
+    var stx = function (o) { o = o || { st: "todo" }; var t = STL[o.st] || STL.todo; return bi(t[0] + (o.prog ? " · " + o.prog[0] : ""), t[1] + (o.prog ? "・" + o.prog[1] : "")); };
+    var row = function (r, label, o) {
+      return '<li tabindex="0"><span class="n">' + r[0] + '</span><span class="t">' + label + '</span><span class="st ' + ((o && o.st) || "todo") + '">' + stx(o) + "</span>" +
+        '<span class="bh-pp">' + bi("How: " + r[3], "怎麼測：" + r[4]) + "<br>" + bi("KV reuse: " + r[5][0], "KV 重用：" + r[5][1]) + "</span></li>"; };
+    json("data/hpe2-plan.json").then(function (P) {
+      if (cur !== "hpe2") return;
+      P = P || {}; var C = P.cases || {}, R7 = P.runs7 || [], X = P.extra || {};
+      var by = function (n) { return CASES[n - 1]; };
+      var r7 = function (k) { return R7.filter(function (x) { return x.k === k; })[0] || { en: k, zh: k, st: "todo" }; };
+      var c7 = function (k) { var o = r7(k); return row(by(7), bi("Peak 100 users · " + o.en, "巔峰 100 人・" + o.zh), o); };
+      q.innerHTML = '<p class="bh-mh">' + bi(m.label + " (8 GPUs)", m.label + "（8 張卡）") + "</p>" +
+        '<p class="bh-fine">' + bi("Same numbers as the test-case table. Hover or tap a line.", "編號和測試案例表相同。滑過或點一下看內容。") + "</p>" +
+        '<p class="bh-sub">' + bi("One GPU", "單卡") + "</p>" +
+        '<ol class="bh-plan">' + [1, 2, 3, 4, 5, 6].map(function (n) { return row(by(n), bi(by(n)[1], by(n)[2]), C[n]); }).join("") + "</ol>" +
+        '<p class="bh-sub">' + bi("Whole machine, 8 GPUs, in this order (⑦ = 70 / 30 mix)", "整台 8 卡，依序（⑦＝70／30 混合）") + "</p>" +
+        '<ol class="bh-plan">' + c7("direct") + row(by(9), bi(by(9)[1], by(9)[2]), C[9]) + c7("litellm") + c7("redis") + row(by(8), bi(by(8)[1], by(8)[2]), C[8]) + "</ol>" +
+        '<p class="bh-fine">' + bi("Also: new driver check (before the run, " + (STL[(X.driver || {}).st] || STL.todo)[0].toLowerCase() + "), cut-in test (one GPU, after ⑥, " + (STL[(X.cutin || {}).st] || STL.todo)[0].toLowerCase() + ").",
+          "另外：新驅動比對（開跑前，" + (STL[(X.driver || {}).st] || STL.todo)[1] + "）、插隊實驗（單卡，⑥ 之後，" + (STL[(X.cutin || {}).st] || STL.todo)[1] + "）") + "</p>" +
+        '<p class="bh-fine"><a href="customize.html#plan-cases">' + bi("Test-case table →", "測試案例表 →") + "</a></p>";
+    });
   }
 
   /* 2. History: name -> stages -> requests -> input / output */
