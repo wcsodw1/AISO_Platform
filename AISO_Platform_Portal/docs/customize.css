@@ -1271,3 +1271,8 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-vmeas-p .cz-vf-fold>summary,.cz .cz-vmeas-p .cz-vf-fold>summary>.lg-en,.cz .cz-vmeas-p .cz-vf-fold>summary>small.zhs,.cz .cz-vmeas-p .cz-vf-fold>summary .cz-vf-hint small.zhs,.cz .cz-vmeas-p .cz-vkvd>summary,.cz .cz-vmeas-p .cz-vkvd>summary small.zhs{font-size:19px}
 .cz .cz-vmeas-p details.cz-fold2>summary.cz-vf-kh,.cz .cz-vmeas-p details.cz-fold2>summary.cz-vf-kh>.lg-en,.cz .cz-vmeas-p details.cz-fold2>summary.cz-vf-kh>small.zhs{font-size:20px}
 .cz .cz-vmeas-p .cz-vf-a,.cz .cz-vmeas-p .cz-vf-a small.zhs{font-size:18px}
+/* David 12/29「標題要比下面小標題大一點」「參照 .md 的 h1-h6」: one heading scale, every level one step bigger than the next
+   H1 page hero · H2 block (2 計算) 30px · H3 part (2.1) 24px · H4 step 21px · H5 sub-item (2a) 20px · H6 fold label (公式 6) 19px · body 16px */
+.cz h3.cz-vh{font-size:30px;line-height:1.2}
+.cz h3.cz-vh small.zhs{font-size:30px;font-weight:800}
+.cz h3.cz-vh>i{flex:0 0 44px;width:44px;height:44px;font-size:24px}

@@ -1813,7 +1813,7 @@
     var lvl = function (el) { return !el || el.nodeType !== 1 ? 0 : el.classList.contains("cz-vf-step") ? 1 : el.classList.contains("cz-vf-kh") ? 2 : el.matches("details.cz-fold1") ? 1 : el.matches("details.cz-fold2") ? 2 : 0; };
     [1, 2].forEach(function (L) {
       $$(L === 1 ? "p.cz-vf-step" : "p.cz-vf-kh", root).forEach(function (h) {
-        var d = document.createElement("details"); d.className = "cz-fold cz-fold" + L; d.open = true;
+        var d = document.createElement("details"); d.className = "cz-fold cz-fold" + L;
         var sm = document.createElement("summary"); sm.className = h.className; sm.innerHTML = h.innerHTML; d.appendChild(sm);
         var n = h.nextSibling; while (n) { var nx = n.nextSibling, k = lvl(n); if (k && k <= L) break; d.appendChild(n); n = nx; }
         h.parentNode.replaceChild(d, h);
@@ -1941,7 +1941,7 @@
   function visPlugIn() {
     var d = vfDefs(), bi = vfBi, f3 = function (v) { return v.toFixed(3); };
     var KVR = VF_K.map(function (k) { return "<b>" + f3(vfKV(k)) + " GB</b> (" + k + "K)"; });
-    return '<details class="cz-vkvd" open><summary>' + bi("Memory Budget parameter table: the values put in", "Memory Budget 計算參數總表：代入的數值") + "</summary>" +
+    return '<details class="cz-vkvd"><summary>' + bi("Memory Budget parameter table: the values put in", "Memory Budget 計算參數總表：代入的數值") + "</summary>" +
       vfTable([["Symbol", "符號"], ["Meaning", "意思"], ["Value", "現行值"]], d.SYM, "cz-vf-t cz-vf-sym") + "</details>" +
       vfStep(1, "Requests at once", "同時請求數") +
       '<div class="cz-fx">C = N × p = 500 × 20% = <b>100</b><br>C<sub>m</sub> = C × s<sub>m</sub> = 100 × 1/3 ≈ <b>33.3</b><br>T = T<sub>in</sub> + T<sub>out</sub> = 4,096 / 8,192 / 16,384 + 1,024 = <b>5,120 / 9,216 / 17,408</b></div>' +
@@ -2047,8 +2047,8 @@
     var INP = ["4K", "8K", "16K"], MEAS = [61.5, 63.8, 68.3];
     var wSum = KVU.reduce(function (a, m) { return a + m[1]; }, 0);
     var kvSum = INP.map(function (_, j) { return KVU.reduce(function (a, m) { return a + 5 * m[2][j]; }, 0); });
-    /* David 12/28 「每個要能展開跟收放」: each part 2.1–2.3 is a <details>, open by default */
-    var fold = function (h) { var e = h.lastIndexOf("</div>"); h = h.slice(0, e) + "</details>" + h.slice(e + 6); return h.replace(/^<div class="([^"]+)"><h4>/, '<details class="$1" open><summary><h4>').replace("</h4>", "</h4></summary>"); };
+    /* David 12/28 「每個要能展開跟收放」, 12/29 「預設是收起點擊才展開」: each part 2.1–2.3 is a <details>, closed by default */
+    var fold = function (h) { var e = h.lastIndexOf("</div>"); h = h.slice(0, e) + "</details>" + h.slice(e + 6); return h.replace(/^<div class="([^"]+)"><h4>/, '<details class="$1"><summary><h4>').replace("</h4>", "</h4></summary>"); };
     /* David 12/29 「套用到我目前模擬的model之前先呈現完整公式 如剛貼給你chatgpt的整理方式」「公式在這裡」: 2.1 is the full formula; the simulation moves to 2.2 */
     /* David 12/28 「之前完整的kv計算方式呢」: KV worked out from each model's structure (shown in 2.2 step 2) */
     var layer = '<details class="cz-vkvd"><summary>' + bi("Layer by layer, 5 users per model (click to open)", "逐層代入，每模型 5 人（點擊展開）") + '</summary>' +
@@ -2089,7 +2089,7 @@
         var rt = (MEAS[j] - wSum - kvSum[j]) / 3, T = { w: 0, kv: 0, rt: 0, h: 0, sub: 0 };
         var rows = KVU.map(function (m) { var kv = 5 * m[2][j], base = m[1] + kv + rt, h = base * 0.15; T.w += m[1]; T.kv += kv; T.rt += rt; T.h += h; T.sub += base + h;
           return "<tr><th>" + m[0] + "</th><td>5</td><td>" + m[1].toFixed(1) + " GB</td><td>" + kv.toFixed(1) + " GB</td><td>" + rt.toFixed(1) + " GB</td><td>" + h.toFixed(1) + " GB</td><td><b>" + (base + h).toFixed(1) + " GB</b></td></tr>"; }).join("");
-        return '<details class="cz-vmf"' + (j === 2 ? " open" : "") + "><summary>" + bi("Input " + n, "輸入 " + n) + ' <span class="cz-vmf-t">' + T.sub.toFixed(1) + " / 96 GB</span></summary>" +
+        return '<details class="cz-vmf"><summary>' + bi("Input " + n, "輸入 " + n) + ' <span class="cz-vmf-t">' + T.sub.toFixed(1) + " / 96 GB</span></summary>" +
           '<div class="wq-cap"><table class="cz-tb cz-vmeas-t">' + th([["Model", "模型"], ["NP", "NP"], ["Weights", "權重"], ["KV cache", "KV cache"], ["Runtime", "執行開銷"], ["Headroom", "餘裕"], ["Subtotal", "小計"]]) +
           "<tbody>" + rows + '<tr class="cz-vmf-tot"><th>' + bi("Total", "合計") + "</th><td>15</td><td>" + T.w.toFixed(1) + " GB</td><td>" + T.kv.toFixed(1) + " GB</td><td>" + T.rt.toFixed(1) + " GB</td><td>" + T.h.toFixed(1) + ' GB</td><td><b class="cz-vm-good">' + T.sub.toFixed(1) + " GB</b> / 96</td></tr></tbody></table></div></details>";
       }).join("") +
@@ -2097,7 +2097,7 @@
         [["Runtime is the measured remainder, about 1 GB per GPU, split over the three models.", "執行開銷取實測剩餘量，每卡約 1 GB，平均分給三個模型。"],
           ["The old 5 GB per model is not used here.", "這裡不再用每模型 5 GB。"]],
         ["Measured remainder = measured − weights − KV.", "實測剩餘量＝實測 − 權重 − KV。"]) + "</details>" +
-      '<details class="cz-vkvd" open><summary>' + bi("Interactive calculation: change input, NP and runtime", "互動計算：調整輸入、NP 與執行開銷") + "</summary>" + visCalcTool() + "</details>" +
+      '<details class="cz-vkvd"><summary>' + bi("Interactive calculation: change input, NP and runtime", "互動計算：調整輸入、NP 與執行開銷") + "</summary>" + visCalcTool() + "</details>" +
       notes([["First word, slowest request: 13.7 s (4K) to 55.8 s (16K), the worst case with 15 requests sent at once.", "首字最慢一筆：13.7 秒（4K）到 55.8 秒（16K），是 15 人同時送出的最壞情況。"],
         ["Round 1 measured; rounds 2 and 3 still to run.", "第 1 輪實測，還要補第 2、3 輪。"],
         ["Test output is 1,024 tokens (paper mean 359 [21], longer value as a stress test). Cutting it to 512 lowers KV by only about 0.3 GB per GPU at 15 users, so these figures stand.", "測試輸出 1,024 tokens（論文平均 359 [21]，壓力測試取較長值）。改成 512 時每卡 15 人的 KV 只少約 0.3 GB，記憶體數字不變。"],
