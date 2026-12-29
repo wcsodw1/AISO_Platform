@@ -13,7 +13,10 @@
         "≤5 s first token up to 2 per model; from 3, 6.8 s, long answers still ≥20 tok/s",
         "每模型 2 人首字 ≤5 秒；3 人起首字 6.8 秒，長回答仍 ≥20 tok/s"
       ],
-      "mem": 57.4
+      "mem": 57.4,
+      "ctx": [
+        23552
+      ]
     },
     "2": {
       "st": "done",
@@ -25,7 +28,10 @@
         "3 per model still ≥20 tok/s, 3.3 s; cache on beats off (20.2 vs 13.6 at 3)",
         "每模型 3 人仍 ≥20 tok/s、首字 3.3 秒；cache 開比全關快（3 人 20.2 vs 13.6）"
       ],
-      "mem": 63.4
+      "mem": 63.4,
+      "ctx": [
+        81920
+      ]
     },
     "3": {
       "st": "done",
@@ -37,7 +43,10 @@
         "16K: 9.2 s at 1 per model; <12 tok/s from 2",
         "16K 1 人首字 9.2 秒；2 人起 <12 tok/s"
       ],
-      "mem": 64.2
+      "mem": 64.2,
+      "ctx": [
+        98304
+      ]
     },
     "4": {
       "st": "done",
@@ -49,7 +58,10 @@
         "≤5 s up to 2 per model; short tool replies skew tok/s, long answers 30 at 3",
         "每模型 2 人首字 ≤5 秒；短工具回應 tok/s 不準，長回答 3 人仍 30"
       ],
-      "mem": 57.4
+      "mem": 57.4,
+      "ctx": [
+        23552
+      ]
     },
     "5": {
       "st": "done",
@@ -65,6 +77,9 @@
       "mem_note": [
         "Test team's sampler; the request log shows 80.1",
         "測試部取樣器的值；請求紀錄裡是 80.1"
+      ],
+      "ctx": [
+        245760
       ]
     },
     "6": {
@@ -77,7 +92,15 @@
         "32K 18.8 s, 64K 37.7 s at 1 per model; queueing from 2",
         "32K 1 人首字 18.8 秒、64K 37.7 秒；2 人起明顯排隊"
       ],
-      "mem": 67.3
+      "mem": 67.3,
+      "ctx": [
+        100096,
+        132352
+      ],
+      "ctx_note": [
+        "32K / 64K",
+        "32K／64K"
+      ]
     },
     "8": {
       "st": "todo"
@@ -310,5 +333,6 @@
     "ttft": [
       5
     ]
-  }
+  },
+  "est_note": "2.2 estimate = sum over Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B of SizingCore.modelBudget(q4km, context=ctx, concurrent=1, kv f16, page runtime/headroom); ctx = llama.cpp ctx-size per model at the largest users tested (R&D 12/29, 2_run_cell.py plan)"
 }

@@ -2174,6 +2174,13 @@
   var HPE2 = null, hbi = function (en, zh) { return en + '<small class="zhs">' + zh + "</small>"; }, HPE2L = { todo: ["To be tested", "待測"], run: ["Testing", "測試中"], done: ["Done", "完成"] };
   function hpe2St(o) { o = o || { st: "todo" }; var t = HPE2L[o.st] || HPE2L.todo;
     return '<b class="cz-hst ' + (o.st || "todo") + '">' + hbi(t[0] + (o.prog ? " · " + o.prog[0] : ""), t[1] + (o.prog ? "・" + o.prog[1] : "")) + "</b>" + (o.res ? " " + hbi(o.res[0], o.res[1]) : ""); }
+  /* 2.2 estimate for one GPU of HPE-2: the 2.1 formula (modelBudget) summed over the three models, context = llama.cpp ctx-size per model (R&D 12/29) */
+  function hpe2Est(ctx) {
+    var all = [].concat(C.MODELS || [], C.VIS_MODELS || [], C.GEMMA26 ? [C.GEMMA26] : []), t = 0;
+    ["gemma4-26b", "qwen36-35b", "qwen38-27b"].forEach(function (id) { var m = all.filter(function (x) { return x.id === id; })[0];
+      if (m) t += C.modelBudget(m, { quant: "q4km", context: ctx, concurrent: 1, kvBits: 16, runtimeGB: RUNTIME, headroomPct: HEAD }).total; });
+    return t.toFixed(1);
+  }
   function hpe2Fill() {
     if (!HPE2) return;
     [].forEach.call(document.querySelectorAll(".cz-hpe2:not([data-done])"), function (el) {
@@ -2181,9 +2188,11 @@
       var C = HPE2.cases || {}, NUM = ["①", "②", "③", "④", "⑤", "⑥"], h = '<p class="cz-hpe2-h">' + hbi("12/29 retest (PRO6000-HPE-2)", "12/29 重測（PRO6000-HPE-2）") + "</p><ul>";
       if (el.getAttribute("data-k") === "c22") {
         h += NUM.map(function (x, i) { var c = C[i + 1] || {};
-          return "<li>" + x + " " + hpe2St(c) + (c.mem != null ? '<br><span class="cz-hmem">' + hbi("Measured peak memory: " + c.mem + " GB per GPU", "實測最高顯存：" + c.mem + " GB／卡") + "</span>" : "") + "</li>"; }).join("") + "</ul>" +
-          '<p class="cz-fine">' + hbi("One GPU, three models on it, 3 rounds per cell; R&D recomputed every request (0 failures, 0 cache-rule breaks). The formula estimate for each case will be placed next to the measured value once R&D provides it.",
-            "單卡、三個模型同卡、每格 3 輪；研發部從每筆請求重算（0 失敗、0 違反 cache 規則）。各情境的公式預估值，研發部提供後放在實測值旁邊對照。") + "</p>";
+          return "<li>" + x + " " + hpe2St(c) + (c.mem != null ? '<br><span class="cz-hmem">' + hbi("Measured " + Number(c.mem).toFixed(1) + " GB", "實測 " + Number(c.mem).toFixed(1) + " GB") + "</span>" +
+            (c.ctx ? "／" + '<span class="cz-hest">' + hbi("Estimate ", "預估 ") + c.ctx.map(hpe2Est).join("／") + " GB" + (c.ctx_note ? "（" + hbi(c.ctx_note[0], c.ctx_note[1]) + "）" : "") + "</span>" : "") +
+            hbi(" per GPU", "／卡") : "") + "</li>"; }).join("") + "</ul>" +
+          '<p class="cz-fine">' + hbi("One GPU, three models on it, 3 rounds per cell; R&D recomputed every request (0 failures, 0 cache-rule breaks). Estimate = the 2.1 formula: each model's (weights + KV + runtime) × (1 + headroom), KV from each model's llama.cpp ctx at the largest users tested. Measured = nvidia-smi peak.",
+            "單卡、三個模型同卡、每格 3 輪；研發部從每筆請求重算（0 失敗、0 違反 cache 規則）。預估＝2.1 同一套公式：三個模型各自（權重＋KV＋runtime）×（1＋安全餘裕），KV 用各模型 llama.cpp ctx（測到的最大人數）。實測是 nvidia-smi 峰值。") + "</p>";
       } else {
         h += (HPE2.runs7 || []).map(function (r) { return "<li>" + hbi("⑦ Peak 100 users · " + r.en, "⑦ 巔峰 100 人・" + r.zh) + " " + hpe2St(r) + "</li>"; }).join("") + "</ul>" +
           '<p class="cz-fine">' + hbi("When ⑦ finishes: most requests at once per server, first token p95 and slowest tok/s per request, for each of the three runs.", "⑦ 跑完後換成實測：每台最多同時幾個請求、首字 p95、每請求最慢 tok/s，三組分開列。") + "</p>";
