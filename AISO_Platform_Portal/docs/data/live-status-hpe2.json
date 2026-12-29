@@ -1,7 +1,7 @@
 {
  "machine": "PRO6000-HPE-2 · 8 × RTX PRO 6000 Blackwell 96 GB",
  "label": "PRO6000-HPE-2",
- "checked_at": "2026-12-29 16:08",
+ "checked_at": "2026-12-29 16:13",
  "stale_min": 15,
  "ok": true,
  "gpus": [
@@ -63,9 +63,9 @@
   }
  ],
  "downloads": {
-  "done": 2,
+  "done": 4,
   "of": 4,
-  "updated": "16:08",
+  "updated": "16:13",
   "items": [
    {
     "model": "Gemma 4 26B",
@@ -79,11 +79,11 @@
    {
     "model": "Qwen3.6 35B",
     "file": "Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
-    "gb": 19.1,
+    "gb": 22.1,
     "total_gb": 22.1,
-    "pct": 86.2,
-    "mbs": 19.0,
-    "state": "dl"
+    "pct": 100.0,
+    "mbs": 0.0,
+    "state": "ok"
    },
    {
     "model": "Qwen3.8 27B",
@@ -97,11 +97,11 @@
    {
     "model": "Inkling 2 Mini",
     "file": "Inkling-2-Mini-UD-Q4_K_M.gguf",
-    "gb": 9.5,
+    "gb": 16.6,
     "total_gb": 16.6,
-    "pct": 57.1,
-    "mbs": 16.7,
-    "state": "dl"
+    "pct": 100.0,
+    "mbs": 31.5,
+    "state": "ok"
    }
   ]
  }
