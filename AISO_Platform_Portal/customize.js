@@ -2212,6 +2212,9 @@
           if (r.notes) lv += r.notes.slice(0, 1).map(function (t) { return '<br><span class="cz-fine">' + hbi(t[0], t[1]) + "</span>"; }).join("");
           return "<li>" + (r.lbl ? hbi("⑦ " + r.lbl[0], "⑦ " + r.lbl[1]) : hbi("⑦ Peak 100 users · " + r.en, "⑦ 巔峰 100 人・" + r.zh)) + " " + hpe2St(r) + lv + "</li>"; }).join("") +
           /* ⑨ is a worst-case reference only (R&D 12/29): not used for the machine count; first token amber (no red), tok/s per grades */
+          /* ⑧ daily-use reference (R&D 12/29): not used for the machine count either */
+          ((C[8] || {}).st === "done" ? '<li class="cz-h7">' + hbi("Daily-use reference (⑧): 100 people using it over time, at most 13 requests running at once; ", "日常參考（⑧）：100 人陸續使用，同時在跑最多 13 個請求，") +
+            '<b class="g">' + hbi("first-token p95 0.9 s, all ≥20 tok/s.", "首字 p95 0.9 秒、全部 ≥20 tok/s。") + "</b></li>" : "") +
           ((C[9] || {}).st === "done" ? '<li class="cz-h7">' + hbi("Worst-case reference (⑨): all 100 send their last question at once, cache off; ", "最壞情況參考（⑨）：100 人同時送出最後一題、cache 全關，") +
             '<b class="o">' + hbi("first-token p95 ≈24 s,", "首字 p95 約 24 秒，") + "</b> " + '<b class="' + gk(6) + '">' + hbi("slowest users 6–10 tok/s", "最慢的人 6～10 tok/s") + "</b>" +
             hbi("; machine planning still follows ⑦.", "；機台規劃仍以 ⑦ 為準。") + "</li>" : "") + "</ul>" +

@@ -112,15 +112,51 @@
       ]
     },
     "8": {
-      "st": "run",
+      "st": "done",
       "prog": [
-        "8 GPUs, 100 users, new unused inputs, started 23:22",
-        "8 張卡，100 人，新的未用過題目，23:22 開始"
+        "3 rounds done; checked by R&D",
+        "3 輪完成；研發部已核對"
       ],
       "note": [
-        "New, unused questions (being prepared); reusing questions needs David's agreement",
-        "用新的、未用過的題目（準備中）；重複使用須 David 同意"
-      ]
+        "New, unused questions",
+        "用新的、未用過的題目"
+      ],
+      "res": [
+        "100 people in daily use (staggered start, read-then-ask): first-token p95 0.9 s, slowest user 28 tok/s, all ≥20 tok/s",
+        "100 人日常使用（陸續上線、看完再問）：首字 p95 0.9 秒，每人最慢 28 tok/s，全部 ≥20 tok/s"
+      ],
+      "rounds": [
+        {
+          "r": 1,
+          "p50": 0.46,
+          "p95": 0.89,
+          "max": 2.58,
+          "tok": 36.7,
+          "pct": 100
+        },
+        {
+          "r": 2,
+          "p50": 0.47,
+          "p95": 0.94,
+          "max": 1.26,
+          "tok": 27.9,
+          "pct": 100
+        },
+        {
+          "r": 3,
+          "p50": 0.47,
+          "p95": 0.94,
+          "max": 1.44,
+          "tok": 32.6,
+          "pct": 100
+        }
+      ],
+      "mem": [
+        75.2
+      ],
+      "fail": 0,
+      "req": 1940,
+      "max_running": "12–13"
     },
     "9": {
       "st": "done",
@@ -366,7 +402,10 @@
       "en": "direct, no KV reuse",
       "zh": "直連，不重用",
       "st": "run",
-      "prog": ["8 GPUs, 100 users, 1 round (inputs only enough for 1), started 00:02", "8 張卡，100 人，1 輪（題目只夠 1 輪），00:02 開始"],
+      "prog": [
+        "8 GPUs, 100 users, 1 round (inputs only enough for 1), started 00:02",
+        "8 張卡，100 人，1 輪（題目只夠 1 輪），00:02 開始"
+      ],
       "stage": "hpe2-C-100-direct-np100_off",
       "note": [
         "New, unused questions (being prepared); reusing questions needs David's agreement",
