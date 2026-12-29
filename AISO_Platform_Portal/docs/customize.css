@@ -1316,3 +1316,4 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-vcase-notes{margin-top:4px}
 .cz .cz-vcase-notes ul{padding:4px 16px 12px 44px;margin:0}
 @media (max-width:640px){.cz .cz-vcase-dl{grid-template-columns:1fr;padding-left:16px}}
+@media (max-width:640px){.cz details.cz-vcase-it>summary{flex-wrap:wrap;gap:6px 10px}.cz details.cz-vcase-it .cz-vcase-nm{flex:1 1 calc(100% - 60px)}.cz details.cz-vcase-it .cz-vcase-st{flex-basis:100%;padding-left:46px;white-space:nowrap}}
