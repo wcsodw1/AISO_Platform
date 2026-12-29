@@ -59,7 +59,7 @@
     ".bh-mbar button:hover .bh-pp,.bh-mbar button:focus .bh-pp{display:block}.bh-mh{margin:0 0 4px;font-size:20px;color:#9fd8ff;font-weight:700}",
     ".bh-plan li{grid-template-columns:30px 1fr auto}.bh-plan .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}",
     ".bh-plan .st{white-space:nowrap;color:#e8c46a}.bh-plan .st.run{color:#9fd8ff}.bh-plan .st.done{color:#6fdc9a}.bh-sub{margin:10px 0 2px;color:#e8d98a;font-weight:700}",
-    ".bh-gpus{list-style:none;margin:0 0 10px;padding:0;font-size:16px}.bh-gpus li{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.08);color:#c9bfa9}.bh-gpus li.run{color:#f3ead8}.bh-gpus b{color:#9fd8ff;margin-right:6px}",
+    ".bh-gpus{list-style:none;margin:0 0 10px;padding:0;font-size:16px}.bh-gpus li{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.08);color:#c9bfa9}.bh-gpus li.run{color:#f3ead8}.bh-gpus li.ok .s{color:#6fdc9a}.bh-gpus li.bad .s{color:#ef8f78}.bh-gpus b{color:#9fd8ff;margin-right:6px}",
     ".bh-m{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:0 0 10px}",
     ".bh-m div{border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:8px 10px}.bh-m small{display:block;font-size:16px;color:#c9bfa9}.bh-m b{font-size:22px;color:#f3ead8}",
     ".bh-m .g b{color:#6fdc9a}.bh-m .o b{color:#e8c46a}.bh-m .r b{color:#ef8f78}.bh-m .wide{grid-column:1/-1}.bh-m .wide b{font-size:18px}"
@@ -161,13 +161,16 @@
           (p.of ? '<span class="bar"><i style="width:' + Math.min(100, 100 * (p.step || 0) / p.of) + '%"></i></span><span>' + esc(p.step) + " / " + esc(p.of) + "</span>" : "") +
           "<span>" + bi("updated ", "更新 ") + esc(String(p.time).slice(11, 16)) + "</span>"
           : "<b>" + bi("No test running", "目前沒有測試在跑") + "</b><span>" + bi(m.label + " · last: " + esc(nm[0]) + ", finished " + esc(p.time), m.label + "・上一次：" + esc(nm[1]) + "，" + esc(p.time) + " 完成") + "</span>") + "</div>";
-      if (p.gpus && p.gpus.length) st += '<ul class="bh-gpus">' + p.gpus.map(function (g) { var gn = nameOf(g.stage); var on = !/done|finish|idle|stop/i.test(g.state || "");
-        return '<li class="' + (on ? "run" : "") + '"><b>GPU ' + esc(g.gpu) + "</b> " + bi(esc(gn[0]), esc(gn[1])) + (g.of ? " · " + esc(g.step) + " / " + esc(g.of) : "") + " · " + (on ? bi("running", "測試中") : bi("done", "完成")) + "</li>"; }).join("") + "</ul>";
+      /* per-GPU state: running / done / stopped (a stopped run is shown as stopped, and void when the test team voids it; never as done) */
+      if (p.gpus && p.gpus.length) st += '<ul class="bh-gpus">' + p.gpus.map(function (g) { var gn = nameOf(g.stage), t = String(g.state || "");
+        var k = /stop|fail|error|abort/i.test(t) ? "bad" : /done|finish|idle/i.test(t) ? "ok" : "run";
+        var lab = k === "bad" ? (/作廢|void/i.test(t) ? bi("stopped, void", "已停止・作廢") : bi("stopped", "已停止")) : k === "ok" ? bi("done", "完成") : bi("running", "測試中");
+        return '<li class="' + k + '"><b>GPU ' + esc(g.gpu) + "</b> " + bi(esc(gn[0]), esc(gn[1])) + (g.of ? " · " + esc(g.step) + " / " + esc(g.of) : "") + ' · <span class="s">' + lab + "</span></li>"; }).join("") + "</ul>";
       return text(D + p.stage + "/requests.jsonl").then(function (t) {
         var rows = rowsOf(t), r = rows[rows.length - 1], key = p.stage + (r ? (r.qid || "") + r.time : "");
         if (key === lastKey && live.querySelector(".bh-st")) { live.querySelector(".bh-st").outerHTML = st; return; }
         lastKey = key;
-        if (!r) { live.innerHTML = H2 + st + '<p class="bh-fine">' + bi("Warming up: the first request has not finished yet.", "暖機中：第一筆請求還沒完成。") + "</p>"; return; }
+        if (!r) { live.innerHTML = H2 + st + '<p class="bh-fine">' + bi("No finished request yet. Multi-turn runs write their requests only when the whole conversation has finished.", "還沒有完成的請求。多輪對話要整段跑完，才會寫出第一筆。") + "</p>"; return; }
         return promptOf(r.qid || r.prompt_id).then(function (pr) { var o = io(r, pr, true); live.innerHTML = H2 + st + metrics(r, rows, p.stage) + o.html; play(live, o, "live"); });
       });
     });
