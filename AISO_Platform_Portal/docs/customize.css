@@ -1134,7 +1134,7 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 #plan-s1c .cz-tb input.cz-vmix{width:56px}
 @media(max-width:900px){#plan-s1c .cz-tb{table-layout:auto;min-width:820px}}
 .cz .cz-vtk-t{display:block;margin-top:6px;font-size:16px;color:#e8d98a;font-weight:600}.cz .cz-vtest b{color:#e8d98a;margin-right:8px}
-.cz .cz-vtag{display:inline-block;margin:0 6px 0 2px;padding:1px 8px;border:1px solid #e8d98a;border-radius:10px;font-size:16px;color:#e8d98a;vertical-align:middle;line-height:1.3}.cz .cz-vtag small.zhs{font-size:16px}
+.cz .cz-vtag{display:inline-block;margin:0 6px 0 2px;padding:1px 8px;border:1px solid #e8d98a;border-radius:0;font-size:16px;color:#e8d98a;vertical-align:middle;line-height:1.3}.cz .cz-vtag small.zhs{font-size:16px}
 /* David 12/29 「公式標題還是沒有清楚呈現」: 2.1 sub-levels - A–E white 20px with a rule; formula titles carry a gold number chip */
 .cz .cz-vis-step .cz-sub,.cz #memory .cz-sub{font-size:20px;font-weight:800;color:#fff;padding-bottom:6px;border-bottom:1px solid rgba(232,217,138,.35)}
 .cz .cz-vf-h{margin:20px 0 8px;font-size:18px;font-weight:700;color:#fff}
@@ -1145,3 +1145,4 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 /* phones: the 14-formula table stacks one formula per row block (number + item, formula, uses) so nothing is cut */
 @media(max-width:600px){.cz .cz-vf-ab thead{display:none}.cz .cz-vf-ab,.cz .cz-vf-ab tbody,.cz .cz-vf-ab tr{display:block;width:100%}.cz .cz-vf-ab tr{padding:10px 12px;border-bottom:1px solid var(--ln)}.cz .cz-vf-ab th,.cz .cz-vf-ab td{display:block;padding:3px 0;border:0;font-size:16px;white-space:normal}.cz .cz-vf-ab th{color:#e8d98a}.cz .cz-vf-ab td:nth-child(2){font-weight:700}.cz .cz-vf-ab td:last-child{white-space:normal}.cz .cz-vf-ab td:last-child::before{content:"Uses\3000用到\3000";color:var(--mut)}}
 .cz .cz-vtest-i{font-style:normal;font-weight:700;color:#e8d98a;margin-left:12px;white-space:nowrap}
+.cz .cz-vtest-i[title]{cursor:help}.cz .cz-vtest-q{display:inline-block;margin-left:6px;width:22px;height:22px;line-height:20px;text-align:center;border:1px solid #e8d98a;font-style:normal;font-size:16px}
