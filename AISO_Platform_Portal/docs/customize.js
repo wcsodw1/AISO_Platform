@@ -1798,6 +1798,7 @@
     return '<div class="cz-vf-note"><p class="cz-vf-nh">' + vfBi(head[0], head[1]) + (hov ? vfQ(hov[0], hov[1]) : "") + '</p><ul class="cz-vf-l">' +
       items.map(function (it) { return "<li>" + vfBi(it[0], it[1]) + "</li>"; }).join("") + "</ul></div>";
   }
+  function vfFold(id, k, en, zh) { return '<details class="cz-vf-fold" id="' + id + '"><summary><span class="cz-vf-no">' + k + "</span>" + vfBi(en, zh) + '<span class="cz-vf-hint">' + vfBi(" (click to open)", "（點擊展開）") + "</span></summary>"; }
   function vfRes(en, zh) { return '<p class="cz-vf-res">' + vfBi("Result: " + en, "得到：" + zh) + "</p>"; }
   function vfFlow(items) {
     return '<ol class="cz-vf-flow">' + items.map(function (it, i) {
@@ -1811,7 +1812,7 @@
       ["3", ["Requests per model", "各模型請求數"], "C<sub>m,i</sub> = C<sub>i</sub> × s<sub>m</sub>", "#2, s<sub>m</sub>"],
       ["4", ["Tokens per request", "每請求總 tokens"], "T<sub>i</sub> = T<sub>in,i</sub> + T<sub>out</sub>", "T<sub>in</sub>, T<sub>out</sub>"],
       ["5", ["KV per token, per attention layer", "每 token、每 attention 層 KV"], "e<sub>ℓ</sub> = 2 × H<sub>KV,ℓ</sub> × D<sub>ℓ</sub> × b", "H<sub>KV</sub>, D<sub>ℓ</sub>, b"],
-      ["6", ["KV cache per request", "每請求 KV cache"], "KV<sub>m</sub>(T) <span>" + vfBi("(formula 6 below)", "（見下方公式 6）") + "</span>", "#4, #5"],
+      ["6", ["KV cache per request", "每請求 KV cache"], "KV<sub>m</sub>(T) " + '<a class="cz-vback cz-vf-open" href="#vfF6">' + vfBi("▸ Open formula 6", "▸ 點擊展開公式 6") + "</a>", "#4, #5"],
       ["7", ["KV per model", "每模型 KV 合計"], "K<sub>m</sub> = Σ<sub>i</sub> C<sub>m,i</sub> × KV<sub>m</sub>(T<sub>i</sub>)", "#3, #6"],
       ["8", ["Planned memory per model", "每模型規劃顯存"], "M<sub>m</sub> = (M<sub>w,m</sub> + K<sub>m</sub> + R<sub>m</sub>) × (1 + h)", "#7, M<sub>w</sub>, R, h"],
       ["9", ["Total memory budget", "總 Memory Budget"], "M<sub>total</sub> = Σ<sub>m</sub> M<sub>m</sub>", "#8"]];
@@ -1847,19 +1848,20 @@
       vfTable(H, d.A.slice(0, 4), "cz-vf-t cz-vf-ab") +
       vfStep(2, "KV cache per request", "每請求 KV cache") +
       vfTable(H, d.A.slice(4, 6), "cz-vf-t cz-vf-ab") +
-      vfKh(bi("Formula 6", "公式 6"), "Full form", "完整形式") +
+      /* David 12/29 「公式的部分點擊展開 公式的顏色要不同」: full forms fold (closed), formulas in their own colour */
+      vfFold("vfF6", bi("Formula 6", "公式 6"), "Full form", "完整形式") +
       '<div class="cz-fx">KV<sub>m</sub>(T) = Σ<sub>ℓ∈Full</sub> e<sub>ℓ</sub> × T + Σ<sub>ℓ∈Sliding</sub> e<sub>ℓ</sub> × min(T, W<sub>ℓ</sub>) + S<sub>linear,m</sub></div>' +
       '<ul class="cz-vf-l"><li>' + bi("Full attention: KV grows with every token.", "全注意力：KV 隨 token 數增加。") + "</li>" +
       "<li>" + bi("Sliding window: keeps at most W tokens.", "滑動視窗：最多保留視窗長度 W。") + "</li>" +
       "<li>" + bi("Linear attention: a fixed state S_linear per request.", "線性注意力：每請求固定狀態 S_linear。") + "</li>" +
       "<li>" + bi("Formula 7: every request running at once holds its own KV until it ends.", "公式 7：每個同時進行的請求各佔一份 KV，到結束才釋放。") + "</li>" +
       "<li>" + bi("Each share grows token by token up to T = input + output.", "每份隨 token 增加，最多到 T＝輸入＋輸出。") + "</li>" +
-      "<li>" + bi("llama.cpp reserves the maximum at start: context = NP × (input + 1,024).", "llama.cpp 啟動時先配好上限：ctx ＝ NP ×（輸入＋1,024）。") + "</li></ul>" +
+      "<li>" + bi("llama.cpp reserves the maximum at start: context = NP × (input + 1,024).", "llama.cpp 啟動時先配好上限：ctx ＝ NP ×（輸入＋1,024）。") + "</li></ul></details>" +
       vfStep(3, "Memory, users per GPU and GPUs", "每卡顯存、人數與卡數") +
       vfTable(H, d.A.slice(6).concat(d.B), "cz-vf-t cz-vf-ab") +
-      vfKh(bi("Formula 11", "公式 11"), "Three models on one GPU", "三模型同卡") +
+      vfFold("vfF11", bi("Formula 11", "公式 11"), "Three models on one GPU", "三模型同卡") +
       '<p class="cz-vf-n">' + bi("Formulas 13 and 14 assume each model has its own GPUs. Three models on one GPU share one memory limit, so their slots cannot be added up:", "公式 13、14 用在各模型獨占 GPU。三模型同卡共用一份顯存，不能把各模型的 slot 上限直接相加：") + "</p>" +
-      '<div class="cz-fx">NP<sub>mem,ABC</sub> = ⌊(U ÷ (1 + h) − Σ M<sub>w</sub> − Σ R) ÷ (KV<sub>A</sub> + KV<sub>B</sub> + KV<sub>C</sub>)⌋</div>';
+      '<div class="cz-fx">NP<sub>mem,ABC</sub> = ⌊(U ÷ (1 + h) − Σ M<sub>w</sub> − Σ R) ÷ (KV<sub>A</sub> + KV<sub>B</sub> + KV<sub>C</sub>)⌋</div></details>';
   }
   /* 2.2 steps 1 and 2 with the current models: the parameter table, requests at once, then KV per request */
   function visPlugIn() {
