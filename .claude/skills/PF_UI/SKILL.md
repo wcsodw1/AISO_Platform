@@ -101,6 +101,13 @@ const out={};for(const e of document.body.querySelectorAll('*')){if(e.closest('[
 - Baselines are concrete, per item: "(vs llama.cpp standard settings, Gemma 4 26B)". Never a generic "baseline: the same engine without the technique" — David: 「看不懂」. The Without/With architecture picture names the baseline too: "llama.cpp（基準）", not "未採用 Colibri" (David: 「未採用不是就 llama.cpp」).
 - Before pushing, look at the changed block in BOTH languages: side-by-side text, missing numbers, glued tokens ("+16%5 人"), horizontal overflow. If any, it does not ship.
 
+## One-line conclusion + bullets, never a block of text (David 2026-12-29 「思考下觀看的人需要什麼資訊再放上 記得UI的呈現 可以條列式 這樣一坨看的人視覺上很辛苦也非常不清楚 請套用到整個介面 除非是像公式需要每一部很清楚」)
+- Before writing, ask what the reader needs to know; leave out the rest.
+- Any explanation longer than one sentence becomes: a one-line conclusion (bold) + bullets, one sentence each, the reader-relevant fact first.
+- Working, formulas behind a number and source notes go into a hover (○ / ?) or a collapsed section, not into the bullet.
+- Exception: formulas and step-by-step calculations stay as they are (each step must be clear).
+- Applies to every page. When you touch a page, convert any paragraph block you see in it.
+
 ## Before saying "done"
 `make export`, run the unit tests, curl every link you paste (localhost, LAN IP, live) and only paste the ones that return 200. Related skills: PF_Sync, PF_Bench.
 
