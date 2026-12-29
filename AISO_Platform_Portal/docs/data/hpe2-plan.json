@@ -120,7 +120,10 @@
     },
     "9": {
       "st": "run",
-      "prog": ["8 GPUs, 100 users, new unused inputs, started 22:54", "8 張卡，100 人，新的未用過題目，22:54 開始"],
+      "prog": [
+        "8 GPUs, 100 users, new unused inputs, started 22:54",
+        "8 張卡，100 人，新的未用過題目，22:54 開始"
+      ],
       "note": [
         "New, unused questions (being prepared); reusing questions needs David's agreement",
         "用新的、未用過的題目（準備中）；重複使用須 David 同意"
@@ -212,12 +215,90 @@
       "k": "litellm",
       "en": "LiteLLM, 1 process",
       "zh": "LiteLLM 1 個程序",
-      "st": "run",
+      "st": "done",
       "note": [
         "Same questions as the direct run; all servers restarted before the run; cache-rule check (David agreed 18:4x)",
         "與直連組使用同一批題目，開跑前 server 全部重起，cache 規則檢查（David 18:4x 同意）"
       ],
-      "prog": ["8 GPUs, 100 users, round 1 rerun from 22:37 after the fix", "8 張卡，100 人，修正後 22:37 重跑第 1 輪"]
+      "prog": [
+        "3 rounds done; checked by R&D (5,194 requests, 0 failures, 0 rule breaks)",
+        "3 輪完成；研發部已核對（5,194 筆，0 失敗，0 違規）"
+      ],
+      "res": [
+        "With one LiteLLM worker the machine outputs 38% fewer tokens and first-token p95 goes from 1.9 s to 13 s; the bottleneck is the proxy's single CPU core, not the GPUs",
+        "LiteLLM 只開 1 個程序時，整台出字少 38%、首字 p95 由 1.9 秒變 13 秒；瓶頸是 proxy 單核滿載，不是 GPU"
+      ],
+      "lv": [
+        {
+          "n": 100,
+          "ttft": 13.05,
+          "tok100": 10.7,
+          "pct": 96.3,
+          "mem": 75.3,
+          "fail": 0,
+          "req": 5194,
+          "rounds": 3
+        }
+      ],
+      "whole": {
+        "_note": "R&D 12/29, mean of 3 rounds; direct vs LiteLLM 1 process",
+        "rows": [
+          {
+            "k": "tps",
+            "en": "Whole-machine output tokens per s",
+            "zh": "整台每秒輸出 token",
+            "d": "2,390",
+            "l": "1,473",
+            "pct": -38
+          },
+          {
+            "k": "rps",
+            "en": "Requests finished per s",
+            "zh": "每秒完成請求",
+            "d": "18.8",
+            "l": "7.0",
+            "pct": -63
+          },
+          {
+            "k": "p50",
+            "en": "First token p50",
+            "zh": "首字 p50",
+            "d": "0.45–0.54 s",
+            "l": "5.7–6.1 s"
+          },
+          {
+            "k": "p95",
+            "en": "First token p95",
+            "zh": "首字 p95",
+            "d": "1.59–1.87 s",
+            "l": "12.65–13.05 s"
+          },
+          {
+            "k": "cpu",
+            "en": "Proxy CPU",
+            "zh": "proxy CPU",
+            "d": "—",
+            "l": [
+              "mean 92%, peak 105% (one core full)",
+              "平均 92%，最高 105%（一顆核心滿載）"
+            ]
+          }
+        ]
+      },
+      "notes": [
+        [
+          "Per-user tok/s and the ≥20 share look better than direct only because the proxy holds back part of the requests, so fewer users run on the GPUs at once; LiteLLM is not faster.",
+          "每人 tok/s 和 ≥20 佔比看起來比直連好，是因為 proxy 擋住了一部分請求，同時在 GPU 上跑的人變少；不代表 LiteLLM 比較快。"
+        ],
+        [
+          "23 retries (0.44%), all LiteLLM-to-llama-server connection errors; 15 of them moved to another GPU on retry with cache_n 0, no rule break; affinity otherwise normal.",
+          "重試 23 筆（0.44%），都是 LiteLLM 到 llama-server 的連線錯誤；其中 15 筆重試時換了卡，cache_n 是 0，沒有違規；其餘 affinity 正常。"
+        ],
+        [
+          "LiteLLM tok/s is measured at the client and includes proxy forwarding; direct uses the server timings.",
+          "LiteLLM 組的 tok/s 在 client 端量，含 proxy 轉送時間；直連用 server 的 timings。"
+        ]
+      ]
     },
     {
       "k": "c72",
@@ -258,8 +339,8 @@
         "用新的、未用過的題目（準備中）；重複使用須 David 同意"
       ],
       "prog": [
-        "Runs once it is installed and checked",
-        "裝好、測過才跑"
+        "To be tested: Redis must be installed first",
+        "待測：要先裝 Redis"
       ]
     }
   ],
