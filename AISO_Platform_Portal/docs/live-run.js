@@ -89,8 +89,9 @@
     cur = b.dataset.m; try { localStorage.setItem("bhMachine", cur); } catch (x) {} lastKey = ""; drawBar(); drawNext(); drawLive(); });
   var NAMES = {}, MODEL = {};
   var med = function (a) { a = a.filter(function (v) { return v != null && !isNaN(v); }).sort(function (x, y) { return x - y; }); return a.length ? a[Math.floor((a.length - 1) / 2)] : null; };
-  /* speed grades: tok/s per user >=20 good, 10-20 acceptable, <10 poor; first token <=15 s good, 15-30, >30 */
-  var gS = function (v) { return v >= 20 ? "g" : v >= 10 ? "o" : "r"; }, gT = function (v) { return v <= 15 ? "g" : v <= 30 ? "o" : "r"; };
+  /* speed grades (David 12/28, same as data/hpe2-plan.json grades): tok/s per user >=20 good, 12-20 acceptable, <12 fail;
+     first token <=5 s green, >5 s amber (no red until David decides whether to relax it) */
+  var gS = function (v) { return v >= 20 ? "g" : v >= 12 ? "o" : "r"; }, gT = function (v) { return v <= 5 ? "g" : "o"; };
   function metrics(r, rows, stage) {
     var card = function (k, en, zh, v) { return '<div class="' + k + '"><small>' + bi(en, zh) + "</small><b>" + v + "</b></div>"; };
     var tps = r.tok_s, tpot = tps ? (1000 / tps).toFixed(1) : null;
@@ -236,12 +237,16 @@
       P = P || {}; var C = P.cases || {}, R7 = P.runs7 || [], X = P.extra || {};
       var by = function (n) { return CASES[n - 1]; };
       /* extra items: status on the line; R&D-checked result and its table on hover (numbers only once R&D has checked them) */
-      var cc = function (c) { return '<span class="' + (c[1] || "") + '">' + esc(c[0]) + "</span>"; };
+      /* colors from P.grades (David 12/28): tok/s >=20 green, 12-20 amber, <12 red; first token <=5 s green, >5 s amber, no red yet */
+      var G = P.grades || { tok: [20, 12], ttft: [5] };
+      var gc = function (kind, txt) { var v = parseFloat(String(txt)); if (isNaN(v) || !kind) return "";
+        return kind === "tok" ? (v >= G.tok[0] ? "g" : v >= G.tok[1] ? "o" : "r") : kind === "ttft" ? (v <= G.ttft[0] ? "g" : "o") : ""; };
+      var cc = function (c, kind) { return '<span class="' + gc(kind, c[0]) + '">' + esc(c[0]) + "</span>"; };
       var xr = function (nm, o) { o = o || {}; var D = o.detail, h = "";
         if (o.res) h += "<b>" + bi(esc(o.res[0]), esc(o.res[1])) + "</b>";
         if (D) h += (D.say ? "<br>" + bi(esc(D.say[0]), esc(D.say[1])) : "") + (D.cond ? '<br><small>' + bi(esc(D.cond[0]), esc(D.cond[1])) + "</small>" : "") +
           '<div class="bh-xt"><table><thead><tr>' + D.head.map(function (x) { return "<th>" + bi(esc(x[0]), esc(x[1])) + "</th>"; }).join("") + "</tr></thead><tbody>" +
-          D.rows.map(function (r) { return "<tr><td>" + esc(r[0][0]) + "</td><td>" + bi(esc(r[1][0]), esc(r[1][1])) + "</td>" + r.slice(2).map(function (cs) { return "<td>" + cs.map(cc).join("／") + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" +
+          D.rows.map(function (r) { return "<tr><td>" + esc(r[0][0]) + "</td><td>" + bi(esc(r[1][0]), esc(r[1][1])) + "</td>" + r.slice(2).map(function (cs, k) { var kind = (D.kind || [])[k + 2]; return "<td>" + cs.map(function (c) { return cc(c, kind); }).join("／") + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" +
           (D.bul ? "<ul>" + D.bul.map(function (b) { return "<li>" + bi(esc(b[0]), esc(b[1])) + "</li>"; }).join("") + "</ul>" : "") + (D.note ? "<small>" + bi(esc(D.note[0]), esc(D.note[1])) + "</small>" : "");
         return '<li tabindex="0"><span class="n">+</span><span class="t">' + bi(nm[0] + " (" + nm[2] + ")", nm[1] + "（" + nm[3] + "）") + '</span><span class="st ' + (o.st || "todo") + '">' + bi((STL[o.st] || STL.todo)[0], (STL[o.st] || STL.todo)[1]) + "</span>" +
           '<span class="bh-pp">' + (o.prog ? bi(esc(o.prog[0]), esc(o.prog[1])) + (h ? "<br>" : "") : "") + (h || (o.prog ? "" : bi("To be tested", "待測"))) + "</span></li>"; };
