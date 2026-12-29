@@ -56,7 +56,7 @@ html{color-scheme:dark}body.embed main{padding:0;max-width:none}body.embed .hide
 <body>
 <main>
 <div class="lang hide-embed" role="group" aria-label="Language 語言"><button data-l="en">EN</button><button data-l="zh">中文</button></div>
-<h1 class="hide-embed"><span class="en-only">Muse aiDAPTIV: which question each test sent</span><span class="zh-only">Muse aiDAPTIV：每個測試送了哪些題</span></h1>
+<h1 class="hide-embed"><span class="en-only">Muse Glimmer aiDAPTIV: which question each test sent</span><span class="zh-only">Muse Glimmer aiDAPTIV：每個測試送了哪些題</span></h1>
 <p class="muted hide-embed"><span class="en-only">Pick a step, then a test cell, then a question: you see the exact input tokens that cell sent and the output it got.</span><span class="zh-only">先選步驟，再選測試格，再選題目：看到這一格送出的輸入 token，以及它得到的輸出。</span></p>
 <div class="box" id="prog"></div>
 <div class="box" id="live"></div>
@@ -113,15 +113,15 @@ async function liveNow(){const Q=[P,P7].find(q=>q&&q.state==="running");const el
  const full=t?(t.text||t.tokens.join("")):"",cut=full.lastIndexOf("\n\n"),qtext=cut>=0?full.slice(cut+2).trim():"",ans=String(x.output_text||x.output||"").trim(),th=String(x.reasoning||"");
  const MM=M(x.mode==="cold"?"on_cold":x.mode),LC=RUNS[runOf(Q)].cap;
  el.innerHTML=`<div class="nowh"><b style="color:#6fdc9a">● ${B("Live · latest finished request","即時・最新完成的一筆")}</b>　GPU ${esc(Q.gpu)}・${runOf(Q)}・${esc(x.ctx)}・${B(x.np+" users",x.np+" 人")}・${MB(x.mode)}・${rnd(x.rnd)}・${B("Q","題")} ${num(q)}・${esc(x.time||"")}・${B("refreshes every 10 s","每 10 秒更新")}　<label><input type="checkbox" id="fl" ${follow?"checked":""}> ${B("Tables below follow it","下方表格跟著跳")}</label></div>
- <p class="qtest">${B(`This cell tests: ${x.np} people send Muse one ${esc(x.ctx)} document at the same time (${MM[0]}); we time the first word and count words per second.`,`這一格在測：${x.np} 個人同時丟一份 ${esc(x.ctx)} 的文件給 Muse（${MM[1]}），看第一個字多久出來、每秒能出幾個字。`)}</p>
+ <p class="qtest">${B(`This cell tests: ${x.np} people send Muse Glimmer one ${esc(x.ctx)} document at the same time (${MM[0]}); we time the first word and count words per second.`,`這一格在測：${x.np} 個人同時丟一份 ${esc(x.ctx)} 的文件給 Muse Glimmer（${MM[1]}），看第一個字多久出來、每秒能出幾個字。`)}</p>
  <div class="qa"><div class="box qbox">
    <div class="qrow"><span class="muted">${B("Question","問題")}</span><div class="qtx">${esc(qtext||"—")}</div></div>
    ${t?`<div class="qrow"><span class="muted">${B("Document","文件")}</span><div class="qtx">${B(`“${esc(t.doc)}”: a test document made by R&D, ${esc(x.ctx)} long (${fmt(x.in_tokens||t.n_tokens||0)} tokens with the question); not a real document.`,`「${esc(t.doc)}」：研發部產生的測試文件，長度 ${esc(x.ctx)}（含題目共 ${fmt(x.in_tokens||t.n_tokens||0)} tokens），內容不是真文件。`)}</div></div>`:""}
-   <div class="qrow"><span class="muted">${B("Muse is asked to","Muse 要做什麼")}</span><div class="qtx">${B("Read the document, then answer the question.","讀完文件，照問題的要求作答。")}</div></div>
+   <div class="qrow"><span class="muted">${B("Muse Glimmer is asked to","Muse Glimmer 要做什麼")}</span><div class="qtx">${B("Read the document, then answer the question.","讀完文件，照問題的要求作答。")}</div></div>
    ${full?`<details class="fold" data-k="in"><summary>${B("Document text (start)","文件原文（開頭）")}</summary><div class="nowin">${esc(full.slice(0,cut>0?Math.min(cut,700):700))}…</div></details>`:""}</div>
- <div class="box abox${ans?"":" none"}"><span class="muted">${B("Muse's answer","Muse 的回答")}・${B("first word","首字")} ${x.ttft_s!=null?(+x.ttft_s).toFixed(2)+" s":"—"}・${x.tok_s!=null?(+x.tok_s).toFixed(1)+" tok/s":"—"}・${fmt(x.out_tokens||0)} tokens</span>${ans?`<div class="qtx">${esc(ans)}</div>`:`<div class="qtx">${B(`This run measures speed only: each question gets ${LC} output tokens. Muse thinks first, and all ${LC} go to thinking, so it has not started writing the answer yet.`,`這次只測速度：每題只給 ${LC} 個輸出 token。Muse 先思考，${LC} 個都用在思考，還沒開始寫答案。`)}</div>
+ <div class="box abox${ans?"":" none"}"><span class="muted">${B("Muse Glimmer's answer","Muse Glimmer 的回答")}・${B("first word","首字")} ${x.ttft_s!=null?(+x.ttft_s).toFixed(2)+" s":"—"}・${x.tok_s!=null?(+x.tok_s).toFixed(1)+" tok/s":"—"}・${fmt(x.out_tokens||0)} tokens</span>${ans?`<div class="qtx">${esc(ans)}</div>`:`<div class="qtx">${B(`This run measures speed only: each question gets ${LC} output tokens. Muse Glimmer thinks first, and all ${LC} go to thinking, so it has not started writing the answer yet.`,`這次只測速度：每題只給 ${LC} 個輸出 token。Muse Glimmer 先思考，${LC} 個都用在思考，還沒開始寫答案。`)}</div>
    <button type="button" class="golink" id="goA2L">${B("See full answers: A2 step 5 →","完整答案的樣子：看 A2 補答題 →")}</button>`}
-   ${th?`<details class="fold" data-k="th"><summary>${B("What Muse is thinking (original English)","Muse 在想什麼（英文原文）")}</summary><div class="otext">${esc(th)}</div></details>`:""}</div></div>`;
+   ${th?`<details class="fold" data-k="th"><summary>${B("What Muse Glimmer is thinking (original English)","Muse Glimmer 在想什麼（英文原文）")}</summary><div class="otext">${esc(th)}</div></details>`:""}</div></div>`;
  LIVEOPEN.forEach(k=>{const d=el.querySelector(`details[data-k="${k}"]`);if(d)d.open=true});
  el.querySelectorAll("details[data-k]").forEach(d=>d.ontoggle=()=>{d.open?LIVEOPEN.add(d.dataset.k):LIVEOPEN.delete(d.dataset.k)});
  const gl=$("#goA2L");if(gl)gl.onclick=()=>{follow=false;const f=$("#fl");if(f)f.checked=false;setRun("A2");st.step=5;st.cell=null;st.qid=null;draw();$("#cells").scrollIntoView({block:"start"})};
@@ -168,19 +168,19 @@ async function draw(){
  const toks=[];let pos=0;for(let i=0;i<t.tokens.length;i++){let x=t.tokens[i],n=1;while(i+1<t.tokens.length&&t.tokens[i+1]===""){n++;i++}const inQ=pos>=qstart;pos+=x.length;toks.push(`<span title="#${toks.length+1}"${inQ?' class="qm"':""}>${esc(x)}${n>1?`<b>×${n}</b>`:""}</span>`)}
  $("#detail").innerHTML=`<div class="crumb">${B(s.en,s.zh)} › ${esc(c.ctx)} › ${B(c.np+" users",c.np+" 人")} › ${B(...M(c.mode))} › ${rnd(c.rnd)}</div>
  <div class="qs">${c.rows.map(x=>{const q=x.prompt_id||x.qid;return `<button data-q="${q}" class="${q===st.qid?"on":""}">${B("Q","題")} ${num(q)}</button>`}).join("")}</div>
- <p class="qtest">${B(`This cell tests: ${c.np} people send Muse one ${esc(c.ctx)} document at the same time (${M(c.mode)[0]}); we time the first word and count words per second.`,`這一格在測：${c.np} 個人同時丟一份 ${esc(c.ctx)} 的文件給 Muse（${M(c.mode)[1]}），看第一個字多久出來、每秒能出幾個字。`)}</p>
+ <p class="qtest">${B(`This cell tests: ${c.np} people send Muse Glimmer one ${esc(c.ctx)} document at the same time (${M(c.mode)[0]}); we time the first word and count words per second.`,`這一格在測：${c.np} 個人同時丟一份 ${esc(c.ctx)} 的文件給 Muse Glimmer（${M(c.mode)[1]}），看第一個字多久出來、每秒能出幾個字。`)}</p>
  <div class="qa"><div class="box qbox">
    <div class="qrow"><span class="muted">${B("Question","問題")}</span><div class="qtx">${esc(qtext||"—")}</div></div>
    <div class="qrow"><span class="muted">${B("Document","文件")}</span><div class="qtx">${B(`“${esc(t.doc)}”: a test document made by R&D, ${esc(c.ctx)} long (${fmt(t.n_tokens)} tokens with the question); not a real document.`,`「${esc(t.doc)}」：研發部產生的測試文件，長度 ${esc(c.ctx)}（含題目共 ${fmt(t.n_tokens)} tokens），內容不是真文件。`)}</div></div>
-   <div class="qrow"><span class="muted">${B("Muse is asked to","Muse 要做什麼")}</span><div class="qtx">${B("Read the document, then answer the question.","讀完文件，照問題的要求作答。")}</div></div></div>
-  <div class="box abox${ans?"":" none"}"><span class="muted">${B("Muse's answer","Muse 的回答")}</span>${ans?`<div class="qtx">${esc(ans)}</div>`:`<div class="qtx">${B(`This run measures speed only: each question gets ${CAP} output tokens. Muse thinks first, and all ${CAP} go to thinking, so it has not started writing the answer yet.`,`這次只測速度：每題只給 ${CAP} 個輸出 token。Muse 先思考，${CAP} 個都用在思考，還沒開始寫答案。`)}</div>
+   <div class="qrow"><span class="muted">${B("Muse Glimmer is asked to","Muse Glimmer 要做什麼")}</span><div class="qtx">${B("Read the document, then answer the question.","讀完文件，照問題的要求作答。")}</div></div></div>
+  <div class="box abox${ans?"":" none"}"><span class="muted">${B("Muse Glimmer's answer","Muse Glimmer 的回答")}</span>${ans?`<div class="qtx">${esc(ans)}</div>`:`<div class="qtx">${B(`This run measures speed only: each question gets ${CAP} output tokens. Muse Glimmer thinks first, and all ${CAP} go to thinking, so it has not started writing the answer yet.`,`這次只測速度：每題只給 ${CAP} 個輸出 token。Muse Glimmer 先思考，${CAP} 個都用在思考，還沒開始寫答案。`)}</div>
    <button type="button" class="golink" id="goA2">${B("See full answers: A2 step 5 →","完整答案的樣子：看 A2 補答題 →")}</button>`}</div></div>
  <div class="io"><div><details class="fold"><summary>${B("Full input (document + question; question highlighted at the end)","完整輸入（文件＋題目；最後黃底是題目）")}・${fmt(t.n_tokens)} tokens</summary><div class="box">
   <label><input type="checkbox" id="tg" ${tokOn?"checked":""}> ${B("Show token boundaries","顯示 token 分界")}</label> <span class="muted">${B("(×2 = one character split into 2 tokens)","（×2＝一個字切成 2 個 token）")}</span></div>
   <div class="tok${tokOn?"":" plain"}">${toks.join("")}</div></details></div>
  <div><div class="box"><span class="muted">${B("Speed of this request","這一題的速度")}</span>
   <div class="kv"><span>${B("First word","首字")} <b>${r.ttft_s!=null?r.ttft_s.toFixed(2)+" s":"—"}</b></span><span>${B("Speed","速度")} <b>${r.tok_s!=null?r.tok_s.toFixed(1)+" tok/s":"—"}</b></span><span>${B("Output","輸出")} <b>${r.out_tokens!=null?fmt(r.out_tokens):"—"}</b> tokens</span></div></div>
-  ${r.reasoning?`<details class="fold"><summary>${B("What Muse is thinking (original English)","Muse 在想什麼（英文原文）")}</summary><div class="otext">${esc(r.reasoning)}</div></details>`:""}</div></div>`;
+  ${r.reasoning?`<details class="fold"><summary>${B("What Muse Glimmer is thinking (original English)","Muse Glimmer 在想什麼（英文原文）")}</summary><div class="otext">${esc(r.reasoning)}</div></details>`:""}</div></div>`;
  const g2=$("#goA2");if(g2)g2.onclick=()=>{follow=false;setRun("A2");st.step=5;st.cell=null;st.qid=null;draw();window.scrollTo({top:0})};
  document.querySelectorAll(".qs button").forEach(b=>b.onclick=()=>{follow=false;st.qid=b.dataset.q;draw()});
  $("#tg").onchange=e=>{tokOn=e.target.checked;$(".tok").classList.toggle("plain",!tokOn)};

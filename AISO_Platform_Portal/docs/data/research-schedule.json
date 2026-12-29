@@ -18,8 +18,8 @@
     },
     {
      "cat": "memory",
-     "zh": "A2 步驟 ④ 第三階段：Muse aiDAPTIV 關／開・冷／重起讀回，NP 30（GPU 7，SSD 500 GB，每格 3 輪）",
-     "en": "A2 step 4 stage 3: Muse aiDAPTIV off / on cold / reload, NP 30 (GPU 7, SSD 500 GB, 3 rounds per cell)",
+     "zh": "A2 步驟 ④ 第三階段：Muse Glimmer aiDAPTIV 關／開・冷／重起讀回，NP 30（GPU 7，SSD 500 GB，每格 3 輪）",
+     "en": "A2 step 4 stage 3: Muse Glimmer aiDAPTIV off / on cold / reload, NP 30 (GPU 7, SSD 500 GB, 3 rounds per cell)",
      "time_zh": "12/24 01:51 完成（研發部已核對）",
      "time_en": "Done 12/24 01:51 (checked by R&D)",
      "what_zh": "開・冷比關首字 p95 慢 3–5%；重起後從 SSD 讀回，首字比關快 89–97%（16K：79.3 秒 → 2.0 秒），16K 最慢的人 8.2 → 17.8 tok/s；讀回後 1K 達標，4K、16K 最慢速度仍未達標；SSD 設 100 GB 時讀回 0 命中",
@@ -28,18 +28,18 @@
     },
     {
      "cat": "memory",
-     "zh": "A2 步驟 ⑤ 補答題：Muse 6 題完整回答（aiDAPTIV 關，思考 low，GPU 3）",
-     "en": "A2 step 5 full answers: Muse, 6 questions (aiDAPTIV off, reasoning low, GPU 3)",
+     "zh": "A2 步驟 ⑤ 補答題：Muse Glimmer 6 題完整回答（aiDAPTIV 關，思考 low，GPU 3）",
+     "en": "A2 step 5 full answers: Muse Glimmer, 6 questions (aiDAPTIV off, reasoning low, GPU 3)",
      "time_zh": "12/23 23:43 完成（研發部已核對）",
      "time_en": "Done 12/23 23:43 (checked by R&D)",
      "what_zh": "6 題有 4 題自己寫完；4K-328 寫到第 11 節碰到 4,096 上限，內容沒有重複；16K-328 題目加輸出超過伺服器 20,000 上限，最多約 3,464 token；抽查數值與原文一致，截斷處寫「原文未完，不得自行補值」，沒有編數字",
-     "what_en": "4 of 6 finished on their own; 4K-328 hit the 4,096 cap at section 11 with no repetition; 16K-328 question + output exceed the server's 20,000 limit (≈3,464 tokens max); spot-checked values match the source, and at the cut-off section Muse said the source is incomplete instead of inventing numbers",
+     "what_en": "4 of 6 finished on their own; 4K-328 hit the 4,096 cap at section 11 with no repetition; 16K-328 question + output exceed the server's 20,000 limit (≈3,464 tokens max); spot-checked values match the source, and at the cut-off section Muse Glimmer said the source is incomplete instead of inventing numbers",
      "href": "stress-test-pro6000-3051.html"
     },
     {
      "cat": "memory",
-     "zh": "A2 步驟 ③ 第二階段：Muse aiDAPTIV 關／開・冷，NP 10、15、20（GPU 3）",
-     "en": "A2 step 3 stage 2: Muse aiDAPTIV off / on cold, NP 10, 15, 20 (GPU 3)",
+     "zh": "A2 步驟 ③ 第二階段：Muse Glimmer aiDAPTIV 關／開・冷，NP 10、15、20（GPU 3）",
+     "en": "A2 step 3 stage 2: Muse Glimmer aiDAPTIV off / on cold, NP 10, 15, 20 (GPU 3)",
      "time_zh": "12/23 23:17 完成（研發部已核對）",
      "time_en": "Done 12/23 23:17 (checked by R&D)",
      "what_zh": "開・冷相較於關，首字 p95 慢 3–6%（平均慢 5–11%），每人速度相同；只有 1K 達標，4K、16K 在各人數都未達標；20 × 16K 開・冷執行時兩張卡同時寫 SSD",
@@ -48,8 +48,8 @@
     },
     {
      "cat": "memory",
-     "zh": "A2 步驟 ② 第一階段：Muse aiDAPTIV 關／開・冷／重起後讀回，NP 1、5（GPU 3）",
-     "en": "A2 step 2 stage 1: Muse aiDAPTIV off / on cold / reload, NP 1, 5 (GPU 3)",
+     "zh": "A2 步驟 ② 第一階段：Muse Glimmer aiDAPTIV 關／開・冷／重起後讀回，NP 1、5（GPU 3）",
+     "en": "A2 step 2 stage 1: Muse Glimmer aiDAPTIV off / on cold / reload, NP 1, 5 (GPU 3)",
      "time_zh": "12/23 21:45 完成",
      "time_en": "Done 12/23 21:45",
      "what_zh": "重起後輸入 99.9% 由 SSD 讀回，首字快 33–96%；5 人 × 16K 首字 p95 12.9→0.58 秒，從未達標變達標；開・冷比關慢 3–8%，速度相同；54 格、0 失敗（研發部已核對）",
@@ -58,8 +58,8 @@
     },
     {
      "cat": "memory",
-     "zh": "A2 步驟 ① 冒煙：Muse aiDAPTIV 關／開（GPU 3）",
-     "en": "A2 step 1 smoke: Muse aiDAPTIV off / on (GPU 3)",
+     "zh": "A2 步驟 ① 冒煙：Muse Glimmer aiDAPTIV 關／開（GPU 3）",
+     "en": "A2 step 1 smoke: Muse Glimmer aiDAPTIV off / on (GPU 3)",
      "time_zh": "12/23 20:30 完成",
      "time_en": "Done 12/23 20:30",
      "what_zh": "1 人時 GPU 放得下，用不到 SSD；開 aiDAPTIV 的首字慢 3–5%，速度相同。首字 關→開：1K 0.318→0.335 s（+5.3%）、4K 0.776→0.811 s（+4.5%）、16K 2.737→2.821 s（+3.1%）；每人 24.4–24.7 tok/s；6 格通過、0 失敗",
@@ -531,8 +531,8 @@
    "rows": [
     {
      "cat": "memory",
-     "en": "Muse standard test in four steps (with smoke), same vLLM, same Muse BF16, baseline aiDAPTIV off: ① Smoke: NP 1 × 1K / 4K / 16K, off, on  ② NP 1, 5 × 1K / 4K / 16K: off, on cold, reload ③ NP 10, 15, 20 × 1K / 4K / 16K: with / without aiDAPTIV ④ NP 30: with / without aiDAPTIV",
-     "zh": "Muse 標準測試四步驟（含冒煙），同一個 vLLM、同一份 Muse BF16，基準為 aiDAPTIV 關：① 冒煙：NP 1 × 1K／4K／16K，關、開　② NP 1、5 × 1K／4K／16K：關、開・冷、重起後讀回 ③ NP 10、15、20 × 1K／4K／16K：有無 aiDAPTIV ④ NP 30：有無 aiDAPTIV",
+     "en": "Muse Glimmer standard test in four steps (with smoke), same vLLM, same Muse Glimmer BF16, baseline aiDAPTIV off: ① Smoke: NP 1 × 1K / 4K / 16K, off, on  ② NP 1, 5 × 1K / 4K / 16K: off, on cold, reload ③ NP 10, 15, 20 × 1K / 4K / 16K: with / without aiDAPTIV ④ NP 30: with / without aiDAPTIV",
+     "zh": "Muse Glimmer 標準測試四步驟（含冒煙），同一個 vLLM、同一份 Muse Glimmer BF16，基準為 aiDAPTIV 關：① 冒煙：NP 1 × 1K／4K／16K，關、開　② NP 1、5 × 1K／4K／16K：關、開・冷、重起後讀回 ③ NP 10、15、20 × 1K／4K／16K：有無 aiDAPTIV ④ NP 30：有無 aiDAPTIV",
      "study": [
       "a2"
      ],
@@ -559,8 +559,8 @@
       "a2"
      ],
      "queue": 1,
-     "zh": "⑤ 補答題：6 題（1K／4K／16K 各 2 題），aiDAPTIV 關，reasoning_effort=low、max 4096，讓 Muse 講完回答；只看內容，不算速度；四步跑完後接著跑，約 20 分（預估）",
-     "en": "⑤ Full-answer set: 6 questions (2 each at 1K / 4K / 16K), aiDAPTIV off, reasoning_effort=low, max 4096, so Muse finishes its answer; content only, no speed figures; runs right after the four steps, about 20 min (estimate)",
+     "zh": "⑤ 補答題：6 題（1K／4K／16K 各 2 題），aiDAPTIV 關，reasoning_effort=low、max 4096，讓 Muse Glimmer 講完回答；只看內容，不算速度；四步跑完後接著跑，約 20 分（預估）",
+     "en": "⑤ Full-answer set: 6 questions (2 each at 1K / 4K / 16K), aiDAPTIV off, reasoning_effort=low, max 4096, so Muse Glimmer finishes its answer; content only, no speed figures; runs right after the four steps, about 20 min (estimate)",
      "time_zh": "GPU 3，四步跑完後接著跑，約 20 分（預估）",
      "time_en": "GPU 3, right after the four steps, about 20 min (estimate)",
      "st": [
@@ -568,8 +568,8 @@
       "已排程（等四步跑完）",
       "wt"
      ],
-     "what_zh": "讓 Muse 講完回答，看回答內容",
-     "what_en": "Let Muse finish its answer; check the content",
+     "what_zh": "讓 Muse Glimmer 講完回答，看回答內容",
+     "what_en": "Let Muse Glimmer finish its answer; check the content",
      "href": "live-tests.html"
     },
     {
@@ -686,8 +686,8 @@
     },
     {
      "cat": "memory",
-     "en": "Muse llama.cpp Q4_K_M baseline",
-     "zh": "Muse llama.cpp Q4_K_M 基準",
+     "en": "Muse Glimmer llama.cpp Q4_K_M baseline",
+     "zh": "Muse Glimmer llama.cpp Q4_K_M 基準",
      "study": [
       "a3"
      ],
@@ -885,8 +885,8 @@
   },
   {
    "k": "kl",
-   "en": "KL | Muse BF16 vs Q4_K_M",
-   "zh": "KL｜Muse BF16 對 Q4_K_M",
+   "en": "KL | Muse Glimmer BF16 vs Q4_K_M",
+   "zh": "KL｜Muse Glimmer BF16 對 Q4_K_M",
    "href": "glimmer-report.html",
    "cat": "models"
   },
@@ -948,8 +948,8 @@
   },
   {
    "k": "a3",
-   "en": "A3 | Muse llama.cpp baseline (cancelled)",
-   "zh": "A3｜Muse llama.cpp 基準（取消）",
+   "en": "A3 | Muse Glimmer llama.cpp baseline (cancelled)",
+   "zh": "A3｜Muse Glimmer llama.cpp 基準（取消）",
    "href": "glimmer-report.html",
    "cat": "memory"
   }

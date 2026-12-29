@@ -24,7 +24,7 @@
     s += '<circle cx="' + X(best.x) + '" cy="' + Y(best.q) + '" r="20" fill="#6fdc9a" opacity=".25"/>';
     s += '<circle cx="' + X(strong.x) + '" cy="' + Y(strong.q) + '" r="16" fill="none" stroke="#f2b441" stroke-width="3"/>';
     M.forEach(function (p) {
-      var px = X(p.x), py = Y(p.q), right = px < w * 0.62, nw = w < 480, lab = (nw ? p.name.split(" ")[0] : p.name.replace(" Glimmer 1.5 30B", " Glimmer").replace(" 4 26B", " 4")) + (zh() ? (nw ? "・" : "・達標 ") + p.users + " 人" : " · " + p.users + (nw ? "" : " users OK"));
+      var px = X(p.x), py = Y(p.q), right = px < w * 0.62, nw = w < 480, lab = (nw ? p.name.split(" ").slice(0, /^Muse /.test(p.name) ? 2 : 1).join(" ") : p.name.replace(" Glimmer 1.5 30B", " Glimmer").replace(" 4 26B", " 4")) + (zh() ? (nw ? "・" : "・達標 ") + p.users + " 人" : " · " + p.users + (nw ? "" : " users OK"));
       s += '<circle cx="' + px + '" cy="' + py + '" r="' + (p === best ? 10 : 7) + '" fill="' + p.color + '"' + (p === best ? ' stroke="#fff" stroke-width="2.5"' : "") + "><title>" + esc(p.name + " · " + p.x.toFixed(2) + "× · " + p.q) + "</title></circle>";
       s += '<text x="' + (right ? px + 22 : px - 22) + '" y="' + (py + 6) + '" text-anchor="' + (right ? "start" : "end") + '" style="fill:' + p.color + ';font-size:16px;font-weight:700">' + esc(lab) + "</text>";
     });

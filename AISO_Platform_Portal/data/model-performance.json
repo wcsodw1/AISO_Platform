@@ -8,8 +8,8 @@
   "第一組比較：Inkling 2 Mini 對 Gemma 4 26B，A 層、B 層全部完成"
  ],
  "foot": [
-  "Retested from 12/16 on llama.cpp b12887 with standard test sets only. Gemma without thinking, cap 4,096. Inkling cannot turn thinking off, so minimum thinking; BFCL and HumanEval+ capped at 16,384, the rest at 4,096 (same as Gemma); hitting the cap counts as wrong, with the cut count listed. Muse Glimmer 1.5 cannot turn thinking off, so thinking low; BFCL and HumanEval+ capped at 16,384, 0 hit the cap. Time per question: HumanEval+ Muse 5.9 s, Gemma 2.9; BFCL Muse 4.4 s, Gemma 0.8.",
-  "12/16 起以 llama.cpp b12887 重測，只用標準測試集。Gemma 不思考、上限 4,096。Inkling 思考無法關閉，用最少思考；BFCL、HumanEval+ 上限 16,384，其餘 4,096（與 Gemma 相同），撞上限算錯，另列截斷題數。Muse Glimmer 1.5 思考無法關閉，用 low；BFCL、HumanEval+ 上限 16,384，撞上限 0 題。每題耗時：HumanEval+ Muse 5.9 秒、Gemma 2.9；BFCL Muse 4.4 秒、Gemma 0.8。"
+  "Retested from 12/16 on llama.cpp b12887 with standard test sets only. Gemma without thinking, cap 4,096. Inkling cannot turn thinking off, so minimum thinking; BFCL and HumanEval+ capped at 16,384, the rest at 4,096 (same as Gemma); hitting the cap counts as wrong, with the cut count listed. Muse Glimmer 1.5 cannot turn thinking off, so thinking low; BFCL and HumanEval+ capped at 16,384, 0 hit the cap. Time per question: HumanEval+ Muse Glimmer 5.9 s, Gemma 2.9; BFCL Muse Glimmer 4.4 s, Gemma 0.8.",
+  "12/16 起以 llama.cpp b12887 重測，只用標準測試集。Gemma 不思考、上限 4,096。Inkling 思考無法關閉，用最少思考；BFCL、HumanEval+ 上限 16,384，其餘 4,096（與 Gemma 相同），撞上限算錯，另列截斷題數。Muse Glimmer 1.5 思考無法關閉，用 low；BFCL、HumanEval+ 上限 16,384，撞上限 0 題。每題耗時：HumanEval+ Muse Glimmer 5.9 秒、Gemma 2.9；BFCL Muse Glimmer 4.4 秒、Gemma 0.8。"
  ],
  "cmp": [
   "for comparison",
@@ -274,14 +274,14 @@
     [
      "96.2%",
      "96.2%",
-     "Out of 130 (13 types × 10); on par with Gemma (−1.5 points). 0 hit the cap, 126 output tokens on average; only loses on qa_2: Muse 70, Gemma 90",
-     "各 130 題（13 類 × 10）；與 Gemma 相當（少 1.5 分）。撞上限 0 題、平均輸出 126 token；只輸在 qa_2：Muse 70、Gemma 90"
+     "Out of 130 (13 types × 10); on par with Gemma (−1.5 points). 0 hit the cap, 126 output tokens on average; only loses on qa_2: Muse Glimmer 70, Gemma 90",
+     "各 130 題（13 類 × 10）；與 Gemma 相當（少 1.5 分）。撞上限 0 題、平均輸出 126 token；只輸在 qa_2：Muse Glimmer 70、Gemma 90"
     ],
     [
      "96.9% (65)",
      "96.9%（65 題）",
-     "13 types × 5; on par with Gemma (+1.9 points). Only qa_2 below full marks (Muse 60, Gemma 40, Inkling 80); 0 hit the cap; 72.4 s per question (4 questions reading 64K at once); higher than at 8K, so no drop on long input",
-     "13 類 × 5 題；與 Gemma 相當（多 1.9 分）。只有 qa_2 未滿分（Muse 60、Gemma 40、Inkling 80）；撞上限 0 題；每題 72.4 秒（4 題同時讀 64K）；64K 比 8K 還高，長文沒有退步"
+     "13 types × 5; on par with Gemma (+1.9 points). Only qa_2 below full marks (Muse Glimmer 60, Gemma 40, Inkling 80); 0 hit the cap; 72.4 s per question (4 questions reading 64K at once); higher than at 8K, so no drop on long input",
+     "13 類 × 5 題；與 Gemma 相當（多 1.9 分）。只有 qa_2 未滿分（Muse Glimmer 60、Gemma 40、Inkling 80）；撞上限 0 題；每題 72.4 秒（4 題同時讀 64K）；64K 比 8K 還高，長文沒有退步"
     ],
     [
      "89.3% (483/541)",
@@ -292,26 +292,26 @@
     [
      "84.5% (566/670)",
      "84.5%（566／670）",
-     "Clearly better: +13.0 points over Gemma, +8.1 over Inkling; 0 hit the cap. Answering differs: Muse thinks briefly first (228 tokens, 4.2 s per question on average); Gemma answers the letter directly without thinking (0.1 s); Inkling thinks and 91 questions hit the cap and count as wrong. Part of the gap comes from thinking first",
-     "明顯較好：比 Gemma 多 13.0 分、比 Inkling 多 8.1 分；撞上限 0 題。作答方式不同：Muse 先簡短思考（平均 228 token、每題 4.2 秒）；Gemma 不思考、直接答字母（0.1 秒）；Inkling 有思考，其中 91 題撞上限算錯。分數差距有一部分來自是否先思考"
+     "Clearly better: +13.0 points over Gemma, +8.1 over Inkling; 0 hit the cap. Answering differs: Muse Glimmer thinks briefly first (228 tokens, 4.2 s per question on average); Gemma answers the letter directly without thinking (0.1 s); Inkling thinks and 91 questions hit the cap and count as wrong. Part of the gap comes from thinking first",
+     "明顯較好：比 Gemma 多 13.0 分、比 Inkling 多 8.1 分；撞上限 0 題。作答方式不同：Muse Glimmer 先簡短思考（平均 228 token、每題 4.2 秒）；Gemma 不思考、直接答字母（0.1 秒）；Inkling 有思考，其中 91 題撞上限算錯。分數差距有一部分來自是否先思考"
     ],
     [
      "79.4% (300/378)",
      "79.4%（300／378）",
-     "Each question graded in its own isolated docker (evalplus 0.3.1, no network); base tests 361 (95.5%). Hit the cap: Muse 3, Gemma 2, Inkling 14. Time per question: Muse 6.9 s, Gemma 3.5 s. Mbpp/255 was killed for both Muse and Gemma and counts as wrong",
-     "每題各開一個隔離 docker 判分（evalplus 0.3.1，不連網）；基本測試 361（95.5%）。撞上限：Muse 3、Gemma 2、Inkling 14。每題耗時：Muse 6.9 秒、Gemma 3.5 秒。Mbpp/255 兩邊都被中止，算錯"
+     "Each question graded in its own isolated docker (evalplus 0.3.1, no network); base tests 361 (95.5%). Hit the cap: Muse Glimmer 3, Gemma 2, Inkling 14. Time per question: Muse Glimmer 6.9 s, Gemma 3.5 s. Mbpp/255 was killed for both Muse Glimmer and Gemma and counts as wrong",
+     "每題各開一個隔離 docker 判分（evalplus 0.3.1，不連網）；基本測試 361（95.5%）。撞上限：Muse Glimmer 3、Gemma 2、Inkling 14。每題耗時：Muse Glimmer 6.9 秒、Gemma 3.5 秒。Mbpp/255 兩邊都被中止，算錯"
     ],
     [
      "53.0% (53/100)",
      "53.0%（53／100）",
-     "Clearly better: +10 points over Gemma, +22 over Inkling. Hit the cap: Muse 0, Gemma 2, Inkling 43; no question over the context; 49.5 s per question (Gemma 45.2, Inkling 297.6)",
-     "明顯較好：比 Gemma 多 10 分、比 Inkling 多 22 分。撞上限：Muse 0、Gemma 2、Inkling 43；沒有題目超出上下文；每題 49.5 秒（Gemma 45.2、Inkling 297.6）"
+     "Clearly better: +10 points over Gemma, +22 over Inkling. Hit the cap: Muse Glimmer 0, Gemma 2, Inkling 43; no question over the context; 49.5 s per question (Gemma 45.2, Inkling 297.6)",
+     "明顯較好：比 Gemma 多 10 分、比 Inkling 多 22 分。撞上限：Muse Glimmer 0、Gemma 2、Inkling 43；沒有題目超出上下文；每題 49.5 秒（Gemma 45.2、Inkling 297.6）"
     ],
     [
      "83.1% (349/420)",
      "83.1%（349／420）",
-     "Clearly better: +14.5 points over Gemma, +6.0 over Inkling. Gemma also writes reasoning here (236 tokens on average), similar to Muse (212). Hit the cap: Muse 0, Gemma 7, Inkling 38; 4.0 s per question (Gemma 2.6)",
-     "明顯較好：比 Gemma 多 14.5 分、比 Inkling 多 6.0 分。這套 Gemma 也有寫推理（平均 236 token），作答方式和 Muse 相近（212 token）。撞上限：Muse 0、Gemma 7、Inkling 38；每題 4.0 秒（Gemma 2.6）"
+     "Clearly better: +14.5 points over Gemma, +6.0 over Inkling. Gemma also writes reasoning here (236 tokens on average), similar to Muse Glimmer (212). Hit the cap: Muse Glimmer 0, Gemma 7, Inkling 38; 4.0 s per question (Gemma 2.6)",
+     "明顯較好：比 Gemma 多 14.5 分、比 Inkling 多 6.0 分。這套 Gemma 也有寫推理（平均 236 token），作答方式和 Muse Glimmer 相近（212 token）。撞上限：Muse Glimmer 0、Gemma 7、Inkling 38；每題 4.0 秒（Gemma 2.6）"
     ],
     [
      "Being added (BF16 downloading)",
@@ -1790,8 +1790,8 @@
  "show2": {
   "row": 2,
   "title": [
-   "Gemma 4 26B vs Muse Glimmer 1.5 30B: Muse matches or beats Gemma on capability, Gemma is faster",
-   "Gemma 4 26B 對 Muse Glimmer 1.5 30B：能力 Muse 較佳或相當，速度 Gemma 較快"
+   "Gemma 4 26B vs Muse Glimmer 1.5 30B: Muse Glimmer matches or beats Gemma on capability, Gemma is faster",
+   "Gemma 4 26B 對 Muse Glimmer 1.5 30B：能力 Muse Glimmer 較佳或相當，速度 Gemma 較快"
   ],
   "cost": [
    "1.1–5.5×",
@@ -1799,13 +1799,13 @@
    "每題耗時"
   ],
   "tip": [
-   "Muse cannot turn thinking off (low); time per question 1.1–5.5× Gemma (TMMLU+ excluded); per-card limit 4 → 2 users; one user writes −60%",
-   "Muse 思考無法停用（low），每題耗時為 Gemma 之 1.1～5.5 倍（TMMLU+ 除外）；單卡上限 4 → 2 人；單人生成 −60%"
+   "Muse Glimmer cannot turn thinking off (low); time per question 1.1–5.5× Gemma (TMMLU+ excluded); per-card limit 4 → 2 users; one user writes −60%",
+   "Muse Glimmer 思考無法停用（low），每題耗時為 Gemma 之 1.1～5.5 倍（TMMLU+ 除外）；單卡上限 4 → 2 人；單人生成 −60%"
   ],
   "cells": [
    [
-    "Suits Muse",
-    "適合 Muse",
+    "Suits Muse Glimmer",
+    "適合 Muse Glimmer",
     "Tool calling, knowledge Q&A, real long documents",
     "呼叫工具、知識問答、真實長文",
     "up"
@@ -1828,8 +1828,8 @@
  },
  "show3": {
   "title": [
-   "All three: Muse highest on capability (7 of 9 sets), Gemma fastest",
-   "三者比較：能力 Muse 最佳（9 套中 7 套最高），速度 Gemma 最快"
+   "All three: Muse Glimmer highest on capability (7 of 9 sets), Gemma fastest",
+   "三者比較：能力 Muse Glimmer 最佳（9 套中 7 套最高），速度 Gemma 最快"
   ],
   "quality": [
    "Quality (correct answers): the highest is bright; right: lead over second place",
@@ -1854,8 +1854,8 @@
   ],
   "cells": [
    [
-    "Suits Muse",
-    "適合 Muse",
+    "Suits Muse Glimmer",
+    "適合 Muse Glimmer",
     "Tool calling, knowledge, real long documents",
     "呼叫工具、知識、真實長文",
     "up"
@@ -1870,8 +1870,8 @@
    [
     "Inkling",
     "Inkling",
-    "Highest only on MBPP+ (+0.2 over Muse, on par); slowest",
-    "僅 MBPP+ 最高（較 Muse +0.2，相當）；速度最慢",
+    "Highest only on MBPP+ (+0.2 over Muse Glimmer, on par); slowest",
+    "僅 MBPP+ 最高（較 Muse Glimmer +0.2，相當）；速度最慢",
     "dn"
    ]
   ],

@@ -1573,8 +1573,8 @@
       "lab_en": "Cost",
       "items": [
        {
-        "zh": "每題耗時（Muse 思考無法停用；TMMLU+ 以外）",
-        "en": "Time per question (Muse thinking cannot be turned off; except TMMLU+)",
+        "zh": "每題耗時（Muse Glimmer 思考無法停用；TMMLU+ 以外）",
+        "en": "Time per question (Muse Glimmer thinking cannot be turned off; except TMMLU+)",
         "v": "1.1–5.5 倍",
         "good": false
        },
@@ -1592,33 +1592,33 @@
        }
       ],
       "more_zh": [
-       "每題秒數（Gemma → Muse）：HumanEval＋ 2.9 → 5.9、BFCL 0.8 → 4.4",
+       "每題秒數（Gemma → Muse Glimmer）：HumanEval＋ 2.9 → 5.9、BFCL 0.8 → 4.4",
        "IFEval 3.4 → 9.3、MMLU-Pro 2.6 → 4.0、MBPP+ 3.5 → 6.9",
        "LongBench v2 45.2 → 49.5、TMMLU+ 0.1 → 4.2",
-       "TMMLU+：Muse 先簡短思考（平均 228 token），Gemma 不思考直接答字母",
+       "TMMLU+：Muse Glimmer 先簡短思考（平均 228 token），Gemma 不思考直接答字母",
        "TMMLU+：Inkling 有思考但 91 題撞上限算錯，分數差距部分來自是否先思考",
-       "MMLU-Pro 兩邊都寫推理（Gemma 236、Muse 212 token），作答方式相近",
-       "Muse 為 30B 密集模型，每字算全部參數；Gemma 為 MoE，每字約 4B",
+       "MMLU-Pro 兩邊都寫推理（Gemma 236、Muse Glimmer 212 token），作答方式相近",
+       "Muse Glimmer 為 30B 密集模型，每字算全部參數；Gemma 為 MoE，每字約 4B",
        "對 Gemma：1 人首字 +133%、10 人合計（4K）−21%",
        "測試條件：llama.cpp b12887、Q4_K_M、KV f16、temperature 0",
        "KL 散度補測中（BF16 權重約 55.7 GB，下載中）"
       ],
       "more_en": [
-       "Seconds per question (Gemma → Muse): HumanEval+ 2.9 → 5.9, BFCL 0.8 → 4.4",
+       "Seconds per question (Gemma → Muse Glimmer): HumanEval+ 2.9 → 5.9, BFCL 0.8 → 4.4",
        "IFEval 3.4 → 9.3, MMLU-Pro 2.6 → 4.0, MBPP+ 3.5 → 6.9",
        "LongBench v2 45.2 → 49.5, TMMLU+ 0.1 → 4.2",
-       "TMMLU+: Muse thinks briefly first (228 tokens), Gemma answers the letter directly",
+       "TMMLU+: Muse Glimmer thinks briefly first (228 tokens), Gemma answers the letter directly",
        "TMMLU+: Inkling hits the cap on 91; part of the gap comes from thinking first",
-       "MMLU-Pro: both write reasoning (Gemma 236, Muse 212 tokens), so answering is similar",
-       "Muse is 30B dense and uses every parameter per word; Gemma is MoE, about 4B per word",
+       "MMLU-Pro: both write reasoning (Gemma 236, Muse Glimmer 212 tokens), so answering is similar",
+       "Muse Glimmer is 30B dense and uses every parameter per word; Gemma is MoE, about 4B per word",
        "vs Gemma: first word +133% (1 user), total −21% (10 users, 4K)",
        "Conditions: llama.cpp b12887, Q4_K_M, KV f16, temperature 0",
        "KL divergence being added (BF16 weights, about 55.7 GB, downloading)"
       ]
      }
     ],
-    "lead_zh": "結論：Muse 1.5 能力較 Gemma 4 26B 為佳或相當，惟速度較慢，單卡可服務人數較少",
-    "lead_en": "Muse matches or beats Gemma 4 26B on capability, but is slower and serves fewer users"
+    "lead_zh": "結論：Muse Glimmer 1.5 能力較 Gemma 4 26B 為佳或相當，惟速度較慢，單卡可服務人數較少",
+    "lead_en": "Muse Glimmer matches or beats Gemma 4 26B on capability, but is slower and serves fewer users"
    },
    "charts": [
     {
@@ -1684,7 +1684,7 @@
      "t_zh": "速度（同卡 llama.cpp Q4_K_M）",
      "t_en": "Speed (same card, llama.cpp Q4_K_M)",
      "cols": [
-      "Muse",
+      "Muse Glimmer",
       "Gemma",
       "Inkling"
      ],
@@ -1725,7 +1725,7 @@
      "t_zh": "能力（答對率 %，同題）",
      "t_en": "Capability (% correct, same questions)",
      "cols": [
-      "Muse",
+      "Muse Glimmer",
       "Gemma",
       "Inkling"
      ],
@@ -1826,33 +1826,33 @@
    "more_zh": [
     "同卡 llama.cpp Q4_K_M、-parallel 10、4K＋8K 同時送出、輸出 1024",
     "首字 p95（秒），1／2／4／6／8／10 人",
-    "Muse：2.03／4.04／8.13／12.55／17.30／22.41",
+    "Muse Glimmer：2.03／4.04／8.13／12.55／17.30／22.41",
     "Gemma：0.87／1.72／3.61／5.75／8.19／10.77",
     "Inkling：4.54／10.92／25.02／38.53／52.56／49.32",
     "能力題目數：HumanEval＋ 164、BFCL 52、IFEval 541（嚴格）、MBPP+ 378",
     "RULER 8K 13 類 × 10、64K 13 類 × 5、TMMLU+ 670、MMLU-Pro 420",
     "LongBench v2 100 題（≤128K），沒有超出上下文",
-    "temperature 0；Muse 思考 low 無法停用、Gemma 不思考",
-    "撞上限（Muse／Gemma／Inkling）：IFEval 4／3／35、MMLU-Pro 0／7／38",
-    "LongBench v2 0／2／43、MBPP+ 3／2／14；其餘 Muse 皆 0",
-    "RULER 8K 只有 qa_1、qa_2 未滿分（Muse 80／70、Gemma 80／90）",
-    "RULER 64K 只有 qa_2 未滿分（Muse 60、Gemma 40、Inkling 80）",
+    "temperature 0；Muse Glimmer 思考 low 無法停用、Gemma 不思考",
+    "撞上限（Muse Glimmer／Gemma／Inkling）：IFEval 4／3／35、MMLU-Pro 0／7／38",
+    "LongBench v2 0／2／43、MBPP+ 3／2／14；其餘 Muse Glimmer 皆 0",
+    "RULER 8K 只有 qa_1、qa_2 未滿分（Muse Glimmer 80／70、Gemma 80／90）",
+    "RULER 64K 只有 qa_2 未滿分（Muse Glimmer 60、Gemma 40、Inkling 80）",
     "RULER 64K 每題 72.4 秒"
    ],
    "more_en": [
     "Same card, llama.cpp Q4_K_M, -parallel 10, 4K/8K at once, 1024 output",
     "First word p95 (s) at 1 / 2 / 4 / 6 / 8 / 10 users",
-    "Muse: 2.03 / 4.04 / 8.13 / 12.55 / 17.30 / 22.41",
+    "Muse Glimmer: 2.03 / 4.04 / 8.13 / 12.55 / 17.30 / 22.41",
     "Gemma: 0.87 / 1.72 / 3.61 / 5.75 / 8.19 / 10.77",
     "Inkling: 4.54 / 10.92 / 25.02 / 38.53 / 52.56 / 49.32",
     "Questions: HumanEval+ 164, BFCL 52, IFEval 541 (strict), MBPP+ 378",
     "RULER 8K 13 types × 10, 64K 13 types × 5, TMMLU+ 670, MMLU-Pro 420",
     "LongBench v2 100 (≤128K), none over the context",
-    "temperature 0; Muse thinking low (cannot be turned off), Gemma no thinking",
-    "Hit the cap (Muse / Gemma / Inkling): IFEval 4 / 3 / 35, MMLU-Pro 0 / 7 / 38",
-    "LongBench v2 0 / 2 / 43, MBPP+ 3 / 2 / 14; Muse 0 on the rest",
-    "RULER 8K: only qa_1, qa_2 below full (Muse 80 / 70, Gemma 80 / 90)",
-    "RULER 64K: only qa_2 below full (Muse 60, Gemma 40, Inkling 80)",
+    "temperature 0; Muse Glimmer thinking low (cannot be turned off), Gemma no thinking",
+    "Hit the cap (Muse Glimmer / Gemma / Inkling): IFEval 4 / 3 / 35, MMLU-Pro 0 / 7 / 38",
+    "LongBench v2 0 / 2 / 43, MBPP+ 3 / 2 / 14; Muse Glimmer 0 on the rest",
+    "RULER 8K: only qa_1, qa_2 below full (Muse Glimmer 80 / 70, Gemma 80 / 90)",
+    "RULER 64K: only qa_2 below full (Muse Glimmer 60, Gemma 40, Inkling 80)",
     "RULER 64K: 72.4 s per question"
    ]
   }

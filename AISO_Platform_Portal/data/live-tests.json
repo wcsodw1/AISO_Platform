@@ -1529,8 +1529,8 @@
    "date": "2026-12-24",
    "items": [
     {
-     "name_en": "A2b aiDAPTIV Muse output 256 · three stages (NP 1 / 5 → 10 / 15 / 20 → 30) × 1K / 4K / 16K, no smoke; baseline = same vLLM, same BF16, aiDAPTIV off",
-     "name_zh": "A2b aiDAPTIV Muse 輸出 256・三個階段（NP 1／5 → 10／15／20 → 30）× 1K／4K／16K，不跑冒煙；基準＝同 vLLM、同 BF16、aiDAPTIV 關",
+     "name_en": "A2b aiDAPTIV Muse Glimmer output 256 · three stages (NP 1 / 5 → 10 / 15 / 20 → 30) × 1K / 4K / 16K, no smoke; baseline = same vLLM, same BF16, aiDAPTIV off",
+     "name_zh": "A2b aiDAPTIV Muse Glimmer 輸出 256・三個階段（NP 1／5 → 10／15／20 → 30）× 1K／4K／16K，不跑冒煙；基準＝同 vLLM、同 BF16、aiDAPTIV 關",
      "status": "done",
      "end": "18:21",
      "gpu": 3,
@@ -1540,8 +1540,8 @@
      "report": "stress-test-pro6000-3051.html"
     },
     {
-     "name_en": "A2 aiDAPTIV Muse, four steps (with smoke) · NP 1–30 × 1K / 4K / 16K; baseline = same vLLM, same BF16, aiDAPTIV off",
-     "name_zh": "A2 aiDAPTIV Muse 四步驟（含冒煙）・NP 1–30 × 1K／4K／16K；基準＝同 vLLM、同 BF16、aiDAPTIV 關",
+     "name_en": "A2 aiDAPTIV Muse Glimmer, four steps (with smoke) · NP 1–30 × 1K / 4K / 16K; baseline = same vLLM, same BF16, aiDAPTIV off",
+     "name_zh": "A2 aiDAPTIV Muse Glimmer 四步驟（含冒煙）・NP 1–30 × 1K／4K／16K；基準＝同 vLLM、同 BF16、aiDAPTIV 關",
      "status": "done",
      "end": "02:29",
      "gpu": 3,
@@ -1562,8 +1562,8 @@
      "report": "stress-test-pro6000-3051.html"
     },
     {
-     "name_en": "A2 ⑤ Full-answer set: 6 questions (2 each at 1K / 4K / 16K), aiDAPTIV off, reasoning_effort=low, max 4096, so Muse finishes its answer",
-     "name_zh": "A2 ⑤ 補答題：6 題（1K／4K／16K 各 2 題），aiDAPTIV 關，reasoning_effort=low、max 4096，讓 Muse 講完回答",
+     "name_en": "A2 ⑤ Full-answer set: 6 questions (2 each at 1K / 4K / 16K), aiDAPTIV off, reasoning_effort=low, max 4096, so Muse Glimmer finishes its answer",
+     "name_zh": "A2 ⑤ 補答題：6 題（1K／4K／16K 各 2 題），aiDAPTIV 關，reasoning_effort=low、max 4096，讓 Muse Glimmer 講完回答",
      "status": "done",
      "end": "23:43",
      "gpu": 3,
