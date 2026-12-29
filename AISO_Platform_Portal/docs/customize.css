@@ -1243,3 +1243,16 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-vtk-imp-h{margin:0 0 6px;font-size:18px;font-weight:800;color:#f3ead8}
 .cz .cz-vtk-imp ul,.cz ul.cz-vdef{margin:4px 0 0;padding-left:1.3em}
 .cz .cz-vtk-imp li,.cz ul.cz-vdef li{margin:3px 0;font-size:17px;line-height:1.6}
+/* David 12/29 「步驟2.1 還是不夠清楚」: each step = Works out line, What you need first (symbol table), Formulas (3 columns, no Uses),
+   Hands on box in the step colour (light blue) */
+.cz .cz-vf-goal{margin:8px 0 12px;font-size:18px;font-weight:700;line-height:1.6;color:var(--iv)}.cz .cz-vf-goal small.zhs{font-size:18px}
+.cz .cz-vf-lab{margin:16px 0 6px;font-size:17px;font-weight:700;color:#e8d98a}.cz .cz-vf-lab small.zhs{font-size:17px;color:#e8d98a}
+.cz .cz-vf-in tbody th{width:1%;white-space:nowrap;font-size:18px;font-weight:400;color:var(--fx)}
+.cz .cz-vf-in td,.cz .cz-vf-in td small.zhs{font-size:17px}
+.cz .cz-vf-f3 td:last-child{font-size:18px;color:var(--fx);white-space:normal}
+.cz .cz-vf-f3 td:last-child::before{content:none}
+.cz .cz-vf-next{margin:14px 0 8px;padding:10px 14px;border:1px solid rgba(159,216,255,.45);background:rgba(159,216,255,.05)}
+.cz .cz-vf-next .cz-vf-lab{margin:0 0 6px;color:#9fd8ff}.cz .cz-vf-next .cz-vf-lab small.zhs{color:#9fd8ff}
+.cz .cz-vf-next ul{margin:0;padding-left:1.2em}.cz .cz-vf-next li{margin:4px 0;font-size:17px;line-height:1.6;color:var(--iv)}.cz .cz-vf-next li small.zhs{font-size:17px}
+.cz .cz-vf-hd{white-space:nowrap}.cz .cz-vf-hd b{font-weight:700;color:var(--fx)}
+@media(max-width:600px){.cz .cz-vf-ab tr,.cz .cz-vf-sym tr{box-sizing:border-box}}
