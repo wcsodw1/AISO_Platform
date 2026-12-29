@@ -2177,9 +2177,9 @@
   /* 2.2 estimate for one GPU of HPE-2: the 2.1 formula (modelBudget) summed over the three models, context = llama.cpp ctx-size per model (R&D 12/29) */
   function hpe2Est(ctx) {
     var all = [].concat(C.MODELS || [], C.VIS_MODELS || [], C.GEMMA26 ? [C.GEMMA26] : []), t = 0;
-    ["gemma4-26b", "qwen36-35b", "qwen38-27b"].forEach(function (id) { var m = all.filter(function (x) { return x.id === id; })[0];
-      if (m) t += C.modelBudget(m, { quant: "q4km", context: ctx, concurrent: 1, kvBits: 16, runtimeGB: RUNTIME, headroomPct: HEAD }).total; });
-    return t.toFixed(1);
+    var wk = 0; ["gemma4-26b", "qwen36-35b", "qwen38-27b"].forEach(function (id) { var m = all.filter(function (x) { return x.id === id; })[0];
+      if (m) { var b = C.modelBudget(m, { quant: "q4km", context: ctx, concurrent: 1, kvBits: 16, runtimeGB: RUNTIME, headroomPct: HEAD }); t += b.total; wk += b.weights + b.kv; } });
+    return { total: t.toFixed(1), wkv: wk.toFixed(1) };
   }
   function hpe2Fill() {
     if (!HPE2) return;
@@ -2188,11 +2188,14 @@
       var C = HPE2.cases || {}, NUM = ["①", "②", "③", "④", "⑤", "⑥"], h = '<p class="cz-hpe2-h">' + hbi("12/29 retest (PRO6000-HPE-2)", "12/29 重測（PRO6000-HPE-2）") + "</p><ul>";
       if (el.getAttribute("data-k") === "c22") {
         h += NUM.map(function (x, i) { var c = C[i + 1] || {};
-          return "<li>" + x + " " + hpe2St(c) + (c.mem != null ? '<br><span class="cz-hmem">' + hbi("Measured " + Number(c.mem).toFixed(1) + " GB", "實測 " + Number(c.mem).toFixed(1) + " GB") + "</span>" +
-            (c.ctx ? "／" + '<span class="cz-hest">' + hbi("Estimate ", "預估 ") + c.ctx.map(hpe2Est).join("／") + " GB" + (c.ctx_note ? "（" + hbi(c.ctx_note[0], c.ctx_note[1]) + "）" : "") + "</span>" : "") +
-            hbi(" per GPU", "／卡") : "") + "</li>"; }).join("") + "</ul>" +
-          '<p class="cz-fine">' + hbi("One GPU, three models on it, 3 rounds per cell; R&D recomputed every request (0 failures, 0 cache-rule breaks). Estimate = the 2.1 formula: each model's (weights + KV + runtime) × (1 + headroom), KV from each model's llama.cpp ctx at the largest users tested. Measured = nvidia-smi peak.",
-            "單卡、三個模型同卡、每格 3 輪；研發部從每筆請求重算（0 失敗、0 違反 cache 規則）。預估＝2.1 同一套公式：三個模型各自（權重＋KV＋runtime）×（1＋安全餘裕），KV 用各模型 llama.cpp ctx（測到的最大人數）。實測是 nvidia-smi 峰值。") + "</p>";
+          return "<li>" + x + " " + hpe2St(c) + (c.mem != null ? [].concat(c.mem).map(function (mv, q) { var cx = (c.ctx || [])[q], e = cx ? hpe2Est(cx) : null;
+            return '<br><span class="cz-hmem">' + (c.ctx_note && c.ctx.length > 1 ? hbi(String(c.ctx_note[0]).split(" / ")[q] + " ", String(c.ctx_note[1]).split("／")[q] + " ") : "") +
+              hbi("Measured " + Number(mv).toFixed(1) + " GB", "實測 " + Number(mv).toFixed(1) + " GB") + "</span>" +
+              (e ? hbi("｜", "｜") + '<span class="cz-hwk">' + hbi("Weights + KV " + e.wkv + " GB", "權重＋KV " + e.wkv + " GB") + "</span>" + hbi("｜", "｜") + '<span class="cz-hest">' +
+                hbi("Planning value, with runtime and " + HEAD + "% headroom: " + e.total + " GB", "規劃值（含 runtime 與 " + HEAD + "% 餘量）" + e.total + " GB") + "</span>" : "") +
+              hbi(" per GPU", "／卡"); }).join("") : "") + "</li>"; }).join("") + "</ul>" +
+          '<p class="cz-fine">' + hbi("One GPU, three models on it, 3 rounds per cell; R&D recomputed every request (0 failures, 0 cache-rule breaks). Measured ≈ weights + KV + about 1 GB per model; the planning value adds a safety margin. Planning value = the 2.1 formula: each model's (weights + KV + runtime) × (1 + headroom), KV from each model's llama.cpp ctx at the largest users tested. Measured = nvidia-smi peak, in GB (10⁹ bytes).",
+            "單卡、三個模型同卡、每格 3 輪；研發部從每筆請求重算（0 失敗、0 違反 cache 規則）。實測 ≈ 權重＋KV＋每模型約 1 GB；規劃值多留的是安全餘量。規劃值＝2.1 同一套公式：三個模型各自（權重＋KV＋runtime）×（1＋餘量），KV 用各模型 llama.cpp ctx（測到的最大人數）。實測是 nvidia-smi 峰值，單位 GB（10⁹ bytes）。") + "</p>";
       } else {
         h += (HPE2.runs7 || []).map(function (r) { return "<li>" + hbi("⑦ Peak 100 users · " + r.en, "⑦ 巔峰 100 人・" + r.zh) + " " + hpe2St(r) + "</li>"; }).join("") + "</ul>" +
           '<p class="cz-fine">' + hbi("When ⑦ finishes: most requests at once per server, first token p95 and slowest tok/s per request, for each of the three runs.", "⑦ 跑完後換成實測：每台最多同時幾個請求、首字 p95、每請求最慢 tok/s，三組分開列。") + "</p>";
