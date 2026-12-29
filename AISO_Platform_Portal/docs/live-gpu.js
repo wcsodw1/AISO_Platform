@@ -25,6 +25,10 @@
     ".lg-m{margin-top:8px}.lg-m p{display:flex;flex-wrap:wrap;gap:0 8px;justify-content:space-between;margin:0;font-size:16px;color:#c9c4b8}.lg-bar{height:8px;background:rgba(255,255,255,.1);margin:3px 0 6px}.lg-bar i{display:block;height:100%;background:var(--c)}" +
     ".lg-t{margin-top:6px;font-size:16px;overflow-wrap:anywhere}.lg-t b{color:#f2b441}.lg-n{margin-top:6px;font-size:16px;color:#98a0ad}" +
     ".lg-tw{overflow-x:auto;margin-top:14px}.lg-tab{width:100%;min-width:620px;border-collapse:collapse}.lg-tab th,.lg-tab td{font-size:16px;padding:8px;border:1px solid rgba(255,255,255,.16);text-align:left;vertical-align:top}" +
+    ".lg-dl{margin-top:16px}.lg-dl h3{margin:0 0 8px;font-size:20px;color:#9fd8ff}.lg-dr{border:1px solid rgba(255,255,255,.16);border-left:4px solid var(--c);margin:6px 0;padding:0 10px}" +
+    ".lg-dr summary{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em minmax(0,11em);gap:10px;align-items:center;padding:8px 0;cursor:pointer;font-size:16px;list-style:none}.lg-dr summary::-webkit-details-marker{display:none}" +
+    ".lg-dr .lg-bar{margin:0}.lg-dr .lg-pc{text-align:right}.lg-dr .lg-ds{color:var(--c);font-weight:700}.lg-dr p{margin:0 0 6px}" +
+    "@media(max-width:600px){.lg-dr summary{grid-template-columns:minmax(0,1fr) 4.5em}.lg-dr .lg-bar{grid-column:1/-1;order:3}}" +
     ".lg-tab td:nth-child(-n+4),.lg-tab th:nth-child(-n+4){white-space:nowrap}.lg-tab th{color:#d8c779}.lg-tab td.st{color:var(--c);font-weight:700}.lg-fine{font-size:16px;color:#98a0ad;margin:10px 0 0}";
   document.head.appendChild(css);
   var sec = document.createElement("section");
@@ -35,10 +39,11 @@
     if (p.of) return p.seg + "/" + p.of + (p.pct != null ? " · " + p.pct + "%" : "");
     return p.pct === 100 ? "100%" : p.seg;
   }
-  function draw(d) {
+  function draw(d, sec, nm) {
+    nm = nm || ["PRO6000", "PRO6000"];
     var now = new Date(), t = new Date(d.checked_at.replace(" ", "T") + ":00+08:00"), age = Math.round((now - t) / 60000), late = !d.ok || age > (d.stale_min || 15);
     var cnt = {}; d.gpus.forEach(function (g) { cnt[g.state] = (cnt[g.state] || 0) + 1; });
-    var h = '<div class="lg-top"><h2>' + bi("Live GPU status · PRO6000", "即時 GPU 使用狀況・PRO6000") + "</h2>" +
+    var h = '<div class="lg-top"><h2>' + bi("Live GPU status · " + nm[0], "即時 GPU 使用狀況・" + nm[1]) + "</h2>" +
       '<span class="lg-upd' + (late ? " late" : "") + '">' + bi("Updated " + d.checked_at.slice(11) + (late ? (d.ok ? " · over " + (d.stale_min || 15) + " min ago" : " · machine not answering") : ""),
         "最後更新 " + d.checked_at.slice(11) + (late ? (d.ok ? "・已超過 " + (d.stale_min || 15) + " 分鐘未更新" : "・機器未回應") : "")) + "</span></div>";
     h += '<p class="lg-sum">' + ["test", "idle", "ours_busy", "other", "down"].filter(function (k) { return cnt[k]; }).map(function (k) {
@@ -64,10 +69,29 @@
       }).join("") + "</tbody></table></div>";
     h += '<p class="lg-fine">' + bi("Checked every 5 minutes from the machine (read-only). Testing = our test containers; progress from the test log, one line per segment.",
       "每 5 分鐘自機器唯讀查詢一次。「測試中」＝本部門測試容器；進度取自測試 log（一行一段）。") + "</p>";
+    if (d.downloads && d.downloads.items) h += dlHtml(d.downloads);
     sec.innerHTML = h;
   }
+  /* David 12/29「下載狀況也在UI上面分享」: model downloads on PRO6000 #2, one row per model, click a row for file and size */
+  var DST = { dl: ["Downloading", "下載中", "#f2b441"], ok: ["Done · sha256 matches", "已完成・sha256 相符", "#7fd39a"], bad: ["sha256 mismatch", "sha256 不符", "#ef8f78"] };
+  function dlHtml(x) {
+    return '<div class="lg-dl"><h3>' + bi("Model downloads " + x.done + " / " + x.of, "模型下載 " + x.done + "／" + x.of) + (x.updated ? ' <span class="lg-upd">' + bi("file updated " + x.updated, "檔案更新 " + x.updated) + "</span>" : "") + "</h3>" +
+      x.items.map(function (it) {
+        var s = DST[it.state] || DST.dl, pc = it.pct == null ? 0 : it.pct;
+        return '<details class="lg-dr" style="--c:' + s[2] + '"><summary><b>' + esc(it.model) + '</b><span class="lg-bar"><i style="width:' + pc + '%"></i></span><span class="lg-pc">' + pc + ' %</span><span class="lg-ds">' + bi(s[0], s[1]) + "</span></summary>" +
+          '<p class="lg-n">' + esc(it.file) + " · " + it.gb + " / " + it.total_gb + " GB" + (it.state === "dl" && it.mbs ? " · " + it.mbs + " MB/s" : "") + "</p>" +
+          '<p class="lg-n">' + (it.state === "ok" ? bi("Same file as on PRO6000 (sha256 identical).", "檔案和 PRO6000 上的是同一份（sha256 相同）。") : it.state === "bad" ? bi("sha256 differs from PRO6000; to be downloaded again.", "sha256 與 PRO6000 不同，需重新下載。") : bi("sha256 is checked against PRO6000 when the download finishes.", "下載完成後與 PRO6000 比對 sha256。")) + "</p></details>";
+      }).join("") + "</div>";
+  }
+  var sec2 = document.createElement("section");
+  sec2.className = "lg-sec"; sec2.id = "live-gpu-2";
+  sec.insertAdjacentElement("afterend", sec2);
+  function load2() {
+    fetch("data/live-status-2.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { draw(d, sec2, ["PRO6000 #2", "PRO6000 第二台"]); }).catch(function () { sec2.remove(); });
+  }
   function load() {
-    fetch("data/live-status.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(draw).catch(function () {
+    load2();
+    fetch("data/live-status.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { draw(d, sec); }).catch(function () {
       sec.innerHTML = "<h2>" + bi("Live GPU status · PRO6000", "即時 GPU 使用狀況・PRO6000") + '</h2><p class="lg-upd late">' + bi("Status file not available", "狀態檔讀取失敗") + "</p>";
     });
   }

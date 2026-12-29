@@ -291,6 +291,53 @@ def lr_publish(base):
     return True
 
 
+# ---- Second machine (David 12/29「下載狀況也在UI上面分享」): PRO6000 #2, GPU use + model downloads ----
+M2_HOST_FILE = os.path.expanduser("~/.config/aiso/pro6000_2_ssh_host")   # ssh alias, outside the repo, never written to the JSON
+M2_REL = ["data/live-status-2.json", "docs/data/live-status-2.json"]
+M2_LAST = None
+
+
+def m2_query(now):
+    """Read-only: nvidia-smi and the download status file. Public JSON keeps model, file name, sizes, %, state only."""
+    try:
+        host = open(M2_HOST_FILE).read().strip()
+    except OSError:
+        return None
+    cmd = 'nvidia-smi --query-gpu=index,utilization.gpu,memory.used,memory.total --format=csv,noheader,nounits; echo "##DL"; cat ~/aiso_team/models/download_status.json 2>/dev/null; echo "##END"'
+    d = {"machine": "PRO6000 #2 · 8 × RTX PRO 6000 Blackwell 96 GB", "checked_at": now.strftime("%Y-%m-%d %H:%M"), "stale_min": 15, "ok": True, "gpus": []}
+    try:
+        r = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", "-o", "RemoteCommand=none", "-o", "RequestTTY=no", "-T", "-n", host, cmd],
+                           capture_output=True, text=True, timeout=60)
+        if "##END" not in r.stdout:
+            raise RuntimeError("no answer")
+        gp, _, dl = r.stdout.partition("##DL")
+        for l in gp.strip().splitlines():
+            i, u, used, tot = [x.strip() for x in l.split(",")]
+            d["gpus"].append({"index": int(i), "util": int(u), "mem_gb": round(int(used) / 1024, 1), "mem_total_gb": round(int(tot) / 1024, 1),
+                              "state": "idle" if int(used) < IDLE_MIB and int(u) < 5 else "ours_busy"})
+        try:
+            j = json.loads(dl.replace("##END", "").strip())
+            st = lambda x: "ok" if "✅" in x else "bad" if "❌" in x else "dl"
+            d["downloads"] = {"done": j.get("done"), "of": j.get("of"), "updated": str(j.get("updated", ""))[11:16],
+                              "items": [{"model": it.get("model"), "file": os.path.basename(str(it.get("file", ""))), "gb": round((it.get("bytes") or 0) / 1e9, 1),
+                                         "total_gb": round((it.get("total") or 0) / 1e9, 1), "pct": it.get("percent"), "mbs": it.get("speed_mb_s"), "state": st(str(it.get("state", "")))}
+                                        for it in j.get("items", [])]}
+        except ValueError:
+            pass
+    except Exception:
+        d["ok"] = False; d["error"] = "No answer from the machine"
+    body = json.dumps(d, ensure_ascii=False, indent=1) + "\n"
+    for base in ([] if PUSHING else [ROOT]) + ([os.path.join(WT, "AISO_Platform_Portal")] if os.path.isdir(WT) else []):
+        for rel in M2_REL:
+            q = os.path.join(base, rel); os.makedirs(os.path.dirname(q), exist_ok=True); open(q, "w", encoding="utf-8").write(body)
+    return d
+
+
+def m2_sig(d):
+    if not d: return ""
+    return json.dumps([[{k: v for k, v in g.items()} for g in d["gpus"]], d["ok"], d.get("downloads")], sort_keys=True)
+
+
 def sig(d):
     return json.dumps([{k: v for k, v in g.items() if k not in ("temp", "eta")} for g in d["gpus"]] + [d["ok"]], sort_keys=True)
 
@@ -308,7 +355,8 @@ def push(d):
         st = json.load(open(state))
     except (OSError, ValueError):
         st = {"sig": "", "t": 0}
-    changed = sig(d) != st["sig"]
+    m2s = m2_sig(M2_LAST)
+    changed = sig(d) != st["sig"] or (bool(m2s) and m2s != st.get("m2", ""))
     lrs = lr_sig(); lr_changed = bool(lrs) and lrs != st.get("lr", "")
     if not changed and not lr_changed and time.time() - st["t"] < HEARTBEAT_S:
         print("no change, heartbeat not due; not pushed"); return
@@ -316,6 +364,8 @@ def push(d):
     git("fetch", "-q", "origin", "main"); git("checkout", "-q", "-f", "--detach", "origin/main")
     write(d["gpus"], datetime.datetime.strptime(d["checked_at"], "%Y-%m-%d %H:%M").replace(tzinfo=TZ))
     git("add", *[sub + r for r in REL])
+    if M2_LAST:
+        m2_query(datetime.datetime.strptime(d["checked_at"], "%Y-%m-%d %H:%M").replace(tzinfo=TZ)); git("add", *[sub + r for r in M2_REL])
     if lr_changed and lr_publish(os.path.join(WT, "AISO_Platform_Portal")):
         git("add", sub + LR_REL, *[sub + r for r in LR_REPORT_REL])
     if git("diff", "--cached", "--quiet").returncode == 0:
@@ -325,7 +375,7 @@ def push(d):
     r = subprocess.run(["git", "-C", WT, "push", "-q", "origin", "HEAD:main"], capture_output=True, text=True, env=dict(os.environ, GIT_TERMINAL_PROMPT="0"))
     if r.returncode:
         print("push failed:", r.stderr.strip()[:300]); return
-    json.dump({"sig": sig(d), "t": time.time(), "lr": lrs if lr_changed else st.get("lr", "")}, open(state, "w"))
+    json.dump({"sig": sig(d), "t": time.time(), "lr": lrs if lr_changed else st.get("lr", ""), "m2": m2s}, open(state, "w"))
     print("pushed", git("rev-parse", "--short", "HEAD").stdout.strip())
 
 
@@ -340,6 +390,8 @@ def once(do_push):
         except (OSError, ValueError, KeyError):
             rows = [{"index": i, "state": "down"} for i in range(8)]
     d = write(rows, now, err)
+    global M2_LAST
+    M2_LAST = m2_query(now)
     print(d["checked_at"], "ok" if not err else "ERROR " + err, " ".join("%d:%s" % (g["index"], g["state"]) for g in rows))
     if do_push:
         push(d)
