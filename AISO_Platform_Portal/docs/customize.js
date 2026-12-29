@@ -1084,7 +1084,10 @@
       '<div class="cz-vc-cap"><p><span class="cz-vc-k"><span class="lg-en">Memory limit</span><small class="zhs">記憶體限制</small></span> ' + (fits ? bi(f(T.sub) + " ≤ 96 GB: fits", f(T.sub) + " ≤ 96 GB：放得下") : bi(f(T.sub) + " > 96 GB: does not fit, lower NP or input", f(T.sub) + " > 96 GB：放不下，請降低 NP 或輸入")) + "</p>" +
       "<p><span class=\"cz-vc-k\"><span class=\"lg-en\">Speed limit (SLA)</span><small class=\"zhs\">速度限制（SLA）</small></span> " + (ms ? bi("slowest per user ", "每人最慢 ") + grade(ms[1]) + " tok/s · " + bi("first token up to ", "首字最慢 ") + '<b class="' + (ms[2] <= 5 ? "cz-vm-good" : "cz-vm-warn") + '">' + f(ms[2]) + " s</b>" : bi("not measured at this point", "此測點未量測")) + "</p>" +
       "<p><span class=\"cz-vc-k\"><span class=\"lg-en\">Users</span><small class=\"zhs\">可服務人數</small></span> " + bi(users + " per GPU · " + srv + " per 8-GPU server · peak 100 → " + (fits ? need + " server" + (need > 1 ? "s" : "") : "—"), "每卡 " + users + " 人・一台八卡 " + srv + " 人・巔峰 100 人 → " + (fits ? need + " 台" : "—")) + "</p></div>" +
-      '<p class="cz-fine">' + bi("Theoretical and planning values are formula results, not measured VRAM. Measured values: R&D 12/28, one PRO6000, round 1 (llama.cpp b12887, Q4_K_M, KV f16). The conservative 5 GB runtime per model is the older planning rule; measured runtime is about 1 GB per GPU.", "理論與規劃值是公式結果，不是實測顯存。實測：研發部 12/28，PRO6000 單卡第 1 輪（llama.cpp b12887、Q4_K_M、KV f16）。保守的每模型 5 GB 是舊規劃規則；實測執行開銷每卡約 1 GB。") + "</p></div>";
+      vfNote(["Planned values are formula results, not measured memory.", "規劃值是公式結果，不是實測顯存。"],
+        [["Measured: R&D 12/28, one PRO6000, round 1.", "實測：研發部 12/28，PRO6000 單卡第 1 輪。"],
+          ["The old rule adds 5 GB runtime per model; measured runtime is about 1 GB per GPU.", "舊規則每模型加 5 GB 執行開銷；實測每卡約 1 GB。"]],
+        ["llama.cpp b12887, Q4_K_M, KV f16.", "llama.cpp b12887、Q4_K_M、KV f16。"]) + "</div>";
   }
   document.addEventListener("change", function (e) {
     var s = e.target.closest(".cz-vc-in"); if (!s) return;
@@ -1775,6 +1778,13 @@
      formulas of each step, 2.2 puts the current three models into each step and ends it with what that step gives */
   function vfStep(n, en, zh) { return '<p class="cz-sub">' + vfBi("Step " + n + " · " + en, "步驟 " + n + "・" + zh) + "</p>"; }
   function vfKh(k, en, zh) { return '<p class="cz-vf-h"><span class="cz-vf-no">' + k + "</span>" + vfBi(en, zh) + "</p>"; }
+  /* David 12/29 「這樣一坨看的人視覺上很辛苦也非常不清楚 請套用到整個介面」(PF_UI): a note is a bold one-line conclusion
+     plus one-sentence bullets; versions, sources and working go into the ? hover */
+  function vfQ(en, zh) { var t = (en + "\n" + zh).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); return '<i class="cz-vtest-q cz-vf-q" tabindex="0" title="' + t + '">?</i>'; }
+  function vfNote(head, items, hov) {
+    return '<div class="cz-vf-note"><p class="cz-vf-nh">' + vfBi(head[0], head[1]) + (hov ? vfQ(hov[0], hov[1]) : "") + '</p><ul class="cz-vf-l">' +
+      items.map(function (it) { return "<li>" + vfBi(it[0], it[1]) + "</li>"; }).join("") + "</ul></div>";
+  }
   function vfRes(en, zh) { return '<p class="cz-vf-res">' + vfBi("Result: " + en, "得到：" + zh) + "</p>"; }
   function vfFlow(items) {
     return '<ol class="cz-vf-flow">' + items.map(function (it, i) {
@@ -1829,7 +1839,9 @@
       '<ul class="cz-vf-l"><li>' + bi("Full attention: KV grows with every token.", "全注意力：KV 隨 token 數增加。") + "</li>" +
       "<li>" + bi("Sliding window: keeps at most W tokens.", "滑動視窗：最多保留視窗長度 W。") + "</li>" +
       "<li>" + bi("Linear attention: a fixed state S_linear per request.", "線性注意力：每請求固定狀態 S_linear。") + "</li>" +
-      "<li>" + bi("How KV adds up (formula 7): every request running at once holds its own KV until it ends, growing token by token up to T = input + output. llama.cpp reserves the maximum when it starts: context = NP × (input + 1,024).", "KV 怎麼累積（公式 7）：每個同時進行的請求各佔一份 KV，到結束才釋放；一份隨 token 增加到 T＝輸入＋輸出。llama.cpp 啟動時就先配好上限：ctx ＝ NP ×（輸入＋1,024）。") + "</li></ul>" +
+      "<li>" + bi("Formula 7: every request running at once holds its own KV until it ends.", "公式 7：每個同時進行的請求各佔一份 KV，到結束才釋放。") + "</li>" +
+      "<li>" + bi("Each share grows token by token up to T = input + output.", "每份隨 token 增加，最多到 T＝輸入＋輸出。") + "</li>" +
+      "<li>" + bi("llama.cpp reserves the maximum at start: context = NP × (input + 1,024).", "llama.cpp 啟動時先配好上限：ctx ＝ NP ×（輸入＋1,024）。") + "</li></ul>" +
       vfStep(3, "Memory, users per GPU and GPUs", "每卡顯存、人數與卡數") +
       vfTable(H, d.A.slice(6).concat(d.B), "cz-vf-t cz-vf-ab") +
       vfKh(bi("Formula 11", "公式 11"), "Three models on one GPU", "三模型同卡") +
@@ -1894,7 +1906,9 @@
     var KVC = [["Gemma 4 26B", "20.0 → <b>21.0</b>", "+5%", "200 → <b>201</b>"], ["Qwen3.6 35B", "20.0 → <b>21.0</b>", "+5%", "62 → <b>64</b>"], ["Qwen3.8 27B", "64.0 → <b>65.0</b>", "+2%", "147 → <b>150</b>"]];
     return vfStep(3, "Memory and users per GPU", "每卡顯存與人數") + vfKh("3a", "Three models on one GPU, planning formula", "三模型同卡代入（規劃公式）") +
       '<div class="cz-fx">M<sub>w</sub> = 17.04 + 22.13 + 16.56 = <b>' + f(W, 2) + " GB</b><br>R = 3 × 5 = <b>15 GB</b><br>M<sub>ABC</sub> = [" + f(W, 2) + " + NP × (KV<sub>A</sub> + KV<sub>B</sub> + KV<sub>C</sub>) + 15] × 1.15 = <b>(" + f(W + 15, 2) + " + NP × KV<sub>ABC</sub>) × 1.15</b></div>" +
-      '<p class="cz-fine">' + bi("R = 5 GB per model is the old assumption; 3d replaces it with the measured value. Earlier research used 56.77 GB of Q4_K_M files from another source; the files on the PRO6000 total 55.73 GB.", "R＝每模型 5 GB 是舊假設，3d 改用實測。原研究用另一來源的 Q4_K_M 檔合計 56.77 GB；PRO6000 上實際檔案合計 55.73 GB。") + "</p>" +
+      vfNote(["R = 5 GB per model is the old assumption; 3d replaces it with the measured value.", "R＝每模型 5 GB 是舊假設，3d 改用實測。"],
+        [["Weights are the files on the PRO6000: 55.73 GB in all.", "權重用 PRO6000 上的實際檔案：合計 55.73 GB。"]],
+        ["Earlier research used 56.77 GB of Q4_K_M files from another source.", "原研究用另一來源的 Q4_K_M 檔，合計 56.77 GB。"]) +
       vfKh("3b", "Planned memory per GPU, NP 1 / 3 / 4 / 5 (formula estimate)", "NP1／3／4／5 每卡規劃顯存（公式預估）") +
       vfTable([["Input", "輸入"], "NP1 × 3", "NP3 × 3", "NP4 × 3", "NP5 × 3"], P2) +
       '<p class="cz-fine">' + bi("GB, including 5 GB runtime per model and 15% headroom; a formula result, not measured. Green ≤ 86.4 GB fits, red > 86.4 GB.", "單位 GB，含每模型 5 GB 執行開銷與 15% 預留；公式結果，不是實測。綠 ≤ 86.4 GB 放得下，紅 > 86.4 GB。") + "</p>" +
@@ -1912,7 +1926,13 @@
       vfChart(plan) +
       '<details class="cz-vkvd"><summary>' + bi("KV formula against the measured loads (click to open)", "KV 公式對實測（點擊展開）") + "</summary>" +
       vfTable([["Model", "模型"], ["Per context token, formula → measured (KiB)", "每 ctx token，公式 → 實測（KiB）"], ["Difference", "差"], ["Fixed per request, formula → measured (MiB)", "每請求固定，公式 → 實測（MiB）"]], KVC) +
-      '<p class="cz-fine">' + bi("M_actual = GPU memory after loading, one PRO6000 (llama.cpp b12887, Q4_K_M, KV f16, context = NP × (input + 1,024)); the peak while running is about 0.2 GB higher. M_weights,GPU uses the file sizes because the log split was not kept, so R_actual holds compute buffers and the CUDA context. Measured KV: the slope of each model's 9 load sizes over context and slots (fit error ≤ 1 MiB); Gemma's fixed part is its 25 sliding layers × 1,024 tokens.", "M_actual＝PRO6000 單卡載入後顯存（llama.cpp b12887、Q4_K_M、KV f16、ctx ＝ NP ×（輸入＋1,024））；執行時峰值約再多 0.2 GB。M_weights,GPU 用檔案大小（log 分項未保存），所以 R_actual 含計算緩衝與 CUDA context。KV 實測：每模型 9 次載入量對 ctx 與 slot 數的斜率（誤差 ≤ 1 MiB）；Gemma 的固定量是 25 層滑動視窗 × 1,024 tokens。") + ' <a href="benchmark-result.html#membudget">' + bi("All 9 cases: Benchmark Result →", "9 個情境完整結果：Benchmark Result →") + "</a></p></details>";
+      vfNote(["Measured = GPU memory after loading, on one PRO6000.", "實測＝PRO6000 單卡載入後的顯存。"],
+        [["While running, the peak is about 0.2 GB higher.", "執行時峰值約再多 0.2 GB。"],
+          ["Weights use the file sizes, so R_actual also holds compute buffers and the CUDA context.", "權重用檔案大小，所以 R_actual 也含計算緩衝與 CUDA context。"],
+          ["Measured KV is the slope of each model's 9 loads (error ≤ 1 MiB).", "KV 實測是每模型 9 次載入的斜率（誤差 ≤ 1 MiB）。"]],
+        ["llama.cpp b12887, Q4_K_M, KV f16, context = NP × (input + 1,024). The log split of the weights was not kept. Gemma's fixed part is its 25 sliding layers × 1,024 tokens.",
+          "llama.cpp b12887、Q4_K_M、KV f16、ctx ＝ NP ×（輸入＋1,024）。權重的 log 分項未保存。Gemma 的固定量是 25 層滑動視窗 × 1,024 tokens。"]) +
+      '<p class="cz-fine"><a href="benchmark-result.html#membudget">' + bi("All 9 cases: Benchmark Result →", "9 個情境完整結果：Benchmark Result →") + "</a></p></details>";
   }
   /* David 12/29 「我們每次input token都一樣 不是會kv cache reuse ?」 */
   function visReuse() {
@@ -1984,7 +2004,10 @@
           '<div class="wq-cap"><table class="cz-tb cz-vmeas-t">' + th([["Model", "模型"], ["NP", "NP"], ["Weights", "權重"], ["KV cache", "KV cache"], ["Runtime", "執行開銷"], ["Headroom", "餘裕"], ["Subtotal", "小計"]]) +
           "<tbody>" + rows + '<tr class="cz-vmf-tot"><th>' + bi("Total", "合計") + "</th><td>15</td><td>" + T.w.toFixed(1) + " GB</td><td>" + T.kv.toFixed(1) + " GB</td><td>" + T.rt.toFixed(1) + " GB</td><td>" + T.h.toFixed(1) + ' GB</td><td><b class="cz-vm-good">' + T.sub.toFixed(1) + " GB</b> / 96</td></tr></tbody></table></div></details>";
       }).join("") +
-      '<p class="cz-fine">' + bi("Subtotal = (weights + KV + runtime) × 1.15 (15% headroom). Runtime is the measured remainder (measured − weights − KV, about 1 GB per GPU), split over the three models; the old 5 GB per model is not used.", "小計＝（權重＋KV＋執行開銷）× 1.15（餘裕 15%）。執行開銷取實測剩餘量（實測 − 權重 − KV，每卡約 1 GB）平均分給三個模型；不再用每模型 5 GB。") + "</p></details>" +
+      vfNote(["Subtotal = (weights + KV + runtime) × 1.15 (15% headroom).", "小計＝（權重＋KV＋執行開銷）× 1.15（餘裕 15%）。"],
+        [["Runtime is the measured remainder, about 1 GB per GPU, split over the three models.", "執行開銷取實測剩餘量，每卡約 1 GB，平均分給三個模型。"],
+          ["The old 5 GB per model is not used here.", "這裡不再用每模型 5 GB。"]],
+        ["Measured remainder = measured − weights − KV.", "實測剩餘量＝實測 − 權重 − KV。"]) + "</details>" +
       '<details class="cz-vkvd" open><summary>' + bi("Interactive calculation: change input, NP and runtime", "互動計算：調整輸入、NP 與執行開銷") + "</summary>" + visCalcTool() + "</details>" +
       notes([["First word, slowest request: 13.7 s (4K) to 55.8 s (16K), the worst case with 15 requests sent at once.", "首字最慢一筆：13.7 秒（4K）到 55.8 秒（16K），是 15 人同時送出的最壞情況。"],
         ["Round 1 measured; rounds 2 and 3 still to run.", "第 1 輪實測，還要補第 2、3 輪。"],
@@ -1995,7 +2018,9 @@
       '<div class="wq-cap"><table class="cz-tb cz-vmeas-t cz-vmeas-cfg"><tbody>' + cfg.map(function (c) { return "<tr><th>" + bi(c[0], c[1]) + "</th><td>" + bi(c[2], c[3]) + "</td></tr>"; }).join("") + "</tbody></table></div>" +
       '<div class="wq-cap"><table class="cz-tb cz-vmeas-t">' + th([["Input", "輸入"], ["1 per model (3 in all)", "每模型 1 人（共 3）"], ["3 per model (9 in all)", "每模型 3 人（共 9）"], ["5 per model (15 in all)", "每模型 5 人（共 15）"]]) +
       "<tbody>" + sp.map(function (r) { return "<tr><th>" + r[0] + "</th>" + [r[1], r[2], r[3]].map(function (a) { return "<td>" + spd(a) + " " + tag(a) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" +
-      '<p class="cz-fine">' + bi("Slowest user tok/s, Gemma / Qwen3.6 / Qwen3.8. Grades set by David 12/28: ≥20 good, 12–20 acceptable, &lt;12 fail.", "每人最慢 tok/s，Gemma／Qwen3.6／Qwen3.8。分級依 David 12/28 定：≥20 優、12–20 可接受、&lt;12 不合格。") + " " + bi("No KV reuse: every request computed its full input (evidence: “Is KV reused?” below).", "沒有 KV 重用：每筆都完整計算輸入（證據見下方「KV 會重用嗎？」）。") + "</p>" +
+      vfNote(["Each cell is the slowest user's tok/s: Gemma / Qwen3.6 / Qwen3.8.", "每格是最慢使用者的 tok/s：Gemma／Qwen3.6／Qwen3.8。"],
+        [["Grades (David 12/28): 20 or more good, 12–20 acceptable, under 12 fail.", "分級（David 12/28）：20 以上優、12–20 可接受、未滿 12 不合格。"],
+          ["No KV reuse: every request computed its full input (see “Is KV reused?” below).", "沒有 KV 重用：每筆都完整計算輸入（見下方「KV 會重用嗎？」）。"]]) +
       notes([["One round per cell; all 135 requests finished, 1,024 output tokens each. First word is the slowest request, not p95.", "每格 1 輪，135 筆全部成功、每筆輸出 1,024；首字是最慢一筆，不是 p95。"]],
         '<p class="cz-vmeas-nt">' + bi("Slowest first word (all requests sent at once)", "最慢首字（全部同時送出的最壞情況）") + '</p><div class="wq-cap"><table class="cz-tb cz-vmeas-t">' + th([["Input", "輸入"], ["3 in all", "共 3 人"], ["9 in all", "共 9 人"], ["15 in all", "共 15 人"]]) +
         "<tbody>" + tt.map(function (r) { return "<tr><th>" + r[0] + "</th>" + r.slice(1).map(function (v) { return '<td class="' + (parseFloat(v) <= 5 ? "cz-vm-good" : "cz-vm-warn") + '">' + v + ' s</td>'; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" +
