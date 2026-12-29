@@ -1802,11 +1802,7 @@
         "</tbody></table></div>" +
         '<ul class="cz-fine cz-vdef"><li>' + bi("Machine: PRO6000-HPE-2 (8 GPUs). ①–⑥ on one GPU first, then ⑦–⑨ on the whole machine. The same number marks the cell above.", "機器：PRO6000-HPE-2（8 張卡）。先單卡跑 ①～⑥，再整台跑 ⑦～⑨。編號和上表格子裡的編號相同。") + "</li><li>" +
         bi("Pass: first token p95 ≤ 5 s, every request ≥ 20 tok/s, 0 failures.", "合格標準：首字 p95 ≤ 5 秒、每個請求 ≥ 20 tok/s、0 失敗。") + "</li></ul></details>" +
-      '<div class="cz-vtk-imp"><p class="cz-vtk-imp-h">' + bi("Memory estimate: one 8-GPU machine is enough, to be measured", "記憶體估算：一台八卡夠用，待實測") + vdot("e", "Weights 55.73 GB + runtime 0.4 GB per model + KV, × 1.15. Tool-call users at 4.6K: 559 GB; at 32K: 594 GB. Details in 2.1.", "權重 55.73 GB＋每模型執行開銷 0.4 GB＋KV，× 1.15。工具調用每人 4.6K：559 GB；32K：594 GB。細節見 2.1。") + '</p><ul>' +
-        '<li>' + bi("8 GPUs = 768 GB. Peak 100 people (70 long text, 30 tool calls) need at most 634 GB.", "八卡共 768 GB；巔峰 100 人（長文本 70、工具調用 30）最多需要 634 GB。") + '</li>' +
-        '<li>' + bi("634 GB is the worst case: all 30 tool-call users at the last 64K step at once.", "634 GB 是最壞情況：30 個工具調用的人同時在任務最後一步（64K）。") + '</li>' +
-        '<li>' + bi("So speed sets the machine count: 15 per GPU measured 12/28 → 120 per machine is a configuration cap, to be verified.", "所以台數由速度決定：12/28 實測每卡 15 人 → 一台 120 人是配置上限，待實測驗證。") + '</li>' +
-        '</ul></div>' +
+      /* David 12/29「移除」: the memory-estimate box under the use-case table is removed (the numbers live in 2.1 / 2.2) */
       "</section>";   /* David 12/29: the industry-mix link moved to the top of the page (under the title) */
     /* David 2026-12-22: step 1 Use Case moved from the 500-person case to General 1 Use (#czUseMix) */
     var um = $("#czUseMix"); if (um) um.innerHTML = '<div class="cz-vb cz-vis-phase-content">' + visRefs(s1, "1", VX.s1) + "</div>";
