@@ -2207,8 +2207,8 @@
               '<b class="' + gk(x.tok100) + '">' + hbi("slowest " + x.tok100.toFixed(1) + " tok/s (≥100 tokens; all " + x.tok.toFixed(1) + ")", "每人最慢 " + x.tok100.toFixed(1) + " tok/s（≥100 token；全部 " + x.tok.toFixed(1) + "）") + "</b>" + hbi("｜", "｜") +
               hbi(x.pct + "% ≥20 tok/s｜" + x.mem.toFixed(1) + " GB per GPU｜" + x.fail + " failed of " + x.req.toLocaleString("en-US"), "≥20 tok/s 佔 " + x.pct + "%｜" + x.mem.toFixed(1) + " GB／卡｜" + x.fail + " 失敗（" + x.req.toLocaleString("en-US") + " 筆）") + "</span>"; }).join("");
           return "<li>" + (r.lbl ? hbi("⑦ " + r.lbl[0], "⑦ " + r.lbl[1]) : hbi("⑦ Peak 100 users · " + r.en, "⑦ 巔峰 100 人・" + r.zh)) + " " + hpe2St(r) + lv + "</li>"; }).join("") + "</ul>" +
-          '<p class="cz-fine">' + hbi("8 GPUs × 3 models × 5 slots; per 100 users 70 long-document, 30 tool tasks; first token = worst of 3 rounds. Read speed from the ≥100-token value: the all-requests slowest is pulled down by very short tool replies. LiteLLM and LiteLLM + Redis are added when tested. Same questions as earlier cells; all servers restarted before each cell; cache-rule check 0 breaks (David's rule: no KV reuse).",
-            "8 卡 × 3 模型 × 5 slots；每 100 人 70 人長文本、30 人工具任務；首字取 3 輪最差一輪。速度看 ≥100 token 那個值：全部請求的最慢值被很短的工具回應拉低。LiteLLM、LiteLLM＋Redis 測到再補。題目跟前面的格子重複，每格開始前 server 全部重起，cache 規則檢查 0 違規（David 規則：KV 不重用）。") + "</p>";
+          '<p class="cz-fine">' + hbi("8 GPUs × 3 models × 5 slots; per 100 users 70 long-document, 30 tool tasks; first token = worst of 3 rounds. Read speed from the ≥100-token value: the all-requests slowest is pulled down by very short tool replies. LiteLLM and LiteLLM + Redis are added when tested. The direct run used only new questions, none repeated.",
+            "8 卡 × 3 模型 × 5 slots；每 100 人 70 人長文本、30 人工具任務；首字取 3 輪最差一輪。速度看 ≥100 token 那個值：全部請求的最慢值被很短的工具回應拉低。LiteLLM、LiteLLM＋Redis 測到再補。直連組全部用新題目，沒有重複。") + "</p>";
       }
       el.innerHTML = h;
     });

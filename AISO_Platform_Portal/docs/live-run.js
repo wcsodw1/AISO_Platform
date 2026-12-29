@@ -173,11 +173,13 @@
         var lab = k === "bad" ? (/作廢|void/i.test(t) ? bi("stopped, void", "已停止・作廢") : bi("stopped", "已停止")) : k === "ok" ? bi("done", "完成") : bi("running", "測試中");
         return '<li class="' + k + '"><b>' + gpuL(g.gpu) + "</b> " + bi(esc(gn[0]), esc(gn[1])) + (g.of ? " · " + esc(g.step) + " / " + esc(g.of) : "") + ' · <span class="s">' + lab + "</span></li>"; }).join("") + "</ul>";
       return text(D + p.stage + "/requests.jsonl").then(function (t) {
-        var rows = rowsOf(t), r = rows[rows.length - 1], key = p.stage + (r ? (r.qid || "") + r.time : "");
+        /* requests marked ok:false (e.g. no timing data) are not results: leave them out of the speed cards and say how many */
+        var all0 = rowsOf(t), rows = all0.filter(function (x) { return x.ok !== false; }), bad = all0.length - rows.length, r = rows[rows.length - 1], key = p.stage + bad + (r ? (r.qid || "") + r.time : "");
+        var badN = bad ? '<p class="bh-fine">' + bi(bad.toLocaleString("en-US") + " requests could not be measured and are left out; this round will be rerun.", bad.toLocaleString("en-US") + " 筆量不到速度，不列入；這一輪會重跑。") + "</p>" : "";
         if (key === lastKey && live.querySelector(".bh-st")) { live.querySelector(".bh-st").outerHTML = st; return; }
         lastKey = key;
-        if (!r) { live.innerHTML = H2 + st + '<p class="bh-fine">' + bi("No finished request yet. Multi-turn runs write their requests only when the whole conversation has finished.", "還沒有完成的請求。多輪對話要整段跑完，才會寫出第一筆。") + "</p>"; return; }
-        return promptOf(r.qid || r.prompt_id).then(function (pr) { var o = io(r, pr, true); live.innerHTML = H2 + st + metrics(r, rows, p.stage) + o.html; play(live, o, "live"); });
+        if (!r) { live.innerHTML = H2 + st + (badN || '<p class="bh-fine">' + bi("No finished request yet. Multi-turn runs write their requests only when the whole conversation has finished.", "還沒有完成的請求。多輪對話要整段跑完，才會寫出第一筆。") + "</p>"); return; }
+        return promptOf(r.qid || r.prompt_id).then(function (pr) { var o = io(r, pr, true); live.innerHTML = H2 + st + badN + metrics(r, rows, p.stage) + o.html; play(live, o, "live"); });
       });
     });
   }

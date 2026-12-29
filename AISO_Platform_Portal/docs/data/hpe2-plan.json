@@ -114,15 +114,15 @@
     "8": {
       "st": "todo",
       "note": [
-        "Same questions as earlier cells; all servers restarted before each cell; cache-rule check 0 breaks (David's rule: no KV reuse)",
-        "題目跟前面的格子重複，每格開始前 server 全部重起，cache 規則檢查 0 違規（David 規則：KV 不重用）"
+        "New, unused questions (being prepared); reusing questions needs David's agreement",
+        "用新的、未用過的題目（準備中）；重複使用須 David 同意"
       ]
     },
     "9": {
       "st": "todo",
       "note": [
-        "Same questions as earlier cells; all servers restarted before each cell; cache-rule check 0 breaks (David's rule: no KV reuse)",
-        "題目跟前面的格子重複，每格開始前 server 全部重起，cache 規則檢查 0 違規（David 規則：KV 不重用）"
+        "New, unused questions (being prepared); reusing questions needs David's agreement",
+        "用新的、未用過的題目（準備中）；重複使用須 David 同意"
       ]
     }
   },
@@ -205,11 +205,7 @@
           "rounds": 3
         }
       ],
-      "lv_note": "R&D 12/29: 8 GPUs x 3 models x 5 slots (24 servers, no LiteLLM); per 100 users 70 long-document, 30 tool tasks; ttft = worst round p95; tok = slowest per-user tok/s over all requests, tok100 = over requests with >=100 output tokens; mem GB per GPU. 0 failures, 0 rule breaks. c100 round 2 voided and rerun (one input rejected by the Gemma template).",
-      "note": [
-        "Same questions as earlier cells; all servers restarted before each cell; cache-rule check 0 breaks (David's rule: no KV reuse)",
-        "題目跟前面的格子重複，每格開始前 server 全部重起，cache 規則檢查 0 違規（David 規則：KV 不重用）"
-      ]
+      "lv_note": "R&D 12/29: 8 GPUs x 3 models x 5 slots (24 servers, no LiteLLM); per 100 users 70 long-document, 30 tool tasks; ttft = worst round p95; tok = slowest per-user tok/s over all requests, tok100 = over requests with >=100 output tokens; mem GB per GPU. 0 failures, 0 rule breaks. c100 round 2 voided and rerun (one input rejected by the Gemma template)."
     },
     {
       "k": "litellm",
@@ -217,10 +213,13 @@
       "zh": "LiteLLM 1 個程序",
       "st": "run",
       "note": [
-        "Same questions as earlier cells; all servers restarted before each cell; cache-rule check 0 breaks (David's rule: no KV reuse)",
-        "題目跟前面的格子重複，每格開始前 server 全部重起，cache 規則檢查 0 違規（David 規則：KV 不重用）"
+        "Same questions as the direct run; all servers restarted before the run; cache-rule check (David agreed 18:4x)",
+        "與直連組使用同一批題目，開跑前 server 全部重起，cache 規則檢查（David 18:4x 同意）"
       ],
-      "prog": ["Paused 22:30: round 1 not usable (LiteLLM drops the server timing data); R&D fixing", "22:30 暫停：第 1 輪不能用（LiteLLM 拿掉了 server 的計時資料），研發部修正中"]
+      "prog": [
+        "Paused 22:30: round 1 not usable (LiteLLM drops the server timing data); R&D fixing",
+        "22:30 暫停：第 1 輪不能用（LiteLLM 拿掉了 server 的計時資料），研發部修正中"
+      ]
     },
     {
       "k": "c72",
@@ -228,8 +227,8 @@
       "zh": "直連 72 人重跑",
       "st": "todo",
       "note": [
-        "Same questions as earlier cells; all servers restarted before each cell; cache-rule check 0 breaks (David's rule: no KV reuse)",
-        "題目跟前面的格子重複，每格開始前 server 全部重起，cache 規則檢查 0 違規（David 規則：KV 不重用）"
+        "New, unused questions (being prepared); reusing questions needs David's agreement",
+        "用新的、未用過的題目（準備中）；重複使用須 David 同意"
       ],
       "lbl": [
         "Peak · direct, 72 users rerun",
@@ -243,8 +242,8 @@
       "st": "todo",
       "stage": "hpe2-C-100-direct-np100_off",
       "note": [
-        "Same questions as earlier cells; all servers restarted before each cell; cache-rule check 0 breaks (David's rule: no KV reuse)",
-        "題目跟前面的格子重複，每格開始前 server 全部重起，cache 規則檢查 0 違規（David 規則：KV 不重用）"
+        "New, unused questions (being prepared); reusing questions needs David's agreement",
+        "用新的、未用過的題目（準備中）；重複使用須 David 同意"
       ],
       "lbl": [
         "Peak 100 users · direct, no KV reuse",
@@ -257,8 +256,8 @@
       "zh": "LiteLLM＋Redis 8 個程序",
       "st": "todo",
       "note": [
-        "Same questions as earlier cells; all servers restarted before each cell; cache-rule check 0 breaks (David's rule: no KV reuse)",
-        "題目跟前面的格子重複，每格開始前 server 全部重起，cache 規則檢查 0 違規（David 規則：KV 不重用）"
+        "New, unused questions (being prepared); reusing questions needs David's agreement",
+        "用新的、未用過的題目（準備中）；重複使用須 David 同意"
       ],
       "prog": [
         "Runs once it is installed and checked",
