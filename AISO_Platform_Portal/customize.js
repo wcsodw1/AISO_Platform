@@ -1673,8 +1673,10 @@
     $$("#czVisPages a").forEach(function (link) {
       var item = VPH[Number(link.dataset.visPhase) - 1];
       if (item.n === phase.n) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
-      link.querySelector("[data-phase-people]").textContent = item.people.toLocaleString("en-US") + " people／人";
-      link.querySelector("[data-phase-scenario]").textContent = "NP " + Math.ceil(item.people * VIS_AT_ONCE / 100).toLocaleString("en-US") + " · " + VIS_AT_ONCE + "%";
+      var ppl = item.people.toLocaleString("en-US");
+      link.querySelector("[data-phase-people]").innerHTML = '<span class="lg-en">' + ppl + ' people</span><small class="zhs">' + ppl + " 人</small>";
+      var atOnce = Math.ceil(item.people * VIS_AT_ONCE / 100).toLocaleString("en-US");
+      link.querySelector("[data-phase-scenario]").innerHTML = '<span class="lg-en">Peak ' + VIS_AT_ONCE + "% → " + atOnce + ' at once</span><small class="zhs">巔峰使用情境 ' + VIS_AT_ONCE + "% → " + atOnce + " 人</small>";
     });
     if (!tool || !tool.data) { el.innerHTML = '<p class="cz-wait">Loading the department data<small class="zhs">載入部門資料中</small></p>'; return; }
     var open = Boolean(el.querySelector("#czVisMethod[open]"));
