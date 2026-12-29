@@ -1,6 +1,6 @@
 {
  "machine": "PRO6000 #2 · 8 × RTX PRO 6000 Blackwell 96 GB",
- "checked_at": "2026-12-29 15:55",
+ "checked_at": "2026-12-29 15:58",
  "stale_min": 15,
  "ok": true,
  "gpus": [
@@ -64,42 +64,42 @@
  "downloads": {
   "done": 0,
   "of": 4,
-  "updated": "15:55",
+  "updated": "15:57",
   "items": [
    {
     "model": "Gemma 4 26B",
     "file": "google_gemma-4-26B-A4B-it-Q4_K_M.gguf",
-    "gb": 9.9,
+    "gb": 11.3,
     "total_gb": 17.0,
-    "pct": 58.0,
-    "mbs": 8.4,
+    "pct": 66.5,
+    "mbs": 9.4,
     "state": "dl"
    },
    {
     "model": "Qwen3.6 35B",
     "file": "Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
-    "gb": 10.9,
+    "gb": 12.1,
     "total_gb": 22.1,
-    "pct": 49.2,
-    "mbs": 9.4,
+    "pct": 54.7,
+    "mbs": 9.3,
     "state": "dl"
    },
    {
     "model": "Qwen3.8 27B",
     "file": "Qwen3.8-27B-UD-Q4_K_M.gguf",
-    "gb": 10.5,
+    "gb": 11.8,
     "total_gb": 16.6,
-    "pct": 63.5,
-    "mbs": 11.8,
+    "pct": 71.3,
+    "mbs": 8.9,
     "state": "dl"
    },
    {
     "model": "Inkling 2 Mini",
     "file": "Inkling-2-Mini-UD-Q4_K_M.gguf",
-    "gb": 1.8,
+    "gb": 3.1,
     "total_gb": 16.6,
-    "pct": 10.6,
-    "mbs": 9.0,
+    "pct": 18.4,
+    "mbs": 10.7,
     "state": "dl"
    }
   ]
