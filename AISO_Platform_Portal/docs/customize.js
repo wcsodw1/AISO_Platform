@@ -871,7 +871,7 @@
   var VIS_TEAM = [
     /* David 12/29: single LLM call input and the whole-task context are kept apart; peer-reviewed sources only [21]-[24] */
     { key: "Eng long", cat: "longdoc", share: 70, en: "Long documents", zh: "長文本", use: ["SOP / RAG document lookup: look up SOPs", "SOP／RAG 文件查詢：查詢 SOP"],
-      one: ["4K", "mean input 3,647 tokens per call (most around 3,000)", "每次輸入平均 3,647 tokens（多數在 3,000 左右）", [21, 22]], out: ["512", "paper mean output 359 tokens; 512 for planning", "論文平均輸出 359 tokens；規劃取 512", [21]], end: ["—", "No peer-reviewed multi-turn total", "無同行審查的多輪累積統計", []] },
+      one: ["4K", "mean input 3,647 tokens per call (most around 3,000)", "每次輸入平均 3,647 tokens（多數在 3,000 左右）", [21, 22]], out: ["512", "paper mean output 359 tokens; 512 for planning", "論文平均輸出 359 tokens；規劃取 512", [21]], end: ["8K–16K", "estimate (no peer-reviewed multi-turn total): 5 follow-up rounds keeping Q&A only ≈ 9K; keeping retrieved passages too ≈ 23K (32K slot)", "推估（無同行審查的多輪累積統計）：5 輪追問、只保留問答約 9K；連檢索段落一起保留約 23K（需 32K）", []] },
     { key: "Eng chat", cat: "info", share: 30, en: "General chat", zh: "一般對話", use: ["Tool calls / data analysis: simple tasks by SOP: call tools, query databases, draw charts", "工具調用／資料分析：依 SOP 完成簡單任務：調用工具、查詢資料庫、繪製圖表"],
       one: ["4K", "about 150–4,000 tokens per call (first call)", "每次輸入約 150～4,000 tokens（首次呼叫）", [23]], out: ["512", "planning value; no peer-reviewed statistic; preprint: per-step median 184–252, mean 415–690", "規劃值；無同行審查統計；預印本每步中位數 184～252、平均 415～690", [25]], end: ["64K", "end of task: mean 52.5K–80.1K context", "任務結束時：平均 52.5K～80.1K context", [24]] }
   ];
