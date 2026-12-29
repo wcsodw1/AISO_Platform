@@ -40,7 +40,7 @@
     ".bh-hist tbody tr{cursor:pointer}.bh-hist tbody tr:hover{background:rgba(138,180,255,.08)}.bh-hist tr.on{background:rgba(232,217,138,.14)}",
     ".bh-hist .more{margin:0 0 10px;font-size:16px;background:none;border:1px solid #e8d98a;color:#e8d98a;border-radius:6px;padding:4px 12px;cursor:pointer}",
     ".bh-hist a{color:#8ab4ff}.bh-hist summary .dt{color:#e8d98a;margin-right:12px;white-space:nowrap;font-variant-numeric:tabular-nums}",
-    ".bh-top{display:grid;grid-template-columns:minmax(260px,1fr) 2.2fr;gap:16px;align-items:start;margin:0 0 28px}.bh-top .bh-live{margin:0;min-width:0}",
+    ".bh-top{display:grid;grid-template-columns:minmax(310px,1fr) 2.2fr;gap:16px;align-items:start;margin:0 0 28px}.bh-top .bh-live{margin:0;min-width:0}",
     "@media(max-width:900px){.bh-top{grid-template-columns:1fr}}",
     ".bh-next{border:1px solid rgba(232,217,138,.3);border-radius:8px;padding:12px 14px;font-size:16px}.bh-next h2{font-size:24px;margin:0 0 10px;color:#e8d98a}",
     ".bh-next label{display:block;margin:0 0 4px;color:#c9bfa9}.bh-next .f{margin:0 0 12px}.bh-next select{font-size:16px;padding:4px 8px;background:#14161c;color:#f3ead8;border:1px solid rgba(255,255,255,.2);border-radius:6px;max-width:100%}",
@@ -49,10 +49,15 @@
     ".bh-next button{font-size:16px;background:#e8d98a;color:#14161c;border:0;border-radius:6px;padding:6px 14px;cursor:pointer}.bh-next pre{white-space:pre-wrap;font-size:16px;background:rgba(255,255,255,.04);padding:8px;border-radius:6px;margin:8px 0 0}",
     ".bh-next ul{margin:0 0 10px;padding-left:20px}.bh-next li{margin:0 0 4px}",
     ".bh-plan{list-style:none;margin:0 0 10px;padding:0}.bh-plan li{position:relative;display:grid;grid-template-columns:30px 1fr;gap:2px 8px;padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.08);cursor:help;outline:none}",
-    ".bh-plan li:hover,.bh-plan li:focus{background:rgba(159,216,255,.08)}.bh-plan .n{grid-row:span 2;width:26px;height:26px;border-radius:50%;background:#e8d98a;color:#14161c;font-weight:700;display:flex;align-items:center;justify-content:center}",
+    ".bh-plan li:hover,.bh-plan li:focus{background:rgba(159,216,255,.08)}.bh-plan .n{grid-row:span 1;width:26px;height:26px;border-radius:50%;background:#e8d98a;color:#14161c;font-weight:700;display:flex;align-items:center;justify-content:center}",
     ".bh-plan .t{color:#f3ead8}.bh-plan .w,.bh-plan .s,.bh-plan .d{grid-column:2;color:#c9bfa9}.bh-plan .s{color:#e8c46a}.bh-plan .d{color:#ef8f78}.bh-plan .w,.bh-plan .s{display:inline}",
     ".bh-plan .bh-pp,.bh-rule .bh-pp{float:none;width:auto;display:none;grid-column:1/-1;margin-top:4px;padding:6px 8px;border-left:3px solid #9fd8ff;background:rgba(159,216,255,.1);color:#9fd8ff}",
     ".bh-plan li:hover .bh-pp,.bh-plan li:focus .bh-pp{display:block}.bh-rule{margin:0 0 12px;color:#9fd8ff;cursor:help;text-decoration:underline dotted;outline:none}.bh-rule:hover .bh-pp,.bh-rule:focus .bh-pp{display:block;text-decoration:none}",
+    ".bh-mbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;font-size:16px}.bh-mbar .l{color:#c9bfa9}",
+    ".bh-mbar button{position:relative;font-size:16px;padding:6px 14px;border-radius:6px;border:1px solid rgba(232,217,138,.4);background:none;color:#f3ead8;cursor:pointer}.bh-mbar button.on{background:#e8d98a;color:#14161c;font-weight:700}",
+    ".bh-mbar .bh-pp{display:none;position:absolute;left:0;top:100%;z-index:20;width:min(420px,80vw);margin-top:6px;padding:8px 10px;border-left:3px solid #9fd8ff;background:#12202b;color:#9fd8ff;font-weight:400;text-align:left;white-space:normal}",
+    ".bh-mbar button:hover .bh-pp,.bh-mbar button:focus .bh-pp{display:block}.bh-mh{margin:0 0 4px;font-size:20px;color:#9fd8ff;font-weight:700}",
+    ".bh-plan .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}",
     ".bh-m{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:0 0 10px}",
     ".bh-m div{border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:8px 10px}.bh-m small{display:block;font-size:16px;color:#c9bfa9}.bh-m b{font-size:22px;color:#f3ead8}",
     ".bh-m .g b{color:#6fdc9a}.bh-m .o b{color:#e8c46a}.bh-m .r b{color:#ef8f78}.bh-m .wide{grid-column:1/-1}.bh-m .wide b{font-size:18px}"
@@ -66,6 +71,18 @@
   top.appendChild(next); top.appendChild(live);
   panel.insertBefore(hist, panel.firstChild); panel.insertBefore(top, hist);
 
+  /* David 12/29「測試的機器也要有 PRO6000-HPE-2」「這樣才能區分不同機器」: one machine per view; its own progress, never mixed */
+  var M = { hpe2: { label: "PRO6000-HPE-2", dir: B + "hpe2/", plan: true,
+      tip: ["8 × RTX PRO 6000 Blackwell Server Edition 96 GB; driver 580.196.11; CUDA 13.3.1; llama.cpp b12887 (rebuilt with CUDA 13.3.1)", "8 × RTX PRO 6000 Blackwell Server Edition 96 GB；驅動 580.196.11；CUDA 13.3.1；llama.cpp b12887（用 CUDA 13.3.1 重編）"] },
+    pro6000: { label: "PRO6000", dir: null, plan: false, tip: ["The first PRO6000 machine; earlier tests.", "PRO6000 第一台；之前的測試。"] } };
+  var cur = "hpe2";
+  try { if (M[localStorage.getItem("bhMachine")]) cur = localStorage.getItem("bhMachine"); } catch (e) {}
+  var mbar = document.createElement("div"); mbar.className = "bh-mbar";
+  var drawBar = function () { mbar.innerHTML = '<span class="l">' + bi("Machine", "機器") + "</span>" + Object.keys(M).map(function (k) {
+    return '<button type="button" data-m="' + k + '" class="' + (k === cur ? "on" : "") + '">' + M[k].label + '<span class="bh-pp">' + bi(M[k].tip[0], M[k].tip[1]) + "</span></button>"; }).join(""); };
+  drawBar(); panel.insertBefore(mbar, top);
+  mbar.addEventListener("click", function (e) { var b = e.target.closest("button[data-m]"); if (!b || b.dataset.m === cur) return;
+    cur = b.dataset.m; try { localStorage.setItem("bhMachine", cur); } catch (x) {} lastKey = ""; drawBar(); drawNext(); drawLive(); });
   var NAMES = {}, MODEL = {};
   var med = function (a) { a = a.filter(function (v) { return v != null && !isNaN(v); }).sort(function (x, y) { return x - y; }); return a.length ? a[Math.floor((a.length - 1) / 2)] : null; };
   /* speed grades: tok/s per user >=20 good, 10-20 acceptable, <10 poor; first token <=15 s good, 15-30, >30 */
@@ -119,17 +136,19 @@
   /* 1. Running now */
   var lastKey = "";
   function drawLive() {
-    Promise.all([json(LB + "progress.json"), json(LB + "progress_gpu7.json")]).then(function (ps) {
+    var m = M[cur], D = m.dir || LB, me = cur;
+    Promise.all([json(D + "progress.json"), json(D + "progress_gpu7.json")]).then(function (ps) {
+      if (me !== cur) return;
       ps = ps.filter(Boolean).sort(function (a, b) { return ageMin(a.time) - ageMin(b.time); });
-      var p = ps[0], H2 = "<h2>" + bi("Running now", "目前測試") + "</h2>";
-      if (!p) { live.innerHTML = H2 + '<div class="bh-st"><span class="dot"></span>' + bi("No test data yet.", "尚無測試資料。") + "</div>"; return; }
+      var p = ps[0], H2 = "<h2>" + bi("Running now · " + m.label, "目前測試・" + m.label) + "</h2>";
+      if (!p) { live.innerHTML = H2 + '<div class="bh-st"><span class="dot"></span>' + (m.plan ? bi("Not started yet.", "尚未開始。") : bi("No test data yet.", "尚無測試資料。")) + "</div>"; return; }
       var running = !/done|finish|idle|stop/i.test(p.state || "") && ageMin(p.time) < 20, nm = nameOf(p.stage);
       var st = '<div class="bh-st' + (running ? " run" : "") + '"><span class="dot"></span>' +
         (running ? "<b>" + bi("Running", "測試中") + "</b><span>" + bi(esc(nm[0]), esc(nm[1])) + "</span>" + (MODEL[p.stage] ? "<span>" + esc(MODEL[p.stage]) + "</span>" : "") + "<span>GPU " + esc(p.gpu) + "</span>" +
           (p.of ? '<span class="bar"><i style="width:' + Math.min(100, 100 * (p.step || 0) / p.of) + '%"></i></span><span>' + esc(p.step) + " / " + esc(p.of) + "</span>" : "") +
           "<span>" + bi("updated ", "更新 ") + esc(String(p.time).slice(11, 16)) + "</span>"
-          : "<b>" + bi("No test running", "目前沒有測試在跑") + "</b><span>" + bi("Last: " + esc(nm[0]) + ", finished " + esc(p.time), "上一次：" + esc(nm[1]) + "，" + esc(p.time) + " 完成") + "</span>") + "</div>";
-      return text(LB + p.stage + "/requests.jsonl").then(function (t) {
+          : "<b>" + bi("No test running", "目前沒有測試在跑") + "</b><span>" + bi(m.label + " · last: " + esc(nm[0]) + ", finished " + esc(p.time), m.label + "・上一次：" + esc(nm[1]) + "，" + esc(p.time) + " 完成") + "</span>") + "</div>";
+      return text(D + p.stage + "/requests.jsonl").then(function (t) {
         var rows = rowsOf(t), r = rows[rows.length - 1], key = p.stage + (r ? (r.qid || "") + r.time : "");
         if (key === lastKey && live.querySelector(".bh-st")) { live.querySelector(".bh-st").outerHTML = st; return; }
         lastKey = key;
@@ -169,25 +188,29 @@
       var pre = next.querySelector(".spec"); pre.hidden = false;
       if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(function () { next.querySelector(".cp").innerHTML = bi("Copied", "已複製"); }, function () {});
     });
-    /* David 12/29「測試的排列可以清楚些嗎 1-N 跟滑動過去可以看到目的」: R&D plan for PRO6000-HPE2, numbered 1-N, purpose on hover / tap */
-    var PLAN = [
-      ["New driver check (4K)", "新驅動比對（4K）", "GPU 1", "GPU 1", "After the new driver and CUDA, speed and answers must match the old ones, so later numbers can be trusted.", "換成新驅動和新 CUDA 後，速度和回答要跟換之前一樣，後面的數字才能信。"],
-      ["① Long documents · single 4K, ④ General chat · single 4K (1→5 users per model)", "① 長文本・單次 4K、④ 一般對話・單次 4K（每模型 1→5 人）", "One GPU", "單卡", "Three models on one GPU: how many users per model still keep ≥20 tok/s.", "看一張卡、三個模型同時放，每模型最多幾個人還維持 ≥20 tok/s。"],
-      ["② Long documents · follow-ups, ⑤ General chat · full task (cache on and all off)", "② 長文本・連續追問、⑤ 一般對話・完整任務（cache 開＋全關各一組）", "One GPU", "單卡", "Real continuous use: when the same user asks again, using only their own cache, how much faster it gets.", "真實的連續使用：同一個人接著問時，只用自己的 cache，看能快多少。"],
-      ["③ Long documents 16K, ⑥ General chat 32K / 64K (stress)", "③ 長文本 16K、⑥ 一般對話 32K／64K（壓力）", "One GPU", "單卡", "With long inputs, whether one GPU's memory and speed hold up.", "長輸入時，一張卡的記憶體和速度撐不撐得住。"],
-      ["Cut-in test: 14 users busy, one 64K / 32K request joins", "插隊實驗：14 人在用，插進 1 個 64K／32K", "One GPU", "單卡", "Whether a long request drags the whole GPU down or only slows it briefly.", "長請求會不會拖垮整張卡，還是只是短暫變慢。"],
-      ["⑦ Peak 100 users: 8→16→24→48→72→100 (direct)", "⑦ 巔峰 100 人：8→16→24→48→72→100（直連）", "8 GPUs", "8 卡", "Answers whether one machine handles 100 requests at once.", "回答「一台夠不夠 100 個同時請求」。"],
-      ["⑨ Worst case: everyone at the longest last round at once", "⑨ 最壞情況：所有人同時在最長的最後一輪", "8 GPUs", "8 卡", "How slow it gets at the worst moment.", "最壞的時候會慢到多少。"],
-      ["⑦ Peak 100 users (through LiteLLM)", "⑦ 巔峰 100 人（經過 LiteLLM 分流）", "8 GPUs", "8 卡", "The real production setup: how much LiteLLM delays the first token and how evenly it spreads load.", "實際上線的架構：看 LiteLLM 讓第一個字慢多少、分流平不平均。", ["2 things awaiting David", "待 David 決定 2 件事"]],
-      ["⑧ Everyday use (staggered starts, pauses)", "⑧ 日常使用（錯開開始、有停頓）", "One or 8 GPUs", "單卡或 8 卡", "What normal use feels like; not used to count machines.", "平常使用的體驗，不用來算台數。"]
+    /* David 12/29「一定要能 match 才對」「這樣才能區分不同機器」: the list is the customize.html#plan-cases table itself (①-⑨, same names,
+       same order: ①-⑥ on one GPU, then ⑦-⑨ on 8 GPUs); hover shows that row's how-it-is-tested and KV reuse text. One machine per view. */
+    var m = M[cur], q = next.querySelector(".bh-q");
+    if (!m.plan) { q.innerHTML = '<p class="bh-fine">' + bi(m.label + ": nothing scheduled.", m.label + "：目前沒有排程。") + "</p>"; return; }
+    var KV0 = ["None (0 every request)", "不重用（每筆 0）"];
+    var CASES = [
+      ["①", "Long documents · Single call 4K", "長文本・單次 4K", "Full input about 4K; output ends naturally (cap 512).", "完整輸入約 4K，輸出自然結束（上限 512）。", KV0],
+      ["②", "Long documents · Whole task (main)", "長文本・整個流程（主要）", "8 follow-ups on one document, new retrieval every round, only Q&A kept, about 8K.", "同一份文件追問 8 輪，每輪重新檢索，只留問答，約 8K。", ["Own earlier turns only; no-reuse run as well", "只重用自己前面的對話；另測不重用"]],
+      ["③", "Long documents · Whole task 16K", "長文本・整個流程 16K", "Keep earlier rounds' passages until close to 16K; a stress-test step.", "保留前幾輪相關檢索段落，長到接近 16K；壓力測試級距。", KV0],
+      ["④", "General chat · Single call 4K", "一般對話・單次 4K", "Tool definitions + the task, about 4K.", "工具定義＋交辦，約 4K。", KV0],
+      ["⑤", "General chat · Whole task (main)", "一般對話・整個流程（主要）", "Replay of real tool tasks; context grows naturally.", "真實工具任務重播，context 自然長。", ["Own earlier steps only; no-reuse run as well", "只重用自己前面的步驟；另測不重用"]],
+      ["⑥", "General chat · Whole task 32K / 64K", "一般對話・整個流程 32K／64K", "Accumulate to 32K / 64K; stress-test steps.", "累積到 32K／64K；壓力測試級距。", KV0],
+      ["⑦", "70 / 30 mix · Peak 100 users", "70／30 混合・巔峰 100 人", "Whole 8-GPU machine, 8 → 16 → 24 → 48 → 72 → 100 requests at once. One run direct and one through LiteLLM; the LiteLLM run awaits David's decision.", "整台 8 卡，同時 8→16→24→48→72→100 個請求。直連和 LiteLLM 各跑一組；LiteLLM 那組待 David 決定。", ["Follow-ups: own turns only; single calls: none", "追問只重用自己的；單次不重用"]],
+      ["⑧", "Everyday use", "日常使用", "Start times spread out within 120 s, 30–120 s pauses between follow-ups.", "每人在 120 秒內錯開開始，追問之間停 30～120 秒。", ["Own earlier turns only", "只重用自己前面的對話"]],
+      ["⑨", "Worst case", "最壞情況", "Everyone at the longest last round at the same time.", "所有人同時在最長的最後一輪。", KV0]
     ];
-    next.querySelector(".bh-q").innerHTML = '<p class="bh-fine">' + bi("Machine: PRO6000-HPE2 (8 GPUs) · run by the test team · hover or tap a test to see its purpose", "機器：PRO6000-HPE2（8 張卡）・執行：測試部・滑過或點一下看目的") + "</p>" +
-      '<ol class="bh-plan">' + PLAN.map(function (r, k) {
-        return '<li tabindex="0"><span class="n">' + (k + 1) + '</span><span class="t">' + bi(r[0], r[1]) + '</span><span class="w">' + bi(r[2], r[3]) + ' · <span class="s">' + bi("To be tested", "待測") + "</span></span>" +
-          (r[6] ? '<span class="d">' + bi(r[6][0], r[6][1]) + "</span>" : "") + '<span class="bh-pp">' + bi("Purpose: " + r[4], "目的：" + r[5]) + "</span></li>"; }).join("") + "</ol>" +
-      '<p class="bh-rule" tabindex="0">' + bi("Pass criteria and rules", "合格標準與規則") + '<span class="bh-pp">' +
-      bi("Pass: first token p95 ≤ 5 s, every request ≥ 20 tok/s, 0 failures; results are listed as measured (David has not decided whether to relax this). Rules: each document is used once; a request may only reuse the KV cache of its own conversation.",
-         "合格：首字 p95 ≤ 5 秒、每請求 ≥ 20 tok/s、0 失敗；結果照實列（David 還沒決定要不要放寬）。規則：文件每份只用一次；KV cache 只能用自己這段對話的。") + "</span></p>";
+    q.innerHTML = '<p class="bh-mh">' + bi(m.label + " (8 GPUs)", m.label + "（8 張卡）") + "</p>" +
+      '<p class="bh-fine">' + bi("Same numbers as the test-case table; ①–⑥ on one GPU first, then ⑦–⑨ on the whole machine. Hover or tap a line.", "編號和測試案例表相同；先單卡跑 ①～⑥，再整台 8 卡跑 ⑦～⑨。滑過或點一下看內容。") + "</p>" +
+      '<ol class="bh-plan">' + CASES.map(function (r) {
+        return '<li tabindex="0"><span class="n">' + r[0] + '</span><span class="t">' + bi(r[1], r[2]) + "</span>" +
+          '<span class="bh-pp">' + bi("How: " + r[3], "怎麼測：" + r[4]) + "<br>" + bi("KV reuse: " + r[5][0], "KV 重用：" + r[5][1]) + "<br>" + bi("Status: to be tested", "狀態：待測") + "</span></li>"; }).join("") + "</ol>" +
+      '<p class="bh-fine">' + bi("Also: new driver check (before the run), cut-in test (one GPU, after ⑥).", "另外：新驅動比對（開跑前）、插隊實驗（單卡，⑥ 之後）") + "</p>" +
+      '<p class="bh-fine"><a href="customize.html#plan-cases">' + bi("Test-case table →", "測試案例表 →") + "</a></p>";
   }
 
   /* 2. History: name -> stages -> requests -> input / output */
