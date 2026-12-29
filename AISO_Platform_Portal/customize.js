@@ -1004,20 +1004,19 @@
       inp: ["Input length: Section III-A “Number of prompt and generated tokens”, Fig. 3(a) — conversation median 1,020 prompt tokens, coding median 1,500 (Azure, 20 minutes, 2023-11-11).", "輸入長度：第 III-A 節「Number of prompt and generated tokens」、圖 3(a)——對話提示中位數 1,020 tokens、Coding 1,500（Azure，20 分鐘，2023-11-11）。"],
       ref: "Patel, P., et al. Splitwise: Efficient Generative LLM Inference Using Phase Splitting. ISCA 2024, DOI 10.1109/ISCA59077.2024.00019 (arXiv:2311.18677).", url: "https://arxiv.org/abs/2311.18677" },
     { n: 21, test: ["4K (output 512; stress test 1,024)", "4K（輸出 512；壓力測試 1,024）"], tip: ["RAGPulse: production RAG trace, input clusters around 3,000 tokens (mean 3,647)", "RAGPulse：正式環境 RAG 紀錄，輸入集中在約 3,000 tokens（平均 3,647）"],
-      inp: ["Input length: Section 3.1, Fig. 2 — mean input 3,647 tokens.", "輸入長度：第 3.1 節、圖 2——平均輸入 3,647 tokens。"],
+      inp: ["Input length: Section 3.1, Fig. 2: mean ≈ 3.7K", "輸入長度：第 3.1 節、圖 2：平均 ≈ 3.7K"],
       ref: "Wang et al. RAGPulse: An Open-Source RAG Workload Trace to Optimize RAG Serving Systems. Findings of EMNLP 2026, pp. 7065–7076. DOI 10.18653/2026.findings-emnlp.335.", url: "https://aclanthology.org/2026.findings-emnlp.335" },
-    { n: 22, test: ["4K (covers the lower bound)", "4K（4K 已涵蓋下限）"], tip: ["RAGO: RAG serving configuration, 5 passages × about 100 tokens, prompt about 512 tokens", "RAGO：RAG 服務設定，5 段 × 約 100 tokens，提示約 512 tokens"],
-      inp: ["Input length: Section 4, Table 3 — prompt about 512 tokens (lower bound).", "輸入長度：第 4 節、表 3——提示約 512 tokens（下限）。"],
+    { n: 22, test: ["4K", "4K"], tip: ["RAGO: RAG serving configuration, 5 passages × about 100 tokens, prompt about 512 tokens", "RAGO：RAG 服務設定，5 段 × 約 100 tokens，提示約 512 tokens"],
+      inp: ["Input length: Section 4, Table 3: prompt ≈ 0.5K (lower bound)", "輸入長度：第 4 節、表 3：提示 ≈ 0.5K（下限）"],
       ref: "Jiang, W., et al. RAGO: Systematic Performance Optimization for Retrieval-Augmented Generation Serving. ISCA 2025, pp. 974–989. DOI 10.1145/3695053.3731093.", url: "https://doi.org/10.1145/3695053.3731093" },
     { n: 23, test: ["4K", "4K"], tip: ["Parrot: production chained LLM calls, 150–4,000 tokens per prompt; multi-agent apps 17K–57K tokens over 14–17 calls", "Parrot：正式環境連續呼叫，每則提示 150～4,000 tokens；多 Agent 應用 14～17 次呼叫共 1.7 萬～5.7 萬 tokens"],
-      inp: ["Input length: Section 3, Table 1 — 150–4,000 tokens per prompt.", "輸入長度：第 3 節、表 1——每則提示 150～4,000 tokens。"],
+      inp: ["Input length: Section 3, Table 1: 0.15K–4K per prompt", "輸入長度：第 3 節、表 1：每則 0.15K～4K"],
       ref: "Lin, C., et al. Parrot: Efficient Serving of LLM-based Applications with Semantic Variable. USENIX OSDI 2024, pp. 929–945.", url: "https://www.usenix.org/conference/osdi24/presentation/lin-chaofan" },
-    { n: 24, test: ["64K; 32K with history compaction", "64K；歷史壓縮時 32K"], tip: ["Agent workloads: context at the end of a task, mean 52.5K–80.1K tokens (max about 170K)", "Agent 工作負載：任務結束時 context 平均 5.25 萬～8.01 萬 tokens（最大約 17 萬）"],
-      inp: ["Input length: Section IV, Figs. 3–6 — context at the end of a task, mean 52.5K–80.1K tokens.", "輸入長度：第 IV 節、圖 3～6——任務結束時 context 平均 52.5K～80.1K tokens。"],
+    { n: 24, test: ["64K (32K with history compaction)", "64K（歷史壓縮時 32K）"], tip: ["Agent workloads: context at the end of a task, mean 52.5K–80.1K tokens (max about 170K)", "Agent 工作負載：任務結束時 context 平均 5.25 萬～8.01 萬 tokens（最大約 17 萬）"],
+      inp: ["Input length: Section IV, Figs. 3–6: end of task, mean 52.5K–80.1K", "輸入長度：第 IV 節、圖 3～6：任務結束時平均 52.5K～80.1K"],
       ref: "Yuan, Nayak, Kundu, Talati. Agentic AI Workload Characterization. IEEE IISWC 2026, pp. 377–391. DOI 10.1109/IISWC71020.2026.00041.", url: "https://doi.org/10.1109/IISWC71020.2026.00041" },
-    { n: 25, test: ["output cap 512 (this source is about output, not input)", "輸出上限 512（這條講的是輸出，不是輸入）"], rel: ["low", "arXiv preprint, not peer reviewed; used only to place the 512 planning value.", "arXiv 預印本，未經同行審查；只用來對照 512 規劃值。"],
+    { n: 25, test: ["output cap 512", "輸出上限 512"], lab: ["Output length", "輸出長度"], inp: ["Section 5, Table 8: per-step median 184–252", "第 5 節、表 8：每步中位數 184～252"], rel: ["low", "arXiv preprint, not peer reviewed; used only to place the 512 planning value.", "arXiv 預印本，未經同行審查；只用來對照 512 規劃值。"],
       tip: ["Coding-agent traces: output per step, median 184–252, mean 415–690 tokens", "Coding agent 紀錄：每步輸出中位數 184～252、平均 415～690 tokens"],
-      loc: ["Section 5, Table 8 — output tokens per agent step: median 184–252, mean 415–690, P90 939–1,671.", "第 5 節、表 8——agent 每一步輸出 tokens：中位數 184～252、平均 415～690、P90 939～1,671。"],
       ref: "TraceLab. arXiv 2606.30560 (preprint, not peer reviewed).", url: "https://arxiv.org/abs/2606.30560" }
   ];
   function vcite(ns) {
@@ -1102,7 +1101,7 @@
     html = html.replace(/href="#czRef(\d+)"/g, 'href="#czRef' + key + '-$1"');
     var li = function (r) { return '<li id="czRef' + key + "-" + r.n + '"><b>[' + r.n + "]</b> " + r.ref + ' <a href="' + r.url + '">' + r.url.replace(/^https?:\/\//, "").split("/")[0] + "</a>" + (r.loc ? '<span class="cz-vrefi cz-vrefloc"><span class="lg-en"><b>In the paper</b>' + r.loc[0] + '</span><small class="zhs"><b>論文位置</b>' + r.loc[1] + "</small></span>" : "") +
       (r.rel ? '<span class="cz-vrefi cz-vrel ' + r.rel[0] + '"><span class="lg-en"><b>Reliability: ' + ({ high: "high", mid: "medium", low: "low" }[r.rel[0]]) + "</b>" + r.rel[1] + '</span><small class="zhs"><b>可信度：' + ({ high: "高", mid: "中", low: "低" }[r.rel[0]]) + "</b>" + r.rel[2] + "</small></span>" : "") +
-      (r.inp ? '<span class="cz-vrefi"><span class="lg-en"><b>Input length</b>' + r.inp[0].replace(/^Input length: /, "") + '</span><small class="zhs"><b>輸入長度</b>' + r.inp[1].replace(/^輸入長度：/, "") + "</small></span>" : "") + (r.test ? '<span class="cz-vrefi cz-vtest"><span class="lg-en"><b>→ Suggested test</b>' + r.test[0] + '</span><small class="zhs"><b>→ 建議測試</b>' + r.test[1] + "</small></span>" : "") + "</li>"; };
+      (r.inp ? '<span class="cz-vrefi"><span class="lg-en"><b>' + (r.lab ? r.lab[0] : "Input length") + "</b>" + r.inp[0].replace(/^Input length: /, "") + (r.test ? '<em class="cz-vtest-i">→ Suggested test ' + r.test[0] + "</em>" : "") + '</span><small class="zhs"><b>' + (r.lab ? r.lab[1] : "輸入長度") + "</b>" + r.inp[1].replace(/^輸入長度：/, "") + (r.test ? '<em class="cz-vtest-i">→ 建議測試 ' + r.test[1] + "</em>" : "") + "</small></span>" : "") + "</li>"; };
     /* David 2026-12-08 「收合呢？？？？」: each section's References is one folded block, title shows the count; the
        citations open it (click handler opens the closest <details>). The older "Show all N" partial fold is gone. */
     var box = '<details class="cz-vis-method cz-vrefs"><summary class="cz-vcalc"><i class="cz-vcarr" aria-hidden="true">▶</i><span class="cz-vct">' +

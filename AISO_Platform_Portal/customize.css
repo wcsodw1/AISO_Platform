@@ -1144,3 +1144,4 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-vf-res{margin:12px 0 4px;padding:10px 14px;border:1px solid rgba(111,220,154,.45);font-size:18px;line-height:1.7;color:var(--iv)}.cz .cz-vf-res b{color:#6fdc9a}
 /* phones: the 14-formula table stacks one formula per row block (number + item, formula, uses) so nothing is cut */
 @media(max-width:600px){.cz .cz-vf-ab thead{display:none}.cz .cz-vf-ab,.cz .cz-vf-ab tbody,.cz .cz-vf-ab tr{display:block;width:100%}.cz .cz-vf-ab tr{padding:10px 12px;border-bottom:1px solid var(--ln)}.cz .cz-vf-ab th,.cz .cz-vf-ab td{display:block;padding:3px 0;border:0;font-size:16px;white-space:normal}.cz .cz-vf-ab th{color:#e8d98a}.cz .cz-vf-ab td:nth-child(2){font-weight:700}.cz .cz-vf-ab td:last-child{white-space:normal}.cz .cz-vf-ab td:last-child::before{content:"Uses\3000用到\3000";color:var(--mut)}}
+.cz .cz-vtest-i{font-style:normal;font-weight:700;color:#e8d98a;margin-left:12px;white-space:nowrap}
