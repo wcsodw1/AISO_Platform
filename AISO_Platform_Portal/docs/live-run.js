@@ -59,6 +59,7 @@
     ".bh-mbar button:hover .bh-pp,.bh-mbar button:focus .bh-pp{display:block}.bh-mh{margin:0 0 4px;font-size:20px;color:#9fd8ff;font-weight:700}",
     ".bh-plan li{grid-template-columns:30px 1fr auto}.bh-plan .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}",
     ".bh-plan .st{white-space:nowrap;color:#e8c46a}.bh-plan .st.run{color:#9fd8ff}.bh-plan .st.done{color:#6fdc9a}.bh-sub{margin:10px 0 2px;color:#e8d98a;font-weight:700}",
+    ".bh-gpus{list-style:none;margin:0 0 10px;padding:0;font-size:16px}.bh-gpus li{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.08);color:#c9bfa9}.bh-gpus li.run{color:#f3ead8}.bh-gpus b{color:#9fd8ff;margin-right:6px}",
     ".bh-m{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:0 0 10px}",
     ".bh-m div{border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:8px 10px}.bh-m small{display:block;font-size:16px;color:#c9bfa9}.bh-m b{font-size:22px;color:#f3ead8}",
     ".bh-m .g b{color:#6fdc9a}.bh-m .o b{color:#e8c46a}.bh-m .r b{color:#ef8f78}.bh-m .wide{grid-column:1/-1}.bh-m .wide b{font-size:18px}"
@@ -103,7 +104,16 @@
       (all.length ? card("wide", "This stage so far", "本階段累計", bi(all.length + " done · median " + (mt == null ? "—" : mt) + " tok/s · TTFT median " + (mf == null ? "—" : mf) + " s, slowest " + mx + " s",
         "已完成 " + all.length + " 筆・每人 tok/s 中位數 " + (mt == null ? "—" : mt) + "・TTFT 中位數 " + (mf == null ? "—" : mf) + " 秒、最慢 " + mx + " 秒")) : "") + "</div>";
   }
-  var nameOf = function (stage) { return NAMES[stage] || [stage, stage]; };
+  /* HPE-2 stage ids are hpe2-<code>[-direct|-litellm|-redis]-np<N>[_off]; the page never shows the code, only ①-⑨ + name (David 12/29) */
+  var HCODE = { "A0": ["① Long documents · single 4K", "① 長文本・單次 4K"], "A1": ["② Long documents · follow-ups", "② 長文本・追問"], "A2-16K": ["③ Long documents · worst 16K", "③ 長文本・最壞 16K"],
+    "B0": ["④ General chat · single 4K", "④ 一般對話・單次 4K"], "B1": ["⑤ General chat · task step by step", "⑤ 一般對話・任務逐步做"], "B2-32K": ["⑥ General chat · worst 32K", "⑥ 一般對話・最壞 32K"],
+    "B3-64K": ["⑥ General chat · worst 64K", "⑥ 一般對話・最壞 64K"], "C-100": ["⑦ Peak 100 users", "⑦ 100 人巔峰"], "R-staggered": ["⑧ Everyday use", "⑧ 日常使用"], "W-aligned": ["⑨ Worst case", "⑨ 最壞情況"] };
+  var HVIA = { direct: ["direct", "直連"], litellm: ["LiteLLM", "LiteLLM"], redis: ["LiteLLM + Redis", "LiteLLM＋Redis"] };
+  var hpeName = function (stage) {
+    var m = /^hpe2-(A0|A1|A2-16K|B0|B1|B2-32K|B3-64K|C-100|R-staggered|W-aligned)(?:-(direct|litellm|redis))?(?:-np(\d+))?(_off)?$/.exec(String(stage || ""));
+    if (!m) return null; var c = HCODE[m[1]], v = m[2] ? HVIA[m[2]] : null;
+    return [c[0] + (v ? " · " + v[0] : "") + (m[3] ? " · " + m[3] + " users" : "") + (m[4] ? " (no reuse)" : ""), c[1] + (v ? "・" + v[1] : "") + (m[3] ? "・" + m[3] + " 人" : "") + (m[4] ? "（不重用）" : "")]; };
+  var nameOf = function (stage) { return NAMES[stage] || hpeName(stage) || [stage, stage]; };
   var ageMin = function (t) { var d = t ? new Date(String(t).replace(" ", "T")) : null; return d && !isNaN(d) ? (Date.now() - d.getTime()) / 60000 : Infinity; };
   var promptOf = function (q) { return q ? json(LB + "tokens/" + q + ".json").then(function (p) { return p || (LB !== B ? json(B + "tokens/" + q + ".json") : null); }) : Promise.resolve(null); };
 
@@ -149,6 +159,8 @@
           (p.of ? '<span class="bar"><i style="width:' + Math.min(100, 100 * (p.step || 0) / p.of) + '%"></i></span><span>' + esc(p.step) + " / " + esc(p.of) + "</span>" : "") +
           "<span>" + bi("updated ", "更新 ") + esc(String(p.time).slice(11, 16)) + "</span>"
           : "<b>" + bi("No test running", "目前沒有測試在跑") + "</b><span>" + bi(m.label + " · last: " + esc(nm[0]) + ", finished " + esc(p.time), m.label + "・上一次：" + esc(nm[1]) + "，" + esc(p.time) + " 完成") + "</span>") + "</div>";
+      if (p.gpus && p.gpus.length) st += '<ul class="bh-gpus">' + p.gpus.map(function (g) { var gn = nameOf(g.stage); var on = !/done|finish|idle|stop/i.test(g.state || "");
+        return '<li class="' + (on ? "run" : "") + '"><b>GPU ' + esc(g.gpu) + "</b> " + bi(esc(gn[0]), esc(gn[1])) + (g.of ? " · " + esc(g.step) + " / " + esc(g.of) : "") + " · " + (on ? bi("running", "測試中") : bi("done", "完成")) + "</li>"; }).join("") + "</ul>";
       return text(D + p.stage + "/requests.jsonl").then(function (t) {
         var rows = rowsOf(t), r = rows[rows.length - 1], key = p.stage + (r ? (r.qid || "") + r.time : "");
         if (key === lastKey && live.querySelector(".bh-st")) { live.querySelector(".bh-st").outerHTML = st; return; }
@@ -201,7 +213,7 @@
       ["④", "General chat · Single call 4K", "一般對話・單次 4K", "Tool definitions + the task, about 4K.", "工具定義＋交辦，約 4K。", KV0],
       ["⑤", "General chat · Whole task (main)", "一般對話・整個流程（主要）", "Replay of real tool tasks; context grows naturally.", "真實工具任務重播，context 自然長。", ["Own earlier steps only; no-reuse run as well", "只重用自己前面的步驟；另測不重用"]],
       ["⑥", "General chat · Whole task 32K / 64K", "一般對話・整個流程 32K／64K", "Accumulate to 32K / 64K; stress-test steps.", "累積到 32K／64K；壓力測試級距。", KV0],
-      ["⑦", "70 / 30 mix · Peak 100 users", "70／30 混合・巔峰 100 人", "Whole 8-GPU machine, 8 → 16 → 24 → 48 → 72 → 100 requests at once.", "整台 8 卡，同時 8→16→24→48→72→100 個請求。", ["Follow-ups: own turns only; single calls: none", "追問只重用自己的；單次不重用"]],
+      ["⑦", "70 / 30 mix · Peak 100 users", "70／30 混合・巔峰 100 人", "Whole 8-GPU machine, 8 → 16 → 24 → 48 → 72 → 100 requests at once. One run direct, one through LiteLLM (1 process), one through LiteLLM + Redis (8 processes), in that order; all three use the same documents, every server is restarted before each run, no KV reuse.", "整台 8 卡，同時 8→16→24→48→72→100 個請求。直連一組、LiteLLM（1 個程序）一組、LiteLLM＋Redis（8 個程序）一組，依序跑；三組用同一批文件，每組開跑前 server 全部重開，KV 不重用。", ["Follow-ups: own turns only; single calls: none", "追問只重用自己的；單次不重用"]],
       ["⑧", "Everyday use", "日常使用", "Start times spread out within 120 s, 30–120 s pauses between follow-ups.", "每人在 120 秒內錯開開始，追問之間停 30～120 秒。", ["Own earlier turns only", "只重用自己前面的對話"]],
       ["⑨", "Worst case", "最壞情況", "Everyone at the longest last round at the same time.", "所有人同時在最長的最後一輪。", KV0]
     ];
