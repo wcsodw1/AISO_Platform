@@ -182,7 +182,7 @@
         <ul style="font-size:18px;line-height:1.6">
           <li>Read speed from the ≥100-token value; the all-requests slowest is pulled down by very short tool replies.<small class="zhs">速度以 ≥100 token 那一欄為主；全部請求的最慢值被很短的工具回應拉低。</small></li>
           <li>The direct run used only new questions, none repeated; 0 failures and 0 cache-rule breaks in every cell.<small class="zhs">直連組全部用新題目，沒有重複；每格都是 0 失敗、0 違反 cache 規則。</small></li>
-          <li>* 72 at once used a new question set (mostly English glaive, no "very long tool output" type), different from the other levels; its first r1 was voided for lack of questions. Its first token is lower than at 48 only because of the different set (shorter answers), not because 72 is faster.<small class="zhs">* c72 用的是新的題目組（大多是 glaive 英文，沒有「工具回傳很長」類），跟其他級距不同；原本的 r1 因題目不夠作廢。首字比 48 人低，是因為題目組不同（新題目回答比較短），不是 72 人比較快。</small></li>
+          <li>* 72 at once used a new question set (mostly English glaive, no "very long tool output" type), different from the other levels; its first r1 was voided for lack of questions. Its inputs are shorter (long documents 2.5K vs 2.8K tokens on average), so first-token p95 is lower than at 48; this does not mean 72 is faster than 48.<small class="zhs">* c72 用的是新的題目組（大多是 glaive 英文，沒有「工具回傳很長」類），跟其他級距不同；原本的 r1 因題目不夠作廢。c72 用的新題目輸入比較短（長文本平均 2.5K 對 2.8K token），所以首字 p95 比 c48 低。這不代表 72 人比 48 人快。</small></li>
           <li>100 at once, round 2 was voided and rerun: one input had a format error and the Gemma template rejected it.<small class="zhs">100 人第 2 輪作廢重跑：1 份輸入資料格式錯誤，Gemma 模板拒收。</small></li>
         </ul>
         <h3 style="font-size:24px;color:#e8d98a;margin:18px 0 6px">⑦ Peak · LiteLLM, 1 process, 8 GPUs<small class="zhs">⑦ 巔峰・LiteLLM 1 個程序（8 卡）</small></h3>

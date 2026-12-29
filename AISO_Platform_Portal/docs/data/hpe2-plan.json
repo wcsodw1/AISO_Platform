@@ -238,8 +238,8 @@
           "req": 10500,
           "rounds": 3,
           "note": [
-            "New question set (mostly English glaive, no 'very long tool output' type), different from the other levels; the first r1 was voided for lack of questions. Its first token is lower than at 48 only because of the different set (shorter answers), not because 72 is faster.",
-            "c72 用的是新的題目組（大多是 glaive 英文，沒有『工具回傳很長』類），跟其他級距不同；原本的 r1 因題目不夠作廢。首字比 48 人低，是因為題目組不同（新題目回答比較短），不是 72 人比較快。"
+            "New question set (mostly English glaive, no 'very long tool output' type), different from the other levels; the first r1 was voided for lack of questions. Its inputs are shorter (long documents 2.5K vs 2.8K tokens on average), so first-token p95 is lower than at 48; this does not mean 72 is faster than 48.",
+            "c72 用的是新的題目組（大多是 glaive 英文，沒有『工具回傳很長』類），跟其他級距不同；原本的 r1 因題目不夠作廢。c72 用的新題目輸入比較短（長文本平均 2.5K 對 2.8K token），所以首字 p95 比 c48 低。這不代表 72 人比 48 人快。"
           ]
         },
         {
