@@ -1,0 +1,8 @@
+{
+ "machines": [
+  {
+   "slug": "hpe2",
+   "label": "PRO6000-HPE-2"
+  }
+ ]
+}
