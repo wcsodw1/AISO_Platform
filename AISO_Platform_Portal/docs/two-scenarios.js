@@ -128,7 +128,7 @@ window.TSTubes = (() => {
     if (none) { res.innerHTML = esc(T_("No prediction for Inkling in the extreme scenario (no fit).", "Inkling 極端情境無預測（沒有擬合）。")); return; }
     const m3s = !three && K === 3 && !j ? (R[cst.i].meas3 || {})[P] : null, sp = measured ? R[cst.i].typ : m3s && m3s.v ? { v: m3s.v } : null;
     /* David 12/30 「不用呈現這個」: one result line only; 「盡可能用到最大化但又不爆掉」: the 92.4 GB limit for this model and NP / slots */
-    const m3r = !three && !j ? (R[cst.i].meas3 || {})[P] : null, spv = measured && !j ? R[cst.i].typ.v : K === 3 && m3r && m3r.v ? m3r.v : null;
+    const m3r = !three && !j ? (R[cst.i].meas3 || {})[P] : null, m3x = !three && j && K === 3 ? (R[cst.i].ext.meas3x || {})[P] : null, spv = measured && !j ? R[cst.i].typ.v : K === 3 && m3r && m3r.v ? m3r.v : m3x || null;
     /* David 12/30 「這邊的呈現能不能用一句」: one sentence */
     if (mix) { res.innerHTML = esc(T_("Per GPU 2 slots: chat NP 4 (64K) + long text NP 9 (16K) = 13 users (" + N + " GPU" + (N > 1 ? "s" : "") + ": " + 13 * N + "), ", "每卡 2 slots：對話 NP 4（64K）＋長文本 NP 9（16K）＝13 人（" + N + " GPU 共 " + 13 * N + " 人），")) +
       `<b>${esc(tot.toFixed(1) + T_(" / 102.6 GB", "／102.6 GB"))}</b>${esc(T_(measured ? " measured, " : " predicted, ", measured ? " 實測，" : " 預測，"))}` +
