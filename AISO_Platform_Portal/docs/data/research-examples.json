@@ -4057,8 +4057,8 @@
  },
  "scenarios": {
   "title": [
-   "Typical load, long answers: of three models, only Qwen3.6 35B serves 100 users at once on one 8-GPU machine at an acceptable speed; the extreme scenario has not been tested",
-   "一般情境（長回答）下，同一台 8 卡機器同時服務 100 人，三個模型中僅 Qwen3.6 35B 達可接受水準；極端情境尚未測試"
+   "Typical load: with 3 slots per GPU, one 8-GPU machine serves 100 users at ≥10 tok/s each for Qwen3.6, Gemma and Inkling (Qwen3.8 needs 2); extreme scenario running tonight",
+   "一般情境：每卡 3 slots 時，一台 8 卡可讓 100 人每人 ≥10 tok/s（Qwen3.6、Gemma、Inkling；Qwen3.8 要 2 台）；極端情境今晚測"
   ],
   "story": [
    "One 8-GPU RTX PRO 6000 machine, 100 users at once: 30% general chat, 70% long text. Typical 4K / 4K; extreme 64K / 16K. One model at a time on all 8 GPUs; Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B and Inkling 2 Mini take turns.",

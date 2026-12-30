@@ -9,7 +9,7 @@ window.TSTubes = (() => {
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
   const bi = p => `<span>${esc(p[0])}<small class="zhs">${esc(p[1])}</small></span>`;
   const en = () => document.documentElement.getAttribute("data-lang") === "en";
-  const gC = x => (x >= 20 ? "#6fdc9a" : x >= 12 ? "#e8c46a" : "#ef8f78"), tC = x => (x <= 5 ? "#6fdc9a" : "#e8c46a");
+  const gC = x => (x >= 20 ? "#6fdc9a" : x >= 10 ? "#e8c46a" : "#ef8f78"), tC = x => (x <= 5 ? "#6fdc9a" : "#e8c46a");
   const COL = { w: "#93add0", k: "#d8b680", o: "#b3a6dd", x: "#d98a7c" } /* David 12/30 「不要那麼暗」「低飽和但有點色澤」 */;
   const css = `.tst{margin:8px 0}.tst-sel{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.tst-sel button{font:inherit;font-size:16px;padding:6px 12px;border:1px solid rgba(255,255,255,.3);border-radius:0;background:transparent;color:#f3ead8;cursor:pointer}.tst-sel button.on{border-color:#e8d98a;background:rgba(232,217,138,.16);color:#e8d98a;font-weight:700}.tst-route{border:1px solid #9fd8ff;padding:6px 10px;margin:10px 0 8px;text-align:center;font-size:17px;color:#9fd8ff}.tst-leg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-size:16px;line-height:20px;margin:4px 0}.tst-leg>span{display:inline-flex;align-items:center;line-height:20px}.tst-leg>span *{line-height:20px;vertical-align:middle}.tst-leg i{display:inline-block;flex:none;width:16px;height:16px;margin-right:6px}.tst-mach{border:1px solid rgba(255,255,255,.22);padding:6px;margin:6px 0}.tst-mt{font-size:16px;color:#c9bfa9;margin:0 0 4px}.tst-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.tst-tb{border:1px solid rgba(255,255,255,.16);padding:4px;text-align:center;min-width:0}.tst-tb .tl{font-size:16px;color:#c9bfa9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tst-tb .tt{font-size:16px;font-weight:700;margin:2px 0;line-height:1.2}.tst-tb .tf{font-size:16px;color:#c9bfa9}.tst-tube{position:relative;height:210px;border:2px solid rgba(201,191,169,.5);margin:4px auto;width:56%;max-width:60px;background:#10141c}.tst-tube .sg{position:absolute;left:0;right:0;bottom:0;height:0;transition:height .6s ease,bottom .6s ease}.tst-tube.pd .sg{opacity:.9;background-image:repeating-linear-gradient(45deg,rgba(16,20,28,.22) 0 2px,transparent 2px 7px)}.tst-tb .tt,.tst-res{color:#f3ead8}.tst-tube .fr{position:absolute;left:0;right:0;font-size:16px;color:#c9bfa9;text-align:center;line-height:1.1;transition:bottom .6s ease}.tst-res{font-size:20px;font-weight:700;margin:10px 0 6px}.tst-subt th,.tst-subt td{border:1px solid rgba(201,191,169,.25);padding:4px 8px;text-align:left;font-weight:400;color:#f3ead8}.tst-subt thead th{color:#c9bfa9}@media(max-width:640px){.tst-row{grid-template-columns:repeat(4,minmax(0,1fr))}.tst-tube{height:150px}}`;
   const st = { i: 1, j: 0 }, hosts = [], budgets = [];
@@ -41,7 +41,7 @@ window.TSTubes = (() => {
     const H = ms.querySelector(".tst-tube") ? ms.querySelector(".tst-tube").clientHeight || 210 : 210;
     ms.querySelectorAll(".tst-tb").forEach((tb, g) => {
       const u = users(g), s = segsOf(c, u), tu = tb.querySelector(".tst-tube"), sg = tu.querySelectorAll(".sg"), fr = tu.querySelector(".fr");
-      tb.style.background = !pred && c.v != null ? (c.v >= 20 ? "rgba(111,220,154,.12)" : c.v >= 12 ? "rgba(232,196,106,.12)" : "rgba(239,143,120,.12)") : "transparent";
+      tb.style.background = !pred && c.v != null ? (c.v >= 20 ? "rgba(111,220,154,.12)" : c.v >= 10 ? "rgba(232,196,106,.12)" : "rgba(239,143,120,.12)") : "transparent";
       tb.querySelector(".tf").textContent = pred ? T_("to be measured", "待測") : (Number.isInteger(u) ? u : "≈" + u.toFixed(1)) + T_(" users", " 人");
       if (!s) { tb.querySelector(".tt").textContent = T_("No prediction", "無預測"); return; }
       const tot = s.w + s.k + s.o, v = [s.w, s.k, s.o], px = x => (x > 0 ? Math.max(6, (x / 96) * H) : 0);
@@ -169,7 +169,7 @@ window.TSTubes = (() => {
   /* request-log summary used by the report cells: per round totals (tok/s only for answers ≥100 tokens), a chart every 10 s from each round's start, and the newest input/output samples */
   const med = a => { if (!a.length) return null; const b = a.slice().sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
   const pq = (a, q) => { if (!a.length) return null; const b = a.slice().sort((x, y) => x - y); return b[Math.min(b.length - 1, Math.max(0, Math.ceil(q * b.length) - 1))]; };
-  const cS = x => (x == null ? "#c9bfa9" : x >= 20 ? "#6fdc9a" : x >= 12 ? "#e8c46a" : "#ef8f78"), cT = x => (x == null ? "#c9bfa9" : x <= 5 ? "#6fdc9a" : "#e8c46a"), f1 = x => (x == null ? "—" : (Math.round(x * 10) / 10).toFixed(1));
+  const cS = x => (x == null ? "#c9bfa9" : x >= 20 ? "#6fdc9a" : x >= 10 ? "#e8c46a" : "#ef8f78"), cT = x => (x == null ? "#c9bfa9" : x <= 5 ? "#6fdc9a" : "#e8c46a"), f1 = x => (x == null ? "—" : (Math.round(x * 10) / 10).toFixed(1));
   const liveHTML = (R, nm) => {
     const rnds = [...new Set(R.map(x => String(x.rnd || "1")))].sort(), RC = ["#9fd8ff", "#e8d98a", "#c9a0ff", "#6fdc9a"];
     const rows = rnds.map(rd => { const c = R.filter(x => String(x.rnd || "1") === rd), ok = c.filter(x => x.ok !== false), lg = ok.filter(x => (x.out_tokens || 0) >= 100 && x.tok_s != null).map(x => x.tok_s), tf = ok.map(x => x.ttft_s).filter(x => x != null);
@@ -253,8 +253,8 @@ i.l{background:#e8c46a}i.c{background:#9fd8ff}i.e{background:transparent;border:
       const qlink = `<a href="scenarios-report.html#question-samples">${bi(["Questions →", "題目 →"])}</a>`;
       const navq = here === "research" ? nav : nav.replace('<div class="ts-nav">', '<div class="ts-nav">' + qlink);
       const status = D.status ? `<p>${bi(D.status)}</p>` : `<p>${bi(["Not run yet — question set being generated (question types approved). 4 models × typical / extreme, one model at a time on 8 GPUs, 100 users at once.", "尚未開跑：題庫產生中（題目方向已核准）。4 個模型 × 一般／極端，一次一個模型放滿 8 卡、同時 100 人。"])}</p>`;
-      /* measured typical results (test team, relayed by R&D 12/30); grades: tok/s ≥20 green, 12–20 amber, <12 red; first token ≤5 s green, else amber */
-      const RS = D.results, gC = x => (x >= 20 ? "#6fdc9a" : x >= 12 ? "#e8c46a" : "#ef8f78"), gW = x => (x >= 20 ? ["Good", "良好"] : x >= 12 ? ["Acceptable", "可接受"] : ["Not acceptable", "不合格"]), tC = x => (x <= 5 ? "#6fdc9a" : "#e8c46a");
+      /* measured typical results (test team, relayed by R&D 12/30); grades: tok/s ≥20 green, 10–20 amber, <10 red (David 12/30); first token ≤5 s green, else amber */
+      const RS = D.results, gC = x => (x >= 20 ? "#6fdc9a" : x >= 10 ? "#e8c46a" : "#ef8f78"), gW = x => (x >= 20 ? ["Good", "良好"] : x >= 10 ? ["Usable", "可用"] : ["Not workable", "不可行"]), tC = x => (x <= 5 ? "#6fdc9a" : "#e8c46a");
       const GR = D.grid, gcol = c => (c[1] === "完成" ? "#6fdc9a" : c[1] === "未跑" || c[1] === "—" ? "#9a9a9a" : "#e8c46a");
       const gridHTML = () => !GR ? "" : `<h4 class="ts-h4">${bi(GR.title)}</h4>` + tab([["", ""]].concat(GR.models.map(m => [m, m])), GR.rows.map(r => [bi(r.name)].concat(r.c.map(c => c.v ? `<b style="color:${gC(c.lo)}">${esc(c.v)}</b>` : `<b style="color:${gcol(c)}">${bi(c)}</b>`)))) + `<p><small>${bi(GR.note)}</small></p>`;
       /* David 12/30 「描述清楚每個問題如何進行到哪幾張卡 需要一張圖呈現 可以是動態的」: replay of one measured round (send/end time and GPU of every request) */
@@ -263,7 +263,7 @@ i.l{background:#e8c46a}i.c{background:#9fd8ff}i.e{background:transparent;border:
         `<p class="ts-flow-ctl"><button type="button" class="ts-fl-btn">${bi(["Pause", "暫停"])}</button> <span class="ts-fl-t"></span></p>` +
         `<p><small><span style="color:#e8c46a">■</span> ${bi(["long text (look up the SOP)", "長文本（查 SOP）"])}　<span style="color:#9fd8ff">■</span> ${bi(["general chat (tool call)", "一般對話（工具呼叫）"])}　${bi(FL.src)}</small></p></div>`;
       /* R&D 12/30 (David 「請呈現清楚四個 model 兩個情境」「這個視覺看不懂」): one 4 × 2 main table, one big number per cell; click a cell for its details; explanations in the Notes corner */
-      const MN = D.main, gw = x => (x >= 20 ? ["Good", "優"] : x >= 12 ? ["Acceptable", "可接受"] : ["Not acceptable", "不合格"]);
+      const MN = D.main, gw = x => (x >= 20 ? ["Good", "良好"] : x >= 10 ? ["Usable", "可用"] : ["Not workable", "不可行"]);
       const mainHTML = () => !MN ? "" : (TB ? `<p class="ts-head1">${bi(TB.head)}</p>` : "") + `<div class="ts-mhead"><h4 class="ts-h4" style="margin:0">${bi(MN.title)}</h4><span class="ts-notes" tabindex="0">${bi(["Notes ⓘ", "Notes 備註 ⓘ"])}<ul class="ts-nl">${MN.notes.map(x => `<li>${bi(x)}</li>`).join("")}</ul></span></div>` +
         `<div class="table-wrap"><table class="ts-main"><thead><tr><th>${bi(["Model", "模型"])}</th>${MN.cols.map(c => `<th>${bi(c)}</th>`).join("")}</tr><tr><th></th><th colspan="2" style="font-size:16px;font-weight:400">${bi(MN.big)}</th></tr></thead><tbody>` +
         MN.rows.map((r, i) => `<tr><th class="mn">${esc(r.name)}</th>` + [r.typ, r.ext].map((c, j) => c.pending ? `<td class="ts-mc" data-i="${i}" data-j="${j}"><b style="color:#9a9a9a;font-size:19px">${bi(c.pending)}</b></td>` :
@@ -353,7 +353,7 @@ i.l{background:#e8c46a}i.c{background:#9fd8ff}i.e{background:transparent;border:
             const sb = d.querySelector("summary .ts-o"); if (sb && o.status === "done") { sb.innerHTML = bi(["Done", "完成"]); sb.style.color = "#6fdc9a"; }
             /* runner format 12/30: results and examples keyed by kind (longtext_4k, chat_4k, …); formula.vram / formula.speed */
             const R = o.results || {}, F2 = o.formula || {}, EX = o.examples || {}, n0 = v => (v == null ? "—" : esc(v)), K = { longtext_4k: ["Long text 4K", "長文本 4K"], longtext_16k: ["Long text 16K (turn 8)", "長文本 16K（第 8 輪）"], chat_4k: ["General chat 4K (tools)", "一般對話 4K（工具）"], chat_64k: ["General chat 64K", "一般對話 64K"] };
-            const sp = x => (x >= 20 ? "#6fdc9a" : x >= 12 ? "#e8c46a" : "#ef8f78"), tt = x => (x <= 5 ? "#6fdc9a" : "#e8c46a"), cv = (x, f) => (x == null ? "—" : `<b style="color:${f(x)}">${esc(x)}</b>`);
+            const sp = x => (x >= 20 ? "#6fdc9a" : x >= 10 ? "#e8c46a" : "#ef8f78"), tt = x => (x <= 5 ? "#6fdc9a" : "#e8c46a"), cv = (x, f) => (x == null ? "—" : `<b style="color:${f(x)}">${esc(x)}</b>`);
             const kinds = Object.keys(R).filter(k => R[k] && typeof R[k] === "object");
             d.querySelector(".ts-out").innerHTML = tab([["Kind", "類別"], ["Requests (ok)", "請求數（成功）"], ["Per-user tok/s p50 / slowest", "每人 tok/s 中位數／最慢"], ["First token p50 / p95 (s)", "首字 p50／p95（秒）"], ["Input / output tokens p50 · cut at 512", "輸入／輸出 token 中位數・寫到 512"], ["Peak GPU memory per card", "每卡顯存高峰"]],
               kinds.map(k => { const r = R[k]; return [bi(K[k] || [k, k]), n0(r.requests) + " (" + n0(r.ok) + ")", cv(r.tok_s_p50, sp) + " / " + cv(r.tok_s_min, sp), cv(r.ttft_p50_s, tt) + " / " + cv(r.ttft_p95_s, tt), n0(r.input_tokens_p50) + " / " + n0(r.output_tokens_p50) + " · " + n0(r.cut_at_512_pct) + "%", n0(r.peak_vram_gb) + " GB"]; })) +

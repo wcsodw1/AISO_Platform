@@ -342,8 +342,8 @@
  ],
  "measures": [
   [
-   "Tok/s per user, answers ≥100 tokens only: median and slowest; count per grade (≥20 good, 12–20 acceptable, <12 fail).",
-   "每人 tok/s：只看回答 ≥100 token，列中位數和最慢值；分級（≥20 優、12～20 可接受、<12 不合格）各幾筆。"
+   "Tok/s per user, answers ≥100 tokens only: median and slowest; count per grade (≥20 good, 10–20 usable, <10 not workable).",
+   "每人 tok/s：只看回答 ≥100 token，列中位數和最慢值；分級（≥20 良好、10～20 可用、<10 不可行）各幾筆。"
   ],
   [
    "First token p50 and p95, from send, queue included; no bar yet, numbers only.",
@@ -977,18 +977,18 @@
     }
    ],
    "note": [
-    "Longer answers make decoding a larger share of each request, so part of the slowdown from other users' prefill cutting in is spread out. Gemma rises but stays below 12 (not acceptable); Qwen3.6 rises to 16–17 (acceptable).",
-    "回答變長後，解碼佔每筆請求的時間比例變大，其他人 prefill 插隊的影響被攤掉一部分。Gemma 提升但仍低於 12（不合格）；Qwen3.6 提升到 16～17（可接受）。"
+    "Longer answers make decoding a larger share of each request, so part of the slowdown from other users' prefill cutting in is spread out. Gemma rises to 10–11 (usable); Qwen3.6 rises to 16–17 (usable).",
+    "回答變長後，解碼佔每筆請求的時間比例變大，其他人 prefill 插隊的影響被攤掉一部分。Gemma 提升到 10～11（可用）；Qwen3.6 提升到 16～17（可用）。"
    ],
    "concl": {
     "head": [
-     "Typical: only Qwen3.6 35B is acceptable (16.8); Gemma 10.5, Qwen3.8 9.9 and Inkling 5.6 are not; first token is above 5 s for all.",
-     "一般情境只有 Qwen3.6 35B 可接受（16.8）；Gemma 10.5、Qwen3.8 9.9、Inkling 5.6 都不合格；首字都超過 5 秒。"
+     "Typical, 1 slot × 13 users (unified): Qwen3.6 16.8 and Gemma 10.5 usable; Qwen3.8 9.9 and Inkling 5.6 not workable; first token above 5 s for all.",
+     "一般情境 1 slot × 13 人（unified）：Qwen3.6 16.8、Gemma 10.5 可用；Qwen3.8 9.9、Inkling 5.6 不可行；首字都超過 5 秒。"
     ],
     "items": [
      [
-      "Users one machine could serve (estimate, to be measured; scaled from the 100-user run): at ≥12 tok/s Qwen3.6 ≈130, Gemma ≈85, Qwen3.8 ≈80, Inkling ≈45.",
-      "一台可服務人數（推估，待實測；以 100 人實測換算）：≥12 tok/s 時 Qwen3.6 約 130 人、Gemma 約 85、Qwen3.8 約 80、Inkling 約 45。"
+      "Users one machine could serve (estimate, to be measured; scaled from the 100-user run): at ≥12 tok/s (old bar) Qwen3.6 ≈130, Gemma ≈85, Qwen3.8 ≈80, Inkling ≈45.",
+      "一台可服務人數（推估，待實測；以 100 人實測換算）：≥12 tok/s（舊門檻）時 Qwen3.6 約 130 人、Gemma 約 85、Qwen3.8 約 80、Inkling 約 45。"
      ],
      [
       "First token p95 is above 5 s for all three (Qwen3.8 about 13 s): 100 users keep sending 3–4K inputs, so prefill queues.",
@@ -1088,8 +1088,8 @@
    }
   ],
   "note": [
-   "Colours: ≥20 good, 12–20 acceptable, <12 not acceptable. Extreme: 4 cells, question set frozen, waiting for David's approval to run overnight.",
-   "顏色：≥20 綠、12～20 橘、<12 紅。極端情境 4 格題庫已凍結，待 David 同意跑整晚。"
+   "Colours: ≥20 good, 10–20 usable, <10 not workable. Extreme: 4 cells, question set frozen, waiting for David's approval to run overnight.",
+   "顏色：≥20 綠、10～20 橘、<10 紅。極端情境 4 格題庫已凍結，待 David 同意跑整晚。"
   ]
  },
  "flow": {
@@ -1212,8 +1212,8 @@
    }
   ],
   "concl": [
-   "Typical: only Qwen3.6 35B is acceptable (15.7); Gemma 10.5, Inkling 9.4 and Qwen3.8 8.9 are not; first token is above 5 s for all.",
-   "一般情境只有 Qwen3.6 35B 可接受（15.7）；Gemma 10.5、Inkling 9.4、Qwen3.8 8.9 都不合格；首字都超過 5 秒。"
+   "Typical, 1 slot × 13 users: Qwen3.6 15.7 and Gemma 10.5 usable; Inkling 9.4 and Qwen3.8 8.9 not workable; first token above 5 s for all. With 3 slots per GPU all 4 models are faster (Customize 2.3).",
+   "一般情境 1 slot × 13 人：Qwen3.6 15.7、Gemma 10.5 可用；Inkling 9.4、Qwen3.8 8.9 不可行；首字都超過 5 秒。每卡改成 3 slots 後 4 個模型都更快（Customize 2.3）。"
   ],
   "notes": [
    [
@@ -1237,8 +1237,8 @@
     "短回答與長回答：短回答版長文本輸出僅 65～146 tokens；長回答版要求條列＋條號＋注意事項（283～364 tokens）。主表用長回答版。"
    ],
    [
-    "Users per machine: estimate scaled from the 100-user run (per-user speed inversely proportional to users at once) at ≥12 tok/s; to be measured.",
-    "一台人數：以 100 人實測換算（每人速度與同時人數成反比），取 ≥12 tok/s；推估，待實測。"
+    "Users per machine: estimate scaled from the 100-user run (per-user speed inversely proportional to users at once) at ≥12 tok/s (old bar); to be measured.",
+    "一台人數：以 100 人實測換算（每人速度與同時人數成反比），取 ≥12 tok/s（舊門檻）；推估，待實測。"
    ],
    [
     "Formula: the old page formula overestimated memory by 24–25% (5 GB runtime and ×1.15); Customize now uses the per-user-KV formula, within 3% of the load measurements.",
@@ -1253,8 +1253,8 @@
     "Inkling：長文本用 prefill 空思考＋/completion；工具題用 chat API，會有短思考（約 60 字），算在輸出裡；Inkling 的 tokenizer 算同一份文字時 token 數約多 15%。Inkling 只跑長回答版。"
    ],
    [
-    "Units: GPU memory = nvidia-smi peak per card, GB = 10^9 bytes. Grades: ≥20 good, 12–20 acceptable, <12 not acceptable; first token ≤5 s green, above amber.",
-    "單位：顯存＝nvidia-smi 每卡高峰，GB＝10^9 bytes。分級：≥20 優、12～20 可接受、<12 不合格；首字 ≤5 秒綠、超過標橘。"
+    "Units: GPU memory = nvidia-smi peak per card, GB = 10^9 bytes. Grades: ≥20 good, 10–20 usable, <10 not workable; first token ≤5 s green, above amber.",
+    "單位：顯存＝nvidia-smi 每卡高峰，GB＝10^9 bytes。分級：≥20 良好、10～20 可用、<10 不可行；首字 ≤5 秒綠、超過標橘。"
    ],
    [
     "Why the replay looks fast: each request is replayed at its measured speed. 10 tok/s is about 12 Chinese characters per second (characters per token measured from the answers: Gemma 1.15, Qwen3.6 1.22, Qwen3.8 1.25, Inkling 0.99), faster than reading (reading-speed figure to be checked), so it looks smooth. That does not clear the user limit: the 20 tok/s grade keeps room for long answers and peaks, and the 7–32 s first-token p95 comes from queueing, which a replay of the median request does not show.",
@@ -1268,8 +1268,8 @@
  },
  "tubes": {
   "head": [
-   "100 users at once on one 8-GPU machine: only Qwen3.6 35B is acceptable; the other 3 are not",
-   "100 人同時用一台 8 卡：只有 Qwen3.6 35B 可接受，其他 3 個不合格"
+   "100 users at once on one 8-GPU machine (1 slot × 13): Qwen3.6 and Gemma usable; Inkling and Qwen3.8 not workable",
+   "100 人同時用一台 8 卡（1 slot × 13）：Qwen3.6、Gemma 可用，Inkling、Qwen3.8 不可行"
   ],
   "rows": [
    {
@@ -1316,9 +1316,9 @@
     "meas3": {
      "1": {
       "gb": 54.7,
-      "v": 82.3,
-      "ttft": 1.34,
-      "agg": 143,
+      "v": 80.5,
+      "ttft": 1.2,
+      "agg": 154,
       "load": 52213,
       "peak": 52593
      },
@@ -1327,18 +1327,22 @@
       "v": 27.1,
       "agg": 183,
       "load": 54553,
-      "peak": 54939
+      "peak": 54939,
+      "ttft": 3.0
      },
      "4": {
       "v": 23.7,
       "agg": 200,
       "load": 55723,
       "peak": 56109,
-      "gb": 58.4
+      "gb": 58.4,
+      "ttft": 4.1
      },
      "5": {
       "v": 20.3,
-      "agg": 222
+      "agg": 222,
+      "ttft": 5.1,
+      "gb": 59.7
      }
     }
    },
@@ -1387,8 +1391,8 @@
      "1": {
       "gb": 67.6,
       "v": 75.6,
-      "ttft": 1.24,
-      "agg": 160,
+      "ttft": 1.0,
+      "agg": 161,
       "load": 64441,
       "peak": 64813
      },
@@ -1397,18 +1401,22 @@
       "v": 31.1,
       "agg": 213,
       "load": 65359,
-      "peak": 65731
+      "peak": 65731,
+      "ttft": 3.1
      },
      "4": {
       "v": 25.0,
       "agg": 227,
       "load": 65815,
       "peak": 66187,
-      "gb": 69.0
+      "gb": 69.0,
+      "ttft": 3.9
      },
      "5": {
       "v": 22.2,
-      "agg": 258
+      "agg": 258,
+      "ttft": 5.1,
+      "gb": 69.5
      }
     }
    },
@@ -1457,9 +1465,9 @@
     "meas3": {
      "1": {
       "gb": 50.3,
-      "v": 22.3,
-      "ttft": 3.18,
-      "agg": 53,
+      "v": 22.1,
+      "ttft": 2.6,
+      "agg": 50,
       "load": 47965,
       "peak": 48051
      },
@@ -1469,12 +1477,18 @@
       "load": 50593,
       "peak": 50701,
       "gb": 53.1,
-      "memPart": true
+      "ttft": 8.0
      },
      "4": {
-      "v": 10.2,
+      "v": 10.4,
       "agg": 91,
-      "part": true
+      "ttft": 10.2
+     },
+     "5": {
+      "v": 9.3,
+      "ttft": 13.0,
+      "agg": 104,
+      "gb": 55.8
      }
     }
    },
@@ -1522,9 +1536,9 @@
     "meas3": {
      "1": {
       "gb": 52.2,
-      "v": 34.9,
-      "ttft": 2.75,
-      "agg": 79,
+      "v": 33.5,
+      "ttft": 2.4,
+      "agg": 78,
       "load": 49759,
       "peak": 50227
      },
@@ -1533,11 +1547,19 @@
       "agg": 118,
       "load": 52087,
       "peak": 52555,
-      "gb": 54.6
+      "gb": 54.6,
+      "ttft": 6.9
      },
      "4": {
       "v": 13.5,
-      "agg": 113
+      "agg": 113,
+      "ttft": 9.5
+     },
+     "5": {
+      "v": 11.5,
+      "ttft": 11.6,
+      "agg": 123,
+      "gb": 57.1
      }
     }
    }
