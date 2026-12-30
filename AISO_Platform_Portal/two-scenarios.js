@@ -10,9 +10,9 @@ window.TSTubes = (() => {
   const bi = p => `<span>${esc(p[0])}<small class="zhs">${esc(p[1])}</small></span>`;
   const en = () => document.documentElement.getAttribute("data-lang") === "en";
   const gC = x => (x >= 20 ? "#6fdc9a" : x >= 12 ? "#e8c46a" : "#ef8f78"), tC = x => (x <= 5 ? "#6fdc9a" : "#e8c46a");
-  const COL = { w: "#5b9bff", k: "#f2a33a", o: "#b07cff" };
-  const css = `.tst{margin:8px 0}.tst-sel{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.tst-sel button{font:inherit;font-size:16px;padding:6px 12px;border:1px solid rgba(255,255,255,.3);border-radius:0;background:transparent;color:#f3ead8;cursor:pointer}.tst-sel button.on{border-color:#e8d98a;background:rgba(232,217,138,.16);color:#e8d98a;font-weight:700}.tst-route{border:1px solid #9fd8ff;padding:6px 10px;margin:10px 0 8px;text-align:center;font-size:17px;color:#9fd8ff}.tst-leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:16px;margin:4px 0}.tst-leg i{display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:-3px}.tst-mach{border:1px solid rgba(255,255,255,.22);padding:6px;margin:6px 0}.tst-mt{font-size:16px;color:#c9bfa9;margin:0 0 4px}.tst-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.tst-tb{border:1px solid rgba(255,255,255,.16);padding:4px;text-align:center;min-width:0}.tst-tb .tl{font-size:16px;color:#c9bfa9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tst-tb .tt{font-size:16px;font-weight:700;margin:2px 0;line-height:1.2}.tst-tb .tf{font-size:16px;color:#c9bfa9}.tst-tube{position:relative;height:210px;border:2px solid rgba(255,255,255,.55);border-top-style:dashed;margin:4px auto;width:56%;max-width:60px;background:rgba(255,255,255,.03)}.tst-tube .sg{position:absolute;left:0;right:0;bottom:0;height:0;transition:height .6s ease,bottom .6s ease}.tst-tube.pd .sg{opacity:.6;background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.4) 0 4px,transparent 4px 9px)}.tst-tube .fr{position:absolute;left:0;right:0;font-size:16px;color:#c9bfa9;text-align:center;line-height:1.1;transition:bottom .6s ease}.tst-res{font-size:20px;font-weight:700;margin:10px 0 6px}@media(max-width:640px){.tst-row{grid-template-columns:repeat(4,minmax(0,1fr))}.tst-tube{height:150px}}`;
-  const st = { i: 1, j: 0 }, hosts = [];
+  const COL = { w: "#6f8aa8", k: "#b8976a", o: "#8a80a6", x: "#b86b5e" };
+  const css = `.tst{margin:8px 0}.tst-sel{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.tst-sel button{font:inherit;font-size:16px;padding:6px 12px;border:1px solid rgba(255,255,255,.3);border-radius:0;background:transparent;color:#f3ead8;cursor:pointer}.tst-sel button.on{border-color:#e8d98a;background:rgba(232,217,138,.16);color:#e8d98a;font-weight:700}.tst-route{border:1px solid #9fd8ff;padding:6px 10px;margin:10px 0 8px;text-align:center;font-size:17px;color:#9fd8ff}.tst-leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:16px;margin:4px 0}.tst-leg i{display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:-3px}.tst-mach{border:1px solid rgba(255,255,255,.22);padding:6px;margin:6px 0}.tst-mt{font-size:16px;color:#c9bfa9;margin:0 0 4px}.tst-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.tst-tb{border:1px solid rgba(255,255,255,.16);padding:4px;text-align:center;min-width:0}.tst-tb .tl{font-size:16px;color:#c9bfa9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tst-tb .tt{font-size:16px;font-weight:700;margin:2px 0;line-height:1.2}.tst-tb .tf{font-size:16px;color:#c9bfa9}.tst-tube{position:relative;height:210px;border:2px solid rgba(201,191,169,.5);margin:4px auto;width:56%;max-width:60px;background:#10141c}.tst-tube .sg{position:absolute;left:0;right:0;bottom:0;height:0;transition:height .6s ease,bottom .6s ease}.tst-tube.pd .sg{opacity:.55;background-image:repeating-linear-gradient(45deg,rgba(16,20,28,.55) 0 2px,transparent 2px 7px)}.tst-tb .tt,.tst-res{color:#f3ead8}.tst-tube .fr{position:absolute;left:0;right:0;font-size:16px;color:#c9bfa9;text-align:center;line-height:1.1;transition:bottom .6s ease}.tst-res{font-size:20px;font-weight:700;margin:10px 0 6px}@media(max-width:640px){.tst-row{grid-template-columns:repeat(4,minmax(0,1fr))}.tst-tube{height:150px}}`;
+  const st = { i: 1, j: 0 }, hosts = [], budgets = [];
   const sync = (i, j) => { st.i = i; st.j = j; hosts.forEach(draw); };
   const segsOf = (c, users) => {
     if (c.none) return null;
@@ -53,12 +53,91 @@ window.TSTubes = (() => {
     if (pred) res.innerHTML = `<span style="color:#9a9a9a">${esc(r.name + T_(" · extreme: speed and machines to be measured (tonight)", "・極端：速度與台數待測（今晚）"))}</span>`;
     else res.innerHTML = esc(r.name + T_(" · typical: ", "・一般：")) + (fleet ? esc(T_(N + " machine" + (N > 1 ? "s" : "") + " × 8 GPUs, ", N + " 台 8 卡，")) : "") + esc(T_("per user ", "每人 ")) + `<b style="color:${gC(c.v)}">${c.v.toFixed(1)} tok/s</b>` + esc(T_(" (≈" + c.cps + " characters/s, measured at 100 users on one machine)", "（約 " + c.cps + " 字／秒，一台 100 人實測）")) + "・" + esc(T_("first token p95 ", "首字 p95 ")) + `<b style="color:${tC(c.ttft)}">${c.ttft} ${esc(T_("s", "秒"))}</b>`;
   }
-  function mount(h) { if (h.dataset.on) return; h.dataset.on = "1"; if (!D) { wait.push(h); return; } shell(h); hosts.push(h); draw(h); }
+  /* R&D 12/30 (David 「請讓這件事情可視化」, memory budget per model): top row = one tube per model (one model per GPU, 13 users);
+     bottom = one tube with 3 models stacked at 5 users each; KV for other user counts is scaled by the suggested formula (KV ∝ users) */
+  const bst = { j: 0 };
+  function bShell(h) {
+    const cols = (D.main && D.main.cols) || [["Typical", "一般"], ["Extreme", "極端"]];
+    h.innerHTML = `<div class="tst"><p class="tst-bh" style="font-size:19px;font-weight:700;margin:4px 0 8px"></p><div class="tst-sel" data-k="j">${cols.map((c, j) => `<button type="button" data-v="${j}">${bi(c)}</button>`).join("")}</div>` +
+      `<div class="tst-leg"><span><i style="background:${COL.w}"></i>${bi(["Weights", "權重"])}</span><span><i style="background:${COL.k}"></i>${bi(["KV cache", "KV cache"])}</span><span><i style="background:${COL.o}"></i>${bi(["Runtime", "執行開銷"])}</span></div>` +
+      `<p class="tst-mt" style="margin-top:8px"></p><div class="tst-b1" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px"></div><p class="tst-mt tst-b2t" style="margin-top:14px"></p><div class="tst-b2" style="display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap"></div></div>`;
+    h.querySelectorAll(".tst-sel button").forEach(b => (b.onclick = () => { bst.j = +b.dataset.v; bDraw(h); }));
+  }
+  function bDraw(h) {
+    const E = en(), T_ = (a, z) => (E ? a : z), pred = !!bst.j, H = 230, px = v => (v > 0 ? Math.max(6, (v / 96) * H) : 0);
+    h.querySelectorAll(".tst-sel button").forEach(x => x.classList.toggle("on", +x.dataset.v === bst.j));
+    const R = D.tubes.rows, C = r => (pred ? r.ext : r.typ);
+    h.querySelector(".tst-bh").textContent = T_("Typical: one model per GPU uses about 1/4; three models on one GPU still leave about 1/3. Extreme: one Qwen3.8 alone needs 56 GB (13 users).", "一般情境：一張卡放 1 個模型只用約 1／4，放 3 個模型也還剩約 1／3；極端情境：Qwen3.8 一個（13 人）就要 56 GB。");
+    h.querySelectorAll(".tst-mt")[0].textContent = T_("One model per GPU, 13 users" + (pred ? " (prediction, hatched)" : " (measured)"), "一張卡一個模型、每卡 13 人" + (pred ? "（預測，斜線）" : "（實測）"));
+    const seg = (v, col, b, lab) => `<div class="sg" style="background:${col};bottom:${b}px;height:${px(v)}px" title="${esc(lab)}"></div>`;
+    h.querySelector(".tst-b1").innerHTML = R.map(r => { const c = C(r); if (c.none) return `<div class="tst-tb"><div class="tl">${esc(r.name)}</div><div class="tt">${esc(T_("No prediction", "無預測"))}</div><div class="tst-tube" style="height:${H}px"></div></div>`;
+      const v = c.kvoh != null ? [c.w, c.kvoh, 0] : [c.w, c.kv, c.oh], tot = v[0] + v[1] + v[2]; let b = 0;
+      const inner = v.map((x, k) => { const t = seg(x, [COL.w, COL.k, COL.o][k], b, x.toFixed(1) + " GB"); b += px(x); return t; }).join("");
+      const per = c.kvoh != null ? (c.kvoh / 13) : (c.kv / 13), perT = (c.kvoh != null ? "≈" : "") + per.toFixed(2);
+      return `<div class="tst-tb"><div class="tl">${esc(r.name)}</div><div class="tt">${tot.toFixed(1)} / 96 GB</div><div class="tst-tube${pred ? " pd" : ""}" style="height:${H}px">${inner}</div>` +
+        `<div class="tf" style="text-align:left;line-height:1.45"><span style="color:${COL.w}">■</span> ${v[0].toFixed(1)}<br><span style="color:${COL.k}">■</span> ${v[1].toFixed(1)}${c.kvoh != null ? esc(T_(" (KV+runtime)", "（KV＋開銷）")) : ""}${v[2] ? `<br><span style="color:${COL.o}">■</span> ${v[2].toFixed(1)}` : ""}<br>${esc(T_("+1 user: +" + perT + " GB", "每多 1 人＋" + perT + " GB"))}${c.kvoh != null ? esc(T_(" (incl. runtime)", "（含開銷）")) : ""}</div></div>`; }).join("");
+    /* stack: Gemma, Qwen3.6, Qwen3.8 at 5 users each */
+    const S = R.slice(0, 3).map(r => { const c = C(r); return { n: r.name, v: [c.w, c.kv * 5 / 13, c.oh] }; }), tot = S.reduce((a, x) => a + x.v[0] + x.v[1] + x.v[2], 0);
+    const scale = v => (v / 96) * H; let b = 0, inner = "", labs = "";
+    S.forEach((x, i) => { const st = b; x.v.forEach((y, k) => { const hgt = Math.max(k === 1 ? 4 : 0, scale(y)); const top = b + hgt; const over = top > H;
+        inner += `<div class="sg" style="background:${over ? "#ef8f78" : [COL.w, COL.k, COL.o][k]};opacity:${k === 0 ? 1 : .9};bottom:${b}px;height:${hgt}px"></div>`; b += hgt; });
+      inner += `<div style="position:absolute;left:0;right:0;bottom:${b}px;border-top:2px solid #14161c"></div>`;
+      const sub = x.v[0] + x.v[1] + x.v[2]; labs += `<div style="position:absolute;left:100%;margin-left:8px;bottom:${st + (b - st) / 2 - 10}px;white-space:nowrap;font-size:16px;color:#f3ead8">${esc(x.n)} ${sub.toFixed(1)}</div>`; });
+    const overflow = tot > 96;
+    h.querySelector(".tst-b2t").textContent = T_("Three models on one GPU, 5 users each (Gemma + Qwen3.6 + Qwen3.8)" + (pred ? " — prediction, KV scaled to 5 users" : ""), "一張卡放 3 個模型、各 5 人（Gemma＋Qwen3.6＋Qwen3.8）" + (pred ? "：預測，KV 依 5 人換算" : ""));
+    h.querySelector(".tst-b2").innerHTML = `<div style="text-align:center"><div class="tt" style="font-size:18px;font-weight:700;color:${overflow ? "#ef8f78" : "#f3ead8"}">${tot.toFixed(1)} / 96 GB${overflow ? esc(T_(" — does not fit", "：放不下")) : ""}</div><div class="tst-tube${pred ? " pd" : ""}" style="height:${H}px;width:70px;max-width:70px;margin:4px 170px 4px 0;overflow:visible">${inner}${labs}</div></div>` +
+      `<p style="font-size:17px;max-width:420px">${esc(pred ? T_("Prediction from the 12/28 fit; the extreme run (13 users per GPU, one model) is tonight; three models on one GPU is not tested in the extreme scenario.", "12/28 擬合的預測；極端情境實測（每卡 13 人、一個模型）在今晚；3 個模型同卡的極端情境未測。") : T_("12/28 measured 61.5 GB for this setup: within about 1 GB of the calculation. Free: " + (96 - tot).toFixed(1) + " GB.", "12/28 實測 61.5 GB，和計算只差約 1 GB；剩 " + (96 - tot).toFixed(1) + " GB。"))}</p>`;
+  }
+  /* R&D 12/30 (David 「卡片的圖然後能選擇的 model」「然後用公式推估」「要能選卡數」「選 model 數」): Customize 2.2 step 3 configurator —
+     model (or 3 models on one GPU) → scenario → copies per GPU → users per copy → GPUs. Only 1 copy × 13 users (typical) is measured;
+     every other mix is the formula estimate: per copy = weights + KV(13 measured) + (P − 13) × per-user increment + runtime. Over 96 GB is drawn brick red. */
+  const cst = { i: 1, j: 0, k: 1, p: 13, n: 8 }, configs = [];
+  const CO = [1, 2, 3, 4], CP = [5, 13, 20, 30], CN = [1, 2, 4, 8, 16, 24];
+  const perCopy = (r, j, P) => { const c = j ? r.ext : r.typ; if (c.none) return null;
+    if (c.kvoh != null) { const inc = c.kvoh / 13; return [c.w, Math.max(0, c.kvoh + (P - 13) * inc), 0, true]; }
+    const inc = c.kv / 13; return [c.w, Math.max(0, c.kv + (P - 13) * inc), c.oh, false]; };
+  function cShell(h) {
+    const T = D.tubes, cols = (D.main && D.main.cols) || [["Typical", "一般"], ["Extreme", "極端"]], row = (k, lab, items) => `<div class="tst-sel" data-k="${k}"><span style="font-size:16px;color:#c9bfa9;align-self:center;min-width:110px">${bi(lab)}</span>${items}</div>`;
+    h.innerHTML = `<div class="tst">` + row("i", ["Model", "模型"], T.rows.map((r, i) => `<button type="button" data-v="${i}">${esc(r.name)}</button>`).join("") + `<button type="button" data-v="9">${bi(["3 models on one GPU", "3 模型同卡"])}</button>`) +
+      row("j", ["Scenario", "情境"], cols.map((c, j) => `<button type="button" data-v="${j}">${bi(c)}</button>`).join("")) +
+      row("k", ["Copies per GPU", "每卡份數"], CO.map(v => `<button type="button" data-v="${v}">${v}</button>`).join("")) +
+      row("p", ["Users per copy", "每份人數"], CP.map(v => `<button type="button" data-v="${v}">${v}</button>`).join("")) +
+      row("n", ["GPUs", "卡數"], CN.map(v => `<button type="button" data-v="${v}">${v}${v > 8 ? bi([" (" + v / 8 + " machines)", "（" + v / 8 + " 台）"]) : ""}</button>`).join("")) +
+      `<div class="tst-route"></div><div class="tst-leg"><span><i style="background:${COL.w}"></i>${bi(["Weights", "權重"])}</span><span><i style="background:${COL.k}"></i>${bi(["KV cache", "KV cache"])}</span><span><i style="background:${COL.o}"></i>${bi(["Runtime", "執行開銷"])}</span><span><i style="background:${COL.x}"></i>${bi(["Over 96 GB", "超出 96 GB"])}</span><span class="tst-lv" style="color:#c9bfa9"></span></div><div class="tst-ms"></div><p class="tst-res"></p></div>`;
+    h.querySelectorAll(".tst-sel button").forEach(b => (b.onclick = () => { cst[b.parentElement.dataset.k] = +b.dataset.v; cDraw(h); }));
+  }
+  function cDraw(h) {
+    const E = en(), T_ = (a, z) => (E ? a : z), R = D.tubes.rows, three = cst.i === 9, K = three ? 3 : cst.k, P = cst.p, N = cst.n, j = cst.j;
+    h.querySelectorAll(".tst-sel").forEach(sl => { const k = sl.dataset.k; sl.querySelectorAll("button").forEach(x => { x.classList.toggle("on", +x.dataset.v === cst[k]); if (k === "k") x.disabled = three; x.style.opacity = k === "k" && three ? ".4" : ""; }); });
+    const parts = three ? R.slice(0, 3).map(r => ({ n: r.name, v: perCopy(r, j, P) })) : Array.from({ length: K }, (_, q) => ({ n: R[cst.i].name + (K > 1 ? " #" + (q + 1) : ""), v: perCopy(R[cst.i], j, P) }));
+    const none = parts.some(x => !x.v), measured = !three && K === 1 && P === 13 && !j, tot = none ? 0 : measured ? R[cst.i].typ.tot : parts.reduce((a, x) => a + x.v[0] + x.v[1] + x.v[2], 0), upg = K * P;
+    h.querySelector(".tst-route").textContent = T_("LiteLLM routing: " + upg * N + " users → spread evenly over " + N + " GPU" + (N > 1 ? "s" : ""), "LiteLLM 路由：" + upg * N + " 人 → 平均分到 " + N + " 張卡");
+    h.querySelector(".tst-lv").textContent = measured ? T_("measured (nvidia-smi peak)", "實測（nvidia-smi 高峰）") : T_("formula estimate, to be load-checked (hatched)", "公式推估，待載入驗證（斜線）");
+    const H = 210, sc = v => (v / 96) * H, M = Math.ceil(N / 8);
+    let tube = "", b = 0, labs = [];
+    if (!none) parts.forEach(x => { x.v.slice(0, 3).forEach((y, k) => { if (!y) return; const hh = Math.max(k === 1 ? 4 : 0, sc(y)); const lo = Math.min(b, H), hi = Math.min(b + hh, H);
+        if (hi > lo) tube += `<div class="sg" style="background:${[COL.w, COL.k, COL.o][k]};bottom:${lo}px;height:${hi - lo}px"></div>`;
+
+        b += hh; }); tube += `<div style="position:absolute;left:0;right:0;bottom:${b}px;border-top:2px solid #10141c"></div>`; labs.push(x.n + " " + (x.v[0] + x.v[1] + x.v[2]).toFixed(1) + (x.v[3] ? T_(" (KV+runtime not split)", "（KV＋開銷未拆）") : "")); });
+    const over = tot > 96;
+    if (over) tube += `<div class="sg" style="background:${COL.x};opacity:1;background-image:none;bottom:${H}px;height:28px"></div><div style="position:absolute;left:-20px;right:-20px;bottom:${H + 30}px;text-align:center;font-size:16px;color:${COL.x};line-height:1.1">+${(tot - 96).toFixed(0)} GB</div>`;
+    h.querySelector(".tst-ms").innerHTML = Array.from({ length: M }, (_, m) => { const cnt = Math.min(8, N - m * 8); return `<div class="tst-mach">${M > 1 ? `<p class="tst-mt">${esc(T_("Machine " + (m + 1), "第 " + (m + 1) + " 台"))}</p>` : ""}<div class="tst-row">` +
+      Array.from({ length: cnt }, (_, g) => `<div class="tst-tb"><div class="tl">GPU ${m * 8 + g}</div><div class="tt" style="color:${over ? COL.x : "#f3ead8"}">${none ? esc(T_("No prediction", "無預測")) : tot.toFixed(1) + " / 96"}</div><div class="tst-tube${measured ? "" : " pd"}" style="overflow:visible;margin-top:${over ? 52 : 4}px">${tube}</div><div class="tf">${upg}${esc(T_(" users", " 人"))}</div></div>`).join("") + "</div></div>"; }).join("");
+    const res = h.querySelector(".tst-res");
+    if (none) { res.innerHTML = esc(T_("No prediction for Inkling in the extreme scenario (no fit).", "Inkling 極端情境無預測（沒有擬合）。")); return; }
+    const sp = measured ? R[cst.i].typ : null;
+    res.innerHTML = esc(T_(N + " GPUs × " + K + " cop" + (K > 1 ? "ies" : "y") + " per GPU × " + P + " users = " + upg * N + " users; ", N + " 張卡 × 每卡 " + K + " 份 × 每份 " + P + " 人＝共 " + upg * N + " 人；")) +
+      `<b style="color:${over ? COL.x : "#f3ead8"}">${esc(T_("per GPU " + tot.toFixed(1) + " / 96 GB", "每卡 " + tot.toFixed(1) + "／96 GB"))}${over ? esc(T_(" — does not fit", "：放不下")) : tot > 86.4 ? esc(T_(" — fits, very full", "：放得下但很滿")) : ""}</b>` +
+      `<br><small style="font-size:16px;color:#c9bfa9">${esc(labs.join("・"))} GB${sp ? esc(T_(" · per user " + sp.v.toFixed(1) + " tok/s (measured)", "・每人 " + sp.v.toFixed(1) + " tok/s（實測）")) : esc(T_(" · speed not measured for this mix", "・此配置速度未實測"))}</small>`;
+  }
+  function mount(h) { if (h.dataset.on) return; h.dataset.on = "1"; if (!D) { wait.push(h); return; }
+    if (h.dataset.tsTubes === "budget") { bShell(h); bDraw(h); budgets.push(h); return; }
+    if (h.dataset.tsTubes === "config") { cShell(h); cDraw(h); configs.push(h); return; } shell(h); hosts.push(h); draw(h); }
   function scan(root) { (root || document).querySelectorAll("[data-ts-tubes]").forEach(mount); }
   if (!document.getElementById("tst-css")) document.head.insertAdjacentHTML("beforeend", `<style id="tst-css">${css}</style>`);
   fetch("data/two-scenarios.json", { cache: "no-store" }).then(r => r.json()).then(d => { D = d; if (!D.tubes) return; const w = wait; wait = []; w.forEach(h => { delete h.dataset.on; mount(h); }); scan(); });
   new MutationObserver(() => scan()).observe(document.documentElement, { childList: true, subtree: true });
-  new MutationObserver(() => hosts.forEach(draw)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
+  new MutationObserver(() => { hosts.forEach(draw); budgets.forEach(bDraw); configs.forEach(cDraw); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
   return { sync, scan };
 })();
 (() => {
