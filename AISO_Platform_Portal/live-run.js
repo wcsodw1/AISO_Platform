@@ -358,10 +358,9 @@
       var li = function (k, st, en, zt, pen, pzh) { return '<li tabindex="0" data-p="' + k + '"><span class="n">' + (st === "run" ? "▶" : "→") + '</span><span class="t">' + bi(en, zt) + '</span><span class="st ' + st + '">' + bi(STL[st][0], STL[st][1]) + '</span><span class="bh-pp">' + bi(pen, pzh) + "</span></li>"; };
       STL.next = ["Next", "下一個"];
       q.innerHTML = '<p class="bh-mh">' + bi(m.label + " (8 GPUs)", m.label + "（8 張卡）") + "</p>" + '<ol class="bh-plan bh-pick">' +
-        li("ext", "run", "Extreme · 1 GPU × 3 slots × NP 1 / 3 / 4 / 5 (4 models, from 21:22; Qwen3.8 NP 1 / 3 only)", "極端・1 GPU × 3 slots × NP 1／3／4／5（4 個模型，21:22 開跑；Qwen3.8 只跑 NP 1／3）", "Same as typical except the input: 30 / 70 mix, 66,048 per user; 3 rounds.", "與一般只差輸入：30／70 混合，每人 66,048；3 輪。") +
-        '<li tabindex="0"><span class="n">→</span><span class="t">' + bi("Next: to be decided by David", "下一個：待 David 決定") + "</span></li>" + "</ol>";
+        '<li tabindex="0"><span class="n">■</span><span class="t">' + bi("Running: none (machine stopped)", "進行中：無（機台已停）") + "</span></li>" + '<li tabindex="0"><span class="n">→</span><span class="t">' + bi("Next: to be decided by David", "下一個：待 David 決定") + "</span></li>" + "</ol>";
       /* finished tonight (R&D 12/30); each links to its results page; older unscheduled cases fold under History too */
-      var TON = [["Comparison: chat / long text in separate slots (not the main design) · Qwen3.6, Gemma, Qwen3.8 (8 GPUs, 104 users)", "對照：對話／長文本分開 slot（非主設計）・Qwen3.6、Gemma、Qwen3.8（8 卡 104 人）", "scenarios-report.html"], ["1 GPU × 3 slots × NP 1 / 3 / 4 / 5 (4 models)", "1 GPU × 3 slots × NP 1／3／4／5（4 個模型）", "customize.html#plan"],
+      var TON = [["Extreme · 1 GPU × 3 slots × NP 1 / 3 / 4 / 5 (4 models; Qwen3.8 NP 1 / 3 only)", "極端・1 GPU × 3 slots × NP 1／3／4／5（4 個模型；Qwen3.8 只跑 NP 1／3）", "customize.html#plan"], ["Comparison: chat / long text in separate slots (not the main design) · Qwen3.6, Gemma, Qwen3.8 (8 GPUs, 104 users)", "對照：對話／長文本分開 slot（非主設計）・Qwen3.6、Gemma、Qwen3.8（8 卡 104 人）", "scenarios-report.html"], ["1 GPU × 3 slots × NP 1 / 3 / 4 / 5 (4 models)", "1 GPU × 3 slots × NP 1／3／4／5（4 個模型）", "customize.html#plan"],
         ["Typical · 1 slot × NP 13 · per-user KV split (8 GPUs, 4 models)", "一般・1 slot × NP 13・每人 KV 分開（8 卡，4 個模型）", "scenarios-report.html"],
         ["Typical · 1 slot × NP 13 · unified (8 GPUs, 4 models)", "一般・1 slot × NP 13・unified（8 卡，4 個模型）", "benchmark-result.html#membudget-hpe2-two-scenarios"]];
       var pend = open(one).concat(open(whole), open(also));

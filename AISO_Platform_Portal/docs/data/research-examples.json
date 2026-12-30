@@ -4156,8 +4156,8 @@
    [
     "Future work",
     "後續工作",
-    "Inkling 2 Mini typical is running; the 4 extreme cells (64K / 16K) are next; R&D will correct the Customize 2.2 / 2.3 formulas; measure the estimated number of users served.",
-    "Inkling 2 Mini 一般情境測試中；極端情境（64K／16K）4 格待跑；Customize 2.2／2.3 公式待研發部修正；以實測驗證推估之可服務人數。"
+    "Run a whole 8-GPU machine to check the single-GPU × 8 estimate; test NP 2 between NP 1 and NP 3; test several models sharing one machine.",
+    "以整台 8 卡實跑驗證單卡 × 8 推算；補測 NP 1 與 NP 3 之間的 NP 2；測試多模型同台。"
    ]
   ],
   "note": [
