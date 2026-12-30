@@ -1298,8 +1298,8 @@
     "每人 KV 分開 與 unified 對照：主表用每人 KV 分開（公式以每人 KV 分開 定義）。每人 KV 分開 對速度的影響要看模型：Gemma 0%、Qwen3.6 −6%、Qwen3.8 −10%、Inkling +68%，原因待查。unified 對照：Gemma 10.1～10.7、Qwen3.6 16.0～17.2、Qwen3.8 9.7～10.2、Inkling 5.3～5.9（首字 25～32 秒；每人 KV 分開 13.8～14.6 秒）。Inkling 每人 KV 分開：失敗 0、每卡 22.6 GB（公式 22.4，+0.8%）。一台可服務人數與台數依實測速度等比換算（推估）。"
    ],
    [
-    "Extreme column, measured 12/30 with chat and long text in separate slots (per GPU 2 slots: chat NP 4 at 64K + long text NP 9 at 16K; 8 GPUs, 104 users; 3 rounds); a comparison layout. The main extreme design is now the same as typical (1 GPU × 3 slots × NP 1 / 3 / 4 / 5, 30 / 70 mix, 66,048 per user), being measured. Long-text actual input median about 8K, longest 15.6K; chat median 50–55K.",
-    "極端欄是 12/30「對話／長文本分開 slot」的實測（每卡 2 slots：對話 NP 4、64K＋長文本 NP 9、16K；8 卡 104 人；3 輪），屬對照設計。極端主設計改成與一般相同（1 GPU × 3 slots × NP 1／3／4／5，30／70 混合，每人 66,048），測試中。長文本實際輸入中位數約 8K，最長 15.6K；對話中位數 50～55K。"
+    "Extreme column, measured 12/30 with chat and long text in separate slots (per GPU 2 slots: chat NP 4 at 64K + long text NP 9 at 16K; 8 GPUs, 104 users; 3 rounds); a comparison, not the main design. The main extreme design is now the same as typical (1 GPU × 3 slots × NP 1 / 3 / 4 / 5, 30 / 70 mix, 66,048 per user), running since 21:22; Qwen3.8 NP 1 / 3 only. Long-text actual input median about 8K, longest 15.6K; chat median 50–55K.",
+    "極端欄是 12/30「對照：對話／長文本分開 slot（非主設計）」的實測（每卡 2 slots：對話 NP 4、64K＋長文本 NP 9、16K；8 卡 104 人；3 輪），屬對照設計。極端主設計改成與一般相同（1 GPU × 3 slots × NP 1／3／4／5，30／70 混合，每人 66,048），21:22 開跑，Qwen3.8 只跑 NP 1／3。長文本實際輸入中位數約 8K，最長 15.6K；對話中位數 50～55K。"
    ],
    [
     "Rounds get slower because the three rounds use three different sets of follow-up questions and the later ones get shorter answers: a difference in the questions, not the machine. Chat answers: median 512 tokens, about 70–90% hit the 512 cap (not all).",
