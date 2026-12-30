@@ -4061,8 +4061,8 @@
    "一般與極端使用：同一台 8 卡機器在平常長度與最長用法下能服務幾人，待測"
   ],
   "story": [
-   "One 8-GPU RTX PRO 6000 machine, 100 users at once: 30% general chat, 70% long text. Typical 4K / 4K; extreme 64K / 16K. One model at a time on all 8 GPUs; Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B and Inkling 2 Mini take turns. 3 models on one GPU is a control only.",
-   "1 台 8 卡 RTX PRO 6000，100 人同時使用：30% 一般對話、70% 長文本。一般 4K／4K；極端 64K／16K。一次只放 1 個模型、8 卡都放它；Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B、Inkling 2 Mini 輪流各測一次。3 模型同卡只當對照。"
+   "One 8-GPU RTX PRO 6000 machine, 100 users at once: 30% general chat, 70% long text. Typical 4K / 4K; extreme 64K / 16K. One model at a time on all 8 GPUs; Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B and Inkling 2 Mini take turns.",
+   "1 台 8 卡 RTX PRO 6000，100 人同時使用：30% 一般對話、70% 長文本。一般 4K／4K；極端 64K／16K。一次只放 1 個模型、8 卡都放它；Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B、Inkling 2 Mini 輪流各測一次。"
   ],
   "chips": [
    {

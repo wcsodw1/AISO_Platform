@@ -708,8 +708,8 @@
      "queue": 10,
      "zh": "兩種情境・一次一個模型：8 卡放同一個模型、同時 100 人；Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B、Inkling 2 Mini 輪流，各跑一般（4K／4K）與極端（64K／16K），共 24 輪",
      "en": "Two scenarios, one model at a time: one model on all 8 GPUs, 100 users at once; Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B and Inkling 2 Mini in turn, typical (4K / 4K) and extreme (64K / 16K), 24 rounds",
-     "time_zh": "PRO6000-HPE-2，約 3 小時（3 模型同卡對照另加約 1 小時）",
-     "time_en": "PRO6000-HPE-2, about 3 h (3-model control adds about 1 h)",
+     "time_zh": "PRO6000-HPE-2，約 3 小時",
+     "time_en": "PRO6000-HPE-2, about 3 h",
      "st": [
       "Waiting for approval (question set to be decided)",
       "待核准（等題目決定）",
@@ -974,8 +974,8 @@
   },
   {
    "k": "twoscn",
-   "en": "Three models, 8 GPUs (PRO6000-HPE-2): two scenarios, one model at a time",
-   "zh": "三模型 8 卡（PRO6000-HPE-2）：兩種情境・一次一個模型",
+   "en": "One model, 8 GPUs (PRO6000-HPE-2): two scenarios × four models",
+   "zh": "單模型 8 卡（PRO6000-HPE-2）：兩種情境 × 四個模型",
    "href": "scenarios-report.html",
    "cat": "deploy"
   }

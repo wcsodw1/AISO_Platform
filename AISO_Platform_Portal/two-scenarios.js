@@ -26,6 +26,11 @@
       b.classList.add("ts-w");
       const two = x => (Array.isArray(x) ? bi(x) : esc(x));
       const cell = (m, r) => `<code>${esc(m.cell + r.cell)}</code><br>${res}`;
+      /* David 12/30 「這裡在幹嗎」: results pages show only one status line; the full plan lives on the Research page */
+      if (b.getAttribute("data-mode") === "brief") {
+        b.innerHTML = `<p>${bi(["Not run yet — waiting for approval and the question set. 4 models × typical / extreme, one model at a time on 8 GPUs, 100 users at once.", "尚未開跑，等待核准與題目決定。4 個模型 × 一般／極端，一次一個模型放滿 8 卡、同時 100 人。"])}</p>` + nav;
+        return;
+      }
       b.innerHTML = nav + `<p>${bi(D.lead)}</p>` +
         tab([["Scenario", "情境"], ["Users and GPUs", "人數與卡"], ["30% general chat", "30% 一般對話"], ["70% long text", "70% 長文本"]],
           D.rows.map(r => [`<b>${bi(r.name)}</b>`, bi(r.users), bi(r.chat), bi(r.long)])) +
