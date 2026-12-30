@@ -1784,7 +1784,7 @@
         '</th><th>Single LLM call input<small class="zhs">單次 LLM 輸入</small></th><th>Single LLM call output<small class="zhs">單次 LLM 輸出</small></th><th>KV context (input + output)<small class="zhs">KV 計算 context（輸入＋輸出）</small></th><th>Whole task (agent / RAG flow)<small class="zhs">整個流程（Agent／RAG）</small></th></tr></thead><tbody>' + teamRows + "</tbody></table></div>" +
       '<ul class="cz-fine cz-vdef"><li>' + bi("Single call: the tokens sent in one model call; they set the KV cache.", "單次：一次呼叫送進模型的 tokens，決定 KV cache。") + '</li><li>' + bi("Whole task: the context at the agent's last call; the history is resent every call unless compacted.", "整個流程：Agent 最後一次呼叫時的 context；每次都會重送歷史，除非壓縮。") + "</li></ul>" +
       /* David 12/29「目前的測試匹配到使用情境的部分加上去」: each use-case cell names its test case; the full list folds below (R&D plan, all to be tested) */
-      '<details class="cz-vkvd cz-vcases" id="plan-cases"><summary>' + bi("Test cases for these use cases · 9, all to be tested (click to open)", "對應的測試案例：9 項，全部待測（點擊展開）") + "</summary>" +
+      '<details class="cz-vkvd cz-vcases" id="plan-cases"><summary>' + bi("Test cases for these use cases · 9, all done on PRO6000-HPE-2 12/29–12/30 (click to open)", "對應的測試案例：9 項，PRO6000-HPE-2 12/29～12/30 全部完成（點擊展開）") + "</summary>" +
         /* David 12/29「這邊展開就全開了」: opening the list shows one closed line per case; each case opens on its own */
         '<div class="cz-vcase-list">' +
         [["Long documents","長文本","Single call 4K","單次 4K","A0","Full input about 4K; output ends naturally (cap 512).","完整輸入約 4K，輸出自然結束（上限 512）。"],
@@ -1800,7 +1800,12 @@
              (r[7] = [url, result en, result zh]); until then it is plain text and the status says to be tested */
           /* David 12/29「記得kv cache reuse 要避開(除非延續的harness)」: only a session's own follow-up may reuse its own earlier turns */
           var RU = [["None (0 every request)", "不重用（每筆 0）"], ["Own earlier turns only; no-reuse run as well", "只重用自己前面的對話；另測不重用"], ["None (0 every request)", "不重用（每筆 0）"], ["None (0 every request)", "不重用（每筆 0）"], ["Own earlier steps only; no-reuse run as well", "只重用自己前面的步驟；另測不重用"], ["None (0 every request)", "不重用（每筆 0）"], ["Follow-ups: own turns only; single calls: none", "追問只重用自己的；單次不重用"], ["Own earlier turns only", "只重用自己前面的對話"], ["None (0 every request)", "不重用（每筆 0）"]][i];
-          var done = r[7], num = "①②③④⑤⑥⑦⑧⑨".charAt(i), code = done ? '<a class="cz-vnum cz-vcase-on" href="' + done[0] + '">' + num + "</a>" : '<b class="cz-vnum">' + num + "</b>";
+          /* 12/30: all 9 run on PRO6000-HPE-2; results checked by R&D (hpe2-retest-report.html, appendix A): TTFT p95 worst round · slowest decode tok/s */
+          var R = "hpe2-retest-report.html", BR = "benchmark-result.html#membudget-hpe2-";
+          var DN = [[BR + "s16", "TTFT p95 11.3 s · slowest 10.2 tok/s", "首字 p95 11.3 秒・最慢 10.2 tok/s"], [BR + "s16", "TTFT p95 3.7 s · slowest 13.6 tok/s", "首字 p95 3.7 秒・最慢 13.6 tok/s"], [BR + "s16", "TTFT p95 12.1 s · slowest 7.4 tok/s", "首字 p95 12.1 秒・最慢 7.4 tok/s"],
+            [BR + "s16", "TTFT p95 10.1 s · slowest 3.9 tok/s, short answers", "首字 p95 10.1 秒・最慢 3.9 tok/s（回答短）"], [BR + "s16", "TTFT p95 2.6 s · slowest 12.0 tok/s", "首字 p95 2.6 秒・最慢 12.0 tok/s"], [BR + "s16", "TTFT p95 52.7 / 73.1 s · slowest 4.4 / 6.9 tok/s", "首字 p95 52.7／73.1 秒・最慢 4.4／6.9 tok/s"],
+            [R + "#multigpu", "up to 72 at once acceptable; 100 slowest 11.3 tok/s", "72 人以內可接受；100 人最慢 11.3 tok/s"], [BR + "c8", "TTFT p95 0.94 s · slowest 33.7 tok/s", "首字 p95 0.94 秒・最慢 33.7 tok/s"], [BR + "c9", "TTFT p95 24.3 s · slowest 5.9 tok/s", "首字 p95 24.3 秒・最慢 5.9 tok/s"]];
+          var done = r[7] || DN[i], num = "①②③④⑤⑥⑦⑧⑨".charAt(i), code = done ? '<a class="cz-vnum cz-vcase-on" href="' + done[0] + '">' + num + "</a>" : '<b class="cz-vnum">' + num + "</b>";
           var st = '<span class="cz-vcase-st' + (done ? " ok" : "") + '">' + (done ? bi("Done · " + done[1], "完成・" + done[2]) : bi("To be tested", "待測")) + "</span>";
           return '<details class="cz-vcase-it"><summary>' + code + '<span class="cz-vcase-nm">' + bi(r[0] + (r[2] === "—" ? "" : " · " + r[2]), r[1] + (r[3] === "—" ? "" : "・" + r[3])) + "</span>" + st + "</summary>" +
             '<dl class="cz-vcase-dl"><dt>' + bi("How it is tested", "怎麼測") + "</dt><dd>" + bi(r[5], r[6]) + "</dd><dt>" + bi("KV reuse", "KV 重用") + "</dt><dd>" + bi(RU[0], RU[1]) + "</dd></dl></details>"; }).join("") +
