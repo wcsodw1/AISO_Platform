@@ -1842,6 +1842,28 @@
   }
   /* David 2026-12-28 「從 1.Memory budget 2.三Model(gemma4...) 目前參數配置及速度 3.建議配置 巔峰使用狀況 機台」,
      「這邊補上三種input token 以及相對速度數據」「證明可行」, 「一台八卡 每卡可讓15人使用」: R&D's measured run, Phase 1 only */
+  /* R&D 12/30 (David: Customize 2.1 / 2.2 show how the formula held up): measured check on PRO6000-HPE-2, numbers checked by R&D;
+     first layer = the points, the per-item table is folded */
+  function czVerify(n) {
+    var bi = function (en, zh) { return "<span>" + en + '<small class="zhs">' + zh + "</small></span>"; }, R = "#ef8f78", G = "#6fdc9a", A = "#e8c46a";
+    var cond = '<p class="cz-fine">' + bi("Condition: one model at a time, 8 GPUs, 13 users per GPU (NP 13), ctx 60,928, 4K long answers, llama.cpp b12887, KV f16. Measured total = nvidia-smi peak per GPU. GB = 10⁹ bytes. The extreme scenario (ctx 559,360) has not run yet; values there are an extrapolation.", "條件：一次一個模型、8 卡、每卡 13 人（NP 13）、ctx 60,928、4K 長回答版、llama.cpp b12887、KV f16。實測合計＝nvidia-smi 每卡高峰。GB＝10⁹ bytes。極端情境（ctx 559,360）尚未執行，該處數值屬外推。") + "</p>";
+    var box = function (inner) { return '<div style="border:1px solid rgba(232,217,138,.55);border-radius:10px;padding:10px 14px;margin:8px 0 14px">' + '<b style="display:block;font-size:19px;color:#e8d98a;margin-bottom:6px">' + bi("Measured check (12/30 PRO6000-HPE-2)", "實測驗證（12/30 PRO6000-HPE-2）") + "</b>" + inner + cond + "</div>"; };
+    if (n === 1) return box('<ol style="margin:0 0 6px 22px;font-size:17px;line-height:1.6">' +
+      '<li><b style="color:' + R + '">' + bi("Total: the page formula overestimates by 24–25%.", "合計：頁面公式高估 24～25%。") + "</b></li>" +
+      "<li>" + bi("Why: runtime overhead is counted as 5 GB but is only 0.1–1.3 GB; and a ×1.15 margin is multiplied in.", "高估原因：執行開銷算 5 GB，實際只有 0.1～1.3 GB；又乘了 ×1.15 餘裕。") + "</li>" +
+      '<li><span style="color:' + A + '">' + bi("KV is underestimated by 20–40%.", "KV 反而低估 20～40%。") + "</span> " + bi("llama.cpp allocates the whole KV pool from ctx-size at start, not from average use; Qwen3.6 / 3.8 are hybrid and Gemma has SWA, so each slot also holds a fixed state (Gemma about 0.21 GB, Qwen3.6 about 0.07, Qwen3.8 about 0.16 per user).", "llama.cpp 依 ctx-size 一次配好整個 KV 池，不是照平均用量配；Qwen3.6／3.8 為混合架構、Gemma 有 SWA，每個 slot 另有固定狀態記憶體（每人 Gemma 約 0.21 GB、Qwen3.6 約 0.07、Qwen3.8 約 0.16）。") + "</li></ol>" +
+      '<div style="border-left:4px solid ' + G + ';padding:6px 12px;margin:6px 0;font-size:17px">' + '<span style="color:' + A + ';font-size:16px">' + bi("Suggested by R&D; applied to the calculation only after David approves", "研發部建議，待 David 同意後才套用到計算") + "</span><br><b>" +
+      bi("Memory per GPU = weights + KV per token × ctx-size + state per slot × NP + about 1 GB runtime", "每卡顯存 ＝ 權重 ＋ 每 token KV × ctx-size ＋ 每 slot 狀態 × NP ＋ 約 1 GB 執行開銷") + "</b><br>" + bi("If a safety margin is wanted: keep 10% free, as a separate line, not multiplied into the formula.", "需要預留安全空間時：建議保留 10%，另外寫成一行，不乘進公式。") + "</div>");
+    var rows = [["Gemma 4 26B", "17.0", "3.4 / 4.1", "5.0 / 1.3", "×1.15 (+3.8) / 0", "29.2 / 22.2", "−24%"],
+      ["Qwen3.6 35B", "22.1", "1.5 / 2.2", "5.0 / 0.6", "+4.3 / 0", "33.0 / 24.7", "−25%"],
+      ["Qwen3.8 27B", "16.6", "4.3 / 6.1", "5.0 / 0.1", "+3.9 / 0", "29.7 / 22.5", "−24%"],
+      ["Inkling 2 Mini", "16.6", bi("KV + runtime measured 5.1 (not split yet)", "KV＋執行開銷 實測 5.1（尚未拆項）"), "—", "—", bi("measured 21.7", "實測 21.7"), "—"]];
+    var tb = '<div class="cz-tw"><table class="cz-tb"><thead><tr>' + [bi("Model", "模型"), bi("Weights", "權重"), bi("KV (formula / measured)", "KV（公式／實測）"), bi("Runtime (formula / measured)", "執行開銷（公式／實測）"), bi("Margin", "餘裕"), bi("Total (formula / measured)", "合計（公式／實測）"), bi("Gap", "差距")].map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      rows.map(function (r) { return "<tr>" + r.map(function (c, k) { return "<td" + (k === 6 && c !== "—" ? ' style="color:' + R + ';font-weight:700"' : "") + ">" + c + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
+    return box('<p style="font-size:18px;margin:0 0 6px"><b style="color:' + R + '">' + bi("Page formula 29.2 / 33.0 / 29.7 GB vs measured 22.2 / 24.7 / 22.5 GB per GPU: 24–25% too high.", "頁面公式每卡 29.2／33.0／29.7 GB，實測 22.2／24.7／22.5 GB：高估 24～25%。") + "</b> " + '<span style="color:' + G + '">' + bi("The 12/28 load fit is within 1.5%.", "12/28 載入實測擬合誤差 ≤1.5%。") + "</span></p>" +
+      '<details><summary style="font-size:17px;cursor:pointer">' + bi("Per-item breakdown by model (formula vs measured, GB)", "各模型拆項（公式 vs 實測，GB）") + "</summary>" + tb +
+      '<p class="cz-fine">' + bi("Breakdown from the fit of 9 load measurements on 12/28 (base + per slot × NP + per ctx token × ctx); total error ≤1.5%.", "拆項來自 12/28 的 9 次載入實測擬合（基礎＋每 slot×NP＋每 ctx token×ctx），合計誤差 ≤1.5%。") + "</p></details>");
+  }
   /* David 12/29 「套用到我目前模擬的model之前先呈現完整公式 如剛貼給你chatgpt的整理方式」「請整理成報告」: 2.1 shows the whole
      formula (1-14, formula 6, the three models' KV parameters and their substitution) before 2.2 applies it to the three models.
      Weights are the Q4_K_M files on the PRO6000 (R&D preflight 12/28); measured memory is VC_MEAS (R&D 12/28, one PRO6000, round 1). */
@@ -2117,7 +2139,7 @@
         }).join("");
       })() +
       '<p class="cz-fine">' + bi("t = input + 1,024 output tokens; 2 = K and V; 2 B = f16. 1 GB = 10⁹ bytes; 1 MB = 1,048,576 bytes.", "t＝輸入＋輸出 1,024 tokens；2＝K 與 V；2 B＝f16。1 GB＝10⁹ bytes；1 MB＝1,048,576 bytes。") + "</p></details>";
-    var s1 = '<div class="cz-vmeas-p"><h4>' + bi("2.1 Memory formulas: how much memory one GPU needs", "2.1 記憶體公式：算出每卡需要多少顯存") + "</h4>" + visFormula() + "</div>";
+    var s1 = '<div class="cz-vmeas-p"><h4>' + bi("2.1 Memory formulas: how much memory one GPU needs", "2.1 記憶體公式：算出每卡需要多少顯存") + "</h4>" + czVerify(1) + visFormula() + "</div>";
     var cfg = [["Engine", "引擎", "llama.cpp b12887 (baseline, no optimisation)", "llama.cpp b12887（基線，不含優化）"],
       ["Weights", "權重", "Q4_K_M: Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B", "Q4_K_M：Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B"],
       ["KV cache", "KV 快取", "f16, sized at start from the context", "f16，啟動時依 ctx 配好"],
@@ -2127,7 +2149,7 @@
     var sp = [["4K", [57.2, 60.1, 42.1], [43.4, 43.6, 32.8], [31.9, 32.6, 25.0]], ["8K", [54.8, 60.1, 43.1], [35.9, 35.8, 30.1], [24.7, 28.0, 21.2]], ["16K", [52.9, 58.2, 44.2], [28.5, 30.2, 24.8], [18.7, 19.4, 15.6]]];
     var tt = [["4K", "2.4", "7.6", "13.7"], ["8K", "4.6", "15.1", "26.3"], ["16K", "9.5", "31.2", "55.8"]];
     /* David 12/29 「模擬呈現到這裡」: 2.2 applies the formula to the three models, then the configuration and speed */
-    var s2 = '<div class="cz-vmeas-p"><h4>' + '<span class="lg-en">2.2 Enterprise case: the memory each model needs in the <a class="cz-vf-uc" href="#plan-s1c" title="Go to 1 Use Case"><i>1</i>Use Case</a>, by the 2.1 formulas</span><small class="zhs">2.2 導入企業案例：依 2.1 記憶體公式，算出各模型在<a class="cz-vf-uc" href="#plan-s1c" title="跳到 1 使用情境"><i>1</i>使用情境</a>下所需的顯存量</small>' + "</h4>" +
+    var s2 = '<div class="cz-vmeas-p"><h4>' + '<span class="lg-en">2.2 Enterprise case: the memory each model needs in the <a class="cz-vf-uc" href="#plan-s1c" title="Go to 1 Use Case"><i>1</i>Use Case</a>, by the 2.1 formulas</span><small class="zhs">2.2 導入企業案例：依 2.1 記憶體公式，算出各模型在<a class="cz-vf-uc" href="#plan-s1c" title="跳到 1 使用情境"><i>1</i>使用情境</a>下所需的顯存量</small>' + "</h4>" + czVerify(2) +
       (function () {
         /* David 12/30「這邊要具體呈現每個model在卡上面的數字」: each step box lists the number for each model */
         var nm = VC_M.map(function (m) { return m[0]; }), L = function (rows, en, zh) { return '<span class="cz-vf-ml">' + rows.map(function (r) { return "<span><i>" + r[0] + "</i><b>" + r[1] + "</b></span>"; }).join("") + "</span>" + (en ? '<span class="cz-vf-mt">' + vfBi(en, zh) + "</span>" : ""); };
