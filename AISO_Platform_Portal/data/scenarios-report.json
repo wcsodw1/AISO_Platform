@@ -1,0 +1,84 @@
+{
+ "updated": "2026-12-30",
+ "headline": {
+  "en": "Two scenarios: 100 users on 8 GPUs, typical and extreme; prepared, not tested yet",
+  "zh": "兩種情境：100 人、8 卡，一般與極端；已規劃，尚未測試",
+  "items": [
+   [
+    "Scripts and input documents are in preparation; the run waits for approval.",
+    "腳本與輸入文件準備中；開跑等待核准。"
+   ]
+  ]
+ },
+ "arch": {
+  "without": {
+   "title": [
+    "Typical",
+    "一般"
+   ],
+   "box": [
+    "8 GPUs × 3 models",
+    "30% chat · 4K",
+    "70% long text · 4K"
+   ],
+   "cap": [
+    "Everyday lengths: a short tool task or one search.",
+    "日常長度：一次工具任務或一次查詢。"
+   ]
+  },
+  "with": {
+   "title": [
+    "Extreme",
+    "極端"
+   ],
+   "box": [
+    "8 GPUs × 3 models",
+    "30% chat · 64K",
+    "70% long text · 16K"
+   ],
+   "cap": [
+    "The longest uses: a whole company document, or several follow-ups with every document kept.",
+    "最長的用法：讀整份公司文件，或追問幾輪並保留所有文件。"
+   ]
+  }
+ },
+ "statuses": {
+  "wait": [
+   "Not tested",
+   "未測"
+  ]
+ },
+ "parts": [
+  {
+   "n": 1,
+   "en": "Test",
+   "zh": "測試",
+   "status": "wait",
+   "mean_en": "PRO6000-HPE-2, 8 GPUs, Gemma 4 26B, Qwen3.6 35B and Qwen3.8 27B on every GPU, Q4_K_M, KV f16. 100 requests kept running, answers up to 512 tokens, 3 rounds per scenario, cache off.",
+   "mean_zh": "PRO6000-HPE-2，8 卡；每張卡放 Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B，Q4_K_M、KV f16。100 個請求持續在跑，每段回答最多 512 token，每種情境 3 輪，快取關閉。",
+   "tone": "",
+   "big": "—",
+   "big_en": "not tested, waiting for approval",
+   "big_zh": "未測，等待核准",
+   "label_en": "Status",
+   "label_zh": "狀態",
+   "sum_en": "Scripts and input documents in preparation.",
+   "sum_zh": "腳本與輸入文件準備中。",
+   "tables": []
+  }
+ ],
+ "links": [],
+ "notes": [
+  "規格來源：研發部 2026-12-30 兩種情境規格"
+ ],
+ "verdict": {
+  "a": [
+   "Two scenarios: prepared, not tested yet",
+   "兩種情境：已規劃，尚未測試"
+  ],
+  "b": [
+   "Results will be added after the approved run.",
+   "核准並實測後補上結果。"
+  ]
+ }
+}

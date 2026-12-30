@@ -699,6 +699,25 @@
       "bk"
      ],
      "queue": 9
+    },
+    {
+     "cat": "deploy",
+     "study": [
+      "twoscn"
+     ],
+     "queue": 10,
+     "zh": "兩種情境：100 人、8 卡，一般（對話 4K／長文本 4K）與極端（對話 64K／長文本 16K），各 3 輪",
+     "en": "Two scenarios: 100 users, 8 GPUs, typical (chat 4K / long text 4K) and extreme (chat 64K / long text 16K), 3 rounds each",
+     "time_zh": "PRO6000-HPE-2，核准後排程",
+     "time_en": "PRO6000-HPE-2, scheduled after approval",
+     "st": [
+      "In preparation (scripts and input documents)",
+      "準備中（腳本與輸入文件）",
+      "wt"
+     ],
+     "what_zh": "每人每秒拿到幾個 token；做完一個補一個，屬壓力上限",
+     "what_en": "Tokens per second per user; a new request starts as soon as one finishes, so it is a stress ceiling",
+     "href": "scenarios-report.html"
     }
    ]
   }
@@ -952,6 +971,13 @@
    "zh": "A3｜Muse Glimmer llama.cpp 基準（取消）",
    "href": "glimmer-report.html",
    "cat": "memory"
+  },
+  {
+   "k": "twoscn",
+   "en": "Two scenarios (100 users, 8 GPUs)",
+   "zh": "兩種情境（100 人、8 卡）",
+   "href": "scenarios-report.html",
+   "cat": "deploy"
   }
  ]
 }

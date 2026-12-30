@@ -4054,5 +4054,115 @@
     "今晚 G4、G5 於兩卡一天情境測試重用。多卡、多機重用另見 LMCache。"
    ]
   ]
+ },
+ "scenarios": {
+  "title": [
+   "Two scenarios: 100 users on 8 GPUs, typical and extreme — prepared, not tested yet",
+   "兩種情境：100 人、8 卡，一般與極端，已規劃、尚未測試"
+  ],
+  "story": [
+   "PRO6000-HPE-2, 8 GPUs, the same three models on every GPU as on 12/29. 100 users: 30% general chat, 70% long text. Typical 4K / 4K; extreme 64K / 16K.",
+   "PRO6000-HPE-2，8 卡，每張卡三個模型同 12/29。100 人：30% 一般對話、70% 長文本。一般 4K／4K；極端 64K／16K。"
+  ],
+  "chips": [
+   {
+    "v": "100",
+    "en": "users at once on 8 GPUs",
+    "zh": "人同時使用，8 張卡",
+    "good": true
+   },
+   {
+    "v": "30 / 70%",
+    "en": "general chat / long text",
+    "zh": "一般對話／長文本",
+    "good": true
+   },
+   {
+    "v": "4K → 64K",
+    "en": "typical to extreme input",
+    "zh": "一般到極端的輸入長度",
+    "good": true
+   }
+  ],
+  "points": [
+   [
+    "Use when",
+    "採用",
+    "Sizing for heavy daily use",
+    "評估大量日常使用之容量",
+    [
+     [
+      "Typical: everyday lengths; extreme: the longest uses",
+      "一般為日常長度；極端為最長用法"
+     ]
+    ]
+   ],
+   [
+    "Benefit",
+    "效益",
+    "Upper bound per machine",
+    "單機承載上限",
+    [
+     [
+      "Shows how far speed drops from typical to extreme",
+      "呈現由一般到極端時速度下降幅度"
+     ]
+    ]
+   ],
+   [
+    "Setting",
+    "設定",
+    "Same as 12/29",
+    "與 12/29 相同",
+    [
+     [
+      "Q4_K_M, KV f16, answers up to 512 tokens, 3 rounds, cache off",
+      "Q4_K_M、KV f16、回答最多 512 token、3 輪、快取關閉"
+     ]
+    ]
+   ],
+   [
+    "Limits",
+    "限制",
+    "Stress ceiling",
+    "壓力上限",
+    [
+     [
+      "No typing pauses, so it is not the normal pace of use",
+      "無打字停頓，非平常使用節奏"
+     ]
+    ]
+   ]
+  ],
+  "detail": [
+   [
+    "Questions",
+    "研究問題",
+    "With 100 users at everyday lengths, how many tokens per second does each user get? At the longest lengths, how far does it drop?",
+    "100 人同時使用、日常長度下，每人每秒可得多少 token？最長用法下下降至多少？"
+   ],
+   [
+    "Method",
+    "測試方法",
+    "A new request starts as soon as one finishes. Every request is single-shot with cache off (cache_n must be 0). New questions only, no reuse.",
+    "做完一個馬上補一個；每筆皆為單次請求且關閉快取（cache_n 須為 0）；僅使用未用過之題目。"
+   ],
+   [
+    "Limitations",
+    "研究限制",
+    "Not tested yet; scripts, input samples and dataset licenses are in preparation.",
+    "尚未測試；腳本、輸入範例與資料集授權準備中。"
+   ],
+   [
+    "Future work",
+    "後續工作",
+    "After approval, run typical and extreme, 3 rounds each, and add the results here and in the HPE-2 report.",
+    "核准後執行一般與極端各 3 輪，結果補於本頁及 HPE-2 報告。"
+   ]
+  ],
+  "note": [
+   "Spec from R&D, 12/30. Fixed conditions match the 12/29 run so results can be compared.",
+   "規格來源：研發部 12/30。固定條件與 12/29 相同，以便比較。"
+  ]
  }
 }
