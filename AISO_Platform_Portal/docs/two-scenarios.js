@@ -6,6 +6,36 @@
   if (!boxes.length) return;
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
   const bi = p => `${esc(p[0])}<small class="zhs">${esc(p[1])}</small>`;
+  /* request replay: 8 lanes (GPUs), each request a bar from send to end, a cursor sweeps the round; the right column counts requests in flight per GPU */
+  const initFlow = b => {
+    const box = b.querySelector(".ts-rp"); if (!box || box.dataset.on) return; box.dataset.on = 1;
+    const src = box.closest("[data-two-scenarios]"), cv = box.querySelector("canvas"), g = cv.getContext("2d"), btn = box.querySelector(".ts-fl-btn"), tl = box.querySelector(".ts-fl-t");
+    fetch(box.dataset.src, { cache: "no-store" }).then(r => r.text()).then(t => {
+      const R = t.split("\n").filter(Boolean).map(l => { try { return JSON.parse(l); } catch (e) { return null; } }).filter(x => x && x.rnd === box.dataset.rnd && x.t_send != null && x.t_end != null);
+      if (!R.length) { box.querySelector("small").insertAdjacentHTML("beforeend", " — no timing data"); return; }
+      const t0 = Math.min(...R.map(x => x.t_send)), t1 = Math.max(...R.map(x => x.t_end)), span = t1 - t0, W = cv.width, H = cv.height, L = 90, RW = 110, T = 10, B = 30, lh = (H - T - B) / 8;
+      const lanes = [...Array(8)].map((_, k) => R.filter(x => x.gpu === k).sort((a, c) => a.t_send - c.t_send));
+      lanes.forEach(ln => { const end = []; ln.forEach(x => { let j = end.findIndex(e => e <= x.t_send + 1e-6); if (j < 0) { j = end.length; end.push(0); } end[j] = x.t_end; x._row = j; }); ln._rows = Math.max(1, end.length); });
+      const X = tt => L + (W - L - RW) * (tt - t0) / span; let cur = 0, run = true, last = performance.now(); const LOOP = 14000;
+      btn.onclick = () => { run = !run; const en = document.documentElement.getAttribute("data-lang") === "en"; btn.textContent = run ? (en ? "Pause" : "暫停") : (en ? "Play" : "播放"); };
+      const draw = now => {
+        if (run) cur = (cur + (now - last) / LOOP) % 1.08; last = now; const tc = t0 + span * Math.min(cur, 1);
+        g.clearRect(0, 0, W, H); g.font = "18px sans-serif"; g.textBaseline = "middle";
+        lanes.forEach((ln, k) => { const y0 = T + k * lh, rh = (lh - 6) / ln._rows; let fly = 0, kl = 0, kt = 0;
+          g.fillStyle = "#c9bfa9"; g.fillText("GPU " + k, 8, y0 + lh / 2);
+          g.strokeStyle = "rgba(255,255,255,.08)"; g.beginPath(); g.moveTo(L, y0 + lh - 2); g.lineTo(W - RW, y0 + lh - 2); g.stroke();
+          ln.forEach(x => { if (x.t_send > tc) return; const e = Math.min(x.t_end, tc), on = x.t_end > tc; if (on) { fly++; x.kind === "long" ? kl++ : kt++; }
+            g.fillStyle = x.kind === "long" ? (on ? "#e8c46a" : "rgba(232,196,106,.35)") : (on ? "#9fd8ff" : "rgba(159,216,255,.35)");
+            g.fillRect(X(x.t_send), y0 + 2 + x._row * rh, Math.max(1.5, X(e) - X(x.t_send)), Math.max(1, rh - 1)); });
+          g.fillStyle = "#f3ead8"; g.fillText(fly + "", W - RW + 14, y0 + lh / 2); g.fillStyle = "#e8c46a"; g.fillText(kl + "", W - RW + 52, y0 + lh / 2); g.fillStyle = "#9fd8ff"; g.fillText(kt + "", W - RW + 80, y0 + lh / 2); });
+        g.strokeStyle = "#f3ead8"; g.beginPath(); g.moveTo(X(tc), T); g.lineTo(X(tc), H - B); g.stroke();
+        g.fillStyle = "#c9bfa9"; g.fillText("0 s", L, H - 12); g.fillText(Math.round(span) + " s", W - RW - 40, H - 12);
+        const fl = R.filter(x => x.t_send <= tc && x.t_end > tc).length, dn = R.filter(x => x.t_end <= tc).length;
+        tl.textContent = document.documentElement.getAttribute("data-lang") === "en" ? Math.round(tc - t0) + " s · in flight " + fl + " · done " + dn + " / " + R.length : Math.round(tc - t0) + " 秒・在途 " + fl + " 筆・已完成 " + dn + "／" + R.length + " 筆";
+        requestAnimationFrame(draw); };
+      requestAnimationFrame(draw);
+    }).catch(() => {});
+  };
   const css = `.ts-w table{width:100%;border-collapse:collapse}.ts-w th,.ts-w td{font-size:16px!important;text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid rgba(243,239,229,.12);white-space:normal!important;min-width:72px}
 .ts-w th{color:#b9b2a3;font-weight:600}.ts-w .ts-o{color:#e8c46a;font-weight:700}.ts-w h3,.ts-w h4.ts-h{font-size:24px;color:#e8d98a;margin:24px 0 8px}.ts-w p,.ts-w li{font-size:16px;line-height:1.7}
 .ts-w .ts-warn{margin:14px 0;padding:10px 14px;border:1px solid rgba(232,196,106,.45);border-radius:8px;color:#e9e5da}.ts-w .table-wrap{overflow-x:auto}
@@ -35,13 +65,19 @@ i.l{background:#e8c46a}i.c{background:#9fd8ff}i.e{background:transparent;border:
       const two = x => (Array.isArray(x) ? bi(x) : esc(x));
       const cell = (m, r) => `<code>${esc(m.cell + r.cell)}</code><br>${res}`;
       const mode = b.getAttribute("data-mode") || "";
+      setTimeout(() => initFlow(b), 60);
       const qlink = `<a href="scenarios-report.html#question-samples">${bi(["Questions →", "題目 →"])}</a>`;
       const navq = here === "research" ? nav : nav.replace('<div class="ts-nav">', '<div class="ts-nav">' + qlink);
       const status = D.status ? `<p>${bi(D.status)}</p>` : `<p>${bi(["Not run yet — question set being generated (question types approved). 4 models × typical / extreme, one model at a time on 8 GPUs, 100 users at once.", "尚未開跑：題庫產生中（題目方向已核准）。4 個模型 × 一般／極端，一次一個模型放滿 8 卡、同時 100 人。"])}</p>`;
       /* measured typical results (test team, relayed by R&D 12/30); grades: tok/s ≥20 green, 12–20 amber, <12 red; first token ≤5 s green, else amber */
       const RS = D.results, gC = x => (x >= 20 ? "#6fdc9a" : x >= 12 ? "#e8c46a" : "#ef8f78"), gW = x => (x >= 20 ? ["Good", "良好"] : x >= 12 ? ["Acceptable", "可接受"] : ["Not acceptable", "不合格"]), tC = x => (x <= 5 ? "#6fdc9a" : "#e8c46a");
       const GR = D.grid, gcol = c => (c[1] === "完成" ? "#6fdc9a" : c[1] === "未跑" || c[1] === "—" ? "#9a9a9a" : "#e8c46a");
-      const gridHTML = () => !GR ? "" : `<h4 class="ts-h4">${bi(GR.title)}</h4>` + tab([["", ""]].concat(GR.models.map(m => [m, m])), GR.rows.map(r => [bi(r.name)].concat(r.c.map(c => `<b style="color:${gcol(c)}">${bi(c)}</b>`)))) + `<p><small>${bi(GR.note)}</small></p>`;
+      const gridHTML = () => !GR ? "" : `<h4 class="ts-h4">${bi(GR.title)}</h4>` + tab([["", ""]].concat(GR.models.map(m => [m, m])), GR.rows.map(r => [bi(r.name)].concat(r.c.map(c => c.v ? `<b style="color:${gC(c.lo)}">${esc(c.v)}</b>` : `<b style="color:${gcol(c)}">${bi(c)}</b>`)))) + `<p><small>${bi(GR.note)}</small></p>`;
+      /* David 12/30 「描述清楚每個問題如何進行到哪幾張卡 需要一張圖呈現 可以是動態的」: replay of one measured round (send/end time and GPU of every request) */
+      const FL = D.flow, replayHTML = () => !FL ? "" : `<h4 class="ts-h4">${bi(FL.title)}</h4><ul>${FL.how.map(x => `<li>${bi(x)}</li>`).join("")}</ul>` +
+        `<div class="ts-rp" data-src="${esc(FL.file)}" data-rnd="${esc(FL.rnd)}"><canvas width="1200" height="430" style="width:100%;height:auto;display:block;background:rgba(255,255,255,.02);border-radius:8px"></canvas>` +
+        `<p class="ts-flow-ctl"><button type="button" class="ts-fl-btn">${bi(["Pause", "暫停"])}</button> <span class="ts-fl-t"></span></p>` +
+        `<p><small><span style="color:#e8c46a">■</span> ${bi(["long text (look up the SOP)", "長文本（查 SOP）"])}　<span style="color:#9fd8ff">■</span> ${bi(["general chat (tool call)", "一般對話（工具呼叫）"])}　${bi(FL.src)}</small></p></div>`;
       const resHTML = () => !RS ? "" : `<div class="ts-res" id="ts-results"><h4 class="ts-h4">${bi(RS.title)}</h4>` + tab([["Model", "模型"], ["Per-user tok/s p50 by round", "每人 tok/s 中位數（各輪）"], ["Grade", "分級"], ["First token p95 by round", "首字 p95（各輪）"], ["GPU memory peak per card (GB): measured / predicted", "每卡顯存高峰（GB）：實測／預測"]],
         RS.rows.map(r => r.running || r.pending ? [r.pname ? bi(r.pname) : esc(r.name), bi(r.pending || ["Running", "測試中"]), "—", "—", "—"] : (() => { const lo = Math.min.apply(null, r.tok), dv = Math.round((r.vram - r.pred) / r.pred * 100);
           return [esc(r.name) + (r.note ? `<br><small>${bi(r.note)}</small>` : ""), r.tok.map((x, k) => `${esc(r.rounds[k])} <b style="color:${gC(x)}">${x.toFixed(1)}</b>`).join("<br>"), `<b style="color:${gC(lo)}">${bi(gW(lo))}</b>`,
@@ -92,7 +128,7 @@ i.l{background:#e8c46a}i.c{background:#9fd8ff}i.e{background:transparent;border:
           H4(["Result and formula check", "結果與公式對照"]) + `<div class="ts-fm">${fmHTML(m, i)}</div>` + "</div></details>";
       }).join("")).join("");
       if (mode === "report") {
-        b.innerHTML = status + gridHTML() + resHTML() + navq + `<p>${bi(["Click a cell to see what is tested, the outputs and the result.", "點開每一格，看在測什麼、模型回答與結果。"])}</p>` + cellsHTML();
+        b.innerHTML = status + gridHTML() + replayHTML() + resHTML() + navq + `<p>${bi(["Click a cell to see what is tested, the outputs and the result.", "點開每一格，看在測什麼、模型回答與結果。"])}</p>` + cellsHTML();
         b.querySelectorAll("details.ts-cell").forEach(d => (() => {
           if (!D.outputs) return;
           fetch(D.outputs + d.dataset.cell + ".json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(o => {
@@ -114,8 +150,8 @@ i.l{background:#e8c46a}i.c{background:#9fd8ff}i.e{background:transparent;border:
         })());
         return;
       }
-      if (mode === "brief") { b.innerHTML = status + gridHTML() + resHTML() + navq; return; }
-      b.innerHTML = nav + `<p>${bi(D.status || ["", ""])}</p>` + gridHTML() + resHTML() + `<p>${bi(D.lead)}</p>` +
+      if (mode === "brief") { b.innerHTML = status + gridHTML() + replayHTML() + resHTML() + navq; return; }
+      b.innerHTML = nav + `<p>${bi(D.status || ["", ""])}</p>` + gridHTML() + replayHTML() + resHTML() + `<p>${bi(D.lead)}</p>` +
         tab([["Scenario", "情境"], ["Users and GPUs", "人數與卡"], ["30% general chat", "30% 一般對話"], ["70% long text", "70% 長文本"]],
           D.rows.map(r => [`<b>${bi(r.name)}</b>`, bi(r.users), bi(r.chat), bi(r.long)])) +
         `<p class="ts-warn">${bi(["⚠ " + D.stress[0], "⚠ " + D.stress[1]])}</p>` +

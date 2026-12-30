@@ -4144,25 +4144,25 @@
    [
     "Method",
     "測試方法",
-    "4 models × 2 scenarios × 3 rounds = 24 rounds, about 3 hours; each model's typical run is the baseline for its extreme run. A new request starts as soon as one finishes; cache off (cache_n 0); no repeated questions.",
-    "4 個模型 × 2 種情境 × 3 輪＝24 輪，約 3 小時；各模型之一般情境即其極端情境之基準。做完一個隨即補下一個；快取關閉（cache_n 0）；題目不重複。"
+    "4 models × 2 scenarios, 3 rounds each; the typical scenario is also run with long answers (system prompt asks for a numbered list with clause numbers and cautions). When a request finishes the next question is sent at once, keeping 100 in flight; cache off (cache_n 0); no repeated questions.",
+    "4 個模型 × 2 種情境，各 3 輪；一般情境另跑長回答版（system 要求條列＋條號＋注意事項）。一筆完成立即送出下一題，維持 100 筆在途；快取關閉（cache_n 0）；題目不重複。"
    ],
    [
     "Limitations",
     "研究限制",
-    "Not tested yet; the run waits for approval and for a decision on the question set.",
-    "尚未測試；開跑待核准及題目決定。"
+    "Questions come from synthetic SOPs (not real company documents). Short-answer run: long-text output median only 65–146 tokens. Long-answer run: 21–34% of Qwen3.8 answers cut at 512. No typing pauses, so this is a stress limit. Users served is an estimate, to be measured.",
+    "題目來自合成 SOP（非真實公司文件）。短回答版長文本輸出中位數僅 65～146 tokens；長回答版 Qwen3.8 有 21～34% 在 512 截斷。無打字停頓，屬壓力上限。可服務人數為推估，待實測。"
    ],
    [
     "Future work",
     "後續工作",
-    "Run, then fill in tok/s per user, first token p50 / p95, whole-machine output, stalls, per-GPU load and memory peak.",
-    "實測後補上每人 tok/s、首字 p50／p95、整台輸出、中途卡頓、各卡負載與顯存高峰。"
+    "Inkling 2 Mini typical is running; the 4 extreme cells (64K / 16K) are next; R&D will correct the Customize 2.2 / 2.3 formulas; measure the estimated number of users served.",
+    "Inkling 2 Mini 一般情境測試中；極端情境（64K／16K）4 格待跑；Customize 2.2／2.3 公式待研發部修正；以實測驗證推估之可服務人數。"
    ]
   ],
   "note": [
-   "Fixed conditions match the 12/29 run so results can be compared. Results stay blank until measured.",
-   "固定條件與 12/29 相同，以便比較。未實測前不放結果。"
+   "Fixed conditions match 12/29 for comparison. Numbers measured by the test team and checked by R&D.",
+   "固定條件與 12/29 相同，以便比較。數字為測試部實測、研發部核對。"
   ]
  }
 }

@@ -5,8 +5,8 @@
   "用真實的工作內容，讓 100 人同時用同一台 8 卡 RTX PRO 6000，比較「平常長度」和「最長用法」。一次只放 1 個模型，8 張卡都放它（每卡約 13 人），4 個模型輪流各測一次。每次測試裡，30% 是一般對話、70% 是長文本。"
  ],
  "result": [
-  "Pending test",
-  "待測"
+  "Not tested yet",
+  "尚未測試"
  ],
  "rows": [
   {
@@ -161,8 +161,8 @@
     "製造業工程師題目；資料來源：Claude 撰寫的合成 SOP"
    ],
    "status": [
-    "Being generated",
-    "產生中"
+    "Frozen",
+    "已凍結"
    ]
   }
  ],
@@ -979,8 +979,8 @@
  },
  "grid": {
   "title": [
-   "2 scenarios × 4 models",
-   "2 種情境 × 4 個模型"
+   "2 scenarios × 4 models · per-user tok/s median (3 rounds)",
+   "2 種情境 × 4 個模型・每人 tok/s 中位數（3 輪範圍）"
   ],
   "models": [
    "Gemma 4 26B",
@@ -995,18 +995,18 @@
      "一般（短回答）"
     ],
     "c": [
-     [
-      "Done",
-      "完成"
-     ],
-     [
-      "Done",
-      "完成"
-     ],
-     [
-      "Done",
-      "完成"
-     ],
+     {
+      "v": "7.5–9.0",
+      "lo": 7.5
+     },
+     {
+      "v": "12.5–13.6",
+      "lo": 12.5
+     },
+     {
+      "v": "7.4–7.8",
+      "lo": 7.4
+     },
      [
       "—",
       "—"
@@ -1019,18 +1019,18 @@
      "一般（長回答）"
     ],
     "c": [
-     [
-      "Done",
-      "完成"
-     ],
-     [
-      "Done",
-      "完成"
-     ],
-     [
-      "Done",
-      "完成"
-     ],
+     {
+      "v": "10.1–10.7",
+      "lo": 10.1
+     },
+     {
+      "v": "16.0–17.2",
+      "lo": 16.0
+     },
+     {
+      "v": "9.7–10.2",
+      "lo": 9.7
+     },
      [
       "Running (from about 17:14)",
       "測試中（約 17:14 起）"
@@ -1063,8 +1063,38 @@
    }
   ],
   "note": [
-   "Extreme question set is frozen; its 4 cells run into the night (asking whether an overnight run is OK).",
-   "極端情境題庫已凍結；4 格會跑到晚上（正在詢問能否跑整晚）。"
+   "Colours: ≥20 good, 12–20 acceptable, <12 not acceptable. Extreme question set is frozen; its 4 cells run into the night (asking whether an overnight run is OK).",
+   "顏色：≥20 綠（良好）、12～20 橘（可接受）、<12 紅（不合格）。極端情境題庫已凍結；4 格會跑到晚上（正在詢問能否跑整晚）。"
+  ]
+ },
+ "flow": {
+  "file": "data/live-run/hpe2/gemma26b-typical-100users-8gpu-chat4k-long4k/requests.jsonl",
+  "rnd": "3",
+  "title": [
+   "How the 100 requests go to the 8 GPUs (replay of a measured round)",
+   "100 筆請求怎麼分到 8 張卡（實測重播）"
+  ],
+  "how": [
+   [
+    "Each GPU runs its own copy of the same model (llama.cpp, one server per GPU).",
+    "每張卡各跑一份同一個模型（llama.cpp，一卡一個服務）。"
+   ],
+   [
+    "GPUs 0–3 always hold 13 requests in flight and GPUs 4–7 hold 12, so 100 in total at every moment (measured).",
+    "GPU 0～3 每張固定 13 筆在途、GPU 4～7 每張 12 筆，任何時刻合計 100 筆（實測）。"
+   ],
+   [
+    "When a request finishes, that GPU immediately gets the next question; long-text and tool questions are mixed on every GPU.",
+    "一筆完成，那張卡立刻補上下一題；每張卡都混著長文本與工具題。"
+   ],
+   [
+    "Tool answers are short, so their bars are short; long-text answers take longer.",
+    "工具題回答短，條也短；長文本回答時間較長。"
+   ]
+  ],
+  "src": [
+   "Replay of Gemma 4 26B, typical, round 3: 810 requests in about 85 s, from each request's send/end time and GPU. Right column: in flight / long text / tool.",
+   "重播 Gemma 4 26B 一般情境第 3 輪：約 85 秒內 810 筆，依每筆的送出／完成時間與卡號繪製。右欄：在途／長文本／工具。"
   ]
  }
 }
