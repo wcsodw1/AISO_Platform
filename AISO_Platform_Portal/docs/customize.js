@@ -2153,7 +2153,7 @@
     var sp = [["4K", [57.2, 60.1, 42.1], [43.4, 43.6, 32.8], [31.9, 32.6, 25.0]], ["8K", [54.8, 60.1, 43.1], [35.9, 35.8, 30.1], [24.7, 28.0, 21.2]], ["16K", [52.9, 58.2, 44.2], [28.5, 30.2, 24.8], [18.7, 19.4, 15.6]]];
     var tt = [["4K", "2.4", "7.6", "13.7"], ["8K", "4.6", "15.1", "26.3"], ["16K", "9.5", "31.2", "55.8"]];
     /* David 12/29 「模擬呈現到這裡」: 2.2 applies the formula to the three models, then the configuration and speed */
-    var s2 = '<div class="cz-vmeas-p"><h4>' + '<span class="lg-en">2.2 Enterprise case: the memory each model needs in the <a class="cz-vf-uc" href="#plan-s1c" title="Go to 1 Use Case"><i>1</i>Use Case</a>, by the 2.1 formulas</span><small class="zhs">2.2 導入企業案例：依 2.1 記憶體公式，算出各模型在<a class="cz-vf-uc" href="#plan-s1c" title="跳到 1 使用情境"><i>1</i>使用情境</a>下所需的顯存量</small>' + "</h4>" + czVerify(2) + '<p style="font-size:17px;color:#e8c46a;margin:4px 0 8px">' + bi("Steps 1–3 below are still the Phase 1 plan (3 models on one GPU, 15 users per GPU, old formula). The 12/30 test runs one model on all 8 GPUs; the steps switch to it after David approves the fitted formula.", "下方步驟 1～3 仍是 Phase 1 規劃（3 個模型同卡、每卡 15 人、舊公式）。12/30 測試是一個模型跑滿 8 卡；待 David 同意擬合公式後，步驟改成新配置。") + "</p>" +
+    var s2 = '<div class="cz-vmeas-p"><h4>' + '<span class="lg-en">2.2 Enterprise case: the memory each model needs in the <a class="cz-vf-uc" href="#plan-s1c" title="Go to 1 Use Case"><i>1</i>Use Case</a>, by the 2.1 formulas</span><small class="zhs">2.2 導入企業案例：依 2.1 記憶體公式，算出各模型在<a class="cz-vf-uc" href="#plan-s1c" title="跳到 1 使用情境"><i>1</i>使用情境</a>下所需的顯存量</small>' + "</h4>" + czVerify(2) +
       (function () {
         /* David 12/30「這邊要具體呈現每個model在卡上面的數字」: each step box lists the number for each model */
         var nm = VC_M.map(function (m) { return m[0]; }), L = function (rows, en, zh) { return '<span class="cz-vf-ml">' + rows.map(function (r) { return "<span><i>" + r[0] + "</i><b>" + r[1] + "</b></span>"; }).join("") + "</span>" + (en ? '<span class="cz-vf-mt">' + vfBi(en, zh) + "</span>" : ""); };
@@ -2161,7 +2161,16 @@
         var s1 = L([[nm[0], "34"], [nm[1], "33"], [nm[2], "33"]], "100 at once in all", "合計 100 個同時請求");
         var s2 = L(VC_M.map(function (m) { return [m[0], j(VF_K.map(function (k) { return vcKV(m, k); })) + " GB"]; }), "per request · 4K / 8K / 16K input + 1,024 output", "每請求・輸入 4K／8K／16K＋輸出 1,024");
         var s3 = L(VC_M.map(function (m) { return [m[0] + " × 5", j(VF_K.map(function (k) { return m[1] + 5 * vcKV(m, k); }), 1) + " GB"]; }), "15 per GPU · weights + KV, 4K / 8K / 16K; measured total 61.5 / 63.8 / 68.3 GB", "每卡 15 人・權重＋KV，4K／8K／16K；實測合計 61.5／63.8／68.3 GB");
-        return vfFlow([["Requests at once, per model", "同時請求數（每模型）", s1, s1], ["KV per request, per model", "每請求 KV（每模型）", s2, s2], ["Memory per model on one GPU", "每模型在一張卡上的顯存", s3, s3]]);
+        /* David 12/30 「這邊更新了嗎」「新的model」「一次一個的」: the steps now show the 12/30 test, one model at a time on all 8 GPUs, 4 models, measured
+           (R&D-checked breakdown); the Phase 1 plan (3 models on one GPU) is kept folded below */
+        var N4 = ["Gemma 4 26B", "Qwen3.6 35B", "Qwen3.8 27B", "Inkling 2 Mini"];
+        var n1 = L(N4.map(function (m) { return [m, "12.5"]; }), "100 users ÷ 8 GPUs (4 GPUs × 13, 4 GPUs × 12); one model at a time on all 8", "100 人 ÷ 8 卡（4 張 13 人、4 張 12 人）；一次一個模型跑滿 8 卡");
+        var n2 = L([[N4[0], "4.1 GB"], [N4[1], "2.2 GB"], [N4[2], "6.1 GB"], [N4[3], "5.1 GB*"]], "KV cache per GPU, measured (ctx 60,928, NP 13); *Inkling = KV + runtime, not split yet", "每卡 KV cache 實測（ctx 60,928、NP 13）；*Inkling＝KV＋執行開銷，尚未拆項");
+        var n3 = L([[N4[0], "22.2 / 96 GB · <span style=\"color:#ef8f78\">10.5 tok/s</span>"], [N4[1], "24.7 / 96 GB · <span style=\"color:#e8c46a\">16.8 tok/s</span>"], [N4[2], "22.5 / 96 GB · <span style=\"color:#ef8f78\">9.9 tok/s</span>"], [N4[3], "21.7 / 96 GB · <span style=\"color:#ef8f78\">5.6 tok/s</span>"]], "nvidia-smi peak per GPU · per-user tok/s (typical, long answers); only Qwen3.6 reaches 12", "nvidia-smi 每卡高峰・每人 tok/s（一般情境、長回答版）；只有 Qwen3.6 達 12");
+        var old = vfFlow([["Requests at once, per model", "同時請求數（每模型）", s1, s1], ["KV per request, per model", "每請求 KV（每模型）", s2, s2], ["Memory per model on one GPU", "每模型在一張卡上的顯存", s3, s3]]);
+        return '<p style="font-size:18px;font-weight:700;margin:6px 0">' + bi("12/30 test: one model at a time on 8 GPUs, 100 users (measured)", "12/30 測試：一次一個模型跑滿 8 卡、100 人（實測）") + "</p>" +
+          vfFlow([["Users per GPU", "每卡人數", n1, n1], ["KV cache per GPU", "每卡 KV cache", n2, n2], ["Memory per GPU and speed", "每卡顯存與速度", n3, n3]]) +
+          '<details class="cz-vkvd"><summary>' + bi("Earlier Phase 1 plan: 3 models on one GPU, 15 users per GPU, old formula (click)", "先前 Phase 1 規劃：3 個模型同卡、每卡 15 人、舊公式（點開）") + "</summary>" + old + "</details>";
       })() +
       visPlugIn() + layer +
       visSim() +
