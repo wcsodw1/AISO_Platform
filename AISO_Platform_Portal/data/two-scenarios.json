@@ -779,16 +779,11 @@
    ]
   ],
   "wait": [],
-  "trial": [
-   [
-    "Inkling: skip-thinking trial done, long-answer run started about 17:14",
-    "Inkling：跳過思考試驗後，長回答版約 17:14 開跑"
-   ]
-  ]
+  "trial": []
  },
  "status": [
-  "Typical on PRO6000-HPE-2: short answers 12/30 16:21–16:46 and long answers 16:52–17:07 done for Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B (3 rounds each). Inkling 2 Mini long answers running from about 17:14. Extreme not run yet.",
-  "一般情境於 PRO6000-HPE-2：短回答版 12/30 16:21–16:46、長回答版 16:52–17:07，Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B 各 3 輪完成。Inkling 2 Mini 長回答版約 17:14 起測試中。極端情境尚未開跑。"
+  "Typical on PRO6000-HPE-2 done for all 4 models (12/30 16:21–17:27; short answers 16:21–16:46 for 3 models, long answers 16:52–17:27 for 4). Extreme: waiting for David's approval to run overnight.",
+  "一般情境 4 個模型都完成（12/30 16:21–17:27，PRO6000-HPE-2；短回答版 3 個模型 16:21–16:46、長回答版 4 個模型 16:52–17:27）。極端情境：待 David 同意跑整晚。"
  ],
  "results": {
   "title": [
@@ -796,8 +791,8 @@
    "一般情境・壓力上限（100 筆持續在途，短回答）"
   ],
   "src": [
-   "Measured by the test team on PRO6000-HPE-2 (8 GPUs, llama.cpp, cache off, 3 rounds, 0 failed). Per-user tok/s median per round; first token p95; GPU memory = nvidia-smi peak per card, GB = 10^9 bytes (predictions in the same unit). Prediction = page formula saved before the run. Post-hoc fit: source of its parameters being checked, not counted as a validated prediction. Answers are short (long-text median 65–146 tokens), so a long-answer version is being run.",
-   "測試部於 PRO6000-HPE-2 實測（8 卡、llama.cpp、快取關閉、3 輪、失敗 0）。每輪的每人 tok/s 中位數、首字 p95；顯存＝nvidia-smi 每卡高峰，GB＝10^9 bytes（預測值同一單位）。預測＝開跑前存檔的頁面公式。事後擬合：參數來源核對中，不算預測驗證。回答偏短（長文本輸出中位數 65～146 tokens），因此另跑長回答版。"
+   "Measured by the test team on PRO6000-HPE-2 (8 GPUs, llama.cpp, cache off, 3 rounds, 0 failed). Prediction = page formula saved before the run (sha e4046ad5). 12/28 load fit = parameters fixed by the 12/28 load measurements only.",
+   "測試部於 PRO6000-HPE-2 實測（8 卡、llama.cpp、快取關閉、3 輪、失敗 0）。預測＝開跑前存檔的頁面公式（sha e4046ad5）。12/28 載入實測擬合＝參數只由 12/28 載入實測決定。"
   ],
   "rows": [
    {
@@ -820,7 +815,8 @@
     "vram": 22.2,
     "pred": 29.2,
     "fit": 22.4,
-    "fitd": -0.9
+    "fitd": -0.9,
+    "fitlab": true
    },
    {
     "name": "Qwen3.6 35B",
@@ -842,7 +838,8 @@
     "vram": 24.7,
     "pred": 33.0,
     "fit": 24.9,
-    "fitd": -0.8
+    "fitd": -0.8,
+    "fitlab": true
    },
    {
     "name": "Qwen3.8 27B",
@@ -864,7 +861,8 @@
     "vram": 22.5,
     "pred": 29.7,
     "fit": 22.8,
-    "fitd": -1.3
+    "fitd": -1.3,
+    "fitlab": true
    }
   ],
   "long": {
@@ -873,8 +871,8 @@
     "長回答版（system 要求條列＋條號＋注意事項，其他不變）"
    ],
    "started": [
-    "Run 12/30 16:52–17:07, 3 models × 3 rounds, 0 failed, cache off.",
-    "12/30 16:52–17:07 完成，3 個模型 × 3 輪，失敗 0，快取關閉。"
+    "Run 12/30 16:52–17:27, 4 models × 3 rounds, 0 failed, cache off.",
+    "12/30 16:52–17:27 完成，4 個模型 × 3 輪，失敗 0，快取關閉。"
    ],
    "rows": [
     {
@@ -949,6 +947,33 @@
       "⚠ 21–34% of long answers were cut at 512, so tok/s and first token may look better than they are",
       "⚠ 長回答有 21～34% 在 512 被截斷，tok/s 和首字可能偏好看"
      ]
+    },
+    {
+     "name": "Inkling 2 Mini",
+     "rounds": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "tok": [
+      5.9,
+      5.6,
+      5.3
+     ],
+     "slow": "2.8",
+     "p95": [
+      25.3,
+      31.9,
+      32.3
+     ],
+     "outlen": "303–364",
+     "cut": "16–24%",
+     "short": "—",
+     "vram": "20,711 MiB（21.72 GB）",
+     "warn": [
+      "Tool calls made in 92–95% of tool questions; long answers only (no short-answer run)",
+      "工具題有 tool_calls 的比例 92～95%；只跑長回答版（無短回答版）"
+     ]
     }
    ],
    "note": [
@@ -957,21 +982,21 @@
    ],
    "concl": {
     "head": [
-     "100 users at once on one 8-GPU machine, long answers: only Qwen3.6 35B is acceptable, 16–17 tok/s per user; Gemma 4 26B and Qwen3.8 27B are around 10 tok/s, not acceptable.",
-     "100 人同時用一台 8 卡、長回答：只有 Qwen3.6 35B 達到可接受，每人 16～17 tok/s；Gemma 4 26B 和 Qwen3.8 27B 都在 10 tok/s 左右，不合格。"
+     "Typical: only Qwen3.6 35B is acceptable (16.8); Gemma 10.5, Qwen3.8 9.9 and Inkling 5.6 are not; first token is above 5 s for all.",
+     "一般情境只有 Qwen3.6 35B 可接受（16.8）；Gemma 10.5、Qwen3.8 9.9、Inkling 5.6 都不合格；首字都超過 5 秒。"
     ],
     "items": [
      [
-      "Users one machine could serve (estimate, to be measured: scaled from the 100-user run, per-user speed inversely proportional to users at once): Qwen3.6 ≈80 at ≥20 tok/s, ≈130 at ≥12; Gemma ≈50 / ≈85; Qwen3.8 ≈50 / ≈80.",
-      "一台可服務人數（推估，待實測；以 100 人實測，用每人速度與同時人數成反比換算）：Qwen3.6 ≥20 tok/s 約 80 人、≥12 約 130 人；Gemma 約 50／85 人；Qwen3.8 約 50／80 人。"
+      "Users one machine could serve (estimate, to be measured; scaled from the 100-user run): at ≥12 tok/s Qwen3.6 ≈130, Gemma ≈85, Qwen3.8 ≈80, Inkling ≈45.",
+      "一台可服務人數（推估，待實測；以 100 人實測換算）：≥12 tok/s 時 Qwen3.6 約 130 人、Gemma 約 85、Qwen3.8 約 80、Inkling 約 45。"
      ],
      [
       "First token p95 is above 5 s for all three (Qwen3.8 about 13 s): 100 users keep sending 3–4K inputs, so prefill queues.",
       "首字 p95 都超過 5 秒（Qwen3.8 約 13 秒）：100 人一直送 3～4K 的輸入，prefill 在排隊。"
      ],
      [
-      "Formula: GPU memory overestimated by 24–25%; the speed limit N does not count prefill cutting in, so it is too high. Customize 2.2 / 2.3 will be corrected (R&D).",
-      "公式：顯存高估 24～25%；速度上限 N 沒有算到 prefill 插隊，所以高估。Customize 2.2／2.3 待研發部修正。"
+      "Formula: the page formula overestimates GPU memory by 24–25% (it adds a 1.15 margin and 5 GB overhead); the fit from the 12/28 load measurements is within 1.3%. Suggest Customize 2.2 use the fitted version.",
+      "公式：頁面公式高估顯存 24～25%（多算了 1.15 餘裕和 5 GB 開銷）；12/28 實測擬合誤差 ≤1.3%。Customize 2.2 建議改用擬合版。"
      ]
     ]
    }
@@ -1008,8 +1033,8 @@
       "lo": 7.4
      },
      [
-      "—",
-      "—"
+      "— (long answers only)",
+      "—（只跑長回答）"
      ]
     ]
    },
@@ -1031,10 +1056,10 @@
       "v": "9.7–10.2",
       "lo": 9.7
      },
-     [
-      "Running (from about 17:14)",
-      "測試中（約 17:14 起）"
-     ]
+     {
+      "v": "5.3–5.9",
+      "lo": 5.3
+     }
     ]
    },
    {
@@ -1044,27 +1069,27 @@
     ],
     "c": [
      [
-      "Not run",
-      "未跑"
+      "Waiting for David's approval (overnight run)",
+      "待 David 同意（整晚執行）"
      ],
      [
-      "Not run",
-      "未跑"
+      "Waiting for David's approval (overnight run)",
+      "待 David 同意（整晚執行）"
      ],
      [
-      "Not run",
-      "未跑"
+      "Waiting for David's approval (overnight run)",
+      "待 David 同意（整晚執行）"
      ],
      [
-      "Not run",
-      "未跑"
+      "Waiting for David's approval (overnight run)",
+      "待 David 同意（整晚執行）"
      ]
     ]
    }
   ],
   "note": [
-   "Colours: ≥20 good, 12–20 acceptable, <12 not acceptable. Extreme question set is frozen; its 4 cells run into the night (asking whether an overnight run is OK).",
-   "顏色：≥20 綠（良好）、12～20 橘（可接受）、<12 紅（不合格）。極端情境題庫已凍結；4 格會跑到晚上（正在詢問能否跑整晚）。"
+   "Colours: ≥20 good, 12–20 acceptable, <12 not acceptable. Extreme: 4 cells, question set frozen, waiting for David's approval to run overnight.",
+   "顏色：≥20 綠、12～20 橘、<12 紅。極端情境 4 格題庫已凍結，待 David 同意跑整晚。"
   ]
  },
  "flow": {
@@ -1095,6 +1120,122 @@
   "src": [
    "Replay of Gemma 4 26B, typical, round 3: 810 requests in about 85 s, from each request's send/end time and GPU. Right column: in flight / long text / tool.",
    "重播 Gemma 4 26B 一般情境第 3 輪：約 85 秒內 810 筆，依每筆的送出／完成時間與卡號繪製。右欄：在途／長文本／工具。"
+  ]
+ },
+ "main": {
+  "title": [
+   "100 users at once on one 8-GPU machine: 4 models × 2 scenarios",
+   "100 人同時用一台 8 卡：4 個模型 × 2 個情境"
+  ],
+  "cols": [
+   [
+    "Typical (chat 4K + long text 4K)",
+    "一般情境（對話 4K＋長文本 4K）"
+   ],
+   [
+    "Extreme (chat 64K + long text 16K)",
+    "極端情境（對話 64K＋長文本 16K）"
+   ]
+  ],
+  "big": [
+   "Per-user tok/s (long answers, median of 3 rounds)",
+   "每人 tok/s（長回答版，3 輪中位數）"
+  ],
+  "rows": [
+   {
+    "name": "Gemma 4 26B",
+    "typ": {
+     "v": 10.5,
+     "ttft": 7.9,
+     "users": 85
+    },
+    "ext": {
+     "pending": [
+      "Waiting for David's approval (overnight run)",
+      "待 David 同意（整晚執行）"
+     ]
+    }
+   },
+   {
+    "name": "Qwen3.6 35B",
+    "typ": {
+     "v": 16.8,
+     "ttft": 7.4,
+     "users": 130
+    },
+    "ext": {
+     "pending": [
+      "Waiting for David's approval (overnight run)",
+      "待 David 同意（整晚執行）"
+     ]
+    }
+   },
+   {
+    "name": "Qwen3.8 27B",
+    "typ": {
+     "v": 9.9,
+     "ttft": 13.5,
+     "users": 80,
+     "warn": [
+      "⚠ 21–34% cut at 512",
+      "⚠ 截斷 21～34%"
+     ]
+    },
+    "ext": {
+     "pending": [
+      "Waiting for David's approval (overnight run)",
+      "待 David 同意（整晚執行）"
+     ]
+    }
+   },
+   {
+    "name": "Inkling 2 Mini",
+    "typ": {
+     "v": 5.6,
+     "ttft": 31.9,
+     "users": 45
+    },
+    "ext": {
+     "pending": [
+      "Waiting for David's approval (overnight run)",
+      "待 David 同意（整晚執行）"
+     ]
+    }
+   }
+  ],
+  "concl": [
+   "Typical: only Qwen3.6 35B is acceptable (16.8); Gemma 10.5, Qwen3.8 9.9 and Inkling 5.6 are not; first token is above 5 s for all.",
+   "一般情境只有 Qwen3.6 35B 可接受（16.8）；Gemma 10.5、Qwen3.8 9.9、Inkling 5.6 都不合格；首字都超過 5 秒。"
+  ],
+  "notes": [
+   [
+    "Stress limit: 100 requests always in flight, no typing pauses; this is the upper bound of load, not everyday rhythm.",
+    "壓力上限：100 筆持續在途、無打字停頓，是負載上限，不是平常使用節奏。"
+   ],
+   [
+    "Short vs long answers: the short-answer run gave long-text answers of only 65–146 tokens; the long-answer run asks for a numbered list with clause numbers and cautions (283–364 tokens). The main table uses long answers.",
+    "短回答與長回答：短回答版長文本輸出僅 65～146 tokens；長回答版要求條列＋條號＋注意事項（283～364 tokens）。主表用長回答版。"
+   ],
+   [
+    "Users per machine: estimate scaled from the 100-user run (per-user speed inversely proportional to users at once) at ≥12 tok/s; to be measured.",
+    "一台人數：以 100 人實測換算（每人速度與同時人數成反比），取 ≥12 tok/s；推估，待實測。"
+   ],
+   [
+    "Formula: the page formula overestimates GPU memory by 24–25% (it adds a 1.15 margin and 5 GB overhead); the fit from the 12/28 load measurements is within 1.3%. Suggest Customize 2.2 use the fitted version.",
+    "公式：頁面公式高估顯存 24～25%（多算了 1.15 餘裕和 5 GB 開銷）；12/28 實測擬合誤差 ≤1.3%。Customize 2.2 建議改用擬合版。"
+   ],
+   [
+    "Fit range np ≤5; the typical scenario is inside it; the extreme scenario (ctx 559,360) is an extrapolation and will be checked after its run.",
+    "擬合範圍 np ≤5；一般情境在範圍內；極端情境（ctx 559,360）屬外推，跑完會再驗證。"
+   ],
+   [
+    "Inkling: long text uses an empty-thinking prefill + /completion; tool questions use the chat API with short thinking (about 60 characters) counted as output; its tokenizer counts about 15% more tokens for the same text. Inkling ran only the long-answer version.",
+    "Inkling：長文本用 prefill 空思考＋/completion；工具題用 chat API，會有短思考（約 60 字），算在輸出裡；Inkling 的 tokenizer 算同一份文字時 token 數約多 15%。Inkling 只跑長回答版。"
+   ],
+   [
+    "Units: GPU memory = nvidia-smi peak per card, GB = 10^9 bytes. Grades: ≥20 good, 12–20 acceptable, <12 not acceptable; first token ≤5 s green, above amber.",
+    "單位：顯存＝nvidia-smi 每卡高峰，GB＝10^9 bytes。分級：≥20 優、12～20 可接受、<12 不合格；首字 ≤5 秒綠、超過標橘。"
+   ]
   ]
  }
 }

@@ -49,7 +49,7 @@
     ".bh-next button{font-size:16px;background:#e8d98a;color:#14161c;border:0;border-radius:6px;padding:6px 14px;cursor:pointer}.bh-next pre{white-space:pre-wrap;font-size:16px;background:rgba(255,255,255,.04);padding:8px;border-radius:6px;margin:8px 0 0}",
     ".bh-next ul{margin:0 0 10px;padding-left:20px}.bh-next li{margin:0 0 4px}",
     ".bh-grid{width:100%;border-collapse:collapse;font-size:16px}.bh-grid th,.bh-grid td{border-bottom:1px solid rgba(255,255,255,.1);padding:4px 6px;text-align:left}",
-    ".bh-h4{font-size:21px;color:#9fd8ff;margin:14px 0 6px}\n.bh-ch{margin:6px 0 12px}\n.bh-ch small{display:block;color:#c9bfa9;margin-bottom:4px}\n.bh-plan{list-style:none;margin:0 0 10px;padding:0}.bh-plan li{position:relative;display:grid;grid-template-columns:30px 1fr;gap:2px 8px;padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.08);cursor:help;outline:none}",
+    ".bh-h4{font-size:21px;color:#9fd8ff;margin:14px 0 6px}.bh-sumc b{font-size:26px}\n.bh-ch{margin:6px 0 12px}\n.bh-ch small{display:block;color:#c9bfa9;margin-bottom:4px}\n.bh-plan{list-style:none;margin:0 0 10px;padding:0}.bh-plan li{position:relative;display:grid;grid-template-columns:30px 1fr;gap:2px 8px;padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.08);cursor:help;outline:none}",
     ".bh-plan li:hover,.bh-plan li:focus{background:rgba(159,216,255,.08)}.bh-plan .n{grid-row:span 1;width:26px;height:26px;border-radius:50%;background:#e8d98a;color:#14161c;font-weight:700;display:flex;align-items:center;justify-content:center}",
     ".bh-plan .t{color:#f3ead8}.bh-plan .w,.bh-plan .s,.bh-plan .d{grid-column:2;color:#c9bfa9}.bh-plan .s{color:#e8c46a}.bh-plan .d{color:#ef8f78}.bh-plan .w,.bh-plan .s{display:inline}",
     ".bh-plan .bh-pp,.bh-rule .bh-pp{float:none;width:auto;display:none;grid-column:1/-1;margin-top:4px;padding:6px 8px;border-left:3px solid #9fd8ff;background:rgba(159,216,255,.1);color:#9fd8ff}",
@@ -77,7 +77,7 @@
   panel.insertBefore(hist, panel.firstChild); panel.insertBefore(top, hist);
 
   /* David 12/29「測試的機器也要有 PRO6000-HPE-2」「這樣才能區分不同機器」: one machine per view; its own progress, never mixed */
-  var M = { hpe2: { label: "PRO6000-HPE-2", dir: B + "hpe2/", plan: true, last: ["Two scenarios · typical, long answers (Gemma 4 26B / Qwen3.6 35B / Qwen3.8 27B)", "兩種情境・一般・長回答版（Gemma 4 26B／Qwen3.6 35B／Qwen3.8 27B）"], prepNote: null,
+  var M = { hpe2: { label: "PRO6000-HPE-2", dir: B + "hpe2/", plan: true, last: ["Two scenarios · typical, 4 models", "兩種情境・一般情境 4 個模型"], prepNote: null,
       tip: ["8 × RTX PRO 6000 Blackwell Server Edition 96 GB; driver 580.196.11; CUDA 13.3.1; llama.cpp b12887 (rebuilt with CUDA 13.3.1)", "8 × RTX PRO 6000 Blackwell Server Edition 96 GB；驅動 580.196.11；CUDA 13.3.1；llama.cpp b12887（用 CUDA 13.3.1 重編）"] },
     pro6000: { label: "PRO6000", dir: null, plan: false, tip: ["The first PRO6000 machine; earlier tests.", "PRO6000 第一台；之前的測試。"] } };
   var cur = "hpe2";
@@ -101,13 +101,19 @@
     var rnd = r.rnd, cur = (rows || []).filter(function (x) { return x.rnd === rnd; }), long = cur.filter(function (x) { return (x.out_tokens || 0) >= 100 && x.tok_s != null; });
     var ts = long.map(function (x) { return x.tok_s; }), tf = cur.map(function (x) { return x.ttft_s; }).filter(function (x) { return x != null; });
     var mt = med(ts), mn = ts.length ? Math.min.apply(null, ts) : null, g20 = ts.length ? Math.round(ts.filter(function (x) { return x >= 20; }).length / ts.length * 100) : null, f50 = pct(tf, 0.5), f95 = pct(tf, 0.95);
-    var sum = '<h4 class="bh-h4">' + bi("This cell so far (8 GPUs, round " + esc(rnd || "—") + ")", "本格累計（8 卡、第 " + esc(rnd || "—") + " 輪）") + '</h4><div class="bh-m">' +
+    var sum = '<h4 class="bh-h4" style="font-size:24px">' + bi("This cell so far (8 GPUs, round " + esc(rnd || "—") + ")", "本格累計（8 卡、第 " + esc(rnd || "—") + " 輪）") + '</h4><div class="bh-m bh-sumc">' +
       card(mt == null ? "" : gS(mt), "tok/s per user: median / slowest", "每人 tok/s：中位數／最慢", f1(mt) + " / " + f1(mn)) +
       card(g20 == null ? "" : g20 >= 90 ? "g" : g20 >= 50 ? "o" : "r", "Share at ≥20 tok/s", "≥20 tok/s 的比例", g20 == null ? "—" : g20 + "%") +
       card(f95 == null ? "" : gT(f95), "First token p50 / p95", "首字 p50／p95", f1(f50) + " / " + f1(f95) + " s") +
       card("", "Done / failed", "完成／失敗", num(cur.length) + " / " + num(bad || 0)) + "</div>" +
       '<p class="bh-fine">' + bi("tok/s counts only answers of 100 tokens or more (" + num(long.length) + " of " + num(cur.length) + "); very short answers read too high.", "tok/s 只算輸出 ≥100 token 的請求（" + num(long.length) + "／" + num(cur.length) + " 筆）；很短的回答速度會偏高。") + "</p>";
-    var one = '<h4 class="bh-h4">' + bi("Latest single request (GPU " + esc(r.gpu == null ? "—" : r.gpu) + ")", "最新一筆（第 " + esc(r.gpu == null ? "—" : r.gpu) + " 張卡）") + '</h4><div class="bh-m">' + card("wide", "Model", "模型", esc(r.model || MODEL[stage] || "—")) +
+    /* 測試部 12/30 (David 「為什麼在ui上面的看起來都還ok」): the newest request is from the end of a round when few users are left, so it reads fast; show a representative one instead (first 80% of the round, tok/s closest to the median) */
+    var tt = cur.filter(function (x) { return x.t_send != null && x.t_end != null; }), rep = null;
+    if (tt.length) { var a0 = Math.min.apply(null, tt.map(function (x) { return x.t_send; })), a1 = Math.max.apply(null, tt.map(function (x) { return x.t_end; })), cut = a0 + (a1 - a0) * 0.8;
+      var pool = tt.filter(function (x) { return x.t_end <= cut && (x.out_tokens || 0) >= 100 && x.tok_s != null; }), pm = med(pool.map(function (x) { return x.tok_s; }));
+      pool.forEach(function (x) { if (!rep || Math.abs(x.tok_s - pm) < Math.abs(rep.tok_s - pm)) rep = x; }); }
+    if (rep) { r = rep; tps = r.tok_s; tpot = tps ? (1000 / tps).toFixed(1) : null; }
+    var one = '<h4 class="bh-h4">' + (rep ? bi("Representative request (full-load period, near the median; GPU " + esc(r.gpu) + ")", "代表一筆（滿載時段、接近中位數；第 " + esc(r.gpu) + " 張卡）") : bi("Latest single request (GPU " + esc(r.gpu == null ? "—" : r.gpu) + "; end of round, fewer users, reads fast)", "最新一筆（第 " + esc(r.gpu == null ? "—" : r.gpu) + " 張卡；輪尾同時人數已減少，速度偏快）")) + '</h4><div class="bh-m">' + card("wide", "Model", "模型", esc(r.model || MODEL[stage] || "—")) +
       card("", "Input tokens", "輸入 tokens", num(r.in_tokens) || "—") + card("", "Output tokens", "輸出 tokens", num(r.out_tokens) || "—") +
       (r.ttft_s != null ? card(gT(r.ttft_s), "TTFT (first token)", "TTFT（首字）", r.ttft_s + " s") : "") +
       (tpot ? card(gS(tps), "TPOT (per token)", "TPOT（每 token）", tpot + " ms") : "") +
@@ -330,12 +336,12 @@
       var done = function (L) { return L.filter(function (x) { return x.st === "done"; }); }, open = function (L) { return L.filter(function (x) { return x.st !== "done"; }); };
       var nd = done(one).length + done(whole).length + done(also).length;
       var KVN = ["Off, every request single-shot (cache_n = 0)", "關閉，每筆單次請求（cache_n＝0）"], PREP = { st: "prep" };
-      STL.prep = ["Done: typical 16:21–16:46; long answers 16:52–17:07 (Gemma → Qwen3.6 → Qwen3.8). Inkling 2 Mini typical, long answers, running from about 17:14", "已完成：一般情境 16:21–16:46；長回答版 16:52–17:07（Gemma → Qwen3.6 → Qwen3.8）。Inkling 2 Mini 一般・長回答版約 17:14 起測試中"];
+      STL.prep = ["Typical done for all 4 models (16:21–17:27). Extreme: waiting for David's approval to run overnight", "一般情境 4 個模型都完成（16:21–17:27）；極端情境待 David 同意"];
       var scn = row(["+", "", "", "One model at a time on all 8 GPUs, 100 requests at once; Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B and Inkling 2 Mini take turns, each typical (4K / 4K) then extreme (64K / 16K). Shows each model's own speed with 100 users. Order: Gemma → Qwen3.6 → Qwen3.8, then Gemma round 3 again; Inkling later.", "一次一個模型放滿 8 卡、同時 100 個請求；Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B、Inkling 2 Mini 輪流，各跑一般（4K／4K）和極端（64K／16K）。看每個模型單獨在 100 人下的速度；順序：Gemma → Qwen3.6 → Qwen3.8，之後補跑 Gemma 第 3 輪；Inkling 稍後。", KVN],
         bi("Two scenarios · one model at a time (4 models × typical / extreme)", "兩種情境・一次一個模型（4 個模型 × 一般／極端）"), PREP).replace('<li tabindex="0">', '<li tabindex="0" data-p="s10">');
       if (!document.getElementById("bhDoneCss")) document.head.insertAdjacentHTML("beforeend", '<style id="bhDoneCss">.bh-done{margin:8px 0 12px;border:1px solid rgba(243,239,229,.16);border-radius:8px;padding:8px 12px}.bh-done>summary{cursor:pointer;font-size:16px;color:#6fdc9a;font-weight:700}.bh-done>summary small{color:#6fdc9a}.bh-plan .st.prep{color:#e8c46a}.bh-pick li[data-p]{cursor:pointer}.bh-pick li.bh-on{outline:1px solid #9fd8ff;border-radius:6px}.bh-prog{margin:4px 0 8px;padding-left:20px}.bh-prog li{font-size:16px;line-height:1.6}</style>');
       q.innerHTML = '<p class="bh-mh">' + bi(m.label + " (8 GPUs)", m.label + "（8 張卡）") + "</p>" +
-        '<p class="bh-sub">' + bi("Done: typical (short and long answers)", "已完成：一般情境（短回答＋長回答）") + "</p>" +
+        '<p class="bh-sub">' + bi("Done: typical, 4 models (16:21–17:27)", "已完成：一般情境 4 個模型（16:21–17:27）") + "</p>" +
         '<ol class="bh-plan bh-pick">' + open(one).concat(open(whole), open(also)).map(function (x) { return x.k ? x.h.replace('<li tabindex="0">', '<li tabindex="0" data-p="' + x.k + '">') : x.h; }).join("") + scn + "</ol>" + '<div id="bhTsProg"></div>' +
         '<p class="bh-fine">' + bi("Finished tests are on the results page: ", "已完成的測試在結果頁：") + '<a href="hpe2-retest-report.html">' + bi("①–⑨ results report →", "①～⑨ 結果報告 →") + "</a></p>" +
         '<p class="bh-fine">' + bi("Hover or tap a line. ", "滑過或點一下看內容。") + '<a href="customize.html#plan-cases">' + bi("Test-case table →", "測試案例表 →") + '</a>　<a href="scenarios-report.html">' + bi("Two scenarios →", "兩種情境 →") + "</a></p>";

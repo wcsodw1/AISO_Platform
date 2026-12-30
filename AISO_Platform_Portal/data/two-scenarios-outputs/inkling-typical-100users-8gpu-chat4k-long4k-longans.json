@@ -1,0 +1,155 @@
+{
+ "cell": "inkling-typical-100users-8gpu-chat4k-long4k",
+ "status": "done",
+ "rounds": 3,
+ "model": "Inkling 2 Mini",
+ "scenario": "typical",
+ "run_at": "2026-12-30 17:18",
+ "peak_vram_gb": 21.7,
+ "settings": {
+  "quant": "Q4_K_M",
+  "kv": "f16",
+  "cache": "off（--no-cache-prompt、--cache-ram 0；cache_n 必須 0）",
+  "cards": 8,
+  "users": 100,
+  "per_card": {
+   "D": {
+    "L": 9,
+    "T": 4
+   }
+  },
+  "ctx_per_slot": 4686,
+  "out_max": 512,
+  "engine": "llama-b12887-cu1331",
+  "inputs": "合成 SOP（Claude 撰寫）· 製造業工程師 · 長回答版 system · Inkling：長文本 prefill 空思考，工具題 chat API"
+ },
+ "results": {
+  "longtext_4k": {
+   "title": "長文本 4K",
+   "requests": 475,
+   "ok": 475,
+   "ttft_p50_s": 5.346,
+   "ttft_p95_s": 32.554,
+   "tok_s_p50": 5.42,
+   "tok_s_min": 2.05,
+   "grade": "不合格",
+   "input_tokens_p50": 3615,
+   "output_tokens_p50": 324,
+   "cut_at_512_pct": 19.2,
+   "cache_n_max": 0,
+   "peak_vram_gb": 21.7
+  },
+  "chat_4k": {
+   "title": "對話 4K（工具）",
+   "requests": 557,
+   "ok": 557,
+   "ttft_p50_s": 5.431,
+   "ttft_p95_s": 26.858,
+   "tok_s_p50": 5.98,
+   "tok_s_min": 1.23,
+   "grade": "不合格",
+   "input_tokens_p50": 3405,
+   "output_tokens_p50": 80,
+   "cut_at_512_pct": 0.0,
+   "cache_n_max": 0,
+   "peak_vram_gb": 21.7
+  }
+ },
+ "formula": null,
+ "examples": {
+  "longtext_4k": [
+   {
+    "question": "晶圓上出現水痕要先檢查什麼？",
+    "document_head": "［文件1］《濕式清洗槽作業 SOP》（SOP-ET-003）§9 清洗與乾燥品質管制 9.1 每台每日投監控片 2 片，量測微粒（MET-02）與金屬（MET-06，每週 2 次）。 | 項目 | 管制上限 | 超限處置 | |---|---|---| | 0.065 微米以上微粒增加 | 30 顆 | 停槽、檢查過濾與乾燥 | | 金屬（鐵、銅、鎳各自） | 1×10¹⁰ atoms/cm² |",
+    "input_tokens": 3615,
+    "answer": "結論：先檢查拉升速度是否超過 3 毫米/秒。\n\n- 水痕多出現在親水與疏水交界圖形，出現時檢查拉升速度是否超過 3 毫米/秒［9.3］。\n- 水痕管制上限為 0 處，超限處置為停用乾燥模組［9.1］。\n\n注意事項：\n- 若水痕超限，依［9.1］停用乾燥模組；若拉升速度超過 3 毫米/秒，需依［9.3］處理。\n- 文件未載明水痕出現後的具體通報對象或額外處置流程。",
+    "tool_calls": [],
+    "output_tokens": 174,
+    "cut_at_512": false,
+    "ttft_s": 11.262,
+    "tok_s": 6.73,
+    "cache_n": 0,
+    "reasoning_chars": null
+   },
+   {
+    "question": "幫我列一張 TRK-04 接班點檢表。",
+    "document_head": "［文件1］《塗佈顯影製程管制 SOP》（SOP-LI-001）§5 作業前點檢 ### 5.1 每班點檢 5.1.1 接班後 1 小時內完成下表，未完成前該機台不得派工。 | 項目 | 標準 | 異常處置 | |---|---|---| | 光阻瓶剩餘量與到期日 | 剩餘高於 15%、未過期 | 更換並依第 8 節排泡 | | 顯影液供應壓力 | 0.8～1.2 kg/cm² | 通知廠務值班 |",
+    "input_tokens": 3615,
+    "answer": "結論：TRK-04 接班點檢表可依［5.1.1］與［5.3.1］列出，但實際數值、合格判定與恢復時間必須由現場點檢人員實際確認後填寫，不能由文件推測。\n\n操作步驟或判定方式：\n- 接班後 1 小時內完成點檢表；未完成前該機台不得派工［5.1.1］。\n- 點檢須至機台現場確認實物，不得僅抄錄前一班讀值；系統比對連續 3 班讀值完全相同的項目會提示覆核［5.3.1］。\n- 每班點檢項目與標準：\n  - 光阻瓶剩餘量與到期日：剩餘高於 15%、未過期；異常時更換並依第 8 節排泡［5.1.1］。\n  - 顯影液供應壓力：0.8～1.2 kg/cm²；異常時通知廠務值班［5.1.1］。\n  - 杯內排氣風壓：設定值 ±10%；異常時停用該杯［5.1.1］。\n  - 熱板溫度讀值：設定值 ±0.3°C；異常時停用該熱板［5.1.1］。\n  - 噴嘴待機位置與滴液：無滴液、無結晶；異常時清潔並空打 3 次［5.1.1］。\n  - 胺類濃度：低於 2 ppb；異常時停投化學放大型產品［5.1.1］。\n  - 環境溫濕度：23°C ±0.5°C、45% ±3%；異常時通知廠務值班［5.1.1］。\n- 點檢結果輸入 MES；任一項不合格時系統鎖定對應模組［5.1.2］。\n- 單一模組不合格時只鎖定該模組，機台其他模組仍可派",
+    "tool_calls": [],
+    "output_tokens": 512,
+    "cut_at_512": true,
+    "ttft_s": 13.648,
+    "tok_s": 5.86,
+    "cache_n": 0,
+    "reasoning_chars": null
+   },
+   {
+    "question": "偵測器故障沒有備品時，那個供氣點能繼續供氣嗎？",
+    "document_head": "［文件1］《特殊氣體供應系統作業 SOP》（SOP-FA-002）§9 洩漏偵測系統 ### 9.1 偵測點配置 9.1.1 GC 排氣、VMB 排氣、機台氣體盤、作業區呼吸帶高度與排放口各設偵測點。 9.1.2 偵測反應時間（T90）需在 30 秒內，取樣管長度不超過 30 公尺。 ### 9.2 警報分段 9.2.1 第一段：聲光警報、中控通知、人員撤離該作業點並查明。 9.2.2 第二段：自",
+    "input_tokens": 3615,
+    "answer": "結論：不能繼續供氣；該供氣點需停止供氣。\n\n- 偵測器故障或維修時，需以同型備用偵測器替代；無替代時該供氣點停止供氣［9.3.1］。\n- 若偵測器故障導致第一段警報經確認為儀器故障，屬丙級處理，需修復儀器、記錄，復氣核定為廠務課課長［10.1］。\n- 若為實際洩漏，屬乙級處理，需遮斷該分路、作業區撤離、查漏，復氣核定為部經理［10.1］。\n\n注意事項與例外：\n- 文件未載明故障偵測器是否可暫時以其他型號替代；僅載明「同型備用偵測器」［9.3.1］。\n- 不得以調高設定值或屏蔽訊號處理誤警報；屏蔽僅限保養，需廠務課課長同意並指定替代監看，最長 8 小時［9.3.2］。\n- 需要通報的對象：依情況通報氣體工程師（換瓶/作業偏差）、廠務課課長（誤警報/儀器故障核定）、部經理（實際洩漏/乙級復氣核定）［7.3.1］［10.1］。",
+    "tool_calls": [],
+    "output_tokens": 350,
+    "cut_at_512": false,
+    "ttft_s": 6.704,
+    "tok_s": 4.22,
+    "cache_n": 0,
+    "reasoning_chars": null
+   }
+  ],
+  "chat_4k": [
+   {
+    "question": "查一下 lot N2412-0163 在CMP站後的良率，跟昨天的平均比。",
+    "document_head": "{\"step\": \"ETCH\", \"range\": \"last_week\", \"lots\": 113, \"wafers\": 2338, \"avg_yield_pct\": 95.78, \"p10_yield_pct\": 86.77, \"worst_lots\": [{\"lot\": \"N2412-0388\", \"yield_pct\": 89.15}, {\"lot\": \"N2412-0398\", \"yie",
+    "input_tokens": 3405,
+    "answer": "Need query lot yield CMP and yesterday avg CMP.query_lot_yield{\"lot\":\"N2412-0163\",\"step\":\"CMP\"}query_yield_avg{\"range\":\"yesterday\",\"step\":\"CMP\"}",
+    "tool_calls": [
+     "query_lot_yield({\"lot\":\"N2412-0163\",\"step\":\"CMP\"})",
+     "query_yield_avg({\"range\":\"yesterday\",\"step\":\"CMP\"})"
+    ],
+    "output_tokens": 109,
+    "cut_at_512": false,
+    "ttft_s": 6.014,
+    "tok_s": 5.08,
+    "cache_n": 0,
+    "reasoning_chars": 47
+   },
+   {
+    "question": "把濕式清洗站 蝕刻率 近 14 天的 SPC 畫成趨勢圖，超出管制的點要標出來。",
+    "document_head": "{\"step\": \"DIFF\", \"range\": \"last_week\", \"lots\": 96, \"wafers\": 3451, \"avg_yield_pct\": 91.68, \"p10_yield_pct\": 86.99, \"worst_lots\": [{\"lot\": \"N2412-0663\", \"yield_pct\": 88.87}, {\"lot\": \"N2412-0292\", \"yiel",
+    "input_tokens": 3405,
+    "answer": "Need query SPC for WET step, item 蝕刻率, 14 days.query_spc{\"days\":14,\"item\":\"蝕刻率\",\"step\":\"WET\"}",
+    "tool_calls": [
+     "query_spc({\"days\":14,\"item\":\"蝕刻率\",\"step\":\"WET\"})"
+    ],
+    "output_tokens": 71,
+    "cut_at_512": false,
+    "ttft_s": 6.119,
+    "tok_s": 4.99,
+    "cache_n": 0,
+    "reasoning_chars": 47
+   },
+   {
+    "question": "PVD-02 的 膜厚 這 30 天有沒有超出管制？有的話開單給薄膜課。",
+    "document_head": "{\"step\": \"LITHO\", \"range\": \"last_week\", \"lots\": 90, \"wafers\": 1231, \"avg_yield_pct\": 97.21, \"p10_yield_pct\": 84.65, \"worst_lots\": [{\"lot\": \"N2412-0434\", \"yield_pct\": 78.09}, {\"lot\": \"N2412-0719\", \"yie",
+    "input_tokens": 3405,
+    "answer": "Need query SPC for PVD-02? Step? PVD likely TF. Query SPC step TF item 膜厚 days 30 tool PVD-02.query_spc{\"days\":30,\"item\":\"膜厚\",\"step\":\"TF\",\"tool\":\"PVD-02\"}",
+    "tool_calls": [
+     "query_spc({\"days\":30,\"item\":\"膜厚\",\"step\":\"TF\",\"tool\":\"PVD-02\"})"
+    ],
+    "output_tokens": 96,
+    "cut_at_512": false,
+    "ttft_s": 6.152,
+    "tok_s": 3.76,
+    "cache_n": 0,
+    "reasoning_chars": 94
+   }
+  ]
+ },
+ "scan": {
+  "ip": 0,
+  "path": 0,
+  "person_or_customer_name": 0
+ }
+}

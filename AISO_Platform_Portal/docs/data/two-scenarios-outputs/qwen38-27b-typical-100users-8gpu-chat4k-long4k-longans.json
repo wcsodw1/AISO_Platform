@@ -1,0 +1,175 @@
+{
+ "cell": "qwen38-27b-typical-100users-8gpu-chat4k-long4k",
+ "status": "done",
+ "rounds": 3,
+ "model": "Qwen3.8 27B",
+ "scenario": "typical",
+ "run_at": "2026-12-30 17:03",
+ "peak_vram_gb": 22.5,
+ "settings": {
+  "quant": "Q4_K_M",
+  "kv": "f16",
+  "cache": "off（--no-cache-prompt、--cache-ram 0；cache_n 必須 0）",
+  "cards": 8,
+  "users": 100,
+  "per_card": {
+   "C": {
+    "L": 9,
+    "T": 4
+   }
+  },
+  "ctx_per_slot": 4686,
+  "out_max": 512,
+  "engine": "llama-b12887-cu1331",
+  "inputs": "合成 SOP（Claude 撰寫）· 製造業工程師 · 長回答版 system"
+ },
+ "results": {
+  "longtext_4k": {
+   "title": "長文本 4K",
+   "requests": 468,
+   "ok": 468,
+   "ttft_p50_s": 2.774,
+   "ttft_p95_s": 13.256,
+   "tok_s_p50": 9.9,
+   "tok_s_min": 5.99,
+   "grade": "不合格",
+   "input_tokens_p50": 3120,
+   "output_tokens_p50": 354,
+   "cut_at_512_pct": 25.9,
+   "cache_n_max": 0,
+   "peak_vram_gb": 22.5
+  },
+  "chat_4k": {
+   "title": "對話 4K（工具）",
+   "requests": 832,
+   "ok": 832,
+   "ttft_p50_s": 2.731,
+   "ttft_p95_s": 13.507,
+   "tok_s_p50": 11.17,
+   "tok_s_min": 3.06,
+   "grade": "不合格",
+   "input_tokens_p50": 2808,
+   "output_tokens_p50": 52,
+   "cut_at_512_pct": 0.0,
+   "cache_n_max": 0,
+   "peak_vram_gb": 22.5
+  }
+ },
+ "formula": {
+  "vram": {
+   "predicted_gb": 29.7,
+   "measured_peak_gb": 22.5,
+   "diff_pct": -24.4,
+   "over_15": true,
+   "formula": "（權重 ＋ 12.5 × 每請求 KV ＋ 5 GB）× 1.15",
+   "red": true,
+   "why": "公式用平均輸入算 KV，加 5 GB 開銷再乘 1.15；llama.cpp 實際是開機保留整個 ctx，一般情境 ctx 小，所以公式偏高。"
+  },
+  "speed": {
+   "page_N": 5,
+   "predicted_ge20": false,
+   "predicted_tok_s": 8.0,
+   "measured_p50": 10.8,
+   "measured_min": 3.06,
+   "diff_pct": 35.0,
+   "over_15": true,
+   "red": true,
+   "why": "頁面的 N 是單卡、單一長度、短提示量的；這裡每卡 13 人、一直有新的 4K 提示在做 prefill，解碼被打斷，每人速度掉很多。另外頁面的 Gemma 是 31B（dense），這次是 26B（MoE）。"
+  }
+ },
+ "examples": {
+  "longtext_4k": [
+   {
+    "question": "ETCH-05 開腔時防護具和清潔方式跟其他機台有什麼不同？",
+    "document_head": "［文件1］《乾蝕刻設備定期保養 SOP》（SOP-ET-001）§11 月保養開腔與清潔 ### 11.1 開腔順序 11.1.1 確認第 7、8 節完成並簽認後，拆除上蓋連接之射頻銅帶與氣體管接頭，管口立即以潔淨封帽封住。 11.1.2 以升降機構開蓋至定位後插入固定插銷；未插銷前任何人不得將手或頭置於蓋下。 11.1.3 拍攝開腔原始狀態照片至少 4 張（上電極、腔壁、邊環、排氣口），上傳至 ",
+    "input_tokens": 3120,
+    "answer": "ETCH-05 開腔時需額外佩戴全面罩，且清潔時須以少量去離子水逐區擦拭並立即密封，以應對氯系副產物風險與避免反應氣體累積。\n\n**操作步驟與判定方式：**\n*   **防護具差異**：ETCH-05 金屬蝕刻腔開啟時，除標準防護具外，另需佩戴全面罩，原因是氯系副產物遇水氣會釋出刺激性氣體［6.2.2］。\n*   **清潔方式差異**：ETCH-05 清潔時以少量去離子水逐區擦拭，每區擦完即收入密封袋，目的是避免反應氣體累積［11.2.3］。\n*   **吹淨循環差異**：雖然非直接開腔清潔步驟，但相關準備中 ETCH-05 的氮氣吹淨循環數需不少於 40 個循環（一般機台為 20 個）［7.2.3］。\n\n**注意事項、例外狀況與通報對象：**\n*   **注意事項**：\n    *   佩戴全面罩前，若使用半面罩需先做正壓與負壓密合檢查，密合不良者須改用動力送風式面罩［6.5.4］。\n    *   濾罐開封後累積使用 8 小時或開封滿 30 天即需更換［6.2.3］。\n    *   清潔時身體不得探入腔內超過肩部，且吸盤表面僅允許以無塵布輕拭，不得使用研磨墊［11.4 段落說明］。\n*   **例外狀況**：\n    *   若清潔過程中發現不屬於正常副產物的異物（如金屬屑、陶瓷碎片），須先拍照記錄位置並密封保存，來源不明時腔體不得關閉［11.6 段落說明］。\n*   **通報對象**：\n    *   發現異物且來源不明時，由**課長**決定是否擴大拆檢［11.6 段落說明］。\n    *   若吸盤表面刮痕長度超過 5 毫米，須拍照並通知**製程工程師**評估氦氣背壓影響［11.4 段落說明］。\n    *   若",
+    "tool_calls": [],
+    "output_tokens": 512,
+    "cut_at_512": true,
+    "ttft_s": 2.819,
+    "tok_s": 8.5,
+    "cache_n": 0,
+    "reasoning_chars": null
+   },
+   {
+    "question": "同一台曝光機一天內因同原因重工三批，可以繼續投片嗎？",
+    "document_head": "［文件1］《重工（Rework）作業規範》（SOP-LI-004）§5 重工基本原則 5.1 先確認數據，再判定重工。 5.1.1 量測值超規時，值班工程師應先確認量測機台當班之標準片驗證結果、量測配方版本及量測點影像是否正確對位。 5.1.2 若懷疑量測錯誤，得在另一台同型量測機台複測一次。複測僅限一次，兩次結果差異大於規格寬度的 10% 時，以標準片重新驗證兩台量測機台，不得挑選較好的數值作為",
+    "input_tokens": 3120,
+    "answer": "不可以，該機台該配方必須停止投片，待設備課與黃光課確認原因後方可恢復。\n\n**操作步驟或判定方式：**\n1. 當同一機台、同一原因代碼於 24 小時內累計 3 批重工時，該機台該配方應立即停止投片［5.2.2］。\n2. 需等待設備課與黃光課確認原因後，方可恢復投片［5.2.2］。\n\n**注意事項、例外狀況與需要通報的對象：**\n*   **注意事項**：重工單開立時必須填寫原因代碼；若原因未明，須填「RW-99 調查中」，並須於 72 小時內更新為確定代碼［5.2.1］。\n*   **例外狀況**：文件未載明此停止投片規定有任何例外狀況。\n*   **需要通報的對象**：設備課、黃光課［5.2.2］。",
+    "tool_calls": [],
+    "output_tokens": 222,
+    "cut_at_512": false,
+    "ttft_s": 2.495,
+    "tok_s": 9.87,
+    "cache_n": 0,
+    "reasoning_chars": null
+   },
+   {
+    "question": "季保養後金屬污染要低於多少才能放行？",
+    "document_head": "［文件1］《CMP 設備保養 SOP》（SOP-CM-003）§16 保養後復機驗證 16.1 驗證分級 16.1.1 簡易驗證用於 B 級；標準驗證用於 C 級；完整驗證用於 D、E 級及研磨頭重整、平台拆裝。 16.2 驗證項目與允收 | 驗證項目 | 簡易 | 標準 | 完整 | 允收條件 | |---|---|---|---|---| | 研磨率監控片 | 每平台 1 片 | 每平台 2 ",
+    "input_tokens": 3120,
+    "answer": "季保養（C 級）的金屬污染項目在文件中規定為「不需」執行，因此沒有設定金屬污染的放行限值。\n\n**操作步驟與判定方式：**\n*   依據驗證分級，C 級保養對應「標準驗證」［16.1.1］。\n*   在「標準驗證」的驗證項目表中，「金屬污染」欄位標註為「不需」［16.2］。\n*   金屬污染量測僅適用於「完整驗證」（D、E 級及研磨頭重整、平台拆裝），其允收條件為銅、鐵 < 5×10¹⁰ atoms/cm²［16.2］。\n\n**注意事項、例外狀況與通報對象：**\n*   **注意事項**：若進行的是 D 級或 E 級保養，或涉及研磨頭重整、平台拆裝，則必須執行金屬污染量測，且需將研磨後 4 小時內送量測，期間存放於專用 FOUP 以避免交叉污染［16.6.3］。\n*   **例外狀況**：文件未載明 C 級保養在特定異常情況下需額外執行金屬污染量測的規定。\n*   **通報對象**：若驗證失敗（例如其他項目不合格），第二次不合格需課長知悉並開立異常單［16.3.2］。",
+    "tool_calls": [],
+    "output_tokens": 300,
+    "cut_at_512": false,
+    "ttft_s": 2.039,
+    "tok_s": 7.74,
+    "cache_n": 0,
+    "reasoning_chars": null
+   }
+  ],
+  "chat_4k": [
+   {
+    "question": "lot N2412-0164 現在卡在哪一台？等多久了？",
+    "document_head": "{\"step\": \"LITHO\", \"range\": \"last_week\", \"lots\": 150, \"wafers\": 2402, \"avg_yield_pct\": 97.3, \"p10_yield_pct\": 91.5, \"worst_lots\": [{\"lot\": \"N2412-0963\", \"yield_pct\": 83.57}, {\"lot\": \"N2412-0503\", \"yiel",
+    "input_tokens": 2808,
+    "answer": "query_wip{\"step\":\"LITHO\",\"status\":\"all\"}",
+    "tool_calls": [
+     "query_wip({\"step\":\"LITHO\",\"status\":\"all\"})"
+    ],
+    "output_tokens": 40,
+    "cut_at_512": false,
+    "ttft_s": 2.531,
+    "tok_s": 10.98,
+    "cache_n": 0,
+    "reasoning_chars": null
+   },
+   {
+    "question": "把植入站 劑量 近 14 天的 SPC 畫成趨勢圖，超出管制的點要標出來。",
+    "document_head": "{\"step\": \"ETCH\", \"range\": \"this_week\", \"lots\": 92, \"wafers\": 3205, \"avg_yield_pct\": 94.65, \"p10_yield_pct\": 84.49, \"worst_lots\": [{\"lot\": \"N2412-0969\", \"yield_pct\": 82.27}, {\"lot\": \"N2412-0743\", \"yiel",
+    "input_tokens": 2808,
+    "answer": "query_spc{\"step\":\"IMP\",\"item\":\"劑量\",\"days\":14}",
+    "tool_calls": [
+     "query_spc({\"step\":\"IMP\",\"item\":\"劑量\",\"days\":14})"
+    ],
+    "output_tokens": 52,
+    "cut_at_512": false,
+    "ttft_s": 4.313,
+    "tok_s": 7.31,
+    "cache_n": 0,
+    "reasoning_chars": null
+   },
+   {
+    "question": "把CMP站等待超過 24 小時的 lot 列成表，依等待時間排序。",
+    "document_head": "{\"step\": \"LITHO\", \"range\": \"today\", \"lots\": 131, \"wafers\": 3329, \"avg_yield_pct\": 95.75, \"p10_yield_pct\": 89.37, \"worst_lots\": [{\"lot\": \"N2412-0792\", \"yield_pct\": 86.74}, {\"lot\": \"N2412-0901\", \"yield_",
+    "input_tokens": 2808,
+    "answer": "query_wip{\"step\":\"CMP\",\"status\":\"waiting\",\"min_wait_hours\":24}",
+    "tool_calls": [
+     "query_wip({\"step\":\"CMP\",\"status\":\"waiting\",\"min_wait_hours\":24})"
+    ],
+    "output_tokens": 52,
+    "cut_at_512": false,
+    "ttft_s": 6.224,
+    "tok_s": 13.05,
+    "cache_n": 0,
+    "reasoning_chars": null
+   }
+  ]
+ },
+ "scan": {
+  "ip": 0,
+  "path": 0,
+  "person_or_customer_name": 0
+ }
+}

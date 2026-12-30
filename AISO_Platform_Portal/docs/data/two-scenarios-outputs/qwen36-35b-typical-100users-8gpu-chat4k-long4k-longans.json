@@ -1,0 +1,175 @@
+{
+ "cell": "qwen36-35b-typical-100users-8gpu-chat4k-long4k",
+ "status": "done",
+ "rounds": 3,
+ "model": "Qwen3.6 35B",
+ "scenario": "typical",
+ "run_at": "2026-12-30 16:59",
+ "peak_vram_gb": 24.7,
+ "settings": {
+  "quant": "Q4_K_M",
+  "kv": "f16",
+  "cache": "off（--no-cache-prompt、--cache-ram 0；cache_n 必須 0）",
+  "cards": 8,
+  "users": 100,
+  "per_card": {
+   "B": {
+    "L": 9,
+    "T": 4
+   }
+  },
+  "ctx_per_slot": 4686,
+  "out_max": 512,
+  "engine": "llama-b12887-cu1331",
+  "inputs": "合成 SOP（Claude 撰寫）· 製造業工程師 · 長回答版 system"
+ },
+ "results": {
+  "longtext_4k": {
+   "title": "長文本 4K",
+   "requests": 504,
+   "ok": 504,
+   "ttft_p50_s": 1.444,
+   "ttft_p95_s": 7.453,
+   "tok_s_p50": 16.69,
+   "tok_s_min": 9.78,
+   "grade": "可接受",
+   "input_tokens_p50": 3119,
+   "output_tokens_p50": 291,
+   "cut_at_512_pct": 12.7,
+   "cache_n_max": 0,
+   "peak_vram_gb": 24.7
+  },
+  "chat_4k": {
+   "title": "對話 4K（工具）",
+   "requests": 858,
+   "ok": 858,
+   "ttft_p50_s": 1.518,
+   "ttft_p95_s": 7.424,
+   "tok_s_p50": 19.05,
+   "tok_s_min": 5.52,
+   "grade": "可接受",
+   "input_tokens_p50": 2808,
+   "output_tokens_p50": 52,
+   "cut_at_512_pct": 0.0,
+   "cache_n_max": 0,
+   "peak_vram_gb": 24.7
+  }
+ },
+ "formula": {
+  "vram": {
+   "predicted_gb": 33.0,
+   "measured_peak_gb": 24.7,
+   "diff_pct": -25.2,
+   "over_15": true,
+   "formula": "（權重 ＋ 12.5 × 每請求 KV ＋ 5 GB）× 1.15",
+   "red": true,
+   "why": "公式用平均輸入算 KV，加 5 GB 開銷再乘 1.15；llama.cpp 實際是開機保留整個 ctx，一般情境 ctx 小，所以公式偏高。"
+  },
+  "speed": {
+   "page_N": 10,
+   "predicted_ge20": false,
+   "predicted_tok_s": 16.0,
+   "measured_p50": 18.3,
+   "measured_min": 5.52,
+   "diff_pct": 14.4,
+   "over_15": false,
+   "red": false,
+   "why": ""
+  }
+ },
+ "examples": {
+  "longtext_4k": [
+   {
+    "question": "開蓋前量到酸性氣體 0.8 ppm，可以直接開嗎？",
+    "document_head": "［文件1］《乾蝕刻設備定期保養 SOP》（SOP-ET-001）§7 降溫、氮氣吹淨與破真空 ### 7.1 降溫 7.1.1 結束最後一批生產後執行乾式清潔配方 180 秒，清除表面聚合物。 7.1.2 關閉射頻與靜電吸盤電壓，將電極溫控設定由製程溫度調至 25°C，腔壁加熱器設定為 30°C。 7.1.3 降溫至少 45 分鐘；上電極表面實測低於 40°C、下電極低於 35°C 方可進入吹淨。",
+    "input_tokens": 3119,
+    "answer": "不可以直接開蓋。\n\n1.  根據［7.3.2］，開蓋前偵測酸性氣體讀值須低於 0.5 ppm，0.8 ppm 已超標，因此必須先蓋回腔蓋。\n2.  根據［7.3.2］，超標後需再執行 10 個氮氣吹淨循環，並重新進行量測。\n3.  若第二次量測仍超標，則必須停止作業並通知值班領班與 EHS 人員（依據［7.3.3］）。\n\n注意事項與例外狀況：\n*   吹淨循環次數不得因偵測器讀值低而縮減，必須完整執行規定次數（［7.2.5］及文件未載明之補充說明段落）。\n*   若為上一批使用氯系配方的機台（非 ETCH-05），吹淨循環次數應比照 ETCH-05 執行不少於 40 個循環（文件未載明之補充說明段落）。\n*   若吹淨中斷超過 10 分鐘，循環數需歸零重算（［7.2.5］）。\n*   若開蓋前距離上次吹淨完成已超過 8 小時，開蓋前須重做 5 個循環並重新量測（文件未載明之補充說明段落）。\n*   通報對象為值班領班與 EHS 人員（［7.3.3］）。",
+    "tool_calls": [],
+    "output_tokens": 332,
+    "cut_at_512": false,
+    "ttft_s": 1.332,
+    "tok_s": 12.87,
+    "cache_n": 0,
+    "reasoning_chars": null
+   },
+   {
+    "question": "夜班製程工程師打電話沒接，領班接下來怎麼辦？",
+    "document_head": "［文件1］《乾蝕刻製程管制與異常處理 SOP》（SOP-ET-002）§7 異常通報與第一線圍堵 ### 7.1 前 15 分鐘 7.1.1 值班領班收到 SPC 或 MES 警報後，15 分鐘內確認腔體已停止派工。若系統未自動停止，領班手動在 MES 鎖定。 7.1.2 正在腔內的晶圓讓配方完成當片，不得中途中止，除非出現電弧、壓力失控或終點訊號完全消失。 7.1.3 尚未進腔的同批晶圓留在 F",
+    "input_tokens": 3119,
+    "answer": "1. 領班應先通知製程工程師的代理人，若代理人亦未回應，則需繼續往上通知課長。\n\n2. 操作步驟與判定方式：\n   - 通知代理人：值班領班在通知夜班製程工程師後，若 **20 分鐘內** 未收到回應，應立即通知製程工程師的代理人［7.2.3］。\n   - 通知課長：若通知代理人後，再經過 **20 分鐘** 仍未收到回應，領班須通知課長［7.2.3］。\n\n3. 注意事項、例外狀況與需要通報的對象：\n   - **通報時限**：整個通知流程有明確的時限要求（20分鐘+20分鐘），不可延遲。\n   - **通報內容**：在進行上述通報時，領班應確保已準備好必要的通報內容，至少包含：腔體、配方、異常項目與量值、受影響 lot、已做處置［7.2.4］。\n   - **記錄要求**：所有透過口頭或即時訊息取得的指示，須在 **30 分鐘內** 補記於維修單的事件紀錄中［7.4.1］。\n   - **文件未載明**：文件未說明若課長也無法聯繫時的後續處理流程。",
+    "tool_calls": [],
+    "output_tokens": 294,
+    "cut_at_512": false,
+    "ttft_s": 2.291,
+    "tok_s": 13.22,
+    "cache_n": 0,
+    "reasoning_chars": null
+   },
+   {
+    "question": "向量圖呈放射狀，先查哪裡？",
+    "document_head": "［文件1］《曝光製程異常處理 SOP》（SOP-LI-002）§9 overlay 異常排除 ### 9.1 依向量圖判斷 | 向量圖樣 | 主要方向 | 優先檢查 | |---|---|---| | 整片同向平移 | 平移項 | 對準標記品質、回饋歷史、晶圓缺口定位 | | 向外放射 | 晶圓倍率 | 晶圓溫度、前層應力、承載台溫控 | | 漩渦狀 | 晶圓旋轉 | 預對準、傳送手臂位置 | |",
+    "input_tokens": 3119,
+    "answer": "結論：向量圖呈向外放射狀時，主要方向為晶圓倍率，應優先檢查晶圓溫度、前層應力與承載台溫控。\n\n操作步驟與判定方式：\n1. 確認向量圖樣為「向外放射」，判定其主要方向為「晶圓倍率」，並優先檢查「晶圓溫度、前層應力、承載台溫控」［9.1］。\n2. 若確認為倍率異常，需進一步確認浸潤水或承載台冷卻水溫度，其中 SCN-05 浸潤水溫控標準為 22.00°C ±0.01°C［9.1.2］。\n3. 若晶圓由塗佈端送入曝光機後在溫控盤停留不足 45 秒，也會造成倍率偏移（表現為首片偏移較大、後續片收斂），此時應檢查傳送時序，而非調整倍率補償［9.7］。\n\n注意事項、例外狀況與需要通報的對象：\n1. 文件未載明若檢查上述項目後異常仍無法排除時的具體後續步驟。\n2. 文件未載明此類異常發生時，依據 §8 應歸屬何種分級（A/B/C/D）及對應的通報對象與時限。\n3. 文件未載明若因倍率異常導致超規時，是否適用 §9.3 的「超出可回饋範圍時不得擴大回饋上限」之處理原則。",
+    "tool_calls": [],
+    "output_tokens": 333,
+    "cut_at_512": false,
+    "ttft_s": 5.008,
+    "tok_s": 15.18,
+    "cache_n": 0,
+    "reasoning_chars": null
+   }
+  ],
+  "chat_4k": [
+   {
+    "question": "lot N2412-0164 現在卡在哪一台？等多久了？",
+    "document_head": "{\"step\": \"LITHO\", \"range\": \"last_week\", \"lots\": 150, \"wafers\": 2402, \"avg_yield_pct\": 97.3, \"p10_yield_pct\": 91.5, \"worst_lots\": [{\"lot\": \"N2412-0963\", \"yield_pct\": 83.57}, {\"lot\": \"N2412-0503\", \"yiel",
+    "input_tokens": 2808,
+    "answer": "query_wip{\"step\":\"LITHO\",\"status\":\"all\"}",
+    "tool_calls": [
+     "query_wip({\"step\":\"LITHO\",\"status\":\"all\"})"
+    ],
+    "output_tokens": 40,
+    "cut_at_512": false,
+    "ttft_s": 2.204,
+    "tok_s": 19.09,
+    "cache_n": 0,
+    "reasoning_chars": null
+   },
+   {
+    "question": "把植入站 劑量 近 14 天的 SPC 畫成趨勢圖，超出管制的點要標出來。",
+    "document_head": "{\"step\": \"ETCH\", \"range\": \"this_week\", \"lots\": 92, \"wafers\": 3205, \"avg_yield_pct\": 94.65, \"p10_yield_pct\": 84.49, \"worst_lots\": [{\"lot\": \"N2412-0969\", \"yield_pct\": 82.27}, {\"lot\": \"N2412-0743\", \"yiel",
+    "input_tokens": 2808,
+    "answer": "query_spc{\"step\":\"IMP\",\"item\":\"劑量\",\"days\":14}",
+    "tool_calls": [
+     "query_spc({\"step\":\"IMP\",\"item\":\"劑量\",\"days\":14})"
+    ],
+    "output_tokens": 52,
+    "cut_at_512": false,
+    "ttft_s": 1.976,
+    "tok_s": 22.79,
+    "cache_n": 0,
+    "reasoning_chars": null
+   },
+   {
+    "question": "把CMP站等待超過 24 小時的 lot 列成表，依等待時間排序。",
+    "document_head": "{\"step\": \"LITHO\", \"range\": \"today\", \"lots\": 131, \"wafers\": 3329, \"avg_yield_pct\": 95.75, \"p10_yield_pct\": 89.37, \"worst_lots\": [{\"lot\": \"N2412-0792\", \"yield_pct\": 86.74}, {\"lot\": \"N2412-0901\", \"yield_",
+    "input_tokens": 2808,
+    "answer": "query_wip{\"step\":\"CMP\",\"min_wait_hours\":24,\"status\":\"waiting\"}",
+    "tool_calls": [
+     "query_wip({\"step\":\"CMP\",\"min_wait_hours\":24,\"status\":\"waiting\"})"
+    ],
+    "output_tokens": 52,
+    "cut_at_512": false,
+    "ttft_s": 1.55,
+    "tok_s": 26.22,
+    "cache_n": 0,
+    "reasoning_chars": null
+   }
+  ]
+ },
+ "scan": {
+  "ip": 0,
+  "path": 0,
+  "person_or_customer_name": 0
+ }
+}

@@ -1,0 +1,175 @@
+{
+ "cell": "gemma26b-typical-100users-8gpu-chat4k-long4k",
+ "status": "done",
+ "rounds": 3,
+ "model": "Gemma 4 26B",
+ "scenario": "typical",
+ "run_at": "2026-12-30 16:54",
+ "peak_vram_gb": 22.2,
+ "settings": {
+  "quant": "Q4_K_M",
+  "kv": "f16",
+  "cache": "off（--no-cache-prompt、--cache-ram 0；cache_n 必須 0）",
+  "cards": 8,
+  "users": 100,
+  "per_card": {
+   "A": {
+    "L": 9,
+    "T": 4
+   }
+  },
+  "ctx_per_slot": 4686,
+  "out_max": 512,
+  "engine": "llama-b12887-cu1331",
+  "inputs": "合成 SOP（Claude 撰寫）· 製造業工程師 · 長回答版 system"
+ },
+ "results": {
+  "longtext_4k": {
+   "title": "長文本 4K",
+   "requests": 517,
+   "ok": 517,
+   "ttft_p50_s": 1.996,
+   "ttft_p95_s": 8.231,
+   "tok_s_p50": 10.36,
+   "tok_s_min": 4.41,
+   "grade": "不合格",
+   "input_tokens_p50": 3222,
+   "output_tokens_p50": 278,
+   "cut_at_512_pct": 14.1,
+   "cache_n_max": 0,
+   "peak_vram_gb": 22.2
+  },
+  "chat_4k": {
+   "title": "對話 4K（工具）",
+   "requests": 1156,
+   "ok": 1156,
+   "ttft_p50_s": 2.323,
+   "ttft_p95_s": 6.526,
+   "tok_s_p50": 12.08,
+   "tok_s_min": 3.87,
+   "grade": "可接受",
+   "input_tokens_p50": 2481,
+   "output_tokens_p50": 31,
+   "cut_at_512_pct": 0.0,
+   "cache_n_max": 0,
+   "peak_vram_gb": 22.2
+  }
+ },
+ "formula": {
+  "vram": {
+   "predicted_gb": 29.2,
+   "measured_peak_gb": 22.2,
+   "diff_pct": -24.1,
+   "over_15": true,
+   "formula": "（權重 ＋ 12.5 × 每請求 KV ＋ 5 GB）× 1.15",
+   "red": true,
+   "why": "公式用平均輸入算 KV，加 5 GB 開銷再乘 1.15；llama.cpp 實際是開機保留整個 ctx，一般情境 ctx 小，所以公式偏高。"
+  },
+  "speed": {
+   "page_N": 19,
+   "predicted_ge20": true,
+   "predicted_tok_s": 30.4,
+   "measured_p50": 11.35,
+   "measured_min": 3.87,
+   "diff_pct": -62.7,
+   "over_15": true,
+   "red": true,
+   "why": "頁面的 N 是單卡、單一長度、短提示量的；這裡每卡 13 人、一直有新的 4K 提示在做 prefill，解碼被打斷，每人速度掉很多。另外頁面的 Gemma 是 31B（dense），這次是 26B（MoE）。"
+  }
+ },
+ "examples": {
+  "longtext_4k": [
+   {
+    "question": "蝕刻停止氮化膜的應力目標和規格範圍是多少？",
+    "document_head": "［文件1］《薄膜製程站作業規範》（SOP-TF-001）§9 應力與折射率管制 9.1 應力規格。 | 膜種 | 目標應力（MPa） | 規格（MPa） | 監控頻率 | | --- | --- | --- | --- | | 層間介電氧化膜 | －180 | －260～－100 | 每週 2 次 | | 硬遮罩氧化膜 | －220 | －300～－140 | 每週 2 次 | | 蝕刻停止氮化膜",
+    "input_tokens": 3222,
+    "answer": "蝕刻停止氮化膜的應力目標為 ＋150 MPa，規格範圍為 ＋50～＋250 MPa。\n\n*   根據［9.1］之表格內容判定。",
+    "tool_calls": [],
+    "output_tokens": 47,
+    "cut_at_512": false,
+    "ttft_s": 1.722,
+    "tok_s": 11.08,
+    "cache_n": 0,
+    "reasoning_chars": null
+   },
+   {
+    "question": "放電的順序是什麼，每點要接觸幾秒？",
+    "document_head": "［文件1］《植入機高壓區安全作業 SOP》（SOP-IM-002）§10 放電、驗電與接地 10.1 放電前等待 10.1.1 斷電後等待時間：IMP-01 至少 5 分鐘、IMP-02 至少 3 分鐘、IMP-03 至少 10 分鐘。 10.2 工具檢查 10.2.1 放電棒接地線導通電阻小於 1 歐姆，絕緣握柄無裂痕、油污，限流電阻值在標示值 ±10% 內。 10.2.2 驗電器使用前在已知電",
+    "input_tokens": 3222,
+    "answer": "根據您提供的文件，回答如下：\n\n放電應依序接觸加速段、引出電極、離子源平台、高壓電容端子、高壓纜線端，且每一點需接觸至少 10 秒。\n\n**放電操作步驟：**\n*   配戴額定高於該機台最高電壓等級所需之絕緣手套與面罩，並站於絕緣墊上［10.3.1］。\n*   將放電棒接地端先接到指定接地點，確認牢固後，以單手持棒接觸待放電部位［10.3.2］。\n*   依序進行放電：加速段 $\\rightarrow$ 引出電極 $\\rightarrow$ 離子源平台 $\\rightarrow$ 高壓電容端子 $\\rightarrow$ 高壓纜線端［10.3.3］。\n*   每一點接觸至少 10 秒，全部完成後需重複一輪［10.3.4］。\n*   使用驗電器逐點確認無電壓；若任一點有反應，須重新檢查隔離並回到放電步驟［10.4.1］。\n\n**注意事項、例外狀況與通報對象：**\n*   **注意事項：**\n    *   禁止以工具、手指或任何非指定器材觸碰帶電部試探［10.6.1］。\n    *   禁止在放電棒接地端未接妥前舉起放電棒［10.6.2］。\n    *   監護人需在放電與驗電全程覆誦各點名稱以避免漏點［10.6.4］。\n    *   放電棒接地線導通電阻須小於 1 歐姆，且限流電阻值需在標示值 $\\pm10\\%$ 內［10.2.1］。\n    *   驗電器使用前須在已知電源測試，使用後須再測一次確認功能正常［10.2.2］。\n*   **例外狀況：**\n    *   放電時出現火花屬可預期現象；但若重複放電仍有明顯火花，代表仍有電源未隔離［10.6.3］。\n    *   若驗電出現電",
+    "tool_calls": [],
+    "output_tokens": 512,
+    "cut_at_512": true,
+    "ttft_s": 2.465,
+    "tok_s": 10.54,
+    "cache_n": 0,
+    "reasoning_chars": null
+   },
+   {
+    "question": "掛鎖的人下班了鎖還在，誰可以核准剪鎖？",
+    "document_head": "［文件1］《上鎖掛牌（LOTO）作業規範》（SOP-EH-002）§13 非本人解鎖 13.1 僅在掛鎖者無法到場且該鎖阻礙必要作業時適用，且不得用於趕工。 | 步驟 | 內容 | 執行者 | 時限／要求 | |---|---|---|---| | 1 | 連續聯絡掛鎖者至少 3 次 | 值班領班 | 間隔 10 分鐘以上 | | 2 | 確認掛鎖者已離廠、不在危險區 | 值班領班、門禁紀錄 | ",
+    "input_tokens": 3222,
+    "answer": "在掛鎖者無法到場且該鎖阻礙必要作業時，須由掛鎖者課長與 EHS 兩者共同核准方可解鎖。\n\n**操作步驟與判定方式：**\n1. 值班領班須連續聯絡掛鎖者至少 3 次，且每次間隔 10 分鐘以上［13.1］。\n2. 值班領班須確認掛鎖者已離廠且不在危險區，並完成書面記錄［13.1］。\n3. 由 2 名授權人員於現場確認機台內外無人並進行工具清點，且須各自簽名［13.1］。\n4. 須經由掛鎖者課長與 EHS 核准，兩者缺一不可［13.1］。\n5. 若為夜間無法取得 EHS 到場時，得由 EHS 值勤以電話核准，但課長核准不得由領班代理，且須於次一上班日補簽［13.2］。\n6. 經核准後，由授權人員進行剪鎖或取備用鑰匙，且須有 EHS 見證並拍照留存［13.1］。\n\n**注意事項、例外狀況與需要通報的對象：**\n* **注意事項：**\n    * 此程序僅適用於掛鎖者無法到場且該鎖阻礙必要作業時，嚴禁用於趕工［13.1］。\n    * 剪鎖後該隔離點不得立即送能，授權人員須先掛上自己的鎖重新確認機台狀態，再依第 12 節復歸［13.4.1］。\n    * 每次非本人解鎖均視為異常事件，須於 3 個工作日內完成原因檢討［13.3］。\n* **例外狀況：**\n    * 若掛鎖者在場但遺失鑰匙，由本人與課長共同在場，經 EHS 電話同意後剪鎖，仍須填寫申請單註明為鑰匙遺失［13.5.1］。\n* **需要通報的對象：**\n    * 每次非本人解鎖視為異常事件，需進行原因檢討［13.3］",
+    "tool_calls": [],
+    "output_tokens": 512,
+    "cut_at_512": true,
+    "ttft_s": 8.009,
+    "tok_s": 9.26,
+    "cache_n": 0,
+    "reasoning_chars": null
+   }
+  ],
+  "chat_4k": [
+   {
+    "question": "ETCH-05 跟 ETCH-06 哪一台這個月停機比較久？主要原因是什麼？",
+    "document_head": "{\"results\": [{\"doc_no\": \"SOP-CM-001\", \"title\": \"定期保養 SOP\", \"section\": \"§3.5\", \"snippet\": \"依本節規定，偏移超過管制界限時應先停止投片，通知值班工程師判定。\"}, {\"doc_no\": \"SOP-IM-004\", \"title\": \"作業規範\", \"section\": \"§9.5\", \"snippet\": \"依",
+    "input_tokens": 2481,
+    "answer": "query_downtime{\"range\":\"this_month\",\"tools\":[\"ETCH-05\",\"ETCH-06\"]}",
+    "tool_calls": [
+     "query_downtime({\"range\":\"this_month\",\"tools\":[\"ETCH-05\",\"ETCH-06\"]})"
+    ],
+    "output_tokens": 37,
+    "cut_at_512": false,
+    "ttft_s": 2.05,
+    "tok_s": 16.31,
+    "cache_n": 0,
+    "reasoning_chars": null
+   },
+   {
+    "question": "FUR-07 的 氧化膜厚 這 30 天有沒有超出管制？有的話開單給擴散課。",
+    "document_head": "{\"step\": \"ETCH\", \"range\": \"last_week\", \"lots\": 61, \"wafers\": 1502, \"avg_yield_pct\": 90.59, \"p10_yield_pct\": 86.7, \"worst_lots\": [{\"lot\": \"N2412-0106\", \"yield_pct\": 87.96}, {\"lot\": \"N2412-0551\", \"yield",
+    "input_tokens": 2481,
+    "answer": "query_spc{\"days\":30,\"item\":\"膜厚\",\"step\":\"DIFF\",\"tool\":\"FUR-07\"}",
+    "tool_calls": [
+     "query_spc({\"days\":30,\"item\":\"膜厚\",\"step\":\"DIFF\",\"tool\":\"FUR-07\"})"
+    ],
+    "output_tokens": 37,
+    "cut_at_512": false,
+    "ttft_s": 1.56,
+    "tok_s": 18.59,
+    "cache_n": 0,
+    "reasoning_chars": null
+   },
+   {
+    "question": "CMP-03 跟 CMP-05 哪一台這個月停機比較久？主要原因是什麼？",
+    "document_head": "{\"step\": \"WET\", \"range\": \"last_30_days\", \"lots\": 26, \"wafers\": 1323, \"avg_yield_pct\": 90.78, \"p10_yield_pct\": 84.75, \"worst_lots\": [{\"lot\": \"N2412-0540\", \"yield_pct\": 87.09}, {\"lot\": \"N2412-0604\", \"yi",
+    "input_tokens": 2481,
+    "answer": "query_downtime{\"range\":\"this_month\",\"tools\":[\"CMP-03\",\"CMP-05\"]}",
+    "tool_calls": [
+     "query_downtime({\"range\":\"this_month\",\"tools\":[\"CMP-03\",\"CMP-05\"]})"
+    ],
+    "output_tokens": 35,
+    "cut_at_512": false,
+    "ttft_s": 3.845,
+    "tok_s": 13.35,
+    "cache_n": 0,
+    "reasoning_chars": null
+   }
+  ]
+ },
+ "scan": {
+  "ip": 0,
+  "path": 0,
+  "person_or_customer_name": 0
+ }
+}
