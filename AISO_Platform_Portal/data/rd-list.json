@@ -1201,25 +1201,25 @@
   {
    "category": "部署與服務管理",
    "category_en": "Deployment & serving",
-   "task": "Two Scenarios",
-   "zh": "兩種情境",
+   "task": "Two Scenarios (100 users, 8 GPUs, 4 models)",
+   "zh": "兩種情境（100 人、8 卡、4 模型）",
    "priority": "P1",
    "owner": "David",
    "status": "doing",
-   "desc": "100 人、8 卡，一次一個模型（4 個模型輪流），一般（4K／4K）與極端（64K／16K）的壓力上限；腳本與輸入文件已上線，開跑等待核准",
+   "desc": "100 人、8 卡，一次一個模型（4 個模型輪流），一般（4K／4K）與極端（64K／16K）的壓力上限；一般情境 3 個模型完成（短＋長回答），只有 Qwen3.6 可接受；Inkling 與極端情境待跑",
    "href": "scenarios-report.html",
    "added": "2026-12-30",
    "done": null,
    "stages": [
-    "wait",
-    "wait",
-    "wait",
+    "done",
+    "done",
+    "doing",
     "wait"
    ],
    "now": {
-    "kind": "idle",
-    "zh": "一般情境完成（短回答 16:21–16:46、長回答 16:52–17:07；Gemma、Qwen3.6、Qwen3.8）：只有 Qwen3.6 可接受；Inkling 與極端情境未跑",
-    "en": "Waiting for approval: runs once the question set is decided (24 rounds, about 3 h)",
+    "kind": "doing",
+    "zh": "一般情境 3 個模型完成（短回答 16:21–16:46、長回答 16:52–17:07）：只有 Qwen3.6 可接受；Inkling 試驗中，極端情境未跑",
+    "en": "Typical done for 3 models (short and long answers): only Qwen3.6 acceptable; Inkling trial running, extreme not run",
     "as_of": "2026-12-30"
    }
   }

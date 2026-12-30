@@ -759,35 +759,36 @@
  ],
  "outputs": "data/two-scenarios-outputs/",
  "progress": {
-  "as_of": "12/30 16:20",
+  "as_of": "12/30 17:10",
   "items": [
    [
-    "Long text 4K: 672 items (synthetic SOPs), used for this typical run",
-    "長文本 4K：672 份（合成 SOP），本次一般情境使用"
+    "Long text 4K: 672 items (synthetic SOPs), used for the typical run",
+    "長文本 4K：672 份（合成 SOP），一般情境使用"
    ],
    [
-    "General chat 4K: 820 items (synthetic SOPs), used for this typical run",
-    "對話 4K：820 份（合成 SOP），本次一般情境使用"
+    "General chat 4K: 820 items (synthetic SOPs), used for the typical run",
+    "對話 4K：820 份（合成 SOP），一般情境使用"
    ],
    [
-    "General chat 64K: for the extreme scenario, still being made",
-    "對話 64K：極端情境用，還在做"
+    "General chat 64K: frozen, for the extreme scenario",
+    "對話 64K：已凍結，極端情境用"
    ],
    [
-    "Long text 16K follow-ups: for the extreme scenario, still being made",
-    "長文本 16K 追問：極端情境用，還在做"
+    "Long text 16K follow-ups: frozen, for the extreme scenario",
+    "長文本 16K 追問：已凍結，極端情境用"
    ]
   ],
-  "wait": [
+  "wait": [],
+  "trial": [
    [
-    "Inkling skip-thinking trial",
-    "Inkling 跳過思考的試驗"
+    "Inkling: skip-thinking trial done, long-answer run started about 17:14",
+    "Inkling：跳過思考試驗後，長回答版約 17:14 開跑"
    ]
   ]
  },
  "status": [
-  "Typical on PRO6000-HPE-2 done 12/30 16:21–16:46 (short answers) and 16:52–17:07 (long answers): Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B, 3 rounds each. Next: Inkling 2 Mini typical (waiting for a prefill trial). Extreme not run yet.",
-  "一般情境於 PRO6000-HPE-2 完成：短回答版 12/30 16:21–16:46、長回答版 16:52–17:07，Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B 各 3 輪。下一格：Inkling 2 Mini 一般情境（等 prefill 試驗結果）。極端情境尚未開跑。"
+  "Typical on PRO6000-HPE-2: short answers 12/30 16:21–16:46 and long answers 16:52–17:07 done for Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B (3 rounds each). Inkling 2 Mini long answers running from about 17:14. Extreme not run yet.",
+  "一般情境於 PRO6000-HPE-2：短回答版 12/30 16:21–16:46、長回答版 16:52–17:07，Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B 各 3 輪完成。Inkling 2 Mini 長回答版約 17:14 起測試中。極端情境尚未開跑。"
  ],
  "results": {
   "title": [
@@ -975,5 +976,95 @@
     ]
    }
   }
+ },
+ "grid": {
+  "title": [
+   "2 scenarios × 4 models",
+   "2 種情境 × 4 個模型"
+  ],
+  "models": [
+   "Gemma 4 26B",
+   "Qwen3.6 35B",
+   "Qwen3.8 27B",
+   "Inkling 2 Mini"
+  ],
+  "rows": [
+   {
+    "name": [
+     "Typical (short answers)",
+     "一般（短回答）"
+    ],
+    "c": [
+     [
+      "Done",
+      "完成"
+     ],
+     [
+      "Done",
+      "完成"
+     ],
+     [
+      "Done",
+      "完成"
+     ],
+     [
+      "—",
+      "—"
+     ]
+    ]
+   },
+   {
+    "name": [
+     "Typical (long answers)",
+     "一般（長回答）"
+    ],
+    "c": [
+     [
+      "Done",
+      "完成"
+     ],
+     [
+      "Done",
+      "完成"
+     ],
+     [
+      "Done",
+      "完成"
+     ],
+     [
+      "Running (from about 17:14)",
+      "測試中（約 17:14 起）"
+     ]
+    ]
+   },
+   {
+    "name": [
+     "Extreme",
+     "極端"
+    ],
+    "c": [
+     [
+      "Not run",
+      "未跑"
+     ],
+     [
+      "Not run",
+      "未跑"
+     ],
+     [
+      "Not run",
+      "未跑"
+     ],
+     [
+      "Not run",
+      "未跑"
+     ]
+    ]
+   }
+  ],
+  "note": [
+   "Extreme question set is frozen; its 4 cells run into the night (asking whether an overnight run is OK).",
+   "極端情境題庫已凍結；4 格會跑到晚上（正在詢問能否跑整晚）。"
+  ]
  }
 }
