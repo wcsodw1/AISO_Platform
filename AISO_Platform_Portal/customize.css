@@ -1335,3 +1335,11 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-vres{display:block}.cz .cz-vres-h{color:#e8d98a!important}.cz .cz-vres-d a{color:#9fd8ff}
 .cz b.cz-vg-g{color:#6fdc9a}.cz b.cz-vg-o{color:#e8c46a}.cz b.cz-vg-r{color:#ef8f78}
 .cz .cz-vres-k{color:#c9bfa9}.cz .cz-vres-v{margin-left:6px}
+/* 12/30 simplified case card */
+.cz .cz-vbox{padding:6px 16px 16px 44px}.cz .cz-vsc{margin:0 0 4px;font-size:17px;color:#eee6d2}.cz .cz-vmeta{margin:0 0 12px;font-size:16px;color:#a99f8a}
+.cz .cz-vks{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}.cz .cz-vk{display:flex;flex-direction:column;min-width:120px;padding:8px 14px;border:1px solid #3a3528;border-radius:10px;background:#16140f}
+.cz .cz-vk b{font-size:24px;line-height:1.2}.cz .cz-vk b small{font-size:16px;font-weight:400;margin-left:3px;color:#a99f8a}.cz .cz-vk i{font-style:normal;font-size:16px;color:#a99f8a}
+.cz .cz-vk-g b{color:#6fdc9a}.cz .cz-vk-o b{color:#e8c46a}.cz .cz-vk-r b{color:#ef8f78}.cz .cz-vk-n b{color:#eee6d2}
+.cz a.cz-vmore{align-self:center;margin-left:4px;color:#9fd8ff;font-size:16px}
+@media (max-width:640px){.cz .cz-vbox{padding-left:16px}.cz .cz-vk{min-width:0;flex:1 1 40%}}
+.cz .cz-vcase-it[open]>summary .cz-vcase-st{visibility:hidden}
