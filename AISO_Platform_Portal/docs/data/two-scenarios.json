@@ -1004,8 +1004,8 @@
  },
  "grid": {
   "title": [
-   "2 scenarios × 4 models · per-user tok/s median (3 rounds)",
-   "2 種情境 × 4 個模型・每人 tok/s 中位數（3 輪範圍）"
+   "2 scenarios × 4 models · per-user tok/s (long answers, split slots; 3-round range)",
+   "2 種情境 × 4 個模型・每人 tok/s（長回答版、切 slot，3 輪範圍）"
   ],
   "models": [
    "Gemma 4 26B",
@@ -1021,16 +1021,16 @@
     ],
     "c": [
      {
-      "v": "7.5–9.0",
-      "lo": 7.5
+      "v": "10.2–10.6",
+      "lo": 10.2
      },
      {
-      "v": "12.5–13.6",
-      "lo": 12.5
+      "v": "15.5–15.9",
+      "lo": 15.5
      },
      {
-      "v": "7.4–7.8",
-      "lo": 7.4
+      "v": "8.7–9.0",
+      "lo": 8.7
      },
      [
       "— (long answers only)",
@@ -1045,16 +1045,16 @@
     ],
     "c": [
      {
-      "v": "10.1–10.7",
-      "lo": 10.1
+      "v": "10.2–10.6",
+      "lo": 10.2
      },
      {
-      "v": "16.0–17.2",
-      "lo": 16.0
+      "v": "15.5–15.9",
+      "lo": 15.5
      },
      {
-      "v": "9.7–10.2",
-      "lo": 9.7
+      "v": "8.7–9.0",
+      "lo": 8.7
      },
      {
       "v": "5.3–5.9",
@@ -1138,17 +1138,18 @@
    ]
   ],
   "big": [
-   "Per-user tok/s (long answers, median of 3 rounds)",
-   "每人 tok/s（長回答版，3 輪中位數）"
+   "Per-user tok/s (long answers, split slots, median of 3 rounds)",
+   "每人 tok/s（長回答版、切 slot，3 輪中位數）"
   ],
   "rows": [
    {
     "name": "Gemma 4 26B",
     "typ": {
      "v": 10.5,
-     "ttft": 7.9,
+     "ttft": 8.6,
      "users": 85,
-     "cps": 12
+     "cps": 12,
+     "ttftS": "8.0–8.6"
     },
     "ext": {
      "pending": [
@@ -1160,10 +1161,11 @@
    {
     "name": "Qwen3.6 35B",
     "typ": {
-     "v": 16.8,
-     "ttft": 7.4,
+     "v": 15.7,
+     "ttft": 7.3,
      "users": 130,
-     "cps": 20
+     "cps": 19,
+     "ttftS": "7.1–7.3"
     },
     "ext": {
      "pending": [
@@ -1175,14 +1177,15 @@
    {
     "name": "Qwen3.8 27B",
     "typ": {
-     "v": 9.9,
-     "ttft": 13.5,
-     "users": 80,
+     "v": 8.9,
+     "ttft": 13.3,
+     "users": 70,
      "warn": [
       "⚠ 21–34% cut at 512",
       "⚠ 截斷 21～34%"
      ],
-     "cps": 12
+     "cps": 11,
+     "ttftS": "12.7–13.3"
     },
     "ext": {
      "pending": [
@@ -1208,8 +1211,8 @@
    }
   ],
   "concl": [
-   "Typical: only Qwen3.6 35B is acceptable (16.8); Gemma 10.5, Qwen3.8 9.9 and Inkling 5.6 are not; first token is above 5 s for all.",
-   "一般情境只有 Qwen3.6 35B 可接受（16.8）；Gemma 10.5、Qwen3.8 9.9、Inkling 5.6 都不合格；首字都超過 5 秒。"
+   "Typical: only Qwen3.6 35B is acceptable (15.7); Gemma 10.5, Qwen3.8 8.9 and Inkling 5.6 are not; first token is above 5 s for all.",
+   "一般情境只有 Qwen3.6 35B 可接受（15.7）；Gemma 10.5、Qwen3.8 8.9、Inkling 5.6 都不合格；首字都超過 5 秒。"
   ],
   "notes": [
    [
@@ -1255,6 +1258,10 @@
    [
     "Why the replay looks fast: each request is replayed at its measured speed. 10 tok/s is about 12 Chinese characters per second (characters per token measured from the answers: Gemma 1.15, Qwen3.6 1.22, Qwen3.8 1.25, Inkling 0.99), faster than reading (reading-speed figure to be checked), so it looks smooth. That does not clear the user limit: the 20 tok/s grade keeps room for long answers and peaks, and the 7–32 s first-token p95 comes from queueing, which a replay of the median request does not show.",
     "為什麼即時畫面看起來蠻快：重播用該筆的實測速度播放。10 tok/s 約等於每秒 12 個中文字（每 token 字數由實測回答算出：Gemma 1.15、Qwen3.6 1.22、Qwen3.8 1.25、Inkling 0.99），比一般閱讀速度快（閱讀速度數字待查證），所以畫面看起來順。這不代表人數上限沒有問題：分級門檻 20 tok/s 是為長回答和尖峰保留的餘裕；首字 p95 7～32 秒是排隊造成的，重播只播中位數那一筆，看不到。"
+   ],
+   [
+    "Split slots vs unified KV: the main table uses split slots (the formula is defined on them). Unified comparison: Gemma 10.1–10.7 (<1% apart), Qwen3.6 16.0–17.2 (−6% with split slots), Qwen3.8 9.7–10.2 (−10%). With split slots the two Qwen models are 6–10% slower, possibly because hybrid attention batches less efficiently; cause under investigation. Inkling is still the unified run.",
+    "切 slot 與 unified 對照：主表用切 slot（公式以切 slot 定義）。unified 對照：Gemma 10.1～10.7（差 <1%）、Qwen3.6 16.0～17.2（切 slot −6%）、Qwen3.8 9.7～10.2（−10%）。切 slot 後 Qwen 兩個模型慢 6～10%，可能是混合注意力架構的批次效率變差，原因待查。Inkling 目前仍是 unified 的數字。"
    ]
   ]
  },
@@ -1272,14 +1279,15 @@
      "oh": 4.9,
      "tot": 23.2,
      "v": 10.5,
-     "ttft": 7.9,
+     "ttft": 8.6,
      "users": 85,
      "mach": 2,
      "mach20": 2,
      "users20": 50,
      "cps": 12,
      "kpt": 20.6,
-     "slot": 4608
+     "slot": 4608,
+     "ttftS": "8.0–8.6"
     },
     "ext": {
      "w": 17.0,
@@ -1297,15 +1305,16 @@
      "kv": 1.23,
      "oh": 1.1,
      "tot": 24.5,
-     "v": 16.8,
-     "ttft": 7.4,
+     "v": 15.7,
+     "ttft": 7.3,
      "users": 130,
      "mach": 1,
      "mach20": 2,
-     "users20": 80,
-     "cps": 20,
+     "users20": 75,
+     "cps": 19,
      "kpt": 20.6,
-     "slot": 4608
+     "slot": 4608,
+     "ttftS": "7.1–7.3"
     },
     "ext": {
      "w": 22.1,
@@ -1323,16 +1332,17 @@
      "kv": 3.93,
      "oh": 1.8,
      "tot": 22.3,
-     "v": 9.9,
-     "ttft": 13.5,
-     "users": 80,
+     "v": 8.9,
+     "ttft": 13.3,
+     "users": 70,
      "warn": true,
      "mach": 2,
-     "mach20": 2,
-     "users20": 50,
-     "cps": 12,
+     "mach20": 3,
+     "users20": 40,
+     "cps": 11,
      "kpt": 65.6,
-     "slot": 4608
+     "slot": 4608,
+     "ttftS": "12.7–13.3"
     },
     "ext": {
      "w": 16.6,
