@@ -1,62 +1,62 @@
 {
  "machine": "PRO6000-HPE-2 · 8 × RTX PRO 6000 Blackwell 96 GB",
  "label": "PRO6000-HPE-2",
- "checked_at": "2026-12-30 21:05",
+ "checked_at": "2026-12-30 21:10",
  "stale_min": 15,
  "ok": true,
  "gpus": [
   {
    "index": 0,
-   "util": 36,
+   "util": 99,
    "mem_gb": 48.0,
    "mem_total_gb": 95.6,
    "state": "ours_busy"
   },
   {
    "index": 1,
-   "util": 83,
+   "util": 99,
    "mem_gb": 48.0,
    "mem_total_gb": 95.6,
    "state": "ours_busy"
   },
   {
    "index": 2,
-   "util": 99,
+   "util": 73,
    "mem_gb": 48.0,
    "mem_total_gb": 95.6,
    "state": "ours_busy"
   },
   {
    "index": 3,
-   "util": 99,
+   "util": 67,
    "mem_gb": 48.0,
    "mem_total_gb": 95.6,
    "state": "ours_busy"
   },
   {
    "index": 4,
-   "util": 93,
+   "util": 87,
    "mem_gb": 48.0,
    "mem_total_gb": 95.6,
    "state": "ours_busy"
   },
   {
    "index": 5,
-   "util": 42,
+   "util": 83,
    "mem_gb": 48.0,
    "mem_total_gb": 95.6,
    "state": "ours_busy"
   },
   {
    "index": 6,
-   "util": 90,
+   "util": 89,
    "mem_gb": 48.0,
    "mem_total_gb": 95.6,
    "state": "ours_busy"
   },
   {
    "index": 7,
-   "util": 99,
+   "util": 87,
    "mem_gb": 48.0,
    "mem_total_gb": 95.6,
    "state": "ours_busy"
