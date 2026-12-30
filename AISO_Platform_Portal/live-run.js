@@ -113,6 +113,10 @@
     "B3-64K": ["⑥ General chat · worst 64K", "⑥ 一般對話・最壞 64K"], "C-100": ["⑦ Peak 100 users", "⑦ 100 人巔峰"], "R-staggered": ["⑧ Everyday use", "⑧ 日常使用"], "W-aligned": ["⑨ Worst case", "⑨ 最壞情況"] };
   var HVIA = { direct: ["direct", "直連"], litellm: ["LiteLLM", "LiteLLM"], redis: ["LiteLLM + Redis", "LiteLLM＋Redis"] };
   var hpeName = function (stage) {
+    /* two scenarios (12/30): <model>-typical-100users-8gpu-chat4k-long4k / <model>-extreme-100users-8gpu-chat64k-long16k */
+    var ts = /^(gemma26b|qwen36-35b|qwen38-27b|inkling)-(typical|extreme)-/.exec(stage || "");
+    if (ts) { var tm = { gemma26b: "Gemma 4 26B", "qwen36-35b": "Qwen3.6 35B", "qwen38-27b": "Qwen3.8 27B", inkling: "Inkling 2 Mini" }[ts[1]], ex = ts[2] === "extreme";
+      return ["Two scenarios · " + tm + " · " + (ex ? "extreme (chat 64K, long 16K)" : "typical (chat 4K, long 4K)"), "兩種情境・" + tm + "・" + (ex ? "極端（對話 64K、長文本 16K）" : "一般（對話 4K、長文本 4K）")]; }
     var x = /^hpe2-(driver|cutin)(?:-np(\d+))?$/.exec(String(stage || ""));
     if (x) { var e = x[1] === "driver" ? ["New driver check", "新驅動比對"] : ["Cut-in test", "插隊實驗"]; return [e[0] + (x[2] ? " · " + x[2] + " users" : ""), e[1] + (x[2] ? "・" + x[2] + " 人" : "")]; }
     var m = /^hpe2-(A0|A1|A2-16K|B0|B1|B2-32K|B3-64K|C-100|R-staggered|W-aligned)(?:-(direct|litellm|redis))?(?:-np(\d+))?(_off)?$/.exec(String(stage || ""));
