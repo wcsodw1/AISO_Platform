@@ -1302,8 +1302,8 @@
     "極端 30／70（12/30）：每卡 2 slots，對話 NP 4（64K）＋長文本 NP 9（16K），8 卡 104 人，3 輪，數字為三輪範圍。長文本實際輸入中位數約 8K，最長 15.6K；對話中位數 50～55K。"
    ],
    [
-    "Each round is slower than the last because long-text answers get shorter and new requests arrive more often, so prefill interrupts output; the machine is not slowing down.",
-    "一輪比一輪慢，是因為長文本回答變短、新請求變多，prefill 打斷輸出；不是機器變慢。"
+    "Rounds get slower because the three rounds use three different sets of follow-up questions and the later ones get shorter answers: a difference in the questions, not the machine. Chat answers: median 512 tokens, about 70–90% hit the 512 cap (not all).",
+    "一輪比一輪慢：三輪用的是三段不重複的追問題，後段題目的回答比較短，這是題目本身的差異，不是機器造成的。對話題回答中位數 512，約七到九成寫滿（不是全部寫滿）。"
    ]
   ]
  },

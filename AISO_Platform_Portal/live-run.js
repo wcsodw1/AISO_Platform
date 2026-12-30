@@ -236,7 +236,7 @@
      (slots × NP × GPUs), scenario, and one small line for output / rounds; engine and unique inputs are fixed and go in Notes */
   var OPT = { model: ["Qwen3.6 35B", "Gemma 4 26B", "Qwen3.8 27B", "Inkling 2 Mini", "4 models in turn"], slots: ["1", "2", "3"], np: ["1", "3", "4", "5", "13"], gpus: ["1", "8"], scn: ["typ", "ext"] };
   var PRESET = {
-    ext: { model: "Qwen3.6 35B", scn: "ext", gpus: "8" },
+    ext: { model: "Inkling 2 Mini", scn: "ext", gpus: "8" },
     ext3: { model: "4 models in turn", scn: "ext", gpus: "8" }
   };
   function drawNext() {
@@ -337,10 +337,10 @@
       var li = function (k, st, en, zt, pen, pzh) { return '<li tabindex="0" data-p="' + k + '"><span class="n">' + (st === "run" ? "▶" : "→") + '</span><span class="t">' + bi(en, zt) + '</span><span class="st ' + st + '">' + bi(STL[st][0], STL[st][1]) + '</span><span class="bh-pp">' + bi(pen, pzh) + "</span></li>"; };
       STL.next = ["Next", "下一個"];
       q.innerHTML = '<p class="bh-mh">' + bi(m.label + " (8 GPUs)", m.label + "（8 張卡）") + "</p>" + '<ol class="bh-plan bh-pick">' +
-        li("ext", "run", "Extreme 30 / 70 · Qwen3.6 35B", "極端 30／70・Qwen3.6 35B", "Per GPU 2 slots: chat NP 4 (64K) + long text NP 9 (16K); 8 GPUs, 104 users; 3 rounds.", "每卡 2 slots：對話 NP 4（64K）＋長文本 NP 9（16K）；8 卡 104 人；3 輪。") +
-        li("ext3", "next", "Extreme 30 / 70 · Gemma, Qwen3.8, Inkling", "極端 30／70・Gemma、Qwen3.8、Inkling", "Same setup as above; order set by R&D.", "設定同上；順序由研發部排定。") + "</ol>";
+        li("ext", "run", "Extreme 30 / 70 · Inkling 2 Mini (restarts 21:00)", "極端 30／70・Inkling 2 Mini（21:00 重新開跑）", "Per GPU 2 slots: chat NP 4 (64K) + long text NP 9 (16K); 8 GPUs, 104 users; 3 rounds.", "每卡 2 slots：對話 NP 4（64K）＋長文本 NP 9（16K）；8 卡 104 人；3 輪。") +
+        '<li tabindex="0"><span class="n">→</span><span class="t">' + bi("Next: to be decided by David", "下一個：待 David 決定") + "</span></li>" + "</ol>";
       /* finished tonight (R&D 12/30); each links to its results page; older unscheduled cases fold under History too */
-      var TON = [["1 GPU × 3 slots × NP 1 / 3 / 4 / 5 (4 models)", "1 GPU × 3 slots × NP 1／3／4／5（4 個模型）", "customize.html#plan"],
+      var TON = [["Extreme 30 / 70 · Qwen3.6, Gemma, Qwen3.8 (8 GPUs, 104 users)", "極端 30／70・Qwen3.6、Gemma、Qwen3.8（8 卡 104 人）", "scenarios-report.html"], ["1 GPU × 3 slots × NP 1 / 3 / 4 / 5 (4 models)", "1 GPU × 3 slots × NP 1／3／4／5（4 個模型）", "customize.html#plan"],
         ["Typical · 1 slot × NP 13 · per-user KV split (8 GPUs, 4 models)", "一般・1 slot × NP 13・每人 KV 分開（8 卡，4 個模型）", "scenarios-report.html"],
         ["Typical · 1 slot × NP 13 · unified (8 GPUs, 4 models)", "一般・1 slot × NP 13・unified（8 卡，4 個模型）", "benchmark-result.html#membudget-hpe2-two-scenarios"]];
       var pend = open(one).concat(open(whole), open(also));
