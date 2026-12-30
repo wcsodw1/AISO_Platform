@@ -1657,8 +1657,8 @@
      "status": "done",
      "end": "23:52",
      "gpu": 7,
-     "note_en": "Re-run in progress (David: finish the test)",
-     "note_zh": "補測中（David：把測試補完）",
+     "note_en": "Re-run in progress (finish the test)",
+     "note_zh": "補測中（把測試補完）",
      "result": null,
      "report": "stress-test-pro6000-3051.html",
      "machine": "PRO6000"
@@ -1972,8 +1972,8 @@
     "status": "done",
     "start": "15:13",
     "end": "15:21",
-    "note_zh": "第 1 輪完成 15:21（研發部）：三模型同卡放得下（顯存實測 57.6–68.3 GB，最多 68.5 GB）。首字 ≤5 秒的只有 4K NP1、8K NP1，其餘至少一個模型超過 5 秒，最慢 55.8 秒（16K NP5 Qwen3.8）。速度依 David 12/28 定的分級（≥20 優、12–20 可接受、<12 不合格）：9 格都在可接受以上，8 格為優，16K NP5 為可接受。只算權重＋KV 為 56.7–67.1 GB，與實測差約 1 GB；加執行開銷與 ×1.15 為 82.5–94.5 GB，多算約 25 GB。每格 1 輪，首字為最慢一筆，非 p95。下一步等 David 決定（補第 2、3 輪，或跑單一模型 NP4）",
-    "note_en": "Round 1 done 15:21 (R&D): 3 models fit on one card (measured 57.6–68.3 GB, max 68.5 GB). First token within 5 s only at 4K NP1 and 8K NP1; every other cell has at least one model above 5 s, slowest 55.8 s (16K NP5, Qwen3.8). Speed, by the grading David set on 12/28 (≥20 good, 12–20 acceptable, <12 fail): all 9 cells acceptable or better, 8 good, 16K NP5 acceptable. Weights + KV alone is 56.7–67.1 GB, about 1 GB from measured; adding runtime and ×1.15 gives 82.5–94.5 GB, about 25 GB too high. One round per cell; first token is the slowest single request, not p95. Next step waits for David (rounds 2–3, or single-model NP4)",
+    "note_zh": "第 1 輪完成 15:21（研發部）：三模型同卡放得下（顯存實測 57.6–68.3 GB，最多 68.5 GB）。首字 ≤5 秒的只有 4K NP1、8K NP1，其餘至少一個模型超過 5 秒，最慢 55.8 秒（16K NP5 Qwen3.8）。速度依 12/28 訂定的分級（≥20 優、12–20 可接受、<12 不合格）：9 格都在可接受以上，8 格為優，16K NP5 為可接受。只算權重＋KV 為 56.7–67.1 GB，與實測差約 1 GB；加執行開銷與 ×1.15 為 82.5–94.5 GB，多算約 25 GB。每格 1 輪，首字為最慢一筆，非 p95。下一步待決定（補第 2、3 輪，或跑單一模型 NP4）",
+    "note_en": "Round 1 done 15:21 (R&D): 3 models fit on one card (measured 57.6–68.3 GB, max 68.5 GB). First token within 5 s only at 4K NP1 and 8K NP1; every other cell has at least one model above 5 s, slowest 55.8 s (16K NP5, Qwen3.8). Speed, by the grading set on 12/28 (≥20 good, 12–20 acceptable, <12 fail): all 9 cells acceptable or better, 8 good, 16K NP5 acceptable. Weights + KV alone is 56.7–67.1 GB, about 1 GB from measured; adding runtime and ×1.15 gives 82.5–94.5 GB, about 25 GB too high. One round per cell; first token is the slowest single request, not p95. Next step waits for a decision (rounds 2–3, or single-model NP4)",
     "href": "data/vis-membudget/abc-np-matrix.html",
     "machine": "PRO6000"
    },
@@ -1985,8 +1985,8 @@
     "status": "skip",
     "start": "11:41",
     "end": "11:50",
-    "note_zh": "已停止 11:50（研發部）：每筆用的是同一份文件（只在開頭加亂數），不符合「每筆不同真實文章」，已停掉並釋出 GPU 3。新重測等 David 確認設計後開始",
-    "note_en": "Stopped 11:50 (R&D): every request used the same document (only a random prefix differed), not a different real article each time; stopped and GPU 3 released. The new retest starts after David approves the design",
+    "note_zh": "已停止 11:50（研發部）：每筆用的是同一份文件（只在開頭加亂數），不符合「每筆不同真實文章」，已停掉並釋出 GPU 3。新重測等設計確認後開始",
+    "note_en": "Stopped 11:50 (R&D): every request used the same document (only a random prefix differed), not a different real article each time; stopped and GPU 3 released. The new retest starts after the design is approved",
     "machine": "PRO6000"
    },
    {
