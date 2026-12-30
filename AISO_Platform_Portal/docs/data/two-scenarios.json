@@ -777,5 +777,9 @@
     "開跑時間"
    ]
   ]
- }
+ },
+ "status": [
+  "Typical started 12/30 16:21 on PRO6000-HPE-2: Gemma 4 26B first, then Qwen3.6 35B and Qwen3.8 27B; Inkling 2 Mini skipped for now. Extreme not started.",
+  "一般情境 12/30 16:21 在 PRO6000-HPE-2 開跑：先 Gemma 4 26B，接著 Qwen3.6 35B、Qwen3.8 27B；Inkling 2 Mini 先跳過。極端情境尚未開跑。"
+ ]
 }

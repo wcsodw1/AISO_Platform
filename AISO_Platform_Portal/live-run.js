@@ -168,7 +168,7 @@
       var running = !/done|finish|idle|stop/i.test(p.state || "") && ageMin(p.time) < 20, nm = nameOf(p.stage);
       var st = '<div class="bh-st' + (running ? " run" : "") + '"><span class="dot"></span>' +
         (running ? "<b>" + bi("Running", "測試中") + "</b><span>" + bi(esc(nm[0]), esc(nm[1])) + "</span>" + (MODEL[p.stage] ? "<span>" + esc(MODEL[p.stage]) + "</span>" : "") + "<span>" + gpuL(p.gpu) + "</span>" +
-          (p.of ? '<span class="bar"><i style="width:' + Math.min(100, 100 * (p.step || 0) / p.of) + '%"></i></span><span>' + esc(p.step) + " / " + esc(p.of) + "</span>" : "") +
+          (p.of ? '<span class="bar"><i style="width:' + Math.min(100, 100 * (p.step || 0) / p.of) + '%"></i></span><span>' + (p.unit === "round" ? bi("round " + esc(p.step) + " / " + esc(p.of), "第 " + esc(p.step) + "／" + esc(p.of) + " 輪") : esc(p.step) + " / " + esc(p.of)) + "</span>" : "") +
           "<span>" + bi("updated ", "更新 ") + esc(String(p.time).slice(11, 16)) + "</span>"
           : "<b>" + bi("No test running", "目前沒有測試在跑") + "</b><span>" + (function () { var ln = /^(done|idle|finished)$/i.test(p.stage || "") && m.last ? m.last : nm, tm = esc(String(p.time).slice(0, 16)); return bi(m.label + " · last: " + esc(ln[0]) + ", finished " + tm, m.label + "・上一次：" + esc(ln[1]) + "，" + tm + " 完成"); })() + "</span>") + "</div>";
       /* David 12/30「結果這邊可以移到history了 秀標題即可」「測完就可以移動過去」: when nothing runs, show only the status line; the finished run is in History */
@@ -295,12 +295,12 @@
       var done = function (L) { return L.filter(function (x) { return x.st === "done"; }); }, open = function (L) { return L.filter(function (x) { return x.st !== "done"; }); };
       var nd = done(one).length + done(whole).length + done(also).length;
       var KVN = ["Off, every request single-shot (cache_n = 0)", "關閉，每筆單次請求（cache_n＝0）"], PREP = { st: "prep" };
-      STL.prep = ["Question set being generated, not run yet", "題庫產生中，尚未開跑"];
+      STL.prep = ["Typical running since 12/30 16:21 (Gemma → Qwen3.6 → Qwen3.8; Inkling skipped for now)", "一般情境 12/30 16:21 開跑（Gemma → Qwen3.6 → Qwen3.8；Inkling 先跳過）"];
       var scn = row(["+", "", "", "One model at a time on all 8 GPUs, 100 requests at once; Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B and Inkling 2 Mini take turns, each typical (4K / 4K) then extreme (64K / 16K). Shows each model's own speed with 100 users. Question count to be completed.", "一次一個模型放滿 8 卡、同時 100 個請求；Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B、Inkling 2 Mini 輪流，各跑一般（4K／4K）和極端（64K／16K）。看每個模型單獨在 100 人下的速度；題目數量待補。", KVN],
         bi("Two scenarios · one model at a time (4 models × typical / extreme)", "兩種情境・一次一個模型（4 個模型 × 一般／極端）"), PREP).replace('<li tabindex="0">', '<li tabindex="0" data-p="s10">');
       if (!document.getElementById("bhDoneCss")) document.head.insertAdjacentHTML("beforeend", '<style id="bhDoneCss">.bh-done{margin:8px 0 12px;border:1px solid rgba(243,239,229,.16);border-radius:8px;padding:8px 12px}.bh-done>summary{cursor:pointer;font-size:16px;color:#6fdc9a;font-weight:700}.bh-done>summary small{color:#6fdc9a}.bh-plan .st.prep{color:#e8c46a}.bh-pick li[data-p]{cursor:pointer}.bh-pick li.bh-on{outline:1px solid #9fd8ff;border-radius:6px}.bh-prog{margin:4px 0 8px;padding-left:20px}.bh-prog li{font-size:16px;line-height:1.6}</style>');
       q.innerHTML = '<p class="bh-mh">' + bi(m.label + " (8 GPUs)", m.label + "（8 張卡）") + "</p>" +
-        '<p class="bh-sub">' + bi("Preparing", "準備中") + "</p>" +
+        '<p class="bh-sub">' + bi("Running", "進行中") + "</p>" +
         '<ol class="bh-plan bh-pick">' + open(one).concat(open(whole), open(also)).map(function (x) { return x.k ? x.h.replace('<li tabindex="0">', '<li tabindex="0" data-p="' + x.k + '">') : x.h; }).join("") + scn + "</ol>" + '<div id="bhTsProg"></div>' +
         '<p class="bh-fine">' + bi("Finished tests are on the results page: ", "已完成的測試在結果頁：") + '<a href="hpe2-retest-report.html">' + bi("①–⑨ results report →", "①～⑨ 結果報告 →") + "</a></p>" +
         '<p class="bh-fine">' + bi("Hover or tap a line. ", "滑過或點一下看內容。") + '<a href="customize.html#plan-cases">' + bi("Test-case table →", "測試案例表 →") + '</a>　<a href="scenarios-report.html">' + bi("Two scenarios →", "兩種情境 →") + "</a></p>";

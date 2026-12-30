@@ -705,15 +705,14 @@
      "study": [
       "twoscn"
      ],
-     "queue": 10,
      "zh": "兩種情境・一次一個模型：8 卡放同一個模型、同時 100 人；Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B、Inkling 2 Mini 輪流，各跑一般（4K／4K）與極端（64K／16K），共 24 輪",
      "en": "Two scenarios, one model at a time: one model on all 8 GPUs, 100 users at once; Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B and Inkling 2 Mini in turn, typical (4K / 4K) and extreme (64K / 16K), 24 rounds",
      "time_zh": "PRO6000-HPE-2，約 3 小時",
      "time_en": "PRO6000-HPE-2, about 3 h",
      "st": [
-      "Question set being generated (question types approved)",
-      "題庫產生中（題目方向已核准）",
-      "wt"
+      "Typical running (12/30 16:21)",
+      "一般情境測試中（12/30 16:21 開跑）",
+      "run"
      ],
      "what_zh": "每個模型單獨在同時 100 個請求下的速度；做完一個補一個，屬壓力上限",
      "what_en": "Each model's own speed with 100 requests at once; a new request as soon as one finishes, so it is a stress ceiling",

@@ -30,7 +30,7 @@
       const mode = b.getAttribute("data-mode") || "";
       const qlink = `<a href="scenarios-report.html#question-samples">${bi(["Questions →", "題目 →"])}</a>`;
       const navq = here === "research" ? nav : nav.replace('<div class="ts-nav">', '<div class="ts-nav">' + qlink);
-      const status = `<p>${bi(["Not run yet — question set being generated (question types approved). 4 models × typical / extreme, one model at a time on 8 GPUs, 100 users at once.", "尚未開跑：題庫產生中（題目方向已核准）。4 個模型 × 一般／極端，一次一個模型放滿 8 卡、同時 100 人。"])}</p>`;
+      const status = D.status ? `<p>${bi(D.status)}</p>` : `<p>${bi(["Not run yet — question set being generated (question types approved). 4 models × typical / extreme, one model at a time on 8 GPUs, 100 users at once.", "尚未開跑：題庫產生中（題目方向已核准）。4 個模型 × 一般／極端，一次一個模型放滿 8 卡、同時 100 人。"])}</p>`;
       /* R&D 12/30 (David 「可以請更新到測試benchmark跟research」): the questions, one source for every page */
       const Q = D.questions, H4 = t => `<h4 class="ts-h4">${bi(t)}</h4>`;
       const PG = D.progress, pgHTML = () => !PG ? "" : `<p><b>${bi(["Question set progress (" + PG.as_of + ")", "題庫進度（" + PG.as_of + "）"])}</b></p><ul>${PG.items.map(x => `<li>${bi(x)}</li>`).join("")}</ul>` + (PG.wait && PG.wait.length ? `<p>${bi(["Still waiting for: " + PG.wait.map(w => w[0]).join("; "), "另外還在等：" + PG.wait.map(w => w[1]).join("、")])}</p>` : "");
