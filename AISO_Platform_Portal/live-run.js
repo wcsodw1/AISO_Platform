@@ -286,7 +286,7 @@
       var done = function (L) { return L.filter(function (x) { return x.st === "done"; }); }, open = function (L) { return L.filter(function (x) { return x.st !== "done"; }); };
       var nd = done(one).length + done(whole).length + done(also).length;
       var KVN = ["Off, every request single-shot (cache_n = 0)", "關閉，每筆單次請求（cache_n＝0）"], PREP = { st: "prep" };
-      STL.prep = ["Waiting for the question set", "等題目決定"];
+      STL.prep = ["Question set being generated", "題庫產生中"];
       var scn = row(["+", "", "", "One model at a time on all 8 GPUs, 100 requests at once; Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B and Inkling 2 Mini take turns, each typical (4K / 4K) then extreme (64K / 16K). Shows each model's own speed with 100 users. Question count to be completed.", "一次一個模型放滿 8 卡、同時 100 個請求；Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B、Inkling 2 Mini 輪流，各跑一般（4K／4K）和極端（64K／16K）。看每個模型單獨在 100 人下的速度；題目數量待補。", KVN],
         bi("Two scenarios · one model at a time (4 models × typical / extreme)", "兩種情境・一次一個模型（4 個模型 × 一般／極端）"), PREP).replace('<li tabindex="0">', '<li tabindex="0" data-p="s10">');
       if (!document.getElementById("bhDoneCss")) document.head.insertAdjacentHTML("beforeend", '<style id="bhDoneCss">.bh-done{margin:8px 0 12px;border:1px solid rgba(243,239,229,.16);border-radius:8px;padding:8px 12px}.bh-done>summary{cursor:pointer;font-size:16px;color:#6fdc9a;font-weight:700}.bh-done>summary small{color:#6fdc9a}.bh-plan .st.prep{color:#e8c46a}.bh-pick li[data-p]{cursor:pointer}.bh-pick li.bh-on{outline:1px solid #9fd8ff;border-radius:6px}</style>');

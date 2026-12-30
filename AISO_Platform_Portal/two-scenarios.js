@@ -12,6 +12,7 @@
 .ts-w small.zhs{white-space:normal!important}.ts-w code{font-size:16px;overflow-wrap:anywhere}.ts-w a{color:#9fd8ff;overflow-wrap:anywhere}
 .ts-nav{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 14px}.ts-nav a,.ts-zip{display:inline-block;padding:8px 14px;border:1px solid rgba(159,216,255,.45);border-radius:8px;font-size:16px;font-weight:700;text-decoration:none}
 .ts-zip{margin:4px 0 10px}.ts-w details{margin:6px 0}.ts-w summary{cursor:pointer;font-size:16px;color:#9fd8ff}.ts-w details ul{margin:6px 0;padding-left:20px}.ts-w td>details ul{columns:2 220px}
+.ts-w h4.ts-h4{font-size:21px;color:#9fd8ff;margin:18px 0 6px}.ts-w .ts-cell{border:1px solid rgba(243,239,229,.14);border-radius:8px;padding:8px 12px;margin:8px 0}.ts-w .ts-cell>summary{font-size:17px;color:#f3efe5}.ts-w .ts-pre{white-space:pre-wrap;font-size:16px;line-height:1.6;max-height:420px;overflow:auto;background:rgba(0,0,0,.25);padding:10px;border-radius:6px}
 @media(max-width:600px){.ts-w th,.ts-w td{padding:8px 6px}.ts-w table{min-width:600px}}`;
   document.head.insertAdjacentHTML("beforeend", `<style>${css}</style>`);
   const tab = (head, rows) => `<div class="table-wrap"><table><thead><tr>${head.map(h => `<th>${bi(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -26,11 +27,43 @@
       b.classList.add("ts-w");
       const two = x => (Array.isArray(x) ? bi(x) : esc(x));
       const cell = (m, r) => `<code>${esc(m.cell + r.cell)}</code><br>${res}`;
-      /* David 12/30 「這裡在幹嗎」: results pages show only one status line; the full plan lives on the Research page */
-      if (b.getAttribute("data-mode") === "brief") {
-        b.innerHTML = `<p>${bi(["Not run yet — waiting for approval and the question set. 4 models × typical / extreme, one model at a time on 8 GPUs, 100 users at once.", "尚未開跑，等待核准與題目決定。4 個模型 × 一般／極端，一次一個模型放滿 8 卡、同時 100 人。"])}</p>` + nav;
+      const mode = b.getAttribute("data-mode") || "";
+      const qlink = `<a href="scenarios-report.html#question-samples">${bi(["Questions →", "題目 →"])}</a>`;
+      const navq = here === "research" ? nav : nav.replace('<div class="ts-nav">', '<div class="ts-nav">' + qlink);
+      const status = `<p>${bi(["Not run yet — question set being generated (question types approved). 4 models × typical / extreme, one model at a time on 8 GPUs, 100 users at once.", "尚未開跑：題庫產生中（題目方向已核准）。4 個模型 × 一般／極端，一次一個模型放滿 8 卡、同時 100 人。"])}</p>`;
+      /* R&D 12/30 (David 「可以請更新到測試benchmark跟research」): the questions, one source for every page */
+      const Q = D.questions, H4 = t => `<h4 class="ts-h4">${bi(t)}</h4>`;
+      const qsHTML = () => !Q ? "" : `<p class="ts-warn">${bi(Q.note)}</p>` + Q.groups.map(g => H4(g.name) + `<p>${bi(g.how)}</p>` +
+        (g.sets ? tab([["Turn", "輪"]].concat(g.sets.map((x, i) => ["Set " + (i + 1) + ": " + x.name, "第 " + (i + 1) + " 組：" + x.name])), g.sets[0].qs.map((_, k) => [String(k + 1)].concat(g.sets.map(x => esc(x.qs[k])))))
+          : tab(g.head, g.rows.map(r => r.map(c => esc(c)))))).join("");
+      if (mode === "questions") { b.innerHTML = qsHTML(); return; }
+      /* R&D 12/30 spec §7 (David 「這次測試要驗證公式是否合理」): prediction written before the run, measured after */
+      const F = D.formula, fmHTML = () => !F ? "" : `<p>${bi(F.lead)}</p>` +
+        tab([["Formula", "公式"], ["Prediction", "預測"], ["Measured", "實測對照"], ["Measured value", "實測"]], F.rows.map(r => [bi(r[0]), bi(r[1]), bi(r[2]), res])) + `<p>${bi(F.concl)}</p>`;
+      /* R&D 12/30: every cell opens to what is tested, the model's outputs and the result */
+      const pick = (k, n) => { const g = Q && Q.groups.find(x => x.k === k); if (!g) return ""; return g.sets ? `<ol>${g.sets[0].qs.slice(0, n).map(q => `<li>${esc(q)}</li>`).join("")}</ol>` : tab(g.head, g.rows.slice(0, n).map(r => r.map(c => esc(c)))); };
+      const cellsHTML = () => (D.models || []).map(m => D.rows.map((r, i) => {
+        const id = m.cell + r.cell, L = i ? ["long16k", "chat64k"] : ["long4k", "chat4k"], gname = k => Q.groups.find(x => x.k === k).name;
+        return `<details class="ts-cell" data-cell="${esc(id)}"><summary><b>${esc(m.name)}</b> · ${bi(r.name)} · <code>${esc(id)}</code> · ${res}</summary><div class="ts-cb">` +
+          H4(["What is tested", "在測什麼"]) + `<ul><li>${bi(["Model: " + m.name + " — " + m.how[0], "模型：" + m.how[1]])}</li><li>${bi(D.mix)}</li><li>${bi(["Long text " + r.long[0], "長文本 " + r.long[1]])}</li><li>${bi(["General chat " + r.chat[0], "一般對話 " + r.chat[1]])}</li></ul>` +
+          (Q ? L.map(k => `<p><b>${bi(gname(k))}</b></p>` + pick(k, 3)).join("") : "") +
+          H4(["Output", "Output（模型實際回答）"]) + `<div class="ts-out">${res}<p>${bi(["Each sample shows the full answer with output tokens, whether it hit 512 (cut off), first-token time, per-user tok/s and cache_n.", "每題顯示回答全文，以及輸出 token 數、是否寫到 512 被截斷、首字時間、每人 tok/s、cache_n。"])}</p></div>` +
+          H4(["Result and formula check", "結果與公式對照"]) + fmHTML() + "</div></details>";
+      }).join("")).join("");
+      if (mode === "report") {
+        b.innerHTML = status + navq + `<p>${bi(["Click a cell to see what is tested, the outputs and the result.", "點開每一格，看在測什麼、模型回答與結果。"])}</p>` + cellsHTML();
+        b.querySelectorAll("details.ts-cell").forEach(d => d.addEventListener("toggle", () => {
+          if (!d.open || d.dataset.ld || !D.outputs) return; d.dataset.ld = 1;
+          fetch(D.outputs + d.dataset.cell + ".json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(o => {
+            if (!o) return; const sm = o.summary || {}, box = d.querySelector(".ts-out");
+            box.innerHTML = tab([["Per-user tok/s median / slowest", "每人 tok/s 中位數／最慢"], ["First token p50 / p95 (s)", "首字 p50／p95（秒）"], ["Cut off at 512", "寫到 512"], ["cache_n max", "cache_n 最大"]],
+              [[esc(sm.tps_med) + " / " + esc(sm.tps_min), esc(sm.ttft_p50) + " / " + esc(sm.ttft_p95), esc(sm.trunc_512) + " / " + esc(sm.n), esc(sm.cache_n_max)]]) +
+              (o.samples || []).map(x => `<details><summary>${esc(x.question || "")}</summary><p><small>${esc([x.sop, x.input_tokens + " in", x.output_tokens + " out", x.truncated ? "cut at 512" : "ended", "TTFT " + x.ttft_s + " s", x.tps + " tok/s", "cache_n " + x.cache_n].filter(Boolean).join(" · "))}</small></p><pre class="ts-pre">${esc(x.output || "")}</pre></details>`).join("");
+          }).catch(() => {});
+        }));
         return;
       }
+      if (mode === "brief") { b.innerHTML = status + navq; return; }
       b.innerHTML = nav + `<p>${bi(D.lead)}</p>` +
         tab([["Scenario", "情境"], ["Users and GPUs", "人數與卡"], ["30% general chat", "30% 一般對話"], ["70% long text", "70% 長文本"]],
           D.rows.map(r => [`<b>${bi(r.name)}</b>`, bi(r.users), bi(r.chat), bi(r.long)])) +
@@ -39,6 +72,7 @@
           tab([["#", "#"], ["Model", "模型"], ["How", "怎麼測"], ["Typical", "一般"], ["Extreme", "極端"]], D.models.map(m => [two(m.n), `<b>${two(m.name)}</b>`, bi(m.how), cell(m, D.rows[0]), cell(m, D.rows[1])])) +
           (D.matrix_note ? `<p>${bi(D.matrix_note)}</p>` : "") : "") +
         h(["What each workload looks like", "實際使用情境"]) + `<ul>${D.workload.map(t => `<li>${bi(t)}</li>`).join("")}</ul>` +
+        (F ? h(["Formula check", "驗證公式"]) + fmHTML() : "") +
         (D.common ? `<details><summary>${bi(["Common conditions and what is measured", "共同條件與要量的數字"])}</summary><ul>${D.common.concat(D.measures || []).map(t => `<li>${bi(t)}${t[2] ? `<ul class="ts-src">${t[2].map(x => `<li><a href="${esc(x[0])}" target="_blank" rel="noopener">${bi([x[1], x[2]])}</a></li>`).join("")}</ul>` : ""}</li>`).join("")}</ul></details>` : "") +
         (D.est ? `<details><summary>${bi(["Notes · estimate", "備註・估算"])}</summary><p>${bi(D.est)}</p></details>` : "") +
         h(["Scripts and input documents", "腳本與輸入文件"]) +

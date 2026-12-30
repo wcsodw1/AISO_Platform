@@ -1218,7 +1218,7 @@
    ],
    "now": {
     "kind": "idle",
-    "zh": "待核准：等題目決定後開跑（24 輪，約 3 小時）",
+    "zh": "題庫產生中（題目方向已核准）；之後開跑 24 輪，約 3 小時",
     "en": "Waiting for approval: runs once the question set is decided (24 rounds, about 3 h)",
     "as_of": "2026-12-30"
    }

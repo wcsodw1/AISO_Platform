@@ -157,8 +157,8 @@
     "輸入文件範例"
    ],
    "what": [
-    "New question set being generated (manufacturing engineer SOPs, synthetic); samples in Question Samples below",
-    "新題庫產生中（製造業工程師 SOP，合成）；樣本見下方「題目樣本」"
+    "New question set being generated (manufacturing engineer SOPs from public documents); questions listed below",
+    "新題庫產生中（製造業工程師 SOP，取自公開文件）；題目見下方"
    ],
    "status": [
     "Being generated",
@@ -369,5 +369,382 @@
  "est": [
   "Estimate, not a result. Memory, extreme scenario, one model: Qwen3.8 27B about 55%, Qwen3.6 35B about 35%, Gemma 4 26B about 32%, Inkling 2 Mini about 28–38%; all below 85%. Method: projected from the 12/28 and 12/29 measurements; the same method reproduces three 12/29 cells within 0.1 GB. Four models on one GPU would need about 95–98% in the extreme scenario, so that layout is not tested.",
   "估算，不是結果。顯存（極端情境、1 個模型）：Qwen3.8 27B 約 55%、Qwen3.6 35B 約 35%、Gemma 4 26B 約 32%、Inkling 2 Mini 約 28～38%；全部在 85% 以下。估算方法：用 12/28、12/29 實測推算；同方法算 12/29 三格，和實測差不到 0.1 GB。4 個模型放同一張卡時極端情境約 95～98%，放不下，所以不測這種放法。"
- ]
+ ],
+ "questions": {
+  "title": [
+   "Questions (manufacturing engineers; SOPs from public documents)",
+   "題目（製造業工程師情境）"
+  ],
+  "note": [
+   "Full question set being generated (target 600–700 per type); SOPs are taken from public documents (source list being compiled). Questions are in Chinese.",
+   "完整題庫產生中（目標各類 600～700 份）；SOP 取自公開文件（來源清單整理中）。"
+  ],
+  "groups": [
+   {
+    "k": "long4k",
+    "sc": 0,
+    "name": [
+     "Typical · long text 4K (70%): look up SOPs",
+     "一般情境・長文本 4K（占 70%）：查 SOP"
+    ],
+    "how": [
+     "The engineer asks one question; the system retrieves 3–5 SOP passages and sends them with the question.",
+     "工程師問一句，系統檢索 3～5 段 SOP，連同問題一起送給模型。"
+    ],
+    "head": [
+     [
+      "#",
+      "#"
+     ],
+     [
+      "Area",
+      "站別"
+     ],
+     [
+      "Question",
+      "工程師問什麼"
+     ],
+     [
+      "SOP attached",
+      "附哪份 SOP"
+     ]
+    ],
+    "rows": [
+     [
+      "1",
+      "蝕刻",
+      "ETCH-03 月保養開腔前要做哪些步驟？各要等多久？",
+      "乾蝕刻設備定期保養 SOP §4"
+     ],
+     [
+      "2",
+      "黃光",
+      "光阻膜厚超出 ±3%，這批要重工還是報廢？誰判定？",
+      "塗佈顯影製程管制 SOP §6、重工作業規範 §2"
+     ],
+     [
+      "3",
+      "黃光",
+      "曝光機對準誤差（overlay）超出規格，第一步查什麼？",
+      "曝光製程異常處理 SOP §3"
+     ],
+     [
+      "4",
+      "薄膜",
+      "PECVD 換氣瓶後，要跑幾片測試片才能放貨？",
+      "薄膜設備換氣作業 SOP §5"
+     ],
+     [
+      "5",
+      "CMP",
+      "研磨後晶圓表面有刮傷，要先停哪一台？",
+      "CMP 異常處理 SOP §4"
+     ],
+     [
+      "6",
+      "擴散",
+      "爐管溫度曲線偏移 5°C，可以繼續跑嗎？",
+      "爐管製程管制 SOP §3.2"
+     ],
+     [
+      "7",
+      "安全",
+      "黃光區少量顯影液洩漏，第一時間誰要做什麼？",
+      "化學品洩漏應變程序 §3"
+     ],
+     [
+      "8",
+      "安全",
+      "進機台內部檢修前，上鎖掛牌要鎖哪幾個點？",
+      "上鎖掛牌（LOTO）作業規範 §4"
+     ],
+     [
+      "9",
+      "品質",
+      "晶圓量測值連續 7 點在中心線同一側，算異常嗎？",
+      "SPC 管制圖判讀規則 §2"
+     ],
+     [
+      "10",
+      "品質",
+      "客戶退貨的 lot，要保留哪些紀錄？保留多久？",
+      "品質紀錄管理辦法 §5"
+     ],
+     [
+      "11",
+      "廠務",
+      "純水電阻率低於 17 MΩ·cm，要通知誰？",
+      "廠務水系統監控 SOP §3"
+     ],
+     [
+      "12",
+      "人員",
+      "新人第一次獨立上機，需要哪些訓練和簽核？",
+      "設備操作人員認證辦法 §2"
+     ]
+    ]
+   },
+   {
+    "k": "long16k",
+    "sc": 1,
+    "name": [
+     "Extreme · long text 16K (70%): 8 follow-ups on one matter",
+     "極端情境・長文本 16K（占 70%）：同一件事追問 8 輪"
+    ],
+    "how": [
+     "Each turn retrieves SOPs again and keeps the earlier ones, so the input grows to about 16K.",
+     "每輪重新檢索 SOP，前面查到的都留著，所以越問越長，最後約 16K。"
+    ],
+    "sets": [
+     {
+      "name": "CVD 粒子數超標",
+      "qs": [
+       "CVD-07 跑完一批，粒子數超標，先查什麼？",
+       "上次保養是 5 天前，有關係嗎？",
+       "腔體暖機（seasoning）要跑幾片？用哪個 recipe？",
+       "跑完還是超標，下一步呢？",
+       "要換 showerhead，需要誰簽核？",
+       "換件期間，在製品要轉到哪一台？",
+       "復機驗證要量哪些項目？標準是多少？",
+       "幫我整理成異常報告的大綱。"
+      ]
+     },
+     {
+      "name": "晶圓破片",
+      "qs": [
+       "機械手臂在 load lock 破了一片，現在要先做什麼？",
+       "碎片要怎麼清？用什麼工具？",
+       "同一個 FOUP 其他晶圓要不要全檢？",
+       "要通知哪些單位？",
+       "機台多久內可以復機？要跑什麼確認？",
+       "手臂要不要重新教點（teach）？",
+       "這次算不算重大異常？判定標準是什麼？",
+       "幫我寫 8D 報告的 D1～D4。"
+      ]
+     },
+     {
+      "name": "新製程導入",
+      "qs": [
+       "新的蝕刻 recipe 要上線，要走哪些流程？",
+       "試產要跑幾批？",
+       "良率標準是多少才能放量？",
+       "要不要通知客戶？",
+       "變更屬於哪一級？",
+       "需要附哪些資料？",
+       "誰是最後核准人？",
+       "幫我列出整個時程表。"
+      ]
+     },
+     {
+      "name": "新人上機認證",
+      "qs": [
+       "新人要獨立操作 CMP，要上哪些課？",
+       "實機帶訓要幾個小時？",
+       "考核怎麼考？",
+       "考不過可以重考幾次？",
+       "認證有效期多久？",
+       "換機型要不要重新認證？",
+       "紀錄存在哪裡？",
+       "幫我做一張新人訓練檢查表。"
+      ]
+     }
+    ]
+   },
+   {
+    "k": "chat4k",
+    "sc": 0,
+    "name": [
+     "Typical · general chat 4K (30%): get things done with tools",
+     "一般情境・一般對話 4K（占 30%）：依 SOP 用工具辦事"
+    ],
+    "how": [
+     "The model gets a list of about 10 tools and must pick the right tool and arguments.",
+     "模型拿到一組工具清單（約 10 個），要選對工具、帶對參數。"
+    ],
+    "head": [
+     [
+      "#",
+      "#"
+     ],
+     [
+      "What the engineer says",
+      "工程師說什麼"
+     ],
+     [
+      "Tools to call",
+      "應呼叫的工具"
+     ]
+    ],
+    "rows": [
+     [
+      "1",
+      "查 lot N2412-0387 在 CMP 站後的良率，跟上週平均比",
+      "query_lot_yield → query_yield_avg"
+     ],
+     [
+      "2",
+      "ETCH-03 現在狀態？如果停機，開維修單給設備課",
+      "get_tool_status → create_ticket"
+     ],
+     [
+      "3",
+      "把 Litho 站 CD 近 30 天的 SPC 畫成趨勢圖，標出超出管制的點",
+      "query_spc → plot_chart"
+     ],
+     [
+      "4",
+      "現在薄膜站有多少在製品卡超過 24 小時？",
+      "query_wip"
+     ],
+     [
+      "5",
+      "找出上週良率最低的 3 個 lot，通知各自的負責人",
+      "query_lot_yield → notify_owner"
+     ],
+     [
+      "6",
+      "查一下「爐管溫度偏移」的處理 SOP 是哪一份",
+      "search_sop"
+     ],
+     [
+      "7",
+      "CVD-07 下週二早上排保養 4 小時",
+      "schedule_pm"
+     ],
+     [
+      "8",
+      "比較 ETCH-03 和 ETCH-05 這個月的停機時間，畫長條圖",
+      "query_downtime → plot_chart"
+     ],
+     [
+      "9",
+      "把 lot N2412-0412 暫停（hold），原因寫膜厚異常",
+      "hold_lot"
+     ],
+     [
+      "10",
+      "今天各站的產出跟目標差多少？做成表",
+      "query_output → make_table"
+     ]
+    ]
+   },
+   {
+    "k": "chat64k",
+    "sc": 1,
+    "name": [
+     "Extreme · general chat 64K (30%): read a whole specification first",
+     "極端情境・一般對話 64K（占 30%）：先讀整份規範再回答"
+    ],
+    "how": [
+     "The model first fetches a whole document with search_sop, then answers; the final request is about 55K–64K tokens (counted with the longest tokenizer of the 4 models).",
+     "模型先用 search_sop 取回整份文件，再依文件回答；最後送出約 55K～64K tokens（以 4 個模型中最長的 tokenizer 計）。"
+    ],
+    "head": [
+     [
+      "#",
+      "#"
+     ],
+     [
+      "Document read (full text)",
+      "讀哪份文件（全文）"
+     ],
+     [
+      "Question",
+      "工程師問什麼"
+     ]
+    ],
+    "rows": [
+     [
+      "1",
+      "薄膜製程站作業規範",
+      "氧化層厚度超出規格時，判定、隔離、通報的完整流程？哪些情況可以直接重工？"
+     ],
+     [
+      "2",
+      "廠務化學品管理辦法",
+      "要新增一種蝕刻液，要走哪些申請步驟？需要哪些部門簽核？"
+     ],
+     [
+      "3",
+      "機台變更管理（MOC）程序",
+      "RF 功率上限從 800 W 調到 850 W，算哪一級變更？要附哪些資料？"
+     ],
+     [
+      "4",
+      "品質異常處理（8D）辦法",
+      "客訴良率掉 3%，從立案到結案的每一步、時限和負責單位是什麼？"
+     ],
+     [
+      "5",
+      "潔淨室管理規範",
+      "潔淨度監測超標時，要停哪些區域？復原要驗證什麼？"
+     ],
+     [
+      "6",
+      "設備保養管理辦法",
+      "列出 CMP 設備所有保養項目的週期，以及逾期時的處理方式。"
+     ]
+    ]
+   }
+  ]
+ },
+ "formula": {
+  "lead": [
+   "Predictions are written into the report before the run and filled with measurements afterwards; no back-filling. A gap over 15% is marked red with its likely cause.",
+   "開跑前先把預測值寫進報告存檔，跑完再填實測，不能事後回填。差超過 15% 標紅，並寫出可能原因。"
+  ],
+  "rows": [
+   [
+    [
+     "Memory budget (Customize 2.2): per GPU = (weights + N × KV per request + 5 GB) × 1.15; KV f16, tokens = the cell's mean input",
+     "Memory budget（Customize 2.2）：每卡 =（權重 ＋ N × 每請求 KV ＋ 5 GB）× 1.15，KV f16，tokens 用該格平均輸入"
+    ],
+    [
+     "GB per GPU, per cell",
+     "每格每卡 GB"
+    ],
+    [
+     "nvidia-smi peak GB (every 5 s, 8 GPUs separately)",
+     "nvidia-smi 高峰 GB（每 5 秒取樣，8 卡分開）"
+    ]
+   ],
+   [
+    [
+     "Broken down",
+     "拆開看"
+    ],
+    [
+     "Weights, KV and the 5 GB overhead",
+     "權重、KV、5 GB 開銷各多少"
+    ],
+    [
+     "After load (weights + reserve); peak − after load (actual KV growth)",
+     "載入後顯存（權重＋預留）；高峰 − 載入後（KV 實際增加）"
+    ]
+   ],
+   [
+    [
+     "Speed limit N (Customize 2.3: Gemma 19 / Qwen3.6 10 / Qwen3.8 5)",
+     "速度上限 N（Customize 2.3：Gemma 19／Qwen3.6 10／Qwen3.8 5）"
+    ],
+    [
+     "Whether 12.5 users per GPU reach ≥20 tok/s",
+     "每卡 12.5 人時是否 ≥20 tok/s"
+    ],
+    [
+     "Per-user tok/s median and slowest",
+     "每人 tok/s 中位數、最慢值"
+    ]
+   ]
+  ],
+  "concl": [
+   "Conclusion in one sentence after the run: the formula is conservative, right or optimistic, and which Customize number changes.",
+   "跑完寫成一句結論：公式偏保守、剛好或偏樂觀，Customize 要改哪個數字。"
+  ]
+ },
+ "mix": [
+  "100 users: 70 long text + 30 general chat (about 9 + 4 per GPU)",
+  "100 人：長文本 70 ＋ 一般對話 30（每卡約 9＋4）"
+ ],
+ "outputs": "data/two-scenarios-outputs/"
 }
