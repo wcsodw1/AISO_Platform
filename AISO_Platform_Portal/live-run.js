@@ -187,8 +187,13 @@
   }
 
   /* 0. Next test (left): queued items from Live Tests, then a small designer that writes the request for 測試部 */
-  var OPT = { model: ["Gemma 4 26B + Qwen3.6 35B + Qwen3.8 27B (one GPU)", "Gemma 4 26B", "Qwen3.6 35B", "Qwen3.8 27B", "Muse Glimmer 1.5 30B"],
-    engine: ["llama.cpp b12887", "vLLM"], inp: ["4K", "8K", "16K", "32K", "64K"], np: [1, 3, 5, 10, 15], out: [256, 1024], rounds: [1, 3] };
+  var OPT = { model: ["Gemma 4 26B + Qwen3.6 35B + Qwen3.8 27B (8 GPUs)", "Gemma 4 26B + Qwen3.6 35B + Qwen3.8 27B (one GPU)", "Gemma 4 26B", "Qwen3.6 35B", "Qwen3.8 27B", "Muse Glimmer 1.5 30B"],
+    engine: ["llama.cpp b12887", "llama.cpp b12887 + LiteLLM + Redis (8 processes)", "vLLM"], inp: ["4K", "8K", "16K", "32K", "64K"], np: [1, 3, 5, 10, 15, 100], out: [256, 512, 1024], rounds: [1, 3] };
+  /* David 12/30 「這邊要同步進行」: the form follows the open item in the list above; picking a line loads its settings */
+  var PRESET = {
+    redis: { model: 0, engine: 1, inp: [], np: [100], out: 512, rounds: 3, what: ["⑦ peak 100 users through LiteLLM + Redis, 8 processes; 70 / 30 mix, same documents as the direct run", "⑦ 巔峰 100 人・LiteLLM＋Redis 8 個程序；70／30 混合，與直連組同一批文件"] },
+    s10: { model: 0, engine: 0, inp: ["4K"], np: [100], out: 512, rounds: 3, what: ["⑩ two scenarios, typical (cell N-100@c100): 100 at once, 30% chat 4K, 70% long text 4K, a new request as soon as one finishes, cache off (cache_n 0)", "⑩ 兩種情境・一般（格子 N-100@c100）：同時 100 人，30% 一般對話 4K、70% 長文本 4K，做完一個補一個，快取關閉（cache_n 0）"] },
+    s11: { model: 0, engine: 0, inp: ["16K", "64K"], np: [100], out: 512, rounds: 3, what: ["⑪ two scenarios, extreme (cell X-100@c100): 100 at once, 30% chat 64K, 70% long text 16K, a new request as soon as one finishes, cache off (cache_n 0)", "⑪ 兩種情境・極端（格子 X-100@c100）：同時 100 人，30% 一般對話 64K、70% 長文本 16K，做完一個補一個，快取關閉（cache_n 0）"] } };
   function drawNext() {
     var sel = function (k, v) { return '<select data-k="' + k + '">' + OPT[k].map(function (o) { return "<option" + (String(o) === String(v) ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + "</select>"; };
     var ck = function (k, on) { return '<div class="ck">' + OPT[k].map(function (o) { return '<label><input type="checkbox" data-k="' + k + '" value="' + esc(o) + '"' + (on.indexOf(o) >= 0 ? " checked" : "") + ">" + esc(o) + "</label>"; }).join("") + "</div>"; };
@@ -205,13 +210,25 @@
       var v = function (k) { var e = next.querySelector('select[data-k="' + k + '"]'); return e ? e.value : ""; };
       var on = function (k) { return [].map.call(next.querySelectorAll('input[data-k="' + k + '"]:checked'), function (e) { return e.value; }); };
       var m = v("model"), three = /one GPU/.test(m), ins = on("inp"), nps = on("np"), rd = +v("rounds"), uq = next.querySelector('input[data-k="uniq"]').checked;
-      var cells = ins.length * nps.length, reqs = nps.reduce(function (a, n) { return a + (+n); }, 0) * ins.length * rd * (three ? 3 : 1);
-      next.querySelector(".sum").innerHTML = bi("Cells ", "格數 ") + "<b>" + cells + "</b>" + bi(" · requests ", "・請求 ") + "<b>" + reqs + "</b>";
+      var P = PRESET[next.getAttribute("data-p")], eight = /8 GPUs/.test(m);
+      var cells = eight ? 1 : ins.length * nps.length, reqs = nps.reduce(function (a, n) { return a + (+n); }, 0) * ins.length * rd * (three ? 3 : 1);
+      next.querySelector(".sum").innerHTML = eight ? bi("Whole machine · 100 at once, kept full · ", "整台 8 卡・同時 100 人持續補滿・") + "<b>" + rd + "</b>" + bi(" rounds", " 輪") + (P ? "<br>" + bi(P.what[0], P.what[1]) : "") :
+        bi("Cells ", "格數 ") + "<b>" + cells + "</b>" + bi(" · requests ", "・請求 ") + "<b>" + reqs + "</b>";
+      if (eight) { next.querySelector(".spec").textContent = "請測試部排測：" + (P ? P.what[1] : m) + "；" + m + "，" + v("engine") + "；輸出上限 " + v("out") + "，每種 " + rd + " 輪。" +
+        (uq ? "每筆輸入都不同（新題、記錄 sha256 與 cache_n）。" : "") + "照 Benchmark Hub 格式發佈 progress.json 與 requests.jsonl（欄位含 model、ttft_s、tok_s、total_s）。開跑前須核准。"; return; }
       next.querySelector(".spec").textContent = "請測試部排測：" + m + "，" + v("engine") + "；輸入 " + (ins.join("／") || "—") + " × 每模型 NP " + (nps.join("／") || "—") +
         "，輸出 " + v("out") + "，每格 " + rd + " 輪，共 " + cells + " 格、" + reqs + " 筆請求。" + (uq ? "每筆輸入都不同（第一行唯一題號＋隨機碼、cache_prompt false、不開 --cache-reuse、記錄 sha256 與 cache_n）。" : "") +
         "照 Benchmark Hub 格式發佈 progress.json 與 requests.jsonl（欄位含 model、ttft_s、tok_s、total_s）。";
     };
-    next.addEventListener("change", upd); upd();
+    next.addEventListener("change", function (e) { if (e.target.closest(".f")) next.removeAttribute("data-p"); upd(); }); upd();
+    next.applyPreset = function (k) { var P = PRESET[k]; if (!P) return;
+      next.querySelector('select[data-k="model"]').value = OPT.model[P.model]; next.querySelector('select[data-k="engine"]').value = OPT.engine[P.engine];
+      next.querySelector('select[data-k="out"]').value = String(P.out); next.querySelector('select[data-k="rounds"]').value = String(P.rounds);
+      [].forEach.call(next.querySelectorAll('input[data-k="inp"]'), function (e) { e.checked = P.inp.indexOf(e.value) >= 0; });
+      [].forEach.call(next.querySelectorAll('input[data-k="np"]'), function (e) { e.checked = P.np.indexOf(+e.value) >= 0; });
+      next.querySelector('input[data-k="uniq"]').checked = true; next.setAttribute("data-p", k);
+      [].forEach.call(next.querySelectorAll(".bh-plan li[data-p]"), function (li) { li.classList.toggle("bh-on", li.getAttribute("data-p") === k); });
+      upd(); };
     next.querySelector(".cp").addEventListener("click", function () {
       var pre = next.querySelector(".spec"); pre.hidden = false;
       if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(function () { next.querySelector(".cp").innerHTML = bi("Copied", "已複製"); }, function () {});
@@ -262,14 +279,32 @@
       var xs = function (o, k) { o = o || {}; var t = (STL[o.st] || STL.todo)[k]; return (k ? t : t.toLowerCase()) + (o.prog ? (k ? "・" : " · ") + o.prog[k] : ""); };
       var r7 = function (k) { return R7.filter(function (x) { return x.k === k; })[0] || { en: k, zh: k, st: "todo" }; };
       var c7 = function (k) { var o = r7(k); return row(by(7), o.lbl ? bi(o.lbl[0], o.lbl[1]) : bi("Peak 100 users · " + o.en, "巔峰 100 人・" + o.zh), o); };
+      /* David 12/30 「測完的一句話收起來」「同一個類型的放到同一個項目」: finished cases fold into one line; only open ones are listed,
+         with the two new scenarios (⑩ typical, ⑪ extreme; data/two-scenarios.json) in the same PRO6000-HPE-2 item */
+      var one = [1, 2, 3, 4, 5, 6].map(function (n) { return { h: row(by(n), bi(by(n)[1], by(n)[2]), C[n]), st: (C[n] || {}).st }; });
+      var whole = [["direct"], ["litellm"], [9], ["c72"], [8], ["off"], ["redis"]].map(function (x) { var k = x[0];
+        return typeof k === "number" ? { h: row(by(k), bi(by(k)[1], by(k)[2]), C[k]), st: (C[k] || {}).st } : { h: c7(k), st: r7(k).st, k: k === "redis" ? "redis" : "" }; });
+      var also = [{ h: xr(["New driver check", "新驅動比對", "before the run", "開跑前"], X.driver), st: (X.driver || {}).st }, { h: xr(["Cut-in test", "插隊實驗", "one GPU, after ⑥", "單卡，⑥ 之後"], X.cutin), st: (X.cutin || {}).st }];
+      var done = function (L) { return L.filter(function (x) { return x.st === "done"; }); }, open = function (L) { return L.filter(function (x) { return x.st !== "done"; }); };
+      var nd = done(one).length + done(whole).length + done(also).length;
+      var KVN = ["Off, every request single-shot (cache_n = 0)", "關閉，每筆單次請求（cache_n＝0）"], PREP = { st: "prep" };
+      STL.prep = ["In preparation", "準備中"];
+      var scn = [["⑩", "Two scenarios · Typical, 100 users", "兩種情境・一般 100 人", "8 GPUs; 30% chat 4K, 70% long text 4K; a new request as soon as one finishes; 3 rounds.", "8 卡；30% 一般對話 4K、70% 長文本 4K；做完一個補一個；3 輪。", KVN],
+                 ["⑪", "Two scenarios · Extreme, 100 users", "兩種情境・極端 100 人", "8 GPUs; 30% chat 64K, 70% long text 16K; a new request as soon as one finishes; 3 rounds.", "8 卡；30% 一般對話 64K、70% 長文本 16K；做完一個補一個；3 輪。", KVN]]
+        .map(function (r, i) { return row(r, bi(r[1], r[2]), PREP).replace('<li tabindex="0">', '<li tabindex="0" data-p="' + (i ? "s11" : "s10") + '">'); }).join("");
+      if (!document.getElementById("bhDoneCss")) document.head.insertAdjacentHTML("beforeend", '<style id="bhDoneCss">.bh-done{margin:8px 0 12px;border:1px solid rgba(243,239,229,.16);border-radius:8px;padding:8px 12px}.bh-done>summary{cursor:pointer;font-size:16px;color:#6fdc9a;font-weight:700}.bh-done>summary small{color:#6fdc9a}.bh-plan .st.prep{color:#e8c46a}.bh-pick li[data-p]{cursor:pointer}.bh-pick li.bh-on{outline:1px solid #9fd8ff;border-radius:6px}</style>');
       q.innerHTML = '<p class="bh-mh">' + bi(m.label + " (8 GPUs)", m.label + "（8 張卡）") + "</p>" +
-        '<p class="bh-fine">' + bi("Same numbers as the test-case table. Hover or tap a line.", "編號和測試案例表相同。滑過或點一下看內容。") + "</p>" +
-        '<p class="bh-sub">' + bi("One GPU", "單卡") + "</p>" +
-        '<ol class="bh-plan">' + [1, 2, 3, 4, 5, 6].map(function (n) { return row(by(n), bi(by(n)[1], by(n)[2]), C[n]); }).join("") + "</ol>" +
-        '<p class="bh-sub">' + bi("Whole machine, 8 GPUs, in this order (⑦ = 70 / 30 mix)", "整台 8 卡，依序（⑦＝70／30 混合）") + "</p>" +
-        '<ol class="bh-plan">' + c7("direct") + c7("litellm") + row(by(9), bi(by(9)[1], by(9)[2]), C[9]) + c7("c72") + row(by(8), bi(by(8)[1], by(8)[2]), C[8]) + c7("off") + c7("redis") + "</ol>" +
-        '<p class="bh-sub">' + bi("Also", "另外") + "</p>" + '<ol class="bh-plan bh-x">' + xr(["New driver check", "新驅動比對", "before the run", "開跑前"], X.driver) + xr(["Cut-in test", "插隊實驗", "one GPU, after ⑥", "單卡，⑥ 之後"], X.cutin) + "</ol>" +
-        '<p class="bh-fine"><a href="customize.html#plan-cases">' + bi("Test-case table →", "測試案例表 →") + "</a></p>";
+        '<details class="bh-done"><summary>' + bi("✓ " + nd + " done: ①–⑨, one GPU and whole machine (12/29–12/30)", "✓ 完成 " + nd + " 項：①～⑨ 單卡與整台 8 卡（12/29～12/30）") + "</summary>" +
+        '<p class="bh-sub">' + bi("One GPU", "單卡") + "</p>" + '<ol class="bh-plan">' + done(one).map(function (x) { return x.h; }).join("") + "</ol>" +
+        '<p class="bh-sub">' + bi("Whole machine, 8 GPUs (⑦ = 70 / 30 mix)", "整台 8 卡（⑦＝70／30 混合）") + "</p>" + '<ol class="bh-plan">' + done(whole).map(function (x) { return x.h; }).join("") + "</ol>" +
+        (done(also).length ? '<p class="bh-sub">' + bi("Also", "另外") + "</p>" + '<ol class="bh-plan bh-x">' + done(also).map(function (x) { return x.h; }).join("") + "</ol>" : "") +
+        '<p class="bh-fine"><a href="hpe2-retest-report.html">' + bi("Results report →", "結果報告 →") + "</a></p></details>" +
+        '<p class="bh-sub">' + bi("Still to run", "還沒測") + "</p>" +
+        '<ol class="bh-plan bh-pick">' + open(one).concat(open(whole), open(also)).map(function (x) { return x.k ? x.h.replace('<li tabindex="0">', '<li tabindex="0" data-p="' + x.k + '">') : x.h; }).join("") + scn + "</ol>" +
+        '<p class="bh-fine">' + bi("Hover or tap a line. ", "滑過或點一下看內容。") + '<a href="customize.html#plan-cases">' + bi("Test-case table →", "測試案例表 →") + '</a>　<a href="scenarios-report.html">' + bi("Two scenarios →", "兩種情境 →") + "</a></p>";
+      [].forEach.call(q.querySelectorAll(".bh-pick li[data-p]"), function (li) { var go = function () { next.applyPreset(li.getAttribute("data-p")); };
+        li.addEventListener("click", go); li.addEventListener("keydown", function (e) { if (e.key === "Enter") go(); }); });
+      var first = q.querySelector(".bh-pick li[data-p]"); if (first && next.applyPreset) next.applyPreset(first.getAttribute("data-p"));
     });
   }
 

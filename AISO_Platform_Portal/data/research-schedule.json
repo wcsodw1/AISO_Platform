@@ -974,8 +974,8 @@
   },
   {
    "k": "twoscn",
-   "en": "Two scenarios (100 users, 8 GPUs)",
-   "zh": "兩種情境（100 人、8 卡）",
+   "en": "Three models, 8 GPUs (PRO6000-HPE-2): two scenarios",
+   "zh": "三模型 8 卡（PRO6000-HPE-2）：兩種情境",
    "href": "scenarios-report.html",
    "cat": "deploy"
   }

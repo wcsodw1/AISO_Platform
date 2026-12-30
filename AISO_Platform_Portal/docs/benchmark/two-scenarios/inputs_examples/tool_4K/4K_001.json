@@ -1,0 +1,632 @@
+{
+ "id": "4K_001",
+ "kind": "tool_single",
+ "type": "工具單次",
+ "length": "4K",
+ "system": "你是企業內部的作業助理。請依使用者的要求，呼叫下面提供的工具完成任務；需要多個步驟時逐步呼叫，完成後用一段話說明結果。缺少必要資訊時先向使用者確認；沒有合適的工具時直接說明做不到。",
+ "source": "live_multiple:live_multiple_343-133-7",
+ "history_sources": [
+  "multi_turn_base:multi_turn_base_104"
+ ],
+ "history_turns": "2/2",
+ "doc_sources": [],
+ "messages": [
+  {
+   "role": "system",
+   "content": "你是企業內部的作業助理。請依使用者的要求，呼叫下面提供的工具完成任務；需要多個步驟時逐步呼叫，完成後用一段話說明結果。缺少必要資訊時先向使用者確認；沒有合適的工具時直接說明做不到。"
+  },
+  {
+   "role": "user",
+   "content": "I'm interested in keeping up with Lulu Qian and her impressive achievements in the tech world, even if it's all a bit over my head! One company I've heard about lately that caught my attention because of its innovative tech solutions is 'Quasar Ltd.'. I've become quite intrigued by what they offer. Could you help me out by finding the current price and trading details for 'Quasar Ltd.'. so I can better understand their market position?"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_1",
+     "type": "function",
+     "function": {
+      "name": "get_stock_info",
+      "arguments": "{\"symbol\": \"QUAS\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_1",
+   "content": "{\"price\": 725.89, \"percent_change\": -0.03, \"volume\": 1.789, \"MA(5)\": 726.45, \"MA(20)\": 728.0}"
+  },
+  {
+   "role": "user",
+   "content": "Now that you've kindly gathered those details for me, I believe it might be wise to keep a closer eye on Quasar Ltd. with all these promising developments. I think it's time to add this company to my stock watchlist, so I can stay updated on any shifts or movements in its market performance. If it is already on my watch list, list all the item in watchlists."
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_2",
+     "type": "function",
+     "function": {
+      "name": "get_watchlist",
+      "arguments": "{}"
+     }
+    },
+    {
+     "id": "call_3",
+     "type": "function",
+     "function": {
+      "name": "add_to_watchlist",
+      "arguments": "{\"stock\": \"QUAS\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_2",
+   "content": "{\"watchlist\": [\"NVDA\"]}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_3",
+   "content": "{\"watchlist\": [\"NVDA\", \"QUAS\"]}"
+  },
+  {
+   "role": "user",
+   "content": "I'm about to do my workout and I'd like to play some songs. I'm really into House music and I heard that The Martin Garrix Experience album is great."
+  }
+ ],
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "add_to_watchlist",
+    "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Add a stock to the watchlist.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "stock": {
+       "type": "string",
+       "description": "the stock symbol to add to the watchlist. "
+      }
+     },
+     "required": [
+      "stock"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "cancel_order",
+    "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Cancel an order.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "order_id": {
+       "type": "integer",
+       "description": "ID of the order to cancel. "
+      }
+     },
+     "required": [
+      "order_id"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "filter_stocks_by_price",
+    "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Filter stocks based on a price range.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "stocks": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "List of stock symbols to filter."
+      },
+      "min_price": {
+       "type": "number",
+       "description": "Minimum stock price."
+      },
+      "max_price": {
+       "type": "number",
+       "description": "Maximum stock price. "
+      }
+     },
+     "required": [
+      "stocks",
+      "min_price",
+      "max_price"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "fund_account",
+    "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Fund the account with the specified amount.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "amount": {
+       "type": "number",
+       "description": "Amount to fund the account with. "
+      }
+     },
+     "required": [
+      "amount"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_account_info",
+    "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Get account information.",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "required": []
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_available_stocks",
+    "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Get a list of stock symbols in the given sector.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "sector": {
+       "type": "string",
+       "description": "The sector to retrieve stocks from (e.g., 'Technology'). "
+      }
+     },
+     "required": [
+      "sector"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_current_time",
+    "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Get the current time.",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "required": []
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_order_details",
+    "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Get the details of an order.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "order_id": {
+       "type": "integer",
+       "description": "ID of the order. "
+      }
+     },
+     "required": [
+      "order_id"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_order_history",
+    "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Get the stock order ID history.",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "required": []
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_stock_info",
+    "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Get the details of a stock.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "symbol": {
+       "type": "string",
+       "description": "Symbol that uniquely identifies the stock. "
+      }
+     },
+     "required": [
+      "symbol"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_symbol_by_name",
+    "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Get the symbol of a stock by company name.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string",
+       "description": "Name of the company. "
+      }
+     },
+     "required": [
+      "name"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_transaction_history",
+    "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Get the transaction history within a specified date range.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "start_date": {
+       "type": "string",
+       "description": "Start date for the history (format: 'YYYY-MM-DD').",
+       "default": "None"
+      },
+      "end_date": {
+       "type": "string",
+       "description": "End date for the history (format: 'YYYY-MM-DD'). ",
+       "default": "None"
+      }
+     },
+     "required": []
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_watchlist",
+    "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Get the watchlist.",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "required": []
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "notify_price_change",
+    "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Notify if there is a significant price change in the stocks.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "stocks": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "List of stock symbols to check."
+      },
+      "threshold": {
+       "type": "number",
+       "description": "Percentage change threshold to trigger a notification. "
+      }
+     },
+     "required": [
+      "stocks",
+      "threshold"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "place_order",
+    "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Place an order.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "order_type": {
+       "type": "string",
+       "description": "Type of the order (Buy/Sell)."
+      },
+      "symbol": {
+       "type": "string",
+       "description": "Symbol of the stock to trade."
+      },
+      "price": {
+       "type": "number",
+       "description": "Price at which to place the order."
+      },
+      "amount": {
+       "type": "integer",
+       "description": "Number of shares to trade. "
+      }
+     },
+     "required": [
+      "order_type",
+      "symbol",
+      "price",
+      "amount"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "remove_stock_from_watchlist",
+    "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Remove a stock from the watchlist.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "symbol": {
+       "type": "string",
+       "description": "Symbol of the stock to remove. "
+      }
+     },
+     "required": [
+      "symbol"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "trading_get_login_status",
+    "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Get the login status.",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "required": []
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "trading_login",
+    "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Handle user login.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "username": {
+       "type": "string",
+       "description": "Username for authentication."
+      },
+      "password": {
+       "type": "string",
+       "description": "Password for authentication. "
+      }
+     },
+     "required": [
+      "username",
+      "password"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "trading_logout",
+    "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Handle user logout for trading system.",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "required": []
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "withdraw_funds",
+    "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Withdraw funds from the account balance.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "amount": {
+       "type": "number",
+       "description": "Amount to withdraw from the account. "
+      }
+     },
+     "required": [
+      "amount"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "Media_3_FindMovies",
+    "description": "Search for movies that fit a user's preferences such as genre and starring actors.",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "genre"
+     ],
+     "properties": {
+      "genre": {
+       "type": "string",
+       "description": "The genre of the movie to search for.",
+       "enum": [
+        "World",
+        "Fantasy",
+        "Offbeat",
+        "Mystery",
+        "Musical",
+        "Thriller",
+        "Comedy",
+        "Horror",
+        "Animation",
+        "Cult",
+        "Sci-fi",
+        "War",
+        "Drama",
+        "Family",
+        "Action"
+       ]
+      },
+      "starring": {
+       "type": "string",
+       "description": "The name of a specific actor or actress the user wants to see in the movie. Use 'All' to include any.",
+       "default": "All"
+      }
+     }
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "Media_3_PlayMovie",
+    "description": "Streams a selected movie online with the option to choose subtitles in various languages.",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "title"
+     ],
+     "properties": {
+      "title": {
+       "type": "string",
+       "description": "The title of the movie to be streamed."
+      },
+      "subtitle_language": {
+       "type": "string",
+       "description": "The preferred language for the movie's subtitles.",
+       "enum": [
+        "English",
+        "Spanish",
+        "Hindi",
+        "French"
+       ],
+       "default": "English"
+      }
+     }
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "Music_3_PlayMedia",
+    "description": "Plays a specified track on a designated media player device.",
+    "parameters": {
+     "type": "object",
+     "required": [
+      "track"
+     ],
+     "properties": {
+      "track": {
+       "type": "string",
+       "description": "The title of the song to be played."
+      },
+      "artist": {
+       "type": "string",
+       "description": "The name of the artist performing the song. If unspecified, any artist is acceptable.",
+       "default": "dontcare"
+      },
+      "device": {
+       "type": "string",
+       "description": "The media player device where the song will be played.",
+       "enum": [
+        "Living room",
+        "Kitchen",
+        "Patio"
+       ],
+       "default": "Living room"
+      },
+      "album": {
+       "type": "string",
+       "description": "The album where the song is featured. If unspecified, any album is acceptable.",
+       "default": "dontcare"
+      }
+     }
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "Music_3_LookupMusic",
+    "description": "Retrieve a list of songs that align with the user's musical preferences based on artist, album, genre, and release year.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "artist": {
+       "type": "string",
+       "description": "The name of the artist or band. Use 'dontcare' if this is not a filtering criterion.",
+       "default": "dontcare"
+      },
+      "album": {
+       "type": "string",
+       "description": "The title of the album. Use 'dontcare' if this is not a filtering criterion.",
+       "default": "dontcare"
+      },
+      "genre": {
+       "type": "string",
+       "description": "The musical genre of the songs. Select 'dontcare' to include all genres.",
+       "enum": [
+        "Reggae",
+        "Holiday",
+        "Electropop",
+        "Pop",
+        "Asia",
+        "House",
+        "Electronica",
+        "Funk",
+        "Rock",
+        "Metal",
+        "Dubstep",
+        "Country",
+        "dontcare"
+       ],
+       "default": "dontcare"
+      },
+      "year": {
+       "type": "integer",
+       "description": "The release year of the song. Use 'dontcare' to include songs from any year.",
+       "default": "dontcare"
+      }
+     },
+     "required": []
+    }
+   }
+  }
+ ],
+ "tokens": {
+  "A": 2936,
+  "B": 3489,
+  "C": 3497
+ },
+ "sha256": "252877acb26f99bab9ae64b1321b884b9ff69583a1c3cdaa0f5b88693a5a2c13",
+ "note": "B0：一個真實 BFCL 任務的前幾輪（工具呼叫＋模擬器真實結果，整輪不切）＋一個新的真實要求；不含文件。"
+}

@@ -1,26 +1,309 @@
 {
  "updated": "2026-12-30",
- "lead": ["Two new 8-GPU runs for 100 users, with the same three models as 12/29 (Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B on every GPU). Each model gets about 1/3 of the users; within a model, 30% are general chat and 70% are long-text questions.", "兩組新的 8 卡測試，100 人，三個模型與 12/29 相同（每張卡都放 Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B）。每個模型約分到 1/3 的人；同一個模型裡，30% 是一般對話、70% 是長文本。"],
- "result": ["Not tested, waiting for approval", "未測，等待核准"],
+ "lead": [
+  "Two new 8-GPU runs for 100 users, with the same three models as 12/29 (Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B on every GPU). Each model gets about 1/3 of the users; within a model, 30% are general chat and 70% are long-text questions.",
+  "兩組新的 8 卡測試，100 人，三個模型與 12/29 相同（每張卡都放 Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B）。每個模型約分到 1/3 的人；同一個模型裡，30% 是一般對話、70% 是長文本。"
+ ],
+ "result": [
+  "Not tested, waiting for approval",
+  "未測，等待核准"
+ ],
  "rows": [
-  {"name": ["Typical", "一般"], "users": ["100 users, 8 GPUs, 3 models as on 12/29", "100 人、8 卡，3 模型同 12/29"], "chat": ["4K: a clerk asks the AI to get a task done with tools", "4K：承辦人請 AI 用工具辦事"], "long": ["4K: one question; the AI looks things up, then answers", "4K：問一個問題，AI 查資料後回答"]},
-  {"name": ["Extreme", "極端"], "users": ["Same as above", "同上"], "chat": ["64K: the AI first reads a whole company document, then answers", "64K：AI 先讀一整份公司文件再回答"], "long": ["16K: several follow-ups on one matter, keeping every document found", "16K：同一件事追問幾輪，查到的文件都留著"]}
+  {
+   "name": [
+    "Typical",
+    "一般"
+   ],
+   "users": [
+    "100 users, 8 GPUs, 3 models as on 12/29",
+    "100 人、8 卡，3 模型同 12/29"
+   ],
+   "chat": [
+    "4K: a clerk asks the AI to get a task done with tools",
+    "4K：承辦人請 AI 用工具辦事"
+   ],
+   "long": [
+    "4K: one question; the AI looks things up, then answers",
+    "4K：問一個問題，AI 查資料後回答"
+   ],
+   "cell": "N-100@c100"
+  },
+  {
+   "name": [
+    "Extreme",
+    "極端"
+   ],
+   "users": [
+    "Same as above",
+    "同上"
+   ],
+   "chat": [
+    "64K: the AI first reads a whole company document, then answers",
+    "64K：AI 先讀一整份公司文件再回答"
+   ],
+   "long": [
+    "16K: several follow-ups on one matter, keeping every document found",
+    "16K：同一件事追問幾輪，查到的文件都留著"
+   ],
+   "cell": "X-100@c100"
+  }
  ],
  "workload": [
-  ["General chat: a clerk asks the AI assistant to do something with tools, such as looking up data, filling in a form or booking a schedule. At 4K it is an ordinary back-and-forth; at 64K the assistant first reads a full company document, such as a policy or a contract, then answers.", "一般對話：承辦人請 AI 助理用工具辦事，例如查資料、填表、排行程。4K 是一般長度的一來一往；64K 是助理先讀一份完整的公司文件，例如規章或合約，再回答問題。"],
-  ["Long text: a clerk asks a question; the AI searches first, then answers from the documents it found. At 4K it is one search; at 16K it is several follow-ups on the same matter, with all earlier documents kept.", "長文本：承辦人丟一個問題，AI 先查資料，再根據查到的文件回答。4K 是一次查詢；16K 是同一件事追問幾輪，前面查到的文件都留著。"],
-  ["4K / 16K / 64K is the full input length of the last request sent to the model.", "4K／16K／64K 指最後一次送給模型的完整輸入長度。"]
+  [
+   "General chat: a clerk asks the AI assistant to do something with tools, such as looking up data, filling in a form or booking a schedule. At 4K it is an ordinary back-and-forth; at 64K the assistant first reads a full company document, such as a policy or a contract, then answers.",
+   "一般對話：承辦人請 AI 助理用工具辦事，例如查資料、填表、排行程。4K 是一般長度的一來一往；64K 是助理先讀一份完整的公司文件，例如規章或合約，再回答問題。"
+  ],
+  [
+   "Long text: a clerk asks a question; the AI searches first, then answers from the documents it found. At 4K it is one search; at 16K it is several follow-ups on the same matter, with all earlier documents kept.",
+   "長文本：承辦人丟一個問題，AI 先查資料，再根據查到的文件回答。4K 是一次查詢；16K 是同一件事追問幾輪，前面查到的文件都留著。"
+  ],
+  [
+   "4K / 16K / 64K is the full input length of the last request sent to the model.",
+   "4K／16K／64K 指最後一次送給模型的完整輸入長度。"
+  ]
  ],
- "stress": ["A new request starts as soon as one finishes, with no typing pauses. This is a stress ceiling, not the normal pace of use.", "做完一個馬上補一個，沒有打字停頓，所以是「壓力上限」，不是平常的使用節奏。"],
- "prep": ["In preparation", "準備中"],
+ "stress": [
+  "A new request starts as soon as one finishes, with no typing pauses. This is a stress ceiling, not the normal pace of use.",
+  "做完一個馬上補一個，沒有打字停頓，所以是「壓力上限」，不是平常的使用節奏。"
+ ],
+ "prep": [
+  "In preparation",
+  "準備中"
+ ],
  "files": [
-  {"item": ["Script download", "腳本下載"], "what": ["The programs that run each cell and build the inputs", "跑格子和產生輸入的程式"], "href": null},
-  {"item": ["Input document samples", "輸入文件範例"], "what": ["2–3 complete samples each for 4K chat, 64K chat, 4K long text and 16K long text, plus a list with id, type, length, source dataset and sha256", "4K 對話、64K 對話、4K 長文本、16K 長文本各 2～3 份完整範例，加一份清單：id、類型、長度、來源資料集、sha256"], "href": null}
+  {
+   "item": [
+    "Script download",
+    "腳本下載"
+   ],
+   "what": [
+    "The programs that run each cell and build the inputs, with a README",
+    "跑格子和產生輸入的程式，附說明"
+   ],
+   "list": [
+    [
+     "README.md",
+     "README.md"
+    ],
+    [
+     "LICENSES.md",
+     "LICENSES.md"
+    ],
+    [
+     "scripts/1_build_pool.py",
+     "1_build_pool.py"
+    ],
+    [
+     "scripts/1b_build_agent.py",
+     "1b_build_agent.py"
+    ],
+    [
+     "scripts/1c_build_inputs.py",
+     "1c_build_inputs.py"
+    ],
+    [
+     "scripts/1d_build_extra.py",
+     "1d_build_extra.py"
+    ],
+    [
+     "scripts/1e_build_tool_single.py",
+     "1e_build_tool_single.py"
+    ],
+    [
+     "scripts/1f_build_glaive.py",
+     "1f_build_glaive.py"
+    ],
+    [
+     "scripts/1g_build_b0_glaive.py",
+     "1g_build_b0_glaive.py"
+    ],
+    [
+     "scripts/1h_build_live_v6.py",
+     "1h_build_live_v6.py"
+    ],
+    [
+     "scripts/2_run_cell.py",
+     "2_run_cell.py"
+    ],
+    [
+     "scripts/3_matrix.sh",
+     "3_matrix.sh"
+    ],
+    [
+     "scripts/4_summarize.py",
+     "4_summarize.py"
+    ],
+    [
+     "scripts/8_count_supply.py",
+     "8_count_supply.py"
+    ],
+    [
+     "scripts/cpu_tok.py",
+     "cpu_tok.py"
+    ],
+    [
+     "scripts/write_env.py",
+     "write_env.py"
+    ]
+   ]
+  },
+  {
+   "item": [
+    "Input document samples",
+    "輸入文件範例"
+   ],
+   "what": [
+    "Complete samples for 4K chat, 64K chat, 4K long text and 16K long text, plus a list with id, type, length, source dataset and sha256",
+    "4K 對話、64K 對話、4K 長文本、16K 長文本的完整範例，加一份清單：id、類型、長度、來源資料集、sha256"
+   ],
+   "list": [
+    [
+     "manifest.csv",
+     "manifest.csv"
+    ],
+    [
+     "inputs_examples/tool_4K/4K_001.json",
+     "tool_4K/4K_001.json"
+    ],
+    [
+     "inputs_examples/tool_4K/4K_002.json",
+     "tool_4K/4K_002.json"
+    ],
+    [
+     "inputs_examples/tool_4K/4K_501.json",
+     "tool_4K/4K_501.json"
+    ],
+    [
+     "inputs_examples/tool_64K/64K_001.json",
+     "tool_64K/64K_001.json"
+    ],
+    [
+     "inputs_examples/tool_64K/64K_002.json",
+     "tool_64K/64K_002.json"
+    ],
+    [
+     "inputs_examples/longtext_4K/4K_001.json",
+     "longtext_4K/4K_001.json"
+    ],
+    [
+     "inputs_examples/longtext_4K/4K_002.json",
+     "longtext_4K/4K_002.json"
+    ],
+    [
+     "inputs_examples/longtext_4K/4K_004.json",
+     "longtext_4K/4K_004.json"
+    ],
+    [
+     "inputs_examples/longtext_16K_flow/L1L_501.json",
+     "longtext_16K_flow/L1L_501.json"
+    ],
+    [
+     "inputs_examples/longtext_16K_flow/L1L_502.json",
+     "longtext_16K_flow/L1L_502.json"
+    ],
+    [
+     "inputs_examples/longtext_16K_flow/L2L_2012.json",
+     "longtext_16K_flow/L2L_2012.json"
+    ]
+   ]
+  }
  ],
  "datasets": [
-  {"name": "DuReader 2.0", "use": ["Long text, 4K and 16K", "長文本 4K、16K"], "license": null},
-  {"name": "BFCL", "use": ["General chat with tools", "一般對話（工具）"], "license": null},
-  {"name": "glaive", "use": ["General chat with tools", "一般對話（工具）"], "license": null},
-  {"name": "LongBench v2", "use": ["64K long documents", "64K 長文件"], "license": null}
+  {
+   "name": "DuReader 2.0",
+   "use": [
+    "Long text, 4K and 16K",
+    "長文本 4K、16K"
+   ],
+   "license": "Apache-2.0"
+  },
+  {
+   "name": "BFCL v4",
+   "use": [
+    "General chat with tools",
+    "一般對話（工具）"
+   ],
+   "license": "Apache-2.0"
+  },
+  {
+   "name": "glaive-function-calling-v2",
+   "use": [
+    "General chat with tools",
+    "一般對話（工具）"
+   ],
+   "license": "Apache-2.0"
+  },
+  {
+   "name": "LongBench v2",
+   "use": [
+    "64K long documents",
+    "64K 長文件"
+   ],
+   "license": "Apache-2.0"
+  },
+  {
+   "name": "VCSum (via LongBench v1)",
+   "use": [
+    "Some 16K long-text flows",
+    "部分長文本 16K 流程"
+   ],
+   "license": "MIT",
+   "nofile": true
+  },
+  {
+   "name": "LongBench v1 (dureader, multifieldqa_zh)",
+   "use": [
+    "Some 16K long-text flows",
+    "部分長文本 16K 流程"
+   ],
+   "license": null,
+   "nofile": true
+  }
+ ],
+ "links": [
+  {
+   "k": "research",
+   "href": "scenarios-report.html",
+   "label": [
+    "Research page →",
+    "Research 研究頁 →"
+   ]
+  },
+  {
+   "k": "bench",
+   "href": "benchmark-result.html#membudget-hpe2-two-scenarios",
+   "label": [
+    "Benchmark Result →",
+    "Benchmark 結果 →"
+   ]
+  },
+  {
+   "k": "report",
+   "href": "hpe2-retest-report.html#two-scenarios",
+   "label": [
+    "Retest report →",
+    "重測報告 →"
+   ]
+  }
+ ],
+ "zip": {
+  "href": "benchmark/two-scenarios.zip",
+  "label": [
+   "Download everything (zip, 28 files)",
+   "整包下載（zip，28 個檔）"
+  ]
+ },
+ "base": "benchmark/two-scenarios/",
+ "ds_note": [
+  "Samples are taken only from sources with a stated license. Files that use LongBench v1 subsets or VCSum are listed in manifest.csv only, without content. Names of people in the samples come from the original datasets.",
+  "範例檔只挑來源授權寫清楚的檔案。用到 LongBench v1 子集或 VCSum 的檔案只列在 manifest.csv，不放內容。範例裡出現的人名是資料集原文。"
+ ],
+ "nolic": [
+  "Not stated on the dataset page; listed by name only",
+  "資料集頁面沒有寫授權；只列名稱"
+ ],
+ "nofile": [
+  "Listed in manifest.csv only",
+  "只列在 manifest.csv"
  ]
 }
