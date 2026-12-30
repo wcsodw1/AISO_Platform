@@ -11,7 +11,7 @@
   const all = V.flatMap(v => v.models.map(m => ({ ...m, vendor: v.name })));
   const first = (all.find(m => m.id === (location.hash || "").slice(1)) || all.find(m => m.result) || all[0]).id;
   let TS = {};
-  let cur = first, mode = location.hash === "#tier" ? "t" : location.hash === "#models" ? "k" : /^#gufo(Smoke)?$/.test(location.hash) ? "g" : /^#dynamo$/.test(location.hash) ? "d" : /^#eagle4$/.test(location.hash) ? "e" : /^#aidaptiv$/.test(location.hash) ? "a" : /^#inkling-opt$/.test(location.hash) ? "i" : /^#maya-inkling$/.test(location.hash) ? "y" : /^#qwen38-single$/.test(location.hash) ? "x" : /^#membudget$/.test(location.hash) ? "b" : /^#magnitude$/.test(location.hash) ? "z" : /^#glimmer$/.test(location.hash) ? "q" : /^#kyojin$/.test(location.hash) ? "j" : /^#basalt$/.test(location.hash) ? "s" : /^#engines$/.test(location.hash) ? "n" : /^#gateway2$/.test(location.hash) ? "w" : /^#optimize(-(pro6000|aiso1|other))?$/.test(location.hash) ? "l" : "m";
+  let cur = first, mode = location.hash === "#tier" ? "t" : location.hash === "#models" ? "k" : /^#gufo(Smoke)?$/.test(location.hash) ? "g" : /^#dynamo$/.test(location.hash) ? "d" : /^#eagle4$/.test(location.hash) ? "e" : /^#aidaptiv$/.test(location.hash) ? "a" : /^#inkling-opt$/.test(location.hash) ? "i" : /^#maya-inkling$/.test(location.hash) ? "y" : /^#qwen38-single$/.test(location.hash) ? "x" : /^#membudget(-[\w-]+)?$/.test(location.hash) ? "b" : /^#magnitude$/.test(location.hash) ? "z" : /^#glimmer$/.test(location.hash) ? "q" : /^#kyojin$/.test(location.hash) ? "j" : /^#basalt$/.test(location.hash) ? "s" : /^#engines$/.test(location.hash) ? "n" : /^#gateway2$/.test(location.hash) ? "w" : /^#optimize(-(pro6000|aiso1|other))?$/.test(location.hash) ? "l" : "m";
   const img = (m, cls) => PHOTO[m.id] ? `<img class="${cls}" src="${A}${PHOTO[m.id]}" alt="${esc(m.n)}" loading="lazy">` : `<span class="${cls} br-noimg" aria-hidden="true"></span>`;
   const STW = { wait: ["Waiting", "待測"], run: ["Running", "測試中"], done: ["Done", "完成"] };
   function status(id, full) {
@@ -112,7 +112,7 @@
   addEventListener("hashchange", () => location.reload());   /* a row in the list links to a result on this same page */
   /* a link to one result (#eagle4, #dynamo, #gufo) lands on that result, not on the overview list above it */
   const deep = { e: "brEagle", d: "brDynamo", g: "brGufo", i: "brInk", y: "brMaya", x: "brQ38", b: "brMem", z: "brMag", q: "brGlim", j: "brKyo", s: "brBas", n: "brNp", w: "brGw" }[mode];
-  if (deep) setTimeout(() => { const el = document.getElementById(deep); if (el) el.scrollIntoView(); }, 700);
+  if (deep) setTimeout(() => { const sub = mode === "b" && (location.hash.match(/^#membudget-([\w-]+)$/) || [])[1]; const el = (sub && document.getElementById(sub)) || document.getElementById(deep); if (el) el.scrollIntoView(); }, 700);
   fetch("data/rd-list.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.items) { REPL = REPS.map(h => j.items.find(i => i.href === h)).filter(Boolean); render(); } }).catch(() => {});
   fetch("data/test-status.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.machines) { TS = j.machines; render(); } }).catch(() => {});
   /* a test in progress shows one line under the title; the finished results stay in the lists below */
