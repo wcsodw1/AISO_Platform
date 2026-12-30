@@ -1324,3 +1324,6 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-hmem{color:#6fdc9a}
 .cz .cz-hest{color:#bdb7a9}.cz .cz-hwk{color:#f3efe5}
 .cz .cz-h7 b.g{color:#6fdc9a}.cz .cz-h7 b.o{color:#e8c46a}.cz .cz-h7 b.r{color:#ef8f78}.cz .cz-h7{overflow-wrap:anywhere}
+
+.cz .cz-vvs>p b.cz-h23-o{color:#e8c46a}.cz .cz-vvs>p b.cz-h23-r{color:#ef8f78}
+.cz .cz-h23-l{margin:6px 0 10px;padding-left:22px;font-size:16px;line-height:1.7}

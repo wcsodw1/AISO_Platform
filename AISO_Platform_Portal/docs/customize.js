@@ -2162,12 +2162,17 @@
       ["Speed: slowest user 25.0 at 4K, 21.2 at 8K (good), 15.6 at 16K (acceptable); 12/28, one round, output forced to 1,024: retest pending.", "速度：每人最慢 4K 25.0、8K 21.2（優），16K 15.6（可接受）；12/28 單輪、輸出強制 1,024，待重測。"]];
     var s3 = '<div class="cz-vmeas-p cz-vmeas-rec"><h4>' + bi("2.3 Machine planning: machines for the peak", "2.3 機台規劃：巔峰需要幾台") + "</h4>" +
       /* David 12/29 「移除」: the "to be retested: 64K tool calls" heading and its note are gone */
-      '<div class="cz-vpeak cz-vvs"><p><span>' + bi("Users per server", "可使用人數") + '</span><b class="cz-vc-na">' + bi("To be retested", "待重測") + "</b></p><i>vs</i><p><span>" + bi("Peak users", "巔峰使用人數") + "</span><b>100</b><em>500 × 20%</em></p></div>" +
+      /* R&D 12/30 (David asked「結論是什麼」): conclusion first from the HPE-2 retest, David 12/28 grades; details folded */
+      '<div class="cz-vpeak cz-vvs"><p><span>' + bi("Users at once per 8-GPU server", "一台 8 卡可同時") + '</span><b class="cz-h23-o">72</b><em>' + bi("acceptable, slowest 15.7 tok/s", "可接受，最慢 15.7 tok/s") + "</em></p><i>vs</i><p><span>" + bi("Peak users", "巔峰使用人數") + "</span><b>100</b><em>500 × 20%</em></p><i>→</i><p><span>" + bi("Machines needed", "需要台數") + '</span><b class="cz-h23-r">2</b><em>' + bi("one is not enough", "一台不夠") + "</em></p></div>" +
+      '<ul class="cz-h23-l"><li>' + bi("All users at 20 tok/s or more: up to 24 at once (slowest 28.3).", "全部 ≥20 tok/s 的上限是 24 人（最慢 28.3）。") + "</li><li>" +
+      bi("100 at once fails on speed: slowest 11.3 tok/s, almost all from Qwen3.8 27B.", "100 人同時不合格（速度）：最慢 11.3 tok/s，慢的幾乎都是 Qwen3.8 27B。") + "</li><li>" +
+      bi("Slowest answer of at least 100 tokens, decode speed, 8 GPUs, direct; PRO6000-HPE-2 retest 12/29–12/30.", "看 ≥100 token 回答的最慢 decode 速度，8 卡直連；PRO6000-HPE-2 12/29～12/30 重測。") + ' <a href="hpe2-retest-report.html#multigpu">' + bi("Results report →", "結果報告 →") + "</a></li></ul>" +
+      '<details class="cz-vis-method"><summary>' + bi("Details: every run and the 12/28 old method", "明細：各組結果與 12/28 舊測法") + "</summary>" +
       '<div class="cz-hpe2" data-k="c23"></div>' +
       '<p class="cz-sub">' + bi("12/28, old method (long documents only)", "12/28 舊測法（只含長文本）") + "</p>" +
       '<ol class="cz-vsteps">' + steps.map(function (t) { return "<li>" + bi(t[0], t[1]) + "</li>"; }).join("") + "</ol>" +
       notes([["First word, slowest request: 13.7–55.8 s with 15 users sending at once.", "首字最慢 13.7–55.8 秒（15 人同時送出時）。"],
-        ["Round 1 measured; the retest uses a different real article for every request.", "第 1 輪實測；重測每筆用不同的真實文章。"]]) + "</div>";
+        ["Round 1 measured; the retest uses a different real article for every request.", "第 1 輪實測；重測每筆用不同的真實文章。"]]) + "</details></div>";
     return '<div class="cz-vmeas" id="vis500p1">' + [s1, s2, s3].map(fold).join("") + "</div>";
   }
   /* PRO6000-HPE-2 retest status (shared with benchmark-hub.html Next test). Numbers appear only when R&D has checked them and put them in res. */
