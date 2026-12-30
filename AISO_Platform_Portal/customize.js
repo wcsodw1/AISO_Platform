@@ -1859,7 +1859,7 @@
     if (n === 1) return box(two(li(R, "The old formula overestimated by 24–25% (5 GB runtime, then ×1.15); it is replaced by the split-slot formula.", "舊公式高估 24～25%（開銷算 5 GB，又乘 1.15），改用切 slot 公式。"),
         li(G, "The split-slot formula is within 3% of the measurements, typical and extreme.", "切 slot 公式和實測差不到 3%，一般和極端都測過。")) +
       '<p style="font-size:19px;margin:4px 0 6px;border-left:4px solid ' + G + ';padding-left:10px"><b>' + bi("Memory per GPU = weights + KV per token × (NP × slot length) + runtime", "每卡顯存 ＝ 權重 ＋ 每 token KV ×（NP × 每 slot 長度）＋ 開銷") + "</b><br>" + bi("Slot = input + output: typical 4,096 + 512 = 4,608; extreme 64K + 512 = 66,048. Keep 10% free: usable 86.4 / 96 GB.", "每 slot＝輸入＋輸出：一般 4,096＋512＝4,608；極端 64K＋512＝66,048。留 10% 餘裕：可用 86.4／96 GB。") + "</p>" +
-      more([["To check: how much of the runtime is fixed vs per slot; tonight’s 3 copies × 1/3/5/10 slots load run splits it.", "待驗證：開銷中固定與每 slot 各占多少；今晚同模型 3 份（每份 1／3／5／10 slot）實測拆開。"], ["Coefficients: HPE-2 load-only measurements, 13 slots split, typical and extreme points; GB = 10⁹. Gemma 3 copies × 5: 67.3 GB if the runtime is fixed, 58.2 GB if it grows per slot.", "係數：HPE-2 只載入實測，13 slot 切開，取一般與極端兩點；GB＝10⁹。Gemma 3 份 × 5 人：開銷固定則 67.3 GB，隨 slot 則 58.2 GB。"], ["Each GPU uses only 22–25 of 96 GB in the typical scenario; the limit is speed (only Qwen3.6 reached 12 tok/s per user at 100 users).", "一般情境每卡只用 22～25／96 GB；瓶頸是速度（100 人時只有 Qwen3.6 每人達 12 tok/s）。"]]) +
+      more([["To check: how much of the runtime is fixed vs per slot; tonight’s one-GPU 3 copies × 1/3/4/5 slots load run splits it.", "待驗證：開銷中固定與每 slot 各占多少；今晚單卡同模型 3 份（每份 1／3／4／5 slot）實測拆開。"], ["Coefficients: HPE-2 load-only measurements, 13 slots split, typical and extreme points; GB = 10⁹. Gemma 3 copies × 5: 67.3 GB if the runtime is fixed, 58.2 GB if it grows per slot.", "係數：HPE-2 只載入實測，13 slot 切開，取一般與極端兩點；GB＝10⁹。Gemma 3 份 × 5 人：開銷固定則 67.3 GB，隨 slot 則 58.2 GB。"], ["Each GPU uses only 22–25 of 96 GB in the typical scenario; the limit is speed (only Qwen3.6 reached 12 tok/s per user at 100 users).", "一般情境每卡只用 22～25／96 GB；瓶頸是速度（100 人時只有 Qwen3.6 每人達 12 tok/s）。"]]) +
       '<details style="margin-top:4px"><summary style="font-size:16px;cursor:pointer;color:#c9bfa9">' + bi("Coefficients per model (click)", "各模型係數（點開）") + "</summary>" + sst + "</details>");
     var rows = [["Gemma 4 26B", "17.0", "3.4 / 4.1", "5.0 / 1.3", "×1.15 (+3.8) / 0", "29.2 / 22.2", "−24%"],
       ["Qwen3.6 35B", "22.1", "1.5 / 2.2", "5.0 / 0.6", "+4.3 / 0", "33.0 / 24.7", "−25%"],
@@ -2020,9 +2020,8 @@
   function visPlugIn() {
     var d = vfDefs(), bi = vfBi, f3 = function (v) { return v.toFixed(3); };
     var KVR = VF_K.map(function (k) { return "<b>" + f3(vfKV(k)) + " GB</b> (" + k + "K)"; });
-    return '<details class="cz-vkvd"><summary>' + bi("Memory Budget parameter table: the values put in", "Memory Budget 計算參數總表：代入的數值") + "</summary>" +
-      vfTable([["Symbol", "符號"], ["Meaning", "意思"], ["Value", "現行值"]], d.SYM, "cz-vf-t cz-vf-sym") + "</details>" +
-      vfStep(1, "Requests at once", "同時請求數") +
+    /* 測試部 12/30 (David: merge into one): the old parameter table is folded into the configurator's "values put in" panel */
+    return vfStep(1, "Requests at once", "同時請求數") +
       '<div class="cz-fx">C = N × p = 500 × 20% = <b>100</b><br>C<sub>m</sub> = C × s<sub>m</sub> = 100 × 1/3 ≈ <b>33.3</b><br>T = T<sub>in</sub> + T<sub>out</sub> = 4,096 / 8,192 / 16,384 + 1,024 = <b>5,120 / 9,216 / 17,408</b></div>' +
       '<p class="cz-fine">' + bi("Formula 2 (share per input length): here 4K, 8K and 16K are each calculated on their own.", "公式 2（各長度比例）：這裡 4K、8K、16K 各自單獨計算。") + "</p>" +
       vfRes("<b>100</b> requests at once, about <b>33</b> per model; T = <b>5,120 / 9,216 / 17,408</b> tokens per request.", "同時 <b>100</b> 個請求，每模型約 <b>33</b> 個；每請求 T＝<b>5,120／9,216／17,408</b> tokens。") +
@@ -2181,7 +2180,7 @@
           '<p class="cz-fine">' + sb("KV per user = KV per token × slot (typical 4,608, extreme 66,048 tokens); split-slot formula, 2.1.", "每人 KV＝每 token KV × 每 slot（一般 4,608、極端 66,048 tokens）；切 slot 公式，見 2.1。") + "</p>";
         return cmp +
           '<div style="border:1px solid rgba(159,216,255,.5);padding:8px 12px;margin:8px 0"><p style="font-size:18px;font-weight:700;margin:0 0 4px"><span class="cz-vf-fn">3</span> ' + bi("Memory per GPU (split-slot formula): pick model, scenario, copies, users and GPUs", "每卡顯存（切 slot 公式）：選模型、情境、份數、人數與卡數") + "</p>" +
-          '<div data-ts-tubes="config"></div><p class="cz-fine">' + bi("1 copy × 13 users is load-measured (typical and extreme). Other mixes use the split-slot formula (2.1): weights + KV per token × users × slot + runtime per copy; copies repeat weights and runtime. Load check on 3 copies × 1/3/5/10 users runs tonight.", "1 份 × 13 人為載入實測（一般與極端）。其他組合用切 slot 公式（2.1）：每份＝權重＋每 token KV × 人數 × 每 slot＋開銷；多份時權重與開銷重複計。3 份 × 1／3／5／10 人的載入驗證今晚實測。") + "</p></div>" +
+          '<div data-ts-tubes="config"></div><p class="cz-fine">' + bi("1 copy × 13 users is load-measured (typical and extreme). Other mixes use the split-slot formula (2.1): weights + KV per token × users × slot + runtime per copy; copies repeat weights and runtime. Load check on one GPU, 3 copies × 1/3/4/5 users, runs tonight.", "1 份 × 13 人為載入實測（一般與極端）。其他組合用切 slot 公式（2.1）：每份＝權重＋每 token KV × 人數 × 每 slot＋開銷；多份時權重與開銷重複計。3 份 × 每份 1／3／4／5 人的單卡載入驗證今晚實測。") + "</p></div>" +
           '<details class="cz-vkvd"><summary>' + bi("Old design: 3 models on one GPU (12/28)", "舊設計：3 模型同卡（12/28）") + "</summary>" + old + "</details>";
       })() +
       visPlugIn() + layer +

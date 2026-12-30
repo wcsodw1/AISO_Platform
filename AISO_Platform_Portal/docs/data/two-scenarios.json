@@ -1296,6 +1296,15 @@
      "tot": 39.6,
      "kpt": 20.6,
      "slot": 66048
+    },
+    "meas": {
+     "typ": {
+      "load": 22167,
+      "peak": 22295
+     },
+     "ext": {
+      "load": 37829
+     }
     }
    },
    {
@@ -1323,6 +1332,15 @@
      "tot": 40.9,
      "kpt": 20.6,
      "slot": 66048
+    },
+    "meas": {
+     "typ": {
+      "load": 23397,
+      "peak": 23521
+     },
+     "ext": {
+      "load": 39057
+     }
     }
    },
    {
@@ -1351,6 +1369,15 @@
      "tot": 74.7,
      "kpt": 65.6,
      "slot": 66048
+    },
+    "meas": {
+     "typ": {
+      "load": 21465,
+      "peak": 21501
+     },
+     "ext": {
+      "load": 71447
+     }
     }
    },
    {
@@ -1377,12 +1404,22 @@
      "slot": 66048,
      "kv": 28.33,
      "tot": 48.7
+    },
+    "meas": {
+     "typ": {
+      "load": 21361,
+      "peak": 21523
+     },
+     "ext": {
+      "load": 46503
+     }
     }
    }
   ],
   "basis": [
    "Split-slot formula from load-only measurements on PRO6000-HPE-2 (13 slots, typical and extreme): per GPU = weights + KV per token × (NP × slot length) + runtime; slot = input + output (typical 4,608, extreme 66,048).",
    "切 slot 公式（PRO6000-HPE-2 只載入實測，13 slot，一般與極端兩點）：每卡＝權重＋每 token KV ×（NP × 每 slot 長度）＋開銷；每 slot＝輸入＋輸出（一般 4,608、極端 66,048）。"
-  ]
+  ],
+  "measNote": "1 copy × 13 users, split slots, 8 GPUs; typical slot 4,864 (ctx 63,232), extreme slot 66,304 (ctx 861,952), load only"
  }
 }
