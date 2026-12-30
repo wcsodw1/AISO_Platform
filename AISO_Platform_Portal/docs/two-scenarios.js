@@ -18,7 +18,7 @@
   fetch("data/two-scenarios.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(D => {
     if (!D) return;
     const prep = `<b class="ts-o">${bi(D.prep)}</b>`, res = `<b class="ts-o">${bi(D.result)}</b>`, B = D.base || "";
-    const files = f => (f.list ? `<details><summary>${bi(["Files (" + f.list.length + ")", "檔案（" + f.list.length + " 個）"])}</summary><ul>${f.list.map(x => `<li><a href="${esc(B + x[0])}" target="_blank" rel="noopener">${esc(x[1])}</a></li>`).join("")}</ul></details>` : prep);
+    const files = f => (f.status && !f.list ? `<b class="ts-o">${bi(f.status)}</b>` : f.list ? `<details><summary>${bi(["Files (" + f.list.length + ")", "檔案（" + f.list.length + " 個）"])}</summary><ul>${f.list.map(x => `<li><a href="${esc(B + x[0])}" target="_blank" rel="noopener">${esc(x[1])}</a></li>`).join("")}</ul></details>` : prep);
     boxes.forEach(b => {
       const here = b.getAttribute("data-here") || "";
       const nav = D.links ? `<div class="ts-nav">${D.links.filter(l => l.k !== here).map(l => `<a href="${esc(l.href)}">${bi(l.label)}</a>`).join("")}</div>` : "";

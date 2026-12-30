@@ -157,70 +157,12 @@
     "輸入文件範例"
    ],
    "what": [
-    "2–3 complete samples per kind (typical: chat 4K, long text 4K; extreme: chat 64K, long text 16K), plus the list of all 775 input files with sha256",
-    "每類 2～3 份完整範例（一般：對話 4K、長文本 4K；極端：對話 64K、長文本 16K），加 775 份輸入檔清單（含 sha256）"
+    "Being reworked into manufacturing-engineer SOP scenarios",
+    "整理中（改成製造業工程師 SOP 情境）"
    ],
-   "list": [
-    [
-     "manifest.csv",
-     "manifest.csv"
-    ],
-    [
-     "inputs_examples/README.md",
-     "inputs_examples/README.md"
-    ],
-    [
-     "inputs_examples/typical/README.md",
-     "typical/README.md"
-    ],
-    [
-     "inputs_examples/typical/typical_chat_4k_001.json",
-     "typical/typical_chat_4k_001.json"
-    ],
-    [
-     "inputs_examples/typical/typical_chat_4k_002.json",
-     "typical/typical_chat_4k_002.json"
-    ],
-    [
-     "inputs_examples/typical/typical_chat_4k_084.json",
-     "typical/typical_chat_4k_084.json"
-    ],
-    [
-     "inputs_examples/typical/typical_longtext_4k_001.json",
-     "typical/typical_longtext_4k_001.json"
-    ],
-    [
-     "inputs_examples/typical/typical_longtext_4k_002.json",
-     "typical/typical_longtext_4k_002.json"
-    ],
-    [
-     "inputs_examples/typical/typical_longtext_4k_004.json",
-     "typical/typical_longtext_4k_004.json"
-    ],
-    [
-     "inputs_examples/extreme/README.md",
-     "extreme/README.md"
-    ],
-    [
-     "inputs_examples/extreme/extreme_chat_64k_001.json",
-     "extreme/extreme_chat_64k_001.json"
-    ],
-    [
-     "inputs_examples/extreme/extreme_chat_64k_002.json",
-     "extreme/extreme_chat_64k_002.json"
-    ],
-    [
-     "inputs_examples/extreme/extreme_longtext_16k_016.json",
-     "extreme/extreme_longtext_16k_016.json"
-    ],
-    [
-     "inputs_examples/extreme/extreme_longtext_16k_017.json",
-     "extreme/extreme_longtext_16k_017.json"
-    ],
-    [
-     "inputs_examples/extreme/extreme_longtext_16k_048.json",
-     "extreme/extreme_longtext_16k_048.json"
-    ]
+   "status": [
+    "Being reworked",
+    "整理中"
    ]
   }
  ],
@@ -305,8 +247,8 @@
  "zip": {
   "href": "benchmark/two-scenarios-bundle.zip",
   "label": [
-   "Download everything (zip, 32 files)",
-   "整包下載（zip，32 個檔）"
+   "Download scripts (zip, 18 files)",
+   "下載腳本（zip，18 個檔）"
   ]
  },
  "base": "benchmark/two-scenarios-bundle/",
