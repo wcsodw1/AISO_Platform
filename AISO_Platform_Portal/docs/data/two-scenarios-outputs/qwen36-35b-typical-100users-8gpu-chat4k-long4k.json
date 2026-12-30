@@ -1,0 +1,175 @@
+{
+ "cell": "qwen36-35b-typical-100users-8gpu-chat4k-long4k",
+ "status": "done",
+ "rounds": 3,
+ "model": "Qwen3.6 35B",
+ "scenario": "typical",
+ "run_at": "2026-12-30 16:34",
+ "peak_vram_gb": 24.7,
+ "settings": {
+  "quant": "Q4_K_M",
+  "kv": "f16",
+  "cache": "off（--no-cache-prompt、--cache-ram 0；cache_n 必須 0）",
+  "cards": 8,
+  "users": 100,
+  "per_card": {
+   "B": {
+    "L": 9,
+    "T": 4
+   }
+  },
+  "ctx_per_slot": 4686,
+  "out_max": 512,
+  "engine": "llama-b12887-cu1331",
+  "inputs": "合成 SOP（Claude 撰寫）· 製造業工程師（暫存題庫 1630）"
+ },
+ "results": {
+  "longtext_4k": {
+   "title": "長文本 4K",
+   "requests": 916,
+   "ok": 916,
+   "ttft_p50_s": 1.272,
+   "ttft_p95_s": 6.341,
+   "tok_s_p50": 12.63,
+   "tok_s_min": 4.67,
+   "grade": "可接受",
+   "input_tokens_p50": 3066,
+   "output_tokens_p50": 95,
+   "cut_at_512_pct": 3.9,
+   "cache_n_max": 0,
+   "peak_vram_gb": 24.7
+  },
+  "chat_4k": {
+   "title": "對話 4K（工具）",
+   "requests": 777,
+   "ok": 777,
+   "ttft_p50_s": 1.91,
+   "ttft_p95_s": 7.599,
+   "tok_s_p50": 13.59,
+   "tok_s_min": 4.72,
+   "grade": "可接受",
+   "input_tokens_p50": 2808,
+   "output_tokens_p50": 52,
+   "cut_at_512_pct": 0.0,
+   "cache_n_max": 0,
+   "peak_vram_gb": 24.7
+  }
+ },
+ "formula": {
+  "vram": {
+   "predicted_gb": 33.0,
+   "measured_peak_gb": 24.7,
+   "diff_pct": -25.2,
+   "over_15": true,
+   "formula": "（權重 ＋ 12.5 × 每請求 KV ＋ 5 GB）× 1.15",
+   "red": true,
+   "why": "公式用平均輸入算 KV，加 5 GB 開銷再乘 1.15；llama.cpp 實際是開機保留整個 ctx，一般情境 ctx 小，所以公式偏高。"
+  },
+  "speed": {
+   "page_N": 10,
+   "predicted_ge20": false,
+   "predicted_tok_s": 16.0,
+   "measured_p50": 13.07,
+   "measured_min": 4.67,
+   "diff_pct": -18.3,
+   "over_15": true,
+   "red": true,
+   "why": "頁面的 N 是單卡、單一長度、短提示量的；這裡每卡 13 人、一直有新的 4K 提示在做 prefill，解碼被打斷，每人速度掉很多。另外頁面的 Gemma 是 31B（dense），這次是 26B（MoE）。"
+  }
+ },
+ "examples": {
+  "longtext_4k": [
+   {
+    "question": "閘極前值 CD 偏大 2 nm，修剪時間可以補多少？上限是幾秒？",
+    "document_head": "［文件1］《乾蝕刻製程管制與異常處理 SOP》（SOP-ET-002）§11 CD 偏移異常 ### 11.1 判定順序 11.1.1 先查蝕刻前 CD：黃光站光阻 CD 超出其管制者，通知黃光課依 SOP-LI-001 處理，蝕刻端僅做前饋補償評估。 11.1.2 前值正常而偏移量超過基準 ±1.0 nm 者，屬蝕刻端問題。 11.1.3 偏移量變大（線變細）查氧流量、修剪步驟時間與腔壁溫度；偏",
+    "input_tokens": 3066,
+    "answer": "根據文件1《乾蝕刻製程管制與異常處理 SOP》§11 的內容，回答如下：\n\n*   **修剪時間補償量**：每 1 nm 前值差對應 3.2 秒，因此 CD 偏大 2 nm 可補償 **6.4 秒**［文件1］§11.2.1。\n*   **單批調整上限**：單批調整上限為 **±5 秒**［文件1］§11.2.1。\n*   **後續處置**：由於計算出的補償值（6.4 秒）超過上限（5 秒），不得自行放寬，須暫扣由製程工程師判定［文件1］§11.2.2。",
+    "tool_calls": [],
+    "output_tokens": 171,
+    "cut_at_512": false,
+    "ttft_s": 2.551,
+    "tok_s": 9.84,
+    "cache_n": 0,
+    "reasoning_chars": null
+   },
+   {
+    "question": "週保養後噴嘴出口離盤面要調到多少？",
+    "document_head": "［文件1］《CMP 設備保養 SOP》（SOP-CM-003）§9 週保養（B 級） 9.1 研磨區 9.1.1 拆下研磨液噴嘴超音波清洗 10 分鐘，裝回後確認出口位置距盤面 20±3 mm。 9.1.2 修整臂防水套檢查破損，臂端沖洗水量不低於 500 mL/min。 9.1.3 研磨頭外觀與固定環溝槽目視，溝槽深度低於 1.0 mm 者提早更換。 9.2 清洗單元 9.2.1 超音波槽排液、",
+    "input_tokens": 3066,
+    "answer": "根據文件1，週保養後研磨液噴嘴出口位置需調整為 **20±3 mm**［文件1］9.1.1。\n\n若發現噴嘴距離超出範圍，應先檢查並鎖固支臂固定座，不可僅透過彎折噴嘴管來補償［文件1］9.5.1。",
+    "tool_calls": [],
+    "output_tokens": 75,
+    "cut_at_512": false,
+    "ttft_s": 0.674,
+    "tok_s": 11.57,
+    "cache_n": 0,
+    "reasoning_chars": null
+   },
+   {
+    "question": "IMP-02 的能量範圍和每批片數是多少？",
+    "document_head": "［文件1］《離子植入機操作與劑量管制 SOP》（SOP-IM-001）§5 機台配置與能力範圍 5.1 能力範圍 5.1.1 各機台僅能在核准範圍內建立 recipe，超出範圍系統拒絕存檔。 | 機台 | 類型 | 能量範圍 | 劑量範圍 | 主要用途 | 每批片數 | |---|---|---|---|---|---| | IMP-01 | 中電流，單片 | 10～200 keV | 1×10¹",
+    "input_tokens": 3066,
+    "answer": "根據文件1，IMP-02 的相關參數如下：\n\n*   **能量範圍**：0.5～60 keV［文件1］\n*   **每批片數**：13 片［文件1］",
+    "tool_calls": [],
+    "output_tokens": 54,
+    "cut_at_512": false,
+    "ttft_s": 0.964,
+    "tok_s": 17.49,
+    "cache_n": 0,
+    "reasoning_chars": null
+   }
+  ],
+  "chat_4k": [
+   {
+    "question": "lot N2412-0164 現在卡在哪一台？等多久了？",
+    "document_head": "{\"step\": \"LITHO\", \"range\": \"last_week\", \"lots\": 150, \"wafers\": 2402, \"avg_yield_pct\": 97.3, \"p10_yield_pct\": 91.5, \"worst_lots\": [{\"lot\": \"N2412-0963\", \"yield_pct\": 83.57}, {\"lot\": \"N2412-0503\", \"yiel",
+    "input_tokens": 2808,
+    "answer": "query_wip{\"step\":\"LITHO\",\"status\":\"all\"}",
+    "tool_calls": [
+     "query_wip({\"step\":\"LITHO\",\"status\":\"all\"})"
+    ],
+    "output_tokens": 40,
+    "cut_at_512": false,
+    "ttft_s": 1.39,
+    "tok_s": 11.51,
+    "cache_n": 0,
+    "reasoning_chars": null
+   },
+   {
+    "question": "把植入站 劑量 近 14 天的 SPC 畫成趨勢圖，超出管制的點要標出來。",
+    "document_head": "{\"step\": \"ETCH\", \"range\": \"this_week\", \"lots\": 92, \"wafers\": 3205, \"avg_yield_pct\": 94.65, \"p10_yield_pct\": 84.49, \"worst_lots\": [{\"lot\": \"N2412-0969\", \"yield_pct\": 82.27}, {\"lot\": \"N2412-0743\", \"yiel",
+    "input_tokens": 2808,
+    "answer": "query_spc{\"step\":\"IMP\",\"item\":\"劑量\",\"days\":14}",
+    "tool_calls": [
+     "query_spc({\"step\":\"IMP\",\"item\":\"劑量\",\"days\":14})"
+    ],
+    "output_tokens": 52,
+    "cut_at_512": false,
+    "ttft_s": 2.678,
+    "tok_s": 19.48,
+    "cache_n": 0,
+    "reasoning_chars": null
+   },
+   {
+    "question": "把CMP站等待超過 24 小時的 lot 列成表，依等待時間排序。",
+    "document_head": "{\"step\": \"LITHO\", \"range\": \"today\", \"lots\": 131, \"wafers\": 3329, \"avg_yield_pct\": 95.75, \"p10_yield_pct\": 89.37, \"worst_lots\": [{\"lot\": \"N2412-0792\", \"yield_pct\": 86.74}, {\"lot\": \"N2412-0901\", \"yield_",
+    "input_tokens": 2808,
+    "answer": "query_wip{\"step\":\"CMP\",\"min_wait_hours\":24,\"status\":\"waiting\"}",
+    "tool_calls": [
+     "query_wip({\"step\":\"CMP\",\"min_wait_hours\":24,\"status\":\"waiting\"})"
+    ],
+    "output_tokens": 52,
+    "cut_at_512": false,
+    "ttft_s": 1.251,
+    "tok_s": 73.99,
+    "cache_n": 0,
+    "reasoning_chars": null
+   }
+  ]
+ },
+ "scan": {
+  "ip": 0,
+  "path": 0,
+  "person_or_customer_name": 0
+ }
+}

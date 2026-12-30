@@ -710,8 +710,8 @@
      "time_zh": "PRO6000-HPE-2，約 3 小時",
      "time_en": "PRO6000-HPE-2, about 3 h",
      "st": [
-      "Typical running (12/30 16:21)",
-      "執行中：一般情境（12/30 16:21 開跑）",
+      "Typical done (12/30 16:46); long answers running",
+      "一般情境完成（12/30 16:46）；長回答版測試中",
       "run"
      ],
      "what_zh": "每個模型單獨在同時 100 個請求下的速度；做完一個補一個，屬壓力上限",

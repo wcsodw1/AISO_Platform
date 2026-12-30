@@ -786,8 +786,8 @@
   ]
  },
  "status": [
-  "Typical on PRO6000-HPE-2 (from 12/30 16:21): all 3 models have run; Gemma 4 26B round 3 is being rerun now (it was stopped by a script bug). Inkling 2 Mini later. Extreme not started.",
-  "一般情境（12/30 16:21 起，PRO6000-HPE-2）：3 個模型都已跑完；Gemma 4 26B 第 3 輪先前因程式錯誤停掉，現在補跑中。Inkling 2 Mini 稍後。極端情境尚未開跑。"
+  "Typical on PRO6000-HPE-2 done 12/30 16:21–16:46: Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B, 3 rounds each. Long-answer version started 16:52. Inkling 2 Mini and the extreme scenario not run yet.",
+  "一般情境 12/30 16:21–16:46 於 PRO6000-HPE-2 完成：Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B 各 3 輪。長回答版 16:52 開跑。Inkling 2 Mini 與極端情境尚未開跑。"
  ],
  "results": {
   "title": [
@@ -795,30 +795,31 @@
    "一般情境・壓力上限（100 筆持續在途，短回答）"
   ],
   "src": [
-   "Measured by the test team on PRO6000-HPE-2, 8 GPUs, llama.cpp; per-user tok/s per round, first token p95, peak GPU memory per card. Prediction saved before the run.",
-   "測試部於 PRO6000-HPE-2 實測（8 卡、llama.cpp）；每輪的每人 tok/s 中位數、首字 p95、每卡顯存峰值。預測值開跑前存檔。"
+   "Measured by the test team on PRO6000-HPE-2 (8 GPUs, llama.cpp, cache off, 3 rounds, 0 failed). Per-user tok/s median per round; first token p95; peak GPU memory per card. Prediction = page formula saved before the run; 12/29 fit = model fitted to the 12/29 measurements. Answers are short (long-text median 65–146 tokens), so a long-answer version is being run.",
+   "測試部於 PRO6000-HPE-2 實測（8 卡、llama.cpp、快取關閉、3 輪、失敗 0）。每輪的每人 tok/s 中位數、首字 p95、每卡顯存高峰。預測＝開跑前存檔的頁面公式；12/29 擬合＝依 12/29 實測擬合的估算。回答偏短（長文本輸出中位數 65～146 tokens），因此另跑長回答版。"
   ],
   "rows": [
    {
     "name": "Gemma 4 26B",
     "rounds": [
      "r1",
-     "r2"
+     "r2",
+     "r3"
     ],
     "tok": [
      7.7,
-     9.0
+     9.0,
+     7.5
     ],
     "p95": [
      5.8,
-     7.8
+     7.8,
+     5.9
     ],
-    "vram": 21.1,
+    "vram": 22.2,
     "pred": 29.2,
-    "note": [
-     "Round 3 being rerun now",
-     "第 3 輪補跑中"
-    ]
+    "fit": 22.4,
+    "fitd": -0.9
    },
    {
     "name": "Qwen3.6 35B",
@@ -837,14 +838,42 @@
      6.8,
      7.1
     ],
-    "vram": 23.5,
-    "pred": 33.0
+    "vram": 24.7,
+    "pred": 33.0,
+    "fit": 24.9,
+    "fitd": -0.8
    },
    {
     "name": "Qwen3.8 27B",
+    "rounds": [
+     "r1",
+     "r2",
+     "r3"
+    ],
+    "tok": [
+     7.7,
+     7.4,
+     7.8
+    ],
+    "p95": [
+     12.8,
+     11.9,
+     12.6
+    ],
+    "vram": 22.5,
+    "pred": 29.7,
+    "fit": 22.8,
+    "fitd": -1.3
+   },
+   {
+    "name": "Long-answer version",
     "pending": [
-     "Run finished; numbers being checked",
-     "已跑完，數字核對中"
+     "Started 12/30 16:52 (system prompt asks for a numbered list with clause numbers and cautions; otherwise unchanged; trial of 10: output median 283 tokens)",
+     "12/30 16:52 開跑（system 要求條列＋條號＋注意事項，其他不變；試跑 10 題輸出中位數 283 tokens）"
+    ],
+    "pname": [
+     "Long-answer version",
+     "長回答版"
     ]
    }
   ]

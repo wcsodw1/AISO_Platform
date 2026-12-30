@@ -1,0 +1,176 @@
+{
+ "cell": "qwen38-27b-typical-100users-8gpu-chat4k-long4k",
+ "status": "done",
+ "rounds": 3,
+ "model": "Qwen3.8 27B",
+ "scenario": "typical",
+ "run_at": "2026-12-30 16:38",
+ "peak_vram_gb": 22.5,
+ "settings": {
+  "quant": "Q4_K_M",
+  "kv": "f16",
+  "cache": "off（--no-cache-prompt、--cache-ram 0；cache_n 必須 0）",
+  "cards": 8,
+  "users": 100,
+  "per_card": {
+   "C": {
+    "L": 9,
+    "T": 4
+   }
+  },
+  "ctx_per_slot": 4686,
+  "out_max": 512,
+  "engine": "llama-b12887-cu1331",
+  "inputs": "合成 SOP（Claude 撰寫）· 製造業工程師（暫存題庫 1630）"
+ },
+ "results": {
+  "longtext_4k": {
+   "title": "長文本 4K",
+   "requests": 796,
+   "ok": 796,
+   "ttft_p50_s": 2.378,
+   "ttft_p95_s": 11.984,
+   "tok_s_p50": 7.52,
+   "tok_s_min": 2.57,
+   "grade": "不合格",
+   "input_tokens_p50": 3067,
+   "output_tokens_p50": 133,
+   "cut_at_512_pct": 4.5,
+   "cache_n_max": 0,
+   "peak_vram_gb": 22.5
+  },
+  "chat_4k": {
+   "title": "對話 4K（工具）",
+   "requests": 791,
+   "ok": 791,
+   "ttft_p50_s": 3.477,
+   "ttft_p95_s": 13.194,
+   "tok_s_p50": 8.25,
+   "tok_s_min": 2.62,
+   "grade": "不合格",
+   "input_tokens_p50": 2807,
+   "output_tokens_p50": 52,
+   "cut_at_512_pct": 0.0,
+   "cache_n_max": 0,
+   "peak_vram_gb": 22.5
+  }
+ },
+ "formula": {
+  "vram": {
+   "predicted_gb": 29.7,
+   "measured_peak_gb": 22.5,
+   "diff_pct": -24.4,
+   "over_15": true,
+   "formula": "（權重 ＋ 12.5 × 每請求 KV ＋ 5 GB）× 1.15",
+   "red": true,
+   "why": "公式用平均輸入算 KV，加 5 GB 開銷再乘 1.15；llama.cpp 實際是開機保留整個 ctx，一般情境 ctx 小，所以公式偏高。"
+  },
+  "speed": {
+   "page_N": 5,
+   "predicted_ge20": false,
+   "predicted_tok_s": 8.0,
+   "measured_p50": 7.81,
+   "measured_min": 2.57,
+   "diff_pct": -2.4,
+   "over_15": false,
+   "red": false,
+   "why": ""
+  }
+ },
+ "examples": {
+  "longtext_4k": [
+   {
+    "question": "深紫外關鍵層膜厚的管制界限是多少？",
+    "document_head": "［文件1］《塗佈顯影製程管制 SOP》（SOP-LI-001）§6 塗佈膜厚管制 ### 6.1 管制界限 | 光阻類別 | 目標膜厚 | 管制界限 | 產品規格 | 均勻度上限 | |---|---|---|---|---| | 中波長厚膜 | 1,200 nm | ±18 nm | ±30 nm | 14 nm | | 深紫外一般層 | 350 nm | ±5 nm | ±8 nm | 4.0",
+    "input_tokens": 3067,
+    "answer": "根據提供的文件，深紫外關鍵層膜厚的管制界限如下：\n\n*   **管制界限**：±2.5 nm\n    *   出處：［文件1］§6.1 管制界限表格\n*   **目標膜厚**：220 nm\n    *   出處：［文件1］§6.1 管制界限表格\n*   **產品規格**：±4 nm\n    *   出處：［文件1］§6.1 管制界限表格\n*   **均勻度上限**：2.2 nm\n    *   出處：［文件1］§6.1 管制界限表格",
+    "tool_calls": [],
+    "output_tokens": 145,
+    "cut_at_512": false,
+    "ttft_s": 5.589,
+    "tok_s": 6.04,
+    "cache_n": 0,
+    "reasoning_chars": null
+   },
+   {
+    "question": "蝕刻停止氮化膜的應力目標和規格範圍是多少？",
+    "document_head": "［文件1］《薄膜製程站作業規範》（SOP-TF-001）§9 應力與折射率管制 9.1 應力規格。 | 膜種 | 目標應力（MPa） | 規格（MPa） | 監控頻率 | | --- | --- | --- | --- | | 層間介電氧化膜 | －180 | －260～－100 | 每週 2 次 | | 硬遮罩氧化膜 | －220 | －300～－140 | 每週 2 次 | | 蝕刻停止氮化膜",
+    "input_tokens": 3067,
+    "answer": "根據提供的文件，蝕刻停止氮化膜的應力目標與規格範圍如下：\n\n*   **目標應力**：＋150 MPa ［文件1］\n*   **規格範圍**：＋50 ～ ＋250 MPa ［文件1］",
+    "tool_calls": [],
+    "output_tokens": 62,
+    "cut_at_512": false,
+    "ttft_s": 1.882,
+    "tok_s": 5.31,
+    "cache_n": 0,
+    "reasoning_chars": null
+   },
+   {
+    "question": "CVD 製程粒子超過警戒但沒超規，下一步？",
+    "document_head": "［文件1］《腔體暖機（seasoning）與粒子監控 SOP》（SOP-TF-004）§7 粒子管制界限與判定 7.1 CVD 製程粒子警戒值 25 顆、超規值 40 顆。PVD 製程粒子警戒值 20 顆、超規值 30 顆。 7.2 判定規則。 7.2.1 單次超過超規值：腔體立即鎖定。 7.2.2 超過警戒值未達超規：以第二片複測；複測仍超過警戒值視同超規。 7.2.3 連續 5 次上升且最新值",
+    "input_tokens": 3067,
+    "answer": "根據提供的 SOP 段落，CVD 製程粒子超過警戒值（25 顆）但未達超規值（40 顆）時，下一步處理方式如下：\n\n*   **執行第二片複測**：必須立即以第二片監控片進行複測。［文件1］\n*   **複測結果判定**：\n    *   若複測數值**仍超過警戒值**（即 >25 顆）：視同超規，**鎖定腔體**並進入後續排查流程（第 9 節）。［文件1］\n    *   若複測數值**未超過警戒值**（即 ≤25 顆）：腔體維持可用，但當日交接須註記此異常，並安排於**次班再量一次**。［文件1］\n*   **注意邊界值**：若複測數值「恰等於」警戒值（25 顆），視為未超過，但須在紀錄中註記；若連續兩次恰等於警戒值，則比照超過警戒值處理（即視同超規鎖定）。［文件1］\n\n**出處：**\n*   複測規則與判定標準：［文件1］ §7.2.2\n*   具體舉例說明：［文件1］ §7.4\n*   邊界值處理：［文件1］ §7.10",
+    "tool_calls": [],
+    "output_tokens": 306,
+    "cut_at_512": false,
+    "ttft_s": 2.519,
+    "tok_s": 7.67,
+    "cache_n": 0,
+    "reasoning_chars": null
+   }
+  ],
+  "chat_4k": [
+   {
+    "question": "lot N2412-0985 現在卡在哪一台？等多久了？",
+    "document_head": "{\"step\": \"WET\", \"range\": \"last_week\", \"lots\": 32, \"wafers\": 1984, \"avg_yield_pct\": 93.16, \"p10_yield_pct\": 85.75, \"worst_lots\": [{\"lot\": \"N2412-0585\", \"yield_pct\": 89.29}, {\"lot\": \"N2412-0826\", \"yield",
+    "input_tokens": 2807,
+    "answer": "query_wip{\"step\":\"WET\",\"status\":\"all\"}",
+    "tool_calls": [
+     "query_wip({\"step\":\"WET\",\"status\":\"all\"})"
+    ],
+    "output_tokens": 39,
+    "cut_at_512": false,
+    "ttft_s": 2.228,
+    "tok_s": 10.72,
+    "cache_n": 0,
+    "reasoning_chars": null
+   },
+   {
+    "question": "把植入站 均勻度 近 7 天的 SPC 畫成趨勢圖，超出管制的點要標出來。",
+    "document_head": "{\"results\": [{\"doc_no\": \"SOP-IM-001\", \"title\": \"定期保養 SOP\", \"section\": \"§11.1\", \"snippet\": \"依本節規定，偏移超過管制界限時應先停止投片，通知值班工程師判定。\"}, {\"doc_no\": \"SOP-IM-006\", \"title\": \"異常處理 SOP\", \"section\": \"§11.4\", \"snippe",
+    "input_tokens": 2807,
+    "answer": "query_spc{\"step\":\"IMP\",\"item\":\"均勻度\",\"days\":7}",
+    "tool_calls": [
+     "query_spc({\"step\":\"IMP\",\"item\":\"均勻度\",\"days\":7})"
+    ],
+    "output_tokens": 51,
+    "cut_at_512": false,
+    "ttft_s": 3.68,
+    "tok_s": 7.73,
+    "cache_n": 0,
+    "reasoning_chars": null
+   },
+   {
+    "question": "查一下 lot N2412-0367 在黃光站後的良率，跟昨天的平均比。",
+    "document_head": "{\"step\": \"ETCH\", \"range\": \"this_month\", \"lots\": 112, \"wafers\": 3703, \"avg_yield_pct\": 90.95, \"p10_yield_pct\": 85.64, \"worst_lots\": [{\"lot\": \"N2412-0465\", \"yield_pct\": 81.9}, {\"lot\": \"N2412-0682\", \"yie",
+    "input_tokens": 2807,
+    "answer": "query_lot_yield{\"lot\":\"N2412-0367\",\"step\":\"LITHO\"}query_yield_avg{\"step\":\"LITHO\",\"range\":\"yesterday\"}",
+    "tool_calls": [
+     "query_lot_yield({\"lot\":\"N2412-0367\",\"step\":\"LITHO\"})",
+     "query_yield_avg({\"step\":\"LITHO\",\"range\":\"yesterday\"})"
+    ],
+    "output_tokens": 92,
+    "cut_at_512": false,
+    "ttft_s": 4.343,
+    "tok_s": 10.88,
+    "cache_n": 0,
+    "reasoning_chars": null
+   }
+  ]
+ },
+ "scan": {
+  "ip": 0,
+  "path": 0,
+  "person_or_customer_name": 0
+ }
+}

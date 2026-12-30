@@ -1,0 +1,175 @@
+{
+ "cell": "gemma26b-typical-100users-8gpu-chat4k-long4k",
+ "status": "done",
+ "rounds": 3,
+ "model": "Gemma 4 26B",
+ "scenario": "typical",
+ "run_at": "2026-12-30 16:22",
+ "peak_vram_gb": 22.2,
+ "settings": {
+  "quant": "Q4_K_M",
+  "kv": "f16",
+  "cache": "off（--no-cache-prompt、--cache-ram 0；cache_n 必須 0）",
+  "cards": 8,
+  "users": 100,
+  "per_card": {
+   "A": {
+    "L": 9,
+    "T": 4
+   }
+  },
+  "ctx_per_slot": 4686,
+  "out_max": 512,
+  "engine": "llama-b12887-cu1331",
+  "inputs": "合成 SOP（Claude 撰寫）· 製造業工程師（暫存題庫 1630）"
+ },
+ "results": {
+  "longtext_4k": {
+   "title": "長文本 4K",
+   "requests": 1137,
+   "ok": 1137,
+   "ttft_p50_s": 1.593,
+   "ttft_p95_s": 5.24,
+   "tok_s_p50": 7.57,
+   "tok_s_min": 4.19,
+   "grade": "不合格",
+   "input_tokens_p50": 3170,
+   "output_tokens_p50": 69,
+   "cut_at_512_pct": 1.9,
+   "cache_n_max": 0,
+   "peak_vram_gb": 22.2
+  },
+  "chat_4k": {
+   "title": "對話 4K（工具）",
+   "requests": 995,
+   "ok": 995,
+   "ttft_p50_s": 2.985,
+   "ttft_p95_s": 8.665,
+   "tok_s_p50": 8.41,
+   "tok_s_min": 4.19,
+   "grade": "不合格",
+   "input_tokens_p50": 2481,
+   "output_tokens_p50": 31,
+   "cut_at_512_pct": 0.0,
+   "cache_n_max": 0,
+   "peak_vram_gb": 22.2
+  }
+ },
+ "formula": {
+  "vram": {
+   "predicted_gb": 29.2,
+   "measured_peak_gb": 22.2,
+   "diff_pct": -24.1,
+   "over_15": true,
+   "formula": "（權重 ＋ 12.5 × 每請求 KV ＋ 5 GB）× 1.15",
+   "red": true,
+   "why": "公式用平均輸入算 KV，加 5 GB 開銷再乘 1.15；llama.cpp 實際是開機保留整個 ctx，一般情境 ctx 小，所以公式偏高。"
+  },
+  "speed": {
+   "page_N": 19,
+   "predicted_ge20": true,
+   "predicted_tok_s": 30.4,
+   "measured_p50": 7.92,
+   "measured_min": 4.19,
+   "diff_pct": -73.9,
+   "over_15": true,
+   "red": true,
+   "why": "頁面的 N 是單卡、單一長度、短提示量的；這裡每卡 13 人、一直有新的 4K 提示在做 prefill，解碼被打斷，每人速度掉很多。另外頁面的 Gemma 是 31B（dense），這次是 26B（MoE）。"
+  }
+ },
+ "examples": {
+  "longtext_4k": [
+   {
+    "question": "夜班製程工程師打電話沒接，領班接下來怎麼辦？",
+    "document_head": "［文件1］《乾蝕刻製程管制與異常處理 SOP》（SOP-ET-002）§7 異常通報與第一線圍堵 ### 7.1 前 15 分鐘 7.1.1 值班領班收到 SPC 或 MES 警報後，15 分鐘內確認腔體已停止派工。若系統未自動停止，領班手動在 MES 鎖定。 7.1.2 正在腔內的晶圓讓配方完成當片，不得中途中止，除非出現電弧、壓力失控或終點訊號完全消失。 7.1.3 尚未進腔的同批晶圓留在 F",
+    "input_tokens": 3170,
+    "answer": "根據您提供的文件，若夜班製程工程師在 20 分鐘內未回應，領班應採取以下行動：\n\n*   通知代理人；若代理人於 20 分鐘內仍未回應，則通知課長。［文件1］§7.2.3",
+    "tool_calls": [],
+    "output_tokens": 66,
+    "cut_at_512": false,
+    "ttft_s": 2.417,
+    "tok_s": 6.72,
+    "cache_n": 0,
+    "reasoning_chars": null
+   },
+   {
+    "question": "SPC 跳警報時，腔內正在蝕刻的那片要中止嗎？",
+    "document_head": "［文件1］《乾蝕刻製程管制與異常處理 SOP》（SOP-ET-002）§7 異常通報與第一線圍堵 ### 7.1 前 15 分鐘 7.1.1 值班領班收到 SPC 或 MES 警報後，15 分鐘內確認腔體已停止派工。若系統未自動停止，領班手動在 MES 鎖定。 7.1.2 正在腔內的晶圓讓配方完成當片，不得中途中止，除非出現電弧、壓力失控或終點訊號完全消失。 7.1.3 尚未進腔的同批晶圓留在 F",
+    "input_tokens": 3170,
+    "answer": "根據您提供的文件，關於 SPC 跳警報時腔內晶圓的處理方式如下：\n\n*   正在腔內的晶圓讓配方完成當片，不得中途中止，除非出現電弧、壓力失控或終點訊號完全消失［文件1］§7.1.2。",
+    "tool_calls": [],
+    "output_tokens": 67,
+    "cut_at_512": false,
+    "ttft_s": 2.448,
+    "tok_s": 7.34,
+    "cache_n": 0,
+    "reasoning_chars": null
+   },
+   {
+    "question": "SC1 的配比、溫度和壽命上限各是多少？",
+    "document_head": "［文件1］《濕式清洗槽作業 SOP》（SOP-ET-003）§5 化學品管理與配液 ### 5.1 基本規定 5.1.1 化學品僅能由中央供應系統或經核准的密閉補充桶注入，禁止以開口容器傾倒。 5.1.2 接收補充桶時核對品名、濃度、批號與有效期限，四項任一不符即退回。 5.1.3 酸、鹼、氧化劑與有機溶劑分區存放，不得使用同一托盤搬運。 5.1.4 配液順序原則為先去離子水、再酸或鹼、最後過氧化",
+    "input_tokens": 3170,
+    "answer": "根據您提供的文件，SC1 的相關參數如下：\n\n* **配比**：氨水 1：過氧化氫 2：水 50［文件1］\n* **工作溫度**：55°C ±2°C［文件1］\n* **壽命上限**：8 小時或 12 批［文件1］",
+    "tool_calls": [],
+    "output_tokens": 79,
+    "cut_at_512": false,
+    "ttft_s": 2.957,
+    "tok_s": 6.03,
+    "cache_n": 0,
+    "reasoning_chars": null
+   }
+  ],
+  "chat_4k": [
+   {
+    "question": "ETCH-05 跟 ETCH-06 哪一台這個月停機比較久？主要原因是什麼？",
+    "document_head": "{\"results\": [{\"doc_no\": \"SOP-CM-001\", \"title\": \"定期保養 SOP\", \"section\": \"§3.5\", \"snippet\": \"依本節規定，偏移超過管制界限時應先停止投片，通知值班工程師判定。\"}, {\"doc_no\": \"SOP-IM-004\", \"title\": \"作業規範\", \"section\": \"§9.5\", \"snippet\": \"依",
+    "input_tokens": 2481,
+    "answer": "query_downtime{\"range\":\"this_month\",\"tools\":[\"ETCH-05\",\"ETCH-06\"]}",
+    "tool_calls": [
+     "query_downtime({\"range\":\"this_month\",\"tools\":[\"ETCH-05\",\"ETCH-06\"]})"
+    ],
+    "output_tokens": 37,
+    "cut_at_512": false,
+    "ttft_s": 2.573,
+    "tok_s": 8.77,
+    "cache_n": 0,
+    "reasoning_chars": null
+   },
+   {
+    "question": "FUR-07 的 氧化膜厚 這 30 天有沒有超出管制？有的話開單給擴散課。",
+    "document_head": "{\"step\": \"ETCH\", \"range\": \"last_week\", \"lots\": 61, \"wafers\": 1502, \"avg_yield_pct\": 90.59, \"p10_yield_pct\": 86.7, \"worst_lots\": [{\"lot\": \"N2412-0106\", \"yield_pct\": 87.96}, {\"lot\": \"N2412-0551\", \"yield",
+    "input_tokens": 2481,
+    "answer": "query_spc{\"days\":30,\"item\":\"膜厚\",\"step\":\"DIFF\",\"tool\":\"FUR-07\"}",
+    "tool_calls": [
+     "query_spc({\"days\":30,\"item\":\"膜厚\",\"step\":\"DIFF\",\"tool\":\"FUR-07\"})"
+    ],
+    "output_tokens": 37,
+    "cut_at_512": false,
+    "ttft_s": 3.087,
+    "tok_s": 7.15,
+    "cache_n": 0,
+    "reasoning_chars": null
+   },
+   {
+    "question": "CMP-03 跟 CMP-05 哪一台這個月停機比較久？主要原因是什麼？",
+    "document_head": "{\"step\": \"WET\", \"range\": \"last_30_days\", \"lots\": 26, \"wafers\": 1323, \"avg_yield_pct\": 90.78, \"p10_yield_pct\": 84.75, \"worst_lots\": [{\"lot\": \"N2412-0540\", \"yield_pct\": 87.09}, {\"lot\": \"N2412-0604\", \"yi",
+    "input_tokens": 2481,
+    "answer": "query_downtime{\"range\":\"this_month\",\"tools\":[\"CMP-03\",\"CMP-05\"]}",
+    "tool_calls": [
+     "query_downtime({\"range\":\"this_month\",\"tools\":[\"CMP-03\",\"CMP-05\"]})"
+    ],
+    "output_tokens": 35,
+    "cut_at_512": false,
+    "ttft_s": 2.486,
+    "tok_s": 8.55,
+    "cache_n": 0,
+    "reasoning_chars": null
+   }
+  ]
+ },
+ "scan": {
+  "ip": 0,
+  "path": 0,
+  "person_or_customer_name": 0
+ }
+}

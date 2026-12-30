@@ -1218,7 +1218,7 @@
    ],
    "now": {
     "kind": "idle",
-    "zh": "執行中：一般情境 12/30 16:21 開跑（Gemma → Qwen3.6 → Qwen3.8；Inkling 稍後）",
+    "zh": "一般情境 12/30 16:21–16:46 完成（Gemma、Qwen3.6、Qwen3.8）；長回答版 16:52 開跑；Inkling 與極端情境未跑",
     "en": "Waiting for approval: runs once the question set is decided (24 rounds, about 3 h)",
     "as_of": "2026-12-30"
    }
