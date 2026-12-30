@@ -92,7 +92,7 @@ window.TSTubes = (() => {
      model (or 3 models on one GPU) → scenario → copies per GPU → users per copy → GPUs. Only 1 copy × 13 users (typical) is measured;
      every other mix is the formula estimate: per copy = weights + KV(13 measured) + (P − 13) × per-user increment + runtime. Over 96 GB is drawn brick red. */
   const cst = { i: 1, j: 0, k: 1, p: 13, n: 8 }, configs = [];
-  const CO = [1, 2, 3, 4], CP = [5, 13, 20, 30], CN = [1, 2, 4, 8, 16, 24];
+  const CO = [1, 2, 3, 4], CP = [1, 3, 5, 10, 13], CN = [1, 2, 4, 8, 16, 24];
   const perCopy = (r, j, P) => { const c = j ? r.ext : r.typ; if (!c || c.w == null) return null;
     return [c.w, c.kpt != null ? (c.kpt * 1e3 * P * c.slot) / 1e9 : c.kv * P / 13, c.oh, false]; };
   function cShell(h) {

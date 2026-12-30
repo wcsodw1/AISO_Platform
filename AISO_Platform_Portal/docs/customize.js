@@ -2173,7 +2173,13 @@
         var n2 = L(N4.map(function (m, k) { return [m, (KPT[k] * 4608 / 1e6).toFixed(3) + " / " + (KPT[k] * 66048 / 1e6).toFixed(2) + " GB"]; }),
           "per user · KV per token × slot: typical 4,608 / extreme 66,048 tokens (split-slot formula, 2.1)", "每人・每 token KV × 每 slot：一般 4,608／極端 66,048 tokens（切 slot 公式，2.1）");
         var old = vfFlow([["Requests at once, per model", "同時請求數（每模型）", s1, s1], ["KV per request, per model", "每請求 KV（每模型）", s2, s2], ["Memory per model on one GPU", "每模型在一張卡上的顯存", s3, s3]]);
-        return vfFlow([["Requests at once", "同時請求數", n1, n1], ["KV per request, per model", "每請求 KV（每個模型）", n2, n2]]) +
+        /* David 12/30 「這區拉得有點長」「更新一下整合」: steps 1–2 become one compact table with the per-GPU totals */
+        var TT = [[23.2, 39.6], [24.5, 40.9], [22.3, 74.7], [22.3, 48.7]], sb = function (en, zh) { return "<span>" + bi(en, zh) + "</span>"; };
+        var cmp = '<p style="font-size:18px;font-weight:700;margin:6px 0 4px">' + sb("100 users ÷ 8 GPUs = 12.5 → NP 13 per GPU (one model at a time)", "100 人 ÷ 8 卡 ＝ 每卡 12.5 → NP 13（一次一個模型）") + "</p>" +
+          '<div class="cz-tw"><table class="cz-tb"><thead><tr><th>' + sb("Model", "模型") + "</th><th>" + sb("KV per user, typical / extreme", "每人 KV：一般／極端") + "</th><th>" + sb("Per GPU, 13 users: typical / extreme", "每卡 13 人：一般／極端") + "</th></tr></thead><tbody>" +
+          N4.map(function (m, k) { return "<tr><th>" + m + "</th><td>" + (KPT[k] * 4608 / 1e6).toFixed(3) + " / " + (KPT[k] * 66048 / 1e6).toFixed(2) + " GB</td><td><b>" + TT[k][0].toFixed(1) + "</b> / <b>" + TT[k][1].toFixed(1) + "</b> GB</td></tr>"; }).join("") + "</tbody></table></div>" +
+          '<p class="cz-fine">' + sb("KV per user = KV per token × slot (typical 4,608, extreme 66,048 tokens); split-slot formula, 2.1.", "每人 KV＝每 token KV × 每 slot（一般 4,608、極端 66,048 tokens）；切 slot 公式，見 2.1。") + "</p>";
+        return cmp +
           '<div style="border:1px solid rgba(159,216,255,.5);padding:8px 12px;margin:8px 0"><p style="font-size:18px;font-weight:700;margin:0 0 4px"><span class="cz-vf-fn">3</span> ' + bi("Memory per GPU (split-slot formula): pick model, scenario, copies, users and GPUs", "每卡顯存（切 slot 公式）：選模型、情境、份數、人數與卡數") + "</p>" +
           '<div data-ts-tubes="config"></div><p class="cz-fine">' + bi("1 copy × 13 users is load-measured (typical and extreme). Other mixes use the split-slot formula (2.1): weights + KV per token × users × slot + runtime per copy; copies repeat weights and runtime. Load check on 3 copies × 4/5 users runs tonight.", "1 份 × 13 人為載入實測（一般與極端）。其他組合用切 slot 公式（2.1）：每份＝權重＋每 token KV × 人數 × 每 slot＋開銷；多份時權重與開銷重複計。3 份 × 4／5 人的載入驗證今晚實測。") + "</p></div>" +
           '<details class="cz-vkvd"><summary>' + bi("Old design: 3 models on one GPU (12/28)", "舊設計：3 模型同卡（12/28）") + "</summary>" + old + "</details>";
