@@ -76,7 +76,7 @@
   panel.insertBefore(hist, panel.firstChild); panel.insertBefore(top, hist);
 
   /* David 12/29「測試的機器也要有 PRO6000-HPE-2」「這樣才能區分不同機器」: one machine per view; its own progress, never mixed */
-  var M = { hpe2: { label: "PRO6000-HPE-2", dir: B + "hpe2/", plan: true,
+  var M = { hpe2: { label: "PRO6000-HPE-2", dir: B + "hpe2/", plan: true, last: ["①–⑨ retest (one GPU and whole machine)", "①～⑨ 重測（單卡與整台 8 卡）"],
       tip: ["8 × RTX PRO 6000 Blackwell Server Edition 96 GB; driver 580.196.11; CUDA 13.3.1; llama.cpp b12887 (rebuilt with CUDA 13.3.1)", "8 × RTX PRO 6000 Blackwell Server Edition 96 GB；驅動 580.196.11；CUDA 13.3.1；llama.cpp b12887（用 CUDA 13.3.1 重編）"] },
     pro6000: { label: "PRO6000", dir: null, plan: false, tip: ["The first PRO6000 machine; earlier tests.", "PRO6000 第一台；之前的測試。"] } };
   var cur = "hpe2";
@@ -170,7 +170,7 @@
         (running ? "<b>" + bi("Running", "測試中") + "</b><span>" + bi(esc(nm[0]), esc(nm[1])) + "</span>" + (MODEL[p.stage] ? "<span>" + esc(MODEL[p.stage]) + "</span>" : "") + "<span>" + gpuL(p.gpu) + "</span>" +
           (p.of ? '<span class="bar"><i style="width:' + Math.min(100, 100 * (p.step || 0) / p.of) + '%"></i></span><span>' + esc(p.step) + " / " + esc(p.of) + "</span>" : "") +
           "<span>" + bi("updated ", "更新 ") + esc(String(p.time).slice(11, 16)) + "</span>"
-          : "<b>" + bi("No test running", "目前沒有測試在跑") + "</b><span>" + bi(m.label + " · last: " + esc(nm[0]) + ", finished " + esc(p.time), m.label + "・上一次：" + esc(nm[1]) + "，" + esc(p.time) + " 完成") + "</span>") + "</div>";
+          : "<b>" + bi("No test running", "目前沒有測試在跑") + "</b><span>" + (function () { var ln = /^(done|idle|finished)$/i.test(p.stage || "") && m.last ? m.last : nm, tm = esc(String(p.time).slice(0, 16)); return bi(m.label + " · last: " + esc(ln[0]) + ", finished " + tm, m.label + "・上一次：" + esc(ln[1]) + "，" + tm + " 完成"); })() + "</span>") + "</div>";
       /* David 12/30「結果這邊可以移到history了 秀標題即可」「測完就可以移動過去」: when nothing runs, show only the status line; the finished run is in History */
       if (!running) { live.innerHTML = H2 + st.replace("</div>", '<span><a href="#bhHist" onclick="var h=document.getElementById(\'bhHist\');if(h){h.scrollIntoView();return false}">' + bi("Results are in History ↓", "結果在歷史測試 ↓") + "</a></span></div>"); lastKey = ""; return; }
       /* per-GPU state: running / done / stopped (a stopped run is shown as stopped, and void when the test team voids it; never as done) */
@@ -197,7 +197,11 @@
   var PRESET = {
     s10: { model: 0, engine: 0, inp: ["4K", "16K", "64K"], np: [100], out: 512, rounds: 3, what: ["Two scenarios, one model at a time: all 8 GPUs run one model, 100 requests at once (about 13 per GPU); Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B and Inkling 2 Mini in turn; each typical (chat 4K, long text 4K) then extreme (chat 64K, long text 16K); cache off (cache_n 0); 4 models × 2 scenarios = 8 cells × 3 rounds each = 24 rounds, about 3 h", "兩種情境・一次一個模型：8 卡都放同一個模型，同時 100 個請求（每卡約 13 個）；Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B、Inkling 2 Mini 輪流；各跑一般（對話 4K、長文本 4K）與極端（對話 64K、長文本 16K）；快取關閉（cache_n 0）；4 個模型 × 2 種情境＝8 格，每格 3 輪，共 24 輪，約 3 小時"] } };
   function drawNext() {
-    var sel = function (k, v) { return '<select data-k="' + k + '">' + OPT[k].map(function (o) { return "<option" + (String(o) === String(v) ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + "</select>"; };
+    /* David 12/30 「????」: the model list stayed English in 中文 mode; value stays English (the logic reads it), the label follows the page language */
+    var OPTZH = { "One model at a time on 8 GPUs (4 models in turn)": "一次一個模型放滿 8 卡（4 個模型輪流）", "Gemma 4 26B + Qwen3.6 35B + Qwen3.8 27B (8 GPUs)": "Gemma 4 26B＋Qwen3.6 35B＋Qwen3.8 27B（8 卡）", "Gemma 4 26B + Qwen3.6 35B + Qwen3.8 27B (one GPU)": "Gemma 4 26B＋Qwen3.6 35B＋Qwen3.8 27B（單卡）" };
+    var olab = function (o) { return document.documentElement.getAttribute("data-lang") !== "en" && OPTZH[o] ? OPTZH[o] : o; };
+    var sel = function (k, v) { return '<select data-k="' + k + '">' + OPT[k].map(function (o) { return '<option value="' + esc(o) + '"' + (String(o) === String(v) ? " selected" : "") + ">" + esc(olab(o)) + "</option>"; }).join("") + "</select>"; };
+    new MutationObserver(function () { [].forEach.call(document.querySelectorAll("select[data-k] option"), function (x) { x.textContent = olab(x.value); }); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
     var ck = function (k, on) { return '<div class="ck">' + OPT[k].map(function (o) { return '<label><input type="checkbox" data-k="' + k + '" value="' + esc(o) + '"' + (on.indexOf(o) >= 0 ? " checked" : "") + ">" + esc(o) + "</label>"; }).join("") + "</div>"; };
     next.innerHTML = "<h2>" + bi("Next test", "下一項測試") + '</h2><div class="bh-q"></div>' +
       '<div class="f"><label>' + bi("Model", "模型") + "</label>" + sel("model", OPT.model[0]) + "</div>" +
