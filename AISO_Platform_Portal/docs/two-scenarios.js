@@ -48,19 +48,25 @@
           H4(["What is tested", "在測什麼"]) + `<ul><li>${bi(["Model: " + m.name + " — " + m.how[0], "模型：" + m.how[1]])}</li><li>${bi(D.mix)}</li><li>${bi(["Long text " + r.long[0], "長文本 " + r.long[1]])}</li><li>${bi(["General chat " + r.chat[0], "一般對話 " + r.chat[1]])}</li></ul>` +
           (Q ? L.map(k => `<p><b>${bi(gname(k))}</b></p>` + pick(k, 3)).join("") : "") +
           H4(["Output", "Output（模型實際回答）"]) + `<div class="ts-out">${res}<p>${bi(["Each sample shows the full answer with output tokens, whether it hit 512 (cut off), first-token time, per-user tok/s and cache_n.", "每題顯示回答全文，以及輸出 token 數、是否寫到 512 被截斷、首字時間、每人 tok/s、cache_n。"])}</p></div>` +
-          H4(["Result and formula check", "結果與公式對照"]) + fmHTML() + "</div></details>";
+          H4(["Result and formula check", "結果與公式對照"]) + `<div class="ts-fm">${fmHTML()}</div>` + "</div></details>";
       }).join("")).join("");
       if (mode === "report") {
         b.innerHTML = status + navq + `<p>${bi(["Click a cell to see what is tested, the outputs and the result.", "點開每一格，看在測什麼、模型回答與結果。"])}</p>` + cellsHTML();
-        b.querySelectorAll("details.ts-cell").forEach(d => d.addEventListener("toggle", () => {
-          if (!d.open || d.dataset.ld || !D.outputs) return; d.dataset.ld = 1;
+        b.querySelectorAll("details.ts-cell").forEach(d => (() => {
+          if (!D.outputs) return;
           fetch(D.outputs + d.dataset.cell + ".json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(o => {
-            if (!o) return; const sm = o.summary || {}, box = d.querySelector(".ts-out");
-            box.innerHTML = tab([["Per-user tok/s median / slowest", "每人 tok/s 中位數／最慢"], ["First token p50 / p95 (s)", "首字 p50／p95（秒）"], ["Cut off at 512", "寫到 512"], ["cache_n max", "cache_n 最大"]],
-              [[esc(sm.tps_med) + " / " + esc(sm.tps_min), esc(sm.ttft_p50) + " / " + esc(sm.ttft_p95), esc(sm.trunc_512) + " / " + esc(sm.n), esc(sm.cache_n_max)]]) +
-              (o.samples || []).map(x => `<details><summary>${esc(x.question || "")}</summary><p><small>${esc([x.sop, x.input_tokens + " in", x.output_tokens + " out", x.truncated ? "cut at 512" : "ended", "TTFT " + x.ttft_s + " s", x.tps + " tok/s", "cache_n " + x.cache_n].filter(Boolean).join(" · "))}</small></p><pre class="ts-pre">${esc(x.output || "")}</pre></details>`).join("");
+            if (!o || (o.scan && (o.scan.ip || o.scan.path || o.scan.person_or_customer_name))) return;
+            const sb = d.querySelector("summary .ts-o"); if (sb && o.status === "done") { sb.innerHTML = bi(["Done", "完成"]); sb.style.color = "#6fdc9a"; }
+            const R = o.results || {}, G = R.grade || {}, F2 = o.formula || {}, n0 = v => (v == null ? "—" : esc(v)), K = { longtext_4k: ["Long text 4K", "長文本 4K"], longtext_16k: ["Long text 16K (turn 8)", "長文本 16K（第 8 輪）"], chat_4k: ["General chat 4K", "一般對話 4K"], chat_64k: ["General chat 64K", "一般對話 64K"] };
+            const sp = x => (x >= 20 ? "#6fdc9a" : x >= 12 ? "#e8c46a" : "#ef8f78"), tt = x => (x <= 5 ? "#6fdc9a" : "#e8c46a"), cv = (x, f) => (x == null ? "—" : `<b style="color:${f(x)}">${esc(x)}</b>`);
+            d.querySelector(".ts-out").innerHTML = tab([["Per-user tok/s p50 / slowest", "每人 tok/s 中位數／最慢"], ["≥20 / 12–20 / <12", "≥20／12～20／<12"], ["First token p50 / p95 (s)", "首字 p50／p95（秒）"], ["Output tokens p50 · cut at 512", "輸出 token 中位數・寫到 512"], ["Peak GPU memory", "顯存高峰"]],
+              [[cv(R.tok_s_p50, sp) + " / " + cv(R.tok_s_min, sp), n0(G.ge20) + " / " + n0(G["12to20"]) + " / " + n0(G.lt12), cv(R.ttft_p50_s, tt) + " / " + cv(R.ttft_p95_s, tt), n0(R.out_tokens_p50) + " · " + n0(R.cut_at_512_pct) + "%", n0(R.peak_vram_gb_card) + " GB (" + n0(R.peak_vram_pct) + "%)"]]) +
+              (o.examples || []).map(x => `<details><summary>${bi(K[x.kind] || [x.kind, x.kind])}：${esc(x.question || "")}</summary><p><small>${esc([(x.docs || []).join("、"), x.input_tokens + " in", x.output_tokens + " out", x.cut_at_512 ? "cut at 512" : "ended", "TTFT " + x.ttft_s + " s", x.tok_s + " tok/s", "cache_n " + x.cache_n, x.rule].filter(Boolean).join(" · "))}</small></p><pre class="ts-pre">${esc(x.answer || "")}</pre></details>`).join("");
+            const fr = (k, en, zh) => { const f = F2[k]; if (!f) return null; const col = f.red ? "#ef8f78" : "#6fdc9a"; return [bi([en, zh]), n0(f.pred_gb != null ? f.pred_gb + " GB" : f.pred), n0(f.meas_gb != null ? f.meas_gb + " GB" : f.meas_p50 + " / " + f.meas_min), `<b style="color:${col}">${n0(f.diff_pct)}%</b>` + (f.why ? `<br><small>${esc(f.why)}</small>` : "")]; };
+            const rows = [fr("vram", "GPU memory per card", "每卡顯存"), fr("speed", "Speed (per-user tok/s)", "速度（每人 tok/s）")].filter(Boolean);
+            if (rows.length) { const fb = d.querySelector(".ts-fm"); if (fb) fb.innerHTML = tab([["Item", "項目"], ["Prediction (saved before run)", "預測（開跑前存檔）"], ["Measured", "實測"], ["Gap", "差多少"]], rows); }
           }).catch(() => {});
-        }));
+        })());
         return;
       }
       if (mode === "brief") { b.innerHTML = status + navq; return; }
