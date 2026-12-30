@@ -102,7 +102,7 @@
     var rnd = r.rnd, cur = (rows || []).filter(function (x) { return x.rnd === rnd; }), long = cur.filter(function (x) { return (x.out_tokens || 0) >= 100 && x.tok_s != null; });
     var ts = long.map(function (x) { return x.tok_s; }), tf = cur.map(function (x) { return x.ttft_s; }).filter(function (x) { return x != null; });
     var mt = med(ts), mn = ts.length ? Math.min.apply(null, ts) : null, g20 = ts.length ? Math.round(ts.filter(function (x) { return x >= 20; }).length / ts.length * 100) : null, f50 = pct(tf, 0.5), f95 = pct(tf, 0.95);
-    var sum = '<h4 class="bh-h4" style="font-size:24px">' + bi("This cell so far (8 GPUs, round " + esc(rnd || "—") + ")", "本格累計（8 卡、第 " + esc(rnd || "—") + " 輪）") + '</h4><div class="bh-m bh-sumc">' +
+    var sum = '<h4 class="bh-h4" style="font-size:24px">' + (function () { var u = String(stage || "").match(/-(\d+)users-(\d+)gpu/), en = u ? (u[2] === "1" ? "1 GPU, " + u[1] + " users" : u[2] + " GPUs, " + u[1] + " users") : "8 GPUs", zh = u ? (u[2] === "1" ? "1 卡、每卡 " + u[1] + " 人" : u[2] + " 卡、" + u[1] + " 人") : "8 卡"; return bi("This cell so far (" + en + ", round " + esc(rnd || "—") + ")", "本格累計（" + zh + "、第 " + esc(rnd || "—") + " 輪）"); })() + '</h4><div class="bh-m bh-sumc">' +
       card(mt == null ? "" : gS(mt), "tok/s per user: median / slowest", "每人 tok/s：中位數／最慢", f1(mt) + " / " + f1(mn)) +
       card(g20 == null ? "" : g20 >= 90 ? "g" : g20 >= 50 ? "o" : "r", "Share at ≥20 tok/s", "≥20 tok/s 的比例", g20 == null ? "—" : g20 + "%") +
       card(f95 == null ? "" : gT(f95), "First token p50 / p95", "首字 p50／p95", f1(f50) + " / " + f1(f95) + " s") +
@@ -142,7 +142,7 @@
     };
     var leg = rnds.map(function (rd, i) { return '<span style="color:' + RC[i % RC.length] + '">● ' + bi("round " + esc(rd), "第 " + esc(rd) + " 輪") + "</span>"; }).join("　");
     return '<h4 class="bh-h4">' + bi("Live chart (from each round start, every " + (SZ === 60 ? "minute" : SZ + " s") + ")", "即時圖表（每輪從開始起算，每 " + (SZ === 60 ? "分鐘" : SZ + " 秒") + "）") + '</h4><p class="bh-fine">' + leg + "</p>" +
-      svg("v1", "tok/s per user, median (answers ≥100 tokens); dashed = 20 / 12 grade lines", "每人 tok/s 中位數（輸出 ≥100 token）；虛線＝20／12 分級線", "", [20, 12]) +
+      svg("v1", "tok/s per user, median (answers ≥100 tokens); dashed = 20 / 10 grade lines", "每人 tok/s 中位數（輸出 ≥100 token）；虛線＝20／10 分級線", "", [20, 10]) +
       svg("v2", "First token p95 (s); dashed = 5 s", "首字 p95（秒）；虛線＝5 秒", " s", [5]);
   }
   /* HPE-2 stage ids are hpe2-<code>[-direct|-litellm|-redis]-np<N>[_off]; the page never shows the code, only ①-⑨ + name (David 12/29) */
@@ -231,13 +231,16 @@
         if (key === lastKey && live.querySelector(".bh-st")) { live.querySelector(".bh-st").outerHTML = st; var og = live.querySelector(".bh-gc"); if (og) og.remove(); if (gl) live.insertAdjacentHTML("beforeend", gl); return; }
         lastKey = key;
         if (!r) { /* David 12/30 「一下有一下沒有」: keep the latest finished request on screen until the new group writes one */
-          if (lastIO) { var nm2 = nameOf(lastIO.stage); live.innerHTML = H2 + st + '<p class="bh-fine">' + bi("This group has no finished request yet (multi-turn runs write when a conversation ends). Latest finished request, from " + nm2[0] + ":", "這一組還沒有完成的請求（多輪對話要整段跑完才寫出）。下面是最新完成的一筆，來自" + nm2[1] + "：") + "</p>" + lastIO.html + gl; return; }
+          if (lastIO) { var nm2 = nameOf(lastIO.stage), uu2 = String(lastIO.stage).match(/-(\d+)users-/); if (uu2) nm2 = [nm2[0] + " · " + uu2[1] + " users", nm2[1] + "・" + uu2[1] + " 人"]; live.innerHTML = H2 + st + '<p class="bh-fine">' + bi("This group has no finished request yet (multi-turn runs write when a conversation ends). Latest finished request, from " + nm2[0] + ":", "這一組還沒有完成的請求（多輪對話要整段跑完才寫出）。下面是最新完成的一筆，來自" + nm2[1] + "：") + "</p>" + lastIO.html + gl; return; }
           /* nothing shown yet: take the newest finished request from another group running now */
-          var alt = gnow.map(function (g) { return g.stage; }).filter(function (x) { return x && x !== p.stage; });
+          var alt = [], addA = function (x) { if (x && x !== p.stage && alt.indexOf(x) < 0) alt.push(x); };
+          /* other groups now, then the same groups' earlier user counts (finished NP steps already have requests) */
+          [p].concat(gnow).forEach(function (g) { addA(g.stage); });
+          [p].concat(gnow).forEach(function (g) { var m0 = String(g.stage || "").match(/-(\d+)users-/); if (m0) [15, 12, 9, 3].forEach(function (u) { if (u < +m0[1]) addA(String(g.stage).replace(/-(\d+)users-/, "-" + u + "users-")); }); });
           var tryAlt = function (k) { if (k >= alt.length) { live.innerHTML = H2 + st + (badN || '<p class="bh-fine">' + bi("No finished request yet. Multi-turn runs write their requests only when the whole conversation has finished.", "還沒有可顯示的請求：逐筆輸入與輸出要等對話跑完、同步上來後才會出現。") + "</p>") + gl; return; }
             return text(D + alt[k] + "/requests.jsonl").then(function (t2) { var rw = rowsOf(t2).filter(function (x) { return x.ok !== false; }); if (!rw.length || me !== cur) return tryAlt(k + 1);
               var rr = rw.slice().reverse().find(function (x) { return x.input || x.output; }) || rw[rw.length - 1];
-              return promptOf(rr.qid || rr.prompt_id).then(function (pr) { var o = io(rr, pr, true), mh = metrics(rw[rw.length - 1], rw, alt[k], 0), nm3 = nameOf(alt[k]); lastIO = { stage: alt[k], html: mh + io(rr, pr, false).html };
+              return promptOf(rr.qid || rr.prompt_id).then(function (pr) { var o = io(rr, pr, true), mh = metrics(rw[rw.length - 1], rw, alt[k], 0), nm3 = nameOf(alt[k]), uu3 = String(alt[k]).match(/-(\d+)users-/); if (uu3) nm3 = [nm3[0] + " · " + uu3[1] + " users", nm3[1] + "・" + uu3[1] + " 人"]; lastIO = { stage: alt[k], html: mh + io(rr, pr, false).html };
                 live.innerHTML = H2 + st + '<p class="bh-fine">' + bi("This group has no finished request yet. Latest finished request, from " + nm3[0] + ":", "這一組還沒有完成的請求。下面是最新完成的一筆，來自" + nm3[1] + "：") + "</p>" + mh + o.html + gl; play(live, o, "live"); }); }); };
           return tryAlt(0); }
         /* 測試部 12/30: only the newest ~40 requests carry input/output text; show the newest of those in the live box */
@@ -323,7 +326,7 @@
       var by = function (n) { return CASES[n - 1]; };
       /* extra items: status on the line; R&D-checked result and its table on hover (numbers only once R&D has checked them) */
       /* colors from P.grades (David 12/28): tok/s >=20 green, 12-20 amber, <12 red; first token <=5 s green, >5 s amber, no red yet */
-      var G = P.grades || { tok: [20, 12], ttft: [5] };
+      var G = { tok: [20, 10], ttft: [5] }; /* David 12/30: ≥20 good, 10–20 usable, <10 not workable */
       var gc = function (kind, txt) { var v = parseFloat(String(txt)); if (isNaN(v) || !kind) return "";
         return kind === "tok" ? (v >= G.tok[0] ? "g" : v >= G.tok[1] ? "o" : "r") : kind === "ttft" ? (v <= G.ttft[0] ? "g" : "o") : ""; };
       var cc = function (c, kind) { return '<span class="' + gc(kind, c[0]) + '">' + esc(c[0]) + "</span>"; };
