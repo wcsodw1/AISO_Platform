@@ -1147,7 +1147,8 @@
     "typ": {
      "v": 10.5,
      "ttft": 7.9,
-     "users": 85
+     "users": 85,
+     "cps": 12
     },
     "ext": {
      "pending": [
@@ -1161,7 +1162,8 @@
     "typ": {
      "v": 16.8,
      "ttft": 7.4,
-     "users": 130
+     "users": 130,
+     "cps": 20
     },
     "ext": {
      "pending": [
@@ -1179,7 +1181,8 @@
      "warn": [
       "⚠ 21–34% cut at 512",
       "⚠ 截斷 21～34%"
-     ]
+     ],
+     "cps": 12
     },
     "ext": {
      "pending": [
@@ -1193,7 +1196,8 @@
     "typ": {
      "v": 5.6,
      "ttft": 31.9,
-     "users": 45
+     "users": 45,
+     "cps": 6
     },
     "ext": {
      "pending": [
@@ -1247,6 +1251,10 @@
    [
     "Units: GPU memory = nvidia-smi peak per card, GB = 10^9 bytes. Grades: ≥20 good, 12–20 acceptable, <12 not acceptable; first token ≤5 s green, above amber.",
     "單位：顯存＝nvidia-smi 每卡高峰，GB＝10^9 bytes。分級：≥20 優、12～20 可接受、<12 不合格；首字 ≤5 秒綠、超過標橘。"
+   ],
+   [
+    "Why the replay looks fast: each request is replayed at its measured speed. 10 tok/s is about 12 Chinese characters per second (characters per token measured from the answers: Gemma 1.15, Qwen3.6 1.22, Qwen3.8 1.25, Inkling 0.99), faster than reading (reading-speed figure to be checked), so it looks smooth. That does not clear the user limit: the 20 tok/s grade keeps room for long answers and peaks, and the 7–32 s first-token p95 comes from queueing, which a replay of the median request does not show.",
+    "為什麼即時畫面看起來蠻快：重播用該筆的實測速度播放。10 tok/s 約等於每秒 12 個中文字（每 token 字數由實測回答算出：Gemma 1.15、Qwen3.6 1.22、Qwen3.8 1.25、Inkling 0.99），比一般閱讀速度快（閱讀速度數字待查證），所以畫面看起來順。這不代表人數上限沒有問題：分級門檻 20 tok/s 是為長回答和尖峰保留的餘裕；首字 p95 7～32 秒是排隊造成的，重播只播中位數那一筆，看不到。"
    ]
   ]
  },
@@ -1265,7 +1273,11 @@
      "tot": 22.2,
      "v": 10.5,
      "ttft": 7.9,
-     "users": 85
+     "users": 85,
+     "mach": 2,
+     "mach20": 2,
+     "users20": 50,
+     "cps": 12
     },
     "ext": {
      "w": 17.0,
@@ -1284,7 +1296,11 @@
      "tot": 24.7,
      "v": 16.8,
      "ttft": 7.4,
-     "users": 130
+     "users": 130,
+     "mach": 1,
+     "mach20": 2,
+     "users20": 80,
+     "cps": 20
     },
     "ext": {
      "w": 22.1,
@@ -1304,7 +1320,11 @@
      "v": 9.9,
      "ttft": 13.5,
      "users": 80,
-     "warn": true
+     "warn": true,
+     "mach": 2,
+     "mach20": 2,
+     "users20": 50,
+     "cps": 12
     },
     "ext": {
      "w": 16.6,
@@ -1322,7 +1342,11 @@
      "tot": 21.7,
      "v": 5.6,
      "ttft": 31.9,
-     "users": 45
+     "users": 45,
+     "mach": 3,
+     "mach20": 4,
+     "users20": 28,
+     "cps": 6
     },
     "ext": {
      "none": true

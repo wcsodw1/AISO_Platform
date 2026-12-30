@@ -1,6 +1,66 @@
 /* Two scenarios (R&D 12/30): one source, data/two-scenarios.json, and one download bundle (benchmark/two-scenarios/),
    drawn into every [data-two-scenarios] box: the Research page, Benchmark Result (PRO6000-HPE-2) and the HPE-2 retest report.
    data-here names the page, so its buttons lead to the other two. */
+/* Shared 8-GPU tube chart (R&D 12/30; David 「那邊要有呈現八卡的圖」「選擇後卡（如一個中空管）就會塞入模型容量 權重 跟 KV」「你的卡怎麼分佈的」).
+   One component and one data file (data/two-scenarios.json → tubes) for the scenario pages and Customize 2.2 / 2.3.
+   <div data-ts-tubes="single"> = one machine, 8 tubes; <div data-ts-tubes="fleet"> = the machines the 100-user peak needs, 8 tubes each. */
+window.TSTubes = (() => {
+  let D = null, wait = [];
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  const bi = p => `<span>${esc(p[0])}<small class="zhs">${esc(p[1])}</small></span>`;
+  const en = () => document.documentElement.getAttribute("data-lang") === "en";
+  const gC = x => (x >= 20 ? "#6fdc9a" : x >= 12 ? "#e8c46a" : "#ef8f78"), tC = x => (x <= 5 ? "#6fdc9a" : "#e8c46a");
+  const COL = { w: "#5b9bff", k: "#f2a33a", o: "#b07cff" };
+  const css = `.tst{margin:8px 0}.tst-sel{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.tst-sel button{font:inherit;font-size:16px;padding:6px 12px;border:1px solid rgba(255,255,255,.3);border-radius:0;background:transparent;color:#f3ead8;cursor:pointer}.tst-sel button.on{border-color:#e8d98a;background:rgba(232,217,138,.16);color:#e8d98a;font-weight:700}.tst-route{border:1px solid #9fd8ff;padding:6px 10px;margin:10px 0 8px;text-align:center;font-size:17px;color:#9fd8ff}.tst-leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:16px;margin:4px 0}.tst-leg i{display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:-3px}.tst-mach{border:1px solid rgba(255,255,255,.22);padding:6px;margin:6px 0}.tst-mt{font-size:16px;color:#c9bfa9;margin:0 0 4px}.tst-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.tst-tb{border:1px solid rgba(255,255,255,.16);padding:4px;text-align:center;min-width:0}.tst-tb .tl{font-size:16px;color:#c9bfa9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tst-tb .tt{font-size:16px;font-weight:700;margin:2px 0;line-height:1.2}.tst-tb .tf{font-size:16px;color:#c9bfa9}.tst-tube{position:relative;height:210px;border:2px solid rgba(255,255,255,.55);border-top-style:dashed;margin:4px auto;width:56%;max-width:60px;background:rgba(255,255,255,.03)}.tst-tube .sg{position:absolute;left:0;right:0;bottom:0;height:0;transition:height .6s ease,bottom .6s ease}.tst-tube.pd .sg{opacity:.6;background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.4) 0 4px,transparent 4px 9px)}.tst-tube .fr{position:absolute;left:0;right:0;font-size:16px;color:#c9bfa9;text-align:center;line-height:1.1;transition:bottom .6s ease}.tst-res{font-size:20px;font-weight:700;margin:10px 0 6px}@media(max-width:640px){.tst-row{grid-template-columns:repeat(4,minmax(0,1fr))}.tst-tube{height:150px}}`;
+  const st = { i: 1, j: 0 }, hosts = [];
+  const sync = (i, j) => { st.i = i; st.j = j; hosts.forEach(draw); };
+  const segsOf = (c, users) => {
+    if (c.none) return null;
+    const k = users / 13;
+    if (c.kvoh != null) return { w: c.w, k: c.kvoh, o: 0, kvoh: true, scaled: false };
+    return { w: c.w, k: c.kv * k, o: c.oh, scaled: k !== 1 };
+  };
+  function shell(h) {
+    const T = D.tubes, cols = (D.main && D.main.cols) || [["Typical", "一般"], ["Extreme", "極端"]];
+    h.innerHTML = `<div class="tst"><div class="tst-sel" data-k="i">${T.rows.map((r, i) => `<button type="button" data-v="${i}">${esc(r.name)}</button>`).join("")}</div>` +
+      `<div class="tst-sel" data-k="j">${cols.map((c, j) => `<button type="button" data-v="${j}">${bi(c)}</button>`).join("")}</div>` +
+      `<div class="tst-route"></div><div class="tst-leg"><span><i style="background:${COL.w}"></i>${bi(["Weights", "權重"])}</span><span><i style="background:${COL.k}"></i>${bi(["KV cache", "KV cache"])}</span><span><i style="background:${COL.o}"></i>${bi(["Runtime", "執行開銷"])}</span><span class="tst-lv" style="color:#c9bfa9"></span></div><div class="tst-ms"></div><p class="tst-res"></p></div>`;
+    h.querySelectorAll(".tst-sel button").forEach(b => (b.onclick = () => { const k = b.parentElement.dataset.k; sync(k === "i" ? +b.dataset.v : st.i, k === "j" ? +b.dataset.v : st.j); }));
+  }
+  function draw(h) {
+    const E = en(), T_ = (a, z) => (E ? a : z), fleet = h.dataset.tsTubes === "fleet", r = D.tubes.rows[st.i], c = st.j ? r.ext : r.typ, pred = !!st.j;
+    h.querySelectorAll(".tst-sel").forEach(sl => sl.querySelectorAll("button").forEach(x => x.classList.toggle("on", +x.dataset.v === st[sl.dataset.k])));
+    const N = fleet && !pred ? c.mach : 1, tubes = 8 * N, per = 100 / tubes;
+    h.querySelector(".tst-route").textContent = fleet ? (pred ? T_("Peak 100 users → machines to be measured (extreme not run yet)", "尖峰 100 人 → 台數待測（極端情境尚未執行）") : T_("LiteLLM routing: peak 100 users → spread evenly over " + N + " machine" + (N > 1 ? "s" : "") + ", " + tubes + " GPUs", "LiteLLM 路由：尖峰 100 人 → 平均分到 " + N + " 台、" + tubes + " 張卡")) : T_("LiteLLM routing: 100 users → spread evenly over 8 GPUs", "LiteLLM 路由：100 人 → 平均分到 8 張卡");
+    const users = g => (fleet && !pred ? (N === 1 ? (g % 8 < 4 ? 13 : 12) : per) : g < 4 ? 13 : 12);
+    const s0 = segsOf(c, fleet && !pred ? (N === 1 ? 12.5 : per) : 12.5);
+    const lv = h.querySelector(".tst-lv");
+    lv.textContent = c.none ? T_("No prediction (no fit)", "無預測（沒有擬合）") : (s0.kvoh ? T_("Weights ", "權重 ") + s0.w.toFixed(1) + T_(" · KV + runtime ", "・KV＋開銷 ") + s0.k.toFixed(1) + T_(" (not split)", "（尚未拆項）") : T_("Weights ", "權重 ") + s0.w.toFixed(1) + " · KV " + s0.k.toFixed(1) + T_(" · runtime ", "・開銷 ") + s0.o.toFixed(1)) + " GB" + (pred ? T_(" · hatched = prediction, to be measured", "・斜線＝預測，待實測") : "") + (s0.scaled ? T_(" · KV scaled to users per GPU by the suggested formula", "・KV 依每卡人數以建議公式換算") : "");
+    const ms = h.querySelector(".tst-ms");
+    ms.innerHTML = Array.from({ length: N }, (_, m) => `<div class="tst-mach">${N > 1 || fleet ? `<p class="tst-mt">${esc(T_("Machine " + (m + 1) + " · RTX PRO 6000 × 8", "第 " + (m + 1) + " 台・RTX PRO 6000 × 8"))}</p>` : ""}<div class="tst-row">${Array.from({ length: 8 }, (_, g) => `<div class="tst-tb"><div class="tl">GPU ${g}・${esc(r.name)}</div><div class="tt"></div><div class="tst-tube${pred ? " pd" : ""}"><div class="sg" style="background:${COL.w}"></div><div class="sg" style="background:${COL.k}"></div><div class="sg" style="background:${COL.o}"></div><div class="fr"></div></div><div class="tf"></div></div>`).join("")}</div></div>`).join("");
+    const H = ms.querySelector(".tst-tube") ? ms.querySelector(".tst-tube").clientHeight || 210 : 210;
+    ms.querySelectorAll(".tst-tb").forEach((tb, g) => {
+      const u = users(g), s = segsOf(c, u), tu = tb.querySelector(".tst-tube"), sg = tu.querySelectorAll(".sg"), fr = tu.querySelector(".fr");
+      tb.style.background = !pred && c.v != null ? (c.v >= 20 ? "rgba(111,220,154,.12)" : c.v >= 12 ? "rgba(232,196,106,.12)" : "rgba(239,143,120,.12)") : "transparent";
+      tb.querySelector(".tf").textContent = pred ? T_("to be measured", "待測") : (Number.isInteger(u) ? u : "≈" + u.toFixed(1)) + T_(" users", " 人");
+      if (!s) { tb.querySelector(".tt").textContent = T_("No prediction", "無預測"); return; }
+      const tot = s.w + s.k + s.o, v = [s.w, s.k, s.o], px = x => (x > 0 ? Math.max(6, (x / 96) * H) : 0);
+      tb.querySelector(".tt").textContent = tot.toFixed(1) + " / 96 GB";
+      requestAnimationFrame(() => { let acc = 0; sg.forEach((x, k) => { x.style.bottom = acc + "px"; x.style.height = px(v[k]) + "px"; x.title = [T_("Weights", "權重"), s.kvoh ? T_("KV + runtime", "KV＋開銷") : "KV cache", T_("Runtime", "執行開銷")][k] + " " + v[k].toFixed(1) + " GB"; acc += px(v[k]); });
+        fr.style.bottom = Math.min(acc, H - 36) + "px"; fr.textContent = T_("free ", "剩 ") + (96 - tot).toFixed(1); });
+    });
+    const res = h.querySelector(".tst-res");
+    if (pred) res.innerHTML = `<span style="color:#9a9a9a">${esc(r.name + T_(" · extreme: speed and machines to be measured (tonight)", "・極端：速度與台數待測（今晚）"))}</span>`;
+    else res.innerHTML = esc(r.name + T_(" · typical: ", "・一般：")) + (fleet ? esc(T_(N + " machine" + (N > 1 ? "s" : "") + " × 8 GPUs, ", N + " 台 8 卡，")) : "") + esc(T_("per user ", "每人 ")) + `<b style="color:${gC(c.v)}">${c.v.toFixed(1)} tok/s</b>` + esc(T_(" (≈" + c.cps + " characters/s, measured at 100 users on one machine)", "（約 " + c.cps + " 字／秒，一台 100 人實測）")) + "・" + esc(T_("first token p95 ", "首字 p95 ")) + `<b style="color:${tC(c.ttft)}">${c.ttft} ${esc(T_("s", "秒"))}</b>`;
+  }
+  function mount(h) { if (h.dataset.on) return; h.dataset.on = "1"; if (!D) { wait.push(h); return; } shell(h); hosts.push(h); draw(h); }
+  function scan(root) { (root || document).querySelectorAll("[data-ts-tubes]").forEach(mount); }
+  if (!document.getElementById("tst-css")) document.head.insertAdjacentHTML("beforeend", `<style id="tst-css">${css}</style>`);
+  fetch("data/two-scenarios.json", { cache: "no-store" }).then(r => r.json()).then(d => { D = d; if (!D.tubes) return; const w = wait; wait = []; w.forEach(h => { delete h.dataset.on; mount(h); }); scan(); });
+  new MutationObserver(() => scan()).observe(document.documentElement, { childList: true, subtree: true });
+  new MutationObserver(() => hosts.forEach(draw)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
+  return { sync, scan };
+})();
 (() => {
   const boxes = document.querySelectorAll("[data-two-scenarios]");
   if (!boxes.length) return;
@@ -107,7 +167,7 @@ i.l{background:#e8c46a}i.c{background:#9fd8ff}i.e{background:transparent;border:
       const mainHTML = () => !MN ? "" : (TB ? `<p class="ts-head1">${bi(TB.head)}</p>` : "") + `<div class="ts-mhead"><h4 class="ts-h4" style="margin:0">${bi(MN.title)}</h4><span class="ts-notes" tabindex="0">${bi(["Notes ⓘ", "Notes 備註 ⓘ"])}<ul class="ts-nl">${MN.notes.map(x => `<li>${bi(x)}</li>`).join("")}</ul></span></div>` +
         `<div class="table-wrap"><table class="ts-main"><thead><tr><th>${bi(["Model", "模型"])}</th>${MN.cols.map(c => `<th>${bi(c)}</th>`).join("")}</tr><tr><th></th><th colspan="2" style="font-size:16px;font-weight:400">${bi(MN.big)}</th></tr></thead><tbody>` +
         MN.rows.map((r, i) => `<tr><th class="mn">${esc(r.name)}</th>` + [r.typ, r.ext].map((c, j) => c.pending ? `<td class="ts-mc" data-i="${i}" data-j="${j}"><b style="color:#9a9a9a;font-size:19px">${bi(c.pending)}</b></td>` :
-          `<td class="ts-mc" data-i="${i}" data-j="${j}"><span class="bn" style="color:${gC(c.v)}">${c.v.toFixed(1)}</span><span class="gw" style="color:${gC(c.v)}">${bi(gw(c.v))}</span>${c.warn ? `<span class="sm" style="color:#e8c46a">${bi(c.warn)}</span>` : ""}<span class="sm">${bi(["First token p95 " + c.ttft + " s · about " + c.users + " users per machine (≥12 tok/s, estimate)", "首字 p95 " + c.ttft + " 秒・一台約 " + c.users + " 人（≥12 tok/s，推估）"])}</span></td>`).join("") + "</tr>").join("") +
+          `<td class="ts-mc" data-i="${i}" data-j="${j}"><span class="bn" style="color:${gC(c.v)}">${c.v.toFixed(1)}</span><span class="gw" style="color:${gC(c.v)}">${bi(gw(c.v))}</span>${c.warn ? `<span class="sm" style="color:#e8c46a">${bi(c.warn)}</span>` : ""}<span class="sm">${bi([(c.cps ? "≈ " + c.cps + " characters/s · " : "") + "First token p95 " + c.ttft + " s · about " + c.users + " users per machine (≥12 tok/s, estimate)", (c.cps ? "約 " + c.cps + " 字／秒・" : "") + "首字 p95 " + c.ttft + " 秒・一台約 " + c.users + " 人（≥12 tok/s，推估）"])}</span></td>`).join("") + "</tr>").join("") +
         `</tbody></table></div>` + MN.rows.map((r, i) => [0, 1].map(j => `<div class="ts-mdet" data-k="${i}-${j}" hidden>${mainDet(i, j)}</div>`).join("")).join("");
       const mainDet = (i, j) => { const r = MN.rows[i], c = j ? r.ext : r.typ; if (c.pending) return `<b>${esc(r.name)}・${bi(MN.cols[j])}</b><p class="ts-cellhow">${bi(["How this cell will be tested: 8 GPUs, about 12.5 users per GPU, chat 64K + long text 16K, 3 rounds", "這格怎麼測：8 卡、每卡約 12.5 人、對話 64K＋長文本 16K、3 輪"])}</p><p>${bi(c.pending)}</p>`;
         const Lr = (RS.long.rows || []).find(x => x.name === r.name), Sr = (RS.rows || []).find(x => x.name === r.name), rw = [];
@@ -120,34 +180,9 @@ i.l{background:#e8c46a}i.c{background:#9fd8ff}i.e{background:transparent;border:
       /* R&D 12/30 (David 「那邊要有呈現八卡的圖 能選擇不同 model 每個 model 可選擇這兩種情境」「選擇後卡（如一個中空管）就會塞入模型容量 權重 跟 KV」):
          8 hollow tubes (96 GB each) fill from the bottom with weights, KV cache and runtime for the chosen model and scenario */
       const TB = D.tubes, TS = { i: 1, j: 0 };
-      const tubesHTML = () => !TB ? "" : `<div class="ts-tubesw"><div class="ts-sel" data-k="i">${TB.rows.map((r, i) => `<button type="button" data-v="${i}">${esc(r.name)}</button>`).join("")}</div>` +
-        `<div class="ts-sel" data-k="j">${MN.cols.map((c, j) => `<button type="button" data-v="${j}">${bi(c)}</button>`).join("")}</div>` +
-        `<div class="ts-route">${bi(["LiteLLM routing: 100 users → spread evenly over 8 GPUs", "LiteLLM 路由：100 人 → 平均分到 8 張卡"])}</div>` +
-        `<div class="ts-leg"><span><i style="background:#7cb3ff"></i>${bi(["Weights", "權重"])}</span><span><i style="background:#c39bff"></i>${bi(["KV cache", "KV cache"])}</span><span><i style="background:#f29ac0"></i>${bi(["Runtime", "執行開銷"])}</span><span class="ts-legp"></span></div>` +
-        `<div class="ts-tubes">${[0, 1, 2, 3, 4, 5, 6, 7].map(g => `<div class="ts-tb"><div class="tl">GPU ${g}・<span class="tm"></span></div><div class="tt"></div><div class="ts-tube"><div class="sg w"></div><div class="sg k"></div><div class="sg o"></div><div class="fr"></div></div><div class="tf"></div></div>`).join("")}</div><p class="ts-res1"></p></div>`;
-      const en = () => document.documentElement.getAttribute("data-lang") === "en";
-      const fillTubes = b => { const W = b.querySelector(".ts-tubesw"); if (!W) return; const r = TB.rows[TS.i], c = TS.j ? r.ext : r.typ, E = en(), T = (a, z) => (E ? a : z);
-        W.querySelectorAll(".ts-sel").forEach(sl => sl.querySelectorAll("button").forEach(x => x.classList.toggle("on", +x.dataset.v === TS[sl.dataset.k])));
-        W.querySelector(".ts-legp").textContent = TS.j ? (c.none ? T("No prediction (no fit)", "無預測（沒有擬合）") : T("Hatched = prediction, to be measured", "斜線＝預測，待實測")) : "";
-        const segs = c.none ? [0, 0, 0] : c.kvoh != null ? [c.w, c.kvoh, 0] : [c.w, c.kv, c.oh], P = v => (v / 96) * 100;
-        W.querySelectorAll(".ts-tb").forEach((tb, g) => { const tu = tb.querySelector(".ts-tube"), sg = tu.querySelectorAll(".sg"), fr = tu.querySelector(".fr");
-          tb.querySelector(".tm").textContent = r.name; tu.classList.toggle("pd", !!TS.j);
-          tb.style.background = !TS.j && c.v != null ? (c.v >= 20 ? "rgba(111,220,154,.12)" : c.v >= 12 ? "rgba(232,196,106,.12)" : "rgba(239,143,120,.12)") : "transparent";
-          tb.querySelector(".tt").textContent = c.none ? T("No prediction", "無預測") : c.tot.toFixed(1) + " / 96 GB" + (TS.j ? T(" (pred.)", "（預測）") : "");
-          tb.querySelector(".tf").textContent = T(g < 4 ? "13 users" : "12 users", g < 4 ? "13 人" : "12 人");
-          sg.forEach(x => { x.style.transition = "none"; x.style.height = "0"; x.style.bottom = "0"; }); fr.style.transition = "none"; fr.style.bottom = "0"; fr.textContent = "";
-          void tu.offsetHeight;
-          let acc = 0; sg.forEach((x, k) => { x.style.transition = ""; x.style.bottom = P(acc) + "%"; x.style.height = P(segs[k]) + "%"; acc += segs[k];
-            x.title = [T("Weights", "權重"), c.kvoh != null ? T("KV + runtime (not split yet)", "KV＋開銷（尚未拆項）") : "KV cache", T("Runtime", "執行開銷")][k] + " " + segs[k].toFixed(1) + " GB"; });
-          fr.style.transition = ""; fr.style.bottom = Math.min(P(acc), 80) + "%"; fr.textContent = c.none ? "" : T("free ", "剩 ") + (96 - c.tot).toFixed(1); });
-        const lab = W.querySelector(".ts-tb .ts-tube"); W.querySelectorAll(".ts-seglab").forEach(x => x.remove());
-        if (!c.none) { const nm = [T("Weights ", "權重 "), c.kvoh != null ? T("KV+runtime ", "KV＋開銷 ") : "KV ", T("Runtime ", "開銷 ")]; let acc = 0;
-          W.querySelector(".ts-leg").insertAdjacentHTML("beforeend", `<span class="ts-seglab" style="color:#c9bfa9">${segs.map((v, k) => v ? nm[k] + v.toFixed(1) : "").filter(Boolean).join("・")} GB${TS.j ? T(" (prediction, to be measured)", "（預測，待實測）") : ""}</span>`); }
-        const res = W.querySelector(".ts-res1");
-        if (TS.j) { res.innerHTML = `<span style="color:#9a9a9a">${esc(T(r.name + " · extreme: speed to be measured (waiting for approval to run overnight)", r.name + "・極端情境：速度待測（待 David 同意跑整晚）"))}</span>`; }
-        else { const gc = gC(c.v); res.innerHTML = `${esc(r.name)}・${esc(T("per user ", "每人 "))}<b style="color:${gc}">${c.v.toFixed(1)} tok/s</b>・${esc(T("first token p95 ", "首字 p95 "))}<b style="color:${tC(c.ttft)}">${c.ttft} ${esc(T("s", "秒"))}</b>・${esc(T("about " + c.users + " users per machine (≥12 tok/s, estimate)", "一台約 " + c.users + " 人（≥12 tok/s，推估）"))}` + (c.warn ? ` <span style="color:#e8c46a">${esc(T("⚠ answers cut at 512: 21–34%", "⚠ 截斷 21～34%"))}</span>` : ""); } };
-      const wireTubes = b => { const W = b.querySelector(".ts-tubesw"); if (!W) return; W.querySelectorAll(".ts-sel button").forEach(x => x.onclick = () => { TS[x.parentElement.dataset.k] = +x.dataset.v; fillTubes(b); });
-        fillTubes(b); new MutationObserver(() => fillTubes(b)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] }); };
+      const tubesHTML = () => (TB ? '<div data-ts-tubes="single"></div>' : "");
+      const fillTubes = () => { if (window.TSTubes) window.TSTubes.sync(TS.i, TS.j); };
+      const wireTubes = () => {};
       const wireMain = b => b.querySelectorAll(".ts-main td.ts-mc").forEach(td => td.onclick = () => { const on = td.classList.contains("on"); b.querySelectorAll(".ts-main td.on").forEach(x => x.classList.remove("on")); b.querySelectorAll(".ts-mdet").forEach(x => (x.hidden = true)); if (on) return; td.classList.add("on"); if (TB) { TS.i = +td.dataset.i; TS.j = +td.dataset.j; fillTubes(b); } const p = b.querySelector(`.ts-mdet[data-k="${td.dataset.i}-${td.dataset.j}"]`); if (p) p.hidden = false; });
       const resHTML = () => !RS ? "" : `<div class="ts-res" id="ts-results"><h4 class="ts-h4">${bi(RS.title)}</h4>` + tab([["Model", "模型"], ["Per-user tok/s p50 by round", "每人 tok/s 中位數（各輪）"], ["Grade", "分級"], ["First token p95 by round", "首字 p95（各輪）"], ["GPU memory peak per card (GB): measured / predicted (before run) / 12/28 load fit", "每卡顯存高峰（GB）：實測／預測（開跑前）／12/28 載入實測擬合"]],
         RS.rows.map(r => r.running || r.pending ? [r.pname ? bi(r.pname) : esc(r.name), bi(r.pending || ["Running", "測試中"]), "—", "—", "—"] : (() => { const lo = Math.min.apply(null, r.tok), dv = Math.round((r.vram - r.pred) / r.pred * 100);
