@@ -1032,10 +1032,10 @@
       "v": "8.7–9.0",
       "lo": 8.7
      },
-     [
-      "— (long answers only)",
-      "—（只跑長回答）"
-     ]
+     {
+      "v": "9.1–10.0",
+      "lo": 9.1
+     }
     ]
    },
    {
@@ -1057,8 +1057,8 @@
       "lo": 8.7
      },
      {
-      "v": "5.3–5.9",
-      "lo": 5.3
+      "v": "9.1–10.0",
+      "lo": 9.1
      }
     ]
    },
@@ -1197,10 +1197,11 @@
    {
     "name": "Inkling 2 Mini",
     "typ": {
-     "v": 5.6,
-     "ttft": 31.9,
-     "users": 45,
-     "cps": 6
+     "v": 9.4,
+     "ttft": 14.6,
+     "users": 75,
+     "cps": 11,
+     "ttftS": "13.8–14.6"
     },
     "ext": {
      "pending": [
@@ -1211,8 +1212,8 @@
    }
   ],
   "concl": [
-   "Typical: only Qwen3.6 35B is acceptable (15.7); Gemma 10.5, Qwen3.8 8.9 and Inkling 5.6 are not; first token is above 5 s for all.",
-   "一般情境只有 Qwen3.6 35B 可接受（15.7）；Gemma 10.5、Qwen3.8 8.9、Inkling 5.6 都不合格；首字都超過 5 秒。"
+   "Typical: only Qwen3.6 35B is acceptable (15.7); Gemma 10.5, Inkling 9.4 and Qwen3.8 8.9 are not; first token is above 5 s for all.",
+   "一般情境只有 Qwen3.6 35B 可接受（15.7）；Gemma 10.5、Inkling 9.4、Qwen3.8 8.9 都不合格；首字都超過 5 秒。"
   ],
   "notes": [
    [
@@ -1260,8 +1261,8 @@
     "為什麼即時畫面看起來蠻快：重播用該筆的實測速度播放。10 tok/s 約等於每秒 12 個中文字（每 token 字數由實測回答算出：Gemma 1.15、Qwen3.6 1.22、Qwen3.8 1.25、Inkling 0.99），比一般閱讀速度快（閱讀速度數字待查證），所以畫面看起來順。這不代表人數上限沒有問題：分級門檻 20 tok/s 是為長回答和尖峰保留的餘裕；首字 p95 7～32 秒是排隊造成的，重播只播中位數那一筆，看不到。"
    ],
    [
-    "Split slots vs unified KV: the main table uses split slots (the formula is defined on them). Unified comparison: Gemma 10.1–10.7 (<1% apart), Qwen3.6 16.0–17.2 (−6% with split slots), Qwen3.8 9.7–10.2 (−10%). With split slots the two Qwen models are 6–10% slower, possibly because hybrid attention batches less efficiently; cause under investigation. Inkling is still the unified run.",
-    "切 slot 與 unified 對照：主表用切 slot（公式以切 slot 定義）。unified 對照：Gemma 10.1～10.7（差 <1%）、Qwen3.6 16.0～17.2（切 slot −6%）、Qwen3.8 9.7～10.2（−10%）。切 slot 後 Qwen 兩個模型慢 6～10%，可能是混合注意力架構的批次效率變差，原因待查。Inkling 目前仍是 unified 的數字。"
+    "Split slots vs unified KV: the main table uses split slots (the formula is defined on them). The effect on speed depends on the model: Gemma 0%, Qwen3.6 −6%, Qwen3.8 −10%, Inkling +68%; cause under investigation. Unified comparison: Gemma 10.1–10.7, Qwen3.6 16.0–17.2, Qwen3.8 9.7–10.2, Inkling 5.3–5.9 (first token 25–32 s; split slots 13.8–14.6 s). Inkling split slots: 0 failures, 22.6 GB per GPU (formula 22.4, +0.8%). Users per machine and machine counts scale the measured speed (estimates).",
+    "切 slot 與 unified 對照：主表用切 slot（公式以切 slot 定義）。切 slot 對速度的影響要看模型：Gemma 0%、Qwen3.6 −6%、Qwen3.8 −10%、Inkling +68%，原因待查。unified 對照：Gemma 10.1～10.7、Qwen3.6 16.0～17.2、Qwen3.8 9.7～10.2、Inkling 5.3～5.9（首字 25～32 秒；切 slot 13.8～14.6 秒）。Inkling 切 slot：失敗 0、每卡 22.6 GB（公式 22.4，+0.8%）。一台可服務人數與台數依實測速度等比換算（推估）。"
    ]
   ]
  },
@@ -1385,17 +1386,18 @@
     "typ": {
      "w": 16.6,
      "tot": 22.3,
-     "v": 5.6,
-     "ttft": 31.9,
-     "users": 45,
-     "mach": 3,
-     "mach20": 4,
-     "users20": 28,
-     "cps": 6,
+     "v": 9.4,
+     "ttft": 14.6,
+     "users": 75,
+     "mach": 2,
+     "mach20": 3,
+     "users20": 45,
+     "cps": 11,
      "oh": 3.7,
      "kpt": 33.0,
      "slot": 4608,
-     "kv": 1.98
+     "kv": 1.98,
+     "ttftS": "13.8–14.6"
     },
     "ext": {
      "w": 16.6,

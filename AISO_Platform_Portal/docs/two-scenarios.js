@@ -99,8 +99,8 @@ window.TSTubes = (() => {
     const T = D.tubes, cols = (D.main && D.main.cols) || [["Typical", "一般"], ["Extreme", "極端"]], row = (k, lab, items) => `<div class="tst-sel" data-k="${k}"><span style="font-size:16px;color:#c9bfa9;align-self:center;min-width:110px">${bi(lab)}</span>${items}</div>`;
     h.innerHTML = `<div class="tst">` + row("i", ["Model", "模型"], T.rows.map((r, i) => `<button type="button" data-v="${i}">${esc(r.name)}</button>`).join("") + `<button type="button" data-v="9">${bi(["3 models on one GPU", "3 模型同卡"])}</button>`) +
       row("j", ["Scenario", "情境"], cols.map((c, j) => `<button type="button" data-v="${j}">${bi(c)}</button>`).join("")) +
-      row("k", ["Copies per GPU", "每卡份數"], CO.map(v => `<button type="button" data-v="${v}">${v}</button>`).join("")) +
-      row("p", ["Users per copy", "每份人數"], CP.map(v => `<button type="button" data-v="${v}">${v}</button>`).join("")) +
+      row("k", ["Slots per GPU", "每卡 slot 數"], CO.map(v => `<button type="button" data-v="${v}">${v}</button>`).join("")) +
+      row("p", ["NP per slot", "每個 slot 同時人數"], CP.map(v => `<button type="button" data-v="${v}">${v}</button>`).join("")) +
       row("n", ["GPUs", "卡數"], CN.map(v => `<button type="button" data-v="${v}">${v}${v > 8 ? bi([" (" + v / 8 + " machines)", "（" + v / 8 + " 台）"]) : ""}</button>`).join("")) +
       `<div class="tst-route"></div><div class="tst-leg"><span><i style="background:${COL.w}"></i>${bi(["Weights", "權重"])}</span><span><i style="background:${COL.k}"></i>${bi(["KV cache", "KV cache"])}</span><span><i style="background:${COL.o}"></i>${bi(["Runtime", "執行開銷"])}</span><span><i style="background:${COL.x}"></i>${bi(["Over 96 GB", "超出 96 GB"])}</span><span class="tst-lv" style="color:#c9bfa9"></span></div><div class="tst-ms"></div><p class="tst-res"></p></div>`;
     h.querySelectorAll(".tst-sel button").forEach(b => (b.onclick = () => { cst[b.parentElement.dataset.k] = +b.dataset.v; cDraw(h); }));
@@ -125,7 +125,7 @@ window.TSTubes = (() => {
     const res = h.querySelector(".tst-res");
     if (none) { res.innerHTML = esc(T_("No prediction for Inkling in the extreme scenario (no fit).", "Inkling 極端情境無預測（沒有擬合）。")); return; }
     const sp = measured ? R[cst.i].typ : null;
-    res.innerHTML = esc(T_(N + " GPUs × " + K + " cop" + (K > 1 ? "ies" : "y") + " per GPU × " + P + " users = " + upg * N + " users; ", N + " 張卡 × 每卡 " + K + " 份 × 每份 " + P + " 人＝共 " + upg * N + " 人；")) +
+    res.innerHTML = esc(T_(N + " GPU" + (N > 1 ? "s" : "") + " × " + K + " slot" + (K > 1 ? "s" : "") + " × NP " + P + " = " + upg * N + " users; ", N + " GPU × " + K + " slots × NP " + P + "＝共 " + upg * N + " 人；")) +
       `<b style="color:${over ? COL.x : "#f3ead8"}">${esc(T_("per GPU " + tot.toFixed(1) + " / 96 GB", "每卡 " + tot.toFixed(1) + "／96 GB"))}${over ? esc(T_(" — does not fit", "：放不下")) : tot > 86.4 ? esc(T_(" — fits, very full", "：放得下但很滿")) : ""}</b>` +
       `<br><small style="font-size:16px;color:#c9bfa9">${esc(labs.join("・"))} GB${sp ? esc(T_(" · per user " + sp.v.toFixed(1) + " tok/s (measured)", "・每人 " + sp.v.toFixed(1) + " tok/s（實測）")) : esc(T_(" · speed not measured for this mix", "・此配置速度未實測"))}</small>` + subst();
     /* 測試部 12/30 (David 「這兩邊應該可結合有關聯」): the values put into the formula follow the current selection */
@@ -150,7 +150,8 @@ window.TSTubes = (() => {
   fetch("data/two-scenarios.json", { cache: "no-store" }).then(r => r.json()).then(d => { D = d; if (!D.tubes) return; const w = wait; wait = []; w.forEach(h => { delete h.dataset.on; mount(h); }); scan(); });
   new MutationObserver(() => scan()).observe(document.documentElement, { childList: true, subtree: true });
   new MutationObserver(() => { hosts.forEach(draw); budgets.forEach(bDraw); configs.forEach(cDraw); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
-  return { sync, scan };
+  const setConfig = o => { Object.assign(cst, o); configs.forEach(cDraw); };
+  return { sync, scan, setConfig };
 })();
 (() => {
   const boxes = document.querySelectorAll("[data-two-scenarios]");
