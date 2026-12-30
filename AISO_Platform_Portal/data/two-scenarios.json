@@ -157,12 +157,12 @@
     "輸入文件範例"
    ],
    "what": [
-    "Being reworked into manufacturing-engineer SOP scenarios",
-    "整理中（改成製造業工程師 SOP 情境）"
+    "New question set being generated (manufacturing engineer SOPs, synthetic); samples in Question Samples below",
+    "新題庫產生中（製造業工程師 SOP，合成）；樣本見下方「題目樣本」"
    ],
    "status": [
-    "Being reworked",
-    "整理中"
+    "Being generated",
+    "產生中"
    ]
   }
  ],
@@ -316,8 +316,20 @@
    "Q4_K_M，KV f16，不開思考模式。"
   ],
   [
-   "Answers up to 512 tokens.",
-   "每段回答最多 512 token。"
+   "Answers up to 512 tokens: an engineering test cap rounded up from the paper mean 359, not a paper value; the model stops on its own and is not forced to fill it.",
+   "每段回答最多 512 token：把論文平均 359 往上取整的工程測試上限，不是論文數字；模型自然結束，不強迫寫滿。",
+   [
+    [
+     "https://aclanthology.org/2026.findings-emnlp.335",
+     "Long text: RAGPulse (Findings of EMNLP 2026), Section 3.1, Fig. 2 — mean output 359 tokens, mostly about 300 (134K requests, 389 days)",
+     "長文本：RAGPulse（EMNLP 2026 Findings）第 3.1 節、圖 2——輸出平均 359 tokens、多數約 300（134K 筆、389 天）"
+    ],
+    [
+     "https://www.usenix.org/conference/osdi24/presentation/lin-chaofan",
+     "General chat (tool steps): Parrot (USENIX OSDI 2024), Section 3, Fig. 3a — output around 50 tokens per call",
+     "一般對話（工具步驟）：Parrot（USENIX OSDI 2024）第 3 節、圖 3a——每次輸出約 50 tokens"
+    ]
+   ]
   ],
   [
    "Cache off; every request must have cache_n = 0.",
