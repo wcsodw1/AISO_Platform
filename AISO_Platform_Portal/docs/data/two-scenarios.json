@@ -1152,10 +1152,21 @@
      "ttftS": "8.0–8.6"
     },
     "ext": {
-     "pending": [
-      "Waiting for David's approval (overnight run)",
-      "待 David 同意（整晚執行）"
-     ]
+     "x": {
+      "gb": 48.6,
+      "pred": 47.6,
+      "chat": "9.9–10.1",
+      "long": "9.6–11.7",
+      "clo": 9.9,
+      "llo": 9.6,
+      "tc": "46–51",
+      "tl": "9.4–10.3",
+      "g": [
+       "Borderline",
+       "邊緣"
+      ],
+      "gc": "o"
+     }
     }
    },
    {
@@ -1168,10 +1179,21 @@
      "ttftS": "7.1–7.3"
     },
     "ext": {
-     "pending": [
-      "Waiting for David's approval (overnight run)",
-      "待 David 同意（整晚執行）"
-     ]
+     "x": {
+      "gb": 54.5,
+      "pred": 53.9,
+      "chat": "10.1–10.7",
+      "long": "11.1–13.7",
+      "clo": 10.1,
+      "llo": 11.1,
+      "tc": "46–56",
+      "tl": "8.4–9.0",
+      "g": [
+       "Usable",
+       "可用"
+      ],
+      "gc": "o"
+     }
     }
    },
    {
@@ -1188,10 +1210,21 @@
      "ttftS": "12.7–13.3"
     },
     "ext": {
-     "pending": [
-      "Waiting for David's approval (overnight run)",
-      "待 David 同意（整晚執行）"
-     ]
+     "x": {
+      "gb": 62.1,
+      "pred": 62.2,
+      "chat": "4.7–4.9",
+      "long": "6.5–7.5",
+      "clo": 4.7,
+      "llo": 6.5,
+      "tc": "106–108",
+      "tl": "13.9–17.1",
+      "g": [
+       "Not workable",
+       "不可行"
+      ],
+      "gc": "r"
+     }
     }
    },
    {
@@ -1205,15 +1238,15 @@
     },
     "ext": {
      "pending": [
-      "Waiting for David's approval (overnight run)",
-      "待 David 同意（整晚執行）"
+      "Re-running",
+      "補跑中"
      ]
     }
    }
   ],
   "concl": [
-   "Typical, 1 slot × 13 users: Qwen3.6 15.7 and Gemma 10.5 usable; Inkling 9.4 and Qwen3.8 8.9 not workable; first token above 5 s for all. With 3 slots per GPU all 4 models are faster (Customize 2.3).",
-   "一般情境 1 slot × 13 人：Qwen3.6 15.7、Gemma 10.5 可用；Inkling 9.4、Qwen3.8 8.9 不可行；首字都超過 5 秒。每卡改成 3 slots 後 4 個模型都更快（Customize 2.3）。"
+   "Typical, 1 slot × 13 users: Qwen3.6 15.7 and Gemma 10.5 usable; Inkling 9.4 and Qwen3.8 8.9 not workable; first token above 5 s for all. With 3 slots per GPU all 4 models are faster (Customize 2.3). Extreme 30 / 70: Qwen3.6 usable (chat 10.1–10.7), Gemma borderline (9.9–10.1), Qwen3.8 not workable (4.7–4.9); chat first token 46–108 s, far above 5 s; Inkling re-running.",
+   "一般情境 1 slot × 13 人：Qwen3.6 15.7、Gemma 10.5 可用；Inkling 9.4、Qwen3.8 8.9 不可行；首字都超過 5 秒。每卡改成 3 slots 後 4 個模型都更快（Customize 2.3）。極端 30／70：Qwen3.6 可用（對話 10.1～10.7）、Gemma 邊緣（9.9～10.1）、Qwen3.8 不可行（4.7～4.9）；對話首字 46～108 秒，遠超過 5 秒；Inkling 補跑中。"
   ],
   "notes": [
    [
@@ -1263,6 +1296,14 @@
    [
     "Per-user KV split vs unified KV: the main table uses per-user KV split (the formula is defined on them). The effect on speed depends on the model: Gemma 0%, Qwen3.6 −6%, Qwen3.8 −10%, Inkling +68%; cause under investigation. Unified comparison: Gemma 10.1–10.7, Qwen3.6 16.0–17.2, Qwen3.8 9.7–10.2, Inkling 5.3–5.9 (first token 25–32 s; per-user KV split 13.8–14.6 s). Inkling per-user KV split: 0 failures, 22.6 GB per GPU (formula 22.4, +0.8%). Users per machine and machine counts scale the measured speed (estimates).",
     "每人 KV 分開 與 unified 對照：主表用每人 KV 分開（公式以每人 KV 分開 定義）。每人 KV 分開 對速度的影響要看模型：Gemma 0%、Qwen3.6 −6%、Qwen3.8 −10%、Inkling +68%，原因待查。unified 對照：Gemma 10.1～10.7、Qwen3.6 16.0～17.2、Qwen3.8 9.7～10.2、Inkling 5.3～5.9（首字 25～32 秒；每人 KV 分開 13.8～14.6 秒）。Inkling 每人 KV 分開：失敗 0、每卡 22.6 GB（公式 22.4，+0.8%）。一台可服務人數與台數依實測速度等比換算（推估）。"
+   ],
+   [
+    "Extreme 30 / 70 (12/30): per GPU 2 slots, chat NP 4 (64K) + long text NP 9 (16K), 8 GPUs, 104 users, 3 rounds; range over 3 rounds. Long-text actual input median about 8K, longest 15.6K; chat median 50–55K.",
+    "極端 30／70（12/30）：每卡 2 slots，對話 NP 4（64K）＋長文本 NP 9（16K），8 卡 104 人，3 輪，數字為三輪範圍。長文本實際輸入中位數約 8K，最長 15.6K；對話中位數 50～55K。"
+   ],
+   [
+    "Each round is slower than the last because long-text answers get shorter and new requests arrive more often, so prefill interrupts output; the machine is not slowing down.",
+    "一輪比一輪慢，是因為長文本回答變短、新請求變多，prefill 打斷輸出；不是機器變慢。"
    ]
   ]
  },
@@ -1302,7 +1343,22 @@
       "tot": 39.6,
       "slot": 66048
      },
-     "pred2slot": 47.6
+     "pred2slot": 47.6,
+     "m2": {
+      "gb": 48.6,
+      "pred": 47.6,
+      "chat": "9.9–10.1",
+      "long": "9.6–11.7",
+      "clo": 9.9,
+      "llo": 9.6,
+      "tc": "46–51",
+      "tl": "9.4–10.3",
+      "g": [
+       "Borderline",
+       "邊緣"
+      ],
+      "gc": "o"
+     }
     },
     "meas": {
      "typ": {
@@ -1376,7 +1432,22 @@
       "tot": 40.9,
       "slot": 66048
      },
-     "pred2slot": 53.9
+     "pred2slot": 53.9,
+     "m2": {
+      "gb": 54.5,
+      "pred": 53.9,
+      "chat": "10.1–10.7",
+      "long": "11.1–13.7",
+      "clo": 10.1,
+      "llo": 11.1,
+      "tc": "46–56",
+      "tl": "8.4–9.0",
+      "g": [
+       "Usable",
+       "可用"
+      ],
+      "gc": "o"
+     }
     },
     "meas": {
      "typ": {
@@ -1451,7 +1522,22 @@
       "tot": 74.7,
       "slot": 66048
      },
-     "pred2slot": 62.2
+     "pred2slot": 62.2,
+     "m2": {
+      "gb": 62.1,
+      "pred": 62.2,
+      "chat": "4.7–4.9",
+      "long": "6.5–7.5",
+      "clo": 4.7,
+      "llo": 6.5,
+      "tc": "106–108",
+      "tl": "13.9–17.1",
+      "g": [
+       "Not workable",
+       "不可行"
+      ],
+      "gc": "r"
+     }
     },
     "meas": {
      "typ": {
