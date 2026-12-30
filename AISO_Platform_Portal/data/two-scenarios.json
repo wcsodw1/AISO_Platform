@@ -157,8 +157,8 @@
     "輸入文件範例"
    ],
    "what": [
-    "New question set being generated (manufacturing engineer SOPs, synthetic, written by Claude); questions listed below",
-    "新題庫產生中（製造業工程師 SOP，Claude 撰寫的合成文件）；題目見下方"
+    "New question set being generated (manufacturing engineer SOPs: public documents first, synthetic to fill gaps); source list being compiled",
+    "新題庫產生中（製造業工程師 SOP：公開文件為主、合成補缺口）；來源清單整理中"
    ],
    "status": [
     "Being generated",
@@ -376,8 +376,8 @@
    "題目（製造業工程師情境）"
   ],
   "note": [
-   "SOPs are synthetic documents written by Claude, not real company documents; the full question set will be ready by 12/30 17:00. Questions are in Chinese.",
-   "SOP 為 Claude 撰寫的合成文件，非真實公司文件；完整題庫 12/30 17:00 前完成。"
+   "SOPs come mainly from public documents (university nanofab equipment SOPs, US NIOSH / EPA semiconductor manufacturing surveys, 24 in all); missing categories are filled with synthetic documents. Public pages list only titles and links. Questions are in Chinese.",
+   "SOP 取自公開文件（大學 nanofab 設備 SOP、美國 NIOSH／EPA 半導體製造調查等 24 份），缺少的類別以合成文件補足；公開頁只列標題與網址。"
   ],
   "groups": [
    {
