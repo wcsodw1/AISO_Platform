@@ -129,9 +129,11 @@ i.l{background:#e8c46a}i.c{background:#9fd8ff}i.e{background:transparent;border:
         h(["Scripts and input documents", "腳本與輸入文件"]) +
         (D.zip ? `<a class="ts-zip" href="${esc(D.zip.href)}" download>${bi(D.zip.label)} ↓</a>` : "") +
         tab([["Item", "項目"], ["Content", "內容"], ["Download", "下載"]], D.files.map(f => [bi(f.item), bi(f.what), files(f)])) +
-        h(["Source datasets", "來源資料集"]) +
+        /* David 12/30 「這邊是題目還是測試的reference」: this run's questions come from synthetic SOPs; the public datasets were the earlier input version, so they are folded and labelled */
+        h(["Question source", "題目來源"]) + `<p>${bi(["This run: synthetic SOPs written by Claude (manufacturing-engineer scenario), not real company documents. The public datasets below were the earlier input version and are not used in this run.", "本次測試：Claude 撰寫的合成 SOP（製造業工程師情境），非真實公司文件。下方公開資料集是先前版本的輸入，本次測試沒有使用。"])}</p>` +
+        `<details><summary>${bi(["Earlier input version: public datasets (not used in this run)", "先前版本輸入：公開資料集（本次未使用）"])}</summary>` +
         tab([["Dataset", "資料集"], ["Used for", "用途"], ["License", "授權"]], D.datasets.map(d => [esc(d.name) + (d.nofile && D.nofile ? `<br><small>${bi(D.nofile)}</small>` : ""), bi(d.use), d.license ? esc(d.license) : (D.nolic ? bi(D.nolic) : prep)])) +
-        (D.ds_note ? `<p>${bi(D.ds_note)}</p>` : "");
+        (D.ds_note ? `<p>${bi(D.ds_note)}</p>` : "") + `</details>`;
     });
   });
 })();
