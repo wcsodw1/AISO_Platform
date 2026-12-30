@@ -1849,7 +1849,7 @@
     var bi = function (en, zh) { return "<span>" + en + '<small class="zhs">' + zh + "</small></span>"; }, R = "#ef8f78", G = "#6fdc9a", A = "#e8c46a";
     var li = function (c, en, zh) { return '<li style="margin:2px 0"' + (c ? ' class="x" ' : "") + ">" + (c ? '<b style="color:' + c + '">' + bi(en, zh) + "</b>" : bi(en, zh)) + "</li>"; };
     var more = function (rows) { return '<details style="margin-top:6px"><summary style="font-size:16px;cursor:pointer;color:#c9bfa9">' + bi("Notes (click)", "說明（點開）") + '</summary><ul style="margin:4px 0 0 22px;font-size:16px;line-height:1.55">' + rows.map(function (r) { return "<li>" + bi(r[0], r[1]) + "</li>"; }).join("") + "</ul></details>"; };
-    var cond = ["Condition: one model at a time, 8 GPUs, 13 users per GPU, ctx 60,928, llama.cpp b12887, KV f16; measured = nvidia-smi peak per GPU; GB = 10⁹; extreme (ctx 559,360) is an extrapolation.", "條件：一次一個模型、8 卡、每卡 13 人、ctx 60,928、llama.cpp b12887、KV f16；實測＝nvidia-smi 每卡高峰；GB＝10⁹；極端（ctx 559,360）屬外推。"];
+    var cond = ["Condition: one model at a time, 8 GPUs, 13 users per GPU, llama.cpp b12887, KV f16; typical measured = nvidia-smi peak with 100 users; the split-slot coefficients come from load-only runs (13 slots, typical and extreme); GB = 10⁹.", "條件：一次一個模型、8 卡、每卡 13 人、llama.cpp b12887、KV f16；一般實測＝100 人時 nvidia-smi 每卡高峰；切 slot 係數來自只載入實測（13 slot，一般與極端）；GB＝10⁹。"];
     var box = function (inner) { return '<div style="border:1px solid rgba(232,217,138,.55);padding:10px 14px;margin:8px 0 14px">' + '<b style="display:block;font-size:19px;color:#e8d98a;margin-bottom:6px">' + bi("Measured check (12/30 PRO6000-HPE-2)", "實測驗證（12/30 PRO6000-HPE-2）") + "</b>" + inner + "</div>"; };
     var so = '<p style="font-size:19px;margin:0 0 6px"><b style="color:' + G + '">' + bi("So: memory is not the limit; speed is.", "所以：記憶體不是瓶頸，速度才是。") + "</b></p>";
     /* David 12/30 「base on 這個情況下更新公式」「這樣公式才合理」 (relayed by R&D): 2.1 switches to the split-slot formula from the HPE-2 load-only measurements */
@@ -1869,8 +1869,7 @@
       rows.map(function (r) { return "<tr>" + r.map(function (c, k) { return "<td" + (k === 6 && c !== "—" ? ' style="color:' + R + ';font-weight:700"' : "") + ">" + c + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
     return box(two(li(G, "Each GPU used 21.7–24.7 of 96 GB for the 4 models (13 users): about a quarter, so the limit is speed, not memory.", "4 個模型每卡實測 21.7～24.7／96 GB（每卡 13 人），只用約 1／4：瓶頸是速度，不是顯存。"),
         li(R, "The old page formula was 24–25% too high; the split-slot formula (2.1) is within 3%.", "舊頁面公式高估 24～25%；切 slot 公式（2.1）差不到 3%。")) +
-      '<details><summary style="font-size:17px;cursor:pointer">' + bi("Old formula vs measured, per item (GB)", "舊公式 vs 實測拆項（GB）") + "</summary>" + tb +
-      '<p class="cz-fine">' + bi("Breakdown from the fit of 9 load measurements on 12/28 (base + per slot × NP + per ctx token × ctx); total error ≤1.3%. ", "拆項來自 12/28 的 9 次載入實測擬合（基礎＋每 slot×NP＋每 ctx token×ctx），合計誤差 ≤1.3%。") + bi(cond[0], cond[1]) + "</p></details>");
+      '<p class="cz-fine">' + bi(cond[0], cond[1]) + "</p>");
   }
 
   /* David 12/29 「套用到我目前模擬的model之前先呈現完整公式 如剛貼給你chatgpt的整理方式」「請整理成報告」: 2.1 shows the whole
