@@ -30,7 +30,7 @@
   function bench() {
     var main = document.querySelector("main.st"); if (!main) return;
     var w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT), nodes = [], n;
-    while ((n = w.nextNode())) if (CJK.test(n.nodeValue) && !n.parentElement.closest(".zhs,.zh,.lg-en,pre,code,textarea,option,style,script")) nodes.push(n);
+    while ((n = w.nextNode())) if (CJK.test(n.nodeValue) && !n.parentElement.closest(".zhs,.zh,.lg-en,.ts-raw,pre,code,textarea,option,style,script")) nodes.push(n);
     nodes.forEach(function (n) {
       var t = n.nodeValue, back = t.match(/^\s*返回\s+(.+?)\s*$/), m = t.match(/^([^一-鿿「（]*[A-Za-z]{2}[^一-鿿「（]*?[\s·.:：]+)([一-鿿「（][\s\S]*)$/);
       if (back) { n.replaceWith(span("lg-en", "Back to " + back[1]), span("zhs", t.trim())); return; }
