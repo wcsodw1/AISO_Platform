@@ -4154,8 +4154,8 @@
     "題目來自合成 SOP（非真實公司文件）。短回答版長文本輸出中位數僅 65～146 tokens；長回答版 Qwen3.8 有 21～34% 在 512 截斷。無打字停頓，屬壓力上限。可服務人數為推估，待實測。"
    ],
    [
-    "Future work",
-    "後續工作",
+    "Possible next steps (not yet scheduled)",
+    "可能的後續（尚待決定）",
     "Run a whole 8-GPU machine to check the single-GPU × 8 estimate; test NP 2 between NP 1 and NP 3; test several models sharing one machine.",
     "以整台 8 卡實跑驗證單卡 × 8 推算；補測 NP 1 與 NP 3 之間的 NP 2；測試多模型同台。"
    ]
