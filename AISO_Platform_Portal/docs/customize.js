@@ -481,7 +481,7 @@
       /* David 12/28 「我們現在只能用單卡3model 15np去計算」: the case case shows the one-GPU basis */
       if (r.ph === 1 && caseOn()) return '<button type="button" class="cz-phr' + (PHASE === 1 ? " on" : "") + '" data-ph="1"><span class="cz-phn">Phase 1<small class="zhs">第一階段</small></span>' +
         '<span>' + r.people + ' people<small class="zhs">人</small> · NP ' + r.np + "</span>" +
-        '<span>68.3 / 96 GB per GPU · 15 users per GPU<small class="zhs">每卡 68.3／96 GB・每卡 15 人</small></span>' +
+        '<span>66.7% of the GPU · 15 users per GPU<small class="zhs">每卡占 66.7%・每卡 15 人</small></span>' +
         '<span>Peak ' + r.np + ' · servers: to be retested (incl. 64K tool calls)<small class="zhs">巔峰 ' + r.np + ' 人・台數待重測（含 64K 工具調用）</small></span>' +
         '<strong>PRO6000 8-GPU server<small class="zhs">台數待重測</small></strong></button>';
       if (r.ph === 2) return '<div class="cz-phr cz-phoff" aria-disabled="true"><span class="cz-phn">Phase 2<small class="zhs">第二階段</small></span><span>Next stage<small class="zhs">下一階段</small></span></div>';
@@ -1596,7 +1596,7 @@
       "", "",
       '<table class="cz-vmini">' + head +
         two("Concurrent requests", "同時請求", function (r) { return r.np.toLocaleString("en-US"); }, EM("", "")) +
-        (phase.n === 1 ? two("Memory per GPU (measured, 15 users)", "每卡記憶體（實測，每卡 15 人）", function () { return "68.3 / 96 GB"; }, "") :
+        (phase.n === 1 ? two("Memory per GPU (measured, 15 users)", "每卡記憶體（實測，每卡 15 人）", function () { return "66.7%"; }, "") :
           two("Total Memory Budget", "總記憶體預算", function (r) { return f1(r.budget, 0) + " GB"; }, EM("", ""))) + "</table>" +
         '<ul class="cz-vfine">' +
         '<li><a href="https://docs.nvidia.com/reference-architectures/enterprise-rag-retrieval-scaling-and-sizing-guide/rag-sizing-guidelines" target="_blank" rel="noopener">NVIDIA RAG Sizing Guidelines</a><span class="cz-vfine-d"><span class="lg-en">: 10% at once as the baseline → normal 10%</span><small class="zhs">：同時 10% 為基準 → 一般 10%</small></span></li>' +
@@ -1735,7 +1735,7 @@
         vasm("At once = people who have a question waiting or being answered at the same peak moment; each one holds its KV cache memory. " + VIS_AT_ONCE + "% at once is a design stress case; no paper supports it. Public sizing uses 10% of users at once as the base case, matching normal use 10% [10]; agents and reasoning keep requests on the GPU longer, so real use can be higher. Little's law: requests at once ≈ people × questions per minute × seconds per answer ÷ 60; at 20 tokens/s a 1,024-token answer takes about 51 s.",
           "「同時」＝巔峰時刻有問題在等待或回答中的人數比例，每一筆都佔用 KV cache 記憶體。同時 " + VIS_AT_ONCE + "% 是設計壓力情境，沒有論文支持。公開規劃以使用者 10% 同時為基準，對應一般 10% [10]；Agent／推理佔用 GPU 更久，實際可能更高。Little's law：同時請求 ≈ 人數 × 每分鐘提問數 × 每個回答佔用秒數 ÷ 60；每秒 20 tokens、1,024 tokens 的回答約 51 秒。") + vcite([10]) + "</p>" +
       '<div class="cz-vkpi cz-vkpi3"><p><span>Concurrent Requests<small class="zhs">同時請求數</small></span><b>' + np.toLocaleString("en-US") + vdot("e", "From the " + VIS_AT_ONCE + "% at-once assumption", "由同時 " + VIS_AT_ONCE + "% 假設推算") + '</b><em>' + phase.people.toLocaleString("en-US") + " × " + VIS_AT_ONCE + '%</em></p>' +
-      (phase.n === 1 ? '<p><span>Memory per GPU (measured)<small class="zhs">每卡記憶體（實測）</small></span><b>68.3 <small class="cz-kpi-of">/ 96 GB</small></b><em>Three models, 5 users each (15 per GPU), 16K; 4K 61.5 · 8K 63.8 GB.<small class="zhs">三個模型各 5 人（每卡 15 人），16K；4K 61.5・8K 63.8 GB。</small><span class="cz-kpi-rec">1 server × 8 GPUs: 492–546 GB of 768 GB.<small class="zhs">1 台 8 卡合計 492–546 GB／768 GB。</small></span></em></p>' :
+      (phase.n === 1 ? '<p><span>Memory per GPU (measured)<small class="zhs">每卡記憶體（實測）</small></span><b>66.7% <small class="cz-kpi-of">of the GPU</small></b><em>Three models, 5 users each (15 per GPU), 16K peak 65,285 MiB of 97,887 MiB; 4K 60.1% · 8K 62.3%.<small class="zhs">三個模型各 5 人（每卡 15 人），16K 峰值 65,285 MiB／整張卡 97,887 MiB；4K 60.1%・8K 62.3%。</small><span class="cz-kpi-rec">All below 85%, the line that keeps 15% headroom.<small class="zhs">都低於 85%，也就是保留 15% 餘裕的規劃線。</small></span></em></p>' :
       '<p><span>Memory Budget<small class="zhs">記憶體需求</small></span><b>' + f1(res.budget, 0) + ' GB' + vdot("e", "Weights + KV + runtime, from the assumed mix", "依假設的部門比例推算") + '</b><em>' + needLine(np, res.models.length) + '<span class="cz-nw"> · ' + qLabel() + '</span></em></p>') +
       /* David 2026-12-09: machines are not decided yet, so section 2 stops at the memory and request need and offers the machines as a choice */
       '</div>' + vmPicker(phase.people) + vmServers(res, phase.people) +
@@ -2163,7 +2163,7 @@
       visReuse() +
       '<div class="cz-vproof"><p class="cz-vproof-h">' + bi("Result: proof it works", "得到：證明可行") + "</p><ol>" +
       "<li>" + bi("Each GPU runs all three models, 5 users each: 15 users per GPU.", "每張卡放三個模型、各 5 人：每卡 15 人。") + "</li>" +
-      "<li>" + bi("Memory: measured at most 68.3 GB (16K) on a 96 GB card.", "記憶體：實測最多 68.3 GB（16K），每卡 96 GB。") + "</li>" +
+      "<li>" + bi("Memory: measured at most 66.7% of the whole GPU (16K, 65,285 of 97,887 MiB).", "記憶體：實測最多占整張卡 66.7%（16K，65,285／97,887 MiB）。") + "</li>" +
       "<li>" + bi("Speed (3e): slowest user 25.0 at 4K and 21.2 at 8K (good), 15.6 at 16K (acceptable); 0 failures.", "速度（見 3e）：每人最慢 4K 25.0、8K 21.2（優），16K 15.6（可接受），0 失敗。") + "</li>" +
       "<li>" + bi("One 8-GPU server: 8 × 15 = 120 users at once is a configuration cap, to be verified.", "一台八卡：8 × 15 ＝ 120 人同時使用是配置上限，待實測驗證。") + "</li></ol></div>" +
       '<p class="cz-fine">' + bi("GPUs and servers (formulas 13 and 14) are in 2.3.", "卡數與台數（公式 13、14）在 2.3。") + "</p>" +
@@ -2171,7 +2171,7 @@
       '<div class="cz-hpe2" data-k="c22"></div>' + "</div>";
     /* R&D 12/29: the 12/28 run covered long documents only (4K / 8K / 16K); 64K tool calls were not in it, so 2.3 waits for the
        mixed retest (T5 / T5C) instead of showing a server count. No estimated numbers here until then. */
-    var steps = [["One GPU: three models, 5 users each = 15 users; memory 61.5 / 63.8 / 68.3 GB ≤ 96 GB (4K / 8K / 16K).", "每張卡：三個模型各 5 人，共 15 人；顯存 61.5／63.8／68.3 GB ≤ 96 GB（4K／8K／16K）。"],
+    var steps = [["One GPU: three models, 5 users each = 15 users; memory 60.1% / 62.3% / 66.7% of the whole GPU (4K / 8K / 16K).", "每張卡：三個模型各 5 人，共 15 人；顯存占整張卡 60.1%／62.3%／66.7%（4K／8K／16K）。"],
       ["Speed: slowest user 25.0 at 4K, 21.2 at 8K (good), 15.6 at 16K (acceptable); 12/28, one round, output forced to 1,024: retest pending.", "速度：每人最慢 4K 25.0、8K 21.2（優），16K 15.6（可接受）；12/28 單輪、輸出強制 1,024，待重測。"]];
     var s3 = '<div class="cz-vmeas-p cz-vmeas-rec"><h4>' + bi("2.3 Machine planning: machines for the peak", "2.3 機台規劃：巔峰需要幾台") + "</h4>" +
       /* David 12/29 「移除」: the "to be retested: 64K tool calls" heading and its note are gone */
