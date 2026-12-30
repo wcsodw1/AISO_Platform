@@ -191,7 +191,7 @@
     engine: ["llama.cpp b12887", "llama.cpp b12887 + LiteLLM + Redis (8 processes)", "vLLM"], inp: ["4K", "8K", "16K", "32K", "64K"], np: [1, 3, 5, 10, 15, 100], out: [256, 512, 1024], rounds: [1, 3] };
   /* David 12/30 「這邊要同步進行」: the form follows the open item in the list above; picking a line loads its settings */
   var PRESET = {
-    s10: { model: 0, engine: 0, inp: ["4K", "16K", "64K"], np: [100], out: 512, rounds: 3, what: ["Two scenarios, one model at a time: all 8 GPUs run one model, 100 requests at once (about 13 per GPU); Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B and Inkling 2 Mini in turn; each typical (chat 4K, long text 4K) then extreme (chat 64K, long text 16K); cache off (cache_n 0); 24 rounds, about 3 h", "兩種情境・一次一個模型：8 卡都放同一個模型，同時 100 個請求（每卡約 13 個）；Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B、Inkling 2 Mini 輪流；各跑一般（對話 4K、長文本 4K）與極端（對話 64K、長文本 16K）；快取關閉（cache_n 0）；共 24 輪，約 3 小時"] } };
+    s10: { model: 0, engine: 0, inp: ["4K", "16K", "64K"], np: [100], out: 512, rounds: 3, what: ["Two scenarios, one model at a time: all 8 GPUs run one model, 100 requests at once (about 13 per GPU); Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B and Inkling 2 Mini in turn; each typical (chat 4K, long text 4K) then extreme (chat 64K, long text 16K); cache off (cache_n 0); 4 models × 2 scenarios = 8 cells × 3 rounds each = 24 rounds, about 3 h", "兩種情境・一次一個模型：8 卡都放同一個模型，同時 100 個請求（每卡約 13 個）；Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B、Inkling 2 Mini 輪流；各跑一般（對話 4K、長文本 4K）與極端（對話 64K、長文本 16K）；快取關閉（cache_n 0）；4 個模型 × 2 種情境＝8 格，每格 3 輪，共 24 輪，約 3 小時"] } };
   function drawNext() {
     var sel = function (k, v) { return '<select data-k="' + k + '">' + OPT[k].map(function (o) { return "<option" + (String(o) === String(v) ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + "</select>"; };
     var ck = function (k, on) { return '<div class="ck">' + OPT[k].map(function (o) { return '<label><input type="checkbox" data-k="' + k + '" value="' + esc(o) + '"' + (on.indexOf(o) >= 0 ? " checked" : "") + ">" + esc(o) + "</label>"; }).join("") + "</div>"; };
@@ -210,7 +210,7 @@
       var m = v("model"), three = /one GPU/.test(m), ins = on("inp"), nps = on("np"), rd = +v("rounds"), uq = next.querySelector('input[data-k="uniq"]').checked;
       var P = PRESET[next.getAttribute("data-p")], eight = /8 GPUs/.test(m);
       var cells = eight ? 1 : ins.length * nps.length, reqs = nps.reduce(function (a, n) { return a + (+n); }, 0) * ins.length * rd * (three ? 3 : 1);
-      next.querySelector(".sum").innerHTML = eight ? bi("Whole machine · 100 at once, kept full · ", "整台 8 卡・同時 100 人持續補滿・") + "<b>" + rd + "</b>" + bi(" rounds", " 輪") + (P ? "<br>" + bi(P.what[0], P.what[1]) : "") :
+      next.querySelector(".sum").innerHTML = eight ? bi("Whole machine · 100 at once, kept full · ", "整台 8 卡・同時 100 人持續補滿・每格 ") + "<b>" + rd + "</b>" + bi(" rounds per cell", " 輪") + (P ? "<br>" + bi(P.what[0], P.what[1]) : "") :
         bi("Cells ", "格數 ") + "<b>" + cells + "</b>" + bi(" · requests ", "・請求 ") + "<b>" + reqs + "</b>";
       if (eight) { next.querySelector(".spec").textContent = "請測試部排測：" + (P ? P.what[1] : m) + "；" + m + "，" + v("engine") + "；輸出上限 " + v("out") + "，每種 " + rd + " 輪。" +
         (uq ? "每筆輸入都不同（新題、記錄 sha256 與 cache_n）。" : "") + "照 Benchmark Hub 格式發佈 progress.json 與 requests.jsonl（欄位含 model、ttft_s、tok_s、total_s）。開跑前須核准。"; return; }
@@ -291,13 +291,9 @@
         bi("Two scenarios · one model at a time (4 models × typical / extreme)", "兩種情境・一次一個模型（4 個模型 × 一般／極端）"), PREP).replace('<li tabindex="0">', '<li tabindex="0" data-p="s10">');
       if (!document.getElementById("bhDoneCss")) document.head.insertAdjacentHTML("beforeend", '<style id="bhDoneCss">.bh-done{margin:8px 0 12px;border:1px solid rgba(243,239,229,.16);border-radius:8px;padding:8px 12px}.bh-done>summary{cursor:pointer;font-size:16px;color:#6fdc9a;font-weight:700}.bh-done>summary small{color:#6fdc9a}.bh-plan .st.prep{color:#e8c46a}.bh-pick li[data-p]{cursor:pointer}.bh-pick li.bh-on{outline:1px solid #9fd8ff;border-radius:6px}</style>');
       q.innerHTML = '<p class="bh-mh">' + bi(m.label + " (8 GPUs)", m.label + "（8 張卡）") + "</p>" +
-        '<details class="bh-done"><summary>' + bi("✓ " + nd + " done: ①–⑨, one GPU and whole machine (12/29–12/30)", "✓ 完成 " + nd + " 項：①～⑨ 單卡與整台 8 卡（12/29～12/30）") + "</summary>" +
-        '<p class="bh-sub">' + bi("One GPU", "單卡") + "</p>" + '<ol class="bh-plan">' + done(one).map(function (x) { return x.h; }).join("") + "</ol>" +
-        '<p class="bh-sub">' + bi("Whole machine, 8 GPUs (⑦ = 70 / 30 mix)", "整台 8 卡（⑦＝70／30 混合）") + "</p>" + '<ol class="bh-plan">' + done(whole).map(function (x) { return x.h; }).join("") + "</ol>" +
-        (done(also).length ? '<p class="bh-sub">' + bi("Also", "另外") + "</p>" + '<ol class="bh-plan bh-x">' + done(also).map(function (x) { return x.h; }).join("") + "</ol>" : "") +
-        '<p class="bh-fine"><a href="hpe2-retest-report.html">' + bi("Results report →", "結果報告 →") + "</a></p></details>" +
         '<p class="bh-sub">' + bi("Waiting for approval", "待核准") + "</p>" +
         '<ol class="bh-plan bh-pick">' + open(one).concat(open(whole), open(also)).map(function (x) { return x.k ? x.h.replace('<li tabindex="0">', '<li tabindex="0" data-p="' + x.k + '">') : x.h; }).join("") + scn + "</ol>" +
+        '<p class="bh-fine">' + bi("Finished tests are on the results page: ", "已完成的測試在結果頁：") + '<a href="hpe2-retest-report.html">' + bi("①–⑨ results report →", "①～⑨ 結果報告 →") + "</a></p>" +
         '<p class="bh-fine">' + bi("Hover or tap a line. ", "滑過或點一下看內容。") + '<a href="customize.html#plan-cases">' + bi("Test-case table →", "測試案例表 →") + '</a>　<a href="scenarios-report.html">' + bi("Two scenarios →", "兩種情境 →") + "</a></p>";
       [].forEach.call(q.querySelectorAll(".bh-pick li[data-p]"), function (li) { var go = function () { next.applyPreset(li.getAttribute("data-p")); };
         li.addEventListener("click", go); li.addEventListener("keydown", function (e) { if (e.key === "Enter") go(); }); });
