@@ -2177,9 +2177,9 @@
       /* David 12/29 「移除」: the "to be retested: 64K tool calls" heading and its note are gone */
       /* R&D 12/30 (David asked「結論是什麼」): conclusion first from the HPE-2 retest, David 12/28 grades; details folded */
       '<div class="cz-vpeak cz-vvs"><p><span>' + bi("Users at once per 8-GPU server", "一台 8 卡可同時") + '</span><b class="cz-h23-o">72</b><em>' + bi("acceptable, slowest 15.7 tok/s", "可接受，最慢 15.7 tok/s") + "</em></p><i>vs</i><p><span>" + bi("Peak users", "巔峰使用人數") + "</span><b>100</b><em>500 × 20%</em></p><i>→</i><p><span>" + bi("Machines needed", "需要台數") + '</span><b class="cz-h23-r">2</b><em>' + bi("estimate, not tested", "推估，尚未實測") + "</em></p></div>" +
-      '<ul class="cz-h23-l"><li>' + bi("All users at 20 tok/s or more: up to 24 at once (slowest 28.3).", "全部 ≥20 tok/s 的上限是 24 人（最慢 28.3）。") + "</li><li>" +
+      '<ul class="cz-h23-l"><li>' + bi("All users at 20 tok/s or more: up to 24 at once (slowest 28.3); 25–47 not tested.", "全部 ≥20 tok/s 的上限是 24 人（最慢 28.3）；25～47 人未測。") + "</li><li>" +
       bi("100 at once fails on speed: slowest 11.3 tok/s, almost all from Qwen3.8 27B.", "100 人同時不合格（速度）：最慢 11.3 tok/s，慢的幾乎都是 Qwen3.8 27B。") + "</li><li>" +
-      bi("2 machines is an estimate from one server at 48 simultaneous requests, not tested yet: two servers at about 50 each would fall in the acceptable range, provided the entry point splits traffic evenly.", "2 台是依單台 48 個同時請求推估，尚未實測：兩台各約 50 個可落在可接受範圍，前提是入口能平均分流。") + "</li><li>" +
+      bi("2 machines is an estimate from one server at 48 simultaneous requests, not tested yet: two servers at about 50 each would fall in the acceptable range, provided the entry point splits traffic evenly. At 48 the slowest is 19.1 — acceptable (12–20), not everyone ≥20.", "2 台是依單台 48 個同時請求推估，尚未實測：兩台各約 50 個可落在可接受範圍，前提是入口能平均分流。48 個時最慢 19.1，屬「可接受」（12～20），不是每人都 ≥20。") + "</li><li>" +
       bi("Slowest answer of at least 100 tokens, decode speed, 8 GPUs, direct; PRO6000-HPE-2 retest 12/29–12/30.", "看 ≥100 token 回答的最慢 decode 速度，8 卡直連；PRO6000-HPE-2 12/29～12/30 重測。") + ' <a href="hpe2-retest-report.html#multigpu">' + bi("Results report →", "結果報告 →") + "</a></li></ul>" +
       '<details class="cz-vis-method"><summary>' + bi("Details: every run and the 12/28 old method", "明細：各組結果與 12/28 舊測法") + "</summary>" +
       '<div class="cz-hpe2" data-k="c23"></div>' +
