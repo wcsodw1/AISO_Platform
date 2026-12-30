@@ -38,6 +38,12 @@ i.l{background:#e8c46a}i.c{background:#9fd8ff}i.e{background:transparent;border:
       const qlink = `<a href="scenarios-report.html#question-samples">${bi(["Questions →", "題目 →"])}</a>`;
       const navq = here === "research" ? nav : nav.replace('<div class="ts-nav">', '<div class="ts-nav">' + qlink);
       const status = D.status ? `<p>${bi(D.status)}</p>` : `<p>${bi(["Not run yet — question set being generated (question types approved). 4 models × typical / extreme, one model at a time on 8 GPUs, 100 users at once.", "尚未開跑：題庫產生中（題目方向已核准）。4 個模型 × 一般／極端，一次一個模型放滿 8 卡、同時 100 人。"])}</p>`;
+      /* measured typical results (test team, relayed by R&D 12/30); grades: tok/s ≥20 green, 12–20 amber, <12 red; first token ≤5 s green, else amber */
+      const RS = D.results, gC = x => (x >= 20 ? "#6fdc9a" : x >= 12 ? "#e8c46a" : "#ef8f78"), gW = x => (x >= 20 ? ["Good", "良好"] : x >= 12 ? ["Acceptable", "可接受"] : ["Not acceptable", "不合格"]), tC = x => (x <= 5 ? "#6fdc9a" : "#e8c46a");
+      const resHTML = () => !RS ? "" : `<div class="ts-res" id="ts-results"><h4 class="ts-h4">${bi(RS.title)}</h4>` + tab([["Model", "模型"], ["Per-user tok/s p50 by round", "每人 tok/s 中位數（各輪）"], ["Grade", "分級"], ["First token p95 by round", "首字 p95（各輪）"], ["GPU memory per card: measured / predicted", "每卡顯存：實測／預測"]],
+        RS.rows.map(r => r.running || r.pending ? [esc(r.name), bi(r.pending || ["Running", "測試中"]), "—", "—", "—"] : (() => { const lo = Math.min.apply(null, r.tok), dv = Math.round((r.vram - r.pred) / r.pred * 100);
+          return [esc(r.name) + (r.note ? `<br><small>${bi(r.note)}</small>` : ""), r.tok.map((x, k) => `${esc(r.rounds[k])} <b style="color:${gC(x)}">${x.toFixed(1)}</b>`).join("<br>"), `<b style="color:${gC(lo)}">${bi(gW(lo))}</b>`,
+            r.p95.map((x, k) => `${esc(r.rounds[k])} <b style="color:${tC(x)}">${x.toFixed(1)} s</b>`).join("<br>"), `<b>${r.vram.toFixed(1)}</b> / ${r.pred.toFixed(1)} GB <b style="color:${Math.abs(dv) > 15 ? "#ef8f78" : "#6fdc9a"}">(${dv > 0 ? "+" : ""}${dv}%)</b>`]; })())) + `<p><small>${bi(RS.src)}</small></p></div>`;
       /* R&D 12/30 (David 「可以請更新到測試benchmark跟research」): the questions, one source for every page */
       const Q = D.questions, H4 = t => `<h4 class="ts-h4">${bi(t)}</h4>`;
       const PG = D.progress, pgHTML = () => !PG ? "" : `<p><b>${bi(["Question set progress (" + PG.as_of + ")", "題庫進度（" + PG.as_of + "）"])}</b></p><ul>${PG.items.map(x => `<li>${bi(x)}</li>`).join("")}</ul>` + (PG.wait && PG.wait.length ? `<p>${bi(["Still waiting for: " + PG.wait.map(w => w[0]).join("; "), "另外還在等：" + PG.wait.map(w => w[1]).join("、")])}</p>` : "");
@@ -82,7 +88,7 @@ i.l{background:#e8c46a}i.c{background:#9fd8ff}i.e{background:transparent;border:
           H4(["Result and formula check", "結果與公式對照"]) + `<div class="ts-fm">${fmHTML(m, i)}</div>` + "</div></details>";
       }).join("")).join("");
       if (mode === "report") {
-        b.innerHTML = status + navq + `<p>${bi(["Click a cell to see what is tested, the outputs and the result.", "點開每一格，看在測什麼、模型回答與結果。"])}</p>` + cellsHTML();
+        b.innerHTML = status + resHTML() + navq + `<p>${bi(["Click a cell to see what is tested, the outputs and the result.", "點開每一格，看在測什麼、模型回答與結果。"])}</p>` + cellsHTML();
         b.querySelectorAll("details.ts-cell").forEach(d => (() => {
           if (!D.outputs) return;
           fetch(D.outputs + d.dataset.cell + ".json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(o => {
@@ -100,8 +106,8 @@ i.l{background:#e8c46a}i.c{background:#9fd8ff}i.e{background:transparent;border:
         })());
         return;
       }
-      if (mode === "brief") { b.innerHTML = status + navq; return; }
-      b.innerHTML = nav + `<p>${bi(D.lead)}</p>` +
+      if (mode === "brief") { b.innerHTML = status + resHTML() + navq; return; }
+      b.innerHTML = nav + resHTML() + `<p>${bi(D.lead)}</p>` +
         tab([["Scenario", "情境"], ["Users and GPUs", "人數與卡"], ["30% general chat", "30% 一般對話"], ["70% long text", "70% 長文本"]],
           D.rows.map(r => [`<b>${bi(r.name)}</b>`, bi(r.users), bi(r.chat), bi(r.long)])) +
         `<p class="ts-warn">${bi(["⚠ " + D.stress[0], "⚠ " + D.stress[1]])}</p>` +

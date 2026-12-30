@@ -786,7 +786,67 @@
   ]
  },
  "status": [
-  "Typical started 12/30 16:21 on PRO6000-HPE-2, one model at a time: Gemma 4 26B (rounds 1–2 done; round 3 stopped by a script bug, rerun after Qwen3.8 27B), then Qwen3.6 35B and Qwen3.8 27B; Inkling 2 Mini later. Extreme not started.",
-  "一般情境 12/30 16:21 在 PRO6000-HPE-2 開跑，一次一個模型：Gemma 4 26B（第 1、2 輪完成；第 3 輪因程式錯誤停掉，Qwen3.8 27B 跑完後補跑），接著 Qwen3.6 35B、Qwen3.8 27B；Inkling 2 Mini 稍後。極端情境尚未開跑。"
- ]
+  "Typical on PRO6000-HPE-2 (from 12/30 16:21): all 3 models have run; Gemma 4 26B round 3 is being rerun now (it was stopped by a script bug). Inkling 2 Mini later. Extreme not started.",
+  "一般情境（12/30 16:21 起，PRO6000-HPE-2）：3 個模型都已跑完；Gemma 4 26B 第 3 輪先前因程式錯誤停掉，現在補跑中。Inkling 2 Mini 稍後。極端情境尚未開跑。"
+ ],
+ "results": {
+  "title": [
+   "Typical · stress limit (100 requests kept in flight, short answers)",
+   "一般情境・壓力上限（100 筆持續在途，短回答）"
+  ],
+  "src": [
+   "Measured by the test team on PRO6000-HPE-2, 8 GPUs, llama.cpp; per-user tok/s per round, first token p95, peak GPU memory per card. Prediction saved before the run.",
+   "測試部於 PRO6000-HPE-2 實測（8 卡、llama.cpp）；每輪的每人 tok/s 中位數、首字 p95、每卡顯存峰值。預測值開跑前存檔。"
+  ],
+  "rows": [
+   {
+    "name": "Gemma 4 26B",
+    "rounds": [
+     "r1",
+     "r2"
+    ],
+    "tok": [
+     7.7,
+     9.0
+    ],
+    "p95": [
+     5.8,
+     7.8
+    ],
+    "vram": 21.1,
+    "pred": 29.2,
+    "note": [
+     "Round 3 being rerun now",
+     "第 3 輪補跑中"
+    ]
+   },
+   {
+    "name": "Qwen3.6 35B",
+    "rounds": [
+     "r1",
+     "r2",
+     "r3"
+    ],
+    "tok": [
+     12.5,
+     13.2,
+     13.6
+    ],
+    "p95": [
+     7.4,
+     6.8,
+     7.1
+    ],
+    "vram": 23.5,
+    "pred": 33.0
+   },
+   {
+    "name": "Qwen3.8 27B",
+    "pending": [
+     "Run finished; numbers being checked",
+     "已跑完，數字核對中"
+    ]
+   }
+  ]
+ }
 }
