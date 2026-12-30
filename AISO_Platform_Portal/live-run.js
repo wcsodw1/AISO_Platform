@@ -19,6 +19,7 @@
 
   var css = document.createElement("style");
   css.textContent = [
+    ".bh-gc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:10px 0 0}.bh-gc .c{border:1px solid rgba(159,216,255,.35);padding:8px 10px}.bh-gc p{margin:0;font-size:16px}.bh-gc .h{display:flex;justify-content:space-between;gap:6px;color:#9fd8ff}.bh-gc .t{margin:4px 0 6px;color:#f3ead8;line-height:1.35}.bh-gc .bar{display:block;height:8px;background:rgba(255,255,255,.1)}.bh-gc .bar i{display:block;height:100%;background:#6fdc9a}.bh-gc .u{color:#9a9a9a;margin-top:4px}",
     ".bh-live,.bh-hist{margin:0 0 28px;scroll-margin-top:130px}",
     ".bh-live h2,.bh-hist h2{font-size:24px;margin:0 0 10px;color:#e8d98a}",
     ".bh-st{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 14px;border:1px solid rgba(232,217,138,.3);border-radius:8px;font-size:16px;margin:0 0 10px}",
@@ -40,14 +41,14 @@
     ".bh-hist tbody tr{cursor:pointer}.bh-hist tbody tr:hover{background:rgba(138,180,255,.08)}.bh-hist tr.on{background:rgba(232,217,138,.14)}",
     ".bh-hist .more{margin:0 0 10px;font-size:16px;background:none;border:1px solid #e8d98a;color:#e8d98a;border-radius:6px;padding:4px 12px;cursor:pointer}",
     ".bh-hist a{color:#8ab4ff}.bh-hist summary .dt{color:#e8d98a;margin-right:12px;white-space:nowrap;font-variant-numeric:tabular-nums}",
-    ".bh-top{display:grid;grid-template-columns:minmax(420px,1fr) 1.6fr;gap:16px;align-items:start;margin:0 0 28px}.bh-top .bh-live{margin:0;min-width:0}",
+    ".bh-top{display:grid;grid-template-columns:minmax(300px,.7fr) 2.3fr;gap:16px;align-items:start;margin:0 0 28px}.bh-top .bh-live{margin:0;min-width:0}",
     "@media(max-width:1100px){.bh-top{grid-template-columns:1fr}}@media(max-width:600px){.bh-plan .t{white-space:normal}}",
     ".bh-next{border:1px solid rgba(232,217,138,.3);border-radius:8px;padding:12px 14px;font-size:16px}.bh-next h2{font-size:24px;margin:0 0 10px;color:#e8d98a}",
     ".bh-next label{display:block;margin:0 0 4px;color:#c9bfa9}.bh-next .f{margin:0 0 12px}.bh-next select{font-size:16px;padding:4px 8px;background:#14161c;color:#f3ead8;border:1px solid rgba(255,255,255,.2);border-radius:6px;max-width:100%}",
     ".bh-next .ck{display:flex;flex-wrap:wrap;gap:6px}.bh-next .ck label{display:inline-flex;gap:4px;align-items:center;margin:0;padding:3px 8px;border:1px solid rgba(255,255,255,.18);border-radius:6px;color:#f3ead8;cursor:pointer}",
     ".bh-next .sum{padding:8px 10px;background:rgba(111,220,154,.08);border-radius:6px;margin:0 0 10px}.bh-next .sum b{color:#6fdc9a;font-size:20px}",
     ".bh-next button{font-size:16px;background:#e8d98a;color:#14161c;border:0;border-radius:6px;padding:6px 14px;cursor:pointer}.bh-next pre{white-space:pre-wrap;font-size:16px;background:rgba(255,255,255,.04);padding:8px;border-radius:6px;margin:8px 0 0}",
-    ".bh-next ul{margin:0 0 10px;padding-left:20px}.bh-next li{margin:0 0 4px}.bh-next .cfg select{margin:0 4px}.bh-notes summary{cursor:pointer;color:#c9bfa9;margin:10px 0 0}.bh-plan .st.next{color:#9fd8ff}",
+    ".bh-gl{margin:10px 0 0}.bh-design>summary{cursor:pointer;font-size:16px;color:#e8d98a;margin:8px 0}.bh-gl>summary{cursor:pointer;font-size:16px;color:#9fd8ff}.bh-next ul{margin:0 0 10px;padding-left:20px}.bh-next li{margin:0 0 4px}.bh-next .cfg select{margin:0 4px}.bh-notes summary{cursor:pointer;color:#c9bfa9;margin:10px 0 0}.bh-plan .st.next{color:#9fd8ff}",
     ".bh-grid{width:100%;border-collapse:collapse;font-size:16px}.bh-grid th,.bh-grid td{border-bottom:1px solid rgba(255,255,255,.1);padding:4px 6px;text-align:left}",
     ".bh-h4{font-size:21px;color:#9fd8ff;margin:14px 0 6px}.bh-sumc b{font-size:26px}\n.bh-ch{margin:6px 0 12px}\n.bh-ch small{display:block;color:#c9bfa9;margin-bottom:4px}\n.bh-plan{list-style:none;margin:0 0 10px;padding:0}.bh-plan li{position:relative;display:grid;grid-template-columns:30px 1fr;gap:2px 8px;padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.08);cursor:help;outline:none}",
     ".bh-plan li:hover,.bh-plan li:focus{background:rgba(159,216,255,.08)}.bh-plan .n{grid-row:span 1;width:26px;height:26px;border-radius:50%;background:#e8d98a;color:#14161c;font-weight:700;display:flex;align-items:center;justify-content:center}",
@@ -195,6 +196,7 @@
 
   /* 1. Running now */
   var lastKey = "";
+  var lastIO = null;
   function drawLive() {
     var m = M[cur], D = m.dir || LB, me = cur;
     Promise.all([json(D + "progress.json"), json(D + "progress_gpu7.json")]).then(function (ps) {
@@ -214,20 +216,33 @@
       /* per-GPU state: running / done / stopped (a stopped run is shown as stopped, and void when the test team voids it; never as done) */
       if (p.gpus && p.gpus.length) /* David 12/30 「只需要當下realtime的」: list only the GPUs running now, once each */
       var seenG = {}, gnow = p.gpus.filter(function (g) { var k = g.gpu + "|" + g.stage; if (seenG[k] || !/^running/i.test(String(g.state || ""))) return false; seenG[k] = 1; return true; });
-      if (gnow.length > 1) st += '<ul class="bh-gpus">' + gnow.map(function (g) { var gn = nameOf(g.stage), t = String(g.state || "");
-        var k = /stop|fail|error|abort/i.test(t) ? "bad" : /done|finish|idle/i.test(t) ? "ok" : "run";
-        var lab = k === "bad" ? (/作廢|void/i.test(t) ? bi("stopped, void", "已停止・作廢") : bi("stopped", "已停止")) : k === "ok" ? bi("done", "完成") : bi("running", "測試中");
-        return '<li class="' + k + '"><b>' + gpuL(g.gpu) + "</b> " + (/^(done|idle|finished)$/i.test(g.stage || "") ? "" : bi(esc(gn[0]), esc(gn[1])) + " · ") + (g.of ? (p.unit === "round" ? bi("round " + esc(g.step) + " / " + esc(g.of), "第 " + esc(g.step) + "／" + esc(g.of) + " 輪") : esc(g.step) + " / " + esc(g.of)) + " · " : "") + '<span class="s">' + lab + "</span></li>"; }).join("") + "</ul>";
+      /* David 12/30 「這樣根本看不到」「我跟你講過很多次」: the GPU list used to be appended again on every 15 s refresh (only .bh-st was
+         replaced), pushing the live input / output off screen. Now it is its own folded block under the input / output, and only groups
+         updated in the last 20 minutes count as running */
+      gnow = (gnow || []).filter(function (g) { return !g.time || ageMin(g.time) < 20; });
+      var gl = "";
+      /* David 12/30 「重點是要可視化測試的進行」: every group running now is a card with its own round bar, always visible */
+      if (gnow.length) gl = '<div class="bh-gc">' + gnow.map(function (g) { var gn = nameOf(g.stage), rd = String(g.state || "").match(/round (\d+)/), cur = rd ? +rd[1] : g.step || 0, of = g.of || 3;
+        return '<div class="c"><p class="h"><b>' + gpuL(g.gpu) + "</b><span>" + bi("round " + cur + " / " + of, "第 " + cur + "／" + of + " 輪") + '</span></p><p class="t">' + bi(esc(gn[0]), esc(gn[1])) + (function () { var u = String(g.stage).match(/-(\d+)users-1gpu-3x/); return u ? "<br><b>" + bi(u[1] + " users per GPU (3 slots × NP " + u[1] / 3 + ")", "每卡 " + u[1] + " 人（3 slots × NP " + u[1] / 3 + "）") + "</b>" : ""; })() + '</p><span class="bar"><i style="width:' + Math.min(100, 100 * cur / of) + '%"></i></span><p class="u">' + bi("updated ", "更新 ") + esc(String(g.time || "").slice(11, 16)) + "</p></div>"; }).join("") + "</div>";
       return text(D + p.stage + "/requests.jsonl").then(function (t) {
         /* requests marked ok:false (e.g. no timing data) are not results: leave them out of the speed cards and say how many */
         var all0 = rowsOf(t), rows = all0.filter(function (x) { return x.ok !== false; }), bad = all0.length - rows.length, r = rows[rows.length - 1], key = p.stage + bad + (r ? (r.qid || "") + r.time : "");
         var badN = bad ? '<p class="bh-fine">' + bi(bad.toLocaleString("en-US") + " requests could not be measured and are left out; this round will be rerun.", bad.toLocaleString("en-US") + " 筆量不到速度，不列入；這一輪會重跑。") + "</p>" : "";
-        if (key === lastKey && live.querySelector(".bh-st")) { live.querySelector(".bh-st").outerHTML = st; return; }
+        if (key === lastKey && live.querySelector(".bh-st")) { live.querySelector(".bh-st").outerHTML = st; var og = live.querySelector(".bh-gc"); if (og) og.remove(); if (gl) live.insertAdjacentHTML("beforeend", gl); return; }
         lastKey = key;
-        if (!r) { live.innerHTML = H2 + st + (badN || '<p class="bh-fine">' + bi("No finished request yet. Multi-turn runs write their requests only when the whole conversation has finished.", "還沒有完成的請求。多輪對話要整段跑完，才會寫出第一筆。") + "</p>"); return; }
+        if (!r) { /* David 12/30 「一下有一下沒有」: keep the latest finished request on screen until the new group writes one */
+          if (lastIO) { var nm2 = nameOf(lastIO.stage); live.innerHTML = H2 + st + '<p class="bh-fine">' + bi("This group has no finished request yet (multi-turn runs write when a conversation ends). Latest finished request, from " + nm2[0] + ":", "這一組還沒有完成的請求（多輪對話要整段跑完才寫出）。下面是最新完成的一筆，來自" + nm2[1] + "：") + "</p>" + lastIO.html + gl; return; }
+          /* nothing shown yet: take the newest finished request from another group running now */
+          var alt = gnow.map(function (g) { return g.stage; }).filter(function (x) { return x && x !== p.stage; });
+          var tryAlt = function (k) { if (k >= alt.length) { live.innerHTML = H2 + st + (badN || '<p class="bh-fine">' + bi("No finished request yet. Multi-turn runs write their requests only when the whole conversation has finished.", "還沒有可顯示的請求：逐筆輸入與輸出要等對話跑完、同步上來後才會出現。") + "</p>") + gl; return; }
+            return text(D + alt[k] + "/requests.jsonl").then(function (t2) { var rw = rowsOf(t2).filter(function (x) { return x.ok !== false; }); if (!rw.length || me !== cur) return tryAlt(k + 1);
+              var rr = rw.slice().reverse().find(function (x) { return x.input || x.output; }) || rw[rw.length - 1];
+              return promptOf(rr.qid || rr.prompt_id).then(function (pr) { var o = io(rr, pr, true), mh = metrics(rw[rw.length - 1], rw, alt[k], 0), nm3 = nameOf(alt[k]); lastIO = { stage: alt[k], html: mh + io(rr, pr, false).html };
+                live.innerHTML = H2 + st + '<p class="bh-fine">' + bi("This group has no finished request yet. Latest finished request, from " + nm3[0] + ":", "這一組還沒有完成的請求。下面是最新完成的一筆，來自" + nm3[1] + "：") + "</p>" + mh + o.html + gl; play(live, o, "live"); }); }); };
+          return tryAlt(0); }
         /* 測試部 12/30: only the newest ~40 requests carry input/output text; show the newest of those in the live box */
         var rIO = rows.slice().reverse().find(function (x) { return x.input || x.output; }) || r;
-        return promptOf(rIO.qid || rIO.prompt_id).then(function (pr) { var o = io(rIO, pr, true); live.innerHTML = H2 + st + badN + metrics(r, rows, p.stage, bad) + o.html; play(live, o, "live"); });
+        return promptOf(rIO.qid || rIO.prompt_id).then(function (pr) { var o = io(rIO, pr, true), mh = metrics(r, rows, p.stage, bad); lastIO = { stage: p.stage, html: mh + io(rIO, pr, false).html }; live.innerHTML = H2 + st + badN + mh + o.html + gl; play(live, o, "live"); });
       });
     });
   }
@@ -246,12 +261,14 @@
     var sel = function (k, v) { return '<select data-k="' + k + '">' + OPT[k].map(function (o) { return '<option value="' + esc(o) + '"' + (String(o) === String(v) ? " selected" : "") + ">" + esc(olab(k, o)) + "</option>"; }).join("") + "</select>"; };
     new MutationObserver(function () { [].forEach.call(next.querySelectorAll("select[data-k]"), function (sl) { [].forEach.call(sl.options, function (x) { x.textContent = olab(sl.getAttribute("data-k"), x.value); }); }); upd(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
     next.innerHTML = "<h2>" + bi("Next test", "下一項測試") + '</h2><div class="bh-q"></div>' +
+      /* David 12/30 「左側可以小一些 重點是要可視化測試的進行」: the designer folds; the live test on the right gets the space */
+      '<details class="bh-design"><summary>' + bi("Design the next test", "設計下一項測試") + '</summary>' +
       '<div class="f"><label>' + bi("1. Model", "1. 模型") + "</label>" + sel("model", OPT.model[0]) + "</div>" +
       '<div class="f"><label>' + bi("2. Configuration: slots per GPU × NP per slot × GPUs", "2. 配置：每卡 slot 數 × 每個 slot 人數 × 卡數") + '</label><span class="cfg">' + sel("slots", "3") + " slots × NP " + sel("np", "5") + '</span><span class="cfx">' + bi("2 slots (chat NP 4 + long text NP 9)", "2 slots（對話 NP 4＋長文本 NP 9）") + "</span> × " + sel("gpus", "1") + " GPU</div>" +
       '<div class="f"><label>' + bi("3. Scenario", "3. 情境") + "</label>" + sel("scn", "typ") + "</div>" +
       '<p class="bh-fine">' + bi("4. Output 512 tokens · 3 rounds", "4. 輸出 512 tokens・3 輪") + "</p>" +
       '<div class="sum"></div><button type="button" class="cp">' + bi("Copy request for the test team", "複製給測試部") + '</button><pre class="spec" hidden></pre>' +
-      '<details class="bh-notes"><summary>' + bi("Notes", "備註") + '</summary><p class="bh-fine">' + bi("Engine fixed: llama.cpp b12887. Every input is different (no KV reuse: unique id + random code on the first line, cache_prompt false, cache_n recorded), always on.", "引擎固定：llama.cpp b12887。每筆輸入都不同（防 KV 重用：第一行唯一題號＋隨機碼、cache_prompt false、記錄 cache_n），一律開啟。") + "</p></details>";
+      '<details class="bh-notes"><summary>' + bi("Notes", "備註") + '</summary><p class="bh-fine">' + bi("Engine fixed: llama.cpp b12887. Every input is different (no KV reuse: unique id + random code on the first line, cache_prompt false, cache_n recorded), always on.", "引擎固定：llama.cpp b12887。每筆輸入都不同（防 KV 重用：第一行唯一題號＋隨機碼、cache_prompt false、記錄 cache_n），一律開啟。") + "</p></details></details>";
     var v = function (k) { var e = next.querySelector('select[data-k="' + k + '"]'); return e ? e.value : ""; };
     var upd = function () {
       var m = v("model"), ext = v("scn") === "ext", g = +v("gpus"), K = +v("slots"), P = +v("np");
