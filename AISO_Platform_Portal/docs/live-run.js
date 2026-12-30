@@ -236,12 +236,12 @@
      (slots × NP × GPUs), scenario, and one small line for output / rounds; engine and unique inputs are fixed and go in Notes */
   var OPT = { model: ["Qwen3.6 35B", "Gemma 4 26B", "Qwen3.8 27B", "Inkling 2 Mini", "4 models in turn"], slots: ["1", "2", "3"], np: ["1", "3", "4", "5", "13"], gpus: ["1", "8"], scn: ["typ", "ext"] };
   var PRESET = {
-    ext: { model: "Inkling 2 Mini", scn: "ext", gpus: "8" },
+    ext: { model: "4 models in turn", scn: "ext", slots: "3", np: "5", gpus: "1" },
     ext3: { model: "4 models in turn", scn: "ext", gpus: "8" }
   };
   function drawNext() {
     var zh = function () { return document.documentElement.getAttribute("data-lang") !== "en"; };
-    var LAB = { "4 models in turn": "4 個模型輪流", typ: ["Typical 4K", "一般 4K"], ext: ["Extreme 64K + 16K (30 / 70)", "極端 64K＋16K（30／70）"] };
+    var LAB = { "4 models in turn": "4 個模型輪流", typ: ["Typical 4K", "一般 4K"], ext: ["Extreme 66K per user (30 / 70)", "極端每人 66K（30／70）"] };
     var olab = function (k, o) { var L = LAB[o]; return k === "scn" ? (zh() ? L[1] : L[0]) : k === "model" && zh() && typeof L === "string" ? L : o; };
     var sel = function (k, v) { return '<select data-k="' + k + '">' + OPT[k].map(function (o) { return '<option value="' + esc(o) + '"' + (String(o) === String(v) ? " selected" : "") + ">" + esc(olab(k, o)) + "</option>"; }).join("") + "</select>"; };
     new MutationObserver(function () { [].forEach.call(next.querySelectorAll("select[data-k]"), function (sl) { [].forEach.call(sl.options, function (x) { x.textContent = olab(sl.getAttribute("data-k"), x.value); }); }); upd(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
@@ -255,10 +255,11 @@
     var v = function (k) { var e = next.querySelector('select[data-k="' + k + '"]'); return e ? e.value : ""; };
     var upd = function () {
       var m = v("model"), ext = v("scn") === "ext", g = +v("gpus"), K = +v("slots"), P = +v("np");
-      next.querySelector(".cfg").style.display = ext ? "none" : ""; next.querySelector(".cfx").style.display = ext ? "" : "none";
+      next.querySelector(".cfx").style.display = "none";
       var mz = olab("model", m), en, zt;
-      if (ext) { en = "Extreme 30 / 70: per GPU chat 4 users (64K) + long text 9 users (16K), " + g + " GPU" + (g > 1 ? "s " : " ") + 13 * g + " users, 3 rounds; " + m;
-        zt = "極端 30／70：每卡對話 4 人（64K）＋長文本 9 人（16K），" + g + " 卡 " + 13 * g + " 人，3 輪；" + mz; }
+      /* R&D 12/30 (David 「這兩個除了 input token 不同其他是一樣的」): extreme uses the same slots × NP design, 66,048 per user */
+      if (ext) { en = "Extreme 66K (30 / 70): " + g + " GPU" + (g > 1 ? "s" : "") + " × " + K + " slot" + (K > 1 ? "s" : "") + " × NP " + P + " = " + g * K * P + " users, 3 rounds; " + m;
+        zt = "極端 66K（30／70）：" + g + " 卡 × " + K + " slots × NP " + P + "＝" + g * K * P + " 人，3 輪；" + mz; }
       else { en = "Typical 4K: " + g + " GPU" + (g > 1 ? "s" : "") + " × " + K + " slot" + (K > 1 ? "s" : "") + " × NP " + P + " = " + g * K * P + " users, 3 rounds; " + m;
         zt = "一般 4K：" + g + " 卡 × " + K + " slots × NP " + P + "＝" + g * K * P + " 人，3 輪；" + mz; }
       next.querySelector(".sum").innerHTML = bi(en, zt);
@@ -337,10 +338,10 @@
       var li = function (k, st, en, zt, pen, pzh) { return '<li tabindex="0" data-p="' + k + '"><span class="n">' + (st === "run" ? "▶" : "→") + '</span><span class="t">' + bi(en, zt) + '</span><span class="st ' + st + '">' + bi(STL[st][0], STL[st][1]) + '</span><span class="bh-pp">' + bi(pen, pzh) + "</span></li>"; };
       STL.next = ["Next", "下一個"];
       q.innerHTML = '<p class="bh-mh">' + bi(m.label + " (8 GPUs)", m.label + "（8 張卡）") + "</p>" + '<ol class="bh-plan bh-pick">' +
-        li("ext", "run", "Extreme 30 / 70 · Inkling 2 Mini (restarts 21:00)", "極端 30／70・Inkling 2 Mini（21:00 重新開跑）", "Per GPU 2 slots: chat NP 4 (64K) + long text NP 9 (16K); 8 GPUs, 104 users; 3 rounds.", "每卡 2 slots：對話 NP 4（64K）＋長文本 NP 9（16K）；8 卡 104 人；3 輪。") +
+        li("ext", "run", "Extreme · 1 GPU × 3 slots × NP 1 / 3 / 4 / 5 (4 models, about 1.5 h)", "極端・1 GPU × 3 slots × NP 1／3／4／5（4 個模型，約 1.5 小時）", "Same as typical except the input: 30 / 70 mix, 66,048 per user; 3 rounds.", "與一般只差輸入：30／70 混合，每人 66,048；3 輪。") +
         '<li tabindex="0"><span class="n">→</span><span class="t">' + bi("Next: to be decided by David", "下一個：待 David 決定") + "</span></li>" + "</ol>";
       /* finished tonight (R&D 12/30); each links to its results page; older unscheduled cases fold under History too */
-      var TON = [["Extreme 30 / 70 · Qwen3.6, Gemma, Qwen3.8 (8 GPUs, 104 users)", "極端 30／70・Qwen3.6、Gemma、Qwen3.8（8 卡 104 人）", "scenarios-report.html"], ["1 GPU × 3 slots × NP 1 / 3 / 4 / 5 (4 models)", "1 GPU × 3 slots × NP 1／3／4／5（4 個模型）", "customize.html#plan"],
+      var TON = [["Chat / long text in separate slots · Qwen3.6, Gemma, Qwen3.8 (8 GPUs, 104 users; comparison)", "對話／長文本分開 slot・Qwen3.6、Gemma、Qwen3.8（8 卡 104 人；對照）", "scenarios-report.html"], ["1 GPU × 3 slots × NP 1 / 3 / 4 / 5 (4 models)", "1 GPU × 3 slots × NP 1／3／4／5（4 個模型）", "customize.html#plan"],
         ["Typical · 1 slot × NP 13 · per-user KV split (8 GPUs, 4 models)", "一般・1 slot × NP 13・每人 KV 分開（8 卡，4 個模型）", "scenarios-report.html"],
         ["Typical · 1 slot × NP 13 · unified (8 GPUs, 4 models)", "一般・1 slot × NP 13・unified（8 卡，4 個模型）", "benchmark-result.html#membudget-hpe2-two-scenarios"]];
       var pend = open(one).concat(open(whole), open(also));
