@@ -67,8 +67,10 @@ i.l{background:#e8c46a}i.c{background:#9fd8ff}i.e{background:transparent;border:
         return;
       }
       /* R&D 12/30 spec §7 (David 「這次測試要驗證公式是否合理」): prediction written before the run, measured after */
-      const F = D.formula, fmHTML = () => !F ? "" : `<p>${bi(F.lead)}</p>` +
-        tab([["Formula", "公式"], ["Prediction", "預測"], ["Measured", "實測對照"], ["Measured value", "實測"]], F.rows.map(r => [bi(r[0]), bi(r[1]), bi(r[2]), res])) + `<p>${bi(F.concl)}</p>`;
+      const F = D.formula, PR = F && F.pred, pv = (m, i) => { const sc = i ? "extreme" : "typical", v0 = m && PR && PR[sc] && PR[sc][m.cell], v = v0 == null ? null : Number(v0).toFixed(1); return v != null ? `<br><b style="color:#9fd8ff">${bi([v + " GB per GPU", "每卡 " + v + " GB"])}</b>` : ""; };
+      const predAll = () => !PR ? "" : `<p>${bi(["Memory prediction, typical: " + D.models.filter(m => PR.typical && PR.typical[m.cell] != null).map(m => m.name + " " + Number(PR.typical[m.cell]).toFixed(1) + " GB").join(", ") + " per GPU; extreme to be saved before its run. " + PR.saved[0], "顯存預測（一般情境）：" + D.models.filter(m => PR.typical && PR.typical[m.cell] != null).map(m => m.name + " " + Number(PR.typical[m.cell]).toFixed(1) + " GB").join("、") + "／卡；極端情境開跑前再存檔。" + PR.saved[1]])}</p>`;
+      const fmHTML = (m, i) => !F ? "" : `<p>${bi(F.lead)}</p>` + (m ? "" : predAll()) +
+        tab([["Formula", "公式"], ["Prediction", "預測"], ["Measured", "實測對照"], ["Measured value", "實測"]], F.rows.map((r, k) => [bi(r[0]), bi(r[1]) + (k === 0 ? pv(m, i) : ""), bi(r[2]), res])) + `<p>${bi(F.concl)}</p>`;
       /* R&D 12/30: every cell opens to what is tested, the model's outputs and the result */
       const pick = (k, n) => { const g = Q && Q.groups.find(x => x.k === k); if (!g) return ""; return g.sets ? `<ol>${g.sets[0].qs.slice(0, n).map(q => `<li>${esc(q)}</li>`).join("")}</ol>` : tab(g.head, g.rows.slice(0, n).map(r => r.map(c => esc(c)))); };
       const cellsHTML = () => (D.models || []).map(m => D.rows.map((r, i) => {
@@ -77,7 +79,7 @@ i.l{background:#e8c46a}i.c{background:#9fd8ff}i.e{background:transparent;border:
           H4(["What is tested", "在測什麼"]) + `<ul><li>${bi(["Model: " + m.name + " — " + m.how[0], "模型：" + m.how[1]])}</li><li>${bi(D.mix)}</li><li>${bi(["Long text " + r.long[0], "長文本 " + r.long[1]])}</li><li>${bi(["General chat " + r.chat[0], "一般對話 " + r.chat[1]])}</li></ul>` +
           (Q ? L.map(k => `<p><b>${bi(gname(k))}</b></p>` + pick(k, 3)).join("") : "") +
           H4(["Output", "Output（模型實際回答）"]) + `<div class="ts-out">${res}<p>${bi(["Each sample shows the full answer with output tokens, whether it hit 512 (cut off), first-token time, per-user tok/s and cache_n.", "每題顯示回答全文，以及輸出 token 數、是否寫到 512 被截斷、首字時間、每人 tok/s、cache_n。"])}</p></div>` +
-          H4(["Result and formula check", "結果與公式對照"]) + `<div class="ts-fm">${fmHTML()}</div>` + "</div></details>";
+          H4(["Result and formula check", "結果與公式對照"]) + `<div class="ts-fm">${fmHTML(m, i)}</div>` + "</div></details>";
       }).join("")).join("");
       if (mode === "report") {
         b.innerHTML = status + navq + `<p>${bi(["Click a cell to see what is tested, the outputs and the result.", "點開每一格，看在測什麼、模型回答與結果。"])}</p>` + cellsHTML();
