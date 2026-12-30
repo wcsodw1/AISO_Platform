@@ -1332,3 +1332,6 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 /* David 12/30「同樣的測試顏色一樣」: one colour per test number, same in the use-case cells and the test-case list */
 .cz .cz-vnum.cz-vc1{color:#8fc7ff!important}.cz .cz-vnum.cz-vc2{color:#9fe0b0!important}.cz .cz-vnum.cz-vc3{color:#f0c987!important}.cz .cz-vnum.cz-vc4{color:#c9a7f5!important}.cz .cz-vnum.cz-vc5{color:#f2a3b3!important}.cz .cz-vnum.cz-vc6{color:#7fd6d0!important}.cz .cz-vnum.cz-vc7{color:#e8d98a!important}.cz .cz-vnum.cz-vc8{color:#b9d27a!important}.cz .cz-vnum.cz-vc9{color:#ef8f78!important}
 .cz .cz-vact.cz-vc1{color:#8fc7ff}.cz .cz-vact.cz-vc2{color:#9fe0b0}.cz .cz-vact.cz-vc3{color:#f0c987}.cz .cz-vact.cz-vc4{color:#c9a7f5}.cz .cz-vact.cz-vc5{color:#f2a3b3}.cz .cz-vact.cz-vc6{color:#7fd6d0}.cz .cz-vact.cz-vc7{color:#e8d98a}.cz .cz-vact.cz-vc8{color:#b9d27a}.cz .cz-vact.cz-vc9{color:#ef8f78}
+.cz .cz-vres{display:block}.cz .cz-vres-h{color:#e8d98a!important}.cz .cz-vres-d a{color:#9fd8ff}
+.cz b.cz-vg-g{color:#6fdc9a}.cz b.cz-vg-o{color:#e8c46a}.cz b.cz-vg-r{color:#ef8f78}
+.cz .cz-vres-k{color:#c9bfa9}.cz .cz-vres-v{margin-left:6px}
