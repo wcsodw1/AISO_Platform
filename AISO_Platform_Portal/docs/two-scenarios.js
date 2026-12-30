@@ -127,13 +127,12 @@ window.TSTubes = (() => {
     const m3s = !three && K === 3 && !j ? (R[cst.i].meas3 || {})[P] : null, sp = measured ? R[cst.i].typ : m3s && m3s.v ? { v: m3s.v } : null;
     /* David 12/30 「不用呈現這個」: one result line only; 「盡可能用到最大化但又不爆掉」: the 86.4 GB limit for this model and NP / slots */
     const m3r = !three && !j ? (R[cst.i].meas3 || {})[P] : null, spv = measured && !j ? R[cst.i].typ.v : K === 3 && m3r && m3r.v ? m3r.v : null;
+    /* David 12/30 「這邊的呈現能不能用一句」: one sentence */
     let lim = "";
-    if (!three) { const c = j ? R[cst.i].ext : R[cst.i].typ, inc = c.oh / 13 + (c.kpt * 1e3 * c.slot) / 1e9, mk = Math.floor(86.4 / (c.w + P * inc)), mp = Math.floor((86.4 / K - c.w) / inc);
-      lim = T_(" · Max without overflow (86.4 GB): NP " + P + " → up to " + mk + " slots; " + K + " slot" + (K > 1 ? "s" : "") + " → NP up to " + Math.max(mp, 0) + " (memory only)", "・不爆上限（86.4 GB）：NP " + P + " 時最多 " + mk + " slots；" + K + " slots 時 NP 最多 " + Math.max(mp, 0) + "（只算顯存）"); }
-    res.innerHTML = esc(T_("Per GPU " + K + " slot" + (K > 1 ? "s" : "") + " × NP " + P + " = " + upg + " users (" + N + " GPU" + (N > 1 ? "s" : "") + ": " + upg * N + "); ", "每卡 " + K + (K > 1 ? " slots" : " slot") + " × NP " + P + "＝" + upg + " 人（" + N + " GPU 共 " + upg * N + " 人）；")) +
-      `<b style="color:${over ? COL.x : tot > 86.4 ? "#e8c46a" : "#f3ead8"}">${esc(tot.toFixed(1) + T_(" / 96 GB", "／96 GB"))}${over ? esc(T_(" — does not fit", "：放不下")) : tot > 86.4 ? esc(T_(" — over 90%", "：超過 90%")) : ""}</b>${esc(T_("; ", "；"))}` +
-      `<b style="color:${spv ? (spv >= 20 ? "#6fdc9a" : spv >= 10 ? "#e8c46a" : "#ef8f78") : "#c9bfa9"}">${esc(spv ? T_("measured: " + spv + " tok/s per user", "已實測：每人 " + spv + " tok/s") : T_("speed not measured", "速度未實測"))}</b>` +
-      `<span style="display:block;font-size:16px;color:#c9bfa9;font-weight:400">${esc(lim.replace(/^・| · /, ""))}</span>`;
+    if (!three) { const c = j ? R[cst.i].ext : R[cst.i].typ, inc = c.oh / 13 + (c.kpt * 1e3 * c.slot) / 1e9, mp = Math.max(Math.floor((86.4 / K - c.w) / inc), 0); lim = T_(" (max NP " + mp + " at 86.4 GB)", "（不爆上限 NP " + mp + "）"); }
+    res.innerHTML = esc(T_("Per GPU " + K + " slot" + (K > 1 ? "s" : "") + " × NP " + P + " = " + upg + " users (" + N + " GPU" + (N > 1 ? "s" : "") + ": " + upg * N + "), ", "每卡 " + K + (K > 1 ? " slots" : " slot") + " × NP " + P + "＝" + upg + " 人（" + N + " GPU 共 " + upg * N + " 人），")) +
+      `<b style="color:${over ? COL.x : tot > 86.4 ? "#e8c46a" : "#f3ead8"}">${esc(tot.toFixed(1) + T_(" / 96 GB", "／96 GB"))}${over ? esc(T_(" does not fit", " 放不下")) : tot > 86.4 ? esc(T_(" over 90%", " 超過 90%")) : ""}</b>${esc(lim + T_(", ", "，"))}` +
+      `<b style="color:${spv ? (spv >= 20 ? "#6fdc9a" : spv >= 10 ? "#e8c46a" : "#ef8f78") : "#c9bfa9"}">${esc(spv ? T_("measured " + spv + " tok/s per user.", "已實測每人 " + spv + " tok/s。") : T_("speed not measured.", "速度未實測。"))}</b>`;
     return;
     /* 測試部 12/30 (David 「這兩邊應該可結合有關聯」): the values put into the formula follow the current selection */
     function subst() { const mods = three ? R.slice(0, 3) : [R[cst.i]], slot = j ? 66048 : 4608, sc0 = (j ? T_("extreme", "極端") : T_("typical", "一般"));
