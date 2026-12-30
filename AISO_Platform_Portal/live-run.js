@@ -167,6 +167,8 @@
           (p.of ? '<span class="bar"><i style="width:' + Math.min(100, 100 * (p.step || 0) / p.of) + '%"></i></span><span>' + esc(p.step) + " / " + esc(p.of) + "</span>" : "") +
           "<span>" + bi("updated ", "更新 ") + esc(String(p.time).slice(11, 16)) + "</span>"
           : "<b>" + bi("No test running", "目前沒有測試在跑") + "</b><span>" + bi(m.label + " · last: " + esc(nm[0]) + ", finished " + esc(p.time), m.label + "・上一次：" + esc(nm[1]) + "，" + esc(p.time) + " 完成") + "</span>") + "</div>";
+      /* David 12/30「結果這邊可以移到history了 秀標題即可」「測完就可以移動過去」: when nothing runs, show only the status line; the finished run is in History */
+      if (!running) { live.innerHTML = H2 + st.replace("</div>", '<span><a href="#bhHist" onclick="var h=document.getElementById(\'bhHist\');if(h){h.scrollIntoView();return false}">' + bi("Results are in History ↓", "結果在歷史測試 ↓") + "</a></span></div>"); lastKey = ""; return; }
       /* per-GPU state: running / done / stopped (a stopped run is shown as stopped, and void when the test team voids it; never as done) */
       if (p.gpus && p.gpus.length) st += '<ul class="bh-gpus">' + p.gpus.map(function (g) { var gn = nameOf(g.stage), t = String(g.state || "");
         var k = /stop|fail|error|abort/i.test(t) ? "bad" : /done|finish|idle/i.test(t) ? "ok" : "run";
