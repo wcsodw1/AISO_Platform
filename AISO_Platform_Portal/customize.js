@@ -1763,7 +1763,7 @@
     /* David 12/29 「這邊的ui你覺得有什麼問題」: one format per cell - big value in K, one short line, details in the ○ hover */
     /* David 12/29「這邊看不懂 你這樣呈現要放每個框框 然後寫實際測試 然後不能點擊」: every cell says plainly what the test really sends */
     /* David 12/29「你這樣更新看不出來哪個是哪個」「下面的英文數字A0 A1也沒意義」: codes are gone; the same number ①–⑨ marks a cell above and its test below */
-    var actl = function (a, n) { return a ? '<span class="cz-vact">' + (n ? '<b class="cz-vnum">' + n + "</b>" : "") + bi("Actual test: " + a[0], "實際測試：" + a[1]) + "</span>" : ""; };
+    var actl = function (a, n) { var one = n && n.trim().length === 1 ? "①②③④⑤⑥⑦⑧⑨".indexOf(n.trim()) + 1 : 0; return a ? '<span class="cz-vact' + (one ? " cz-vc" + one : "") + '">' + (n ? n.split(/\s+/).map(function (c) { var k = "①②③④⑤⑥⑦⑧⑨".indexOf(c) + 1; return k ? '<a class="cz-vnum cz-vjump cz-vc' + k + '" href="#plan-case-' + k + '" data-case="' + k + '">' + c + "</a>" : '<b class="cz-vnum">' + c + "</b>"; }).join(" ") : "") + bi("Actual test: " + a[0], "實際測試：" + a[1]) + "</span>" : ""; };
     var cell = function (c, a, n) { return '<td class="cz-vtk"><b>' + c[0] + "</b>" + (c[6] ? '<span class="cz-vtag">' + bi("Test", "建議測試") + "</span>" : "") + (c[4] ? vdot("e", c[4][0], c[4][1]) : "") + (c[3].length ? vcite(c[3]) : "") + '<span class="cz-vtk-s">' + c[1] + '<small class="zhs">' + c[2] + "</small></span>" + actl(a, n) + "</td>"; };
     var teamRows = vrows.map(function (r, k) {
       var N = r.key === "Eng long" ? ["①", "①", "①", "② ③"] : ["④", "④", "④", "⑤ ⑥"];
@@ -1805,9 +1805,9 @@
           var DN = [[BR + "s16", "TTFT p95 11.3 s · slowest 10.2 tok/s", "首字 p95 11.3 秒・最慢 10.2 tok/s"], [BR + "s16", "TTFT p95 3.7 s · slowest 13.6 tok/s", "首字 p95 3.7 秒・最慢 13.6 tok/s"], [BR + "s16", "TTFT p95 12.1 s · slowest 7.4 tok/s", "首字 p95 12.1 秒・最慢 7.4 tok/s"],
             [BR + "s16", "TTFT p95 10.1 s · slowest 3.9 tok/s, short answers", "首字 p95 10.1 秒・最慢 3.9 tok/s（回答短）"], [BR + "s16", "TTFT p95 2.6 s · slowest 12.0 tok/s", "首字 p95 2.6 秒・最慢 12.0 tok/s"], [BR + "s16", "TTFT p95 52.7 / 73.1 s · slowest 4.4 / 6.9 tok/s", "首字 p95 52.7／73.1 秒・最慢 4.4／6.9 tok/s"],
             [R + "#multigpu", "up to 72 at once acceptable; 100 slowest 11.3 tok/s", "72 人以內可接受；100 人最慢 11.3 tok/s"], [BR + "c8", "TTFT p95 0.94 s · slowest 33.7 tok/s", "首字 p95 0.94 秒・最慢 33.7 tok/s"], [BR + "c9", "TTFT p95 24.3 s · slowest 5.9 tok/s", "首字 p95 24.3 秒・最慢 5.9 tok/s"]];
-          var done = r[7] || DN[i], num = "①②③④⑤⑥⑦⑧⑨".charAt(i), code = done ? '<a class="cz-vnum cz-vcase-on" href="' + done[0] + '">' + num + "</a>" : '<b class="cz-vnum">' + num + "</b>";
+          var done = r[7] || DN[i], num = "①②③④⑤⑥⑦⑧⑨".charAt(i), code = done ? '<a class="cz-vnum cz-vcase-on cz-vc' + (i + 1) + '" href="' + done[0] + '">' + num + "</a>" : '<b class="cz-vnum cz-vc' + (i + 1) + '">' + num + "</b>";
           var st = '<span class="cz-vcase-st' + (done ? " ok" : "") + '">' + (done ? bi("Done · " + done[1], "完成・" + done[2]) : bi("To be tested", "待測")) + "</span>";
-          return '<details class="cz-vcase-it"><summary>' + code + '<span class="cz-vcase-nm">' + bi(r[0] + (r[2] === "—" ? "" : " · " + r[2]), r[1] + (r[3] === "—" ? "" : "・" + r[3])) + "</span>" + st + "</summary>" +
+          return '<details class="cz-vcase-it" id="plan-case-' + (i + 1) + '"><summary>' + code + '<span class="cz-vcase-nm">' + bi(r[0] + (r[2] === "—" ? "" : " · " + r[2]), r[1] + (r[3] === "—" ? "" : "・" + r[3])) + "</span>" + st + "</summary>" +
             '<dl class="cz-vcase-dl"><dt>' + bi("How it is tested", "怎麼測") + "</dt><dd>" + bi(r[5], r[6]) + "</dd><dt>" + bi("KV reuse", "KV 重用") + "</dt><dd>" + bi(RU[0], RU[1]) + "</dd></dl></details>"; }).join("") +
         "</div>" +
         '<details class="cz-vcase-it cz-vcase-notes"><summary><span class="cz-vcase-nm">' + bi("Machine, KV rule, pass bar", "機器、KV 規則、合格標準") + '</span></summary><ul class="cz-fine cz-vdef"><li>' + bi("Machine: PRO6000-HPE-2 (8 GPUs). ①–⑥ on one GPU first, then ⑦–⑨ on the whole machine. The same number marks the cell above.", "機器：PRO6000-HPE-2（8 張卡）。先單卡跑 ①～⑥，再整台跑 ⑦～⑨。編號和上表格子裡的編號相同。") + "</li><li>" +
@@ -2327,4 +2327,13 @@
   function pull() { pe.value = Number(read(P)) || pe.value || 500; pe2.value = Number(read(P2)) || pe2.value || 4000; if (Number(read(K))) pk.value = Number(read(K)); render(); }
   pull(); pe.addEventListener("input", put); pe2.addEventListener("input", put); pk.addEventListener("input", put);
   window.addEventListener("storage", pull);
+  /* David 12/30「這邊應該是點擊可以跳到下方細節」: a number in a use-case cell opens its test case in the list below */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.cz-vjump"); if (!a) return;
+    var t = document.getElementById("plan-case-" + a.dataset.case); if (!t) return;
+    e.preventDefault();
+    for (var x = t; x; x = x.parentElement) if (x.tagName === "DETAILS") x.open = true;
+    t.scrollIntoView({ block: "center", behavior: "smooth" });
+    t.classList.add("cz-vflash"); setTimeout(function () { t.classList.remove("cz-vflash"); }, 1600);
+  });
 })();
