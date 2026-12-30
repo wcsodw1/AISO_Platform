@@ -1209,6 +1209,18 @@
   ],
   "notes": [
    [
+    "Scenarios: typical = chat 4K + long text 4K; extreme = chat 64K (reads a whole document first) + long text 16K (8 follow-up turns). 100 users send without pause: a stress ceiling.",
+    "情境：一般＝對話 4K＋長文本 4K；極端＝對話 64K（先讀整份文件）＋長文本 16K（追問 8 輪）。100 人一直送，屬於壓力上限。"
+   ],
+   [
+    "8-GPU chart: one model at a time on all 8 GPUs (RTX PRO 6000, 96 GB each), about 12.5 users per GPU (4 GPUs × 13, 4 GPUs × 12). Bars are the measured nvidia-smi peak per GPU, split by the 12/28 load fit.",
+    "8 卡圖：一次一個模型跑滿 8 卡（RTX PRO 6000，每卡 96 GB），每卡約 12.5 人（4 張 13 人、4 張 12 人）。直條為 nvidia-smi 每卡實測高峰，依 12/28 載入擬合拆項。"
+   ],
+   [
+    "Extreme memory is a prediction saved before the run (12/28 fit, 13 slots, ctx 559,360; converted from GiB). ctx 559,360 is beyond the fitted range (max 87,040), so it is an extrapolation; a single-GPU load check differed by about 1%; the peak with 100 users at once will be measured tonight. Inkling has no fit, so no prediction.",
+    "極端情境顯存為開跑前存檔的預測（12/28 擬合、13 slot、ctx 559,360，GiB 已換算成 GB）。ctx 559,360 超出擬合範圍（最大 87,040），屬外推；單卡載入實測差約 1%，100 人同時使用時的高峰待今晚實測。Inkling 沒有擬合，無預測。"
+   ],
+   [
     "Stress limit: 100 requests always in flight, no typing pauses; this is the upper bound of load, not everyday rhythm.",
     "壓力上限：100 筆持續在途、無打字停頓，是負載上限，不是平常使用節奏。"
    ],
@@ -1236,6 +1248,86 @@
     "Units: GPU memory = nvidia-smi peak per card, GB = 10^9 bytes. Grades: ≥20 good, 12–20 acceptable, <12 not acceptable; first token ≤5 s green, above amber.",
     "單位：顯存＝nvidia-smi 每卡高峰，GB＝10^9 bytes。分級：≥20 優、12～20 可接受、<12 不合格；首字 ≤5 秒綠、超過標橘。"
    ]
+  ]
+ },
+ "tubes": {
+  "head": [
+   "100 users at once on one 8-GPU machine: only Qwen3.6 35B is acceptable; the other 3 are not",
+   "100 人同時用一台 8 卡：只有 Qwen3.6 35B 可接受，其他 3 個不合格"
+  ],
+  "rows": [
+   {
+    "name": "Gemma 4 26B",
+    "typ": {
+     "w": 17.0,
+     "kv": 4.1,
+     "oh": 1.3,
+     "tot": 22.2,
+     "v": 10.5,
+     "ttft": 7.9,
+     "users": 85
+    },
+    "ext": {
+     "w": 17.0,
+     "kv": 14.8,
+     "oh": 1.3,
+     "tot": 33.1,
+     "pred": true
+    }
+   },
+   {
+    "name": "Qwen3.6 35B",
+    "typ": {
+     "w": 22.1,
+     "kv": 2.2,
+     "oh": 0.6,
+     "tot": 24.7,
+     "v": 16.8,
+     "ttft": 7.4,
+     "users": 130
+    },
+    "ext": {
+     "w": 22.1,
+     "kv": 12.9,
+     "oh": 0.6,
+     "tot": 35.7,
+     "pred": true
+    }
+   },
+   {
+    "name": "Qwen3.8 27B",
+    "typ": {
+     "w": 16.6,
+     "kv": 6.1,
+     "oh": 0.1,
+     "tot": 22.5,
+     "v": 9.9,
+     "ttft": 13.5,
+     "users": 80,
+     "warn": true
+    },
+    "ext": {
+     "w": 16.6,
+     "kv": 39.3,
+     "oh": 0.1,
+     "tot": 56.0,
+     "pred": true
+    }
+   },
+   {
+    "name": "Inkling 2 Mini",
+    "typ": {
+     "w": 16.6,
+     "kvoh": 5.1,
+     "tot": 21.7,
+     "v": 5.6,
+     "ttft": 31.9,
+     "users": 45
+    },
+    "ext": {
+     "none": true
+    }
+   }
   ]
  }
 }
