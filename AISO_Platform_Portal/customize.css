@@ -1348,3 +1348,6 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-vc-bar .ln{position:absolute;top:-4px;bottom:-4px;width:2px;background:#e8c46a}
 .cz .cz-vc-bar em small.zhs{font-size:16px}
 .cz .cz-vc-bar{margin-bottom:30px}.cz .cz-vc-bar em{top:26px;right:0}
+.cz .cz-vsrc{flex-basis:100%;font-size:16px;color:#a99f8a}
+.cz .cz-vf-ml{display:flex;flex-direction:column;gap:2px;margin-top:4px}.cz .cz-vf-ml>span{display:flex;justify-content:space-between;gap:12px}.cz .cz-vf-ml i{font-style:normal;color:#c9bfa9}.cz .cz-vf-ml b{color:#6fdc9a;font-weight:600;white-space:nowrap}.cz .cz-vf-mt{display:block;margin-top:4px;font-size:16px;color:#a99f8a}
+.cz .cz-vf-ml>span{flex-direction:column;gap:0;margin-bottom:4px}.cz .cz-vf-ml i{white-space:nowrap;font-size:16px}

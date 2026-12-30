@@ -112,7 +112,7 @@
   addEventListener("hashchange", () => location.reload());   /* a row in the list links to a result on this same page */
   /* a link to one result (#eagle4, #dynamo, #gufo) lands on that result, not on the overview list above it */
   const deep = { e: "brEagle", d: "brDynamo", g: "brGufo", i: "brInk", y: "brMaya", x: "brQ38", b: "brMem", z: "brMag", q: "brGlim", j: "brKyo", s: "brBas", n: "brNp", w: "brGw" }[mode];
-  if (deep) setTimeout(() => { const sub = mode === "b" && (location.hash.match(/^#membudget-([\w-]+)$/) || [])[1]; const el = (sub && document.getElementById(sub)) || document.getElementById(deep); if (el) el.scrollIntoView(); }, 700);
+  if (deep) setTimeout(() => { const sub = mode === "b" && (location.hash.match(/^#membudget-([\w-]+)$/) || [])[1]; const el = (sub && document.getElementById(sub)) || document.getElementById(deep); if (el) { el.scrollIntoView({ block: el.tagName === "TR" ? "center" : "start" }); if (el.tagName === "TR") { el.classList.add("hp-flash"); setTimeout(() => el.classList.remove("hp-flash"), 4000); } } }, 700);
   fetch("data/rd-list.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.items) { REPL = REPS.map(h => j.items.find(i => i.href === h)).filter(Boolean); render(); } }).catch(() => {});
   fetch("data/test-status.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.machines) { TS = j.machines; render(); } }).catch(() => {});
   /* a test in progress shows one line under the title; the finished results stay in the lists below */

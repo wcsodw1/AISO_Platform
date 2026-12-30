@@ -1819,7 +1819,7 @@
               var K = function (k, en, zh, v, u) { return '<span class="cz-vk cz-vk-' + k + '"><b>' + v + "<small>" + u + "</small></b><i>" + bi(en, zh) + "</i></span>"; };
               return '<div class="cz-vbox"><p class="cz-vsc">' + bi(c[0], c[1]) + '</p><p class="cz-vmeta">' + bi(c[4] + " · KV: " + RU[0], c[5] + "　·　KV：" + RU[1]) + "</p>" +
                 '<div class="cz-vks">' + K(c[6][1] <= 5 ? "g" : "o", "TTFT p95", "首字 p95", c[6][1].toFixed(1), " s") + K(g(sl), c[7] ? "Slowest, ≥100 tokens" : "Slowest", c[7] ? "最慢（≥100 token）" : "最慢", sl.toFixed(1), " tok/s") +
-                K("n", "Memory per GPU", "每卡顯存", c[10].toFixed(1), " GB") + '<a class="cz-vmore" href="benchmark-result.html#membudget-hpe2-' + c[11] + '">' + bi("Full result →", "完整結果 →") + "</a></div></div>";
+                K("n", "Memory per GPU", "每卡顯存", c[10].toFixed(1), " GB") + '<a class="cz-vmore" href="benchmark-result.html#membudget-hpe2-' + (i < 6 ? "case-" + (i + 1) : c[11]) + '">' + bi("Full result →", "完整結果 →") + "</a>" + (i < 6 ? '<span class="cz-vsrc">' + bi(i === 2 ? "Numbers: the 3-users-per-model cell (the most tested at 16K)." : i === 5 ? "Numbers: 64K, 2 users per model." : "Numbers: the 5-users-per-model cell (15 per GPU).", i === 2 ? "數字取自：每模型 3 人那格（16K 測到的最多人數）。" : i === 5 ? "數字取自：64K、每模型 2 人那格。" : "數字取自：每模型 5 人那格（每卡 15 人）。") + "</span>" : "") + "</div></div>";
             })() + "</details>"; }).join("") +
         "</div>" +
         '<details class="cz-vcase-it cz-vcase-notes"><summary><span class="cz-vcase-nm">' + bi("Machine, KV rule, pass bar", "機器、KV 規則、合格標準") + '</span></summary><ul class="cz-fine cz-vdef"><li>' + bi("Machine: PRO6000-HPE-2 (8 GPUs). ①–⑥ on one GPU first, then ⑦–⑨ on the whole machine. The same number marks the cell above.", "機器：PRO6000-HPE-2（8 張卡）。先單卡跑 ①～⑥，再整台跑 ⑦～⑨。編號和上表格子裡的編號相同。") + "</li><li>" +
@@ -1941,7 +1941,6 @@
     var d = vfDefs(), bi = vfBi, H = ["#", ["Item", "項目"], ["Formula", "公式"]];
     var t3 = function (rows) { return vfLab("Formulas", "公式") + vfTable(H, rows.map(function (r) { return r.slice(0, 3); }), "cz-vf-t cz-vf-ab cz-vf-f3"); };
     return vfFlow([["Requests at once", "同時請求數"], ["KV per request", "每請求 KV"], ["Memory and users per GPU", "每卡顯存與人數"]]) +
-      '<p class="cz-vf-lead">' + bi("Formulas only, in three steps; 2.2 puts the current three models into the same three steps and shows what each step gives.", "這裡只列公式，分三步；2.2 用目前三個模型照同樣三步代入，寫出每一步得到什麼。") + "</p>" +
       '<p class="cz-fine">' + bi("Values of every symbol: 2.2 parameter table.", "每個符號的數值見 2.2 計算參數總表。") + "</p>" +
 
       vfStep(1, "Requests at once and tokens per request", "同時請求數與每請求 tokens") +
@@ -2129,9 +2128,15 @@
     var tt = [["4K", "2.4", "7.6", "13.7"], ["8K", "4.6", "15.1", "26.3"], ["16K", "9.5", "31.2", "55.8"]];
     /* David 12/29 「模擬呈現到這裡」: 2.2 applies the formula to the three models, then the configuration and speed */
     var s2 = '<div class="cz-vmeas-p"><h4>' + '<span class="lg-en">2.2 Enterprise case: the memory each model needs in the <a class="cz-vf-uc" href="#plan-s1c" title="Go to 1 Use Case"><i>1</i>Use Case</a>, by the 2.1 formulas</span><small class="zhs">2.2 導入企業案例：依 2.1 記憶體公式，算出各模型在<a class="cz-vf-uc" href="#plan-s1c" title="跳到 1 使用情境"><i>1</i>使用情境</a>下所需的顯存量</small>' + "</h4>" +
-      vfFlow([["Requests at once", "同時請求數", "100 (about 33 per model)", "100（每模型約 33）"],
-        ["KV per request", "每請求 KV", VF_K.map(function (k) { return vfKV(k).toFixed(3); }).join(" / ") + " GB", VF_K.map(function (k) { return vfKV(k).toFixed(3); }).join("／") + " GB"],
-        ["Users per GPU", "每卡人數", "15 (5 per model)", "15（每模型 5）"]]) +
+      (function () {
+        /* David 12/30「這邊要具體呈現每個model在卡上面的數字」: each step box lists the number for each model */
+        var nm = VC_M.map(function (m) { return m[0]; }), L = function (rows, en, zh) { return '<span class="cz-vf-ml">' + rows.map(function (r) { return "<span><i>" + r[0] + "</i><b>" + r[1] + "</b></span>"; }).join("") + "</span>" + (en ? '<span class="cz-vf-mt">' + vfBi(en, zh) + "</span>" : ""); };
+        var j = function (a, sep) { return a.map(function (v) { return v.toFixed(sep ? 1 : 3); }).join(" / "); };
+        var s1 = L([[nm[0], "34"], [nm[1], "33"], [nm[2], "33"]], "100 at once in all", "合計 100 個同時請求");
+        var s2 = L(VC_M.map(function (m) { return [m[0], j(VF_K.map(function (k) { return vcKV(m, k); })) + " GB"]; }), "per request · 4K / 8K / 16K input + 1,024 output", "每請求・輸入 4K／8K／16K＋輸出 1,024");
+        var s3 = L(VC_M.map(function (m) { return [m[0] + " × 5", j(VF_K.map(function (k) { return m[1] + 5 * vcKV(m, k); }), 1) + " GB"]; }), "15 per GPU · weights + KV, 4K / 8K / 16K; measured total 61.5 / 63.8 / 68.3 GB", "每卡 15 人・權重＋KV，4K／8K／16K；實測合計 61.5／63.8／68.3 GB");
+        return vfFlow([["Requests at once, per model", "同時請求數（每模型）", s1, s1], ["KV per request, per model", "每請求 KV（每模型）", s2, s2], ["Memory per model on one GPU", "每模型在一張卡上的顯存", s3, s3]]);
+      })() +
       visPlugIn() + layer +
       visSim() +
       '<details class="cz-vkvd"><summary>' + bi("Per model, 5 users each, corrected runtime (click to open)", "各模型拆分：每模型 5 人、執行開銷用實測（點擊展開）") + "</summary>" +
