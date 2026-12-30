@@ -1345,3 +1345,6 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 /* 12/30「跟上面是同一件事…放在同框框」: the use-case table and its test-case list share one frame */
 .cz .cz-vcap:has(+ .cz-vcases){border:1px solid rgba(232,217,138,.35);border-bottom:0;border-radius:12px 12px 0 0;padding:12px 12px 4px;margin-bottom:0}
 .cz .cz-vcap + .cz-vcases{margin-top:0;border-top:1px dashed rgba(232,217,138,.35);border-radius:0 0 12px 12px}
+.cz .cz-vc-bar .ln{position:absolute;top:-4px;bottom:-4px;width:2px;background:#e8c46a}
+.cz .cz-vc-bar em small.zhs{font-size:16px}
+.cz .cz-vc-bar{margin-bottom:30px}.cz .cz-vc-bar em{top:26px;right:0}
