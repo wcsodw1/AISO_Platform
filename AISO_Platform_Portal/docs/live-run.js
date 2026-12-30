@@ -76,7 +76,7 @@
   panel.insertBefore(hist, panel.firstChild); panel.insertBefore(top, hist);
 
   /* David 12/29「測試的機器也要有 PRO6000-HPE-2」「這樣才能區分不同機器」: one machine per view; its own progress, never mixed */
-  var M = { hpe2: { label: "PRO6000-HPE-2", dir: B + "hpe2/", plan: true, last: ["①–⑨ retest (one GPU and whole machine)", "①～⑨ 重測（單卡與整台 8 卡）"],
+  var M = { hpe2: { label: "PRO6000-HPE-2", dir: B + "hpe2/", plan: true, last: ["①–⑨ retest (one GPU and whole machine)", "①～⑨ 重測（單卡與整台 8 卡）"], prepNote: ["Question set being prepared (not run yet)", "題庫準備中（尚未開跑）"],
       tip: ["8 × RTX PRO 6000 Blackwell Server Edition 96 GB; driver 580.196.11; CUDA 13.3.1; llama.cpp b12887 (rebuilt with CUDA 13.3.1)", "8 × RTX PRO 6000 Blackwell Server Edition 96 GB；驅動 580.196.11；CUDA 13.3.1；llama.cpp b12887（用 CUDA 13.3.1 重編）"] },
     pro6000: { label: "PRO6000", dir: null, plan: false, tip: ["The first PRO6000 machine; earlier tests.", "PRO6000 第一台；之前的測試。"] } };
   var cur = "hpe2";
@@ -172,6 +172,7 @@
           "<span>" + bi("updated ", "更新 ") + esc(String(p.time).slice(11, 16)) + "</span>"
           : "<b>" + bi("No test running", "目前沒有測試在跑") + "</b><span>" + (function () { var ln = /^(done|idle|finished)$/i.test(p.stage || "") && m.last ? m.last : nm, tm = esc(String(p.time).slice(0, 16)); return bi(m.label + " · last: " + esc(ln[0]) + ", finished " + tm, m.label + "・上一次：" + esc(ln[1]) + "，" + tm + " 完成"); })() + "</span>") + "</div>";
       /* David 12/30「結果這邊可以移到history了 秀標題即可」「測完就可以移動過去」: when nothing runs, show only the status line; the finished run is in History */
+      if (!running && m.prepNote) { live.innerHTML = H2 + '<div class="bh-st"><span class="dot" style="background:#e8c46a"></span><b>' + bi(m.prepNote[0], m.prepNote[1]) + '</b><span><a href="scenarios-report.html#question-samples">' + bi("Question set progress →", "題庫進度 →") + '</a></span><span><a href="#bhHist" onclick="var h=document.getElementById(\'bhHist\');if(h){h.scrollIntoView();return false}">' + bi("Last run: " + (m.last || ["", ""])[0], "上一次：" + (m.last || ["", ""])[1]) + "</a></span></div>"; return; }
       if (!running) { live.innerHTML = H2 + st.replace("</div>", '<span><a href="#bhHist" onclick="var h=document.getElementById(\'bhHist\');if(h){h.scrollIntoView();return false}">' + bi("Results are in History ↓", "結果在歷史測試 ↓") + "</a></span></div>"); lastKey = ""; return; }
       /* per-GPU state: running / done / stopped (a stopped run is shown as stopped, and void when the test team voids it; never as done) */
       if (p.gpus && p.gpus.length) st += '<ul class="bh-gpus">' + p.gpus.map(function (g) { var gn = nameOf(g.stage), t = String(g.state || "");
@@ -294,15 +295,19 @@
       var done = function (L) { return L.filter(function (x) { return x.st === "done"; }); }, open = function (L) { return L.filter(function (x) { return x.st !== "done"; }); };
       var nd = done(one).length + done(whole).length + done(also).length;
       var KVN = ["Off, every request single-shot (cache_n = 0)", "關閉，每筆單次請求（cache_n＝0）"], PREP = { st: "prep" };
-      STL.prep = ["Question set being generated", "題庫產生中"];
+      STL.prep = ["Question set being generated, not run yet", "題庫產生中，尚未開跑"];
       var scn = row(["+", "", "", "One model at a time on all 8 GPUs, 100 requests at once; Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B and Inkling 2 Mini take turns, each typical (4K / 4K) then extreme (64K / 16K). Shows each model's own speed with 100 users. Question count to be completed.", "一次一個模型放滿 8 卡、同時 100 個請求；Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B、Inkling 2 Mini 輪流，各跑一般（4K／4K）和極端（64K／16K）。看每個模型單獨在 100 人下的速度；題目數量待補。", KVN],
         bi("Two scenarios · one model at a time (4 models × typical / extreme)", "兩種情境・一次一個模型（4 個模型 × 一般／極端）"), PREP).replace('<li tabindex="0">', '<li tabindex="0" data-p="s10">');
-      if (!document.getElementById("bhDoneCss")) document.head.insertAdjacentHTML("beforeend", '<style id="bhDoneCss">.bh-done{margin:8px 0 12px;border:1px solid rgba(243,239,229,.16);border-radius:8px;padding:8px 12px}.bh-done>summary{cursor:pointer;font-size:16px;color:#6fdc9a;font-weight:700}.bh-done>summary small{color:#6fdc9a}.bh-plan .st.prep{color:#e8c46a}.bh-pick li[data-p]{cursor:pointer}.bh-pick li.bh-on{outline:1px solid #9fd8ff;border-radius:6px}</style>');
+      if (!document.getElementById("bhDoneCss")) document.head.insertAdjacentHTML("beforeend", '<style id="bhDoneCss">.bh-done{margin:8px 0 12px;border:1px solid rgba(243,239,229,.16);border-radius:8px;padding:8px 12px}.bh-done>summary{cursor:pointer;font-size:16px;color:#6fdc9a;font-weight:700}.bh-done>summary small{color:#6fdc9a}.bh-plan .st.prep{color:#e8c46a}.bh-pick li[data-p]{cursor:pointer}.bh-pick li.bh-on{outline:1px solid #9fd8ff;border-radius:6px}.bh-prog{margin:4px 0 8px;padding-left:20px}.bh-prog li{font-size:16px;line-height:1.6}</style>');
       q.innerHTML = '<p class="bh-mh">' + bi(m.label + " (8 GPUs)", m.label + "（8 張卡）") + "</p>" +
-        '<p class="bh-sub">' + bi("Waiting for approval", "待核准") + "</p>" +
-        '<ol class="bh-plan bh-pick">' + open(one).concat(open(whole), open(also)).map(function (x) { return x.k ? x.h.replace('<li tabindex="0">', '<li tabindex="0" data-p="' + x.k + '">') : x.h; }).join("") + scn + "</ol>" +
+        '<p class="bh-sub">' + bi("Preparing", "準備中") + "</p>" +
+        '<ol class="bh-plan bh-pick">' + open(one).concat(open(whole), open(also)).map(function (x) { return x.k ? x.h.replace('<li tabindex="0">', '<li tabindex="0" data-p="' + x.k + '">') : x.h; }).join("") + scn + "</ol>" + '<div id="bhTsProg"></div>' +
         '<p class="bh-fine">' + bi("Finished tests are on the results page: ", "已完成的測試在結果頁：") + '<a href="hpe2-retest-report.html">' + bi("①–⑨ results report →", "①～⑨ 結果報告 →") + "</a></p>" +
         '<p class="bh-fine">' + bi("Hover or tap a line. ", "滑過或點一下看內容。") + '<a href="customize.html#plan-cases">' + bi("Test-case table →", "測試案例表 →") + '</a>　<a href="scenarios-report.html">' + bi("Two scenarios →", "兩種情境 →") + "</a></p>";
+      /* test team 12/30 (David 「???」): show where the question set stands, numbers from the test team */
+      json("data/two-scenarios.json").then(function (T) { var P = T && T.progress, el = document.getElementById("bhTsProg"); if (!P || !el) return;
+        el.innerHTML = '<p class="bh-fine">' + bi("Question set progress (" + P.as_of + "):", "題庫進度（" + P.as_of + "）：") + '</p><ul class="bh-prog">' + P.items.map(function (x) { return '<li><a href="scenarios-report.html#question-samples">' + bi(x[0], x[1]) + "</a></li>"; }).join("") + "</ul>" +
+          (P.wait && P.wait.length ? '<p class="bh-fine">' + bi("Still waiting for: " + P.wait.map(function (w) { return w[0]; }).join("; "), "另外還在等：" + P.wait.map(function (w) { return w[1]; }).join("、")) + "</p>" : ""); });
       [].forEach.call(q.querySelectorAll(".bh-pick li[data-p]"), function (li) { var go = function () { next.applyPreset(li.getAttribute("data-p")); };
         li.addEventListener("click", go); li.addEventListener("keydown", function (e) { if (e.key === "Enter") go(); }); });
       var first = q.querySelector(".bh-pick li[data-p]"); if (first && next.applyPreset) next.applyPreset(first.getAttribute("data-p"));

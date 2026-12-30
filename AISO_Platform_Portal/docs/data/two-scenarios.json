@@ -746,5 +746,36 @@
   "100 users: 70 long text + 30 general chat (about 9 + 4 per GPU)",
   "100 人：長文本 70 ＋ 一般對話 30（每卡約 9＋4）"
  ],
- "outputs": "data/two-scenarios-outputs/"
+ "outputs": "data/two-scenarios-outputs/",
+ "progress": {
+  "as_of": "12/30 16:13",
+  "items": [
+   [
+    "General chat 4K: 820 items, format OK, 6 points to fix",
+    "對話 4K：820 份，格式合格，有 6 點待修"
+   ],
+   [
+    "General chat 64K: 672 items, still generating",
+    "對話 64K：672 份，還在產生"
+   ],
+   [
+    "Long text 4K: 617 items (to be redone with real public documents)",
+    "長文本 4K：617 份（要改用真實公開文件重做）"
+   ],
+   [
+    "Long text 16K follow-ups: 378 sets (to be redone with real public documents)",
+    "長文本 16K 追問：378 組（要改用真實公開文件重做）"
+   ]
+  ],
+  "wait": [
+   [
+    "Inkling skip-thinking trial",
+    "Inkling 跳過思考的試驗"
+   ],
+   [
+    "Start time",
+    "開跑時間"
+   ]
+  ]
+ }
 }
