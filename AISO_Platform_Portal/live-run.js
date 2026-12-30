@@ -48,7 +48,7 @@
     ".bh-next .sum{padding:8px 10px;background:rgba(111,220,154,.08);border-radius:6px;margin:0 0 10px}.bh-next .sum b{color:#6fdc9a;font-size:20px}",
     ".bh-next button{font-size:16px;background:#e8d98a;color:#14161c;border:0;border-radius:6px;padding:6px 14px;cursor:pointer}.bh-next pre{white-space:pre-wrap;font-size:16px;background:rgba(255,255,255,.04);padding:8px;border-radius:6px;margin:8px 0 0}",
     ".bh-next ul{margin:0 0 10px;padding-left:20px}.bh-next li{margin:0 0 4px}",
-    ".bh-plan{list-style:none;margin:0 0 10px;padding:0}.bh-plan li{position:relative;display:grid;grid-template-columns:30px 1fr;gap:2px 8px;padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.08);cursor:help;outline:none}",
+    ".bh-h4{font-size:21px;color:#9fd8ff;margin:14px 0 6px}\n.bh-ch{margin:6px 0 12px}\n.bh-ch small{display:block;color:#c9bfa9;margin-bottom:4px}\n.bh-plan{list-style:none;margin:0 0 10px;padding:0}.bh-plan li{position:relative;display:grid;grid-template-columns:30px 1fr;gap:2px 8px;padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.08);cursor:help;outline:none}",
     ".bh-plan li:hover,.bh-plan li:focus{background:rgba(159,216,255,.08)}.bh-plan .n{grid-row:span 1;width:26px;height:26px;border-radius:50%;background:#e8d98a;color:#14161c;font-weight:700;display:flex;align-items:center;justify-content:center}",
     ".bh-plan .t{color:#f3ead8}.bh-plan .w,.bh-plan .s,.bh-plan .d{grid-column:2;color:#c9bfa9}.bh-plan .s{color:#e8c46a}.bh-plan .d{color:#ef8f78}.bh-plan .w,.bh-plan .s{display:inline}",
     ".bh-plan .bh-pp,.bh-rule .bh-pp{float:none;width:auto;display:none;grid-column:1/-1;margin-top:4px;padding:6px 8px;border-left:3px solid #9fd8ff;background:rgba(159,216,255,.1);color:#9fd8ff}",
@@ -92,20 +92,50 @@
   /* speed grades (David 12/28, same as data/hpe2-plan.json grades): tok/s per user >=20 good, 12-20 acceptable, <12 fail;
      first token <=5 s green, >5 s amber (no red until David decides whether to relax it) */
   var gS = function (v) { return v >= 20 ? "g" : v >= 12 ? "o" : "r"; }, gT = function (v) { return v <= 5 ? "g" : "o"; };
-  function metrics(r, rows, stage) {
+  /* 測試部 12/30 (David 「這個tps是八卡平均還是？這邊不清楚」「然後還有即時進行的圖表」): totals for this cell and round first (only answers ≥100 tokens count, same rule as the report), then the latest single request, then a per-minute chart */
+  var pct = function (a, q) { if (!a.length) return null; var b = a.slice().sort(function (x, y) { return x - y; }); return b[Math.min(b.length - 1, Math.max(0, Math.ceil(q * b.length) - 1))]; };
+  function metrics(r, rows, stage, bad) {
     var card = function (k, en, zh, v) { return '<div class="' + k + '"><small>' + bi(en, zh) + "</small><b>" + v + "</b></div>"; };
-    var tps = r.tok_s, tpot = tps ? (1000 / tps).toFixed(1) : null;
-    var all = rows || [], mt = med(all.map(function (x) { return x.tok_s; })), mf = med(all.map(function (x) { return x.ttft_s; }));
-    var mx = all.reduce(function (m, x) { return x.ttft_s != null && x.ttft_s > m ? x.ttft_s : m; }, 0);
-    return '<div class="bh-m">' + card("wide", "Model", "模型", esc(r.model || MODEL[stage] || "—")) +
-      card("", "Users at once (NP)", "同時人數（NP）", esc(r.np || "—")) +
+    var tps = r.tok_s, tpot = tps ? (1000 / tps).toFixed(1) : null, f1 = function (x) { return x == null ? "—" : (Math.round(x * 10) / 10).toFixed(1); };
+    var rnd = r.rnd, cur = (rows || []).filter(function (x) { return x.rnd === rnd; }), long = cur.filter(function (x) { return (x.out_tokens || 0) >= 100 && x.tok_s != null; });
+    var ts = long.map(function (x) { return x.tok_s; }), tf = cur.map(function (x) { return x.ttft_s; }).filter(function (x) { return x != null; });
+    var mt = med(ts), mn = ts.length ? Math.min.apply(null, ts) : null, g20 = ts.length ? Math.round(ts.filter(function (x) { return x >= 20; }).length / ts.length * 100) : null, f50 = pct(tf, 0.5), f95 = pct(tf, 0.95);
+    var sum = '<h4 class="bh-h4">' + bi("This cell so far (8 GPUs, round " + esc(rnd || "—") + ")", "本格累計（8 卡、第 " + esc(rnd || "—") + " 輪）") + '</h4><div class="bh-m">' +
+      card(mt == null ? "" : gS(mt), "tok/s per user: median / slowest", "每人 tok/s：中位數／最慢", f1(mt) + " / " + f1(mn)) +
+      card(g20 == null ? "" : g20 >= 90 ? "g" : g20 >= 50 ? "o" : "r", "Share at ≥20 tok/s", "≥20 tok/s 的比例", g20 == null ? "—" : g20 + "%") +
+      card(f95 == null ? "" : gT(f95), "First token p50 / p95", "首字 p50／p95", f1(f50) + " / " + f1(f95) + " s") +
+      card("", "Done / failed", "完成／失敗", num(cur.length) + " / " + num(bad || 0)) + "</div>" +
+      '<p class="bh-fine">' + bi("tok/s counts only answers of 100 tokens or more (" + num(long.length) + " of " + num(cur.length) + "); very short answers read too high.", "tok/s 只算輸出 ≥100 token 的請求（" + num(long.length) + "／" + num(cur.length) + " 筆）；很短的回答速度會偏高。") + "</p>";
+    var one = '<h4 class="bh-h4">' + bi("Latest single request (GPU " + esc(r.gpu == null ? "—" : r.gpu) + ")", "最新一筆（第 " + esc(r.gpu == null ? "—" : r.gpu) + " 張卡）") + '</h4><div class="bh-m">' + card("wide", "Model", "模型", esc(r.model || MODEL[stage] || "—")) +
       card("", "Input tokens", "輸入 tokens", num(r.in_tokens) || "—") + card("", "Output tokens", "輸出 tokens", num(r.out_tokens) || "—") +
       (r.ttft_s != null ? card(gT(r.ttft_s), "TTFT (first token)", "TTFT（首字）", r.ttft_s + " s") : "") +
       (tpot ? card(gS(tps), "TPOT (per token)", "TPOT（每 token）", tpot + " ms") : "") +
       (tps ? card(gS(tps), "tok/s per user", "每人 tok/s", tps) : "") +
-      (r.total_s != null ? card("", "Total time", "總時間", r.total_s + " s") : "") +
-      (all.length ? card("wide", "This stage so far", "本階段累計", bi(all.length + " done · median " + (mt == null ? "—" : mt) + " tok/s · TTFT median " + (mf == null ? "—" : mf) + " s, slowest " + mx + " s",
-        "已完成 " + all.length + " 筆・每人 tok/s 中位數 " + (mt == null ? "—" : mt) + "・TTFT 中位數 " + (mf == null ? "—" : mf) + " 秒、最慢 " + mx + " 秒")) : "") + "</div>";
+      (r.total_s != null ? card("", "Total time", "總時間", r.total_s + " s") : "") + "</div>";
+    return sum + chart(rows || []) + one;
+  }
+  /* per-minute lines from t_end (epoch s): median tok/s (≥100 tokens) and first-token p95; one colour per round; hover a point for its numbers */
+  function chart(rows) {
+    var tr = rows.filter(function (x) { return x.t_end != null; });
+    if (!tr.length) return '<p class="bh-fine">' + bi("Live chart starts once requests carry their send and end times.", "請求帶上送出與完成時間後，即時圖表就會出現。") + "</p>";
+    var T0 = {}; tr.forEach(function (x) { var k = String(x.rnd || "1"), v = x.t_send != null ? x.t_send : x.t_end; if (T0[k] == null || v < T0[k]) T0[k] = v; }); var span = Math.max.apply(null, tr.map(function (x) { return x.t_end - T0[String(x.rnd || "1")]; })), SZ = span < 300 ? 10 : 60; var B = {}, RC = ["#9fd8ff", "#e8d98a", "#c9a0ff", "#6fdc9a"];
+    tr.forEach(function (x) { var m = Math.floor((x.t_end - T0[String(x.rnd || "1")]) / SZ), k = (x.rnd || "1") + "|" + m; (B[k] = B[k] || { rnd: String(x.rnd || "1"), m: m, ts: [], tf: [] }); if ((x.out_tokens || 0) >= 100 && x.tok_s != null) B[k].ts.push(x.tok_s); if (x.ttft_s != null) B[k].tf.push(x.ttft_s); });
+    var pts = Object.keys(B).map(function (k) { var b = B[k]; return { rnd: b.rnd, m: b.m, n: b.ts.length + "/" + b.tf.length, v1: med(b.ts), v2: pct(b.tf, 0.95) }; }), rnds = []; pts.forEach(function (q) { if (rnds.indexOf(q.rnd) < 0) rnds.push(q.rnd); }); rnds.sort();
+    var maxM = Math.max(1, Math.max.apply(null, pts.map(function (q) { return q.m; })));
+    var svg = function (key, en, zh, unit, lines) {
+      var vs = pts.map(function (q) { return q[key]; }).filter(function (v) { return v != null; }), top = Math.max.apply(null, lines.concat(vs)) * 1.15 || 1, W = 640, Hh = 180, L = 44, R0 = 10, T = 10, Bm = 28;
+      var X = function (m) { return L + (W - L - R0) * m / maxM; }, Y = function (v) { return T + (Hh - T - Bm) * (1 - v / top); };
+      var g = lines.map(function (v) { return '<line x1="' + L + '" x2="' + (W - R0) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#e8c46a" stroke-dasharray="4 4" opacity=".6"/><text x="' + (W - R0) + '" y="' + (Y(v) - 4) + '" fill="#e8c46a" font-size="13" text-anchor="end">' + v + unit + "</text>"; }).join("");
+      var ax = '<text x="' + L + '" y="' + (Hh - 8) + '" fill="#c9bfa9" font-size="13">0</text><text x="' + (W - R0) + '" y="' + (Hh - 8) + '" fill="#c9bfa9" font-size="13" text-anchor="end">' + (SZ === 60 ? maxM + " min" : maxM * SZ + " s") + "</text>" +
+        '<text x="4" y="' + (T + 12) + '" fill="#c9bfa9" font-size="13">' + (Math.round(top * 10) / 10) + "</text>";
+      var ln = rnds.map(function (rd, i) { var q = pts.filter(function (x) { return x.rnd === rd && x[key] != null; }).sort(function (a, b) { return a.m - b.m; }), c = RC[i % RC.length];
+        return '<polyline fill="none" stroke="' + c + '" stroke-width="2" points="' + q.map(function (x) { return X(x.m) + "," + Y(x[key]); }).join(" ") + '"/>' + q.map(function (x) { return '<circle cx="' + X(x.m) + '" cy="' + Y(x[key]) + '" r="4" fill="' + c + '"><title>round ' + esc(rd) + " · " + (x.m * SZ) + " s · " + (Math.round(x[key] * 10) / 10) + unit + "</title></circle>"; }).join(""); }).join("");
+      return '<div class="bh-ch"><small>' + bi(en, zh) + '</small><svg viewBox="0 0 ' + W + " " + Hh + '" style="width:100%;height:auto;display:block" role="img"><line x1="' + L + '" x2="' + L + '" y1="' + T + '" y2="' + (Hh - Bm) + '" stroke="#555"/><line x1="' + L + '" x2="' + (W - R0) + '" y1="' + (Hh - Bm) + '" y2="' + (Hh - Bm) + '" stroke="#555"/>' + g + ax + ln + "</svg></div>";
+    };
+    var leg = rnds.map(function (rd, i) { return '<span style="color:' + RC[i % RC.length] + '">● ' + bi("round " + esc(rd), "第 " + esc(rd) + " 輪") + "</span>"; }).join("　");
+    return '<h4 class="bh-h4">' + bi("Live chart (from each round start, every " + (SZ === 60 ? "minute" : SZ + " s") + ")", "即時圖表（每輪從開始起算，每 " + (SZ === 60 ? "分鐘" : SZ + " 秒") + "）") + '</h4><p class="bh-fine">' + leg + "</p>" +
+      svg("v1", "tok/s per user, median (answers ≥100 tokens); dashed = 20 / 12 grade lines", "每人 tok/s 中位數（輸出 ≥100 token）；虛線＝20／12 分級線", "", [20, 12]) +
+      svg("v2", "First token p95 (s); dashed = 5 s", "首字 p95（秒）；虛線＝5 秒", " s", [5]);
   }
   /* HPE-2 stage ids are hpe2-<code>[-direct|-litellm|-redis]-np<N>[_off]; the page never shows the code, only ①-⑨ + name (David 12/29) */
   var HCODE = { "A0": ["① Long documents · single 4K", "① 長文本・單次 4K"], "A1": ["② Long documents · follow-ups", "② 長文本・追問"], "A2-16K": ["③ Long documents · worst 16K", "③ 長文本・最壞 16K"],
@@ -188,7 +218,7 @@
         if (key === lastKey && live.querySelector(".bh-st")) { live.querySelector(".bh-st").outerHTML = st; return; }
         lastKey = key;
         if (!r) { live.innerHTML = H2 + st + (badN || '<p class="bh-fine">' + bi("No finished request yet. Multi-turn runs write their requests only when the whole conversation has finished.", "還沒有完成的請求。多輪對話要整段跑完，才會寫出第一筆。") + "</p>"); return; }
-        return promptOf(r.qid || r.prompt_id).then(function (pr) { var o = io(r, pr, true); live.innerHTML = H2 + st + badN + metrics(r, rows, p.stage) + o.html; play(live, o, "live"); });
+        return promptOf(r.qid || r.prompt_id).then(function (pr) { var o = io(r, pr, true); live.innerHTML = H2 + st + badN + metrics(r, rows, p.stage, bad) + o.html; play(live, o, "live"); });
       });
     });
   }
