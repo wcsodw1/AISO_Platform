@@ -1315,7 +1315,17 @@
       "agg": 143
      },
      "3": {
-      "gb": 57.2
+      "gb": 57.2,
+      "v": 27.1,
+      "agg": 183
+     },
+     "4": {
+      "v": 23.7,
+      "agg": 200
+     },
+     "5": {
+      "v": 20.3,
+      "agg": 222
      }
     }
    },
@@ -1362,7 +1372,17 @@
       "agg": 160
      },
      "3": {
-      "gb": 68.5
+      "gb": 68.5,
+      "v": 31.1,
+      "agg": 213
+     },
+     "4": {
+      "v": 25.0,
+      "agg": 227
+     },
+     "5": {
+      "v": 22.2,
+      "agg": 258
      }
     }
    },
@@ -1408,6 +1428,15 @@
       "v": 22.3,
       "ttft": 3.18,
       "agg": 53
+     },
+     "3": {
+      "v": 11.6,
+      "agg": 78
+     },
+     "4": {
+      "v": 10.2,
+      "agg": 91,
+      "part": true
      }
     }
    },
@@ -1452,6 +1481,14 @@
       "v": 34.9,
       "ttft": 2.75,
       "agg": 79
+     },
+     "3": {
+      "v": 19.4,
+      "agg": 118
+     },
+     "4": {
+      "v": 13.5,
+      "agg": 113
      }
     }
    }
@@ -1460,6 +1497,7 @@
    "Split-slot formula from load-only measurements on PRO6000-HPE-2 (13 slots, typical and extreme): per GPU = weights + KV per token × (NP × slot length) + runtime; slot = input + output (typical 4,608, extreme 66,048).",
    "每人 KV 分開 公式（PRO6000-HPE-2 只載入實測，13 slot，一般與極端兩點）：每卡＝權重＋每 token KV ×（NP × 每 slot 長度）＋開銷；每 slot＝輸入＋輸出（一般 4,608、極端 66,048）。"
   ],
-  "measNote": "1 copy × 13 users, per-user KV split, 8 GPUs; typical slot 4,864 (ctx 63,232), extreme slot 66,304 (ctx 861,952), load only"
+  "measNote": "1 copy × 13 users, per-user KV split, 8 GPUs; typical slot 4,864 (ctx 63,232), extreme slot 66,304 (ctx 861,952), load only",
+  "meas3Note": "1 GPU × 3 slots, typical, per-user tok/s median; NP 5 for Inkling and Qwen3.8 still running"
  }
 }
