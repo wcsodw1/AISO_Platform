@@ -28,16 +28,16 @@ window.TSTubes = (() => {
     h.querySelectorAll(".tst-sel button").forEach(b => (b.onclick = () => { const k = b.parentElement.dataset.k; sync(k === "i" ? +b.dataset.v : st.i, k === "j" ? +b.dataset.v : st.j); }));
   }
   function draw(h) {
-    const E = en(), T_ = (a, z) => (E ? a : z), fleet = h.dataset.tsTubes === "fleet", r = D.tubes.rows[st.i], c = st.j ? r.ext : r.typ, pred = !!st.j;
+    const E = en(), T_ = (a, z) => (E ? a : z), fleet = h.dataset.tsTubes === "fleet", r = D.tubes.rows[st.i], c = st.j ? r.ext : r.typ, pred = !!st.j, hat = false;
     h.querySelectorAll(".tst-sel").forEach(sl => sl.querySelectorAll("button").forEach(x => x.classList.toggle("on", +x.dataset.v === st[sl.dataset.k])));
     const N = fleet && !pred ? c.mach : 1, tubes = 8 * N, per = 100 / tubes;
     h.querySelector(".tst-route").textContent = fleet ? (pred ? T_("Peak 100 users → machines to be measured (extreme not run yet)", "尖峰 100 人 → 台數待測（極端情境尚未執行）") : T_("LiteLLM routing: peak 100 users → spread evenly over " + N + " machine" + (N > 1 ? "s" : "") + ", " + tubes + " GPUs", "LiteLLM 路由：尖峰 100 人 → 平均分到 " + N + " 台、" + tubes + " 張卡")) : T_("LiteLLM routing: 100 users → spread evenly over 8 GPUs", "LiteLLM 路由：100 人 → 平均分到 8 張卡");
     const users = g => (fleet && !pred ? (N === 1 ? (g % 8 < 4 ? 13 : 12) : per) : g < 4 ? 13 : 12);
     const s0 = segsOf(c, fleet && !pred ? (N === 1 ? 12.5 : per) : 12.5);
     const lv = h.querySelector(".tst-lv");
-    lv.textContent = c.none ? T_("No prediction (no fit)", "無預測（沒有擬合）") : (s0.kvoh ? T_("Weights ", "權重 ") + s0.w.toFixed(1) + T_(" · KV + runtime ", "・KV＋開銷 ") + s0.k.toFixed(1) + T_(" (not split)", "（尚未拆項）") : T_("Weights ", "權重 ") + s0.w.toFixed(1) + " · KV " + s0.k.toFixed(1) + T_(" · runtime ", "・開銷 ") + s0.o.toFixed(1)) + " GB" + (pred ? T_(" · hatched = prediction, to be measured", "・斜線＝預測，待實測") : "") + (s0.scaled ? T_(" · KV scaled to users per GPU by the suggested formula", "・KV 依每卡人數以建議公式換算") : "");
+    lv.textContent = c.none ? T_("No prediction (no fit)", "無預測（沒有擬合）") : (s0.kvoh ? T_("Weights ", "權重 ") + s0.w.toFixed(1) + T_(" · KV + runtime ", "・KV＋開銷 ") + s0.k.toFixed(1) + T_(" (not split)", "（尚未拆項）") : T_("Weights ", "權重 ") + s0.w.toFixed(1) + " · KV " + s0.k.toFixed(1) + T_(" · runtime ", "・開銷 ") + s0.o.toFixed(1)) + " GB" + (pred ? T_(" · load-measured; speed not run yet", "・載入實測；速度尚未實跑") : "") + (s0.scaled ? T_(" · KV scaled to users per GPU by the split-slot formula", "・KV 依每卡人數以切 slot 公式換算") : "");
     const ms = h.querySelector(".tst-ms");
-    ms.innerHTML = Array.from({ length: N }, (_, m) => `<div class="tst-mach">${N > 1 || fleet ? `<p class="tst-mt">${esc(T_("Machine " + (m + 1) + " · RTX PRO 6000 × 8", "第 " + (m + 1) + " 台・RTX PRO 6000 × 8"))}</p>` : ""}<div class="tst-row">${Array.from({ length: 8 }, (_, g) => `<div class="tst-tb"><div class="tl">GPU ${g}・${esc(r.name)}</div><div class="tt"></div><div class="tst-tube${pred ? " pd" : ""}"><div class="sg" style="background:${COL.w}"></div><div class="sg" style="background:${COL.k}"></div><div class="sg" style="background:${COL.o}"></div><div class="fr"></div></div><div class="tf"></div></div>`).join("")}</div></div>`).join("");
+    ms.innerHTML = Array.from({ length: N }, (_, m) => `<div class="tst-mach">${N > 1 || fleet ? `<p class="tst-mt">${esc(T_("Machine " + (m + 1) + " · RTX PRO 6000 × 8", "第 " + (m + 1) + " 台・RTX PRO 6000 × 8"))}</p>` : ""}<div class="tst-row">${Array.from({ length: 8 }, (_, g) => `<div class="tst-tb"><div class="tl">GPU ${g}・${esc(r.name)}</div><div class="tt"></div><div class="tst-tube${hat ? " pd" : ""}"><div class="sg" style="background:${COL.w}"></div><div class="sg" style="background:${COL.k}"></div><div class="sg" style="background:${COL.o}"></div><div class="fr"></div></div><div class="tf"></div></div>`).join("")}</div></div>`).join("");
     const H = ms.querySelector(".tst-tube") ? ms.querySelector(".tst-tube").clientHeight || 210 : 210;
     ms.querySelectorAll(".tst-tb").forEach((tb, g) => {
       const u = users(g), s = segsOf(c, u), tu = tb.querySelector(".tst-tube"), sg = tu.querySelectorAll(".sg"), fr = tu.querySelector(".fr");
@@ -45,7 +45,7 @@ window.TSTubes = (() => {
       tb.querySelector(".tf").textContent = pred ? T_("to be measured", "待測") : (Number.isInteger(u) ? u : "≈" + u.toFixed(1)) + T_(" users", " 人");
       if (!s) { tb.querySelector(".tt").textContent = T_("No prediction", "無預測"); return; }
       const tot = s.w + s.k + s.o, v = [s.w, s.k, s.o], px = x => (x > 0 ? Math.max(6, (x / 96) * H) : 0);
-      tb.querySelector(".tt").textContent = tot.toFixed(1) + " / 96 GB";
+      tb.querySelector(".tt").textContent = (s.scaled ? tot : c.tot).toFixed(1) + " / 96 GB";
       requestAnimationFrame(() => { let acc = 0; sg.forEach((x, k) => { x.style.bottom = acc + "px"; x.style.height = px(v[k]) + "px"; x.title = [T_("Weights", "權重"), s.kvoh ? T_("KV + runtime", "KV＋開銷") : "KV cache", T_("Runtime", "執行開銷")][k] + " " + v[k].toFixed(1) + " GB"; acc += px(v[k]); });
         fr.style.bottom = Math.min(acc, H - 36) + "px"; fr.textContent = T_("free ", "剩 ") + (96 - tot).toFixed(1); });
     });
@@ -93,9 +93,8 @@ window.TSTubes = (() => {
      every other mix is the formula estimate: per copy = weights + KV(13 measured) + (P − 13) × per-user increment + runtime. Over 96 GB is drawn brick red. */
   const cst = { i: 1, j: 0, k: 1, p: 13, n: 8 }, configs = [];
   const CO = [1, 2, 3, 4], CP = [5, 13, 20, 30], CN = [1, 2, 4, 8, 16, 24];
-  const perCopy = (r, j, P) => { const c = j ? r.ext : r.typ; if (c.none) return null;
-    if (c.kvoh != null) { const inc = c.kvoh / 13; return [c.w, Math.max(0, c.kvoh + (P - 13) * inc), 0, true]; }
-    const inc = c.kv / 13; return [c.w, Math.max(0, c.kv + (P - 13) * inc), c.oh, false]; };
+  const perCopy = (r, j, P) => { const c = j ? r.ext : r.typ; if (!c || c.w == null) return null;
+    return [c.w, c.kpt != null ? (c.kpt * 1e3 * P * c.slot) / 1e9 : c.kv * P / 13, c.oh, false]; };
   function cShell(h) {
     const T = D.tubes, cols = (D.main && D.main.cols) || [["Typical", "一般"], ["Extreme", "極端"]], row = (k, lab, items) => `<div class="tst-sel" data-k="${k}"><span style="font-size:16px;color:#c9bfa9;align-self:center;min-width:110px">${bi(lab)}</span>${items}</div>`;
     h.innerHTML = `<div class="tst">` + row("i", ["Model", "模型"], T.rows.map((r, i) => `<button type="button" data-v="${i}">${esc(r.name)}</button>`).join("") + `<button type="button" data-v="9">${bi(["3 models on one GPU", "3 模型同卡"])}</button>`) +
@@ -110,9 +109,9 @@ window.TSTubes = (() => {
     const E = en(), T_ = (a, z) => (E ? a : z), R = D.tubes.rows, three = cst.i === 9, K = three ? 3 : cst.k, P = cst.p, N = cst.n, j = cst.j;
     h.querySelectorAll(".tst-sel").forEach(sl => { const k = sl.dataset.k; sl.querySelectorAll("button").forEach(x => { x.classList.toggle("on", +x.dataset.v === cst[k]); if (k === "k") x.disabled = three; x.style.opacity = k === "k" && three ? ".4" : ""; }); });
     const parts = three ? R.slice(0, 3).map(r => ({ n: r.name, v: perCopy(r, j, P) })) : Array.from({ length: K }, (_, q) => ({ n: R[cst.i].name + (K > 1 ? " #" + (q + 1) : ""), v: perCopy(R[cst.i], j, P) }));
-    const none = parts.some(x => !x.v), measured = !three && K === 1 && P === 13 && !j, tot = none ? 0 : measured ? R[cst.i].typ.tot : parts.reduce((a, x) => a + x.v[0] + x.v[1] + x.v[2], 0), upg = K * P;
+    const none = parts.some(x => !x.v), measured = !three && K === 1 && P === 13, tot = none ? 0 : measured ? (j ? R[cst.i].ext : R[cst.i].typ).tot : parts.reduce((a, x) => a + x.v[0] + x.v[1] + x.v[2], 0), upg = K * P;
     h.querySelector(".tst-route").textContent = T_("LiteLLM routing: " + upg * N + " users → spread evenly over " + N + " GPU" + (N > 1 ? "s" : ""), "LiteLLM 路由：" + upg * N + " 人 → 平均分到 " + N + " 張卡");
-    h.querySelector(".tst-lv").textContent = measured ? T_("measured (nvidia-smi peak)", "實測（nvidia-smi 高峰）") : T_("formula estimate, to be load-checked (hatched)", "公式推估，待載入驗證（斜線）");
+    h.querySelector(".tst-lv").textContent = measured ? T_("load-measured, 13 slots (split-slot formula within 3%)", "載入實測（13 slot；切 slot 公式差 <3%）") : T_("split-slot formula estimate, to be load-checked (hatched)", "切 slot 公式推估，待載入驗證（斜線）");
     const H = 210, sc = v => (v / 96) * H, M = Math.ceil(N / 8);
     let tube = "", b = 0, labs = [];
     if (!none) parts.forEach(x => { x.v.slice(0, 3).forEach((y, k) => { if (!y) return; const hh = Math.max(k === 1 ? 4 : 0, sc(y)); const lo = Math.min(b, H), hi = Math.min(b + hh, H);

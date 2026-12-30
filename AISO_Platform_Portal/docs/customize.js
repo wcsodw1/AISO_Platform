@@ -1852,14 +1852,17 @@
     var cond = ["Condition: one model at a time, 8 GPUs, 13 users per GPU, ctx 60,928, llama.cpp b12887, KV f16; measured = nvidia-smi peak per GPU; GB = 10⁹; extreme (ctx 559,360) is an extrapolation.", "條件：一次一個模型、8 卡、每卡 13 人、ctx 60,928、llama.cpp b12887、KV f16；實測＝nvidia-smi 每卡高峰；GB＝10⁹；極端（ctx 559,360）屬外推。"];
     var box = function (inner) { return '<div style="border:1px solid rgba(232,217,138,.55);padding:10px 14px;margin:8px 0 14px">' + '<b style="display:block;font-size:19px;color:#e8d98a;margin-bottom:6px">' + bi("Measured check (12/30 PRO6000-HPE-2)", "實測驗證（12/30 PRO6000-HPE-2）") + "</b>" + inner + "</div>"; };
     var so = '<p style="font-size:19px;margin:0 0 6px"><b style="color:' + G + '">' + bi("So: memory is not the limit; speed is.", "所以：記憶體不是瓶頸，速度才是。") + "</b></p>";
-    if (n === 1) return box(so + '<ol style="margin:0 0 4px 22px;font-size:18px">' +
-      li(R, "The page formula overestimates memory by 24–25%.", "頁面公式高估顯存 24～25%。") +
-      li("", "Why: runtime is counted as 5 GB (measured 0.1–1.3) and ×1.15 is added.", "原因：執行開銷算 5 GB（實測 0.1～1.3），又多乘 ×1.15。") +
-      li(A, "KV is underestimated by 20–40%.", "KV 反而低估 20～40%。") + "</ol>" +
-      '<p style="font-size:18px;margin:6px 0 0;border-left:4px solid ' + G + ';padding-left:10px">' + bi("Suggested formula (after David approves): weights + KV per token × ctx + state per slot × NP + about 1 GB.", "建議公式（待 David 同意）：權重＋每 token KV × ctx＋每 slot 狀態 × NP＋約 1 GB。") + "</p>" +
-      more([["Each GPU used only 22–25 of 96 GB with 100 users; only Qwen3.6 reached 12 tok/s per user, so users per machine come from the speed test.", "100 人時每卡只用 22～25／96 GB；只有 Qwen3.6 每人達 12 tok/s，所以一台幾人要看速度實測。"],
-        ["KV is low because llama.cpp allocates the whole KV pool from ctx-size at start; hybrid Qwen3.6 / 3.8 and SWA Gemma also keep a fixed state per slot (Gemma about 0.21 GB, Qwen3.6 0.07, Qwen3.8 0.16 per user).", "KV 低估是因為 llama.cpp 依 ctx-size 一次配好整個 KV 池；Qwen3.6／3.8 混合架構與 Gemma SWA 每個 slot 另有固定狀態（每人 Gemma 約 0.21 GB、Qwen3.6 0.07、Qwen3.8 0.16）。"],
-        ["Safety margin: keep 10% free as a separate line, not multiplied into the formula.", "安全空間：另外保留 10%，不乘進公式。"], cond]));
+    /* David 12/30 「base on 這個情況下更新公式」「這樣公式才合理」 (relayed by R&D): 2.1 switches to the split-slot formula from the HPE-2 load-only measurements */
+    var SS = [["Gemma 4 26B", "17.0", "20.6 KB", "4.9", "23.2", "39.6"], ["Qwen3.6 35B", "22.1", "20.6 KB", "1.1", "24.5", "40.9"], ["Qwen3.8 27B", "16.6", "65.6 KB", "1.8", "22.3", "74.7"], ["Inkling 2 Mini", "16.6", "33.0 KB", "3.7", "22.3", "48.7"]];
+    var sst = '<div class="cz-tw"><table class="cz-tb"><thead><tr>' + [bi("Model", "模型"), bi("Weights (GB)", "權重（GB）"), bi("KV per token", "每 token KV"), bi("Runtime (GB)", "開銷（GB）"), bi("Typical, 13 users (GB)", "一般 13 人（GB）"), bi("Extreme, 13 users (GB)", "極端 13 人（GB）")].map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" + SS.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
+    if (n === 1) return box('<p style="font-size:19px;margin:0 0 6px"><b style="color:' + G + '">' + bi("So: with split slots each user's KV is fixed and not shared, so the formula now uses the split-slot measurements.", "所以：切 slot 後每人的 KV 固定、不互搶，公式改用切 slot 的實測。") + "</b></p>" +
+      '<p style="font-size:19px;margin:4px 0 8px;border-left:4px solid ' + G + ';padding-left:10px"><b>' + bi("Memory per GPU = weights + KV per token × (NP × slot length) + runtime", "每卡顯存 ＝ 權重 ＋ 每 token KV ×（NP × 每 slot 長度）＋ 開銷") + "</b><br>" + bi("Slot = input + output: typical 4,096 + 512 = 4,608; extreme 64K + 512 = 66,048. Keep 10% free: usable 86.4 / 96 GB.", "每 slot＝輸入＋輸出：一般 4,096＋512＝4,608；極端 64K＋512＝66,048。留 10% 餘裕：可用 86.4／96 GB。") + "</p>" +
+      '<ol style="margin:0 0 4px 22px;font-size:18px">' +
+      li(R, "The old formula overestimated by 24–25% (5 GB runtime and ×1.15).", "舊公式高估 24～25%：開銷算 5 GB，又多乘 1.15。") +
+      li(G, "The new formula is within 3% of the measurements, typical and extreme.", "新公式和實測差不到 3%：一般和極端兩種情境都測過。") +
+      li(A, "To check: how much runtime is fixed vs per slot (tonight, 3 copies × 4/5 slots).", "待驗證：開銷中固定與每 slot 各占多少（今晚同模型 3 份 × 每份 4／5 slot）。") + "</ol>" +
+      more([["Coefficients: HPE-2 load-only measurements, 13 slots split, typical and extreme points; GB = 10⁹. Gemma 3 copies × 5: 67.3 GB if the runtime is fixed, 58.2 GB if it grows per slot.", "係數：HPE-2 只載入實測，13 slot 切開，取一般與極端兩點；GB＝10⁹。Gemma 3 份 × 5 人：開銷固定則 67.3 GB，隨 slot 則 58.2 GB。"], ["Each GPU uses only 22–25 of 96 GB in the typical scenario; the limit is speed (only Qwen3.6 reached 12 tok/s per user at 100 users).", "一般情境每卡只用 22～25／96 GB；瓶頸是速度（100 人時只有 Qwen3.6 每人達 12 tok/s）。"]]) +
+      '<details style="margin-top:4px"><summary style="font-size:16px;cursor:pointer;color:#c9bfa9">' + bi("Coefficients per model (click)", "各模型係數（點開）") + "</summary>" + sst + "</details>");
     var rows = [["Gemma 4 26B", "17.0", "3.4 / 4.1", "5.0 / 1.3", "×1.15 (+3.8) / 0", "29.2 / 22.2", "−24%"],
       ["Qwen3.6 35B", "22.1", "1.5 / 2.2", "5.0 / 0.6", "+4.3 / 0", "33.0 / 24.7", "−25%"],
       ["Qwen3.8 27B", "16.6", "4.3 / 6.1", "5.0 / 0.1", "+3.9 / 0", "29.7 / 22.5", "−24%"],
@@ -1867,8 +1870,8 @@
     var tb = '<div class="cz-tw"><table class="cz-tb"><thead><tr>' + [bi("Model", "模型"), bi("Weights", "權重"), bi("KV (formula / measured)", "KV（公式／實測）"), bi("Runtime (formula / measured)", "執行開銷（公式／實測）"), bi("Margin", "餘裕"), bi("Total (formula / measured)", "合計（公式／實測）"), bi("Gap", "差距")].map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" +
       rows.map(function (r) { return "<tr>" + r.map(function (c, k) { return "<td" + (k === 6 && c !== "—" ? ' style="color:' + R + ';font-weight:700"' : "") + ">" + c + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
     return box(so + '<p style="font-size:18px;margin:0 0 4px"><b style="color:' + R + '">' + bi("Measured 21.7–24.7 GB per GPU for the 4 models; the page formula is 24–25% too high.", "4 個模型每卡實測 21.7～24.7 GB；頁面公式高估 24～25%。") + "</b></p>" +
-      '<p style="font-size:18px;margin:0 0 4px;color:' + G + '">' + bi("The 12/28 load fit is within 1.3%.", "12/28 載入實測擬合誤差 ≤1.3%。") + "</p>" +
-      '<details><summary style="font-size:17px;cursor:pointer">' + bi("Per-item breakdown by model (formula vs measured, GB)", "各模型拆項（公式 vs 實測，GB）") + "</summary>" + tb +
+      '<p style="font-size:18px;margin:0 0 4px;color:' + G + '">' + bi("The split-slot formula (2.1) is within 3% of the load measurements.", "切 slot 公式（2.1）和載入實測差不到 3%。") + "</p>" +
+      '<details><summary style="font-size:17px;cursor:pointer">' + bi("Old formula vs measured, per item (GB)", "舊公式 vs 實測拆項（GB）") + "</summary>" + tb +
       '<p class="cz-fine">' + bi("Breakdown from the fit of 9 load measurements on 12/28 (base + per slot × NP + per ctx token × ctx); total error ≤1.3%. ", "拆項來自 12/28 的 9 次載入實測擬合（基礎＋每 slot×NP＋每 ctx token×ctx），合計誤差 ≤1.3%。") + bi(cond[0], cond[1]) + "</p></details>");
   }
 
@@ -2169,12 +2172,13 @@
            (R&D-checked breakdown); the Phase 1 plan (3 models on one GPU) is kept folded below */
         var N4 = ["Gemma 4 26B", "Qwen3.6 35B", "Qwen3.8 27B", "Inkling 2 Mini"], E1 = [1.13, 0.99, 3.02];
         var n1 = L([["100 ÷ 8", "12.5 → NP 13"]], "users per GPU; one model at a time, the 4 models tested in turn", "每卡人數；一次只放一個模型，4 個模型輪流測");
-        var n2 = L(N4.map(function (m, k) { return [m, (k < 3 ? vcKV(VC_M[k], "4K").toFixed(3) + " / " + E1[k].toFixed(2) : "— / —") + " GB"]; }),
-          "per request · typical 4K (sizing-core kvPerRequest) / extreme 64K + 16K (12/28 fit, prediction); Inkling not split yet", "每請求・一般 4K（sizing-core kvPerRequest）／極端 64K＋16K（12/28 擬合，預測）；Inkling 尚未拆項");
+        var KPT = [20.6, 20.6, 65.6, 33.0];
+        var n2 = L(N4.map(function (m, k) { return [m, (KPT[k] * 4608 / 1e6).toFixed(3) + " / " + (KPT[k] * 66048 / 1e6).toFixed(2) + " GB"]; }),
+          "per user · KV per token × slot: typical 4,608 / extreme 66,048 tokens (split-slot formula, 2.1)", "每人・每 token KV × 每 slot：一般 4,608／極端 66,048 tokens（切 slot 公式，2.1）");
         var old = vfFlow([["Requests at once, per model", "同時請求數（每模型）", s1, s1], ["KV per request, per model", "每請求 KV（每模型）", s2, s2], ["Memory per model on one GPU", "每模型在一張卡上的顯存", s3, s3]]);
         return vfFlow([["Requests at once", "同時請求數", n1, n1], ["KV per request, per model", "每請求 KV（每個模型）", n2, n2]]) +
-          '<div style="border:1px solid rgba(159,216,255,.5);padding:8px 12px;margin:8px 0"><p style="font-size:18px;font-weight:700;margin:0 0 4px"><span class="cz-vf-fn">3</span> ' + bi("Memory per GPU: pick model, scenario, copies, users and GPUs", "每卡顯存：選模型、情境、份數、人數與卡數") + "</p>" +
-          '<div data-ts-tubes="config"></div><p class="cz-fine">' + bi("Measured only for 1 copy × 13 users (typical; nvidia-smi peak per GPU). Others: weights + KV(13 measured) + (P − 13) × per-user increment (Gemma 0.31, Qwen3.6 0.17, Qwen3.8 0.47, Inkling ≈0.4 GB incl. runtime) + runtime; copies repeat weights and runtime. Extreme uses the 12/28-fit prediction. Load check on 3 copies × 4/5 users runs from 18:30.", "只有 1 份 × 13 人是實測（一般情境，nvidia-smi 每卡高峰）。其他＝權重＋KV(13 人實測)＋(P−13)×每人增量（Gemma 0.31、Qwen3.6 0.17、Qwen3.8 0.47、Inkling 約 0.4 GB 含開銷）＋開銷；多份時權重與開銷重複計。極端用 12/28 擬合預測。3 份 × 4／5 人的載入驗證 18:30 起實測。") + "</p></div>" +
+          '<div style="border:1px solid rgba(159,216,255,.5);padding:8px 12px;margin:8px 0"><p style="font-size:18px;font-weight:700;margin:0 0 4px"><span class="cz-vf-fn">3</span> ' + bi("Memory per GPU (split-slot formula): pick model, scenario, copies, users and GPUs", "每卡顯存（切 slot 公式）：選模型、情境、份數、人數與卡數") + "</p>" +
+          '<div data-ts-tubes="config"></div><p class="cz-fine">' + bi("1 copy × 13 users is load-measured (typical and extreme). Other mixes use the split-slot formula (2.1): weights + KV per token × users × slot + runtime per copy; copies repeat weights and runtime. Load check on 3 copies × 4/5 users runs tonight.", "1 份 × 13 人為載入實測（一般與極端）。其他組合用切 slot 公式（2.1）：每份＝權重＋每 token KV × 人數 × 每 slot＋開銷；多份時權重與開銷重複計。3 份 × 4／5 人的載入驗證今晚實測。") + "</p></div>" +
           '<details class="cz-vkvd"><summary>' + bi("Old design: 3 models on one GPU (12/28)", "舊設計：3 模型同卡（12/28）") + "</summary>" + old + "</details>";
       })() +
       visPlugIn() + layer +

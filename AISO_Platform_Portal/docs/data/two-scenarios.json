@@ -1217,12 +1217,12 @@
     "情境：一般＝對話 4K＋長文本 4K；極端＝對話 64K（先讀整份文件）＋長文本 16K（追問 8 輪）。100 人一直送，屬於壓力上限。"
    ],
    [
-    "8-GPU chart: one model at a time on all 8 GPUs (RTX PRO 6000, 96 GB each), about 12.5 users per GPU (4 GPUs × 13, 4 GPUs × 12). Bars are the measured nvidia-smi peak per GPU, split by the 12/28 load fit.",
-    "8 卡圖：一次一個模型跑滿 8 卡（RTX PRO 6000，每卡 96 GB），每卡約 12.5 人（4 張 13 人、4 張 12 人）。直條為 nvidia-smi 每卡實測高峰，依 12/28 載入擬合拆項。"
+    "8-GPU chart: one model at a time on all 8 GPUs (RTX PRO 6000, 96 GB each), about 12.5 users per GPU. Bars use the split-slot formula fitted on load-only measurements (13 slots, typical and extreme); it is within 3% of them.",
+    "8 卡圖：一次一個模型跑滿 8 卡（RTX PRO 6000，每卡 96 GB），每卡約 12.5 人。直條用切 slot 公式（13 slot 只載入實測，一般與極端兩點），與實測差不到 3%。"
    ],
    [
-    "Extreme memory is a prediction saved before the run (12/28 fit, 13 slots, ctx 559,360; converted from GiB). ctx 559,360 is beyond the fitted range (max 87,040), so it is an extrapolation; a single-GPU load check differed by about 1%; the peak with 100 users at once will be measured tonight. Inkling has no fit, so no prediction.",
-    "極端情境顯存為開跑前存檔的預測（12/28 擬合、13 slot、ctx 559,360，GiB 已換算成 GB）。ctx 559,360 超出擬合範圍（最大 87,040），屬外推；單卡載入實測差約 1%，100 人同時使用時的高峰待今晚實測。Inkling 沒有擬合，無預測。"
+    "Extreme memory per GPU (13 slots × 66,048) is from the load-only measurement; the peak with 100 users at once will be measured when the extreme run happens.",
+    "極端情境每卡顯存（13 slot × 66,048）來自只載入實測；100 人同時使用時的高峰待極端情境實跑時量測。"
    ],
    [
     "Stress limit: 100 requests always in flight, no typing pauses; this is the upper bound of load, not everyday rhythm.",
@@ -1237,12 +1237,12 @@
     "一台人數：以 100 人實測換算（每人速度與同時人數成反比），取 ≥12 tok/s；推估，待實測。"
    ],
    [
-    "Formula: the page formula overestimates GPU memory by 24–25% (it adds a 1.15 margin and 5 GB overhead); the fit from the 12/28 load measurements is within 1.3%. Suggest Customize 2.2 use the fitted version.",
-    "公式：頁面公式高估顯存 24～25%（多算了 1.15 餘裕和 5 GB 開銷）；12/28 實測擬合誤差 ≤1.3%。Customize 2.2 建議改用擬合版。"
+    "Formula: the old page formula overestimated memory by 24–25% (5 GB runtime and ×1.15); Customize now uses the split-slot formula, within 3% of the load measurements.",
+    "公式：舊頁面公式高估顯存 24～25%（開銷 5 GB 又乘 1.15）；Customize 已改用切 slot 公式，和載入實測差不到 3%。"
    ],
    [
-    "Fit range np ≤5; the typical scenario is inside it; the extreme scenario (ctx 559,360) is an extrapolation and will be checked after its run.",
-    "擬合範圍 np ≤5；一般情境在範圍內；極端情境（ctx 559,360）屬外推，跑完會再驗證。"
+    "Still to check: how much of the runtime is fixed and how much grows per slot; tonight's 3 copies × 4/5 slots load run splits it (Gemma 67.3 GB if fixed, 58.2 GB if per slot).",
+    "待驗證：開銷中固定與每 slot 各占多少；今晚同模型 3 份（每份 4／5 slot）的實測會拆開（Gemma 開銷固定則 67.3 GB、隨 slot 則 58.2 GB）。"
    ],
    [
     "Inkling: long text uses an empty-thinking prefill + /completion; tool questions use the chat API with short thinking (about 60 characters) counted as output; its tokenizer counts about 15% more tokens for the same text. Inkling ran only the long-answer version.",
@@ -1268,55 +1268,61 @@
     "name": "Gemma 4 26B",
     "typ": {
      "w": 17.0,
-     "kv": 4.1,
-     "oh": 1.3,
-     "tot": 22.2,
+     "kv": 1.23,
+     "oh": 4.9,
+     "tot": 23.2,
      "v": 10.5,
      "ttft": 7.9,
      "users": 85,
      "mach": 2,
      "mach20": 2,
      "users20": 50,
-     "cps": 12
+     "cps": 12,
+     "kpt": 20.6,
+     "slot": 4608
     },
     "ext": {
      "w": 17.0,
-     "kv": 14.8,
-     "oh": 1.3,
-     "tot": 33.1,
-     "pred": true
+     "kv": 17.69,
+     "oh": 4.9,
+     "tot": 39.6,
+     "kpt": 20.6,
+     "slot": 66048
     }
    },
    {
     "name": "Qwen3.6 35B",
     "typ": {
      "w": 22.1,
-     "kv": 2.2,
-     "oh": 0.6,
-     "tot": 24.7,
+     "kv": 1.23,
+     "oh": 1.1,
+     "tot": 24.5,
      "v": 16.8,
      "ttft": 7.4,
      "users": 130,
      "mach": 1,
      "mach20": 2,
      "users20": 80,
-     "cps": 20
+     "cps": 20,
+     "kpt": 20.6,
+     "slot": 4608
     },
     "ext": {
      "w": 22.1,
-     "kv": 12.9,
-     "oh": 0.6,
-     "tot": 35.7,
-     "pred": true
+     "kv": 17.69,
+     "oh": 1.1,
+     "tot": 40.9,
+     "kpt": 20.6,
+     "slot": 66048
     }
    },
    {
     "name": "Qwen3.8 27B",
     "typ": {
      "w": 16.6,
-     "kv": 6.1,
-     "oh": 0.1,
-     "tot": 22.5,
+     "kv": 3.93,
+     "oh": 1.8,
+     "tot": 22.3,
      "v": 9.9,
      "ttft": 13.5,
      "users": 80,
@@ -1324,34 +1330,49 @@
      "mach": 2,
      "mach20": 2,
      "users20": 50,
-     "cps": 12
+     "cps": 12,
+     "kpt": 65.6,
+     "slot": 4608
     },
     "ext": {
      "w": 16.6,
-     "kv": 39.3,
-     "oh": 0.1,
-     "tot": 56.0,
-     "pred": true
+     "kv": 56.33,
+     "oh": 1.8,
+     "tot": 74.7,
+     "kpt": 65.6,
+     "slot": 66048
     }
    },
    {
     "name": "Inkling 2 Mini",
     "typ": {
      "w": 16.6,
-     "kvoh": 5.1,
-     "tot": 21.7,
+     "tot": 22.3,
      "v": 5.6,
      "ttft": 31.9,
      "users": 45,
      "mach": 3,
      "mach20": 4,
      "users20": 28,
-     "cps": 6
+     "cps": 6,
+     "oh": 3.7,
+     "kpt": 33.0,
+     "slot": 4608,
+     "kv": 1.98
     },
     "ext": {
-     "none": true
+     "w": 16.6,
+     "oh": 3.7,
+     "kpt": 33.0,
+     "slot": 66048,
+     "kv": 28.33,
+     "tot": 48.7
     }
    }
+  ],
+  "basis": [
+   "Split-slot formula from load-only measurements on PRO6000-HPE-2 (13 slots, typical and extreme): per GPU = weights + KV per token × (NP × slot length) + runtime; slot = input + output (typical 4,608, extreme 66,048).",
+   "切 slot 公式（PRO6000-HPE-2 只載入實測，13 slot，一般與極端兩點）：每卡＝權重＋每 token KV ×（NP × 每 slot 長度）＋開銷；每 slot＝輸入＋輸出（一般 4,608、極端 66,048）。"
   ]
  }
 }
