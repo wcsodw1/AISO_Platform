@@ -1004,8 +1004,8 @@
  },
  "grid": {
   "title": [
-   "2 scenarios × 4 models · per-user tok/s (long answers, split slots; 3-round range)",
-   "2 種情境 × 4 個模型・每人 tok/s（長回答版、切 slot，3 輪範圍）"
+   "2 scenarios × 4 models · per-user tok/s (long answers, per-user KV split; 3-round range)",
+   "2 種情境 × 4 個模型・每人 tok/s（長回答版、每人 KV 分開，3 輪範圍）"
   ],
   "models": [
    "Gemma 4 26B",
@@ -1102,7 +1102,7 @@
   "how": [
    [
     "Each GPU runs its own copy of the same model (llama.cpp, one server per GPU).",
-    "每張卡各跑一份同一個模型（llama.cpp，一卡一個服務）。"
+    "每張卡各跑同一個模型 1 slot（llama.cpp，一卡一個服務）。"
    ],
    [
     "GPUs 0–3 always hold 13 requests in flight and GPUs 4–7 hold 12, so 100 in total at every moment (measured).",
@@ -1138,8 +1138,8 @@
    ]
   ],
   "big": [
-   "Per-user tok/s (long answers, split slots, median of 3 rounds)",
-   "每人 tok/s（長回答版、切 slot，3 輪中位數）"
+   "Per-user tok/s (long answers, per-user KV split, median of 3 rounds)",
+   "每人 tok/s（長回答版、每人 KV 分開，3 輪中位數）"
   ],
   "rows": [
    {
@@ -1221,8 +1221,8 @@
     "情境：一般＝對話 4K＋長文本 4K；極端＝對話 64K（先讀整份文件）＋長文本 16K（追問 8 輪）。100 人一直送，屬於壓力上限。"
    ],
    [
-    "8-GPU chart: one model at a time on all 8 GPUs (RTX PRO 6000, 96 GB each), about 12.5 users per GPU. Bars use the split-slot formula fitted on load-only measurements (13 slots, typical and extreme); it is within 3% of them.",
-    "8 卡圖：一次一個模型跑滿 8 卡（RTX PRO 6000，每卡 96 GB），每卡約 12.5 人。直條用切 slot 公式（13 slot 只載入實測，一般與極端兩點），與實測差不到 3%。"
+    "8-GPU chart: one model at a time on all 8 GPUs (RTX PRO 6000, 96 GB each), about 12.5 users per GPU. Bars use the per-user-KV formula fitted on load-only measurements (13 slots, typical and extreme); it is within 3% of them.",
+    "8 卡圖：一次一個模型跑滿 8 卡（RTX PRO 6000，每卡 96 GB），每卡約 12.5 人。直條用每人 KV 分開 公式（13 slot 只載入實測，一般與極端兩點），與實測差不到 3%。"
    ],
    [
     "Extreme memory per GPU (13 slots × 66,048) is from the load-only measurement; the peak with 100 users at once will be measured when the extreme run happens.",
@@ -1241,12 +1241,12 @@
     "一台人數：以 100 人實測換算（每人速度與同時人數成反比），取 ≥12 tok/s；推估，待實測。"
    ],
    [
-    "Formula: the old page formula overestimated memory by 24–25% (5 GB runtime and ×1.15); Customize now uses the split-slot formula, within 3% of the load measurements.",
-    "公式：舊頁面公式高估顯存 24～25%（開銷 5 GB 又乘 1.15）；Customize 已改用切 slot 公式，和載入實測差不到 3%。"
+    "Formula: the old page formula overestimated memory by 24–25% (5 GB runtime and ×1.15); Customize now uses the per-user-KV formula, within 3% of the load measurements.",
+    "公式：舊頁面公式高估顯存 24～25%（開銷 5 GB 又乘 1.15）；Customize 已改用每人 KV 分開 公式，和載入實測差不到 3%。"
    ],
    [
     "Still to check: how much of the runtime is fixed and how much grows per slot; tonight's 3 copies × 4/5 slots load run splits it (Gemma 67.3 GB if fixed, 58.2 GB if per slot).",
-    "待驗證：開銷中固定與每 slot 各占多少；今晚同模型 3 份（每份 4／5 slot）的實測會拆開（Gemma 開銷固定則 67.3 GB、隨 slot 則 58.2 GB）。"
+    "待驗證：開銷中固定與每 slot 各占多少；今晚單卡 3 slots × NP 1／3／4／5的實測會拆開（Gemma 開銷固定則 67.3 GB、隨 slot 則 58.2 GB）。"
    ],
    [
     "Inkling: long text uses an empty-thinking prefill + /completion; tool questions use the chat API with short thinking (about 60 characters) counted as output; its tokenizer counts about 15% more tokens for the same text. Inkling ran only the long-answer version.",
@@ -1261,8 +1261,8 @@
     "為什麼即時畫面看起來蠻快：重播用該筆的實測速度播放。10 tok/s 約等於每秒 12 個中文字（每 token 字數由實測回答算出：Gemma 1.15、Qwen3.6 1.22、Qwen3.8 1.25、Inkling 0.99），比一般閱讀速度快（閱讀速度數字待查證），所以畫面看起來順。這不代表人數上限沒有問題：分級門檻 20 tok/s 是為長回答和尖峰保留的餘裕；首字 p95 7～32 秒是排隊造成的，重播只播中位數那一筆，看不到。"
    ],
    [
-    "Split slots vs unified KV: the main table uses split slots (the formula is defined on them). The effect on speed depends on the model: Gemma 0%, Qwen3.6 −6%, Qwen3.8 −10%, Inkling +68%; cause under investigation. Unified comparison: Gemma 10.1–10.7, Qwen3.6 16.0–17.2, Qwen3.8 9.7–10.2, Inkling 5.3–5.9 (first token 25–32 s; split slots 13.8–14.6 s). Inkling split slots: 0 failures, 22.6 GB per GPU (formula 22.4, +0.8%). Users per machine and machine counts scale the measured speed (estimates).",
-    "切 slot 與 unified 對照：主表用切 slot（公式以切 slot 定義）。切 slot 對速度的影響要看模型：Gemma 0%、Qwen3.6 −6%、Qwen3.8 −10%、Inkling +68%，原因待查。unified 對照：Gemma 10.1～10.7、Qwen3.6 16.0～17.2、Qwen3.8 9.7～10.2、Inkling 5.3～5.9（首字 25～32 秒；切 slot 13.8～14.6 秒）。Inkling 切 slot：失敗 0、每卡 22.6 GB（公式 22.4，+0.8%）。一台可服務人數與台數依實測速度等比換算（推估）。"
+    "Per-user KV split vs unified KV: the main table uses per-user KV split (the formula is defined on them). The effect on speed depends on the model: Gemma 0%, Qwen3.6 −6%, Qwen3.8 −10%, Inkling +68%; cause under investigation. Unified comparison: Gemma 10.1–10.7, Qwen3.6 16.0–17.2, Qwen3.8 9.7–10.2, Inkling 5.3–5.9 (first token 25–32 s; per-user KV split 13.8–14.6 s). Inkling per-user KV split: 0 failures, 22.6 GB per GPU (formula 22.4, +0.8%). Users per machine and machine counts scale the measured speed (estimates).",
+    "每人 KV 分開 與 unified 對照：主表用每人 KV 分開（公式以每人 KV 分開 定義）。每人 KV 分開 對速度的影響要看模型：Gemma 0%、Qwen3.6 −6%、Qwen3.8 −10%、Inkling +68%，原因待查。unified 對照：Gemma 10.1～10.7、Qwen3.6 16.0～17.2、Qwen3.8 9.7～10.2、Inkling 5.3～5.9（首字 25～32 秒；每人 KV 分開 13.8～14.6 秒）。Inkling 每人 KV 分開：失敗 0、每卡 22.6 GB（公式 22.4，+0.8%）。一台可服務人數與台數依實測速度等比換算（推估）。"
    ]
   ]
  },
@@ -1306,6 +1306,17 @@
      "ext": {
       "load": 37829
      }
+    },
+    "meas3": {
+     "1": {
+      "gb": 54.7,
+      "v": 82.3,
+      "ttft": 1.34,
+      "agg": 143
+     },
+     "3": {
+      "gb": 57.2
+     }
     }
    },
    {
@@ -1341,6 +1352,17 @@
      },
      "ext": {
       "load": 39057
+     }
+    },
+    "meas3": {
+     "1": {
+      "gb": 67.6,
+      "v": 75.6,
+      "ttft": 1.24,
+      "agg": 160
+     },
+     "3": {
+      "gb": 68.5
      }
     }
    },
@@ -1379,6 +1401,14 @@
      "ext": {
       "load": 71447
      }
+    },
+    "meas3": {
+     "1": {
+      "gb": 50.3,
+      "v": 22.3,
+      "ttft": 3.18,
+      "agg": 53
+     }
     }
    },
    {
@@ -1415,13 +1445,21 @@
      "ext": {
       "load": 46503
      }
+    },
+    "meas3": {
+     "1": {
+      "gb": 52.2,
+      "v": 34.9,
+      "ttft": 2.75,
+      "agg": 79
+     }
     }
    }
   ],
   "basis": [
    "Split-slot formula from load-only measurements on PRO6000-HPE-2 (13 slots, typical and extreme): per GPU = weights + KV per token × (NP × slot length) + runtime; slot = input + output (typical 4,608, extreme 66,048).",
-   "切 slot 公式（PRO6000-HPE-2 只載入實測，13 slot，一般與極端兩點）：每卡＝權重＋每 token KV ×（NP × 每 slot 長度）＋開銷；每 slot＝輸入＋輸出（一般 4,608、極端 66,048）。"
+   "每人 KV 分開 公式（PRO6000-HPE-2 只載入實測，13 slot，一般與極端兩點）：每卡＝權重＋每 token KV ×（NP × 每 slot 長度）＋開銷；每 slot＝輸入＋輸出（一般 4,608、極端 66,048）。"
   ],
-  "measNote": "1 copy × 13 users, split slots, 8 GPUs; typical slot 4,864 (ctx 63,232), extreme slot 66,304 (ctx 861,952), load only"
+  "measNote": "1 copy × 13 users, per-user KV split, 8 GPUs; typical slot 4,864 (ctx 63,232), extreme slot 66,304 (ctx 861,952), load only"
  }
 }
