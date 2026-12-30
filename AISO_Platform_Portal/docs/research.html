@@ -78,7 +78,7 @@
       <a class="pg-back" href="./"><span aria-hidden="true">←</span> Home<small class="zhs">返回首頁</small></a>
       <!-- David 2026-12-17 「Research Dashboard」 -->
       <h1>RESEARCH DASHBOARD</h1>
-      <style>.rd-up{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:36px 0 6px}.rd-up-h{color:#d6b26b;font-weight:800;letter-spacing:.02em;font-size:24px;text-decoration:none}.rd-up-h:hover{color:#ffd27a}.rd-up-h span{margin-left:8px;font-size:16px;font-weight:600;letter-spacing:0}.rd-up-d{color:#a3a9b5;font-size:16px}.rd-up ol{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 0;padding:0;list-style:none;flex-basis:100%}.rd-up li a{display:inline-flex;gap:8px;align-items:baseline;padding:6px 12px;border:1px solid rgba(243,239,229,.22);color:#f3efe5;text-decoration:none;font-size:17px;line-height:1.4}.rd-up li a:hover{border-color:#d8c779}.rd-up li b{color:#d6b26b;font-size:16px}.rd-up li i{font-style:normal;color:#a3a9b5;font-size:16px}.rd-up small.zhs{font-size:inherit}</style>
+      <style>.rd-up{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:36px 0 6px}.rd-up-h{color:#d6b26b;font-weight:800;letter-spacing:.02em;font-size:24px;text-decoration:none}.rd-up-h:hover{color:#ffd27a}.rd-up-h span{margin-left:8px;font-size:16px;font-weight:600;letter-spacing:0}.rd-up-d{color:#a3a9b5;font-size:16px}.rd-up ol{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:8px 0 0;padding:0;list-style:none;flex-basis:100%}.rd-up-more{flex-basis:100%;margin:8px 0 0}.rd-up-more>summary{cursor:pointer;color:#9fd8ff;font-size:16px}.rd-up li a{max-width:100%;flex-wrap:wrap}.rd-up li a{display:inline-flex;gap:8px;align-items:baseline;padding:6px 12px;border:1px solid rgba(243,239,229,.22);color:#f3efe5;text-decoration:none;font-size:17px;line-height:1.4}.rd-up li a:hover{border-color:#d8c779}.rd-up li b{color:#d6b26b;font-size:16px}.rd-up li i{font-style:normal;color:#a3a9b5;font-size:16px}.rd-up small.zhs{font-size:inherit}</style>
     </section>
     <section class="bh-panel" id="tabSota">
       <div class="sp-col bh-sota-col todo"><div class="spm" id="rdAll" aria-live="polite"></div></div>
@@ -305,7 +305,9 @@ var G=function(S){if(!S.studies)return S;var all=[].concat.apply([],S.sections.f
   var when=function(r){return((/預計\s*(.+)$/.exec(r.time_zh||"")||[])[1])||""},ds=q.map(when),one=ds.length&&ds.every(function(d){return d===ds[0]})?ds[0]:"";
   var li=function(r,tag){return '<li><a href="'+esc(r.href||"#status")+'" title="'+esc((r.what_zh||"")+(r.time_zh?"｜"+r.time_zh:""))+'"><b>'+tag+"</b>"+(S.studies?bi(r.en,r.zh):bi(cut(r.en),cut(r.zh)))+(one||!r.queue?"":' <i>'+esc(when(r))+"</i>")+"</a></li>"};
   box.innerHTML='<a class="rd-up-h" href="#status">Upcoming<span>接下來</span></a>'+(one?'<span class="rd-up-d">'+esc(one)+"</span>":"")+
-   "<ol>"+now.map(function(r){return li(r,S.studies?bi("Running","進行中"):"▶")}).join("")+q.map(function(r,i){return li(r,String(i+1))}).join("")+"</ol>";
+   /* David 12/30 「可以往下排列嗎 這樣很亂 超過三個需點擊展開」: one per line; the first 3 show, the rest open on click */
+   (function(){var L=now.map(function(r){return li(r,S.studies?bi("Running","進行中"):"▶")}).concat(q.map(function(r,i){return li(r,String(i+1))}));
+    return "<ol>"+L.slice(0,3).join("")+"</ol>"+(L.length>3?'<details class="rd-up-more"><summary>'+bi(L.length-3+" more (click to open)","還有 "+(L.length-3)+" 項（點擊展開）")+"</summary><ol>"+L.slice(3).join("")+"</ol></details>":"")})();
   /* the overview is re-drawn on every tab change: put the block back each time the overview section appears */
   var all=document.getElementById("rdAll"),put=function(){var ps=all&&all.querySelector(".al-ps");if(ps&&!ps.contains(box))ps.appendChild(box)};put();if(all)new MutationObserver(put).observe(all,{childList:true,subtree:true});
  }).catch(function(){});
