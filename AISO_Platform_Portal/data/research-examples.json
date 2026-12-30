@@ -4057,12 +4057,12 @@
  },
  "scenarios": {
   "title": [
-   "Two scenarios: 100 users on 8 GPUs, typical and extreme — prepared, not tested yet",
-   "兩種情境：100 人、8 卡，一般與極端，已規劃、尚未測試"
+   "Typical vs extreme load: how many users one 8-GPU machine serves at everyday and at the longest lengths — pending test",
+   "一般與極端使用：同一台 8 卡機器在平常長度與最長用法下能服務幾人，待測"
   ],
   "story": [
-   "PRO6000-HPE-2, 8 GPUs, the same three models on every GPU as on 12/29. 100 users: 30% general chat, 70% long text. Typical 4K / 4K; extreme 64K / 16K.",
-   "PRO6000-HPE-2，8 卡，每張卡三個模型同 12/29。100 人：30% 一般對話、70% 長文本。一般 4K／4K；極端 64K／16K。"
+   "One 8-GPU RTX PRO 6000 machine, 100 users at once: 30% general chat, 70% long text. Typical 4K / 4K; extreme 64K / 16K. One model at a time on all 8 GPUs; Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B and Inkling 2 Mini take turns. 3 models on one GPU is a control only.",
+   "1 台 8 卡 RTX PRO 6000，100 人同時使用：30% 一般對話、70% 長文本。一般 4K／4K；極端 64K／16K。一次只放 1 個模型、8 卡都放它；Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B、Inkling 2 Mini 輪流各測一次。3 模型同卡只當對照。"
   ],
   "chips": [
    {
@@ -4072,9 +4072,9 @@
     "good": true
    },
    {
-    "v": "30 / 70%",
-    "en": "general chat / long text",
-    "zh": "一般對話／長文本",
+    "v": "4 × 2",
+    "en": "models × scenarios, one model at a time",
+    "zh": "模型 × 情境，一次一個模型",
     "good": true
    },
    {
@@ -4088,36 +4088,36 @@
    [
     "Use when",
     "採用",
-    "Sizing for heavy daily use",
-    "評估大量日常使用之容量",
+    "Sizing before long-document use",
+    "長文件用法導入前之容量評估",
     [
      [
-      "Typical: everyday lengths; extreme: the longest uses",
-      "一般為日常長度；極端為最長用法"
+      "Short inputs alone overstate how many users a machine can serve",
+      "僅看短輸入會高估單機可服務人數"
      ]
     ]
    ],
    [
     "Benefit",
     "效益",
-    "Upper bound per machine",
-    "單機承載上限",
+    "Users within the bar at both lengths",
+    "兩種長度下各能達標之人數",
     [
      [
-      "Shows how far speed drops from typical to extreme",
-      "呈現由一般到極端時速度下降幅度"
+      "Pending test",
+      "待測"
      ]
     ]
    ],
    [
     "Setting",
     "設定",
-    "Same as 12/29",
-    "與 12/29 相同",
+    "One model on all 8 GPUs",
+    "單一模型使用全部 8 卡",
     [
      [
-      "Q4_K_M, KV f16, answers up to 512 tokens, 3 rounds, cache off",
-      "Q4_K_M、KV f16、回答最多 512 token、3 輪、快取關閉"
+      "Q4_K_M, KV f16, thinking off, answers up to 512 tokens, cache off, 3 rounds",
+      "Q4_K_M、KV f16、不開思考模式、回答最多 512 token、快取關閉、3 輪"
      ]
     ]
    ],
@@ -4138,31 +4138,31 @@
    [
     "Questions",
     "研究問題",
-    "With 100 users at everyday lengths, how many tokens per second does each user get? At the longest lengths, how far does it drop?",
-    "100 人同時使用、日常長度下，每人每秒可得多少 token？最長用法下下降至多少？"
+    "At everyday lengths and at the longest uses, how fast is each user and how long is the first-token wait for each model alone on the whole machine?",
+    "平常長度與最長用法下，各模型獨自使用整台時，每人速度與首字等待各為多少？"
    ],
    [
     "Method",
     "測試方法",
-    "A new request starts as soon as one finishes. Every request is single-shot with cache off (cache_n must be 0). New questions only, no reuse.",
-    "做完一個馬上補一個；每筆皆為單次請求且關閉快取（cache_n 須為 0）；僅使用未用過之題目。"
+    "4 models × 2 scenarios × 3 rounds = 24 rounds, about 3 hours; each model's typical run is the baseline for its extreme run. A new request starts as soon as one finishes; cache off (cache_n 0); no repeated questions.",
+    "4 個模型 × 2 種情境 × 3 輪＝24 輪，約 3 小時；各模型之一般情境即其極端情境之基準。做完一個隨即補下一個；快取關閉（cache_n 0）；題目不重複。"
    ],
    [
     "Limitations",
     "研究限制",
-    "Not tested yet; scripts, input samples and dataset licenses are in preparation.",
-    "尚未測試；腳本、輸入範例與資料集授權準備中。"
+    "Not tested yet; the run waits for approval and for a decision on the question set.",
+    "尚未測試；開跑待核准及題目決定。"
    ],
    [
     "Future work",
     "後續工作",
-    "After approval, run typical and extreme, 3 rounds each, and add the results here and in the HPE-2 report.",
-    "核准後執行一般與極端各 3 輪，結果補於本頁及 HPE-2 報告。"
+    "Run, then fill in tok/s per user, first token p50 / p95, whole-machine output, stalls, per-GPU load and memory peak.",
+    "實測後補上每人 tok/s、首字 p50／p95、整台輸出、中途卡頓、各卡負載與顯存高峰。"
    ]
   ],
   "note": [
-   "Spec from R&D, 12/30. Fixed conditions match the 12/29 run so results can be compared.",
-   "規格來源：研發部 12/30。固定條件與 12/29 相同，以便比較。"
+   "Fixed conditions match the 12/29 run so results can be compared. Results stay blank until measured.",
+   "固定條件與 12/29 相同，以便比較。未實測前不放結果。"
   ]
  }
 }

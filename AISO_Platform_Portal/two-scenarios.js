@@ -11,7 +11,7 @@
 .ts-w .ts-warn{margin:14px 0;padding:10px 14px;border:1px solid rgba(232,196,106,.45);border-radius:8px;color:#e9e5da}.ts-w .table-wrap{overflow-x:auto}
 .ts-w small.zhs{white-space:normal!important}.ts-w code{font-size:16px;overflow-wrap:anywhere}.ts-w a{color:#9fd8ff;overflow-wrap:anywhere}
 .ts-nav{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 14px}.ts-nav a,.ts-zip{display:inline-block;padding:8px 14px;border:1px solid rgba(159,216,255,.45);border-radius:8px;font-size:16px;font-weight:700;text-decoration:none}
-.ts-zip{margin:4px 0 10px}.ts-w details{margin:6px 0}.ts-w summary{cursor:pointer;font-size:16px;color:#9fd8ff}.ts-w details ul{margin:6px 0;padding-left:20px;columns:2 220px}
+.ts-zip{margin:4px 0 10px}.ts-w details{margin:6px 0}.ts-w summary{cursor:pointer;font-size:16px;color:#9fd8ff}.ts-w details ul{margin:6px 0;padding-left:20px}.ts-w td>details ul{columns:2 220px}
 @media(max-width:600px){.ts-w th,.ts-w td{padding:8px 6px}.ts-w table{min-width:600px}}`;
   document.head.insertAdjacentHTML("beforeend", `<style>${css}</style>`);
   const tab = (head, rows) => `<div class="table-wrap"><table><thead><tr>${head.map(h => `<th>${bi(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -24,11 +24,18 @@
       const nav = D.links ? `<div class="ts-nav">${D.links.filter(l => l.k !== here).map(l => `<a href="${esc(l.href)}">${bi(l.label)}</a>`).join("")}</div>` : "";
       const H = b.getAttribute("data-h") || "h3", h = t => `<${H} class="ts-h">${bi(t)}</${H}>`;
       b.classList.add("ts-w");
+      const two = x => (Array.isArray(x) ? bi(x) : esc(x));
+      const cell = (m, r) => `<code>${esc(m.cell + r.cell)}</code><br>${res}`;
       b.innerHTML = nav + `<p>${bi(D.lead)}</p>` +
-        tab([["Scenario", "情境"], ["Cell", "格子"], ["Users and GPUs", "人數與卡"], ["30% general chat", "30% 一般對話"], ["70% long text", "70% 長文本"], ["Result", "結果"]],
-          D.rows.map(r => [`<b>${bi(r.name)}</b>`, `<code>${esc(r.cell || "")}</code>`, bi(r.users), bi(r.chat), bi(r.long), res])) +
-        h(["What each workload looks like", "實際使用情境"]) + `<ul>${D.workload.map(t => `<li>${bi(t)}</li>`).join("")}</ul>` +
+        tab([["Scenario", "情境"], ["Users and GPUs", "人數與卡"], ["30% general chat", "30% 一般對話"], ["70% long text", "70% 長文本"]],
+          D.rows.map(r => [`<b>${bi(r.name)}</b>`, bi(r.users), bi(r.chat), bi(r.long)])) +
         `<p class="ts-warn">${bi(["⚠ " + D.stress[0], "⚠ " + D.stress[1]])}</p>` +
+        (D.models ? h(["Cells: one model at a time", "格子：一次一個模型"]) +
+          tab([["#", "#"], ["Model", "模型"], ["How", "怎麼測"], ["Typical", "一般"], ["Extreme", "極端"]], D.models.map(m => [two(m.n), `<b>${two(m.name)}</b>`, bi(m.how), cell(m, D.rows[0]), cell(m, D.rows[1])])) +
+          (D.matrix_note ? `<p>${bi(D.matrix_note)}</p>` : "") : "") +
+        h(["What each workload looks like", "實際使用情境"]) + `<ul>${D.workload.map(t => `<li>${bi(t)}</li>`).join("")}</ul>` +
+        (D.common ? `<details><summary>${bi(["Common conditions and what is measured", "共同條件與要量的數字"])}</summary><ul>${D.common.concat(D.measures || []).map(t => `<li>${bi(t)}</li>`).join("")}</ul></details>` : "") +
+        (D.est ? `<details><summary>${bi(["Notes · estimate", "備註・估算"])}</summary><p>${bi(D.est)}</p></details>` : "") +
         h(["Scripts and input documents", "腳本與輸入文件"]) +
         (D.zip ? `<a class="ts-zip" href="${esc(D.zip.href)}" download>${bi(D.zip.label)} ↓</a>` : "") +
         tab([["Item", "項目"], ["Content", "內容"], ["Download", "下載"]], D.files.map(f => [bi(f.item), bi(f.what), files(f)])) +

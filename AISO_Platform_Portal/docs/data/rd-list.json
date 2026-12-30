@@ -1204,9 +1204,9 @@
    "task": "Two Scenarios",
    "zh": "兩種情境",
    "priority": "P1",
-   "owner": null,
+   "owner": "David",
    "status": "wait",
-   "desc": "100 人、8 卡，一般（4K／4K）與極端（64K／16K）兩種情境的壓力上限；腳本與輸入文件準備中",
+   "desc": "100 人、8 卡，一次一個模型（4 個模型輪流），一般（4K／4K）與極端（64K／16K）的壓力上限；腳本與輸入文件已上線，開跑等待核准",
    "href": "scenarios-report.html",
    "added": "2026-12-30",
    "done": null,
@@ -1218,8 +1218,8 @@
    ],
    "now": {
     "kind": "idle",
-    "zh": "準備中（腳本與輸入文件）；開跑等待核准",
-    "en": "In preparation (scripts and input documents); the run waits for approval",
+    "zh": "待核准：等題目決定後開跑（24 輪，約 3 小時）",
+    "en": "Waiting for approval: runs once the question set is decided (24 rounds, about 3 h)",
     "as_of": "2026-12-30"
    }
   }

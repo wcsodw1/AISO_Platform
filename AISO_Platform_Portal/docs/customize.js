@@ -2228,7 +2228,7 @@
       } else {
         /* colors from HPE2.grades (set 12/28): tok/s >=20 green, 12-20 amber, <12 red; first token <=5 s green, >5 s amber */
         var G = HPE2.grades || { tok: [20, 12], ttft: [5] }, gk = function (v) { return v >= G.tok[0] ? "g" : v >= G.tok[1] ? "o" : "r"; };
-        h += (HPE2.runs7 || []).map(function (r) {
+        h += (HPE2.runs7 || []).filter(function (r) { return r.st !== "cancel"; }).map(function (r) {
           var lv = (r.lv || []).map(function (x) {
             if (x.rerun) return '<br><span class="cz-h7">' + hbi(x.n + " at once: rerunning", x.n + " 人同時：重跑中") + (x.why ? hbi(" (" + x.why[0] + ")", "（" + x.why[1] + "）") : "") + "</span>";
             return '<br><span class="cz-h7">' + hbi(x.n + " at once" + (x.partial ? " (" + x.rounds + " rounds so far)" : "") + ": ", x.n + " 人同時" + (x.partial ? "（目前 " + x.rounds + " 輪）" : "") + "：") +

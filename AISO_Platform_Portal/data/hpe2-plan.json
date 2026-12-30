@@ -475,10 +475,10 @@
       "k": "redis",
       "en": "LiteLLM + Redis, 8 processes",
       "zh": "LiteLLM＋Redis 8 個程序",
-      "st": "todo",
+      "st": "cancel",
       "note": [
-        "New, unused questions (being prepared); reusing questions needs approval",
-        "用新的、未用過的題目（準備中）；重複使用須先同意"
+        "Removed 12/30",
+        "12/30 移除"
       ],
       "prog": [
         "To be tested: Redis must be installed first",

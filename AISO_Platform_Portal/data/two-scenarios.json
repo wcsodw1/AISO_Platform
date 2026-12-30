@@ -1,12 +1,12 @@
 {
  "updated": "2026-12-30",
  "lead": [
-  "Two new 8-GPU runs for 100 users, with the same three models as 12/29 (Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B on every GPU). Each model gets about 1/3 of the users; within a model, 30% are general chat and 70% are long-text questions.",
-  "兩組新的 8 卡測試，100 人，三個模型與 12/29 相同（每張卡都放 Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B）。每個模型約分到 1/3 的人；同一個模型裡，30% 是一般對話、70% 是長文本。"
+  "100 users at once on one 8-GPU RTX PRO 6000 machine, with real work content: everyday lengths against the longest uses. One model at a time on all 8 GPUs (about 13 users per GPU); four models take turns. Within each run, 30% are general chat and 70% are long-text questions.",
+  "用真實的工作內容，讓 100 人同時用同一台 8 卡 RTX PRO 6000，比較「平常長度」和「最長用法」。一次只放 1 個模型，8 張卡都放它（每卡約 13 人），4 個模型輪流各測一次。每次測試裡，30% 是一般對話、70% 是長文本。"
  ],
  "result": [
-  "Not tested, waiting for approval",
-  "未測，等待核准"
+  "Pending test",
+  "待測"
  ],
  "rows": [
   {
@@ -15,8 +15,8 @@
     "一般"
    ],
    "users": [
-    "100 users, 8 GPUs, 3 models as on 12/29",
-    "100 人、8 卡，3 模型同 12/29"
+    "100 users, 8 GPUs",
+    "100 人、8 卡"
    ],
    "chat": [
     "4K: a clerk asks the AI to get a task done with tools",
@@ -26,7 +26,7 @@
     "4K: one question; the AI looks things up, then answers",
     "4K：問一個問題，AI 查資料後回答"
    ],
-   "cell": "N-100@c100"
+   "cell": "-typical-100users-8gpu-chat4k-long4k"
   },
   {
    "name": [
@@ -38,14 +38,14 @@
     "同上"
    ],
    "chat": [
-    "64K: the AI first reads a whole company document, then answers",
-    "64K：AI 先讀一整份公司文件再回答"
+    "64K: the AI first reads a whole long document, then answers",
+    "64K：AI 先讀一份完整的長文件再回答"
    ],
    "long": [
-    "16K: several follow-ups on one matter, keeping every document found",
-    "16K：同一件事追問幾輪，查到的文件都留著"
+    "16K: 8 follow-ups on one matter, keeping every document found",
+    "16K：同一件事追問 8 輪，查到的文件都留著"
    ],
-   "cell": "X-100@c100"
+   "cell": "-extreme-100users-8gpu-chat64k-long16k"
   }
  ],
  "workload": [
@@ -73,12 +73,12 @@
  "files": [
   {
    "item": [
-    "Script download",
-    "腳本下載"
+    "Scripts",
+    "腳本"
    ],
    "what": [
-    "The programs that run each cell and build the inputs, with a README",
-    "跑格子和產生輸入的程式，附說明"
+    "The programs that build the inputs and run each cell, with a README",
+    "產生輸入和跑格子的程式，附說明"
    ],
    "list": [
     [
@@ -90,60 +90,64 @@
      "LICENSES.md"
     ],
     [
-     "scripts/1_build_pool.py",
-     "1_build_pool.py"
+     "scripts/README.md",
+     "README.md"
     ],
     [
-     "scripts/1b_build_agent.py",
-     "1b_build_agent.py"
+     "scripts/build_inputs_chat_oneshot_4k_32k_64k.py",
+     "build_inputs_chat_oneshot_4k_32k_64k.py"
     ],
     [
-     "scripts/1c_build_inputs.py",
-     "1c_build_inputs.py"
+     "scripts/build_inputs_chat_oneshot_4k_glaive.py",
+     "build_inputs_chat_oneshot_4k_glaive.py"
     ],
     [
-     "scripts/1d_build_extra.py",
-     "1d_build_extra.py"
+     "scripts/build_inputs_chat_sessions_bfcl_live.py",
+     "build_inputs_chat_sessions_bfcl_live.py"
     ],
     [
-     "scripts/1e_build_tool_single.py",
-     "1e_build_tool_single.py"
+     "scripts/build_inputs_chat_sessions_glaive.py",
+     "build_inputs_chat_sessions_glaive.py"
     ],
     [
-     "scripts/1f_build_glaive.py",
-     "1f_build_glaive.py"
+     "scripts/build_inputs_first_set_all_kinds.py",
+     "build_inputs_first_set_all_kinds.py"
     ],
     [
-     "scripts/1g_build_b0_glaive.py",
-     "1g_build_b0_glaive.py"
+     "scripts/build_inputs_longtext_sessions_extra.py",
+     "build_inputs_longtext_sessions_extra.py"
     ],
     [
-     "scripts/1h_build_live_v6.py",
-     "1h_build_live_v6.py"
+     "scripts/build_pool_chat_tool_tasks.py",
+     "build_pool_chat_tool_tasks.py"
     ],
     [
-     "scripts/2_run_cell.py",
-     "2_run_cell.py"
+     "scripts/build_pool_longtext_sources.py",
+     "build_pool_longtext_sources.py"
     ],
     [
-     "scripts/3_matrix.sh",
-     "3_matrix.sh"
+     "scripts/count_tokens_on_cpu.py",
+     "count_tokens_on_cpu.py"
     ],
     [
-     "scripts/4_summarize.py",
-     "4_summarize.py"
+     "scripts/count_unused_inputs.py",
+     "count_unused_inputs.py"
     ],
     [
-     "scripts/8_count_supply.py",
-     "8_count_supply.py"
+     "scripts/record_test_environment.py",
+     "record_test_environment.py"
     ],
     [
-     "scripts/cpu_tok.py",
-     "cpu_tok.py"
+     "scripts/run_one_test_cell.py",
+     "run_one_test_cell.py"
     ],
     [
-     "scripts/write_env.py",
-     "write_env.py"
+     "scripts/run_test_matrix.sh",
+     "run_test_matrix.sh"
+    ],
+    [
+     "scripts/summarize_results.py",
+     "summarize_results.py"
     ]
    ]
   },
@@ -153,8 +157,8 @@
     "輸入文件範例"
    ],
    "what": [
-    "Complete samples for 4K chat, 64K chat, 4K long text and 16K long text, plus a list with id, type, length, source dataset and sha256",
-    "4K 對話、64K 對話、4K 長文本、16K 長文本的完整範例，加一份清單：id、類型、長度、來源資料集、sha256"
+    "2–3 complete samples per kind (typical: chat 4K, long text 4K; extreme: chat 64K, long text 16K), plus the list of all 775 input files with sha256",
+    "每類 2～3 份完整範例（一般：對話 4K、長文本 4K；極端：對話 64K、長文本 16K），加 775 份輸入檔清單（含 sha256）"
    ],
    "list": [
     [
@@ -162,48 +166,60 @@
      "manifest.csv"
     ],
     [
-     "inputs_examples/tool_4K/4K_001.json",
-     "tool_4K/4K_001.json"
+     "inputs_examples/README.md",
+     "inputs_examples/README.md"
     ],
     [
-     "inputs_examples/tool_4K/4K_002.json",
-     "tool_4K/4K_002.json"
+     "inputs_examples/typical/README.md",
+     "typical/README.md"
     ],
     [
-     "inputs_examples/tool_4K/4K_501.json",
-     "tool_4K/4K_501.json"
+     "inputs_examples/typical/typical_chat_4k_001.json",
+     "typical/typical_chat_4k_001.json"
     ],
     [
-     "inputs_examples/tool_64K/64K_001.json",
-     "tool_64K/64K_001.json"
+     "inputs_examples/typical/typical_chat_4k_002.json",
+     "typical/typical_chat_4k_002.json"
     ],
     [
-     "inputs_examples/tool_64K/64K_002.json",
-     "tool_64K/64K_002.json"
+     "inputs_examples/typical/typical_chat_4k_084.json",
+     "typical/typical_chat_4k_084.json"
     ],
     [
-     "inputs_examples/longtext_4K/4K_001.json",
-     "longtext_4K/4K_001.json"
+     "inputs_examples/typical/typical_longtext_4k_001.json",
+     "typical/typical_longtext_4k_001.json"
     ],
     [
-     "inputs_examples/longtext_4K/4K_002.json",
-     "longtext_4K/4K_002.json"
+     "inputs_examples/typical/typical_longtext_4k_002.json",
+     "typical/typical_longtext_4k_002.json"
     ],
     [
-     "inputs_examples/longtext_4K/4K_004.json",
-     "longtext_4K/4K_004.json"
+     "inputs_examples/typical/typical_longtext_4k_004.json",
+     "typical/typical_longtext_4k_004.json"
     ],
     [
-     "inputs_examples/longtext_16K_flow/L1L_501.json",
-     "longtext_16K_flow/L1L_501.json"
+     "inputs_examples/extreme/README.md",
+     "extreme/README.md"
     ],
     [
-     "inputs_examples/longtext_16K_flow/L1L_502.json",
-     "longtext_16K_flow/L1L_502.json"
+     "inputs_examples/extreme/extreme_chat_64k_001.json",
+     "extreme/extreme_chat_64k_001.json"
     ],
     [
-     "inputs_examples/longtext_16K_flow/L2L_2012.json",
-     "longtext_16K_flow/L2L_2012.json"
+     "inputs_examples/extreme/extreme_chat_64k_002.json",
+     "extreme/extreme_chat_64k_002.json"
+    ],
+    [
+     "inputs_examples/extreme/extreme_longtext_16k_016.json",
+     "extreme/extreme_longtext_16k_016.json"
+    ],
+    [
+     "inputs_examples/extreme/extreme_longtext_16k_017.json",
+     "extreme/extreme_longtext_16k_017.json"
+    ],
+    [
+     "inputs_examples/extreme/extreme_longtext_16k_048.json",
+     "extreme/extreme_longtext_16k_048.json"
     ]
    ]
   }
@@ -287,13 +303,13 @@
   }
  ],
  "zip": {
-  "href": "benchmark/two-scenarios.zip",
+  "href": "benchmark/two-scenarios-bundle.zip",
   "label": [
-   "Download everything (zip, 28 files)",
-   "整包下載（zip，28 個檔）"
+   "Download everything (zip, 32 files)",
+   "整包下載（zip，32 個檔）"
   ]
  },
- "base": "benchmark/two-scenarios/",
+ "base": "benchmark/two-scenarios-bundle/",
  "ds_note": [
   "Samples are taken only from sources with a stated license. Files that use LongBench v1 subsets or VCSum are listed in manifest.csv only, without content. Names of people in the samples come from the original datasets.",
   "範例檔只挑來源授權寫清楚的檔案。用到 LongBench v1 子集或 VCSum 的檔案只列在 manifest.csv，不放內容。範例裡出現的人名是資料集原文。"
@@ -305,5 +321,114 @@
  "nofile": [
   "Listed in manifest.csv only",
   "只列在 manifest.csv"
+ ],
+ "matrix_note": [
+  "Each model's typical run is the baseline for its own extreme run: same model, same machine, only the input length differs.",
+  "每個模型的「一般」就是它自己「極端」的基準：同一模型、同一台機器，只有輸入長度不同。"
+ ],
+ "models": [
+  {
+   "n": "1",
+   "name": "Gemma 4 26B",
+   "cell": "gemma26b",
+   "how": [
+    "All 8 GPUs run Gemma 4 26B, 13 users per GPU",
+    "8 卡都放 Gemma 4 26B，每卡 13 人"
+   ]
+  },
+  {
+   "n": "2",
+   "name": "Qwen3.6 35B",
+   "cell": "qwen36-35b",
+   "how": [
+    "All 8 GPUs run Qwen3.6 35B, 13 users per GPU",
+    "8 卡都放 Qwen3.6 35B，每卡 13 人"
+   ]
+  },
+  {
+   "n": "3",
+   "name": "Qwen3.8 27B",
+   "cell": "qwen38-27b",
+   "how": [
+    "All 8 GPUs run Qwen3.8 27B, 13 users per GPU",
+    "8 卡都放 Qwen3.8 27B，每卡 13 人"
+   ]
+  },
+  {
+   "n": "4",
+   "name": "Inkling 2 Mini",
+   "cell": "inkling",
+   "how": [
+    "All 8 GPUs run Inkling 2 Mini (UD-Q4_K_M), 13 users per GPU",
+    "8 卡都放 Inkling 2 Mini（UD-Q4_K_M），每卡 13 人"
+   ]
+  },
+  {
+   "n": [
+    "Control",
+    "對照"
+   ],
+   "name": [
+    "3 models on one GPU",
+    "3 模型同卡"
+   ],
+   "cell": "3models",
+   "how": [
+    "Gemma 4 26B, Qwen3.6 35B and Qwen3.8 27B on every GPU, 5 users per model per GPU",
+    "Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B 同卡，每卡每模型 5 人"
+   ]
+  }
+ ],
+ "common": [
+  [
+   "One 8-GPU RTX PRO 6000 machine, llama.cpp b12887.",
+   "1 台 8 卡 RTX PRO 6000，llama.cpp b12887。"
+  ],
+  [
+   "Q4_K_M, KV f16, thinking off.",
+   "Q4_K_M，KV f16，不開思考模式。"
+  ],
+  [
+   "Answers up to 512 tokens.",
+   "每段回答最多 512 token。"
+  ],
+  [
+   "Cache off; every request must have cache_n = 0.",
+   "快取全關，每筆 cache_n 必須＝0。"
+  ],
+  [
+   "No repeated questions; 3 rounds per cell. 4 models × 2 scenarios × 3 rounds = 24 rounds, about 3 hours (the 3-model control adds about 1 hour).",
+   "題目不重複，每格 3 輪。4 個模型 × 2 種情境 × 3 輪＝24 輪，約 3 小時（3 模型同卡對照另加約 1 小時）。"
+  ]
+ ],
+ "measures": [
+  [
+   "Tok/s per user, answers ≥100 tokens only: median and slowest; count per grade (≥20 good, 12–20 acceptable, <12 fail).",
+   "每人 tok/s：只看回答 ≥100 token，列中位數和最慢值；分級（≥20 優、12～20 可接受、<12 不合格）各幾筆。"
+  ],
+  [
+   "First token p50 and p95, from send, queue included; no bar yet, numbers only.",
+   "首字時間 p50、p95：從送出算起，包含排隊；門檻還沒定，只列數字。"
+  ],
+  [
+   "Whole-machine output tokens per second.",
+   "整台每秒輸出 token 數。"
+  ],
+  [
+   "Stalls mid-answer: per-token gap p95, longest pause, count of pauses over 1 s.",
+   "回答中途卡頓：逐字時間 p95、最長停頓、停超過 1 秒的筆數。"
+  ],
+  [
+   "Load on each of the 8 GPUs and the speed on the busiest one.",
+   "8 張卡各分到的量，以及最忙那張卡的速度。"
+  ],
+  [
+   "Memory peak as a share of the whole GPU.",
+   "顯存高峰：占整張卡的 %。"
+  ]
+ ],
+ "est": [
+  "Estimate, not a result. Memory, extreme scenario: one model — Qwen3.8 27B about 55%, Qwen3.6 35B about 35%, Gemma 4 26B about 32%, Inkling 2 Mini about 28–38%; 3 models on one GPU about 82%; all below 85%. Method: projected from the 12/28 and 12/29 measurements; the same method reproduces three 12/29 cells within 0.1 GB. Four models on one GPU would need about 95–98% in the extreme scenario, so that layout is not tested.",
+  "估算，不是結果。顯存（極端情境）：1 個模型時 Qwen3.8 27B 約 55%、Qwen3.6 35B 約 35%、Gemma 4 26B 約 32%、Inkling 2 Mini 約 28～38%；3 模型同卡約 82%；全部在 85% 以下。估算方法：用 12/28、12/29 實測推算；同方法算 12/29 三格，和實測差不到 0.1 GB。4 個模型放同一張卡時極端情境約 95～98%，放不下，所以不測這種放法。"
  ]
 }

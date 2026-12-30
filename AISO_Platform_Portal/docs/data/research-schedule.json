@@ -706,17 +706,17 @@
       "twoscn"
      ],
      "queue": 10,
-     "zh": "兩種情境：100 人、8 卡，一般（對話 4K／長文本 4K）與極端（對話 64K／長文本 16K），各 3 輪",
-     "en": "Two scenarios: 100 users, 8 GPUs, typical (chat 4K / long text 4K) and extreme (chat 64K / long text 16K), 3 rounds each",
-     "time_zh": "PRO6000-HPE-2，核准後排程",
-     "time_en": "PRO6000-HPE-2, scheduled after approval",
+     "zh": "兩種情境・一次一個模型：8 卡放同一個模型、同時 100 人；Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B、Inkling 2 Mini 輪流，各跑一般（4K／4K）與極端（64K／16K），共 24 輪",
+     "en": "Two scenarios, one model at a time: one model on all 8 GPUs, 100 users at once; Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B and Inkling 2 Mini in turn, typical (4K / 4K) and extreme (64K / 16K), 24 rounds",
+     "time_zh": "PRO6000-HPE-2，約 3 小時（3 模型同卡對照另加約 1 小時）",
+     "time_en": "PRO6000-HPE-2, about 3 h (3-model control adds about 1 h)",
      "st": [
-      "In preparation (scripts and input documents)",
-      "準備中（腳本與輸入文件）",
+      "Waiting for approval (question set to be decided)",
+      "待核准（等題目決定）",
       "wt"
      ],
-     "what_zh": "每人每秒拿到幾個 token；做完一個補一個，屬壓力上限",
-     "what_en": "Tokens per second per user; a new request starts as soon as one finishes, so it is a stress ceiling",
+     "what_zh": "每個模型單獨在同時 100 個請求下的速度；做完一個補一個，屬壓力上限",
+     "what_en": "Each model's own speed with 100 requests at once; a new request as soon as one finishes, so it is a stress ceiling",
      "href": "scenarios-report.html"
     }
    ]
@@ -974,8 +974,8 @@
   },
   {
    "k": "twoscn",
-   "en": "Three models, 8 GPUs (PRO6000-HPE-2): two scenarios",
-   "zh": "三模型 8 卡（PRO6000-HPE-2）：兩種情境",
+   "en": "Three models, 8 GPUs (PRO6000-HPE-2): two scenarios, one model at a time",
+   "zh": "三模型 8 卡（PRO6000-HPE-2）：兩種情境・一次一個模型",
    "href": "scenarios-report.html",
    "cat": "deploy"
   }
