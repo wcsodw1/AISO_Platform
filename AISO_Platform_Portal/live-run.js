@@ -144,9 +144,9 @@
   var HVIA = { direct: ["direct", "直連"], litellm: ["LiteLLM", "LiteLLM"], redis: ["LiteLLM + Redis", "LiteLLM＋Redis"] };
   var hpeName = function (stage) {
     /* two scenarios (12/30): <model>-typical-100users-8gpu-chat4k-long4k / <model>-extreme-100users-8gpu-chat64k-long16k */
-    var ts = /^(gemma26b|qwen36-35b|qwen38-27b|inkling)-(typical|extreme)-/.exec(stage || "");
+    var ts = /^(gemma26b|qwen36-35b|qwen38-27b|inkling)-(typical|extreme)-/.exec(stage || ""); var la = /-longans$/.test(stage || "");
     if (ts) { var tm = { gemma26b: "Gemma 4 26B", "qwen36-35b": "Qwen3.6 35B", "qwen38-27b": "Qwen3.8 27B", inkling: "Inkling 2 Mini" }[ts[1]], ex = ts[2] === "extreme";
-      return ["Two scenarios · " + tm + " · " + (ex ? "extreme (chat 64K, long 16K)" : "typical (chat 4K, long 4K)"), "兩種情境・" + tm + "・" + (ex ? "極端（對話 64K、長文本 16K）" : "一般（對話 4K、長文本 4K）")]; }
+      return ["Two scenarios · " + tm + " · " + (ex ? "extreme (chat 64K, long 16K)" : "typical (chat 4K, long 4K)") + (la ? " · long answers" : ""), "兩種情境・" + tm + "・" + (ex ? "極端（對話 64K、長文本 16K）" : "一般") + (la ? "・長回答版" : ex ? "" : "（對話 4K、長文本 4K）")]; }
     var x = /^hpe2-(driver|cutin)(?:-np(\d+))?$/.exec(String(stage || ""));
     if (x) { var e = x[1] === "driver" ? ["New driver check", "新驅動比對"] : ["Cut-in test", "插隊實驗"]; return [e[0] + (x[2] ? " · " + x[2] + " users" : ""), e[1] + (x[2] ? "・" + x[2] + " 人" : "")]; }
     var m = /^hpe2-(A0|A1|A2-16K|B0|B1|B2-32K|B3-64K|C-100|R-staggered|W-aligned)(?:-(direct|litellm|redis))?(?:-np(\d+))?(_off)?$/.exec(String(stage || ""));
@@ -162,7 +162,7 @@
   /* two stacked boxes: input above, output below; output typed at the measured tok/s */
   var timers = {};
   function io(r, p, replay) {
-    var inp = p && p.text ? p.text : (r.first_line || r.prompt || "");
+    var inp = p && p.text ? p.text : (r.input || r.first_line || r.prompt || "");
     var out = r.output || r.output_text || "", think = !out && r.reasoning;
     var h1 = "<header><b>" + bi("Input", "輸入") + "</b><span>" + esc(r.qid || r.prompt_id || "") + "</span>" + (r.ctx ? "<span>" + esc(r.ctx) + "</span>" : "") +
       (r.in_tokens ? "<span>" + num(r.in_tokens) + " tokens</span>" : "") + (p && p.doc ? "<span>" + esc(p.doc) + "</span>" : "") + (r.np ? "<span>NP " + esc(r.np) + "</span>" : "") + "</header>";
@@ -218,7 +218,9 @@
         if (key === lastKey && live.querySelector(".bh-st")) { live.querySelector(".bh-st").outerHTML = st; return; }
         lastKey = key;
         if (!r) { live.innerHTML = H2 + st + (badN || '<p class="bh-fine">' + bi("No finished request yet. Multi-turn runs write their requests only when the whole conversation has finished.", "還沒有完成的請求。多輪對話要整段跑完，才會寫出第一筆。") + "</p>"); return; }
-        return promptOf(r.qid || r.prompt_id).then(function (pr) { var o = io(r, pr, true); live.innerHTML = H2 + st + badN + metrics(r, rows, p.stage, bad) + o.html; play(live, o, "live"); });
+        /* 測試部 12/30: only the newest ~40 requests carry input/output text; show the newest of those in the live box */
+        var rIO = rows.slice().reverse().find(function (x) { return x.input || x.output; }) || r;
+        return promptOf(rIO.qid || rIO.prompt_id).then(function (pr) { var o = io(rIO, pr, true); live.innerHTML = H2 + st + badN + metrics(r, rows, p.stage, bad) + o.html; play(live, o, "live"); });
       });
     });
   }
@@ -327,7 +329,7 @@
       var done = function (L) { return L.filter(function (x) { return x.st === "done"; }); }, open = function (L) { return L.filter(function (x) { return x.st !== "done"; }); };
       var nd = done(one).length + done(whole).length + done(also).length;
       var KVN = ["Off, every request single-shot (cache_n = 0)", "關閉，每筆單次請求（cache_n＝0）"], PREP = { st: "prep" };
-      STL.prep = ["Typical done 16:21–16:46; long-answer version from 16:52", "一般情境 16:21–16:46 完成；長回答版 16:52 開跑"];
+      STL.prep = ["Typical done 16:21–16:46; long-answer version running since 16:52 (Gemma → Qwen3.6 → Qwen3.8, about 17:20)", "一般情境 16:21–16:46 完成；長回答版 16:52 起測試中（Gemma → Qwen3.6 → Qwen3.8，預計 17:20 完成）"];
       var scn = row(["+", "", "", "One model at a time on all 8 GPUs, 100 requests at once; Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B and Inkling 2 Mini take turns, each typical (4K / 4K) then extreme (64K / 16K). Shows each model's own speed with 100 users. Order: Gemma → Qwen3.6 → Qwen3.8, then Gemma round 3 again; Inkling later.", "一次一個模型放滿 8 卡、同時 100 個請求；Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B、Inkling 2 Mini 輪流，各跑一般（4K／4K）和極端（64K／16K）。看每個模型單獨在 100 人下的速度；順序：Gemma → Qwen3.6 → Qwen3.8，之後補跑 Gemma 第 3 輪；Inkling 稍後。", KVN],
         bi("Two scenarios · one model at a time (4 models × typical / extreme)", "兩種情境・一次一個模型（4 個模型 × 一般／極端）"), PREP).replace('<li tabindex="0">', '<li tabindex="0" data-p="s10">');
       if (!document.getElementById("bhDoneCss")) document.head.insertAdjacentHTML("beforeend", '<style id="bhDoneCss">.bh-done{margin:8px 0 12px;border:1px solid rgba(243,239,229,.16);border-radius:8px;padding:8px 12px}.bh-done>summary{cursor:pointer;font-size:16px;color:#6fdc9a;font-weight:700}.bh-done>summary small{color:#6fdc9a}.bh-plan .st.prep{color:#e8c46a}.bh-pick li[data-p]{cursor:pointer}.bh-pick li.bh-on{outline:1px solid #9fd8ff;border-radius:6px}.bh-prog{margin:4px 0 8px;padding-left:20px}.bh-prog li{font-size:16px;line-height:1.6}</style>');
