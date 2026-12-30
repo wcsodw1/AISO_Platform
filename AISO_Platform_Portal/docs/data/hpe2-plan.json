@@ -298,8 +298,8 @@
       "zh": "LiteLLM 1 個程序",
       "st": "done",
       "note": [
-        "Same questions as the direct run; all servers restarted before the run; cache-rule check (David agreed 18:4x)",
-        "與直連組使用同一批題目，開跑前 server 全部重起，cache 規則檢查（David 18:4x 同意）"
+        "Same questions as the direct run; all servers restarted before the run; cache-rule check (agreed 12/29 18:4x)",
+        "與直連組使用同一批題目，開跑前 server 全部重起，cache 規則檢查（12/29 18:4x 同意）"
       ],
       "prog": [
         "3 rounds done; checked by R&D (5,194 requests, 0 failures, 0 rule breaks)",
@@ -408,8 +408,8 @@
       ],
       "stage": "hpe2-C-100-direct-np100_off",
       "note": [
-        "The cache-off run used new questions with shorter inputs, which favours cache off, so the real gap is likely larger. Only 1 round; rounds 2 and 3 would reuse questions, which needs David's agreement.",
-        "cache 全關這組用的是新題目，輸入比較短；輸入短反而對 cache 全關有利，所以實際的差距應該比上面的數字更大。只有 1 輪；第 2、3 輪要重複用題目，須 David 同意。"
+        "The cache-off run used new questions with shorter inputs, which favours cache off, so the real gap is likely larger. Only 1 round; rounds 2 and 3 would reuse questions, which needs approval.",
+        "cache 全關這組用的是新題目，輸入比較短；輸入短反而對 cache 全關有利，所以實際的差距應該比上面的數字更大。只有 1 輪；第 2、3 輪要重複用題目，須先同意。"
       ],
       "lbl": [
         "Peak 100 users · direct, no KV reuse",
@@ -466,8 +466,8 @@
       },
       "notes": [
         [
-          "The cache-off run used new questions with shorter inputs, which favours cache off, so the real gap is likely larger. Only 1 round; rounds 2 and 3 would reuse questions, which needs David's agreement.",
-          "cache 全關這組用的是新題目，輸入比較短；輸入短反而對 cache 全關有利，所以實際的差距應該比上面的數字更大。只有 1 輪；第 2、3 輪要重複用題目，須 David 同意。"
+          "The cache-off run used new questions with shorter inputs, which favours cache off, so the real gap is likely larger. Only 1 round; rounds 2 and 3 would reuse questions, which needs approval.",
+          "cache 全關這組用的是新題目，輸入比較短；輸入短反而對 cache 全關有利，所以實際的差距應該比上面的數字更大。只有 1 輪；第 2、3 輪要重複用題目，須先同意。"
         ]
       ]
     },
@@ -477,8 +477,8 @@
       "zh": "LiteLLM＋Redis 8 個程序",
       "st": "todo",
       "note": [
-        "New, unused questions (being prepared); reusing questions needs David's agreement",
-        "用新的、未用過的題目（準備中）；重複使用須 David 同意"
+        "New, unused questions (being prepared); reusing questions needs approval",
+        "用新的、未用過的題目（準備中）；重複使用須先同意"
       ],
       "prog": [
         "To be tested: Redis must be installed first",
@@ -678,7 +678,7 @@
     }
   },
   "grades": {
-    "_note": "David 12/28. tok/s per user: >=20 good (green), 12-20 acceptable (amber), <12 fail (red). First token: <=5 s green, >5 s amber; no red until David decides whether to relax it.",
+    "_note": "Set 12/28. tok/s per user: >=20 good (green), 12-20 acceptable (amber), <12 fail (red). First token: <=5 s green, >5 s amber; no red until it is decided whether to relax it.",
     "tok": [
       20,
       12
