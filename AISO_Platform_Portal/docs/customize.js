@@ -1782,9 +1782,8 @@
       '<p>Back to the default shares' + vdot("e", "To confirm with the customer", "待客戶確認") + '<small class="zhs">回到頁面預設的比例</small></p></div>' +
       '<div class="wq-cap cz-vcap"><table class="cz-tb"><thead><tr><th>Department<small class="zhs">部門</small></th><th>Use case<small class="zhs">使用情境</small></th><th>Share<small class="zhs">比例</small></th><th>Tasks<small class="zhs">內容</small>' +
         '</th><th>Single LLM call input<small class="zhs">單次 LLM 輸入</small></th><th>Single LLM call output<small class="zhs">單次 LLM 輸出</small></th><th>KV context (input + output)<small class="zhs">KV 計算 context（輸入＋輸出）</small></th><th>Whole task (agent / RAG flow)<small class="zhs">整個流程（Agent／RAG）</small></th></tr></thead><tbody>' + teamRows + "</tbody></table></div>" +
-      '<ul class="cz-fine cz-vdef"><li>' + bi("Single call: the tokens sent in one model call; they set the KV cache.", "單次：一次呼叫送進模型的 tokens，決定 KV cache。") + '</li><li>' + bi("Whole task: the context at the agent's last call; the history is resent every call unless compacted.", "整個流程：Agent 最後一次呼叫時的 context；每次都會重送歷史，除非壓縮。") + "</li></ul>" +
       /* David 12/29「目前的測試匹配到使用情境的部分加上去」: each use-case cell names its test case; the full list folds below (R&D plan, all to be tested) */
-      '<details class="cz-vkvd cz-vcases" id="plan-cases"><summary>' + bi("Test cases for these use cases · 9, all done on PRO6000-HPE-2 12/29–12/30 (click to open)", "對應的測試案例：9 項，PRO6000-HPE-2 12/29～12/30 全部完成（點擊展開）") + "</summary>" +
+      '<details class="cz-vkvd cz-vcases" id="plan-cases"><summary>' + bi("Results of ①–⑨ in the table above · all done on PRO6000-HPE-2 12/29–12/30 (click to open)", "上表 ①～⑨ 的測試結果：PRO6000-HPE-2 12/29～12/30 全部完成（點擊展開）") + "</summary>" +
         /* David 12/29「這邊展開就全開了」: opening the list shows one closed line per case; each case opens on its own */
         '<div class="cz-vcase-list">' +
         [["Long documents","長文本","Single call 4K","單次 4K","A0","Full input about 4K; output ends naturally (cap 512).","完整輸入約 4K，輸出自然結束（上限 512）。"],

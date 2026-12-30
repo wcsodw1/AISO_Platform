@@ -1342,3 +1342,6 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-vcase-it[open]>summary .cz-vcase-st{visibility:hidden}
 /* 12/30「顏色統一、不要花花綠綠」: test numbers one colour in the table and the list; text stays the normal colour */
 .cz .cz-vnum,.cz a.cz-vnum.cz-vcase-on,.cz a.cz-vjump{color:#9fd8ff!important}.cz .cz-vact{color:inherit!important}
+/* 12/30「跟上面是同一件事…放在同框框」: the use-case table and its test-case list share one frame */
+.cz .cz-vcap:has(+ .cz-vcases){border:1px solid rgba(232,217,138,.35);border-bottom:0;border-radius:12px 12px 0 0;padding:12px 12px 4px;margin-bottom:0}
+.cz .cz-vcap + .cz-vcases{margin-top:0;border-top:1px dashed rgba(232,217,138,.35);border-radius:0 0 12px 12px}
