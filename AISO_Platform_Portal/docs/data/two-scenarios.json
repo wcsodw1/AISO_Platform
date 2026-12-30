@@ -1292,11 +1292,17 @@
     },
     "ext": {
      "w": 17.0,
-     "kv": 17.69,
+     "kv": 8.47,
      "oh": 4.9,
-     "tot": 39.6,
+     "tot": 30.4,
      "kpt": 20.6,
-     "slot": 66048
+     "slot": 31642,
+     "old64": {
+      "kv": 17.69,
+      "tot": 39.6,
+      "slot": 66048
+     },
+     "pred2slot": 47.6
     },
     "meas": {
      "typ": {
@@ -1356,11 +1362,17 @@
     },
     "ext": {
      "w": 22.1,
-     "kv": 17.69,
+     "kv": 8.47,
      "oh": 1.1,
-     "tot": 40.9,
+     "tot": 31.7,
      "kpt": 20.6,
-     "slot": 66048
+     "slot": 31642,
+     "old64": {
+      "kv": 17.69,
+      "tot": 40.9,
+      "slot": 66048
+     },
+     "pred2slot": 53.9
     },
     "meas": {
      "typ": {
@@ -1421,11 +1433,17 @@
     },
     "ext": {
      "w": 16.6,
-     "kv": 56.33,
+     "kv": 26.98,
      "oh": 1.8,
-     "tot": 74.7,
+     "tot": 45.4,
      "kpt": 65.6,
-     "slot": 66048
+     "slot": 31642,
+     "old64": {
+      "kv": 56.33,
+      "tot": 74.7,
+      "slot": 66048
+     },
+     "pred2slot": 62.2
     },
     "meas": {
      "typ": {
@@ -1482,9 +1500,15 @@
      "w": 16.6,
      "oh": 3.7,
      "kpt": 33.0,
-     "slot": 66048,
-     "kv": 28.33,
-     "tot": 48.7
+     "slot": 31642,
+     "kv": 13.57,
+     "tot": 33.9,
+     "old64": {
+      "kv": 28.33,
+      "tot": 48.7,
+      "slot": 66048
+     },
+     "pred2slot": 50.6
     },
     "meas": {
      "typ": {
@@ -1523,6 +1547,7 @@
    "每人 KV 分開 公式（PRO6000-HPE-2 只載入實測，13 slot，一般與極端兩點）：每卡＝權重＋每 token KV ×（NP × 每 slot 長度）＋開銷；每 slot＝輸入＋輸出（一般 4,608、極端 66,048）。"
   ],
   "measNote": "1 copy × 13 users, per-user KV split, 8 GPUs; typical slot 4,864 (ctx 63,232), extreme slot 66,304 (ctx 861,952), load only",
-  "meas3Note": "1 GPU × 3 slots, typical, per-user tok/s median; NP 5 for Inkling and Qwen3.8 still running"
+  "meas3Note": "1 GPU × 3 slots, typical, per-user tok/s median; NP 5 for Inkling and Qwen3.8 still running",
+  "extNote": "Extreme: length per user = 0.3 × 66,048 + 0.7 × 16,896 = 31,642 tokens (David: 30% / 70%)"
  }
 }
