@@ -6,6 +6,30 @@
   if (!boxes.length) return;
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
   const bi = p => `${esc(p[0])}<small class="zhs">${esc(p[1])}</small>`;
+  /* request-log summary used by the report cells: per round totals (tok/s only for answers ≥100 tokens), a chart every 10 s from each round's start, and the newest input/output samples */
+  const med = a => { if (!a.length) return null; const b = a.slice().sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+  const pq = (a, q) => { if (!a.length) return null; const b = a.slice().sort((x, y) => x - y); return b[Math.min(b.length - 1, Math.max(0, Math.ceil(q * b.length) - 1))]; };
+  const cS = x => (x == null ? "#c9bfa9" : x >= 20 ? "#6fdc9a" : x >= 12 ? "#e8c46a" : "#ef8f78"), cT = x => (x == null ? "#c9bfa9" : x <= 5 ? "#6fdc9a" : "#e8c46a"), f1 = x => (x == null ? "—" : (Math.round(x * 10) / 10).toFixed(1));
+  const liveHTML = (R, nm) => {
+    const rnds = [...new Set(R.map(x => String(x.rnd || "1")))].sort(), RC = ["#9fd8ff", "#e8d98a", "#c9a0ff", "#6fdc9a"];
+    const rows = rnds.map(rd => { const c = R.filter(x => String(x.rnd || "1") === rd), ok = c.filter(x => x.ok !== false), lg = ok.filter(x => (x.out_tokens || 0) >= 100 && x.tok_s != null).map(x => x.tok_s), tf = ok.map(x => x.ttft_s).filter(x => x != null);
+      const m = med(lg), mn = lg.length ? Math.min(...lg) : null, g = lg.length ? Math.round(lg.filter(x => x >= 20).length / lg.length * 100) : null, a = pq(tf, 0.5), z = pq(tf, 0.95);
+      return [bi(["Round " + rd, "第 " + rd + " 輪"]), `<b style="color:${cS(m)}">${f1(m)}</b> / <b style="color:${cS(mn)}">${f1(mn)}</b>`, g == null ? "—" : g + "%", `<b style="color:${cT(a)}">${f1(a)}</b> / <b style="color:${cT(z)}">${f1(z)} s</b>`, ok.length + " / " + (c.length - ok.length), lg.length + " / " + ok.length]; });
+    const T = R.filter(x => x.t_send != null && x.t_end != null), T0 = {}; T.forEach(x => { const k = String(x.rnd || "1"); if (T0[k] == null || x.t_send < T0[k]) T0[k] = x.t_send; });
+    let ch = "";
+    if (T.length) { const SZ = 10, Bk = {}; T.forEach(x => { const k = String(x.rnd || "1"), m = Math.floor((x.t_end - T0[k]) / SZ), id = k + "|" + m; (Bk[id] = Bk[id] || { k, m, ts: [], tf: [] }); if ((x.out_tokens || 0) >= 100 && x.tok_s != null) Bk[id].ts.push(x.tok_s); if (x.ttft_s != null) Bk[id].tf.push(x.ttft_s); });
+      const P = Object.values(Bk).map(b => ({ k: b.k, m: b.m, v1: med(b.ts), v2: pq(b.tf, 0.95) })), maxM = Math.max(1, ...P.map(q => q.m));
+      const svg = (key, en, zh, u, lines) => { const vs = P.map(q => q[key]).filter(v => v != null), top = Math.max(...lines, pq(vs, 0.9) || 0) * 1.2 || 1, W = 640, H = 170, L = 40, Rr = 10, Tt = 10, Bb = 26, X = m => L + (W - L - Rr) * m / maxM, Y = v => Tt + (H - Tt - Bb) * (1 - Math.min(v, top) / top);
+        return `<div><small>${bi([en, zh])}</small><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block"><line x1="${L}" x2="${L}" y1="${Tt}" y2="${H - Bb}" stroke="#555"/><line x1="${L}" x2="${W - Rr}" y1="${H - Bb}" y2="${H - Bb}" stroke="#555"/>` +
+          lines.map(v => `<line x1="${L}" x2="${W - Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e8c46a" stroke-dasharray="4 4" opacity=".6"/><text x="${W - Rr}" y="${Y(v) - 4}" fill="#e8c46a" font-size="13" text-anchor="end">${v}${u}</text>`).join("") +
+          `<text x="${L}" y="${H - 7}" fill="#c9bfa9" font-size="13">0</text><text x="${W - Rr}" y="${H - 7}" fill="#c9bfa9" font-size="13" text-anchor="end">${maxM * SZ} s</text><text x="2" y="${Tt + 12}" fill="#c9bfa9" font-size="13">${Math.round(top * 10) / 10}</text>` +
+          rnds.map((rd, i) => { const q = P.filter(x => x.k === rd && x[key] != null).sort((a, c) => a.m - c.m), c = RC[i % 4]; return `<polyline fill="none" stroke="${c}" stroke-width="2" points="${q.map(x => X(x.m) + "," + Y(x[key])).join(" ")}"/>` + q.map(x => `<circle cx="${X(x.m)}" cy="${Y(x[key])}" r="3.5" fill="${c}"><title>round ${rd} · ${x.m * SZ} s · ${f1(x[key])}${u}</title></circle>`).join(""); }).join("") + `</svg></div>`; };
+      ch = `<p><small>${rnds.map((rd, i) => `<span style="color:${RC[i % 4]}">● ${bi(["round " + rd, "第 " + rd + " 輪"])}</span>`).join("　")}</small></p>` + svg("v1", "tok/s per user, median (answers ≥100 tokens), every 10 s from each round's start; dashed = 20 / 12", "每人 tok/s 中位數（輸出 ≥100 token），每輪從開始起算每 10 秒；虛線＝20／12", "", [20, 12]) + svg("v2", "First token p95 (s); dashed = 5 s", "首字 p95（秒）；虛線＝5 秒", " s", [5]); }
+    const io = R.filter(x => x.input || x.output).slice(-3).reverse();
+    const ex = io.length ? io.map(x => `<details><summary>${bi(["GPU " + x.gpu + " · round " + x.rnd, "第 " + x.gpu + " 張卡・第 " + x.rnd + " 輪"])}：${esc(String(x.input || "").split("\n")[0].slice(0, 80))}</summary><p><small>${esc([x.in_tokens + " in", x.out_tokens + " out", "TTFT " + x.ttft_s + " s", x.tok_s + " tok/s"].join(" · "))}</small></p><pre class="ts-pre">${esc(x.input || "")}</pre><pre class="ts-pre">${esc(x.output || "")}</pre></details>`).join("") : `<p><small>${bi(["Input/output text was not recorded for this run.", "這一版沒有記錄輸入／輸出全文。"])}</small></p>`;
+    return `<h4 class="ts-h4">${bi(nm)}</h4>` + tab([["Round", "輪"], ["tok/s per user: median / slowest", "每人 tok/s：中位數／最慢"], ["Share ≥20 tok/s", "≥20 tok/s 的比例"], ["First token p50 / p95", "首字 p50／p95"], ["Done / failed", "完成／失敗"], ["Counted for tok/s (≥100 tokens)", "列入 tok/s（≥100 token）"]], rows) + ch +
+      `<p><b>${bi(["Latest input / output", "最新輸入／輸出"])}</b></p>` + ex;
+  };
   /* request replay: 8 lanes (GPUs), each request a bar from send to end, a cursor sweeps the round; the right column counts requests in flight per GPU */
   const initFlow = b => {
     const box = b.querySelector(".ts-rp"); if (!box || box.dataset.on) return; box.dataset.on = 1;
@@ -129,6 +153,12 @@ i.l{background:#e8c46a}i.c{background:#9fd8ff}i.e{background:transparent;border:
       }).join("")).join("");
       if (mode === "report") {
         b.innerHTML = status + gridHTML() + replayHTML() + resHTML() + navq + `<p>${bi(["Click a cell to see what is tested, the outputs and the result.", "點開每一格，看在測什麼、模型回答與結果。"])}</p>` + cellsHTML();
+        /* David 12/30 「report要有這些係向」: each cell also shows, per version (short / long answers), the totals per round, a time chart and live input/output samples, all from the request log */
+        b.querySelectorAll("details.ts-cell").forEach(d => { const box = document.createElement("div"); box.className = "ts-live"; const fm = d.querySelector(".ts-fm"); (fm || d).insertAdjacentElement(fm ? "beforebegin" : "beforeend", box);
+          [["", ["Short answers", "短回答版"]], ["-longans", ["Long answers", "長回答版"]]].forEach(([sf, nm]) => fetch("data/live-run/hpe2/" + d.dataset.cell + sf + "/requests.jsonl", { cache: "no-store" }).then(r => (r.ok ? r.text() : "")).then(t => {
+            const R = t.split("\n").filter(Boolean).map(l => { try { return JSON.parse(l); } catch (e) { return null; } }).filter(Boolean); if (!R.length) return;
+            const sec = document.createElement("div"); sec.dataset.v = sf; sec.innerHTML = liveHTML(R, nm); sf ? box.appendChild(sec) : box.insertBefore(sec, box.firstChild); }).catch(() => {}));
+        });
         b.querySelectorAll("details.ts-cell").forEach(d => (() => {
           if (!D.outputs) return;
           fetch(D.outputs + d.dataset.cell + ".json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(o => {
