@@ -1925,7 +1925,7 @@
       /* David 12/31 「分兩類 一般跟極端；公式是什麼、實際數字（小字）套進去是什麼、得到的數字；一步一步推到總 memory 跟機器的關係，為何可行」:
          one box per scenario, steps ① → ④: formula (violet), the numbers put in (small, muted), the result (green; amber over 86.4 GB, red over the card),
          ending at one 8-GPU machine and a conclusion (memory, machine vs peak, measured speed at 15 users). Machine count logic as 2.2 (3 slots × NP 5 = 15 per GPU). */
-      var PK = np() || 100, MC = 8, NPU = 15;
+      var PK = np() || 100, MC = 8, NPU = 15; /* ⑤ uses cap() above (slowest user ≥ 10 tok/s), the same rule as 2.3 */
       var gcol = function (g) { return g > REAL ? R : g > LIM ? A : G; };
       var grade = function (v) { return v >= 20 ? [G, "excellent", "速度優異"] : v >= 10 ? [A, "fair", "尚可"] : [R, "not advised", "不建議"]; };
       var ln = function (r, expr, res) { return '<p style="font-size:16px;margin:2px 0;display:flex;flex-wrap:wrap;gap:0 10px"><span style="color:#e8d98a;min-width:112px">' + r[0] + '</span><span><span class="cz-nw" style="color:#c9bfa9">' + expr + '</span> <span class="cz-nw">= ' + res + "</span></span></p>"; };
@@ -1936,20 +1936,24 @@
         var each = function (f) { return M4.map(function (r, i) { return f(r, C[i]); }).join(""); };
         var ok = [], warn = [], no = [];
         M4.forEach(function (r, i) { var g = gs[i]; (g > REAL ? no : g > LIM ? warn : ok).push(r[0] + " " + g.toFixed(1)); });
-        var by = [];
-        [[20, 1e9], [10, 20], [0, 10]].forEach(function (b) { var a = M4.filter(function (r) { var v = r[6 + s][3]; return v != null && v >= b[0] && v < b[1]; }).sort(function (x, y) { return y[6 + s][3] - x[6 + s][3]; });
-          if (a.length) { var gr = grade(a[0][6 + s][3]), nm = a.map(function (r) { return r[0].split(" ")[0] + " " + r[6 + s][3].toFixed(1); }); by.push([cl(gr[0], nm.join(", ") + " " + gr[1]), cl(gr[0], nm.join("、") + " " + gr[2])]); } });
         var li = function (en, zh) { return "<li>" + bi(en, zh) + "</li>"; }, mn = Math.min.apply(null, gs), mx = Math.max.apply(null, gs);
         var allOk = !warn.length && !no.length;
-        var head = allOk ? cl(G, bi("Conclusion: feasible, one machine is enough", "結論：可行，一台就夠")) :
-          cl(A, bi("Conclusion: " + [ok.length ? ok.map(function (x) { return x.split(" ")[0]; }).join(", ") + " fit one machine" : "", warn.length ? warn.map(function (x) { return x.split(" ")[0]; }).join(", ") + " over the safe limit" : "", no.length ? no.map(function (x) { return x.split(" ")[0]; }).join(", ") + " do not fit" : ""].filter(Boolean).join("; "),
-            "結論：" + [ok.length ? ok.map(function (x) { return x.split(" ")[0]; }).join("、") + " 一台可行" : "", warn.length ? warn.map(function (x) { return x.split(" ")[0]; }).join("、") + " 超過保守上限" : "", no.length ? no.map(function (x) { return x.split(" ")[0]; }).join("、") + " 放不下" : ""].filter(Boolean).join("；")));
+        var U = M4.map(function (r) { return cap(r, s); }), NM = U.map(function (u) { return u ? Math.ceil(PK / u / MC) : null; });
+        var bym = []; NM.forEach(function (n, i) { var k = n == null ? "x" : n; var f = bym.filter(function (b) { return b[0] === k; })[0]; if (f) f[1].push(M4[i][0].split(" ")[0]); else bym.push([k, [M4[i][0].split(" ")[0]]]); });
+        bym.sort(function (a, b) { return (a[0] === "x" ? 99 : a[0]) - (b[0] === "x" ? 99 : b[0]); });
+        var mEn = bym.map(function (b) { return b[1].join(", ") + " " + (b[0] === "x" ? "no usable setup" : b[0] + (b[0] > 1 ? " machines" : " machine")); }).join("; "),
+          mZh = bym.map(function (b) { return b[1].join("、") + " " + (b[0] === "x" ? "沒有可用設定" : b[0] + " 台"); }).join("；"), oneAll = bym.length === 1 && bym[0][0] === 1;
+        var byu = []; U.forEach(function (u, i) { var f = byu.filter(function (b) { return b[0] === u; })[0]; if (f) f[1].push(M4[i][0].split(" ")[0]); else byu.push([u, [M4[i][0].split(" ")[0]]]); });
+        byu.sort(function (a, b) { return b[0] - a[0]; });
+        var head = cl(oneAll ? G : A, bi("Conclusion: " + (allOk ? "memory fits all four on one machine" : "memory: ") + (allOk ? "" : [ok.length ? ok.map(function (x) { return x.split(" ")[0]; }).join(", ") + " fit" : "", warn.length ? warn.map(function (x) { return x.split(" ")[0]; }).join(", ") + " over the safe limit" : "", no.length ? no.map(function (x) { return x.split(" ")[0]; }).join(", ") + " do not fit" : ""].filter(Boolean).join(", ")) + "; with speed: " + mEn,
+          "結論：" + (allOk ? "顯存四個模型一台都放得下" : "顯存：") + (allOk ? "" : [ok.length ? ok.map(function (x) { return x.split(" ")[0]; }).join("、") + " 放得下" : "", warn.length ? warn.map(function (x) { return x.split(" ")[0]; }).join("、") + " 超過保守上限" : "", no.length ? no.map(function (x) { return x.split(" ")[0]; }).join("、") + " 放不下" : ""].filter(Boolean).join("，")) + "；加上速度：" + mZh));
         var lis = allOk ? li("Memory: " + mn.toFixed(1) + "–" + mx.toFixed(1) + " GB per GPU (" + pc(mn).toFixed(0) + "–" + pc(mx).toFixed(0) + "% of a card), all under the 86.4 GB limit", "顯存：每卡 " + mn.toFixed(1) + "～" + mx.toFixed(1) + " GB（佔卡 " + pc(mn).toFixed(0) + "～" + pc(mx).toFixed(0) + "%），都在 86.4 GB 上限內") +
-            li("Machine: 15 users per GPU × 8 GPUs = 120 users ≥ peak " + PK + " users", "機器：每卡 15 人 × 8 卡＝120 人 ≥ 巔峰 " + PK + " 人") :
-          (ok.length ? li("Under the limit: " + ok.join(", ") + " GB → 15 users per GPU, one machine 120 users ≥ peak " + PK, "在上限內：" + ok.join("、") + " GB → 每卡 15 人，一台 120 人 ≥ 巔峰 " + PK + " 人") : "") +
-          (warn.length ? li("Over the 86.4 GB safe limit: " + warn.join(", ") + " GB (ran fine on 12/30); the safe choice is 12 users per GPU (NP 4), see 2.3", "超過 86.4 GB 保守上限：" + warn.join("、") + " GB（12/30 實測跑得動）；保守做法每卡 12 人（NP 4），見 2.3") : "") +
-          (no.length ? li("Over a full card: " + no.join(", ") + " GB, 15 users per GPU is not possible, see 2.3", "超過整張卡：" + no.join("、") + " GB，每卡 15 人放不下，見 2.3") : "");
-        lis += li("Speed at 15 users (per-user median, tok/s): " + by.map(function (x) { return x[0]; }).join("; "), "速度（15 人時每人中位數，tok/s）：" + by.map(function (x) { return x[1]; }).join("；"));
+            li("By memory alone: 15 users per GPU × 8 GPUs = 120 users ≥ peak " + PK + ", one machine", "只看顯存：每卡 15 人 × 8 卡＝120 人 ≥ 巔峰 " + PK + " 人，一台") :
+          (ok.length ? li("Under the limit: " + ok.join(", ") + " GB → by memory alone 15 users per GPU, one machine 120 users ≥ peak " + PK, "在上限內：" + ok.join("、") + " GB → 只看顯存每卡 15 人，一台 120 人 ≥ 巔峰 " + PK + " 人") : "") +
+          (warn.length ? li("Over the 86.4 GB safe limit: " + warn.join(", ") + " GB (ran fine on 12/30)", "超過 86.4 GB 保守上限：" + warn.join("、") + " GB（12/30 實測跑得動）") : "") +
+          (no.length ? li("Over a full card: " + no.join(", ") + " GB, 15 users per GPU does not fit", "超過整張卡：" + no.join("、") + " GB，每卡 15 人放不下") : "");
+        lis += li("Speed decides (slowest user ≥ 10 tok/s): " + byu.map(function (b) { return b[1].join(", ") + " " + b[0] + " per GPU"; }).join("; "), "速度才是關鍵（最慢的人 ≥ 10 tok/s）：" + byu.map(function (b) { return b[1].join("、") + " 每卡 " + b[0] + " 人"; }).join("；")) +
+          li("Machines = ⌈" + PK + " ÷ users per GPU ÷ 8⌉: " + mEn + " (same as 2.3)", "台數＝⌈" + PK + " ÷ 每卡人數 ÷ 8⌉：" + mZh + "（同 2.3）");
         return '<div style="border:1px solid rgba(232,217,138,.45);padding:10px 12px">' +
           '<p style="font-size:20px;font-weight:700;margin:0 0 8px;color:#f3ead8">' + bi(s ? "Extreme · 66,048 tokens per user" : "Typical · 4,608 tokens per user", s ? "極端・每人 66,048 tokens" : "一般・每人 4,608 tokens") + "</p>" +
           st("①", "KV per user (GB)", "每人 KV（GB）", "KV per user = runtime per user + KV per token × length", "每人 KV ＝ 每人開銷 ＋ 每 token KV × 每人長度",
@@ -1958,9 +1962,13 @@
             each(function (r, c) { return ln(r, (c.W / 1000).toFixed(2) + " + 5 × " + t3(c.u), cl(G, t3(c.slot))); })) +
           st("③", "Per GPU (GB)", "每卡（GB）", "per GPU = slots × ② ≤ 86.4 GB  (slots = 3, 15 users)", "每卡 ＝ slots × ② ≤ 86.4 GB（slots＝3，15 人）",
             each(function (r, c) { return ln(r, "3 × " + t3(c.slot), cl(gcol(c.g), c.g.toFixed(1)) + " " + bi("(card " + pc(c.g).toFixed(0) + "%)", "（佔卡 " + pc(c.g).toFixed(0) + "%）")); })) +
-          st("④", "One machine, 8 GPUs", "一台機器（8 張卡）", "per machine = 8 × ③ ≤ 8 × 86.4 = 691.2 GB; users = 8 × 15 = 120", "每台 ＝ 8 × ③ ≤ 8 × 86.4＝691.2 GB；人數 ＝ 8 × 15＝120 人",
+          st("④", "One machine, 8 GPUs: memory", "一台機器（8 張卡）：顯存", "per machine = 8 × ③ ≤ 8 × 86.4 = 691.2 GB; by memory 8 × 15 = 120 users", "每台 ＝ 8 × ③ ≤ 8 × 86.4＝691.2 GB；只看顯存可放 8 × 15＝120 人",
             each(function (r, c) { return ln(r, MC + " × " + c.g.toFixed(1), cl(gcol(c.g), (MC * c.g).toFixed(1) + " GB") + (c.g > REAL ? " " + bi("does not fit", "放不下") : " → " + bi(MC * NPU + " users", MC * NPU + " 人"))); })) +
-          '<div style="border:2px solid ' + (allOk ? G : A) + ';padding:8px 12px"><p style="font-size:18px;margin:0 0 4px">' + head + '</p><ul style="margin:0 0 0 18px;font-size:16px">' + lis + "</ul></div></div>"; };
+          st("⑤", "Add speed: machines", "加上速度：台數", "users per GPU = most measured users with the slowest ≥ 10 tok/s; machines = ⌈peak ÷ users per GPU ÷ 8⌉", "每卡人數＝最慢的人仍 ≥ 10 tok/s 的最多人數（實測）；台數 ＝ ⌈巔峰 ÷ 每卡人數 ÷ 8⌉",
+            M4.map(function (r, i) { var u = U[i], k = NPS.indexOf(u / 3), x = k >= 0 ? r[8 + s][k] : null;
+              var nx = k >= 0 && k < 3 ? r[8 + s][k + 1] : null, cz = "⌈" + PK + " ÷ " + (u || "—") + " ÷ 8⌉"; /* one bi() per expression: mixed pieces split into columns on phones */
+              return ln(r, u ? bi("slowest " + x.toFixed(1) + (nx == null ? "" : " (at " + 3 * NPS[k + 1] + ": " + nx.toFixed(1) + ")") + " → " + u + " per GPU; " + cz, "最慢 " + x.toFixed(1) + (nx == null ? "" : "（" + 3 * NPS[k + 1] + " 人時 " + nx.toFixed(1) + "）") + " → 每卡 " + u + " 人；" + cz) : cz, u ? cl(NM[i] === 1 ? G : A, bi(NM[i] + (NM[i] > 1 ? " machines" : " machine"), NM[i] + " 台")) : cl(R, bi("no usable setup", "沒有可用設定"))); }).join("")) +
+          '<div style="border:2px solid ' + (oneAll ? G : A) + ';padding:8px 12px"><p style="font-size:18px;margin:0 0 4px">' + head + '</p><ul style="margin:0 0 0 18px;font-size:16px">' + lis + "</ul></div></div>"; };
       return box1('<p style="font-size:21px;margin:2px 0 8px;font-weight:700">' + bi("Per GPU = slots × [ weights + NP × ( runtime per user + KV per token × length per user ) ] ≤ 86.4 GB", "每卡 ＝ slots ×［ 權重 ＋ NP ×（ 每人開銷 ＋ 每 token KV × 每人長度 ）］ ≤ 86.4 GB") + "</p>" +
         '<p style="font-size:17px;margin:0 0 8px;color:#c9bfa9">' + bi("Typical and extreme use the same formula; only the length per user changes. Each step: the formula (violet), the real numbers put in (small), the result (green), down to one machine and why it works.", "一般、極端用同一條公式，只差每人長度。每一步：公式（紫）→ 代入實際數字（小字）→ 得到的數字（綠），一路推到一台機器、為何可行。") + "</p>" +
         '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:12px">' + grp(0) + grp(1) + "</div>" +
