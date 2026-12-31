@@ -2228,7 +2228,7 @@
         }).join("");
       })() +
       '<p class="cz-fine">' + bi("t = input + 1,024 output tokens; 2 = K and V; 2 B = f16. 1 GB = 10⁹ bytes; 1 MB = 1,048,576 bytes.", "t＝輸入＋輸出 1,024 tokens；2＝K 與 V；2 B＝f16。1 GB＝10⁹ bytes；1 MB＝1,048,576 bytes。") + "</p></details>";
-    var s1 = '<div class="cz-vmeas-p"><h4>' + bi("2.1 Memory formulas: how much memory one GPU needs", "2.1 記憶體公式：算出每卡需要多少顯存") + "</h4>" + czVerify(1) + "</div>"; /* R&D 12/31: the 12/28 three-models-on-one-GPU derivation (visFormula) is no longer shown in 2.1 */
+    var s1 = '<div class="cz-vmeas-p"><h4>' + bi("2.1 Memory formulas: how much memory one GPU needs", "2.1 記憶體公式：算出每卡需要多少顯存") + "</h4>" + /* David 12/31 「這個公式是2.1的怎麼跑到2.2去」「2.1需要這個當主軸配上數據支撐」: steps 1-3 lead 2.1, the measured data follows */ '<div class="cz-21steps">' + visPlugIn() + layer + visSim() + "</div>" + czVerify(1) + "</div>"; /* R&D 12/31: the 12/28 three-models-on-one-GPU derivation (visFormula) is no longer shown in 2.1 */
     var cfg = [["Engine", "引擎", "llama.cpp b12887 (baseline, no optimisation)", "llama.cpp b12887（基線，不含優化）"],
       ["Weights", "權重", "Q4_K_M: Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B", "Q4_K_M：Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B"],
       ["KV cache", "KV 快取", "f16, sized at start from the context", "f16，啟動時依 ctx 配好"],
@@ -2318,8 +2318,6 @@
           '<details class="cz-vkvd"><summary>' + sb("Configuration test list", "配置測試清單") + "</summary>" + lst + czVerify(2) + cmp +
           '<h4 style="font-size:21px;color:#9fd8ff;margin:14px 0 6px">' + sb("12/28 old design: 3 models on one GPU", "12/28 舊設計：3 模型同卡") + "</h4>" + old + "</details>";
       })() +
-      visPlugIn() + layer +
-      visSim() +
       '<details class="cz-vkvd"><summary>' + bi("Per model, 5 users each, corrected runtime (click to open)", "各模型拆分：每模型 5 人、執行開銷用實測（點擊展開）") + "</summary>" +
       INP.map(function (n, j) {
         var rt = (MEAS[j] - wSum - kvSum[j]) / 3, T = { w: 0, kv: 0, rt: 0, h: 0, sub: 0 };
