@@ -1135,7 +1135,7 @@
   function visRefs(html, key, ex) {
     var used = {}; html.replace(/data-ref="(\d+)"/g, function (m, n) { used[n] = 1; return m; });
     var list = VREFS.filter(function (r) { return used[r.n]; });
-    if (!list.length && !ex) return html;
+    if (!list.length) return html;   /* David 12/31 「這個沒東西移除」: no empty References (0) */
     html = html.replace(/href="#czRef(\d+)"/g, 'href="#czRef' + key + '-$1"');
     var li = function (r) { return '<li id="czRef' + key + "-" + r.n + '"><b>[' + r.n + "]</b> " + r.ref + ' <a href="' + r.url + '">' + r.url.replace(/^https?:\/\//, "").split("/")[0] + "</a>" + (r.loc ? '<span class="cz-vrefi cz-vrefloc"><span class="lg-en"><b>In the paper</b>' + r.loc[0] + '</span><small class="zhs"><b>論文位置</b>' + r.loc[1] + "</small></span>" : "") +
       (r.rel ? '<span class="cz-vrefi cz-vrel cz-tap ' + r.rel[0] + '" tabindex="0" role="button" aria-expanded="false"><span class="lg-en"><b>Reliability: ' + ({ high: "high", mid: "medium", low: "low" }[r.rel[0]]) + '</b><span class="cz-taph">Source ▸</span><span class="cz-tapx">' + r.rel[1] + ' <a class="cz-relsrc" href="' + r.url + '" target="_blank" rel="noopener">Source: ' + r.url.replace(/^https?:\/\//, "").split("/")[0] + '</a></span></span><small class="zhs"><b>可信度：' + ({ high: "高", mid: "中", low: "低" }[r.rel[0]]) + '</b><span class="cz-taph">點擊出處 ▸</span><span class="cz-tapx">' + r.rel[2] + ' <a class="cz-relsrc" href="' + r.url + '" target="_blank" rel="noopener">出處：' + r.url.replace(/^https?:\/\//, "").split("/")[0] + "</a></span></small></span>" : "") +
@@ -1839,7 +1839,7 @@
     visFillNeed(res, memBlocks, np);
     $$("#czUseFirst details.cz-vrefs").forEach(function (d) { var sm = d.querySelector("summary"); if (sm && /[（(]0[）)]/.test(sm.textContent)) d.remove(); });   /* no empty References (0) */
     var s2el = document.getElementById("plan-s2"); if (uf && v5 && s2el) { var kp = s2el.querySelector(":scope > .cz-vkpi"); if (kp) kp.after(v5); else s2el.appendChild(v5); }
-    el.innerHTML = ('<div class="cz-vb cz-vis-phase-content">' + (uf ? "" : s1c + visRefs(s2, "2", VX.s2)) + visRefs(s3, "3", VX.s3) + visRefs(visSummary(vrows, phase), "S") + "</div>").replace(/\b1 servers\b/g, "1 server");
+    el.innerHTML = ('<div class="cz-vb cz-vis-phase-content">' + (uf ? "" : s1c + visRefs(s2, "2", VX.s2)) + visRefs(s3, "3", VX.s3) + "</div>")   /* David 12/31 「這應該是最上面summary的吧」「移調」: the bottom Σ Summary block is removed */.replace(/\b1 servers\b/g, "1 server");
   }
   /* David 2026-12-28 「從 1.Memory budget 2.三Model(gemma4...) 目前參數配置及速度 3.建議配置 巔峰使用狀況 機台」,
      「這邊補上三種input token 以及相對速度數據」「證明可行」, 「一台八卡 每卡可讓15人使用」: R&D's measured run, Phase 1 only */
