@@ -107,18 +107,76 @@ window.TSTubes = (() => {
       row("k", ["Slots per GPU", "每卡 slot 數"], CO.map(v => `<button type="button" data-v="${v}">${v}</button>`).join("")) +
       row("p", ["NP per slot", "每個 slot 同時人數"], CP.map(v => `<button type="button" data-v="${v}">${v}</button>`).join("")) +
       row("n", ["GPUs", "卡數"], CN.map(v => `<button type="button" data-v="${v}">${v}${v > 8 ? bi([" (" + v / 8 + " machines)", "（" + v / 8 + " 台）"]) : ""}</button>`).join("")) +
-      `<p style="font-size:16px;color:#c9bfa9;margin:2px 0 6px">${bi(["slot = one copy of the model on a GPU; NP = users at once per slot.", "slot＝同一張卡上的一份模型；NP＝每個 slot 的同時人數。"])}</p></div>`;
-    h.querySelector(".tst-res").addEventListener("click", e => { const t = e.target.closest(".tst-np"); if (!t) return; Object.assign(cst, { k: 3, p: +t.dataset.p }); configs.forEach(cDraw); });
-    h.querySelectorAll(".tst-sel button").forEach(b => (b.onclick = () => { const k = b.parentElement.dataset.k; cst[k] = +b.dataset.v; if (k === "i" || k === "j") Object.assign(cst, best()); configs.forEach(cDraw); }));
+      `<p style="font-size:16px;color:#c9bfa9;margin:2px 0 6px">${bi(["slot = one copy of the model on a GPU; NP = users at once per slot.", "slot＝同一張卡上的一份模型；NP＝每個 slot 的同時人數。"])}</p><div class="tst-anim"></div></div>`;
+    h.querySelector(".tst-res").addEventListener("click", e => { const t = e.target.closest(".tst-np"); if (!t) return; Object.assign(cst, { k: 3, p: +t.dataset.p }); configs.forEach(cDrawA); });
+    h.querySelectorAll(".tst-sel button").forEach(b => (b.onclick = () => { const k = b.parentElement.dataset.k; cst[k] = +b.dataset.v; if (k === "i" || k === "j") Object.assign(cst, best()); configs.forEach(cDrawA); }));
   }
   /* David 12/31 「下面的數據應該要被在上面選擇的時候亮起」: the measured speed cell matching the current pick lights up */
   const hl = () => { document.querySelectorAll("[data-cfg]").forEach(td => { if (td.closest(".cz-23t")) return; let c; try { c = JSON.parse(td.getAttribute("data-cfg")); } catch (e) { return; }
     const on = !!c && cst.i !== 9 && c.i === cst.i && (c.j || 0) === cst.j && (c.k || 3) === cst.k && c.p === cst.p; td.classList.toggle("tst-hl", on); });
     /* David 12/31 「然後只秀出被選擇的model」: the measured table shows only the picked model's row (all rows for 3 models on one GPU) */
     document.querySelectorAll("[data-spdp] tbody tr").forEach(tr => { const td = tr.querySelector("td[data-cfg]"); if (!td) return; let c; try { c = JSON.parse(td.getAttribute("data-cfg")); } catch (e) { return; } const hide = cst.i !== 9 && c.i !== cst.i; if (tr.hidden !== hide) tr.hidden = hide; });
-    /* the typical / extreme speed tab follows the configurator scenario so the lit cell is visible */
-    document.querySelectorAll("[data-spdp]").forEach(d => { const hide = d.getAttribute("data-spdp") !== String(cst.j); if (d.hidden !== hide) d.hidden = hide; });
+    /* David 12/31 「既然現在已經用了 按照模型切分」「那一般跟極端可以上下一次呈現」: both scenario tables shown, typical on top; one model → model name in the heading, no model column */
+    const p0 = document.querySelector('[data-spdp="0"]'), p1 = document.querySelector('[data-spdp="1"]');
+    if (p0 && p1 && p1.compareDocumentPosition(p0) & Node.DOCUMENT_POSITION_FOLLOWING) p1.parentNode.insertBefore(p0, p1);
+    const one = cst.i !== 9, mname = one && D && D.tubes.rows[cst.i] ? " · " + D.tubes.rows[cst.i].name : "";
+    document.querySelectorAll("[data-spdp]").forEach(d => { if (d.hidden) d.hidden = false; d.querySelectorAll("thead th:first-child, tbody th").forEach(x => { const v = one ? "none" : ""; if (x.style.display !== v) x.style.display = v; }); const m = d.querySelector(".cz-spdm"); if (m && m.textContent !== mname) m.textContent = mname; });
     document.querySelectorAll("[data-spd]").forEach(x => { const on = x.getAttribute("data-spd") === String(cst.j), bc = on ? "#e8d98a" : "rgba(201,191,169,.4)"; if (x.dataset.spdOn !== String(on)) { x.dataset.spdOn = String(on); x.style.borderColor = bc; x.style.background = on ? "rgba(232,217,138,.15)" : "transparent"; x.style.color = on ? "#f3ead8" : "#c9bfa9"; } }); };
+  /* 研發部 12/31 spec_slot_assignment_animation (David 「情境 極端跟一般都用動態圖呈現加上文字敘述」「讓人一目瞭然」「base on 上面參數的不同 呈現的也會調整」「剛剛的測試邏輯要有地方能點開看到」):
+     how requests go to slots, redrawn for the picked scenario / slots / NP / GPUs. Rule (checked by R&D against the 12/30 raw logs):
+     positions = GPU 1 slot 1..S, GPU 2 slot 1..S, ...; long = floor(0.7 N + 0.5) first, then chat; each goes to the open position with
+     (fewest users, fewest of the same type, lowest number). */
+  const AC = { L: "#86a3c8", C: "#d9b56a" };
+  const assign = (G, S, NP) => { const N = G * S * NP, nl = Math.floor(0.7 * N + 0.5), pos = Array.from({ length: G * S }, () => ({ L: 0, C: 0, seats: [] })), steps = [];
+    for (let q = 0; q < N; q++) { const t = q < nl ? "L" : "C", cand = pos.map((p, x) => x).filter(x => pos[x].L + pos[x].C < NP);
+      const nOf = x => pos[x].L + pos[x].C, mn = Math.min(...cand.map(nOf)), c1 = cand.filter(x => nOf(x) === mn), mt = Math.min(...c1.map(x => pos[x][t])), c2 = c1.filter(x => pos[x][t] === mt), x = c2[0];
+      const why = cand.length === 1 ? "only" : c1.length === 1 ? "fewest" : c2.length === 1 ? "type" : "index";
+      steps.push({ t, x, why, n: mn, tie: c1.length }); pos[x][t]++; pos[x].seats.push(t); }
+    return { N, nl, pos, steps }; };
+  const aState = new WeakMap();
+  function aDraw(h) {
+    const box = h.querySelector(".tst-anim"); if (!box) return;
+    const E = en(), T_ = (a, z) => (E ? a : z), three = cst.i === 9, S = three ? 3 : cst.k, NP = cst.p, G = cst.n, j = cst.j, key = [cst.i, j, S, NP, G, E].join();
+    const st = aState.get(h) || {}; if (st.key === key) return; if (st.tm) clearTimeout(st.tm); aState.set(h, { key });
+    const head = `<p style="font-size:18px;font-weight:700;margin:12px 0 4px;color:#e8d98a">${esc(T_("How requests go to slots", "請求怎麼分到 slot"))}</p>`;
+    const scen = j ? T_("Extreme: long text is 8 follow-up rounds (up to 16K) that stay in the same slot until done; chat is one 64K question. Each seat holds 66,048 tokens.", "極端：長文本是 8 輪追問（最長 16K），8 輪都留在同一個 slot 做完才換；對話是一題 64K。每個座位 66,048 tokens。")
+      : T_("Typical: long text and chat are each one 4K question; after each answer the next question picks a slot again. Each seat holds 4,608 tokens.", "一般：長文本和對話都是一題 4K；每一題做完，下一題重新選 slot。每個座位 4,608 tokens。");
+    const rules = [T_("Slot order: ① fewest users ② on a tie, fewest of the same type ③ then the lowest number; a full slot cannot be picked. Not random.", "選 slot 的順序：① 人最少 ② 一樣多時，同題型最少 ③ 再一樣多，編號小的；滿了的 slot 不能選。不是隨機分配。"),
+      T_("Long text and chat share the same slot; each user asks one type all run; 70% long text, 30% chat, rounded (15 × 70% = 10.5 → 11).", "長文本和對話混在同一個 slot；每人整場只問同一種題型；70% 長文本、30% 對話，四捨五入（15 × 70%＝10.5 → 11 人）。"),
+      T_("Each user's KV is its own block, not shared.", "每個人的 KV 各自一塊，不共用。")];
+    const logic = [["Each user asks the next question right after an answer, no pause.", "每個人問完一題，馬上問下一題，中間沒有停頓。"], ["Questions come in question-bank order, each used once; cache off, no KV reuse.", "題目照題庫順序領，每題只用一次；cache 關閉，不重用 KV。"], ["A round ends when every user has finished at least one question; 3 rounds; at most 512 answer tokens.", "每個人都至少問完一題才算一輪，共 3 輪；每題最多回答 512 token。"], ["Speed per answer: median = median of all answers; slowest = slowest answer; answers under 100 tokens are not counted.", "速度用每一次回答算：中位數＝所有回答的中位數；最慢＝最慢的一次回答；回答少於 100 token 的不算。"], ["Each user asks one type all run: 70% long text, 30% chat (rounded).", "每人整場只問同一種題型，70% 長文本、30% 對話（四捨五入）。"], ["Slot pick: fewest users → fewest of the same type → lowest number; full slots excluded. Not random.", "選 slot：人最少 → 同題型最少 → 編號小；滿了不能選。不是隨機分配。"], ["Each user's KV is its own block, not shared (no --kv-unified).", "每個人的 KV 各自一塊，不共用（沒有 --kv-unified）。"], ["Control: the 2-slot control puts chat in one slot and long text in the other; users never switch slots.", "對照組：2 slots 是一個 slot 只放對話、一個只放長文本，人不換 slot。"]];
+    const foot = `<ul style="font-size:16px;color:#c9bfa9;margin:6px 0 4px;padding-left:20px"><li>${esc(scen)}</li>${rules.map(r => `<li>${esc(r)}</li>`).join("")}</ul>` +
+      `<details class="tst-sub" style="margin-top:4px"><summary style="font-size:17px;cursor:pointer;color:#e8d98a">${esc(T_("Test logic", "測試邏輯"))}</summary><ol style="font-size:16px;color:#c9bfa9;margin:4px 0;padding-left:22px">${logic.map(l => `<li>${esc(T_(l[0], l[1]))}</li>`).join("")}</ol></details>`;
+    if (three) { box.innerHTML = head + `<p style="font-size:16px;color:#c9bfa9">${esc(T_("3 models on one GPU: each slot is a different model, so a user always goes to the slot of the model they use; the rule below applies within one model.", "3 模型同卡：每個 slot 是不同模型，使用者固定進自己模型的 slot；下面的規則用在同一個模型的多個 slot。"))}</p>` + foot; return; }
+    if (S === 1 && NP === 13 && G === 8) { box.innerHTML = head + `<p style="font-size:16px;color:#f3ead8">${esc(T_("100 users (measured 12/30): long text 70 + chat 30, 12–13 users per GPU, one slot each.", "100 人（12/30 實測）：長文本 70＋對話 30，每卡 12～13 人，每卡一個 slot。"))}</p>` + foot; return; }
+    const pc = perCopy(D.tubes.rows[cst.i], j, NP), tot = pc ? S * (pc[0] + pc[1] + pc[2]) : 0;
+    if (pc && tot > 96) { box.innerHTML = head + `<p style="font-size:16px;color:#ef8f78">${esc(T_("Does not fit: the 2.1 formula gives " + tot.toFixed(1) + " GB per GPU, over the 96 GB card, so nothing is shown.", "放不下：2.1 公式每卡 " + tot.toFixed(1) + " GB，超過 96 GB 卡，不播動畫。"))}</p>` + foot; return; }
+    const A = assign(G, S, NP), meas = S === 3 && [1, 3, 4, 5].includes(NP) && G === 1, animG = G <= 2 ? G : 1, perG = S * NP;
+    const tag = `<span style="font-size:16px;color:${meas ? "#6fdc9a" : "#e8c46a"};margin-left:8px">${esc(meas ? T_("measured", "實測") : T_("same rule, worked out, not measured", "依同一規則推算，未實測"))}</span>`;
+    const seat = (id, t) => `<i data-s="${id}" style="display:inline-block;width:18px;height:18px;border-radius:50%;margin:2px;border:1px solid #5a6070;background:${t ? AC[t] : "transparent"};transition:background .25s,box-shadow .25s"></i>`;
+    const card = g => `<div style="border:1px solid #3a3f4a;border-radius:8px;padding:6px 10px;margin:4px 8px 4px 0;display:inline-block;vertical-align:top"><div style="font-size:16px;color:#c9bfa9">GPU ${g + 1}</div>` +
+      Array.from({ length: S }, (_, k) => `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span style="font-size:16px;color:#c9bfa9;min-width:52px">slot ${k + 1}</span><span>${Array.from({ length: NP }, (_, q) => seat(g * S + k + "-" + q, null)).join("")}</span></div>`).join("") + "</div>";
+    const cnt = (g) => { let L = 0, C = 0; for (let k = 0; k < S; k++) { L += A.pos[g * S + k].L; C += A.pos[g * S + k].C; } return [L, C]; };
+    const rest = G > animG ? `<div style="font-size:16px;color:#c9bfa9;margin:4px 0">${Array.from({ length: G - animG }, (_, q) => { const g = q + animG, [L, C] = cnt(g); return `<span style="display:inline-block;border:1px solid #3a3f4a;border-radius:6px;padding:2px 8px;margin:2px 6px 2px 0">GPU ${g + 1}：${esc(T_("long " + L + " + chat " + C, "長文本 " + L + "＋對話 " + C))}</span>`; }).join("")}</div>` : "";
+    const legend = `<span style="font-size:16px;color:#c9bfa9;margin-right:12px"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${AC.L};vertical-align:middle"></i> ${esc(T_("long text", "長文本"))}</span><span style="font-size:16px;color:#c9bfa9"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${AC.C};vertical-align:middle"></i> ${esc(T_("chat", "對話"))}</span>`;
+    const final = Array.from({ length: animG * S }, (_, x) => `slot ${x % S + 1}${animG > 1 ? " (GPU " + (Math.floor(x / S) + 1) + ")" : ""}＝${A.pos[x].L}${T_(" long + ", " 長文本＋")}${A.pos[x].C}${T_(" chat", " 對話")}`).join(T_("; ", "；"));
+    box.innerHTML = head + `<div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:2px 0 4px"><button type="button" class="tst-play" style="font:inherit;font-size:16px;cursor:pointer;background:none;border:1px solid #e8d98a;color:#e8d98a;border-radius:6px;padding:2px 12px">${esc(T_("Replay", "重播"))}</button>${legend}${tag}</div>` +
+      `<div class="tst-acards">${Array.from({ length: animG }, (_, g) => card(g)).join("")}</div>${rest}` +
+      `<p class="tst-acap" style="font-size:17px;color:#f3ead8;min-height:26px;margin:4px 0"></p><p style="font-size:16px;color:#c9bfa9;margin:2px 0">${esc(T_("Result: ", "結果："))}${esc(final)}</p>` + foot;
+    const cap = box.querySelector(".tst-acap"), lim = animG * S, lab = x => (animG > 1 ? "GPU " + (Math.floor(x / S) + 1) + " " : "") + "slot " + (x % S + 1);
+    const seq = A.steps.map((s, q) => ({ ...s, q })).filter(s => s.x < lim), fill = {}, ms = Math.max(120, Math.min(800, 14000 / Math.max(1, seq.length)));
+    const say = s => { const ty = s.t === "L" ? T_("long text", "長文本") : T_("chat", "對話"), w = s.why === "only" ? T_("only " + lab(s.x) + " has a free seat", "只剩 " + lab(s.x) + " 有空位") : s.why === "fewest" ? T_(lab(s.x) + " has the fewest users (" + s.n + ")", lab(s.x) + " 人最少（" + s.n + " 人）") : s.why === "type" ? T_(s.tie + " slots tie at " + s.n + "; " + lab(s.x) + " has the fewest " + ty, s.tie + " 個 slot 都 " + s.n + " 人；" + lab(s.x) + " 的" + ty + "最少") : T_(s.tie + " slots tie at " + s.n + " with the same mix; pick the lowest number, " + lab(s.x), s.tie + " 個 slot 都 " + s.n + " 人、題型也一樣；選編號小的 " + lab(s.x));
+      return T_(ty + " #" + (s.t === "L" ? s.q + 1 : s.q - A.nl + 1) + " → " + lab(s.x) + ": " + w, ty + " 第 " + (s.t === "L" ? s.q + 1 : s.q - A.nl + 1) + " 位 → " + lab(s.x) + "：" + w); };
+    const run = () => { const cur = aState.get(h); if (!cur || cur.key !== key) return; if (cur.tm) clearTimeout(cur.tm);
+      box.querySelectorAll("i[data-s]").forEach(e => { e.style.background = "transparent"; e.style.boxShadow = ""; }); for (const k in fill) delete fill[k];
+      cap.textContent = T_(A.N + " users: 70% long text = " + A.nl + ", 30% chat = " + (A.N - A.nl), A.N + " 人：70% 長文本＝" + A.nl + " 人，30% 對話＝" + (A.N - A.nl) + " 人") + (G > animG ? T_(" (GPU 1 animated, others summarised)", "（只畫 GPU 1，其他卡縮成小方塊）") : "");
+      let q = -1; const tick = () => { const c2 = aState.get(h); if (!c2 || c2.key !== key || !box.isConnected) return; q++;
+        if (q < seq.length) { const s = seq[q], n = fill[s.x] || 0; fill[s.x] = n + 1; const g = Math.floor(s.x / S), e = box.querySelector(`i[data-s="${g * S + (s.x % S)}-${n}"]`); if (e) { e.style.background = AC[s.t]; e.style.boxShadow = "0 0 0 2px #f3ead8"; setTimeout(() => { e.style.boxShadow = ""; }, ms * 0.9); } cap.textContent = say(s); c2.tm = setTimeout(tick, ms); return; }
+        if (q === seq.length) { const e = box.querySelector('i[data-s="0-0"]'), t = seq.find(s => s.x === 0); if (e && t) { e.style.background = "transparent"; e.style.boxShadow = "0 0 0 2px #6fdc9a"; cap.textContent = T_("A user finishes and leaves; the next question takes the same free seat.", "有人做完離開，下一題就補進空出來的位置。"); c2.tm = setTimeout(() => { e.style.background = AC[t.t]; setTimeout(() => { e.style.boxShadow = ""; }, 600); }, 900); } } };
+      cur.tm = setTimeout(tick, 900); };
+    box.querySelector(".tst-play").onclick = run; run();
+  }
+  function cDrawA(h) { cDraw(h); aDraw(h); }
   function cDraw(h) {
     hl();
     const E = en(), T_ = (a, z) => (E ? a : z), R = D.tubes.rows, three = cst.i === 9, K = three ? 3 : cst.k, P = cst.p, N = cst.n, j = cst.j;
@@ -178,13 +236,13 @@ window.TSTubes = (() => {
   }
   function mount(h) { if (h.dataset.on) return; h.dataset.on = "1"; if (!D) { wait.push(h); return; }
     if (h.dataset.tsTubes === "budget") { bShell(h); bDraw(h); budgets.push(h); return; }
-    if (h.dataset.tsTubes === "config") { if (!configs.length) Object.assign(cst, best()); cShell(h); cDraw(h); configs.push(h); return; } shell(h); hosts.push(h); draw(h); }
+    if (h.dataset.tsTubes === "config") { if (!configs.length) Object.assign(cst, best()); cShell(h); cDrawA(h); configs.push(h); return; } shell(h); hosts.push(h); draw(h); }
   function scan(root) { (root || document).querySelectorAll("[data-ts-tubes]").forEach(mount); }
   if (!document.getElementById("tst-css")) document.head.insertAdjacentHTML("beforeend", `<style id="tst-css">${css}</style>`);
   fetch("data/two-scenarios.json", { cache: "no-store" }).then(r => r.json()).then(d => { D = d; if (!D.tubes) return; const w = wait; wait = []; w.forEach(h => { delete h.dataset.on; mount(h); }); scan(); });
   new MutationObserver(() => { scan(); hl(); }).observe(document.documentElement, { childList: true, subtree: true });
-  new MutationObserver(() => { hosts.forEach(draw); budgets.forEach(bDraw); configs.forEach(cDraw); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
-  const setConfig = o => { Object.assign(cst, o); if (("i" in o || "j" in o) && !("p" in o)) Object.assign(cst, best()); configs.forEach(cDraw); };
+  new MutationObserver(() => { hosts.forEach(draw); budgets.forEach(bDraw); configs.forEach(cDrawA); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
+  const setConfig = o => { Object.assign(cst, o); if (("i" in o || "j" in o) && !("p" in o)) Object.assign(cst, best()); configs.forEach(cDrawA); };
   return { sync, scan, setConfig };
 })();
 (() => {
