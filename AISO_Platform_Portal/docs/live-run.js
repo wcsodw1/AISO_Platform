@@ -259,7 +259,7 @@
   };
   function drawNext() {
     var zh = function () { return document.documentElement.getAttribute("data-lang") !== "en"; };
-    var LAB = { "4 models in turn": "4 個模型輪流", typ: ["Typical 4K", "一般 4K"], ext: ["Extreme 66K per user (30 / 70)", "極端每人 66K（30／70）"] };
+    var LAB = { "4 models in turn": "4 個模型輪流", typ: ["Typical 4K", "一般 4K"], ext: ["Extreme 66K per user", "極端每人 66K"] };
     var olab = function (k, o) { var L = LAB[o]; return k === "scn" ? (zh() ? L[1] : L[0]) : k === "model" && zh() && typeof L === "string" ? L : o; };
     var sel = function (k, v) { return '<select data-k="' + k + '">' + OPT[k].map(function (o) { return '<option value="' + esc(o) + '"' + (String(o) === String(v) ? " selected" : "") + ">" + esc(olab(k, o)) + "</option>"; }).join("") + "</select>"; };
     new MutationObserver(function () { [].forEach.call(next.querySelectorAll("select[data-k]"), function (sl) { [].forEach.call(sl.options, function (x) { x.textContent = olab(sl.getAttribute("data-k"), x.value); }); }); upd(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
@@ -278,8 +278,8 @@
       next.querySelector(".cfx").style.display = "none";
       var mz = olab("model", m), en, zt;
       /* R&D 12/30 (David 「這兩個除了 input token 不同其他是一樣的」): extreme uses the same slots × NP design, 66,048 per user */
-      if (ext) { en = "Extreme 66K (30 / 70): " + g + " GPU" + (g > 1 ? "s" : "") + " × " + K + " slot" + (K > 1 ? "s" : "") + " × NP " + P + " = " + g * K * P + " users, 3 rounds; " + m;
-        zt = "極端 66K（30／70）：" + g + " 卡 × " + K + " slots × NP " + P + "＝" + g * K * P + " 人，3 輪；" + mz; }
+      if (ext) { en = "Extreme 66K: " + g + " GPU" + (g > 1 ? "s" : "") + " × " + K + " slot" + (K > 1 ? "s" : "") + " × NP " + P + " = " + g * K * P + " users, 3 rounds; " + m;
+        zt = "極端 66K：" + g + " 卡 × " + K + " slots × NP " + P + "＝" + g * K * P + " 人，3 輪；" + mz; }
       else { en = "Typical 4K: " + g + " GPU" + (g > 1 ? "s" : "") + " × " + K + " slot" + (K > 1 ? "s" : "") + " × NP " + P + " = " + g * K * P + " users, 3 rounds; " + m;
         zt = "一般 4K：" + g + " 卡 × " + K + " slots × NP " + P + "＝" + g * K * P + " 人，3 輪；" + mz; }
       next.querySelector(".sum").innerHTML = bi(en, zt);
