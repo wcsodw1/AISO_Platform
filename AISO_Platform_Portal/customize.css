@@ -1351,3 +1351,6 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-vsrc{flex-basis:100%;font-size:16px;color:#a99f8a}
 .cz .cz-vf-ml{display:flex;flex-direction:column;gap:2px;margin-top:4px}.cz .cz-vf-ml>span{display:flex;justify-content:space-between;gap:12px}.cz .cz-vf-ml i{font-style:normal;color:#c9bfa9}.cz .cz-vf-ml b{color:#6fdc9a;font-weight:600;white-space:nowrap}.cz .cz-vf-mt{display:block;margin-top:4px;font-size:16px;color:#a99f8a}
 .cz .cz-vf-ml>span{flex-direction:column;gap:0;margin-bottom:4px}.cz .cz-vf-ml i{white-space:nowrap;font-size:16px}
+/* David 12/31 card-share table (2.1): on phones each model is one block, the four user counts in a 2 × 2 grid, label inside each cell */
+.cz .cz-occ-h{display:none}
+@media(max-width:600px){.cz .cz-occ thead{display:none}.cz .cz-occ,.cz .cz-occ tbody{display:block;width:100%}.cz .cz-occ tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--ln);padding:8px 0;box-sizing:border-box}.cz .cz-occ th,.cz .cz-occ td:last-child{grid-column:1/-1}.cz .cz-occ th,.cz .cz-occ td{display:block;border:0;padding:4px 8px;white-space:normal;box-sizing:border-box;min-width:0}.cz .cz-occ .cz-occ-h{display:block;font-size:16px;color:#e8d98a;font-weight:700;margin-bottom:2px}}
