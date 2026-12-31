@@ -1,13 +1,13 @@
 {
  "machine": "PRO6000 · 8 × RTX PRO 6000 Blackwell 96 GB",
- "checked_at": "2026-12-31 11:55",
+ "checked_at": "2026-12-31 12:00",
  "stale_min": 15,
  "ok": true,
  "gpus": [
   {
    "index": 0,
    "util": 99,
-   "mem_gb": 27.7,
+   "mem_gb": 28.2,
    "mem_total_gb": 95.6,
    "temp": 61,
    "state": "other"
