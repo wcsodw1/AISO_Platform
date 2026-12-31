@@ -93,6 +93,9 @@ window.TSTubes = (() => {
      every other mix is the formula estimate: per copy = weights + KV(13 measured) + (P − 13) × per-user increment + runtime. Over 96 GB is drawn brick red. */
   const cst = { i: 1, j: 0, k: 3, p: 1, n: 8 }, configs = [];
   const CO = [1, 2, 3, 4, 5], CP = [1, 3, 4, 5, 13], CN = [1, 2, 4, 8, 16, 24];
+  /* David 12/31 「default 自動為可行的每個最佳配置」: 3 slots and the most users per slot that still measure ≥ 20 tok/s per user (else ≥ 10, else NP 1) */
+  const best = () => { if (cst.i === 9 || !D) return {}; const r = D.tubes.rows[cst.i], m = cst.j ? r.ext.meas3x || {} : r.meas3 || {}, v = P => { const x = m[P]; return x == null ? 0 : typeof x === "number" ? x : x.v || 0; };
+    const pick = t => [5, 4, 3, 1].find(P => v(P) >= t); return { k: 3, p: pick(20) || pick(10) || 1 }; };
   const perCopy = (r, j, P) => { const c = j ? r.ext : r.typ; if (!c || c.w == null) return null;
     return [c.w, c.kpt != null ? (c.kpt * 1e3 * P * c.slot) / 1e9 : c.kv * P / 13, (c.oh * P) / 13, false]; }; /* runtime is per user (12/30 one-GPU 3-slot load check): e7a1af1a runtime ÷ 13 */
   function cShell(h) {
@@ -103,7 +106,7 @@ window.TSTubes = (() => {
       row("p", ["NP per slot", "每個 slot 同時人數"], CP.map(v => `<button type="button" data-v="${v}">${v}</button>`).join("")) +
       row("n", ["GPUs", "卡數"], CN.map(v => `<button type="button" data-v="${v}">${v}${v > 8 ? bi([" (" + v / 8 + " machines)", "（" + v / 8 + " 台）"]) : ""}</button>`).join("")) +
       `<p style="font-size:16px;color:#c9bfa9;margin:2px 0 6px">${bi(["slot = one copy of the model on a GPU; NP = users at once per slot.", "slot＝同一張卡上的一份模型；NP＝每個 slot 的同時人數。"])}</p><div class="tst-route"></div><div class="tst-leg"><span><i style="background:${COL.w}"></i>${bi(["Weights", "權重"])}</span><span><i style="background:${COL.k}"></i>${bi(["KV cache", "KV cache"])}</span><span><i style="background:${COL.o}"></i>${bi(["Runtime", "執行開銷"])}</span><span><i style="background:${COL.x}"></i>${bi(["Over 102.6 GB (full card)", "超出 102.6 GB（整張卡）"])}</span><span class="tst-lv" style="color:#c9bfa9"></span></div><div class="tst-ms"></div><p class="tst-res"></p></div>`;
-    h.querySelectorAll(".tst-sel button").forEach(b => (b.onclick = () => { cst[b.parentElement.dataset.k] = +b.dataset.v; cDraw(h); }));
+    h.querySelectorAll(".tst-sel button").forEach(b => (b.onclick = () => { const k = b.parentElement.dataset.k; cst[k] = +b.dataset.v; if (k === "i" || k === "j") Object.assign(cst, best()); configs.forEach(cDraw); }));
   }
   function cDraw(h) {
     const E = en(), T_ = (a, z) => (E ? a : z), R = D.tubes.rows, three = cst.i === 9, K = three ? 3 : cst.k, P = cst.p, N = cst.n, j = cst.j;
@@ -157,13 +160,13 @@ window.TSTubes = (() => {
   }
   function mount(h) { if (h.dataset.on) return; h.dataset.on = "1"; if (!D) { wait.push(h); return; }
     if (h.dataset.tsTubes === "budget") { bShell(h); bDraw(h); budgets.push(h); return; }
-    if (h.dataset.tsTubes === "config") { cShell(h); cDraw(h); configs.push(h); return; } shell(h); hosts.push(h); draw(h); }
+    if (h.dataset.tsTubes === "config") { if (!configs.length) Object.assign(cst, best()); cShell(h); cDraw(h); configs.push(h); return; } shell(h); hosts.push(h); draw(h); }
   function scan(root) { (root || document).querySelectorAll("[data-ts-tubes]").forEach(mount); }
   if (!document.getElementById("tst-css")) document.head.insertAdjacentHTML("beforeend", `<style id="tst-css">${css}</style>`);
   fetch("data/two-scenarios.json", { cache: "no-store" }).then(r => r.json()).then(d => { D = d; if (!D.tubes) return; const w = wait; wait = []; w.forEach(h => { delete h.dataset.on; mount(h); }); scan(); });
   new MutationObserver(() => scan()).observe(document.documentElement, { childList: true, subtree: true });
   new MutationObserver(() => { hosts.forEach(draw); budgets.forEach(bDraw); configs.forEach(cDraw); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
-  const setConfig = o => { Object.assign(cst, o); configs.forEach(cDraw); };
+  const setConfig = o => { Object.assign(cst, o); if (("i" in o || "j" in o) && !("p" in o)) Object.assign(cst, best()); configs.forEach(cDraw); };
   return { sync, scan, setConfig };
 })();
 (() => {
