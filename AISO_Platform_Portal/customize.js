@@ -1861,7 +1861,8 @@
     var box1 = function (inner) { return '<div style="border:1px solid rgba(232,217,138,.55);padding:10px 14px;margin:8px 0 14px">' + '<b style="display:block;font-size:19px;color:#e8d98a;margin-bottom:6px">' + bi("Memory formula", "記憶體公式") + "</b>" + inner + "</div>"; };
     var chk = '<p style="font-size:16px;color:#c9bfa9;margin:8px 0 0">' + bi("Measured check (12/30 PRO6000-HPE-2): within 5% of the load measurements (1 slot × NP 13; 3 slots × NP 1–4); the old formula (5 GB runtime × 1.15) was 24–25% too high.", "實測驗證（12/30 PRO6000-HPE-2）：和載入實測差 ≤5%（1 slot × NP 13；3 slots × NP 1～4）；舊公式（開銷 5 GB、再乘 1.15）高估 24～25%。") + "</p>";
     /* David 12/30 「這裡就是秀完整的公式 整合我們的實測」「微調公式」「不用一堆文字敘述」: formula + one table with the measurements */
-    if (n === 1) { var MS = [["Gemma 4 26B", 17.0, 20.6, 0.378, 23.4, 54.7], ["Qwen3.6 35B", 22.1, 20.6, 0.085, 24.7, 67.6], ["Qwen3.8 27B", 16.6, 65.6, 0.138, 22.5, 50.3], ["Inkling 2 Mini", 16.6, 33.0, 0.285, 22.6, 52.2]];
+    if (n === 1) { var MS = [["Gemma 4 26B", 17.0, 20.6, 0.378, 23.4, [54.7, 57.2, 58.4, 59.7]], ["Qwen3.6 35B", 22.1, 20.6, 0.085, 24.7, [67.6, 68.5, 69.0, 69.5]], ["Qwen3.8 27B", 16.6, 65.6, 0.138, 22.5, [50.3, 53.1, 54.4, 55.8]], ["Inkling 2 Mini", 16.6, 33.0, 0.285, 22.6, [52.2, 54.6, 55.8, 57.1]]];
+      /* 3-slot load per GPU, HPE2 12/30 (test dept): MiB Gemma 52213/54553/55723/56893, Qwen3.6 64441/65359/65815/66277, Qwen3.8 47965/50593/51907/53221, Inkling 49759/52087/53251/54421 */
       /* David 12/30 「每個步驟的參數列表 以及 highlight 出三個步驟的 output 參數 可以看到公式的第幾步得到哪個答案」 */
       var kvu = function (r) { return r[2] * 4608 / 1e6; }, slotGB = function (r, P) { return r[1] + P * (r[3] + kvu(r)); };
       var cell = function (f, m) { var d = (f - m) / m * 100; return f.toFixed(1) + " / <b>" + m.toFixed(1) + '</b> <small style="font-size:16px;color:' + (Math.abs(d) <= 5 ? G : R) + '">' + (d >= 0 ? "+" : "") + d.toFixed(1) + "%</small>"; };
@@ -1883,9 +1884,9 @@
           [["Slots: copies of the model on one GPU (here 3, NP 1)", "slots：同一張卡上的模型份數（此例 3，NP 1）"], ["Limit: 102.6 GB (97,887 MiB, the \"96 GB\" card) × 90% = 92.4 GB", "上限：102.6 GB（97,887 MiB，即「96 GB」卡）× 90%＝92.4 GB"]],
           "per GPU at 3 slots × NP 1 (GB)", "3 slots × NP 1 每卡（GB）", rows(function (r) { return (3 * slotGB(r, 1)).toFixed(1); })) + "</div>" +
         '<p style="font-size:19px;font-weight:700;margin:12px 0 4px">' + bi("Formula vs measured (GB)", "公式 vs 實測（GB）") + "</p>" +
-        '<div class="cz-tw"><table class="cz-tb"><thead><tr>' + [bi("Model", "模型"), bi("1 slot × NP 13 (② × 1)", "1 slot × NP 13（② × 1）"), bi("3 slots × NP 1 (③)", "3 slots × NP 1（③）")].map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" +
-        MS.map(function (r) { return "<tr><th>" + r[0] + "</th><td>" + cell(slotGB(r, 13), r[4]) + "</td><td>" + cell(3 * slotGB(r, 1), r[5]) + "</td></tr>"; }).join("") + "</tbody></table></div>" +
-        '<p class="cz-fine">' + bi("Typical scenario; GB = 10⁹; measured on PRO6000-HPE-2 12/30 (peak per GPU / load). Order of the four values: Gemma / Qwen3.6 / Qwen3.8 / Inkling.", "一般情境；GB＝10⁹；12/30 PRO6000-HPE-2 實測（每卡高峰／載入）。四個數值依序：Gemma／Qwen3.6／Qwen3.8／Inkling。") + "</p>"); }
+        '<div class="cz-tw"><table class="cz-tb"><thead><tr>' + [bi("Model", "模型"), bi("1 slot × NP 13 (② × 1)", "1 slot × NP 13（② × 1）"), bi("3 slots × NP 1 (③)", "3 slots × NP 1（③）"), "3 slots × NP 3", "3 slots × NP 4", "3 slots × NP 5"].map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        MS.map(function (r) { return "<tr><th>" + r[0] + "</th><td>" + cell(slotGB(r, 13), r[4]) + [1, 3, 4, 5].map(function (P, k) { return "</td><td>" + cell(3 * slotGB(r, P), r[5][k]); }).join("") + "</td></tr>"; }).join("") + "</tbody></table></div>" +
+        '<p class="cz-fine">' + bi("Typical scenario; GB = 10⁹; measured on PRO6000-HPE-2 12/30 (1 slot: peak per GPU; 3 slots: load). All 16 cells within ±5%. Order of the four values: Gemma / Qwen3.6 / Qwen3.8 / Inkling.", "一般情境；GB＝10⁹；12/30 PRO6000-HPE-2 實測（1 slot 為每卡高峰；3 slots 為載入）。16 格全部在 ±5% 內。四個數值依序：Gemma／Qwen3.6／Qwen3.8／Inkling。") + "</p>"); }
     var rows = [["Gemma 4 26B", "17.0", "3.4 / 4.1", "5.0 / 1.3", "×1.15 (+3.8) / 0", "29.2 / 22.2", "−24%"],
       ["Qwen3.6 35B", "22.1", "1.5 / 2.2", "5.0 / 0.6", "+4.3 / 0", "33.0 / 24.7", "−25%"],
       ["Qwen3.8 27B", "16.6", "4.3 / 6.1", "5.0 / 0.1", "+3.9 / 0", "29.7 / 22.5", "−24%"],
