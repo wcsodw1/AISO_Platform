@@ -1358,3 +1358,6 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 @media(max-width:600px){.cz .cz-occ td>span[style*="nowrap"]{white-space:normal!important}.cz .cz-occ{overflow:visible}}
 /* 2.1 data tables: keep the "3 → 15 users" column readable when a warning widens the cells */
 @media(min-width:601px){.cz .cz-occ td:last-child,.cz .cz-occ thead th:last-child{min-width:160px}}
+/* 2.1 worked rows (numbers put into ①②③): on phones one step per line */
+.cz .cz-sub td:last-child,.cz .cz-sub thead th:last-child{min-width:0}
+@media(max-width:600px){.cz .cz-sub tr{grid-template-columns:1fr}.cz .cz-sub td{grid-column:1/-1}}
