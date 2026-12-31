@@ -1975,7 +1975,22 @@
               var nx = k >= 0 && k < 3 ? r[8 + s][k + 1] : null, cz = "⌈" + PK + " ÷ " + (u || "—") + " ÷ 8⌉"; /* one bi() per expression: mixed pieces split into columns on phones */
               return ln(r, u ? bi("slowest " + x.toFixed(1) + (nx == null ? "" : " (at " + 3 * NPS[k + 1] + ": " + nx.toFixed(1) + ")") + " → " + u + " per GPU; " + cz, "最慢 " + x.toFixed(1) + (nx == null ? "" : "（" + 3 * NPS[k + 1] + " 人時 " + nx.toFixed(1) + "）") + " → 每卡 " + u + " 人；" + cz) : cz, u ? cl(NM[i] === 1 ? G : A, bi(NM[i] + (NM[i] > 1 ? " machines" : " machine"), NM[i] + " 台")) : cl(R, bi("no usable setup", "沒有可用設定"))); }).join("")) +
           '<div style="border:2px solid ' + (oneAll ? G : A) + ';padding:8px 12px"><p style="font-size:18px;margin:0 0 4px">' + head + '</p><ul style="margin:0 0 0 18px;font-size:16px">' + lis + "</ul></div></div>"; };
-      return box1('<p style="font-size:21px;margin:2px 0 8px;font-weight:700">' + bi("Per GPU = slots × [ weights + NP × ( runtime per user + KV per token × length per user ) ] ≤ 86.4 GB", "每卡 ＝ slots ×［ 權重 ＋ NP ×（ 每人開銷 ＋ 每 token KV × 每人長度 ）］ ≤ 86.4 GB") + "</p>" +
+      /* David 12/31 「好比最大96GB 每個配置是多少 哪些可以因為低於..哪些緊繃 因為」「哪些不行 因為超過」「都需要一個數字」:
+         the result first — every model × users per GPU at 3 slots, one number each (load-measured; formula where it does not fit), grouped against the 96 GB card */
+      var verdict = (function () {
+        var g = [[], [], []];
+        [0, 1].forEach(function (s) { M4.forEach(function (r) { NPS.forEach(function (P, k) { var m = r[4 + s][k], v = m == null ? gpu(r, s, P) : m;
+          g[v > CARD ? 2 : v > LIM ? 1 : 0].push([s, r[0], 3 * P, v, m == null]); }); }); });
+        var item = function (x) { return '<span style="white-space:nowrap">' + x[1].split(" ")[0] + " " + x[2] + bi(" users ", " 人 ") + "<b>" + f1(x[3]) + "</b>" + (x[4] ? bi(" (formula)", "（公式）") : "") + "</span>"; };
+        var part = function (L, s) { var a = L.filter(function (x) { return x[0] === s; }); if (!a.length) return ""; var v = a.map(function (x) { return x[3]; });
+          return '<p style="margin:2px 0 0 12px;font-size:17px">' + bi(s ? "Extreme: " : "Typical: ", s ? "極端：" : "一般：") + (a.length === 16 ? bi("all 16 setups, ", "全部 16 種配置，") + "<b>" + f1(Math.min.apply(null, v)) + "～" + f1(Math.max.apply(null, v)) + " GB</b>" : a.map(item).join("、")) + "</p>"; };
+        var row = function (k, col, en, zh) { return g[k].length ? '<div style="margin:6px 0"><p style="margin:0;font-size:19px;font-weight:700;color:' + col + '">' + bi(en, zh) + "（" + g[k].length + "）</p>" + part(g[k], 0) + part(g[k], 1) + "</div>" : ""; };
+        return '<div style="border:2px solid #e8d98a;padding:8px 12px;margin:0 0 10px"><p style="margin:0 0 4px;font-size:20px;font-weight:700;color:#e8d98a">' + bi("Result: one 96 GB card, 3 slots, GB per GPU", "結果：一張 96 GB 卡、3 slots，每個配置用掉多少 GB") + "</p>" +
+          row(0, "#f3ead8", "OK — under 86.4 GB, more than 10% left", "可以：低於 86.4 GB，剩 10% 以上") +
+          row(1, A, "Tight — 86.4–96 GB, less than 10% left", "緊繃：86.4～96 GB，剩不到 10%") +
+          row(2, R, "No — over 96 GB, does not fit on one card", "不行：超過 96 GB，一張卡放不下") +
+          '<p class="cz-fine" style="margin:4px 0 0">' + bi("Numbers are load-measured 12/30 (1 GPU × 3 slots); \"formula\" = not run because it does not fit. Fitting is not speed: see 2.2.", "數字為 12/30 載入實測（1 GPU × 3 slots）；標「公式」的是放不下、沒跑。放得下不代表速度夠，速度見 2.2。") + "</p></div>"; })();
+      return box1(verdict + '<p style="font-size:21px;margin:2px 0 8px;font-weight:700">' + bi("Per GPU = slots × [ weights + NP × ( runtime per user + KV per token × length per user ) ] ≤ 86.4 GB", "每卡 ＝ slots ×［ 權重 ＋ NP ×（ 每人開銷 ＋ 每 token KV × 每人長度 ）］ ≤ 86.4 GB") + "</p>" +
         '<p style="font-size:17px;margin:0 0 8px;color:#c9bfa9">' + bi("Typical and extreme use the same formula; only the length per user changes. Each step: the formula (violet), the real numbers put in (small), the result (green), down to one machine and why it works.", "一般、極端用同一條公式，只差每人長度。每一步：公式（紫）→ 代入實際數字（小字）→ 得到的數字（綠），一路推到一台機器、為何可行。") + "</p>" +
         '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:12px">' + grp(0) + grp(1) + "</div>" +
         '<ul style="margin:10px 0 0 18px;font-size:17px">' + ex(0, 5) + ex(1, 5) + "</ul>" + data); }
