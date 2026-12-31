@@ -99,16 +99,17 @@ window.TSTubes = (() => {
   const perCopy = (r, j, P) => { const c = j ? r.ext : r.typ; if (!c || c.w == null) return null;
     return [c.w, c.kpt != null ? (c.kpt * 1e3 * P * c.slot) / 1e9 : c.kv * P / 13, (c.oh * P) / 13, false]; }; /* runtime is per user (12/30 one-GPU 3-slot load check): e7a1af1a runtime ÷ 13 */
   function cShell(h) {
-    const T = D.tubes, cols = (D.main && D.main.cols) || [["Typical", "一般"], ["Extreme", "極端"]], row = (k, lab, items) => `<div class="tst-sel" data-k="${k}"><span style="font-size:16px;color:#c9bfa9;align-self:center;min-width:110px">${bi(lab)}</span>${items}</div>`;
+    const T = D.tubes, cols = (D.main && D.main.cols) || [["Typical", "一般"], ["Extreme", "極端"]], row = (k, lab, items, hint) => `<div class="tst-sel" data-k="${k}"><span style="font-size:16px;color:#c9bfa9;align-self:center;min-width:110px">${bi(lab)}</span>${items}${hint ? `<span style="font-size:16px;color:#c9bfa9;align-self:center;margin-left:6px">${bi(hint)}</span>` : ""}</div>`;
     /* David 12/31 「圖可以移動到上面」「這裡跟下面數字才會一致」「連動視覺可以看到」: GPU chart first, then the pickers right above the measured table */
     const top = `<div class="tst-route"></div><div class="tst-leg"><span><i style="background:${COL.w}"></i>${bi(["Weights", "權重"])}</span><span><i style="background:${COL.k}"></i>${bi(["KV cache", "KV cache"])}</span><span><i style="background:${COL.o}"></i>${bi(["Runtime", "執行開銷"])}</span><span><i style="background:${COL.x}"></i>${bi(["Over 96 GB (full card)", "超出 96 GB（整張卡）"])}</span><span class="tst-lv" style="color:#c9bfa9"></span></div><div class="tst-ms"></div>`;
     h.innerHTML = `<div class="tst">` + top + row("i", ["Model", "模型"], T.rows.map((r, i) => `<button type="button" data-v="${i}">${esc(r.name)}</button>`).join("") + `<button type="button" data-v="9">${bi(["3 models on one GPU", "3 模型同卡"])}</button>`) +
       row("j", ["Scenario", "情境"], cols.map((c, j) => `<button type="button" data-v="${j}">${bi(c)}</button>`).join("")) +
-      row("k", ["Slots per GPU", "每卡 slot 數"], CO.map(v => `<button type="button" data-v="${v}">${v}</button>`).join("")) +
-      row("p", ["NP per slot", "每個 slot 同時人數"], CP.map(v => `<button type="button" data-v="${v}">${v}</button>`).join("")) +
+      row("k", ["Slots per GPU", "每卡 slot 數"], CO.map(v => `<button type="button" data-v="${v}">${v}</button>`).join(""), ["slot = one copy of the model on a GPU", "slot＝同一張卡上的一份模型"]) +
+      row("p", ["NP per slot", "每個 slot 同時人數"], CP.map(v => `<button type="button" data-v="${v}">${v}</button>`).join(""), ["NP = users at once per slot", "NP＝每個 slot 的同時人數"]) +
       row("n", ["GPUs", "卡數"], CN.map(v => `<button type="button" data-v="${v}">${v}${v > 8 ? bi([" (" + v / 8 + " machines)", "（" + v / 8 + " 台）"]) : ""}</button>`).join("")) +
       /* David 12/31 「這句是結論 應該在配置參數下方」: the result line sits right under the pickers, the slot animation under it */
-      `<p style="font-size:16px;color:#c9bfa9;margin:6px 0 4px">${bi(["slot = one copy of the model on a GPU; NP = users at once per slot.", "slot＝同一張卡上的一份模型；NP＝每個 slot 的同時人數。"])}</p>` + `<p class="tst-res"></p><div class="tst-anim"></div></div>`;
+      /* David 12/31 「這描述放到slot旁邊」「請球那個放到這下面」: hints sit beside the buttons; order = pickers → conclusion → Q measured (moved in by customize.js) → Q slots */
+      `<div class="tst-res"></div><div class="tst-meas"></div><div class="tst-anim"></div></div>`;
     h.querySelector(".tst-res").addEventListener("click", e => { const t = e.target.closest(".tst-np"); if (!t) return; Object.assign(cst, { k: 3, p: +t.dataset.p }); configs.forEach(cDrawA); });
     h.querySelectorAll(".tst-sel button").forEach(b => (b.onclick = () => { const k = b.parentElement.dataset.k; cst[k] = +b.dataset.v; if (k === "i" || k === "j") Object.assign(cst, best()); configs.forEach(cDrawA); }));
   }
@@ -262,12 +263,26 @@ window.TSTubes = (() => {
        no measured speed → not a usable user count. Slowest = full-load slowest per user, HPE2 12/30 (full_load_tps_1gpu_3slots_20261231) */
     const SLW = { "Gemma 4 26B": [[71.1, 20.6, 13.7, 13.0], [41.0, 8.0, 4.1, 4.1]], "Qwen3.6 35B": [[72.9, 21.7, 17.4, 14.6], [47.4, 7.4, 5.4, 4.9]], "Qwen3.8 27B": [[21.8, 8.2, 7.0, 6.5], [18.1, 3.4, null, null]], "Inkling 2 Mini": [[32.5, 12.3, 8.3, 7.6], [26.1, 3.2, 1.3, 1.7]] };
     const sw = !three && K === 3 && [1, 3, 4, 5].indexOf(P) >= 0 && SLW[R[cst.i].name] ? SLW[R[cst.i].name][j][[1, 3, 4, 5].indexOf(P)] : null;
-    res.innerHTML = esc(T_("Per GPU " + K + " slot" + (K > 1 ? "s" : "") + " × NP " + P + " = " + upg + " users (" + N + " GPU" + (N > 1 ? "s" : "") + ": " + upg * N + "), ", "每卡 " + K + (K > 1 ? " slots" : " slot") + " × NP " + P + "＝" + upg + " 人（" + N + " GPU 共 " + upg * N + " 人），")) +
-      esc(over ? T_("memory: ", "顯存：") : T_("fits: ", "放得下：")) + `<b style="color:${over ? COL.x : tot > LIM ? "#e8c46a" : "#f3ead8"}">${esc(tot.toFixed(1) + " GB" + T_(" (" + Math.round(tot / CARD * 100) + "% of a card)", "（佔一張卡 " + Math.round(tot / CARD * 100) + "%）"))}${over ? esc(T_(" does not fit", " 放不下")) : ""}</b>${esc(lim + T_(", ", "，"))}` +
-      esc(T_("speed: ", "速度：")) + (spv ? `<b style="color:${gc(spv)}">${esc(T_("median " + spv.toFixed(1), "每人中位 " + spv.toFixed(1)) + (sw != null ? T_(" / slowest " + sw.toFixed(1), "／最慢 " + sw.toFixed(1)) : "") + T_(" tok/s, " + gl(spv), " tok/s，" + gl(spv)))}</b>` +
-        (sw != null && sw < 10 ? `<b style="color:#ef8f78">${esc(T_(", but the slowest user is under 10", "，但最慢的人 <10"))}</b>` : "") + esc(T_(".", "。")) :
-        `<b style="color:#e8c46a">${esc(T_("not measured, so " + upg * N + " is not a usable user count.", "未實測，" + upg * N + " 人不能當可用人數。"))}</b>`) + opts +
-      (!over && tot > LIM ? `<br><b style="display:inline-block;margin-top:6px;padding:4px 10px;border:1px solid #e8c46a;border-radius:6px;color:#e8c46a">${esc(T_("⚠ Less than 10% free: only " + (CARD - tot).toFixed(1) + " GB left on a 96 GB card (keep ≤ 86.4 GB).", "⚠ 剩餘空間不到 10%：96 GB 卡只剩 " + (CARD - tot).toFixed(1) + " GB（建議 ≤ 86.4 GB）。"))}</b>` : over ? `<br><b style="display:inline-block;margin-top:6px;padding:4px 10px;border:1px solid #ef8f78;border-radius:6px;color:#ef8f78">${esc(T_("⚠ Over 96 GB: does not fit on one card.", "⚠ 超過 96 GB：一張卡放不下。"))}</b>` : "");
+    /* David 12/31 「這邊要有一個像是 這個配置的結論建議」: verdict, reasons, suggestion — follows the pickers; numbers from the 2.2 measured tables (1 GPU × 3 slots, 12/30) */
+    const MED = { "Qwen3.6 35B": [[75.6, 31.1, 25.0, 22.2], [62.0, 18.5, 14.6, 12.8]], "Gemma 4 26B": [[80.5, 27.1, 23.7, 20.3], [56.9, 21.1, 13.9, 12.0]], "Inkling 2 Mini": [[33.5, 19.4, 13.5, 11.5], [30.4, 8.5, 5.7, 5.1]], "Qwen3.8 27B": [[22.1, 11.6, 10.4, 9.3], [19.9, 8.1, null, null]] };
+    const TTF = { "Qwen3.6 35B": [[1.0, 3.1, 3.9, 5.1], [11.0, 19.8, 23.2, 22.8]], "Gemma 4 26B": [[1.2, 3.0, 4.1, 5.1], [11.7, 21.2, 26.6, 26.0]], "Inkling 2 Mini": [[2.4, 6.9, 9.5, 11.6], [45.5, 57.9, 67.9, 78.2]], "Qwen3.8 27B": [[2.6, 8.0, 10.2, 13.0], [38.4, 51.6, null, null]] };
+    const nm = three ? null : R[cst.i].name, qi = [1, 3, 4, 5].indexOf(P), on3 = !three && K === 3 && qi >= 0 && MED[nm], md = on3 ? MED[nm][j][qi] : null, tf = on3 ? TTF[nm][j][qi] : null;
+    const rec = (() => { if (!MED[nm]) return -1; const a = MED[nm][j]; let k = -1; a.forEach((v, q) => { if (v != null && v >= 20) k = q; }); if (k < 0) a.forEach((v, q) => { if (v != null && v >= 10) k = q; }); return k; })();
+    const mach = u => Math.ceil(100 / (u * 8)), per8 = upg * 8;
+    const vd = over ? [COL.x, T_("Does not fit", "放不下")] : md == null ? ["#c9bfa9", T_("Speed not measured, memory estimate only", "速度未實測，只有顯存推算")] : md >= 20 ? ["#6fdc9a", T_("Recommended", "建議使用")] : md >= 10 ? ["#e8c46a", T_("Usable, but slow", "可以用，但偏慢")] : ["#ef8f78", T_("Not recommended", "不建議")];
+    const why = [md != null ? T_("per user " + md.toFixed(1) + (sw != null ? " / slowest " + sw.toFixed(1) : "") + " tok/s", "每人 " + md.toFixed(1) + (sw != null ? "／最慢 " + sw.toFixed(1) : "") + " tok/s") : null,
+      tf != null ? `<span style="color:${tf > 5 ? "#e8c46a" : "inherit"}">${esc(T_("first token " + tf + " s", "首字 " + tf + " 秒"))}</span>` : null,
+      `<span style="color:${over ? COL.x : tot > LIM ? "#e8c46a" : "inherit"}">${esc(tot.toFixed(1) + " GB" + (over ? T_(", over 96 GB", "，超過 96 GB") : tot > LIM ? T_(" ⚠ under 10% left", " ⚠ 剩不到 10%") : ""))}</span>`,
+      over ? null : T_("one machine " + per8 + " users, 100 users need " + mach(upg), "一台 " + per8 + " 人，100 人要 " + mach(upg) + " 台")].filter(Boolean).map(x => (x.startsWith("<span") ? x : esc(x))).join(T_("; ", "；"));
+    let sug = "";
+    if (three) sug = T_("3 models on one GPU is an estimate; pick one model to see a measured suggestion.", "3 模型同卡為推算；選單一模型才有實測建議。");
+    else if (rec < 0) sug = T_("No measured setup reaches 10 tok/s per user.", "沒有實測配置達到每人 10 tok/s。");
+    else if (K === 3 && qi === rec) sug = T_("This is the recommended setup.", "這就是建議配置。");
+    else { const rP = [1, 3, 4, 5][rec], ru = 3 * rP, rv = MED[nm][j][rec]; sug = T_("Change to 3 slots × NP " + rP + " per GPU (" + ru + " users): " + rv.toFixed(1) + " tok/s per user, one machine " + ru * 8 + " users, 100 users need " + mach(ru) + ".", "改成每卡 3 slots × NP " + rP + "（每卡 " + ru + " 人）：每人 " + rv.toFixed(1) + " tok/s，一台 " + ru * 8 + " 人，100 人要 " + mach(ru) + " 台。"); }
+    const ln = (en, zh, body) => `<p style="margin:2px 0;font-size:17px"><b style="color:#e8d98a">${esc(T_(en, zh))}</b>${body}</p>`;
+    res.innerHTML = `<div style="border:1px solid rgba(232,217,138,.55);border-radius:8px;padding:8px 12px;margin:8px 0">` +
+      `<p style="margin:0 0 4px;font-size:18px;font-weight:700;color:#f3ead8">${esc(T_("Conclusion for this setup", "這個配置的結論"))} <span style="font-size:16px;color:#c9bfa9;font-weight:400">${esc(T_("per GPU " + K + " slot" + (K > 1 ? "s" : "") + " × NP " + P + " = " + upg + " users, " + N + " GPU" + (N > 1 ? "s" : ""), "每卡 " + K + " slots × NP " + P + "＝" + upg + " 人，" + N + " 卡"))}</span></p>` +
+      ln("Verdict: ", "判定：", `<b style="color:${vd[0]}">${esc(vd[1])}</b>`) + ln("Reasons: ", "理由：", why) + ln("Suggestion: ", "建議：", esc(sug)) + `</div>`;
     return;
     /* 測試部 12/30 (David 「這兩邊應該可結合有關聯」): the values put into the formula follow the current selection */
     function subst() { const mods = three ? R.slice(0, 3) : [R[cst.i]], slot = j ? 66048 : 4608, sc0 = (j ? T_("extreme", "極端") : T_("typical", "一般"));
