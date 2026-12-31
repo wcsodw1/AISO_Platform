@@ -1861,57 +1861,75 @@
     var box1 = function (inner) { return '<div style="border:1px solid rgba(232,217,138,.55);padding:10px 14px;margin:8px 0 14px">' + '<b style="display:block;font-size:19px;color:#e8d98a;margin-bottom:6px">' + bi("Memory formula", "記憶體公式") + "</b>" + inner + "</div>"; };
     var chk = '<p style="font-size:16px;color:#c9bfa9;margin:8px 0 0">' + bi("Measured check (12/30 PRO6000-HPE-2): within 5% of the load measurements (1 slot × NP 13; 3 slots × NP 1–4); the old formula (5 GB runtime × 1.15) was 24–25% too high.", "實測驗證（12/30 PRO6000-HPE-2）：和載入實測差 ≤5%（1 slot × NP 13；3 slots × NP 1～4）；舊公式（開銷 5 GB、再乘 1.15）高估 24～25%。") + "</p>";
     /* David 12/30 「這裡就是秀完整的公式 整合我們的實測」「微調公式」「不用一堆文字敘述」: formula + one table with the measurements */
-    if (n === 1) { var MS = [["Gemma 4 26B", 17.0, 20.6, 0.378, 23.4, [54.7, 57.2, 58.4, 59.7]], ["Qwen3.6 35B", 22.1, 20.6, 0.085, 24.7, [67.6, 68.5, 69.0, 69.5]], ["Qwen3.8 27B", 16.6, 65.6, 0.138, 22.5, [50.3, 53.1, 54.4, 55.8]], ["Inkling 2 Mini", 16.6, 33.0, 0.285, 22.6, [52.2, 54.6, 55.8, 57.1]]];
-      /* 3-slot load per GPU, HPE2 12/30 (test dept): MiB Gemma 52213/54553/55723/56893, Qwen3.6 64441/65359/65815/66277, Qwen3.8 47965/50593/51907/53221, Inkling 49759/52087/53251/54421 */
-      /* David 12/30 「每個步驟的參數列表 以及 highlight 出三個步驟的 output 參數 可以看到公式的第幾步得到哪個答案」 */
-      var kvu = function (r) { return r[2] * 4608 / 1e6; }, slotGB = function (r, P) { return r[1] + P * (r[3] + kvu(r)); };
-      var cell = function (f, m) { var d = (f - m) / m * 100; return f.toFixed(1) + " / <b>" + m.toFixed(1) + '</b> <small style="font-size:16px;color:' + (Math.abs(d) <= 5 ? G : R) + '">' + (d >= 0 ? "+" : "") + d.toFixed(1) + "%</small>"; };
+    if (n === 1) {
+      /* David 12/31 「不是舊推導 是公式」「新的是數據」「這兩個要吻合」「數據支撐公式」「不是兩個東西」「不然前面公式意義何在」;
+         R&D 12/31 (5 points): ①②③ use the 12/30 coefficients and start from slots × NP; worked cases = the measured 1 GPU × 3 slots × NP 1/3/4/5, typical and extreme;
+         formula against load values (llama.cpp sizes KV at start); 1 slot × NP 13 only fitted the coefficients; the 12/28 three-models-on-one-GPU derivation is removed.
+         Full coefficients (R&D formula_split_slot_20261230.json): weights GB, runtime per user = overhead / 13, KV per token KB (1 KB = 1,000 B); shown rounded.
+         Load per GPU GB, 12/30 PRO6000-HPE-2: typical MiB Gemma 52213/54553/55723/56893, Qwen3.6 64441/65359/65815/66277, Qwen3.8 47965/50593/51907/53221, Inkling 49759/52087/53251/54421;
+         extreme = extreme_1gpu_3slots_np1345_20261230.md (Qwen3.8 NP 4/5 over the card, not run). Speed = per-user median tok/s of the same runs (the 2.2 tables). */
+      var M4 = [["Gemma 4 26B", 17.035, 4.91 / 13, 20.6, [54.7, 57.2, 58.4, 59.7], [58.7, 68.7, 73.7, 78.7], [80.5, 27.1, 23.7, 20.3], [56.9, 21.1, 13.9, 12.0]],
+        ["Qwen3.6 35B", 22.135, 1.1 / 13, 20.6, [67.6, 68.5, 69.0, 69.5], [71.5, 80.0, 84.3, 88.6], [75.6, 31.1, 25.0, 22.2], [62.0, 18.5, 14.6, 12.8]],
+        ["Qwen3.8 27B", 16.564, 1.79 / 13, 65.6, [50.3, 53.1, 54.4, 55.8], [62.6, 89.5, null, null], [22.1, 11.6, 10.4, 9.3], [19.9, 8.1, null, null]],
+        ["Inkling 2 Mini", 16.6, 3.71 / 13, 33.0, [52.2, 54.6, 55.8, 57.1], [58.8, 73.3, 80.6, 87.8], [33.5, 19.4, 13.5, 11.5], [30.4, 8.5, 5.7, 5.1]]];
+      var CARD = 96, LIM = 86.4, NPS = [1, 3, 4, 5], LEN = [4608, 66048];
+      var pu = function (r, s) { return r[2] + r[3] * LEN[s] / 1e6; }, gpu = function (r, s, P) { return 3 * (r[1] + P * pu(r, s)); };
+      var pc = function (gb) { return gb / CARD * 100; }, f1 = function (x) { return x.toFixed(1); };
+      var hot = function (gb, t) { return gb > LIM ? '<span style="color:' + R + '">' + t + "</span>" : t; };
       var stp = function (no, en, zh, fen, fzh, params, outEn, outZh, outRows) {
         return '<div style="border:1px solid rgba(159,216,255,.45);padding:8px 12px"><p style="font-size:19px;font-weight:700;margin:0 0 4px;color:#9fd8ff">' + no + " " + bi(en, zh) + "</p>" +
           '<p style="font-size:17px;margin:0 0 6px">' + bi(fen, fzh) + "</p>" +
           '<ul style="margin:0 0 6px 18px;font-size:16px;color:#c9bfa9">' + params.map(function (x) { return "<li>" + bi(x[0], x[1]) + "</li>"; }).join("") + "</ul>" +
           '<div style="border:2px solid #e8c46a;padding:6px 10px"><p style="font-size:16px;margin:0 0 2px;color:#e8c46a;font-weight:700">' + bi("Output: " + outEn, "輸出：" + outZh) + "</p>" + outRows + "</div></div>"; };
-      var rows = function (f) { return MS.map(function (r) { return '<p style="font-size:17px;margin:1px 0;display:flex;justify-content:space-between;gap:8px"><span>' + r[0] + "</span><b>" + f(r) + "</b></p>"; }).join(""); };
-      /* David 12/31 「很難看出跟總卡佔有的關係」「是不是撐得住還是會變很慢」「應該要有類似分母(96GB)的數字然後model size 然後這個變化的差異佔整個空間跟速度的影響」:
-         share of one card (the "96 GB" card = 97,887 MiB = 102.6 GB) split into model and users, next to per-user speed; memory = the 12/30 load measurements above,
-         speed = per-user median tok/s, typical, 1 GPU × 3 slots (the same numbers as the 2.2 step 3 table) */
-      var CARD = 96, SPM = { "Gemma 4 26B": [80.5, 27.1, 23.7, 20.3], "Qwen3.6 35B": [75.6, 31.1, 25.0, 22.2], "Qwen3.8 27B": [22.1, 11.6, 10.4, 9.3], "Inkling 2 Mini": [33.5, 19.4, 13.5, 11.5] };
-      var pc = function (gb) { return gb / CARD * 100; }, gcl = function (x) { return x >= 20 ? G : x >= 10 ? A : R; };
-      var cbar = function (w, m) { return '<span style="display:flex;height:12px;margin:4px 0;background:rgba(201,191,169,.12);border:1px solid rgba(201,191,169,.4)"><i style="width:' + pc(w).toFixed(1) + '%;background:#d9cb8f"></i><i style="width:' + pc(m - w).toFixed(1) + '%;background:#9fd8ff"></i></span>'; };
+      var rows = function (f) { return M4.map(function (r) { return '<p style="font-size:17px;margin:1px 0;display:flex;justify-content:space-between;gap:8px"><span>' + r[0] + "</span><b>" + f(r) + "</b></p>"; }).join(""); };
+      var cbar = function (w, m) { return '<span style="display:flex;height:12px;margin:4px 0;background:rgba(201,191,169,.12);border:1px solid rgba(201,191,169,.4)"><i style="width:' + Math.min(100, pc(w)).toFixed(1) + '%;background:#d9cb8f"></i><i style="width:' + Math.min(100 - pc(w), pc(m - w)).toFixed(1) + '%;background:#9fd8ff"></i></span>'; };
       var key = function (c, en, zh) { return '<span style="display:inline-flex;align-items:center;gap:6px"><i style="display:inline-block;width:14px;height:14px;background:' + c + '"></i>' + bi(en, zh) + "</span>"; };
-      var occ = '<p style="font-size:19px;font-weight:700;margin:12px 0 4px">' + bi("One GPU: does it hold, or does it get slow? (3 slots per GPU)", "一張卡：撐得住，還是會變慢？（每卡 3 slots）") + "</p>" +
-        '<p style="font-size:18px;font-weight:700;margin:0 0 2px;color:' + G + '">' + bi("It holds, but it gets slower: speed runs out first, not memory.", "撐得住，但會變慢：先不夠的是速度，不是顯存。") + "</p>" +
-        '<ul style="margin:0 0 6px 22px;font-size:16px;line-height:1.55">' +
-        "<li>" + bi("Space: at 15 users per GPU the fullest card is 68% (Qwen3.6); the model itself is 49–65%; going from 3 to 15 users adds only 2–5% of the card.", "空間：每卡 15 人時最滿的卡是 68%（Qwen3.6），模型本身就佔 49～65%；從 3 人加到 15 人只多一張卡的 2～5%。") + "</li>" +
-        "<li>" + bi("Speed: from 3 to 15 users each person gets 58–75% slower; at 15, Gemma 20.3 and Qwen3.6 22.2 stay excellent, Inkling 11.5 acceptable, Qwen3.8 9.3 not recommended.", "速度：從 3 人加到 15 人，每人慢 58～75%；15 人時 Gemma 20.3、Qwen3.6 22.2 仍速度優異，Inkling 11.5 尚可，Qwen3.8 9.3 不建議。") + "</li></ul>" +
-        '<p style="font-size:16px;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;color:#c9bfa9">' + bi("Denominator: one card = 96 GB; limit 90% = 86.4 GB (less than 10% free: warning).", "分母：一張卡＝96 GB；上限 90%＝86.4 GB（剩餘不到 10% 警告）。") +
+      /* one table per scenario: formula → load-measured per GPU, the gap, share of a 96 GB card; last column what 3 → 15 users costs in memory and speed */
+      var tbl = function (s) {
+        var D = [], top = [0, ""], over = [], drop = [];
+        var body = M4.map(function (r) { var w = 3 * r[1], ms = r[4 + s], sp = r[6 + s], last = 0;
+          var tds = NPS.map(function (P, k) { var f = gpu(r, s, P), m = ms[k], h = '<span class="cz-occ-h">' + bi(3 * P + " users · NP " + P, 3 * P + " 人・NP " + P) + "</span>";
+            if (m == null) return "<td>" + h + bi("formula ", "公式 ") + '<b style="color:' + R + '">' + f1(f) + " GB</b><br>" + '<span style="color:' + R + '">' + bi("over a full card, not run", "超過整張卡，不跑") + "</span></td>";
+            var fr = Math.round(f * 10) / 10, d = (m - fr) / fr * 100; D.push(d); /* gap from the shown values, so it can be checked by hand */ last = k; if (m > top[0]) top = [m, r[0]]; if (m > LIM) over.push([r[0], 3 * P, m]);
+            return "<td>" + h + '<span style="white-space:nowrap">' + f1(f) + " → <b>" + f1(m) + "</b></span> " +
+              '<b style="color:' + (Math.abs(d) <= 5 ? G : R) + '">' + (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(1) + "%</b>" + cbar(w, m) +
+              hot(m, bi("card " + pc(m).toFixed(0) + "%" + (m > LIM ? " · over the limit" : ""), "佔卡 " + pc(m).toFixed(0) + "%" + (m > LIM ? "・超過上限" : ""))) + "</td>"; }).join("");
+          var dm = ms[last] - ms[0], ds = (1 - sp[last] / sp[0]) * 100; drop.push(ds);
+          return "<tr><th>" + r[0] + '<span style="display:block;font-size:16px;font-weight:400;color:#c9bfa9">' + bi("weights × 3 = ", "權重 × 3＝") + f1(w) + " GB · " + pc(w).toFixed(0) + "%</span></th>" + tds +
+            "<td>" + '<span class="cz-occ-h">' + bi("3 → " + 3 * NPS[last] + " users", "3 → " + 3 * NPS[last] + " 人") + "</span>" + (last < 3 ? bi("(to " + 3 * NPS[last] + " users) ", "（到 " + 3 * NPS[last] + " 人）") : "") +
+            '<p style="margin:0">' + bi("Memory +" + f1(dm) + " GB (card +" + pc(dm).toFixed(1) + "%)", "顯存 +" + f1(dm) + " GB（佔卡 +" + pc(dm).toFixed(1) + "%）") + "</p>" +
+            '<p style="margin:4px 0 0;color:' + R + ';font-weight:700">' + bi("Speed −" + ds.toFixed(0) + "%", "速度 −" + ds.toFixed(0) + "%") + "</p></td></tr>"; }).join("");
+        var th = '<div class="cz-tw"><table class="cz-tb cz-occ"><thead><tr>' + [bi("Model", "模型"), bi("3 users", "3 人") + "<br>NP 1", bi("9 users", "9 人") + "<br>NP 3", bi("12 users", "12 人") + "<br>NP 4", bi("15 users", "15 人") + "<br>NP 5", bi("3 → 15 users", "3 → 15 人")].map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead><tbody>";
+        return { D: D, top: top, over: over, lo: Math.min.apply(null, drop), hi: Math.max.apply(null, drop), html: th + body + "</tbody></table></div>" };
+      };
+      var T0 = tbl(0), T1 = tbl(1), DA = T0.D.concat(T1.D);
+      var rng = function (D) { var a = Math.min.apply(null, D), b = Math.max.apply(null, D), sg = function (x) { return (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(1) + "%"; }; return sg(a) + "～" + sg(b); };
+      var head = function (en, zh, sumEn, sumZh, col) { return '<p style="font-size:18px;font-weight:700;margin:12px 0 2px">' + bi(en, zh) + "</p>" + '<p style="font-size:17px;margin:0 0 6px;color:' + col + ';font-weight:700">' + bi(sumEn, sumZh) + "</p>"; };
+      var ov = T1.over.map(function (o) { return [o[0] + " " + o[1] + " users (" + f1(o[2]) + " GB)", o[0] + " " + o[1] + " 人（" + f1(o[2]) + " GB）"]; });
+      var data = '<div style="border:1px solid rgba(232,217,138,.45);padding:8px 12px;margin-top:12px">' +
+        '<p style="font-size:19px;font-weight:700;margin:0 0 4px;color:#e8d98a">' + bi("Measured data behind ③: 1 GPU × 3 slots, load per GPU, 12/30", "支撐 ③ 的實測數據：1 GPU × 3 slots，每卡載入值，12/30") + "</p>" +
+        '<p style="font-size:18px;font-weight:700;margin:0 0 6px;color:' + G + '">' + bi("The formula holds: all " + DA.length + " measured cells are within ±5% (typical " + rng(T0.D) + ", extreme " + rng(T1.D) + ").", "公式成立：實測 " + DA.length + " 格全部在 ±5% 內（一般 " + rng(T0.D) + "、極端 " + rng(T1.D) + "）。") + "</p>" +
+        '<p style="font-size:16px;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;color:#c9bfa9">' + bi("Each cell: formula → measured (GB), the gap = (measured − formula) ÷ formula, and the share of one 96 GB card; limit 90% = 86.4 GB.", "每格：公式 → 實測（GB）、差＝（實測 − 公式）÷ 公式、佔一張 96 GB 卡的 %；上限 90%＝86.4 GB。") +
         key("#d9cb8f", "model (3 copies of the weights)", "模型（3 份權重）") + key("#9fd8ff", "users (KV + runtime)", "使用者（KV＋執行開銷）") + "</p>" +
-        '<div class="cz-tw"><table class="cz-tb cz-occ"><thead><tr>' + [bi("Model (size × 3 copies)", "模型（大小 × 3 份）"), bi("3 users", "3 人") + "<br>NP 1", bi("9 users", "9 人") + "<br>NP 3", bi("12 users", "12 人") + "<br>NP 4", bi("15 users", "15 人") + "<br>NP 5", bi("3 → 15 users", "3 → 15 人")].map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" +
-        MS.map(function (r) { var w = 3 * r[1], sp = SPM[r[0]], d = r[5][3] - r[5][0];
-          return "<tr><th>" + r[0] + '<span style="display:block;font-size:16px;font-weight:400;color:#c9bfa9">' + r[1].toFixed(1) + " × 3 = " + w.toFixed(1) + " GB · " + pc(w).toFixed(0) + "%</span></th>" +
-            r[5].map(function (m, k) { return '<td><span class="cz-occ-h">' + bi([3, 9, 12, 15][k] + " users · NP " + [1, 3, 4, 5][k], [3, 9, 12, 15][k] + " 人・NP " + [1, 3, 4, 5][k]) + '</span><b style="font-size:19px">' + pc(m).toFixed(0) + '%</b> <span style="color:#c9bfa9;white-space:nowrap">' + m.toFixed(1) + " GB</span>" + cbar(w, m) + '<b style="color:' + gcl(sp[k]) + '">' + sp[k].toFixed(1) + " tok/s</b></td>"; }).join("") +
-            "<td>" + '<span class="cz-occ-h">' + bi("3 → 15 users", "3 → 15 人") + "</span>" + '<p style="margin:0">' + bi("Memory +" + d.toFixed(1) + " GB (card +" + pc(d).toFixed(1) + "%)", "顯存 +" + d.toFixed(1) + " GB（佔卡 +" + pc(d).toFixed(1) + "%）") + "</p>" + '<p style="margin:4px 0 0;color:' + R + ';font-weight:700">' + bi("Speed −" + ((1 - sp[3] / sp[0]) * 100).toFixed(0) + "%", "速度 −" + ((1 - sp[3] / sp[0]) * 100).toFixed(0) + "%") + "</p></td></tr>"; }).join("") + "</tbody></table></div>" +
-        '<p class="cz-fine">' + bi("Each cell: share of one card (GB ÷ 96), GB, and per-user median speed: ≥20 excellent (green), 10–20 acceptable (amber), <10 not recommended (red). Memory: load measured 12/30 (the same numbers as the table below); speed: typical, 1 GPU × 3 slots (the 2.2 step 3 table).", "每格：佔一張卡 %（GB ÷ 96）、GB、每人速度中位數：≥20 速度優異（綠）、10～20 尚可（橘）、<10 不建議（紅）。顯存：12/30 載入實測（和下表同一組）；速度：一般情境、1 GPU × 3 slots（同 2.2 第 3 步的表）。") + "</p>";
+        head("Typical · 4,608 per user", "一般・每人 4,608", "Holds: the fullest card is " + pc(T0.top[0]).toFixed(0) + "% (" + T0.top[1] + ", " + f1(T0.top[0]) + " GB), all under the limit; 3 → 15 users makes each person " + T0.lo.toFixed(0) + "–" + T0.hi.toFixed(0) + "% slower.", "撐得住：最滿 " + pc(T0.top[0]).toFixed(0) + "%（" + T0.top[1] + "，" + f1(T0.top[0]) + " GB），全部在上限內；3 → 15 人每人慢 " + T0.lo.toFixed(0) + "～" + T0.hi.toFixed(0) + "%。", G) + T0.html +
+        head("Extreme · 66,048 per user", "極端・每人 66,048", "Over the limit: " + ov.map(function (o) { return o[0]; }).join(", ") + "; Qwen3.8 at 12 and 15 users does not fit a card. Each person " + T1.lo.toFixed(0) + "–" + T1.hi.toFixed(0) + "% slower.", "超過上限：" + ov.map(function (o) { return o[1]; }).join("、") + "；Qwen3.8 12、15 人整張卡放不下。每人慢 " + T1.lo.toFixed(0) + "～" + T1.hi.toFixed(0) + "%。", R) + T1.html +
+        '<p class="cz-fine">' + bi("The coefficients were fitted on 1 slot × NP 13 load runs, so that set matches by construction and is not counted as a check. Load = memory right after start (llama.cpp sizes the KV then), which is what the formula gives; the running peak is about 0.4–0.5 GB higher. Speed = per-user median of the same runs (the 2.2 tables). Coefficients are shown rounded; formula values use them in full (e.g. weights 17.035 GB, runtime 4.91 ÷ 13 = 0.378 GB).", "係數是從 1 slot × NP 13 的載入實測算出來的，那一組本來就對得上，不算驗證。載入＝啟動後的顯存（llama.cpp 啟動時就把 KV 配好），公式算的就是它；跑起來的高峰約再多 0.4～0.5 GB。速度＝同一批實測的每人中位數（2.2 的表）。表上係數四捨五入，公式值用完整係數（例：權重 17.035 GB、每人開銷 4.91 ÷ 13＝0.378 GB）。") + "</p></div>";
+      var ex = function (s, P) { var r = M4[0], f = Math.round(gpu(r, s, P) * 10) / 10, m = r[4 + s][NPS.indexOf(P)], kv = r[3] * LEN[s] / 1e6;
+        return "<li>" + bi((s ? "Extreme" : "Typical") + ", Gemma 4 26B, 3 slots × NP " + P + ": 3 × [ 17.035 + " + P + " × ( 0.378 + 20.6 KB × " + LEN[s].toLocaleString("en-US") + " = " + kv.toFixed(3) + " ) ] = <b>" + f1(f) + " GB</b> → load-measured " + f1(m) + " (" + ((m - f) / f * 100 >= 0 ? "+" : "−") + Math.abs((m - f) / f * 100).toFixed(1) + "%)",
+          (s ? "極端" : "一般") + "，Gemma 4 26B，3 slots × NP " + P + "：3 ×［ 17.035 ＋ " + P + " ×（ 0.378 ＋ 20.6 KB × " + LEN[s].toLocaleString("en-US") + "＝" + kv.toFixed(3) + " ）］＝<b>" + f1(f) + " GB</b> → 載入實測 " + f1(m) + "（" + ((m - f) / f * 100 >= 0 ? "+" : "−") + Math.abs((m - f) / f * 100).toFixed(1) + "%）") + "</li>"; };
       return box1('<p style="font-size:21px;margin:2px 0 8px;font-weight:700">' + bi("Per GPU = slots × [ weights + NP × ( runtime per user + KV per token × length per user ) ] ≤ 86.4 GB", "每卡 ＝ slots ×［ 權重 ＋ NP ×（ 每人開銷 ＋ 每 token KV × 每人長度 ）］ ≤ 86.4 GB") + "</p>" +
-        '<p style="font-size:17px;margin:0 0 8px;color:#c9bfa9">' + bi("Same formula for both scenarios; only the length per user changes: typical 4,608 · extreme 66,048 tokens. The worked example below is typical, 1 GPU × 3 slots × NP 1.", "一般、極端兩個情境用同一條公式，只差「每人長度」：一般 4,608、極端 66,048 tokens。下方算例＝一般情境、1 GPU × 3 slots × NP 1。") + "</p>" +
-        '<ul style="margin:0 0 8px 18px;font-size:17px">' + /* David 12/31 「要有相對應的舉例」: Gemma 4 26B, weights 17.0, runtime 0.38 / user, KV 20.6 KB / token */
-        "<li>" + bi("Typical, Gemma 4 26B, 3 slots × NP 5: 3 × [ 17.0 + 5 × ( 0.38 + 20.6 KB × 4,608 = 0.095 ) ] = <b>58.1 GB</b> (load-measured 59.7)", "一般，Gemma 4 26B，3 slots × NP 5：3 ×［ 17.0 ＋ 5 ×（ 0.38 ＋ 20.6 KB × 4,608＝0.095 ）］＝<b>58.1 GB</b>（載入實測 59.7）") + "</li>" +
-        "<li>" + bi("Extreme, Gemma 4 26B, 3 slots × NP 3: 3 × [ 17.0 + 3 × ( 0.38 + 20.6 KB × 66,048 = 1.36 ) ] = <b>66.7 GB</b> (load-measured 68.7)", "極端，Gemma 4 26B，3 slots × NP 3：3 ×［ 17.0 ＋ 3 ×（ 0.38 ＋ 20.6 KB × 66,048＝1.36 ）］＝<b>66.7 GB</b>（載入實測 68.7）") + "</li></ul>" + /* David 12/31 「你這逼的情境是什麼」 */
+        '<p style="font-size:17px;margin:0 0 8px;color:#c9bfa9">' + bi("One formula for both scenarios; only the length per user changes (typical 4,608 · extreme 66,048 tokens). Each step below gives its output for the four models; the measured data under ③ backs it.", "一般、極端用同一條公式，只差每人長度（一般 4,608、極端 66,048 tokens）。下面每一步都列出四個模型的輸出；③ 的結果由下方實測數據支撐。") + "</p>" +
         '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">' +
-        stp("①", "KV per user", "每人 KV", "KV per user = KV per token × length per user", "每人 KV ＝ 每 token KV × 每人長度",
-          [["KV per token: 20.6 / 20.6 / 65.6 / 33.0 KB (f16)", "每 token KV：20.6／20.6／65.6／33.0 KB（f16）"], ["Length per user: typical 4,608 · extreme 66,048 (30 / 70 mix; only the input length differs)", "每人長度：一般 4,608・極端 66,048（30／70 混合；只差輸入長度）"]],
-          "KV per user (typical, GB)", "每人 KV（一般，GB）", rows(function (r) { return kvu(r).toFixed(3); })) +
-        stp("②", "Memory per slot", "每個 slot 顯存", "Per slot = weights + NP × (runtime per user + ①)", "每個 slot ＝ 權重 ＋ NP ×（每人開銷 ＋ ①）",
-          [["Weights: 17.0 / 22.1 / 16.6 / 16.6 GB", "權重：17.0／22.1／16.6／16.6 GB"], ["Runtime per user: 0.38 / 0.09 / 0.14 / 0.29 GB", "每人開銷：0.38／0.09／0.14／0.29 GB"], ["NP: users at once per slot (here 1)", "NP：每個 slot 同時人數（此例 1）"]],
-          "per slot at NP 1 (GB)", "NP 1 時每個 slot（GB）", rows(function (r) { return slotGB(r, 1).toFixed(1); })) +
+        stp("①", "KV per user", "每人 KV", "KV per user = runtime per user + KV per token × length per user", "每人 KV ＝ 每人開銷 ＋ 每 token KV × 每人長度",
+          [["Runtime per user: 0.38 / 0.08 / 0.14 / 0.29 GB", "每人開銷：0.38／0.08／0.14／0.29 GB"], ["KV per token: 20.6 / 20.6 / 65.6 / 33.0 KB (f16)", "每 token KV：20.6／20.6／65.6／33.0 KB（f16）"], ["Length per user: typical 4,608 · extreme 66,048", "每人長度：一般 4,608・極端 66,048"]],
+          "KV per user, typical / extreme (GB)", "每人 KV，一般／極端（GB）", rows(function (r) { return pu(r, 0).toFixed(2) + " / " + pu(r, 1).toFixed(2); })) +
+        stp("②", "Memory per slot", "每個 slot 顯存", "Per slot = weights + NP × ①", "每個 slot ＝ 權重 ＋ NP × ①",
+          [["Weights: 17.0 / 22.1 / 16.6 / 16.6 GB", "權重：17.0／22.1／16.6／16.6 GB"], ["NP: users at once per slot (here 5)", "NP：每個 slot 同時人數（此例 5）"]],
+          "per slot at NP 5, typical / extreme (GB)", "NP 5 每個 slot，一般／極端（GB）", rows(function (r) { return f1(r[1] + 5 * pu(r, 0)) + " / " + f1(r[1] + 5 * pu(r, 1)); })) +
         stp("③", "Memory per GPU", "每卡顯存", "Per GPU = slots × ② ≤ 86.4 GB", "每卡 ＝ slots × ② ≤ 86.4 GB",
-          [["Slots: copies of the model on one GPU (here 3, NP 1)", "slots：同一張卡上的模型份數（此例 3，NP 1）"], ["Limit: 96 GB card × 90% = 86.4 GB", "上限：96 GB 卡 × 90%＝86.4 GB"]],
-          "per GPU at 3 slots × NP 1 (GB)", "3 slots × NP 1 每卡（GB）", rows(function (r) { return (3 * slotGB(r, 1)).toFixed(1); })) + "</div>" +
-        occ +
-        '<p style="font-size:19px;font-weight:700;margin:12px 0 4px">' + bi("Formula vs measured (GB)", "公式 vs 實測（GB）") + "</p>" +
-        '<div class="cz-tw"><table class="cz-tb"><thead><tr>' + [bi("Model", "模型"), bi("1 slot × NP 13 (② × 1)", "1 slot × NP 13（② × 1）"), bi("3 slots × NP 1 (③)", "3 slots × NP 1（③）"), "3 slots × NP 3", "3 slots × NP 4", "3 slots × NP 5"].map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" +
-        MS.map(function (r) { return "<tr><th>" + r[0] + "</th><td>" + cell(slotGB(r, 13), r[4]) + [1, 3, 4, 5].map(function (P, k) { return "</td><td>" + cell(3 * slotGB(r, P), r[5][k]); }).join("") + "</td></tr>"; }).join("") + "</tbody></table></div>" +
-        '<p class="cz-fine">' + bi("Typical scenario; GB = 10⁹; measured on PRO6000-HPE-2 12/30 (1 slot: peak per GPU; 3 slots: load). All 16 cells within ±5%. Order of the four values: Gemma / Qwen3.6 / Qwen3.8 / Inkling.", "一般情境；GB＝10⁹；12/30 PRO6000-HPE-2 實測（1 slot 為每卡高峰；3 slots 為載入）。16 格全部在 ±5% 內。四個數值依序：Gemma／Qwen3.6／Qwen3.8／Inkling。") + "</p>"); }
+          [["Slots: copies of the model on one GPU (here 3, so 15 users)", "slots：同一張卡上的模型份數（此例 3，共 15 人）"], ["Limit: 96 GB card × 90% = 86.4 GB", "上限：96 GB 卡 × 90%＝86.4 GB"]],
+          "per GPU at 3 slots × NP 5, typical / extreme (GB)", "3 slots × NP 5 每卡，一般／極端（GB）", rows(function (r) { return hot(gpu(r, 0, 5), f1(gpu(r, 0, 5))) + " / " + hot(gpu(r, 1, 5), f1(gpu(r, 1, 5))); })) + "</div>" +
+        '<ul style="margin:10px 0 0 18px;font-size:17px">' + ex(0, 5) + ex(1, 5) + "</ul>" + data); }
     var rows = [["Gemma 4 26B", "17.0", "3.4 / 4.1", "5.0 / 1.3", "×1.15 (+3.8) / 0", "29.2 / 22.2", "−24%"],
       ["Qwen3.6 35B", "22.1", "1.5 / 2.2", "5.0 / 0.6", "+4.3 / 0", "33.0 / 24.7", "−25%"],
       ["Qwen3.8 27B", "16.6", "4.3 / 6.1", "5.0 / 0.1", "+3.9 / 0", "29.7 / 22.5", "−24%"],
@@ -2197,7 +2215,7 @@
         }).join("");
       })() +
       '<p class="cz-fine">' + bi("t = input + 1,024 output tokens; 2 = K and V; 2 B = f16. 1 GB = 10⁹ bytes; 1 MB = 1,048,576 bytes.", "t＝輸入＋輸出 1,024 tokens；2＝K 與 V；2 B＝f16。1 GB＝10⁹ bytes；1 MB＝1,048,576 bytes。") + "</p></details>";
-    var s1 = '<div class="cz-vmeas-p"><h4>' + bi("2.1 Memory formulas: how much memory one GPU needs", "2.1 記憶體公式：算出每卡需要多少顯存") + "</h4>" + czVerify(1) + '<details class="cz-vkvd"><summary><span>Earlier derivation (12/28, 3 models on one GPU)<small class="zhs">舊推導（12/28，3 模型同卡）</small></span></summary>' + visFormula() + "</details></div>";
+    var s1 = '<div class="cz-vmeas-p"><h4>' + bi("2.1 Memory formulas: how much memory one GPU needs", "2.1 記憶體公式：算出每卡需要多少顯存") + "</h4>" + czVerify(1) + "</div>"; /* R&D 12/31: the 12/28 three-models-on-one-GPU derivation (visFormula) is no longer shown in 2.1 */
     var cfg = [["Engine", "引擎", "llama.cpp b12887 (baseline, no optimisation)", "llama.cpp b12887（基線，不含優化）"],
       ["Weights", "權重", "Q4_K_M: Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B", "Q4_K_M：Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B"],
       ["KV cache", "KV 快取", "f16, sized at start from the context", "f16，啟動時依 ctx 配好"],
