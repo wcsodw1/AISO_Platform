@@ -1354,3 +1354,5 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 /* David 12/31 card-share table (2.1): on phones each model is one block, the four user counts in a 2 × 2 grid, label inside each cell */
 .cz .cz-occ-h{display:none}
 @media(max-width:600px){.cz .cz-occ thead{display:none}.cz .cz-occ,.cz .cz-occ tbody{display:block;width:100%}.cz .cz-occ tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--ln);padding:8px 0;box-sizing:border-box}.cz .cz-occ th,.cz .cz-occ td:last-child{grid-column:1/-1}.cz .cz-occ th,.cz .cz-occ td{display:block;border:0;padding:4px 8px;white-space:normal;box-sizing:border-box;min-width:0}.cz .cz-occ .cz-occ-h{display:block;font-size:16px;color:#e8d98a;font-weight:700;margin-bottom:2px}}
+/* 2.1 formula → measured cells: on phones the "52.5 → 54.7" pair may wrap instead of running into the next cell */
+@media(max-width:600px){.cz .cz-occ td>span[style*="nowrap"]{white-space:normal!important}.cz .cz-occ{overflow:visible}}
