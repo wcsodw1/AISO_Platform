@@ -1978,18 +1978,22 @@
       /* David 12/31 「好比最大96GB 每個配置是多少 哪些可以因為低於..哪些緊繃 因為」「哪些不行 因為超過」「都需要一個數字」:
          the result first — every model × users per GPU at 3 slots, one number each (load-measured; formula where it does not fit), grouped against the 96 GB card */
       var verdict = (function () {
-        var g = [[], [], []];
-        [0, 1].forEach(function (s) { M4.forEach(function (r) { NPS.forEach(function (P, k) { var m = r[4 + s][k], v = m == null ? gpu(r, s, P) : m;
-          g[v > CARD ? 2 : v > LIM ? 1 : 0].push([s, r[0], 3 * P, v, m == null]); }); }); });
-        var item = function (x) { return '<span style="white-space:nowrap">' + x[1].split(" ")[0] + " " + x[2] + bi(" users ", " 人 ") + "<b>" + f1(x[3]) + "</b>" + (x[4] ? bi(" (formula)", "（公式）") : "") + "</span>"; };
-        var part = function (L, s) { var a = L.filter(function (x) { return x[0] === s; }); if (!a.length) return ""; var v = a.map(function (x) { return x[3]; });
-          return '<p style="margin:2px 0 0 12px;font-size:17px">' + bi(s ? "Extreme: " : "Typical: ", s ? "極端：" : "一般：") + (a.length === 16 ? bi("all 16 setups, ", "全部 16 種配置，") + "<b>" + f1(Math.min.apply(null, v)) + "～" + f1(Math.max.apply(null, v)) + " GB</b>" : a.map(item).join("、")) + "</p>"; };
-        var row = function (k, col, en, zh) { return g[k].length ? '<div style="margin:6px 0"><p style="margin:0;font-size:19px;font-weight:700;color:' + col + '">' + bi(en, zh) + "（" + g[k].length + "）</p>" + part(g[k], 0) + part(g[k], 1) + "</div>" : ""; };
-        return '<div style="border:2px solid #e8d98a;padding:8px 12px;margin:0 0 10px"><p style="margin:0 0 4px;font-size:20px;font-weight:700;color:#e8d98a">' + bi("Result: one 96 GB card, 3 slots, GB per GPU", "結果：一張 96 GB 卡、3 slots，每個配置用掉多少 GB") + "</p>" +
-          row(0, "#f3ead8", "OK — under 86.4 GB, more than 10% left", "可以：低於 86.4 GB，剩 10% 以上") +
-          row(1, A, "Tight — 86.4–96 GB, less than 10% left", "緊繃：86.4～96 GB，剩不到 10%") +
-          row(2, R, "No — over 96 GB, does not fit on one card", "不行：超過 96 GB，一張卡放不下") +
-          '<p class="cz-fine" style="margin:4px 0 0">' + bi("Numbers are load-measured 12/30 (1 GPU × 3 slots); \"formula\" = not run because it does not fit. Fitting is not speed: see 2.2.", "數字為 12/30 載入實測（1 GPU × 3 slots）；標「公式」的是放不下、沒跑。放得下不代表速度夠，速度見 2.2。") + "</p></div>"; })();
+        /* David 12/31 「每個配置得到的x,y,z是什麼因此...適不適合」: per model and users per GPU, x (GB per user), y (GB per slot), z (GB per GPU) and the verdict against 96 GB */
+        var x3 = function (r, s) { return Math.round(pu(r, s) * 1000) / 1000; }, y3 = function (r, s, P) { return Math.round((Math.round(r[1] * 100) / 100 + P * x3(r, s)) * 1000) / 1000; }, z1 = function (r, s, P) { return Math.round(3 * y3(r, s, P) * 10) / 10; };
+        var vd = function (z) { return z > CARD ? [R, bi(" does not fit", " 放不下")] : z > LIM ? [A, bi(" tight", " 緊繃")] : ["#6fdc9a", ""]; };
+        var cnt = [0, 0, 0];
+        var tb = function (s) { return '<p style="margin:8px 0 2px;font-size:18px;font-weight:700;color:#e8d98a">' + bi(s ? "Extreme · 66,048 tokens per user" : "Typical · 4,608 tokens per user", s ? "極端・每人 66,048 tokens" : "一般・每人 4,608 tokens") + "</p>" +
+          '<div class="cz-tw"><table class="cz-tb"><thead><tr><th>' + bi("Model", "模型") + "</th><th>x</th>" + NPS.map(function (P) { return "<th>" + bi("z · " + 3 * P + " per GPU", "z・每卡 " + 3 * P + " 人") + "</th>"; }).join("") + "</tr></thead><tbody>" +
+          M4.map(function (r) { return "<tr><th>" + r[0] + "</th><td><b>" + x3(r, s).toFixed(3) + "</b></td>" + NPS.map(function (P, k) { var z = z1(r, s, P), v = vd(z), m = r[4 + s][k]; cnt[z > CARD ? 2 : z > LIM ? 1 : 0]++;
+            return '<td class="cz-inl"><b style="color:' + v[0] + '">' + z.toFixed(1) + v[1] + '</b><span style="display:block;font-size:16px;color:#c9bfa9">' + (m != null ? bi("meas. " + f1(m), "實測 " + f1(m)) : bi("not run", "沒跑")) + "</span></td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>"; };
+        var body = tb(0) + tb(1);
+        /* David 12/31 「目的是什麼 公式 以及相對應實測的數據 得到結論」: four labelled parts */
+        var lb = function (en, zh) { return '<b style="display:inline-block;min-width:88px;color:#e8d98a">' + bi(en, zh) + "</b>"; };
+        return '<div style="border:2px solid #e8d98a;padding:8px 12px;margin:0 0 10px">' +
+          '<p style="margin:0 0 4px;font-size:18px">' + lb("Purpose", "目的") + bi("users per 96 GB card (3 slots)", "一張 96 GB 卡（3 slots）放幾人") + "</p>" +
+          '<p style="margin:0 0 4px;font-size:18px">' + lb("Formula", "公式") + "x＝" + bi("runtime + KV/token × length", "每人開銷＋每 token KV × 長度") + "；y＝" + bi("weights", "權重") + "＋NP × x；z＝3 × y（GB）</p>" +
+          '<p style="margin:0;font-size:18px">' + lb("Measured", "實測") + '<span style="color:#6fdc9a">' + bi("green ≤86.4", "綠 ≤86.4") + '</span>・<span style="color:' + A + '">' + bi("tight 86.4–96", "緊繃 86.4～96") + '</span>・<span style="color:' + R + '">' + bi("&gt;96 does not fit", "&gt;96 放不下") + "</span></p>" + body +
+          '<p style="margin:8px 0 2px;font-size:18px">' + lb("Conclusion", "結論") + bi("formula within ±5% of measured. Typical: 15 per GPU for all. Extreme: Gemma 15, Qwen3.6 and Inkling 12, Qwen3.8 3.", "公式和實測差 ±5% 內。一般：每卡 15 人都可以。極端：Gemma 15 人、Qwen3.6 與 Inkling 12 人、Qwen3.8 3 人。") + "</p></div>"; })();
       return box1(verdict + '<p style="font-size:21px;margin:2px 0 8px;font-weight:700">' + bi("Per GPU = slots × [ weights + NP × ( runtime per user + KV per token × length per user ) ] ≤ 86.4 GB", "每卡 ＝ slots ×［ 權重 ＋ NP ×（ 每人開銷 ＋ 每 token KV × 每人長度 ）］ ≤ 86.4 GB") + "</p>" +
         '<p style="font-size:17px;margin:0 0 8px;color:#c9bfa9">' + bi("Typical and extreme use the same formula; only the length per user changes. Each step: the formula (violet), the real numbers put in (small), the result (green), down to one machine and why it works.", "一般、極端用同一條公式，只差每人長度。每一步：公式（紫）→ 代入實際數字（小字）→ 得到的數字（綠），一路推到一台機器、為何可行。") + "</p>" +
         '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:12px">' + grp(0) + grp(1) + "</div>" +
@@ -2279,7 +2283,15 @@
         }).join("");
       })() +
       '<p class="cz-fine">' + bi("t = input + 1,024 output tokens; 2 = K and V; 2 B = f16. 1 GB = 10⁹ bytes; 1 MB = 1,048,576 bytes.", "t＝輸入＋輸出 1,024 tokens；2＝K 與 V；2 B＝f16。1 GB＝10⁹ bytes；1 MB＝1,048,576 bytes。") + "</p></details>";
-    var s1 = '<div class="cz-vmeas-p"><h4>' + bi("2.1 Memory formulas: how much memory one GPU needs", "2.1 記憶體公式：算出每卡需要多少顯存") + "</h4>" + /* David 12/31 「這個公式是2.1的怎麼跑到2.2去」「2.1需要這個當主軸配上數據支撐」: steps 1-3 lead 2.1, the measured data follows */ '<div class="cz-21steps">' + visPlugIn() + layer + visSim() + "</div>" + czVerify(1) + "</div>"; /* R&D 12/31: the 12/28 three-models-on-one-GPU derivation (visFormula) is no longer shown in 2.1 */
+    /* David 12/31 「這裡每一公式要得到什麼 物理單位」「跟下面每個配置的對應又對的起來」: three steps, each with what it gives and its unit,
+       numbered the same as ① ② ③ below; the old 12/28 three-models derivation (requests, 4K/8K/16K) moved to the 2.2 test list */
+    var stepMap = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin:6px 0 10px">' + [
+      ["1", "KV per user", "每人 KV", "how much memory one user holds", "一個人佔多少顯存", "GB per user", "GB／人", "① below", "x = runtime per user + KV per token × length", "x ＝ 每人開銷 ＋ 每 token KV × 每人長度"],
+      ["2", "Memory per slot", "每個 slot 顯存", "one copy of the model + its NP users", "一份模型＋它的 NP 個人", "GB per slot", "GB／slot", "② below", "y = weights + NP × x", "y ＝ 權重 ＋ NP × x"],
+      ["3", "Memory per GPU", "每卡顯存", "compared with the 96 GB card", "和 96 GB 卡比", "GB per GPU", "GB／卡", "③ and the result box", "z = slots × y ≤ 96 GB", "z ＝ slots × y ≤ 96 GB"]].map(function (x) {
+        return '<div style="border-left:4px solid #9fd8ff;background:rgba(159,216,255,.07);padding:8px 12px"><p style="margin:0;font-size:19px;font-weight:700;color:#9fd8ff">' + bi("Step " + x[0] + " · " + x[1], "步驟 " + x[0] + "・" + x[2]) + "</p>" + '<p style="margin:4px 0 0;font-size:18px;font-weight:700;color:#f3ead8">' + bi(x[8], x[9]) + "</p>" +
+          '<p style="margin:2px 0 0;font-size:17px">' + bi("Unit: ", "單位：") + '<b style="color:#e8d98a">' + bi(x[5], x[6]) + "</b>" + '<span style="color:#c9bfa9">' + bi(" · " + x[7], x[0] === "3" ? "・對應下方 ③ 與結果框" : "・對應下方 " + "①②"[+x[0] - 1]) + "</span></p></div>"; }).join("") + "</div>";
+    var s1 = '<div class="cz-vmeas-p"><h4>' + bi("2.1 Memory formulas: how much memory one GPU needs", "2.1 記憶體公式：算出每卡需要多少顯存") + "</h4>" + /* David 12/31 「這個公式是2.1的怎麼跑到2.2去」「2.1需要這個當主軸配上數據支撐」: steps 1-3 lead 2.1, the measured data follows */ stepMap + czVerify(1) + "</div>"; /* R&D 12/31: the 12/28 three-models-on-one-GPU derivation (visFormula) is no longer shown in 2.1 */
     var cfg = [["Engine", "引擎", "llama.cpp b12887 (baseline, no optimisation)", "llama.cpp b12887（基線，不含優化）"],
       ["Weights", "權重", "Q4_K_M: Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B", "Q4_K_M：Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B"],
       ["KV cache", "KV 快取", "f16, sized at start from the context", "f16，啟動時依 ctx 配好"],
@@ -2377,7 +2389,7 @@
         return '<div style="border:1px solid rgba(159,216,255,.5);padding:8px 12px;margin:8px 0"><p style="font-size:18px;font-weight:700;margin:0 0 4px"><span class="cz-vf-fn">3</span> ' + bi("Memory per GPU: pick model, scenario, slots per GPU, NP per slot and GPUs", "每卡顯存：選模型、情境、每卡 slot 數、每個 slot 人數與卡數") + "</p>" +
           '<div data-ts-tubes="config"></div>' + spd + "</div>" + /* David 12/31 「看起來是兩個區塊 其實是同一件事」: the measured table sits inside the configurator box */
           '<details class="cz-vkvd"><summary>' + sb("Configuration test list", "配置測試清單") + "</summary>" + lst + czVerify(2) + cmp +
-          '<h4 style="font-size:21px;color:#9fd8ff;margin:14px 0 6px">' + sb("12/28 old design: 3 models on one GPU", "12/28 舊設計：3 模型同卡") + "</h4>" + old + "</details>";
+          '<h4 style="font-size:21px;color:#9fd8ff;margin:14px 0 6px">' + sb("12/28 old design: 3 models on one GPU", "12/28 舊設計：3 模型同卡") + "</h4>" + old + '<div class="cz-21steps">' + visPlugIn() + layer + visSim() + "</div></details>";
       })() +
       '<details class="cz-vkvd"><summary>' + bi("Per model, 5 users each, corrected runtime (click to open)", "各模型拆分：每模型 5 人、執行開銷用實測（點擊展開）") + "</summary>" +
       INP.map(function (n, j) {
