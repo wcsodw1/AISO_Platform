@@ -128,11 +128,15 @@ window.TSTubes = (() => {
      positions = GPU 1 slot 1..S, GPU 2 slot 1..S, ...; long = floor(0.7 N + 0.5) first, then chat; each goes to the open position with
      (fewest users, fewest of the same type, lowest number). */
   const AC = { L: "#86a3c8", C: "#d9b56a" };
+  /* 研發部 12/31 correction: pick the GPU first (fewest users, fewest of the same type, lowest number), then the slot on it by the same rule */
   const assign = (G, S, NP) => { const N = G * S * NP, nl = Math.floor(0.7 * N + 0.5), pos = Array.from({ length: G * S }, () => ({ L: 0, C: 0, seats: [] })), steps = [];
-    for (let q = 0; q < N; q++) { const t = q < nl ? "L" : "C", cand = pos.map((p, x) => x).filter(x => pos[x].L + pos[x].C < NP);
-      const nOf = x => pos[x].L + pos[x].C, mn = Math.min(...cand.map(nOf)), c1 = cand.filter(x => nOf(x) === mn), mt = Math.min(...c1.map(x => pos[x][t])), c2 = c1.filter(x => pos[x][t] === mt), x = c2[0];
-      const why = cand.length === 1 ? "only" : c1.length === 1 ? "fewest" : c2.length === 1 ? "type" : "index";
-      steps.push({ t, x, why, n: mn, tie: c1.length }); pos[x][t]++; pos[x].seats.push(t); }
+    const gn = g => { let L = 0, C = 0; for (let k = 0; k < S; k++) { L += pos[g * S + k].L; C += pos[g * S + k].C; } return { n: L + C, L, C }; };
+    const pick = (ids, nOf, tOf) => { const mn = Math.min(...ids.map(nOf)), c1 = ids.filter(x => nOf(x) === mn), mt = Math.min(...c1.map(tOf)), c2 = c1.filter(x => tOf(x) === mt);
+      return { x: c2[0], why: ids.length === 1 ? "only" : c1.length === 1 ? "fewest" : c2.length === 1 ? "type" : "index", n: mn, tie: c1.length }; };
+    for (let q = 0; q < N; q++) { const t = q < nl ? "L" : "C";
+      const gs = Array.from({ length: G }, (_, g) => g).filter(g => gn(g).n < S * NP), gp = pick(gs, g => gn(g).n, g => gn(g)[t]);
+      const ks = Array.from({ length: S }, (_, k) => gp.x * S + k).filter(x => pos[x].L + pos[x].C < NP), sp = pick(ks, x => pos[x].L + pos[x].C, x => pos[x][t]);
+      steps.push({ t, x: sp.x, why: sp.why, n: sp.n, tie: sp.tie, g: gp }); pos[sp.x][t]++; pos[sp.x].seats.push(t); }
     return { N, nl, pos, steps }; };
   const aState = new WeakMap();
   function aDraw(h) {
@@ -142,7 +146,7 @@ window.TSTubes = (() => {
     const head = `<p style="font-size:18px;font-weight:700;margin:12px 0 4px;color:#e8d98a">${esc(T_("How requests go to slots", "請求怎麼分到 slot"))}</p>`;
     const scen = j ? T_("Extreme: long text is 8 follow-up rounds (up to 16K) that stay in the same slot until done; chat is one 64K question. Each seat holds 66,048 tokens.", "極端：長文本是 8 輪追問（最長 16K），8 輪都留在同一個 slot 做完才換；對話是一題 64K。每個座位 66,048 tokens。")
       : T_("Typical: long text and chat are each one 4K question; after each answer the next question picks a slot again. Each seat holds 4,608 tokens.", "一般：長文本和對話都是一題 4K；每一題做完，下一題重新選 slot。每個座位 4,608 tokens。");
-    const rules = [T_("Slot order: ① fewest users ② on a tie, fewest of the same type ③ then the lowest number; a full slot cannot be picked. Not random.", "選 slot 的順序：① 人最少 ② 一樣多時，同題型最少 ③ 再一樣多，編號小的；滿了的 slot 不能選。不是隨機分配。"),
+    const rules = [T_("Slot order: ① fewest users ② on a tie, fewest of the same type ③ then the lowest number; a full slot cannot be picked. Not random. With several GPUs, pick the GPU first by the same rule, then the slot on it.", "選 slot 的順序：① 人最少 ② 一樣多時，同題型最少 ③ 再一樣多，編號小的；滿了的 slot 不能選。不是隨機分配。多張卡時先用同一規則選卡，再選那張卡上的 slot。"),
       T_("Long text and chat share the same slot; each user asks one type all run; 70% long text, 30% chat, rounded (15 × 70% = 10.5 → 11).", "長文本和對話混在同一個 slot；每人整場只問同一種題型；70% 長文本、30% 對話，四捨五入（15 × 70%＝10.5 → 11 人）。"),
       T_("Each user's KV is its own block, not shared.", "每個人的 KV 各自一塊，不共用。")];
     const logic = [["Each user asks the next question right after an answer, no pause.", "每個人問完一題，馬上問下一題，中間沒有停頓。"], ["Questions come in question-bank order, each used once; cache off, no KV reuse.", "題目照題庫順序領，每題只用一次；cache 關閉，不重用 KV。"], ["A round ends when every user has finished at least one question; 3 rounds; at most 512 answer tokens.", "每個人都至少問完一題才算一輪，共 3 輪；每題最多回答 512 token。"], ["Speed per answer: median = median of all answers; slowest = slowest answer; answers under 100 tokens are not counted.", "速度用每一次回答算：中位數＝所有回答的中位數；最慢＝最慢的一次回答；回答少於 100 token 的不算。"], ["Each user asks one type all run: 70% long text, 30% chat (rounded).", "每人整場只問同一種題型，70% 長文本、30% 對話（四捨五入）。"], ["Slot pick: fewest users → fewest of the same type → lowest number; full slots excluded. Not random.", "選 slot：人最少 → 同題型最少 → 編號小；滿了不能選。不是隨機分配。"], ["Each user's KV is its own block, not shared (no --kv-unified).", "每個人的 KV 各自一塊，不共用（沒有 --kv-unified）。"], ["Control: the 2-slot control puts chat in one slot and long text in the other; users never switch slots.", "對照組：2 slots 是一個 slot 只放對話、一個只放長文本，人不換 slot。"]];
@@ -152,7 +156,7 @@ window.TSTubes = (() => {
     const pcs = three ? D.tubes.rows.slice(0, 3).map(r => perCopy(r, j, NP)) : [perCopy(D.tubes.rows[cst.i], j, NP)], pc = pcs.every(Boolean) ? pcs[0] : null, tot = pc ? (three ? pcs.reduce((a, x) => a + x[0] + x[1] + x[2], 0) : S * (pc[0] + pc[1] + pc[2])) : 0;
     if (pc && tot > 96) { box.innerHTML = head + `<p style="font-size:16px;color:#ef8f78">${esc(T_("Does not fit: the 2.1 formula gives " + tot.toFixed(1) + " GB per GPU, over the 96 GB card, so nothing is shown.", "放不下：2.1 公式每卡 " + tot.toFixed(1) + " GB，超過 96 GB 卡，不播動畫。"))}</p>` + foot; return; }
     const A = assign(G, S, NP), meas = !three && S === 3 && [1, 3, 4, 5].includes(NP) && G === 1, sname = k => (three ? D.tubes.rows[k].name : "slot " + (k + 1)), animG = G <= 2 ? G : 1, perG = S * NP;
-    const tag = `<span style="font-size:16px;color:${meas ? "#6fdc9a" : "#e8c46a"};margin-left:8px">${esc(meas ? T_("measured", "實測") : three ? T_("estimated, not measured", "推算，未實測") : T_("same rule, worked out, not measured", "依同一規則推算，未實測"))}</span>`;
+    const tag = `<span style="font-size:16px;color:${meas ? "#6fdc9a" : "#e8c46a"};margin-left:8px">${esc(meas ? T_("measured", "實測") : three ? T_("estimated, not measured", "推算，未實測") : T_("same rule, estimated, not measured", "依同一規則推算，未實測"))}</span>`;
     const seat = (id, t) => `<i data-s="${id}" style="display:inline-block;width:18px;height:18px;border-radius:50%;margin:2px;border:1px solid #5a6070;background:${t ? AC[t] : "transparent"};transition:background .25s,box-shadow .25s"></i>`;
     const card = g => `<div style="border:1px solid #3a3f4a;border-radius:8px;padding:6px 10px;margin:4px 8px 4px 0;display:inline-block;vertical-align:top"><div style="font-size:16px;color:#c9bfa9">GPU ${g + 1}</div>` +
       Array.from({ length: S }, (_, k) => `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span style="font-size:16px;color:#c9bfa9;min-width:52px">${esc(sname(k))}</span><span>${Array.from({ length: NP }, (_, q) => seat(g * S + k + "-" + q, null)).join("")}</span></div>`).join("") + "</div>";
@@ -166,7 +170,8 @@ window.TSTubes = (() => {
     const cap = box.querySelector(".tst-acap"), lim = animG * S, lab = x => (animG > 1 ? "GPU " + (Math.floor(x / S) + 1) + " " : "") + sname(x % S);
     const seq = A.steps.map((s, q) => ({ ...s, q })).filter(s => s.x < lim), fill = {}, ms = Math.max(120, Math.min(800, 14000 / Math.max(1, seq.length)));
     const say = s => { const ty = s.t === "L" ? T_("long text", "長文本") : T_("chat", "對話"), w = three ? T_("uses " + lab(s.x) + ", so it goes to the slot of that model (3 models on one GPU: estimated, not measured)", "用 " + lab(s.x) + "，進該模型的 slot（3 模型同卡：推算，未實測）") : s.why === "only" ? T_("only " + lab(s.x) + " has a free seat", "只剩 " + lab(s.x) + " 有空位") : s.why === "fewest" ? T_(lab(s.x) + " has the fewest users (" + s.n + ")", lab(s.x) + " 人最少（" + s.n + " 人）") : s.why === "type" ? T_(s.tie + " slots tie at " + s.n + "; " + lab(s.x) + " has the fewest " + ty, s.tie + " 個 slot 都 " + s.n + " 人；" + lab(s.x) + " 的" + ty + "最少") : T_(s.tie + " slots tie at " + s.n + " with the same mix; pick the lowest number, " + lab(s.x), s.tie + " 個 slot 都 " + s.n + " 人、題型也一樣；選編號小的 " + lab(s.x));
-      return T_(ty + " #" + (s.t === "L" ? s.q + 1 : s.q - A.nl + 1) + " → " + lab(s.x) + ": " + w, ty + " 第 " + (s.t === "L" ? s.q + 1 : s.q - A.nl + 1) + " 位 → " + lab(s.x) + "：" + w); };
+      const gw = G > 1 && !three ? T_("GPU " + (s.g.x + 1) + " first (" + ({ only: "only GPU with room", fewest: "fewest users", type: "fewest of this type", index: "tie, lowest number" })[s.g.why] + "); slot: ", "先選 GPU " + (s.g.x + 1) + "（" + ({ only: "只剩這張有空位", fewest: "這張人最少", type: "這張同題型最少", index: "一樣多，選編號小的" })[s.g.why] + "）；slot：") : "";
+      return T_(ty + " #" + (s.t === "L" ? s.q + 1 : s.q - A.nl + 1) + " → " + lab(s.x) + ": " + gw + w, ty + " 第 " + (s.t === "L" ? s.q + 1 : s.q - A.nl + 1) + " 位 → " + lab(s.x) + "：" + gw + w); };
     const run = () => { const cur = aState.get(h); if (!cur || cur.key !== key) return; if (cur.tm) clearTimeout(cur.tm);
       box.querySelectorAll("i[data-s]").forEach(e => { e.style.background = "transparent"; e.style.boxShadow = ""; }); for (const k in fill) delete fill[k];
       cap.textContent = T_(A.N + " users: 70% long text = " + A.nl + ", 30% chat = " + (A.N - A.nl), A.N + " 人：70% 長文本＝" + A.nl + " 人，30% 對話＝" + (A.N - A.nl) + " 人") + (G > animG ? T_(" (GPU 1 animated, others summarised)", "（只畫 GPU 1，其他卡縮成小方塊）") : "");
