@@ -1,7 +1,7 @@
 {
  "machine": "PRO6000-HPE-2 · 8 × RTX PRO 6000 Blackwell 96 GB",
  "label": "PRO6000-HPE-2",
- "checked_at": "2026-12-31 22:37",
+ "checked_at": "2026-12-31 22:42",
  "stale_min": 15,
  "ok": true,
  "gpus": [
@@ -14,21 +14,21 @@
   },
   {
    "index": 1,
-   "util": 99,
+   "util": 100,
    "mem_gb": 83.4,
    "mem_total_gb": 95.6,
    "state": "ours_busy"
   },
   {
    "index": 2,
-   "util": 100,
+   "util": 99,
    "mem_gb": 83.4,
    "mem_total_gb": 95.6,
    "state": "ours_busy"
   },
   {
    "index": 3,
-   "util": 100,
+   "util": 99,
    "mem_gb": 83.4,
    "mem_total_gb": 95.6,
    "state": "ours_busy"
@@ -56,7 +56,7 @@
   },
   {
    "index": 7,
-   "util": 100,
+   "util": 99,
    "mem_gb": 83.4,
    "mem_total_gb": 95.6,
    "state": "ours_busy"
