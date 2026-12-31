@@ -2460,14 +2460,29 @@
         '<small class="cz-inl" style="display:block;font-size:16px;color:#c9bfa9">' + sbi("needs ⌈100 ÷ " + u + "⌉ = " + g + " GPUs → ⌈" + g + " ÷ 8⌉ = " + n, "需要 ⌈100 ÷ " + u + "⌉＝" + g + " 卡 → ⌈" + g + " ÷ 8⌉＝" + n + " 台") + "</small>" +
         '<small class="cz-inl" style="display:block;font-size:16px;color:#c9bfa9">' + sbi(u + " per GPU = 3 slots × NP " + P + " · " + x[1].toFixed(1) + " GB (" + Math.round(x[1] / 0.96) + "%)", "每卡 " + u + " 人＝3 slots × NP " + P + "・" + x[1].toFixed(1) + " GB（" + Math.round(x[1] / 0.96) + "%）") + "</small>" +
         '<small class="cz-inl" style="display:block;font-size:16px;font-weight:700;color:' + gcl(x[2]) + '">' + sbi("Speed " + x[2].toFixed(1) + " / slowest " + x[3].toFixed(1) + " tok/s", "速度 " + x[2].toFixed(1) + "／最慢 " + x[3].toFixed(1) + " tok/s") + "</small></td>"; };
+    var WM = [["Qwen3.6 35B", [30.8, 19.6, 100, 5.2, 68.9], [42.0, 26.3, 100, 3.8, 68.9], [21.6, 4.7, 92.7, 25.5, 80.4], [31.2, 6.3, 97.0, 19.0, 80.4]],
+      ["Gemma 4 26B", [28.1, 15.4, 100, 5.6, 57.6], [43.9, 18.3, 100, 3.9, 57.6], [20.4, 4.0, 88.4, 26.3, 69.1], [27.8, 4.7, 95.9, 20.9, 69.1]],
+      ["Inkling 2 Mini", [18.1, 10.1, 100, 7.2, 55.1], [22.6, 12.0, 100, 5.0, 55.1], [10.8, 1.9, 54.3, 58.0, 73.8], [15.9, 2.3, 78.2, 53.1, 73.8]],
+      ["Qwen3.8 27B", [12.6, 8.7, 91.4, 8.1, 53.2], [14.5, 9.2, 97.5, 5.8, 53.2], [8.5, 2.3, 38.4, 50.9, 89.6], [11.8, 2.6, 58.7, 45.7, 89.6]]];
+    var wgc = function (v) { return v >= 20 ? "#6fdc9a" : v >= 10 ? "#e8c46a" : "#ef8f78"; };
+    var wcell = function (x) { return '<td class="cz-inl"><b style="color:' + wgc(x[0]) + '">' + x[0].toFixed(1) + "</b>" + sbi(" / slowest ", "／最慢 ") + '<b style="color:' + wgc(x[1]) + '">' + x[1].toFixed(1) + "</b>" +
+      '<small style="display:block;font-size:16px;color:' + (x[2] >= 98 ? "#c9bfa9" : "#e8c46a") + '">' + sbi("≥10: " + x[2] + "% of answers", "≥10 的回答 " + x[2] + "%") + "</small>" +
+      '<small style="display:block;font-size:16px;color:' + (x[3] > 5 ? "#e8c46a" : "#c9bfa9") + '">' + sbi("first token p95 " + x[3].toFixed(1) + " s", "首字 p95 " + x[3].toFixed(1) + " 秒") + "</small>" +
+      '<small style="display:block;font-size:16px;color:' + (x[4] > 86.4 ? "#e8c46a" : "#c9bfa9") + '">' + x[4].toFixed(1) + " GB" + (x[4] > 86.4 ? sbi(" ⚠ over 86.4", " ⚠ 超過 86.4") : "") + "</small></td>"; };
+    var wtab = function (j, en, zh) { return '<p style="font-size:17px;font-weight:700;color:#e8d98a;margin:10px 0 4px">' + sbi(en, zh) + '</p><div class="cz-tw"><table class="cz-tb"><thead><tr><th>' + sbi("Model", "模型") + "</th><th>" + sbi("70 users (8–9 per GPU)", "70 人（每卡 8～9 人）") + "</th><th>" + sbi("50 users (6–7 per GPU)", "50 人（每卡 6～7 人）") + "</th></tr></thead><tbody>" +
+      WM.map(function (r) { return "<tr><th>" + r[0] + "</th>" + wcell(r[1 + 2 * j]) + wcell(r[2 + 2 * j]) + "</tr>"; }).join("") + "</tbody></table></div>"; };
+    var wm = '<p style="font-size:19px;font-weight:700;color:#f3ead8;margin:18px 0 2px">' + sbi("Measured: whole machine, 8 GPUs (12/31)", "整台 8 卡實測（12/31）") + "</p>" +
+      '<p style="font-size:17px;margin:0 0 4px">' + sbi("Typical: all four models have a median ≥ 10 at 70 and 50 users. Extreme: no model has 98% of answers ≥ 10, even at 50 users.", "一般：70、50 人四個模型中位數都 ≥10。極端：50 人也沒有一個模型做到 98% 回答 ≥10。") + "</p>" +
+      wtab(0, "Typical (chat 4K + long text 4K)", "一般情境（對話 4K＋長文本 4K）") + wtab(1, "Extreme (chat 64K + long text 16K)", "極端情境（對話 64K＋長文本 16K）") +
+      '<p style="font-size:16px;color:#c9bfa9;margin:6px 0 0">' + sbi("Per GPU 3 slots × NP 3, one model on all 8 GPUs, cache off, 3 rounds, 0 failures. Median / slowest tok/s per user over answers ≥ 100 tokens. Single GPU × 8 is within 10% when each GPU holds the same mix (Qwen3.6, Qwen3.8); Gemma and Inkling differ 13–17%, so a whole machine has to be measured.", "每卡 3 slots × NP3，一個模型占 8 卡，cache 關，3 輪，失敗 0。每人 tok/s 中位／最慢，只算輸出 ≥100 tokens 的回答。卡上組成相同時，單卡 × 8 差 10% 內（Qwen3.6、Qwen3.8）；Gemma、Inkling 差 13～17%，所以整台要實測。") + "</p>";
     var ctab = '<div class="cz-tw"><table class="cz-tb cz-23t"><thead><tr><th>' + sbi("Model", "模型") + "</th><th>" + sbi("Typical 4K", "一般 4K") + "</th><th>" + sbi("Extreme 66K", "極端 66K") + "</th></tr></thead><tbody>" +
       CR.map(function (r) { return "<tr><th>" + r[1] + "</th>" + mc(r[1], r[0], 0) + mc(r[1], r[0], 1) + "</tr>"; }).join("") + "</tbody></table></div>";
     var s3 = '<div class="cz-vmeas-p cz-vmeas-rec"><h4>' + bi("2.3 Machine planning: machines for the peak", "2.3 機台規劃：巔峰需要幾台") + "</h4>" +
       /* David 12/31 「太攏長 精簡一句話」: one sentence */
-      '<p style="font-size:19px;font-weight:700;margin:6px 0 10px;line-height:1.5">' + sbi("Single-GPU estimate, a whole 8-GPU machine has not been run yet (running now): the limit is speed (slowest user ≥ 10 tok/s), not memory.", "單卡推算，整台 8 卡尚未實測（測試中）：卡在速度（最慢的人 ≥10 tok/s），不是顯存。") + "</p>" +
+      '<p style="font-size:19px;font-weight:700;margin:6px 0 10px;line-height:1.5">' + sbi("Machine counts below are single-GPU estimates; the whole 8-GPU machine measured with 70 and 50 users is in the next table.", "下表台數為單卡推算；整台 8 卡 70／50 人實測見下一張表。") + "</p>" +
       ctab + '<p style="color:#e8c46a;font-size:17px">' + sbi("Users per GPU = the most of 3 / 9 / 12 / 15 measured (1 GPU × 3 slots, 12/30) with the slowest user ≥ 10 tok/s. GPUs needed = ⌈100 ÷ users per GPU⌉, machines = ⌈GPUs needed ÷ 8⌉, 8 GPUs per machine. Single-GPU measurement × GPUs; a whole machine has not been run. Each row is one model on its own GPUs. Speed: median / full-load slowest per user.", "每卡人數＝實測 3／9／12／15 人（1 GPU × 3 slots，12/30）中，最慢的人仍 ≥10 tok/s 的最大值。需要卡數＝⌈100 ÷ 每卡人數⌉，台數＝⌈需要卡數 ÷ 8⌉，一台 8 卡。單卡實測 × 卡數推算，整台未實跑。每一列是單一模型獨占。速度：每人中位／滿載最慢。") + "</p>" +
-      /* David 12/31 「這是重點即可」: 2.3 is the conclusion and the machine table only; the duplicated configurator and old details are gone */
-      "</div>";
+      /* 12/31 whole-machine run, R&D final report sections 3 and 5 (tpi-daily result_whole_machine_70_50_20261231, recomputed from HPE2 requests.jsonl); machine counts (section 6) wait for David */
+      wm + "</div>";
     return '<div class="cz-vmeas" id="vis500p1">' + [s1, s2, s3].map(fold).join("") + "</div>";
   }
   /* PRO6000-HPE-2 retest status (shared with benchmark-hub.html Next test). Numbers appear only when R&D has checked them and put them in res. */
