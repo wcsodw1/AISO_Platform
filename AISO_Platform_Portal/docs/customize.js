@@ -1877,28 +1877,19 @@
       var pc = function (gb) { return gb / CARD * 100; }, f1 = function (x) { return x.toFixed(1); };
       var REAL = 102.6; /* David 12/31: card 96 GB, warn above 86.4 (less than 10% free); R&D 12/31: cells above 86.4 but under the real 102.6 GB ran fine, so amber warning, not red */
       var hot = function (gb, t) { return gb > REAL ? '<span style="color:' + R + '">' + t + "</span>" : gb > LIM ? '<span style="color:' + A + '">' + t + "</span>" : t; };
-      /* David 12/31 「公式跟相對的數據呢 只看到數據」: every step shows the numbers put into the formula, ending with the measured value.
-         Shown coefficients: runtime 3 decimals, weights 2 decimals, KV product 3 decimals; ② is their exact sum, only ③ is rounded (to 0.1),
-         so each line can be checked by hand and ③ equals the full-coefficient value in the tables below (all 8 rows at NP 5). Integers in thousandths. */
+      var stp = function (no, en, zh, fen, fzh, params, outEn, outZh, outRows) {
+        return '<div style="border:1px solid rgba(159,216,255,.45);padding:8px 12px"><p style="font-size:19px;font-weight:700;margin:0 0 4px;color:#9fd8ff">' + no + " " + bi(en, zh) + "</p>" +
+          '<p style="font-size:17px;margin:0 0 6px">' + bi(fen, fzh) + "</p>" +
+          '<ul style="margin:0 0 6px 18px;font-size:16px;color:#c9bfa9">' + params.map(function (x) { return "<li>" + bi(x[0], x[1]) + "</li>"; }).join("") + "</ul>" +
+          '<div style="border:2px solid #e8c46a;padding:6px 10px"><p style="font-size:16px;margin:0 0 2px;color:#e8c46a;font-weight:700">' + bi("Output: " + outEn, "輸出：" + outZh) + "</p>" + outRows + "</div></div>"; };
+      /* David 12/31 「原來的三個公式得到結果的公式呢」: each output shows the numbers put into that step's formula, then the result.
+         Coefficients to 2–3 decimals (R&D 12/31 agreed), ② is the exact sum, only ③ is rounded, so each line checks by hand and ③ equals the
+         full-coefficient value in the tables below. Integers in thousandths. */
       var K = function (x, d) { return Math.round(x * Math.pow(10, d)); }, t3 = function (x) { return (x / 1000).toFixed(3); };
-      var lab = function (en, zh) { return '<span class="cz-occ-h">' + bi(en, zh) + "</span>"; }, nw = function (x) { return '<span style="white-space:nowrap">' + x + "</span>"; }; /* phones: the ≤600px .cz-occ rule lets these wrap */
-      var sub = function (s) {
-        var Ls = LEN[s].toLocaleString("en-US");
-        var body = M4.map(function (r) {
-          var rt = K(r[2], 3), W = K(r[1], 2) * 10, kvp = K(r[3] * LEN[s] / 1e6, 3), u = rt + kvp, slot = W + 5 * u, g = Math.round(3 * slot / 100) / 10, m = r[4 + s][3], d = m == null ? 0 : (m - g) / g * 100;
-          return "<tr><th>" + r[0] + "</th>" +
-            "<td>" + lab("① KV per user", "① 每人 KV") + nw(t3(rt) + " + " + r[3].toFixed(1) + " KB × " + Ls) + "<br>" + nw("= " + t3(rt) + " + " + t3(kvp) + " = <b>" + t3(u) + "</b>") + "</td>" +
-            "<td>" + lab("② Per slot", "② 每個 slot") + nw((W / 1000).toFixed(2) + " + 5 × " + t3(u)) + "<br>" + nw("= <b>" + t3(slot) + "</b>") + "</td>" +
-            "<td>" + lab("③ Per GPU", "③ 每卡") + nw("3 × " + t3(slot)) + "<br>" + nw("= " + hot(g, "<b>" + g.toFixed(1) + " GB</b>")) + "</td>" +
-            "<td>" + lab("Measured (load)", "實測（載入）") + (m == null ? '<span style="color:' + R + '">' + bi("over a full card, not run", "超過整張卡，沒跑") + "</span>" :
-              hot(m, "<b>" + m.toFixed(1) + " GB</b>") + '<br><b style="color:' + (Math.abs(d) <= 5 ? G : R) + '">' + (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(1) + "%</b>") + "</td></tr>"; }).join("");
-        var hc = function (no, en, zh, fen, fzh) { return '<span style="color:#9fd8ff">' + no + " " + bi(en, zh) + '</span><span style="display:block;font-weight:400;color:#9fd8ff">' + bi(fen, fzh) + "</span>"; };
-        return '<div class="cz-tw"><table class="cz-tb cz-occ cz-sub"><thead><tr>' + [bi("Model", "模型"),
-          hc("①", "KV per user (GB)", "每人 KV（GB）", "runtime per user + KV per token × length", "每人開銷 ＋ 每 token KV × 每人長度"),
-          hc("②", "Per slot (GB)", "每個 slot（GB）", "weights + NP × ① (NP = 5)", "權重 ＋ NP × ①（NP＝5）"),
-          hc("③", "Per GPU", "每卡", "slots × ② (slots = 3)", "slots × ②（slots＝3）"),
-          bi("Measured (load)", "實測（載入）") + '<span style="display:block;font-weight:400">' + bi("gap = (measured − ③) ÷ ③", "差＝（實測 − ③）÷ ③") + "</span>"].map(function (h) { return "<th>" + h + "</th>"; }).join("") +
-          "</tr></thead><tbody>" + body + "</tbody></table></div>"; };
+      var ch = function (r, s) { var rt = K(r[2], 3), W = K(r[1], 2) * 10, u = rt + K(r[3] * LEN[s] / 1e6, 3), slot = W + 5 * u; return { rt: rt, W: W, u: u, slot: slot, g: Math.round(3 * slot / 100) / 10 }; };
+      var nwx = function (x) { return '<span class="cz-nw">' + x + "</span>"; };
+      var rows = function (f) { return M4.map(function (r) { return '<div style="margin:2px 0 6px"><p style="font-size:16px;margin:0;color:#e8d98a">' + r[0] + "</p>" +
+        [0, 1].map(function (s) { var x = f(r, s, ch(r, s)); return '<p style="font-size:16px;margin:0">' + bi(s ? "Extreme " : "Typical ", s ? "極端 " : "一般 ") + nwx(x[0]) + " " + nwx("= <b>" + x[1] + "</b>") + "</p>"; }).join("") + "</div>"; }).join(""); };
       var cbar = function (w, m) { return '<span style="display:flex;height:12px;margin:4px 0;background:rgba(201,191,169,.12);border:1px solid rgba(201,191,169,.4)"><i style="width:' + Math.min(100, pc(w)).toFixed(1) + '%;background:#d9cb8f"></i><i style="width:' + Math.min(100 - pc(w), pc(m - w)).toFixed(1) + '%;background:#9fd8ff"></i></span>'; };
       var key = function (c, en, zh) { return '<span style="display:inline-flex;align-items:center;gap:6px"><i style="display:inline-block;width:14px;height:14px;background:' + c + '"></i>' + bi(en, zh) + "</span>"; };
       /* one table per scenario: formula → load-measured per GPU, the gap, share of a 96 GB card; last column what 3 → 15 users costs in memory and speed */
@@ -1924,18 +1915,29 @@
       var head = function (en, zh, sumEn, sumZh, col) { return '<p style="font-size:18px;font-weight:700;margin:12px 0 2px">' + bi(en, zh) + "</p>" + '<p style="font-size:17px;margin:0 0 6px;color:' + col + ';font-weight:700">' + bi(sumEn, sumZh) + "</p>"; };
       var ov = T1.over.map(function (o) { return [o[0] + " " + o[1] + " users (" + f1(o[2]) + " GB)", o[0] + " " + o[1] + " 人（" + f1(o[2]) + " GB）"]; });
       var data = '<div style="border:1px solid rgba(232,217,138,.45);padding:8px 12px;margin-top:12px">' +
-        '<p style="font-size:19px;font-weight:700;margin:0 0 4px;color:#e8d98a">' + bi("Measured data backs ③ at 3, 9, 12 and 15 users: 1 GPU × 3 slots, load per GPU, 12/30", "實測數據支撐 ③：3、9、12、15 人都對得上（1 GPU × 3 slots，每卡載入值，12/30）") + "</p>" +
+        '<p style="font-size:19px;font-weight:700;margin:0 0 4px;color:#e8d98a">' + bi("Measured data behind ③: 1 GPU × 3 slots, load per GPU, 12/30", "支撐 ③ 的實測數據：1 GPU × 3 slots，每卡載入值，12/30") + "</p>" +
         '<p style="font-size:18px;font-weight:700;margin:0 0 6px;color:' + G + '">' + bi("The formula holds: all " + DA.length + " measured cells are within ±5% (typical " + rng(T0.D) + ", extreme " + rng(T1.D) + ").", "公式成立：實測 " + DA.length + " 格全部在 ±5% 內（一般 " + rng(T0.D) + "、極端 " + rng(T1.D) + "）。") + "</p>" +
         '<p style="font-size:16px;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;color:#c9bfa9">' + bi("Each cell: formula → measured (GB), the gap = (measured − formula) ÷ formula, and the share of one 96 GB card; limit 90% = 86.4 GB.", "每格：公式 → 實測（GB）、差＝（實測 − 公式）÷ 公式、佔一張 96 GB 卡的 %；上限 90%＝86.4 GB。") +
         key("#d9cb8f", "model (3 copies of the weights)", "模型（3 份權重）") + key("#9fd8ff", "users (KV + runtime)", "使用者（KV＋執行開銷）") + "</p>" +
         head("Typical · 4,608 per user", "一般・每人 4,608", "Holds: the fullest card is " + pc(T0.top[0]).toFixed(0) + "% (" + T0.top[1] + ", " + f1(T0.top[0]) + " GB), all under the limit; 3 → 15 users makes each person " + T0.lo.toFixed(0) + "–" + T0.hi.toFixed(0) + "% slower.", "撐得住：最滿 " + pc(T0.top[0]).toFixed(0) + "%（" + T0.top[1] + "，" + f1(T0.top[0]) + " GB），全部在上限內；3 → 15 人每人慢 " + T0.lo.toFixed(0) + "～" + T0.hi.toFixed(0) + "%。", G) + T0.html +
         head("Extreme · 66,048 per user", "極端・每人 66,048", "Warning, over the 86.4 GB safe limit but ran fine: " + ov.map(function (o) { return o[0]; }).join(", ") + "; Qwen3.8 at 12 and 15 users does not fit a card (not run). Each person " + T1.lo.toFixed(0) + "–" + T1.hi.toFixed(0) + "% slower.", "警告，超過 86.4 GB 保守上限但實測跑得動：" + ov.map(function (o) { return o[1]; }).join("、") + "；Qwen3.8 12、15 人整張卡放不下（沒跑）。每人慢 " + T1.lo.toFixed(0) + "～" + T1.hi.toFixed(0) + "%。", A) + T1.html +
-        '<p class="cz-fine">' + bi("The coefficients were fitted on 1 slot × NP 13 load runs, so that set matches by construction and is not counted as a check. Load = memory right after start (llama.cpp sizes the KV then), which is what the formula gives; the running peak is about 0.4–0.5 GB higher. Speed = per-user median of the same runs (the 2.2 tables). The worked rows above show the coefficients to 2–3 decimals; the formula values in these tables use them in full (e.g. weights 17.035, runtime 4.91 ÷ 13 = 0.3777), so a hand check at other user counts can differ by 0.1.", "係數是從 1 slot × NP 13 的載入實測算出來的，那一組本來就對得上，不算驗證。載入＝啟動後的顯存（llama.cpp 啟動時就把 KV 配好），公式算的就是它；跑起來的高峰約再多 0.4～0.5 GB。速度＝同一批實測的每人中位數（2.2 的表）。上面代入式的係數取到 2～3 位小數；這兩張表的公式值用完整係數算（例：權重 17.035、每人開銷 4.91 ÷ 13＝0.3777），其他人數自己驗算可能差 0.1。") + "</p></div>";
+        '<p class="cz-fine">' + bi("The coefficients were fitted on 1 slot × NP 13 load runs, so that set matches by construction and is not counted as a check. Load = memory right after start (llama.cpp sizes the KV then), which is what the formula gives; the running peak is about 0.4–0.5 GB higher. Speed = per-user median of the same runs (the 2.2 tables). Steps ①②③ show the coefficients to 2–3 decimals; the formula values in these tables use them in full (e.g. weights 17.035, runtime 4.91 ÷ 13 = 0.3777), so a hand check at other user counts can differ by 0.1.", "係數是從 1 slot × NP 13 的載入實測算出來的，那一組本來就對得上，不算驗證。載入＝啟動後的顯存（llama.cpp 啟動時就把 KV 配好），公式算的就是它；跑起來的高峰約再多 0.4～0.5 GB。速度＝同一批實測的每人中位數（2.2 的表）。①②③ 的係數取到 2～3 位小數；這兩張表的公式值用完整係數算（例：權重 17.035、每人開銷 4.91 ÷ 13＝0.3777），其他人數自己驗算可能差 0.1。") + "</p></div>";
+      var ex = function (s, P) { var r = M4[0], f = Math.round(gpu(r, s, P) * 10) / 10, m = r[4 + s][NPS.indexOf(P)], kv = r[3] * LEN[s] / 1e6;
+        return "<li>" + bi((s ? "Extreme" : "Typical") + ", Gemma 4 26B, 3 slots × NP " + P + ": 3 × [ 17.04 + " + P + " × ( 0.378 + 20.6 KB × " + LEN[s].toLocaleString("en-US") + " = " + kv.toFixed(3) + " ) ] = <b>" + f1(f) + " GB</b> → load-measured " + f1(m) + " (" + ((m - f) / f * 100 >= 0 ? "+" : "−") + Math.abs((m - f) / f * 100).toFixed(1) + "%)",
+          (s ? "極端" : "一般") + "，Gemma 4 26B，3 slots × NP " + P + "：3 ×［ 17.04 ＋ " + P + " ×（ 0.378 ＋ 20.6 KB × " + LEN[s].toLocaleString("en-US") + "＝" + kv.toFixed(3) + " ）］＝<b>" + f1(f) + " GB</b> → 載入實測 " + f1(m) + "（" + ((m - f) / f * 100 >= 0 ? "+" : "−") + Math.abs((m - f) / f * 100).toFixed(1) + "%）") + "</li>"; };
       return box1('<p style="font-size:21px;margin:2px 0 8px;font-weight:700">' + bi("Per GPU = slots × [ weights + NP × ( runtime per user + KV per token × length per user ) ] ≤ 86.4 GB", "每卡 ＝ slots ×［ 權重 ＋ NP ×（ 每人開銷 ＋ 每 token KV × 每人長度 ）］ ≤ 86.4 GB") + "</p>" +
-        '<p style="font-size:17px;margin:0 0 4px">' + bi("The numbers go straight into the formula, step by step, for 3 slots × NP 5 = 15 users on one GPU; the last column is the measured value.", "下面把數字直接代進公式：一張卡 3 slots × NP 5＝15 人，①→②→③ 一步一步算，最後一欄是實測。") + "</p>" +
-        '<p style="font-size:16px;margin:0 0 6px;color:#c9bfa9">' + bi("Runtime per user, KV per token and weights come from the 12/30 load runs. 1 KB = 1,000 B, so KB × tokens ÷ 1,000,000 = GB. Limit 86.4 GB = 96 GB × 90%.", "每人開銷、每 token KV、權重是 12/30 實測算出的係數。1 KB＝1,000 B，所以 KB × tokens ÷ 1,000,000＝GB。上限 86.4 GB＝96 GB × 90%。") + "</p>" +
-        '<p style="font-size:18px;font-weight:700;margin:10px 0 4px">' + bi("Typical · 4,608 tokens per user", "一般・每人 4,608 tokens") + "</p>" + sub(0) +
-        '<p style="font-size:18px;font-weight:700;margin:12px 0 4px">' + bi("Extreme · 66,048 tokens per user", "極端・每人 66,048 tokens") + "</p>" + sub(1) + data); }
+        '<p style="font-size:17px;margin:0 0 8px;color:#c9bfa9">' + bi("One formula for both scenarios; only the length per user changes (typical 4,608 · extreme 66,048 tokens). Each step below gives its output for the four models; the measured data under ③ backs it.", "一般、極端用同一條公式，只差每人長度（一般 4,608、極端 66,048 tokens）。下面每一步都列出四個模型的輸出；③ 的結果由下方實測數據支撐。") + "</p>" +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">' +
+        stp("①", "KV per user", "每人 KV", "KV per user = runtime per user + KV per token × length per user", "每人 KV ＝ 每人開銷 ＋ 每 token KV × 每人長度",
+          [["Runtime per user: 0.378 / 0.085 / 0.138 / 0.285 GB", "每人開銷：0.378／0.085／0.138／0.285 GB"], ["KV per token: 20.6 / 20.6 / 65.6 / 33.0 KB (f16; KB × tokens ÷ 1,000,000 = GB)", "每 token KV：20.6／20.6／65.6／33.0 KB（f16；KB × tokens ÷ 1,000,000＝GB）"], ["Length per user: typical 4,608 · extreme 66,048", "每人長度：一般 4,608・極端 66,048"]],
+          "KV per user, typical / extreme (GB)", "每人 KV，一般／極端（GB）", rows(function (r, s, c) { return [t3(c.rt) + " + " + r[3].toFixed(1) + " KB × " + LEN[s].toLocaleString("en-US"), t3(c.u)]; })) +
+        stp("②", "Memory per slot", "每個 slot 顯存", "Per slot = weights + NP × ①", "每個 slot ＝ 權重 ＋ NP × ①",
+          [["Weights: 17.04 / 22.14 / 16.56 / 16.60 GB", "權重：17.04／22.14／16.56／16.60 GB"], ["NP: users at once per slot (here 5)", "NP：每個 slot 同時人數（此例 5）"]],
+          "per slot at NP 5, typical / extreme (GB)", "NP 5 每個 slot，一般／極端（GB）", rows(function (r, s, c) { return [(c.W / 1000).toFixed(2) + " + 5 × " + t3(c.u), t3(c.slot)]; })) +
+        stp("③", "Memory per GPU", "每卡顯存", "Per GPU = slots × ② ≤ 86.4 GB", "每卡 ＝ slots × ② ≤ 86.4 GB",
+          [["Slots: copies of the model on one GPU (here 3, so 15 users)", "slots：同一張卡上的模型份數（此例 3，共 15 人）"], ["Limit: 96 GB card × 90% = 86.4 GB", "上限：96 GB 卡 × 90%＝86.4 GB"]],
+          "per GPU at 3 slots × NP 5, typical / extreme (GB)", "3 slots × NP 5 每卡，一般／極端（GB）", rows(function (r, s, c) { return ["3 × " + t3(c.slot), hot(c.g, c.g.toFixed(1))]; })) + "</div>" +
+        '<ul style="margin:10px 0 0 18px;font-size:17px">' + ex(0, 5) + ex(1, 5) + "</ul>" + data); }
     var rows = [["Gemma 4 26B", "17.0", "3.4 / 4.1", "5.0 / 1.3", "×1.15 (+3.8) / 0", "29.2 / 22.2", "−24%"],
       ["Qwen3.6 35B", "22.1", "1.5 / 2.2", "5.0 / 0.6", "+4.3 / 0", "33.0 / 24.7", "−25%"],
       ["Qwen3.8 27B", "16.6", "4.3 / 6.1", "5.0 / 0.1", "+3.9 / 0", "29.7 / 22.5", "−24%"],
