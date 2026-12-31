@@ -272,13 +272,12 @@ window.TSTubes = (() => {
     const vd = over ? [COL.x, T_("Does not fit", "放不下")] : md == null ? ["#c9bfa9", T_("Speed not measured, memory estimate only", "速度未實測，只有顯存推算")] : md >= 20 ? ["#6fdc9a", T_("Recommended", "建議使用")] : md >= 10 ? ["#e8c46a", T_("Usable, but slow", "可以用，但偏慢")] : ["#ef8f78", T_("Not recommended", "不建議")];
     const why = [md != null ? T_("per user " + md.toFixed(1) + (sw != null ? " / slowest " + sw.toFixed(1) : "") + " tok/s", "每人 " + md.toFixed(1) + (sw != null ? "／最慢 " + sw.toFixed(1) : "") + " tok/s") : null,
       tf != null ? `<span style="color:${tf > 5 ? "#e8c46a" : "inherit"}">${esc(T_("first token " + tf + " s", "首字 " + tf + " 秒"))}</span>` : null,
-      `<span style="color:${over ? COL.x : tot > LIM ? "#e8c46a" : "inherit"}">${esc(tot.toFixed(1) + " GB" + (over ? T_(", over 96 GB", "，超過 96 GB") : tot > LIM ? T_(" ⚠ under 10% left", " ⚠ 剩不到 10%") : ""))}</span>`,
-      over ? null : T_("one machine " + per8 + " users, 100 users need " + mach(upg), "一台 " + per8 + " 人，100 人要 " + mach(upg) + " 台")].filter(Boolean).map(x => (x.startsWith("<span") ? x : esc(x))).join(T_("; ", "；"));
+      `<span style="color:${over ? COL.x : tot > LIM ? "#e8c46a" : "inherit"}">${esc(tot.toFixed(1) + " GB" + (over ? T_(", over 96 GB", "，超過 96 GB") : tot > LIM ? T_(" ⚠ under 10% left", " ⚠ 剩不到 10%") : ""))}</span>`].filter(Boolean).map(x => (x.startsWith("<span") ? x : esc(x))).join(T_("; ", "；"));
     let sug = "";
     if (three) sug = T_("3 models on one GPU is an estimate; pick one model to see a measured suggestion.", "3 模型同卡為推算；選單一模型才有實測建議。");
     else if (rec < 0) sug = T_("No measured setup reaches 10 tok/s per user.", "沒有實測配置達到每人 10 tok/s。");
     else if (K === 3 && qi === rec) sug = T_("This is the recommended setup.", "這就是建議配置。");
-    else { const rP = [1, 3, 4, 5][rec], ru = 3 * rP, rv = MED[nm][j][rec]; sug = T_("Change to 3 slots × NP " + rP + " per GPU (" + ru + " users): " + rv.toFixed(1) + " tok/s per user, one machine " + ru * 8 + " users, 100 users need " + mach(ru) + ".", "改成每卡 3 slots × NP " + rP + "（每卡 " + ru + " 人）：每人 " + rv.toFixed(1) + " tok/s，一台 " + ru * 8 + " 人，100 人要 " + mach(ru) + " 台。"); }
+    else { const rP = [1, 3, 4, 5][rec], ru = 3 * rP, rv = MED[nm][j][rec]; sug = T_("Change to 3 slots × NP " + rP + " per GPU (" + ru + " users): " + rv.toFixed(1) + " tok/s per user.", "改成每卡 3 slots × NP " + rP + "（每卡 " + ru + " 人）：每人 " + rv.toFixed(1) + " tok/s。"); }
     const ln = (en, zh, body) => `<p style="margin:2px 0;font-size:17px"><b style="color:#e8d98a">${esc(T_(en, zh))}</b>${body}</p>`;
     res.innerHTML = `<div style="border:1px solid rgba(232,217,138,.55);border-radius:8px;padding:8px 12px;margin:8px 0">` +
       `<p style="margin:0 0 4px;font-size:18px;font-weight:700;color:#f3ead8">${esc(T_("Conclusion for this setup", "這個配置的結論"))} <span style="font-size:16px;color:#c9bfa9;font-weight:400">${esc(T_("per GPU " + K + " slot" + (K > 1 ? "s" : "") + " × NP " + P + " = " + upg + " users, " + N + " GPU" + (N > 1 ? "s" : ""), "每卡 " + K + " slots × NP " + P + "＝" + upg + " 人，" + N + " 卡"))}</span></p>` +
