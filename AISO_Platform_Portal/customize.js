@@ -1873,13 +1873,17 @@
           '<div style="border:2px solid #e8c46a;padding:6px 10px"><p style="font-size:16px;margin:0 0 2px;color:#e8c46a;font-weight:700">' + bi("Output: " + outEn, "輸出：" + outZh) + "</p>" + outRows + "</div></div>"; };
       var rows = function (f) { return MS.map(function (r) { return '<p style="font-size:17px;margin:1px 0;display:flex;justify-content:space-between;gap:8px"><span>' + r[0] + "</span><b>" + f(r) + "</b></p>"; }).join(""); };
       return box1('<p style="font-size:21px;margin:2px 0 8px;font-weight:700">' + bi("Per GPU = slots × [ weights + NP × ( runtime per user + KV per token × length per user ) ] ≤ 92.4 GB", "每卡 ＝ slots ×［ 權重 ＋ NP ×（ 每人開銷 ＋ 每 token KV × 每人長度 ）］ ≤ 92.4 GB") + "</p>" +
+        '<p style="font-size:17px;margin:0 0 8px;color:#c9bfa9">' + bi("Same formula for both scenarios; only the length per user changes: typical 4,608 · extreme 66,048 tokens. The worked example below is typical, 1 GPU × 3 slots × NP 1.", "一般、極端兩個情境用同一條公式，只差「每人長度」：一般 4,608、極端 66,048 tokens。下方算例＝一般情境、1 GPU × 3 slots × NP 1。") + "</p>" +
+        '<ul style="margin:0 0 8px 18px;font-size:17px">' + /* David 12/31 「要有相對應的舉例」: Gemma 4 26B, weights 17.0, runtime 0.38 / user, KV 20.6 KB / token */
+        "<li>" + bi("Typical, Gemma 4 26B, 3 slots × NP 5: 3 × [ 17.0 + 5 × ( 0.38 + 20.6 KB × 4,608 = 0.095 ) ] = <b>58.1 GB</b> (load-measured 59.7)", "一般，Gemma 4 26B，3 slots × NP 5：3 ×［ 17.0 ＋ 5 ×（ 0.38 ＋ 20.6 KB × 4,608＝0.095 ）］＝<b>58.1 GB</b>（載入實測 59.7）") + "</li>" +
+        "<li>" + bi("Extreme, Gemma 4 26B, 3 slots × NP 3: 3 × [ 17.0 + 3 × ( 0.38 + 20.6 KB × 66,048 = 1.36 ) ] = <b>66.7 GB</b> (load-measured 68.7)", "極端，Gemma 4 26B，3 slots × NP 3：3 ×［ 17.0 ＋ 3 ×（ 0.38 ＋ 20.6 KB × 66,048＝1.36 ）］＝<b>66.7 GB</b>（載入實測 68.7）") + "</li></ul>" + /* David 12/31 「你這逼的情境是什麼」 */
         '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">' +
         stp("①", "KV per user", "每人 KV", "KV per user = KV per token × length per user", "每人 KV ＝ 每 token KV × 每人長度",
           [["KV per token: 20.6 / 20.6 / 65.6 / 33.0 KB (f16)", "每 token KV：20.6／20.6／65.6／33.0 KB（f16）"], ["Length per user: typical 4,608 · extreme 66,048 (30 / 70 mix; only the input length differs)", "每人長度：一般 4,608・極端 66,048（30／70 混合；只差輸入長度）"]],
           "KV per user (typical, GB)", "每人 KV（一般，GB）", rows(function (r) { return kvu(r).toFixed(3); })) +
         stp("②", "Memory per slot", "每個 slot 顯存", "Per slot = weights + NP × (runtime per user + ①)", "每個 slot ＝ 權重 ＋ NP ×（每人開銷 ＋ ①）",
-          [["Weights: 17.0 / 22.1 / 16.6 / 16.6 GB", "權重：17.0／22.1／16.6／16.6 GB"], ["Runtime per user: 0.38 / 0.09 / 0.14 / 0.29 GB", "每人開銷：0.38／0.09／0.14／0.29 GB"], ["NP: users at once per slot (here 13)", "NP：每個 slot 同時人數（此例 13）"]],
-          "per slot at NP 13 (GB)", "NP 13 時每個 slot（GB）", rows(function (r) { return slotGB(r, 13).toFixed(1); })) +
+          [["Weights: 17.0 / 22.1 / 16.6 / 16.6 GB", "權重：17.0／22.1／16.6／16.6 GB"], ["Runtime per user: 0.38 / 0.09 / 0.14 / 0.29 GB", "每人開銷：0.38／0.09／0.14／0.29 GB"], ["NP: users at once per slot (here 1)", "NP：每個 slot 同時人數（此例 1）"]],
+          "per slot at NP 1 (GB)", "NP 1 時每個 slot（GB）", rows(function (r) { return slotGB(r, 1).toFixed(1); })) +
         stp("③", "Memory per GPU", "每卡顯存", "Per GPU = slots × ② ≤ 92.4 GB", "每卡 ＝ slots × ② ≤ 92.4 GB",
           [["Slots: copies of the model on one GPU (here 3, NP 1)", "slots：同一張卡上的模型份數（此例 3，NP 1）"], ["Limit: 102.6 GB (97,887 MiB, the \"96 GB\" card) × 90% = 92.4 GB", "上限：102.6 GB（97,887 MiB，即「96 GB」卡）× 90%＝92.4 GB"]],
           "per GPU at 3 slots × NP 1 (GB)", "3 slots × NP 1 每卡（GB）", rows(function (r) { return (3 * slotGB(r, 1)).toFixed(1); })) + "</div>" +
