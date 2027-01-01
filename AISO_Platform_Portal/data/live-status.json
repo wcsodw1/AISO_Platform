@@ -1,15 +1,15 @@
 {
  "machine": "PRO6000 · 8 × RTX PRO 6000 Blackwell 96 GB",
- "checked_at": "2027-01-01 17:58",
+ "checked_at": "2027-01-01 18:03",
  "stale_min": 15,
  "ok": true,
  "gpus": [
   {
    "index": 0,
    "util": 99,
-   "mem_gb": 28.1,
+   "mem_gb": 27.9,
    "mem_total_gb": 95.6,
-   "temp": 60,
+   "temp": 59,
    "state": "other"
   },
   {
@@ -41,7 +41,7 @@
    "util": 0,
    "mem_gb": 53.1,
    "mem_total_gb": 95.6,
-   "temp": 32,
+   "temp": 33,
    "state": "other",
    "note": [
     "Possibly replaced; awaiting vendor confirmation",
@@ -51,9 +51,9 @@
   {
    "index": 5,
    "util": 99,
-   "mem_gb": 75.0,
+   "mem_gb": 75.4,
    "mem_total_gb": 95.6,
-   "temp": 55,
+   "temp": 57,
    "state": "other"
   },
   {
@@ -61,7 +61,7 @@
    "util": 0,
    "mem_gb": 54.5,
    "mem_total_gb": 95.6,
-   "temp": 33,
+   "temp": 32,
    "state": "other"
   },
   {
