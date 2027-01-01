@@ -2291,11 +2291,14 @@
     /* David 12/31 「這裡每一公式要得到什麼 物理單位」「跟下面每個配置的對應又對的起來」: three steps, each with what it gives and its unit,
        numbered the same as ① ② ③ below; the old 12/28 three-models derivation (requests, 4K/8K/16K) moved to the 2.2 test list */
     var stepMap = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin:6px 0 10px">' + [
-      ["1", "KV per user", "每人 KV", "how much memory one user holds", "一個人佔多少顯存", "GB per user", "GB／人", "① below", "x = runtime per user + KV per token × length", "x ＝ 每人開銷 ＋ 每 token KV × 每人長度"],
-      ["2", "Memory per slot", "每個 slot 顯存", "one copy of the model + its NP users", "一份模型＋它的 NP 個人", "GB per slot", "GB／slot", "② below", "y = weights + NP × x", "y ＝ 權重 ＋ NP × x"],
-      ["3", "Memory per GPU", "每卡顯存", "compared with the 96 GB card", "和 96 GB 卡比", "GB per GPU", "GB／卡", "③ and the result box", "z = slots × y ≤ 96 GB", "z ＝ slots × y ≤ 96 GB"]].map(function (x) {
+      ["1", "KV per user", "每人 KV", "how much memory one user holds", "一個人佔多少顯存", "GB per user", "GB／人", "① below", "x = runtime per user + KV per token × length", "x ＝ 每人開銷 ＋ 每 token KV × 每人長度",
+        "Runtime per user = runtime at 1 slot × NP 13 ÷ 13; KV per token per model; length: typical 4,608, extreme 66,048 tokens (12/30 load measurement).", "每人開銷＝1 slot × NP13 的開銷 ÷ 13；每 token KV 依模型而定；長度：一般 4,608、極端 66,048 tokens（12/30 載入實測）。"],
+      ["2", "Memory per slot", "每個 slot 顯存", "one copy of the model + its NP users", "一份模型＋它的 NP 個人", "GB per slot", "GB／slot", "② below", "y = weights + NP × x", "y ＝ 權重 ＋ NP × x",
+        "Weights = Q4_K_M model in GPU memory; NP = users at once in that slot.", "權重＝Q4_K_M 模型載入顯存；NP＝這個 slot 同時服務的人數。"],
+      ["3", "Memory per GPU", "每卡顯存", "compared with the 96 GB card", "和 96 GB 卡比", "GB per GPU", "GB／卡", "③ and the result box", "z = slots × y ≤ 96 GB", "z ＝ slots × y ≤ 96 GB",
+        "slots = 3 copies of the model on one GPU; ≤ 86.4 GB (90% of 96) fits, 86.4–96 tight, above 96 does not fit.", "slots＝同一張卡放 3 份模型；≤86.4 GB（96 的 90%）放得下，86.4～96 緊繃，超過 96 放不下。"]].map(function (x) {
         return '<div style="border-left:4px solid #9fd8ff;background:rgba(159,216,255,.07);padding:8px 12px"><p style="margin:0;font-size:19px;font-weight:700;color:#9fd8ff">' + bi("Step " + x[0] + " · " + x[1], "步驟 " + x[0] + "・" + x[2]) + "</p>" + '<p style="margin:4px 0 0;font-size:18px;font-weight:700;color:#f3ead8">' + bi(x[8], x[9]) + "</p>" +
-          '<p style="margin:2px 0 0;font-size:17px">' + bi("Unit: ", "單位：") + '<b style="color:#e8d98a">' + bi(x[5], x[6]) + "</b>" + '<span style="color:#c9bfa9">' + bi(" · " + x[7], x[0] === "3" ? "・對應下方 ③ 與結果框" : "・對應下方 " + "①②"[+x[0] - 1]) + "</span></p></div>"; }).join("") + "</div>";
+          '<p style="margin:2px 0 0;font-size:17px">' + bi("Unit: ", "單位：") + '<b style="color:#e8d98a">' + bi(x[5], x[6]) + "</b>" + '<span style="color:#c9bfa9">' + bi(" · " + x[7], x[0] === "3" ? "・對應下方 ③ 與結果框" : "・對應下方 " + "①②"[+x[0] - 1]) + "</span></p>" + '<p style="margin:4px 0 0;font-size:16px;color:#c9bfa9">' + bi(x[10], x[11]) + "</p></div>"; }).join("") + "</div>";
     var s1 = '<div class="cz-vmeas-p"><h4>' + bi("2.1 Memory formulas: how much memory one GPU needs", "2.1 記憶體公式：算出每卡需要多少顯存") + "</h4>" + /* David 12/31 「這個公式是2.1的怎麼跑到2.2去」「2.1需要這個當主軸配上數據支撐」: steps 1-3 lead 2.1, the measured data follows */ stepMap + czVerify(1) + "</div>"; /* R&D 12/31: the 12/28 three-models-on-one-GPU derivation (visFormula) is no longer shown in 2.1 */
     var cfg = [["Engine", "引擎", "llama.cpp b12887 (baseline, no optimisation)", "llama.cpp b12887（基線，不含優化）"],
       ["Weights", "權重", "Q4_K_M: Gemma 4 26B, Qwen3.6 35B, Qwen3.8 27B", "Q4_K_M：Gemma 4 26B、Qwen3.6 35B、Qwen3.8 27B"],
@@ -2374,8 +2377,10 @@
         /* David 12/31 「這個應該用一個標題 不然這上下很亂」: one title over both measured tables (ivory), one gold line under it */
         /* David 12/31 「像上面就有Q:請球...」: same Q style as the slot animation; two-scenarios.js moves this block under the conclusion line */
         var zq = function (en, zh) { return en + '<small class="zhs">' + zh + "</small>"; };
-        var spd = '<details class="tst-q cz-spdq"><summary><b>' + zq("Q: Measured results, 1 GPU × 3 slots?", "Q：單卡 3 slots 實測結果？") + "</b><span>" + zq("Hover or click to open", "滑過或點擊展開") + '</span></summary><div class="tst-qb">' +
-          '<p style="font-size:16px;color:#e8d98a;margin:0 0 6px">' + sb("★ dashed frame = recommended (most users at ≥20 tok/s per user, else ≥10); yellow frame = current pick; click a cell to apply it above", "★ 虛線框＝建議（每人 ≥20 tok/s 中人數最多，沒有就 ≥10）；黃框＝目前選的；點格子套用到上方") + "</p>" +
+        var spd = '<details class="tst-q cz-spdq"><summary><b>' + zq("Q: What did the configuration above measure?", "Q：上面這個配置實測得到什麼？") + "</b><span>" + zq("Hover or click to open", "滑過或點擊展開") + '</span></summary><div class="tst-qb">' +
+          /* David 1/1 「應該是上面什麼配置情況下得到以下數據以及推薦」: say which configuration the numbers belong to, then the recommendation */
+          '<p style="font-size:19px;font-weight:700;color:#f3ead8;margin:0 0 4px">' + sb("Configuration above: ", "上面選的配置：") + '<span class="cz-spdsel" style="color:#e8d98a"></span>' + sb(", 3 slots per GPU → measured data and recommendation below", "・每卡 3 slots → 下面是實測數據與推薦") + "</p>" +
+          '<p style="font-size:16px;color:#e8d98a;margin:0 0 6px">' + sb("★ = recommended: most users per GPU at ≥20 tok/s per user (else ≥10) · yellow frame = the setup picked above · click a cell to change it", "★＝推薦：每人 ≥20 tok/s 中每卡人數最多（沒有就 ≥10）・黃框＝上面選的設定・點格子可換設定") + "</p>" +
           '<div class="cz-spdtab" style="display:none;gap:8px;margin:0 0 6px"><button type="button" data-spd="0" class="on" style="font-size:16px;padding:6px 14px;border:1px solid #e8d98a;background:rgba(232,217,138,.15);color:#f3ead8;cursor:pointer">' + sb("Typical · 4,608 per user", "一般・每人 4,608") + '</button><button type="button" data-spd="1" style="font-size:16px;padding:6px 14px;border:1px solid rgba(201,191,169,.4);background:transparent;color:#c9bfa9;cursor:pointer">' + sb("Extreme · 66,048 per user", "極端・每人 66,048") + "</button></div>" +
           /* David 12/30 「下面那一行看起來跟這個表格不一定有直接關係」「顏色也可以加入」: the colour key sits right above the table */
           '<p style="font-size:16px;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center">' + [["#6fdc9a", "≥20 excellent", "≥20 速度優異"], ["#e8c46a", "10–20 acceptable", "10～20 尚可"], ["#ef8f78", "<10 not recommended", "<10 不建議"]].map(function (c) { return '<span style="display:inline-flex;align-items:center;gap:6px"><i style="display:inline-block;width:14px;height:14px;background:' + c[0] + '"></i><b style="color:' + c[0] + '">' + sb(c[1], c[2]) + "</b></span>"; }).join("") + '<span style="color:#c9bfa9">' + sb("Grades use the per-user median · full load = answers while at least 80% of users were running · first token p95 ≤5 s green · one card 96 GB · ≥30 requests per cell, 0 failures", "分級看每人中位數・滿載＝至少 80% 的人同時在用時的回答・首字 p95 ≤5 秒綠・一張卡 96 GB・每格 ≥30 筆、失敗 0") + "</span></p>" +
@@ -2395,23 +2400,8 @@
           "</div></div></details>";
         return '<div style="border:1px solid rgba(159,216,255,.5);padding:8px 12px;margin:8px 0"><p style="font-size:18px;font-weight:700;margin:0 0 4px"><span class="cz-vf-fn">3</span> ' + bi("Memory per GPU: pick model, scenario, slots per GPU, NP per slot and GPUs", "每卡顯存：選模型、情境、每卡 slot 數、每個 slot 人數與卡數") + "</p>" +
           '<div data-ts-tubes="config"></div>' + spd + "</div>" + /* David 12/31 「看起來是兩個區塊 其實是同一件事」: the measured table sits inside the configurator box */
-          '<details class="cz-vkvd"><summary>' + sb("Configuration test list", "配置測試清單") + "</summary>" + lst + czVerify(2) + cmp +
-          '<h4 style="font-size:21px;color:#9fd8ff;margin:14px 0 6px">' + sb("12/28 old design: 3 models on one GPU", "12/28 舊設計：3 模型同卡") + "</h4>" + old + '<div class="cz-21steps">' + visPlugIn() + layer + visSim() + "</div></details>";
+          '<details class="cz-vkvd"><summary>' + sb("Configuration test list", "配置測試清單") + "</summary>" + lst + "</details>"; /* David 1/1 「公式得計算請在2.1描述清楚 不是放在2.2」: formula parts left 2.2 */
       })() +
-      '<details class="cz-vkvd"><summary>' + bi("Per model, 5 users each, corrected runtime (click to open)", "各模型拆分：每模型 5 人、執行開銷用實測（點擊展開）") + "</summary>" +
-      INP.map(function (n, j) {
-        var rt = (MEAS[j] - wSum - kvSum[j]) / 3, T = { w: 0, kv: 0, rt: 0, h: 0, sub: 0 };
-        var rows = KVU.map(function (m) { var kv = 5 * m[2][j], base = m[1] + kv + rt, h = base * 0.15; T.w += m[1]; T.kv += kv; T.rt += rt; T.h += h; T.sub += base + h;
-          return "<tr><th>" + m[0] + "</th><td>5</td><td>" + m[1].toFixed(1) + " GB</td><td>" + kv.toFixed(1) + " GB</td><td>" + rt.toFixed(1) + " GB</td><td>" + h.toFixed(1) + " GB</td><td><b>" + (base + h).toFixed(1) + " GB</b></td></tr>"; }).join("");
-        return '<details class="cz-vmf"><summary>' + bi("Input " + n, "輸入 " + n) + ' <span class="cz-vmf-t">' + T.sub.toFixed(1) + " / 96 GB</span></summary>" +
-          '<div class="wq-cap"><table class="cz-tb cz-vmeas-t">' + th([["Model", "模型"], ["NP", "NP"], ["Weights", "權重"], ["KV cache", "KV cache"], ["Runtime", "執行開銷"], ["Headroom", "餘裕"], ["Subtotal", "小計"]]) +
-          "<tbody>" + rows + '<tr class="cz-vmf-tot"><th>' + bi("Total", "合計") + "</th><td>15</td><td>" + T.w.toFixed(1) + " GB</td><td>" + T.kv.toFixed(1) + " GB</td><td>" + T.rt.toFixed(1) + " GB</td><td>" + T.h.toFixed(1) + ' GB</td><td><b class="cz-vm-good">' + T.sub.toFixed(1) + " GB</b> / 96</td></tr></tbody></table></div></details>";
-      }).join("") +
-      vfNote(["Subtotal = (weights + KV + runtime) × 1.15 (15% headroom).", "小計＝（權重＋KV＋執行開銷）× 1.15（餘裕 15%）。"],
-        [["Runtime is the measured remainder, about 1 GB per GPU, split over the three models.", "執行開銷取實測剩餘量，每卡約 1 GB，平均分給三個模型。"],
-          ["The old 5 GB per model is not used here.", "這裡不再用每模型 5 GB。"]],
-        ["Measured remainder = measured − weights − KV.", "實測剩餘量＝實測 − 權重 − KV。"]) + "</details>" +
-      '<details class="cz-vkvd"><summary>' + bi("Interactive calculation: change input, NP and runtime", "互動計算：調整輸入、NP 與執行開銷") + "</summary>" + visCalcTool() + "</details>" +
       notes([["First word, slowest request: 13.7 s (4K) to 55.8 s (16K), the worst case with 15 requests sent at once.", "首字最慢一筆：13.7 秒（4K）到 55.8 秒（16K），是 15 人同時送出的最壞情況。"],
         ["Round 1 measured; rounds 2 and 3 still to run.", "第 1 輪實測，還要補第 2、3 輪。"],
         ["Test output is 1,024 tokens (paper mean 359 [21], longer value as a stress test). Cutting it to 512 lowers KV by only about 0.3 GB per GPU at 15 users, so these figures stand.", "測試輸出 1,024 tokens（論文平均 359 [21]，壓力測試取較長值）。改成 512 時每卡 15 人的 KV 只少約 0.3 GB，記憶體數字不變。"],

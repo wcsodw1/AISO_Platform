@@ -123,6 +123,7 @@ window.TSTubes = (() => {
     if (p0 && p1 && p1.compareDocumentPosition(p0) & Node.DOCUMENT_POSITION_FOLLOWING) p1.parentNode.insertBefore(p0, p1);
     const one = cst.i !== 9, mname = one && D && D.tubes.rows[cst.i] ? " · " + D.tubes.rows[cst.i].name : "";
     document.querySelectorAll("[data-spdp]").forEach(d => { if (d.hidden) d.hidden = false; d.querySelectorAll("thead th:first-child, tbody th").forEach(x => { const v = one ? "none" : ""; if (x.style.display !== v) x.style.display = v; }); const m = d.querySelector(".cz-spdm"); if (m && m.textContent !== mname) m.textContent = mname; });
+    const sel = D && D.tubes.rows[cst.i] ? D.tubes.rows[cst.i].name : (en() ? "3 models on one GPU" : "3 個模型同卡"); document.querySelectorAll(".cz-spdsel").forEach(x => { if (x.textContent !== sel) x.textContent = sel; });
     document.querySelectorAll("[data-spd]").forEach(x => { const on = x.getAttribute("data-spd") === String(cst.j), bc = on ? "#e8d98a" : "rgba(201,191,169,.4)"; if (x.dataset.spdOn !== String(on)) { x.dataset.spdOn = String(on); x.style.borderColor = bc; x.style.background = on ? "rgba(232,217,138,.15)" : "transparent"; x.style.color = on ? "#f3ead8" : "#c9bfa9"; } }); };
   /* 研發部 12/31 spec_slot_assignment_animation (David 「情境 極端跟一般都用動態圖呈現加上文字敘述」「讓人一目瞭然」「base on 上面參數的不同 呈現的也會調整」「剛剛的測試邏輯要有地方能點開看到」):
      how requests go to slots, redrawn for the picked scenario / slots / NP / GPUs. Rule (checked by R&D against the 12/30 raw logs):
