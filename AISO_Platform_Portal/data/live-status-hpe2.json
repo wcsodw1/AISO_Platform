@@ -1,7 +1,7 @@
 {
  "machine": "PRO6000-HPE-2 · 8 × RTX PRO 6000 Blackwell 96 GB",
  "label": "PRO6000-HPE-2",
- "checked_at": "2027-01-01 19:56",
+ "checked_at": "2027-01-01 20:01",
  "stale_min": 15,
  "ok": true,
  "gpus": [
