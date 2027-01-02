@@ -1908,6 +1908,8 @@
         ["Qwen3.8 27B", 16.564, 1.79 / 13, 65.6, [50.3, 53.1, 54.4, 55.8], [62.6, 89.5, null, null], [22.1, 11.6, 10.4, 9.3], [19.9, 8.1, null, null], [21.8, 8.2, 7.0, 6.5], [18.1, 3.4, null, null]],
         ["Inkling 2 Mini", 16.6, 3.71 / 13, 33.0, [52.2, 54.6, 55.8, 57.1], [58.8, 73.3, 80.6, 87.8], [33.5, 19.4, 13.5, 11.5], [30.4, 8.5, 5.7, 5.1], [32.5, 12.3, 8.3, 7.6], [26.1, 3.2, 1.3, 1.7]]];
       var CARD = 96, LIM = 86.4, NPS = [1, 3, 4, 5], LEN = [4608, 66048];
+      /* first token (s) per NP 1/3/4/5, typical / extreme, 1 GPU × 3 Slots 12/30 (same as 2.2) */
+      var TTF21 = { "Qwen3.6 35B": [[1.0, 3.1, 3.9, 5.1], [11.0, 19.8, 23.2, 22.8]], "Gemma 4 26B": [[1.2, 3.0, 4.1, 5.1], [11.7, 21.2, 26.6, 26.0]], "Inkling 2 Mini": [[2.4, 6.9, 9.5, 11.6], [45.5, 57.9, 67.9, 78.2]], "Qwen3.8 27B": [[2.6, 8.0, 10.2, 13.0], [38.4, 51.6, null, null]] };
       var pu = function (r, s) { return r[2] + r[3] * LEN[s] / 1e6; }, gpu = function (r, s, P) { return 3 * (r[1] + P * pu(r, s)); };
       var pc = function (gb) { return gb / CARD * 100; }, f1 = function (x) { return x.toFixed(1); };
       var REAL = 102.6; /* David 12/31: card 96 GB, warn above 86.4 (less than 10% free); R&D 12/31: cells above 86.4 but under the real 102.6 GB ran fine, so amber warning, not red */
@@ -1991,15 +1993,17 @@
         M4.forEach(function (r, i) { if (gs[i] > CARD) return; var v = P === 2 ? window.CZ_SIX[r[0]][s][1] : r[6 + s][NPS.indexOf(P)]; if (v == null) return; spg[v >= 20 ? 0 : v >= 10 ? 1 : 2][3].push(r[0].split(" ")[0]); });
         spg = spg.filter(function (x) { return x[3].length; });
         if (spg.length) head += cl("#f3ead8", bi("; speed: ", "；速度：")) + spg.map(function (x) { return cl(x[0], bi(x[3].join(", ") + " " + x[1], x[3].join("、") + " " + x[2])); }).join('<span class="lg-en">, </span><small class="zhs" data-lg="1" style="font-size:inherit">，</small>');
-        var lis = allOk ? li("Memory: " + mn.toFixed(1) + "–" + mx.toFixed(1) + " GB per GPU (" + pc(mn).toFixed(0) + "–" + pc(mx).toFixed(0) + "% of a card), all under the 86.4 GB limit", "顯存：每卡 " + mn.toFixed(1) + "～" + mx.toFixed(1) + " GB（佔卡 " + pc(mn).toFixed(0) + "～" + pc(mx).toFixed(0) + "%），都在 86.4 GB 上限內") :
-          (ok.length ? li("Under the limit: " + ok.join(", ") + " GB", "在上限內：" + ok.join("、") + " GB") : "") +
+        var lis = allOk ? li("VRAM: " + mn.toFixed(1) + "–" + mx.toFixed(1) + " GB per GPU (" + pc(mn).toFixed(0) + "–" + pc(mx).toFixed(0) + "% of a card), all under the 86.4 GB limit", "VRAM（顯存空間）：每卡 " + mn.toFixed(1) + "～" + mx.toFixed(1) + " GB（佔卡 " + pc(mn).toFixed(0) + "～" + pc(mx).toFixed(0) + "%），都在 86.4 GB 上限內") :
+          (ok.length ? li("VRAM under the limit: " + ok.join(", ") + " GB", "VRAM（顯存空間）在上限內：" + ok.join("、") + " GB") : "") +
           (warn.length ? li("Over the 86.4 GB safe limit: " + warn.join(", ") + " GB (ran fine on 12/30)", "超過 86.4 GB 保守上限：" + warn.join("、") + " GB（12/30 實測跑得動）") : "") +
           (no.length ? li("Over the capacity limit: " + no.join(", ") + " GB (" + 3 * P + " users per GPU)", "超過容量限制：" + no.join("、") + " GB（每卡 " + 3 * P + " 人）") : "");
         /* David 1/2 「選完配置下面要有一個model的list 綠色(適合), 黃色(尚可), 紅色(不建議) 與下面2.2邏輯相同」: per-user median at this setup (≥20 / 10–20 / <10), over 96 GB = does not fit */
         var mlist = M4.map(function (r, i) { var g = gs[i], v = P === 2 ? window.CZ_SIX[r[0]][s][1] : r[6 + s][NPS.indexOf(P)], c, t;
           if (g > CARD) { c = R; t = bi("over the capacity limit", "超過容量限制"); } else if (v == null) { c = "#c9bfa9"; t = bi("to be measured", "待實測"); } /* David 1/2: no 放不下 / 沒跑 */ else if (v >= 20) { c = G; t = bi("suitable", "適合"); } else if (v >= 10) { c = A; t = bi("acceptable", "尚可"); } else { c = R; t = bi("not recommended", "不建議"); }
-          return '<li style="color:' + c + '"><b>' + r[0] + "</b>：" + t + (v != null && g <= CARD ? bi(" · " + v.toFixed(1) + " tok/s per user", "・每人 " + v.toFixed(1) + " tok/s") : "") + "</li>"; }).join("");
-        lis += "<li>" + bi("Models at " + 3 * P + " per GPU:", "每卡 " + 3 * P + " 人各模型：") + '<ul style="margin:2px 0 0 18px">' + mlist + "</ul></li>";
+          /* David 1/2 「速度 : Model(status: ex: 適合), TPS..., TTFT...」: slowest = r[8 + s], first token from the same 12/30 1-GPU run */
+          var k = NPS.indexOf(P), sl = k >= 0 ? r[8 + s][k] : null, tf = k >= 0 && TTF21[r[0]] ? TTF21[r[0]][s][k] : null;
+          return '<li style="color:' + c + '"><b>' + r[0] + "</b>" + bi(" (", "（") + t + bi(")", "）") + (v != null && g <= CARD ? bi(", TPS " + v.toFixed(1) + (sl != null ? " / slowest " + sl.toFixed(1) : "") + " tok/s" + (tf != null ? ", TTFT " + tf.toFixed(1) + " s" : ""), "，TPS " + v.toFixed(1) + (sl != null ? "／最慢 " + sl.toFixed(1) : "") + " tok/s" + (tf != null ? "，TTFT " + tf.toFixed(1) + " 秒" : "")) : "") + "</li>"; }).join("");
+        lis += "<li>" + bi("Speed (" + 3 * P + " per GPU):", "速度（每卡 " + 3 * P + " 人）：") + '<ul style="margin:2px 0 0 18px">' + mlist + "</ul></li>";
         /* David 1/2 「這三部能不能合併成一行呈現 左中右 然後下面有相對應的數字 並且可以選model呈現」「就不會拉得那麼長那麼開」「output就是GB」:
            ① ② ③ side by side, each: formula → the numbers put in → the result in GB; one model at a time (model buttons above) */
         var col = function (no, en, zh, fen, fzh, expr, res, note) { return '<div style="border:1px solid rgba(159,216,255,.35);padding:8px 10px;min-width:0">' +
