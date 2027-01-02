@@ -1388,3 +1388,12 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-note-h small.zhs{color:inherit!important;font-weight:inherit}
 .cz .cz-note-p ul,.cz .cz-note-p ol{margin:0 0 12px;padding-left:22px}
 .cz .cz-note-p li small.zhs{color:inherit!important}
+/* David 1/2 「你的手機UI很悲劇 好好做好嗎」: on phones the nested boxes (section > phase > 2.x > box > conclusion) each added ~15px,
+   squeezing the text into ~140px; below 600px the nesting keeps only a thin edge and lists indent less */
+@media (max-width:600px){
+  main.cz.cz-custmode{padding-left:8px!important;padding-right:8px!important}
+  .cz .cz-cust, .cz .cz-vis-phase-content, .cz .cz-vmeas{padding-left:0!important;padding-right:0!important;border-left:0!important;border-right:0!important}
+  .cz .cz-vmeas div[style*="padding"]{padding-left:6px!important;padding-right:6px!important}
+  .cz .cz-vmeas ul, .cz .cz-vmeas ol, .cz #plan ul{padding-left:18px!important;margin-left:0!important}
+  .cz .cz-vmeas p[style*="margin:2px 0 2px"]{margin-left:4px!important}
+}
