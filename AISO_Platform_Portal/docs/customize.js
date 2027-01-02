@@ -1892,7 +1892,7 @@
          Coefficients to 2–3 decimals (R&D 12/31 agreed), ② is the exact sum, only ③ is rounded, so each line checks by hand and ③ equals the
          full-coefficient value in the tables below. Integers in thousandths. */
       var K = function (x, d) { return Math.round(x * Math.pow(10, d)); }, t3 = function (x) { return (x / 1000).toFixed(3); };
-      var ch = function (r, s, P) { P = P || 5; var rt = K(r[2], 3), W = K(r[1], 2) * 10, u = rt + K(r[3] * LEN[s] / 1e6, 3), slot = W + P * u; return { rt: rt, W: W, u: u, slot: slot, g: Math.round(3 * slot / 100) / 10 }; };
+      var ch = function (r, s, P) { P = P || 5; var rt = K(r[2], 3), W = K(r[1], 2) * 10, u = K(r[2] + r[3] * LEN[s] / 1e6, 3) /* R&D 1/2: round the sum once, same as the table */, slot = W + P * u; return { rt: rt, W: W, u: u, slot: slot, g: Math.round(3 * slot / 100) / 10 }; };
       var cbar = function (w, m) { return '<span style="display:flex;height:12px;margin:4px 0;background:rgba(201,191,169,.12);border:1px solid rgba(201,191,169,.4)"><i style="width:' + Math.min(100, pc(w)).toFixed(1) + '%;background:#d9cb8f"></i><i style="width:' + Math.min(100 - pc(w), pc(m - w)).toFixed(1) + '%;background:#9fd8ff"></i></span>'; };
       var key = function (c, en, zh) { return '<span style="display:inline-flex;align-items:center;gap:6px"><i style="display:inline-block;width:14px;height:14px;background:' + c + '"></i>' + bi(en, zh) + "</span>"; };
       /* one table per scenario: formula → load-measured per GPU, the gap, share of a 96 GB card; last column what 3 → 15 users costs in memory and speed */
@@ -1941,7 +1941,7 @@
          one box per scenario, steps ① → ④: formula (violet), the numbers put in (small, muted), the result (green; amber over 86.4 GB, red over the card),
          ending at one 8-GPU machine and a conclusion (memory, machine vs peak, measured speed at 15 users). Machine count logic as 2.2 (3 slots × NP 5 = 15 per GPU). */
       var PK = np() || 100, MC = 8, NPU = 15; /* ⑤ uses cap() above (slowest user ≥ 10 tok/s), the same rule as 2.3 */
-      var gcol = function (g) { return g > REAL ? R : g > LIM ? A : G; };
+      var gcol = function (g) { return g > CARD ? R : g > LIM ? A : G; };
       var grade = function (v) { return v >= 20 ? [G, "excellent", "速度優異"] : v >= 10 ? [A, "fair", "尚可"] : [R, "not advised", "不建議"]; };
       var ln = function (r, expr, res) { return '<p style="font-size:16px;margin:2px 0;display:flex;flex-wrap:wrap;gap:0 10px"><span style="color:#e8d98a;min-width:112px">' + r[0] + '</span><span><span class="cz-nw" style="color:#c9bfa9">' + expr + '</span> <span class="cz-nw">= ' + res + "</span></span></p>"; };
       var st = function (no, en, zh, fen, fzh, body) { return '<div style="margin:0 0 12px"><p style="font-size:18px;font-weight:700;margin:0 0 2px;color:#9fd8ff">' + no + " " + bi(en, zh) + '</p><p style="font-size:20px;font-weight:700;margin:0 0 6px;padding:6px 10px;border-left:4px solid #e8d98a;background:rgba(232,217,138,.12);color:#f3ead8">' + bi(fen, fzh) + "</p>" + body + "</div>"; };
@@ -1950,7 +1950,7 @@
         var C = M4.map(function (r) { return ch(r, s, P); }), Ls = LEN[s].toLocaleString("en-US"), gs = C.map(function (c) { return c.g; });
         var each = function (f) { return M4.map(function (r, i) { return f(r, C[i]); }).join(""); };
         var ok = [], warn = [], no = [];
-        M4.forEach(function (r, i) { var g = gs[i]; (g > REAL ? no : g > LIM ? warn : ok).push(r[0] + " " + g.toFixed(1)); });
+        M4.forEach(function (r, i) { var g = gs[i]; (g > CARD ? no : g > LIM ? warn : ok).push(r[0] + " " + g.toFixed(1)); });
         var li = function (en, zh) { return "<li>" + bi(en, zh) + "</li>"; }, mn = Math.min.apply(null, gs), mx = Math.max.apply(null, gs);
         var allOk = !warn.length && !no.length;
         var U = M4.map(function (r) { return cap(r, s); }), NM = U.map(function (u) { return u ? Math.ceil(PK / u / MC) : null; });
