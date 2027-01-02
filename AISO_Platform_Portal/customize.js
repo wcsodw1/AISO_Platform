@@ -1383,9 +1383,9 @@
       var g = pg(x[2]); return '<span class="cz-r17b vp1">' + PK1 + " users (peak): recommended → " + x[0][0] + '<small class="zhs">' + PK1 + " User（巔峰）：建議配置 → " + x[0][1] + "</small></span>" +
         '<span class="cz-r17s vp1">3 Slots × NP ' + x[1] + " = " + 3 * x[1] + ' users per GPU<small class="zhs">每卡 3 Slots × NP ' + x[1] + "＝" + 3 * x[1] + " 人</small></span>" +
         '<span class="cz-r17s vp1"><b style="font-size:inherit;color:' + g[0] + '">' + x[2].toFixed(1) + " tok/s per user, " + g[1] + '</b> (' + x[3][0] + ')<small class="zhs"><b style="font-size:inherit;color:' + g[0] + '">每人 ' + x[2].toFixed(1) + " tok/s，" + g[2] + "</b>（" + x[3][1] + "）</small></span>"; };
-    var pans = PM.map(function (m, i) { var g = pg(m[3]); return '<span data-czrdp="' + i + '"' + (i ? " hidden" : "") + '>' + sch("① Fewest machines (at least acceptable, ≥10 tok/s per user)", "① 最少機器（至少尚可，每人 ≥10 tok/s）") + '<span class="cz-r17b vp1">' + PK1 + " users (peak): recommended → " + m[1][0] + '<small class="zhs">' + PK1 + " User（巔峰）：建議配置 → " + m[1][1] + "</small></span>" +
+    var pans = PM.map(function (m, i) { var g = pg(m[3]); return '<span data-czrdp="' + i + '"' + (i ? " hidden" : "") + '>' + sch("① Lean setup (≥10 tok/s per user)", "① 精簡配置（每人 ≥10 tok/s）") + '<span class="cz-r17b vp1">' + PK1 + " users (peak): recommended → " + m[1][0] + '<small class="zhs">' + PK1 + " User（巔峰）：建議配置 → " + m[1][1] + "</small></span>" +
       '<span class="cz-r17s vp1">3 Slots × NP ' + m[2] + " = " + 3 * m[2] + ' users per GPU<small class="zhs">每卡 3 Slots × NP ' + m[2] + "＝" + 3 * m[2] + " 人</small></span>" +
-      '<span class="cz-r17s vp1"><b style="font-size:inherit;color:' + g[0] + '">' + m[3].toFixed(1) + " tok/s per user, " + g[1] + '</b> (' + m[4][0] + ')<small class="zhs"><b style="font-size:inherit;color:' + g[0] + '">每人 ' + m[3].toFixed(1) + " tok/s，" + g[2] + "</b>（" + m[4][1] + "）</small></span>" + sch("② Smooth even at peak (≥20 tok/s per user)", "② 巔峰也順（每人 ≥20 tok/s）") + pxl(PX[i]) + "</span>"; }).join("");
+      '<span class="cz-r17s vp1"><b style="font-size:inherit;color:' + g[0] + '">' + m[3].toFixed(1) + " tok/s per user, " + g[1] + '</b> (' + m[4][0] + ')<small class="zhs"><b style="font-size:inherit;color:' + g[0] + '">每人 ' + m[3].toFixed(1) + " tok/s，" + g[2] + "</b>（" + m[4][1] + "）</small></span>" + sch("② Smooth even at peak (≥20 tok/s per user)", "② 充裕配置（每人 ≥20 tok/s）") + pxl(PX[i]) + "</span>"; }).join("");
     return '<style>[data-czrdp]>span{display:block}</style><span class="cz-r17pick">' + pick + pans + "</span>" +
       '<span class="cz-r17l vp2">Phase 2: ' + RD17.p2 + ' servers (peak ' + PK2 + ' users; about ' + RD17.p2s + ' with spares)<small class="zhs">Phase 2：' + RD17.p2 + ' 台（巔峰 ' + PK2 + ' 人，含備援約 ' + RD17.p2s + ' 台）</small></span>' +
       '<span class="cz-r17s vp2">Users per GPU: Gemma 4 26B Basalt ≥19 · Qwen3.6 llama.cpp about 10 · Qwen3.8 llama.cpp about 5<small class="zhs">每卡人數：Gemma 4 26B Basalt ≥19 人・Qwen3.6 llama.cpp 約 10 人・Qwen3.8 llama.cpp 約 5 人</small></span>' +
@@ -2419,7 +2419,7 @@
         var recI = function (meds) { var k = -1, q; for (q = 0; q < meds.length; q++) if (meds[q] != null && meds[q] >= 20) k = q; return k; },
           recA = function (meds) { var k = -1, q; for (q = 0; q < meds.length; q++) if (meds[q] != null && meds[q] >= 10) k = q; return k; },
           pick2 = function (q, rk, ra, v) { return q !== rk && q !== ra ? "" : (q === rk && q === ra ? badge(v, 2) : q === rk ? badge(v, 1) : badge(v, 0)); },
-          badge = function (v, kind) { var L = [["Fewest machines (acceptable)", "最少機器（尚可）"], ["Smooth at peak", "巔峰也順"], ["Fewest machines, smooth at peak", "最少機器，巔峰也順"]][kind == null ? (v >= 20 ? 1 : 0) : kind];
+          badge = function (v, kind) { var L = [["Lean setup (acceptable)", "精簡配置（尚可）"], ["Ample setup", "充裕配置"], ["Lean setup, also ample", "精簡配置，亦為充裕配置"]][kind == null ? (v >= 20 ? 1 : 0) : kind];
             return '<span class="cz-inl" style="display:inline-block;font-size:16px;font-weight:700;padding:1px 8px;margin-bottom:4px;border-radius:6px;background:' + gcl(v) + ';color:#10141c">★ ' + sb(L[0], L[1]) + "</span><br>"; };
         /* David 12/31 「兩個都列出來 用點條列式 先講可行度 ex : 容量: 可容納 實測速度: 優異, 尚可, 慢」: every cell opens with capacity and measured speed */
         /* 研發部 12/31: extreme whole-GPU tok/s, extreme_1gpu_3slots_np1345_20261230 */
@@ -2513,7 +2513,7 @@
       "Inkling 2 Mini": [[11.5, 7.6, null, 11.6, 57.1], [5.1, 1.7, null, 78.2, 87.8]], "Qwen3.8 27B": [[9.3, 6.5, null, 13.0, 55.8], null] };
     var wgc = function (v) { return v >= 20 ? "#6fdc9a" : v >= 10 ? "#e8c46a" : "#ef8f78"; };
     /* R&D 1/1 per-cell sentence: grade by median (≥20 / 10–20 / <10), then share of answers <10 and, for extreme, first-token p95 */
-    var wtag = function (k) { if (k < 0) return ""; var L = [["Fewest machines (acceptable)", "最少機器（尚可）"], ["Smooth at peak", "巔峰也順"], ["Fewest machines, smooth at peak", "最少機器，巔峰也順"]][k];
+    var wtag = function (k) { if (k < 0) return ""; var L = [["Lean setup (acceptable)", "精簡配置（尚可）"], ["Ample setup", "充裕配置"], ["Lean setup, also ample", "精簡配置，亦為充裕配置"]][k];
       return '<span style="display:inline-block;font-size:16px;font-weight:700;padding:1px 8px;margin-bottom:4px;border-radius:6px;background:' + (k ? "#6fdc9a" : "#e8c46a") + ';color:#10141c">★ ' + sbi(L[0], L[1]) + "</span><br>"; };
     /* David 1/2: per row, fewest GPUs that are acceptable (≥10, not "not recommended", memory ≤86.4) and fewest that stay ≥20 */
     var wpick = function (c) { var ok = function (x) { return x && x[6] !== "no" && x[0] >= 10 && x[4] <= 86.4; }, sm = function (x) { return x && x[6] !== "no" && x[0] >= 20 && x[4] <= 86.4; };
@@ -2546,7 +2546,7 @@
       return '<td class="cz-inl"><b style="font-size:20px;color:#f3ead8">' + sbi(x[0], x[1]) + '</b><small style="display:block;font-size:16px;color:#c9bfa9">' + x[2] + " · " + '<span style="color:' + wgc(x[3]) + '">' + x[3].toFixed(1) + " tok/s</span> · " + sbi(x[4][0], x[4][1]) + "</small></td>"; };
     var c23 = '<p style="font-size:17px;font-weight:700;color:#e8d98a;margin:6px 0 4px">' + sbi("Conclusion: machines and GPUs for 100 users (peak)", "結論：100 人（巔峰）要幾台、幾張卡") + "</p>" +
       '<div class="cz-tw"><table class="cz-tb"><thead><tr><th rowspan="2">' + sbi("Model", "模型") + '</th><th colspan="2">' + sbi("Typical (chat 4K + long text 4K)", "一般情境（對話 4K＋長文本 4K）") + '</th><th colspan="2">' + sbi("Extreme (chat 64K + long text 16K)", "極端情境（對話 64K＋長文本 16K）") + "</th></tr><tr>" +
-      [0, 1].map(function () { return "<th>" + sbi("① Fewest machines (≥10)", "① 最少機器（≥10）") + "</th><th>" + sbi("② Smooth at peak (≥20)", "② 巔峰也順（≥20）") + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      [0, 1].map(function () { return "<th>" + sbi("① Lean setup (≥10 tok/s)", "① 精簡配置（≥10 tok/s）") + "</th><th>" + sbi("② Ample setup (≥20 tok/s)", "② 充裕配置（≥20 tok/s）") + "</th>"; }).join("") + "</tr></thead><tbody>" +
       C23.map(function (r) { return "<tr><th>" + r[0] + "</th>" + c23c(r[1][0]) + c23c(r[1][1], r[1][0]) + c23c(r[2][0]) + c23c(r[2][1], r[2][0]) + "</tr>"; }).join("") + "</tbody></table></div>" +
       '<p style="font-size:16px;color:#c9bfa9;margin:4px 0 10px">' + sbi("tok/s = median per user. 8 + 4: the 4-GPU part (30 users) is not measured on its own. Extreme first token p95 is about 19–53 s in every setup (table below). Measured tables below.", "tok/s＝每人中位數。8＋4：承擔 30 人的 4 卡部分沒有單獨實測。極端情境每種配置的首字 p95 約 19～53 秒（見下表）。實測表在下面。") + "</p>";
     var s3 = '<div class="cz-vmeas-p cz-vmeas-rec"><h4>' + bi("2.3 GPUs for 100 users (1 machine: 1 GPU measured; 8 + 4 and 2 × 8: whole machine 12/31)", "2.3 100 人要幾張卡（1 台：單卡實測；8＋4、2×8：12/31 整台實測）") + "</h4>" +

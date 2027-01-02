@@ -302,6 +302,22 @@ window.TSTubes = (() => {
       const N_ = N, N2 = nG <= 8 ? 8 : nG; { const N = N2; var hw = N >= 8 ? (N % 8 ? T_(Math.ceil(N / 8) + " machines, " + N + " GPUs", Math.ceil(N / 8) + " 台，共 " + N + " 卡") : N === 8 ? T_("one machine, 8 GPUs", "一台 8 卡") : T_(N / 8 + " machines × 8 GPUs", N / 8 + " 台 8 卡")) : T_(N + " GPU" + (N > 1 ? "s" : ""), N + " 卡"); }
       const gT = tT != null && tT > CARD ? [COL.x, T_("does not fit", "放不下")] : gd(mT), x = XW[nm], u50 = x && x[0][0] < 10, xe = x ? x[u50 ? 1 : 0] : null;
       const XT = { "Qwen3.6 35B": [[30.8, 19.6, 68.9, 5.2], [42.0, 26.3, 68.9, 3.8]], "Gemma 4 26B": [[28.1, 15.4, 57.6, 5.6], [43.9, 18.3, 57.6, 3.9]], "Inkling 2 Mini": [[18.1, 10.1, 55.1, 7.2], [22.6, 12.0, 55.1, 5.0]], "Qwen3.8 27B": [[12.6, 8.7, 53.2, 8.1], [14.5, 9.2, 53.2, 5.8]] }, y = XT[nm], tu50 = y && y[0][0] < 10, xt = y ? y[tu50 ? 1 : 0] : null;
+      /* David 1/2 「配置的地方寫清楚 兩種狀況 堪用配置以及順跑配置」: per scenario, fewest GPUs that are usable (≥10, not 不建議, ≤86.4 GB) and fewest that run smooth (≥20) */
+      const X1 = { "Gemma 4 26B": 78.7, "Qwen3.6 35B": 88.6, "Inkling 2 Mini": 87.8, "Qwen3.8 27B": null }, T1 = { "Gemma 4 26B": 59.7, "Qwen3.6 35B": 69.5, "Inkling 2 Mini": 57.1, "Qwen3.8 27B": 55.8 }, XN1 = { "Gemma 4 26B": 58.7, "Qwen3.6 35B": 71.5, "Inkling 2 Mini": 58.8, "Qwen3.8 27B": 62.6 } /* load measured, 1 GPU × 3 Slots 12/30 (2.1 table) */, six1 = ((window.CZ_SIX || {})[nm] || [])[1];
+      const CAND = j => (j ? [[T_("1 machine, 8 GPUs", "1 台 8 卡"), 5, MED[nm] ? MED[nm][1][3] : null, X1[nm], 0, T_("1 GPU measured", "單卡實測"), SLW[nm] ? SLW[nm][1][3] : null, TTF[nm] ? TTF[nm][1][3] : null]]
+        : [[T_("1 machine, 8 GPUs", "1 台 8 卡"), 5, MED[nm] ? MED[nm][0][3] : null, T1[nm], 0, T_("1 GPU measured", "單卡實測"), SLW[nm] ? SLW[nm][0][3] : null, TTF[nm] ? TTF[nm][0][3] : null]]).concat(
+        [[T_("2 machines (8 + 4 GPUs)", "2 台（8 卡＋4 卡）"), 3, (j ? XW : XT)[nm][0][0], (j ? XW : XT)[nm][0][2], (j ? XW : XT)[nm][0][4] === "no", T_("whole machine 12/31", "整台 12/31 實測"), (j ? XW : XT)[nm][0][1], (j ? XW : XT)[nm][0][3]],
+         [T_("2 machines × 8 GPUs", "2 台 8 卡"), 3, (j ? XW : XT)[nm][1][0], (j ? XW : XT)[nm][1][2], (j ? XW : XT)[nm][1][4] === "no", T_("whole machine 12/31", "整台 12/31 實測"), (j ? XW : XT)[nm][1][1], (j ? XW : XT)[nm][1][3]]],
+        j ? [[T_("3 machines, 17 GPUs", "3 台 17 卡"), 2, six1 ? six1[1] : null, six1 ? six1[0] : null, 0, T_("1 GPU measured", "單卡實測"), null, null], [T_("5 machines, 34 GPUs", "5 台 34 卡"), 1, MED[nm] ? MED[nm][1][0] : null, XN1[nm], 0, T_("1 GPU measured", "單卡實測"), SLW[nm] ? SLW[nm][1][0] : null, TTF[nm] ? TTF[nm][1][0] : null]] : []);
+      const pickC = (j, min) => CAND(j).filter(c => c[2] != null && c[2] >= min && !c[4] && (c[3] == null ? false : c[3] <= LIM))[0];
+      const cfg2 = j => (pickC(j, 10) && pickC(j, 20) && pickC(j, 10)[0] === pickC(j, 20)[0] ? [[20, "Lean = ample setup (≥20 tok/s): ", "精簡配置＝充裕配置（≥20 tok/s）："]] : [[10, "Lean setup (≥10 tok/s): ", "精簡配置（≥10 tok/s）："], [20, "Ample setup (≥20 tok/s): ", "充裕配置（≥20 tok/s）："]]).map(([mn, en, zh]) => { const c = pickC(j, mn);
+        if (!c) return l2(en, zh, `<b style="color:#ef8f78">${esc(T_("no measured setup", "沒有實測配置"))}</b>`);
+        return l2(en, zh, `<b style="color:${gd(c[2])[0]}">${esc(c[0])}</b>` + esc(T_(" · 3 Slots × NP " + c[1] + " per GPU (" + c[5] + ")", "・每卡 3 Slots × NP " + c[1] + "（" + c[5] + "）"))) +
+          l2("VRAM: ", "VRAM（顯存空間）：", c[3] != null ? T_("per GPU ", "每卡 ") + mem(c[3]) : "—", 1) +
+          l2("Speed: ", "速度：", c[6] != null && c[7] != null ? tps(c[2], c[6], c[7]) : `<b style="color:${gd(c[2])[0]}">${esc(nm + T_(" (" + gd(c[2])[1] + ")", "（" + gd(c[2])[1] + "）"))}</b>` + esc(T_(", TPS " + c[2].toFixed(1) + " tok/s", "，TPS " + c[2].toFixed(1) + " tok/s")), 1) +
+          /* David 1/2 「要提到精簡配置的風險跟警告」 */
+          (mn === 10 && c[2] < 20 ? l2("Risk: ", "風險與警告：", `<span style="color:#e8c46a">${esc(T_("below 20 tok/s per user at peak" + (c[6] != null ? "; slowest user " + c[6].toFixed(1) + " tok/s" : "") + (c[7] != null && c[7] > 5 ? "; first token " + c[7] + " s" : "") + (c[3] > LIM * 0.95 ? "; memory near the 86.4 GB limit" : "") + ". Latency rises further above 100 users.",
+            "尖峰時每人低於 20 tok/s" + (c[6] != null ? "；最慢使用者 " + c[6].toFixed(1) + " tok/s" : "") + (c[7] != null && c[7] > 5 ? "；首字 " + c[7] + " 秒" : "") + (c[3] > LIM * 0.95 ? "；顯存接近 86.4 GB 上限" : "") + "。使用量超過 100 人時，回應延遲將進一步增加。"))}</span>`, 1) : ""); }).join("");
       /* David 1/2 「下面2.2配置應該參照這裡一樣邏輯」: verdict line lists all four models, same colours and words as the 2.1 list */
       const NMS = ["Gemma 4 26B", "Qwen3.6 35B", "Qwen3.8 27B", "Inkling 2 Mini"];
       /* David 1/2 「依照上面的選配model呈現 不是一次全部」: the verdict shows only the model picked above */
@@ -310,32 +326,24 @@ window.TSTubes = (() => {
       const whole = (D, k) => mli(NMS.map(n => [n, D[n][k][0], D[n][k][2], D[n][k][4] === "no"]));
       const one = q => mli(NMS.map(n => { const kk = [1, 3, 4, 5].indexOf(q), pc = perCopy(R.filter(r => r.name === n)[0], 0, q), g = pc ? 3 * (pc[0] + pc[1] + pc[2]) : 0; return [n, MED[n] ? MED[n][0][kk] : null, g, false]; }));
       const gx = d => (d[4] === "no" ? ["#ef8f78", T_("not recommended (46% of answers < 10)", "不建議（46% 回答 <10）")] : gd(d[0])); /* David 1/2 「標不建議」: Inkling extreme 70 */
-      const blk = (n, sc, d, f50) => h2(n, esc(sc + (f50 ? T_(": PRO6000 two machines × 8 GPUs (50 users each)", "：Pro6000 兩台 8 卡（每台 50 人）") : T_(": PRO6000 two machines (8 + 4 GPUs)", "：Pro6000 兩台（8 卡＋4 卡）")))) +
-        l2("Best setup: ", "最佳配置：", esc(T_("3 Slots × NP 3 per GPU", "每卡 3 Slots × NP 3"))) +
-        l2("Verdict: ", "評斷標準：", whole(f50 ? (d === xe ? XW : XT) : (d === xe ? XW : XT), f50 ? 1 : 0)) +
-        l2("VRAM: ", "VRAM（顯存空間）：", T_("per GPU ", "每卡 ") + mem(d[2]), 1) +
-        l2("Speed: ", "速度：", tps(d[0], d[1], d[3]), 1);
+      const blk = (n, sc, d, f50) => h2(n, esc(sc + T_(" (PRO6000, 100 users)", "（Pro6000，100 人）"))) +
+        cfg2(d === xe ? 1 : 0) +
+        "";
       /* David 1/2 「速度 : Model(status: ex: 適合), TPS..., TTFT...」 */ const tps = (m, sl, f, src) => `<b style="color:${gd(m)[0]}">${esc(nm + T_(" (" + gd(m)[1] + ")", "（" + gd(m)[1] + "）"))}</b>` + esc(T_(", TPS ", "，TPS ")) + `<b style="color:${gd(m)[0]}">${esc(m.toFixed(1))}</b>` + esc((sl != null ? T_(" / slowest " + sl.toFixed(1), "／最慢 " + sl.toFixed(1)) : "") + " tok/s" + T_(", TTFT ", "，TTFT ")) + `<span style="color:${f > 5 ? "#e8c46a" : "#6fdc9a"}">${esc(f + T_(" s", " 秒"))}</span>` + (src ? esc(T_(" (" + src + ")", "（" + src + "）")) : "");
       const h2 = (n, t) => `<p style="margin:8px 0 2px;font-size:18px;font-weight:700;color:#f3ead8">${n}. ${t}</p>`, l2 = (en, zh, body, d) => `<p style="margin:2px 0 2px ${d ? 28 : 12}px;font-size:17px">${d ? "◦ " : "• "}<b style="color:#e8d98a">${esc(T_(en, zh))}</b>${body}</p>`;
       res.innerHTML = `<div style="border:1px solid rgba(232,217,138,.55);border-radius:8px;padding:8px 12px;margin:8px 0">` +
         `<p style="margin:0;font-size:18px;font-weight:700;color:#f3ead8">${esc(T_("Conclusion", "結論"))} <span style="font-size:16px;color:#c9bfa9;font-weight:400">${esc(nm)}</span></p>` +
         /* David 1/2 「分左右區塊 就不用拉很長」: typical and extreme side by side */
         `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 16px"><div>` +
-        (nG <= 8 ? h2(1, esc(T_("Typical: PRO6000 ", "一般情境：Pro6000 ") + hw)) +
-        l2("Best setup: ", "最佳配置：", esc(T_("3 Slots × NP " + bP + " per GPU (" + bu + " users)", "每卡 3 Slots × NP " + bP + "（" + bu + " 人）"))) +
-        l2("Verdict: ", "評斷標準：", one(bP)) +
-        l2("VRAM: ", "VRAM（顯存空間）：", tT != null ? T_("per GPU ", "每卡 ") + mem(tT) + (gM != null ? "" : esc(T_(" (2.1 formula)", "（2.1 公式）"))) : "—", 1) +
-        l2("Speed: ", "速度：", mT != null ? tps(mT, sT, fT) : esc(T_("not measured", "未實測")), 1)
+        (nG <= 8 ? h2(1, esc(T_("Typical (PRO6000, 100 users)", "一般情境（Pro6000，100 人）"))) +
+        cfg2(0) +
+        ""
         : xt ? blk(1, T_("Typical", "一般情境"), xt, tu50) : "") + "</div><div>" +
         (xe ? blk(2, T_("Extreme", "極端情境"), xe, u50) : "") + "</div></div>" + (xe ? (() => { const two8 = T_("two machines × 8 GPUs", "兩台 8 卡"), t84 = T_("two machines (8 + 4 GPUs)", "兩台（8 卡＋4 卡）"), xl = u50 ? two8 : t84, tl = nG <= 8 ? T_("one machine, 8 GPUs", "一台 8 卡") : tu50 ? two8 : t84, tv = nG <= 8 ? mT : xt ? xt[0] : null;
           /* David 1/2 「中間到最終建議 可以有一條淺淺的虛線」 */
-          return `<div style="border-top:1px dashed rgba(201,191,169,.35);margin:10px 0 0"></div>` + h2(3, esc(T_("Final recommendation: PRO6000 ", "最終建議：Pro6000 ") + xl)) +
-            (tl === xl ? "" : l2("Minimum setup: ", "最低配置：", esc(T_(tl + " (typical only)", tl + "（只夠一般情境）")))) +
-            /* David 1/2 「建議如果是尚可要有兩種選擇 極端狀況相對卡的配置/以及順跑(20tps up)的配置卡數跟機器」 */
-            (xe[0] >= 10 && xe[0] < 20 || xe[4] === "no" ? (() => { const six = ((window.CZ_SIX || {})[nm] || [])[1], c = [[XW[nm][0][0], T_("8 + 4 GPUs", "8 卡＋4 卡")], [XW[nm][1][0], T_("2 × 8 GPUs", "兩台 8 卡")], [six ? six[1] : null, T_("17 GPUs, 3 machines (1 GPU measured)", "17 卡・3 台（單卡實測）")], [MED[nm] ? MED[nm][1][0] : null, T_("34 GPUs, 5 machines (1 GPU measured)", "34 卡・5 台（單卡實測）")]].filter(o => o[0] != null && o[0] >= 20)[0];
-              return l2("Option A (tight): ", "選擇 A（較卡）：", esc(xl + T_(" · " + xe[0].toFixed(1) + " tok/s", "・每人 " + xe[0].toFixed(1) + " tok/s"))) +
-                l2("Option B (≥ 20): ", "選擇 B（順跑 ≥20）：", c ? `<span style="color:#6fdc9a">${esc(c[1] + T_(" · " + c[0].toFixed(1) + " tok/s", "・每人 " + c[0].toFixed(1) + " tok/s"))}</span>` : esc(T_("no measured setup reaches 20", "沒有實測配置達到 20"))); })() : "") +
-            l2("Warning at high use: ", "高使用警告：", `<span style="color:#e8c46a">${esc(T_("slowest " + xe[1].toFixed(1) + " tok/s, first token " + xe[3] + " s", "最慢每人 " + xe[1].toFixed(1) + " tok/s、首字 " + xe[3] + " 秒") + (xe[2] > LIM ? T_("; memory over 86.4 GB", "；顯存超過 86.4 GB") : ""))}</span>`) +
+          return `<div style="border-top:1px dashed rgba(201,191,169,.35);margin:10px 0 0"></div>` + h2(3, esc(T_("Final recommendation (covers both scenarios)", "最終建議（兩種情境皆適用）"))) + (() => { const a = pickC(1, 10), b = pickC(1, 20), f = c => c ? `<b style="color:${gd(c[2])[0]}">${esc(c[0])}</b>` + esc(T_(" · " + c[2].toFixed(1) + " tok/s at extreme", "・極端每人 " + c[2].toFixed(1) + " tok/s")) : `<b style="color:#ef8f78">${esc(T_("no measured setup", "沒有實測配置"))}</b>`;
+              return (a && b && a[0] === b[0] ? l2("Lean = ample setup: ", "精簡配置＝充裕配置：", f(b)) : l2("Lean setup: ", "精簡配置：", f(a)) + l2("Ample setup: ", "充裕配置：", f(b))) +
+                (b && b[7] != null && b[7] > 5 ? l2("Warning: ", "警告：", `<span style="color:#e8c46a">${esc(T_("even the ample setup has first token " + b[7] + " s at extreme; slowest " + (b[6] != null ? b[6].toFixed(1) : "—") + " tok/s", "充裕配置在極端情境首字仍需 " + b[7] + " 秒，最慢使用者 " + (b[6] != null ? b[6].toFixed(1) : "—") + " tok/s"))}</span>`) : ""); })() +
             `<p style="margin:8px 0 0;font-size:16px;color:#c9bfa9">${esc((nG <= 8 ? T_("One machine: 1 GPU measured (whole machine not run in this layout). ", "一台 8 卡：單卡實測（整台此擺法未跑）。") : "") + (u50 ? T_("Two machines × 8 GPUs: 50 users each, measured 12/31 (3 Slots × NP 3, 3 rounds, 0 failures). ", "兩台 8 卡：每台 50 人，12/31 整台實測（每卡 3 Slots × NP3，3 輪，失敗 0）。") : T_("8 + 4 GPUs: 70% of the 100 users on the 8-GPU machine, measured 12/31 (3 Slots × NP 3, 3 rounds, 0 failures); the other 30% on the 4-GPU machine, 7.5 per GPU, lighter than 8.75 per GPU on the 8-GPU machine. ", "8 卡＋4 卡：100 人的 70% 放 8 卡那台，12/31 整台實測（每卡 3 Slots × NP3，3 輪，失敗 0）；另外 30% 放 4 卡那台，每卡 7.5 人，比 8 卡那台每卡 8.75 人輕。")) + T_("Extreme first token = p95.", "極端首字取 p95。"))}</p>`; })() : "") + `</div>`;
       return;
     }
