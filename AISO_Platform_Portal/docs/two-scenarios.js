@@ -306,7 +306,7 @@ window.TSTubes = (() => {
       const XT = { "Qwen3.6 35B": [[30.8, 19.6, 68.9, 5.2], [42.0, 26.3, 68.9, 3.8]], "Gemma 4 26B": [[28.1, 15.4, 57.6, 5.6], [43.9, 18.3, 57.6, 3.9]], "Inkling 2 Mini": [[18.1, 10.1, 55.1, 7.2], [22.6, 12.0, 55.1, 5.0]], "Qwen3.8 27B": [[12.6, 8.7, 53.2, 8.1], [14.5, 9.2, 53.2, 5.8]] }, y = XT[nm], tu50 = y && y[0][0] < 10, xt = y ? y[tu50 ? 1 : 0] : null;
       /* David 1/2 「下面2.2配置應該參照這裡一樣邏輯」: verdict line lists all four models, same colours and words as the 2.1 list */
       const NMS = ["Gemma 4 26B", "Qwen3.6 35B", "Qwen3.8 27B", "Inkling 2 Mini"];
-      const mli = rows => `<ul style="margin:2px 0 2px 40px;padding:0;font-size:17px">` + rows.map(([n, v, g, no]) => { const c = g > CARD ? [COL.x, T_("does not fit", "放不下")] : no ? ["#ef8f78", T_("not recommended", "不建議")] : gd(v);
+      const mli = rows => `<ul style="margin:2px 0 2px 28px;padding:0;font-size:17px">` + rows.map(([n, v, g, no]) => { const c = g > CARD ? [COL.x, T_("does not fit", "放不下")] : no ? ["#ef8f78", T_("not recommended", "不建議")] : gd(v);
         return `<li style="color:${c[0]}${n === nm ? ";font-weight:700" : ""}">${esc(n + T_(": ", "：") + c[1] + (g > CARD || v == null ? "" : T_(" · " + v.toFixed(1) + " tok/s per user", "・每人 " + v.toFixed(1) + " tok/s")))}</li>`; }).join("") + "</ul>";
       const whole = (D, k) => mli(NMS.map(n => [n, D[n][k][0], D[n][k][2], D[n][k][4] === "no"]));
       const one = q => mli(NMS.map(n => { const kk = [1, 3, 4, 5].indexOf(q), pc = perCopy(R.filter(r => r.name === n)[0], 0, q), g = pc ? 3 * (pc[0] + pc[1] + pc[2]) : 0; return [n, MED[n] ? MED[n][0][kk] : null, g, false]; }));
@@ -317,16 +317,18 @@ window.TSTubes = (() => {
         l2("A. Memory: ", "A. 記憶體容量：", T_("per GPU ", "每卡 ") + mem(d[2]), 1) +
         l2("B. TPS: ", "B. TPS：", tps(d[0], d[1], d[3]), 1);
       const tps = (m, sl, f, src) => `<b style="color:${gd(m)[0]}">${esc(T_("per user " + m.toFixed(1), "每人 " + m.toFixed(1)))}</b>` + esc((sl != null ? T_(" / slowest " + sl.toFixed(1), "／最慢 " + sl.toFixed(1)) : "") + " tok/s" + T_("; ", "；")) + `<span style="color:${f > 5 ? "#e8c46a" : "#6fdc9a"}">${esc(T_("first token " + f + " s", "首字 " + f + " 秒"))}</span>` + (src ? esc(T_(" (" + src + ")", "（" + src + "）")) : "");
-      const h2 = (n, t) => `<p style="margin:8px 0 2px;font-size:18px;font-weight:700;color:#f3ead8">${n}. ${t}</p>`, l2 = (en, zh, body, d) => `<p style="margin:2px 0 2px ${d ? 40 : 20}px;font-size:17px">${d ? "◦ " : "• "}<b style="color:#e8d98a">${esc(T_(en, zh))}</b>${body}</p>`;
+      const h2 = (n, t) => `<p style="margin:8px 0 2px;font-size:18px;font-weight:700;color:#f3ead8">${n}. ${t}</p>`, l2 = (en, zh, body, d) => `<p style="margin:2px 0 2px ${d ? 28 : 12}px;font-size:17px">${d ? "◦ " : "• "}<b style="color:#e8d98a">${esc(T_(en, zh))}</b>${body}</p>`;
       res.innerHTML = `<div style="border:1px solid rgba(232,217,138,.55);border-radius:8px;padding:8px 12px;margin:8px 0">` +
         `<p style="margin:0;font-size:18px;font-weight:700;color:#f3ead8">${esc(T_("Conclusion", "結論"))} <span style="font-size:16px;color:#c9bfa9;font-weight:400">${esc(nm)}</span></p>` +
+        /* David 1/2 「分左右區塊 就不用拉很長」: typical and extreme side by side */
+        `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 16px"><div>` +
         (nG <= 8 ? h2(1, esc(T_("Typical: PRO6000 ", "一般情境：Pro6000 ") + hw)) +
         l2("Best setup: ", "最佳配置：", esc(T_("3 slots × NP " + bP + " per GPU (" + bu + " users)", "每卡 3 slots × NP " + bP + "（" + bu + " 人）"))) +
         l2("Verdict: ", "評斷標準：", "") + one(bP) +
         l2("A. Memory: ", "A. 記憶體容量：", tT != null ? T_("per GPU ", "每卡 ") + mem(tT) + (gM != null ? "" : esc(T_(" (2.1 formula)", "（2.1 公式）"))) : "—", 1) +
         l2("B. TPS: ", "B. TPS：", mT != null ? tps(mT, sT, fT) : esc(T_("not measured", "未實測")), 1)
-        : xt ? blk(1, T_("Typical", "一般情境"), xt, tu50) : "") +
-        (xe ? blk(2, T_("Extreme", "極端情境"), xe, u50) : "") + (xe ? (() => { const two8 = T_("two machines × 8 GPUs", "兩台 8 卡"), t84 = T_("two machines (8 + 4 GPUs)", "兩台（8 卡＋4 卡）"), xl = u50 ? two8 : t84, tl = nG <= 8 ? T_("one machine, 8 GPUs", "一台 8 卡") : tu50 ? two8 : t84, tv = nG <= 8 ? mT : xt ? xt[0] : null;
+        : xt ? blk(1, T_("Typical", "一般情境"), xt, tu50) : "") + "</div><div>" +
+        (xe ? blk(2, T_("Extreme", "極端情境"), xe, u50) : "") + "</div></div>" + (xe ? (() => { const two8 = T_("two machines × 8 GPUs", "兩台 8 卡"), t84 = T_("two machines (8 + 4 GPUs)", "兩台（8 卡＋4 卡）"), xl = u50 ? two8 : t84, tl = nG <= 8 ? T_("one machine, 8 GPUs", "一台 8 卡") : tu50 ? two8 : t84, tv = nG <= 8 ? mT : xt ? xt[0] : null;
           return h2(3, esc(T_("Final recommendation: PRO6000 ", "最終建議：Pro6000 ") + xl)) +
             (tl === xl ? "" : l2("Minimum setup: ", "最低配置：", esc(T_(tl + " (typical only)", tl + "（只夠一般情境）")))) +
             /* David 1/2 「建議如果是尚可要有兩種選擇 極端狀況相對卡的配置/以及順跑(20tps up)的配置卡數跟機器」 */
