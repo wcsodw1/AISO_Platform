@@ -1641,7 +1641,7 @@
     return '<div class="cz-route cz-vroute" id="plan-routing"><p class="cz-sub">' + bi("Routing: LiteLLM sends each request to the least busy slot (Qwen3.6 35B, 8 GPUs × 3 slots × NP 5)", "分流：LiteLLM 把每個請求送到最空的 slot（Qwen3.6 35B，8 GPU × 3 slots × NP 5）") + "</p>" + svg +
       tbl(["slot", bi("NP per GPU", "每卡人數（NP）"), bi("GPUs", "卡數"), bi("Users in all", "整台人數")],
         C3.map(function (m) { return ['<i class="cz-rsw" style="background:' + m[1] + '"></i>' + m[0], "5", "8", "40"]; }).concat([[bi("Total", "合計"), "15", "8", "120"]])) +
-      '<p class="cz-fine">' + bi("Measured 12/30 on one GPU (3 slots × NP 5): 22.2 tok/s per user, 258 tok/s per GPU; the whole 8-GPU setup has not been run. Memory per GPU about 69 GB (2.1 formula, estimate). LiteLLM routing was measured on two PRO6000 GPUs.", "12/30 單卡實測（3 slots × NP 5）：每人 22.2 tok/s、整卡 258 tok/s；整台 8 卡尚未實跑。每卡顯存約 69 GB（2.1 公式推估）。LiteLLM 分流在兩張 PRO6000 實測。") +
+      '<p class="cz-fine">' + bi("Measured 12/30 on one GPU (3 slots × NP 5): 22.2 tok/s per user, 258 tok/s per GPU; the whole 8-GPU setup has not been run. Memory per GPU 69.5 GB (load measured). LiteLLM routing was measured on two PRO6000 GPUs.", "12/30 單卡實測（3 slots × NP 5）：每人 22.2 tok/s、整卡 258 tok/s；整台 8 卡尚未實跑。每卡顯存 69.5 GB（載入實測）。LiteLLM 分流在兩張 PRO6000 實測。") +
       ' <a href="litellm-report.html">' + bi("LiteLLM routing research →", "LiteLLM 分流研究 →") + "</a></p></div>";
   }
   function visRouting(res, phase) {
@@ -2447,13 +2447,13 @@
        (3 / 9 / 12 / 15 at 3 slots) where the slowest user is still ≥ 10 tok/s (HPE2 12/30, full-load slowest); memory is the measured load at that setup */
     var WM = [["Qwen3.6 35B", [30.8, 19.6, 100, 5.2, 68.9], [42.0, 26.3, 100, 3.8, 68.9], [21.6, 4.7, 92.7, 25.5, 80.4, "7"], [31.2, 6.3, 97.0, 19.0, 80.4, "3"]],
       ["Gemma 4 26B", [28.1, 15.4, 100, 5.6, 57.6], [43.9, 18.3, 100, 3.9, 57.6], [20.4, 4.0, 88.4, 26.3, 69.1, "12"], [27.8, 4.7, 95.9, 20.9, 69.1, "4"]],
-      ["Inkling 2 Mini", [18.1, 10.1, 100, 7.2, 55.1], [22.6, 12.0, 100, 5.0, 55.1], [10.8, 1.9, 54.3, 58.0, 73.8, "46"], [15.9, 2.3, 78.2, 53.1, 73.8, "22"]],
+      ["Inkling 2 Mini", [18.1, 10.1, 100, 7.2, 55.1], [22.6, 12.0, 100, 5.0, 55.1], [10.8, 1.9, 54.3, 58.0, 73.8, "46", "no"], [15.9, 2.3, 78.2, 53.1, 73.8, "22"]],
       ["Qwen3.8 27B", [12.6, 8.7, 91.4, 8.1, 53.2, "9"], [14.5, 9.2, 97.5, 5.8, 53.2, "2.5"], [8.5, 2.3, 38.4, 50.9, 89.6], [11.8, 2.6, 58.7, 45.7, 89.6, "41"]]];
     var wgc = function (v) { return v >= 20 ? "#6fdc9a" : v >= 10 ? "#e8c46a" : "#ef8f78"; };
     /* R&D 1/1 per-cell sentence: grade by median (≥20 / 10–20 / <10), then share of answers <10 and, for extreme, first-token p95 */
-    var wcell = function (x, j) { var g = x[0] >= 20 ? ["Fast", "速度優異"] : x[0] >= 10 ? ["OK", "尚可"] : ["Not recommended", "不建議"];
+    var wcell = function (x, j) { var g = x[6] === "no" ? ["Not recommended", "不建議"] /* David 1/2 「標不建議」 */ : x[0] >= 20 ? ["Fast", "速度優異"] : x[0] >= 10 ? ["OK", "尚可"] : ["Not recommended", "不建議"];
       var tail = (x[2] >= 100 ? sbi(", every answer ≥ 10", "，每次回答都 ≥10") : x[5] ? sbi(", " + x[5] + "% of answers < 10", "，" + x[5] + "% 回答 <10") : "") + (j ? sbi(", first token p95 ~" + Math.round(x[3]) + " s", "，首字 p95 約 " + Math.round(x[3]) + " 秒") : "");
-      return '<td class="cz-inl"><b style="color:' + wgc(x[0]) + '">' + sbi(g[0] + " (" + x[0].toFixed(1) + ")", g[1] + "（" + x[0].toFixed(1) + "）") + "</b>" + tail +
+      return '<td class="cz-inl"><b style="color:' + (x[6] === "no" ? "#ef8f78" : wgc(x[0])) + '">' + sbi(g[0] + " (" + x[0].toFixed(1) + ")", g[1] + "（" + x[0].toFixed(1) + "）") + "</b>" + tail +
       '<small style="display:block;font-size:16px;color:#c9bfa9">' + sbi("slowest " + x[1].toFixed(1) + " · first token p95 " + x[3].toFixed(1) + " s", "最慢 " + x[1].toFixed(1) + "・首字 p95 " + x[3].toFixed(1) + " 秒") + "</small>" +
       '<small style="display:block;font-size:16px;color:' + (x[4] > 86.4 ? "#e8c46a" : "#c9bfa9") + '">' + x[4].toFixed(1) + " GB" + (x[4] > 86.4 ? sbi(" ⚠ over the 86.4 limit", " ⚠ 超過上限 86.4") : "") + "</small></td>"; };
     var wtab = function (j, en, zh) { return '<p style="font-size:17px;font-weight:700;color:#e8d98a;margin:10px 0 4px">' + sbi(en, zh) + '</p><div class="cz-tw"><table class="cz-tb"><thead><tr><th>' + sbi("Model", "模型") + "</th><th>" + sbi("100 users: 8 GPUs + 4 GPUs (this 8-GPU machine takes 70)", "100 人：8 卡＋4 卡（這台 8 卡承擔 70 人）") + "</th><th>" + sbi("100 users: 2 machines × 8 GPUs (50 each)", "100 人：2 台 8 卡（每台 50 人）") + "</th></tr></thead><tbody>" +

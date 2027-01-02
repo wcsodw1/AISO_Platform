@@ -1020,7 +1020,7 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz .cz-vsumm .cz-vfine li small{display:block;position:static;margin:2px 0 0}
 
 /* routing animation (Phase 1, 8 GPUs) */
-.cz .cz-r8{width:100%;height:auto;max-width:800px;display:block;margin:8px 0 12px}
+.cz .cz-r8{width:100%;height:auto;max-width:800px;display:block;margin:8px auto 12px}
 .cz .cz-r8bar{transform-box:fill-box;transform-origin:left center;animation:czR8fill 2.4s ease-in-out infinite}
 @keyframes czR8fill{0%{transform:scaleX(.15)}50%{transform:scaleX(1)}100%{transform:scaleX(.15)}}
 @media (prefers-reduced-motion:reduce){.cz .cz-r8bar{animation:none}.cz .cz-r8dots{display:none}}
@@ -1361,3 +1361,7 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 /* 2.1 ①②③ outputs: an expression and its result stay on one line each; phones may wrap */
 .cz .cz-nw{white-space:nowrap}
 @media(max-width:600px){.cz .cz-nw{white-space:normal}}
+/* David 1/2 「置中」: routing diagram and its table centred, same width */
+.cz #plan-routing .cz-tw{max-width:800px;margin-left:auto;margin-right:auto}
+.cz #plan-routing .cz-tb th:not(:first-child),.cz #plan-routing .cz-tb td:not(:first-child){text-align:center}
+.cz #plan-routing .cz-fine{max-width:800px;margin-left:auto;margin-right:auto}
