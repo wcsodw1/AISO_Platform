@@ -1365,3 +1365,26 @@ html[data-lang="zh"] .cz li:has(> .cz-dot) > .cz-dot{margin:0 8px 0 0}
 .cz #plan-routing .cz-tw{max-width:800px;margin-left:auto;margin-right:auto}
 .cz #plan-routing .cz-tb th:not(:first-child),.cz #plan-routing .cz-tb td:not(:first-child){text-align:center}
 .cz #plan-routing .cz-fine{max-width:800px;margin-left:auto;margin-right:auto}
+/* David 1/2 「這邊的uI呈現太擠講過了」「標題大小也沒區隔」: Q 22px gold > level-3 19px ivory > body 16px; one thing per row; descriptions in 補充說明 */
+.cz .cz-spdq .cz-spdcf{margin:6px 0 14px;font-size:19px;font-weight:700;line-height:1.45;color:#f3ead8}
+.cz .cz-spdq .cz-spdh{margin:24px 0 10px;font-size:19px;font-weight:700;line-height:1.4;color:#f3ead8}
+.cz .cz-spdq .cz-spdcf small.zhs,.cz .cz-spdq .cz-spdh small.zhs{font-weight:inherit}
+.cz .cz-spdkey{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:0 0 6px;padding:10px 0;border-top:1px solid rgba(243,239,229,.14);border-bottom:1px solid rgba(243,239,229,.14);font-size:16px}
+.cz .cz-spdk{display:inline-flex;align-items:center;gap:8px;color:#f3ead8}
+.cz .cz-spdk b{font-weight:700}
+.cz .cz-spdk b small.zhs{font-weight:inherit;color:inherit!important}
+.cz .cz-spdk i{display:inline-block;font-style:normal}
+.cz .cz-spdk i.sw{width:14px;height:14px}
+.cz .cz-spdk i.st{color:#e8d98a;font-weight:700}
+.cz .cz-spdk i.fr{width:22px;height:14px;border:2px solid #e8d98a}
+.cz .cz-note{margin-left:auto;cursor:help;outline:0}
+.cz .cz-note:focus-visible .cz-note-t{outline:2px solid #e8d98a;outline-offset:3px}
+.cz .cz-note-t{color:#e8d98a;font-weight:700;border-bottom:1px dashed rgba(232,217,138,.6)}
+.cz .cz-note-t small.zhs{color:inherit!important;font-weight:inherit}
+.cz .cz-note-p{display:none;position:absolute;left:0;right:0;top:100%;z-index:8;max-height:60vh;overflow:auto;padding:14px 18px;background:#0d1118;border:1px solid rgba(232,217,138,.45);box-shadow:0 18px 40px rgba(0,0,0,.5);font-size:16px;font-weight:400;line-height:1.7;color:#c9bfa9;cursor:auto}
+.cz .cz-note-p::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px}
+.cz .cz-note:hover .cz-note-p,.cz .cz-note:focus .cz-note-p,.cz .cz-note:focus-within .cz-note-p{display:block}
+.cz .cz-note-h{display:block;margin:0 0 4px;font-size:17px;font-weight:700;color:#f3ead8}
+.cz .cz-note-h small.zhs{color:inherit!important;font-weight:inherit}
+.cz .cz-note-p ul,.cz .cz-note-p ol{margin:0 0 12px;padding-left:22px}
+.cz .cz-note-p li small.zhs{color:inherit!important}
