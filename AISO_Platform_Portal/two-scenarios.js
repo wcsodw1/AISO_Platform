@@ -304,7 +304,7 @@ window.TSTubes = (() => {
         l2("Best setup: ", "最佳配置：", esc(T_("per GPU 3 slots × NP " + bP + " (" + bu + " users per GPU)", "每卡 3 slots × NP " + bP + "（每卡 " + bu + " 人）"))) +
         l2("Verdict: ", "評斷標準：", `<b style="color:${gT[0]}">${esc(gT[1])}</b>`) +
         l2("A. Memory: ", "A. 記憶體容量：", tT != null ? T_("per GPU ", "每卡 ") + mem(tT) : "—", 1) +
-        l2("B. TPS: ", "B. TPS：", mT != null ? tps(mT, sT, fT, T_("1 GPU measured; 8 GPUs estimated", "單卡實測；8 卡為推估")) : esc(T_("not measured", "未實測")), 1)
+        l2("B. TPS: ", "B. TPS：", mT != null ? tps(mT, sT, fT, T_("1 GPU measured (3 slots × NP " + bP + "); not run on the whole machine in this layout", "單卡實測（3 slots × NP " + bP + "），整台此擺法未跑")) : esc(T_("not measured", "未實測")), 1)
         : xt ? blk(1, T_("Typical", "一般情境"), xt, tu50) : "") +
         (xe ? blk(2, T_("Extreme", "極端情境"), xe, u50) : "") + (xe ? (() => { const two8 = T_("two machines × 8 GPUs", "兩台 8 卡"), t84 = T_("two machines (8 GPUs + 4 GPUs)", "兩台（一台 8 卡＋一台 4 卡）"), xl = u50 ? two8 : t84, tl = nG <= 8 ? T_("one machine, 8 GPUs", "一台 8 卡") : tu50 ? two8 : t84, tv = nG <= 8 ? mT : xt ? xt[0] : null;
           return h2(3, esc(T_("Final recommendation: size for the extreme scenario → PRO6000 ", "最終建議：取極端情境 → Pro6000 ") + xl)) +
