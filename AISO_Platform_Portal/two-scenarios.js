@@ -287,7 +287,7 @@ window.TSTubes = (() => {
       const gd = v => (v == null ? ["#c9bfa9", T_("speed not measured", "速度未實測")] : v >= 20 ? ["#6fdc9a", T_("excellent", "優異")] : v >= 10 ? ["#e8c46a", T_("acceptable", "尚可")] : ["#ef8f78", T_("not recommended", "不建議")]);
       const mc = g => (g > CARD ? COL.x : g > LIM ? "#e8c46a" : "#f3ead8"), mem = g => `<b style="color:${mc(g)}">${g.toFixed(1)} / 96 GB</b>` + (g > CARD ? esc(T_(" (does not fit)", "（放不下）")) : g > LIM ? esc(T_(" ⚠ under 10% left", " ⚠ 剩不到 10%")) : "");
       const rT = (() => { if (!MED[nm]) return -1; const a = MED[nm][0]; let k = -1; a.forEach((v, q) => { if (v != null && v >= 20) k = q; }); if (k < 0) a.forEach((v, q) => { if (v != null && v >= 10) k = q; }); return k; })(), bP = rT >= 0 ? [1, 3, 4, 5][rT] : P, bu = 3 * bP, nG = Math.ceil(100 / bu);
-      const pt = perCopy(R[cst.i], 0, bP), tT = pt ? 3 * (pt[0] + pt[1] + pt[2]) : null, mT = rT >= 0 ? MED[nm][0][rT] : null, fT = rT >= 0 ? TTF[nm][0][rT] : null, sT = rT >= 0 && SLW[nm] ? SLW[nm][0][rT] : null;
+      const pt = perCopy(R[cst.i], 0, bP), gM = ((R[cst.i].meas3 || {})[bP] || {}).gb, tT = gM != null ? gM : pt ? 3 * (pt[0] + pt[1] + pt[2]) : null, mT = rT >= 0 ? MED[nm][0][rT] : null, fT = rT >= 0 ? TTF[nm][0][rT] : null, sT = rT >= 0 && SLW[nm] ? SLW[nm][0][rT] : null;
       const N_ = N, N2 = nG <= 8 ? 8 : nG; { const N = N2; var hw = N >= 8 ? (N % 8 ? T_(Math.ceil(N / 8) + " machines, " + N + " GPUs", Math.ceil(N / 8) + " 台，共 " + N + " 卡") : N === 8 ? T_("one machine, 8 GPUs", "一台 8 卡") : T_(N / 8 + " machines × 8 GPUs", N / 8 + " 台 8 卡")) : T_(N + " GPU" + (N > 1 ? "s" : ""), N + " 卡"); }
       const gT = tT != null && tT > CARD ? [COL.x, T_("does not fit", "放不下")] : gd(mT), x = XW[nm], u50 = x && x[0][0] < 10, xe = x ? x[u50 ? 1 : 0] : null;
       const XT = { "Qwen3.6 35B": [[30.8, 19.6, 68.9, 5.2], [42.0, 26.3, 68.9, 3.8]], "Gemma 4 26B": [[28.1, 15.4, 57.6, 5.6], [43.9, 18.3, 57.6, 3.9]], "Inkling 2 Mini": [[18.1, 10.1, 55.1, 7.2], [22.6, 12.0, 55.1, 5.0]], "Qwen3.8 27B": [[12.6, 8.7, 53.2, 8.1], [14.5, 9.2, 53.2, 5.8]] }, y = XT[nm], tu50 = y && y[0][0] < 10, xt = y ? y[tu50 ? 1 : 0] : null;
@@ -303,8 +303,8 @@ window.TSTubes = (() => {
         (nG <= 8 ? h2(1, esc(T_("Typical: PRO6000 ", "一般情境：Pro6000 ") + hw)) +
         l2("Best setup: ", "最佳配置：", esc(T_("per GPU 3 slots × NP " + bP + " (" + bu + " users per GPU)", "每卡 3 slots × NP " + bP + "（每卡 " + bu + " 人）"))) +
         l2("Verdict: ", "評斷標準：", `<b style="color:${gT[0]}">${esc(gT[1])}</b>`) +
-        l2("A. Memory: ", "A. 記憶體容量：", tT != null ? T_("per GPU ", "每卡 ") + mem(tT) : "—", 1) +
-        l2("B. TPS: ", "B. TPS：", mT != null ? tps(mT, sT, fT, T_("1 GPU measured (3 slots × NP " + bP + "); not run on the whole machine in this layout", "單卡實測（3 slots × NP " + bP + "），整台此擺法未跑")) : esc(T_("not measured", "未實測")), 1)
+        l2("A. Memory: ", "A. 記憶體容量：", tT != null ? T_("per GPU ", "每卡 ") + mem(tT) + esc(gM != null ? T_(" (load measured)", "（載入實測）") : T_(" (2.1 formula)", "（2.1 公式）")) : "—", 1) +
+        l2("B. TPS: ", "B. TPS：", mT != null ? tps(mT, sT, fT, T_("1 GPU measured, 3 slots × NP " + bP + "; not run on the whole machine in this layout", "單卡實測，3 slots × NP " + bP + "；整台此擺法未跑")) : esc(T_("not measured", "未實測")), 1)
         : xt ? blk(1, T_("Typical", "一般情境"), xt, tu50) : "") +
         (xe ? blk(2, T_("Extreme", "極端情境"), xe, u50) : "") + (xe ? (() => { const two8 = T_("two machines × 8 GPUs", "兩台 8 卡"), t84 = T_("two machines (8 GPUs + 4 GPUs)", "兩台（一台 8 卡＋一台 4 卡）"), xl = u50 ? two8 : t84, tl = nG <= 8 ? T_("one machine, 8 GPUs", "一台 8 卡") : tu50 ? two8 : t84, tv = nG <= 8 ? mT : xt ? xt[0] : null;
           return h2(3, esc(T_("Final recommendation: size for the extreme scenario → PRO6000 ", "最終建議：取極端情境 → Pro6000 ") + xl)) +
