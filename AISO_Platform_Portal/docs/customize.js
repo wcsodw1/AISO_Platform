@@ -1357,8 +1357,9 @@
   var VMSEL = "aiso.visMachines", VM_IDS = ["pro", "h100", "h200", "b300"], VM_BIG = ["pro", "b200", "b300"], VM_SHORT = { pro: "PRO6000", h100: "H100", h200: "H200", b200: "B200", b300: "B300" };
   /* David 2026-12-10 「4000人要用大機器至少b200起跳」: the offered machines depend on the number of people; each group keeps its own selection */
   function vmIds(people) { return people >= 4000 ? VM_BIG : VM_IDS; }
-  function vmKey(people) { return people >= 4000 ? VMSEL + "Big3" : VMSEL + "Open"; }   /* David 12/28 「平常收起 點擊機器才展開」: the 500-person case starts with none open */
-  function vmSelected(people) { var ids = vmIds(people), s = (read(vmKey(people)) || "").split(",").filter(function (x) { return ids.indexOf(x) >= 0; }); return s.length ? s : (people >= 4000 ? ids.slice() : []); }
+  /* David 1/2 「default Pro6000」: the 500-person case starts with PRO6000 open (was none, 12/28); a new key so earlier saved "none open" does not hide it. Closing it is saved as "none". */
+  function vmKey(people) { return people >= 4000 ? VMSEL + "Big3" : VMSEL + "Pro"; }
+  function vmSelected(people) { var ids = vmIds(people), raw = read(vmKey(people)), s = (raw || "").split(",").filter(function (x) { return ids.indexOf(x) >= 0; }); return s.length ? s : people >= 4000 ? ids.slice() : raw == null ? ["pro"] : []; }
   function vmPicker(people) {
     var sel = vmSelected(people);
     return '<div class="cz-vmsel"><p class="cz-vmsl">Machines to compare<small class="zhs">要比較的機器</small></p><div class="cz-vmchips">' + vmIds(people).map(function (id) { var on = sel.indexOf(id) >= 0; return '<button type="button" data-people="' + people + '" data-vm="' + id + '" aria-pressed="' + on + '" style="' + (on ? "border-color:" + VMC[id] + ";color:" + VMC[id] : "") + '">' + (on ? "✓ " : "") + VM_SHORT[id] + "</button>"; }).join("") + '</div><p class="cz-fine">' + (people >= 4000 ? "Pick one or more; section 3 and the summary show only these." : "Click a machine to open its details; click again to close.") + '<small class="zhs">' + (people >= 4000 ? "可複選；第 3 節與摘要只顯示選到的機器。" : "點機器展開細節，再點一次收起。") + '</small></p></div>';
@@ -2549,7 +2550,7 @@
       [0, 1].map(function () { return "<th>" + sbi("① Lean setup (≥10 tok/s)", "① 精簡配置（≥10 tok/s）") + "</th><th>" + sbi("② Ample setup (≥20 tok/s)", "② 充裕配置（≥20 tok/s）") + "</th>"; }).join("") + "</tr></thead><tbody>" +
       C23.map(function (r) { return "<tr><th>" + r[0] + "</th>" + c23c(r[1][0]) + c23c(r[1][1], r[1][0]) + c23c(r[2][0]) + c23c(r[2][1], r[2][0]) + "</tr>"; }).join("") + "</tbody></table></div>" +
       '<p style="font-size:16px;color:#c9bfa9;margin:4px 0 10px">' + sbi("tok/s = median per user. 8 + 4: the 4-GPU part (30 users) is not measured on its own. Extreme first token p95 is about 19–53 s in every setup (table below). Measured tables below.", "tok/s＝每人中位數。8＋4：承擔 30 人的 4 卡部分沒有單獨實測。極端情境每種配置的首字 p95 約 19～53 秒（見下表）。實測表在下面。") + "</p>";
-    var s3 = '<div class="cz-vmeas-p cz-vmeas-rec"><h4>' + bi("2.3 GPUs for 100 users (1 machine: 1 GPU measured; 8 + 4 and 2 × 8: whole machine 12/31)", "2.3 100 人要幾張卡（1 台：單卡實測；8＋4、2×8：12/31 整台實測）") + "</h4>" +
+    var s3 = '<div class="cz-vmeas-p cz-vmeas-rec"><h4>' + /* David 1/2 「各模型不同情境建議配置」; each cell already names its source (1 GPU / whole machine 12/31) */ bi("2.3 Recommended setup per model and scenario", "2.3 各模型不同情境建議配置") + "</h4>" +
       c23 + wm + "</div>";
     return '<div class="cz-vmeas" id="vis500p1">' + [s1, s2, s3].map(fold).join("") + "</div>";
   }
@@ -2661,7 +2662,7 @@
   $("#czPlanT").addEventListener("click", function (e) {
     var b = e.target.closest("[data-vm]"); if (!b) return;
     var n = Number(b.dataset.people), s = vmSelected(n), id = b.dataset.vm, k = s.indexOf(id); if (k >= 0) { if (s.length > 1 || n < 4000) s.splice(k, 1); } else s.push(id);
-    write(vmKey(n), vmIds(n).filter(function (x) { return s.indexOf(x) >= 0; }).join(",")); render();
+    write(vmKey(n), vmIds(n).filter(function (x) { return s.indexOf(x) >= 0; }).join(",") || "none"); render();
   });
   /* Summary cards jump to their section (David 2026-12-07); no hash change, so the phase router is not touched */
   function goPart(e) { var c = e.target.closest(".cz-vpart[data-go]"); if (!c || e.target.closest(".cz-dot") || e.target.closest(".cz-v3old")) return false; var t = document.getElementById(c.dataset.go); if (t) t.scrollIntoView({ block: "start" }); return true; }
