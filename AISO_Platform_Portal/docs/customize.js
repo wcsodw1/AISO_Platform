@@ -1367,11 +1367,17 @@
      Replaces the 12/15 preliminary sizing (vLLM 50 per GPU, 3 s bar) on the machine cards. */
   var RD17 = { p1: 1, p1n: 1,   /* David 12/28 「一台八卡 每卡可讓15人使用」: Phase 1 is 1 server (was 2) */ p2: 12, p2n: 7, p2s: 14 };   /* R&D 12/18 at peak 20% / normal 10%: GPUs 13 / 7 and 96 / 49; spares ≈ +10% (96 → about 106 = 14 servers) */
   function rd17Pro() {
-    return '<span class="cz-r17b vp1">' + RD17.p1 + ' servers (peak ' + PK1 + ' users)<small class="zhs">' + RD17.p1 + ' 台（巔峰 ' + PK1 + ' 人）</small></span>' +
+    /* David 1/2 「這數字應該是選擇題by model不是定植」: Phase 1 servers per model, same as the 2.2 conclusion (typical) */
+    var PM = [["Qwen3.6 35B", ["1 server (8 GPUs)", "1 台（8 卡）"], 5, 22.2, ["1 GPU measured", "單卡實測"]], ["Gemma 4 26B", ["1 server (8 GPUs)", "1 台（8 卡）"], 5, 20.3, ["1 GPU measured", "單卡實測"]],
+      ["Inkling 2 Mini", ["2 servers (8 + 4 GPUs)", "2 台（8 卡＋4 卡）"], 3, 18.1, ["whole machine 70 users, 12/31", "整台 70 人 12/31 實測"]], ["Qwen3.8 27B", ["2 servers (8 + 4 GPUs)", "2 台（8 卡＋4 卡）"], 3, 12.6, ["whole machine 70 users, 12/31", "整台 70 人 12/31 實測"]]];
+    var pg = function (v) { return v >= 20 ? ["#6fdc9a", "excellent", "優異"] : v >= 10 ? ["#e8c46a", "acceptable", "尚可"] : ["#ef8f78", "not recommended", "不建議"]; };
+    var pick = '<span class="cz-r17s vp1" style="display:flex;flex-wrap:wrap;gap:6px;margin:4px 0">' + PM.map(function (m, i) { return '<button type="button" data-czrd="' + i + '" style="font:inherit;font-size:16px;padding:2px 10px;cursor:pointer;border:1px solid ' + (i ? "rgba(201,191,169,.4);background:transparent;color:#c9bfa9" : "#e8d98a;background:rgba(232,217,138,.15);color:#f3ead8") + '">' + m[0] + "</button>"; }).join("") + "</span>";
+    var pans = PM.map(function (m, i) { var g = pg(m[3]); return '<span data-czrdp="' + i + '"' + (i ? " hidden" : "") + '><span class="cz-r17b vp1">' + m[1][0] + " (peak " + PK1 + ' users)<small class="zhs">' + m[1][1] + "（巔峰 " + PK1 + " 人）</small></span>" +
+      '<span class="cz-r17s vp1">3 slots × NP ' + m[2] + " = " + 3 * m[2] + ' users per GPU<small class="zhs">每卡 3 slots × NP ' + m[2] + "＝" + 3 * m[2] + " 人</small></span>" +
+      '<span class="cz-r17s vp1"><b style="font-size:inherit;color:' + g[0] + '">' + m[3].toFixed(1) + " tok/s per user, " + g[1] + '</b> (' + m[4][0] + ')<small class="zhs"><b style="font-size:inherit;color:' + g[0] + '">每人 ' + m[3].toFixed(1) + " tok/s，" + g[2] + "</b>（" + m[4][1] + "）</small></span></span>"; }).join("");
+    return '<span class="cz-r17pick">' + pick + pans + "</span>" +
       '<span class="cz-r17l vp2">Phase 2: ' + RD17.p2 + ' servers (peak ' + PK2 + ' users; about ' + RD17.p2s + ' with spares)<small class="zhs">Phase 2：' + RD17.p2 + ' 台（巔峰 ' + PK2 + ' 人，含備援約 ' + RD17.p2s + ' 台）</small></span>' +
-      '<span class="cz-r17s vp1">8 GPUs × 3 slots × NP 5 = 15 users per GPU (Qwen3.6 35B; one GPU measured 12/30)<small class="zhs">8 GPU × 3 slots × NP 5＝每卡 15 人（Qwen3.6 35B；12/30 單卡實測）</small></span>' +
       '<span class="cz-r17s vp2">Users per GPU: Gemma 4 26B Basalt ≥19 · Qwen3.6 llama.cpp about 10 · Qwen3.8 llama.cpp about 5<small class="zhs">每卡人數：Gemma 4 26B Basalt ≥19 人・Qwen3.6 llama.cpp 約 10 人・Qwen3.8 llama.cpp 約 5 人</small></span>' +
-      '<span class="cz-r17s vp1">Per user at NP 5: Qwen3.6 22.2, Gemma 20.3 tok/s (median, typical). ≥20 excellent, 10–20 acceptable, <10 not recommended.<small class="zhs">NP 5 每人：Qwen3.6 22.2、Gemma 20.3 tok/s（中位數、一般情境）。≥20 速度優異、10～20 尚可、<10 不建議。</small></span>' +
       '<span class="cz-r17s vp2">Bar: first word p95 ≤5 s, ≥20 tok/s per user. Normal use: Phase 2 ' + RD17.p2n + ' servers. Three models one third each (assumed).<small class="zhs">門檻：首字 p95 ≤5 秒、每人 ≥20 tok/s。平時：Phase 2 ' + RD17.p2n + ' 台。三個模型各占 1／3（假設）。</small></span>' +
       '<span class="cz-r17s">R&D 12/30<small class="zhs">研發部 12/30</small> <span class="cz-r17i" tabindex="0" title="12/15 preliminary (vLLM 50 per GPU, 3 s bar, 1 server), superseded by 12/17. 12/15 初步（vLLM 每卡 50 人、3 秒門檻、1 台），已被 12/17 取代。">ⓘ</span></span>';
   }
@@ -1622,10 +1628,10 @@
   /* David 12/28 「可附上分流research進行動畫」: Phase 1 routing on the one-GPU basis (8 GPUs, three models each, 5 users per model), animated */
   function visRoute8() {
     /* David 1/2 「你要做示意圖或動畫就要有不同model的切換」: one diagram per model, same setup as the 2.2 conclusion (typical) */
-    var MOD = [["Qwen3.6 35B", 5, 120, "8 × 15", ["1 GPU measured (3 slots × NP 5): 22.2 tok/s per user; whole machine not run in this layout. Memory 69.5 GB per GPU (load measured).", "單卡實測（3 slots × NP 5）：每人 22.2 tok/s；整台此擺法未跑。每卡顯存 69.5 GB（載入實測）。"]],
-      ["Gemma 4 26B", 5, 120, "8 × 15", ["1 GPU measured (3 slots × NP 5): 20.3 tok/s per user; whole machine not run in this layout. Memory 59.7 GB per GPU (load measured).", "單卡實測（3 slots × NP 5）：每人 20.3 tok/s；整台此擺法未跑。每卡顯存 59.7 GB（載入實測）。"]],
-      ["Inkling 2 Mini", 3, 70, "8 × 9 seats", ["Whole machine measured 12/31 (70 users, 3 slots × NP 3): 18.1 tok/s per user; memory 55.1 GB per GPU. The other 30% goes to the 4-GPU machine (7.5 per GPU, lighter).", "12/31 整台實測（70 人，3 slots × NP 3）：每人 18.1 tok/s；每卡 55.1 GB。另外 30% 放 4 卡那台（每卡 7.5 人，較輕）。"]],
-      ["Qwen3.8 27B", 3, 70, "8 × 9 seats", ["Whole machine measured 12/31 (70 users, 3 slots × NP 3): 12.6 tok/s per user; memory 53.2 GB per GPU. The other 30% goes to the 4-GPU machine (7.5 per GPU, lighter).", "12/31 整台實測（70 人，3 slots × NP 3）：每人 12.6 tok/s；每卡 53.2 GB。另外 30% 放 4 卡那台（每卡 7.5 人，較輕）。"]]];
+    var MOD = [["Qwen3.6 35B", 5, 120, "8 × 15", ["1 GPU measured: 22.2 tok/s per user, 69.5 GB per GPU.", "單卡實測：每人 22.2 tok/s、每卡 69.5 GB。"]],
+      ["Gemma 4 26B", 5, 120, "8 × 15", ["1 GPU measured: 20.3 tok/s per user, 59.7 GB per GPU.", "單卡實測：每人 20.3 tok/s、每卡 59.7 GB。"]],
+      ["Inkling 2 Mini", 3, 70, "8 × 9 seats", ["12/31 whole machine, 70 users: 18.1 tok/s per user, 55.1 GB per GPU; the other 30 users on a 4-GPU machine.", "12/31 整台 70 人實測：每人 18.1 tok/s、每卡 55.1 GB；另 30 人放 4 卡那台。"]],
+      ["Qwen3.8 27B", 3, 70, "8 × 9 seats", ["12/31 whole machine, 70 users: 12.6 tok/s per user, 53.2 GB per GPU; the other 30 users on a 4-GPU machine.", "12/31 整台 70 人實測：每人 12.6 tok/s、每卡 53.2 GB；另 30 人放 4 卡那台。"]]];
     var bi = function (en, zh) { return en + '<small class="zhs">' + zh + "</small>"; };
     var one = function (M, mi) {
     var nm = M[0], NPv = M[1], C3 = [[nm + " slot 1", "#4fd1b0", "slot 1"], [nm + " slot 2", "#3fb597", "slot 2"], [nm + " slot 3", "#6fdcc0", "slot 3"]];
@@ -1644,8 +1650,8 @@
       '<rect x="' + (lx - 60) + '" y="' + (ly - 28) + '" width="120" height="56" rx="6" fill="rgba(214,178,107,.14)" stroke="#d6b26b" stroke-width="2"/><text x="' + lx + '" y="' + (ly + 6) + '" text-anchor="middle" fill="#f3efe5" font-size="18" font-weight="700">LiteLLM</text>' +
       cards + '<g class="cz-r8dots">' + dots + "</g></svg>";
     return '<div data-czr8p="' + mi + '"' + (mi ? " hidden" : "") + '><p class="cz-sub">' + bi("Routing: LiteLLM sends each request to the least busy slot (" + nm + ", 8 GPUs × 3 slots × NP " + NPv + ")", "分流：LiteLLM 把每個請求送到最空的 slot（" + nm + "，8 GPU × 3 slots × NP " + NPv + "）") + "</p>" + svg +
-      tbl(["slot", bi("NP per GPU", "每卡人數（NP）"), bi("GPUs", "卡數"), bi("Seats in all", "整台座位")],
-        C3.map(function (m) { return ['<i class="cz-rsw" style="background:' + m[1] + '"></i>' + m[0], String(NPv), "8", String(8 * NPv)]; }).concat([[bi("Total", "合計"), String(3 * NPv), "8", String(24 * NPv) + (M[2] !== 24 * NPv ? bi(" (" + M[2] + " users)", "（" + M[2] + " 人）") : "")]])) +
+      /* David 1/2 「看不懂」: one line instead of the per-slot table */
+      '<p style="text-align:center;font-size:20px;font-weight:700;color:#f3ead8;margin:6px 0 4px">' + bi("3 slots × " + NPv + " per slot = " + 3 * NPv + " per GPU → 8 GPUs × " + 3 * NPv + " = " + 24 * NPv + (M[2] !== 24 * NPv ? " seats (" + M[2] + " users)" : " users"), "每卡 3 slots × 每 slot " + NPv + " 人 ＝ " + 3 * NPv + " 人 → 8 卡 × " + 3 * NPv + " ＝ " + 24 * NPv + (M[2] !== 24 * NPv ? " 個座位（放 " + M[2] + " 人）" : " 人")) + "</p>" +
       '<p class="cz-fine">' + bi(M[4][0], M[4][1]) + ' <a href="litellm-report.html">' + bi("LiteLLM routing research →", "LiteLLM 分流研究 →") + "</a></p></div>"; };
     return '<div class="cz-route cz-vroute" id="plan-routing"><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 8px">' +
       MOD.map(function (M, mi) { return '<button type="button" data-czr8="' + mi + '" style="font:inherit;font-size:17px;padding:4px 12px;cursor:pointer;border:1px solid ' + (mi ? "rgba(201,191,169,.4);background:transparent;color:#c9bfa9" : "#e8d98a;background:rgba(232,217,138,.15);color:#f3ead8") + '">' + M[0] + "</button>"; }).join("") + "</div>" +
@@ -2656,7 +2662,7 @@ document.addEventListener("click", function (e) { var b = e.target.closest && e.
 document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-cz21]"); if (!b) return; var v = b.getAttribute("data-cz21"), box = b.parentElement.parentElement;
   box.querySelectorAll("[data-cz21]").forEach(function (x) { var on = x === b; x.style.borderColor = on ? "#e8d98a" : "rgba(201,191,169,.4)"; x.style.background = on ? "rgba(232,217,138,.15)" : "transparent"; x.style.color = on ? "#f3ead8" : "#c9bfa9"; });
   box.querySelectorAll("[data-cz21p]").forEach(function (d) { d.hidden = d.getAttribute("data-cz21p") !== v; }); });
-/* 2.2 routing diagram model switch (data-czr8 buttons, data-czr8p panels) */
-document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-czr8]"); if (!b) return; var v = b.getAttribute("data-czr8"), box = b.parentElement.parentElement;
-  box.querySelectorAll("[data-czr8]").forEach(function (x) { var on = x === b; x.style.borderColor = on ? "#e8d98a" : "rgba(201,191,169,.4)"; x.style.background = on ? "rgba(232,217,138,.15)" : "transparent"; x.style.color = on ? "#f3ead8" : "#c9bfa9"; });
-  box.querySelectorAll("[data-czr8p]").forEach(function (d) { d.hidden = d.getAttribute("data-czr8p") !== v; }); });
+/* model switch shared by the Phase 1 servers card (data-czrd) and the routing diagram (data-czr8): same model order, clicking either sets both */
+document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-czrd],[data-czr8]"); if (!b) return; var v = b.getAttribute("data-czrd") || b.getAttribute("data-czr8");
+  document.querySelectorAll("[data-czrd],[data-czr8]").forEach(function (x) { var on = (x.getAttribute("data-czrd") || x.getAttribute("data-czr8")) === v; x.style.borderColor = on ? "#e8d98a" : "rgba(201,191,169,.4)"; x.style.background = on ? "rgba(232,217,138,.15)" : "transparent"; x.style.color = on ? "#f3ead8" : "#c9bfa9"; });
+  document.querySelectorAll("[data-czrdp],[data-czr8p]").forEach(function (d) { d.hidden = (d.getAttribute("data-czrdp") || d.getAttribute("data-czr8p")) !== v; }); });
