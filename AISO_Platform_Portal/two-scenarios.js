@@ -297,17 +297,23 @@ window.TSTubes = (() => {
           `</tbody></table></div><p style="margin:4px 0 0;font-size:16px;color:#c9bfa9">${esc(T_("tok/s: green ≥ 20, amber 10–20, red < 10; first token: green ≤ 5 s, amber > 5 s. Gold outline = the setting picked above. 6 per GPU measured 12/31, others 12/30.", "tok/s：綠 ≥20、橘 10～20、紅 <10；首字：綠 ≤5 秒、橘 >5 秒。金框＝上面選的設定。每卡 6 人為 12/31 實測，其餘 12/30。"))}</p>`; } } }
     if (!three) {
       const XW = { "Qwen3.6 35B": [[21.6, 4.7, 80.4, 25.5], [31.2, 6.3, 80.4, 19.0]], "Gemma 4 26B": [[20.4, 4.0, 69.1, 26.3], [27.8, 4.7, 69.1, 20.9]], "Inkling 2 Mini": [[10.8, 1.9, 73.8, 58.0, "no"], [15.9, 2.3, 73.8, 53.1]], "Qwen3.8 27B": [[8.5, 2.3, 89.6, 50.9], [11.8, 2.6, 89.6, 45.7]] };
-      const gd = v => (v == null ? ["#c9bfa9", T_("speed not measured", "速度未實測")] : v >= 20 ? ["#6fdc9a", T_("excellent", "優異")] : v >= 10 ? ["#e8c46a", T_("acceptable", "尚可")] : ["#ef8f78", T_("not recommended", "不建議")]);
+      const gd = v => (v == null ? ["#c9bfa9", T_("speed not measured", "速度未實測")] : v >= 20 ? ["#6fdc9a", T_("suitable", "適合")] : v >= 10 ? ["#e8c46a", T_("acceptable", "尚可")] : ["#ef8f78", T_("not recommended", "不建議")]);
       const mc = g => (g > CARD ? COL.x : g > LIM ? "#e8c46a" : "#f3ead8"), mem = g => `<b style="color:${mc(g)}">${g.toFixed(1)} / 96 GB</b>` + (g > CARD ? esc(T_(" (does not fit)", "（放不下）")) : g > LIM ? esc(T_(" ⚠ under 10% left", " ⚠ 剩不到 10%")) : "");
       const rT = (() => { if (!MED[nm]) return -1; const a = MED[nm][0]; let k = -1; a.forEach((v, q) => { if (v != null && v >= 20) k = q; }); if (k < 0) a.forEach((v, q) => { if (v != null && v >= 10) k = q; }); return k; })(), bP = rT >= 0 ? [1, 3, 4, 5][rT] : P, bu = 3 * bP, nG = Math.ceil(100 / bu);
       const pt = perCopy(R[cst.i], 0, bP), gM = ((R[cst.i].meas3 || {})[bP] || {}).gb, tT = gM != null ? gM : pt ? 3 * (pt[0] + pt[1] + pt[2]) : null, mT = rT >= 0 ? MED[nm][0][rT] : null, fT = rT >= 0 ? TTF[nm][0][rT] : null, sT = rT >= 0 && SLW[nm] ? SLW[nm][0][rT] : null;
       const N_ = N, N2 = nG <= 8 ? 8 : nG; { const N = N2; var hw = N >= 8 ? (N % 8 ? T_(Math.ceil(N / 8) + " machines, " + N + " GPUs", Math.ceil(N / 8) + " 台，共 " + N + " 卡") : N === 8 ? T_("one machine, 8 GPUs", "一台 8 卡") : T_(N / 8 + " machines × 8 GPUs", N / 8 + " 台 8 卡")) : T_(N + " GPU" + (N > 1 ? "s" : ""), N + " 卡"); }
       const gT = tT != null && tT > CARD ? [COL.x, T_("does not fit", "放不下")] : gd(mT), x = XW[nm], u50 = x && x[0][0] < 10, xe = x ? x[u50 ? 1 : 0] : null;
       const XT = { "Qwen3.6 35B": [[30.8, 19.6, 68.9, 5.2], [42.0, 26.3, 68.9, 3.8]], "Gemma 4 26B": [[28.1, 15.4, 57.6, 5.6], [43.9, 18.3, 57.6, 3.9]], "Inkling 2 Mini": [[18.1, 10.1, 55.1, 7.2], [22.6, 12.0, 55.1, 5.0]], "Qwen3.8 27B": [[12.6, 8.7, 53.2, 8.1], [14.5, 9.2, 53.2, 5.8]] }, y = XT[nm], tu50 = y && y[0][0] < 10, xt = y ? y[tu50 ? 1 : 0] : null;
+      /* David 1/2 「下面2.2配置應該參照這裡一樣邏輯」: verdict line lists all four models, same colours and words as the 2.1 list */
+      const NMS = ["Gemma 4 26B", "Qwen3.6 35B", "Qwen3.8 27B", "Inkling 2 Mini"];
+      const mli = rows => `<ul style="margin:2px 0 2px 40px;padding:0;font-size:17px">` + rows.map(([n, v, g, no]) => { const c = g > CARD ? [COL.x, T_("does not fit", "放不下")] : no ? ["#ef8f78", T_("not recommended", "不建議")] : gd(v);
+        return `<li style="color:${c[0]}${n === nm ? ";font-weight:700" : ""}">${esc(n + T_(": ", "：") + c[1] + (g > CARD || v == null ? "" : T_(" · " + v.toFixed(1) + " tok/s per user", "・每人 " + v.toFixed(1) + " tok/s")))}</li>`; }).join("") + "</ul>";
+      const whole = (D, k) => mli(NMS.map(n => [n, D[n][k][0], D[n][k][2], D[n][k][4] === "no"]));
+      const one = q => mli(NMS.map(n => { const kk = [1, 3, 4, 5].indexOf(q), pc = perCopy(R.filter(r => r.name === n)[0], 0, q), g = pc ? 3 * (pc[0] + pc[1] + pc[2]) : 0; return [n, MED[n] ? MED[n][0][kk] : null, g, false]; }));
       const gx = d => (d[4] === "no" ? ["#ef8f78", T_("not recommended (46% of answers < 10)", "不建議（46% 回答 <10）")] : gd(d[0])); /* David 1/2 「標不建議」: Inkling extreme 70 */
       const blk = (n, sc, d, f50) => h2(n, esc(sc + (f50 ? T_(": PRO6000 two machines × 8 GPUs (50 users each)", "：Pro6000 兩台 8 卡（每台 50 人）") : T_(": PRO6000 two machines (8 + 4 GPUs)", "：Pro6000 兩台（8 卡＋4 卡）")))) +
         l2("Best setup: ", "最佳配置：", esc(T_("3 slots × NP 3 per GPU", "每卡 3 slots × NP 3"))) +
-        l2("Verdict: ", "評斷標準：", `<b style="color:${gx(d)[0]}">${esc(gx(d)[1])}</b>`) +
+        l2("Verdict: ", "評斷標準：", "") + whole(f50 ? (d === xe ? XW : XT) : (d === xe ? XW : XT), f50 ? 1 : 0) +
         l2("A. Memory: ", "A. 記憶體容量：", T_("per GPU ", "每卡 ") + mem(d[2]), 1) +
         l2("B. TPS: ", "B. TPS：", tps(d[0], d[1], d[3]), 1);
       const tps = (m, sl, f, src) => `<b style="color:${gd(m)[0]}">${esc(T_("per user " + m.toFixed(1), "每人 " + m.toFixed(1)))}</b>` + esc((sl != null ? T_(" / slowest " + sl.toFixed(1), "／最慢 " + sl.toFixed(1)) : "") + " tok/s" + T_("; ", "；")) + `<span style="color:${f > 5 ? "#e8c46a" : "#6fdc9a"}">${esc(T_("first token " + f + " s", "首字 " + f + " 秒"))}</span>` + (src ? esc(T_(" (" + src + ")", "（" + src + "）")) : "");
@@ -316,7 +322,7 @@ window.TSTubes = (() => {
         `<p style="margin:0;font-size:18px;font-weight:700;color:#f3ead8">${esc(T_("Conclusion", "結論"))} <span style="font-size:16px;color:#c9bfa9;font-weight:400">${esc(nm)}</span></p>` +
         (nG <= 8 ? h2(1, esc(T_("Typical: PRO6000 ", "一般情境：Pro6000 ") + hw)) +
         l2("Best setup: ", "最佳配置：", esc(T_("3 slots × NP " + bP + " per GPU (" + bu + " users)", "每卡 3 slots × NP " + bP + "（" + bu + " 人）"))) +
-        l2("Verdict: ", "評斷標準：", `<b style="color:${gT[0]}">${esc(gT[1])}</b>`) +
+        l2("Verdict: ", "評斷標準：", "") + one(bP) +
         l2("A. Memory: ", "A. 記憶體容量：", tT != null ? T_("per GPU ", "每卡 ") + mem(tT) + (gM != null ? "" : esc(T_(" (2.1 formula)", "（2.1 公式）"))) : "—", 1) +
         l2("B. TPS: ", "B. TPS：", mT != null ? tps(mT, sT, fT) : esc(T_("not measured", "未實測")), 1)
         : xt ? blk(1, T_("Typical", "一般情境"), xt, tu50) : "") +
