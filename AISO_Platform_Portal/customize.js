@@ -1991,7 +1991,7 @@
         /* David 12/31 「目的是什麼 公式 以及相對應實測的數據 得到結論」: four labelled parts */
         var lb = function (en, zh) { return '<b style="display:inline-block;min-width:88px;color:#e8d98a">' + bi(en, zh) + "</b>"; };
         return '<div style="border:2px solid #e8d98a;padding:8px 12px;margin:0 0 10px">' +
-          '<p style="margin:0 0 4px;font-size:18px">' + lb("Purpose", "目的") + bi("users per 96 GB card (3 slots)", "一張 96 GB 卡（3 slots）放幾人") + "</p>" +
+          '<p style="margin:0 0 4px;font-size:18px">' + lb("Purpose", "目的") + bi("How many slots fit on one PRO6000 GPU, and how many users each slot can serve at once (concurrency)", "一張 Pro6000 卡能放多少 slot，每個 slot 能同時讓多少 user（concurrency）使用") + "</p>" +
           '<p style="margin:0 0 4px;font-size:18px">' + lb("Formula", "公式") + "x＝" + bi("runtime + KV/token × length", "每人開銷＋每 token KV × 長度") + "；y＝" + bi("weights", "權重") + "＋NP × x；z＝3 × y（GB）</p>" +
           '<p style="margin:0;font-size:18px">' + lb("Measured", "實測") + '<span style="color:#6fdc9a">' + bi("green ≤86.4", "綠 ≤86.4") + '</span>・<span style="color:' + A + '">' + bi("tight 86.4–96", "緊繃 86.4～96") + '</span>・<span style="color:' + R + '">' + bi("&gt;96 does not fit", "&gt;96 放不下") + "</span></p>" + body +
           '<p style="margin:8px 0 2px;font-size:18px">' + lb("Conclusion", "結論") + bi("formula within ±5% of measured. Typical: 15 per GPU for all. Extreme: Gemma 15, Qwen3.6 and Inkling 12, Qwen3.8 6.", "公式和實測差 ±5% 內。一般：每卡 15 人都可以。極端：Gemma 15 人、Qwen3.6 與 Inkling 12 人、Qwen3.8 6 人。") + "</p></div>"; })();
