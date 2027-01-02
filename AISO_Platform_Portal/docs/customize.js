@@ -1621,28 +1621,35 @@
      Every number is an estimate (NP 30 per GPU assumed); the LiteLLM evidence is quoted from the research page as it states it. ---------- */
   /* David 12/28 「可附上分流research進行動畫」: Phase 1 routing on the one-GPU basis (8 GPUs, three models each, 5 users per model), animated */
   function visRoute8() {
-    /* David 12/30 「這邊也要相對應調整」「這也是都是舊的資料」: one model, 3 slots per GPU × NP 5 (12/30 one-GPU measurement) */
-    var C3 = [["Qwen3.6 35B slot 1", "#4fd1b0", "slot 1"], ["Qwen3.6 35B slot 2", "#3fb597", "slot 2"], ["Qwen3.6 35B slot 3", "#6fdcc0", "slot 3"]];
+    /* David 1/2 「你要做示意圖或動畫就要有不同model的切換」: one diagram per model, same setup as the 2.2 conclusion (typical) */
+    var MOD = [["Qwen3.6 35B", 5, 120, "8 × 15", ["1 GPU measured (3 slots × NP 5): 22.2 tok/s per user; whole machine not run in this layout. Memory 69.5 GB per GPU (load measured).", "單卡實測（3 slots × NP 5）：每人 22.2 tok/s；整台此擺法未跑。每卡顯存 69.5 GB（載入實測）。"]],
+      ["Gemma 4 26B", 5, 120, "8 × 15", ["1 GPU measured (3 slots × NP 5): 20.3 tok/s per user; whole machine not run in this layout. Memory 59.7 GB per GPU (load measured).", "單卡實測（3 slots × NP 5）：每人 20.3 tok/s；整台此擺法未跑。每卡顯存 59.7 GB（載入實測）。"]],
+      ["Inkling 2 Mini", 3, 70, "8 × 9 seats", ["Whole machine measured 12/31 (70 users, 3 slots × NP 3): 18.1 tok/s per user; memory 55.1 GB per GPU. The other 4-GPU machine (30 users) not measured.", "12/31 整台實測（70 人，3 slots × NP 3）：每人 18.1 tok/s；每卡 55.1 GB。另一台 4 卡（30 人）未實測。"]],
+      ["Qwen3.8 27B", 3, 70, "8 × 9 seats", ["Whole machine measured 12/31 (70 users, 3 slots × NP 3): 12.6 tok/s per user; memory 53.2 GB per GPU. The other 4-GPU machine (30 users) not measured.", "12/31 整台實測（70 人，3 slots × NP 3）：每人 12.6 tok/s；每卡 53.2 GB。另一台 4 卡（30 人）未實測。"]]];
+    var bi = function (en, zh) { return en + '<small class="zhs">' + zh + "</small>"; };
+    var one = function (M, mi) {
+    var nm = M[0], NPv = M[1], C3 = [[nm + " slot 1", "#4fd1b0", "slot 1"], [nm + " slot 2", "#3fb597", "slot 2"], [nm + " slot 3", "#6fdcc0", "slot 3"]];
     var W = 800, H = 330, lx = W / 2, uy = 36, ly = 118, cw = 94, ch = 100, gy = 210, gx = (W - 8 * cw) / 2;
     var cards = "", paths = "", dots = "";
     for (var i = 0; i < 8; i++) {
-      var x = gx + i * cw, y = gy, cx = x + (cw - 6) / 2, id = "czR8p" + i;
+      var x = gx + i * cw, y = gy, cx = x + (cw - 6) / 2, id = "czR8p" + mi + "_" + i;
       paths += '<path id="' + id + '" d="M' + lx + " " + (ly + 28) + " C" + lx + " " + (ly + 70) + " " + cx + " " + (gy - 50) + " " + cx + " " + gy + '" fill="none" stroke="rgba(157,184,140,.45)" stroke-width="1.5"/>';
       cards += '<g><rect x="' + x + '" y="' + y + '" width="' + (cw - 6) + '" height="' + ch + '" rx="6" fill="rgba(255,255,255,.04)" stroke="#a89c88"/><text x="' + (x + 8) + '" y="' + (y + 20) + '" fill="#f3efe5" font-size="15" font-weight="700">GPU ' + (i + 1) + "</text>" +
-        C3.map(function (m, k) { var by = y + 30 + k * 22; return '<rect x="' + (x + 6) + '" y="' + by + '" width="' + (cw - 18) + '" height="17" rx="3" fill="rgba(255,255,255,.06)"/><rect class="cz-r8bar" x="' + (x + 6) + '" y="' + by + '" width="' + (cw - 18) + '" height="17" rx="3" fill="' + m[1] + '" style="animation-delay:' + ((i * 3 + k) * 0.17).toFixed(2) + 's"/><text x="' + (x + 10) + '" y="' + (by + 13) + '" fill="#14110d" font-size="12" font-weight="700">' + m[2] + " ×5</text>"; }).join("") + "</g>";
+        C3.map(function (m, k) { var by = y + 30 + k * 22; return '<rect x="' + (x + 6) + '" y="' + by + '" width="' + (cw - 18) + '" height="17" rx="3" fill="rgba(255,255,255,.06)"/><rect class="cz-r8bar" x="' + (x + 6) + '" y="' + by + '" width="' + (cw - 18) + '" height="17" rx="3" fill="' + m[1] + '" style="animation-delay:' + ((i * 3 + k) * 0.17).toFixed(2) + 's"/><text x="' + (x + 10) + '" y="' + (by + 13) + '" fill="#14110d" font-size="12" font-weight="700">' + m[2] + " ×" + NPv + "</text>"; }).join("") + "</g>";
       for (var k = 0; k < 3; k++) dots += '<circle r="4" fill="' + C3[k][1] + '"><animateMotion dur="2.4s" repeatCount="indefinite" begin="' + ((i * 3 + k) * 0.1).toFixed(1) + 's"><mpath href="#' + id + '"/></animateMotion></circle>';
     }
-    var svg = '<svg class="cz-rsvg cz-r8" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Users to LiteLLM to 8 GPUs, Qwen3.6 35B in 3 slots on each GPU, NP 5 per slot">' + paths +
-      '<rect x="' + (lx - 70) + '" y="' + (uy - 28) + '" width="140" height="50" rx="6" fill="rgba(255,255,255,.06)" stroke="#a89c88"/><text x="' + lx + '" y="' + (uy - 2) + '" text-anchor="middle" fill="#f3efe5" font-size="20" font-weight="700">120</text><text x="' + lx + '" y="' + (uy + 16) + '" text-anchor="middle" fill="#cfc7b4" font-size="14">8 × 15</text>' +
+    var svg = '<svg class="cz-rsvg cz-r8" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Users to LiteLLM to 8 GPUs, ' + nm + ' in 3 slots on each GPU, NP ' + NPv + ' per slot">' + paths +
+      '<rect x="' + (lx - 70) + '" y="' + (uy - 28) + '" width="140" height="50" rx="6" fill="rgba(255,255,255,.06)" stroke="#a89c88"/><text x="' + lx + '" y="' + (uy - 2) + '" text-anchor="middle" fill="#f3efe5" font-size="20" font-weight="700">' + M[2] + '</text><text x="' + lx + '" y="' + (uy + 16) + '" text-anchor="middle" fill="#cfc7b4" font-size="14">' + M[3] + "</text>" +
       '<path d="M' + lx + " " + (uy + 22) + " L" + lx + " " + (ly - 28) + '" stroke="#d6b26b" stroke-width="2"/>' +
       '<rect x="' + (lx - 60) + '" y="' + (ly - 28) + '" width="120" height="56" rx="6" fill="rgba(214,178,107,.14)" stroke="#d6b26b" stroke-width="2"/><text x="' + lx + '" y="' + (ly + 6) + '" text-anchor="middle" fill="#f3efe5" font-size="18" font-weight="700">LiteLLM</text>' +
       cards + '<g class="cz-r8dots">' + dots + "</g></svg>";
-    var bi = function (en, zh) { return en + '<small class="zhs">' + zh + "</small>"; };
-    return '<div class="cz-route cz-vroute" id="plan-routing"><p class="cz-sub">' + bi("Routing: LiteLLM sends each request to the least busy slot (Qwen3.6 35B, 8 GPUs × 3 slots × NP 5)", "分流：LiteLLM 把每個請求送到最空的 slot（Qwen3.6 35B，8 GPU × 3 slots × NP 5）") + "</p>" + svg +
-      tbl(["slot", bi("NP per GPU", "每卡人數（NP）"), bi("GPUs", "卡數"), bi("Users in all", "整台人數")],
-        C3.map(function (m) { return ['<i class="cz-rsw" style="background:' + m[1] + '"></i>' + m[0], "5", "8", "40"]; }).concat([[bi("Total", "合計"), "15", "8", "120"]])) +
-      '<p class="cz-fine">' + bi("Measured 12/30 on one GPU (3 slots × NP 5): 22.2 tok/s per user, 258 tok/s per GPU; the whole 8-GPU setup has not been run. Memory per GPU 69.5 GB (load measured). LiteLLM routing was measured on two PRO6000 GPUs.", "12/30 單卡實測（3 slots × NP 5）：每人 22.2 tok/s、整卡 258 tok/s；整台 8 卡尚未實跑。每卡顯存 69.5 GB（載入實測）。LiteLLM 分流在兩張 PRO6000 實測。") +
-      ' <a href="litellm-report.html">' + bi("LiteLLM routing research →", "LiteLLM 分流研究 →") + "</a></p></div>";
+    return '<div data-czr8p="' + mi + '"' + (mi ? " hidden" : "") + '><p class="cz-sub">' + bi("Routing: LiteLLM sends each request to the least busy slot (" + nm + ", 8 GPUs × 3 slots × NP " + NPv + ")", "分流：LiteLLM 把每個請求送到最空的 slot（" + nm + "，8 GPU × 3 slots × NP " + NPv + "）") + "</p>" + svg +
+      tbl(["slot", bi("NP per GPU", "每卡人數（NP）"), bi("GPUs", "卡數"), bi("Seats in all", "整台座位")],
+        C3.map(function (m) { return ['<i class="cz-rsw" style="background:' + m[1] + '"></i>' + m[0], String(NPv), "8", String(8 * NPv)]; }).concat([[bi("Total", "合計"), String(3 * NPv), "8", String(24 * NPv) + (M[2] !== 24 * NPv ? bi(" (" + M[2] + " users)", "（" + M[2] + " 人）") : "")]])) +
+      '<p class="cz-fine">' + bi(M[4][0], M[4][1]) + ' <a href="litellm-report.html">' + bi("LiteLLM routing research →", "LiteLLM 分流研究 →") + "</a></p></div>"; };
+    return '<div class="cz-route cz-vroute" id="plan-routing"><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 8px">' +
+      MOD.map(function (M, mi) { return '<button type="button" data-czr8="' + mi + '" style="font:inherit;font-size:17px;padding:4px 12px;cursor:pointer;border:1px solid ' + (mi ? "rgba(201,191,169,.4);background:transparent;color:#c9bfa9" : "#e8d98a;background:rgba(232,217,138,.15);color:#f3ead8") + '">' + M[0] + "</button>"; }).join("") + "</div>" +
+      MOD.map(one).join("") + "</div>";
   }
   function visRouting(res, phase) {
     if (phase.n === 1) return visRoute8();
@@ -2643,3 +2650,7 @@ document.addEventListener("click", function (e) { var b = e.target.closest && e.
 document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-cz21]"); if (!b) return; var v = b.getAttribute("data-cz21"), box = b.parentElement.parentElement;
   box.querySelectorAll("[data-cz21]").forEach(function (x) { var on = x === b; x.style.borderColor = on ? "#e8d98a" : "rgba(201,191,169,.4)"; x.style.background = on ? "rgba(232,217,138,.15)" : "transparent"; x.style.color = on ? "#f3ead8" : "#c9bfa9"; });
   box.querySelectorAll("[data-cz21p]").forEach(function (d) { d.hidden = d.getAttribute("data-cz21p") !== v; }); });
+/* 2.2 routing diagram model switch (data-czr8 buttons, data-czr8p panels) */
+document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-czr8]"); if (!b) return; var v = b.getAttribute("data-czr8"), box = b.parentElement.parentElement;
+  box.querySelectorAll("[data-czr8]").forEach(function (x) { var on = x === b; x.style.borderColor = on ? "#e8d98a" : "rgba(201,191,169,.4)"; x.style.background = on ? "rgba(232,217,138,.15)" : "transparent"; x.style.color = on ? "#f3ead8" : "#c9bfa9"; });
+  box.querySelectorAll("[data-czr8p]").forEach(function (d) { d.hidden = d.getAttribute("data-czr8p") !== v; }); });
