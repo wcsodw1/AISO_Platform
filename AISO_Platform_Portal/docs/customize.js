@@ -1973,7 +1973,11 @@
           (ok.length ? li("Under the limit: " + ok.join(", ") + " GB", "在上限內：" + ok.join("、") + " GB") : "") +
           (warn.length ? li("Over the 86.4 GB safe limit: " + warn.join(", ") + " GB (ran fine on 12/30)", "超過 86.4 GB 保守上限：" + warn.join("、") + " GB（12/30 實測跑得動）") : "") +
           (no.length ? li("Over a full card: " + no.join(", ") + " GB, " + 3 * P + " users per GPU does not fit", "超過整張卡：" + no.join("、") + " GB，每卡 " + 3 * P + " 人放不下") : "");
-        lis += li("Speed decides (slowest user ≥ 10 tok/s): " + byu.map(function (b) { return b[1].join(", ") + " " + b[0] + " per GPU"; }).join("; "), "速度才是關鍵（最慢的人 ≥ 10 tok/s）：" + byu.map(function (b) { return b[1].join("、") + " 每卡 " + b[0] + " 人"; }).join("；"));
+        /* David 1/2 「選完配置下面要有一個model的list 綠色(適合), 黃色(尚可), 紅色(不建議) 與下面2.2邏輯相同」: per-user median at this setup (≥20 / 10–20 / <10), over 96 GB = does not fit */
+        var mlist = M4.map(function (r, i) { var g = gs[i], v = P === 2 ? window.CZ_SIX[r[0]][s][1] : r[6 + s][NPS.indexOf(P)], c, t;
+          if (g > CARD) { c = R; t = bi("does not fit", "放不下"); } else if (v == null) { c = "#c9bfa9"; t = bi("not run", "沒跑"); } else if (v >= 20) { c = G; t = bi("suitable", "適合"); } else if (v >= 10) { c = A; t = bi("acceptable", "尚可"); } else { c = R; t = bi("not recommended", "不建議"); }
+          return '<li style="color:' + c + '"><b>' + r[0] + "</b>：" + t + (v != null && g <= CARD ? bi(" · " + v.toFixed(1) + " tok/s per user", "・每人 " + v.toFixed(1) + " tok/s") : "") + "</li>"; }).join("");
+        lis += "<li>" + bi("Models at " + 3 * P + " per GPU:", "每卡 " + 3 * P + " 人各模型：") + '<ul style="margin:2px 0 0 18px">' + mlist + "</ul></li>";
         return '<div style="border:1px solid rgba(232,217,138,.45);padding:10px 12px">' +
           '<p style="font-size:20px;font-weight:700;margin:0 0 8px;color:#f3ead8">' + bi(s ? "Extreme · 66,048 tokens per user" : "Typical · 4,608 tokens per user", s ? "極端・每人 66,048 tokens" : "一般・每人 4,608 tokens") + "</p>" +
           st("①", "KV per user (GB)", "每人 KV（GB）", "KV per user = runtime per user + KV per token × length", "每人 KV ＝ 每人開銷 ＋ 每 token KV × 每人長度",
@@ -2006,8 +2010,7 @@
          the formula line, the Gemma worked example and the full measured tables are dropped or folded; the two step-by-step groups stay (David asked for them) */
       var tbtn = function (v, en, zh) { return '<button type="button" data-cz21="' + v + '" style="font-size:17px;padding:6px 16px;cursor:pointer;border:1px solid ' + (v ? "rgba(201,191,169,.4);background:transparent;color:#c9bfa9" : "#e8d98a;background:rgba(232,217,138,.15);color:#f3ead8") + '">' + bi(en, zh) + "</button>"; };
       /* David 1/1 「一般跟極端可以點擊分開」: one scenario at a time, typical first */
-      return box1('<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px">' + tbtn(0, "Typical · 4,608 per user", "一般・每人 4,608") + tbtn(1, "Extreme · 66,048 per user", "極端・每人 66,048") + "</div>" +
-        '<p style="font-size:19px;margin:0 0 8px;font-weight:700;color:#e8d98a">' + bi("Step by step (3 slots): formula (gold box) → numbers put in (small, example) → result", "一步步代入（3 slots）：公式（金框）→ 代入數字（小字，舉例）→ 結果") + "</p>" +
+      return box1('<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;align-items:center"><b style="font-size:17px;color:#e8d98a;min-width:88px">' + bi("Use case", "使用情境") + "</b>" + tbtn(0, "Typical · 4,608 per user", "一般・每人 4,608") + tbtn(1, "Extreme · 66,048 per user", "極端・每人 66,048") + "</div>" +
         '<div style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px">' + [1, 2, 3, 4, 5].map(function (P) { return '<button type="button" data-cz21n="' + P + '" style="font-size:17px;padding:4px 12px;cursor:pointer;border:1px solid ' + (P === 5 ? "#e8d98a;background:rgba(232,217,138,.15);color:#f3ead8" : "rgba(201,191,169,.4);background:transparent;color:#c9bfa9") + '">' + bi(3 * P + " per GPU (NP " + P + ")", "每卡 " + 3 * P + " 人（NP " + P + "）") + "</button>"; }).join("") + "</div>" +
         '<div style="margin:0 0 12px">' + [0, 1].map(function (q) { return '<div data-cz21p="' + q + '"' + (q ? " hidden" : "") + ">" + [1, 2, 3, 4, 5].map(function (P) { return '<div data-cz21g="' + P + '"' + (P === 5 ? "" : " hidden") + ">" + grp(q, P) + "</div>"; }).join("") + "</div>"; }).join("") + "</div>" + verdict +
         '<details class="cz-kv-detail" style="margin-top:12px"><summary style="font-size:18px">' + bi("Full measured data: gap %, card % and speed per cell", "完整實測：每格差 %、佔卡 %、速度") + "</summary>" + data + "</details>"); }
