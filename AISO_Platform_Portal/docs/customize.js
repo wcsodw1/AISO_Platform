@@ -1986,6 +1986,11 @@
         byu.sort(function (a, b) { return b[0] - a[0]; });
         var head = cl(oneAll ? G : A, bi("Conclusion: " + (allOk ? "memory fits all four" : "memory: ") + (allOk ? "" : [ok.length ? ok.map(function (x) { return x.split(" ")[0]; }).join(", ") + " fit" : "", warn.length ? warn.map(function (x) { return x.split(" ")[0]; }).join(", ") + " over the safe limit" : "", no.length ? no.map(function (x) { return x.split(" ")[0]; }).join(", ") + " over the capacity limit" : ""].filter(Boolean).join(", ")),
           "結論：" + (allOk ? "顯存四個模型都放得下" : "顯存：") + (allOk ? "" : [ok.length ? ok.map(function (x) { return x.split(" ")[0]; }).join("、") + " 放得下" : "", warn.length ? warn.map(function (x) { return x.split(" ")[0]; }).join("、") + " 超過保守上限" : "", no.length ? no.map(function (x) { return x.split(" ")[0]; }).join("、") + " 超過容量限制" : ""].filter(Boolean).join("，"))));
+        /* David 1/2 「你沒提到速度」: the conclusion also names the speed grade per model (same rule as the list below) */
+        var spg = [[G, "suitable", "適合", []], [A, "acceptable", "尚可", []], [R, "not recommended", "不建議", []]];
+        M4.forEach(function (r, i) { if (gs[i] > CARD) return; var v = P === 2 ? window.CZ_SIX[r[0]][s][1] : r[6 + s][NPS.indexOf(P)]; if (v == null) return; spg[v >= 20 ? 0 : v >= 10 ? 1 : 2][3].push(r[0].split(" ")[0]); });
+        spg = spg.filter(function (x) { return x[3].length; });
+        if (spg.length) head += cl("#f3ead8", bi("; speed: ", "；速度：")) + spg.map(function (x) { return cl(x[0], bi(x[3].join(", ") + " " + x[1], x[3].join("、") + " " + x[2])); }).join('<span class="lg-en">, </span><small class="zhs" data-lg="1" style="font-size:inherit">，</small>');
         var lis = allOk ? li("Memory: " + mn.toFixed(1) + "–" + mx.toFixed(1) + " GB per GPU (" + pc(mn).toFixed(0) + "–" + pc(mx).toFixed(0) + "% of a card), all under the 86.4 GB limit", "顯存：每卡 " + mn.toFixed(1) + "～" + mx.toFixed(1) + " GB（佔卡 " + pc(mn).toFixed(0) + "～" + pc(mx).toFixed(0) + "%），都在 86.4 GB 上限內") :
           (ok.length ? li("Under the limit: " + ok.join(", ") + " GB", "在上限內：" + ok.join("、") + " GB") : "") +
           (warn.length ? li("Over the 86.4 GB safe limit: " + warn.join(", ") + " GB (ran fine on 12/30)", "超過 86.4 GB 保守上限：" + warn.join("、") + " GB（12/30 實測跑得動）") : "") +
