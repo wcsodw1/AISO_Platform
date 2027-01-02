@@ -2518,8 +2518,27 @@
       '<p style="font-size:16px;color:#c9bfa9;margin:6px 0 0">' + sbi("Per GPU 3 Slots × NP 3, one model on all 8 GPUs, cache off, 3 rounds, 0 failures; speed per user over answers ≥ 100 tokens.", "每卡 3 Slots × NP3，一個模型占 8 卡，cache 關，3 輪，失敗 0；每人速度只算輸出 ≥100 tokens 的回答。") + "</p>" +
       '<p style="font-size:16px;color:#c9bfa9;margin:4px 0 0"><b>' + sbi("Notes", "備註") + "</b>" + sbi(": extreme 70 users is faster than one GPU because 21 chat users cannot be spread evenly over 8 GPUs, so 3 GPUs have one chat user fewer; GPUs with the same mix as one GPU are within ±10%. 50 users is slower than one GPU because typical answers fall into two groups, long-text-only (faster) and mixed with chat (slower); the whole machine has fewer of the faster group, so the median is lower.", "：極端 70 人比單卡快，是因為 21 位對話者沒辦法平均分到 8 張卡，有 3 張卡少 1 位對話；和單卡組成相同的卡，速度差在 ±10% 內。50 人比單卡慢，是因為一般情境的回答分成兩群：只有長文本的較快、混了對話的較慢；整台時快的那群比例較低，所以中位數較低。") + "</p>";
     /* David 1/1 「我不要這種亂推的」「根本不準」: single-GPU × 8 machine counts removed; 2.3 shows only the measured whole machine */
+    /* David 1/2 「這邊應該就是每個model兩種情境配置的機器數跟卡數」「會有兩種建議」「一個是尚可 一個是即使巔峰也順的配置」:
+       conclusion first: per model and scenario, machines and GPUs for ① fewest machines (≥10 tok/s) and ② smooth at peak (≥20 tok/s).
+       Typical = the PRO6000 machine card (Qwen3.6 / Gemma from the 1-GPU test, others from the 12/31 whole machine); extreme = the 12/31 whole-machine table below
+       (fewest GPUs not "not recommended" and within 86.4 GB). No measured setup → "to be tested" / "no setup", never an estimate. */
+    var C23 = [["Qwen3.6 35B", [["1 machine · 8 GPUs", "1 台・8 卡", "1 × 8", 22.2, ["1 GPU measured", "單卡實測"]], "same"], [["2 machines · 12 GPUs", "2 台・12 卡", "8 + 4", 21.6, ["whole machine 12/31", "整台 12/31 實測"]], "same"]],
+      ["Gemma 4 26B", [["1 machine · 8 GPUs", "1 台・8 卡", "1 × 8", 20.3, ["1 GPU measured", "單卡實測"]], "same"], [["2 machines · 12 GPUs", "2 台・12 卡", "8 + 4", 20.4, ["whole machine 12/31", "整台 12/31 實測"]], "same"]],
+      ["Inkling 2 Mini", [["2 machines · 12 GPUs", "2 台・12 卡", "8 + 4", 18.1, ["whole machine 12/31", "整台 12/31 實測"]], ["2 machines · 16 GPUs", "2 台・16 卡", "2 × 8", 22.6, ["whole machine 12/31", "整台 12/31 實測"]]],
+        [["2 machines · 16 GPUs", "2 台・16 卡", "2 × 8", 15.9, ["whole machine 12/31; 8 + 4 not recommended", "整台 12/31 實測；8＋4 不建議"]], ["tbt", "no measured setup reaches 20", "沒有實測配置達到 20"]]],
+      ["Qwen3.8 27B", [["2 machines · 12 GPUs", "2 台・12 卡", "8 + 4", 12.6, ["whole machine 12/31", "整台 12/31 實測"]], ["tbt", "no measured setup reaches 20 (2 × 8: 14.5)", "沒有實測配置達到 20（2×8 為 14.5）"]],
+        [["none", "memory 89.6 GB over the 86.4 GB limit", "顯存 89.6 GB 超過上限 86.4"], ["none", "memory 89.6 GB over the 86.4 GB limit", "顯存 89.6 GB 超過上限 86.4"]]]];
+    var c23c = function (x, prev) {
+      if (x === "same") x = prev;
+      if (x[0] === "tbt" || x[0] === "none") return '<td class="cz-inl"><b style="font-size:20px;color:' + (x[0] === "none" ? "#ef8f78" : "#e8c46a") + '">' + sbi(x[0] === "none" ? "No setup" : "To be tested", x[0] === "none" ? "無可行配置" : "待實測") + '</b><small style="display:block;font-size:16px;color:#c9bfa9">' + sbi(x[1], x[2]) + "</small></td>";
+      return '<td class="cz-inl"><b style="font-size:20px;color:#f3ead8">' + sbi(x[0], x[1]) + '</b><small style="display:block;font-size:16px;color:#c9bfa9">' + x[2] + " · " + '<span style="color:' + wgc(x[3]) + '">' + x[3].toFixed(1) + " tok/s</span> · " + sbi(x[4][0], x[4][1]) + "</small></td>"; };
+    var c23 = '<p style="font-size:17px;font-weight:700;color:#e8d98a;margin:6px 0 4px">' + sbi("Conclusion: machines and GPUs for 100 users (peak)", "結論：100 人（巔峰）要幾台、幾張卡") + "</p>" +
+      '<div class="cz-tw"><table class="cz-tb"><thead><tr><th rowspan="2">' + sbi("Model", "模型") + '</th><th colspan="2">' + sbi("Typical (chat 4K + long text 4K)", "一般情境（對話 4K＋長文本 4K）") + '</th><th colspan="2">' + sbi("Extreme (chat 64K + long text 16K)", "極端情境（對話 64K＋長文本 16K）") + "</th></tr><tr>" +
+      [0, 1].map(function () { return "<th>" + sbi("① Fewest machines (≥10)", "① 最少機器（≥10）") + "</th><th>" + sbi("② Smooth at peak (≥20)", "② 巔峰也順（≥20）") + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      C23.map(function (r) { return "<tr><th>" + r[0] + "</th>" + c23c(r[1][0]) + c23c(r[1][1], r[1][0]) + c23c(r[2][0]) + c23c(r[2][1], r[2][0]) + "</tr>"; }).join("") + "</tbody></table></div>" +
+      '<p style="font-size:16px;color:#c9bfa9;margin:4px 0 10px">' + sbi("tok/s = median per user. 8 + 4: the 4-GPU part (30 users) is not measured on its own. Extreme first token p95 is about 19–53 s in every setup (table below). Measured tables below.", "tok/s＝每人中位數。8＋4：承擔 30 人的 4 卡部分沒有單獨實測。極端情境每種配置的首字 p95 約 19～53 秒（見下表）。實測表在下面。") + "</p>";
     var s3 = '<div class="cz-vmeas-p cz-vmeas-rec"><h4>' + bi("2.3 GPUs for 100 users: whole 8-GPU machine measured (12/31)", "2.3 100 人要幾張卡：整台 8 卡實測（12/31）") + "</h4>" +
-      wm + "</div>";
+      c23 + wm + "</div>";
     return '<div class="cz-vmeas" id="vis500p1">' + [s1, s2, s3].map(fold).join("") + "</div>";
   }
   /* PRO6000-HPE-2 retest status (shared with benchmark-hub.html Next test). Numbers appear only when R&D has checked them and put them in res. */
