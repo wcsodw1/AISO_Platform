@@ -1984,14 +1984,23 @@
           if (g > CARD) { c = R; t = bi("over the capacity limit", "超過容量限制"); } else if (v == null) { c = "#c9bfa9"; t = bi("to be measured", "待實測"); } /* David 1/2: no 放不下 / 沒跑 */ else if (v >= 20) { c = G; t = bi("suitable", "適合"); } else if (v >= 10) { c = A; t = bi("acceptable", "尚可"); } else { c = R; t = bi("not recommended", "不建議"); }
           return '<li style="color:' + c + '"><b>' + r[0] + "</b>：" + t + (v != null && g <= CARD ? bi(" · " + v.toFixed(1) + " tok/s per user", "・每人 " + v.toFixed(1) + " tok/s") : "") + "</li>"; }).join("");
         lis += "<li>" + bi("Models at " + 3 * P + " per GPU:", "每卡 " + 3 * P + " 人各模型：") + '<ul style="margin:2px 0 0 18px">' + mlist + "</ul></li>";
-        return '<div style="border:1px solid rgba(232,217,138,.45);padding:10px 12px">' +
+        /* David 1/2 「這三部能不能合併成一行呈現 左中右 然後下面有相對應的數字 並且可以選model呈現」「就不會拉得那麼長那麼開」「output就是GB」:
+           ① ② ③ side by side, each: formula → the numbers put in → the result in GB; one model at a time (model buttons above) */
+        var col = function (no, en, zh, fen, fzh, expr, res, note) { return '<div style="border:1px solid rgba(159,216,255,.35);padding:8px 10px;min-width:0">' +
+          '<p style="font-size:18px;font-weight:700;margin:0 0 4px;color:#9fd8ff">' + no + " " + bi(en, zh) + "</p>" +
+          '<p style="font-size:17px;font-weight:700;margin:0 0 6px;padding:4px 8px;border-left:4px solid #e8d98a;background:rgba(232,217,138,.12);color:#f3ead8">' + bi(fen, fzh) + "</p>" +
+          '<p style="font-size:16px;margin:0;color:#c9bfa9">' + expr + "</p>" + '<p style="font-size:22px;font-weight:700;margin:2px 0 0">' + res + "</p>" +
+          (note ? '<p style="font-size:16px;margin:2px 0 0;color:#c9bfa9">' + note + "</p>" : "") + "</div>"; };
+        var row = M4.map(function (r, i) { var c = C[i], k = NPS.indexOf(P), m = P === 2 ? window.CZ_SIX[r[0]][s][0] : r[4 + s][k];
+          return '<div data-cz21mp="' + i + '"' + (i ? " hidden" : "") + '><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin:0 0 10px">' +
+            col("①", "KV per user", "每人 KV", "runtime + KV per token × length", "每人開銷 ＋ 每 token KV × 長度", t3(c.rt) + " + " + r[3].toFixed(1) + " KB × " + Ls, cl(G, t3(c.u) + " GB")) +
+            col("②", "Per slot", "每個 slot", "weights + NP × ①", "權重 ＋ NP × ①", (c.W / 1000).toFixed(2) + " + " + P + " × " + t3(c.u), cl(G, t3(c.slot) + " GB")) +
+            col("③", "Per GPU", "每卡", "slots × ② ≤ 86.4 GB", "slots × ② ≤ 86.4 GB", "3 × " + t3(c.slot), cl(gcol(c.g), c.g.toFixed(1) + " GB"),
+              bi("card " + pc(c.g).toFixed(0) + "%" + (m != null ? " · measured " + f1(m) + " GB" : "") + (c.g > CARD ? " · over the capacity limit" : ""), "佔卡 " + pc(c.g).toFixed(0) + "%" + (m != null ? "・實測 " + f1(m) + " GB" : "") + (c.g > CARD ? "・超過容量限制" : ""))) +
+            "</div></div>"; }).join("");
+        return '<div>' +
           '<p style="font-size:20px;font-weight:700;margin:0 0 8px;color:#f3ead8">' + bi(s ? "Extreme · 66,048 tokens per user" : "Typical · 4,608 tokens per user", s ? "極端・每人 66,048 tokens" : "一般・每人 4,608 tokens") + "</p>" +
-          st("①", "KV per user (GB)", "每人 KV（GB）", "KV per user = runtime per user + KV per token × length", "每人 KV ＝ 每人開銷 ＋ 每 token KV × 每人長度",
-            each(function (r, c) { return ln(r, t3(c.rt) + " + " + r[3].toFixed(1) + " KB × " + Ls, cl(G, t3(c.u))); })) +
-          st("②", "Per slot (GB)", "每個 slot（GB）", "per slot = weights + NP × ①  (NP = " + P + ")", "每個 slot ＝ 權重 ＋ NP × ①（NP＝" + P + "）",
-            each(function (r, c) { return ln(r, (c.W / 1000).toFixed(2) + " + " + P + " × " + t3(c.u), cl(G, t3(c.slot))); })) +
-          st("③", "Per GPU (GB)", "每卡（GB）", "per GPU = slots × ② ≤ 86.4 GB (96 GB × 90%)  (slots = 3, " + 3 * P + " users)", "每卡 ＝ slots × ② ≤ 86.4 GB（96 GB × 90%）（slots＝3，" + 3 * P + " 人）",
-            each(function (r, c) { var k = NPS.indexOf(P), m = P === 2 ? window.CZ_SIX[r[0]][s][0] : r[4 + s][k]; return ln(r, "3 × " + t3(c.slot), cl(gcol(c.g), c.g.toFixed(1)) + " " + bi("(card " + pc(c.g).toFixed(0) + "%" + (m != null ? "; meas. " + f1(m) : "") + ")", "（佔卡 " + pc(c.g).toFixed(0) + "%" + (m != null ? "；實測 " + f1(m) : "") + "）") /* David 1/2 「移除」: no 「沒跑」 */); })) +
+          row +
 '<div style="border:2px solid ' + (allOk ? G : A) + ';padding:8px 12px"><p style="font-size:18px;margin:0 0 4px">' + head + '</p><ul style="margin:0 0 0 18px;font-size:16px">' + lis + "</ul></div></div>"; };
       /* David 12/31 「好比最大96GB 每個配置是多少 哪些可以因為低於..哪些緊繃 因為」「哪些不行 因為超過」「都需要一個數字」:
          the result first — every model × users per GPU at 3 slots, one number each (load-measured; formula where it does not fit), grouped against the 96 GB card */
@@ -2000,14 +2009,14 @@
         var x3 = function (r, s) { return ch(r, s).u / 1000; } /* David 1/1 「這圖應該對應」: same x as step ① above */, y3 = function (r, s, P) { return Math.round((Math.round(r[1] * 100) / 100 + P * x3(r, s)) * 1000) / 1000; }, z1 = function (r, s, P) { return Math.round(3 * y3(r, s, P) * 10) / 10; };
         var vd = function (z) { return z > CARD ? [R, ""] : /* David 1/2 「放不下移掉 沒跑改超過容量限制」 */ z > LIM ? [A, bi(" tight", " 緊繃")] : ["#6fdc9a", ""]; };
         var cnt = [0, 0, 0];
-        var tb = function (s) { return '<p style="margin:8px 0 2px;font-size:18px;font-weight:700;color:#e8d98a">' + bi(s ? "Extreme · 66,048 tokens per user" : "Typical · 4,608 tokens per user", s ? "極端・每人 66,048 tokens" : "一般・每人 4,608 tokens") + "</p>" +
-          '<div class="cz-tw"><table class="cz-tb"><thead><tr><th>' + bi("Model", "模型") + "</th><th>" + bi("x (①)", "x（①）") + "</th>" + [1, 2, 3, 4, 5].map(function (P) { return "<th>" + bi("z · " + 3 * P + " per GPU", "z・每卡 " + 3 * P + " 人") + "</th>"; }).join("") + "</tr></thead><tbody>" +
-          M4.map(function (r) { return "<tr><th>" + r[0] + "</th><td><b>" + x3(r, s).toFixed(3) + "</b></td>" + [1, 2, 3, 4, 5].map(function (P, k0) { var k = P === 2 ? -1 : NPS.indexOf(P), z = z1(r, s, P), v = vd(z), m = k < 0 ? window.CZ_SIX[r[0]][s][0] : r[4 + s][k]; if (k >= 0) cnt[z > CARD ? 2 : z > LIM ? 1 : 0]++;
-            return '<td class="cz-inl"><b style="color:' + v[0] + '">' + z.toFixed(1) + v[1] + "</b>" + (m != null ? '<span style="display:block;font-size:16px;color:#c9bfa9">' + bi("meas. " + f1(m), "實測 " + f1(m)) + "</span>" : z > CARD ? '<span style="display:block;font-size:16px;white-space:nowrap;color:' + R + '">' + bi("over the capacity limit", "超過容量限制") + "</span>" : "") + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>"; };
+        var tb = function (s) { return '<div class="cz-tw" style="margin-top:8px"><table class="cz-tb"><thead><tr><th>' + bi("Model", "模型") + "</th><th>" + bi("x (①)", "x（①）") + "</th>" + [1, 2, 3, 4, 5].map(function (P) { return "<th>" + bi("z · " + 3 * P + " users", "z・" + 3 * P + " 人") + "</th>"; } /* same words as the NP buttons, so the header stays on one line */).join("") + "</tr></thead><tbody>" +
+          M4.map(function (r, i) { return '<tr data-cz21mp="' + i + '"' + (i ? " hidden" : "") + "><th>" + r[0] + "</th><td><b>" + x3(r, s).toFixed(3) + "</b></td>" + [1, 2, 3, 4, 5].map(function (P, k0) { var k = P === 2 ? -1 : NPS.indexOf(P), z = z1(r, s, P), v = vd(z), m = k < 0 ? window.CZ_SIX[r[0]][s][0] : r[4 + s][k]; if (k >= 0) cnt[z > CARD ? 2 : z > LIM ? 1 : 0]++;
+            return '<td class="cz-inl" data-cz21nc="' + P + '"' + (P === 5 ? ' style="box-shadow:inset 0 0 0 2px #e8d98a"' : "") + '><b style="color:' + v[0] + '">' + z.toFixed(1) + v[1] + "</b>" + (m != null ? '<span style="display:block;font-size:16px;color:#c9bfa9">' + bi("meas. " + f1(m), "實測 " + f1(m)) + "</span>" : z > CARD ? '<span style="display:block;font-size:16px;white-space:nowrap;color:' + R + '">' + bi("over the capacity limit", "超過容量限制") + "</span>" : "") + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>"; };
         var body = '<div data-cz21p="0">' + tb(0) + '</div><div data-cz21p="1" hidden>' + tb(1) + "</div>";
         /* David 12/31 「目的是什麼 公式 以及相對應實測的數據 得到結論」: four labelled parts */
         var lb = function (en, zh) { return '<b style="display:inline-block;min-width:88px;color:#e8d98a">' + bi(en, zh) + "</b>"; };
-        return '<div style="border:2px solid #e8d98a;padding:8px 12px;margin:0 0 10px">' +
+        /* David 1/2 「呈現的看起來是整合的」: same frame as ① ② ③ above, a thin line between */
+        return '<div style="border-top:1px solid rgba(232,217,138,.35);margin:12px 0 0;padding:10px 0 0">' +
           '<p style="margin:0 0 4px;font-size:18px">' + lb("Purpose", "目的") + "每張 Pro6000 放幾個 slot、每個 slot 同時幾人" + "</p>" +
           '<p style="margin:0 0 4px;font-size:18px">' + lb("Formula", "公式") + "x＝" + bi("runtime + KV/token × length", "每人開銷＋每 token KV × 長度") + "；y＝" + bi("weights", "權重") + "＋NP × x；z＝3 × y（GB）</p>" +
           '<p style="margin:0;font-size:18px">' + lb("Measured", "實測") + '<span style="color:#6fdc9a">' + bi("green ≤86.4", "綠 ≤86.4") + '</span>・<span style="color:' + A + '">' + bi("tight 86.4–96", "緊繃 86.4～96") + '</span>・<span style="color:' + R + '">' + bi("&gt;96 over the capacity limit", "&gt;96 超過容量限制") + "</span></p>" + body +
@@ -2021,7 +2030,9 @@
         '<p style="margin:0 0 4px;font-size:17px;font-weight:700;color:#e8d98a"><span class="lg-en">PRO6000 per GPU: 3 slots (max setup)</span><small class="zhs" data-lg="1">Pro6000 每卡：slot＝3（最大配置）</small></p><div style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;align-items:center">' + [1, 2, 3, 4, 5].map(function (P) { var dots = function () { var d = ""; for (var q = 0; q < P; q++) d += '<i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#6fdcc0;margin:1px"></i>'; return d; };
           var sl = [0, 1, 2].map(function () { return '<span style="display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;width:26px;min-height:22px;border:1px solid rgba(111,220,192,.55);border-radius:3px;padding:1px">' + dots() + "</span>"; }).join("");
           return '<button type="button" data-cz21n="' + P + '" style="font-size:16px;padding:4px 10px;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;gap:3px;border:1px solid ' + (P === 5 ? "#e8d98a;background:rgba(232,217,138,.15);color:#f3ead8" : "rgba(201,191,169,.4);background:transparent;color:#c9bfa9") + '"><span style="display:inline-flex;gap:3px">' + sl + "</span>" + bi("NP " + P + " (" + 3 * P + " users)", "NP＝" + P + "（" + 3 * P + " 人）") + "</button>"; }).join("") + "</div>" +
-        '<div style="margin:0 0 12px">' + [0, 1].map(function (q) { return '<div data-cz21p="' + q + '"' + (q ? " hidden" : "") + ">" + [1, 2, 3, 4, 5].map(function (P) { return '<div data-cz21g="' + P + '"' + (P === 5 ? "" : " hidden") + ">" + grp(q, P) + "</div>"; }).join("") + "</div>"; }).join("") + "</div>" + verdict +
+        /* David 1/2 「可以選model呈現」: which model ① ② ③ show */
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;align-items:center"><b style="font-size:17px;color:#e8d98a;min-width:88px">' + bi("Model", "模型") + "</b>" + M4.map(function (r, i) { return '<button type="button" data-cz21m="' + i + '" style="font-size:17px;padding:6px 14px;cursor:pointer;border:1px solid ' + (i ? "rgba(201,191,169,.4);background:transparent;color:#c9bfa9" : "#e8d98a;background:rgba(232,217,138,.15);color:#f3ead8") + '">' + r[0] + "</button>"; }).join("") + "</div>" +
+        '<div style="border:1px solid rgba(232,217,138,.45);padding:10px 12px;margin:0 0 12px">' + [0, 1].map(function (q) { return '<div data-cz21p="' + q + '"' + (q ? " hidden" : "") + ">" + [1, 2, 3, 4, 5].map(function (P) { return '<div data-cz21g="' + P + '"' + (P === 5 ? "" : " hidden") + ">" + grp(q, P) + "</div>"; }).join("") + "</div>"; }).join("") + verdict + "</div>" +
         '<details class="cz-kv-detail" style="margin-top:12px"><summary style="font-size:18px">' + bi("Full measured data: gap %, card % and speed per cell", "完整實測：每格差 %、佔卡 %、速度") + "</summary>" + data + "</details>"); }
     var rows = [["Gemma 4 26B", "17.0", "3.4 / 4.1", "5.0 / 1.3", "×1.15 (+3.8) / 0", "29.2 / 22.2", "−24%"],
       ["Qwen3.6 35B", "22.1", "1.5 / 2.2", "5.0 / 0.6", "+4.3 / 0", "33.0 / 24.7", "−25%"],
@@ -2658,10 +2669,15 @@ document.addEventListener("click", function (e) { var b = e.target.closest && e.
 /* 2.1 typical / extreme switch (data-cz21 buttons, data-cz21p panels inside the same box) */
 document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-cz21n]"); if (!b) return; var v = b.getAttribute("data-cz21n"), box = b.parentElement.parentElement;
   box.querySelectorAll("[data-cz21n]").forEach(function (x) { var on = x === b; x.style.borderColor = on ? "#e8d98a" : "rgba(201,191,169,.4)"; x.style.background = on ? "rgba(232,217,138,.15)" : "transparent"; x.style.color = on ? "#f3ead8" : "#c9bfa9"; });
-  box.querySelectorAll("[data-cz21g]").forEach(function (d) { d.hidden = d.getAttribute("data-cz21g") !== v; }); });
+  box.querySelectorAll("[data-cz21g]").forEach(function (d) { d.hidden = d.getAttribute("data-cz21g") !== v; });
+  box.querySelectorAll("[data-cz21nc]").forEach(function (c) { c.style.boxShadow = c.getAttribute("data-cz21nc") === v ? "inset 0 0 0 2px #e8d98a" : ""; }); });
 document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-cz21]"); if (!b) return; var v = b.getAttribute("data-cz21"), box = b.parentElement.parentElement;
   box.querySelectorAll("[data-cz21]").forEach(function (x) { var on = x === b; x.style.borderColor = on ? "#e8d98a" : "rgba(201,191,169,.4)"; x.style.background = on ? "rgba(232,217,138,.15)" : "transparent"; x.style.color = on ? "#f3ead8" : "#c9bfa9"; });
   box.querySelectorAll("[data-cz21p]").forEach(function (d) { d.hidden = d.getAttribute("data-cz21p") !== v; }); });
+/* 2.1 model switch (data-cz21m buttons, data-cz21mp rows inside the same box) */
+document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-cz21m]"); if (!b) return; var v = b.getAttribute("data-cz21m"), box = b.parentElement.parentElement;
+  box.querySelectorAll("[data-cz21m]").forEach(function (x) { var on = x === b; x.style.borderColor = on ? "#e8d98a" : "rgba(201,191,169,.4)"; x.style.background = on ? "rgba(232,217,138,.15)" : "transparent"; x.style.color = on ? "#f3ead8" : "#c9bfa9"; });
+  box.querySelectorAll("[data-cz21mp]").forEach(function (d) { d.hidden = d.getAttribute("data-cz21mp") !== v; }); });
 /* model switch shared by the Phase 1 servers card (data-czrd) and the routing diagram (data-czr8): same model order, clicking either sets both */
 document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-czrd],[data-czr8]"); if (!b) return; var v = b.getAttribute("data-czrd") || b.getAttribute("data-czr8");
   document.querySelectorAll("[data-czrd],[data-czr8]").forEach(function (x) { var on = (x.getAttribute("data-czrd") || x.getAttribute("data-czr8")) === v; x.style.borderColor = on ? "#e8d98a" : "rgba(201,191,169,.4)"; x.style.background = on ? "rgba(232,217,138,.15)" : "transparent"; x.style.color = on ? "#f3ead8" : "#c9bfa9"; });
